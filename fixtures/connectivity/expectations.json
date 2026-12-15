@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "shared_fixture_dependency": "fixtures/contracts/minimal.json",
+  "case_groups": {
+    "individual_thresholds": {
+      "observation_ids": [
+        "individual_pass",
+        "individual_upload_fail",
+        "individual_rtt_fail",
+        "individual_unknown"
+      ],
+      "passes": 1,
+      "failures": 2,
+      "unknown": 1,
+      "failure_fraction": 0.6666666666666666,
+      "unknown_fraction_all_tests": 0.25
+    },
+    "latency_boundary": {
+      "observation_id": "individual_latency_boundary_fail",
+      "upload_mbps": 5,
+      "rtt_ms": 100.1,
+      "expected": "fail"
+    },
+    "repeat_sampling": {
+      "observation_ids": [
+        "individual_pass",
+        "individual_upload_fail"
+      ],
+      "tests": 2,
+      "independent_clusters": 1
+    },
+    "mean_tiles": {
+      "observation_ids": [
+        "tile_fail",
+        "tile_pass",
+        "tile_unknown"
+      ],
+      "failing_flags": [
+        1,
+        0,
+        null
+      ],
+      "source_upload_kbps_for_pass": 5000,
+      "canonical_upload_mbps_for_pass": 5,
+      "verified_rtt_for_pass": null,
+      "source_default_latency_ms_for_pass": 100,
+      "underlying_tests_do_not_supply_individual_successes": true
+    },
+    "population_screening": {
+      "support_ids": [
+        "tile-fail-support",
+        "tile-pass-support",
+        "tile-unknown-support"
+      ],
+      "synthetic_population": [
+        100,
+        300,
+        100
+      ],
+      "flagged": 100,
+      "evaluated": 400,
+      "unknown": 100,
+      "total": 500,
+      "exposure_among_evaluated": 0.25,
+      "known_flagged_share_all": 0.2,
+      "unknown_share_all": 0.2
+    },
+    "audit_length": {
+      "nonalignment_m": 120,
+      "surveyed_m": 200,
+      "performance_failure_fraction": null
+    }
+  },
+  "relational_checks_required_in_runtime": [
+    "Full source eligibility, run-input provenance and full-vintage foreign keys, including coverage_source_release_id.",
+    "Primary keys and catalogue unique_keys, native support identity and actual geometry types.",
+    "Strictly increasing known half-open intervals and maximum admissible time gap.",
+    "Scenario hash, selected latency measure/context compatibility, and source-specific network/setting compatibility.",
+    "Fractions equal numerator/evaluated_denominator; total denominator equals evaluated plus unknown.",
+    "Independent clusters are counted once; marginal tile device counts are not assumed additive or independent.",
+    "Native spatial support prevents city/region evidence becoming individual SA1 observations.",
+    "Uncertainty needs independent support and an allowed estimator; source marginal means without variance do not gain individual confidence intervals."
+  ]
+}

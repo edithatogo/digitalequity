@@ -1,0 +1,86 @@
+{
+  "status": "passed",
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "case_count": 3,
+  "cases": [
+    {
+      "case": "six_frozen_real_scenarios_original_support",
+      "status": "passed",
+      "details": {
+        "protocol_sha256": "0d7714739e03e8360613bf0bdac9f9e7b24b1180b9c060ade2e1aa50ac1f328f",
+        "rows": 66,
+        "native_tiles": 11,
+        "groups": [
+          {
+            "scenario_id": "video-upload5-rtt100",
+            "failing_tile_means": 0,
+            "passing_tile_means": 0,
+            "unknown_tile_means": 11
+          },
+          {
+            "scenario_id": "published-mean-upload5-source-latency100",
+            "failing_tile_means": 3,
+            "passing_tile_means": 8,
+            "unknown_tile_means": 0
+          },
+          {
+            "scenario_id": "published-mean-upload2-source-latency100",
+            "failing_tile_means": 0,
+            "passing_tile_means": 11,
+            "unknown_tile_means": 0
+          },
+          {
+            "scenario_id": "published-mean-upload10-source-latency100",
+            "failing_tile_means": 7,
+            "passing_tile_means": 4,
+            "unknown_tile_means": 0
+          },
+          {
+            "scenario_id": "published-mean-upload5-source-latency50",
+            "failing_tile_means": 4,
+            "passing_tile_means": 7,
+            "unknown_tile_means": 0
+          },
+          {
+            "scenario_id": "published-mean-upload5-source-latency150",
+            "failing_tile_means": 3,
+            "passing_tile_means": 8,
+            "unknown_tile_means": 0
+          }
+        ],
+        "original_geometries_unchanged": true,
+        "baseline_rtt_all_unknown": true
+      }
+    },
+    {
+      "case": "real_native_context_and_coverage",
+      "status": "passed",
+      "details": {
+        "mmm_at_sa2": "unavailable",
+        "irsd_national_decile": 8,
+        "irsd_score": 1059.603666,
+        "population_screening": "unavailable: complete Mesh Block support not admitted",
+        "reporting_area_observation_coverage": {
+          "basis": "land_area",
+          "definition": "Fraction of the published reporting-area polygon area intersecting the union of admitted whole tile supports, including unknown selected performance. No separate land-only mask was acquired; this does not measure population, test prevalence or geographic precision.",
+          "fraction": 0.4174546503376417,
+          "observed_support_area_m2": 2136657.905317337,
+          "selected_area_m2": 5118299.445434817
+        }
+      }
+    },
+    {
+      "case": "real_repeat_and_manifest_provenance",
+      "status": "passed",
+      "details": {
+        "content_sha256": "fb35e2aeae0dd1925d41b50dd0bac4df5b9dd262b357b6c7ec36c74319f85cd3",
+        "output": "/workspace/scratch/d26a21322449/track01-final-qualification-patched/compare-public/public-ookla-brinsmead",
+        "source_sha256": "d4449428743a4a64a96be8b23738cfba4cfa1b3aa54e7cf4491bcdf3c68fccae",
+        "terms_sha256": "24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414",
+        "no_carrier_or_individual_failure_estimate": true
+      }
+    }
+  ],
+  "scope": "Actual-CLI comparison, native support, method and provenance qualification; no national or clinical inference."
+}

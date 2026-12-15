@@ -1,8 +1,8 @@
 {
   "schema_version": "0.1.0-draft",
   "review_reference_date": "2026-12-15",
-  "status": "bounded_foundation_assets_qualified",
-  "analytical_assets_acquired": 13,
+  "status": "bounded_foundation_and_connectivity_assets_qualified",
+  "analytical_assets_acquired": 14,
   "sources": [
     {
       "id": "ABS_ASGS2021",
@@ -308,8 +308,8 @@
       "access": "Public report and linked data release",
       "license": "Resolve each data.gov.au asset's license; do not apply a blanket CC BY 4.0 label",
       "cadence": "Annual snapshots referenced to 31 January; report published 22 September 2026",
-      "spatial_unit": "Carrier/RAT coverage polygons and mobile sites, 2018–2026",
-      "limitations": "January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus–TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.",
+      "spatial_unit": "Carrier/RAT coverage polygons and mobile sites, 2018\u20132026",
+      "limitations": "January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus\u2013TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.",
       "reviewed_date": "2026-12-15",
       "verification_scope": "Report remains a primary interpretive reference. This slice acquired a separate January 2025 mirror, not the report 2026 analytical release.",
       "track_ids": [
@@ -460,12 +460,18 @@
       "license": "CC BY-NC-SA 4.0",
       "cadence": "Quarterly from 2019; historic files may be reaggregated",
       "spatial_unit": "z16 tile aggregates, WGS84 geometries, approximately 611 m at equator",
-      "limitations": "Mean upload kbps and latency ms plus test/device counts; no carrier ID in public schema. Means cannot identify joint individual pass/fail probabilities. Use cellular mobile layer separately from fixed/Wi-Fi. The reviewed README lists Q1 2026 as the latest completed quarter and notes regional-availability changes in April 2026; verify the exact Australian quarter/footprint, especially post-standard, before admission.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "limitations": "Quarterly crowdsourced tile means, not representative individual joint test outcomes. Tests/devices describe the tile only; cross-tile independence unknown. Carrier, technology generation, indoor/outdoor setting, individual timestamps and GPS uncertainty absent. Source default latency is distinct from loaded download/upload latency. No observed tile is not evidence of no mobile coverage. Historical source can be reaggregated; pinned version and SHA identify this snapshot. Published_at unknown: S3 Last-Modified is object modification evidence only. CC legalcode SHA256 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd. Publisher test count is overall tile context; per-metric valid-test denominators, including loaded-latency denominators, are not published. Verified RTT is unavailable; source default latency is used only in separately named mean-screening scenarios.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Complete pinned 2025Q1 mobile object, schema and terms verified; 11 native tiles in Brinsmead SA2 qualified through import, six screening scenarios and attributable report.",
       "track_ids": [
         "TRACK-01"
-      ]
+      ],
+      "availability": "bounded_public_asset_qualified",
+      "source_release_id": "OOKLA_MOBILE_2025Q1_d4449428743a4a64",
+      "asset_sha256": "d4449428743a4a64a96be8b23738cfba4cfa1b3aa54e7cf4491bcdf3c68fccae",
+      "terms_sha256": "24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414",
+      "receipt": "verification/track-01/source-availability.json",
+      "analysis_scope": "Local noncommercial research; source-specific attribution and share-alike conditions retained."
     },
     {
       "id": "MLAB_NDT",
@@ -605,13 +611,13 @@
     },
     {
       "id": "MBS_GPNRA",
-      "title": "Medicare GP Non-Referred Attendance statistics, September2026–27",
+      "title": "Medicare GP Non-Referred Attendance statistics, September2026\u201327",
       "url": "https://www.health.gov.au/resources/publications/medicare-statistics-gp-non-referred-attendance-statistics?language=en",
       "access": "Public Excel download linked from publisher",
       "license": "Resource-specific terms must be inspected; no blanket permission assumed",
       "cadence": "Quarterly and annual; published16Nov2026",
       "spatial_unit": "Landing lists PHN, SA3, SEIFA and primary-care service type dimensions",
-      "limitations": "Joint modality × geography × time cross-tab not established by listing these dimensions; source workbook schema is a required admission gate.",
+      "limitations": "Joint modality \u00d7 geography \u00d7 time cross-tab not established by listing these dimensions; source workbook schema is a required admission gate.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
@@ -621,7 +627,7 @@
     },
     {
       "id": "MBS_SERVICE_TYPE",
-      "title": "Medicare Primary Care Service Type statistics, September2026–27",
+      "title": "Medicare Primary Care Service Type statistics, September2026\u201327",
       "url": "https://www.health.gov.au/resources/publications/medicare-statistics-primary-care-service-type-statistics?language=en",
       "access": "Public Excel download linked from publisher",
       "license": "Resource-specific terms must be inspected",
@@ -641,7 +647,7 @@
       "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about",
       "access": "Public report and data-download page",
       "license": "AIHW default CC BY4 subject to source-specific exceptions",
-      "cadence": "Annual2017–18 through2024–25; report26Mar2026",
+      "cadence": "Annual2017\u201318 through2024\u201325; report26Mar2026",
       "spatial_unit": "National, PHN and SA3",
       "limitations": "Not verified as complete telehealth-modality cross-tab. Utilization geography based on patient Medicare enrolment postcode rather than service location.",
       "reviewed_date": "2026-12-14",
@@ -759,7 +765,7 @@
       "access": "Open-source backend designed for local route/table use",
       "license": "Pin upstream software license separately from OSM data license",
       "cadence": "Versioned software API; pin release/profile and OSM snapshot",
-      "spatial_unit": "Origin–destination route/table travel times and paths",
+      "spatial_unit": "Origin\u2013destination route/table travel times and paths",
       "limitations": "No native isochrone service in reviewed API. Durations in seconds; distances in metres; unreachable cells can be null. No silent fallback_speed or public demo-router dependency.",
       "reviewed_date": "2026-12-15",
       "verification_scope": "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route.",
@@ -1379,7 +1385,7 @@
       "license": "CC BY-NC-SA 3.0 AU",
       "cadence": "Indicator-specific periods; observed notes identify PPH availability gaps",
       "spatial_unit": "IARE, PHN, inequality/remoteness groups; some Queensland IAREs combined",
-      "limitations": "Observed p73 retains PPH 2017/18–2020/21 while 2019/20–2022/23 unavailable. Recheck actual selected release. Counts and some regional products suppressed; no verified ILOC outcome series.",
+      "limitations": "Observed p73 retains PPH 2017/18\u20132020/21 while 2019/20\u20132022/23 unavailable. Recheck actual selected release. Counts and some regional products suppressed; no verified ILOC outcome series.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
@@ -1388,13 +1394,13 @@
     },
     {
       "id": "SRC-G06-AIHW-PPH",
-      "title": "AIHW PPH by small geographic areas 2017–18 to 2023–24",
+      "title": "AIHW PPH by small geographic areas 2017\u201318 to 2023\u201324",
       "url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data",
       "access": "Public report and data landing verified; exact workbook asset not exposed by textual extraction",
       "license": "AIHW default CC BY 4.0, subject to separate resource-specific terms",
-      "cadence": "Annual outcomes 2017/18–2023/24; report released 25 February 2026",
+      "cadence": "Annual outcomes 2017/18\u20132023/24; report released 25 February 2026",
       "spatial_unit": "SA3, PHN, Remoteness Areas and SEIFA IRSD groups",
-      "limitations": "No fine-area relabeling. Counts 1–4 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.",
+      "limitations": "No fine-area relabeling. Counts 1\u20134 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
@@ -1494,8 +1500,9 @@
       ]
     }
   ],
-  "analytical_assets_acquired_definition": "Seven ABS/MMM input files, five bounded ACCC/RRL/MBSP input files, and one bounded OSM extract; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
-  "qualified_source_families": 9,
+  "analytical_assets_acquired_definition": "Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
+  "qualified_source_families": 10,
   "national_completeness_qualified": false,
-  "completion_evidence": "verification/track-00-completion.json"
+  "completion_evidence": "verification/track-00-completion.json",
+  "track_01_completion_evidence": "verification/track-01-completion.json"
 }

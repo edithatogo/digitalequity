@@ -1,0 +1,336 @@
+{
+  "status": "passed",
+  "checks_passed": 38,
+  "checks": [
+    {
+      "case": "three_unique_and_one_duplicate",
+      "status": "passed",
+      "detail": {
+        "normalized": 3,
+        "duplicate_rejected": 1
+      }
+    },
+    {
+      "case": "decimal_kbps_conversion_and_observed_zero",
+      "status": "passed",
+      "detail": {
+        "upload_mbps": [
+          5.0,
+          4.999,
+          5.001
+        ],
+        "zero_status": "observed"
+      }
+    },
+    {
+      "case": "source_latency_rtt_and_loaded_metrics_remain_distinct",
+      "status": "passed",
+      "detail": {
+        "source_latency_ms": [
+          100,
+          101,
+          null
+        ],
+        "certified_rtt": "unknown",
+        "loaded_not_substituted": true
+      }
+    },
+    {
+      "case": "half_open_quarter_without_invented_test_times",
+      "status": "passed",
+      "detail": {
+        "start": "2025-01-01",
+        "end_exclusive": "2025-04-01",
+        "source_timezone": null
+      }
+    },
+    {
+      "case": "quarter_four_rolls_to_next_calendar_year",
+      "status": "passed",
+      "detail": {
+        "start": "2025-10-01",
+        "end_exclusive": "2026-01-01"
+      }
+    },
+    {
+      "case": "unknown_network_setting_and_marginal_support",
+      "status": "passed",
+      "detail": {
+        "carrier_assigned": false,
+        "individual_outcomes_invented": false
+      }
+    },
+    {
+      "case": "counts_do_not_invent_independent_support_or_accuracy",
+      "status": "passed",
+      "detail": {
+        "tile_tests": [
+          2,
+          2,
+          1
+        ],
+        "tile_devices": [
+          1,
+          1,
+          1
+        ],
+        "independent_units": null
+      }
+    },
+    {
+      "case": "actual_geoparquet_and_whole_tile_geometry",
+      "status": "passed",
+      "detail": {
+        "native_geometry_equal": 3,
+        "operation_accuracy_m": 3.0,
+        "source_location_accuracy": null
+      }
+    },
+    {
+      "case": "identical_input_replay_is_deterministic",
+      "status": "passed",
+      "detail": {
+        "content_sha256": "ba84b59ad4562942ba5e7162dc4e65ed1aa3717788f1cc189c08ad15e07d617d",
+        "parquet_sha256": "954064b37d5ded3145c1053a06e712ee5e397a0f60f6db3a64627f68b8374fe2"
+      }
+    },
+    {
+      "case": "source_order_does_not_change_normalized_scientific_rows",
+      "status": "passed",
+      "detail": {
+        "raw_file_provenance_changes": true,
+        "values_and_support_unchanged": true
+      }
+    },
+    {
+      "case": "schema-drift",
+      "status": "passed",
+      "detail": {
+        "rejected": "source_schema_drift",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "schema_drift_preserves_accepted_release",
+      "status": "passed",
+      "detail": {
+        "accepted_artifact_count": 7,
+        "failed_receipt_separate": true
+      }
+    },
+    {
+      "case": "extra-source-column",
+      "status": "passed",
+      "detail": {
+        "rejected": "source_schema_drift",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "conflicting-duplicate",
+      "status": "passed",
+      "detail": {
+        "rejected": "conflicting_duplicate_source_record",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "negative-speed",
+      "status": "passed",
+      "detail": {
+        "rejected": "negative/noninteger source metric",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "device-count-invalid",
+      "status": "passed",
+      "detail": {
+        "rejected": "source devices exceed source tests",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "invalid-quadkey",
+      "status": "passed",
+      "detail": {
+        "rejected": "invalid source tile",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "null-source-geometry",
+      "status": "passed",
+      "detail": {
+        "rejected": "invalid source tile",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "point-source-geometry",
+      "status": "passed",
+      "detail": {
+        "rejected": "invalid source tile",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "three-dimensional-source",
+      "status": "passed",
+      "detail": {
+        "rejected": "invalid source tile",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "centroid-mismatch",
+      "status": "passed",
+      "detail": {
+        "rejected": "invalid source tile",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "distant-centroid-cannot-hide-tile",
+      "status": "passed",
+      "detail": {
+        "rejected": "invalid source tile",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "selection_uses_polygons_when_centroids_are_missing",
+      "status": "passed",
+      "detail": {
+        "normalized_rows": 3,
+        "centroid_substitution": false
+      }
+    },
+    {
+      "case": "missing_measures_are_unknown_not_zero",
+      "status": "passed",
+      "detail": {
+        "upload": null,
+        "source_latency": null,
+        "tests": null,
+        "devices": null
+      }
+    },
+    {
+      "case": "observed_zero_is_retained",
+      "status": "passed",
+      "detail": {
+        "upload_mbps": 0,
+        "source_latency_ms": 0
+      }
+    },
+    {
+      "case": "unobserved_support_is_unknown_not_zero_coverage",
+      "status": "passed",
+      "detail": {
+        "observations": 0,
+        "coverage_claim": "unknown"
+      }
+    },
+    {
+      "case": "missing-asset",
+      "status": "passed",
+      "detail": {
+        "rejected": "missing asset role observations",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "missing-receipt",
+      "status": "passed",
+      "detail": {
+        "rejected": "missing field `receipt`",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "raw-hash-mismatch",
+      "status": "passed",
+      "detail": {
+        "rejected": "source checksum mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "terms-hash-mismatch",
+      "status": "passed",
+      "detail": {
+        "rejected": "source terms checksum mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "rights-unavailable",
+      "status": "passed",
+      "detail": {
+        "rejected": "source licence/eligibility",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "wrong-quarter",
+      "status": "passed",
+      "detail": {
+        "rejected": "source quarter differs",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "invalid-quarter",
+      "status": "passed",
+      "detail": {
+        "rejected": "quarter must be",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "wrong-source-crs",
+      "status": "passed",
+      "detail": {
+        "rejected": "Ookla source CRS must be",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "mixed-vintage-selection",
+      "status": "passed",
+      "detail": {
+        "rejected": "exactly one admitted canonical area triple",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "bounded-limit",
+      "status": "passed",
+      "detail": {
+        "rejected": "selected rows exceed max_rows",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "accepted_output_survives_all_failed_candidates",
+      "status": "passed",
+      "detail": {
+        "unchanged": true
+      }
+    },
+    {
+      "case": "pinned_public_quarter_and_brinsmead_native_selection",
+      "status": "passed",
+      "detail": {
+        "tile_records": 11,
+        "source_tile_test_sum": 236,
+        "independent_count": null,
+        "certified_rtt": null,
+        "source_sha256": "d4449428743a4a64a96be8b23738cfba4cfa1b3aa54e7cf4491bcdf3c68fccae"
+      }
+    }
+  ],
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69"
+}

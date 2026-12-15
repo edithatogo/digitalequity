@@ -1,0 +1,272 @@
+{
+  "status": "passed",
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "case_count": 27,
+  "cases": [
+    {
+      "case": "four_tests_and_independent_cluster_oracle",
+      "status": "passed",
+      "details": {
+        "fraction": 0.6666666666666666,
+        "unknown_share": 0.25,
+        "bootstrap_exact_support": [
+          0.5,
+          0.6666666666666666,
+          0.6666666666666666,
+          1
+        ],
+        "ci": [
+          0.5,
+          1
+        ]
+      }
+    },
+    {
+      "case": "identical_job_replay_and_physical_geoparquet",
+      "status": "passed",
+      "details": {
+        "content_sha256": "fd17ad7d6785cd53450690c84fd6d78a23159c4949ec6d1f4764dfced82e6e76",
+        "manifest_verified": true
+      }
+    },
+    {
+      "case": "source_permutation_preserves_semantics",
+      "status": "passed",
+      "details": {
+        "values_and_uncertainty_equal": true,
+        "source_hash_changes_are_retained": true
+      }
+    },
+    {
+      "case": "two_tests_one_cluster",
+      "status": "passed",
+      "details": {
+        "tests": 2,
+        "independent": 1,
+        "value": null
+      }
+    },
+    {
+      "case": "cluster_labels_do_not_override_unknown_independence",
+      "status": "passed",
+      "details": {
+        "tests": 4,
+        "independent": null,
+        "raw_counts": [
+          2,
+          3,
+          1,
+          4
+        ],
+        "fraction_and_ci": "unavailable"
+      }
+    },
+    {
+      "case": "unknown_only_cluster_does_not_pass_evaluable_minimum",
+      "status": "passed",
+      "details": {
+        "all_declared_clusters": 2,
+        "evaluable_clusters": 1,
+        "unknown_tests": 1,
+        "fraction": null
+      }
+    },
+    {
+      "case": "unknown-carrier",
+      "status": "passed",
+      "details": {
+        "excluded_once": "network_mismatch",
+        "eligible": 3
+      }
+    },
+    {
+      "case": "wrong-rat",
+      "status": "passed",
+      "details": {
+        "excluded_once": "technology_mismatch",
+        "eligible": 3
+      }
+    },
+    {
+      "case": "wrong-setting",
+      "status": "passed",
+      "details": {
+        "excluded_once": "setting_mismatch",
+        "eligible": 3
+      }
+    },
+    {
+      "case": "wrong-time",
+      "status": "passed",
+      "details": {
+        "excluded_once": "time_mismatch",
+        "eligible": 3
+      }
+    },
+    {
+      "case": "incompatible-latency",
+      "status": "passed",
+      "details": {
+        "excluded_once": "incompatible_latency",
+        "eligible": 3
+      }
+    },
+    {
+      "case": "regime_is_metadata_not_publication_date",
+      "status": "passed",
+      "details": {
+        "legacy_downloaded_in_2026_remains_legacy": true,
+        "wrong_regime_excluded": 4
+      }
+    },
+    {
+      "case": "actual-map-identity-retained-model_id",
+      "status": "passed",
+      "details": {
+        "unavailable_requested": "unavailable-model",
+        "actual_model": "legacy-model-v1",
+        "actual_date": "2025-01-31",
+        "all_excluded": true
+      }
+    },
+    {
+      "case": "actual-map-identity-retained-map_reference_date",
+      "status": "passed",
+      "details": {
+        "unavailable_requested": "2024-01-31",
+        "actual_model": "legacy-model-v1",
+        "actual_date": "2025-01-31",
+        "all_excluded": true
+      }
+    },
+    {
+      "case": "predeclared_time_sensitivity",
+      "status": "passed",
+      "details": {
+        "maximum_gap_days": [
+          0,
+          31,
+          90
+        ],
+        "excluded": [
+          4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "case": "coarse-support-rejected",
+      "status": "passed",
+      "details": {
+        "rejection": "unsupported native support",
+        "no_partial_output": true
+      }
+    },
+    {
+      "case": "map-free-individual-rate-rejected",
+      "status": "passed",
+      "details": {
+        "rejection": "requires matched predicted-covered support",
+        "no_partial_output": true
+      }
+    },
+    {
+      "case": "population_mass_and_native_tile_mean_separation",
+      "status": "passed",
+      "details": {
+        "population": [
+          100,
+          400,
+          100,
+          500
+        ],
+        "conditional": 0.25,
+        "known_flagged_share_all": 0.2,
+        "duplicate_support_counted_once": true,
+        "missing_rtt_unknown_population": 500
+      }
+    },
+    {
+      "case": "conflicting_overlap_is_unknown",
+      "status": "passed",
+      "details": {
+        "failing": 0,
+        "evaluated": 300,
+        "unknown": 200,
+        "total": 500
+      }
+    },
+    {
+      "case": "partial-population-support-rejected",
+      "status": "passed",
+      "details": {
+        "rejection": "do not completely cover selected area",
+        "no_partial_output": true
+      }
+    },
+    {
+      "case": "unknown-population-count-rejected",
+      "status": "passed",
+      "details": {
+        "rejection": "count is unknown/suppressed",
+        "no_partial_output": true
+      }
+    },
+    {
+      "case": "whole_tile_period_is_not_reaggregated",
+      "status": "passed",
+      "details": {
+        "wrong_window_excludes_all": 4,
+        "output_rows": 0
+      }
+    },
+    {
+      "case": "native_classification_and_covariate_context",
+      "status": "passed",
+      "details": {
+        "unavailable_mmm_not_borrowed": true,
+        "national_decile": 3,
+        "native_covariate": 950
+      }
+    },
+    {
+      "case": "audit_independent_geodesic_length_oracle",
+      "status": "passed",
+      "details": {
+        "nonaligned_m": 120,
+        "aligned_m": 80,
+        "total_m": 200,
+        "tolerance_m": 0.001,
+        "category_receipt": "229e2a61872e0fe922d94d6040d3c2352b0cbc595fc369e1bddddcc6b0370d2d"
+      }
+    },
+    {
+      "case": "audit_unknown_length_is_retained",
+      "status": "passed",
+      "details": {
+        "evaluated_m": 120,
+        "unknown_m": 80,
+        "total_m": 200
+      }
+    },
+    {
+      "case": "audit-missing-category",
+      "status": "passed",
+      "details": {
+        "rejection": "missing audit category",
+        "no_partial_output": true
+      }
+    },
+    {
+      "case": "audit-duplicate-category",
+      "status": "passed",
+      "details": {
+        "rejection": "duplicate/conflicting audit category",
+        "no_partial_output": true
+      }
+    }
+  ],
+  "scope": "Actual-CLI comparison, native support, method and provenance qualification; no national or clinical inference."
+}

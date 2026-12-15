@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "date_local": "2026-12-15",
+  "code_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "quick_xml": "0.41.0",
+  "advisory": "RUSTSEC-2026-0194",
+  "release_executable_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "build_source_dirty": false,
+  "routing_tests": 8,
+  "inherited_runtime_review_tests": 9,
+  "receipt": "track-01-completion.json",
+  "review_report": "../../docs/reviews/xml-dependency-20261215.md",
+  "historical_full_foundation_receipt": "track-00-review-closeout.json",
+  "scope": "Bounded dependency correction and affected routing/runtime checks; original complete foundation qualification remains historical evidence."
+}

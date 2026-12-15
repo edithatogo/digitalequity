@@ -1,0 +1,39 @@
+{
+  "status": "passed",
+  "code_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "counts": {
+    "rust_unit": 65,
+    "python_shared_contracts": 40,
+    "python_owned_contracts": 35,
+    "rust_cli_contract_parity": 36
+  },
+  "format": "passed",
+  "clippy_all_targets": "passed; warnings denied",
+  "logs_in_external_evidence_archive": {
+    "rust-unit.log": {
+      "sha256": "efb9c4be428524c5bf598339ecdff7ac24d2fa4f42bba162f0a29ebd285b9cd9",
+      "bytes": 5286
+    },
+    "rust-format.log": {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "clippy.log": {
+      "sha256": "a475c7b0841976fc5da8489e242b5b27244d66d59c98f801b1bd44c3b3f0fd5e",
+      "bytes": 152
+    },
+    "python-shared-contracts.log": {
+      "sha256": "526fbfcf7bc0530323c5c5ece014556c87a0d2571017b86a6c08e960112e53ab",
+      "bytes": 139
+    },
+    "python-owned-contracts.log": {
+      "sha256": "1f41a06b89c52ccbf8966de145882043a345bb57a3cd9828f7fd98c9d2f48723",
+      "bytes": 134
+    },
+    "rust-contract-parity.log": {
+      "sha256": "84fdfc24c5c3cc715ed80fa3ec880e8fb7b0c647e35934768e805508e5d83458",
+      "bytes": 4449
+    }
+  }
+}

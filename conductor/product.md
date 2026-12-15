@@ -25,11 +25,11 @@ Use 2021 Census populations and SEIFA as the initially available population/cova
 
 Every published quantity must be reproducible from identified input releases, an exact code revision, a method specification and recorded parameters. Every source must have a verified acquisition route and use/redistribution assessment. Each track must retain a useful descriptive result if a more ambitious inference is not identifiable.
 
-The architecture bootstrap is complete and approved. TRACK-00 completed its nine foundation slices and offline integration on 15 December 2026. The [completion receipt](./verification/track-00-completion.json) separates contract, native runtime, bounded real-source and final assembly evidence. The six analytical tracks still require their own imports, methods and validation.
+The architecture bootstrap is complete and approved. TRACK-00 completed its nine foundation slices and offline integration on 15 December 2026. The [completion receipt](./verification/track-00-completion.json) separates contract, native runtime, bounded real-source and final assembly evidence. TRACK-01 has completed its four bounded slices, including one real Ookla mobile-quarter import, separate metric denominators, independence-aware uncertainty and attributable portable reports. Its first empirical result is network-agnostic tile-mean screening. TRACK-02–06 retain their own imports, methods and validation.
 
 ## Non-goals
 
-No patient-level linkage, operational dispatch advice, emergency-call guarantee, clinical certification of telehealth, map scraping without permission, national RF propagation simulator, proprietary cloud GIS, online analytical queries or external LLM calls. The foundation now includes bounded real-data imports and native spatial/routing primitives. Gap-specific estimators remain planned; the user-supplied repository holds code, documentation, synthetic fixtures and qualification summaries.
+No patient-level linkage, operational dispatch advice, emergency-call guarantee, clinical certification of telehealth, map scraping without permission, national RF propagation simulator, proprietary cloud GIS, online analytical queries or external LLM calls. The foundation now includes bounded real-data imports and native spatial/routing primitives. The Track 01 bounded estimators and reports are implemented; other gap-specific estimators remain planned; the user-supplied repository holds code, documentation, synthetic fixtures and qualification summaries.
 
 ## Product principles
 

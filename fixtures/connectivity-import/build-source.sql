@@ -1,0 +1,1 @@
+COPY (SELECT * FROM read_json('source-rows.json',format='array',columns={'quadkey':'VARCHAR','tile':'VARCHAR','tile_x':'DOUBLE','tile_y':'DOUBLE','avg_d_kbps':'BIGINT','avg_u_kbps':'BIGINT','avg_lat_ms':'BIGINT','avg_lat_down_ms':'INTEGER','avg_lat_up_ms':'INTEGER','tests':'BIGINT','devices':'BIGINT'})) TO 'source.parquet' (FORMAT PARQUET,COMPRESSION ZSTD);

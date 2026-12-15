@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "cases": [
+    {
+      "case": "mixed",
+      "status": "passed",
+      "detail": {
+        "actual_types": [
+          "LineString",
+          "MultiPolygon",
+          "Point"
+        ],
+        "rows": 11,
+        "manifest": "verified"
+      }
+    },
+    {
+      "case": "all_null",
+      "status": "passed",
+      "detail": {
+        "actual_types": [],
+        "rows": 1,
+        "manifest": "verified"
+      }
+    },
+    {
+      "case": "empty",
+      "status": "passed",
+      "detail": {
+        "actual_types": [],
+        "rows": 0,
+        "manifest": "verified"
+      }
+    },
+    {
+      "case": "outside_extent",
+      "status": "passed",
+      "detail": {
+        "rejection": "out-of-bounds geometry",
+        "published": false
+      }
+    },
+    {
+      "case": "nonfinite",
+      "status": "passed",
+      "detail": {
+        "rejection": "geometry",
+        "published": false
+      }
+    },
+    {
+      "case": "invalid_dependency",
+      "status": "passed",
+      "detail": {
+        "rejection": "dependency contains invalid or mislabelled canonical geometry",
+        "published": false
+      }
+    }
+  ],
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041"
+}

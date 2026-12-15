@@ -1,0 +1,59 @@
+{
+  "operation": "connectivity-import",
+  "assets": [
+    {
+      "role": "observations",
+      "path": "source.parquet",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "SYNTH_OOKLA_MOBILE_2025Q1_V1",
+        "source_id": "SYNTH_OOKLA_MOBILE_2025Q1_V1",
+        "publisher": "Project-authored synthetic fixtures",
+        "landing_url": "urn:dhe:synthetic:SYNTH_OOKLA_MOBILE_2025Q1_V1",
+        "asset_uri": "source.parquet",
+        "release_label": "SYNTH_OOKLA_MOBILE_2025Q1_V1",
+        "retrieved_at": "2026-12-15T00:00:00Z",
+        "published_at": "2026-12-15T00:00:00Z",
+        "observed_start": "2025-01-01T00:00:00Z",
+        "observed_end": "2025-04-01T00:00:00Z",
+        "reference_period": "2025Q1",
+        "period_type": "quarter",
+        "date_precision": "quarter",
+        "sha256": "d6fe142bbc1eac8928ff8786003a479b593fe819ec98e04137d2e57706c31d55",
+        "source_crs": "EPSG:4326",
+        "native_geography": "Synthetic whole grid polygons",
+        "native_resolution": "Synthetic zoom16 support; no actual measurement accuracy",
+        "licence_name": "Project synthetic fixture terms",
+        "licence_url": null,
+        "terms_sha256": "cdec215b0cbd9964cbd3a5cf6e515a928415de4a4e64a3e79ad542d94cdaa5d5",
+        "attribution": "Project-authored synthetic fixture",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Local synthetic acceptance testing",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "urn:dhe:synthetic:SYNTH_OOKLA_MOBILE_2025Q1_V1",
+        "limitations": "No real observations; source latency is not asserted to be RTT."
+      }
+    }
+  ],
+  "parameters": {
+    "adapter": "ookla_mobile_quarter_v1",
+    "year": 2025,
+    "quarter": 1,
+    "selection_area": {
+      "area_type": "SA2",
+      "area_code": "00123",
+      "geography_version": "ASGS2021"
+    },
+    "max_rows": 100
+  },
+  "dependencies": [
+    {
+      "path": "selection-bundle.json",
+      "sha256": "b38c28f4fac206e8381d8e23cc5132f333efac7c1dda563eb5721bb5d8c946f2"
+    }
+  ]
+}

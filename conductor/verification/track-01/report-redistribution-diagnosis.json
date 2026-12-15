@@ -1,0 +1,36 @@
+{
+  "status": "rejected_before_publication",
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "comparison_rows": 66,
+  "error": "this source licence combination is not qualified for redistribution",
+  "partial_output_exists": false,
+  "source_receipts": [
+    {
+      "source_release_id": "ABS_ASGS2021_SA2_c4dc5bac209f",
+      "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+      "reuse_status": "permitted",
+      "redistribution_status": "conditional",
+      "terms_sha256": "dd4e93d88f7a186824ce64b6a12929077b8bf619d49c07c808535df3439470ef"
+    },
+    {
+      "source_release_id": "ABS_SEIFA2021_SA2_372124bbf104",
+      "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+      "reuse_status": "permitted",
+      "redistribution_status": "conditional",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c"
+    },
+    {
+      "source_release_id": "OOKLA_MOBILE_2025Q1_d4449428743a4a64",
+      "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "licence_name": "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International",
+      "reuse_status": "permitted",
+      "redistribution_status": "conditional",
+      "terms_sha256": "24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414"
+    }
+  ],
+  "cause": "Inherited ABS publisher copyright-page URLs are outside the explicit CC licence URL allowlist. Their conditional redistribution also requires an explicit source-scoped compatibility decision. The admitted Ookla NC-SA URL matches.",
+  "preservation": "Canonical dependency receipts and all source/terms bytes remain unchanged. The failed output directory was not published.",
+  "recommended_boundary": "Qualify the exact admitted ABS terms and selected data-field scope explicitly; do not replace admitted receipts, infer rights from display names, or broadly allow unknown/conditional licences."
+}

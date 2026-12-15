@@ -1,0 +1,131 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "tables": {
+    "source_release": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "SYNTH_CONNECTIVITY_SELECTION_V1",
+          "source_id": "SYNTH_CONNECTIVITY_SELECTION_V1",
+          "publisher": "Project-authored synthetic fixtures",
+          "landing_url": "urn:dhe:synthetic:SYNTH_CONNECTIVITY_SELECTION_V1",
+          "asset_uri": "fixtures/connectivity-import/selection-source.txt",
+          "release_label": "SYNTH_CONNECTIVITY_SELECTION_V1",
+          "retrieved_at": "2026-12-15T00:00:00Z",
+          "published_at": "2026-12-15T00:00:00Z",
+          "observed_start": "2025-01-01T00:00:00Z",
+          "observed_end": "2025-04-01T00:00:00Z",
+          "reference_period": "2025Q1",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "sha256": "7a086b607d5d167efe40334e3f4e5e73be72e965519283ae6b7379f9e9df8c33",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Synthetic whole grid polygons",
+          "native_resolution": "Synthetic zoom16 support; no actual measurement accuracy",
+          "licence_name": "Project synthetic fixture terms",
+          "licence_url": null,
+          "terms_sha256": "7a086b607d5d167efe40334e3f4e5e73be72e965519283ae6b7379f9e9df8c33",
+          "attribution": "Project-authored synthetic fixture",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Local synthetic acceptance testing",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "permitted",
+          "evidence_url": "urn:dhe:synthetic:SYNTH_CONNECTIVITY_SELECTION_V1",
+          "limitations": "No real observations; source latency is not asserted to be RTT."
+        }
+      ]
+    },
+    "area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "SYNTH_CONNECTIVITY_SELECTION_V1",
+          "run_id": null,
+          "area_type": "SA2",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "area_name": "Synthetic selection",
+          "boundary_version": "synthetic-v1",
+          "publisher": "Project-authored synthetic fixtures",
+          "is_spatial": true,
+          "valid_from": "2021-07-01",
+          "valid_to": "2026-07-01",
+          "geometry": "0106000000010000000103000000010000000500000048e17a14ae1f624085eb51b81e0531c048e17a14ae1f6240b81e85eb51f830c0e17a14ae47216240b81e85eb51f830c0e17a14ae4721624085eb51b81e0531c048e17a14ae1f624085eb51b81e0531c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "SYNTH_CONNECTIVITY_SELECTION_V1",
+          "run_id": null,
+          "area_type": "SA2",
+          "area_code": "00000",
+          "geography_version": "ASGS2021",
+          "area_name": "Synthetic unobserved selection",
+          "boundary_version": "synthetic-v1",
+          "publisher": "Project-authored synthetic fixtures",
+          "is_spatial": true,
+          "valid_from": "2021-07-01",
+          "valid_to": "2026-07-01",
+          "geometry": "01060000000100000001030000000100000005000000000000000040624085eb51b81e0531c00000000000406240b81e85eb51f830c0713d0ad7a3406240b81e85eb51f830c0713d0ad7a340624085eb51b81e0531c0000000000040624085eb51b81e0531c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

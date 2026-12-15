@@ -1,0 +1,1 @@
+Project-authored synthetic SA2 selections in ASGS2021. Area 00123 rectangle [144.99,-17.02,145.04,-16.97]; area 00000 rectangle [146.00,-17.02,146.02,-16.97]. Both in EPSG:7844. No real population or boundary claim. Free local development and redistribution.

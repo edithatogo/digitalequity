@@ -1,0 +1,9 @@
+{
+  "code_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "executable_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "source_worktree_clean_at_freeze": true,
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "quick_xml_version": "0.41.0",
+  "supersedes_freeze": "../track01-final-qualification/freeze.json",
+  "reason": "Correct reachable RUSTSEC-2026-0194 XML attribute parser dependency during receiving handoff."
+}

@@ -1,4 +1,4 @@
-# Technology stack — qualified foundation
+# Technology stack — qualified foundation and connectivity
 
 ## Minimal local stack
 
@@ -11,7 +11,7 @@
 | Working storage | Immutable source snapshots, derived partitions and a disposable local DuckDB database | Files are the reproducible exchange layer; database is rebuildable |
 | Routing | Local OSRM against a pinned OSM extract/profile | Native local addon/table operations without a listening service; no public routing endpoint |
 | Optional acceleration | H3 resolution 8, resolution 9 sensitivity | Candidate indexing only, introduced after a benchmark; exact intersection remains authoritative |
-| Statistical estimators | Established locally executable estimator, selected during TRACK-06 qualification | Prefer a qualified Rust implementation; allow a small pinned Python or R adapter only if no suitable Rust implementation meets the numerical reference contract |
+| Statistical estimators | Track 01: statrs 0.18.0 quantiles and rand_chacha 0.9.0 / rand 0.9.2 whole-cluster resampling in Rust | Seeded independent-cluster bootstrap with explicit support minimum; tile means have no invented individual-test interval. Track 06 estimators remain separately qualified. |
 | Tests | Rust tests plus tiny offline synthetic spatial fixtures | Meaningful invariants and known answers; no paid Actions runner or downloaded real data in routine tests |
 
 The design phase installed no runtime packages. TRACK-00 PR-2 subsequently qualified Rust 1.100.1, DuckDB/Spatial 2.0.1, GDAL 3.10.3, system PROJ 9.6.0, DuckDB embedded PROJ 9.1.1, native OSRM 26.6.5 and Node 24.24.0 on Linux x86_64. See the [runtime guide](../docs/foundation-runtime.md) and [native inventory](./verification/track-00/native-environment.json). macOS and Windows remain unqualified; the offline guard fails closed there. The GeoParquet contract deliberately targets a published specification, rather than assuming the newest library output is interoperable. [GeoParquet 1.1.0](https://geoparquet.org/releases/v1.1.0/)
@@ -39,3 +39,7 @@ Albers is equal-area, not a guarantee of accurate distance at every location. Ca
 No PostGIS service while one local analyst and DuckDB suffice. No custom geometry engine, workflow scheduler, web application, dual database representation, generic connector interface or speculative Cargo workspace. Add a dependency only for a measured or specified need. H3 is optional and must not create missing sliver intersections: default centre containment is insufficient for exact overlay. [H3 region functions](https://h3geo.org/docs/api/regions/)
 
 OSRM exposes route/table/nearest/match/trip/tile services, not a native isochrone API. Population-origin travel-time tables provide the primary accessibility metric. A reachable-area polygon is an optional derived visual with its interpolation method and limitations stated. [OSRM API](https://project-osrm.org/docs/v5.24.0/api/)
+
+## Track 01 dependency correction
+
+The OSM parser uses quick-xml 0.41.0 following the reachable attribute-parser advisory. Duplicate checks remain enabled. The [security addendum](../docs/reviews/xml-dependency-20261215.md) and [final qualification](./verification/track-01-completion.json) identify the exact patched executable and native routing checks.

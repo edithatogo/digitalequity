@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "restored_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "restored_tree": "b2b8064d7492153b5d443b39c78f7b3efb6479dd",
+  "expected_tree": "b2b8064d7492153b5d443b39c78f7b3efb6479dd",
+  "bundle_sha256": {
+    "track00-local-history.bundle": "198b4c5031e10dfaaf90a50aa1ad6c63694bf2066e0807dd65c9ce4a3ffad3eb",
+    "track01-local-history.bundle": "fb6228c8e235fdb0f200c8267431e6e2efd2e9c0d32ccabd7ac594163b7bcaa3"
+  },
+  "steps": [
+    {
+      "command": [
+        "git",
+        "clone",
+        "--branch",
+        "complete/track-00",
+        "/workspace/scratch/d26a21322449/digital-health-equity/history/track00-local-history.bundle",
+        "/workspace/scratch/d26a21322449/track01-history-restore"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/workspace/scratch/d26a21322449/track01-history-restore'...\n"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/d26a21322449/track01-history-restore",
+        "fetch",
+        "/workspace/scratch/d26a21322449/digital-health-equity/history/track01-local-history.bundle",
+        "refs/heads/implement/track-01-coverage-discrepancy:refs/heads/restored-track01"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "From /workspace/scratch/d26a21322449/digital-health-equity/history/track01-local-history.bundle\n * [new branch]      implement/track-01-coverage-discrepancy -> restored-track01\n"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/workspace/scratch/d26a21322449/track01-history-restore",
+        "checkout",
+        "restored-track01"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "Switched to branch 'restored-track01'\n"
+    }
+  ]
+}

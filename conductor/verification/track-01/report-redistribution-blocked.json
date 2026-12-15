@@ -1,0 +1,8 @@
+{
+  "status": "failed",
+  "checks_passed": 0,
+  "checks": [],
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "error": "('public-brinsmead-report', '{\"error\":\"this source licence combination is not qualified for redistribution\",\"status\":\"failed\"}\\n')"
+}

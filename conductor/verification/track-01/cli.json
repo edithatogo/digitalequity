@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "checks_passed": 6,
+  "checks": [
+    {
+      "case": "observation-array",
+      "status": "passed",
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "case": "discrepancy-array",
+      "status": "passed",
+      "exit_code": 0,
+      "expected_error": null
+    },
+    {
+      "case": "negative-upload",
+      "status": "passed",
+      "exit_code": 1,
+      "expected_error": "row contract"
+    },
+    {
+      "case": "unknown-contract",
+      "status": "passed",
+      "exit_code": 1,
+      "expected_error": "unknown row contract"
+    },
+    {
+      "case": "empty-array",
+      "status": "passed",
+      "exit_code": 1,
+      "expected_error": "at least one row"
+    },
+    {
+      "case": "offline_kernel_probe_and_child_inheritance",
+      "status": "passed"
+    }
+  ],
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041"
+}

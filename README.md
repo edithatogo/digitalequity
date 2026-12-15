@@ -3,8 +3,11 @@
 **Track 00 is complete:** the local Rust foundation imports bounded source data,
 validates provenance, writes canonical Parquet/GeoParquet and runs native offline
 OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. The six analytical tracks remain planned.
+passed on 15 December 2026. **Track 01 is also complete:** bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. Track 02–06 remain planned.
 
+- [Track 01 completion and limits](docs/track-01-completion.md)
+- [Connectivity CLI and reproducibility guide](docs/connectivity-runtime.md)
+- [Track 01 verification receipt](conductor/verification/track-01-completion.json)
 - [Independent review and resolved findings](docs/reviews/track-00.md)
 - [Renewed acceptance evidence](conductor/verification/track-00-review-closeout.json)
 - [Completion report and evidence](docs/track-00-completion.md)
@@ -25,7 +28,7 @@ external LLM or public routing endpoint is used during computation.
 Implemented jobs cover ABS boundaries and exact area crosswalks; 2021 population,
 Census and SEIFA mappings; MMM and canonical classifications at native geographic
 support; coverage predictions; technical ACMA RRL selections; MBSP interventions;
-directed road routing; and assembly of qualified foundation outputs.
+directed road routing; assembly of qualified foundation outputs; and mobile-connectivity import, comparison and portable report generation.
 
 ## Start
 
@@ -52,10 +55,9 @@ public acquisition helpers; it is not the production analytical runtime.
 ## Qualified scope
 
 The first real-source checks are bounded Queensland/Far North Queensland samples.
-National completeness, empirical reception, clinical facility capability and
-causal health effects are not established by this foundation. PHN/PHA/ADII
+The first empirical connectivity result covers 11 whole Ookla 2025 Q1 tiles intersecting Brinsmead SA2. It is network-agnostic mean screening; verified RTT, independent people and complete population exposure remain unknown. National completeness, clinical facility capability and causal health effects are not established. PHN/PHA/ADII
 provider-specific assets, complete standardized carrier tiers, real ASGS2026
 inputs and the analytical-track sources retain their separate admission gates.
 macOS and Windows runtime execution remain unqualified.
 
-The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.
+The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*` and `TRACK-01-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.

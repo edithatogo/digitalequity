@@ -1,0 +1,45 @@
+{
+  "review_kind": "bounded source inspection; synthetic executable checks recorded separately",
+  "reviewed_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "source_file": "src/connectivity_report.rs",
+  "source_sha256": "9b7ebf16a8995de0f20a9f73a29486b94cf8b747170624ca10ca6bf47b55e94b",
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "scope": "New group-level geometric-support and native-context exports for the admitted Track 01 public aggregate source pipeline.",
+  "group_fields": [
+    "area",
+    "scenario_id",
+    "scenario_hash",
+    "candidate_observations",
+    "eligible_observations",
+    "exclusion_counts",
+    "native_context",
+    "observation_coverage"
+  ],
+  "coverage_fields": [
+    "basis",
+    "definition",
+    "fraction",
+    "observed_support_area_m2",
+    "selected_area_m2"
+  ],
+  "context_identifiers": [
+    "classification_id",
+    "classification_version",
+    "variable_id",
+    "definition_version",
+    "reference_period",
+    "stratum_id",
+    "status"
+  ],
+  "context_value_fields": [
+    "source_release_id",
+    "class_code",
+    "class_label",
+    "assigned_weight",
+    "value",
+    "value_status",
+    "unit"
+  ],
+  "finding": "No additional raw observation IDs, device identifiers, cluster IDs, source geometries or coordinates are introduced by the inspected group-summary allowlist. Context values retain their native area level and missingness status.",
+  "limits": "This review does not certify arbitrary new data sources for privacy, reinterpret aggregate geographic support as resident exposure, or claim spreadsheet safety after later re-saving. Public report bytes and hashes are checked by a separate empirical qualification."
+}

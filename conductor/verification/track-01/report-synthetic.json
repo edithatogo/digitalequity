@@ -1,0 +1,152 @@
+{
+  "status": "passed",
+  "checks_passed": 18,
+  "checks": [
+    {
+      "case": "known_counts_nulls_and_producing_configuration_retained",
+      "status": "passed",
+      "detail": {
+        "value": 0.6666666666666666,
+        "evaluated": 3,
+        "unknown": 1,
+        "total": 4
+      }
+    },
+    {
+      "case": "portable_files_exclude_personal_fields_and_geometry_by_default",
+      "status": "passed",
+      "detail": {
+        "files": 3,
+        "all_files_hashed": true
+      }
+    },
+    {
+      "case": "identical_job_replay_preserves_all_portable_file_hashes",
+      "status": "passed",
+      "detail": {
+        "files_including_manifest": 4
+      }
+    },
+    {
+      "case": "qualified_geometry_is_physical_geoparquet_with_native_validation",
+      "status": "passed",
+      "detail": {
+        "crs": "EPSG:7844",
+        "encoding": "WKB",
+        "rows": 1
+      }
+    },
+    {
+      "case": "alias-operation-mismatch",
+      "status": "passed",
+      "detail": {
+        "reason": "job operation does not match selected command",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unknown-report-option",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "noncommercial_sharealike_export_retains_exact_source_terms",
+      "status": "passed",
+      "detail": {
+        "output_licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    },
+    {
+      "case": "numeric_exports_preserve_the_same_source_conditions",
+      "status": "passed",
+      "detail": {
+        "geometry": false,
+        "output_licence": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+      }
+    },
+    {
+      "case": "numeric-export-cannot-bypass-noncommercial-sharealike",
+      "status": "passed",
+      "detail": {
+        "reason": "CC BY-NC-SA exports require",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "local-review-cannot-grant-redistribution",
+      "status": "passed",
+      "detail": {
+        "reason": "a local report cannot grant",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "noncommercial-source-not-upgraded",
+      "status": "passed",
+      "detail": {
+        "reason": "CC BY-NC-SA exports require",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "sharealike-not-stripped",
+      "status": "passed",
+      "detail": {
+        "reason": "CC BY-NC-SA exports require",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "geometry-purpose-required",
+      "status": "passed",
+      "detail": {
+        "reason": "geometry export requires an explicit redistribution purpose",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unresolved-redistribution-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "redistribution is prohibited or unresolved",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "local_aggregate_report_preserves_unresolved_redistribution",
+      "status": "passed",
+      "detail": {
+        "geometry": false,
+        "redistribution_granted": false
+      }
+    },
+    {
+      "case": "incompatible-sharealike-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "incompatible share-alike",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "report_tampering_fails_manifest_verification_original_stays_valid",
+      "status": "passed",
+      "detail": {
+        "tampered_field": "CSV bytes"
+      }
+    },
+    {
+      "case": "csv_leading_control_formula_text_is_literal_canonical_text_unchanged",
+      "status": "passed",
+      "detail": {
+        "prefix": "apostrophe",
+        "spreadsheet_execution_tested": false
+      }
+    }
+  ],
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69"
+}

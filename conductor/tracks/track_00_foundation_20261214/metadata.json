@@ -43,5 +43,6 @@
   "qualification_platform": "Linux x86_64",
   "review_fix_commit": "ccafe0dd3faa499bd7a50b83b92b0cf779889c8b",
   "repository": "edithatogo/digitalequity",
-  "verified_source_import_commit": "d02cfe16b07a6282d2a180627e0699b93943b995"
+  "verified_source_import_commit": "d02cfe16b07a6282d2a180627e0699b93943b995",
+  "dependency_security_addendum": "../../verification/track-00-xml-addendum.json"
 }
