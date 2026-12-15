@@ -258,6 +258,10 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
         );
     } else {
         ensure!(
+            all_synthetic,
+            "synthetic capability cannot qualify a non-synthetic analysis"
+        );
+        ensure!(
             capability.receipt["sha256"]
                 != "5c70d094e07a9a78fd3e5005160bc6c8f2f7595679608be06c60bd946f78deb5",
             "known public capability cannot be relabelled synthetic"

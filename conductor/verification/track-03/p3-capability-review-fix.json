@@ -1,0 +1,84 @@
+{
+  "status": "finding_fixed",
+  "severity": "high",
+  "finding": "Synthetic emergency capability could qualify an analysis whose source closure includes real-source data.",
+  "red": {
+    "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+    "binary_sha256": "09e36d86d5e4888b81914488e7252a98e755aca434bf247e6b6c2037df21f8a3",
+    "job_sha256": "54ca4695a885ea3f19336ba3be4199bcd1e8243baea2a767c9ba1e2ebc6f50ee",
+    "candidate_wrongly_accepted": true,
+    "evidence_path": "/workspace/scratch/d26a21322449/track03-formal-review/synthetic-capability-control/red-output",
+    "use_status": "rejected_adversarial_candidate_not_an_accepted_analysis"
+  },
+  "fix": {
+    "code_commit": "b343edf06775b57a491c754b7e167725be5e9789",
+    "build_source_dirty": false,
+    "binary_sha256": "06223db4558fba4a729ee9ab817e079b66b34c3eb8248f12c0af4a8b95c7022f",
+    "binary": "/workspace/scratch/d26a21322449/track03-formal-review/synthetic-capability-control/dhe-fixed"
+  },
+  "negative_regression": {
+    "status": "passed",
+    "checks_passed": 1,
+    "command": [
+      "/workspace/scratch/d26a21322449/track03-formal-review/synthetic-capability-control/dhe-fixed",
+      "--runtime",
+      "/workspace/scratch/d26a21322449/digital-health-equity/runtime.local.json",
+      "--offline",
+      "corridor",
+      "analyse",
+      "--job",
+      "/workspace/scratch/d26a21322449/track03-formal-review/synthetic-capability-control/job.json",
+      "--output",
+      "/workspace/scratch/d26a21322449/track03-formal-review/synthetic-capability-control/fixed-rejection/candidate"
+    ],
+    "binary_sha256": "06223db4558fba4a729ee9ab817e079b66b34c3eb8248f12c0af4a8b95c7022f",
+    "job_sha256": "54ca4695a885ea3f19336ba3be4199bcd1e8243baea2a767c9ba1e2ebc6f50ee",
+    "expected_error": "synthetic capability cannot qualify a non-synthetic analysis",
+    "candidate_exit_code": 1,
+    "partial_output": false
+  },
+  "positive_control": {
+    "run_id": "dhe_e0117cbc7bbeaad1e233014df62949c674791cb4f6b6963bd67f6b6c49a0a972",
+    "bundle_sha256": "fa72ecaa84988472f02df9bd68c07ceaf61d31d292bd78dbf72702d7132767f4",
+    "summary": {
+      "ambiguous_crash_count": 0,
+      "casualty_rate_per_million_vehicle_km": null,
+      "covered_length_m": 1999.9999999974143,
+      "crash_count": 2,
+      "crash_rate_per_million_vehicle_km": null,
+      "excluded_crash_count": 0,
+      "fatal_crash_count": 1,
+      "fatalities": {
+        "unknown_segments": 0,
+        "value": 2
+      },
+      "hospitalised_casualties": {
+        "unknown_segments": 0,
+        "value": 1
+      },
+      "input_crash_records": 2,
+      "length_m": 9999.999999987707,
+      "no_coverage_lower_length_m": 2999.999999996213,
+      "no_coverage_over_30min_length_m": 2999.999999996213,
+      "no_coverage_over_60min_length_m": -0.0,
+      "no_coverage_upper_length_m": 7999.999999990293,
+      "outside_match_tolerance_crash_count": 0,
+      "segment_count": 3,
+      "total_casualties": {
+        "unknown_segments": 0,
+        "value": 3
+      },
+      "traffic_unknown_segments": 3,
+      "traffic_vehicle_km": null,
+      "uncovered_length_m": 2999.999999996213,
+      "unknown_length_m": 4999.99999999408,
+      "unknown_route_length_m": -0.0,
+      "unmatched_crash_count": 0,
+      "unreachable_length_m": 4999.99999999408
+    },
+    "synthetic_10km_3km_gap_oracle_preserved": true
+  },
+  "rust_tests_passed": 108,
+  "clippy": "alltargets warnings denied passed",
+  "accepted_public_effect": "No changed mathematical path or admitted inputs. Public runs use the exact qualified non-synthetic Queensland Health capability. Earlier716 receipts remain their original proof, not relabelled as the new build."
+}

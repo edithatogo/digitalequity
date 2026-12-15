@@ -22,7 +22,8 @@
       "../../verification/track-03/p1-contracts.json",
       "../../verification/track-03/p1-review-fix.json",
       "../../verification/track-03/p2-crash-import.json",
-      "../../verification/track-03/p3-corridor-analysis.json"
+      "../../verification/track-03/p3-corridor-analysis.json",
+      "../../verification/track-03/p3-capability-review-fix.json"
     ]
   },
   "display_id": "TRACK-03",
