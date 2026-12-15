@@ -1,0 +1,79 @@
+{
+  "status": "completed_and_received",
+  "verified_at": "2026-12-15 02:57:15 UTC",
+  "timezone_for_user_dates": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "repository_url": "https://github.com/edithatogo/digitalequity",
+  "pull_request": {
+    "number": 2,
+    "url": "https://github.com/edithatogo/digitalequity/pull/2",
+    "head_sha": "9a65cfdddcf644fb6c37c315b91f7353ae9174f4",
+    "base_before_merge_sha": "2170343a5fecc4daf5f29c7feadb1e7101f307c1",
+    "merged": true,
+    "merge_commit_sha": "974473966b49b24a740743b5e7ee3d2f97fed828",
+    "merged_at": "2026-12-15T02:54:45Z"
+  },
+  "reviewed_local_completion_commit": "7a43c700278fdf0ea96352859236699b488d57ce",
+  "reviewed_tree_sha": "a1f6d1191769fbfae88ac6613be760e722a107fc",
+  "received_main_tree_sha": "a1f6d1191769fbfae88ac6613be760e722a107fc",
+  "exact_tree_match": true,
+  "qualified_production_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "qualified_executable_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "original_phase_history": "history/track01-local-history.bundle",
+  "original_phase_history_sha256": "fb6228c8e235fdb0f200c8267431e6e2efd2e9c0d32ccabd7ac594163b7bcaa3",
+  "history_restore": "passed; restored f49131781c4edca6399a28d5e89975c802338d88 and exact production tree",
+  "premerge_checks": [
+    {
+      "id": 152222299278,
+      "name": "contracts",
+      "head_sha": "9a65cfdddcf644fb6c37c315b91f7353ae9174f4",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49450450560/job/152222299278"
+    },
+    {
+      "id": 152222126712,
+      "name": "contracts",
+      "head_sha": "9a65cfdddcf644fb6c37c315b91f7353ae9174f4",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49450398594/job/152222126712"
+    }
+  ],
+  "receiving_main_checks": [
+    {
+      "id": 152223119186,
+      "name": "contracts",
+      "head_sha": "974473966b49b24a740743b5e7ee3d2f97fed828",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49450695622/job/152223119186"
+    }
+  ],
+  "merge_controls": {
+    "expected_head_sha_used": "9a65cfdddcf644fb6c37c315b91f7353ae9174f4",
+    "method": "merge",
+    "branch_protected": false,
+    "required_status_contexts": [],
+    "rulesets": [],
+    "checks_or_protection_changed": false,
+    "forced_update": false
+  },
+  "local_receiving_checkout": {
+    "branch": "received/main",
+    "tracking": "origin/main",
+    "head": "974473966b49b24a740743b5e7ee3d2f97fed828",
+    "clean": true
+  },
+  "source_publication_scope": "Code, documentation, synthetic fixtures, compact qualification receipts and preserved source-history bundle. Real source datasets and derived tables remain outside Git.",
+  "empirical_report_scope": "local_review; no geometry export or new redistribution licence; ABS publisher-specific redistribution qualification remains a documented follow-on",
+  "tracks": {
+    "TRACK_00": "completed_and_reviewed",
+    "TRACK_01": "completed_bounded_scope",
+    "TRACK_02": "planned",
+    "TRACK_03": "planned",
+    "TRACK_04": "planned",
+    "TRACK_05": "planned",
+    "TRACK_06": "planned"
+  }
+}

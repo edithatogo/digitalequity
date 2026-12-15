@@ -185,7 +185,8 @@
     "branch": "complete/track-01",
     "state_at_document_commit": "prepared_for_verified_delivery",
     "current_state_locator": "https://github.com/edithatogo/digitalequity/pulls?q=is%3Apr+head%3Acomplete%2Ftrack-01",
-    "receipt_policy": "Receiving commit, exact-head GitHub Actions result and receiving-main verification are recorded in the PR and externally preserved delivery receipt; this preparation snapshot does not assert remote success."
+    "receipt_policy": "Receiving commit, exact-head GitHub Actions result and receiving-main verification are recorded in the PR and externally preserved delivery receipt; this preparation snapshot does not assert remote success.",
+    "verified_delivery_receipt": "track-01-delivery.json"
   },
   "history_restore": {
     "status": "passed",

@@ -58,4 +58,4 @@ Successful foundation qualification requires a complete offline synthetic run wi
 
 Only GATE-ARCH-01 precedes TRACK-00 PR-1. Nine PR slices implement the spine. Contracts make all analytical PR-1 slices independently reviewable; real-data runs wait on the exact receipts listed in their plans. [Stacked PR register](../../stacked-prs.md)
 
-The CRS correction, first geography and bounded source scope were accepted in [architectural approval](../../architecture-approval.json). All nine bounded foundation slices and offline integration are complete. The six analytical tracks remain planned; optional provider adapters retain separate admission requirements.
+The CRS correction, first geography and bounded source scope were accepted in [architectural approval](../../architecture-approval.json). All nine bounded foundation slices and offline integration are complete. Track 01 has subsequently completed its four bounded slices; Tracks 02–06 remain planned. Optional provider adapters retain separate admission requirements.

@@ -1,13 +1,24 @@
 # Track 00 completion report
 
-**Completed 15 December 2026 — Australia/Brisbane.** All nine bounded foundation
-slices and the final offline integration are verified. The parent repository is
-local. The six analytical tracks retain their planned status.
+**Initial foundation checkpoint: 15 December 2026 — Australia/Brisbane.** All
+nine bounded foundation slices and the final offline integration were verified.
+At this checkpoint the parent repository was local and all six analytical tracks
+were planned.
+
+**Subsequent completion:** the [Track 00 review](reviews/track-00.md) and
+[dependency correction](reviews/xml-dependency-20261215.md) record the later
+source fixes and their renewed acceptance. Track 01 has since completed its four
+bounded slices and been delivered with the reviewed foundation in
+[PR #2](https://github.com/edithatogo/digitalequity/pull/2). See the
+[verified delivery receipt](../conductor/verification/track-01-delivery.json).
+Tracks 02–06 remain planned. The figures below preserve the original foundation
+checkpoint; the later review and Track 01 receipts identify the final patched build.
 
 Implementation revision: `fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9`.
 Qualified release executable SHA-256:
 `0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5`.
-Later closeout commits change documentation and receipts only. The
+The initial closeout commits changed documentation and receipts only; later source
+fixes are documented in the review links above. The
 [completion receipt](../conductor/verification/track-00-completion.json) records
 the implementation identity, verification groups and output counts.
 
