@@ -1,0 +1,82 @@
+{
+  "acquisition_counts": {
+    "changed_html_snapshots_newly_acquired": 7,
+    "exact_original_assets_reacquired": 6,
+    "failed_acquisitions": 0
+  },
+  "exact_original_analytical_assets": [
+    {
+      "bytes": 6906798,
+      "kind": "AIHW HPF76 original ZIP",
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332"
+    },
+    {
+      "bytes": 144102,
+      "kind": "ABS Cairns SA3 polygon pair",
+      "sha256": "64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8"
+    }
+  ],
+  "historical_admission": "p2-source-admission.json",
+  "historical_receipts_preserved": true,
+  "importer_admission": {
+    "historical_exact_terms_sha256_retained": "a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9",
+    "new_exact_terms_sha256_added": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+    "original_zip_member_and_metadata_pins_unchanged": true,
+    "other_terms_snapshots_allowed": false
+  },
+  "native_qualification": {
+    "known_terms_checksum_enforced": true,
+    "passed": 31,
+    "receipt": "p2-native-recovered.json",
+    "sha256": "dbd715db8b71f548f441508dba596980ef15fef125a1159ac00e5e9b5b381dc6",
+    "unknown_terms_rejected": true
+  },
+  "new_terms_snapshot": {
+    "bytes": 111559,
+    "final_url": "https://www.aihw.gov.au/copyright",
+    "historical_bytes_available": false,
+    "historical_sha256": "a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9",
+    "path": "/tmp/digitalequity-track06/sources/aihw/copyright.reacquired-24a3ec6d0edd503b.html",
+    "requested_url": "https://www.aihw.gov.au/copyright",
+    "retrieved_at_utc": "2026-12-15T12:36:42.305340+00:00",
+    "semantic_equality_to_lost_snapshot": "not_proved",
+    "sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5"
+  },
+  "persistent_acquisition_receipt": {
+    "path": "/workspace/scratch/bb951971d7cd/recovery-evidence/track06-source-recovery.json",
+    "sha256": "a9cdc528970015a30bb84cce31402976e57cecd997e4a0a4f2761c856b3bf6e7"
+  },
+  "persistent_snapshots": {
+    "path": "/workspace/scratch/bb951971d7cd/recovery-evidence/track06-preserved-source-snapshots.json",
+    "sha256": "8bf37b607a171b38016eac73cbee1c37ce3837813bb3fe237a329b0a4bff74ba"
+  },
+  "reason": "Executor tmpfs reset removed historical source snapshots, jobs and outputs; original Git receipts survived.",
+  "resource_specific_review": {
+    "conflicting_resource_specific_notice_found": false,
+    "excluded_material": [
+      "AIHW logo",
+      "Commonwealth Coat of Arms",
+      "trademarks",
+      "third-party material",
+      "separately licensed material"
+    ],
+    "landing_page_sha256": "f9ccc8e67e4a2c13f080b7226d592d97a1ff9a538934000c9ee92a8dade56f98",
+    "licence": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "members": [
+      "aihw-hpf-76-2017-18-to-2023-24-metadata.xlsx",
+      "aihw-hpf-76-2017-18-to-2023-24-readme.txt",
+      "aihw-hpf-76-csv-file-2017-18-to-2023-24.csv"
+    ],
+    "metadata_sha256": "a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f",
+    "modified_material_attribution": "Based on Australian Institute of Health and Welfare material.",
+    "no_endorsement_constraint_retained": true,
+    "readme_sha256": "5a3763d5c959c8efc70be7b7c5c3935cf2ae862fb16ab15a2befd39af013644c",
+    "review_scope": "Read current copyright licence/attribution and exception clauses, unchanged ZIP readme and embedded metadata, and freshly acquired report data landing. No equality to missing original HTML is claimed.",
+    "source_zip_unchanged": true
+  },
+  "schema_version": "outcomes-source-recovery-admission-1",
+  "scientific_status": "Public treatment timing and complete treatment/control inventory remain unavailable; no empirical causal effect.",
+  "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d",
+  "status": "new_terms_snapshot_admitted_native_requalification_passed"
+}

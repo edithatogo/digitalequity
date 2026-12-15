@@ -1,7 +1,7 @@
 {
   "schema_version": "outcomes-review-followup-1",
   "date_local": "2026-12-15",
-  "status": "implemented_pending_native_requalification",
+  "status": "fixed_and_requalified",
   "finding": "Public non-estimable diagnostics used no_empirical_claim:false even though no estimate existed.",
   "fix": "The flag is true whenever no estimator result exists or the source is synthetic. The report verifies it against independently reconstructed eligibility.",
   "source_files": [
@@ -14,6 +14,7 @@
       "sha256": "5f0d85ecf2b2e6213265f615eceb2beee8fd8f7ffbb3aeca60e285b2619ed39d"
     }
   ],
-  "verification": "Focused unit coverage added for non-estimable public, synthetic estimated and public estimated cases. Native driver now asserts no_empirical_claim for every refused design. Fresh checks are required after the workspace restart.",
-  "historical_evidence": "p3-completion.json and p3-native-analysis.json remain unchanged and identify the earlier qualified source/binary; temporary raw outputs were lost in the environment restart."
+  "verification": "The recovered17-case native suite,232 shared Rust tests,14 estimator checks and the real public pipeline pass. Public not_estimable diagnostics now explicitly set no_empirical_claim=true; empty canonical estimates and original observations are preserved.",
+  "historical_evidence": "p3-completion.json and p3-native-analysis.json remain unchanged and identify the earlier qualified source/binary; temporary raw outputs were lost in the environment restart.",
+  "requalification_receipt": "p3-requalification.json"
 }

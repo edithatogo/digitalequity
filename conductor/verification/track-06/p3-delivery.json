@@ -1,0 +1,35 @@
+{
+  "schema_version": "conductor-delivery-1",
+  "date_local": "2026-12-15",
+  "track": "TRACK-06",
+  "phase": "P3",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 28,
+  "url": "https://github.com/edithatogo/digitalequity/pull/28",
+  "head_sha": "cb3149c58d7e3b0a82843c219fa8510c5284e6a9",
+  "tree_sha": "f940eaf95889155cd652ff2ea8846a53158eed3a",
+  "merge_sha": "50b61c127ca24a6fe00ca8a0ecfa88433a208a11",
+  "status": "merged_receiving_checks_passed",
+  "head_check_jobs": [
+    152539670896,
+    152539670842,
+    152539656051,
+    152539655822
+  ],
+  "head_checks_conclusion": "all_four_success",
+  "receiving_push_runs": [
+    {
+      "run_id": 49544298904,
+      "name": "Outcome estimator numerical qualification",
+      "conclusion": "success"
+    },
+    {
+      "run_id": 49544298914,
+      "name": "Foundation and gap analysis contracts",
+      "conclusion": "success"
+    }
+  ],
+  "unresolved_review_threads": 0,
+  "review_scope": "Automated engineering review and independent qualification; no human scientific acceptance asserted.",
+  "qualification_receipt": "p3-requalification.json"
+}

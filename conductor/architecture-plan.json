@@ -264,8 +264,8 @@
       "conductor_track_id": "track_06_intervention_outcomes_20261214",
       "gap_id": "GAP-06",
       "title": "Infrastructure intervention and health outcomes",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
       "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
       "pr_ids": [
@@ -293,7 +293,9 @@
         "METHOD-G06-CS",
         "METHOD-G06-SA"
       ],
-      "lifecycle_status": "active"
+      "lifecycle_status": "completed",
+      "completion_evidence": "verification/track-06-completion.json",
+      "public_result": "not_estimable"
     }
   ],
   "pull_request_slices": [
@@ -1032,7 +1034,7 @@
       "id": "TRACK-06-PR-4",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-4: Sensitivity analysis and reproducible report",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-06-PR-3"
       ],
@@ -1040,6 +1042,11 @@
       "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
       "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 4 \u2014 TRACK-06-PR-4: Sensitivity analysis and reproducible report",
       "proposed_cli": [
+        "dhe outcomes report --manifest <path>"
+      ],
+      "verification_receipt": "verification/track-06/p4-completion.json",
+      "acceptance_status": "native_reports_and_public_non_estimability_passed",
+      "implemented_cli": [
         "dhe outcomes report --manifest <path>"
       ]
     }

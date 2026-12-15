@@ -12,11 +12,11 @@ Track 02 adds **20 acquired original data objects** and **two prepared analytica
 | Prepared identity mapping |1| Five reviewed AIHW-code to QSpatial PFI/UFI relationships |
 | Prepared road derivative |1| Deterministic union/filter of the 18 original OSM responses |
 
-Terms, schemas, metadata, corroboration pages/probes, acquisition receipts, the road-preparation manifest, profiles, failed requests, synthetic fixtures and output tables are excluded from these acquisition and analytical-derivative counts. There are now **12 qualified external source families**: the previous ten plus AIHW MyHospitals and Queensland QSpatial. OSM was already counted. The locally prepared identity mapping is identified separately and does not add an external publisher family. No homogeneous cumulative original-acquisition total is inferred by combining different counting bases.
+Terms, schemas, metadata, corroboration pages/probes, acquisition receipts, the road-preparation manifest, profiles, failed requests, synthetic fixtures and output tables are excluded from these acquisition and analytical-derivative counts. At the Track 02 checkpoint there were **12 qualified external source families**: the previous ten plus AIHW MyHospitals and Queensland QSpatial. OSM was already counted. The locally prepared identity mapping is identified separately and does not add an external publisher family. No homogeneous cumulative original-acquisition total is inferred by combining different counting bases.
 
 The [Track 00 source availability receipt](./verification/track-00-source-availability.json), [Track 01 completion evidence](./verification/track-01-completion.json), and [Track 02 completion evidence](./verification/track-02-completion.json) retain the qualification history. The [machine-readable register](./sources.json) records exact asset and archived-terms hashes, individual OSM original-object URLs/hashes, prepared-derivative lineage and source-specific rights. External evidence paths in that register are relative to the qualification workspace root, outside this Git repository. Public access is not a common data licence. Unchanged entries retain their original metadata-only verification scope.
 
-Track 02 qualification is a **bounded hospital-only local model**. NHSD access, GP/pharmacy inventory, empirical workforce and utilization exports remain deferred. No complete legally reusable standardized ACMA tier extract was admitted, so the public joint care-plus-digital-concern measure remains unavailable. Hospital-ground points do not establish entrances, opening hours, clinical capability or appointment availability. National completeness and Tracks 03–06 remain unqualified.
+Track 02 qualification is a **bounded hospital-only local model**. NHSD access, GP/pharmacy inventory, empirical workforce and utilization exports remain deferred. No complete legally reusable standardized ACMA tier extract was admitted, so the public joint care-plus-digital-concern measure remains unavailable. Hospital-ground points do not establish entrances, opening hours, clinical capability or appointment availability. National completeness remains unqualified. Bounded Tracks 03–06 have since passed their respective engineering qualification; their completion receipts preserve each accepted source and interpretation boundary.
 
 ## Track04 acquisition and analysis status
 
@@ -24,6 +24,31 @@ Track04 adds **one original analytical response**, with 19 source fire features.
 
 The public pilot has 117 predetermined objects and no intersections with the 15 admitted historical features. This makes no outage or resilience claim. No real provider-outage, raster, feeder/backhaul/serving-topology or retrospective validation source has been admitted. The [P4 report receipt](./verification/track-04/p4-disaster-report.json) qualifies local reporting of that exact source closure; no new source acquisition or observed-outage evidence was added. The [completion receipt](./verification/track-04-completion.json) retains the deferred source boundary.
 
+
+## Track 06 acquisition, recovery and analytical status
+
+Track 06 admits **two original analytical objects**: the AIHW HPF76 ZIP and a
+bounded ABS response containing the two native Cairns SA3 polygons. The **13
+acquired files** include their supporting metadata and rights records. The
+868,000-row original CSV yields 672 selected original records, 42 canonical
+observations and 14 selected annual direct standardised rates. The five reused
+MBSP records are prior statewide source evidence, outside the selected native
+support; they do not establish a complete Cairns inventory or actual live dates.
+
+A temporary-workspace reset required fresh acquisition and native qualification.
+**Six assets were recovered byte-for-byte**, including the ZIP and all five ABS
+files. **Seven AIHW HTML snapshots are newly acquired versions**. The old HTML
+bytes are unavailable and equality is not asserted. The importer preserves its
+original exact terms pin and additionally accepts only the separately reviewed
+new copyright checksum. Altered or unreviewed terms remain rejected. Counts of
+these snapshot versions are separate from counts of analytical source objects.
+
+The [source recovery receipt](./verification/track-06/p2-source-recovery.json)
+and [native requalification](./verification/track-06/p2-requalification.json)
+record these distinctions. The [completed workflow](../docs/track-06-completion.md)
+retains 14 public outcome observations, 14 unknown exposures and zero causal
+estimates. Additional source families and empirical causal identification remain
+separate admission/design questions; the public result is `not_estimable`.
 
 ## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
 
@@ -1084,12 +1109,14 @@ Primary source: [PHIDU Aboriginal and Torres Strait Islander Atlas notes](https:
 
 Primary source: [AIHW PPH by small geographic areas 2017–18 to 2023–24](https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data)
 
-- **Access:** Public report and data landing verified; exact workbook asset not exposed by textual extraction
+- **Access:** Original official HPF76 CSV ZIP acquired and admitted for the two native Cairns SA3 areas.
 - **Licence / terms:** AIHW default CC BY 4.0, subject to separate resource-specific terms
 - **Cadence:** Annual outcomes 2017/18–2023/24; report released 25 February 2026
 - **Native support:** SA3, PHN, Remoteness Areas and SEIFA IRSD groups
 - **Limits:** No fine-area relabeling. Counts 1–4 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Verification:** Exact ZIP/member/metadata/terms pins and native import/panel qualified. The current recovered source preserves 14 selected rates and 14 unknown exposures; no causal effect is established.
+
+- **Current receipts:** [Recovered source admission](./verification/track-06/p2-source-recovery.json) and [31-case native qualification](./verification/track-06/p2-requalification.json). Original historical receipts remain unchanged.
 
 ## SRC-G06-AIHW-DEATHS — AIHW Deaths in Australia
 
