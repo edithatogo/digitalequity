@@ -1,0 +1,26 @@
+{
+  "repository": "edithatogo/digitalequity",
+  "pr_number": 20,
+  "url": "https://github.com/edithatogo/digitalequity/pull/20",
+  "reviewed_head": "943a5afd40558938e9466f4477eeb5b5af584617",
+  "reviewed_tree": "c1b08bf976d5ed8d384ec8d9ce6cc9453f1ad802",
+  "merge_commit": "072fd1e3bd59886978f8da4b3ece16215784289d",
+  "pr_actions": {
+    "run_id": 49513773901,
+    "job_id": 152434999789,
+    "conclusion": "success"
+  },
+  "receiving_actions": {
+    "run_id": 49514430175,
+    "job_id": 152437261517,
+    "conclusion": "success"
+  },
+  "codex_review": {
+    "head": "943a5afd40558938e9466f4477eeb5b5af584617",
+    "status": "completed",
+    "findings": false
+  },
+  "unresolved_review_threads": 0,
+  "qodo": "Optional service inactive; no paid service enabled.",
+  "source_delivery": "Exact Git tree constructed from local reviewed archive commit 4bb15e53e853da03cb8d36b130bbbcdae5993b69; original local history preserved separately."
+}

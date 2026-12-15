@@ -18,6 +18,7 @@ pub mod disaster_contracts;
 pub mod disaster_report;
 pub mod geography;
 pub mod hazard_import;
+pub mod indoor_contracts;
 pub mod interventions;
 pub mod offline;
 pub mod radio;

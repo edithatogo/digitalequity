@@ -11,6 +11,11 @@ jobs:
   contracts:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_INCREMENTAL: '0'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_PROFILE_TEST_DEBUG: '0'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -36,7 +41,18 @@ jobs:
           python -m unittest discover -s tests -p test_care_contracts.py
           python -m unittest discover -s tests -p test_corridor_contracts.py
           python -m unittest discover -s tests -p test_disaster_contracts.py
+          python -m unittest discover -s tests -p test_indoor_contracts.py
           DHE_BINARY=target/debug/dhe python tools/check_rust_contracts.py
+          DHE_BINARY=target/debug/dhe python tools/check_indoor_contracts.py
+      - name: Record tested binary and source identity
+        run: python tools/package_qualified_binary.py
+      - name: Retain tested binary for offline qualification
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: qualified-dhe-${{ github.run_id }}-${{ github.run_attempt }}
+          path: qualified-binary/
+          if-no-files-found: error
+          retention-days: 3
 
 # Full GDAL/PROJ/DuckDB/OSRM acceptance is a separately pinned qualification.
 # This hosted job qualifies contracts and Rust code, not a new native runtime.

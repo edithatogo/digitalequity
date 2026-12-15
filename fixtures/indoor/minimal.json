@@ -1,0 +1,1712 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "tables": {
+    "source_release": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "source_id": "local_synthetic_contract_data",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": "fixtures/contracts/source.txt",
+          "release_label": "synthetic-contract-source-0.1.0",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Synthetic MB/SA1; ASGS2021 and ASGS2026 are fixture version labels",
+          "native_resolution": "Schematic synthetic geometry; not measured real-world precision",
+          "licence_name": "Project-authored synthetic fixture; local contract-test use permitted",
+          "licence_url": null,
+          "terms_sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "Entirely synthetic. Graph costs are declared inputs; their schematic line geometry is not a metric-distance oracle."
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_metadata_only",
+          "source_id": "synthetic_unavailable_candidate",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": null,
+          "release_label": "synthetic-metadata-only",
+          "retrieved_at": null,
+          "published_at": "2026-01-01T00:00:00Z",
+          "observed_start": null,
+          "observed_end": null,
+          "reference_period": "unknown",
+          "period_type": "unknown",
+          "date_precision": "unknown",
+          "sha256": null,
+          "source_crs": null,
+          "native_geography": "unknown",
+          "native_resolution": "unknown",
+          "licence_name": "Unverified synthetic candidate terms",
+          "licence_url": null,
+          "terms_sha256": null,
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "metadata_only",
+          "analysis_eligibility": "pending",
+          "analysis_eligibility_reason": "Intentionally isolated metadata-only candidate; cannot feed data or runs",
+          "access_status": "synthetic",
+          "reuse_status": "unknown",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:metadata-only",
+          "limitations": "No asset was retrieved; no data table or run input may reference this receipt."
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "indoor_building_source",
+          "source_id": "indoor_building_source",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": "fixtures/indoor/buildings.jsonl",
+          "release_label": "synthetic-indoor-contract-0.1.0",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Authored small synthetic records only",
+          "native_resolution": "Synthetic fixture; not a measurement",
+          "licence_name": "Project-authored synthetic fixture; local contract-test use permitted",
+          "licence_url": null,
+          "terms_sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63",
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "Synthetic contract fixture only. No public import or estimator has executed."
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "indoor_terrain_nodata",
+          "source_id": "indoor_terrain_nodata",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": "fixtures/indoor/terrain-nodata.asc",
+          "release_label": "synthetic-indoor-contract-0.1.0",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895",
+          "source_crs": "EPSG:4326",
+          "native_geography": "Authored small synthetic records only",
+          "native_resolution": "Synthetic fixture; not a measurement",
+          "licence_name": "Project-authored synthetic fixture; local contract-test use permitted",
+          "licence_url": null,
+          "terms_sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895",
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "Synthetic contract fixture only. No public import or estimator has executed."
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "indoor_terrain_undeclared",
+          "source_id": "indoor_terrain_undeclared",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": "fixtures/indoor/terrain-undeclared.asc",
+          "release_label": "synthetic-indoor-contract-0.1.0",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d",
+          "source_crs": "EPSG:4326",
+          "native_geography": "Authored small synthetic records only",
+          "native_resolution": "Synthetic fixture; not a measurement",
+          "licence_name": "Project-authored synthetic fixture; local contract-test use permitted",
+          "licence_url": null,
+          "terms_sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d",
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "Synthetic contract fixture only. No public import or estimator has executed."
+        }
+      ]
+    },
+    "run_manifest": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "run_id": "indoor_fixture_run",
+          "created_at": "2026-12-14T00:00:00Z",
+          "code_commit": "ca4fabe528e5b6c21c051dcb9809468d884ba823",
+          "contract_versions": {
+            "shared": "0.1.0",
+            "building": "0.1.0",
+            "terrain_tile": "0.1.0",
+            "indoor_viability": "0.1.0"
+          },
+          "inputs": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "path": "fixtures/contracts/source.txt",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "path": "fixtures/indoor/buildings.jsonl",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "path": "fixtures/indoor/terrain-nodata.asc",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "path": "fixtures/indoor/terrain-undeclared.asc",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "outputs": [],
+          "command": "synthetic indoor contract example; no model fitted or analytical command executed",
+          "parameters": {
+            "fixture_kind": "synthetic",
+            "execution_claim": false,
+            "clinical_reliability_claim": false,
+            "indoor_contracts": {
+              "version": "0.1.0",
+              "network_scopes": [
+                {
+                  "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+                  "definition": {
+                    "scope_version": "synthetic-scope-v1",
+                    "scope_status": "identified_members",
+                    "aggregation_rule": "single_member",
+                    "retail_wholesale_eligibility": "wholesale",
+                    "members": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "operator_id": "SYN-MNO-A",
+                        "host_network_id": "SYN-MNO-A",
+                        "brand_id": "SYN-MVNO-ONE",
+                        "footprint_id": "SYN-WHOLESALE-ONE",
+                        "technology": "4G",
+                        "service_type": "synthetic_joint_upload_rtt_scenario"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "network_scope_id": "indoor-scope:a6e0e124efb08fe91a74c9c063ef1861c09026a52ef3bd5136eb4c8ef487acc2",
+                  "definition": {
+                    "scope_version": "synthetic-scope-v1",
+                    "scope_status": "identified_members",
+                    "aggregation_rule": "single_member",
+                    "retail_wholesale_eligibility": "wholesale",
+                    "members": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "operator_id": "SYN-MNO-A",
+                        "host_network_id": "SYN-MNO-A",
+                        "brand_id": "SYN-MVNO-TWO",
+                        "footprint_id": "SYN-WHOLESALE-TWO",
+                        "technology": "4G",
+                        "service_type": "synthetic_joint_upload_rtt_scenario"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+                  "definition": {
+                    "scope_version": "synthetic-scope-v1",
+                    "scope_status": "not_assessed",
+                    "aggregation_rule": "not_assessed",
+                    "retail_wholesale_eligibility": "unknown",
+                    "members": []
+                  }
+                }
+              ],
+              "scenarios": [
+                {
+                  "scenario_manifest_sha256": "fc7c71f1ee8d01f0b71edc4996fd0c6fd474f465539b413d282a20e98be90b2a",
+                  "definition": {
+                    "scenario_id": "calibrated_full",
+                    "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "metric_kind": "calibrated_viability",
+                    "model_kind": "synthetic_calibrated_reference",
+                    "outdoor_evidence_kind": "ordinal_prediction",
+                    "weight_method": "synthetic_declared_weights",
+                    "attenuation_statistic": null,
+                    "exposure_definition": null,
+                    "feature_source_hashes": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+                      },
+                      {
+                        "source_release_id": "indoor_building_source",
+                        "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_nodata",
+                        "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_undeclared",
+                        "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+                      }
+                    ],
+                    "assumptions": [
+                      "No empirical indoor validation; no known serving transmitter."
+                    ],
+                    "model_parameters": {}
+                  }
+                },
+                {
+                  "scenario_manifest_sha256": "c5ed6194b6066e5c0cd7c56ed8207f9949534d1dbaf57a42c3f6cf9f102f3ece",
+                  "definition": {
+                    "scenario_id": "calibrated_partial",
+                    "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "metric_kind": "calibrated_viability",
+                    "model_kind": "synthetic_calibrated_reference",
+                    "outdoor_evidence_kind": "ordinal_prediction",
+                    "weight_method": "synthetic_declared_weights",
+                    "attenuation_statistic": null,
+                    "exposure_definition": null,
+                    "feature_source_hashes": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+                      },
+                      {
+                        "source_release_id": "indoor_building_source",
+                        "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_nodata",
+                        "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_undeclared",
+                        "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+                      }
+                    ],
+                    "assumptions": [
+                      "No empirical indoor validation; no known serving transmitter."
+                    ],
+                    "model_parameters": {}
+                  }
+                },
+                {
+                  "scenario_manifest_sha256": "dccfb7c29eb63715928b0d58338f451474065dcf18c0a5833a0e7feaf73fbbe9",
+                  "definition": {
+                    "scenario_id": "entry_loss_scenario",
+                    "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "metric_kind": "attenuation_scenario",
+                    "model_kind": "stipulated_entry_loss",
+                    "outdoor_evidence_kind": "none",
+                    "weight_method": "synthetic_declared_weights",
+                    "attenuation_statistic": "stipulated_constant_loss_bounds",
+                    "exposure_definition": "Synthetic scenario support only; no clinical adequacy conclusion.",
+                    "feature_source_hashes": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+                      },
+                      {
+                        "source_release_id": "indoor_building_source",
+                        "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_nodata",
+                        "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_undeclared",
+                        "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+                      }
+                    ],
+                    "assumptions": [
+                      "No empirical indoor validation; no known serving transmitter."
+                    ],
+                    "model_parameters": {
+                      "entry_loss_lower_db": 20,
+                      "entry_loss_upper_db": 30
+                    }
+                  }
+                },
+                {
+                  "scenario_manifest_sha256": "62a48d4cb6931a0e9784bc6804aba0249f33646d718085fdb59042706ebef2a3",
+                  "definition": {
+                    "scenario_id": "ordinal_missing",
+                    "network_scope_id": "indoor-scope:a6e0e124efb08fe91a74c9c063ef1861c09026a52ef3bd5136eb4c8ef487acc2",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "metric_kind": "attenuation_scenario",
+                    "model_kind": "ordinal_susceptibility",
+                    "outdoor_evidence_kind": "ordinal_prediction",
+                    "weight_method": "synthetic_declared_weights",
+                    "attenuation_statistic": null,
+                    "exposure_definition": null,
+                    "feature_source_hashes": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+                      },
+                      {
+                        "source_release_id": "indoor_building_source",
+                        "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_nodata",
+                        "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_undeclared",
+                        "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+                      }
+                    ],
+                    "assumptions": [
+                      "No empirical indoor validation; no known serving transmitter."
+                    ],
+                    "model_parameters": {}
+                  }
+                },
+                {
+                  "scenario_manifest_sha256": "8bf3c8e16f99e7e7eca4c086ed63b44d109fe67f02d0e7f3d7e0696151a9aba4",
+                  "definition": {
+                    "scenario_id": "not_estimable",
+                    "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "metric_kind": "attenuation_scenario",
+                    "model_kind": "not_estimable",
+                    "outdoor_evidence_kind": "none",
+                    "weight_method": "synthetic_declared_weights",
+                    "attenuation_statistic": null,
+                    "exposure_definition": null,
+                    "feature_source_hashes": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+                      },
+                      {
+                        "source_release_id": "indoor_building_source",
+                        "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_nodata",
+                        "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_undeclared",
+                        "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+                      }
+                    ],
+                    "assumptions": [
+                      "No empirical indoor validation; no known serving transmitter."
+                    ],
+                    "model_parameters": {}
+                  }
+                },
+                {
+                  "scenario_manifest_sha256": "3bfaa1866a0be257fdb09c47504c90eacad04baa76820a229fd63f6a75d29827",
+                  "definition": {
+                    "scenario_id": "unknown_population",
+                    "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "metric_kind": "attenuation_scenario",
+                    "model_kind": "not_estimable",
+                    "outdoor_evidence_kind": "none",
+                    "weight_method": "synthetic_declared_weights",
+                    "attenuation_statistic": null,
+                    "exposure_definition": null,
+                    "feature_source_hashes": [
+                      {
+                        "source_release_id": "fixture_source_v1",
+                        "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+                      },
+                      {
+                        "source_release_id": "indoor_building_source",
+                        "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_nodata",
+                        "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+                      },
+                      {
+                        "source_release_id": "indoor_terrain_undeclared",
+                        "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+                      }
+                    ],
+                    "assumptions": [
+                      "No empirical indoor validation; no known serving transmitter."
+                    ],
+                    "model_parameters": {}
+                  }
+                }
+              ],
+              "validation_receipts": [
+                {
+                  "validation_receipt_uri": "urn:dhe:synthetic-indoor-reference:ea97ceae6d4a0a404c9997dccfd8c7f7aced14c49a287cafd20a3466b122a145",
+                  "validation_receipt_sha256": "ea97ceae6d4a0a404c9997dccfd8c7f7aced14c49a287cafd20a3466b122a145",
+                  "definition": {
+                    "receipt_kind": "synthetic_arithmetic_reference",
+                    "scenario_manifest_sha256": "fc7c71f1ee8d01f0b71edc4996fd0c6fd474f465539b413d282a20e98be90b2a",
+                    "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "area_type": "SA1",
+                    "area_code": "00123",
+                    "geography_version": "ASGS2021",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "weight_method": "synthetic_declared_weights",
+                    "samples": [
+                      {
+                        "sample_id": "b1",
+                        "weight_persons": 60,
+                        "adequacy_probability": 0.8
+                      },
+                      {
+                        "sample_id": "b2",
+                        "weight_persons": 40,
+                        "adequacy_probability": 0.2
+                      }
+                    ],
+                    "claim": "Synthetic arithmetic reference only; not empirical calibration.",
+                    "population_concept": "usual_residence",
+                    "reference_period": "2026-Q1",
+                    "population_basis": "source_count"
+                  }
+                },
+                {
+                  "validation_receipt_uri": "urn:dhe:synthetic-indoor-reference:502e774daecade5e162341f10e6662994f0d2318145074f868e2ad5a16d569eb",
+                  "validation_receipt_sha256": "502e774daecade5e162341f10e6662994f0d2318145074f868e2ad5a16d569eb",
+                  "definition": {
+                    "receipt_kind": "synthetic_arithmetic_reference",
+                    "scenario_manifest_sha256": "c5ed6194b6066e5c0cd7c56ed8207f9949534d1dbaf57a42c3f6cf9f102f3ece",
+                    "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+                    "model_version": "synthetic-indoor-v1",
+                    "metric_definition_version": "synthetic-indoor-contract-v1",
+                    "area_type": "SA1",
+                    "area_code": "00123",
+                    "geography_version": "ASGS2021",
+                    "period_start": "2026-07-01T00:00:00Z",
+                    "period_end": "2026-10-01T00:00:00Z",
+                    "weight_method": "synthetic_declared_weights",
+                    "samples": [
+                      {
+                        "sample_id": "b1",
+                        "weight_persons": 60,
+                        "adequacy_probability": 0.8
+                      },
+                      {
+                        "sample_id": "b2",
+                        "weight_persons": 40,
+                        "adequacy_probability": null
+                      }
+                    ],
+                    "claim": "Synthetic arithmetic reference only; not empirical calibration.",
+                    "population_concept": "usual_residence",
+                    "reference_period": "2026-Q1",
+                    "population_basis": "source_count"
+                  }
+                }
+              ]
+            }
+          },
+          "environment": {
+            "operating_system": "Linux",
+            "architecture": "x86_64",
+            "tools": [
+              {
+                "name": "python_fixture_authoring",
+                "version": "3.12.16",
+                "sha256": null
+              }
+            ],
+            "duckdb_extensions": [],
+            "proj_version": null,
+            "proj_database_sha256": null,
+            "proj_grid_files": []
+          },
+          "crs_operations": [],
+          "random_seed": null,
+          "network_mode": "offline",
+          "thread_policy": "single_thread",
+          "quality_profile": {
+            "service": "synthetic_video_scenario",
+            "upload_mbps": {
+              "threshold": 5,
+              "comparison": ">=",
+              "evidence_status": "scenario_only"
+            },
+            "download_mbps": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "rtt_ms": {
+              "threshold": 100,
+              "comparison": "<=",
+              "evidence_status": "scenario_only"
+            },
+            "jitter_ms": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "packet_loss_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "availability_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            }
+          },
+          "source_licence_report": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic contract fixture"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic contract fixture"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic contract fixture"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic contract fixture"
+            }
+          ],
+          "validation_results": [
+            {
+              "check_id": "analytical_execution",
+              "status": "not_run",
+              "detail": "Synthetic manifest example only; no ingestion, analytical pipeline or quality measurement was executed."
+            }
+          ],
+          "feasibility_status": "not_assessed"
+        }
+      ]
+    },
+    "area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "area_name": "Synthetic indoor area",
+          "valid_from": "2021-07-01",
+          "valid_to": null,
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c06666666666366240e17a14ae47e130c066666666663662401e85eb51b8de30c0ae47e17a143662401e85eb51b8de30c0ae47e17a14366240e17a14ae47e130c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2026",
+          "area_name": "Synthetic indoor area",
+          "valid_from": "2026-07-01",
+          "valid_to": null,
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c06666666666366240e17a14ae47e130c066666666663662401e85eb51b8de30c0ae47e17a143662401e85eb51b8de30c0ae47e17a14366240e17a14ae47e130c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "population": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "source_count": 100,
+          "source_count_status": "observed",
+          "population_estimate": null,
+          "population_estimate_status": "not_applicable",
+          "value_status": "observed",
+          "allocation_method": null,
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2026",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "source_count": null,
+          "source_count_status": "unknown",
+          "population_estimate": null,
+          "population_estimate_status": "not_applicable",
+          "value_status": "unknown",
+          "allocation_method": null,
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    },
+    "coverage_domain": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "DOM-1",
+          "operator_id": "SYN-MNO-A",
+          "technology": "4G",
+          "footprint_id": "SYN-WHOLESALE-ONE",
+          "is_exhaustive": true,
+          "domain_basis": "synthetic_declared_complete",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c06666666666366240e17a14ae47e130c066666666663662401e85eb51b8de30c0ae47e17a143662401e85eb51b8de30c0ae47e17a14366240e17a14ae47e130c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "DOM-2",
+          "operator_id": "SYN-MNO-A",
+          "technology": "4G",
+          "footprint_id": "SYN-WHOLESALE-TWO",
+          "is_exhaustive": true,
+          "domain_basis": "synthetic_declared_complete",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c06666666666366240e17a14ae47e130c066666666663662401e85eb51b8de30c0ae47e17a143662401e85eb51b8de30c0ae47e17a14366240e17a14ae47e130c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage_prediction": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "COV-1",
+          "operator_id": "SYN-MNO-A",
+          "host_network_id": "SYN-MNO-A",
+          "network_sharing_group": "SYN-RAN-SHARED",
+          "brand_id": "SYN-MVNO-ONE",
+          "footprint_id": "SYN-WHOLESALE-ONE",
+          "technology": "4G",
+          "service_type": "synthetic_joint_upload_rtt_scenario",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "urn:dhe:fixture:regime:acma_2026",
+          "original_label": "Good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "DOM-1",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c06666666666366240e17a14ae47e130c066666666663662401e85eb51b8de30c0ae47e17a143662401e85eb51b8de30c0ae47e17a14366240e17a14ae47e130c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "COV-2",
+          "operator_id": "SYN-MNO-A",
+          "host_network_id": "SYN-MNO-A",
+          "network_sharing_group": "SYN-RAN-SHARED",
+          "brand_id": "SYN-MVNO-TWO",
+          "footprint_id": "SYN-WHOLESALE-TWO",
+          "technology": "4G",
+          "service_type": "synthetic_joint_upload_rtt_scenario",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "urn:dhe:fixture:regime:acma_2026",
+          "original_label": "Good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "DOM-2",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c06666666666366240e17a14ae47e130c066666666663662401e85eb51b8de30c0ae47e17a143662401e85eb51b8de30c0ae47e17a14366240e17a14ae47e130c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "building": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "run_id": "indoor_fixture_run",
+          "source_release_id": "indoor_building_source",
+          "source_building_id": "1",
+          "geometry": "01030000000100000005000000273108ac1c3662401b2fdd2406e130c0a01a2fdd243662401b2fdd2406e130c0a01a2fdd2436624054e3a59bc4e030c0273108ac1c36624054e3a59bc4e030c0273108ac1c3662401b2fdd2406e130c0",
+          "acquired_from": null,
+          "acquired_to": null,
+          "date_precision": "unknown",
+          "height_m": 12.0,
+          "height_m_status": "estimated",
+          "height_reference": "above_ground",
+          "residential_probability": null,
+          "residential_probability_status": "unknown",
+          "source_confidence": null,
+          "source_confidence_status": "unknown",
+          "confidence_scale": null,
+          "material_class": null,
+          "material_status": "unknown",
+          "material_evidence": "unknown",
+          "material_evidence_uri": null,
+          "duplicate_group_id": "synthetic-duplicate-1",
+          "raw_id_mapping": {
+            "source_asset_sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63",
+            "source_record_sha256": "977e4f5d765b7d663250e16aa5f9fa2b41c9c14c9a1e9991a119660f99bd39e7",
+            "source_record_id": null,
+            "source_record_index": 1,
+            "raw_properties": {
+              "height": 12.0,
+              "confidence": null
+            }
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "run_id": "indoor_fixture_run",
+          "source_release_id": "indoor_building_source",
+          "source_building_id": "2",
+          "geometry": "01030000000100000005000000273108ac1c3662401b2fdd2406e130c0a01a2fdd243662401b2fdd2406e130c0a01a2fdd2436624054e3a59bc4e030c0273108ac1c36624054e3a59bc4e030c0273108ac1c3662401b2fdd2406e130c0",
+          "acquired_from": null,
+          "acquired_to": null,
+          "date_precision": "unknown",
+          "height_m": null,
+          "height_m_status": "unknown",
+          "height_reference": null,
+          "residential_probability": null,
+          "residential_probability_status": "unknown",
+          "source_confidence": null,
+          "source_confidence_status": "unknown",
+          "confidence_scale": null,
+          "material_class": null,
+          "material_status": "unknown",
+          "material_evidence": "unknown",
+          "material_evidence_uri": null,
+          "duplicate_group_id": "synthetic-duplicate-1",
+          "raw_id_mapping": {
+            "source_asset_sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63",
+            "source_record_sha256": "e5177afd84bd52f546e321781fd7e75023c39f2bd721f4f0d53cba4f9b8b1d30",
+            "source_record_id": null,
+            "source_record_index": 2,
+            "raw_properties": {
+              "height": -1,
+              "confidence": null
+            }
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "run_id": "indoor_fixture_run",
+          "source_release_id": "indoor_building_source",
+          "source_building_id": "3",
+          "geometry": "010600000001000000010300000001000000050000000ad7a3703d3662401b2fdd2406e130c083c0caa1453662401b2fdd2406e130c083c0caa14536624054e3a59bc4e030c00ad7a3703d36624054e3a59bc4e030c00ad7a3703d3662401b2fdd2406e130c0",
+          "acquired_from": null,
+          "acquired_to": null,
+          "date_precision": "unknown",
+          "height_m": null,
+          "height_m_status": "unknown",
+          "height_reference": null,
+          "residential_probability": null,
+          "residential_probability_status": "unknown",
+          "source_confidence": 0,
+          "source_confidence_status": "observed",
+          "confidence_scale": "synthetic publisher detection score; not height accuracy",
+          "material_class": null,
+          "material_status": "unknown",
+          "material_evidence": "unknown",
+          "material_evidence_uri": null,
+          "duplicate_group_id": null,
+          "raw_id_mapping": {
+            "source_asset_sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63",
+            "source_record_sha256": "0fb79b38fc8575f6fc353f71b86fe0a383062ce76fe14fc9b6972457ff9090ae",
+            "source_record_id": null,
+            "source_record_index": 3,
+            "raw_properties": {
+              "height": null,
+              "confidence": 0
+            }
+          }
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon",
+              "Polygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "terrain_tile": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "run_id": "indoor_fixture_run",
+          "source_release_id": "indoor_terrain_nodata",
+          "asset_id": "indoor_terrain_nodata:v1",
+          "asset_uri": "fixtures/indoor/terrain-nodata.asc",
+          "asset_sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895",
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c0a01a2fdd24366240e17a14ae47e130c0a01a2fdd2436624054e3a59bc4e030c0ae47e17a1436624054e3a59bc4e030c0ae47e17a14366240e17a14ae47e130c0",
+          "acquired_from": null,
+          "acquired_to": null,
+          "published_at": "2026-12-14T00:00:00Z",
+          "date_precision": "unknown",
+          "horizontal_crs": "EPSG:4326",
+          "vertical_crs": null,
+          "vertical_crs_status": "unknown",
+          "height_unit": null,
+          "height_unit_status": "unknown",
+          "pixel_size_x": 0.0002777777777777778,
+          "pixel_size_y": 0.0002777777777777778,
+          "pixel_size_unit": "degree",
+          "nodata_encoding": "-9999",
+          "nodata_status": "observed",
+          "raster_mask_uri": null,
+          "product_kind": "DEM",
+          "uncertainty_metadata": {
+            "fixture_only": true,
+            "vertical_interpretation": "not supplied",
+            "valid_zero_and_negative_values_preserved": true,
+            "nodata_does_not_mean_zero": true
+          }
+        },
+        {
+          "schema_version": "0.1.0",
+          "run_id": "indoor_fixture_run",
+          "source_release_id": "indoor_terrain_undeclared",
+          "asset_id": "indoor_terrain_undeclared:v1",
+          "asset_uri": "fixtures/indoor/terrain-undeclared.asc",
+          "asset_sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d",
+          "geometry": "01060000000100000001030000000100000005000000ae47e17a14366240e17a14ae47e130c0a01a2fdd24366240e17a14ae47e130c0a01a2fdd2436624054e3a59bc4e030c0ae47e17a1436624054e3a59bc4e030c0ae47e17a14366240e17a14ae47e130c0",
+          "acquired_from": null,
+          "acquired_to": null,
+          "published_at": "2026-12-14T00:00:00Z",
+          "date_precision": "unknown",
+          "horizontal_crs": "EPSG:4326",
+          "vertical_crs": null,
+          "vertical_crs_status": "unknown",
+          "height_unit": null,
+          "height_unit_status": "unknown",
+          "pixel_size_x": 0.0002777777777777778,
+          "pixel_size_y": 0.0002777777777777778,
+          "pixel_size_unit": "degree",
+          "nodata_encoding": null,
+          "nodata_status": "unknown",
+          "raster_mask_uri": null,
+          "product_kind": "DEM",
+          "uncertainty_metadata": {
+            "fixture_only": true,
+            "vertical_interpretation": "not supplied",
+            "valid_zero_and_negative_values_preserved": true,
+            "nodata_does_not_mean_zero": true
+          }
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "indoor_viability": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": null,
+          "run_id": "indoor_fixture_run",
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "period_start": "2026-07-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+          "scenario_id": "calibrated_full",
+          "model_version": "synthetic-indoor-v1",
+          "metric_kind": "calibrated_viability",
+          "assessment_status": "calibrated",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "weight_method": "synthetic_declared_weights",
+          "metric_definition_version": "synthetic-indoor-contract-v1",
+          "evidence_class": "synthetic_arithmetic_reference",
+          "scenario_manifest_sha256": "fc7c71f1ee8d01f0b71edc4996fd0c6fd474f465539b413d282a20e98be90b2a",
+          "validation_receipt_uri": "urn:dhe:synthetic-indoor-reference:ea97ceae6d4a0a404c9997dccfd8c7f7aced14c49a287cafd20a3466b122a145",
+          "validation_receipt_sha256": "ea97ceae6d4a0a404c9997dccfd8c7f7aced14c49a287cafd20a3466b122a145",
+          "attenuation_lower_db": null,
+          "attenuation_lower_db_status": "unknown",
+          "attenuation_upper_db": null,
+          "attenuation_upper_db_status": "unknown",
+          "exposed_population_lower_persons": null,
+          "exposed_population_lower_persons_status": "unknown",
+          "exposed_population_upper_persons": null,
+          "exposed_population_upper_persons_status": "unknown",
+          "eligible_population_persons": 100,
+          "eligible_population_persons_status": "estimated",
+          "evaluated_population_persons": 100,
+          "evaluated_population_persons_status": "estimated",
+          "unevaluated_population_persons": 0,
+          "unevaluated_population_persons_status": "estimated",
+          "calibrated_score": 56,
+          "calibrated_score_status": "estimated",
+          "score_lower": null,
+          "score_lower_status": "not_applicable",
+          "score_upper": null,
+          "score_upper_status": "not_applicable",
+          "interval_level": null,
+          "interval_level_status": "not_applicable",
+          "attenuation_statistic": null,
+          "susceptibility_class": null,
+          "susceptibility_status": "unknown",
+          "uncertainty_type": "none",
+          "feature_source_hashes": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "limitations": [
+            "Synthetic arithmetic only; not a measured or calibrated real-world service result."
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": null,
+          "run_id": "indoor_fixture_run",
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "period_start": "2026-07-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "network_scope_id": "indoor-scope:bf6e9cafc306189a1e13247a9c2a2e05dcd46a2d86e1bcaf70b422d0288a7ce6",
+          "scenario_id": "calibrated_partial",
+          "model_version": "synthetic-indoor-v1",
+          "metric_kind": "calibrated_viability",
+          "assessment_status": "calibrated",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "weight_method": "synthetic_declared_weights",
+          "metric_definition_version": "synthetic-indoor-contract-v1",
+          "evidence_class": "synthetic_arithmetic_reference",
+          "scenario_manifest_sha256": "c5ed6194b6066e5c0cd7c56ed8207f9949534d1dbaf57a42c3f6cf9f102f3ece",
+          "validation_receipt_uri": "urn:dhe:synthetic-indoor-reference:502e774daecade5e162341f10e6662994f0d2318145074f868e2ad5a16d569eb",
+          "validation_receipt_sha256": "502e774daecade5e162341f10e6662994f0d2318145074f868e2ad5a16d569eb",
+          "attenuation_lower_db": null,
+          "attenuation_lower_db_status": "unknown",
+          "attenuation_upper_db": null,
+          "attenuation_upper_db_status": "unknown",
+          "exposed_population_lower_persons": null,
+          "exposed_population_lower_persons_status": "unknown",
+          "exposed_population_upper_persons": null,
+          "exposed_population_upper_persons_status": "unknown",
+          "eligible_population_persons": 100,
+          "eligible_population_persons_status": "estimated",
+          "evaluated_population_persons": 60,
+          "evaluated_population_persons_status": "estimated",
+          "unevaluated_population_persons": 40,
+          "unevaluated_population_persons_status": "estimated",
+          "calibrated_score": 80,
+          "calibrated_score_status": "estimated",
+          "score_lower": null,
+          "score_lower_status": "not_applicable",
+          "score_upper": null,
+          "score_upper_status": "not_applicable",
+          "interval_level": null,
+          "interval_level_status": "not_applicable",
+          "attenuation_statistic": null,
+          "susceptibility_class": null,
+          "susceptibility_status": "unknown",
+          "uncertainty_type": "none",
+          "feature_source_hashes": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "limitations": [
+            "Synthetic arithmetic only; not a measured or calibrated real-world service result."
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": null,
+          "run_id": "indoor_fixture_run",
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "period_start": "2026-07-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+          "scenario_id": "entry_loss_scenario",
+          "model_version": "synthetic-indoor-v1",
+          "metric_kind": "attenuation_scenario",
+          "assessment_status": "scenario_only",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "weight_method": "synthetic_declared_weights",
+          "metric_definition_version": "synthetic-indoor-contract-v1",
+          "evidence_class": "scenario",
+          "scenario_manifest_sha256": "dccfb7c29eb63715928b0d58338f451474065dcf18c0a5833a0e7feaf73fbbe9",
+          "validation_receipt_uri": null,
+          "validation_receipt_sha256": null,
+          "attenuation_lower_db": 20,
+          "attenuation_lower_db_status": "estimated",
+          "attenuation_upper_db": 30,
+          "attenuation_upper_db_status": "estimated",
+          "exposed_population_lower_persons": 0,
+          "exposed_population_lower_persons_status": "estimated",
+          "exposed_population_upper_persons": 100,
+          "exposed_population_upper_persons_status": "estimated",
+          "eligible_population_persons": 100,
+          "eligible_population_persons_status": "estimated",
+          "evaluated_population_persons": 100,
+          "evaluated_population_persons_status": "estimated",
+          "unevaluated_population_persons": 0,
+          "unevaluated_population_persons_status": "estimated",
+          "calibrated_score": null,
+          "calibrated_score_status": "not_applicable",
+          "score_lower": null,
+          "score_lower_status": "not_applicable",
+          "score_upper": null,
+          "score_upper_status": "not_applicable",
+          "interval_level": null,
+          "interval_level_status": "not_applicable",
+          "attenuation_statistic": "stipulated_constant_loss_bounds",
+          "susceptibility_class": "explicit_material_scenario",
+          "susceptibility_status": "estimated",
+          "uncertainty_type": "scenario_bounds",
+          "feature_source_hashes": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "limitations": [
+            "Synthetic arithmetic only; not a measured or calibrated real-world service result."
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": null,
+          "run_id": "indoor_fixture_run",
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "period_start": "2026-07-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "network_scope_id": "indoor-scope:a6e0e124efb08fe91a74c9c063ef1861c09026a52ef3bd5136eb4c8ef487acc2",
+          "scenario_id": "ordinal_missing",
+          "model_version": "synthetic-indoor-v1",
+          "metric_kind": "attenuation_scenario",
+          "assessment_status": "scenario_only",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "weight_method": "synthetic_declared_weights",
+          "metric_definition_version": "synthetic-indoor-contract-v1",
+          "evidence_class": "scenario",
+          "scenario_manifest_sha256": "62a48d4cb6931a0e9784bc6804aba0249f33646d718085fdb59042706ebef2a3",
+          "validation_receipt_uri": null,
+          "validation_receipt_sha256": null,
+          "attenuation_lower_db": null,
+          "attenuation_lower_db_status": "unknown",
+          "attenuation_upper_db": null,
+          "attenuation_upper_db_status": "unknown",
+          "exposed_population_lower_persons": null,
+          "exposed_population_lower_persons_status": "unknown",
+          "exposed_population_upper_persons": null,
+          "exposed_population_upper_persons_status": "unknown",
+          "eligible_population_persons": 100,
+          "eligible_population_persons_status": "estimated",
+          "evaluated_population_persons": 60,
+          "evaluated_population_persons_status": "estimated",
+          "unevaluated_population_persons": 40,
+          "unevaluated_population_persons_status": "estimated",
+          "calibrated_score": null,
+          "calibrated_score_status": "not_applicable",
+          "score_lower": null,
+          "score_lower_status": "not_applicable",
+          "score_upper": null,
+          "score_upper_status": "not_applicable",
+          "interval_level": null,
+          "interval_level_status": "not_applicable",
+          "attenuation_statistic": null,
+          "susceptibility_class": "incomplete_support",
+          "susceptibility_status": "estimated",
+          "uncertainty_type": "none",
+          "feature_source_hashes": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "limitations": [
+            "Synthetic arithmetic only; not a measured or calibrated real-world service result."
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": null,
+          "run_id": "indoor_fixture_run",
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "period_start": "2026-07-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+          "scenario_id": "not_estimable",
+          "model_version": "synthetic-indoor-v1",
+          "metric_kind": "attenuation_scenario",
+          "assessment_status": "not_estimable",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "weight_method": "synthetic_declared_weights",
+          "metric_definition_version": "synthetic-indoor-contract-v1",
+          "evidence_class": "insufficient_evidence",
+          "scenario_manifest_sha256": "8bf3c8e16f99e7e7eca4c086ed63b44d109fe67f02d0e7f3d7e0696151a9aba4",
+          "validation_receipt_uri": null,
+          "validation_receipt_sha256": null,
+          "attenuation_lower_db": null,
+          "attenuation_lower_db_status": "unknown",
+          "attenuation_upper_db": null,
+          "attenuation_upper_db_status": "unknown",
+          "exposed_population_lower_persons": null,
+          "exposed_population_lower_persons_status": "unknown",
+          "exposed_population_upper_persons": null,
+          "exposed_population_upper_persons_status": "unknown",
+          "eligible_population_persons": 100,
+          "eligible_population_persons_status": "estimated",
+          "evaluated_population_persons": 0,
+          "evaluated_population_persons_status": "estimated",
+          "unevaluated_population_persons": 100,
+          "unevaluated_population_persons_status": "estimated",
+          "calibrated_score": null,
+          "calibrated_score_status": "not_applicable",
+          "score_lower": null,
+          "score_lower_status": "not_applicable",
+          "score_upper": null,
+          "score_upper_status": "not_applicable",
+          "interval_level": null,
+          "interval_level_status": "not_applicable",
+          "attenuation_statistic": null,
+          "susceptibility_class": null,
+          "susceptibility_status": "unknown",
+          "uncertainty_type": "none",
+          "feature_source_hashes": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "limitations": [
+            "Synthetic arithmetic only; not a measured or calibrated real-world service result."
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": null,
+          "run_id": "indoor_fixture_run",
+          "area_type": "SA1",
+          "area_code": "00123",
+          "geography_version": "ASGS2026",
+          "period_start": "2026-07-01T00:00:00Z",
+          "period_end": "2026-10-01T00:00:00Z",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "network_scope_id": "indoor-scope:0f2543f683cd9e9c0cd2e210ed0dd5a576c3d7907123af537e189eacd2e86a30",
+          "scenario_id": "unknown_population",
+          "model_version": "synthetic-indoor-v1",
+          "metric_kind": "attenuation_scenario",
+          "assessment_status": "not_estimable",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "weight_method": "synthetic_declared_weights",
+          "metric_definition_version": "synthetic-indoor-contract-v1",
+          "evidence_class": "insufficient_evidence",
+          "scenario_manifest_sha256": "3bfaa1866a0be257fdb09c47504c90eacad04baa76820a229fd63f6a75d29827",
+          "validation_receipt_uri": null,
+          "validation_receipt_sha256": null,
+          "attenuation_lower_db": null,
+          "attenuation_lower_db_status": "unknown",
+          "attenuation_upper_db": null,
+          "attenuation_upper_db_status": "unknown",
+          "exposed_population_lower_persons": null,
+          "exposed_population_lower_persons_status": "unknown",
+          "exposed_population_upper_persons": null,
+          "exposed_population_upper_persons_status": "unknown",
+          "eligible_population_persons": null,
+          "eligible_population_persons_status": "unknown",
+          "evaluated_population_persons": null,
+          "evaluated_population_persons_status": "unknown",
+          "unevaluated_population_persons": null,
+          "unevaluated_population_persons_status": "unknown",
+          "calibrated_score": null,
+          "calibrated_score_status": "not_applicable",
+          "score_lower": null,
+          "score_lower_status": "not_applicable",
+          "score_upper": null,
+          "score_upper_status": "not_applicable",
+          "interval_level": null,
+          "interval_level_status": "not_applicable",
+          "attenuation_statistic": null,
+          "susceptibility_class": null,
+          "susceptibility_status": "unknown",
+          "uncertainty_type": "none",
+          "feature_source_hashes": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            },
+            {
+              "source_release_id": "indoor_building_source",
+              "sha256": "5bd42c915cc23449d690d8ea22bd4f30b12b1032bdb7ce339e4aa5200c248f63"
+            },
+            {
+              "source_release_id": "indoor_terrain_nodata",
+              "sha256": "4e8adcdbe070df7ed42907070304b44e7d00c3ac6e11f0edd748d85523824895"
+            },
+            {
+              "source_release_id": "indoor_terrain_undeclared",
+              "sha256": "f4d18389a698cf1c0a0e7bae6c5e27c1caec5e3ecad68ecdd6ac8385ee82a48d"
+            }
+          ],
+          "limitations": [
+            "Synthetic arithmetic only; not a measured or calibrated real-world service result."
+          ]
+        }
+      ]
+    }
+  }
+}

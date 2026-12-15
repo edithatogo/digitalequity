@@ -1,0 +1,196 @@
+{
+  "schema_version": "0.1.0",
+  "tables": {
+    "building": {
+      "primary_key": [
+        "source_release_id",
+        "source_building_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "height_m",
+          "status": "height_m_status"
+        },
+        {
+          "value": "residential_probability",
+          "status": "residential_probability_status"
+        },
+        {
+          "value": "source_confidence",
+          "status": "source_confidence_status"
+        }
+      ],
+      "geometry_type": [
+        "Polygon",
+        "MultiPolygon"
+      ],
+      "nullable_geometry": false
+    },
+    "terrain_tile": {
+      "primary_key": [
+        "asset_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": false
+    },
+    "indoor_viability": {
+      "primary_key": [
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "period_start",
+        "period_end",
+        "network_scope_id",
+        "scenario_id",
+        "model_version",
+        "metric_kind"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version",
+            "population_concept",
+            "reference_period"
+          ],
+          "table": "population",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version",
+            "population_concept",
+            "reference_period"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "attenuation_lower_db",
+          "status": "attenuation_lower_db_status"
+        },
+        {
+          "value": "attenuation_upper_db",
+          "status": "attenuation_upper_db_status"
+        },
+        {
+          "value": "exposed_population_lower_persons",
+          "status": "exposed_population_lower_persons_status"
+        },
+        {
+          "value": "exposed_population_upper_persons",
+          "status": "exposed_population_upper_persons_status"
+        },
+        {
+          "value": "eligible_population_persons",
+          "status": "eligible_population_persons_status"
+        },
+        {
+          "value": "evaluated_population_persons",
+          "status": "evaluated_population_persons_status"
+        },
+        {
+          "value": "unevaluated_population_persons",
+          "status": "unevaluated_population_persons_status"
+        },
+        {
+          "value": "calibrated_score",
+          "status": "calibrated_score_status"
+        },
+        {
+          "value": "score_lower",
+          "status": "score_lower_status"
+        },
+        {
+          "value": "score_upper",
+          "status": "score_upper_status"
+        },
+        {
+          "value": "interval_level",
+          "status": "interval_level_status"
+        }
+      ]
+    }
+  }
+}
