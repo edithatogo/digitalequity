@@ -135,6 +135,7 @@ enum CorridorCommand {
 #[derive(Subcommand)]
 enum DisasterCommand {
     ImportHazard(AnalyticalJob),
+    Analyse(AnalyticalJob),
 }
 
 fn dispatch(ctx: &mut Context) -> Result<Value> {
@@ -155,6 +156,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "corridor-analyse" => dhe::corridor_analysis::run(ctx),
         "corridor-report" => dhe::corridor_report::run(ctx),
         "disaster-import-hazard" => dhe::hazard_import::run(ctx),
+        "disaster-analyse" => dhe::disaster_analysis::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -373,6 +375,7 @@ fn main_result() -> Result<Value> {
             ensure!(cli.offline, "--offline is required");
             let (job, operation) = match command {
                 DisasterCommand::ImportHazard(job) => (job, "disaster-import-hazard"),
+                DisasterCommand::Analyse(job) => (job, "disaster-analyse"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

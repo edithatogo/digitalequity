@@ -1,0 +1,266 @@
+{
+  "track_id": "TRACK-04",
+  "slice_id": "TRACK-04-PR-3",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "production_build": {
+    "code_commit": "252c2ce38343b2e884026dad4a665603b2336bd9",
+    "source_tree": "1e849e300ab80d8b77b463627c2091baf4676e20",
+    "build_source_dirty": false,
+    "build_jobs": 1,
+    "binary": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-build/dhe-under-test",
+    "binary_sha256": "ee170d5a4a0ff83a0c01ba8e05a4a8eea37bd8a3e1deb96a6b4bb358873d7cff",
+    "receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-build/receipt.json",
+      "sha256": "b3bca6873a153b576a62f7d56aaf898be838644567c396628889e7044e2fdebf"
+    }
+  },
+  "accepted_command": "dhe --runtime runtime.local.json --offline disaster analyse --job <job.json> --output <new-directory>",
+  "validation": {
+    "rust_tests_passed": 143,
+    "clippy_warnings_denied": "passed",
+    "native_checks_passed": 38,
+    "native_driver": {
+      "path": "/workspace/scratch/d26a21322449/digital-health-equity/tests/qualify_disaster_analysis.py",
+      "sha256": "72d2a3ecbe3dd4bf0a5656216f674f8fff5dc93fb866902bc0b1f69b4eb87a9a"
+    },
+    "native_receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3/qualification.json",
+      "sha256": "7e0fba5208840a72c80e8ba89a1dac8cce6a72d4a0c3afa3f9256534e943302b"
+    },
+    "producing_manifests_checked": 49,
+    "distinct_producing_run_ids": 48,
+    "replay_manifest_retained": true,
+    "all_producing_manifests_match_clean_code_and_binary": true,
+    "manifest_audit": {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3-manifest-audit.json",
+      "sha256": "799f39187379528ae0893ce9cf387bc4d1cea512df31807b6a6443ee0c5fd217"
+    },
+    "native_scope": "Synthetic geometric exposure, typed dependency/new-loss logic, missingness, backup topology/duration, exact native vulnerability support and actual native OSRM closure/provenance checks. Public-source qualification is recorded separately below."
+  },
+  "logs": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-build/tests.log",
+      "sha256": "cdd164377e7bf080ade3ef0c87e45789733ec6cea87f0b932827bb5e70156704"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-build/clippy.log",
+      "sha256": "419d6ba8a329f7c6ecaf9f7ff493e51af2370fd254241c62bb8b70b0d55866f2"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-build/build.log",
+      "sha256": "b8446264e9bd5aa0bc7288c5706d09aed7f48ce10e3428b37c3ef3b9e53de99c"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3.stdout.log",
+      "sha256": "ab7a544893069dc17062e526ea9a346003e985b4c078ac3372d77a1763ed5393"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3-invocation.json",
+      "sha256": "75f40fe03d7b2f4312248e61575d75fe7e7669006b0979b70db05d43b7747103"
+    }
+  ],
+  "synthetic_known_answers": {
+    "population": 100,
+    "new_mobile_loss": 75,
+    "new_ground_loss": 35,
+    "new_joint_loss": 35,
+    "incomplete_mobile_bounds": [
+      40,
+      75
+    ],
+    "incomplete_joint_bounds": [
+      0,
+      35
+    ],
+    "conditional_person_hours": 300,
+    "vulnerability_union_bounds": [
+      30,
+      40
+    ],
+    "missing_native_source_population": null,
+    "missing_population_origins": 3,
+    "partial_known_population_when_all_origins_missing": 0,
+    "native_route_seconds": [
+      1200,
+      2400
+    ],
+    "native_route_threshold_s": 1800,
+    "new_ground_loss_in_native_closure": 40
+  },
+  "clean_report_producers": {
+    "count": 7,
+    "handoff": {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3/report-producer-handoff.json",
+      "sha256": "387f74d284aacfb05ecfd858b25ec895e1c0eff4f67571f7c2385e4d3c1372d3"
+    },
+    "complete_acceptance_handoff": {
+      "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/accepted-p3-handoff.json",
+      "sha256": "85be4e32c4b04c676b705ee32b1a0637a5d99e7ba0869cc7249b15625040024d"
+    }
+  },
+  "public_exposure_demonstration": {
+    "status": "passed",
+    "qualification_receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-public-qualification-evidence/qualification.json",
+      "sha256": "98419997b6ba978a89262d05314b915453fbe1a9e26f3d72bb1748637f157737"
+    },
+    "scenario_id": "fnq_historical_fire_exposure_v1",
+    "run_id": "dhe_87b20b127c738cf1b6d6ef514e21dd6011fb44479ba28fda26efa04d1dab3386",
+    "evidence_mode": "hazard_exposure_screening",
+    "temporal_alignment": "mixed_vintage_declared_scenario",
+    "population_support": "Two native ASGS2021 Mesh Block point-on-surface origins with source counts 94 and observed zero; not all residents of a larger reporting region.",
+    "selected_population": 94,
+    "selected_native_origin_count": 2,
+    "observed_zero_population_origins": 1,
+    "area_summaries": [
+      {
+        "area_type": "MB",
+        "area_code": "30182690000",
+        "geography_version": "ASGS2021",
+        "scenario_population": 94.0,
+        "scenario_population_status": "estimated",
+        "exposed_population_lower": 0.0,
+        "exposed_population_upper": 0.0,
+        "unknown_population": 94.0,
+        "unknown_population_origins": 0
+      },
+      {
+        "area_type": "MB",
+        "area_code": "30184210000",
+        "geography_version": "ASGS2021",
+        "scenario_population": 0.0,
+        "scenario_population_status": "estimated",
+        "exposed_population_lower": 0.0,
+        "exposed_population_upper": 0.0,
+        "unknown_population": 0.0,
+        "unknown_population_origins": 0
+      }
+    ],
+    "selected_object_count": 117,
+    "selected_object_types": {
+      "care_origin": 2,
+      "facility": 5,
+      "road_edge": 110
+    },
+    "admitted_hazard_feature_count": 15,
+    "original_hazard_feature_count": 19,
+    "audited_hazard_exclusions": 4,
+    "source_feature_identity": "feature proxies; no independent incident count inferred",
+    "intersecting_selected_objects": 0,
+    "independent_native_spatial_oracle": {
+      "objects_checked": 117,
+      "valid_xy": true,
+      "method": "Separate native DuckDB Spatial join of exact admitted source Parquet geometries with the frozen selected object identities",
+      "query": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification-evidence/independent-native-exposure-oracle.sql",
+        "sha256": "3d9c325675c8a2f038669cd89591ad4630e11a5e304048553f890a1f411f84e7"
+      },
+      "result": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification-evidence/independent-native-exposure-oracle.stdout",
+        "sha256": "91f4e2ccb8e9d7a89cbb2b5c381ceb5a66b68e3cce40ff1122379b4a89395b88"
+      }
+    },
+    "required_host_ids": [],
+    "infrastructure_dependency_rows": 0,
+    "all_loss_duration_person_hour_route_change_methods": "null/not_applicable",
+    "loss_assertions_made": false,
+    "unknown_scenario_outcome_population": 94,
+    "population_missing_origin_count": 0,
+    "protocol": {
+      "path": "/workspace/scratch/d26a21322449/track04-public-pilot-preparation/frozen-protocol-v2.json",
+      "sha256": "5cc2f248fc7f88fc1c49c29cddd45b22ef66c4a4073e2e76f481ec726fdf4cda"
+    },
+    "protocol_id": "TRACK04_FNQ_HISTORICAL_FIRE_EXPOSURE_V2",
+    "job": {
+      "path": "/workspace/scratch/d26a21322449/track04-public-pilot-preparation/public-exposure-job-v2.json",
+      "sha256": "fbae0bf6b007b21d1464e7876f051e25d0fd98be5950157b6717f665aec3ef45"
+    },
+    "freeze_receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-public-pilot-preparation/pilot-freeze-handoff-v2.json",
+      "sha256": "b1393c3d52e53e2b15c3044929f8481bc93373f7043a1cdc0aa48d7248fbf6d1"
+    },
+    "scientific_projection_sha256": "690783b3c3e710896adbdd8813549c2212612c29baa92d7e4f77face6f866be3",
+    "replay_scientific_projection_sha256": "690783b3c3e710896adbdd8813549c2212612c29baa92d7e4f77face6f866be3",
+    "primary_and_replay_manifest_verification": "passed",
+    "outputs": {
+      "bundle.json": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/bundle.json",
+        "sha256": "3638361082ddabdf8edbf394de06fe4701bb70d5072fa23afe08caa91c0e66a8"
+      },
+      "manifest.json": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/manifest.json",
+        "sha256": "50dd4349013a685365f6f78a52a64e4bc0d4e4e2ef03360300b63392df1fce5f"
+      },
+      "isolation_scenario.parquet": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/isolation_scenario.parquet",
+        "sha256": "b0c3d53abc76730ca97807066fd984b02a0b466017413778546a79cb2c4c40be"
+      },
+      "infrastructure_dependency.parquet": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/infrastructure_dependency.parquet",
+        "sha256": "48ddf5948106d147f74acdc610082f5688b823e7f0a579da580fd22ae5403f1b"
+      },
+      "disaster-origin-evidence.json": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/disaster-origin-evidence.json",
+        "sha256": "af0a9c618bdb502ee808674f13f4b1ae0e4488c022d09bc2d541e1afb32ecf97"
+      },
+      "disaster-exposure-evidence.json": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/disaster-exposure-evidence.json",
+        "sha256": "da83cd139e667a3293140e282b55245a368638982fe9558307e335f9c84dd160"
+      },
+      "disaster-assumption-evidence.json": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/disaster-assumption-evidence.json",
+        "sha256": "806c6a4909cfc398b9d729b5d455b5a52d33717dbe37165ecd6052153b3ef555"
+      },
+      "disaster-scientific-projection.json": {
+        "path": "/workspace/scratch/d26a21322449/track04-public-qualification/disaster-scientific-projection.json",
+        "sha256": "690783b3c3e710896adbdd8813549c2212612c29baa92d7e4f77face6f866be3"
+      }
+    },
+    "interpretation": "No selected object intersects the admitted historical footprints. This is selected-geometry membership, not observed residential exposure, regional hazard absence, current service availability or zero service loss.",
+    "empirical_resilience_validation": false,
+    "publication_performed": false
+  },
+  "review_corrections": [
+    {
+      "kind": "host_selection",
+      "detail": "Exposure-only permits an empty host selection; conditional scenarios require nonempty hosts. Supplied identities stay distinct/nonblank. Native exposure and conditional rejection gates passed."
+    },
+    {
+      "kind": "fixture_only",
+      "detail": "The original missing-population fixture discarded a count fixed by its known native population and sampling weight. The coherent fixture makes the native count and all three allocated origin populations unknown; partial known mass is zero while full totals remain unknown. Production admission guards were unchanged.",
+      "diagnosis": {
+        "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/native-v1/fixture-diagnosis.json",
+        "sha256": "5c3d9cf8a23c628db415a953a0f7f849c0c630d7d1fc3eec505585a1ed464623"
+      },
+      "exact_patch": {
+        "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/native-v1/missing-population-fixture.patch",
+        "sha256": "68cdf7e71e4ddc9532fe8ae9720bae6bf0ad0420f449c092a347786ac3288334"
+      },
+      "prior_failure": {
+        "path": "/workspace/scratch/d26a21322449/track04-analysis-qualification/native-v1/qualification-failure.json",
+        "sha256": "c483f7261e1c1d36ce4c5f5ef188721920203827b288c0abfcd10fbadb9cd109"
+      }
+    }
+  ],
+  "limits": [
+    "P3 completes the bounded source/analysis slice; P4 report acceptance remains active and the whole track is not complete.",
+    "Public analysis is historical exposure only. Conditional new-loss and backup results are synthetic scenario checks, not observed outages or engineering runtime.",
+    "All 117 selected objects are outside the 15 admitted footprints; this does not establish absence of all hazards or population-wide household exposure.",
+    "The 94-person and observed-zero native supports retain their original grain and mixed vintage. No population reweighting or finer health observation is inferred.",
+    "Serving, RAN, backhaul and power topology is not invented. The public dependency table is empty and host selection is empty.",
+    "Mobile/ground/joint loss, route change, duration and person-hours stay unassessed for the public exposure run; unknown outcome mass is not promoted to no loss.",
+    "Source rights/attribution and local-review boundaries remain in provenance. No publication or empirical resilience validation was performed."
+  ],
+  "next_slice": {
+    "slice_id": "TRACK-04-PR-4",
+    "status": "in_progress",
+    "accepted": false
+  },
+  "track_completed": false,
+  "archived": false
+}
