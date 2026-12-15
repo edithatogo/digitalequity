@@ -14,12 +14,19 @@ use std::{
 pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverage_discrepancy"];
 pub const CARE_TABLES: [&str; 2] = ["care_origin", "care_access"];
 pub const CORRIDOR_TABLES: [&str; 3] = ["crash_event", "corridor_risk", "corridor_area_allocation"];
+pub const DISASTER_TABLES: [&str; 4] = [
+    "hazard_extent",
+    "outage_event",
+    "infrastructure_dependency",
+    "isolation_scenario",
+];
 
 fn owned_tables() -> impl Iterator<Item = &'static str> {
     CONNECTIVITY_TABLES
         .into_iter()
         .chain(CARE_TABLES)
         .chain(CORRIDOR_TABLES)
+        .chain(DISASTER_TABLES)
 }
 
 pub fn schema() -> &'static Value {
@@ -31,6 +38,7 @@ pub fn schema() -> &'static Value {
             include_str!("../contracts/track-01/0.1.0/schema.json"),
             include_str!("../contracts/track-02/0.1.0/schema.json"),
             include_str!("../contracts/track-03/0.1.0/schema.json"),
+            include_str!("../contracts/track-04/0.1.0/schema.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, definition) in extension["$defs"].as_object().unwrap() {
@@ -70,6 +78,7 @@ pub fn catalogue() -> &'static Value {
             include_str!("../contracts/track-01/0.1.0/catalogue.json"),
             include_str!("../contracts/track-02/0.1.0/catalogue.json"),
             include_str!("../contracts/track-03/0.1.0/catalogue.json"),
+            include_str!("../contracts/track-04/0.1.0/catalogue.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, table) in extension["tables"].as_object().unwrap() {
@@ -404,21 +413,26 @@ pub fn validate(bundle: &Value) -> Result<()> {
                 ("observed_start", "observed_end"),
             ] {
                 if let (Some(a), Some(b)) = (row[start].as_str(), row[end].as_str()) {
-                    let increasing = if start == "observed_start" {
-                        let first = chrono::DateTime::parse_from_rfc3339(a)?;
-                        let last = chrono::DateTime::parse_from_rfc3339(b)?;
-                        if name == "crash_event"
-                            && row["time_basis"] == "source_timestamp"
-                            && row["period_type"] == "instant"
-                            && row["date_precision"] == "second"
-                        {
-                            last == first
+                    // Shared validity fields are dates; dependency validity is
+                    // timestamped. Text ordering loses subsecond/offset meaning.
+                    let increasing =
+                        if schema()["$defs"][name]["properties"][start]["format"] == "date" {
+                            chrono::NaiveDate::parse_from_str(b, "%Y-%m-%d")?
+                                > chrono::NaiveDate::parse_from_str(a, "%Y-%m-%d")?
                         } else {
-                            last > first
-                        }
-                    } else {
-                        b > a
-                    };
+                            let first = chrono::DateTime::parse_from_rfc3339(a)?;
+                            let last = chrono::DateTime::parse_from_rfc3339(b)?;
+                            if start == "observed_start"
+                                && name == "crash_event"
+                                && row["time_basis"] == "source_timestamp"
+                                && row["period_type"] == "instant"
+                                && row["date_precision"] == "second"
+                            {
+                                last == first
+                            } else {
+                                last > first
+                            }
+                        };
                     ensure!(increasing, "{name}: invalid half-open date interval");
                 }
             }
@@ -552,6 +566,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
     validate_connectivity(bundle, &runs)?;
     validate_care(bundle)?;
     crate::corridor_contracts::validate(bundle)?;
+    crate::disaster_contracts::validate(bundle)?;
     Ok(())
 }
 
@@ -1517,6 +1532,57 @@ mod tests {
             error.contains("physical alias is not in the admitted graph"),
             "{error}"
         );
+    }
+
+    #[test]
+    fn disaster_fixture_composes_with_shared_care_origins_and_provenance() {
+        let bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+        validate(&bundle).unwrap();
+    }
+
+    #[test]
+    fn validity_timestamps_compare_instants_with_subseconds_and_offsets() {
+        for start in ["2026-07-01T00:00:00Z", "2026-07-01T10:00:00+10:00"] {
+            let mut bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+            let row = &mut bundle["tables"]["infrastructure_dependency"]["rows"][0];
+            row["valid_from"] = json!(start);
+            row["valid_to"] = json!("2026-07-01T00:00:00.500Z");
+            validate(&bundle).unwrap();
+        }
+    }
+
+    #[test]
+    fn validity_timestamps_reject_equivalent_and_reversed_instants() {
+        for (start, end) in [
+            ("2026-07-01T00:00:00Z", "2026-07-01T10:00:00+10:00"),
+            ("2026-07-01T00:00:00.500Z", "2026-07-01T00:00:00Z"),
+            ("2026-07-01T00:00:01Z", "2026-07-01T10:00:00+10:00"),
+        ] {
+            let mut bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+            let row = &mut bundle["tables"]["infrastructure_dependency"]["rows"][0];
+            row["valid_from"] = json!(start);
+            row["valid_to"] = json!(end);
+            let error = validate(&bundle).unwrap_err().to_string();
+            assert!(error.contains("invalid half-open date interval"), "{error}");
+        }
+    }
+
+    #[test]
+    fn shared_validity_dates_remain_date_only_and_half_open() {
+        for table in ["area", "radio_site", "radio_transmitter", "facility"] {
+            for (end, valid) in [
+                ("2026-07-02", true),
+                ("2026-07-01", false),
+                ("2026-06-30", false),
+            ] {
+                let mut bundle =
+                    parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap();
+                let row = &mut bundle["tables"][table]["rows"][0];
+                row["valid_from"] = json!("2026-07-01");
+                row["valid_to"] = json!(end);
+                assert_eq!(validate(&bundle).is_ok(), valid, "{table}: {end}");
+            }
+        }
     }
 
     #[test]

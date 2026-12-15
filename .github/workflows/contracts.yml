@@ -35,6 +35,7 @@ jobs:
           python -m unittest discover -s tests -p test_connectivity_contracts.py
           python -m unittest discover -s tests -p test_care_contracts.py
           python -m unittest discover -s tests -p test_corridor_contracts.py
+          python -m unittest discover -s tests -p test_disaster_contracts.py
           DHE_BINARY=target/debug/dhe python tools/check_rust_contracts.py
 
 # Full GDAL/PROJ/DuckDB/OSRM acceptance is a separately pinned qualification.

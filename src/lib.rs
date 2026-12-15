@@ -13,6 +13,7 @@ pub mod corridor_import;
 pub mod corridor_report;
 pub mod covariates;
 pub mod coverage;
+pub mod disaster_contracts;
 pub mod geography;
 pub mod interventions;
 pub mod offline;

@@ -1,0 +1,73 @@
+{
+  "source_kind": "project_authored_independent_arithmetic",
+  "population": {
+    "X": 40,
+    "Y": 35,
+    "Z": 25
+  },
+  "baseline_route_minutes": {
+    "X": 20,
+    "Y": 40,
+    "Z": 15
+  },
+  "conditional": {
+    "total": 100,
+    "mobile_lower": 75,
+    "mobile_upper": 75,
+    "ground_lower": 35,
+    "ground_upper": 35,
+    "joint_lower": 35,
+    "joint_upper": 35,
+    "unknown": 0
+  },
+  "incomplete": {
+    "total": 100,
+    "mobile_lower": 40,
+    "mobile_upper": 75,
+    "ground_lower": 35,
+    "ground_upper": 35,
+    "joint_lower": 0,
+    "joint_upper": 35,
+    "unknown": 35
+  },
+  "exposure_only": {
+    "exposed_population": 75,
+    "loss_fields": null,
+    "unknown": 100
+  },
+  "grid_backup_seconds": {
+    "ten_hours": 36000,
+    "four_hours": 14400,
+    "result": 21600,
+    "eight_hours": 28800,
+    "twelve_hours": 43200,
+    "sixteen_hours": 57600,
+    "zero_result": 0,
+    "four_hour_result": 14400,
+    "population": 75,
+    "person_hours": 300
+  },
+  "raw_duration": {
+    "hh:mm_02:21": 8460,
+    "untagged_2.21": null
+  },
+  "overlapping_vulnerability": {
+    "origin_population": 40,
+    "older_alone": 20,
+    "chronic_condition": 30,
+    "union_lower": 30,
+    "union_upper": 40
+  },
+  "raster_contract_only": {
+    "wet": 1,
+    "dry": 1,
+    "cloud": 1,
+    "no_data": 1,
+    "wet_share_total": 0.25,
+    "dry_share_total": 0.25,
+    "unknown_share_total": 0.5,
+    "wet_share_valid": 0.5
+  },
+  "provider_reports": 2,
+  "documented_common_events": 1
+}

@@ -762,7 +762,7 @@
       "id": "TRACK-04-PR-1",
       "track_id": "TRACK-04",
       "title": "TRACK-04-PR-1: Hazard, outage and scenario contracts",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "GATE-ARCH-01",
         "TRACK-00-PR-1"

@@ -1,0 +1,313 @@
+{
+  "schema_version": "0.1.0",
+  "adopted_shared_tables": [
+    "source_release",
+    "run_manifest",
+    "area",
+    "area_crosswalk",
+    "population",
+    "covariate",
+    "classification",
+    "coverage_domain",
+    "coverage_prediction",
+    "radio_site",
+    "radio_transmitter",
+    "intervention",
+    "road_edge",
+    "route_time",
+    "facility"
+  ],
+  "adopted_owned_tables": [
+    "care_origin"
+  ],
+  "tables": {
+    "hazard_extent": {
+      "primary_key": [
+        "source_release_id",
+        "hazard_id",
+        "feature_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "raster_asset_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": true,
+      "measures": [
+        {
+          "value": "scenario_horizon_year",
+          "status": "scenario_horizon_year_status"
+        },
+        {
+          "value": "annual_exceedance_probability",
+          "status": "annual_exceedance_probability_status"
+        },
+        {
+          "value": "severity_value",
+          "status": "severity_value_status"
+        },
+        {
+          "value": "native_resolution_m",
+          "status": "native_resolution_m_status"
+        },
+        {
+          "value": "coordinate_accuracy_m",
+          "status": "coordinate_accuracy_m_status"
+        }
+      ]
+    },
+    "outage_event": {
+      "primary_key": [
+        "source_release_id",
+        "provider_outage_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": true,
+      "measures": [
+        {
+          "value": "weather_related",
+          "status": "weather_related_status"
+        },
+        {
+          "value": "outage_duration_s",
+          "status": "outage_duration_s_status"
+        },
+        {
+          "value": "reported_duration_s",
+          "status": "reported_duration_s_status"
+        },
+        {
+          "value": "affected_services",
+          "status": "affected_services_status"
+        }
+      ]
+    },
+    "infrastructure_dependency": {
+      "primary_key": [
+        "dependency_version",
+        "dependency_edge_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        }
+      ],
+      "geometry_type": "LineString",
+      "nullable_geometry": true,
+      "measures": [
+        {
+          "value": "backup_duration_lower_s",
+          "status": "backup_duration_lower_s_status"
+        },
+        {
+          "value": "backup_duration_upper_s",
+          "status": "backup_duration_upper_s_status"
+        }
+      ]
+    },
+    "isolation_scenario": {
+      "primary_key": [
+        "isolation_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": false,
+      "measures": [
+        {
+          "value": "baseline_population",
+          "status": "baseline_population_status"
+        },
+        {
+          "value": "scenario_population",
+          "status": "scenario_population_status"
+        },
+        {
+          "value": "partial_known_population",
+          "status": "partial_known_population_status"
+        },
+        {
+          "value": "exposed_population_lower",
+          "status": "exposed_population_lower_status"
+        },
+        {
+          "value": "exposed_population_upper",
+          "status": "exposed_population_upper_status"
+        },
+        {
+          "value": "mobile_loss_lower",
+          "status": "mobile_loss_lower_status"
+        },
+        {
+          "value": "mobile_loss_upper",
+          "status": "mobile_loss_upper_status"
+        },
+        {
+          "value": "ground_route_loss_lower",
+          "status": "ground_route_loss_lower_status"
+        },
+        {
+          "value": "ground_route_loss_upper",
+          "status": "ground_route_loss_upper_status"
+        },
+        {
+          "value": "joint_isolation_lower",
+          "status": "joint_isolation_lower_status"
+        },
+        {
+          "value": "joint_isolation_upper",
+          "status": "joint_isolation_upper_status"
+        },
+        {
+          "value": "unknown_population",
+          "status": "unknown_population_status"
+        },
+        {
+          "value": "comparable_route_population",
+          "status": "comparable_route_population_status"
+        },
+        {
+          "value": "mobile_outage_duration_lower_s",
+          "status": "mobile_outage_duration_lower_s_status"
+        },
+        {
+          "value": "mobile_outage_duration_upper_s",
+          "status": "mobile_outage_duration_upper_s_status"
+        },
+        {
+          "value": "conditional_person_hours_lower",
+          "status": "conditional_person_hours_lower_status"
+        },
+        {
+          "value": "conditional_person_hours_upper",
+          "status": "conditional_person_hours_upper_status"
+        },
+        {
+          "value": "vulnerability_union_lower",
+          "status": "vulnerability_union_lower_status"
+        },
+        {
+          "value": "vulnerability_union_upper",
+          "status": "vulnerability_union_upper_status"
+        },
+        {
+          "value": "mean_route_change_s",
+          "status": "mean_route_change_s_status"
+        }
+      ],
+      "unique_keys": [
+        [
+          "run_id",
+          "scenario_id",
+          "area_type",
+          "area_code",
+          "geography_version",
+          "service_id",
+          "access_threshold_s",
+          "vulnerability_stratum"
+        ]
+      ]
+    }
+  }
+}
