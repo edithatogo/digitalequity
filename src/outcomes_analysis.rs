@@ -5,12 +5,60 @@ use crate::{
     runtime::{Context, FileRef, run_tool, sha256_file},
 };
 use anyhow::{Context as _, Result, ensure};
-use serde::{Deserialize, Serialize};
+use serde::{Deserialize, Deserializer, Serialize, de};
 use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fs,
 };
+
+// JSON Schema integers include integral decimal/exponent tokens. Decode only
+// the typed field, leaving the exact external design and its registration
+// unchanged. Test integer tokens before f64 so full-width integers stay exact.
+fn deserialize_integral_u64<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<u64, D::Error> {
+    let number = serde_json::Number::deserialize(deserializer)?;
+    if let Some(value) = number.as_u64() {
+        return Ok(value);
+    }
+    let value = number
+        .as_f64()
+        .ok_or_else(|| de::Error::custom("expected a nonnegative integral number"))?;
+    // u64::MAX rounds up to 2^64 in f64, which must remain excluded.
+    if value.is_finite() && value.fract() == 0.0 && (0.0..u64::MAX as f64).contains(&value) {
+        Ok(value as u64)
+    } else {
+        Err(de::Error::custom("expected an integral number within u64"))
+    }
+}
+
+fn deserialize_integral_usize<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<usize, D::Error> {
+    usize::try_from(deserialize_integral_u64(deserializer)?).map_err(de::Error::custom)
+}
+
+fn deserialize_integral_i64<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> std::result::Result<i64, D::Error> {
+    let number = serde_json::Number::deserialize(deserializer)?;
+    if let Some(value) = number.as_i64() {
+        return Ok(value);
+    }
+    let value = number
+        .as_f64()
+        .ok_or_else(|| de::Error::custom("expected an integral number"))?;
+    // The negative endpoint is exact; positive 2^63 is outside i64.
+    if value.is_finite()
+        && value.fract() == 0.0
+        && (i64::MIN as f64..i64::MAX as f64).contains(&value)
+    {
+        Ok(value as i64)
+    } else {
+        Err(de::Error::custom("expected an integral number within i64"))
+    }
+}
 
 #[derive(Clone, Debug, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
@@ -31,7 +79,7 @@ pub(crate) struct Unit {
 pub(crate) struct Sensitivity {
     pub id: String,
     pub kind: String,
-    #[serde(default)]
+    #[serde(default, deserialize_with = "deserialize_integral_i64")]
     pub shift_periods: i64,
     pub threshold: Option<f64>,
     #[serde(default)]
@@ -60,16 +108,24 @@ pub(crate) struct Design {
     pub event_time_unit: String,
     pub estimand_id: String,
     pub effect_unit: String,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub minimum_pre_periods: usize,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub minimum_post_periods: usize,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub minimum_clusters: usize,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub minimum_treated_clusters: usize,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub minimum_control_clusters: usize,
     pub control_group: String,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub anticipation: usize,
     pub treatment_alignment: String,
     pub inference: String,
+    #[serde(deserialize_with = "deserialize_integral_usize")]
     pub bootstrap_iterations: usize,
+    #[serde(deserialize_with = "deserialize_integral_u64")]
     pub seed: u64,
     pub alpha: f64,
     pub periods: Vec<Period>,
@@ -1113,6 +1169,149 @@ mod tests {
             json!({"tables":{"source_release":{"rows":[{"access_status":"synthetic"}]},"outcome_panel":{"rows":outcomes},"exposure_panel":{"rows":exposures}}}),
             d,
         )
+    }
+
+    #[test]
+    fn integral_design_spellings_preserve_the_typed_design_and_assessment() {
+        let (bundle, design) = fixture();
+        let original = serde_json::to_value(&design).unwrap();
+        let mut decimal = original.clone();
+        for field in [
+            "minimum_pre_periods",
+            "minimum_post_periods",
+            "minimum_clusters",
+            "minimum_treated_clusters",
+            "minimum_control_clusters",
+            "anticipation",
+            "bootstrap_iterations",
+            "seed",
+        ] {
+            decimal[field] = json!(original[field].as_u64().unwrap() as f64);
+        }
+        for sensitivity in decimal["sensitivities"].as_array_mut().unwrap() {
+            sensitivity["shift_periods"] =
+                json!(sensitivity["shift_periods"].as_i64().unwrap() as f64);
+        }
+        let parsed: Design = serde_json::from_value(decimal.clone()).unwrap();
+        validate_design(&parsed).unwrap();
+        assert_eq!(serde_json::to_value(&parsed).unwrap(), original);
+        assert_eq!(
+            serde_json::to_value(assess(&bundle, &parsed, None).unwrap()).unwrap(),
+            serde_json::to_value(assess(&bundle, &design, None).unwrap()).unwrap()
+        );
+        // Deserializing the typed copy must not normalize the raw registration.
+        assert!(decimal["minimum_pre_periods"].is_f64());
+        let exponent = serde_json::to_string(&original)
+            .unwrap()
+            .replace("\"minimum_pre_periods\":3", "\"minimum_pre_periods\":3e0")
+            .replace("\"shift_periods\":-1", "\"shift_periods\":-1e0")
+            .replace("\"shift_periods\":1", "\"shift_periods\":1e0");
+        let parsed: Design = serde_json::from_str(&exponent).unwrap();
+        assert_eq!(serde_json::to_value(parsed).unwrap(), original);
+    }
+
+    #[test]
+    fn integral_design_numbers_preserve_full_width_tokens_and_reject_bad_bounds() {
+        #[derive(Deserialize)]
+        struct Unsigned(#[serde(deserialize_with = "deserialize_integral_u64")] u64);
+        #[derive(Deserialize)]
+        struct Signed(#[serde(deserialize_with = "deserialize_integral_i64")] i64);
+        assert_eq!(
+            serde_json::from_str::<Unsigned>("18446744073709551615")
+                .unwrap()
+                .0,
+            u64::MAX
+        );
+        assert_eq!(
+            serde_json::from_str::<Signed>("9223372036854775807")
+                .unwrap()
+                .0,
+            i64::MAX
+        );
+        assert_eq!(
+            serde_json::from_str::<Signed>("-9223372036854775808")
+                .unwrap()
+                .0,
+            i64::MIN
+        );
+        assert_eq!(
+            serde_json::from_str::<Unsigned>("18446744073709549568.0")
+                .unwrap()
+                .0,
+            u64::MAX - 2047
+        );
+        assert_eq!(
+            serde_json::from_str::<Signed>("-9223372036854775808.0")
+                .unwrap()
+                .0,
+            i64::MIN
+        );
+        for input in ["1.5", "true", "null", "\"1\"", "[]", "{}", "1e400"] {
+            assert!(serde_json::from_str::<Unsigned>(input).is_err(), "{input}");
+            assert!(serde_json::from_str::<Signed>(input).is_err(), "{input}");
+        }
+        for input in ["-1", "-1.0", "18446744073709551616.0"] {
+            assert!(serde_json::from_str::<Unsigned>(input).is_err(), "{input}");
+        }
+        for input in [
+            "9223372036854775808",
+            "9223372036854775808.0",
+            "-9223372036854777856.0",
+        ] {
+            assert!(serde_json::from_str::<Signed>(input).is_err(), "{input}");
+        }
+        for value in [f64::NAN, f64::INFINITY, f64::NEG_INFINITY] {
+            let number = de::value::F64Deserializer::<de::value::Error>::new(value);
+            assert!(deserialize_integral_u64(number).is_err());
+            let number = de::value::F64Deserializer::<de::value::Error>::new(value);
+            assert!(deserialize_integral_i64(number).is_err());
+        }
+        let mut value = serde_json::to_value(fixture().1).unwrap();
+        value["seed"] = json!(u64::MAX);
+        assert_eq!(
+            serde_json::from_value::<Design>(value).unwrap().seed,
+            u64::MAX
+        );
+    }
+
+    #[test]
+    fn integral_design_spellings_cannot_weaken_existing_gates() {
+        let original = serde_json::to_value(fixture().1).unwrap();
+        for (field, too_small) in [
+            ("minimum_pre_periods", 2.0),
+            ("minimum_post_periods", 1.0),
+            ("minimum_clusters", 19.0),
+            ("minimum_treated_clusters", 4.0),
+            ("minimum_control_clusters", 4.0),
+            ("bootstrap_iterations", 198.0),
+        ] {
+            let mut value = original.clone();
+            value[field] = json!(too_small);
+            let design: Design = serde_json::from_value(value).unwrap();
+            assert!(validate_design(&design).is_err(), "{field}");
+        }
+        for field in [
+            "minimum_pre_periods",
+            "minimum_post_periods",
+            "minimum_clusters",
+            "minimum_treated_clusters",
+            "minimum_control_clusters",
+            "anticipation",
+            "bootstrap_iterations",
+            "seed",
+        ] {
+            for invalid in [json!(-1), json!(3.5), json!(true), json!(2_f64.powi(64))] {
+                let mut value = original.clone();
+                value[field] = invalid;
+                assert!(serde_json::from_value::<Design>(value).is_err(), "{field}");
+            }
+        }
+        for (index, shift) in [(0, 0.0), (0, -10.0), (1, 0.0), (1, 10.0)] {
+            let mut value = original.clone();
+            value["sensitivities"][index]["shift_periods"] = json!(shift);
+            let design: Design = serde_json::from_value(value).unwrap();
+            assert!(validate_design(&design).is_err());
+        }
     }
 
     #[test]

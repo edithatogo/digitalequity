@@ -1,0 +1,23 @@
+{
+  "schema_validation": "passed",
+  "change": {
+    "minimum_pre_periods": "3 -> 3.0; identical mathematical integer"
+  },
+  "command": [
+    "/tmp/digitalequity-track06/dhe-main-delivered",
+    "--runtime",
+    "/tmp/digitalequity-track06/runtime.analysis.json",
+    "--offline",
+    "outcomes",
+    "estimate",
+    "--manifest",
+    "/tmp/digitalequity-track06-review-estimator-20261215/decimal-job.json",
+    "--design",
+    "/tmp/digitalequity-track06-review-estimator-20261215/decimal-design.json",
+    "--output",
+    "/tmp/digitalequity-track06-review-estimator-20261215/decimal-output"
+  ],
+  "returncode": 1,
+  "stdout": "",
+  "stderr": "{\"error\":\"invalid type: floating point `3.0`, expected usize\",\"status\":\"failed\"}\n"
+}

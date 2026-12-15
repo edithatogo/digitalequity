@@ -1,0 +1,95 @@
+{
+  "schema_version": "track06-review-native-build-1",
+  "status": "passed",
+  "source": {
+    "code_commit": "f5ad4f083a83ab585f4fa515d338f36917102d3b",
+    "source_tree": "87a5d2758ce54b7b892603ea4e2d8a57d667b9fe",
+    "working_tree_clean": true
+  },
+  "binary": {
+    "path": "/tmp/digitalequity-track06-archive/dhe-review-final",
+    "sha256": "ed691a6cc2e495ab4eaa817d3d91196b85ba88223c7f47da08057d0a7881e897"
+  },
+  "build_log": {
+    "path": "/tmp/digitalequity-track06-archive/final-native-build.log",
+    "sha256": "b553311ca17c5e150abf149fa8235f75db32dbc88ddfb233e29fc69d9ec06183"
+  },
+  "runtime": {
+    "path": "/tmp/digitalequity-track06/runtime.analysis.json",
+    "sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261"
+  },
+  "qualified_manifests": [
+    {
+      "path": "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/integer-estimate/manifest.json",
+      "sha256": "7afde9607364293dd25bee713903244763191c3f368103359d3a35695232def8",
+      "code_commit": "f5ad4f083a83ab585f4fa515d338f36917102d3b",
+      "build_source_dirty": false,
+      "network_mode": "offline"
+    },
+    {
+      "path": "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/decimal-report/manifest.json",
+      "sha256": "4b68b00d41467e102ed028c43f4cfdb0be230a8074dcefa6175bd108f8f5d0fe",
+      "code_commit": "f5ad4f083a83ab585f4fa515d338f36917102d3b",
+      "build_source_dirty": false,
+      "network_mode": "offline"
+    },
+    {
+      "path": "/tmp/digitalequity-track06-archive/native-report-final/outputs/synthetic-baseline/manifest.json",
+      "sha256": "0d3ca9fb5d07a33519fd3512445141c93d90083c44d771d01a46cfb0bc2d1c17",
+      "code_commit": "f5ad4f083a83ab585f4fa515d338f36917102d3b",
+      "build_source_dirty": false,
+      "network_mode": "offline"
+    },
+    {
+      "path": "/tmp/digitalequity-track06-archive/native-report-final/outputs/bounded-public-feasibility/manifest.json",
+      "sha256": "bb6afaf804966a60482ac0af0aa28ad24d6362b97275cd477216bf750957d333",
+      "code_commit": "f5ad4f083a83ab585f4fa515d338f36917102d3b",
+      "build_source_dirty": false,
+      "network_mode": "offline"
+    }
+  ],
+  "source_files": {
+    "src/care_access.rs": "63ff2c9db56c03fdf2bcbca2713ccbbc2da666395f407a4cb871f66d3341f9a5",
+    "src/care_import.rs": "3efe0ac9836bddb4f621838bcded3e87777412c43f9a7efa0485d03135a44ec2",
+    "src/care_origins.rs": "fbb6c949ba9e0527f29b4b251206be65ce7b9a335d10a24ddeb18e5c4e4930b0",
+    "src/care_report.rs": "bdbb374ee230c9914fbf330739494b9bcf791b309c3297ab70d9a858ff9dfbb3",
+    "src/classification.rs": "6e0b92d10d839fca78e1a5f9faea0b06ef0d63f9486c39df331b1ff39573a2b7",
+    "src/connectivity_compare.rs": "01698abf01df9681689954afa4b1ea99289595940f8da1170c8f477692f0a2ba",
+    "src/connectivity_import.rs": "b5b1ba42a4ee423e9e51681ff5a99efbb980418663f31f1225ec001131a8899e",
+    "src/connectivity_report.rs": "52bc5bf988e462962bbe49bfd7c83a3874d6d9345d9e1b3f2b9c2998502b7ccd",
+    "src/contracts.rs": "1c80478d25eb40b058b5f6271eb59ac07de4958ec7325ed99eb2d076845eabb0",
+    "src/corridor_analysis.rs": "6c4017b6a43a43f66d222481b6c2e84025f8360de0038ec9df5fad2fcd16185b",
+    "src/corridor_contracts.rs": "e4fc1e9291f0c2cf8fb7b41c140d95b5b254f0884d76cff7a1043d205524dbf5",
+    "src/corridor_import.rs": "96b9cee3684dd2ea6cc99839aa7ec8da8f163984e284e9538099d189809a42e5",
+    "src/corridor_report.rs": "17fe59463ad34758eeb9cafe565259294db42227da0b205e1fd01bfc5aa0a923",
+    "src/covariates.rs": "12394eb7dd6407d8b579c711bfa2103cb49b6612d2c343633d31a20324e658ff",
+    "src/coverage.rs": "7056a4d996a04dc981214270d761543c12c79dbf757e0fe5649e356e72acb8af",
+    "src/disaster_analysis.rs": "5c899bcfe20bf999e9c5d3d1f85c8da5ead0f553ae3b2f8a31c719d7d351b81f",
+    "src/disaster_contracts.rs": "baf960424b4d9f12963e2ea33a06b8610c2145e778c20ab18bb835b018fdb90e",
+    "src/disaster_report.rs": "3ac4f6003ff3570b9bf6c77dbcf8b7ea6a6ab18f30c246f1c710d5b0f4bc624d",
+    "src/geography.rs": "eb25af26b23585b88e2524f2972383f2991c4ce5a53794ac58cc902e5e2b2f3d",
+    "src/hazard_import.rs": "cff98620d2d04fd6f09377d2f9b9c4e43bd9ebe55838c6712903541dcf2db61c",
+    "src/indoor_analysis.rs": "080b46cbe47c2ef64940e8b21bd57d124e2eda7752546abdb3ea35b9a5619a06",
+    "src/indoor_contracts.rs": "7ad72130c604a6bc4e15842054ec311a5f169b956d19ee7a204cd79b02b002b8",
+    "src/indoor_import.rs": "fa972b21c01fbaa0359417237b09abb25a434e658c3b7c79b9605511a0795154",
+    "src/indoor_report.rs": "8f6c26a06aac20e09550ebefcddb530dfaa6dcab4b1086941faa758c7389ad9e",
+    "src/indoor_validate.rs": "b2e706dadcee199e0db914c7b989bd3fd282bcc418b8122cda40f5afd063292d",
+    "src/interventions.rs": "bd41114abb1bc89ce99d4f0d1f4b3d7a7e1dbeaa375f7738dd8b418c9863495e",
+    "src/lib.rs": "73253e7dc44602b906cf28277dab934753b90b9d4d2a4fcfdd50253c0b9ea7d9",
+    "src/main.rs": "dc288e245f5622e09d3c0522d56945795adb9577c88ad1f7ecf31ea09a0ec0c0",
+    "src/offline.rs": "2db1aa7dfee13e48aa2e72a08ebcce069040af4df9c3db4951116da6e595904c",
+    "src/outcomes_analysis.rs": "b12cd08822055131bf3d852a4c2828fcedc61377ffe1939fa2eb48c816a5976f",
+    "src/outcomes_contracts.rs": "2ecff732a1c017c9eef79e61e64617491e964462822d24b4c1e65614a8d519e7",
+    "src/outcomes_import.rs": "74a2791e3b331cfaf621a076ec79b2b9d976ecd5e05cea2f35dc0152ed33f65c",
+    "src/outcomes_panel.rs": "4a42ecf68b90ef5a81c4d8bfb2b636d5a67c31c25c0cbdffea3652eec4d2107a",
+    "src/outcomes_report.rs": "98b674f8bc251f31f68afef5ef161703466b136b09027a8842d94364f2d1a297",
+    "src/radio.rs": "770e49eef798f007b6a834bd1716a16bdae41d58db080f7ebf0cfdf217b779cd",
+    "src/route.rs": "cab9c7fbc8ceb122c21c368be3fa2b8142cbbf9a77bc5856af913c824bb34fa8",
+    "src/runtime.rs": "56933adf8b42c90b0aa18599e5a403c6f436ced39a9ae146a46831ac5b4f4626"
+  },
+  "test_files": {
+    "tests/qualify_outcomes_design_numbers.py": "2b5c2f0944427301d11b5b4f633c4683be604bd12a9886358d4343d714015d19",
+    "tests/qualify_outcomes_report.py": "6918d687597b7d2a73fb6fe04e764b2b6c14a0863c31c5d3208e86d4545ad828"
+  },
+  "meaning": "Clean local code build and fresh native tests. GitHub delivery is recorded separately."
+}

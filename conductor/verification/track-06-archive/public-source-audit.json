@@ -1,0 +1,291 @@
+{
+  "status": "passed",
+  "reviewed_main": "5577159d3d9f53df6195dfdb9b0b5c9e7e49a726",
+  "method": "Independent stdlib CSV/ZIP reading of original AIHW records; production extraction helper not imported or invoked. Exact canonical values, numeric companions, native periods, report selection and unknown exposure states checked.",
+  "original_zip": {
+    "path": "/tmp/digitalequity-track06/sources/aihw/pph-2017-2024-csv.zip",
+    "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332"
+  },
+  "original_member_sha256": "0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638",
+  "original_csv_records": 868000,
+  "original_records_selected_by_canonical_links": 56,
+  "canonical_rows_compared": 42,
+  "numeric_components_compared": 126,
+  "report_rows": 14,
+  "unknown_exposure_rows": 14,
+  "causal_estimate_rows": 0,
+  "import_bundle_sha256": "4447d3501f5b2ce0db3a55ad8d6dea9f76a944d77671506c57fd44351393e4f4",
+  "received_main_report_summary_sha256": "f272716854d296fb98212807e008bab168b3e220a5fd09479897cc8ab8f00e35",
+  "source_receipts_verified": [
+    {
+      "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d",
+      "source_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5"
+    },
+    {
+      "source_release_id": "abs_sa3_2021_cairns_pair_recovered_20261215",
+      "source_sha256": "64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8",
+      "terms_sha256": "510f865ed5a69b8612fc0049495862768ab767e44d73f51f32cc202bfdcad117"
+    }
+  ],
+  "source_files": {
+    "src/outcomes_import.rs": "74a2791e3b331cfaf621a076ec79b2b9d976ecd5e05cea2f35dc0152ed33f65c",
+    "src/outcomes_panel.rs": "4a42ecf68b90ef5a81c4d8bfb2b636d5a67c31c25c0cbdffea3652eec4d2107a",
+    "src/outcomes_report.rs": "1458d3517f33845ff19520c78c454d0510221378d44601f7c0f8cadf5b7abd98",
+    "tools/outcomes_source_extract.py": "2c548d328b02bf53ad83d5df8cb5d285d162816d3c633d1dd5a38be4b041d93b"
+  },
+  "observations": [
+    {
+      "area": "30601",
+      "period": "2017\u201318",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2018\u201319",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2019\u201320",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2020\u201321",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2021\u201322",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2022\u201323",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2023\u201324",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2017\u201318",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2018\u201319",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2019\u201320",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2020\u201321",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2021\u201322",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2022\u201323",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2023\u201324",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2017\u201318",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2018\u201319",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2019\u201320",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2020\u201321",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2021\u201322",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2022\u201323",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30601",
+      "period": "2023\u201324",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2017\u201318",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2018\u201319",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2019\u201320",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2020\u201321",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2021\u201322",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2022\u201323",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2023\u201324",
+      "measure": "count",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2017\u201318",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2018\u201319",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2019\u201320",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2020\u201321",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2021\u201322",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2022\u201323",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2023\u201324",
+      "measure": "crude_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2017\u201318",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2018\u201319",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2019\u201320",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2020\u201321",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2021\u201322",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2022\u201323",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    },
+    {
+      "area": "30602",
+      "period": "2023\u201324",
+      "measure": "direct_standardised_rate",
+      "matched_original_components": 3
+    }
+  ]
+}

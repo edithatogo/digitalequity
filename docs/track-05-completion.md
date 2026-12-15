@@ -117,3 +117,14 @@ geographies, source releases, measured materials/occupancy or detailed terrain
 requires fresh source admission and relevant qualification. Nationwide calibrated
 service estimates, individual health inference, clinical readiness and a custom
 RF propagation engine remain outside the completed scope.
+
+## Dated status supersession — 15 December 2026
+
+The opening status paragraph records the Track 05 implementation closeout. Track
+05 was subsequently [reviewed and archived](reviews/track-05-archive-review.md).
+Track 06 has now been [implemented](track-06-completion.md) and
+[reviewed for archival](reviews/track-06-archive-review.md); its
+[archived records](../conductor/archive/track_06_intervention_outcomes_20261214/index.md)
+supersede the earlier description of Track 06 as planned. This note updates
+navigation and lifecycle only; the historical Track 05 source, scenario and
+qualification facts above remain unchanged.

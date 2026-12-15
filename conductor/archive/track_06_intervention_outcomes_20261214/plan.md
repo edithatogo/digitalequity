@@ -1,6 +1,6 @@
 # TRACK-06 execution plan
 
-**[x] Completed.** Four ordered implementation slices. The user authorised implementation after Track05 archival; all foundation prerequisites are accepted. Follow [the shared workflow](../../workflow.md).
+**[x] Completed, reviewed and archived.** Four ordered implementation slices retain their original completion evidence. The user authorised implementation after Track05 archival; all foundation prerequisites are accepted. Follow [the shared workflow](../../workflow.md).
 
 ## Phase 1 — TRACK-06-PR-1: Panel and estimand contracts
 
@@ -54,6 +54,12 @@
 
 **Checkpoint:** [P4 completion](../../verification/track-06/p4-completion.json) records 19 native consumer cases plus the separately qualified public report, including multiline CSV round-trip, passive HTML, exact support/estimate binding and deterministic replay. The [track completion receipt](../../verification/track-06-completion.json) reconciles all four phases. Engineering is complete; the public result is non-estimable and no human scientific acceptance is asserted.
 
+## Phase: Review Fixes — 15 December 2026
+
+- [x] Task: Apply formal archive-review findings: accept equivalent integral JSON design spellings in execution, verify estimate/report parity and original design provenance, reconcile current product/source documentation, and preserve research follow-ons and historical qualification during archival.
+
+**Review checkpoint:** Code corrections are committed through `f5ad4f083a83ab585f4fa515d338f36917102d3b`. The [formal review](../../../docs/reviews/track-06-archive-review.md) and [review receipt](../../verification/track-06-archive-review.json) record 236 Rust tests, 16 numeric-design native commands and 28 report cases on the final clean executable, plus independent estimator and source checks. Nested sensitivity support, frozen inference options and wide-interval precision are verified. Original qualification files and scientific prerequisites remain unchanged.
+
 ## Rollout and rollback
 
 Merge the four slices in dependency order after review. Begin with source/panel feasibility and a bounded pilot; geographical scale-up follows evidence of comparable support and adequate local resources. A contract or design change gets a new version and a fresh qualification receipt. Preserve original releases, old design manifests and prior outputs. Revert the affected implementation commit or select a previous manifest to roll back; never rewrite historical commissioning evidence or silently modify a prespecified estimand. Later ingestion of new years is a new release, not an overwrite of old evidence.
@@ -61,3 +67,10 @@ Merge the four slices in dependency order after review. Begin with source/panel 
 ## Foundation handoff — 15 December 2026
 
 TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track is completed within its qualified operating envelope. Comparable outcomes, credible activation evidence and a qualified estimation design remain required; funding/completion is not treatment timing. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+
+## Formal archive review — 15 December 2026
+
+- [x] Task: Review the accepted implementation with `conductor-review`, apply and verify the recorded corrections, and retain the separate [review report](../../../docs/reviews/track-06-archive-review.md) and [review receipt](../../verification/track-06-archive-review.json).
+- [x] Task: Archive the completed bounded workflow, preserve the original specification and historical verification bytes, and retain [research/source follow-ons](follow-ons.md) with unchanged evidence requirements.
+
+Archival changes lifecycle and navigation. The four completed execution slices and their prerequisite identities remain complete. The public pilot remains `not_estimable`; archival does not supply missing commissioning histories, valid controls, an empirical effect or human scientific/community acceptance.

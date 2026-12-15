@@ -1,0 +1,26 @@
+{
+  "status": "reproduced_and_corrected",
+  "method": "independent elementary binary64 arithmetic with finite native-style endpoints",
+  "cases": [
+    {
+      "effect": 0.1,
+      "standard_error": 1000000000.0,
+      "critical_value": 2,
+      "ci_low": -1999999999.9,
+      "ci_high": 2000000000.1,
+      "reconstructed_midpoint": 0.09999990463256836,
+      "old_midpoint_check_accepts": false,
+      "corrected_width_check_accepts": true
+    },
+    {
+      "effect": -0.1,
+      "standard_error": 1000000000.0,
+      "critical_value": 2,
+      "ci_low": -2000000000.1,
+      "ci_high": 1999999999.9,
+      "reconstructed_midpoint": -0.09999990463256836,
+      "old_midpoint_check_accepts": false,
+      "corrected_width_check_accepts": true
+    }
+  ]
+}

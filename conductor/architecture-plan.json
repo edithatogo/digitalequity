@@ -265,9 +265,9 @@
       "gap_id": "GAP-06",
       "title": "Infrastructure intervention and health outcomes",
       "status": "completed",
-      "metadata_status": "completed",
-      "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
-      "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
+      "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "pr_ids": [
         "TRACK-06-PR-1",
         "TRACK-06-PR-2",
@@ -293,9 +293,14 @@
         "METHOD-G06-CS",
         "METHOD-G06-SA"
       ],
-      "lifecycle_status": "completed",
+      "lifecycle_status": "archived",
       "completion_evidence": "verification/track-06-completion.json",
-      "public_result": "not_estimable"
+      "public_result": "not_estimable",
+      "archived": true,
+      "archive_review_status": "passed",
+      "archive_review": "verification/track-06-archive-review.json",
+      "archive_index": "archive/track_06_intervention_outcomes_20261214/index.md",
+      "follow_ons": "archive/track_06_intervention_outcomes_20261214/follow-ons.md"
     }
   ],
   "pull_request_slices": [
@@ -973,9 +978,9 @@
       "depends_on": [
         "TRACK-00-PR-1"
       ],
-      "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
-      "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 1 \u2014 TRACK-06-PR-1: Panel and estimand contracts",
+      "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
+      "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 1 \u2014 TRACK-06-PR-1: Panel and estimand contracts",
       "proposed_cli": [
         "dhe outcomes"
       ],
@@ -996,9 +1001,9 @@
         "TRACK-00-PR-6",
         "TRACK-00-PR-8"
       ],
-      "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
-      "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 2 \u2014 TRACK-06-PR-2: Bounded imports and comparable panels",
+      "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
+      "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 2 \u2014 TRACK-06-PR-2: Bounded imports and comparable panels",
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
@@ -1018,9 +1023,9 @@
       "depends_on": [
         "TRACK-06-PR-2"
       ],
-      "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
-      "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 3 \u2014 TRACK-06-PR-3: Qualified exposure design and estimation",
+      "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
+      "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 3 \u2014 TRACK-06-PR-3: Qualified exposure design and estimation",
       "proposed_cli": [
         "dhe outcomes estimate --design <path> --manifest <path>"
       ],
@@ -1038,9 +1043,9 @@
       "depends_on": [
         "TRACK-06-PR-3"
       ],
-      "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
-      "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 4 \u2014 TRACK-06-PR-4: Sensitivity analysis and reproducible report",
+      "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
+      "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 4 \u2014 TRACK-06-PR-4: Sensitivity analysis and reproducible report",
       "proposed_cli": [
         "dhe outcomes report --manifest <path>"
       ],

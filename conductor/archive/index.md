@@ -1,6 +1,6 @@
 # Completed track archive
 
-Archival removes completed work from the active registry while retaining its plans, accepted contracts, qualification and dependency history. Tracks 00–05 are archived; see the [active registry](../tracks.md) for later work.
+Archival removes completed work from the active registry while retaining its plans, accepted contracts, qualification and dependency history. Tracks 00–06 are archived; see the [active registry](../tracks.md) for later work.
 
 | Track | Original completion | Final review | Archived records |
 |---|---|---|---|
@@ -9,8 +9,8 @@ Archival removes completed work from the active registry while retaining its pla
 | TRACK-02 — Clinical facilities and care access | Four accepted hospital-baseline slices complete | Passed; no new production correction required | [Track index](./track_02_care_access_20261214/index.md), [final review](../../docs/reviews/track-02-archive-review.md), [completion receipt](../verification/track-02-completion.json) |
 | TRACK-03 — Emergency road corridors | Four bounded slices and six predefined public scenarios complete | Passed; instant boundaries, CRS provenance, synthetic capability and report-scale findings fixed | [Track index](./track_03_emergency_corridors_20261214/index.md), [final review](../../docs/reviews/track-03-archive-review.md), [completion receipt](../verification/track-03-completion.json) |
 | TRACK-04 — Disaster healthcare continuity | Four bounded slices and historical exposure pilot complete | Passed; native point/host binding, uncertainty support, time cutoff and Markdown fixes verified | [Track index](./track_04_disaster_continuity_20261214/index.md), [final review](../../docs/reviews/track-04-archive-review.md), [review receipt](../verification/track-04-archive-review.json) |
-
 | TRACK-05 — Terrain, buildings and indoor reception | Four bounded slices and scenario-only pilot complete | Passed; no new production correction required | [Track index](./track_05_indoor_reception_20261214/index.md), [formal review](../../docs/reviews/track-05-archive-review.md), [follow-ons](./track_05_indoor_reception_20261214/follow-ons.md) |
+| TRACK-06 — Infrastructure interventions and health outcomes | Four bounded slices complete; public pilot not estimable | Passed; corrections and qualification recorded separately | [Track index](./track_06_intervention_outcomes_20261214/index.md), [formal review](../../docs/reviews/track-06-archive-review.md), [follow-ons](./track_06_intervention_outcomes_20261214/follow-ons.md) |
 
 The [relocation record](../verification/track-00-01-archive-relocation.json) distinguishes archive lifecycle from completed execution. Historical input, protocol and qualification receipts retain their original bytes. A single old-path [follow-ons compatibility link](../tracks/track_01_coverage_discrepancy_20261214/follow-ons.md) resolves the locator in the immutable Track 01 source-availability receipt.
 
@@ -21,3 +21,5 @@ The [Track 03 relocation record](../verification/track-03-archive-relocation.jso
 The [Track04 relocation record](../verification/track-04-archive-relocation.json) preserves all prior verification bytes and eight open source/method follow-ons.
 
 The [Track 05 relocation record](../verification/track-05-archive-relocation.json) preserves historical receipts and completed execution dependencies.
+
+The [Track 06 relocation record](../verification/track-06-archive-relocation.json) preserves the original specification, all 137 pre-review verification files and completed execution dependencies. New review evidence is recorded separately.
