@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00 archived after completed review; TRACK-01 archived after final review corrections were verified; TRACK-02 implementation active; TRACK-03–06 planned**. The implementation is received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2), with successful receiving-main CI. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00 and TRACK-01 reviewed, corrected and archived; TRACK-02 implemented and qualified; TRACK-03–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). The current review/archive and Track 02 delivery is the ordered PR #4–8 stack, ending with [PR #8](https://github.com/edithatogo/digitalequity/pull/8). Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -50,6 +50,18 @@ Status: **TRACK-00 archived after completed review; TRACK-01 archived after fina
 - [Remaining source-specific follow-ons](./archive/track_01_coverage_discrepancy_20261214/follow-ons.md)
 
 The first empirical report is qualified for local review only. Broader redistribution remains subject to the recorded ABS source-terms qualification; carrier-specific performance, verified RTT and complete population exposure remain unavailable for the admitted Ookla slice.
+
+## Implemented bounded care access
+
+- [Track 02 completion and scope](../docs/track-02-completion.md)
+- [Care runtime and replay guide](../docs/care-runtime.md)
+- [Qualified hospital source and downstream handoff](../docs/track-02-sources.md)
+- [Owned contracts 0.1.0](../contracts/track-02/0.1.0/README.md)
+- [Final qualification receipt](./verification/track-02-completion.json)
+- [Frozen real-source sensitivity protocol](./protocols/track-02-fnq-hospital-20261215-v1.json)
+- [Separate source and analytical follow-ons](./tracks/track_02_care_access_20261214/follow-ons.md)
+
+The first real report is hospital-only, mixed-vintage and restricted to selected origin support. Legacy carrier predictions do not establish standard coverage tiers; all 94 selected residents remain coverage-unknown. Clinical readiness, complete GP/pharmacy access and national prevalence are not established.
 
 ## Tracks
 

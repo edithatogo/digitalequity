@@ -1,0 +1,347 @@
+{
+  "track_id": "TRACK-02",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "accepted_scope": "All four accepted slices: shared/owned contracts, bounded hospital import, offline native access computation and attributable local sensitivity reports.",
+  "completion_summary": "127 native checks passed; final aggregate guards additionally revalidated 86 unchanged care bundles and passed 8 focused controls. Independent final review has zero unresolved findings.",
+  "slices": [
+    {
+      "id": "TRACK-02-PR-1",
+      "status": "completed",
+      "implementation_commit": "f46f33cbeaa0e8b2465bec555e8270aba8d86014",
+      "github_pr": 4,
+      "phase_receipt": "conductor/verification/track-02/p1-contracts.json"
+    },
+    {
+      "id": "TRACK-02-PR-2",
+      "status": "completed",
+      "implementation_commit": "2d081792c62085c92647119a7fc47471cf78cc34",
+      "github_pr": 6,
+      "phase_receipt": "conductor/verification/track-02/p2-facility-import.json"
+    },
+    {
+      "id": "TRACK-02-PR-3",
+      "status": "completed",
+      "implementation_commit": "6226a3f9ea2caf6aee99c2d2fd59cca5800fc8d9",
+      "github_pr": 7,
+      "phase_receipt": "conductor/verification/track-02/p3-access.json"
+    },
+    {
+      "id": "TRACK-02-PR-4",
+      "status": "completed",
+      "implementation_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+      "github_pr": 8,
+      "phase_receipt": "conductor/verification/track-02/p4-report.json"
+    }
+  ],
+  "source_identity": {
+    "final_reviewed_code_commit": "35f4341e15abf88eb413ebd23c803e763f582ef6",
+    "native_engine_and_report_producing_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+    "public_pipeline_producing_commit": "13b87fd8bf7be85c03ff965e3b305aea3d57c5dc",
+    "build_source_dirty": false,
+    "identity_policy": "Producing identities stay attached to their original outputs. Final guard validation is an additional receipt, not a rewritten computation. Delivery documentation does not change production source.",
+    "production_sha256_by_path": {
+      "Cargo.lock": "3cbbd0917b938c1350b33da1a98cefe3d670696ee3a2a9a47f07fc459f03d3c8",
+      "Cargo.toml": "922c35ace26e59505fc6ddc968252cbec8d82259b38abad179f665c7eedc2d51",
+      "build.rs": "41fdac5e7d6b04531ea38acf1e31b4235fb3e3c24705cdacaa61e628c223e5f4",
+      "src/care_access.rs": "e0a0b68ed0707f5e1f278310a3ca6d342149a4daa49dbd574e322534381ad172",
+      "src/care_import.rs": "3efe0ac9836bddb4f621838bcded3e87777412c43f9a7efa0485d03135a44ec2",
+      "src/care_origins.rs": "fbb6c949ba9e0527f29b4b251206be65ce7b9a335d10a24ddeb18e5c4e4930b0",
+      "src/care_report.rs": "f268659ea681937f2dc76fbad4749d70fefdf171d908cf985694aa98ad91f9fb",
+      "src/classification.rs": "6e0b92d10d839fca78e1a5f9faea0b06ef0d63f9486c39df331b1ff39573a2b7",
+      "src/connectivity_compare.rs": "01698abf01df9681689954afa4b1ea99289595940f8da1170c8f477692f0a2ba",
+      "src/connectivity_import.rs": "b5b1ba42a4ee423e9e51681ff5a99efbb980418663f31f1225ec001131a8899e",
+      "src/connectivity_report.rs": "13ef82d2b215c850a17dfa21726e0f0e418201991c2d9b648a953ad08d99bfad",
+      "src/contracts.rs": "f002194d3ce80e5dd33c790803c817ea1b9b1dd7399c7091ad9c310392bc8aae",
+      "src/covariates.rs": "12394eb7dd6407d8b579c711bfa2103cb49b6612d2c343633d31a20324e658ff",
+      "src/coverage.rs": "7056a4d996a04dc981214270d761543c12c79dbf757e0fe5649e356e72acb8af",
+      "src/geography.rs": "eb25af26b23585b88e2524f2972383f2991c4ce5a53794ac58cc902e5e2b2f3d",
+      "src/interventions.rs": "bd41114abb1bc89ce99d4f0d1f4b3d7a7e1dbeaa375f7738dd8b418c9863495e",
+      "src/lib.rs": "b2b673f1167c339adf32b02418e836bfc63bc3e2d9b8caba7bad7e23addbca23",
+      "src/main.rs": "211e91b9db4b66719d1d645b00993eac9b24e33a17555451f8d4a437ff1bbe16",
+      "src/offline.rs": "2db1aa7dfee13e48aa2e72a08ebcce069040af4df9c3db4951116da6e595904c",
+      "src/radio.rs": "770e49eef798f007b6a834bd1716a16bdae41d58db080f7ebf0cfdf217b779cd",
+      "src/route.rs": "d101beeb362a83d84ba73e519a710094d2ba6b705bdfca1788c970889809a2a1",
+      "src/runtime.rs": "dba3f4d3794a7de44ead4b69760c03fc2534132f03c138a85cf7d63d5574acf7",
+      "tools/acquire_pr3_5_sources.py": "89184c87cf819b252fbabf0d1ee4b440a3502891244618f2620038683ded2f22",
+      "tools/check_contracts.py": "65965c12b3f90b23122fe2a0755933ceaa321228b7dd310a85afc163d6251c9f",
+      "tools/check_runtime.py": "4b207b51a6c83c4fc45c6f109a593ceecbea94b648b5322bf77f84fd993a1bd3",
+      "tools/check_rust_contracts.py": "bc75b308bc11ea2a789acda2f9fe7fde7749ae0541ec819e0a92048886da6a90",
+      "tools/check_spatial_fixtures.py": "1393cb5ee4138cf3ed5fa443b432a2bbe3bd1f49e51ee6bf5590399d19fd5e87",
+      "tools/osrm_bridge.cjs": "788486d392cee2a74362aefdab05d80229a7db0c0ed64880cd01060b68020083",
+      "tools/pin_runtime.py": "f5c411ee73d1e222742feaa1f6f952c9341754b848827e9a4450b5f61b834e6e",
+      "tools/routing_profiles/australia-car-duration.lua": "be088c85420e505a4dc27d2c8f356480459157b0f5ce5563d46fd3866757705f"
+    },
+    "runtime_manifest": {
+      "path": "runtime.local.json",
+      "sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69"
+    },
+    "executables": [
+      {
+        "source_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+        "path": "track02-final-qualification/access/dhe-under-test",
+        "sha256": "de63c30190f6d49aea81ed59e561d1e40b94e2e5c5f0f5f6747b2f33bf564d58"
+      },
+      {
+        "source_commit": "13b87fd8bf7be85c03ff965e3b305aea3d57c5dc",
+        "path": "track02-final-qualification/public/dhe-under-test",
+        "sha256": "8d047635dd6fb79b42dc411f56de76eddef1cd31d20e6037deea541bbdaf0529"
+      },
+      {
+        "source_commit": "35f4341e15abf88eb413ebd23c803e763f582ef6",
+        "path": "track02-final-qualification/acceptance-runtime/dhe-under-test",
+        "sha256": "a24a8ec40883bb4d2aae4cae267840215de76959a047356291955c901df2be51"
+      }
+    ]
+  },
+  "protocol": {
+    "path": "conductor/protocols/track-02-fnq-hospital-20261215-v1.json",
+    "sha256": "9e6519aca7698d00d2ceb1509b8af63d4fba91c1796674dd73bc1bf327ed5d1e",
+    "freeze_commit": "4bc670ed48da53a210c6ba3a49bd4e4715fe9d0c",
+    "freeze_precedes_first_real_origin_route_access_run": true,
+    "scenarios": 8
+  },
+  "verification": {
+    "native_checks_passed": 127,
+    "native_suites": [
+      {
+        "suite": "hospital_import",
+        "checks_passed": 47,
+        "producing_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+        "receipt": {
+          "path": "track02-final-qualification/import/qualification.json",
+          "sha256": "2cfeccb816e68ad786627cceef862d18cca6cf43ec29739f1ff8857a0c66118a"
+        }
+      },
+      {
+        "suite": "native_origins",
+        "checks_passed": 10,
+        "producing_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+        "receipt": {
+          "path": "track02-final-qualification/origins/qualification.json",
+          "sha256": "6b271c6fc48bd55bd5a4e593b18c8d6a4fdf80fca07c5cdb8ddc393bb8934dbd"
+        }
+      },
+      {
+        "suite": "shared_native_routing",
+        "checks_passed": 8,
+        "producing_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+        "receipt": {
+          "path": "track02-final-qualification/routing/acceptance-summary.json",
+          "sha256": "1eabcad44fbbc2bc31d3be5014d97129fdd803d8fe551220f57d6a10ef7e2d2f"
+        }
+      },
+      {
+        "suite": "native_access",
+        "checks_passed": 34,
+        "producing_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+        "receipt": {
+          "path": "track02-final-qualification/access/qualification.json",
+          "sha256": "05b96b40596815e8118b446ac28f927e4974f81b8968e94bc476c7d90e87fc77"
+        }
+      },
+      {
+        "suite": "native_reports",
+        "checks_passed": 16,
+        "producing_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+        "receipt": {
+          "path": "track02-final-qualification/report/qualification.json",
+          "sha256": "56ac928e1b6d28724db733e261d79fd9ba64406b3e69bda64570165ebd24779b"
+        }
+      },
+      {
+        "suite": "bounded_public_pipeline",
+        "checks_passed": 12,
+        "producing_commit": "13b87fd8bf7be85c03ff965e3b305aea3d57c5dc",
+        "receipt": {
+          "path": "track02-final-qualification/public/qualification.json",
+          "sha256": "194a8ef00ae3cad17534cc27a88ae39691ab752657da2aa7740e7fe93fa7d4a2"
+        }
+      }
+    ],
+    "clean_build_assertions": [
+      {
+        "path": "track02-final-qualification/import-origins-routing-final-receipt.json",
+        "sha256": "761bf9c7bfb4e1afbdc64ffa63ddabf192fa033d2b797fe4f60326a59cd7c634"
+      },
+      {
+        "path": "track02-final-qualification/access/clean-build-verification.json",
+        "sha256": "e0d28139d4cf8e240f72cb05257aa5ae95581576ec4fb0076214f9e03ad886d5"
+      },
+      {
+        "path": "track02-final-qualification/report/final-build-assertions.json",
+        "sha256": "f03393093f9f7df3e3de882ef09218c973ed99f746afeed7582a8932077f9a81"
+      }
+    ],
+    "final_code_gates": {
+      "rust_tests_passed": 96,
+      "format": "passed",
+      "clippy": "passed",
+      "source_commit": "35f4341e15abf88eb413ebd23c803e763f582ef6",
+      "log": {
+        "path": "track02-final-acceptance-code-gates.log",
+        "sha256": "4d49b7335a5b747d910ec8878d69107b19563d2743c1e2d847d8a337be5408f1"
+      }
+    },
+    "independent_oracles": {
+      "python_foundation": 40,
+      "python_connectivity": 35,
+      "python_care": 17,
+      "rust_cli_foundation_parity": 36,
+      "source_commit": "c1b991a97fca9c5dcdc91b4e24067dead3d89374",
+      "log": {
+        "path": "track02-final-code-gates.log",
+        "sha256": "3474bedda5d42a8a917e3553e1e0992bfc9121b7ab0dd63c4d63f377c88c3ed3"
+      },
+      "reuse_scope": "The final fixes change generic care aggregate validation only; final Rust regressions and native bundle revalidation cover that changed boundary."
+    },
+    "source_and_identity_checks": {
+      "myhospitals": 27,
+      "qspatial_identity": 18,
+      "receipts": [
+        {
+          "path": "track02-sources/myhospitals/qualification.json",
+          "sha256": "df85491321168ec9cbd6385691e3f3903f8661102df45a59de95d165f0ba9e37"
+        },
+        {
+          "path": "track02-sources/qld-hospital-locations/qualification.json",
+          "sha256": "f6dfe222906e5eaea73e53fea53e920487198cad1906996831b6508c53cafddc"
+        }
+      ]
+    },
+    "final_guard_acceptance": {
+      "source_commit": "35f4341e15abf88eb413ebd23c803e763f582ef6",
+      "focused_controls_passed": 8,
+      "invalid_candidates_rejected": 6,
+      "existing_bundles_revalidated": 86,
+      "inventory": {
+        "access": 58,
+        "report": 14,
+        "public": 14
+      },
+      "all_original_bundle_hashes_unchanged": true,
+      "receipts": [
+        {
+          "path": "track02-final-qualification/guard-revalidation-final/review.json",
+          "sha256": "c0478f61bc1beda3015c2bbda923b8f7eaac9a0b5d26ad33a1ec3a525dac7890"
+        },
+        {
+          "path": "track02-final-qualification/guard-revalidation-final/review.md",
+          "sha256": "29fcf6f53465ca9d14991c6c74f74df0256762c296c3365fc31ec060020712ef"
+        },
+        {
+          "path": "track02-final-qualification/guard-revalidation-final/controls.json",
+          "sha256": "79c47053f8b7b5ce769b9e61432038ca6a5691640602e08b4ed5566ddf7389d6"
+        },
+        {
+          "path": "track02-final-qualification/guard-revalidation-final/bundle-revalidation.json",
+          "sha256": "9261c6958919ecbf7c039725e2424d73c41da8454871bdbbdde214be22cfaf82"
+        }
+      ]
+    }
+  },
+  "review": {
+    "decision": "approved_after_verified_fixes",
+    "unresolved_findings": 0,
+    "resolved_boundaries": [
+      "Coverage-source foreign key",
+      "Exact integer population admission",
+      "Zero-weight crosswalk diagnostic",
+      "Source-rights metadata bound to preserved terms",
+      "Complete route population partition",
+      "Unknown-population union bounds",
+      "Joint/marginal concern feasibility",
+      "Canonical merge performance with unchanged validation semantics"
+    ],
+    "independent_receipt": {
+      "path": "track02-final-qualification/guard-revalidation-final/review.json",
+      "sha256": "c0478f61bc1beda3015c2bbda923b8f7eaac9a0b5d26ad33a1ec3a525dac7890"
+    }
+  },
+  "facility_handoff": {
+    "consumer_tracks": [
+      "TRACK-03",
+      "TRACK-04"
+    ],
+    "scope": "Five selected hospital reporting units with qualified modelled QSpatial site points; facility output is independent of access analysis.",
+    "bundle": {
+      "path": "track02-final-qualification/import/public-myhospitals-qspatial/bundle.json",
+      "sha256": "67d4097a4c1932a91e0cf9ed887d95d97ee50faec13d653b5b1f7f969bc13db5"
+    },
+    "facility_parquet": {
+      "path": "track02-final-qualification/import/public-myhospitals-qspatial/facility.parquet",
+      "sha256": "eaac2d11208dda6ffacc432119ebb1e3d8528d42404578fbbab49d9c031461c7"
+    },
+    "unknowns_preserved": [
+      "clinical capability",
+      "opening hours",
+      "verification date",
+      "validity",
+      "entrance accuracy",
+      "telehealth readiness"
+    ]
+  },
+  "public_demonstration": {
+    "facility_scope": "Cairns Hospital for routing; import also admits Mareeba, Mossman, Innisfail and Atherton.",
+    "selected_mesh_blocks": 2,
+    "population_reference": "2021 Census usual-resident counts",
+    "selected_population": 94,
+    "second_mesh_block_observed_population": 0,
+    "coverage_unknown_population": 94,
+    "joint_evaluable_population": 0,
+    "known_joint_flags": 0,
+    "conditional_concern_fraction": null,
+    "interpretation": "Zero flags with no jointly evaluable support is absence of evaluable evidence, not evidence of no concern. Selected Mesh Block support does not enumerate either reporting SA1 or establish contemporary prevalence.",
+    "routing_scope": "Bounded Cairns/Brinsmead native OSRM graph; representative origins and hospital-ground point, not patient routes or a verified entrance.",
+    "offline_replay": "passed; portable report data files byte-identical",
+    "report_directory": "track02-final-qualification/public/report/report",
+    "portable_sha256": {
+      "report.md": "1f697b4f80a20d62442579a743e5c174caddb6c5101d0544315e94a828c81a6c",
+      "care-access.csv": "a6de259ca00c9e97cecbe2f7a4536f55d0733a4b60d06ba9456a13eb5c26f13d",
+      "source-licences.json": "a02ad429a70dce9c474663accfd20fdfed200a4976c18e6469976c965b346ce1",
+      "manifest.json": "f23a8b41619f7aabb218a9c1bb11d4fb37a99f373315c32478d5d235f541789c"
+    }
+  },
+  "remaining_separate_scopes": [
+    "NHSD agreement and qualified exports",
+    "GP/pharmacy/urgent-care completeness",
+    "Real workforce and utilization adapters",
+    "Complete compatible ACMA standard coverage tiers",
+    "Optional Track 01 measured-performance enhancement",
+    "Broader geography and macOS/Windows native qualification"
+  ],
+  "sharing": {
+    "real_source_and_derived_data_published_to_git": false,
+    "real_report_use": "local_review_only",
+    "conditions": "Preserved source-specific attribution and conditional redistribution apply. Code/document licensing does not grant source-data or derivative redistribution rights."
+  },
+  "preserved_evidence_packages": [
+    {
+      "filename": "digitalequity-track02-source-and-development-evidence.tar.gz",
+      "sha256": "c8397fd677f2feb9792cc9419a242433e29a33a47a164b18c1c0a908779998e9",
+      "bytes": 383158082,
+      "scope": "Original source/terms snapshots, identities, development checks and Track 01 archive review."
+    },
+    {
+      "filename": "digitalequity-track02-final-qualification.tar.gz",
+      "sha256": "9b5febae8988ba80eeea277ca96d68ddadcd48049778eda60640f7e3de96b3dd",
+      "bytes": 71996311,
+      "members": 2691,
+      "scope": "Final native qualification, frozen binaries, final independent guard review, runtime manifest and code-gate logs."
+    }
+  ],
+  "delivery": {
+    "repository": "edithatogo/digitalequity",
+    "receiving_pr": "https://github.com/edithatogo/digitalequity/pull/8",
+    "earlier_merged_prs": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "policy": "Inspect exact receiving head, actual checks, reviews and base before a normal merge. Final remote head, merge SHA, tree identity and receiving-main CI are recorded in the delivery receipt after merge."
+  },
+  "historical_receipts": "Phase receipts retain their original development evidence. This final receipt supersedes their pending-clean-integration status without rewriting historical outputs or hashes.",
+  "rollback": "Revert the relevant implementation commit through a new commit; retain immutable source releases and prior accepted facility/routing/output receipts."
+}

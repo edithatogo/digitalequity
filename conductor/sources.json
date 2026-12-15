@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0-draft",
   "review_reference_date": "2026-12-15",
-  "status": "bounded_foundation_and_connectivity_assets_qualified",
+  "status": "bounded_foundation_connectivity_and_care_access_sources_qualified",
   "analytical_assets_acquired": 14,
   "sources": [
     {
@@ -553,16 +553,50 @@
       "id": "AIHW_MYHOSPITALS",
       "title": "AIHW MyHospitals API",
       "url": "https://www.aihw.gov.au/hospitals/other-resources/myhospitals-api",
-      "access": "Public free API, no authentication in current documentation",
-      "license": "Resource schema explicitly says CC BY3.0; current site default CC BY4.0 with resource-specific exceptions. Retain resource notice.",
+      "access": "Public unauthenticated API; actual hospital reporting-unit response acquired and qualified",
+      "license": "Resource notice: Creative Commons BY 3.0; current AIHW site default CC BY 4.0 with resource-specific precedence; attributed local reuse permitted, redistribution conditional.",
       "cadence": "Collection-specific releases; API cache refreshed daily and on updates",
-      "spatial_unit": "Hospital reporting-unit points and area mappings; nonspatial aggregate units also present",
-      "limitations": "Not a complete GP/pharmacy inventory. Closed/private flags and nullable coordinates require validation; location is not clinical readiness.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "spatial_unit": "Hospital reporting-unit metadata; raw optional latitude/longitude have no declared datum in reviewed primary documents. Five canonical site points come only from separately admitted QSpatial footprints and reviewed identity mapping.",
+      "limitations": "Hospital-only snapshot, not a GP/pharmacy/ED/24-hour/telehealth-capability inventory. closed=false means not marked closed in this snapshot, not confirmed availability. API coordinates are retained as raw values and are not admitted as spatial geometry. date_uploaded is a dataset-upload timestamp, not facility verification or validity. Hours, clinical capability, verification/validity dates and positional accuracy remain unknown. Hospital code is retained as an explicit reporting-unit alias for the required service identifier; it does not identify a distinct clinical service.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "One 1,177,988-byte public hospital response (API 1.6.4.0, data_version 2026120902): 1,168 reporting units and 46 closed records retained. All 46 closed records have null coordinate pairs. Five selected FNQ hospitals qualified as metadata; five separately qualified QSpatial site points joined by exact reviewed identities. Source qualification 27 checks and final adapter qualification 47 cases are recorded separately.",
       "track_ids": [
         "TRACK-02"
-      ]
+      ],
+      "qualification_history": [
+        {
+          "reviewed_date": "2026-12-14",
+          "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired"
+        }
+      ],
+      "availability_status": "bounded_hospital_metadata_and_separately_mapped_locations_qualified",
+      "qualification_evidence": "verification/track-02-completion.json",
+      "source_release_id": "AIHW_MYHOSPITALS_2026120902_faa5a256d3c9763a",
+      "asset_sha256": "faa5a256d3c9763a102b75d19f5ee2bf8238d500de13d2d0745b4c9a8aebc5d1",
+      "terms_sha256": "05cb5b4a759ad5b6b72ec24a4fb0dce615de0d6beb03834be915c5f9c80dd68d",
+      "asset": {
+        "path": "track02-sources/myhospitals/reporting-units-hospital-discovery.json",
+        "url": "https://myhospitalsapi.aihw.gov.au/api/v1/reporting-units?reporting_unit_type_code=H",
+        "sha256": "faa5a256d3c9763a102b75d19f5ee2bf8238d500de13d2d0745b4c9a8aebc5d1",
+        "bytes": 1177988,
+        "source_release_id": "AIHW_MYHOSPITALS_2026120902_faa5a256d3c9763a"
+      },
+      "terms_snapshot": {
+        "path": "track02-sources/myhospitals/terms-snapshot.json",
+        "sha256": "05cb5b4a759ad5b6b72ec24a4fb0dce615de0d6beb03834be915c5f9c80dd68d"
+      },
+      "source_receipt": "track02-sources/myhospitals/source-receipt.json",
+      "source_receipt_sha256": "c331c6d9d59692f7a90dd9b25cebc760964b4c18a9e6d93f501215f4207b9f8b",
+      "source_qualification": "track02-sources/myhospitals/qualification.json",
+      "adapter_evidence": "verification/track-02/p2-facility-import.json",
+      "selected_codes": [
+        "H0494",
+        "H0503",
+        "H0504",
+        "H0502",
+        "H0491"
+      ],
+      "analysis_scope": "Bounded local hospital metadata and modelled hospital-ground site locations only; source-specific attribution and conditional redistribution retained."
     },
     {
       "id": "AIHW_MYHOSPITALS_SCHEMA",
@@ -572,11 +606,139 @@
       "license": "Explicit CC BY3.0 metadata linked to AIHW copyright page",
       "cadence": "Versioned API; pin response hash",
       "spatial_unit": "Reporting units, reporting-unit types, measures and caveats",
-      "limitations": "Verified paths include /api/v1/reporting-units and /api/v1/caveats; fields latitude/longitude can be null. Do not assume undocumented endpoint names.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "limitations": "Verified /api/v1/reporting-units and /api/v1/caveats paths; latitude/longitude nullable, no coordinate datum declared in reviewed schema/guide. API version/data_version and dataset upload dates are preserved separately from facility verification dates. Resource-specific CC BY3.0 notice takes precedence over the current generic site default.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Exact OpenAPI 3.0.4 document, info version 1.0, API guide and schema PDF acquired. Native response schema and nullable-coordinate/date/status semantics checked against actual data. Documentary evidence only; excluded from analytical acquisition counts.",
       "track_ids": [
         "TRACK-02"
+      ],
+      "qualification_history": [
+        {
+          "reviewed_date": "2026-12-14",
+          "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired"
+        }
+      ],
+      "availability_status": "source_schema_bytes_qualified",
+      "asset_sha256": "df0c84d0dba53f016e5c5cfe67ea311ac942c9f7eba5add032f11683058b5c01",
+      "asset_path": "track02-sources/myhospitals/openapi.json",
+      "qualification_evidence": "verification/track-02-completion.json",
+      "source_qualification": "track02-sources/myhospitals/qualification.json"
+    },
+    {
+      "id": "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+      "title": "Queensland QSpatial Infrastructure areas \u2014 hospital footprints",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/FeatureServer/220",
+      "access": "Public unauthenticated ArcGIS REST layer and bounded query response",
+      "license": "Creative Commons Attribution4.0 International (resource-specific); reuse and redistribution permitted with source attribution and modification notice.",
+      "cadence": "As-needed updates; acquired layer metadata revision 2026-02-18; retain per-feature source dates separately",
+      "spatial_unit": "Five generalised hospital-ground polygons, native and response GDA2020/EPSG:7844; actual PFI/UFI feature identities retained",
+      "limitations": "Generalised topographic infrastructure, as-needed updates. PFI persists through edits; UFI identifies a part. Attribute_date/feature_date concern source data/imagery, not facility verification; Operational is an infrastructure attribute, not clinical readiness. Upper_scale is map scale, not accuracy. Source dimension_m2 may differ from recomputed geometry area (Atherton does); neither establishes patient-service area. A derived point-on-surface is a modelled site point, not an entrance. Only the explicitly selected five footprints are qualified. Source field dates do not establish current clinical availability; accuracy and facility verification remain unknown.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "One 7,942-byte bounded response, five valid 2D polygons. Native EPSG:7844\u21929473 point-on-surface\u21927844 modelling qualified, with all five derived points inside their source footprints. Four exact-name joins and one explicit official Mossman alias; no fuzzy or proximity matching. Eighteen source/identity checks precede native adapter qualification.",
+      "track_ids": [
+        "TRACK-02"
+      ],
+      "availability_status": "bounded_public_hospital_footprints_qualified",
+      "qualification_evidence": "verification/track-02-completion.json",
+      "source_release_id": "QLD_QSPATIAL_HOSPITAL_FOOTPRINTS_718c52ab1fd3cd77",
+      "asset_sha256": "718c52ab1fd3cd77ab0b70ba5d90523d9ff465ed3a0a45aa59db80b77143678e",
+      "terms_sha256": "8a1b7dc6eb125a0ebf4cdde6df686e71f5b80eb946ec4180db1480d4062ef01e",
+      "asset": {
+        "path": "track02-sources/qld-hospital-locations/hospital-footprints-fnq.json",
+        "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/FeatureServer/220/query?where=function+%3D+%27Public+Hospital%27+AND+%28UPPER%28name%29+LIKE+%27%25CAIRNS%25%27+OR+UPPER%28name%29+LIKE+%27%25MAREEBA%25%27+OR+UPPER%28name%29+LIKE+%27%25MOSSMAN%25%27+OR+UPPER%28name%29+LIKE+%27%25INNISFAIL%25%27+OR+UPPER%28name%29+LIKE+%27%25ATHERTON%25%27%29&outFields=objectid%2Cfeature_type%2Cfunction%2Cname%2Cattribute_source%2Cattribute_date%2Cadditional_names%2Cadd_names_source%2Cfeature_source%2Cfeature_date%2Coperational_status%2Cpfi%2Cufi%2Cdimension_m2%2Cupper_scale%2Ctext_note%2Cadd_information%2Cglobalid&returnGeometry=true&outSR=7844&returnZ=false&returnM=false&orderByFields=objectid&resultRecordCount=10&f=json",
+        "sha256": "718c52ab1fd3cd77ab0b70ba5d90523d9ff465ed3a0a45aa59db80b77143678e",
+        "bytes": 7942,
+        "source_release_id": "QLD_QSPATIAL_HOSPITAL_FOOTPRINTS_718c52ab1fd3cd77"
+      },
+      "terms_snapshot": {
+        "path": "track02-sources/qld-hospital-locations/terms-snapshot.json",
+        "sha256": "8a1b7dc6eb125a0ebf4cdde6df686e71f5b80eb946ec4180db1480d4062ef01e"
+      },
+      "metadata_url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/FeatureServer/220/metadata?f=html&format=default",
+      "source_receipt": "track02-sources/qld-hospital-locations/source-receipt.json",
+      "source_receipt_sha256": "39ab18af30e2fd08eb587466ca879d1a63d5b02a77a37f0977ce4f7c5072fee9",
+      "source_qualification": "track02-sources/qld-hospital-locations/qualification.json",
+      "adapter_evidence": "verification/track-02/p2-facility-import.json"
+    },
+    {
+      "id": "CURATED_AIHW_QSPATIAL_IDENTITY",
+      "title": "Reviewed AIHW hospital-code to QSpatial feature identity mapping",
+      "url": "https://www.performance.health.qld.gov.au/view-performance-by-facility/hospitals/mossman",
+      "access": "Locally prepared, explicitly reviewed mapping from separately acquired public-source evidence; not a publisher data download",
+      "license": "Local reviewed identity mapping; underlying AIHW/Queensland rights retained; embedded official alias evidence local-only; reuse permitted for this bounded local join, redistribution conditional.",
+      "cadence": "Versioned mapping bound to the exact hospital and location asset hashes; reassess on source or identity change",
+      "spatial_unit": "Five reporting-unit-code to persistent/unique feature-ID relationships; nonspatial identity evidence",
+      "limitations": "No fuzzy matching, no independent clinical service identity, no inferred hours/capability/verification date. The reviewed mapping is limited to five stated IDs and these exact input hashes. Embedded source page does not grant blanket public redistribution. Derived site points are not clinical entrances; reporting-unit service aliases are disclosed.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Four exact-name joins (Cairns, Mareeba, Innisfail, Atherton) and one explicit Queensland Health Mossman alias. Exact original official alias-page bytes embedded and hashed for offline checking. Corrected local evidence-byte normalization preserved in superseded history; original acquired source bytes unchanged.",
+      "track_ids": [
+        "TRACK-02"
+      ],
+      "availability_status": "bounded_prepared_identity_mapping_qualified",
+      "qualification_evidence": "verification/track-02-completion.json",
+      "source_release_id": "CURATED_AIHW_QSPATIAL_IDENTITY_b8d03d206118aa10",
+      "asset_sha256": "b8d03d206118aa10f7037a681b99af67d04787e75d6d409f91fcd440324e5d04",
+      "terms_sha256": "bb299395f4dada470b37264374b0b5089591f249bbc4ae3c40c2023e8748203a",
+      "prepared_derivative": {
+        "path": "track02-sources/qld-hospital-locations/identity-mapping.json",
+        "url": "file:///workspace/scratch/d26a21322449/track02-sources/qld-hospital-locations/identity-mapping.json",
+        "sha256": "b8d03d206118aa10f7037a681b99af67d04787e75d6d409f91fcd440324e5d04",
+        "bytes": 82228,
+        "source_release_id": "CURATED_AIHW_QSPATIAL_IDENTITY_b8d03d206118aa10"
+      },
+      "terms_snapshot": {
+        "path": "track02-sources/qld-hospital-locations/mapping-terms-snapshot.json",
+        "sha256": "bb299395f4dada470b37264374b0b5089591f249bbc4ae3c40c2023e8748203a"
+      },
+      "source_receipt": "track02-sources/qld-hospital-locations/mapping-source-receipt.json",
+      "source_receipt_sha256": "3a81c55705caa4a3f2ad1280a03a28a8439d338b64c073743244d431c3ad67ef",
+      "input_asset_sha256": {
+        "AIHW_MYHOSPITALS": "faa5a256d3c9763a102b75d19f5ee2bf8238d500de13d2d0745b4c9a8aebc5d1",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS": "718c52ab1fd3cd77ab0b70ba5d90523d9ff465ed3a0a45aa59db80b77143678e"
+      },
+      "official_alias_evidence": {
+        "url": "https://www.performance.health.qld.gov.au/view-performance-by-facility/hospitals/mossman",
+        "path": "track02-sources/qld-hospital-locations/mossman-official-alias.html",
+        "sha256": "408c02551792c701375ae74f02b017740a3e9c50f47f5ea3ff264eb1f72deaae"
+      },
+      "source_qualification": "track02-sources/qld-hospital-locations/qualification.json",
+      "superseded_preparation_history": "track02-sources/qld-hospital-locations/superseded-crlf-normalization/",
+      "identity_pairs": [
+        {
+          "reporting_unit_code": "H0494",
+          "hospital_name": "Cairns Hospital",
+          "pfi": "111001000002061",
+          "ufi": "111001000002061",
+          "basis": "exact_name"
+        },
+        {
+          "reporting_unit_code": "H0503",
+          "hospital_name": "Mareeba Hospital",
+          "pfi": "111001000002124",
+          "ufi": "111001000002124",
+          "basis": "exact_name"
+        },
+        {
+          "reporting_unit_code": "H0504",
+          "hospital_name": "Mossman Hospital",
+          "pfi": "111001000000085",
+          "ufi": "111001000000085",
+          "basis": "explicit_official_alias"
+        },
+        {
+          "reporting_unit_code": "H0502",
+          "hospital_name": "Innisfail Hospital",
+          "pfi": "111001000002215",
+          "ufi": "111001000002215",
+          "basis": "exact_name"
+        },
+        {
+          "reporting_unit_code": "H0491",
+          "hospital_name": "Atherton Hospital",
+          "pfi": "111001000002217",
+          "ufi": "111001000002217",
+          "basis": "exact_name"
+        }
       ]
     },
     {
@@ -726,20 +888,192 @@
       "id": "OSM_ROADS",
       "title": "OpenStreetMap copyright and license",
       "url": "https://www.openstreetmap.org/copyright",
-      "access": "Open data, downloadable regional snapshots",
+      "access": "Open data; actual bounded unauthenticated official OSM map and complete-way API responses acquired",
       "license": "ODbL1.0, OpenStreetMap attribution and database obligations",
       "cadence": "Continuous mapping; select frozen dated extract",
-      "spatial_unit": "Road graph and optional corroborating facility points",
-      "limitations": "Missing facility does not prove absence; access tags, seasonal closures and incomplete roads affect routing. Separate source database obligations from code license.",
+      "spatial_unit": "Bounded Brinsmead/Cairns road graph; original node/way/restriction identities and versions retained",
+      "limitations": "No national or regional network-completeness claim. Complete ways can extend beyond the requested rectangle; a route outside the extracted network cannot be classified as unavailable solely from this extract. Missing facility does not prove absence. Mapping gaps, access tags, profile assumptions, seasonal/current closures and snapping affect routing. No current traffic, emergency-dispatch or clinical-entrance claim. ODbL source/database obligations and conditional redistribution remain distinct from the software licence.",
       "reviewed_date": "2026-12-15",
-      "verification_scope": "211,335-byte official OSM map extract; 966 nodes, 42 ways and 4 relations. Native OSRM route qualification; not a national road release.",
+      "verification_scope": "Track 00: 211,335-byte official map extract with 966 nodes, 42 ways and 4 relations retained in historical evidence. Track 02: 18 original official API responses (six map tiles and twelve complete ways), deterministically unioned/filtered into an 8,924,257-byte road derivative with 34,322 nodes, 5,351 ways and 192 restriction relations; no missing referenced nodes or members in the prepared input. Four bounded real origin-to-Cairns-Hospital routes qualified under each of two explicitly pinned OSRM profiles. These counts do not establish completeness beyond the extract.",
       "track_ids": [
         "TRACK-00",
         "TRACK-02",
         "TRACK-05"
       ],
       "availability_status": "bounded_asset_qualified",
-      "qualification_evidence": "verification/track-00-pr-9.json"
+      "qualification_evidence": "verification/track-02-completion.json",
+      "qualification_history": [
+        {
+          "reviewed_date": "2026-12-15",
+          "verification_scope": "211,335-byte official OSM map extract; 966 nodes, 42 ways and 4 relations. Native OSRM route qualification; not a national road release.",
+          "availability_status": "bounded_asset_qualified",
+          "qualification_evidence": "verification/track-00-pr-9.json"
+        }
+      ],
+      "acquired_original_object_count": 18,
+      "original_objects": [
+        {
+          "path": "track02-sources/osm-cairns/cairns-tile-0.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=145.700,-16.900,145.740,-16.870",
+          "sha256": "ec1edf6065dad78f84646fc2ed3ea100d304731d5f270971225b37ae003e2df0",
+          "bytes": 9069291,
+          "source_release_id": "OSM_CAIRNS_RAW_ec1edf6065dad78f"
+        },
+        {
+          "path": "track02-sources/osm-cairns/cairns-tile-1.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=145.740,-16.900,145.780,-16.870",
+          "sha256": "b0efdb4db3471b18db0ba08d16e1428fd012bc4e357e66f807b6fb6771208477",
+          "bytes": 5581186,
+          "source_release_id": "OSM_CAIRNS_RAW_b0efdb4db3471b18"
+        },
+        {
+          "path": "track02-sources/osm-cairns/cairns-tile-4.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=145.700,-16.925,145.720,-16.900",
+          "sha256": "d20895b643afb0b04abfb92c2131c06ad8747c19d0ab449b48c4c665447ef481",
+          "bytes": 4288020,
+          "source_release_id": "OSM_CAIRNS_RAW_d20895b643afb0b0"
+        },
+        {
+          "path": "track02-sources/osm-cairns/cairns-tile-5.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=145.720,-16.925,145.740,-16.900",
+          "sha256": "9cb7389bba8ba3a264879a88408c65c8c47f13f69e7417a0a294994c987e98aa",
+          "bytes": 10106341,
+          "source_release_id": "OSM_CAIRNS_RAW_9cb7389bba8ba3a2"
+        },
+        {
+          "path": "track02-sources/osm-cairns/cairns-tile-6.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=145.740,-16.925,145.760,-16.900",
+          "sha256": "0fe94c5177c39c87c925aa2bc89c19663898d9e96a52d2b737eaf47b59f6f68e",
+          "bytes": 7432906,
+          "source_release_id": "OSM_CAIRNS_RAW_0fe94c5177c39c87"
+        },
+        {
+          "path": "track02-sources/osm-cairns/cairns-tile-7.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/map?bbox=145.760,-16.925,145.780,-16.900",
+          "sha256": "aa44b3fa49ec3ea4dcf6cb8f3fadd05cd56d2422a4df4212c576e1b7f57ec71c",
+          "bytes": 9316613,
+          "source_release_id": "OSM_CAIRNS_RAW_aa44b3fa49ec3ea4"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-1294883135-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/1294883135/full",
+          "sha256": "39c8eb65df8f488fe47a0a9cb3311ad71b4ed9676c119dc16274b0983146c719",
+          "bytes": 1058,
+          "source_release_id": "OSM_CAIRNS_RAW_39c8eb65df8f488f"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-1352270271-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/1352270271/full",
+          "sha256": "2e9c8393f8929873eae46f673404b85735d83a1648315c18e5b14caf815d455c",
+          "bytes": 3508,
+          "source_release_id": "OSM_CAIRNS_RAW_2e9c8393f8929873"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-1443418728-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/1443418728/full",
+          "sha256": "850a77cc27c3dc065421e7628f9302ac247518f22883561da7e271a71b9f919f",
+          "bytes": 1087,
+          "source_release_id": "OSM_CAIRNS_RAW_850a77cc27c3dc06"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-4826177-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/4826177/full",
+          "sha256": "f13102b75203a1e17ea7a5e2bf1b9bf5162a44e3ee9c11d466d83e3bfd03bb84",
+          "bytes": 1798,
+          "source_release_id": "OSM_CAIRNS_RAW_f13102b75203a1e1"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-4826178-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/4826178/full",
+          "sha256": "2cbcc507244f759a9d114482e432434815baddd4b17c506be133c66ddeff0037",
+          "bytes": 1784,
+          "source_release_id": "OSM_CAIRNS_RAW_2cbcc507244f759a"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-4828045-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/4828045/full",
+          "sha256": "97da7c8e4a62fbf57cc74fa9d125038d2f12b8bb7897fa393da3a55482dd15b2",
+          "bytes": 1043,
+          "source_release_id": "OSM_CAIRNS_RAW_97da7c8e4a62fbf5"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-4849151-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/4849151/full",
+          "sha256": "eb48bfb7a31151103e57537c77a10ca085f44d44d276843b9403586552856581",
+          "bytes": 972,
+          "source_release_id": "OSM_CAIRNS_RAW_eb48bfb7a3115110"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-579312209-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/579312209/full",
+          "sha256": "e0325f6d6e709e82671025dc387c3eb4200200c07b8dc037bc7b3c9a7043d479",
+          "bytes": 969,
+          "source_release_id": "OSM_CAIRNS_RAW_e0325f6d6e709e82"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-621876216-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/621876216/full",
+          "sha256": "2756a953fbdb0db07869de9d6feaa86b6ca0c4f3c9c2308519f3e7f02a6756dd",
+          "bytes": 7562,
+          "source_release_id": "OSM_CAIRNS_RAW_2756a953fbdb0db0"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-621876217-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/621876217/full",
+          "sha256": "5a09e23a38eb305259792cfef168159365dec432c6be6377ad3272ebc7e4f955",
+          "bytes": 935,
+          "source_release_id": "OSM_CAIRNS_RAW_5a09e23a38eb3052"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-621876221-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/621876221/full",
+          "sha256": "0c152d83ba48c73d83849835d2e780e186652f637df8b5d176ca96317dfc3074",
+          "bytes": 935,
+          "source_release_id": "OSM_CAIRNS_RAW_0c152d83ba48c73d"
+        },
+        {
+          "path": "track02-sources/osm-cairns/way-621876222-full.osm",
+          "url": "https://api.openstreetmap.org/api/0.6/way/621876222/full",
+          "sha256": "fa961625c7b93239e154db1b630f8c6fb9be9275653f0c7667d9d16a9e64dc63",
+          "bytes": 2807,
+          "source_release_id": "OSM_CAIRNS_RAW_fa961625c7b93239"
+        }
+      ],
+      "prepared_derivative": {
+        "path": "track02-sources/osm-cairns/cairns-roads-qualified.osm",
+        "url": "/workspace/scratch/d26a21322449/track02-sources/osm-cairns/cairns-roads-qualified.osm",
+        "sha256": "6520b8dcdfee8b7ca0747b73b3ff066bca7be5f06e32955ef19a2a2ac25c5f4e",
+        "bytes": 8924257,
+        "source_release_id": "OSM_CAIRNS_PREPARED_6520b8dcdfee8b7c"
+      },
+      "prepared_derivative_count": 1,
+      "preparation_manifest": {
+        "path": "track02-sources/osm-cairns/road-preparation-complete.json",
+        "url": "/workspace/scratch/d26a21322449/track02-sources/osm-cairns/road-preparation-complete.json",
+        "sha256": "3b26e546c5180d92e4559dffd5349c608a2ce38643ff528b7059d0c1a7601802",
+        "bytes": 3195,
+        "source_release_id": "OSM_CAIRNS_PREPARATION_3b26e546c5180d92"
+      },
+      "preparation_manifest_counted_as_analytical_acquisition": false,
+      "terms_snapshot": {
+        "path": "osrm-runtime/real-cairns/osm-copyright.html",
+        "sha256": "36d3b8d52dde36faeb7dc36bdd80ecd99537a7f2f845480919b43f59e5a74b32"
+      },
+      "source_receipts": "track02-sources/osm-cairns/routing-source-assets.json",
+      "source_receipts_sha256": "c1afc88e52d321de0d6bbc4c98a6a2b3d13f336804db1e8d061c36a476699730",
+      "public_pipeline_evidence": "track02-final-qualification/public/qualification.json",
+      "network_counts": {
+        "nodes": 34322,
+        "ways": 5351,
+        "restrictions": 192,
+        "duplicate_identical_objects": 15038
+      },
+      "failed_request_evidence_not_counted": [
+        "track02-sources/osm-cairns/overpass-acquisition-failure.json",
+        "track02-sources/osm-cairns/acquisition-failure.json",
+        "track02-sources/osm-cairns/tile-2-failure.json",
+        "track02-sources/osm-cairns/tile-3-failure.json"
+      ]
     },
     {
       "id": "OSM_AU_EXTRACT",
@@ -768,13 +1102,22 @@
       "spatial_unit": "Origin\u2013destination route/table travel times and paths",
       "limitations": "No native isochrone service in reviewed API. Durations in seconds; distances in metres; unreachable cells can be null. No silent fallback_speed or public demo-router dependency.",
       "reviewed_date": "2026-12-15",
-      "verification_scope": "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route.",
+      "verification_scope": "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route. Track 02 adds a bounded Brinsmead/Cairns road network with 192 retained restrictions and four real origin-to-hospital routes under each of the separately pinned routability and duration profiles; modelled hospital-ground points are not entrances.",
       "track_ids": [
         "TRACK-00",
         "TRACK-02"
       ],
       "availability_status": "bounded_native_runtime_qualified",
-      "qualification_evidence": "verification/track-00-pr-9.json"
+      "qualification_evidence": "verification/track-02-completion.json",
+      "qualification_history": [
+        {
+          "reviewed_date": "2026-12-15",
+          "verification_scope": "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route.",
+          "availability_status": "bounded_native_runtime_qualified",
+          "qualification_evidence": "verification/track-00-pr-9.json"
+        }
+      ],
+      "public_pipeline_evidence": "track02-final-qualification/public/qualification.json"
     },
     {
       "id": "INFRA_MBSP_LAYER",
@@ -1500,9 +1843,55 @@
       ]
     }
   ],
-  "analytical_assets_acquired_definition": "Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
-  "qualified_source_families": 10,
+  "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
+  "qualified_source_families": 12,
   "national_completeness_qualified": false,
   "completion_evidence": "verification/track-00-completion.json",
-  "track_01_completion_evidence": "verification/track-01-completion.json"
+  "track_01_completion_evidence": "verification/track-01-completion.json",
+  "analytical_assets_acquired_scope": "Historical baseline through TRACK-01; Track 02 original acquisitions and prepared derivatives are counted separately below.",
+  "historical_track_00_01_counts": {
+    "direct_data_files": 14,
+    "qualified_source_families": 10,
+    "definition": "Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
+    "counting_limitation": "The historical metric counted admitted direct inputs, including technical source extracts; it is not asserted to count only original publisher downloads."
+  },
+  "track_02_acquisition_counts": {
+    "acquired_original_objects": 20,
+    "original_object_breakdown": {
+      "AIHW_MYHOSPITALS": 1,
+      "QLD_QSPATIAL_INFRASTRUCTURE_AREAS": 1,
+      "OSM_ROADS": 18
+    },
+    "osm_original_breakdown": {
+      "official_map_api_responses": 6,
+      "official_complete_way_api_responses": 12
+    },
+    "prepared_analytical_derivatives": 2,
+    "prepared_derivative_breakdown": {
+      "CURATED_AIHW_QSPATIAL_IDENTITY": 1,
+      "OSM_ROADS_prepared_network": 1
+    },
+    "excluded_supporting_objects": [
+      "terms and metadata snapshots",
+      "OpenAPI and source-schema documents",
+      "individual hospital corroboration probes",
+      "official identity-evidence pages",
+      "road preparation manifest and acquisition receipts",
+      "routing profiles and software",
+      "failed requests",
+      "synthetic fixtures",
+      "canonical output tables"
+    ],
+    "definition": "Twenty immutable original data responses acquired for Track 02, plus two separately counted prepared analytical inputs. The curated identity mapping and prepared road file are not original acquisitions. No homogeneous cumulative original-acquisition total is inferred from the historical direct-input count."
+  },
+  "qualified_source_families_definition": "Ten external source families qualified through Track 01 plus AIHW MyHospitals and Queensland QSpatial. OSM is an existing family. The local curated identity mapping is a prepared derivative and is not counted as an additional external source family.",
+  "qualified_curated_mapping_families": 1,
+  "track_02_completion_evidence": "verification/track-02-completion.json",
+  "external_evidence_path_basis": "Paths beginning track02-sources/ or track02-final-qualification/ are relative to /workspace/scratch/d26a21322449, outside this Git repository. Repository completion receipts record final qualification and preservation.",
+  "track_02_deferred_source_families": {
+    "NHSD_GP_pharmacy": "No NHSD agreement or restricted successor access obtained; no empirical GP or pharmacy inventory admitted. Public hospital qualification does not substitute for those services.",
+    "workforce": "No actual NHWDS/custom workforce export admitted; native-area headcount/FTE interfaces tested with synthetic data only.",
+    "service_utilization": "No actual MBS or other utilization export admitted; native-area service/patient interfaces tested with synthetic data only.",
+    "complete_ACMA_standard_tiers": "No complete legally reusable standardized carrier tier polygons admitted. The real joint care-plus-digital-concern measure is unavailable; legacy coverage, missing polygons and measured tile means are not silently substituted."
+  }
 }

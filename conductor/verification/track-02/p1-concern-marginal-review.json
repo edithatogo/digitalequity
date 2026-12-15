@@ -1,0 +1,30 @@
+{
+  "slice": "TRACK-02-PR-1",
+  "status": "resolved",
+  "date_local": "2026-12-15",
+  "finding": "Author-supplied care aggregates could contradict known joint categories in their travel or coverage concern marginals.",
+  "native_reproduction": {
+    "path": "/workspace/scratch/d26a21322449/track02-final-qualification/guard-revalidation/concern-marginal-review.json",
+    "sha256": "0da3d1afac2d183b5003c2e2d0d0797c1942c94d35061510607e0d3713d117b0"
+  },
+  "fix": [
+    "Joint+travel-only <= travel concern <= joint+travel-only+(finite-joint-evaluable).",
+    "Joint+coverage-only <= coverage concern <= total-unknown-coverage-travel-only-neither."
+  ],
+  "checks": {
+    "negative_cases": 3,
+    "positive_known_concern_with_other_dimension_unknown": 2,
+    "focused_rust_contract_tests": 36
+  },
+  "before_log": {
+    "path": "/workspace/scratch/d26a21322449/track02-concern-marginals-before.log",
+    "sha256": "6539718b890a169fd7e774e90ac8dd21dd4e41fa7ba72a1540cd4d123be4d7b3"
+  },
+  "after_log": {
+    "path": "/workspace/scratch/d26a21322449/track02-concern-marginals-after.log",
+    "sha256": "af026d3d4de05c961ce0b7bf6bf87ad518166a494c9492d24bf6a1e0ac9ae4bc"
+  },
+  "scientific_estimator_changed": false,
+  "source_sha256": "f002194d3ce80e5dd33c790803c817ea1b9b1dd7399c7091ad9c310392bc8aae",
+  "integration": "Targeted final native/public output revalidation is recorded after the corrected clean build; no repeated analytical estimation is required."
+}

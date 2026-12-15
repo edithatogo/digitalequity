@@ -92,8 +92,8 @@
       "conductor_track_id": "track_02_care_access_20261214",
       "gap_id": "GAP-02",
       "title": "Clinical facilities, workforce and care access",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_02_care_access_20261214/spec.md",
       "plan_path": "tracks/track_02_care_access_20261214/plan.md",
       "pr_ids": [
@@ -123,8 +123,14 @@
         "GA_HEALTHDIRECT_DEPRECATED",
         "SRC-G05-OSM-BUILDINGS",
         "SRC-G06-MBS-GP",
-        "SRC-G06-MBS-GEOGRAPHY"
-      ]
+        "SRC-G06-MBS-GEOGRAPHY",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+        "CURATED_AIHW_QSPATIAL_IDENTITY"
+      ],
+      "completion_evidence": "verification/track-02-completion.json",
+      "scope": "Bounded hospital import, modelled access and local-review reports; workforce and broader service adapters remain separate follow-ons.",
+      "receiving_pr": 8,
+      "delivery_note": "Verified complete. Receiving PR #8 records its exact head, checks and merge; the final delivery receipt records receiving-main verification. Track retained in tracks/."
     },
     {
       "id": "TRACK-03",
@@ -557,13 +563,23 @@
       "proposed_cli": [
         "dhe contracts validate --contract facility --input <fixture>"
       ],
-      "implementation_commit": "f46f33c"
+      "implementation_commit": "f46f33c",
+      "proposed_cli_status": "Historical sketch superseded by implemented_cli.",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline contracts validate --input <bundle.json>"
+      ],
+      "completion_evidence": "verification/track-02-completion.json",
+      "phase_evidence": "verification/track-02/p1-contracts.json",
+      "receiving_pr": 4,
+      "receiving_pr_url": "https://github.com/edithatogo/digitalequity/pull/4",
+      "receiving_pr_status": "merged",
+      "receiving_merge_commit": "ba7e4ef5ef183ec9955378ddddb294fb13d3159d"
     },
     {
       "id": "TRACK-02-PR-2",
       "track_id": "TRACK-02",
       "title": "Bounded facility and contextual data imports",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-02-PR-1",
         "TRACK-00-PR-2",
@@ -574,13 +590,23 @@
       "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 2 / TRACK-02-PR-2 \u2014 Bounded facility and contextual data imports",
       "proposed_cli": [
         "dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline"
-      ]
+      ],
+      "proposed_cli_status": "Historical sketch superseded by implemented_cli.",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline care import --job <hospital-job.json> --output <new-directory>"
+      ],
+      "completion_evidence": "verification/track-02-completion.json",
+      "phase_evidence": "verification/track-02/p2-facility-import.json",
+      "receiving_pr": 6,
+      "receiving_pr_url": "https://github.com/edithatogo/digitalequity/pull/6",
+      "receiving_pr_status": "merged",
+      "receiving_merge_commit": "87687e1f9cad6850ab87875a76dcdb629ce8dfed"
     },
     {
       "id": "TRACK-02-PR-3",
       "track_id": "TRACK-02",
       "title": "Local travel and joint concern metric",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-02-PR-2",
         "TRACK-00-PR-3",
@@ -595,13 +621,25 @@
       "proposed_cli": [
         "dhe care access --scenario drive30-basic-or-none --run-manifest <path> --offline",
         "dhe route table"
-      ]
+      ],
+      "proposed_cli_status": "Historical sketch superseded by implemented_cli.",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline care origins --job <origins-job.json> --output <new-directory>",
+        "dhe --runtime <runtime.json> --offline route table --job <routing-job.json> --output <new-directory>",
+        "dhe --runtime <runtime.json> --offline care access --job <access-job.json> --output <new-directory>"
+      ],
+      "completion_evidence": "verification/track-02-completion.json",
+      "phase_evidence": "verification/track-02/p3-access.json",
+      "receiving_pr": 7,
+      "receiving_pr_url": "https://github.com/edithatogo/digitalequity/pull/7",
+      "receiving_pr_status": "merged",
+      "receiving_merge_commit": "3ac3af4ad511d5cbf9f74ea476dd7cc807cf4293"
     },
     {
       "id": "TRACK-02-PR-4",
       "track_id": "TRACK-02",
       "title": "Sensitivity validation and local report",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-02-PR-3"
       ],
@@ -610,7 +648,17 @@
       "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 4 / TRACK-02-PR-4 \u2014 Sensitivity validation and local report",
       "proposed_cli": [
         "dhe care report --run <run-id> --offline"
-      ]
+      ],
+      "proposed_cli_status": "Historical sketch superseded by implemented_cli.",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline care report --job <report-job.json> --output <new-directory>",
+        "dhe --runtime <runtime.json> --offline manifest verify --input <output-directory>/manifest.json"
+      ],
+      "completion_evidence": "verification/track-02-completion.json",
+      "phase_evidence": "verification/track-02/p4-report.json",
+      "receiving_pr": 8,
+      "receiving_pr_url": "https://github.com/edithatogo/digitalequity/pull/8",
+      "delivery_note": "Verified complete. Receiving PR #8 records its exact head, checks and merge; the final delivery receipt records receiving-main verification. Track retained in tracks/."
     },
     {
       "id": "TRACK-03-PR-1",

@@ -1,8 +1,22 @@
 # Source register
 
-**96 source, policy, specification and method references.** The architecture register was established on 14 December 2026. On 15 December, Track 00 qualified 13 admitted input files across nine source families. Track 01 adds one complete pinned Ookla mobile-quarter object and one source family: 14 files across ten families. Track 01 acceptance is bounded to Brinsmead, 2025 Q1. National completeness and Track 02–06 remain unqualified.
+**98 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
 
-Exact asset and archived-terms hashes, bounded results, deferred inputs and downstream PR IDs are in the [source availability receipt](./verification/track-00-source-availability.json). The [machine-readable register](./sources.json) preserves source-specific access, rights and review scope. Public access is not a common data licence. Unchanged entries retain their original metadata-only verification scope.
+Track 02 adds **20 acquired original data objects** and **two prepared analytical derivatives**, counted separately:
+
+| Track 02 input class | Count | Qualified content |
+|---|---:|---|
+| Original AIHW API response |1| Hospital reporting-unit snapshot; five selected FNQ units |
+| Original QSpatial API response |1| Five declared EPSG:7844 hospital-ground footprints |
+| Original official OSM API responses |18| Six bounded map tiles and twelve complete-way responses |
+| Prepared identity mapping |1| Five reviewed AIHW-code to QSpatial PFI/UFI relationships |
+| Prepared road derivative |1| Deterministic union/filter of the 18 original OSM responses |
+
+Terms, schemas, metadata, corroboration pages/probes, acquisition receipts, the road-preparation manifest, profiles, failed requests, synthetic fixtures and output tables are excluded from these acquisition and analytical-derivative counts. There are now **12 qualified external source families**: the previous ten plus AIHW MyHospitals and Queensland QSpatial. OSM was already counted. The locally prepared identity mapping is identified separately and does not add an external publisher family. No homogeneous cumulative original-acquisition total is inferred by combining different counting bases.
+
+The [Track 00 source availability receipt](./verification/track-00-source-availability.json), [Track 01 completion evidence](./verification/track-01-completion.json), and [Track 02 completion evidence](./verification/track-02-completion.json) retain the qualification history. The [machine-readable register](./sources.json) records exact asset and archived-terms hashes, individual OSM original-object URLs/hashes, prepared-derivative lineage and source-specific rights. External evidence paths in that register are relative to the qualification workspace root, outside this Git repository. Public access is not a common data licence. Unchanged entries retain their original metadata-only verification scope.
+
+Track 02 qualification is a **bounded hospital-only local model**. NHSD access, GP/pharmacy inventory, empirical workforce and utilization exports remain deferred. No complete legally reusable standardized ACMA tier extract was admitted, so the public joint care-plus-digital-concern measure remains unavailable. Hospital-ground points do not establish entrances, opening hours, clinical capability or appointment availability. National completeness and Tracks 03–06 remain unqualified.
 
 ## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
 
@@ -408,12 +422,15 @@ Primary source: [Former Geoscience Australia National HealthDirect Health Facili
 
 Primary source: [AIHW MyHospitals API](https://www.aihw.gov.au/hospitals/other-resources/myhospitals-api)
 
-- **Access:** Public free API, no authentication in current documentation
-- **Licence / terms:** Resource schema explicitly says CC BY3.0; current site default CC BY4.0 with resource-specific exceptions. Retain resource notice.
+- **Access:** Public unauthenticated API; actual hospital reporting-unit response acquired and qualified
+- **Licence / terms:** Resource notice: Creative Commons BY 3.0; current AIHW site default CC BY 4.0 with resource-specific precedence; attributed local reuse permitted, redistribution conditional.
 - **Cadence:** Collection-specific releases; API cache refreshed daily and on updates
-- **Native support:** Hospital reporting-unit points and area mappings; nonspatial aggregate units also present
-- **Limits:** Not a complete GP/pharmacy inventory. Closed/private flags and nullable coordinates require validation; location is not clinical readiness.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Native support:** Hospital reporting-unit metadata; raw optional latitude/longitude have no declared datum in reviewed primary documents. Five canonical site points come only from separately admitted QSpatial footprints and reviewed identity mapping.
+- **Availability:** bounded_hospital_metadata_and_separately_mapped_locations_qualified
+- **Limits:** Hospital-only snapshot, not a GP/pharmacy/ED/24-hour/telehealth-capability inventory. closed=false means not marked closed in this snapshot, not confirmed availability. API coordinates are retained as raw values and are not admitted as spatial geometry. date_uploaded is a dataset-upload timestamp, not facility verification or validity. Hours, clinical capability, verification/validity dates and positional accuracy remain unknown. Hospital code is retained as an explicit reporting-unit alias for the required service identifier; it does not identify a distinct clinical service.
+- **Verification:** One 1,177,988-byte public hospital response (API 1.6.4.0, data_version 2026120902): 1,168 reporting units and 46 closed records retained. All 46 closed records have null coordinate pairs. Five selected FNQ hospitals qualified as metadata; five separately qualified QSpatial site points joined by exact reviewed identities. Source qualification 27 checks and final adapter qualification 47 cases are recorded separately.
+
+Qualified asset SHA256: `faa5a256d3c9763a102b75d19f5ee2bf8238d500de13d2d0745b4c9a8aebc5d1`. Archived terms SHA256: `05cb5b4a759ad5b6b72ec24a4fb0dce615de0d6beb03834be915c5f9c80dd68d`. The source receipt preserves the resource-specific CC BY3.0 notice and current site policy separately. The snapshot is retained in full, including closed and unlocated rows; only five explicitly reviewed hospital identities produce canonical facility rows. See [facility-import evidence](./verification/track-02/p2-facility-import.json) and [final completion evidence](./verification/track-02-completion.json).
 
 ## AIHW_MYHOSPITALS_SCHEMA — MyHospitals Data API v1 OpenAPI specification
 
@@ -423,8 +440,49 @@ Primary source: [MyHospitals Data API v1 OpenAPI specification](https://myhospit
 - **Licence / terms:** Explicit CC BY3.0 metadata linked to AIHW copyright page
 - **Cadence:** Versioned API; pin response hash
 - **Native support:** Reporting units, reporting-unit types, measures and caveats
-- **Limits:** Verified paths include /api/v1/reporting-units and /api/v1/caveats; fields latitude/longitude can be null. Do not assume undocumented endpoint names.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Availability:** source_schema_bytes_qualified
+- **Limits:** Verified /api/v1/reporting-units and /api/v1/caveats paths; latitude/longitude nullable, no coordinate datum declared in reviewed schema/guide. API version/data_version and dataset upload dates are preserved separately from facility verification dates. Resource-specific CC BY3.0 notice takes precedence over the current generic site default.
+- **Verification:** Exact OpenAPI 3.0.4 document, info version 1.0, API guide and schema PDF acquired. Native response schema and nullable-coordinate/date/status semantics checked against actual data. Documentary evidence only; excluded from analytical acquisition counts.
+
+OpenAPI SHA256: `df0c84d0dba53f016e5c5cfe67ea311ac942c9f7eba5add032f11683058b5c01`. This is documentary evidence, not an additional analytical acquisition.
+
+## QLD_QSPATIAL_INFRASTRUCTURE_AREAS — Queensland QSpatial Infrastructure areas — hospital footprints
+
+Primary source: [Queensland QSpatial Infrastructure areas — hospital footprints](https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/FeatureServer/220)
+
+- **Access:** Public unauthenticated ArcGIS REST layer and bounded query response
+- **Licence / terms:** Creative Commons Attribution4.0 International (resource-specific); reuse and redistribution permitted with source attribution and modification notice.
+- **Cadence:** As-needed updates; acquired layer metadata revision 2026-02-18; retain per-feature source dates separately
+- **Native support:** Five generalised hospital-ground polygons, native and response GDA2020/EPSG:7844; actual PFI/UFI feature identities retained
+- **Availability:** bounded_public_hospital_footprints_qualified
+- **Limits:** Generalised topographic infrastructure, as-needed updates. PFI persists through edits; UFI identifies a part. Attribute_date/feature_date concern source data/imagery, not facility verification; Operational is an infrastructure attribute, not clinical readiness. Upper_scale is map scale, not accuracy. Source dimension_m2 may differ from recomputed geometry area (Atherton does); neither establishes patient-service area. A derived point-on-surface is a modelled site point, not an entrance. Only the explicitly selected five footprints are qualified. Source field dates do not establish current clinical availability; accuracy and facility verification remain unknown.
+- **Verification:** One 7,942-byte bounded response, five valid 2D polygons. Native EPSG:7844→9473 point-on-surface→7844 modelling qualified, with all five derived points inside their source footprints. Four exact-name joins and one explicit official Mossman alias; no fuzzy or proximity matching. Eighteen source/identity checks precede native adapter qualification.
+
+Qualified footprint response SHA256: `718c52ab1fd3cd77ab0b70ba5d90523d9ff465ed3a0a45aa59db80b77143678e`. Archived terms SHA256: `8a1b7dc6eb125a0ebf4cdde6df686e71f5b80eb946ec4180db1480d4062ef01e`. The exact bounded query URL and resource [metadata](https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/FeatureServer/220/metadata?f=html&format=default) are recorded in the machine-readable entry. Modelled points use native projected point-on-surface operations; they are not entrances or evidence of clinical readiness.
+
+## CURATED_AIHW_QSPATIAL_IDENTITY — Reviewed AIHW hospital-code to QSpatial feature identity mapping
+
+Primary source: [Reviewed AIHW hospital-code to QSpatial feature identity mapping](https://www.performance.health.qld.gov.au/view-performance-by-facility/hospitals/mossman)
+
+- **Access:** Locally prepared, explicitly reviewed mapping from separately acquired public-source evidence; not a publisher data download
+- **Licence / terms:** Local reviewed identity mapping; underlying AIHW/Queensland rights retained; embedded official alias evidence local-only; reuse permitted for this bounded local join, redistribution conditional.
+- **Cadence:** Versioned mapping bound to the exact hospital and location asset hashes; reassess on source or identity change
+- **Native support:** Five reporting-unit-code to persistent/unique feature-ID relationships; nonspatial identity evidence
+- **Availability:** bounded_prepared_identity_mapping_qualified
+- **Limits:** No fuzzy matching, no independent clinical service identity, no inferred hours/capability/verification date. The reviewed mapping is limited to five stated IDs and these exact input hashes. Embedded source page does not grant blanket public redistribution. Derived site points are not clinical entrances; reporting-unit service aliases are disclosed.
+- **Verification:** Four exact-name joins (Cairns, Mareeba, Innisfail, Atherton) and one explicit Queensland Health Mossman alias. Exact original official alias-page bytes embedded and hashed for offline checking. Corrected local evidence-byte normalization preserved in superseded history; original acquired source bytes unchanged.
+
+Prepared mapping SHA256: `b8d03d206118aa10f7037a681b99af67d04787e75d6d409f91fcd440324e5d04`. Archived terms SHA256: `bb299395f4dada470b37264374b0b5089591f249bbc4ae3c40c2023e8748203a`. This is one prepared derivative, not an original acquisition. The mapping is restricted to these exact source releases:
+
+| AIHW reporting-unit code | Hospital | QSpatial PFI/UFI | Identity evidence |
+|---|---|---|---|
+| H0494 | Cairns Hospital |111001000002061| Exact name |
+| H0503 | Mareeba Hospital |111001000002124| Exact name |
+| H0504 | Mossman Hospital |111001000000085| Explicit official alias for Mossman Multipurpose Health Service |
+| H0502 | Innisfail Hospital |111001000002215| Exact name |
+| H0491 | Atherton Hospital |111001000002217| Exact name |
+
+The [official Mossman statement](https://www.performance.health.qld.gov.au/view-performance-by-facility/hospitals/mossman) is retained as exact embedded evidence. Its local review does not grant blanket redistribution of the combined source package. Historical byte-normalization failure and the corrected prepared mapping remain separately recorded; original downloaded bytes are unchanged.
 
 ## NHWDS — Department Health Workforce Data medical summary
 
@@ -531,13 +589,17 @@ Primary source: [Primary Health Networks2023 authoritative REST layer](https://s
 
 Primary source: [OpenStreetMap copyright and license](https://www.openstreetmap.org/copyright)
 
-- **Access:** Open data, downloadable regional snapshots
+- **Access:** Open data; actual bounded unauthenticated official OSM map and complete-way API responses acquired
 - **Licence / terms:** ODbL1.0, OpenStreetMap attribution and database obligations
 - **Cadence:** Continuous mapping; select frozen dated extract
-- **Native support:** Road graph and optional corroborating facility points
+- **Native support:** Bounded Brinsmead/Cairns road graph; original node/way/restriction identities and versions retained
 - **Availability:** bounded_asset_qualified
-- **Limits:** Missing facility does not prove absence; access tags, seasonal closures and incomplete roads affect routing. Separate source database obligations from code license.
-- **Verification:** 211,335-byte official OSM map extract; 966 nodes, 42 ways and 4 relations. Native OSRM route qualification; not a national road release.
+- **Limits:** No national or regional network-completeness claim. Complete ways can extend beyond the requested rectangle; a route outside the extracted network cannot be classified as unavailable solely from this extract. Missing facility does not prove absence. Mapping gaps, access tags, profile assumptions, seasonal/current closures and snapping affect routing. No current traffic, emergency-dispatch or clinical-entrance claim. ODbL source/database obligations and conditional redistribution remain distinct from the software licence.
+- **Verification:** Track 00: 211,335-byte official map extract with 966 nodes, 42 ways and 4 relations retained in historical evidence. Track 02: 18 original official API responses (six map tiles and twelve complete ways), deterministically unioned/filtered into an 8,924,257-byte road derivative with 34,322 nodes, 5,351 ways and 192 restriction relations; no missing referenced nodes or members in the prepared input. Four bounded real origin-to-Cairns-Hospital routes qualified under each of two explicitly pinned OSRM profiles. These counts do not establish completeness beyond the extract.
+
+The Track 00 extract and evidence remain in the qualification history. For Track 02, the machine-readable register lists all 18 original official API URLs, local paths, byte counts and SHA256 hashes. The six map responses and twelve complete-way responses are original acquisitions; the 8,924,257-byte merged road file is a separately counted prepared derivative.
+
+Prepared road SHA256: `6520b8dcdfee8b7ca0747b73b3ff066bca7be5f06e32955ef19a2a2ac25c5f4e`. Preparation-manifest SHA256: `3b26e546c5180d92e4559dffd5349c608a2ce38643ff528b7059d0c1a7601802`. Archived OSM terms SHA256: `36d3b8d52dde36faeb7dc36bdd80ecd99537a7f2f845480919b43f59e5a74b32`. The preparation retains source object versions and all referenced nodes and restriction members. The manifest itself is supporting evidence and is not another acquired data object. Failed Overpass/map attempts are retained as failures and excluded from the acquisition count. This source is the official OSM API, not a Geofabrik or national road release. See [Track 02 completion evidence](./verification/track-02-completion.json).
 
 ## OSM_AU_EXTRACT — Geofabrik Australian OSM extracts
 
@@ -561,7 +623,7 @@ Primary source: [OSRM API documentation](https://project-osrm.org/docs/v5.24.0/a
 - **Native support:** Origin–destination route/table travel times and paths
 - **Availability:** bounded_native_runtime_qualified
 - **Limits:** No native isochrone service in reviewed API. Durations in seconds; distances in metres; unreachable cells can be null. No silent fallback_speed or public demo-router dependency.
-- **Verification:** Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route.
+- **Verification:** Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route. Track 02 adds a bounded Brinsmead/Cairns road network with 192 retained restrictions and four real origin-to-hospital routes under each of the separately pinned routability and duration profiles; modelled hospital-ground points are not entrances.
 
 ## INFRA_MBSP_LAYER — Mobile Black Spot Program funded base stations: ArcGIS layer 1
 
