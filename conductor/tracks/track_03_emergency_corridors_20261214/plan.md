@@ -59,16 +59,18 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Outputs:** `corridor_risk.geoparquet` and deterministic completeness diagnostics. Site-serving links and infrastructure independence remain unknown when unproven.
 
-**Planned command:** `dhe corridor analyse --area-type <type> --area-code <code> --geography-version <version> --window <period> --threshold-minutes 30,60 --inputs <manifest>`.
+**Verified command:** `dhe --runtime runtime.local.json --offline corridor analyse --job <job.json> --output <new-directory>`. Exact source/graph/settings are pinned by the frozen job and protocol.
 
-- [~] Task: Write checks for conserved length, boundary matching, missing coverage extent, MVNO/MOCN semantics, ambiguous road matches and mismatched dates.
-- [ ] Task: Split at coverage transitions, preserve `coverage_regime` (`carrier_legacy`, `acma_2026`, `unknown`), and reuse routing/capability filters with matching `facility_version`.
-- [ ] Task: Preserve pre-/post-standard regimes; never recode historical classes as 2026 standard tiers without evidence.
-- [ ] Task: Join intervention context while keeping funded/planned/operational states separate.
-- [ ] Task: Reproduce Phase 1 totals: 10 km overall; B split into 1 km and 2 km still contributes 3 km and one crash.
-- [ ] Task: Verify crossings without nodes create no route, closed/non-emergency facilities are ineligible, and unreachable routes retain null finite duration.
-- [ ] Task: Verify two crashes over 2,000,000 observed vehicle-km give 1 crash per million vehicle-km; unknown exposure gives null rate and count = 2.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): inspect fixture map/table, approve evidence labels and absence of emergency-call-success assertions.
+**Acceptance:** [P3 receipt](../../verification/track-03/p3-corridor-analysis.json), clean production `716af9a`,23native scenarios,6focused review checks,8shared routing regressions and a real61.68km bounded road run.
+
+- [x] Task: Write checks for conserved length, boundary matching, missing coverage extent, MVNO/MOCN semantics, ambiguous road matches and mismatched dates.
+- [x] Task: Split at coverage transitions, preserve `coverage_regime` (`carrier_legacy`, `acma_2026`, `unknown`), and reuse routing/capability filters with matching `facility_version`.
+- [x] Task: Preserve pre-/post-standard regimes; never recode historical classes as 2026 standard tiers without evidence.
+- [x] Task: Join intervention context while keeping funded/planned/operational states separate.
+- [x] Task: Reproduce Phase 1 totals: 10 km overall; B split into 1 km and 2 km still contributes 3 km and one crash.
+- [x] Task: Verify crossings without nodes create no route, closed/non-emergency facilities are ineligible, and unreachable routes retain null finite duration.
+- [x] Task: Verify two crashes over 2,000,000 observed vehicle-km give 1 crash per million vehicle-km; unknown exposure gives null rate and count = 2.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): inspect fixture map/table, approve evidence labels and absence of emergency-call-success assertions.
 
 **Rollback:** revert analysis/run pointer and restore prior accepted derivative; preserve frozen inputs and the shared graph.
 
@@ -82,7 +84,7 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Planned commands:** `dhe corridor validate --run <run-id>`; `dhe corridor report --run <run-id> --format markdown,json`.
 
-- [ ] Task: Predefine perturbations of edge/match tolerance, road speeds, windows and missing networks.
+- [~] Task: Predefine perturbations of edge/match tolerance, road speeds, windows and missing networks.
 - [ ] Task: Assert B at 45 minutes contributes 3 km beyond 30 and 0 beyond 60; at 65 minutes it contributes 3 km to both.
 - [ ] Task: Assert unresolved C gives 3 km known modelled no coverage, at most 8 km possible no coverage, and a separately reported unknown 5 km.
 - [ ] Task: Shuffle fixture input order and confirm identical sorted metrics/hashes under shared reproducibility rules.

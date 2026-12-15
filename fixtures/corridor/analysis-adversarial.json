@@ -1,0 +1,55 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "crs": "EPSG:7844",
+  "axis_order": "xy_longitude_latitude",
+  "construction": {
+    "ellipsoid": "GRS80",
+    "pyproj_version": "3.7.1",
+    "method": "Independent geodesic endpoint construction and literal axis-aligned polygons; no production corridor algorithm."
+  },
+  "endpoint_touch": {
+    "coordinates_xy": [
+      [
+        145.65,
+        -16.9
+      ],
+      [
+        145.65000009385957,
+        -16.900000000000002
+      ]
+    ],
+    "line_wkb": "010200000002000000cdcccccccc3462406666666666e630c0c330ffcccc3462406766666666e630c0",
+    "positive_polygon_wkb": "01060000000100000001030000000100000005000000c330ffcccc3462402db29defa7e630c03c1a26fed43462402db29defa7e630c03c1a26fed4346240a01a2fdd24e630c0c330ffcccc346240a01a2fdd24e630c0c330ffcccc3462402db29defa7e630c0",
+    "expected_length_m": 0.01,
+    "inverse_length_m": 0.009999999539711183,
+    "declared_absolute_tolerance_m": 0.02,
+    "comparison_tolerance_m": 1e-07,
+    "expected_reception_state": "unknown",
+    "expected_covered_length_m": 0,
+    "expected_uncovered_length_m": 0
+  },
+  "overlap_with_equal_gap": {
+    "parent_edge_id": "EDGE-B",
+    "area_type": "SA2",
+    "geography_version": "ASGS2021",
+    "areas": [
+      {
+        "area_code": "SYN-OVERLAP-0-2",
+        "geometry": "01060000000100000001030000000100000005000000cdcccccccc346240b29defa7c6eb30c0dcb5829866356240b29defa7c6eb30c0dcb58298663562402506819543eb30c0cdcccccccc3462402506819543eb30c0cdcccccccc346240b29defa7c6eb30c0",
+        "expected_overlap_length_m": 2000
+      },
+      {
+        "area_code": "SYN-OVERLAP-1-2",
+        "geometry": "0106000000010000000103000000010000000500000043c4a7b219356240b29defa7c6eb30c0dcb5829866356240b29defa7c6eb30c0dcb58298663562402506819543eb30c043c4a7b2193562402506819543eb30c043c4a7b219356240b29defa7c6eb30c0",
+        "expected_overlap_length_m": 1000
+      }
+    ],
+    "expected_summed_overlap_m": 3000,
+    "expected_union_length_m": 2000,
+    "expected_uncovered_length_m": 1000,
+    "expected_duplicate_length_m": 1000,
+    "length_tolerance_m": 0.02,
+    "expected_allocation_state": "ambiguous_no_allocation_rows"
+  }
+}

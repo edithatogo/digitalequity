@@ -518,6 +518,221 @@ fn query_points(ctx: &Context, synthetic: bool) -> Result<(Points, &'static str)
     ))
 }
 
+struct MatrixIdentity<'a> {
+    source_id: &'a str,
+    graph_version: &'a str,
+    profile_hash: &'a str,
+    scenario: &'a str,
+    closure_hash: &'a Option<String>,
+}
+struct MatrixResult {
+    routes: Vec<Value>,
+    nearest: Vec<Value>,
+    table: Option<Value>,
+    reasons: Vec<Value>,
+    status_counts: BTreeMap<String, usize>,
+}
+fn matrix_routes(
+    ctx: &Context,
+    graph: &Path,
+    points: &Points,
+    coordinates: &[[f64; 2]],
+    max_snap: f64,
+    identity: &MatrixIdentity<'_>,
+) -> Result<MatrixResult> {
+    let MatrixIdentity {
+        source_id,
+        graph_version,
+        profile_hash,
+        scenario,
+        closure_hash,
+    } = identity;
+    let nearest = bridge(
+        ctx,
+        graph,
+        coordinates
+            .iter()
+            .map(|xy| {
+                json!({"service":"nearest","options":{
+                    "coordinates":[xy],"number":1,"generate_hints":false
+                }})
+            })
+            .collect(),
+    )?;
+    ensure!(
+        nearest.len() == coordinates.len(),
+        "native nearest response length differs"
+    );
+    let mut snap_distances = Vec::new();
+    for reply in &nearest {
+        if reply["ok"] == true {
+            snap_distances.push(Some(nonnegative(
+                &reply["result"]["waypoints"][0]["distance"],
+                "nearest snap distance",
+            )?));
+        } else {
+            ensure!(
+                expected_service_error(reply, &["NoSegment", "Could not find a matching segment"]),
+                "native nearest failed: {}",
+                reply["error"]
+            );
+            snap_distances.push(None);
+        }
+    }
+    let admitted = snap_distances
+        .iter()
+        .map(|d| d.is_some_and(|d| d <= max_snap))
+        .collect::<Vec<_>>();
+    let valid = admitted
+        .iter()
+        .enumerate()
+        .filter_map(|(i, yes)| yes.then_some(i))
+        .collect::<Vec<_>>();
+    let source_global = (0..points.origins.len())
+        .filter(|i| admitted[*i])
+        .collect::<Vec<_>>();
+    let destination_global = (points.origins.len()..coordinates.len())
+        .filter(|i| admitted[*i])
+        .collect::<Vec<_>>();
+    let mut table: Option<Value> = None;
+    if !source_global.is_empty() && !destination_global.is_empty() {
+        let local = |indices: &[usize]| {
+            indices
+                .iter()
+                .map(|i| valid.iter().position(|v| v == i).unwrap())
+                .collect::<Vec<_>>()
+        };
+        // A single nearest hint may discard another legal intersection approach.
+        // Let OSRM choose its own candidates within the explicit snap radius and
+        // check its returned source/destination distances again below.
+        let reply = bridge(ctx, graph, vec![json!({"service":"table","options":{
+            "coordinates":valid.iter().map(|i|coordinates[*i]).collect::<Vec<_>>(),
+            "sources":local(&source_global),"destinations":local(&destination_global),
+            "annotations":["duration","distance"],"radiuses":vec![max_snap;valid.len()],"generate_hints":false
+        }})])?.into_iter().next().context("native table response missing")?;
+        if reply["ok"] == true {
+            let result = reply["result"].clone();
+            ensure!(
+                result["sources"]
+                    .as_array()
+                    .is_some_and(|a| a.len() == source_global.len())
+                    && result["destinations"]
+                        .as_array()
+                        .is_some_and(|a| a.len() == destination_global.len()),
+                "native table waypoint dimensions differ"
+            );
+            ensure!(
+                result["durations"]
+                    .as_array()
+                    .is_some_and(|a| a.len() == source_global.len())
+                    && result["distances"]
+                        .as_array()
+                        .is_some_and(|a| a.len() == source_global.len()),
+                "native table row dimensions differ"
+            );
+            for (i, global) in source_global.iter().enumerate() {
+                snap_distances[*global] = Some(nonnegative(
+                    &result["sources"][i]["distance"],
+                    "table source snap distance",
+                )?);
+                ensure!(
+                    result["durations"][i]
+                        .as_array()
+                        .is_some_and(|a| a.len() == destination_global.len())
+                        && result["distances"][i]
+                            .as_array()
+                            .is_some_and(|a| a.len() == destination_global.len()),
+                    "native table column dimensions differ"
+                );
+            }
+            for (i, global) in destination_global.iter().enumerate() {
+                snap_distances[*global] = Some(nonnegative(
+                    &result["destinations"][i]["distance"],
+                    "table destination snap distance",
+                )?);
+            }
+            table = Some(result);
+        } else {
+            ensure!(
+                expected_service_error(&reply, &["NoTable", "NoRoute"]),
+                "native table failed: {}",
+                reply["error"]
+            );
+        }
+    }
+    let mut routes = Vec::new();
+    let mut reasons = Vec::new();
+    let mut status_counts = BTreeMap::<String, usize>::new();
+    for (oi, origin) in points.origins.iter().enumerate() {
+        for (fi, facility) in points.facilities.iter().enumerate() {
+            let global_fi = points.origins.len() + fi;
+            let origin_ok = snap_distances[oi].is_some_and(|d| d <= max_snap);
+            let destination_ok = snap_distances[global_fi].is_some_and(|d| d <= max_snap);
+            let (status, duration, distance, reason) = if !origin_ok || !destination_ok {
+                ("unknown", None, None, "snap_limit_exceeded_or_no_segment")
+            } else if let Some(result) = &table {
+                let i = source_global
+                    .iter()
+                    .position(|v| *v == oi)
+                    .context("source matrix index missing")?;
+                let j = destination_global
+                    .iter()
+                    .position(|v| *v == global_fi)
+                    .context("destination matrix index missing")?;
+                let duration = &result["durations"][i][j];
+                let distance = &result["distances"][i][j];
+                if duration.is_null() {
+                    ensure!(
+                        distance.is_null(),
+                        "native unreachable duration has a numeric distance"
+                    );
+                    ("unreachable", None, None, "no_path_in_declared_graph")
+                } else {
+                    (
+                        "reachable",
+                        Some(nonnegative(duration, "route duration")?),
+                        Some(nonnegative(distance, "route distance")?),
+                        "native_table_route",
+                    )
+                }
+            } else {
+                ("unreachable", None, None, "native_no_table_path")
+            };
+            let measure_status = match status {
+                "reachable" => "estimated",
+                "unreachable" => "not_applicable",
+                _ => "unknown",
+            };
+            let mut row = ctx.row("route_time", Some(source_id))?;
+            row.extend(json!({
+                "graph_version":graph_version,"origin_id":origin.origin_id,
+                "facility_id":facility.facility_id,"facility_version":facility.facility_version,
+                "scenario_id":scenario,"profile_hash":profile_hash,"closure_set_hash":closure_hash,
+                "duration_s":duration,"duration_s_status":measure_status,
+                "distance_m":distance,"distance_m_status":measure_status,
+                "origin_snap_distance_m":snap_distances[oi],
+                "origin_snap_distance_m_status":if snap_distances[oi].is_some(){"estimated"}else{"unknown"},
+                "destination_snap_distance_m":snap_distances[global_fi],
+                "destination_snap_distance_m_status":if snap_distances[global_fi].is_some(){"estimated"}else{"unknown"},
+                "route_status":status,"geometry":null
+            }).as_object().unwrap().clone());
+            routes.push(Value::Object(row));
+            reasons.push(
+                json!({"origin_id":origin.origin_id,"facility_id":facility.facility_id,
+                               "facility_version":facility.facility_version,"reason":reason}),
+            );
+            *status_counts.entry(status.to_owned()).or_default() += 1;
+        }
+    }
+    Ok(MatrixResult {
+        routes,
+        nearest,
+        table,
+        reasons,
+        status_counts,
+    })
+}
+
 pub fn run(ctx: &mut Context) -> Result<Value> {
     require_crs_receipts(ctx)?;
     ensure!(
@@ -742,183 +957,26 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         let log = run_tool(ctx.tool(tool)?, &args, None)?;
         fs::write(graph_dir.join(format!("{tool}.log")), log)?;
     }
-    let nearest = bridge(
+    let MatrixResult {
+        routes,
+        nearest,
+        table,
+        reasons,
+        status_counts,
+    } = matrix_routes(
         ctx,
         &graph,
-        coordinates
-            .iter()
-            .map(|xy| {
-                json!({"service":"nearest","options":{
-                    "coordinates":[xy],"number":1,"generate_hints":false
-                }})
-            })
-            .collect(),
+        &points,
+        &coordinates,
+        max_snap,
+        &MatrixIdentity {
+            source_id: &source_id,
+            graph_version: &graph_version,
+            profile_hash: &profile_hash,
+            scenario: &scenario,
+            closure_hash: &closure_hash,
+        },
     )?;
-    ensure!(
-        nearest.len() == coordinates.len(),
-        "native nearest response length differs"
-    );
-    let mut snap_distances = Vec::new();
-    for reply in &nearest {
-        if reply["ok"] == true {
-            snap_distances.push(Some(nonnegative(
-                &reply["result"]["waypoints"][0]["distance"],
-                "nearest snap distance",
-            )?));
-        } else {
-            ensure!(
-                expected_service_error(reply, &["NoSegment", "Could not find a matching segment"]),
-                "native nearest failed: {}",
-                reply["error"]
-            );
-            snap_distances.push(None);
-        }
-    }
-    let admitted = snap_distances
-        .iter()
-        .map(|d| d.is_some_and(|d| d <= max_snap))
-        .collect::<Vec<_>>();
-    let valid = admitted
-        .iter()
-        .enumerate()
-        .filter_map(|(i, yes)| yes.then_some(i))
-        .collect::<Vec<_>>();
-    let source_global = (0..points.origins.len())
-        .filter(|i| admitted[*i])
-        .collect::<Vec<_>>();
-    let destination_global = (points.origins.len()..coordinates.len())
-        .filter(|i| admitted[*i])
-        .collect::<Vec<_>>();
-    let mut table: Option<Value> = None;
-    if !source_global.is_empty() && !destination_global.is_empty() {
-        let local = |indices: &[usize]| {
-            indices
-                .iter()
-                .map(|i| valid.iter().position(|v| v == i).unwrap())
-                .collect::<Vec<_>>()
-        };
-        // A single nearest hint may discard another legal intersection approach.
-        // Let OSRM choose its own candidates within the explicit snap radius and
-        // check its returned source/destination distances again below.
-        let reply = bridge(ctx, &graph, vec![json!({"service":"table","options":{
-            "coordinates":valid.iter().map(|i|coordinates[*i]).collect::<Vec<_>>(),
-            "sources":local(&source_global),"destinations":local(&destination_global),
-            "annotations":["duration","distance"],"radiuses":vec![max_snap;valid.len()],"generate_hints":false
-        }})])?.into_iter().next().context("native table response missing")?;
-        if reply["ok"] == true {
-            let result = reply["result"].clone();
-            ensure!(
-                result["sources"]
-                    .as_array()
-                    .is_some_and(|a| a.len() == source_global.len())
-                    && result["destinations"]
-                        .as_array()
-                        .is_some_and(|a| a.len() == destination_global.len()),
-                "native table waypoint dimensions differ"
-            );
-            ensure!(
-                result["durations"]
-                    .as_array()
-                    .is_some_and(|a| a.len() == source_global.len())
-                    && result["distances"]
-                        .as_array()
-                        .is_some_and(|a| a.len() == source_global.len()),
-                "native table row dimensions differ"
-            );
-            for (i, global) in source_global.iter().enumerate() {
-                snap_distances[*global] = Some(nonnegative(
-                    &result["sources"][i]["distance"],
-                    "table source snap distance",
-                )?);
-                ensure!(
-                    result["durations"][i]
-                        .as_array()
-                        .is_some_and(|a| a.len() == destination_global.len())
-                        && result["distances"][i]
-                            .as_array()
-                            .is_some_and(|a| a.len() == destination_global.len()),
-                    "native table column dimensions differ"
-                );
-            }
-            for (i, global) in destination_global.iter().enumerate() {
-                snap_distances[*global] = Some(nonnegative(
-                    &result["destinations"][i]["distance"],
-                    "table destination snap distance",
-                )?);
-            }
-            table = Some(result);
-        } else {
-            ensure!(
-                expected_service_error(&reply, &["NoTable", "NoRoute"]),
-                "native table failed: {}",
-                reply["error"]
-            );
-        }
-    }
-    let mut routes = Vec::new();
-    let mut reasons = Vec::new();
-    let mut status_counts = BTreeMap::<String, usize>::new();
-    for (oi, origin) in points.origins.iter().enumerate() {
-        for (fi, facility) in points.facilities.iter().enumerate() {
-            let global_fi = points.origins.len() + fi;
-            let origin_ok = snap_distances[oi].is_some_and(|d| d <= max_snap);
-            let destination_ok = snap_distances[global_fi].is_some_and(|d| d <= max_snap);
-            let (status, duration, distance, reason) = if !origin_ok || !destination_ok {
-                ("unknown", None, None, "snap_limit_exceeded_or_no_segment")
-            } else if let Some(result) = &table {
-                let i = source_global
-                    .iter()
-                    .position(|v| *v == oi)
-                    .context("source matrix index missing")?;
-                let j = destination_global
-                    .iter()
-                    .position(|v| *v == global_fi)
-                    .context("destination matrix index missing")?;
-                let duration = &result["durations"][i][j];
-                let distance = &result["distances"][i][j];
-                if duration.is_null() {
-                    ensure!(
-                        distance.is_null(),
-                        "native unreachable duration has a numeric distance"
-                    );
-                    ("unreachable", None, None, "no_path_in_declared_graph")
-                } else {
-                    (
-                        "reachable",
-                        Some(nonnegative(duration, "route duration")?),
-                        Some(nonnegative(distance, "route distance")?),
-                        "native_table_route",
-                    )
-                }
-            } else {
-                ("unreachable", None, None, "native_no_table_path")
-            };
-            let measure_status = match status {
-                "reachable" => "estimated",
-                "unreachable" => "not_applicable",
-                _ => "unknown",
-            };
-            let mut row = ctx.row("route_time", Some(&source_id))?;
-            row.extend(json!({
-                "graph_version":graph_version,"origin_id":origin.origin_id,
-                "facility_id":facility.facility_id,"facility_version":facility.facility_version,
-                "scenario_id":scenario,"profile_hash":profile_hash,"closure_set_hash":closure_hash,
-                "duration_s":duration,"duration_s_status":measure_status,
-                "distance_m":distance,"distance_m_status":measure_status,
-                "origin_snap_distance_m":snap_distances[oi],
-                "origin_snap_distance_m_status":if snap_distances[oi].is_some(){"estimated"}else{"unknown"},
-                "destination_snap_distance_m":snap_distances[global_fi],
-                "destination_snap_distance_m_status":if snap_distances[global_fi].is_some(){"estimated"}else{"unknown"},
-                "route_status":status,"geometry":null
-            }).as_object().unwrap().clone());
-            routes.push(Value::Object(row));
-            reasons.push(
-                json!({"origin_id":origin.origin_id,"facility_id":facility.facility_id,
-                               "facility_version":facility.facility_version,"reason":reason}),
-            );
-            *status_counts.entry(status.to_owned()).or_default() += 1;
-        }
-    }
     let road_count = roads.len();
     let route_count = routes.len();
     ctx.write_table("road_edge", roads)?;
@@ -966,6 +1024,263 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
             "Table output has no path geometry; route_time geometry is intentionally null."
         ]
     }))
+}
+
+// Additional shared graph-query boundary; appended to src/route.rs in Track03 P3.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+pub(crate) struct ExistingGraphRequest {
+    pub dependency_sha256: String,
+    pub graph_version: String,
+    pub profile_hash: String,
+    pub scenario_id: String,
+    pub max_snap_distance_m: f64,
+    pub facility_versions: Vec<Value>,
+}
+
+fn existing_graph(
+    ctx: &Context,
+    request: &ExistingGraphRequest,
+) -> Result<(std::path::PathBuf, Value, Value)> {
+    let dependency = ctx
+        .job
+        .dependencies
+        .iter()
+        .find(|d| d.sha256 == request.dependency_sha256)
+        .context("existing graph must be an exact declared dependency")?;
+    let directory = dependency
+        .path
+        .parent()
+        .context("graph dependency parent missing")?;
+    crate::runtime::verify_manifest(&directory.join("manifest.json"))?;
+    let manifest = contracts::read_json(&directory.join("manifest.json"))?;
+    let diagnostics = &manifest["parameters"]["adapter_diagnostics"];
+    ensure!(
+        manifest["command"] == "dhe run route --offline"
+            && diagnostics["engine"] == "native_osrm"
+            && diagnostics["algorithm"] == "MLD"
+            && diagnostics["fallback_speed_used"] == false,
+        "dependency is not a qualified native OSRM MLD graph"
+    );
+    ensure!(
+        diagnostics["graph_version"] == request.graph_version
+            && diagnostics["profile_hash"] == request.profile_hash,
+        "existing graph/profile identity mismatch"
+    );
+    for name in [
+        "osrm_extract",
+        "osrm_partition",
+        "osrm_customize",
+        "osrm_node",
+    ] {
+        let pin = ctx
+            .runtime
+            .tools
+            .get(name)
+            .context("native graph runtime pin missing")?;
+        let recorded = manifest["environment"]["tools"]
+            .as_array()
+            .context("graph runtime tool evidence missing")?
+            .iter()
+            .find(|tool| tool["name"] == name)
+            .context("graph runtime tool pin absent")?;
+        ensure!(
+            recorded["sha256"] == pin.sha256 && recorded["version"] == pin.version,
+            "graph runtime pin differs: {name}"
+        );
+    }
+    let receipts = contracts::read_json(&directory.join("input-receipts.json"))?;
+    let osm = receipts
+        .as_array()
+        .context("graph input receipts missing")?
+        .iter()
+        .find(|r| r["role"] == "osm")
+        .context("graph OSM source receipt absent")?
+        .clone();
+    ensure!(
+        osm["sha256"] == diagnostics["source_osm_sha256"],
+        "graph and OSM source identity differ"
+    );
+    Ok((directory.to_path_buf(), manifest, osm))
+}
+
+pub(crate) fn existing_way_classes(
+    ctx: &Context,
+    request: &ExistingGraphRequest,
+) -> Result<BTreeMap<String, String>> {
+    let (_, _, osm) = existing_graph(ctx, request)?;
+    let network = read_network(Path::new(
+        osm["asset"].as_str().context("OSM asset path missing")?,
+    ))?;
+    Ok(network
+        .ways
+        .into_iter()
+        .filter_map(|way| {
+            way.tags
+                .get("highway")
+                .map(|class| (way.id.clone(), class.clone()))
+        })
+        .collect())
+}
+
+/// Query the previously qualified graph in bounded batches. Paths and graph
+/// bytes are taken only from an immutable producing receipt, never caller paths.
+pub(crate) fn on_existing_graph(
+    ctx: &Context,
+    request: &ExistingGraphRequest,
+    origins: &[Value],
+) -> Result<(Vec<Value>, Value)> {
+    ensure!(
+        ctx.job.parameters["crs_operations"]
+            .as_array()
+            .is_some_and(|ops| ops.iter().any(|op| op["source_crs"] == "EPSG:7844"
+                && op["target_crs"] == "EPSG:4326"
+                && op["axis_order"] == "xy")),
+        "existing-graph routing requires its actual GDA2020-to-WGS84 XY operation receipt"
+    );
+    ensure!(
+        !origins.is_empty() && origins.len() <= 20_000,
+        "existing-graph query requires 1..20000 declared origins"
+    );
+    ensure!(
+        !request.scenario_id.trim().is_empty()
+            && request.max_snap_distance_m.is_finite()
+            && request.max_snap_distance_m > 0.0,
+        "scenario and positive snap limit required"
+    );
+    let (directory, manifest, osm) = existing_graph(ctx, request)?;
+    let graph = directory.join("native_graph/network.osrm");
+    let facilities: Vec<Facility> = serde_json::from_value(json!(request.facility_versions))?;
+    ensure!(
+        !facilities.is_empty() && facilities.len() < MAX_QUERY_POINTS,
+        "bounded nonempty facility set required"
+    );
+    let mut seen = BTreeSet::new();
+    let mut spatial = Vec::new();
+    for origin in origins {
+        let id = origin["origin_id"]
+            .as_str()
+            .filter(|s| !s.trim().is_empty())
+            .context("route origin ID missing")?;
+        ensure!(seen.insert(id.to_owned()), "duplicate route origin ID");
+        let geometry = origin["geometry"]
+            .as_str()
+            .context("route origin geometry missing")?;
+        ensure!(
+            contracts::wkb_geometry_type(geometry)? == "Point",
+            "route origin is not a Point"
+        );
+        spatial.push(json!({"key":id,"geometry":geometry}));
+    }
+    let mut facility_seen = BTreeSet::new();
+    for (i, facility) in facilities.iter().enumerate() {
+        ensure!(
+            facility_seen.insert((&facility.facility_id, &facility.facility_version)),
+            "duplicate route facility identity"
+        );
+        let row = contracts::rows(&ctx.bundle, "facility")
+            .iter()
+            .find(|r| {
+                r["facility_id"] == facility.facility_id
+                    && r["facility_version"] == facility.facility_version
+            })
+            .context("exact route facility version missing")?;
+        spatial.push(json!({"key":format!("__facility_{i}"),"geometry":row["geometry"]}));
+    }
+    let inputs = ctx.output.join("existing-graph-query-points.json");
+    fs::write(&inputs, serde_json::to_vec(&spatial)?)?;
+    let transformed = ctx.query(&format!(
+        "SELECT key,ST_X(g) AS x,ST_Y(g) AS y FROM (SELECT key,ST_Transform(ST_GeomFromHEXWKB(geometry),'EPSG:7844','EPSG:4326',always_xy:=true) AS g FROM read_json({},columns={{key:'VARCHAR',geometry:'VARCHAR'}}));",
+        sql_literal(&inputs.to_string_lossy())
+    ))?;
+    let positions = transformed
+        .iter()
+        .map(|row| {
+            Ok((
+                row["key"]
+                    .as_str()
+                    .context("transformed point key missing")?
+                    .to_owned(),
+                checked_xy([
+                    row["x"].as_f64().context("point longitude missing")?,
+                    row["y"].as_f64().context("point latitude missing")?,
+                ])?,
+            ))
+        })
+        .collect::<Result<BTreeMap<_, _>>>()?;
+    let closure_hash: Option<String> = serde_json::from_value(
+        manifest["parameters"]["adapter_diagnostics"]["closure_set_hash"].clone(),
+    )?;
+    let source_id = osm["source_release_id"]
+        .as_str()
+        .context("OSM source ID missing")?;
+    let identity = MatrixIdentity {
+        source_id,
+        graph_version: &request.graph_version,
+        profile_hash: &request.profile_hash,
+        scenario: &request.scenario_id,
+        closure_hash: &closure_hash,
+    };
+    let mut routes = Vec::new();
+    let mut evidence = Vec::new();
+    for (batch, chunk) in origins
+        .chunks(MAX_QUERY_POINTS - facilities.len())
+        .enumerate()
+    {
+        let mut coordinates = Vec::new();
+        let mut query_origins = Vec::new();
+        for origin in chunk {
+            let id = origin["origin_id"].as_str().unwrap();
+            let xy = *positions
+                .get(id)
+                .context("transformed route origin missing")?;
+            coordinates.push(xy);
+            query_origins.push(Origin {
+                origin_id: id.into(),
+                coordinates: xy,
+            });
+        }
+        for i in 0..facilities.len() {
+            coordinates.push(
+                *positions
+                    .get(&format!("__facility_{i}"))
+                    .context("transformed facility point missing")?,
+            );
+        }
+        let points = Points {
+            source_crs: "EPSG:4326".into(),
+            synthetic: None,
+            origins: query_origins,
+            facilities: facilities
+                .iter()
+                .map(|f| Facility {
+                    facility_id: f.facility_id.clone(),
+                    facility_version: f.facility_version.clone(),
+                })
+                .collect(),
+        };
+        let result = matrix_routes(
+            ctx,
+            &graph,
+            &points,
+            &coordinates,
+            request.max_snap_distance_m,
+            &identity,
+        )?;
+        evidence.push(json!({"batch":batch,"origin_ids":chunk.iter().map(|r| &r["origin_id"]).collect::<Vec<_>>(),
+            "nearest":result.nearest,"table":result.table,"reasons":result.reasons,
+            "route_status_counts":result.status_counts}));
+        routes.extend(result.routes);
+    }
+    crate::runtime::verify_manifest(&directory.join("manifest.json"))?;
+    Ok((
+        routes,
+        json!({"engine":"native_osrm","algorithm":"MLD",
+        "graph_dependency_sha256":request.dependency_sha256,"graph_version":request.graph_version,
+        "profile_hash":request.profile_hash,"fallback_speed_used":false,
+        "graph_verified_before_and_after":true,"batch_limit_including_facilities":MAX_QUERY_POINTS,
+        "origin_count":origins.len(),"batches":evidence}),
+    ))
 }
 
 #[cfg(test)]
