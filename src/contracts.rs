@@ -15,6 +15,7 @@ pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverag
 pub const CARE_TABLES: [&str; 2] = ["care_origin", "care_access"];
 pub const CORRIDOR_TABLES: [&str; 3] = ["crash_event", "corridor_risk", "corridor_area_allocation"];
 pub const INDOOR_TABLES: [&str; 3] = ["building", "terrain_tile", "indoor_viability"];
+pub const OUTCOMES_TABLES: [&str; 3] = ["outcome_panel", "exposure_panel", "event_study_estimate"];
 pub const DISASTER_TABLES: [&str; 4] = [
     "hazard_extent",
     "outage_event",
@@ -29,6 +30,7 @@ fn owned_tables() -> impl Iterator<Item = &'static str> {
         .chain(CORRIDOR_TABLES)
         .chain(DISASTER_TABLES)
         .chain(INDOOR_TABLES)
+        .chain(OUTCOMES_TABLES)
 }
 
 pub fn schema() -> &'static Value {
@@ -42,6 +44,7 @@ pub fn schema() -> &'static Value {
             include_str!("../contracts/track-03/0.1.0/schema.json"),
             include_str!("../contracts/track-04/0.1.0/schema.json"),
             include_str!("../contracts/track-05/0.1.0/schema.json"),
+            include_str!("../contracts/track-06/0.1.0/schema.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, definition) in extension["$defs"].as_object().unwrap() {
@@ -83,6 +86,7 @@ pub fn catalogue() -> &'static Value {
             include_str!("../contracts/track-03/0.1.0/catalogue.json"),
             include_str!("../contracts/track-04/0.1.0/catalogue.json"),
             include_str!("../contracts/track-05/0.1.0/catalogue.json"),
+            include_str!("../contracts/track-06/0.1.0/catalogue.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, table) in extension["tables"].as_object().unwrap() {
@@ -572,6 +576,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
     crate::corridor_contracts::validate(bundle)?;
     crate::disaster_contracts::validate(bundle)?;
     crate::indoor_contracts::validate(bundle)?;
+    crate::outcomes_contracts::validate(bundle)?;
     Ok(())
 }
 
@@ -1015,7 +1020,9 @@ pub fn parse_json(text: &str) -> Result<Value> {
     let mut d = serde_json::Deserializer::from_str(text);
     let v = Strict::deserialize(&mut d)?.0;
     d.end()?;
-    if crate::indoor_contracts::contains_indoor_contracts(&v) {
+    if crate::indoor_contracts::contains_indoor_contracts(&v)
+        || crate::outcomes_contracts::contains_outcomes_contracts(&v)
+    {
         crate::indoor_contracts::check_integer_tokens(text)?;
     }
     Ok(v)

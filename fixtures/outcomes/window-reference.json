@@ -1,0 +1,1490 @@
+{
+  "schema_version": "outcomes-window-reference-1",
+  "qualification_kind": "synthetic_window_support",
+  "production_inference_qualified": false,
+  "periods": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "minimum_pre_periods": 3,
+  "minimum_post_periods": 2,
+  "rows": [
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 0,
+      "value": 100
+    },
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 1,
+      "value": 110
+    },
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 2,
+      "value": 120
+    },
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 3,
+      "value": 125
+    },
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 4,
+      "value": 132
+    },
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 5,
+      "value": 142
+    },
+    {
+      "unit_id": "A00",
+      "cluster_id": "A00",
+      "cohort": 3,
+      "time": 6,
+      "value": 152
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 0,
+      "value": 101
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 1,
+      "value": 111
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 2,
+      "value": 121
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 3,
+      "value": 126
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 4,
+      "value": 133
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 5,
+      "value": 143
+    },
+    {
+      "unit_id": "A01",
+      "cluster_id": "A01",
+      "cohort": 3,
+      "time": 6,
+      "value": 153
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 0,
+      "value": 102
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 1,
+      "value": 112
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 2,
+      "value": 122
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 3,
+      "value": 127
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 4,
+      "value": 134
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 5,
+      "value": 144
+    },
+    {
+      "unit_id": "A02",
+      "cluster_id": "A02",
+      "cohort": 3,
+      "time": 6,
+      "value": 154
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 0,
+      "value": 103
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 1,
+      "value": 113
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 2,
+      "value": 123
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 3,
+      "value": 128
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 4,
+      "value": 135
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 5,
+      "value": 145
+    },
+    {
+      "unit_id": "A03",
+      "cluster_id": "A03",
+      "cohort": 3,
+      "time": 6,
+      "value": 155
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 0,
+      "value": 104
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 1,
+      "value": 114
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 2,
+      "value": 124
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 3,
+      "value": 129
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 4,
+      "value": 136
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 5,
+      "value": 146
+    },
+    {
+      "unit_id": "A04",
+      "cluster_id": "A04",
+      "cohort": 3,
+      "time": 6,
+      "value": 156
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 0,
+      "value": 105
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 1,
+      "value": 115
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 2,
+      "value": 125
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 3,
+      "value": 130
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 4,
+      "value": 137
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 5,
+      "value": 147
+    },
+    {
+      "unit_id": "A05",
+      "cluster_id": "A05",
+      "cohort": 3,
+      "time": 6,
+      "value": 157
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 0,
+      "value": 106
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 1,
+      "value": 116
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 2,
+      "value": 126
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 3,
+      "value": 131
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 4,
+      "value": 138
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 5,
+      "value": 148
+    },
+    {
+      "unit_id": "A06",
+      "cluster_id": "A06",
+      "cohort": 3,
+      "time": 6,
+      "value": 158
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 0,
+      "value": 107
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 1,
+      "value": 117
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 2,
+      "value": 127
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 3,
+      "value": 132
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 4,
+      "value": 139
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 5,
+      "value": 149
+    },
+    {
+      "unit_id": "A07",
+      "cluster_id": "A07",
+      "cohort": 3,
+      "time": 6,
+      "value": 159
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 0,
+      "value": 108
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 1,
+      "value": 118
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 2,
+      "value": 128
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 3,
+      "value": 133
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 4,
+      "value": 140
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 5,
+      "value": 150
+    },
+    {
+      "unit_id": "A08",
+      "cluster_id": "A08",
+      "cohort": 3,
+      "time": 6,
+      "value": 160
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 0,
+      "value": 109
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 1,
+      "value": 119
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 2,
+      "value": 129
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 3,
+      "value": 134
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 4,
+      "value": 141
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 5,
+      "value": 151
+    },
+    {
+      "unit_id": "A09",
+      "cluster_id": "A09",
+      "cohort": 3,
+      "time": 6,
+      "value": 161
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 0,
+      "value": 100
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 1,
+      "value": 110
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 2,
+      "value": 120
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 3,
+      "value": 130
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 4,
+      "value": 133
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 5,
+      "value": 141
+    },
+    {
+      "unit_id": "B00",
+      "cluster_id": "B00",
+      "cohort": 4,
+      "time": 6,
+      "value": 151
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 0,
+      "value": 101
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 1,
+      "value": 111
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 2,
+      "value": 121
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 3,
+      "value": 131
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 4,
+      "value": 134
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 5,
+      "value": 142
+    },
+    {
+      "unit_id": "B01",
+      "cluster_id": "B01",
+      "cohort": 4,
+      "time": 6,
+      "value": 152
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 0,
+      "value": 102
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 1,
+      "value": 112
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 2,
+      "value": 122
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 3,
+      "value": 132
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 4,
+      "value": 135
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 5,
+      "value": 143
+    },
+    {
+      "unit_id": "B02",
+      "cluster_id": "B02",
+      "cohort": 4,
+      "time": 6,
+      "value": 153
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 0,
+      "value": 103
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 1,
+      "value": 113
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 2,
+      "value": 123
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 3,
+      "value": 133
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 4,
+      "value": 136
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 5,
+      "value": 144
+    },
+    {
+      "unit_id": "B03",
+      "cluster_id": "B03",
+      "cohort": 4,
+      "time": 6,
+      "value": 154
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 0,
+      "value": 104
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 1,
+      "value": 114
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 2,
+      "value": 124
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 3,
+      "value": 134
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 4,
+      "value": 137
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 5,
+      "value": 145
+    },
+    {
+      "unit_id": "B04",
+      "cluster_id": "B04",
+      "cohort": 4,
+      "time": 6,
+      "value": 155
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 0,
+      "value": 105
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 1,
+      "value": 115
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 2,
+      "value": 125
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 3,
+      "value": 135
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 4,
+      "value": 138
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 5,
+      "value": 146
+    },
+    {
+      "unit_id": "B05",
+      "cluster_id": "B05",
+      "cohort": 4,
+      "time": 6,
+      "value": 156
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 0,
+      "value": 106
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 1,
+      "value": 116
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 2,
+      "value": 126
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 3,
+      "value": 136
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 4,
+      "value": 139
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 5,
+      "value": 147
+    },
+    {
+      "unit_id": "B06",
+      "cluster_id": "B06",
+      "cohort": 4,
+      "time": 6,
+      "value": 157
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 0,
+      "value": 107
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 1,
+      "value": 117
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 2,
+      "value": 127
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 3,
+      "value": 137
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 4,
+      "value": 140
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 5,
+      "value": 148
+    },
+    {
+      "unit_id": "B07",
+      "cluster_id": "B07",
+      "cohort": 4,
+      "time": 6,
+      "value": 158
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 0,
+      "value": 108
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 1,
+      "value": 118
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 2,
+      "value": 128
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 3,
+      "value": 138
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 4,
+      "value": 141
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 5,
+      "value": 149
+    },
+    {
+      "unit_id": "B08",
+      "cluster_id": "B08",
+      "cohort": 4,
+      "time": 6,
+      "value": 159
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 0,
+      "value": 109
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 1,
+      "value": 119
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 2,
+      "value": 129
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 3,
+      "value": 139
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 4,
+      "value": 142
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 5,
+      "value": 150
+    },
+    {
+      "unit_id": "B09",
+      "cluster_id": "B09",
+      "cohort": 4,
+      "time": 6,
+      "value": 160
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 0,
+      "value": 100
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 1,
+      "value": 110
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 2,
+      "value": 120
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 3,
+      "value": 130
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 4,
+      "value": 140
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 5,
+      "value": 150
+    },
+    {
+      "unit_id": "C00",
+      "cluster_id": "C00",
+      "cohort": null,
+      "time": 6,
+      "value": 160
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 0,
+      "value": 101
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 1,
+      "value": 111
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 2,
+      "value": 121
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 3,
+      "value": 131
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 4,
+      "value": 141
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 5,
+      "value": 151
+    },
+    {
+      "unit_id": "C01",
+      "cluster_id": "C01",
+      "cohort": null,
+      "time": 6,
+      "value": 161
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 0,
+      "value": 102
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 1,
+      "value": 112
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 2,
+      "value": 122
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 3,
+      "value": 132
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 4,
+      "value": 142
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 5,
+      "value": 152
+    },
+    {
+      "unit_id": "C02",
+      "cluster_id": "C02",
+      "cohort": null,
+      "time": 6,
+      "value": 162
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 0,
+      "value": 103
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 1,
+      "value": 113
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 2,
+      "value": 123
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 3,
+      "value": 133
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 4,
+      "value": 143
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 5,
+      "value": 153
+    },
+    {
+      "unit_id": "C03",
+      "cluster_id": "C03",
+      "cohort": null,
+      "time": 6,
+      "value": 163
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 0,
+      "value": 104
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 1,
+      "value": 114
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 2,
+      "value": 124
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 3,
+      "value": 134
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 4,
+      "value": 144
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 5,
+      "value": 154
+    },
+    {
+      "unit_id": "C04",
+      "cluster_id": "C04",
+      "cohort": null,
+      "time": 6,
+      "value": 164
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 0,
+      "value": 105
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 1,
+      "value": 115
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 2,
+      "value": 125
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 3,
+      "value": 135
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 4,
+      "value": 145
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 5,
+      "value": 155
+    },
+    {
+      "unit_id": "C05",
+      "cluster_id": "C05",
+      "cohort": null,
+      "time": 6,
+      "value": 165
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 0,
+      "value": 106
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 1,
+      "value": 116
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 2,
+      "value": 126
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 3,
+      "value": 136
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 4,
+      "value": 146
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 5,
+      "value": 156
+    },
+    {
+      "unit_id": "C06",
+      "cluster_id": "C06",
+      "cohort": null,
+      "time": 6,
+      "value": 166
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 0,
+      "value": 107
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 1,
+      "value": 117
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 2,
+      "value": 127
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 3,
+      "value": 137
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 4,
+      "value": 147
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 5,
+      "value": 157
+    },
+    {
+      "unit_id": "C07",
+      "cluster_id": "C07",
+      "cohort": null,
+      "time": 6,
+      "value": 167
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 0,
+      "value": 108
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 1,
+      "value": 118
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 2,
+      "value": 128
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 3,
+      "value": 138
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 4,
+      "value": 148
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 5,
+      "value": 158
+    },
+    {
+      "unit_id": "C08",
+      "cluster_id": "C08",
+      "cohort": null,
+      "time": 6,
+      "value": 168
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 0,
+      "value": 109
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 1,
+      "value": 119
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 2,
+      "value": 129
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 3,
+      "value": 139
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 4,
+      "value": 149
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 5,
+      "value": 159
+    },
+    {
+      "unit_id": "C09",
+      "cluster_id": "C09",
+      "cohort": null,
+      "time": 6,
+      "value": 169
+    }
+  ],
+  "expected_gate_pass": true,
+  "limitations": "This larger authored panel tests observation-window eligibility only. It is not estimator, variance, cluster or empirical causal qualification."
+}

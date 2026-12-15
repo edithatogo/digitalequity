@@ -1,0 +1,19 @@
+{
+  "schema_version": "track06-review-fix-1",
+  "date_local": "2026-12-15",
+  "pull_request": 26,
+  "review_comment": "https://github.com/edithatogo/digitalequity/pull/26#discussion_r4929004320",
+  "finding": "Schema-valid integral decimals could panic in period bounds or skip independent support-count bounds.",
+  "resolution": "Use numerical comparisons after row-schema admission; decimal and integer token forms share invariant checks.",
+  "regression": "p1-decimal-regression.json",
+  "red_receipt_sha256": "7d7d6ce906f166416143f83f1ec0b8d75b2b68a778f01418be18b3c700697b98",
+  "native_scope": "Fresh local binary includes concurrent P2 import/panel code, truthfully recorded in the native receipt. This P1 update changes only contract validation and its oracle; hosted CI validates the exact phase head separately.",
+  "acceptance": {
+    "python_tests": 48,
+    "native_decisions": 46,
+    "lexical_probes": 6,
+    "fixture_alias": "passed"
+  },
+  "source_contract_version": "0.1.0",
+  "human_scientific_acceptance": false
+}

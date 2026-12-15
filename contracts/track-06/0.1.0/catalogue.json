@@ -1,0 +1,229 @@
+{
+  "schema_version": "0.1.0",
+  "tables": {
+    "outcome_panel": {
+      "primary_key": [
+        "source_release_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "outcome_id",
+        "outcome_definition_version",
+        "measure_type",
+        "period_start",
+        "period_end",
+        "subgroup_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "value",
+          "status": "value_status"
+        },
+        {
+          "value": "numerator",
+          "status": "numerator_status"
+        },
+        {
+          "value": "denominator",
+          "status": "denominator_status"
+        },
+        {
+          "value": "rate_multiplier",
+          "status": "rate_multiplier_status"
+        },
+        {
+          "value": "variance",
+          "status": "variance_status"
+        },
+        {
+          "value": "interval_lower",
+          "status": "interval_lower_status"
+        },
+        {
+          "value": "interval_upper",
+          "status": "interval_upper_status"
+        },
+        {
+          "value": "interval_level",
+          "status": "interval_level_status"
+        }
+      ]
+    },
+    "exposure_panel": {
+      "primary_key": [
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "period_start",
+        "period_end",
+        "exposure_definition_version",
+        "network_scope_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "intensity",
+          "status": "intensity_status"
+        },
+        {
+          "value": "intensity_lower",
+          "status": "intensity_lower_status"
+        },
+        {
+          "value": "intensity_upper",
+          "status": "intensity_upper_status"
+        },
+        {
+          "value": "eligible_population_persons",
+          "status": "eligible_population_persons_status"
+        },
+        {
+          "value": "unevaluated_population_persons",
+          "status": "unevaluated_population_persons_status"
+        }
+      ]
+    },
+    "event_study_estimate": {
+      "primary_key": [
+        "run_id",
+        "design_id",
+        "outcome_id",
+        "outcome_definition_version",
+        "measure_type",
+        "subgroup_id",
+        "estimand_id",
+        "cohort_id",
+        "event_time",
+        "aggregation_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "effect",
+          "status": "effect_status"
+        },
+        {
+          "value": "interval_lower",
+          "status": "interval_lower_status"
+        },
+        {
+          "value": "interval_upper",
+          "status": "interval_upper_status"
+        },
+        {
+          "value": "standard_error",
+          "status": "standard_error_status"
+        },
+        {
+          "value": "interval_level",
+          "status": "interval_level_status"
+        },
+        {
+          "value": "n_units",
+          "status": "n_units_status"
+        },
+        {
+          "value": "n_clusters",
+          "status": "n_clusters_status"
+        },
+        {
+          "value": "n_cohorts",
+          "status": "n_cohorts_status"
+        }
+      ]
+    }
+  }
+}

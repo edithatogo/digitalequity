@@ -25,6 +25,7 @@ pub mod indoor_report;
 pub mod indoor_validate;
 pub mod interventions;
 pub mod offline;
+pub mod outcomes_contracts;
 pub mod radio;
 pub mod route;
 pub mod runtime;

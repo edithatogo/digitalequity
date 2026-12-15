@@ -314,6 +314,7 @@ fn main_result() -> Result<Value> {
                     "emergency-corridor-small" => "fixtures/corridor/minimal.json",
                     "disaster-continuity-small" => "fixtures/disaster/minimal.json",
                     "indoor-small" => "fixtures/indoor/minimal.json",
+                    "outcomes-small" => "fixtures/outcomes/minimal.json",
                     _ => bail!("unknown fixture"),
                 })
             } else {
