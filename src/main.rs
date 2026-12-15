@@ -173,12 +173,19 @@ struct OutcomesJob {
 enum OutcomesCommand {
     Import(OutcomesJob),
     Panel(OutcomesJob),
+    Estimate {
+        #[arg(long)]
+        design: PathBuf,
+        #[command(flatten)]
+        job: OutcomesJob,
+    },
 }
 
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
         "outcomes-import" => dhe::outcomes_import::run(ctx),
         "outcomes-panel" => dhe::outcomes_panel::run(ctx),
+        "outcomes-estimate" => dhe::outcomes_analysis::run(ctx),
         "indoor-import" => dhe::indoor_import::run(ctx),
         "indoor-scenarios" => dhe::indoor_analysis::run(ctx),
         "indoor-validate" => dhe::indoor_validate::run(ctx),
@@ -314,6 +321,33 @@ fn verify_manifest(input: &Path) -> Result<Value> {
     runtime::verify_manifest(input)
 }
 
+fn verify_outcome_design_argument(job_path: &Path, design: &Path) -> Result<()> {
+    let job: Job = serde_json::from_value(contracts::read_json(job_path)?)?;
+    ensure!(
+        job.operation == "outcomes-estimate",
+        "design is only valid for outcomes-estimate"
+    );
+    let declared: runtime::FileRef = serde_json::from_value(job.parameters["design"].clone())
+        .context("outcome manifest must bind a frozen design file")?;
+    let declared_path = if declared.path.is_absolute() {
+        declared.path.clone()
+    } else {
+        job_path
+            .parent()
+            .unwrap_or(Path::new("."))
+            .join(&declared.path)
+    };
+    ensure!(
+        fs::canonicalize(design)? == fs::canonicalize(declared_path)?,
+        "--design must select the exact file declared in the outcome manifest"
+    );
+    ensure!(
+        runtime::sha256_file(design)? == declared.sha256,
+        "--design bytes differ from the frozen manifest checksum"
+    );
+    Ok(())
+}
+
 fn main_result() -> Result<Value> {
     let cli = Cli::parse();
     // Even read-only validation refuses network resolvers; native analysis also
@@ -441,6 +475,10 @@ fn main_result() -> Result<Value> {
             let (job, operation) = match command {
                 OutcomesCommand::Import(job) => (job, "outcomes-import"),
                 OutcomesCommand::Panel(job) => (job, "outcomes-panel"),
+                OutcomesCommand::Estimate { design, job } => {
+                    verify_outcome_design_argument(&job.manifest, &design)?;
+                    (job, "outcomes-estimate")
+                }
             };
             run(&job.manifest, &job.output, &cli.runtime, Some(operation))
         }

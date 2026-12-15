@@ -1,0 +1,102 @@
+{
+  "schema_version": "outcomes-requalification-1",
+  "status": "passed",
+  "date_local": "2026-12-15",
+  "reason": "Rebuild after temporary runtime reset and correction of the non-estimable public diagnostics flag. Historical compact receipts remain unchanged; prior temporary raw outputs did not survive.",
+  "binary": {
+    "path": "/tmp/digitalequity-track06/dhe-p3-recovered-frozen",
+    "sha256": "2fa0d927816390637e3392120f4fa70cde16e009ad741269b0a060ad4ea816f0"
+  },
+  "code_commit": "b8173325286821b0ab07a429500e771911376d25",
+  "build_source_dirty": false,
+  "scope": "Clean shared P3/P4 development build before additional terms-snapshot admission. The current analysis, bridge and contract sources are identical. The report command is not exercised by this P3 suite.",
+  "native_receipt": {
+    "path": "conductor/verification/track-06/p3-native-recovered.json",
+    "sha256": "afac3aa7fd54aaf479160913d2e6a1c49f4946550f3b76d30ba953ca78e70539",
+    "cases_passed": 17,
+    "independent_group_time_values": 18
+  },
+  "estimator_receipt": {
+    "path": "conductor/verification/track-06/p3-estimator-recovered.json",
+    "sha256": "504413c6bff0fb170d581dd20aa2e4f7f2ab494d004f872c20d0bfa1f6c8d224",
+    "tests_passed": 14
+  },
+  "runtime": {
+    "path": "/tmp/digitalequity-track06/runtime.analysis.json",
+    "sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261"
+  },
+  "runtime_file_inventory": {
+    "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/runtime-files.json",
+    "sha256": "6d4faa946c1e03f96aae4b6e277a4dcfadbc99e59b0de2a3bcdd28a9733f3998"
+  },
+  "shared_rust_library_tests": 232,
+  "format": "passed",
+  "clippy_all_targets_warnings_denied": "passed",
+  "public_diagnostic_regression": "Fresh native public pipeline passes with not_estimable, no_empirical_claim=true and an empty estimate table.",
+  "source_files": [
+    {
+      "path": "src/outcomes_analysis.rs",
+      "sha256": "46cd7254e8cc305235c3f96e3e4cd3fe0a9d21669773aaacdfaf721db06d3cc4"
+    },
+    {
+      "path": "tests/qualify_outcomes_analysis.py",
+      "sha256": "5f0d85ecf2b2e6213265f615eceb2beee8fd8f7ffbb3aeca60e285b2619ed39d"
+    },
+    {
+      "path": "tests/outcomes_fixture.py",
+      "sha256": "06b0b79c511a9327e868ef64755bdf3a86362c8c50e2582fac0830a8c52b1f04"
+    },
+    {
+      "path": "tools/outcomes_estimator.py",
+      "sha256": "ab82b4ba4970fc2a024a9feab1c200c1d2286559b15225a2f151ae5e560084b4"
+    },
+    {
+      "path": "requirements-outcomes.txt",
+      "sha256": "2f57e8d26dc092efe8c13ba86fbc4f6229aa134ce2277629904cd37addf3a07f"
+    }
+  ],
+  "public_pilot": {
+    "design": {
+      "path": "/workspace/scratch/bb951971d7cd/recovery-evidence/public-analysis-jobs/public-design.json",
+      "sha256": "07fce26f6b0471166e9071acbfd8a63c8e65e5c65d31db47366b95965788ea30"
+    },
+    "job": {
+      "path": "/workspace/scratch/bb951971d7cd/recovery-evidence/public-analysis-jobs/public-estimate.json",
+      "sha256": "e0e34719d40121d8b3445042d6ad30a7cafa276badc0893bb771931b9c49689a"
+    },
+    "bundle": {
+      "path": "/tmp/digitalequity-track06/public-analysis-recovered/bundle.json",
+      "sha256": "397d7bff6b9f9e14fdbd72224edce2e100191c272127a0c77c42b5c55538b9a4"
+    },
+    "manifest": {
+      "path": "/tmp/digitalequity-track06/public-analysis-recovered/manifest.json",
+      "sha256": "60f452fc82e382ac639e7256f7d3a053ebc83ec6f1eb43b5448a5713b3c2f7b1"
+    },
+    "diagnostics": {
+      "path": "/tmp/digitalequity-track06/public-analysis-recovered/outcomes-diagnostics.json",
+      "sha256": "261974aafc5ee530b4ff0f3b1065ce81589bd0bb9448098a6cb2ad30b7e0285b"
+    },
+    "eligibility": {
+      "path": "/tmp/digitalequity-track06/public-analysis-recovered/outcomes-eligibility.json",
+      "sha256": "521e92733f958c2c0dd25d55584101f14542bccaac75c27e902b6353846c1cb4"
+    },
+    "status": "not_estimable",
+    "reasons": [
+      "comparison_eligibility_unestablished",
+      "never_treated_inventory_not_established",
+      "no_verified_treated_cohort",
+      "operational_timing_or_exposure_unknown",
+      "too_few_independent_clusters"
+    ],
+    "no_empirical_claim": true,
+    "estimate_rows": 0,
+    "outcome_rows": 14,
+    "unknown_exposures": 14,
+    "run_id": "dhe_d98c5be91448c2ce4f3aa08682746392479c0edd71abc12f120c744e788d60f2",
+    "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+    "code_commit": "0b3a01ef19cabca296e34e809e61c84264134ff9",
+    "build_source_dirty": false,
+    "source_snapshot": "Newly reviewed exact AIHW terms snapshot; unchanged data ZIP and ABS bytes. Source admission is included in the shared P4 build.",
+    "design_recovery": "A new recovered-v2 design is frozen before running. The lost temporary v1 byte sequence is not asserted to have been recovered."
+  }
+}
