@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "build",
+        "--locked",
+        "--offline"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "cli_exit_code": 0,
+  "code_commit": "1f759d5acf2148f393d3cacaacc53cc0d859e640",
+  "source_clean": true,
+  "binary_sha256": "82e3a6590d0904ab830810512e916a7d89dda5772f59be14abba9d3686fecd66",
+  "rust_unit_tests": 106,
+  "slice_id": "TRACK-03-PR-1",
+  "reviewed_remote_commit": "4faf23542a6265d019140ec41f23b9c6c7014e8d",
+  "review_finding_url": "https://github.com/edithatogo/digitalequity/pull/10#discussion_r4925359915",
+  "finding": "Source-timestamp crash instants required equal endpoints but the shared interval guard rejected equality.",
+  "resolution": "Permit equality only for crash_event with source_timestamp/instant/second support; every calendar interval and other shared observed interval remains strictly increasing.",
+  "red_log_sha256": "18a4abb031753c8c1064e9cdd39696fe9390e1c8dcfebce18e3173d99c49c492",
+  "green_cli_sha256": "ce7aa25e6bf3e1969ddac35e5175d279881329598303266d1f24c3304c7303f6",
+  "existing_p1_receipt_preserved": true
+}

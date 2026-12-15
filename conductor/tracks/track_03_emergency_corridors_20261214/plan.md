@@ -14,7 +14,7 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Verified command:** `dhe contracts validate --fixture emergency-corridor-small`. Reuses the shared validator.
 
-**Acceptance:** [P1 contracts receipt](../../verification/track-03/p1-contracts.json); source commit `429c1ef`,105Rust checks,123independent Python checks and36CLI parity checks. No native pipeline claim.
+**Acceptance:** [P1 contracts receipt](../../verification/track-03/p1-contracts.json); source commit `429c1ef`,105Rust checks,123independent Python checks and36CLI parity checks. No native pipeline claim. The subsequent [PR review fix](../../verification/track-03/p1-review-fix.json) admits typed crash instants while retaining strict calendar intervals;106 Rust checks passed.
 
 - [x] Task: Freeze grain, string keys, provenance, units, null semantics and evidence enums from [spec.md](./spec.md).
 - [x] Task: Write the minimal fixture assertions before the constrained implementation.

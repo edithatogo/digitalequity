@@ -384,8 +384,17 @@ pub fn validate(bundle: &Value) -> Result<()> {
             ] {
                 if let (Some(a), Some(b)) = (row[start].as_str(), row[end].as_str()) {
                     let increasing = if start == "observed_start" {
-                        chrono::DateTime::parse_from_rfc3339(b)?
-                            > chrono::DateTime::parse_from_rfc3339(a)?
+                        let first = chrono::DateTime::parse_from_rfc3339(a)?;
+                        let last = chrono::DateTime::parse_from_rfc3339(b)?;
+                        if name == "crash_event"
+                            && row["time_basis"] == "source_timestamp"
+                            && row["period_type"] == "instant"
+                            && row["date_precision"] == "second"
+                        {
+                            last == first
+                        } else {
+                            last > first
+                        }
                     } else {
                         b > a
                     };
@@ -1458,6 +1467,30 @@ mod tests {
         let bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
         validate(&bundle).unwrap();
         assert!(geo("corridor_area_allocation").is_none());
+    }
+    #[test]
+    fn instant_crash_support_is_distinct_from_half_open_calendar_support() {
+        let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        let event = &mut bundle["tables"]["crash_event"]["rows"][0];
+        for (key, value) in [
+            ("time_basis", "source_timestamp"),
+            ("period_type", "instant"),
+            ("date_precision", "second"),
+            ("time_status", "observed"),
+            ("observed_start", "2025-02-15T03:00:00Z"),
+            ("observed_end", "2025-02-15T03:00:00Z"),
+            ("source_timezone", "UTC"),
+        ] {
+            event[key] = json!(value);
+        }
+        event["source_time_fields"]["timestamp"] = json!("2025-02-15T03:00:00Z");
+        validate(&bundle).unwrap();
+        bundle["tables"]["crash_event"]["rows"][0]["observed_end"] = json!("2025-02-15T03:00:01Z");
+        assert!(validate(&bundle).is_err());
+        let mut calendar = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        calendar["tables"]["crash_event"]["rows"][0]["observed_end"] =
+            calendar["tables"]["crash_event"]["rows"][0]["observed_start"].clone();
+        assert!(validate(&calendar).is_err());
     }
     #[test]
     fn production_envelope_is_distinct() {
