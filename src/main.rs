@@ -61,6 +61,9 @@ enum Commands {
     /// Generate population origins and calculate bounded care-access scenarios.
     #[command(subcommand)]
     Care(CareCommand),
+    /// Import bounded crash evidence and qualify emergency-corridor scenarios.
+    #[command(subcommand)]
+    Corridor(CorridorCommand),
     /// Verify system-call denial in this process and an inherited child.
     OfflineProbe,
     /// Emit the exact production envelope using unchanged shared row definitions.
@@ -119,6 +122,11 @@ enum CareCommand {
     Report(AnalyticalJob),
 }
 
+#[derive(Subcommand)]
+enum CorridorCommand {
+    ImportCrashes(AnalyticalJob),
+}
+
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
         "abs-boundaries" => dhe::geography::run(ctx),
@@ -133,6 +141,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "care-import" => dhe::care_import::run(ctx),
         "care-access" => dhe::care_access::run(ctx),
         "care-report" => dhe::care_report::run(ctx),
+        "corridor-import" => dhe::corridor_import::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -334,6 +343,13 @@ fn main_result() -> Result<Value> {
                 ConnectivityCommand::Import(job) => (job, "connectivity-import"),
                 ConnectivityCommand::Compare(job) => (job, "coverage-compare"),
                 ConnectivityCommand::Report(job) => (job, "connectivity-report"),
+            };
+            run(&job.job, &job.output, &cli.runtime, Some(operation))
+        }
+        Commands::Corridor(command) => {
+            ensure!(cli.offline, "--offline is required");
+            let (job, operation) = match command {
+                CorridorCommand::ImportCrashes(job) => (job, "corridor-import"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

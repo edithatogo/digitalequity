@@ -1,6 +1,6 @@
 # TRACK-03 — Emergency retrieval and road corridors
 
-**Status:** [~] In progress. P1 contracts and fixture accepted; P2 bounded source import active. [Acceptance receipt](../../verification/track-03/p1-contracts.json).
+**Status:** [~] In progress. P1 contracts and P2 bounded import accepted; P3 native analysis active. [Contracts](../../verification/track-03/p1-contracts.json) and [import acceptance](../../verification/track-03/p2-crash-import.json).
 
 - [Specification](./spec.md)
 - [Stacked PR plan](./plan.md)

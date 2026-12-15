@@ -1,0 +1,113 @@
+{
+  "track_id": "TRACK-03",
+  "slice_id": "TRACK-03-PR-2",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "production_build": {
+    "commands": [
+      {
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "test",
+          "--locked",
+          "--offline",
+          "--lib"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "clippy",
+          "--locked",
+          "--offline",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "build",
+          "--locked",
+          "--offline"
+        ],
+        "exit_code": 0
+      }
+    ],
+    "code_commit": "882582c6b4e451a664b4d615cd16a94354e531f7",
+    "source_clean": true,
+    "binary": "/workspace/scratch/d26a21322449/track03-import-qualification/accepted-build/dhe-under-test",
+    "binary_sha256": "afdd6e221a03a388681a9898bda251ca6da96e45507d531457bf6bc2e1ac2a47"
+  },
+  "qualification_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track03-import-qualification/accepted-p2/qualification.json",
+    "sha256": "e65a1bdd4719efd8b17fc5f59a2509d94035ba55c23347b43bb857d726da1329",
+    "checks_passed": 49
+  },
+  "source_receipt": {
+    "schema_version": "0.1.0",
+    "source_release_id": "QTM_CRASHES_CAIRNS2025_d4b608c1bd0069dd",
+    "source_id": "QTM_CRASHES",
+    "publisher": "The State of Queensland (Department of Transport and Main Roads)",
+    "landing_url": "https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads",
+    "asset_uri": "https://www.data.qld.gov.au/api/3/action/datastore_search?resource_id=e88943c0-5968-4972-a15f-38e120d72ec0&filters=%7B%22Crash_Year%22%3A%222025%22%2C%22Loc_Local_Government_Area%22%3A%22Cairns+Region%22%7D&sort=_id+asc&limit=500&offset=0&include_total=true",
+    "release_label": "rqC46393- November 2026; resource e88943c0-5968-4972-a15f-38e120d72ec0; complete returned Cairns Region/2025 filter",
+    "retrieved_at": "2026-12-15T06:08:34.032733Z",
+    "published_at": null,
+    "observed_start": null,
+    "observed_end": null,
+    "reference_period": "Crash_Year=2025; calendar-year filter with source month names, weekday and hour but no incident day. Source timezone unstated; original publication/metadata timestamps retained separately.",
+    "period_type": "calendar_year",
+    "date_precision": "month",
+    "sha256": "d4b608c1bd0069dd7c21c98682e9571c4778f3e8a62c709d9fbd37f1766f8303",
+    "source_crs": "EPSG:7844",
+    "native_geography": "Source LGA label Cairns Region; point coordinates in declared GDA2020; source LGA/SA-name boundary vintage unspecified",
+    "native_resolution": "One deidentified reported crash, month-grain temporal support; long decimal coordinate strings do not establish positional accuracy",
+    "licence_name": "Creative Commons Attribution4.0 International (resource-specific)",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "terms_sha256": "b5489d78dac0cca65024a25c6957fcc9c0301c10efbc06f1dd5e7d7a47236755",
+    "attribution": "Source: The State of Queensland (Department of Transport and Main Roads), Road crash locations, rqC46393- November 2026. Selected Cairns Region crashes for2025. CC BY4.0; selection and any transformations must be identified. No endorsement implied.",
+    "receipt_status": "verified_asset",
+    "analysis_eligibility": "eligible",
+    "analysis_eligibility_reason": "Immutable original unauthenticated API bytes, resource-specific CC BY4.0, declared GDA2020, dictionary, exact filter/count/pagination and stable before/after metadata verified. Eligible for bounded local reported-crash burden analysis; source revision and spatial/matching uncertainties remain explicit.",
+    "access_status": "public_api",
+    "reuse_status": "permitted",
+    "redistribution_status": "permitted",
+    "evidence_url": "https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads/resource/e88943c0-5968-4972-a15f-38e120d72ec0",
+    "limitations": "Exactly435 returned reported crashes for source LGA Cairns Region and2025, not all unreported crashes or a full national/road-network census. Source labels lack boundary vintage; unknown/unassigned LGA incidents cannot be attributed to Cairns by this filter. Resource ends31Dec2025 although broader TMR reportability cutoffs are later. Last12months may remain preliminary; no row-level finality flag. IDs are deidentified and may change across releases; no date can be derived from them. No incident day or timestamp; source timezone and coordinate accuracy unknown. Fatalities include deaths within30days; hospitalised count is publisher-defined persons sent to hospital, not proven admission or standardised serious injury. Property-damage-only reporting stopped after2010. Missing or invalid fields must remain explicit and never become zero or(0,0). No compatible traffic exposure, causality, emergency-call success, ambulance/retrieval response time or current-road completeness is established."
+  },
+  "public_output": {
+    "bundle_path": "/workspace/scratch/d26a21322449/track03-import-qualification/accepted-p2/public-cairns-2025/bundle.json",
+    "bundle_sha256": "21d16be253db70ad66898497581d65549fb554cd4e981c307d301a672917b757",
+    "manifest_sha256": "db9855e8c52cd4e221639b87bc4d34d842ab627ad57d2ead92de042322d462c0",
+    "run_id": "dhe_e7963e400fe901eeda5dd1dc878021e9f501463ffb2ca9efe6ce1adb9f946aa8",
+    "crash_records": 435,
+    "unique_crash_ids": 435,
+    "unique_points": 408,
+    "fatalities": 5,
+    "hospitalised_casualties": 301,
+    "total_casualties": 557
+  },
+  "tdd": {
+    "red_evidence": "track03-import-qualification/red-before-implementation.json",
+    "red_failure": "unsupported operation corridor-import",
+    "synthetic_records": 4,
+    "located": 2,
+    "nonspatial_exclusions": 2,
+    "crs_test_design": "Three GDA2020 records and a separate unsupported-CRS record preserve file-level CRS semantics."
+  },
+  "scope": [
+    "Complete435-row publisher-filtered Cairns Region2025 CKAN page, verified exact source byte/terms hashes and total.",
+    "All source52 text fields plus native row ID retained in the local admission audit.",
+    "The repeated coordinate408-point/435-crash relation is retained; no location-based deduplication.",
+    "Month fields remain month intervals, timezone/day are not invented; -9 meaning is not borrowed from other jurisdictions.",
+    "Publisher hospitalised means sent to hospital, not verified admission or harmonised serious injury.",
+    "Within cutoff is not finality; latest12months can be preliminary.",
+    "No public raw source records or coordinates committed to Git.",
+    "An ensuing narrow P1 instant-support correction does not change this month-based importer; its independent review receipt remains separate."
+  ]
+}

@@ -36,16 +36,18 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Outputs:** `crash_event.geoparquet`, per-measure missingness, precision/completeness fields, source receipt and validation summary. National aggregate references remain distinct from these geocoded rows.
 
-**Planned command:** `dhe corridor import-crashes --source qtm --release <receipt> --area-type <type> --area-code <code> --geography-version <version>`.
+**Verified command:** `dhe --runtime runtime.local.json --offline corridor import-crashes --job <job.json> --output <new-directory>`.
 
-- [~] Task: Confirm checksum, licence, datum, severity definition, incident window and release lag; freeze them in `source_release`.
-- [ ] Task: Write assertions for duplicate IDs, -9, missing coordinates, partial dates and injury-completeness cutoffs.
-- [ ] Task: Implement admitted mappings using the shared CLI/provenance/CRS spine; add no downloader framework.
-- [ ] Task: Preserve string ID `0007` and source crash grain. Contract-level fixture expectation for any later fatality-grain adapter is two rows for one crash/two deaths, with no fabricated point; implementing that optional adapter is deferred.
-- [ ] Task: Verify four synthetic records yield two coordinate-eligible rows and two documented exclusions: missing coordinate and unsupported CRS. Neither exclusion becomes (0,0).
-- [ ] Task: Verify `2025-02` stays a February interval; data beyond the non-fatal completeness cutoff cannot enter a complete-period non-fatal denominator.
-- [ ] Task: Record geographic omissions and the source-to-canonical mappings; preserve jurisdiction-specific severity labels.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): approve bounded receipt/counts before joining.
+**Acceptance:** [P2 import receipt](../../verification/track-03/p2-crash-import.json),49 native checks and435 admitted source crashes from a clean `882582c` build.
+
+- [x] Task: Confirm checksum, licence, datum, severity definition, incident window and release lag; freeze them in `source_release`.
+- [x] Task: Write assertions for duplicate IDs, -9, missing coordinates, partial dates and injury-completeness cutoffs.
+- [x] Task: Implement admitted mappings using the shared CLI/provenance/CRS spine; add no downloader framework.
+- [x] Task: Preserve string ID `0007` and source crash grain. Contract-level fixture expectation for any later fatality-grain adapter is two rows for one crash/two deaths, with no fabricated point; implementing that optional adapter is deferred.
+- [x] Task: Verify four synthetic records yield two coordinate-eligible rows and two documented exclusions: missing coordinate and unsupported CRS. Neither exclusion becomes (0,0).
+- [x] Task: Verify `2025-02` stays a February interval; data beyond the non-fatal completeness cutoff cannot enter a complete-period non-fatal denominator.
+- [x] Task: Record geographic omissions and the source-to-canonical mappings; preserve jurisdiction-specific severity labels.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): approve bounded receipt/counts before joining.
 
 **Rollback:** revert the new derivative pointer and slice; keep source evidence and older accepted outputs immutable. A changed download receives a new release ID.
 
@@ -59,7 +61,7 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Planned command:** `dhe corridor analyse --area-type <type> --area-code <code> --geography-version <version> --window <period> --threshold-minutes 30,60 --inputs <manifest>`.
 
-- [ ] Task: Write checks for conserved length, boundary matching, missing coverage extent, MVNO/MOCN semantics, ambiguous road matches and mismatched dates.
+- [~] Task: Write checks for conserved length, boundary matching, missing coverage extent, MVNO/MOCN semantics, ambiguous road matches and mismatched dates.
 - [ ] Task: Split at coverage transitions, preserve `coverage_regime` (`carrier_legacy`, `acma_2026`, `unknown`), and reuse routing/capability filters with matching `facility_version`.
 - [ ] Task: Preserve pre-/post-standard regimes; never recode historical classes as 2026 standard tiers without evidence.
 - [ ] Task: Join intervention context while keeping funded/planned/operational states separate.

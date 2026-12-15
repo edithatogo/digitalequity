@@ -847,6 +847,7 @@ impl Context {
             .iter()
             .any(|name| self.produced.contains(*name));
         let care = self.job.operation.starts_with("care-");
+        let corridor = self.job.operation.starts_with("corridor-");
         let random_seed = if self.produced.contains("coverage_discrepancy")
             && self.job.parameters["uncertainty"]["method"] == "cluster_bootstrap"
         {
@@ -859,8 +860,8 @@ impl Context {
             "command":format!("dhe run {} --offline",self.job.operation),"parameters":parameters,
             "environment":self.runtime.environment(),"crs_operations":crs_operations,"random_seed":random_seed,
             "network_mode":"offline","thread_policy":"single_thread",
-            "quality_profile":{"service":if care {"modelled_bounded_care_access_no_clinical_or_emergency_routing_claim"} else if connectivity {"source_specific_research_scenarios_in_rows_no_clinical_claim"} else {"foundation_no_clinical_quality_claim"},"upload_mbps":absent,"download_mbps":absent,"rtt_ms":absent,"jitter_ms":absent,"packet_loss_fraction":absent,"availability_fraction":absent},
-            "source_licence_report":licences,"validation_results":[{"check_id":if care {"care_boundary"} else if connectivity {"connectivity_boundary"} else {"foundation_boundary"},"status":"passed","detail":"Source and terms bytes, dependency hashes, composed row schema, relationships, explicit CRS and physical Parquet checked; network system calls denied."}],"feasibility_status":if self.produced.contains("coverage_discrepancy") || self.produced.contains("care_access") {"descriptive_only"} else {"not_applicable"}});
+            "quality_profile":{"service":if corridor {"modelled_bounded_corridor_scenario_no_emergency_call_or_response_claim"} else if care {"modelled_bounded_care_access_no_clinical_or_emergency_routing_claim"} else if connectivity {"source_specific_research_scenarios_in_rows_no_clinical_claim"} else {"foundation_no_clinical_quality_claim"},"upload_mbps":absent,"download_mbps":absent,"rtt_ms":absent,"jitter_ms":absent,"packet_loss_fraction":absent,"availability_fraction":absent},
+            "source_licence_report":licences,"validation_results":[{"check_id":if corridor {"corridor_boundary"} else if care {"care_boundary"} else if connectivity {"connectivity_boundary"} else {"foundation_boundary"},"status":"passed","detail":"Source and terms bytes, dependency hashes, composed row schema, relationships, explicit CRS and physical Parquet checked; network system calls denied."}],"feasibility_status":if self.produced.contains("coverage_discrepancy") || self.produced.contains("care_access") || self.produced.contains("corridor_risk") {"descriptive_only"} else {"not_applicable"}});
         contracts::merge(&mut self.bundle, "run_manifest", vec![run.clone()])?;
         contracts::validate(&self.bundle)?;
         fs::write(
