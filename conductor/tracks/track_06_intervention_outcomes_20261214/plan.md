@@ -26,7 +26,7 @@
 - [x] Task: Phase Verification & Checkpoint — review panel support and missingness, operational dates, temporal alignment and licences; retain the exact asset hashes and excluded-source reasons.
 
 
-**Checkpoint:** [P2 completion](../../verification/track-06/p2-completion.json) records 23 native cases, 211 Rust tests, three independently reproduced and fixed review findings, 42 public outcome observations, and the selected 14-row public panel with all exposures unknown.
+**Checkpoint:** [P2 completion](../../verification/track-06/p2-completion.json) records 23 native cases, 211 Rust tests, three independently reproduced and fixed review findings, 42 public outcome observations, and the selected 14-row public panel with all exposures unknown. The subsequent [provenance review fixes](../../verification/track-06/p2-provenance-fixes.json) pass 29 native cases and prevent authored public rows, unsupported panel assets or missing native polygons from manufacturing qualified outcomes or controls. Original receipts are retained unchanged.
 
 ## Phase 3 — TRACK-06-PR-3: Qualified exposure design and estimation
 

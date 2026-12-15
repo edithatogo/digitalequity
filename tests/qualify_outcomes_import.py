@@ -139,6 +139,8 @@ def support_bundle(directory, variant="operational"):
         row.update(area_type="SA3", area_code=code, area_name="Synthetic unit " + code,
                    geography_version="ASGS2021", valid_from="2021-07-01", valid_to="2026-07-01",
                    geometry=polygon(145.0 + i * 0.02), boundary_version="synthetic-2021-v1")
+        if variant == "nonspatial_area" and code == "90003":
+            row.update(is_spatial=False, geometry=None)
         areas.append(row)
     interventions = []
     for i, date in enumerate(["2019-07-01", "2020-07-01"]):
@@ -224,12 +226,67 @@ def panel_job(directory, imported, support_source, complete=True, wrong_inventor
     return job
 
 
+def public_panel_job(imported):
+    """A real import with unresolved exposure remains a valid public panel."""
+    source = next(s for s in read(imported / "bundle.json")["tables"]["source_release"]["rows"]
+                  if s["source_id"] == "AIHW_PPH_2017_2024")
+    scope = {"scope_version": "public-unassessed-v1", "scope_status": "not_assessed",
+             "aggregation_rule": "not_assessed", "retail_wholesale_eligibility": "unknown", "members": []}
+    identity = scope_id(scope)
+    definition = {"exposure_definition_version": "public-commissioning-unresolved-v1", "treatment_kind": "commissioning",
+                  "intensity_unit": "sites", "intensity_minimum": 0, "intensity_maximum": None,
+                  "study_start": source["observed_start"], "study_end": source["observed_end"]}
+    return {"operation": "outcomes-panel", "assets": [], "dependencies": [reference(imported / "bundle.json")],
+            "parameters": {"outcome_selector": {"source_release_id": source["source_release_id"],
+                "outcome_id": "potentially_preventable_hospitalisations",
+                "outcome_definition_version": "aihw_nhapi18_2024_nhmd_hpf76_v1",
+                "measure_type": "direct_standardised_rate", "subgroup_id": "all_persons"},
+                "exposure_definition_version": definition["exposure_definition_version"], "network_scope_id": identity,
+                "outcomes_contracts": {"version": "0.1.0", "network_scopes": [{"network_scope_id": identity, "definition": scope}],
+                    "exposure_definitions": [definition], "designs": []}}}
+
+
+def authored_public_bypass(directory, imported):
+    """Keep genuine ZIP/terms hashes but replace one caller-authored outcome.
+
+    This constructs no manifest or run. It exercises the generic source-only
+    canonical admission boundary with actual public source bytes unchanged.
+    """
+    original = read(imported / "bundle.json")
+    bundle = {"schema_version": original["schema_version"], "bundle_kind": "canonical",
+              "tables": {name: copy.deepcopy(original["tables"][name])
+                         for name in ["source_release", "area", "outcome_panel"]}}
+    files = {r["source_release_id"]: r for r in read(imported / "input-receipts.json") if "source_release_id" in r}
+    assets = []
+    for index, source in enumerate(bundle["tables"]["source_release"]["rows"]):
+        original_file = files[source["source_release_id"]]
+        source["asset_uri"] = original_file["asset"]
+        assets.append({"role": f"verified_public_asset_{index}", "path": original_file["asset"],
+                       "terms_path": original_file["terms"], "receipt": copy.deepcopy(source)})
+        assert sha(original_file["asset"]) == source["sha256"]
+        assert sha(original_file["terms"]) == source["terms_sha256"]
+    for table in bundle["tables"].values():
+        for row in table["rows"]:
+            if "run_id" in row: row["run_id"] = None
+    changed = next(row for row in bundle["tables"]["outcome_panel"]["rows"]
+                   if row["area_code"] == "30601" and row["period_start"] == "2017-07-01T00:00:00Z"
+                   and row["measure_type"] == "direct_standardised_rate")
+    assert changed["value"] == 3170
+    changed["value"] = 999999
+    path = directory / "caller-authored-public-rows.json"
+    save(path, bundle)
+    job = public_panel_job(imported)
+    job.update(assets=assets, dependencies=[reference(path)])
+    return job
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--binary", type=Path, required=True)
     parser.add_argument("--runtime", type=Path, required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--public-job", type=Path)
+    parser.add_argument("--public-panel-job", type=Path)
     args = parser.parse_args()
     args.binary = args.binary.resolve(); args.runtime = args.runtime.resolve(); args.work = args.work.resolve()
     args.work.mkdir(parents=True, exist_ok=False)
@@ -300,6 +357,13 @@ def main():
     assert states["90001"] == ["not_yet_treated", "not_yet_treated", "treated", "treated"]
     assert states["90002"] == ["not_yet_treated", "not_yet_treated", "not_yet_treated", "treated"]
     assert states["90003"] == ["study_never_treated"] * 4
+    unknown_role = panel_job(args.work, baseline, support)
+    unknown_role["assets"][0]["role"] = "unqualified_support"
+    run("unknown_panel_asset_role", unknown_role, False, "only synthetic treatment_inventory assets")
+    missing_geometry_job, missing_geometry_support = import_job(args.work / "source-nonspatial-area", support_variant="nonspatial_area")
+    missing_geometry_import = run("nonspatial_area_import", missing_geometry_job)
+    run("nonspatial_area_cannot_be_control", panel_job(args.work, missing_geometry_import, missing_geometry_support),
+        False, "selected panel areas require native polygons")
     missing = run("missing_inventory", panel_job(args.work, baseline, support, complete=False))
     assert all(r["treatment_status"] == "unknown" and r["intensity"] is None and r["comparison_eligible"] is None
                for r in read(missing / "bundle.json")["tables"]["exposure_panel"]["rows"])
@@ -339,6 +403,29 @@ def main():
         real = read(public / "bundle.json")["tables"]["outcome_panel"]["rows"]
         assert len(real) == 42 and {r["area_code"] for r in real} == {"30601", "30602"}
         assert all(r["source_record"]["synthetic"] is False for r in real)
+        genuine_job = public_panel_job(public)
+        if args.public_panel_job:
+            genuine_job = read(args.public_panel_job)
+            replaced = 0
+            for index, dependency in enumerate(genuine_job["dependencies"]):
+                producer = Path(dependency["path"]).parent / "manifest.json"
+                if producer.is_file() and read(producer)["command"] == "dhe run outcomes-import --offline":
+                    genuine_job["dependencies"][index] = reference(public / "bundle.json")
+                    replaced += 1
+            assert replaced == 1, "Public panel job must select one actual outcome import"
+        real_panel = run("public_qualified_panel", genuine_job)
+        actual = read(real_panel / "bundle.json")["tables"]
+        assert len(actual["outcome_panel"]["rows"]) == len(actual["exposure_panel"]["rows"]) == 14
+        assert all(row["treatment_status"] == "unknown" and row["comparison_eligible"] is None
+                   for row in actual["exposure_panel"]["rows"])
+        provenance = read(real_panel / "comparability.json")["outcome_provenance"]
+        assert provenance["admission"] == "qualified_outcomes_import"
+        assert provenance["bundle_sha256"] == sha(public / "bundle.json")
+        bypass = authored_public_bypass(args.work, public)
+        run("authored_public_outcomes_rejected", bypass, False, "only synthetic treatment_inventory assets")
+        wrong_producer = copy.deepcopy(genuine_job)
+        wrong_producer["dependencies"] = [reference(real_panel / "bundle.json")]
+        run("public_panel_is_not_import_producer", wrong_producer, False, "verified direct outcomes-import producer")
     save(args.work / "qualification.json", {"status": "passed", "binary_sha256": sha(args.binary),
         "runtime_sha256": sha(args.runtime), "cases": results, "counts": {"passed": len(results)}})
     print(json.dumps({"status": "passed", "cases": len(results), "receipt": str(args.work / "qualification.json")}))

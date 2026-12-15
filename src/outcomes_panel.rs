@@ -6,7 +6,7 @@
 //! a source-specific inventory and operational evidence adapter is admitted.
 use crate::{
     contracts,
-    runtime::{Context, sql_literal},
+    runtime::{Context, Job, sql_literal},
 };
 use anyhow::{Context as _, Result, ensure};
 use chrono::{DateTime, Duration, NaiveDate, Utc};
@@ -25,6 +25,15 @@ struct Selector {
     outcome_definition_version: String,
     measure_type: String,
     subgroup_id: String,
+}
+impl Selector {
+    fn matches(&self, row: &Value) -> bool {
+        row["source_release_id"] == self.source_release_id
+            && row["outcome_id"] == self.outcome_id
+            && row["outcome_definition_version"] == self.outcome_definition_version
+            && row["measure_type"] == self.measure_type
+            && row["subgroup_id"] == self.subgroup_id
+    }
 }
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -72,6 +81,141 @@ fn date_instant(s: &str) -> Result<DateTime<Utc>> {
 }
 fn timestamp(t: DateTime<Utc>) -> String {
     t.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+}
+
+/// A source ZIP and its terms do not prove that caller-authored public values
+/// came from that source. Empirical rows must remain the exact selected output
+/// of the source-specific importer; source-only fixtures must be synthetic.
+fn outcome_provenance(
+    ctx: &Context,
+    selector: &Selector,
+    source: &Value,
+    outcomes: &[Value],
+) -> Result<Value> {
+    if source["access_status"] == "synthetic" {
+        return Ok(json!({"admission":"explicitly_synthetic_source_rows","empirical":false}));
+    }
+    let selected: BTreeSet<_> = outcomes
+        .iter()
+        .map(serde_json::to_vec)
+        .collect::<Result<_, _>>()?;
+    let mut producers = Vec::new();
+    // Context already verifies direct dependencies, manifests, artifacts,
+    // original source bytes and terms. This check binds their producer meaning.
+    for dependency in &ctx.job.dependencies {
+        let parent = dependency
+            .path
+            .parent()
+            .context("panel dependency has no directory")?;
+        if !parent.join("manifest.json").is_file() {
+            continue;
+        }
+        let manifest = contracts::read_json(&parent.join("manifest.json"))?;
+        if manifest["command"] != "dhe run outcomes-import --offline" {
+            continue;
+        }
+        let bundle = contracts::read_json(&dependency.path)?;
+        let rows: Vec<_> = contracts::rows(&bundle, "outcome_panel")
+            .iter()
+            .filter(|row| selector.matches(row))
+            .collect();
+        if rows.is_empty() {
+            continue;
+        }
+        let job: Job =
+            serde_json::from_value(contracts::read_json(&parent.join("job.original.json"))?)?;
+        let originals: Vec<_> = job
+            .assets
+            .iter()
+            .filter(|asset| {
+                asset.role == "outcomes_original"
+                    && asset.receipt["source_release_id"] == selector.source_release_id
+            })
+            .collect();
+        ensure!(
+            job.operation == "outcomes-import"
+                && job.parameters["adapter"] == "aihw_hpf76_sa3_v1"
+                && originals.len() == 1
+                && originals[0].receipt == *source,
+            "public outcome producer does not bind the selected original source and adapter"
+        );
+        let diagnostics = &manifest["parameters"]["adapter_diagnostics"];
+        ensure!(
+            diagnostics["adapter"] == job.parameters["adapter"]
+                && diagnostics["source_release_id"] == selector.source_release_id
+                && diagnostics["synthetic"] == false
+                && ["area_codes", "subgroups", "measure_types"]
+                    .iter()
+                    .all(|key| diagnostics[*key] == job.parameters[*key])
+                && manifest["outputs"].as_array().is_some_and(|outputs| outputs
+                    .iter()
+                    .any(|output| output["table"] == "outcome_panel"))
+                && rows.iter().all(|row| row["run_id"] == manifest["run_id"]),
+            "public outcome rows are not the selected import producer's own output"
+        );
+        let imported: BTreeSet<_> = rows
+            .iter()
+            .map(serde_json::to_vec)
+            .collect::<Result<_, _>>()?;
+        ensure!(
+            rows.len() == outcomes.len() && imported == selected,
+            "public outcome selection differs from the exact qualified import output"
+        );
+        let artifacts = manifest["parameters"]["artifact_files"]
+            .as_array()
+            .context("public outcome producer artifact inventory missing")?;
+        let selection_receipt = artifacts
+            .iter()
+            .find(|file| file["path"] == "source-selection.json")
+            .context("public outcome producer lacks its hashed source selection")?;
+        let selection = contracts::read_json(&parent.join("source-selection.json"))?;
+        let source_rows: BTreeMap<_, _> = selection["rows"]
+            .as_array()
+            .context("public outcome source selection records missing")?
+            .iter()
+            .map(|row| (row["record_ordinal"].as_u64(), row))
+            .collect();
+        ensure!(
+            selection["member_sha256"] == diagnostics["source_member_sha256"]
+                && rows.iter().all(|row| {
+                    let record = &row["source_record"];
+                    record["synthetic"] == false
+                        && record["member_sha256"] == selection["member_sha256"]
+                        && job.parameters["area_codes"]
+                            .as_array()
+                            .is_some_and(|codes| codes.contains(&row["area_code"]))
+                        && job.parameters["measure_types"]
+                            .as_array()
+                            .is_some_and(|measures| measures.contains(&row["measure_type"]))
+                        && job.parameters["subgroups"]
+                            .as_array()
+                            .is_some_and(|groups| {
+                                groups.contains(&record["native_demographic_group"])
+                            })
+                        && source_rows
+                            .get(&record["record_ordinal"].as_u64())
+                            .is_some_and(|original| {
+                                original["original_record_sha256"]
+                                    == record["original_record_sha256"]
+                                    && original["values"]["GeographicCode"] == row["area_code"]
+                                    && original["values"]["Year"] == row["source_period_label"]
+                                    && original["values"]["DemographicGroup"]
+                                        == record["native_demographic_group"]
+                                    && original["values"]["MeasureName"]
+                                        == record["native_measure_name"]
+                            })
+                }),
+            "public outcome producer source selection does not bind the selected native records"
+        );
+        producers.push(json!({"admission":"qualified_outcomes_import","empirical":true,
+            "bundle_sha256":dependency.sha256,"run_id":manifest["run_id"],
+            "source_selection_sha256":selection_receipt["sha256"],"selected_outcome_rows":rows.len()}));
+    }
+    ensure!(
+        producers.len() == 1,
+        "public outcomes require exactly one verified direct outcomes-import producer; authored public canonical rows are not admitted"
+    );
+    Ok(producers.remove(0))
 }
 
 #[derive(Clone)]
@@ -122,6 +266,14 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     let p: Parameters = serde_json::from_value(ctx.job.parameters.clone())
         .context("invalid outcomes-panel parameters")?;
     ensure!(
+        ctx.job
+            .assets
+            .iter()
+            .all(|asset| asset.role == "treatment_inventory"
+                && asset.receipt["access_status"] == "synthetic"),
+        "outcomes panel accepts only synthetic treatment_inventory assets; empirical outcomes require their qualified import producer"
+    );
+    ensure!(
         p.outcomes_contracts["version"] == "0.1.0",
         "outcomes panel definition version missing"
     );
@@ -156,13 +308,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     let inherited_count = contracts::rows(&ctx.bundle, "outcome_panel").len();
     let mut outcomes: Vec<_> = contracts::rows(&ctx.bundle, "outcome_panel")
         .iter()
-        .filter(|r| {
-            r["source_release_id"] == selector.source_release_id
-                && r["outcome_id"] == selector.outcome_id
-                && r["outcome_definition_version"] == selector.outcome_definition_version
-                && r["measure_type"] == selector.measure_type
-                && r["subgroup_id"] == selector.subgroup_id
-        })
+        .filter(|r| selector.matches(r))
         .cloned()
         .collect();
     ensure!(
@@ -189,6 +335,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         .get(&selector.source_release_id)
         .context("outcome source is not admitted")?;
     let synthetic_outcome = source["access_status"] == "synthetic";
+    let outcome_provenance = outcome_provenance(ctx, selector, source, &outcomes)?;
     let hashes: Vec<_> = source_receipts
         .values()
         .filter(|r| r["receipt_status"] == "verified_asset")
@@ -230,6 +377,10 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         ensure!(
             found.len() == 1,
             "panel native area key must resolve exactly once"
+        );
+        ensure!(
+            found[0]["is_spatial"] == true && found[0]["geometry"].as_str().is_some(),
+            "selected panel areas require native polygons; absent geometry cannot establish untreated controls"
         );
         areas.insert(code.clone(), found[0].clone());
     }
@@ -670,7 +821,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         "overlapping_outcome_windows":overlapping,"nonannual_outcome_windows":nonannual,
         "coverage_regime":coverage_regime,"regime_bridge_id":null,"coverage_missing_is_zero":false,
         "boundary_crosswalk_applied":false,"health_rates_disaggregated":false,"connected_population_inferred":false,
-        "assessment_status":"descriptive_only","synthetic":synthetic_outcome,
+        "assessment_status":"descriptive_only","synthetic":synthetic_outcome,"outcome_provenance":outcome_provenance,
         "selection_projection":{"original_dependency_bundles_preserved":true,"omitted_inherited_outcome_rows":inherited_count-outcomes.len()},
         "assignment_ledger":assignment_ledger,"unit_ledger":unit_ledger,
         "limitations":["Geographic commissioning is a policy exposure, not proof that all residents gained service.",
