@@ -1,0 +1,19 @@
+{
+  "schema_version": "outcomes-review-followup-1",
+  "date_local": "2026-12-15",
+  "status": "implemented_pending_native_requalification",
+  "finding": "Public non-estimable diagnostics used no_empirical_claim:false even though no estimate existed.",
+  "fix": "The flag is true whenever no estimator result exists or the source is synthetic. The report verifies it against independently reconstructed eligibility.",
+  "source_files": [
+    {
+      "path": "src/outcomes_analysis.rs",
+      "sha256": "46cd7254e8cc305235c3f96e3e4cd3fe0a9d21669773aaacdfaf721db06d3cc4"
+    },
+    {
+      "path": "tests/qualify_outcomes_analysis.py",
+      "sha256": "5f0d85ecf2b2e6213265f615eceb2beee8fd8f7ffbb3aeca60e285b2619ed39d"
+    }
+  ],
+  "verification": "Focused unit coverage added for non-estimable public, synthetic estimated and public estimated cases. Native driver now asserts no_empirical_claim for every refused design. Fresh checks are required after the workspace restart.",
+  "historical_evidence": "p3-completion.json and p3-native-analysis.json remain unchanged and identify the earlier qualified source/binary; temporary raw outputs were lost in the environment restart."
+}

@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–05 reviewed and archived; TRACK-06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00–05 reviewed and archived; TRACK-06 in progress**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 

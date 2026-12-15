@@ -12,4 +12,4 @@ The canonical dependency graph and all 33 planned execution slices are in [stack
 
 *Link: [./tracks/track_06_intervention_outcomes_20261214/index.md](./tracks/track_06_intervention_outcomes_20261214/index.md)*
 
-Mapping: GAP-06. Planned PRs: 4. Dependencies: TRACK-00. Status: **[~] In progress — P1 contracts**.
+Mapping: GAP-06. Planned PRs: 4. Dependencies: TRACK-00. Status: **[~] In progress — P4 reporting**.

@@ -1,0 +1,144 @@
+{
+  "schema_version": "outcomes-p3-completion-1",
+  "status": "passed",
+  "phase": "TRACK-06-PR-3",
+  "date_local": "2026-12-15",
+  "scope": "Automated engineering and numerical qualification; no human scientific acceptance or empirical effect. Development binary is marked with its actual source state; hosted phase checks and final received-source replay are separate.",
+  "binary": {
+    "path": "/tmp/digitalequity-track06/p3-qualified-dhe",
+    "sha256": "e2e2f068ea91a0dbe5349fdf7413b3a0141e971438f5b8ebf66aa03e0c0645ea"
+  },
+  "runtime": {
+    "path": "/tmp/digitalequity-track06/runtime.analysis.json",
+    "sha256": "ba8b9a2e349f0f98d0c8156542c8c3fc16ac7e4f589d80c0c6918404a6ead15d"
+  },
+  "source_files": [
+    {
+      "path": "src/outcomes_analysis.rs",
+      "sha256": "24009707e88a3fcf7ff3c75f694874da1691571a6563edc8eb9b407e15e05fe4"
+    },
+    {
+      "path": "tools/outcomes_estimator.py",
+      "sha256": "ab82b4ba4970fc2a024a9feab1c200c1d2286559b15225a2f151ae5e560084b4"
+    },
+    {
+      "path": "requirements-outcomes.txt",
+      "sha256": "2f57e8d26dc092efe8c13ba86fbc4f6229aa134ce2277629904cd37addf3a07f"
+    },
+    {
+      "path": "tests/qualify_outcomes_estimator.py",
+      "sha256": "ff21451ede389ad9e14d2fbacd9ffb50da7bafeee8ab657079f2857c2b151dc0"
+    },
+    {
+      "path": "tests/qualify_outcomes_analysis.py",
+      "sha256": "d9a313e55d48079f99e36a8e69a8dcedb7555d9b236201601a369b064f6f74c4"
+    },
+    {
+      "path": "tests/outcomes_fixture.py",
+      "sha256": "06b0b79c511a9327e868ef64755bdf3a86362c8c50e2582fac0830a8c52b1f04"
+    },
+    {
+      "path": "docs/outcomes-estimator.md",
+      "sha256": "e91f76a3aa0c26f4784cfd20749c91537c8451273476f6d5c2581767bb6b5cbc"
+    },
+    {
+      "path": "docs/outcomes-design.md",
+      "sha256": "4b662369d905ab74a5b9d7c5181a063e6d7899a9642d19d5e5b6b738214ed88d"
+    },
+    {
+      "path": ".github/workflows/outcomes-estimator.yml",
+      "sha256": "35145df32f9669b197e5bdb869ec4eb6920cdf1368785eead24b192ff86e7e4b"
+    },
+    {
+      "path": "src/main.rs",
+      "git_blob": "0787ec17870b6fb508895a01192c1666b763a12d",
+      "sha256": "a7792d72b6ded76d5e80a6ebb755233848d2e249f8d7b1b8e1997a9d1b1ef558",
+      "qualification_note": "P3-only staged CLI/export snapshot; P4 report additions are separate."
+    },
+    {
+      "path": "src/lib.rs",
+      "git_blob": "d5b89477692f024c2335734076c4cb84a81c7e61",
+      "sha256": "c7cb3e89b3cdb056f4e6f417f9399b069374f60dbe94cb82b33b3221d6d707d5",
+      "qualification_note": "P3-only staged CLI/export snapshot; P4 report additions are separate."
+    }
+  ],
+  "native_qualification": {
+    "path": "conductor/verification/track-06/p3-native-analysis.json",
+    "sha256": "37458e09d56b852791bab73436ecb962a2b9d31bb363d5b9530dcea1c5aeb553",
+    "cases_passed": 17,
+    "independent_group_time_values": 18,
+    "analytical_and_bootstrap_byte_replay": "passed"
+  },
+  "estimator_qualification": {
+    "path": "conductor/verification/track-06/p3-estimator-qualification.json",
+    "sha256": "504413c6bff0fb170d581dd20aa2e4f7f2ab494d004f872c20d0bfa1f6c8d224",
+    "tests_passed": 14,
+    "estimator": "ModernDiD 0.4.1",
+    "external_reference": "Eight published saved R did values; no local R execution."
+  },
+  "rust_library_tests": 226,
+  "format": "passed",
+  "clippy_all_targets_warnings_denied": "passed",
+  "offline_guard": "operating-system socket denial and isolated Python audit guard qualified",
+  "runtime_closure": {
+    "inventory": {
+      "path": "/tmp/digitalequity-track06/runtime-files.json",
+      "sha256": "88c6801111f9333ec4d90a669648a8c3ef99953809fc8fa303c03c7e2b37db52"
+    },
+    "wheel_lock": {
+      "path": "/tmp/digitalequity-track06/wheel-lock.json",
+      "sha256": "8e79808c1f1656a138813fb5b21d79eb813f1752c511bd20b289efca3e18c57e"
+    },
+    "packages": 21,
+    "wheel_payload_files_verified": 8309,
+    "interpreter_and_standard_library_and_native_dependencies": "File-hashed in runtime inventory and runner pins; isolated physical interpreter, no user or system site packages.",
+    "loaded_native_libraries": 232
+  },
+  "public_pilot": {
+    "design": {
+      "path": "/tmp/digitalequity-track06/jobs/public-design.json",
+      "sha256": "ec8a2d3576de929b99158b7b6b39c040b891e57c0f52527973ce0789cfd7d144"
+    },
+    "analysis_bundle": {
+      "path": "/tmp/digitalequity-track06/public-analysis/bundle.json",
+      "sha256": "94abf35c1e1f95ebe9508346c5387d5fef9393227be24ef85bdd15a1ef458a3b"
+    },
+    "manifest": {
+      "path": "/tmp/digitalequity-track06/public-analysis/manifest.json",
+      "sha256": "cacdc78f3ebb5e4cde7346b174859993c0f72666c3178a8bdbe0a693a204afde"
+    },
+    "run_id": "dhe_f8da8d6dc1c2ad5107efa4a5fc64d6645e42fa910c5ba29b432cc588b36180bd",
+    "status": "not_estimable",
+    "reasons": [
+      "comparison_eligibility_unestablished",
+      "never_treated_inventory_not_established",
+      "no_verified_treated_cohort",
+      "operational_timing_or_exposure_unknown",
+      "too_few_independent_clusters"
+    ],
+    "outcome_rows": 14,
+    "unknown_exposures": 14,
+    "native_sa3s": 2,
+    "financial_years": 7,
+    "estimate_rows": 0
+  },
+  "review_disposition": {
+    "status": "findings_fixed_and_targeted_checks_passed",
+    "corrections": [
+      "CLI design and contract registration must match the exact raw frozen design checksum.",
+      "Public/synthetic source kind follows admitted panel evidence.",
+      "Placebo windows exclude actual exposure and anticipation.",
+      "Outcome lags retain original cohorts, baseline and controls and expose delayed horizons explicitly.",
+      "Thresholds that move actual first exposure require a different qualified design.",
+      "Alternative geography cannot be simulated by area exclusions.",
+      "Every sensitivity preserves outcome units; actual group-time and dynamic cluster/cohort support is retained."
+    ]
+  },
+  "limitations": [
+    "Unconditional parallel trends only; the bridge has no adjustment covariates.",
+    "Operational minima do not establish statistical power or causal identification.",
+    "The public pilot lacks verified operational dates and a complete treatment inventory.",
+    "Available native placebo fixture tests proper refusal; feasible placebo eligibility is unit-qualified and uses the separately qualified estimator.",
+    "Alternative native geography and unadmitted outcome definitions remain explicitly unavailable."
+  ]
+}

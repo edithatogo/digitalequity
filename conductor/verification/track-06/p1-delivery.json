@@ -1,0 +1,52 @@
+{
+  "schema_version": "track06-delivery-1",
+  "slice_id": "TRACK-06-PR-1",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "pull_request": 26,
+  "url": "https://github.com/edithatogo/digitalequity/pull/26",
+  "head_commit": "0a7d04fb6f83a462fba64d840710bc0f5e60a433",
+  "source_tree": "33743fa9fb053946e699f905775dea2151e37fb1",
+  "local_equivalent_commit": "ee87660",
+  "merge": {
+    "sha": "0dea79f01aa3d46a0ccce960566cd26e9d9e5342",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "head_checks": [
+    {
+      "id": 152511838813,
+      "name": "contracts",
+      "head_sha": "0a7d04fb6f83a462fba64d840710bc0f5e60a433",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49535857070/job/152511838813"
+    },
+    {
+      "id": 152511803157,
+      "name": "contracts",
+      "head_sha": "0a7d04fb6f83a462fba64d840710bc0f5e60a433",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49535846168/job/152511803157"
+    }
+  ],
+  "receiving_runs": [
+    {
+      "id": 49536520517,
+      "name": "Foundation and gap analysis contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 103,
+      "jobs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/49536520517/jobs",
+      "logs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/49536520517/logs",
+      "workflow_id": 454472051
+    }
+  ],
+  "review_disposition": "Hosted integer-representation finding fixed with five regressions; thread resolved after verified fix.",
+  "qualification_receipts": [
+    "p1-contracts.json",
+    "p1-decimal-regression.json",
+    "p1-review-fix.json"
+  ]
+}

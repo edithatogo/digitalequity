@@ -1012,7 +1012,7 @@
       "id": "TRACK-06-PR-3",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-3: Qualified exposure design and estimation",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-06-PR-2"
       ],
@@ -1021,13 +1021,18 @@
       "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 3 \u2014 TRACK-06-PR-3: Qualified exposure design and estimation",
       "proposed_cli": [
         "dhe outcomes estimate --design <path> --manifest <path>"
+      ],
+      "verification_receipt": "verification/track-06/p3-completion.json",
+      "acceptance_status": "established_estimator_native_pipeline_and_non_estimability_passed",
+      "implemented_cli": [
+        "dhe outcomes estimate --design <path> --manifest <path>"
       ]
     },
     {
       "id": "TRACK-06-PR-4",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-4: Sensitivity analysis and reproducible report",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-06-PR-3"
       ],

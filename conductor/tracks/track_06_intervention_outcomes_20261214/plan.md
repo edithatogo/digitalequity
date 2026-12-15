@@ -32,17 +32,21 @@
 
 **Depends on:** TRACK-06-PR-2. **Base:** PR-2. **Inputs:** qualified panels and a versioned, prespecified design record. **Outputs:** `event_study_estimate` Parquet, design eligibility receipt and numerical qualification receipt.
 
-- [~] Task: Review commissioning versus measured-coverage estimand, cohort definition, control rule, anticipation, outcome lags, common support, treatment reversals and spillovers before inspecting effects.
-- [ ] Task: Qualify an established local estimator against the synthetic -5/-8/-7 effects and enlarged feasibility fixtures; prove no-controls and insufficient-period cases cannot produce a causal claim.
-- [ ] Task: Keep Rust orchestration; document an evidence-based local R fallback only if needed to use an established qualified estimator. Avoid a bespoke complex statistical implementation.
-- [ ] Task: Implement planned `dhe outcomes estimate --design <path> --manifest <path>` with appropriate staggered-adoption methods and cluster/spatial uncertainty; fail scientific gates to explicit non-estimability.
-- [ ] Task: Phase Verification & Checkpoint — review estimator/reference agreement, assumptions, effective cluster counts, event-time composition and effect units; record toolchain and manifest hashes.
+- [x] Task: Review commissioning versus measured-coverage estimand, cohort definition, control rule, anticipation, outcome lags, common support, treatment reversals and spillovers before inspecting effects.
+- [x] Task: Qualify an established local estimator against the synthetic -5/-8/-7 effects and enlarged feasibility fixtures; prove no-controls and insufficient-period cases cannot produce a causal claim.
+- [x] Task: Keep Rust orchestration; document an evidence-based local R fallback only if needed to use an established qualified estimator. Avoid a bespoke complex statistical implementation.
+- [x] Task: Implement planned `dhe outcomes estimate --design <path> --manifest <path>` with appropriate staggered-adoption methods and cluster/spatial uncertainty; fail scientific gates to explicit non-estimability.
+- [x] Task: Phase Verification & Checkpoint — review estimator/reference agreement, assumptions, effective cluster counts, event-time composition and effect units; record toolchain and manifest hashes.
+
+**Checkpoint:** [P3 completion](../../verification/track-06/p3-completion.json) binds 14 established-estimator checks, 17 offline native cases, 18 independently calculated group-time effects, deterministic analytical/bootstrap replay and 226 Rust tests. The real two-SA3 public pilot succeeds as `not_estimable` with an empty estimate table; its source observations remain intact.
+
+**Review follow-up:** The [diagnostic flag correction](../../verification/track-06/p3-diagnostics-review.json) is implemented and awaits fresh native qualification following a temporary-workspace reset. Prior qualification receipts remain unchanged.
 
 ## Phase 4 — TRACK-06-PR-4: Sensitivity analysis and reproducible report
 
 **Depends on:** TRACK-06-PR-3. **Base:** PR-3. **Inputs:** panels, eligibility and estimator receipts. **Outputs:** diagnostics, status-qualified estimates and local Markdown/HTML report.
 
-- [ ] Task: Specify and execute focused pretrend, placebo-timing, exposure-threshold, outcome-lag and spatial-spillover checks; report sensitivity to geographic/measurement-regime and standardisation choices.
+- [~] Task: Specify and execute focused pretrend, placebo-timing, exposure-threshold, outcome-lag and spatial-spillover checks; report sensitivity to geographic/measurement-regime and standardisation choices.
 - [ ] Task: Implement planned `dhe outcomes report --manifest <path>` with observed data support, causal-assumption limits, uncertainty, missingness, source/licence attribution and descriptive fallback when required.
 - [ ] Task: Verify local offline reproduction from frozen inputs; preserve suppression and prevent reconstruction by disaggregation or subtraction.
 - [ ] Task: Review patient-residence versus service-location interpretation, video/phone distinctions, pandemic/billing confounding and appropriate Indigenous-area governance before policy-grade conclusions.
