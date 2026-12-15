@@ -18,9 +18,13 @@
   "verification": {
     "status": "partial",
     "completed_slices": [
-      "TRACK-05-PR-1"
+      "TRACK-05-PR-1",
+      "TRACK-05-PR-2"
     ],
-    "evidence": "../../verification/track-05/p1-indoor-contracts.json"
+    "evidence": [
+      "../../verification/track-05/p1-indoor-contracts.json",
+      "../../verification/track-05/p2-indoor-imports.json"
+    ]
   },
   "display_id": "TRACK-05",
   "gap_id": "GAP-05",
@@ -34,5 +38,5 @@
     "analytical_implementation_started": true
   },
   "implementation_authorization": "User requested completion of Track 05 using conductor-implement, following Track 04 review and archival.",
-  "active_slice": "TRACK-05-PR-2"
+  "active_slice": "TRACK-05-PR-3"
 }

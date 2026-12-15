@@ -1,0 +1,48 @@
+{
+  "schema_version": "track05-delivery-1",
+  "slice_id": "TRACK-05-PR-1",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "repository": "https://github.com/edithatogo/digitalequity",
+  "pull_request": 21,
+  "head_commit": "c9a1a4f0dba6858b5895f85b56293d523b5d3c19",
+  "source_tree": "44bce012ec53f261a50ec84ee7fbb59507323969",
+  "local_equivalent_commit": "db19e3f7724d18c4263ee9139150df1a9bba4722",
+  "merge": {
+    "sha": "6dcf4ad909352e2b9e12672e77806e756fd9506f",
+    "merged": true,
+    "message": "Pull Request successfully merged"
+  },
+  "head_checks": [
+    {
+      "id": 152447495548,
+      "name": "contracts",
+      "head_sha": "c9a1a4f0dba6858b5895f85b56293d523b5d3c19",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49517376791/job/152447495548"
+    },
+    {
+      "id": 152447468279,
+      "name": "contracts",
+      "head_sha": "c9a1a4f0dba6858b5895f85b56293d523b5d3c19",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49517368174/job/152447468279"
+    }
+  ],
+  "receiving_runs": [
+    {
+      "id": 49519827472,
+      "event": "push",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49519827472",
+      "head_sha": "6dcf4ad909352e2b9e12672e77806e756fd9506f"
+    }
+  ],
+  "review_threads": [],
+  "scope": "Receives qualified building, terrain and indoor-result contracts. P2-P4 retain their own implementation and native acceptance gates.",
+  "native_identity": "Original P1 producer identities and separate hosted/local replay results remain unchanged in p1-indoor-contracts.json.",
+  "qualification_receipt": "p1-indoor-contracts.json"
+}
