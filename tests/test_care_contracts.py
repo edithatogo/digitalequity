@@ -64,6 +64,12 @@ class CareContracts(unittest.TestCase):
         p=next(fk for fk in fks if fk['table']=='population')
         self.assertEqual(p['fields'],['area_type','area_code','geography_version','population_concept','reference_period'])
 
+    def test_coverage_reference_targets_source_primary_key(self):
+        fks=self.catalogue['tables']['care_access']['foreign_keys']
+        ref=next(fk for fk in fks if fk['fields']==['coverage_source_release_id'])
+        self.assertEqual(ref['table'],'source_release')
+        self.assertEqual(ref['references'],['source_release_id'])
+
     def test_unknown_population_cannot_be_zero(self):
         r=self.row('care_origin');r['population_status']='unknown'
         self.rejected('care_origin',r);r['population']=None;self.accepted('care_origin',r)

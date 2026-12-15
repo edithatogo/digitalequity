@@ -118,7 +118,7 @@
           ],
           "table": "source_release",
           "references": [
-            "coverage_source_release_id"
+            "source_release_id"
           ],
           "nullable": true
         }

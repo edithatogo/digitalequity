@@ -23,7 +23,7 @@ Acceptance: valid/unknown/invalid examples are distinguishable; no facility-leve
 
 Dependencies: TRACK-02-PR-1 and TRACK-00-PR-2, TRACK-00-PR-3. Inputs: one permitted local MyHospitals hospital release, `source_release`, `area` and `area_crosswalk`. Outputs: `facility` plus its admission/rejection receipt. Future CLI: `dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline`. Acceptance is bounded to the first hospital adapter and facility receipt. NHSD, additional service classes, workforce and utilization adapters belong to separately scoped follow-on PRs; none is required for this slice.
 
-- [ ] Task: Select a bounded current hospital release as the first open facility slice; use the documented MyHospitals schema, verifying its resource-specific license and nullable coordinates.
+- [~] Task: Select a bounded current hospital release as the first open facility slice; use the documented MyHospitals schema, verifying its resource-specific license and nullable coordinates.
 - [ ] Task: Write failing checks for service identity, closed/current status, coordinates and source dates before implementing the shared-path adapter.
 - [ ] Task: Record NHSD agreement/rights and deprecated GA service restrictions as admission requirements for a separate follow-on adapter; implement neither in this PR.
 - [ ] Task: Record GP/pharmacy/urgent-care completeness as unavailable for this hospital-only slice, with follow-on source requirements; do not synthesize missing classes from hospitals or OSM absence.
@@ -67,3 +67,7 @@ Acceptance: a fully local reproducible report with the explicit120-person exampl
 ## Foundation handoff — 15 December 2026
 
 TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track remains planned. Verified clinical facilities, workforce and service-use imports remain required; routing fixtures do not certify service capability. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+
+### P1 independent review correction
+
+A second reviewer found that the coverage-source foreign key named the wrong target column. A new check failed before correction and all17 contract checks passed after it. The target is now `source_release.source_release_id`; [correction receipt](../../verification/track-02/p1-review-fix.json).
