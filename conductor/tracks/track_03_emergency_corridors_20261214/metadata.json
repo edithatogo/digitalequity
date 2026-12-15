@@ -17,8 +17,8 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "not_run",
-    "commands": []
+    "status": "p1_verified_p2_in_progress",
+    "evidence": "../../verification/track-03/p1-contracts.json"
   },
   "display_id": "TRACK-03",
   "gap_id": "GAP-03",
@@ -31,5 +31,6 @@
     "evidence": "../../verification/track-00-source-availability.json",
     "analytical_implementation_started": true
   },
-  "implementation_authorization": "User requested complete Track 03 using conductor-implement on 15 December 2026."
+  "implementation_authorization": "User requested complete Track 03 using conductor-implement on 15 December 2026.",
+  "review_and_archive_authorization": "User requested formal Track03 review, fixes and archival after completion, followed by Track04 implementation."
 }

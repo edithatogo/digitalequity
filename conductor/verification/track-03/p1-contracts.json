@@ -1,0 +1,189 @@
+{
+  "track_id": "TRACK-03",
+  "slice_id": "TRACK-03-PR-1",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "parent_archive_receiving_commit": "5454f4c2f8efc1eaaa568ed8a746071e91753fbf",
+  "production_commit": "429c1efe8efad936bd7083f55aafe27428ae6792",
+  "contract_version": "0.1.0",
+  "owned_tables": [
+    "crash_event",
+    "corridor_risk",
+    "corridor_area_allocation"
+  ],
+  "source_acceptance": {
+    "status": "passed",
+    "code_commit": "429c1efe8efad936bd7083f55aafe27428ae6792",
+    "code_tree": "f8661c468a24ec0cd6d78b368fa7f2afa0a77d45",
+    "source_clean": true,
+    "binary": "/workspace/scratch/d26a21322449/track03-contract-qualification/accepted-p1/dhe-under-test",
+    "binary_sha256": "4ad2ca732d496cdb429378aa400e577557acac5f2dd27c492a0b89b1b4199d34",
+    "commands": [
+      {
+        "command": [
+          "/workspace/scratch/d26a21322449/track03-contract-qualification/accepted-p1/dhe-under-test",
+          "contracts",
+          "validate",
+          "--fixture",
+          "emergency-corridor-small"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-0.log"
+      },
+      {
+        "command": [
+          "/workspace/scratch/d26a21322449/track03-contract-qualification/accepted-p1/dhe-under-test",
+          "offline-probe"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-1.log"
+      },
+      {
+        "command": [
+          "python",
+          "tools/check_rust_contracts.py"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-2.log"
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_contracts.py"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-3.log"
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_connectivity_contracts.py"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-4.log"
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_care_contracts.py"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-5.log"
+      },
+      {
+        "command": [
+          "python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tests",
+          "-p",
+          "test_corridor_contracts.py"
+        ],
+        "exit_code": 0,
+        "log": "acceptance-6.log"
+      }
+    ],
+    "python_checks": 123,
+    "rust_cli_parity_checks": 36,
+    "native_pipeline_execution_claimed": false
+  },
+  "checks": {
+    "rust_unit_tests": 105,
+    "independent_python_tests": 123,
+    "existing_rust_cli_parity_tests": 36,
+    "composed_fixture_tables": 10,
+    "seccomp_probe": "passed",
+    "format_and_clippy": "passed"
+  },
+  "tdd": {
+    "meaningful_red_failures": 9,
+    "suite_tests": 31,
+    "red_log_sha256": "b5463a256bba9bf87b7b25f53401f67ebf4b2896fec4abd6dd90797ef3c2008b"
+  },
+  "fixes": [
+    "Matched manifest attribution to exact source attribution after full composed CLI validation exposed a fixture inconsistency. Added a regression for composed provenance and nonspatial allocation."
+  ],
+  "source_files_at_production_commit": [
+    {
+      "path": ".github/workflows/contracts.yml",
+      "sha256": "8421b35cc6b2119b3708cd3e695bb5ad42ff6d8e0e3efb278cf0c7264393baf6"
+    },
+    {
+      "path": "contracts/track-03/0.1.0/README.md",
+      "sha256": "23813c18ef5b893cba93d8198877aded509759f6665ca1d63a141d645d025a43"
+    },
+    {
+      "path": "contracts/track-03/0.1.0/catalogue.json",
+      "sha256": "9f6c694badeb2ba84189dfa7ddc25d33e043fe895a07527c08fe55b4740a79af"
+    },
+    {
+      "path": "contracts/track-03/0.1.0/schema.json",
+      "sha256": "9a1283e5949ac3d93a9c5b982acec02de32bdb0d1c1e816735d0fb01cfc94940"
+    },
+    {
+      "path": "fixtures/corridor/README.md",
+      "sha256": "5b4a2a75219e55226ba928dd210f4bbdc986a288684d3e96e922136d13f8d81f"
+    },
+    {
+      "path": "fixtures/corridor/analysis-geodesic.json",
+      "sha256": "4485178197bb6884db420b8b83559c9d59e1a673b646e744ef9913896b2d096a"
+    },
+    {
+      "path": "fixtures/corridor/expectations.json",
+      "sha256": "0b176a9244101fc27d027b1dfa62b45b7a748cc7058d02deef2c39943871759c"
+    },
+    {
+      "path": "fixtures/corridor/minimal.json",
+      "sha256": "6130a065d3a4e8f0a2d9c7e9d6037addcaca9944603e4b24817d8e905af44529"
+    },
+    {
+      "path": "fixtures/corridor/source.txt",
+      "sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186"
+    },
+    {
+      "path": "src/contracts.rs",
+      "sha256": "f08b53de7e0a85c6a6cf471e40b08893c32cfcc69b736dd1ce3b0d307b5ab049"
+    },
+    {
+      "path": "src/corridor_contracts.rs",
+      "sha256": "b8c34dd9ec385c21e42fe393d48125be9be8c5a455d4e5617fe63d11cc51f90f"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "19ba9a83122db60a38453491716f2b65fe6056abdc25dea82a50c6c3b91b5f79"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "14b920dc794ae5858bc81708a4cfcbc3d718f74f189846ae46dd949d849d815b"
+    },
+    {
+      "path": "tests/test_corridor_contracts.py",
+      "sha256": "126b32ebcf8b0a9f16a724cf5d6e8ed3e98831e99793142f55be3a7176edfaf2"
+    }
+  ],
+  "limits": [
+    "Schema/arithmetic/CLI boundary qualification only; no production corridor geometry, routing or empirical scientific validity claim.",
+    "Shared0.1.0 definitions are unchanged.",
+    "Full native imports and corridor/report pipelines are subsequent slices."
+  ]
+}

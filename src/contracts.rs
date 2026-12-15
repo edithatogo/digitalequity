@@ -13,9 +13,13 @@ use std::{
 
 pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverage_discrepancy"];
 pub const CARE_TABLES: [&str; 2] = ["care_origin", "care_access"];
+pub const CORRIDOR_TABLES: [&str; 3] = ["crash_event", "corridor_risk", "corridor_area_allocation"];
 
 fn owned_tables() -> impl Iterator<Item = &'static str> {
-    CONNECTIVITY_TABLES.into_iter().chain(CARE_TABLES)
+    CONNECTIVITY_TABLES
+        .into_iter()
+        .chain(CARE_TABLES)
+        .chain(CORRIDOR_TABLES)
 }
 
 pub fn schema() -> &'static Value {
@@ -26,6 +30,7 @@ pub fn schema() -> &'static Value {
         for bytes in [
             include_str!("../contracts/track-01/0.1.0/schema.json"),
             include_str!("../contracts/track-02/0.1.0/schema.json"),
+            include_str!("../contracts/track-03/0.1.0/schema.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, definition) in extension["$defs"].as_object().unwrap() {
@@ -34,16 +39,18 @@ pub fn schema() -> &'static Value {
             }
         }
         for name in owned_tables() {
-            let mut envelope = shared["properties"]["tables"]["properties"]["area"].clone();
+            let template = if allowed_geometry_types(name).is_some() { "area" } else { "population" };
+            let mut envelope = shared["properties"]["tables"]["properties"][template].clone();
             envelope["properties"]["rows"]["items"] = json!({"$ref":format!("#/$defs/{name}")});
-            let kinds = allowed_geometry_types(name).expect("spatial owned contract");
-            let geometry_types = &mut envelope["properties"]["geo"]["properties"]["columns"]
-                ["properties"]["geometry"]["properties"]["geometry_types"];
-            *geometry_types = if catalogue()["tables"][name]["geometry_type"].is_array() {
-                json!({"type":"array","items":{"type":"string","enum":kinds},"uniqueItems":true})
-            } else {
-                json!({"type":"array","const":kinds})
-            };
+            if let Some(kinds) = allowed_geometry_types(name) {
+                let geometry_types = &mut envelope["properties"]["geo"]["properties"]["columns"]
+                    ["properties"]["geometry"]["properties"]["geometry_types"];
+                *geometry_types = if catalogue()["tables"][name]["geometry_type"].is_array() {
+                    json!({"type":"array","items":{"type":"string","enum":kinds},"uniqueItems":true})
+                } else {
+                    json!({"type":"array","const":kinds})
+                };
+            }
             shared["properties"]["tables"]["properties"][name] = envelope;
             shared["$defs"]["run_output"]["properties"]["table"]["enum"]
                 .as_array_mut().unwrap().push(json!(name));
@@ -62,6 +69,7 @@ pub fn catalogue() -> &'static Value {
         for bytes in [
             include_str!("../contracts/track-01/0.1.0/catalogue.json"),
             include_str!("../contracts/track-02/0.1.0/catalogue.json"),
+            include_str!("../contracts/track-03/0.1.0/catalogue.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, table) in extension["tables"].as_object().unwrap() {
@@ -513,6 +521,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
     }
     validate_connectivity(bundle, &runs)?;
     validate_care(bundle)?;
+    crate::corridor_contracts::validate(bundle)?;
     Ok(())
 }
 
@@ -1442,6 +1451,13 @@ mod tests {
     #[test]
     fn existing_contract_bundle_passes() {
         validate(&parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap()).unwrap();
+    }
+
+    #[test]
+    fn corridor_fixture_composes_with_shared_provenance_and_nonspatial_allocation() {
+        let bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        validate(&bundle).unwrap();
+        assert!(geo("corridor_area_allocation").is_none());
     }
     #[test]
     fn production_envelope_is_distinct() {
