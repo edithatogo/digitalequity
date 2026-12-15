@@ -70,6 +70,9 @@ enum Commands {
     /// Import bounded building/terrain assets for indoor reception scenarios.
     #[command(subcommand)]
     Indoor(IndoorCommand),
+    /// Admit native outcomes and build a qualified intervention panel.
+    #[command(subcommand)]
+    Outcomes(OutcomesCommand),
     /// Verify system-call denial in this process and an inherited child.
     OfflineProbe,
     /// Emit the exact production envelope using unchanged shared row definitions.
@@ -158,8 +161,24 @@ enum IndoorCommand {
     Report(IndoorJob),
 }
 
+#[derive(Args)]
+struct OutcomesJob {
+    #[arg(long, visible_alias = "job")]
+    manifest: PathBuf,
+    #[arg(long)]
+    output: PathBuf,
+}
+
+#[derive(Subcommand)]
+enum OutcomesCommand {
+    Import(OutcomesJob),
+    Panel(OutcomesJob),
+}
+
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
+        "outcomes-import" => dhe::outcomes_import::run(ctx),
+        "outcomes-panel" => dhe::outcomes_panel::run(ctx),
         "indoor-import" => dhe::indoor_import::run(ctx),
         "indoor-scenarios" => dhe::indoor_analysis::run(ctx),
         "indoor-validate" => dhe::indoor_validate::run(ctx),
@@ -414,6 +433,14 @@ fn main_result() -> Result<Value> {
                 IndoorCommand::Scenarios(job) => (job, "indoor-scenarios"),
                 IndoorCommand::Validate(job) => (job, "indoor-validate"),
                 IndoorCommand::Report(job) => (job, "indoor-report"),
+            };
+            run(&job.manifest, &job.output, &cli.runtime, Some(operation))
+        }
+        Commands::Outcomes(command) => {
+            ensure!(cli.offline, "--offline is required");
+            let (job, operation) = match command {
+                OutcomesCommand::Import(job) => (job, "outcomes-import"),
+                OutcomesCommand::Panel(job) => (job, "outcomes-panel"),
             };
             run(&job.manifest, &job.output, &cli.runtime, Some(operation))
         }

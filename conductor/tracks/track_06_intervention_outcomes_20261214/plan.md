@@ -19,17 +19,20 @@
 
 **Depends on:** TRACK-06-PR-1; TRACK-00-PR-2; TRACK-00-PR-3; TRACK-00-PR-4; TRACK-00-PR-5; TRACK-00-PR-6; TRACK-00-PR-8. **Base:** PR-1, restacked onto merged prerequisites. **Inputs:** approved outcome workbooks, source receipts, native geography metadata, shared `intervention` and `coverage_prediction`. **Outputs:** `outcome_panel` and `exposure_panel` Parquet, manifest and comparability ledger.
 
-- [~] Task: Freeze a bounded outcome/site-history pilot; verify actual availability, PHIDU non-commercial/share-alike terms, other resource-specific licences and claimed modality/geography cross-tabs.
-- [ ] Task: Write checks for outcome reference dates, operational-event evidence, unique panel keys, boundary versions, overlapping windows and preserved suppression; then implement minimal adapters through the shared importer.
-- [ ] Task: Implement planned `dhe outcomes import --manifest <path>` and `dhe outcomes panel --manifest <path>`; preserve native outcomes and use qualified crosswalks only where mathematically and substantively valid.
-- [ ] Task: Build the coverage-regime and event-evidence ledger; do not infer live dates from funding or label map-standard changes interventions. No estimate is produced in this slice.
-- [ ] Task: Phase Verification & Checkpoint — review panel support and missingness, operational dates, temporal alignment and licences; retain the exact asset hashes and excluded-source reasons.
+- [x] Task: Freeze a bounded outcome/site-history pilot; verify actual availability, PHIDU non-commercial/share-alike terms, other resource-specific licences and claimed modality/geography cross-tabs.
+- [x] Task: Write checks for outcome reference dates, operational-event evidence, unique panel keys, boundary versions, overlapping windows and preserved suppression; then implement minimal adapters through the shared importer.
+- [x] Task: Implement planned `dhe outcomes import --manifest <path>` and `dhe outcomes panel --manifest <path>`; preserve native outcomes and use qualified crosswalks only where mathematically and substantively valid.
+- [x] Task: Build the coverage-regime and event-evidence ledger; do not infer live dates from funding or label map-standard changes interventions. No estimate is produced in this slice.
+- [x] Task: Phase Verification & Checkpoint — review panel support and missingness, operational dates, temporal alignment and licences; retain the exact asset hashes and excluded-source reasons.
+
+
+**Checkpoint:** [P2 completion](../../verification/track-06/p2-completion.json) records 23 native cases, 211 Rust tests, three independently reproduced and fixed review findings, 42 public outcome observations, and the selected 14-row public panel with all exposures unknown.
 
 ## Phase 3 — TRACK-06-PR-3: Qualified exposure design and estimation
 
 **Depends on:** TRACK-06-PR-2. **Base:** PR-2. **Inputs:** qualified panels and a versioned, prespecified design record. **Outputs:** `event_study_estimate` Parquet, design eligibility receipt and numerical qualification receipt.
 
-- [ ] Task: Review commissioning versus measured-coverage estimand, cohort definition, control rule, anticipation, outcome lags, common support, treatment reversals and spillovers before inspecting effects.
+- [~] Task: Review commissioning versus measured-coverage estimand, cohort definition, control rule, anticipation, outcome lags, common support, treatment reversals and spillovers before inspecting effects.
 - [ ] Task: Qualify an established local estimator against the synthetic -5/-8/-7 effects and enlarged feasibility fixtures; prove no-controls and insufficient-period cases cannot produce a causal claim.
 - [ ] Task: Keep Rust orchestration; document an evidence-based local R fallback only if needed to use an established qualified estimator. Avoid a bespoke complex statistical implementation.
 - [ ] Task: Implement planned `dhe outcomes estimate --design <path> --manifest <path>` with appropriate staggered-adoption methods and cluster/spatial uncertainty; fail scientific gates to explicit non-estimability.

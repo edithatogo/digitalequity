@@ -1,0 +1,223 @@
+{
+  "status": "source_assets_acquired_import_qualification_pending",
+  "source_assets": [
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/cairns-sa3-2021.geojson",
+      "requested_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/0/query?where=sa3_code_2021+IN+%28%2730601%27%2C%2730602%27%29&outFields=sa3_code_2021%2Csa3_name_2021%2Csa4_code_2021%2Cstate_code_2021%2Carea_albers_sqkm&returnGeometry=true&outSR=7844&orderByFields=sa3_code_2021+ASC&resultRecordCount=3&f=geojson",
+      "final_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/0/query?where=sa3_code_2021+IN+%28%2730601%27%2C%2730602%27%29&outFields=sa3_code_2021%2Csa3_name_2021%2Csa4_code_2021%2Cstate_code_2021%2Carea_albers_sqkm&returnGeometry=true&outSR=7844&orderByFields=sa3_code_2021+ASC&resultRecordCount=3&f=geojson",
+      "http_status": 200,
+      "bytes": 144102,
+      "sha256": "64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8",
+      "retrieved_at_utc": "2026-12-15T11:44:24.166863+00:00",
+      "selection": {
+        "where": "sa3_code_2021 IN ('30601','30602')",
+        "outFields": "sa3_code_2021,sa3_name_2021,sa4_code_2021,state_code_2021,area_albers_sqkm",
+        "returnGeometry": "true",
+        "outSR": "7844",
+        "orderByFields": "sa3_code_2021 ASC",
+        "resultRecordCount": "3",
+        "f": "geojson"
+      },
+      "source_service_crs": "EPSG:3857",
+      "publisher_requested_output_crs": "EPSG:7844",
+      "publisher_transform_operation": "not provided",
+      "limitation": "Bounded publisher web-service representation. No independent claim that web-service coordinates exactly reproduce GDA2020 shapefile vertices."
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/copyright.html",
+      "requested_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "final_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "http_status": 200,
+      "bytes": 98540,
+      "sha256": "899843098c3d4f5de17e17c5dff97c207ea3613ab53d80e992d4e6edfc22fe5c",
+      "retrieved_at_utc": "2026-12-15T11:43:48.495003+00:00"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/sa3-iteminfo.json",
+      "requested_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/info/iteminfo?f=pjson",
+      "final_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/info/iteminfo?f=pjson",
+      "http_status": 200,
+      "bytes": 2904,
+      "sha256": "510f865ed5a69b8612fc0049495862768ab767e44d73f51f32cc202bfdcad117",
+      "retrieved_at_utc": "2026-12-15T11:43:49.442389+00:00"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/sa3-layer-iteminfo.json",
+      "requested_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/0/iteminfo?f=pjson",
+      "final_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/0/iteminfo?f=pjson",
+      "http_status": 200,
+      "bytes": 344,
+      "sha256": "067b71993ea7c2a0dad6836c281bdf5be9fd9f45a78c9aa2081e09ffa31904f5",
+      "retrieved_at_utc": "2026-12-15T11:43:49.586261+00:00"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/sa3-layer.json",
+      "requested_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/0?f=pjson",
+      "final_url": "https://geo.abs.gov.au/arcgis/rest/services/ASGS2021/SA3/MapServer/0?f=pjson",
+      "http_status": 200,
+      "bytes": 8923,
+      "sha256": "da4ce0ff188ff3239a3b2b3252544c8b54d1e62365195ba8b56b91366f4efcc9",
+      "retrieved_at_utc": "2026-12-15T11:43:49.466442+00:00"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/copyright.html",
+      "requested_url": "https://www.aihw.gov.au/copyright",
+      "final_url": "https://www.aihw.gov.au/copyright",
+      "http_status": 200,
+      "bytes": 111564,
+      "sha256": "a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9",
+      "retrieved_at_utc": "2026-12-15T11:41:22.438712+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/data-landing.html",
+      "requested_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data",
+      "final_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data",
+      "http_status": 200,
+      "bytes": 148035,
+      "sha256": "8f0b77a638ac76066448873a2d8cf2627d531e525f4ed5cf846cc744c3aba786",
+      "retrieved_at_utc": "2026-12-15T11:41:18.186803+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/data-source.html",
+      "requested_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/about-the-data-source",
+      "final_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/about-the-data-source",
+      "http_status": 200,
+      "bytes": 162484,
+      "sha256": "c2ec5d2793ef907dd384b9403d44853c3d1c0ac2819ecfe31a586fa2a099d51d",
+      "retrieved_at_utc": "2026-12-15T11:41:23.236739+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/geography.html",
+      "requested_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/geography",
+      "final_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/geography",
+      "http_status": 200,
+      "bytes": 167027,
+      "sha256": "851e024a96f12eabc9c3dd87aa67609831bdf62e1bfc2d022a9bbfff6bd10634",
+      "retrieved_at_utc": "2026-12-15T11:41:18.671337+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/methods.html",
+      "requested_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/about-the-methods",
+      "final_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/about-the-methods",
+      "http_status": 200,
+      "bytes": 154662,
+      "sha256": "a74503e56871eb07acbefc58c1bdfc64004efe7f60e638077cdddd991db1b9d7",
+      "retrieved_at_utc": "2026-12-15T11:41:18.790570+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/pph-2017-2024-csv.zip",
+      "requested_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "final_url": "https://www.aihw.gov.au/getcontentasset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-hpf-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "status": 200,
+      "bytes": 6906798,
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "retrieved_at_utc": "2026-12-15T11:40:55.501233+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition",
+        "Accept": "application/zip,application/octet-stream;q=0.9,*/*;q=0.1"
+      }
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/summary.html",
+      "requested_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/summary",
+      "final_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/summary",
+      "http_status": 200,
+      "bytes": 148492,
+      "sha256": "65c43051cad0af1538496a7540f53d9172b078e09c1ccb7ac90afc0a8f0905b7",
+      "retrieved_at_utc": "2026-12-15T11:41:23.082863+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/suppression.html",
+      "requested_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/suppression-and-non-published-results",
+      "final_url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/suppression-and-non-published-results",
+      "http_status": 200,
+      "bytes": 150285,
+      "sha256": "0283a0898b198c8179d84aac92d2abd83cd2d8624a6b609ec87a87055d4fbc66",
+      "retrieved_at_utc": "2026-12-15T11:41:18.822653+00:00",
+      "request_headers": {
+        "User-agent": "digitalequity/0.1 research data acquisition"
+      },
+      "content_type": "text/html; charset=utf-8",
+      "last_modified": null
+    }
+  ],
+  "aihw_selection": {
+    "format": "aihw_hpf76_cp1252_csv_v1",
+    "encoding": "cp1252",
+    "member": "aihw-hpf-76-csv-file-2017-18-to-2023-24.csv",
+    "member_sha256": "0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638",
+    "member_bytes": 252540398,
+    "header_sha256": "b76e2dbc093ef698c6f900e7fe4aa7002d53a7c2c71bc9c9a725981c59e3ee07",
+    "metadata_member": "aihw-hpf-76-2017-18-to-2023-24-metadata.xlsx",
+    "metadata_sha256": "a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f",
+    "readme_member": "aihw-hpf-76-2017-18-to-2023-24-readme.txt",
+    "readme_sha256": "5a3763d5c959c8efc70be7b7c5c3935cf2ae862fb16ab15a2befd39af013644c",
+    "source_record_count": 868000,
+    "selected_record_count": 672,
+    "selection": {
+      "area_codes": [
+        "30601",
+        "30602"
+      ],
+      "subgroups": [
+        "All persons"
+      ],
+      "max_selected_rows": 2000
+    }
+  },
+  "pilot_native_area_keys": [
+    [
+      "SA3",
+      "30601",
+      "ASGS2021"
+    ],
+    [
+      "SA3",
+      "30602",
+      "ASGS2021"
+    ]
+  ],
+  "public_outcome_rows_expected": 42,
+  "panel_unit_periods_expected": 14,
+  "scope_limit": "Two Cairns SA3s; all persons; Total PPH; seven annual financial years; count/crude/direct standardised rates.",
+  "scientific_gate_status": "not_estimable",
+  "missing_evidence": [
+    "Independent operational commissioning/service_start events",
+    "Complete scope-specific treatment inventory for selected areas",
+    "Valid never/not-yet-treated controls",
+    "Qualified longitudinal measured coverage gain",
+    "Adequate independent treatment assignment clusters"
+  ],
+  "raw_data_in_git": false,
+  "native_geography_bundle": "/tmp/digitalequity-track06/public-geography/bundle.json"
+}

@@ -1,0 +1,253 @@
+{
+  "binary_sha256": "5e2b3ff8ecef7474b50db5ae32d7365491ab029bd4243a4f68436d81ba139bc4",
+  "results": [
+    {
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/review-p2-green/event_geometry-import.json",
+        "--output",
+        "/tmp/digitalequity-track06/review-p2-green/event_geometry-import-output"
+      ],
+      "name": "event_geometry-import",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "assignment_ledger": [
+        {
+          "areas": [],
+          "assignment_status": "unknown_geometry",
+          "intervention_id": "synthetic-event-0"
+        },
+        {
+          "areas": [
+            "90002"
+          ],
+          "assignment_status": "unique_native_area",
+          "intervention_id": "synthetic-event-1"
+        }
+      ],
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/review-p2-green/event_geometry-panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/review-p2-green/event_geometry-panel-output"
+      ],
+      "first_unit_rows": [
+        {
+          "area_code": "90001",
+          "comparison_eligible": null,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "complete scope-specific intervention inventory is not admitted; unlocated source interventions prevent complete spatial inventory",
+          "intensity": null,
+          "intensity_lower": null,
+          "intensity_status": "unknown",
+          "intensity_upper": null,
+          "period_start": "2017-07-01T00:00:00Z",
+          "treatment_status": "unknown",
+          "uncertainty_type": "not_evaluated"
+        },
+        {
+          "area_code": "90001",
+          "comparison_eligible": null,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "complete scope-specific intervention inventory is not admitted; unlocated source interventions prevent complete spatial inventory",
+          "intensity": null,
+          "intensity_lower": null,
+          "intensity_status": "unknown",
+          "intensity_upper": null,
+          "period_start": "2018-07-01T00:00:00Z",
+          "treatment_status": "unknown",
+          "uncertainty_type": "not_evaluated"
+        },
+        {
+          "area_code": "90001",
+          "comparison_eligible": null,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "complete scope-specific intervention inventory is not admitted; unlocated source interventions prevent complete spatial inventory",
+          "intensity": null,
+          "intensity_lower": null,
+          "intensity_status": "unknown",
+          "intensity_upper": null,
+          "period_start": "2019-07-01T00:00:00Z",
+          "treatment_status": "unknown",
+          "uncertainty_type": "not_evaluated"
+        },
+        {
+          "area_code": "90001",
+          "comparison_eligible": null,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "complete scope-specific intervention inventory is not admitted; unlocated source interventions prevent complete spatial inventory",
+          "intensity": null,
+          "intensity_lower": null,
+          "intensity_status": "unknown",
+          "intensity_upper": null,
+          "period_start": "2020-07-01T00:00:00Z",
+          "treatment_status": "unknown",
+          "uncertainty_type": "not_evaluated"
+        }
+      ],
+      "name": "event_geometry-panel",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/review-p2-green/regime-import.json",
+        "--output",
+        "/tmp/digitalequity-track06/review-p2-green/regime-import-output"
+      ],
+      "name": "regime-import",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/review-p2-green/regime-panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/review-p2-green/regime-panel-output"
+      ],
+      "name": "regime-panel",
+      "returncode": 1,
+      "stderr": "{\"error\":\"inventory coverage regime differs from exact scoped predictions; incompatible regimes require a qualified bridge\",\"status\":\"failed\"}\n"
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/review-p2-green/later_interval-import.json",
+        "--output",
+        "/tmp/digitalequity-track06/review-p2-green/later_interval-import-output"
+      ],
+      "name": "later_interval-import",
+      "returncode": 0,
+      "stderr": ""
+    },
+    {
+      "assignment_ledger": [
+        {
+          "areas": [
+            "90001"
+          ],
+          "assignment_status": "unique_native_area",
+          "intervention_id": "synthetic-event-0"
+        },
+        {
+          "areas": [
+            "90002"
+          ],
+          "assignment_status": "unique_native_area",
+          "intervention_id": "synthetic-event-1"
+        },
+        {
+          "areas": [
+            "90001"
+          ],
+          "assignment_status": "unique_native_area",
+          "intervention_id": "synthetic-event-uncertain"
+        }
+      ],
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/review-p2-green/later_interval-panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/review-p2-green/later_interval-panel-output"
+      ],
+      "first_unit_rows": [
+        {
+          "area_code": "90001",
+          "comparison_eligible": true,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "Complete explicitly synthetic inventory and named operational events; eligible in the declared cohort/control design.",
+          "intensity": 0.0,
+          "intensity_lower": null,
+          "intensity_status": "observed",
+          "intensity_upper": null,
+          "period_start": "2017-07-01T00:00:00Z",
+          "treatment_status": "not_yet_treated",
+          "uncertainty_type": "synthetic_ground_truth"
+        },
+        {
+          "area_code": "90001",
+          "comparison_eligible": true,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "Complete explicitly synthetic inventory and named operational events; eligible in the declared cohort/control design.",
+          "intensity": 0.0,
+          "intensity_lower": null,
+          "intensity_status": "observed",
+          "intensity_upper": null,
+          "period_start": "2018-07-01T00:00:00Z",
+          "treatment_status": "not_yet_treated",
+          "uncertainty_type": "synthetic_ground_truth"
+        },
+        {
+          "area_code": "90001",
+          "comparison_eligible": true,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "Complete explicitly synthetic inventory and named operational events; eligible in the declared cohort/control design.",
+          "intensity": null,
+          "intensity_lower": 1.0,
+          "intensity_status": "unknown",
+          "intensity_upper": 2.0,
+          "period_start": "2019-07-01T00:00:00Z",
+          "treatment_status": "treated",
+          "uncertainty_type": "operational_date_interval"
+        },
+        {
+          "area_code": "90001",
+          "comparison_eligible": true,
+          "coverage_regime": "carrier_legacy",
+          "eligibility_reason": "Complete explicitly synthetic inventory and named operational events; eligible in the declared cohort/control design.",
+          "intensity": 2.0,
+          "intensity_lower": null,
+          "intensity_status": "observed",
+          "intensity_upper": null,
+          "period_start": "2020-07-01T00:00:00Z",
+          "treatment_status": "treated",
+          "uncertainty_type": "synthetic_ground_truth"
+        }
+      ],
+      "name": "later_interval-panel",
+      "returncode": 0,
+      "stderr": ""
+    }
+  ],
+  "runtime_sha256": "7911bccd3fa08f9cfce80852f28c4a8334c49c33dcb56c52a12337aaaecaa332"
+}

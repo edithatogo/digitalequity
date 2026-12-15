@@ -7,6 +7,8 @@
 - [Track metadata](metadata.json)
 - [Master track registry](../../tracks.md)
 
-Dependencies are TRACK-00 contract/data slices only. Outcome availability and causal identification are separate gates. P1 contracts are verified complete; P2 bounded source/panel implementation is active. P3–P4 retain their own qualification gates.
+Dependencies are TRACK-00 contract/data slices only. Outcome availability and causal identification are separate gates. P1 contracts and P2 bounded source/panel implementation are verified complete. P3 qualified estimation is active; P4 retains its reporting gate.
 
 - [P1 qualification](../../verification/track-06/p1-contracts.json)
+
+- [P2 source/panel qualification](../../verification/track-06/p2-completion.json)

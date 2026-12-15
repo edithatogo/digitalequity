@@ -1,0 +1,424 @@
+{
+  "binary_sha256": "5e2b3ff8ecef7474b50db5ae32d7365491ab029bd4243a4f68436d81ba139bc4",
+  "cases": [
+    {
+      "case": "baseline",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/baseline.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/baseline"
+      ],
+      "elapsed_seconds": 5.102523498004302,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "baseline_repeat",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/baseline_repeat.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/baseline_repeat"
+      ],
+      "elapsed_seconds": 5.481165974997566,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "blank_without_flag",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/blank_without_flag.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/blank_without_flag"
+      ],
+      "elapsed_seconds": 1.774769509996986,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "negative_count",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/negative_count.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/negative_count"
+      ],
+      "elapsed_seconds": 1.9679003749988624,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "fractional_count",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/fractional_count.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/fractional_count"
+      ],
+      "elapsed_seconds": 1.550377378000121,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "bad_period",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/bad_period.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/bad_period"
+      ],
+      "elapsed_seconds": 1.437043337005889,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "bad_flag",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/bad_flag.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/bad_flag"
+      ],
+      "elapsed_seconds": 1.5413151730026584,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_measure",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/duplicate_measure.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/duplicate_measure"
+      ],
+      "elapsed_seconds": 1.6870674010060611,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "changed_geography",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/changed_geography.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/changed_geography"
+      ],
+      "elapsed_seconds": 1.3763397720031207,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "suppressed_numerator_visible_rate",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/suppressed_numerator_visible_rate.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/suppressed_numerator_visible_rate"
+      ],
+      "elapsed_seconds": 5.183315337002568,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "known_complete_inventory",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/known_complete_inventory.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/known_complete_inventory"
+      ],
+      "elapsed_seconds": 6.146184530000028,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "missing_inventory",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/missing_inventory.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/missing_inventory"
+      ],
+      "elapsed_seconds": 6.7288095360054285,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "false_absence_rejected",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/false_absence_rejected.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/false_absence_rejected"
+      ],
+      "elapsed_seconds": 2.5929220959951635,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "regime_substitution_rejected",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/regime_substitution_rejected.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/regime_substitution_rejected"
+      ],
+      "elapsed_seconds": 2.4675259680007002,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "unlocated_import",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/unlocated_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/unlocated_import"
+      ],
+      "elapsed_seconds": 4.338839190997533,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "unlocated_event_remains_unknown",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/unlocated_event_remains_unknown.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/unlocated_event_remains_unknown"
+      ],
+      "elapsed_seconds": 5.5146462289994815,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "later_interval_import",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/later_interval_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/later_interval_import"
+      ],
+      "elapsed_seconds": 4.204121914001007,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "later_interval_count_is_bounded",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/later_interval_count_is_bounded.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/later_interval_count_is_bounded"
+      ],
+      "elapsed_seconds": 5.937503319000825,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "funded_only_import",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/funded_only_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/funded_only_import"
+      ],
+      "elapsed_seconds": 4.277204122998228,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "funded_only_panel",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/funded_only_panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/funded_only_panel"
+      ],
+      "elapsed_seconds": 5.764423483000428,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_cross_boundary_import",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/uncertain_cross_boundary_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/uncertain_cross_boundary_import"
+      ],
+      "elapsed_seconds": 4.3812320709985215,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_cross_boundary_panel",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/uncertain_cross_boundary_panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/uncertain_cross_boundary_panel"
+      ],
+      "elapsed_seconds": 5.690488929001731,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "public_source",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-target/debug/dhe",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-native-final/jobs/public_source.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-native-final/outputs/public_source"
+      ],
+      "elapsed_seconds": 9.543994644001941,
+      "expected": "accept",
+      "status": "passed"
+    }
+  ],
+  "counts": {
+    "passed": 23
+  },
+  "runtime_sha256": "7911bccd3fa08f9cfce80852f28c4a8334c49c33dcb56c52a12337aaaecaa332",
+  "status": "passed"
+}
