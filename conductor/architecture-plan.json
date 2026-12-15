@@ -232,8 +232,8 @@
       "conductor_track_id": "track_05_indoor_reception_20261214",
       "gap_id": "GAP-05",
       "title": "Terrain, buildings and indoor reception",
-      "status": "planned",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
       "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
       "pr_ids": [
@@ -878,7 +878,7 @@
       "id": "TRACK-05-PR-1",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-1: Output contracts and fixture specification",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-00-PR-1"
       ],
@@ -887,13 +887,15 @@
       "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 1 \u2014 TRACK-05-PR-1: Output contracts and fixture specification",
       "proposed_cli": [
         "dhe indoor"
-      ]
+      ],
+      "verification": "verification/track-05/p1-indoor-contracts.json",
+      "acceptance_status": "hosted_and_local_contract_cli_passed"
     },
     {
       "id": "TRACK-05-PR-2",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-2: Bounded local source imports",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-05-PR-1",
         "TRACK-00-PR-2",

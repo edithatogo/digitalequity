@@ -1,0 +1,70 @@
+{
+  "slice_id": "TRACK-05-PR-1",
+  "status": "verified",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "contract_version": "0.1.0",
+  "owned_fields": {
+    "building": 22,
+    "terrain_tile": 24,
+    "indoor_viability": 52
+  },
+  "pr_url": "https://github.com/edithatogo/digitalequity/pull/21",
+  "qualified_source_commit": "e56bb719f461b8a5a7a69365888f32d25ce5cb38",
+  "qualified_source_tree": "4741e7d7df18c8a2d43c3a5c6ca2c92ed76f8e02",
+  "qualified_binary_sha256": "fe5c369158e8df8b8bde58f5d5a2fdcb92d9ddf1e9300ba21f9a7f3550ddef76",
+  "build_source_dirty": false,
+  "hosted_actions": {
+    "run_id": 49516422699,
+    "job_id": 152444162508,
+    "conclusion": "success"
+  },
+  "checks": {
+    "rust_unit_tests": 185,
+    "python_contract_tests": 202,
+    "foundation_cli_parity_tests": 36,
+    "indoor_parity_test_methods": 34,
+    "indoor_cli_mutation_decisions": 60,
+    "indoor_numeric_lexical_cases": 6,
+    "indoor_fixture_alias_cases": 1,
+    "cross_language_hash_vectors": 11,
+    "format": "passed",
+    "clippy_all_targets_warnings_denied": "passed"
+  },
+  "independent_review": {
+    "corrected_findings": [
+      "omitted population source lineage",
+      "calibration receipt cohort reuse",
+      "original building record alias",
+      "immutable raster alias",
+      "invented confidence from source null",
+      "scenario measure labelled observed"
+    ],
+    "after_receipt_sha256": "ac3bdaa578db8232295934fa15950f9bcdf02768da76b6c68663b42590a0e9ee",
+    "root_numeric_guard": "Reject bare -0 and out-of-range integer tokens before Indoor identity hashing; preserve 0 and explicit -0.0.",
+    "human_acceptance_not_fabricated": true
+  },
+  "local_cli_replay": {
+    "status": "passed",
+    "mutations": 60,
+    "numeric_cases": 6,
+    "fixture_alias": 1,
+    "binary_code_commit": "993eac686511f3ca6984c31b82af147e60e56e8d",
+    "binary_sha256": "731f5f0eacbf81b373eb2da85e96556a0504ef052d76bc2de8ee83eaedd54ee6",
+    "oracle_checkout_commit": "33e50677fd35eaa482af5af7696a560e7a9a6f4a",
+    "receipt_sha256": "264812c4b11db10e0c552756d87344317cdc673bfcae4b98fda5a4d77741d965",
+    "identity_clarification_sha256": "939b25ea4acb680b60d6cac8db68a5ea0416ce8013aa271160cf297b92ee80d2"
+  },
+  "resource_failures_preserved": [
+    "p1-accepted-build: disk exhaustion",
+    "p1-accepted-build-v2/v3/v4 and resource-diagnostic: rustc SIGKILL without compiler diagnostic",
+    "executor later disconnected and recovered; hosted build and actual local CLI replay supplied the acceptance evidence"
+  ],
+  "receiving_update": "Main security update rand 0.9.3 received locally from ba3dcd4; final receiving CI must pass before merge. Contract source is unchanged.",
+  "compatibility": "Shared definitions remain unchanged. Indoor protocol uses explicitly versioned typed hash bytes; ordinary Parquet result grain is unchanged by map export.",
+  "limits": [
+    "No building/terrain native importer or RF estimator is implemented in P1.",
+    "Non-null scores are limited to explicitly synthetic arithmetic references with exact support; no real calibration producer exists."
+  ],
+  "rollback": "New revert commit or select preceding immutable schema/source receipts."
+}

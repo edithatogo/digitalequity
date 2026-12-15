@@ -60,12 +60,12 @@ if __name__ == "__main__":
     with BINARY.open("rb") as stream:
         binary_hash = hashlib.file_digest(stream, "sha256").hexdigest()
     receipt = {"status": "passed" if success else "failed",
-               "code_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
+               "oracle_checkout_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
                "binary_sha256": binary_hash, "python_test_count": result.testsRun,
                "native_decision_count": len(DECISIONS), "decisions": DECISIONS,
                "lexical_checks": lexical,
                "fixture_alias": {"returncode": smoke.returncode, "stdout": smoke.stdout, "stderr": smoke.stderr}}
     (ROOT / "qualified-indoor-contracts.json").write_text(json.dumps(receipt, indent=2) + "\n")
-    print(json.dumps({key: receipt[key] for key in ["status", "code_commit", "binary_sha256",
+    print(json.dumps({key: receipt[key] for key in ["status", "oracle_checkout_commit", "binary_sha256",
                                                   "python_test_count", "native_decision_count"]}))
     sys.exit(not success)
