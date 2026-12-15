@@ -1,6 +1,6 @@
 # Ponytail architecture
 
-Status: approved on 15 December 2026; TRACK-00 PR-1 is in progress. See [approval](./architecture-approval.json).
+Status: architecture approved; TRACK-00–03 completed, reviewed and archived. TRACK-04 has four accepted slices and remains unarchived; TRACK-05–06 remain planned. See [approval](./architecture-approval.json), [registry](./tracks.md) and [Track03 receiving delivery](./verification/track-03-delivery-20261215.json).
 
 ## Decision
 
@@ -36,7 +36,7 @@ Optional later calibration from 01 to 02/05 is a separately versioned input, not
 | Boundary | Contents | Contract |
 |---|---|---|
 | Acquisition receipt | Source identity, exact release, terms, dates, checksum, access status | `source_release` |
-| Immutable raw snapshot | Lawfully acquired original bytes, outside Git | Checksum and source-specific metadata; nothing fetched in this phase |
+| Immutable raw snapshot | Lawfully acquired original bytes, outside Git | Checksum and source-specific admission metadata; acquisition is separate from offline analysis |
 | Canonical tables | Normalised geometry/types/units, source IDs, source-native support and geography vintage | [Canonical contracts](./contracts.md) |
 | Analytical result | Estimand, denominators, evidence class, uncertainty, scenario and known limitations | Track-specific output contract |
 | Local report | Human summary plus machine tables and source/attribution manifest | `run_manifest` and licence-aware export |
@@ -60,3 +60,9 @@ Use `observed`, `provider_prediction`, `derived_descriptive`, `modelled_scenario
 Ponytail: begin with exact DuckDB/GDAL operations and partition pruning. Add H3 only when a measured intersection bottleneck justifies it. Begin with travel-time tables; do not implement a general isochrone engine. Begin with state-published facility/crash sources and lawful file receipts; do not assume a national NHSD or RFNSA bulk licence. Keep advanced indoor and causal results gated until their input and numerical validation requirements are met.
 
 Each gap retains its requested analytical ambition and a bounded initial output. An unknown is an output worth preserving, not a reason to silently replace the research question.
+
+## Track04 implemented boundary
+
+The first disaster source is one admitted historical-fire vector cohort. Analysis reuses exact canonical origins, facilities, roads and route receipts; native exposure and explicit conditional dependency logic have separate acceptance. Exposure never silently becomes failure, a direct origin assumption cannot replace serving topology, and missing source population leaves full totals unknown. The first public pilot has no engineering dependency edges and assesses no host universe.
+
+The report implementation admits exact producing/protocol/source closure, recomputes aggregate bounds and keeps raw points/topology and its local area map outside the portable aggregate directory. Its [P4 native acceptance](./verification/track-04/p4-disaster-report.json) passed 24 checks, with exact producing identities and unchanged local-review rights. Observed outage validation, raster sources and more general backup/restoration models remain explicit later slices. No new runtime service, hosted GIS or cross-track hard dependency is introduced.

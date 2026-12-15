@@ -18,6 +18,13 @@ The [Track 00 source availability receipt](./verification/track-00-source-availa
 
 Track 02 qualification is a **bounded hospital-only local model**. NHSD access, GP/pharmacy inventory, empirical workforce and utilization exports remain deferred. No complete legally reusable standardized ACMA tier extract was admitted, so the public joint care-plus-digital-concern measure remains unavailable. Hospital-ground points do not establish entrances, opening hours, clinical capability or appointment availability. National completeness and Tracks 03–06 remain unqualified.
 
+## Track04 acquisition and analysis status
+
+Track04 adds **one original analytical response**, with 19 source fire features. Fifteen features are admitted and four remain audited exclusions; these are record counts, not additional downloads. Metadata/count/ID/terminal/terms evidence and prepared native/canonical outputs are counted separately from the analytical response. Earlier historical totals above are not silently redefined. The exact [source receipt](./verification/track-04/source-admission.json) and [P3 analytical receipt](./verification/track-04/p3-disaster-analysis.json) keep source import, synthetic logic and the bounded public exposure pilot separate.
+
+The public pilot has 117 predetermined objects and no intersections with the 15 admitted historical features. This makes no outage or resilience claim. No real provider-outage, raster, feeder/backhaul/serving-topology or retrospective validation source has been admitted. The [P4 report receipt](./verification/track-04/p4-disaster-report.json) qualifies local reporting of that exact source closure; no new source acquisition or observed-outage evidence was added. The [completion receipt](./verification/track-04-completion.json) retains the deferred source boundary.
+
+
 ## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
 
 Primary source: [ABS ASGS Edition 3 digital boundaries](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files)
@@ -817,16 +824,19 @@ Primary source: [DEA Water Observations Sentinel-2 Near Real-Time](https://knowl
 - **Limits:** Provisional, unvalidated, unknown accuracy; preserve quality masks and acquisition time.
 - **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
 
-## GA_FIRE_HISTORY — GA Historical Bushfire Extents 2020-25 official metadata
+## GA_FIRE_HISTORY — GA Historical Bushfire Extents 2020–25, bounded Queensland cohort
 
-Primary source: [GA Historical Bushfire Extents 2020-25 official metadata](https://www.arcgis.com/sharing/rest/content/items/8f7e2ae98cdd40feacfc06e001615243/info/metadata/metadata.xml?format=default&output=html)
+Primary source: [official GA resource metadata](https://www.arcgis.com/sharing/rest/content/items/8f7e2ae98cdd40feacfc06e001615243/info/metadata/metadata.xml?format=default&output=html), reached through the [Digital Atlas historical fire portal](https://digital.atlas.gov.au/pages/8b124790a8f54ccd9b3288288e21cfd2).
 
-- **Access:** Public GA-authored metadata through Digital Atlas; assets not acquired
-- **Licence / terms:** CC-BY-4.0
-- **Cadence:** As needed; reviewed product covers 1 July 2020-30 June 2025
-- **Native support:** Jurisdictional polygons, GDA94; capture-method dependent accuracy
-- **Limits:** Prescribed/unplanned fire differ; separate NT layer and cross-border duplicates; no future-risk interpretation.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Access:** One complete returned original EsriJSON analytical response acquired for the fixed Queensland envelope; no national or full-region ingestion claim.
+- **Licence / terms:** Resource-specific CC BY 4.0, with Commonwealth/Geoscience Australia and QPWS attribution, identified changes and no endorsement. Source reuse/redistribution is permitted; every additional inherited output source still retains its own conditions.
+- **Cadence:** As needed; the admitted product covers 1 July 2020–30 June 2025. Source timestamps do not prove continuously active fire or outage duration.
+- **Native support:** Whole source-native GDA94/EPSG:4283 features; explicit qualified EPSG:8048 transformation to canonical GDA2020/EPSG:7844. Source positional/time precision remains unknown.
+- **Availability:** bounded_original_asset_qualified
+- **Verification:** [P2 receipt](./verification/track-04/p2-hazard-import.json), 55 native checks. One original 19-feature response yields 15 canonical features and four explicit audit exclusions. All 1,012 admitted vertices are conserved. [P3](./verification/track-04/p3-disaster-analysis.json) separately qualifies exposure/conditional analysis and the frozen historical public pilot; it does not qualify real outage/raster imports.
+- **Limits:** Feature proxies are not independent incidents; all source fire IDs are null. The admitted split is 5 bushfire, 9 prescribed burn and 1 unknown. No geometry repair, date swapping, engineering linkage, current outage, road closure or clinical capability is inferred.
+
+Source release: `GA_FIRE_HISTORY_2020_25_FNQ_bf88fa2381a38e55`. Original source SHA256: `bf88fa2381a38e554fec247bee5452299665cfd64cc52c3cc31fd86d27621bb2`. Terms SHA256: `ec27ee8cff537dba2947f190b17f50235d3f01fd680493e030208fc0cc928fd4`. Exact acquisition, exclusions, source dates and datum-operation evidence are in [source admission](../docs/track-04-sources.md). Real carrier and raster candidates below retain their prior metadata-only status.
 
 ## DEA_BURNT_AREA_HISTORICAL — DEA provisional Sentinel-2 burnt-area characteristic layers
 

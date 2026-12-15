@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–03 reviewed and archived; TRACK-04 in progress; TRACK-05–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). The current review/archive and Track 02 delivery is the ordered PR #4–8 stack, ending with [PR #8](https://github.com/edithatogo/digitalequity/pull/8). Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00–03 reviewed and archived; TRACK-04 completed and unarchived; TRACK-05–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -73,6 +73,19 @@ The first real report is hospital-only, mixed-vintage and restricted to selected
 - [Completion receipt](./verification/track-03-completion.json)
 - [Separate follow-ons](./archive/track_03_emergency_corridors_20261214/follow-ons.md)
 
+## Disaster continuity implementation
+
+- [Completed implementation and P4 evidence](../docs/track-04-completion.md)
+- [Disaster CLI and replay guide](../docs/disaster-runtime.md)
+- [Historical-fire source admission](../docs/track-04-sources.md)
+- [Owned contracts](../contracts/track-04/0.1.0/README.md)
+- [Accepted P1 contracts](./verification/track-04/p1-contracts.json)
+- [Accepted P2 import](./verification/track-04/p2-hazard-import.json)
+- [Accepted P3 scenarios and public exposure](./verification/track-04/p3-disaster-analysis.json)
+- [Remaining source/method work](./tracks/track_04_disaster_continuity_20261214/follow-ons.md)
+
+P4 reporting passed 24 native checks on the exact accepted producers. The public result is exposure-only; no observed carrier-outage import, raster adapter, engineering topology or empirical resilience validation is claimed. Track04 is completed and remains unarchived; final receiving delivery is recorded separately.
+
 ## Tracks
 
 - [Active Tracks Registry](./tracks.md)
@@ -86,3 +99,5 @@ The first real report is hospital-only, mixed-vintage and restricted to selected
 - [Conductor track protocol](../skills/conductor/skills/conductor-new-track/SKILL.md)
 
 The supplied brief authorises automatic preparation of all seven draft tracks and one final architectural review. It supersedes the upstream skill's repeated setup interviews. The architecture was subsequently approved; see the dated approval record. The installed upstream files are unmodified.
+
+Track04 implementation evidence: [P1 review fixes](./verification/track-04/p1-review-fixes.json), [P4 local report](./verification/track-04/p4-disaster-report.json), and [completion receipt](./verification/track-04-completion.json). No receiving merge result is inferred from local acceptance.

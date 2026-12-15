@@ -57,3 +57,7 @@ Count one original analytical response with 19 features. Count/ID/terminal/metad
 | `track04-import-qualification/accepted-p2-v2/public-ga-fire-history/hazard_extent.parquet` | `f5be15986783e471beccb2807a10704138022301623bd237b8e3444785df6c4e` |
 | `track04-import-qualification/accepted-p2-v2/public-ga-fire-history/admission.json` | `9b24cbde7141485fdf4eae987eab84b5293d04e9da911c3cf340e748e8c48a39` |
 | `track04-import-qualification/accepted-p2-v2/public-ga-fire-history/native-operation.json` | `221e77c138dbe9186efb249dedacae2bccbb343d580d2d2a9179588c5a5f2570` |
+
+## Separate downstream exposure qualification
+
+The [P3 receipt](../conductor/verification/track-04/p3-disaster-analysis.json) subsequently qualified native exposure/conditional analysis and the separately frozen public historical-footprint pilot. It reuses the unchanged accepted 15-feature bundle and full 19-feature audit. None of 117 predetermined origin/facility/road objects intersects the admitted features. This adds no new source download, incident identity, carrier-outage evidence or engineering dependency. The separate [P4 report receipt](../conductor/verification/track-04/p4-disaster-report.json) qualifies local reporting and exact replay of that unchanged cohort. It does not add a source or an outage observation; see [completion scope](track-04-completion.md).

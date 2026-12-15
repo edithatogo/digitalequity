@@ -1,0 +1,222 @@
+{
+  "status": "passed",
+  "checks_passed": 24,
+  "checks": [
+    {
+      "case": "independent_new_loss_75_35_35_conserves_100",
+      "status": "passed",
+      "detail": {
+        "mobile": 75,
+        "ground": 35,
+        "joint": 35,
+        "population": 100
+      }
+    },
+    {
+      "case": "incomplete_link_retains_40_75_and_0_35",
+      "status": "passed",
+      "detail": {
+        "unknown": 35
+      }
+    },
+    {
+      "case": "exposure_does_not_assign_service_failure",
+      "status": "passed",
+      "detail": {
+        "exposed_context": 75,
+        "loss": null
+      }
+    },
+    {
+      "case": "exposure_markdown_and_csv_preserve_bounds_and_not_applicable",
+      "status": "passed",
+      "detail": {
+        "exposed_context": 75,
+        "csv_loss_status": "not_applicable"
+      }
+    },
+    {
+      "case": "shared_backup_window_has_300_conditional_person_hours",
+      "status": "passed",
+      "detail": {
+        "duration_s": 14400,
+        "person_hours": 300
+      }
+    },
+    {
+      "case": "exact_protocol_privacy_source_rights_and_local_map",
+      "status": "passed",
+      "detail": {
+        "portable_files": 5,
+        "map_separate": true,
+        "redistribution_granted": false
+      }
+    },
+    {
+      "case": "exact_report_and_map_replay",
+      "status": "passed",
+      "detail": {
+        "portable_files": 5,
+        "local_map": true
+      }
+    },
+    {
+      "case": "overlapping_vulnerability_union_is_30_40_not_50",
+      "status": "passed",
+      "detail": {
+        "lower": 30,
+        "upper": 40
+      }
+    },
+    {
+      "case": "shuffled_producer_retains_sorted_scientific_metrics",
+      "status": "passed",
+      "detail": {
+        "same_area_measures": true,
+        "exact_facility_receipts_preserved": true
+      }
+    },
+    {
+      "case": "absent-baseline-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "baseline scenario was not selected",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "duplicate-producer-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "duplicate selected disaster analysis run",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "missing-protocol-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "exactly one protocol asset",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "different-protocol-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "protocol hash or identity mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "geometry-export-option-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "overlapping-strata-sum-option-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unverified-scientific-upgrade-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "rights-upgrade-option-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "authored-canonical-bundle-is-not-analysis",
+      "status": "passed",
+      "detail": {
+        "reason": "exact disaster-analyse producer",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "tampered-origin-evidence-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "checksum mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "missing_population_preserves_partial_mass_only",
+      "status": "passed",
+      "detail": {
+        "total": null,
+        "partial": 0,
+        "unknown_population_origins": 3,
+        "applicable_loss_status": "unknown",
+        "unassessed_duration_status": "not_applicable"
+      }
+    },
+    {
+      "case": "csv_distinguishes_unknown_mass_from_unassessed_duration",
+      "status": "passed",
+      "detail": {
+        "partial_known_population": 0,
+        "unknown_population_origins": 3,
+        "mobile_loss_status": "unknown",
+        "person_hours_status": "not_applicable"
+      }
+    },
+    {
+      "case": "public_source_19_15_4_feature_proxy_and_local_only",
+      "status": "passed",
+      "detail": {
+        "original": 19,
+        "admitted": 15,
+        "excluded": 4,
+        "observed_outage_validation": false
+      }
+    },
+    {
+      "case": "public_zero_exposure_is_visible_with_117_selected_objects",
+      "status": "passed",
+      "detail": {
+        "population_support": [
+          0,
+          94
+        ],
+        "exposure_bounds": [
+          0,
+          0
+        ],
+        "objects": 117,
+        "features": 15,
+        "geometric_intersections": 0,
+        "new_loss_status": "not_applicable"
+      }
+    },
+    {
+      "case": "public_aggregate_exact_replay",
+      "status": "passed",
+      "detail": {
+        "portable_files": 5
+      }
+    }
+  ],
+  "binary": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/dhe-under-test",
+  "binary_sha256": "9e19c15ab03c684c3112b7123160740f8f7956ca7029e4a7af25db3c0b1e6be3",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "expected_clean_commit": "799b8403232f33821bcb32d78fc2e5c76ea529b0",
+  "scientific_review_state": "conditional_and_exposure_scenarios_not_empirically_validated",
+  "scope": "Actual local report CLI on computed scenario producers, with verified private evidence and independent aggregate arithmetic. No source acquisition, publication or empirical outage validation."
+}

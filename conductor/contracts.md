@@ -1,6 +1,6 @@
 # Canonical data contracts — accepted 0.1.0
 
-The approved shared catalogue is encoded in [JSON Schema](../contracts/0.1.0/schema.json) and the [key/measure catalogue](../contracts/0.1.0/catalogue.json). See [format and validation boundaries](../contracts/0.1.0/README.md). TRACK-00 PR-1 qualified synthetic JSON row representations, explicit GeoParquet metadata and relational invariants. PR-2 through PR-9 now qualify physical Parquet/GeoParquet, bounded sources and native processing; see the [completion receipt](./verification/track-00-completion.json). Track 01 has accepted its two [owned 0.1.0 contracts](../contracts/track-01/0.1.0/README.md), composed with the unchanged shared contracts. Tracks 02 and 03 have accepted owned contracts composed with the unchanged shared definitions. Track 04 implementation is active; Tracks 05–06 remain planned. DuckDB SQL type annotations describe interchange semantics.
+The approved shared catalogue is encoded in [JSON Schema](../contracts/0.1.0/schema.json) and the [key/measure catalogue](../contracts/0.1.0/catalogue.json). See [format and validation boundaries](../contracts/0.1.0/README.md). TRACK-00 PR-1 qualified synthetic JSON row representations, explicit GeoParquet metadata and relational invariants. PR-2 through PR-9 now qualify physical Parquet/GeoParquet, bounded sources and native processing; see the [completion receipt](./verification/track-00-completion.json). Track 01 has accepted its two [owned 0.1.0 contracts](../contracts/track-01/0.1.0/README.md), composed with the unchanged shared contracts. Tracks 02 and 03 have accepted owned contracts composed with the unchanged shared definitions. Track04 has accepted four owned 0.1.0 contracts plus native hazard/scenario qualification and independently verified local reports. Its [P1 review addendum](./verification/track-04/p1-review-fixes.json) and [P4 report receipt](./verification/track-04/p4-disaster-report.json) preserve subsequent fixes separately from the original contract evidence. Tracks05–06 remain planned. DuckDB SQL type annotations describe interchange semantics.
 
 ## 1. Rules shared by every table
 
@@ -85,14 +85,14 @@ OSRM is invoked locally through its native addon; any hazard-specific edge restr
 
 ## 6. Analytical result extensions
 
-Every result includes its natural output key, `run_id`, `metric_definition_version`, `evidence_class`, `value_status`, numerator/denominator where meaningful, source support, uncertainty type and `limitations`.
+Each owned schema declares its exact natural key, run/source provenance, evidence/method fields, numeric measures/statuses, population support and limitations. Those fields are not forced into one generic result shape; the schema and key/measure catalogue are authoritative.
 
 | Owner | Additional inputs | Output contract | Definition authority |
 |---|---|---|---|
 | TRACK-01 | `connectivity_observation` | `coverage_discrepancy` | Accepted 0.1.0 [schema](../contracts/track-01/0.1.0/schema.json), [catalogue](../contracts/track-01/0.1.0/catalogue.json) and [spec](./archive/track_01_coverage_discrepancy_20261214/spec.md) |
 | TRACK-02 | Accepted shared `facility`, `workforce_area`, `service_use_area`; owned `care_origin` | `care_access` | Accepted 0.1.0 [schema](../contracts/track-02/0.1.0/schema.json), [catalogue](../contracts/track-02/0.1.0/catalogue.json) and [spec](./archive/track_02_care_access_20261214/spec.md) |
 | TRACK-03 | `crash_event` | `corridor_risk`, `corridor_area_allocation` | [Spec](./archive/track_03_emergency_corridors_20261214/spec.md) |
-| TRACK-04 | `hazard_extent`, `outage_event`, `infrastructure_dependency` | `isolation_scenario` | [Spec](./tracks/track_04_disaster_continuity_20261214/spec.md) |
+| TRACK-04 | `hazard_extent`, `infrastructure_dependency`; `outage_event` contract with real-source adapter deferred | `isolation_scenario` | Accepted 0.1.0 [schema](../contracts/track-04/0.1.0/schema.json), [catalogue](../contracts/track-04/0.1.0/catalogue.json) and [spec](./tracks/track_04_disaster_continuity_20261214/spec.md) |
 | TRACK-05 | `terrain_tile`, `building` | `indoor_viability` | [Spec](./tracks/track_05_indoor_reception_20261214/spec.md) |
 | TRACK-06 | `outcome_panel`, `exposure_panel` | `event_study_estimate` | [Spec](./tracks/track_06_intervention_outcomes_20261214/spec.md) |
 
@@ -128,3 +128,11 @@ The [spatial reference fixture](../fixtures/contracts/spatial-reference.json) fr
 - Ordinary Parquet and binary WKB remain the production interchange. Hex WKB is only the explicit JSON-fixture representation. Structural metadata validation does not establish byte integrity, actual Parquet physical typing, complete source rights or analytical validity.
 
 The PR-1 review also requires row/run provenance agreement and a one-to-one licence report for the run's input sources, preserving the receipt's eligibility, reuse, redistribution and attribution fields. A run used to explain canonical rows must declare input sources. All JSON numbers must be finite in the interchange numeric range; BIGINT fields additionally enforce signed 64-bit bounds. Malformed envelopes return structured failure reports. See the [acceptance receipt](./verification/track-00-pr-1.json).
+
+## 9. Track04 accepted semantic boundary
+
+The four owned tables have 45/42/33/80 fields respectively. `isolation_scenario` retains 20 numeric measures with separate statuses, exact native area/origin support and baseline/scenario definitions. Any missing source population leaves full population-dependent totals null while retaining `partial_known_population` and `unknown_population_origins`; observed zero is valid. Method applicability comes first, so exposure-only losses remain null/not_applicable even if population is missing.
+
+Mobile and ground loss mean newly lost baseline availability/eligible access. Their joint count is an intersection, with logical lower/upper bounds rather than probabilities or confidence intervals. Dependency groups distinguish required groups from alternatives and preserve incomplete topology. The qualified shared backup-duration model requires complete required any-of pairs of grid/backup leaves and explicit timing/load/restoration assumptions.
+
+Physical P3 outputs are `isolation_scenario.parquet` and `infrastructure_dependency.parquet`, with explicit GeoParquet metadata even when the dependency table is empty. The accepted public pilot has empty hosts and edges; it does not imply zero service loss. Report/source licence policies do not change these data contracts. See the [P3 receipt](./verification/track-04/p3-disaster-analysis.json).
