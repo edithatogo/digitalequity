@@ -26,6 +26,9 @@ if __name__ == '__main__':
     binary = destination / 'dhe'
     shutil.copyfile(ROOT / 'target/debug/dhe', binary)
     binary.chmod(0o755)
+    parity = ROOT / 'qualified-indoor-contracts.json'
+    assert json.loads(parity.read_text())['status'] == 'passed'
+    shutil.copyfile(parity, destination / parity.name)
     receipt = {
         'schema_version': '1.0.0',
         'purpose': 'Contract-tested Rust binary for separately pinned offline native qualification.',

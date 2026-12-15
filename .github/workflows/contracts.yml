@@ -43,6 +43,7 @@ jobs:
           python -m unittest discover -s tests -p test_disaster_contracts.py
           python -m unittest discover -s tests -p test_indoor_contracts.py
           DHE_BINARY=target/debug/dhe python tools/check_rust_contracts.py
+          DHE_BINARY=target/debug/dhe python tools/check_indoor_contracts.py
       - name: Record tested binary and source identity
         run: python tools/package_qualified_binary.py
       - name: Retain tested binary for offline qualification
