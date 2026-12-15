@@ -1,0 +1,86 @@
+{
+  "slice": "TRACK-02-PR-3",
+  "status": "completed_development_qualification",
+  "date_local": "2026-12-15",
+  "accepted_parent_commit": "2d081792c62085c92647119a7fc47471cf78cc34",
+  "scope": "Native representative origins, exact facility-version routes and population-weighted predicted-tier access with explicit unknown/unreachable support.",
+  "checks": {
+    "origin_native": 10,
+    "original_native_routing_regressions": 8,
+    "native_integer_rejection": 2,
+    "exact_integer_unit_guards": 2,
+    "access_native": 33,
+    "focused_zero_weight_after_replay": 1,
+    "contract_rust_tests_including_merge": 32
+  },
+  "numerical_acceptance": {
+    "total_population": 120,
+    "threshold30": {
+      "joint_flagged": 50,
+      "joint_evaluable": 90,
+      "unknown": 30,
+      "fraction_evaluable": "50/90",
+      "fraction_total": "50/120"
+    },
+    "threshold60": {
+      "joint_flagged": 20,
+      "unknown": 30
+    },
+    "unreachable_fixture": {
+      "unreachable": 10,
+      "unknown_route": 0,
+      "finite_route_evaluable": 0,
+      "fraction_evaluable": null
+    },
+    "threshold_equalities": "1800/3600 do not exceed;1801/3601 do",
+    "population_crosswalk": "100 split0.6/0.4 gives60+40; uncovered mass retained",
+    "native_context": "headcount8 with suppressed FTE;100 telephone services with unknown patients"
+  },
+  "fixes": [
+    "Check exact source integer before f64 conversion in origin generation and generic care validation.",
+    "Count all-zero crosswalk targets as an unallocated origin; mass estimates unchanged.",
+    "Use one native query for source road segment geometry; preserve original transforms and direction/cost meanings.",
+    "Index canonical merge keys once; duplicate idempotency, conflict rejection, ordering and geometry metadata preserved."
+  ],
+  "review": "Independent origin/route and access reviews, including native before/after probes; final clean integration evidence follows separately.",
+  "evidence": {
+    "origin_native": {
+      "path": "/workspace/scratch/d26a21322449/track02-origins-qualification/native-v1/qualification.json",
+      "sha256": "a98df169d53d478adcd22be464158686909b752bfec44deaecb6cbfc821aa09e"
+    },
+    "route_review": {
+      "path": "/workspace/scratch/d26a21322449/track02-routing-qualification/care-origin-route-review.json",
+      "sha256": "4b1535ec9cb96662f3a37a9aaa6eecf1a0b9515ebfa1b983fecdcacb0cd266ce"
+    },
+    "access_native": {
+      "path": "/workspace/scratch/d26a21322449/track02-access-qualification/native-v2/qualification.json",
+      "sha256": "c95c13ac686580518f33faa16fff60a44ac5ec3c82a2274228bb3fb9a7606ead"
+    },
+    "zero_weight_fix": {
+      "path": "/workspace/scratch/d26a21322449/track02-access-independent-review/zero-weight-after/finding.json",
+      "sha256": "c35612ba1294f34bfcb6e73418846961d1107fe3bc59af53a69fd26c35c4adad"
+    },
+    "public_pipeline": {
+      "path": "/workspace/scratch/d26a21322449/track02-public-qualification/development-v2/qualification.json",
+      "sha256": "08d04b845a4e60ddd52e4d5b7756f351d4e12a9425a1421f4c78e57b386741c6"
+    },
+    "merge_checks": {
+      "path": "/workspace/scratch/d26a21322449/track02-contract-merge-tests-v2.log",
+      "sha256": "7093365629648101422f1992e82017bcce957cdc91af4ca5c3fb2a2055fa85ed"
+    }
+  },
+  "source_sha256": {
+    "src/care_origins.rs": "fbb6c949ba9e0527f29b4b251206be65ce7b9a335d10a24ddeb18e5c4e4930b0",
+    "src/care_access.rs": "e0a0b68ed0707f5e1f278310a3ca6d342149a4daa49dbd574e322534381ad172",
+    "src/route.rs": "d101beeb362a83d84ba73e519a710094d2ba6b705bdfca1788c970889809a2a1",
+    "src/contracts.rs": "cfc608cab93a012113ebb37a694d5e1afc7dc65527b5ae1fb8a874b7a2e3b883",
+    "src/runtime.rs": "dba3f4d3794a7de44ead4b69760c03fc2534132f03c138a85cf7d63d5574acf7"
+  },
+  "limitations": [
+    "Access suite uses authored canonical durations; real OSRM and old routing regressions are separately qualified.",
+    "Only explicit compatible standard coverage tiers support predicted joint concern; legacy or absent tiers remain unknown.",
+    "All population denominators concern selected admitted origins and declared allocation, not full reporting-area population.",
+    "Optional workforce/use context remains at its released area/time grain; no real context adapter is claimed."
+  ],
+  "rollback": "Revert calculation/origin changes and invalidate affected code-bound outputs; retain facility/source inputs."
+}

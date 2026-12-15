@@ -332,6 +332,49 @@ fn road_rows(
     profile_hash: &str,
     source_id: &str,
 ) -> Result<Vec<Value>> {
+    // Transform the bounded source inventory in one native operation. Starting
+    // a new spatial engine for every segment made even a small hospital road
+    // extract impractical; the geodesic and CRS expressions are unchanged.
+    let mut segments = Vec::new();
+    for way in &network.ways {
+        if closures.contains(&way.id) || !admitted(way, synthetic) {
+            continue;
+        }
+        for (index, endpoints) in way.nodes.windows(2).enumerate() {
+            let a = network.nodes[&endpoints[0]];
+            let b = network.nodes[&endpoints[1]];
+            ensure!(a != b, "zero-length OSM source segment");
+            segments.push(json!({"segment_id":format!("{}:{index}",way.id),
+                "wkt":format!("LINESTRING({} {},{} {})",a[0],a[1],b[0],b[1])}));
+        }
+    }
+    ensure!(
+        !segments.is_empty(),
+        "no admitted road source segments remain"
+    );
+    let segment_path = ctx.output.join("road-segments.native-input.json");
+    fs::write(&segment_path, serde_json::to_vec(&segments)?)?;
+    let native = ctx.query(&format!(
+        "SET geometry_always_xy=true; WITH raw AS (SELECT segment_id,ST_GeomFromText(wkt) AS g FROM read_json({},columns={{segment_id:'VARCHAR',wkt:'VARCHAR'}})), projected AS (SELECT segment_id,g,ST_Transform(g,'EPSG:4326','EPSG:7844',always_xy:=true) AS c FROM raw) SELECT segment_id,lower(ST_AsHEXWKB(c)) AS geometry,lower(ST_AsHEXWKB(ST_Reverse(c))) AS reverse_geometry,ST_Length_Spheroid(g) AS length_m FROM projected;",
+        sql_literal(&segment_path.to_string_lossy())
+    ))?;
+    fs::remove_file(segment_path)?;
+    let geometries: BTreeMap<_, _> = native
+        .into_iter()
+        .map(|row| {
+            Ok((
+                row["segment_id"]
+                    .as_str()
+                    .context("native segment ID missing")?
+                    .to_owned(),
+                row,
+            ))
+        })
+        .collect::<Result<_>>()?;
+    ensure!(
+        geometries.len() == segments.len(),
+        "native road transform dropped or duplicated a segment"
+    );
     let mut rows = Vec::new();
     for way in &network.ways {
         if closures.contains(&way.id) || !admitted(way, synthetic) {
@@ -355,21 +398,9 @@ fn road_rows(
         };
         let (forward, backward) = directions(way);
         for (index, endpoints) in way.nodes.windows(2).enumerate() {
-            let a = network.nodes[&endpoints[0]];
-            let b = network.nodes[&endpoints[1]];
-            ensure!(a != b, "zero-length OSM source segment");
-            let wkt = format!("LINESTRING({} {},{} {})", a[0], a[1], b[0], b[1]);
-            // DuckDB 2.0 requires an explicit spheroid axis policy.
-            // OSM and canonical GeoParquet use longitude/latitude XY.
-            let sql = format!(
-                "SET geometry_always_xy=true; WITH raw AS (SELECT ST_GeomFromText({}) AS g), projected AS (SELECT g, ST_Transform(g,'EPSG:4326','EPSG:7844',always_xy:=true) AS c FROM raw) SELECT lower(ST_AsHEXWKB(c)) AS geometry,lower(ST_AsHEXWKB(ST_Reverse(c))) AS reverse_geometry,ST_Length_Spheroid(g) AS length_m FROM projected;",
-                sql_literal(&wkt)
-            );
-            let geometry = ctx
-                .query(&sql)?
-                .into_iter()
-                .next()
-                .context("road transform returned no row")?;
+            let geometry = geometries
+                .get(&format!("{}:{index}", way.id))
+                .context("road transform returned no matching segment")?;
             let length = geometry["length_m"]
                 .as_f64()
                 .context("road length missing")?;
@@ -419,6 +450,74 @@ fn expected_service_error(reply: &Value, codes: &[&str]) -> bool {
     })
 }
 
+fn query_points(ctx: &Context, synthetic: bool) -> Result<(Points, &'static str)> {
+    if let Some(asset) = ctx.job.assets.iter().find(|asset| asset.role == "points") {
+        ensure!(
+            ctx.job.parameters.get("care_origin_ids").is_none(),
+            "choose a points asset or canonical care origins, not both"
+        );
+        let points: Points = serde_json::from_value(contracts::read_json(&asset.path)?)?;
+        ensure!(
+            asset.receipt["source_crs"] == points.source_crs,
+            "point coordinates and receipt CRS differ"
+        );
+        return Ok((points, "qualified_points_asset"));
+    }
+    let ids = ctx.job.parameters["care_origin_ids"]
+        .as_array()
+        .context("routing requires a points asset or explicit canonical care_origin_ids")?;
+    ensure!(
+        !ids.is_empty() && ids.len() < MAX_QUERY_POINTS,
+        "bounded nonempty care_origin_ids required"
+    );
+    let mut seen = BTreeSet::new();
+    let mut inputs = Vec::new();
+    for id in ids {
+        let id = id
+            .as_str()
+            .filter(|id| !id.trim().is_empty())
+            .context("care origin ID must be text")?;
+        ensure!(seen.insert(id), "duplicate care origin ID");
+        let origin = contracts::rows(&ctx.bundle, "care_origin")
+            .iter()
+            .find(|origin| origin["origin_id"] == id)
+            .context("canonical care origin dependency missing")?;
+        inputs.push(json!({"origin_id":id,"geometry":origin["geometry"]}));
+    }
+    let path = ctx.output.join("routing-origin-inputs.json");
+    fs::write(&path, serde_json::to_vec(&inputs)?)?;
+    let rows = ctx.query(&format!(
+        "SELECT origin_id,ST_X(g) AS x,ST_Y(g) AS y FROM (SELECT origin_id,ST_GeomFromHEXWKB(geometry) AS g FROM read_json({},columns={{origin_id:'VARCHAR',geometry:'VARCHAR'}})) ORDER BY origin_id;",
+        sql_literal(&path.to_string_lossy())
+    ))?;
+    let origins = rows
+        .into_iter()
+        .map(|row| {
+            Ok(Origin {
+                origin_id: row["origin_id"]
+                    .as_str()
+                    .context("origin ID missing")?
+                    .into(),
+                coordinates: [
+                    row["x"].as_f64().context("origin longitude missing")?,
+                    row["y"].as_f64().context("origin latitude missing")?,
+                ],
+            })
+        })
+        .collect::<Result<Vec<_>>>()?;
+    let facilities: Vec<Facility> =
+        serde_json::from_value(ctx.job.parameters["facility_versions"].clone())?;
+    Ok((
+        Points {
+            source_crs: "EPSG:7844".into(),
+            synthetic: Some(synthetic),
+            origins,
+            facilities,
+        },
+        "canonical_care_origin_dependency",
+    ))
+}
+
 pub fn run(ctx: &mut Context) -> Result<Value> {
     require_crs_receipts(ctx)?;
     ensure!(
@@ -427,7 +526,6 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     );
     let osm = ctx.asset("osm")?.clone();
     let profile = ctx.asset("profile")?.clone();
-    let point_asset = ctx.asset("points")?.clone();
     ensure!(
         osm.receipt["source_crs"] == "EPSG:4326",
         "OSM input must explicitly declare EPSG:4326"
@@ -474,14 +572,10 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     } else {
         Some(sha256_bytes(&serde_json::to_vec(&closures)?))
     };
-    let points: Points = serde_json::from_value(contracts::read_json(&point_asset.path)?)?;
+    let (points, origin_source) = query_points(ctx, synthetic)?;
     ensure!(
         matches!(points.source_crs.as_str(), "EPSG:4326" | "EPSG:7844"),
         "point CRS must be explicitly supported"
-    );
-    ensure!(
-        point_asset.receipt["source_crs"] == points.source_crs,
-        "point coordinates and receipt CRS differ"
     );
     ensure!(
         !points.origins.is_empty()
@@ -852,6 +946,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     Ok(json!({
         "engine":"native_osrm","algorithm":"MLD","transport":"native_node_addon_no_sockets",
         "profile_model":model,"graph_version":graph_version,"profile_hash":profile_hash,
+        "origin_source":origin_source,
         "source_osm_sha256":osm.receipt["sha256"],"base_profile_sha256":profile.receipt["sha256"],
         "generated_profile_sha256":sha256_file(&wrapper)?,"closure_set_hash":closure_hash,
         "graph_files":graph_files,"profile_files":profile_files,"road_edge_rows":road_count,"route_time_rows":route_count,
