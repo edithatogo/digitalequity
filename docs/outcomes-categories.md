@@ -33,7 +33,7 @@ Example parameters for an otherwise valid import job:
 }
 ```
 
-Run the ordinary offline `dhe outcomes import` command with the original source asset, separate terms snapshot and verified native geography dependency. Each panel then selects the corresponding exact outcome ID, definition, measure and subgroup. Public panel admission checks the producer's frozen category and both count/ERP companions against the hashed original native records.
+Run the ordinary offline `dhe outcomes import` command with the original source asset, separate terms snapshot and verified native geography dependency. Each panel then selects the corresponding exact outcome ID, definition, measure and subgroup. Public panel admission rechecks the original source/terms bytes, repeats the bounded extraction with the pinned Python extractor and compares the complete decoded selection with the producer's saved artifact. It also checks the frozen category, canonical values/statuses and both count/ERP companions against those original native records. Refreshing artifact checksums cannot make edited decoded values authentic.
 
 ## Suppression and overlapping categories
 

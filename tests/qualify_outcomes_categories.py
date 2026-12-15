@@ -17,6 +17,7 @@ import hashlib
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import time
 import zipfile
@@ -233,6 +234,114 @@ def panel_selector(job: dict, slug: str) -> dict:
     return job
 
 
+def rehash_public_producer(
+    genuine: Path, destination: Path, field: str, binary: Path, runtime: Path,
+) -> dict:
+    """Change a canonical value/status in both JSON and physical Parquet.
+
+    Original source records, identities and flags remain unchanged. Ordinary
+    manifest verification must pass before the panel's stricter source-semantic
+    rejection is exercised, so a stale artifact checksum cannot pass this test.
+    """
+    assert field in ("value", "numerator", "denominator", "denominator_status")
+    shutil.copytree(genuine, destination)
+    bundle = base.read(destination / "bundle.json")
+    manifest = base.read(destination / "manifest.json")
+    output = next(item for item in manifest["outputs"]
+                  if item["table"] == "outcome_panel")
+    rows = bundle["tables"]["outcome_panel"]["rows"]
+
+    def canonical_bytes(values):
+        return json.dumps(values, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"), allow_nan=False).encode()
+
+    # These bounded rows have publisher-rounded numbers. Check this exact
+    # producer's encoding before relying on Python to refresh its row hash.
+    assert hashlib.sha256(canonical_bytes(rows)).hexdigest() == output[
+        "content_sha256"
+    ], "fixture cannot reproduce the original canonical row encoding"
+    selected = next(row for row in rows
+                    if row["measure_type"] == "direct_standardised_rate")
+    before = copy.deepcopy(selected)
+    assert selected["source_record"]["synthetic"] is False
+    assert selected["source_record"]["pph_category"] == "chronic"
+    if field == "denominator_status":
+        assert selected[field] == "estimated"
+        selected[field] = "observed"
+    else:
+        assert selected[field] is not None
+        selected[field] += 1.0
+    assert selected["source_record"] == before["source_record"]
+
+    def literal(value):
+        return "'" + str(value).replace("'", "''") + "'"
+
+    predicate = " AND ".join(
+        '"' + key + '"=' + literal(selected[key]) for key in (
+            "area_code", "source_period_label", "measure_type", "subgroup_id",
+        )
+    )
+    value = selected[field]
+    sql_value = literal(value) if isinstance(value, str) else json.dumps(value)
+    parquet = destination / output["path"]
+    replacement = destination / "mutated-outcome-panel.parquet"
+    sql = (
+        "SET autoinstall_known_extensions=false; "
+        "SET autoload_known_extensions=false; SET threads=1; "
+        "CREATE TEMP TABLE candidate AS SELECT * FROM read_parquet("
+        + literal(parquet) + '); UPDATE candidate SET "' + field + '"='
+        + sql_value + " WHERE " + predicate + "; COPY candidate TO "
+        + literal(replacement) + " (FORMAT PARQUET,COMPRESSION ZSTD); "
+        'SELECT "' + field + '" FROM read_parquet(' + literal(replacement)
+        + ") WHERE " + predicate + ";"
+    )
+    duckdb = base.read(runtime)["tools"]["duckdb"]
+    assert base.sha(duckdb["path"]) == duckdb["sha256"]
+    command = [duckdb["path"], "-no-init", "-json", "-c", sql]
+    process = subprocess.run(command, text=True, capture_output=True, timeout=60)
+    assert process.returncode == 0, (process.stdout, process.stderr)
+    readback = json.loads(process.stdout)
+    assert readback == [{field: value}], (readback, value)
+    replacement.replace(parquet)
+    output["sha256"] = base.sha(parquet)
+    output["content_sha256"] = hashlib.sha256(canonical_bytes(rows)).hexdigest()
+    parquet_artifact = next(item for item in manifest["parameters"]["artifact_files"]
+                            if item["path"] == output["path"])
+    parquet_artifact["sha256"] = output["sha256"]
+    runs = bundle["tables"]["run_manifest"]["rows"]
+    index = next(i for i, item in enumerate(runs)
+                 if item["run_id"] == manifest["run_id"])
+    runs[index] = manifest
+    base.save(destination / "bundle.json", bundle)
+    base.save(destination / "manifest.json", manifest)
+    unchanged_sources = {}
+    for name in ("source-selection.json", "source-record-links.json"):
+        unchanged_sources[name] = base.sha(genuine / name)
+        assert base.sha(destination / name) == unchanged_sources[name]
+    verify_command = [
+        str(binary), "--runtime", str(runtime), "--offline", "manifest",
+        "verify", "--input", str(destination / "manifest.json"),
+    ]
+    verified = subprocess.run(verify_command, cwd=ROOT, text=True,
+                              capture_output=True, timeout=300)
+    receipt = {
+        "source_producer": base.reference(genuine / "bundle.json"),
+        "mutated_producer": base.reference(destination / "bundle.json"),
+        "field": field, "before": before, "after": selected,
+        "unchanged_source_artifact_sha256": unchanged_sources,
+        "parquet_mutation": {"command": command, "exit_code": process.returncode,
+                             "selected_readback": readback},
+        "manifest_verification": {"command": verify_command,
+                                  "exit_code": verified.returncode,
+                                  "stdout": verified.stdout,
+                                  "stderr": verified.stderr},
+    }
+    base.save(destination.with_suffix(".mutation.json"), receipt)
+    assert verified.returncode == 0, (verified.stdout, verified.stderr)
+    assert json.loads(verified.stdout)["status"] == "passed"
+    return receipt
+
+
 def main() -> None:
     """Run native synthetic acceptance and independent public checks."""
     parser = argparse.ArgumentParser(description=__doc__)
@@ -247,6 +356,8 @@ def main() -> None:
     args.binary = args.binary.resolve()
     args.runtime = args.runtime.resolve()
     args.work = args.work.resolve()
+    binary_sha256 = base.sha(args.binary)
+    runtime_sha256 = base.sha(args.runtime)
     if args.work == ROOT or ROOT in args.work.parents:
         parser.error("qualification outputs must be outside the repository")
     args.work.mkdir(parents=True, exist_ok=False)
@@ -445,8 +556,10 @@ def main() -> None:
         assert len(public_legacy_rows) == 42
         totals = {"canonical_rows": 0, "selected_panel_rows": 0,
                   "unknown_exposures": 0}
+        public_imports = {}
         for slug in CATEGORIES:
             imported = run("public_" + slug, category_job(public_job, slug))
+            public_imports[slug] = imported
             admitted = verify_rows(imported, public_reference, slug, False)
             assert len(admitted) == 42
             assert {row["area_code"] for row in admitted} == {"30601", "30602"}
@@ -484,14 +597,30 @@ def main() -> None:
             totals["unknown_exposures"] += len(exposures)
         assert totals == {"canonical_rows": 210, "selected_panel_rows": 70,
                           "unknown_exposures": 70}
+        rehashed_producers = []
+        mutation_directory = args.work / "mutated-producers"
+        mutation_directory.mkdir()
+        for field in ("value", "numerator", "denominator", "denominator_status"):
+            name = "public_rehashed_" + field
+            changed = mutation_directory / name
+            receipt = rehash_public_producer(
+                public_imports["chronic"], changed, field,
+                args.binary, args.runtime,
+            )
+            run(name, panel_selector(base.public_panel_job(changed), "chronic"),
+                False, "source selection does not bind the selected native records")
+            rehashed_producers.append(receipt)
         public_summary = {
             **totals, "source_reference": base.reference(args.source_reference),
             "original_job": base.reference(public_job_path),
             "legacy_total_equivalent": True, "causal_effects_estimated": False,
+            "rehashed_producer_rejections": rehashed_producers,
         }
+    assert base.sha(args.binary) == binary_sha256, "binary changed during checks"
+    assert base.sha(args.runtime) == runtime_sha256, "runtime changed during checks"
     base.save(args.work / "qualification.json", {
-        "status": "passed", "binary_sha256": base.sha(args.binary),
-        "runtime_sha256": base.sha(args.runtime), "cases": results,
+        "status": "passed", "binary_sha256": binary_sha256,
+        "runtime_sha256": runtime_sha256, "cases": results,
         "counts": {"passed": len(results)}, "public": public_summary,
         "source_reference_checks": [
             "values and same-category numerator/ERP companions",

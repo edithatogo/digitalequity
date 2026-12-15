@@ -4,7 +4,7 @@
 //! module admits source metadata, units, dates, suppression and native keys.
 use crate::{
     contracts,
-    runtime::{Context, run_tool},
+    runtime::{Asset, Context, run_tool, sha256_file},
 };
 use anyhow::{Context as _, Result, bail, ensure};
 use chrono::NaiveDate;
@@ -186,7 +186,7 @@ fn subgroup(raw: &str) -> Result<&'static str> {
     }
 }
 
-fn numeric(row: &Value, estimated: bool) -> Result<(Value, &'static str)> {
+pub(crate) fn numeric(row: &Value, estimated: bool) -> Result<(Value, &'static str)> {
     let value = text(row, "MeasureValue")?;
     match (text(row, "Flag")?, text(row, "FlagExplanation")?) {
         ("n.p.", "Not published") => {
@@ -260,6 +260,74 @@ fn companions(
     })
 }
 
+/// Decode the bounded native selection from its admitted original bytes.
+/// Consumers repeat this check instead of trusting a rehashed decoded artifact.
+pub(crate) fn extract_source(ctx: &Context, asset: &Asset, parameters: &Value) -> Result<Value> {
+    ensure!(
+        asset.receipt["native_geography"] == "SA3:ASGS2021"
+            && asset.receipt["source_crs"].is_null(),
+        "AIHW outcomes must retain nonspatial native SA3:ASGS2021 support"
+    );
+    let synthetic = asset.receipt["access_status"] == "synthetic";
+    if !synthetic {
+        ensure!(
+            asset.receipt["source_id"] == "AIHW_PPH_2017_2024"
+                && asset.receipt["sha256"] == RELEASE_SHA
+                && asset.receipt["terms_sha256"]
+                    .as_str()
+                    .is_some_and(|hash| TERMS_SHAS.contains(&hash)),
+            "unqualified AIHW release or terms bytes; review a new immutable source release explicitly"
+        );
+        let terms_path = asset
+            .terms_path
+            .as_ref()
+            .context("public AIHW source requires its original terms snapshot")?;
+        ensure!(
+            sha256_file(&asset.path)? == text(&asset.receipt, "sha256")?
+                && sha256_file(terms_path)? == text(&asset.receipt, "terms_sha256")?,
+            "AIHW original source or terms bytes differ from the qualified source receipt"
+        );
+        ensure!(
+            asset.receipt["licence_url"] == "https://creativecommons.org/licenses/by/4.0/"
+                && asset.receipt["licence_name"]
+                    == "Creative Commons Attribution 4.0 International"
+                && asset.receipt["redistribution_status"] == "permitted",
+            "AIHW source receipt contradicts the qualified CC BY 4.0 terms"
+        );
+        ensure!(
+            asset.receipt["observed_start"] == "2017-07-01T00:00:00Z"
+                && asset.receipt["observed_end"] == "2024-07-01T00:00:00Z",
+            "AIHW observation bounds differ from financial years 2017–18 through 2023–24"
+        );
+    }
+    let request = json!({"archive":asset.path,"area_codes":parameters["area_codes"],
+        "subgroups":parameters["subgroups"],"max_selected_rows":parameters["max_selected_rows"]});
+    let extracted = contracts::parse_json(&run_tool(
+        ctx.tool("python3")?,
+        &[
+            "-I".into(),
+            "-B".into(),
+            ctx.tool("outcomes-source-extract")?
+                .to_string_lossy()
+                .into_owned(),
+        ],
+        Some(&serde_json::to_vec(&request)?),
+    )?)?;
+    ensure!(
+        extracted["format"] == "aihw_hpf76_cp1252_csv_v1" && extracted["encoding"] == "cp1252",
+        "unsupported source extraction format"
+    );
+    if !synthetic {
+        ensure!(
+            extracted["member_sha256"] == MEMBER_SHA
+                && extracted["metadata_sha256"] == METADATA_SHA
+                && extracted["source_record_count"] == 868_000,
+            "AIHW member, embedded metadata or complete source record count changed"
+        );
+    }
+    Ok(extracted)
+}
+
 pub fn run(ctx: &mut Context) -> Result<Value> {
     let category = category_for_parameters(&ctx.job.parameters)?;
     let p: Parameters = serde_json::from_value(ctx.job.parameters.clone())
@@ -292,34 +360,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         "only distinct count, crude_rate and direct_standardised_rate selections are qualified"
     );
     let asset = ctx.asset("outcomes_original")?.clone();
-    ensure!(
-        asset.receipt["native_geography"] == "SA3:ASGS2021"
-            && asset.receipt["source_crs"].is_null(),
-        "AIHW outcomes must retain nonspatial native SA3:ASGS2021 support"
-    );
     let synthetic = asset.receipt["access_status"] == "synthetic";
-    if !synthetic {
-        ensure!(
-            asset.receipt["source_id"] == "AIHW_PPH_2017_2024"
-                && asset.receipt["sha256"] == RELEASE_SHA
-                && asset.receipt["terms_sha256"]
-                    .as_str()
-                    .is_some_and(|hash| TERMS_SHAS.contains(&hash)),
-            "unqualified AIHW release or terms bytes; review a new immutable source release explicitly"
-        );
-        ensure!(
-            asset.receipt["licence_url"] == "https://creativecommons.org/licenses/by/4.0/"
-                && asset.receipt["licence_name"]
-                    == "Creative Commons Attribution 4.0 International"
-                && asset.receipt["redistribution_status"] == "permitted",
-            "AIHW source receipt contradicts the qualified CC BY 4.0 terms"
-        );
-        ensure!(
-            asset.receipt["observed_start"] == "2017-07-01T00:00:00Z"
-                && asset.receipt["observed_end"] == "2024-07-01T00:00:00Z",
-            "AIHW observation bounds differ from financial years 2017–18 through 2023–24"
-        );
-    }
     let source = text(&asset.receipt, "source_release_id")?.to_string();
     let mut areas = BTreeMap::new();
     for code in &p.area_codes {
@@ -337,31 +378,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         );
         areas.insert(code.clone(), found[0].clone());
     }
-    let request = json!({"archive":asset.path,"area_codes":p.area_codes,
-        "subgroups":p.subgroups,"max_selected_rows":p.max_selected_rows});
-    let extracted = contracts::parse_json(&run_tool(
-        ctx.tool("python3")?,
-        &[
-            "-I".into(),
-            "-B".into(),
-            ctx.tool("outcomes-source-extract")?
-                .to_string_lossy()
-                .into_owned(),
-        ],
-        Some(&serde_json::to_vec(&request)?),
-    )?)?;
-    ensure!(
-        extracted["format"] == "aihw_hpf76_cp1252_csv_v1" && extracted["encoding"] == "cp1252",
-        "unsupported source extraction format"
-    );
-    if !synthetic {
-        ensure!(
-            extracted["member_sha256"] == MEMBER_SHA
-                && extracted["metadata_sha256"] == METADATA_SHA
-                && extracted["source_record_count"] == 868_000,
-            "AIHW member, embedded metadata or complete source record count changed"
-        );
-    }
+    let extracted = extract_source(ctx, &asset, &ctx.job.parameters)?;
     let records = extracted["rows"]
         .as_array()
         .context("source extraction rows missing")?;

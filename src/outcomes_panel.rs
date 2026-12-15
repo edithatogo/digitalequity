@@ -124,23 +124,52 @@ fn bound_pph_records(
         return false;
     }
     [
-        ("", "publisher_flag", measure),
-        ("numerator_", "numerator_flag", "Number of hospitalisations"),
+        (
+            "",
+            "publisher_flag",
+            measure,
+            "value",
+            row["measure_type"] != "count",
+        ),
+        (
+            "numerator_",
+            "numerator_flag",
+            "Number of hospitalisations",
+            "numerator",
+            false,
+        ),
         (
             "denominator_",
             "denominator_flag",
             "Estimated resident population",
+            "denominator",
+            true,
         ),
     ]
     .iter()
-    .all(|(prefix, flag, native_measure)| {
+    .all(|(prefix, flag, native_measure, field, estimated)| {
         record[format!("{prefix}record_ordinal")]
             .as_u64()
             .and_then(|ordinal| originals.get(&ordinal))
             .is_some_and(|original| {
                 let native = &original["values"];
+                let Ok((expected, status)) = crate::outcomes_import::numeric(native, *estimated)
+                else {
+                    return false;
+                };
+                // Compare meaning as well as byte pointers: a consistently
+                // rehashed bundle cannot replace suppression with a value.
+                let value_matches = match (&expected, row.get(*field)) {
+                    (Value::Null, Some(Value::Null)) => true,
+                    (Value::Number(expected), Some(Value::Number(actual))) => {
+                        expected.as_f64() == actual.as_f64()
+                    }
+                    _ => false,
+                };
                 original["original_record_sha256"]
                     == record[format!("{prefix}original_record_sha256")]
+                    && value_matches
+                    && row[format!("{field}_status")] == status
                     && native["GeographicUnit"] == "SA3"
                     && native["GeographicCode"] == row["area_code"]
                     && native["Year"] == row["source_period_label"]
@@ -250,6 +279,12 @@ fn outcome_provenance(
             .find(|file| file["path"] == "source-selection.json")
             .context("public outcome producer lacks its hashed source selection")?;
         let selection = contracts::read_json(&parent.join("source-selection.json"))?;
+        let original_selection =
+            crate::outcomes_import::extract_source(ctx, originals[0], &job.parameters)?;
+        ensure!(
+            selection == original_selection,
+            "public outcome producer source selection differs from the qualified original source bytes"
+        );
         let selection_rows = selection["rows"]
             .as_array()
             .context("public outcome source selection records missing")?;
@@ -950,6 +985,8 @@ mod tests {
         let row = json!({"outcome_id":category.outcome_id,
             "outcome_definition_version":category.definition_id,"area_code":"80103",
             "source_period_label":"2017–18","subgroup_id":"all_persons","measure_type":"crude_rate",
+            "value":null,"value_status":"suppressed","numerator":null,"numerator_status":"suppressed",
+            "denominator":null,"denominator_status":"suppressed",
             "source_record":{"record_ordinal":1,"original_record_sha256":"record-1",
                 "native_measure_name":measures[0],"native_demographic_group":"All persons",
                 "pph_category":category.slug,"native_pph_group":category.group,"native_pph_condition":category.condition,
@@ -1028,6 +1065,49 @@ mod tests {
             "vaccine_preventable",
             true
         ));
+    }
+
+    #[test]
+    fn genuine_suppressed_record_pointers_cannot_admit_invented_values() {
+        let (row, originals) = category_records("chronic");
+        for field in ["value", "numerator", "denominator"] {
+            let mut changed = row.clone();
+            changed[field] = json!(1604);
+            changed[format!("{field}_status")] = json!("estimated");
+            assert!(!category_binding(&changed, &originals, "chronic", true));
+            changed[field] = Value::Null;
+            assert!(!category_binding(&changed, &originals, "chronic", true));
+        }
+    }
+
+    #[test]
+    fn observed_native_values_bind_independent_numeric_statuses() {
+        let (mut row, mut originals) = category_records("acute");
+        for (index, (field, value, status, flag)) in [
+            ("value", 20, "estimated", "publisher_flag"),
+            ("numerator", 5, "observed", "numerator_flag"),
+            ("denominator", 1000, "estimated", "denominator_flag"),
+        ]
+        .iter()
+        .enumerate()
+        {
+            originals[index]["values"]["MeasureValue"] = json!(value.to_string());
+            originals[index]["values"]["Flag"] = json!("");
+            originals[index]["values"]["FlagExplanation"] = json!("");
+            row[*field] = json!(value);
+            row[format!("{field}_status")] = json!(status);
+            row["source_record"][*flag] = json!("");
+        }
+        row["source_record"]["publisher_flag_explanation"] = json!("");
+        assert!(category_binding(&row, &originals, "acute", true));
+        for field in ["value", "numerator", "denominator"] {
+            let mut changed = row.clone();
+            changed[field] = json!(12345);
+            assert!(!category_binding(&changed, &originals, "acute", true));
+            changed = row.clone();
+            changed[format!("{field}_status")] = json!("unknown");
+            assert!(!category_binding(&changed, &originals, "acute", true));
+        }
     }
 
     #[test]
