@@ -1,94 +1,155 @@
 # Australian digital health equity
 
-**Track 00 is complete:** the local Rust foundation imports bounded source data,
-validates provenance, writes canonical Parquet/GeoParquet and runs native offline
-OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. **Tracks 00–06 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. **Track 04 is complete, reviewed and archived:** accepted contracts, a bounded historical-fire importer, native exposure/conditional analysis and independently qualified local reports. **Track 05 is complete, reviewed and archived:** bounded building/terrain imports, frozen indoor entry-loss/allocation scenarios, independent native validation and attributable local reports. Calibrated service scores remain null because suitable indoor measurements are unavailable. **Track 06 is complete, reviewed and archived:** accepted outcome contracts, bounded PPH imports, native exposure panels, qualified staggered-adoption estimation and independently verified local reports. The public pilot remains not estimable, with no causal effect claimed.
+A local research toolkit for examining how mobile connectivity relates to
+disadvantage, access to care and health outcomes in Australia. It preserves source
+provenance across spatial analysis, offline routing and reproducible reports, with
+the first real-data qualification focused on Queensland and Far North Queensland.
 
-- [Track 04 review fixes and archive](docs/reviews/track-04-archive-review.md)
-- [Track 04 completion and qualified local reports](docs/track-04-completion.md)
-- [Track 05 completion and public pilot](docs/track-05-completion.md)
-- [Track 05 offline runtime](docs/indoor-runtime.md)
-- [Track 06 review fixes and archive](docs/reviews/track-06-archive-review.md)
-- [Track 06 scientific and source follow-ons](conductor/archive/track_06_intervention_outcomes_20261214/follow-ons.md)
-- [Track 06 offline outcome workflow](docs/outcomes-runtime.md)
-- [Track 06 admitted outcome sources](docs/outcomes-sources.md)
-- [Track 06 frozen design and interpretation](docs/outcomes-design.md)
-- [Track 06 established estimator qualification](docs/outcomes-estimator.md)
-- [Disaster CLI and reproducibility guide](docs/disaster-runtime.md)
-- [Admitted historical-fire source](docs/track-04-sources.md)
-- [Track 03 verified receiving delivery](conductor/verification/track-03-delivery-20261215.json)
-- [Track 03 completion and limits](docs/track-03-completion.md)
-- [Track 03 final review](docs/reviews/track-03-archive-review.md)
-- [Corridor CLI and reproducibility guide](docs/corridor-runtime.md)
-- [Track 02 completion and limits](docs/track-02-completion.md)
-- [Care CLI and reproducibility guide](docs/care-runtime.md)
-- [Hospital source admission and downstream handoff](docs/track-02-sources.md)
-- [Track 02 qualification receipt](conductor/verification/track-02-completion.json)
-- [Reviewed Track 00/01 archive](conductor/archive/index.md)
-- [Track 01 completion and limits](docs/track-01-completion.md)
-- [Connectivity CLI and reproducibility guide](docs/connectivity-runtime.md)
-- [Track 01 verification receipt](conductor/verification/track-01-completion.json)
-- [Independent review and resolved findings](docs/reviews/track-00.md)
-- [Renewed acceptance evidence](conductor/verification/track-00-review-closeout.json)
-- [Completion report and evidence](docs/track-00-completion.md)
-- [Runtime, source admission and replay guide](docs/foundation-runtime.md)
-- [Conductor track registry](conductor/tracks.md)
-- [Machine-readable completion receipt](conductor/verification/track-00-completion.json)
-- [Source availability and downstream dependencies](conductor/verification/track-00-source-availability.json)
-- [Shared contracts 0.1.0](contracts/0.1.0/README.md)
+The toolkit is intended for researchers, health service planners and developers
+who need to inspect the data, assumptions and limits behind an analytical result.
+Provider predictions, measurements, modelled scenarios and unknown values remain
+distinct throughout the workflow.
 
-## What runs locally
+**Status:** Tracks 00–06 are implemented, reviewed and archived. The
+[archive](conductor/archive/index.md) retains their specifications, verification
+evidence and outstanding research/source requirements. Completion applies to the
+qualified bounded workflows; broader empirical claims require their own evidence.
 
-Rust owns the CLI, contracts, source/terms receipts, dependency checks and immutable
-output publication. DuckDB Spatial, GDAL/PROJ and OSRM supply the established native
-spatial and routing operations. The runtime enforces offline analysis with Linux
-seccomp; acquisition and native provisioning occur separately. No cloud GIS,
-external LLM or public routing endpoint is used during computation.
+## Capabilities
 
-Implemented jobs cover ABS boundaries and exact area crosswalks; 2021 population,
-Census and SEIFA mappings; MMM and canonical classifications at native geographic
-support; coverage predictions; technical ACMA RRL selections; MBSP interventions;
-directed road routing; assembly of qualified foundation outputs; mobile-connectivity import, comparison and portable report generation; bounded hospital import, population origins, predicted care-access concern and local sensitivity reporting; qualified crash/corridor analysis; and historical-fire import with exposure/conditional infrastructure scenarios. The Track04 local report is qualified by 24 native checks and preserves exposure, conditional loss, missingness and inherited source rights.
+| Module | Available workflow | Current evidence boundary | Runtime guide |
+| --- | --- | --- | --- |
+| [00 · Foundation](docs/track-00-completion.md) | Source and terms validation, geographical crosswalks, population/context tables, coverage and infrastructure imports, directed routing | Selected source assets and a qualified Linux environment; national completeness is not established | [Foundation](docs/foundation-runtime.md) |
+| [01 · Connectivity](docs/track-01-completion.md) | Mobile-performance import, compatible coverage comparisons, uncertainty and attributable reports | The public pilot uses network-agnostic Ookla tile means; carrier identity, verified RTT and complete population exposure remain unavailable | [Connectivity](docs/connectivity-runtime.md) |
+| [02 · Care access](docs/track-02-completion.md) | Hospital import, population origins, travel-time/access scenarios and local reports | Bounded hospital baseline; service capability, clinical readiness and complete GP/pharmacy access are not established | [Care access](docs/care-runtime.md) |
+| [03 · Emergency corridors](docs/track-03-completion.md) | Crash-source import, road-corridor analysis, ground-care access and aggregate sensitivity reports | Selected sources and scenarios; outputs do not establish emergency-call reliability or operational dispatch safety | [Corridors](docs/corridor-runtime.md) |
+| [04 · Disaster continuity](docs/track-04-completion.md) | Historical-fire import, exposure analysis, conditional infrastructure scenarios and local reports | Exposure and conditional loss remain separate from observed outages and empirical resilience validation | [Disasters](docs/disaster-runtime.md) |
+| [05 · Indoor reception](docs/track-05-completion.md) | Building/terrain import, entry-loss and allocation scenarios, native validation and reports | Scenario estimates; calibrated service scores remain unavailable without suitable indoor measurements | [Indoor scenarios](docs/indoor-runtime.md) |
+| [06 · Health outcomes](docs/track-06-completion.md) | Potentially preventable hospitalisation (PPH) import, exposure panels, staggered-adoption estimation, sensitivity analysis and verified reports | Estimator computation is qualified; the current public pilot is `not_estimable` and produces no causal effect | [Outcomes](docs/outcomes-runtime.md) |
 
-## Start
+## How it works
 
-The qualified platform is **Linux x86_64**. Provision the pinned native programs
-and create `runtime.local.json` as described in the runtime guide. Then:
+The `dhe` Rust CLI validates local inputs, enforces contracts and records the exact
+source, code and runtime identities used by a job. DuckDB Spatial, GDAL/PROJ and
+OSRM perform native spatial and routing operations. Outcome estimation uses an
+isolated, hash-pinned Python environment with ModernDiD.
+
+Source acquisition and runtime provisioning happen before analysis. Analytical
+commands require `--offline`; the qualified Linux runtime enforces the network
+boundary for the CLI and its child processes. Computation does not require a
+hosted GIS, public routing service or external LLM.
+
+Each successful run publishes a new immutable output directory containing the
+relevant Parquet/GeoParquet tables, canonical `bundle.json`, `manifest.json`, the
+original job and source/terms receipts. Report commands add inspectable Markdown,
+CSV and other module-specific outputs. Historical releases and results are
+preserved when sources, methods or runtime versions change.
+
+## Get started
+
+The qualified execution platform is **Linux x86_64 with seccomp support**. Rust is
+pinned in [rust-toolchain.toml](rust-toolchain.toml); native component versions and
+installation requirements are in the [foundation runtime guide](docs/foundation-runtime.md).
+macOS and Windows execution have not been qualified.
+
+### Build and check the contracts
+
+From a machine with Git and a Rustup-managed toolchain:
 
 ```sh
+git clone --recurse-submodules https://github.com/edithatogo/digitalequity.git
+cd digitalequity
 cargo fetch --locked
 cargo build --locked --offline --release
+target/release/dhe --help
 target/release/dhe contracts validate --fixture minimal
-target/release/dhe --runtime runtime.local.json --offline manifest verify --input /absolute/output/manifest.json
-target/release/dhe --runtime runtime.local.json --offline run --job fixtures/foundation/runtime/job.json --output /absolute/new/output
 ```
 
-The job names its local assets, exact terms and hashes. Successful runs produce
-physical tables, `bundle.json`, `manifest.json`, the original job and inherited
-source/terms receipts. Output directories are immutable. Changed sources, missing
-terms, stale dependencies or incompatible native pins cause verification failure.
+The contract fixture is synthetic and does not require downloaded research data.
+Fetching dependencies is a provisioning step; the subsequent build uses the
+lockfile and local cache.
 
-The [qualification drivers](tests/) exercise the actual native stack with fixed
-answers and failure cases. Rust orchestrates production analysis. Track 06 uses
-a pinned Python archive decoder and an isolated established statistical
-implementation; their exact bytes and dependency closure are verified before
-offline execution.
+### Run a synthetic local job
 
-## Qualified scope
+First provision the native tools and create a reviewed `runtime.local.json` using
+the [runtime guide](docs/foundation-runtime.md#build-and-provision). From the
+repository root, validate that environment and run the included synthetic job:
 
-The first real-source checks are bounded Queensland/Far North Queensland samples.
-The first empirical connectivity result covers 11 whole Ookla 2025 Q1 tiles intersecting Brinsmead SA2. It is network-agnostic mean screening; verified RTT, independent people and complete population exposure remain unknown. National completeness, clinical facility capability and causal health effects are not established. PHN/PHA/ADII
-provider-specific assets, complete standardized carrier tiers, real ASGS2026
-inputs and the analytical-track sources retain their separate admission gates.
-macOS and Windows runtime execution remain unqualified.
+```sh
+target/release/dhe --runtime runtime.local.json --offline manifest verify
 
-The first care-access report selects two 2021 population supports and Cairns Hospital from five qualified hospital locations. It does not enumerate either full reporting SA1. The admitted carrier-legacy map cannot supply compatible standard tiers, so the 94 selected residents remain coverage-unknown; zero known joint flags is not evidence of no concern. Source dates, unknown facility readiness and conditional sharing remain explicit.
+target/release/dhe --runtime runtime.local.json --offline \
+  run --job fixtures/foundation/runtime/job.json \
+  --output ../dhe-runs/foundation-example
 
-The first disaster pilot uses 15 admitted historical fire features and 117 predetermined objects: two native origins, five hospital-ground points and 110 directed road rows. No object intersects those features; the two source populations remain 94 and observed zero. Mobile/ground/joint loss, duration and person-hours remain unassessed. This is selected historical exposure, not a validated outage or regional safety claim.
+target/release/dhe --runtime runtime.local.json --offline \
+  manifest verify --input ../dhe-runs/foundation-example/manifest.json
+```
 
-The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*`, `TRACK-01-PR-*` and `TRACK-02-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.
+Choose a new output directory for each run; existing outputs are never replaced.
+For analytical work, use the module guide above to prepare jobs with admitted
+local assets, exact source/terms hashes and verified dependency bundles. The
+[outcome guide](docs/outcomes-runtime.md) documents the additional Python runtime,
+frozen design and `outcomes import`, `panel`, `estimate` and `report` commands.
 
-### Track 06 outcome workflow
+## Interpreting results
 
-[Track 06 completion and evidence](docs/track-06-completion.md) cover all four offline commands, 31 import/panel cases, 17 native analysis cases, 19 report cases and the separate public report qualification. The public pilot preserves 14 observations and 14 unknown exposures; it returns `not_estimable` and no causal effect. The numerical method and its assumptions remain explicit in the [estimator guide](docs/outcomes-estimator.md).
+Every result should be read with its population, period, native geography,
+denominator, evidence coverage and uncertainty. Missing or suppressed values do
+not become zero, and intersecting a coarse health dataset with smaller polygons
+does not create finer health observations.
+
+The current Cairns outcome pilot contains **14 annual PPH rate observations** for
+two SA3s across 2017–18 to 2023–24. All 14 exposure records remain unknown: the
+admitted infrastructure evidence does not establish actual commissioning dates,
+complete treatment/control inventories or adequate independent comparisons. The
+pipeline therefore returns **`not_estimable`** with an empty effect table. This
+cannot be interpreted as a demonstrated null effect. See the
+[design and interpretation guide](docs/outcomes-design.md) and
+[remaining empirical prerequisites](conductor/archive/track_06_intervention_outcomes_20261214/follow-ons.md).
+
+Source-specific scientific and governance limits remain part of the result.
+Clinical benefit, service readiness and community acceptance are not established
+by software qualification. The [product guidelines](conductor/product-guidelines.md)
+explain the reporting and Aboriginal and Torres Strait Islander data-governance
+boundaries.
+
+## Data, provenance and licences
+
+The repository contains code, documentation, synthetic fixtures and compact
+verification evidence. Downloaded real source assets and real derived datasets
+remain outside Git. The [source register](conductor/sources.md) records acquisition
+routes, support, attribution and source-specific use/redistribution conditions.
+A public download does not imply unrestricted reuse; local report generation does
+not itself grant publication rights.
+
+The repository currently does not declare a code/documentation licence.
+Dependencies and source datasets retain their own terms; the
+[documented licensing policy](conductor/workflow.md#licences-and-attribution)
+keeps these permissions separate.
+
+## Development and evidence
+
+Changes follow the [project workflow](conductor/workflow.md) and
+[code style guidance](conductor/code_styleguides/general.md): define the affected
+contract, verify meaningful acceptance and refusal cases, record provenance and
+preserve historical receipts. Conductor is pinned as a development submodule;
+analytical execution does not depend on an AI agent.
+
+```sh
+cargo fmt --all -- --check
+cargo test --locked --offline --lib
+cargo clippy --locked --offline --all-targets -- -D warnings
+```
+
+[Contract CI](.github/workflows/contracts.yml) and
+[estimator CI](.github/workflows/outcomes-estimator.yml) check software and numerical
+behaviour. Complete native source/spatial/report qualification has separate
+[drivers](tests/) and [receipts](conductor/verification/); hosted CI does not replace
+those checks.
+
+Further reading: [architecture](conductor/architecture.md),
+[canonical contracts](conductor/contracts.md),
+[track archive](conductor/archive/index.md),
+[Track 06 final review](docs/reviews/track-06-archive-review.md) and
+[active track registry](conductor/tracks.md).
