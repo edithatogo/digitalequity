@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "phase": "TRACK-06-P2",
+  "binary": {
+    "path": "/tmp/digitalequity-track06/p2-qualified-dhe",
+    "sha256": "5e2b3ff8ecef7474b50db5ae32d7365491ab029bd4243a4f68436d81ba139bc4"
+  },
+  "runtime": {
+    "path": "/tmp/digitalequity-track06/runtime.imports.json",
+    "sha256": "7911bccd3fa08f9cfce80852f28c4a8334c49c33dcb56c52a12337aaaecaa332"
+  },
+  "qualified_source_files": [
+    {
+      "path": "src/outcomes_import.rs",
+      "sha256": "752bb1793e05671d2e7af505984a8e2de65c90bc6acb2868d7670fbd31d71e6b"
+    },
+    {
+      "path": "src/outcomes_panel.rs",
+      "sha256": "0a13a73f6e494e7a9df6737d0c95929689d06a71e0db8d2cdd25f2fd675fac38"
+    },
+    {
+      "path": "tools/outcomes_source_extract.py",
+      "sha256": "2c548d328b02bf53ad83d5df8cb5d285d162816d3c633d1dd5a38be4b041d93b"
+    },
+    {
+      "path": "tests/qualify_outcomes_import.py",
+      "sha256": "5470021253fb46123969b0da14ab6aad72fe2acd0f430a739b74c987f3d5cb1f"
+    },
+    {
+      "path": "docs/outcomes-sources.md",
+      "sha256": "a96589e354575aeddd3c684fd0ded9ba29ecc9394c87bd7b274ea7baefc7b4c4"
+    }
+  ],
+  "native_qualification": {
+    "path": "/tmp/digitalequity-track06/p2-native-final/qualification.json",
+    "sha256": "2de54adf01886008b7534ef0ba30aa41d0e798cb18a9ffd296873ad7e5ec7ae6",
+    "cases_passed": 23
+  },
+  "independent_review": {
+    "path": "/tmp/digitalequity-track06/review-p2-green/review-repros.json",
+    "sha256": "4ad13929f6d7103ab36682c8226706a25577a975a676480ceff6df8ee396c6db",
+    "findings_fixed": 3
+  },
+  "rust_library_tests": 211,
+  "format": "passed",
+  "clippy_all_targets_warnings_denied": "passed",
+  "public_import": {
+    "path": "/tmp/digitalequity-track06/p2-native-final/outputs/public_source/bundle.json",
+    "sha256": "0318416c1bf804cad340dbd07d95fba3b9d48baa77cbdc60f29983dbf0d65eec",
+    "outcome_rows": 42
+  },
+  "public_panel": {
+    "path": "/tmp/digitalequity-track06/public-panel/bundle.json",
+    "sha256": "79000a0942744971ec2b86cb12cd2d426f2eadb26c340dceb142e79e82d12101",
+    "manifest_sha256": "62673ed8209c2c646ab39cefa71af645aacd2517f113124d6a6315a75c4d8021",
+    "run_id": "dhe_b5d602227e9c2decc61403383f1ddf90a3edc3f6c9fe3d835997705b1f72a55d",
+    "outcome_rows": 14,
+    "exposure_rows": 14,
+    "native_units": 2,
+    "financial_years": 7,
+    "inherited_mbsp_records": 5,
+    "exposure_status_counts": {
+      "unknown": 14
+    }
+  },
+  "limitations": [
+    "Empirical causal exposure unknown; no treatment or control inventory established.",
+    "PPH native annual SA3 support only; no fine-area health disaggregation.",
+    "Synthetic complete inventories qualify software behavior, not empirical causal validity."
+  ],
+  "source_admission": {
+    "path": "/tmp/digitalequity-track06/source-admission.json",
+    "sha256": "d4f49b134e6e2bc8a3098b6790e617c657fdb57fdcf100dd06f11895c7f73fbf"
+  }
+}

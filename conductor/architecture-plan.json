@@ -984,7 +984,7 @@
       "id": "TRACK-06-PR-2",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-2: Bounded imports and comparable panels",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-06-PR-1",
         "TRACK-00-PR-2",
@@ -1000,13 +1000,19 @@
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
+      ],
+      "verification_receipt": "verification/track-06/p2-completion.json",
+      "acceptance_status": "native_import_panel_and_real_bounded_source_passed",
+      "implemented_cli": [
+        "dhe outcomes import --manifest <path>",
+        "dhe outcomes panel --manifest <path>"
       ]
     },
     {
       "id": "TRACK-06-PR-3",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-3: Qualified exposure design and estimation",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-06-PR-2"
       ],

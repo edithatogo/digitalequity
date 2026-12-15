@@ -18,11 +18,14 @@
   "verification": {
     "status": "partial",
     "completed_slices": [
-      "TRACK-06-PR-1"
+      "TRACK-06-PR-1",
+      "TRACK-06-PR-2"
     ],
     "evidence": [
       "../../verification/track-06/p1-contracts.json",
-      "../../verification/track-06/p1-review-fix.json"
+      "../../verification/track-06/p1-review-fix.json",
+      "../../verification/track-06/p2-completion.json",
+      "../../verification/track-06/p2-provenance-fixes.json"
     ],
     "commands": [
       "cargo test --locked --offline --lib",
@@ -44,5 +47,5 @@
     "analytical_implementation_started": true
   },
   "implementation_authorization": "User requested complete Track06 with conductor-implement following Track05 review and archival.",
-  "active_slice": "TRACK-06-PR-2"
+  "active_slice": "TRACK-06-PR-3"
 }

@@ -1,0 +1,176 @@
+{
+  "binary": {
+    "path": "/tmp/digitalequity-track06/p2-provenance-qualified-dhe",
+    "sha256": "e2e2f068ea91a0dbe5349fdf7413b3a0141e971438f5b8ebf66aa03e0c0645ea"
+  },
+  "fixes": [
+    {
+      "behavior": "Selected empirical outcomes require exactly one verified direct outcomes-import producer, identical selected rows and original source receipt, current producer run identity, and hashed native source-selection record bindings. Source-only canonical fixtures remain synthetic.",
+      "id": "public_canonical_source_bypass"
+    },
+    {
+      "behavior": "Only synthetic treatment_inventory assets are accepted by outcomes-panel. Public ZIP/terms assets belong to their source-specific import job.",
+      "id": "unsupported_panel_assets"
+    },
+    {
+      "behavior": "Selected native areas require is_spatial=true and polygon geometry; valid nonspatial area rows cannot establish untreated controls.",
+      "id": "nonspatial_area_false_control"
+    }
+  ],
+  "independent_review": {
+    "path": "/tmp/digitalequity-track06/review-p2-provenance-green/qualification.json",
+    "sha256": "66a14418db41bdd102b52930fea4ed3d5956a1cbf1888153f0863b46f862f106"
+  },
+  "limitations": [
+    "Public operational timing and complete treatment inventory remain unavailable.",
+    "No empirical causal effect or new coverage-gain design is established."
+  ],
+  "native_cases_passed": 29,
+  "native_qualification": {
+    "path": "/tmp/digitalequity-track06/p2-provenance-final-v2/qualification.json",
+    "sha256": "119833a7edebc7a555b519641b7e5efae07362d544f73ad0676d596ccb2b4db3"
+  },
+  "original_assets_reverified": [
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/cairns-sa3-2021.geojson",
+      "sha256": "64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/copyright.html",
+      "sha256": "899843098c3d4f5de17e17c5dff97c207ea3613ab53d80e992d4e6edfc22fe5c",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/sa3-iteminfo.json",
+      "sha256": "510f865ed5a69b8612fc0049495862768ab767e44d73f51f32cc202bfdcad117",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/sa3-layer-iteminfo.json",
+      "sha256": "067b71993ea7c2a0dad6836c281bdf5be9fd9f45a78c9aa2081e09ffa31904f5",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/abs/sa3-layer.json",
+      "sha256": "da4ce0ff188ff3239a3b2b3252544c8b54d1e62365195ba8b56b91366f4efcc9",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/copyright.html",
+      "sha256": "a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/data-landing.html",
+      "sha256": "8f0b77a638ac76066448873a2d8cf2627d531e525f4ed5cf846cc744c3aba786",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/data-source.html",
+      "sha256": "c2ec5d2793ef907dd384b9403d44853c3d1c0ac2819ecfe31a586fa2a099d51d",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/geography.html",
+      "sha256": "851e024a96f12eabc9c3dd87aa67609831bdf62e1bfc2d022a9bbfff6bd10634",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/methods.html",
+      "sha256": "a74503e56871eb07acbefc58c1bdfc64004efe7f60e638077cdddd991db1b9d7",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/pph-2017-2024-csv.zip",
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/summary.html",
+      "sha256": "65c43051cad0af1538496a7540f53d9172b078e09c1ccb7ac90afc0a8f0905b7",
+      "unchanged": true
+    },
+    {
+      "path": "/tmp/digitalequity-track06/sources/aihw/suppression.html",
+      "sha256": "0283a0898b198c8179d84aac92d2abd83cd2d8624a6b609ec87a87055d4fbc66",
+      "unchanged": true
+    }
+  ],
+  "public_import": {
+    "outcome_rows": 42,
+    "path": "/tmp/digitalequity-track06/p2-provenance-final-v2/outputs/public_source/bundle.json",
+    "sha256": "d4bbe9e3e0e6a4cabdfe27ecca9c56b4cc353864d52545f1d963a78de4576b9c"
+  },
+  "public_panel": {
+    "exposure_rows": 14,
+    "financial_years": 7,
+    "inherited_mbsp_records": 5,
+    "manifest_sha256": "0158e1b3abc83487d117803f3d117810a7e8ceef2ee098b836cc5937ddc36e6b",
+    "native_units": 2,
+    "outcome_provenance": {
+      "admission": "qualified_outcomes_import",
+      "bundle_sha256": "d4bbe9e3e0e6a4cabdfe27ecca9c56b4cc353864d52545f1d963a78de4576b9c",
+      "empirical": true,
+      "run_id": "dhe_14ff6970d822a94eca3ac1e49a113407d19166e2ddccf110d9086069398b0e9a",
+      "selected_outcome_rows": 14,
+      "source_selection_sha256": "9d34a782be753a84c54401e7e1904c9b03f4b51f5d404c676cc4885f43d2ec03"
+    },
+    "outcome_rows": 14,
+    "path": "/tmp/digitalequity-track06/p2-provenance-final-v2/outputs/public_qualified_panel/bundle.json",
+    "previous_published_outcome_values_unchanged": true,
+    "run_id": "dhe_d58693f000fc10429d79b4a4ac51b358c9e460e6477b293aae633510a96dd8ba",
+    "sha256": "9d8d28620ee49de7362ac63324c77526bdd2ac35475b31f6c0b0f6bccb2ba70c",
+    "unknown_exposures": 14
+  },
+  "qualified_source_files": [
+    {
+      "path": "src/outcomes_panel.rs",
+      "sha256": "4a42ecf68b90ef5a81c4d8bfb2b636d5a67c31c25c0cbdffea3652eec4d2107a"
+    },
+    {
+      "path": "tests/qualify_outcomes_import.py",
+      "sha256": "83f58605aa2488b2daf5d294a02848b8e1b5499b8d18c3c489c4a2b803a01751"
+    }
+  ],
+  "review_red_cases": [
+    {
+      "path": "/tmp/digitalequity-track06/review-public-source-bypass/review-receipt.json",
+      "sha256": "c272fd8cd9e2cb170d43117985399fadb93c16cef935a308027222067e2f16bc"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/review-p2-nonspatial-area-red/review-receipt.json",
+      "sha256": "c27508b10e7050d7d7beadb6a9851b75447b1c7a8296f2ceb92a75752d632c7c"
+    }
+  ],
+  "runtime": {
+    "path": "/tmp/digitalequity-track06/runtime.imports.json",
+    "sha256": "7911bccd3fa08f9cfce80852f28c4a8334c49c33dcb56c52a12337aaaecaa332"
+  },
+  "schema_version": "outcomes-p2-review-fix-1",
+  "scope": "P2 admission corrections, qualified with a frozen shared binary that also includes P3 analysis. Historical P2 receipts and binaries are unchanged.",
+  "shared_native_gates": {
+    "build": {
+      "path": "/tmp/digitalequity-track06/p3-native-build.log",
+      "sha256": "85ec256dc852012fec58aa619d0358a0bcc95c0dd5d3bc679b2fa17e198528e2"
+    },
+    "clippy_all_targets_warnings_denied": {
+      "path": "/tmp/digitalequity-track06/p3-clippy.log",
+      "sha256": "8bef872de26eb516cc3d48f681c88c91d2be5d8a19f68d300336517bd10db4f3"
+    },
+    "library_tests": 226,
+    "scope": "Shared P2-fix plus P3 analysis build",
+    "tests": {
+      "path": "/tmp/digitalequity-track06/p3-rust-unit.log",
+      "sha256": "39a69d57283b1fd73139429abb8f9ffce2864dc87799aef0fa028ca2a37ee3ab"
+    }
+  },
+  "status": "passed",
+  "superseded_driver_attempt": {
+    "log": {
+      "path": "/tmp/digitalequity-track06/p2-provenance-final.log",
+      "sha256": "62bddf10d5d9fd2a701d6360cf842d963e77ae81515044fe9fb4cab57a72c6a3"
+    },
+    "reason": "Driver used Path.parent() rather than the parent property while rebinding the optional public-panel job. Corrected and all 29 cases rerun successfully; the native public import itself had passed."
+  }
+}
