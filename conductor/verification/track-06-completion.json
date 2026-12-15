@@ -1,0 +1,92 @@
+{
+  "schema_version": "conductor-track-completion-1",
+  "track_id": "track_06_intervention_outcomes_20261214",
+  "display_id": "TRACK-06",
+  "status": "completed",
+  "archived": false,
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "completion_scope": "Implemented and automatically reviewed bounded offline outcome workflow. No empirical causal effect or human scientific/community acceptance asserted.",
+  "phases": [
+    {
+      "id": "TRACK-06-PR-1",
+      "status": "completed",
+      "receipt": "track-06/p1-review-fix.json",
+      "pr": 26
+    },
+    {
+      "id": "TRACK-06-PR-2",
+      "status": "completed",
+      "receipt": "track-06/p2-requalification.json",
+      "pr": 27
+    },
+    {
+      "id": "TRACK-06-PR-3",
+      "status": "completed",
+      "receipt": "track-06/p3-requalification.json",
+      "pr": 28
+    },
+    {
+      "id": "TRACK-06-PR-4",
+      "status": "completed",
+      "receipt": "track-06/p4-completion.json",
+      "pr": 29
+    }
+  ],
+  "verification": {
+    "rust_library_tests": 232,
+    "clippy_all_targets_warnings_denied": "passed",
+    "format": "passed",
+    "estimator_tests": 14,
+    "native_import_panel_cases": 31,
+    "native_analysis_cases": 17,
+    "independent_group_time_values": 18,
+    "native_report_cases": 19,
+    "additional_public_report_cases": 1,
+    "package_distributions": 21,
+    "installed_wheel_payload_files_verified": 8309,
+    "runtime_files_verified": 9460
+  },
+  "source_and_build": {
+    "clean_source_commit": "0b3a01ef19cabca296e34e809e61c84264134ff9",
+    "source_tree": "a4ccf07989cf1c008920c38708c353575b84d308",
+    "matching_github_source_commit": "9d5378a654d427f1f125ad0b241eeb5bbb5215a4",
+    "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+    "build_source_dirty": false,
+    "receipt": {
+      "path": "conductor/verification/track-06/final-native-build.json",
+      "sha256": "67355c8aa0c5ca79751049ef3a57e2b4c7189782682001367681b028b741d4e0"
+    }
+  },
+  "public_result": {
+    "status": "not_estimable",
+    "empirical_causal_claim": false,
+    "outcome_rows": 14,
+    "unknown_exposures": 14,
+    "estimate_rows": 0,
+    "native_sa3s": 2,
+    "financial_years": 7,
+    "mbsp_source_records": 5,
+    "mbsp_records_within_selected_native_support": 0,
+    "qualified_independent_assignment_not_asserted": true,
+    "report_manifest": {
+      "path": "/tmp/digitalequity-track06/public-report-delivery/manifest.json",
+      "sha256": "2fa9b3df13c7b37812b6811729d14ab182e215005d8911f1bcda55b63a9b94fb"
+    },
+    "report_summary": {
+      "path": "/tmp/digitalequity-track06/public-report-delivery/report/summary.json",
+      "sha256": "7767d68241b60a1ffdbdbe564bc804ec4bf4b2b4e95a96b5c13ea8c0bce7f098"
+    },
+    "run_id": "dhe_56730e231c275fc63a918bcc2d93554889915d8b4ce643995564c4d1411d948f",
+    "source_recovery": "track-06/p2-source-recovery.json"
+  },
+  "interpretation_limits": [
+    "Actual commissioning dates and a complete treatment/control inventory are unavailable.",
+    "The bridge is intercept-only and requires unconditional parallel trends; cluster minima are not power or identification proof.",
+    "The public pilot cannot support a treatment, adoption or measured coverage-gain effect.",
+    "Native health support, suppression, published standardisation, source rights and governance limits remain intact.",
+    "Historical compact receipts survive; temporary raw outputs were replaced by explicit fresh qualification, not silently reconstructed."
+  ],
+  "delivery_status": "Local qualification complete; receiving revisions and checks are recorded by the linked pull requests and separate delivery receipts.",
+  "documentation": "../../docs/track-06-completion.md"
+}

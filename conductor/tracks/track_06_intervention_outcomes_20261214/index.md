@@ -1,16 +1,12 @@
 # TRACK-06 — Infrastructure interventions and outcomes
 
-**[~] In progress — implementation authorised.** Maps one-to-one to GAP-06.
+**[x] Completed.** Maps one-to-one to GAP-06. Track 06 has not been archived.
 
 - [Specification](spec.md)
-- [Four-slice implementation plan](plan.md)
+- [Four-slice completed plan](plan.md)
 - [Track metadata](metadata.json)
+- [Implementation and interpretation](../../../docs/track-06-completion.md)
+- [Completion receipt](../../verification/track-06-completion.json)
 - [Master track registry](../../tracks.md)
 
-Dependencies are TRACK-00 contract/data slices only. Outcome availability and causal identification are separate gates. P1 contracts and P2 bounded source/panel implementation are verified complete. P3 qualified estimation is verified complete; P4 reporting is active.
-
-- [P1 qualification](../../verification/track-06/p1-contracts.json)
-
-- [P2 source/panel qualification](../../verification/track-06/p2-completion.json)
-
-- [P3 estimation qualification](../../verification/track-06/p3-completion.json)
+P1 contracts, P2 bounded imports/panels, P3 qualified estimation and P4 reporting are verified complete. The public pilot remains `not_estimable` with 14 outcome observations, 14 unknown exposures and no causal effect. Engineering completion does not establish human scientific or community acceptance.

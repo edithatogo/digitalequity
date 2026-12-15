@@ -403,6 +403,17 @@ def main():
         real = read(public / "bundle.json")["tables"]["outcome_panel"]["rows"]
         assert len(real) == 42 and {r["area_code"] for r in real} == {"30601", "30602"}
         assert all(r["source_record"]["synthetic"] is False for r in real)
+        # A genuine source ZIP does not admit altered or unreviewed terms.
+        terms_job = read(args.public_job)
+        terms_asset = next(asset for asset in terms_job["assets"] if asset["role"] == "outcomes_original")
+        terms_path = Path(terms_asset["terms_path"])
+        if not terms_path.is_absolute(): terms_path = args.public_job.resolve().parent / terms_path
+        changed_terms = args.work / "unreviewed-copyright-snapshot.html"
+        changed_terms.write_bytes(terms_path.read_bytes() + b"\n<!-- Authored mutation for rejection qualification; not publisher content. -->\n")
+        terms_asset["terms_path"] = str(changed_terms)
+        run("altered_public_terms_bytes", terms_job, False, "source terms checksum mismatch")
+        terms_asset["receipt"]["terms_sha256"] = sha(changed_terms)
+        run("unreviewed_public_terms_snapshot", terms_job, False, "unqualified AIHW release or terms bytes")
         genuine_job = public_panel_job(public)
         if args.public_panel_job:
             genuine_job = read(args.public_panel_job)

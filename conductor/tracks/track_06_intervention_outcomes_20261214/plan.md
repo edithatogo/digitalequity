@@ -1,6 +1,6 @@
 # TRACK-06 execution plan
 
-**[~] In progress.** Four ordered implementation slices. The user authorised implementation after Track05 archival; all foundation prerequisites are accepted. Follow [the shared workflow](../../workflow.md).
+**[x] Completed.** Four ordered implementation slices. The user authorised implementation after Track05 archival; all foundation prerequisites are accepted. Follow [the shared workflow](../../workflow.md).
 
 ## Phase 1 — TRACK-06-PR-1: Panel and estimand contracts
 
@@ -26,7 +26,7 @@
 - [x] Task: Phase Verification & Checkpoint — review panel support and missingness, operational dates, temporal alignment and licences; retain the exact asset hashes and excluded-source reasons.
 
 
-**Checkpoint:** [P2 completion](../../verification/track-06/p2-completion.json) records 23 native cases, 211 Rust tests, three independently reproduced and fixed review findings, 42 public outcome observations, and the selected 14-row public panel with all exposures unknown. The subsequent [provenance review fixes](../../verification/track-06/p2-provenance-fixes.json) pass 29 native cases and prevent authored public rows, unsupported panel assets or missing native polygons from manufacturing qualified outcomes or controls. Original receipts are retained unchanged.
+**Checkpoint:** [P2 completion](../../verification/track-06/p2-completion.json) records 23 native cases, 211 Rust tests, three independently reproduced and fixed review findings, 42 public outcome observations, and the selected 14-row public panel with all exposures unknown. The subsequent [provenance review fixes](../../verification/track-06/p2-provenance-fixes.json) pass 29 native cases and prevent authored public rows, unsupported panel assets or missing native polygons from manufacturing qualified outcomes or controls. Original receipts are retained unchanged. [Fresh recovery qualification](../../verification/track-06/p2-requalification.json) passes 31 cases, including separate review of a newly acquired exact terms snapshot.
 
 ## Phase 3 — TRACK-06-PR-3: Qualified exposure design and estimation
 
@@ -46,11 +46,13 @@
 
 **Depends on:** TRACK-06-PR-3. **Base:** PR-3. **Inputs:** panels, eligibility and estimator receipts. **Outputs:** diagnostics, status-qualified estimates and local Markdown/HTML report.
 
-- [~] Task: Specify and execute focused pretrend, placebo-timing, exposure-threshold, outcome-lag and spatial-spillover checks; report sensitivity to geographic/measurement-regime and standardisation choices.
-- [ ] Task: Implement planned `dhe outcomes report --manifest <path>` with observed data support, causal-assumption limits, uncertainty, missingness, source/licence attribution and descriptive fallback when required.
-- [ ] Task: Verify local offline reproduction from frozen inputs; preserve suppression and prevent reconstruction by disaggregation or subtraction.
-- [ ] Task: Review patient-residence versus service-location interpretation, video/phone distinctions, pandemic/billing confounding and appropriate Indigenous-area governance before policy-grade conclusions.
-- [ ] Task: Phase Verification & Checkpoint — record reviewer disposition, commands, source/model hashes, numerical qualification and inference limitations; do not mark a data-limited result as a demonstrated null effect.
+- [x] Task: Specify and execute focused pretrend, placebo-timing, exposure-threshold, outcome-lag and spatial-spillover checks; report sensitivity to geographic/measurement-regime and standardisation choices.
+- [x] Task: Implement planned `dhe outcomes report --manifest <path>` with observed data support, causal-assumption limits, uncertainty, missingness, source/licence attribution and descriptive fallback when required.
+- [x] Task: Verify local offline reproduction from frozen inputs; preserve suppression and prevent reconstruction by disaggregation or subtraction.
+- [x] Task: Review patient-residence versus service-location interpretation, video/phone distinctions, pandemic/billing confounding and appropriate Indigenous-area governance before policy-grade conclusions.
+- [x] Task: Phase Verification & Checkpoint — record reviewer disposition, commands, source/model hashes, numerical qualification and inference limitations; do not mark a data-limited result as a demonstrated null effect.
+
+**Checkpoint:** [P4 completion](../../verification/track-06/p4-completion.json) records 19 native consumer cases plus the separately qualified public report, including multiline CSV round-trip, passive HTML, exact support/estimate binding and deterministic replay. The [track completion receipt](../../verification/track-06-completion.json) reconciles all four phases. Engineering is complete; the public result is non-estimable and no human scientific acceptance is asserted.
 
 ## Rollout and rollback
 
@@ -58,4 +60,4 @@ Merge the four slices in dependency order after review. Begin with source/panel 
 
 ## Foundation handoff — 15 December 2026
 
-TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track is in progress. Comparable outcomes, credible activation evidence and a qualified estimation design remain required; funding/completion is not treatment timing. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track is completed within its qualified operating envelope. Comparable outcomes, credible activation evidence and a qualified estimation design remain required; funding/completion is not treatment timing. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).

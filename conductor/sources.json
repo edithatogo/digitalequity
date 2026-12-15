@@ -1765,10 +1765,12 @@
       "track_ids": [
         "TRACK-06"
       ],
-      "source_admission_evidence": "verification/track-06/p2-source-admission.json",
-      "qualification_evidence": "verification/track-06/p2-provenance-fixes.json",
+      "source_admission_evidence": "verification/track-06/p2-source-recovery.json",
+      "qualification_evidence": "verification/track-06/p2-requalification.json",
       "asset_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
-      "historical_qualification_evidence": "verification/track-06/p2-completion.json"
+      "historical_qualification_evidence": "verification/track-06/p2-completion.json",
+      "prior_source_admission_evidence": "verification/track-06/p2-source-admission.json",
+      "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d"
     },
     {
       "id": "SRC-G06-AIHW-DEATHS",
@@ -1970,13 +1972,22 @@
     "selected_outcomes": 14,
     "unknown_exposures": 14
   },
-  "track_06_source_admission_evidence": "verification/track-06/p2-source-admission.json",
-  "track_06_panel_evidence": "verification/track-06/p2-provenance-fixes.json",
+  "track_06_source_admission_evidence": "verification/track-06/p2-source-recovery.json",
+  "track_06_panel_evidence": "verification/track-06/p2-requalification.json",
   "track_06_unadmitted_sources": [
     "PHIDU mortality panels: NC-SA terms and overlapping windows require separate admission",
     "MBS video/telephone joint geography-period cross-tab remains unverified, not proven absent",
     "Longitudinal measured coverage gain and measurement-regime bridges",
     "Complete public operational treatment/control inventory"
   ],
-  "track_06_panel_historical_evidence": "verification/track-06/p2-completion.json"
+  "track_06_panel_historical_evidence": "verification/track-06/p2-completion.json",
+  "track_06_prior_source_admission_evidence": "verification/track-06/p2-source-admission.json",
+  "track_06_current_analysis_evidence": "verification/track-06/p3-requalification.json",
+  "track_06_current_report_evidence": "verification/track-06/p4-completion.json",
+  "track_06_source_recovery": {
+    "original_assets_byte_identical": 6,
+    "new_html_snapshots": 7,
+    "lost_original_html_equality_not_asserted": true,
+    "new_terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5"
+  }
 }

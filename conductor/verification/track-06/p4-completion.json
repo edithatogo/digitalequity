@@ -1,0 +1,54 @@
+{
+  "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+  "build_commit": "0b3a01ef19cabca296e34e809e61c84264134ff9",
+  "build_source_dirty": false,
+  "components": [
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/p4-native-qualification.json",
+      "sha256": "d726157efeff5ad3db81926489bbb757cbd1597f7cf85b581f8c19520b1cd6a5"
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/public-report-qualification.json",
+      "sha256": "4bfc28da12c36449d518d3435dac465552066bacf5120da85573b17927a87b28"
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/final-build-qualification.json",
+      "sha256": "67355c8aa0c5ca79751049ef3a57e2b4c7189782682001367681b028b741d4e0"
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/estimator-qualification.json",
+      "sha256": "504413c6bff0fb170d581dd20aa2e4f7f2ab494d004f872c20d0bfa1f6c8d224"
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/runtime-files.json",
+      "sha256": "6d4faa946c1e03f96aae4b6e277a4dcfadbc99e59b0de2a3bcdd28a9733f3998"
+    }
+  ],
+  "estimator_tests_passed": 14,
+  "public_report": {
+    "assessment_status": "not_estimable",
+    "causal_estimates": 0,
+    "declared_clusters": 2,
+    "declared_units": 2,
+    "empirical_causal_claim": false,
+    "observations": 14,
+    "path": "/tmp/digitalequity-track06/p4-public-final/output",
+    "reasons": [
+      "comparison_eligibility_unestablished",
+      "never_treated_inventory_not_established",
+      "no_verified_treated_cohort",
+      "operational_timing_or_exposure_unknown",
+      "too_few_independent_clusters"
+    ],
+    "unknown_exposures": 14
+  },
+  "public_report_cases": 1,
+  "qualification_scope": "Engineering, provenance, computation and rendering qualification. No empirical causal effect, publication, local R execution or spreadsheet application execution is claimed.",
+  "recovered_failures": "The earlier temporary workspace reset erased the first native CSV failure evidence; source and test corrections were retained and all cases re-executed. A standalone public-check helper initially omitted --runtime during manifest verification; that invocation log is preserved and the complete corrected check passed in a new immutable output directory.",
+  "runtime_sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261",
+  "rust_tests_passed": 232,
+  "schema_version": "outcomes-native-report-complete-1",
+  "status": "passed",
+  "synthetic_pipeline_cases": 19,
+  "total_cases": 20
+}

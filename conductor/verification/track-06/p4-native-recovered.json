@@ -1,0 +1,306 @@
+{
+  "analysis_qualification_sha256": "afac3aa7fd54aaf479160913d2e6a1c49f4946550f3b76d30ba953ca78e70539",
+  "baseline_report": "/tmp/digitalequity-track06/p4-recovered/outputs/synthetic-baseline",
+  "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+  "cases": [
+    {
+      "case": "synthetic-baseline",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/synthetic-baseline.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/synthetic-baseline"
+      ],
+      "elapsed_seconds": 9.06839796800341,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "synthetic-replay",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/synthetic-replay.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/synthetic-replay"
+      ],
+      "elapsed_seconds": 9.491468180000084,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "bootstrap-report",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/bootstrap-report.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/bootstrap-report"
+      ],
+      "elapsed_seconds": 9.399691728998732,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "nonestimable",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/nonestimable.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/nonestimable"
+      ],
+      "elapsed_seconds": 9.018895121000241,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "narrowed-periods",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/narrowed-periods.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/narrowed-periods"
+      ],
+      "elapsed_seconds": 8.944077095002285,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "narrowed-units",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/narrowed-units.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/narrowed-units"
+      ],
+      "elapsed_seconds": 8.99049133600056,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "unmatched-subgroup-analysis",
+      "command": [
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/unmatched-subgroup-analysis.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/unmatched-subgroup-analysis",
+        "--design",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/unmatched-subgroup-design.json"
+      ],
+      "elapsed_seconds": 8.10287197699654,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "unmatched-subgroup-report",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/unmatched-subgroup-report.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/unmatched-subgroup-report"
+      ],
+      "elapsed_seconds": 9.044340577995172,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "passive-html",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/passive-html.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/passive-html"
+      ],
+      "elapsed_seconds": 9.485644686996238,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "missing-direct-dependency",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/missing-direct-dependency.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/missing-direct-dependency"
+      ],
+      "elapsed_seconds": 1.2491106640009093,
+      "expected": "reject",
+      "expected_reason": "qualified source provenance",
+      "status": "passed"
+    },
+    {
+      "case": "unselected-analysis-dependency",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/unselected-analysis-dependency.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/unselected-analysis-dependency"
+      ],
+      "elapsed_seconds": 3.2569721120016766,
+      "expected": "reject",
+      "expected_reason": "exactly one direct analysis producer",
+      "status": "passed"
+    },
+    {
+      "case": "wrong-analysis-binding",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/wrong-analysis-binding.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/wrong-analysis-binding"
+      ],
+      "elapsed_seconds": 1.1591820890025701,
+      "expected": "reject",
+      "expected_reason": "checksum mismatch",
+      "status": "passed"
+    },
+    {
+      "case": "wrong-producer",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/wrong-producer.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/wrong-producer"
+      ],
+      "elapsed_seconds": 3.221224348002579,
+      "expected": "reject",
+      "expected_reason": "outcome estimation producer",
+      "status": "passed"
+    },
+    {
+      "case": "missing-analysis-binding",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/missing-analysis-binding.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/missing-analysis-binding"
+      ],
+      "elapsed_seconds": 3.28491411399591,
+      "expected": "reject",
+      "expected_reason": "missing field",
+      "status": "passed"
+    },
+    {
+      "case": "unknown-report-option",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/unknown-report-option.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/unknown-report-option"
+      ],
+      "elapsed_seconds": 3.306045368000923,
+      "expected": "reject",
+      "expected_reason": "unknown field",
+      "status": "passed"
+    },
+    {
+      "case": "literal-panel",
+      "command": [
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/literal-panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/literal-panel"
+      ],
+      "elapsed_seconds": 8.253341023002577,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "literal-analysis",
+      "command": [
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/literal-analysis.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/literal-analysis",
+        "--design",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/literal-design.json"
+      ],
+      "elapsed_seconds": 28.672914454997226,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "literal-csv",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/literal-csv.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/literal-csv"
+      ],
+      "elapsed_seconds": 10.390169789003266,
+      "expected": "accept",
+      "expected_reason": null,
+      "status": "passed"
+    },
+    {
+      "case": "rehashed-count-tamper",
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06/p4-recovered/jobs/rehashed-count-tamper.json",
+        "--output",
+        "/tmp/digitalequity-track06/p4-recovered/outputs/rehashed-count-tamper"
+      ],
+      "elapsed_seconds": 4.779243395001686,
+      "expected": "reject",
+      "expected_reason": "canonical n_units differs",
+      "status": "passed"
+    }
+  ],
+  "counts": {
+    "passed": 19
+  },
+  "driver_sha256": "3d0a6da8d02e6cea860421f6310d08deec460f7087d3ff8a69b4090cc984c9f8",
+  "rehashed_tamper_started_from_genuine_producer": true,
+  "runtime_sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261",
+  "schema_version": "outcomes-native-report-1",
+  "scope": "Local consumer qualification; no publication or empirical causal claim.",
+  "spreadsheet_execution_tested": false,
+  "status": "passed"
+}

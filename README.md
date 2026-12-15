@@ -3,12 +3,16 @@
 **Track 00 is complete:** the local Rust foundation imports bounded source data,
 validates provenance, writes canonical Parquet/GeoParquet and runs native offline
 OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. **Tracks 00–05 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. **Track 04 is complete, reviewed and archived:** accepted contracts, a bounded historical-fire importer, native exposure/conditional analysis and independently qualified local reports. **Track 05 is complete, reviewed and archived:** bounded building/terrain imports, frozen indoor entry-loss/allocation scenarios, independent native validation and attributable local reports. Calibrated service scores remain null because suitable indoor measurements are unavailable. Track 06 remains planned.
+passed on 15 December 2026. **Tracks 00–05 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. **Track 04 is complete, reviewed and archived:** accepted contracts, a bounded historical-fire importer, native exposure/conditional analysis and independently qualified local reports. **Track 05 is complete, reviewed and archived:** bounded building/terrain imports, frozen indoor entry-loss/allocation scenarios, independent native validation and attributable local reports. Calibrated service scores remain null because suitable indoor measurements are unavailable. **Track 06 is complete:** accepted outcome contracts, bounded PPH imports, native exposure panels, qualified staggered-adoption estimation and independently verified local reports. The public pilot remains not estimable, with no causal effect claimed.
 
 - [Track 04 review fixes and archive](docs/reviews/track-04-archive-review.md)
 - [Track 04 completion and qualified local reports](docs/track-04-completion.md)
 - [Track 05 completion and public pilot](docs/track-05-completion.md)
 - [Track 05 offline runtime](docs/indoor-runtime.md)
+- [Track 06 offline outcome workflow](docs/outcomes-runtime.md)
+- [Track 06 admitted outcome sources](docs/outcomes-sources.md)
+- [Track 06 frozen design and interpretation](docs/outcomes-design.md)
+- [Track 06 established estimator qualification](docs/outcomes-estimator.md)
 - [Disaster CLI and reproducibility guide](docs/disaster-runtime.md)
 - [Admitted historical-fire source](docs/track-04-sources.md)
 - [Track 03 verified receiving delivery](conductor/verification/track-03-delivery-20261215.json)
@@ -64,8 +68,10 @@ source/terms receipts. Output directories are immutable. Changed sources, missin
 terms, stale dependencies or incompatible native pins cause verification failure.
 
 The [qualification drivers](tests/) exercise the actual native stack with fixed
-answers and failure cases. Python is used for development qualification and
-public acquisition helpers; it is not the production analytical runtime.
+answers and failure cases. Rust orchestrates production analysis. Track 06 uses
+a pinned Python archive decoder and an isolated established statistical
+implementation; their exact bytes and dependency closure are verified before
+offline execution.
 
 ## Qualified scope
 
@@ -80,3 +86,7 @@ The first care-access report selects two 2021 population supports and Cairns Hos
 The first disaster pilot uses 15 admitted historical fire features and 117 predetermined objects: two native origins, five hospital-ground points and 110 directed road rows. No object intersects those features; the two source populations remain 94 and observed zero. Mobile/ground/joint loss, duration and person-hours remain unassessed. This is selected historical exposure, not a validated outage or regional safety claim.
 
 The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*`, `TRACK-01-PR-*` and `TRACK-02-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.
+
+### Track 06 outcome workflow
+
+[Track 06 completion and evidence](docs/track-06-completion.md) cover all four offline commands, 31 import/panel cases, 17 native analysis cases, 19 report cases and the separate public report qualification. The public pilot preserves 14 observations and 14 unknown exposures; it returns `not_estimable` and no causal effect. The numerical method and its assumptions remain explicit in the [estimator guide](docs/outcomes-estimator.md).

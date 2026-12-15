@@ -1,0 +1,64 @@
+{
+  "analysis_bundle_sha256": "397d7bff6b9f9e14fdbd72224edce2e100191c272127a0c77c42b5c55538b9a4",
+  "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+  "cases": 1,
+  "causal_estimates": 0,
+  "command": [
+    "/tmp/digitalequity-track06/dhe-final-qualified",
+    "--runtime",
+    "/tmp/digitalequity-track06/runtime.analysis.json",
+    "--offline",
+    "outcomes",
+    "report",
+    "--manifest",
+    "/tmp/digitalequity-track06/p4-public-final/job.json",
+    "--output",
+    "/tmp/digitalequity-track06/p4-public-final/output"
+  ],
+  "declared_clusters": 2,
+  "declared_units": 2,
+  "driver_sha256": "5a7a2054a9fd8f566e532689c642dad83987a38e2406f00e3e9105f5b30da7e9",
+  "empirical_causal_claim": false,
+  "files": [
+    {
+      "path": "/tmp/digitalequity-track06/p4-public-final/output/report/estimates.csv",
+      "sha256": "aee7982f3cffdf6ae4c1da8a479413f9bddd3f00e447fbb90342072667d254d6"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/p4-public-final/output/report/outcomes.csv",
+      "sha256": "cd978acf14243d36a75648600593dcea23756271b8e6727d055c9ff2cc85e27e"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/p4-public-final/output/report/report.html",
+      "sha256": "e0d7071d3c90ce3384a4e2675873471fb8d8e9cb302fd7675be24ce1c0d4cfee"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/p4-public-final/output/report/report.md",
+      "sha256": "459d8f4564bd430fb9fadb3291333d8ea82cff420d41507c9fbdbacec937335c"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/p4-public-final/output/report/source-licences.json",
+      "sha256": "58da5ace76b9d54087ebaabf1ddccf485aa778f0f4d9c1dd9b1a31dcdda9d278"
+    },
+    {
+      "path": "/tmp/digitalequity-track06/p4-public-final/output/report/summary.json",
+      "sha256": "e883fb7107b0d13454d6b76fbefaf668e0da24146f91176f0768f53b090c2855"
+    }
+  ],
+  "observations": 14,
+  "publication_performed": false,
+  "reasons": [
+    "comparison_eligibility_unestablished",
+    "never_treated_inventory_not_established",
+    "no_verified_treated_cohort",
+    "operational_timing_or_exposure_unknown",
+    "too_few_independent_clusters"
+  ],
+  "report_output": "/tmp/digitalequity-track06/p4-public-final/output",
+  "runtime_sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261",
+  "schema_version": "outcomes-native-public-report-1",
+  "shared_driver_sha256": "3d0a6da8d02e6cea860421f6310d08deec460f7087d3ff8a69b4090cc984c9f8",
+  "status": "passed",
+  "summary_sha256": "e883fb7107b0d13454d6b76fbefaf668e0da24146f91176f0768f53b090c2855",
+  "unknown_exposures": 14
+}

@@ -1,0 +1,568 @@
+{
+  "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+  "cases": [
+    {
+      "case": "baseline",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/baseline.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/baseline"
+      ],
+      "elapsed_seconds": 4.929468241003633,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "baseline_repeat",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/baseline_repeat.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/baseline_repeat"
+      ],
+      "elapsed_seconds": 4.830133315001149,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "blank_without_flag",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/blank_without_flag.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/blank_without_flag"
+      ],
+      "elapsed_seconds": 1.6110471420033718,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "negative_count",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/negative_count.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/negative_count"
+      ],
+      "elapsed_seconds": 1.7677412909979466,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "fractional_count",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/fractional_count.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/fractional_count"
+      ],
+      "elapsed_seconds": 1.6819553750028717,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "bad_period",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/bad_period.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/bad_period"
+      ],
+      "elapsed_seconds": 1.6723500809966936,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "bad_flag",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/bad_flag.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/bad_flag"
+      ],
+      "elapsed_seconds": 1.6432669569985592,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "duplicate_measure",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/duplicate_measure.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/duplicate_measure"
+      ],
+      "elapsed_seconds": 1.4588433310054825,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "changed_geography",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/changed_geography.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/changed_geography"
+      ],
+      "elapsed_seconds": 1.5153651789951255,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "suppressed_numerator_visible_rate",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/suppressed_numerator_visible_rate.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/suppressed_numerator_visible_rate"
+      ],
+      "elapsed_seconds": 4.361211538998759,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "known_complete_inventory",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/known_complete_inventory.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/known_complete_inventory"
+      ],
+      "elapsed_seconds": 5.7337017729951185,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "unknown_panel_asset_role",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/unknown_panel_asset_role.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/unknown_panel_asset_role"
+      ],
+      "elapsed_seconds": 2.193965897997259,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "nonspatial_area_import",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/nonspatial_area_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/nonspatial_area_import"
+      ],
+      "elapsed_seconds": 4.957017004999216,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "nonspatial_area_cannot_be_control",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/nonspatial_area_cannot_be_control.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/nonspatial_area_cannot_be_control"
+      ],
+      "elapsed_seconds": 2.245633065002039,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "missing_inventory",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/missing_inventory.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/missing_inventory"
+      ],
+      "elapsed_seconds": 5.943326476000948,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "false_absence_rejected",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/false_absence_rejected.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/false_absence_rejected"
+      ],
+      "elapsed_seconds": 2.1666821249964414,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "regime_substitution_rejected",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/regime_substitution_rejected.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/regime_substitution_rejected"
+      ],
+      "elapsed_seconds": 2.1843865039991215,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "unlocated_import",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/unlocated_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/unlocated_import"
+      ],
+      "elapsed_seconds": 4.2086283169992385,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "unlocated_event_remains_unknown",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/unlocated_event_remains_unknown.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/unlocated_event_remains_unknown"
+      ],
+      "elapsed_seconds": 5.317947564995848,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "later_interval_import",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/later_interval_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/later_interval_import"
+      ],
+      "elapsed_seconds": 4.184321672000806,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "later_interval_count_is_bounded",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/later_interval_count_is_bounded.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/later_interval_count_is_bounded"
+      ],
+      "elapsed_seconds": 5.711881140006881,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "funded_only_import",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/funded_only_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/funded_only_import"
+      ],
+      "elapsed_seconds": 4.259026595995238,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "funded_only_panel",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/funded_only_panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/funded_only_panel"
+      ],
+      "elapsed_seconds": 5.259214874997269,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_cross_boundary_import",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/uncertain_cross_boundary_import.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/uncertain_cross_boundary_import"
+      ],
+      "elapsed_seconds": 4.05062990100123,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "uncertain_cross_boundary_panel",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/uncertain_cross_boundary_panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/uncertain_cross_boundary_panel"
+      ],
+      "elapsed_seconds": 5.407750602003944,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "public_source",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/public_source.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/public_source"
+      ],
+      "elapsed_seconds": 8.73669862900715,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "altered_public_terms_bytes",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/altered_public_terms_bytes.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/altered_public_terms_bytes"
+      ],
+      "elapsed_seconds": 0.8906533249974018,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "unreviewed_public_terms_snapshot",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "import",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/unreviewed_public_terms_snapshot.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/unreviewed_public_terms_snapshot"
+      ],
+      "elapsed_seconds": 1.7921607159951236,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "public_qualified_panel",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/public_qualified_panel.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/public_qualified_panel"
+      ],
+      "elapsed_seconds": 6.209954164005467,
+      "expected": "accept",
+      "status": "passed"
+    },
+    {
+      "case": "authored_public_outcomes_rejected",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/authored_public_outcomes_rejected.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/authored_public_outcomes_rejected"
+      ],
+      "elapsed_seconds": 1.2337950369983446,
+      "expected": "reject",
+      "status": "passed"
+    },
+    {
+      "case": "public_panel_is_not_import_producer",
+      "command": [
+        "/tmp/digitalequity-track06/dhe-final-qualified",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.imports.json",
+        "--offline",
+        "outcomes",
+        "panel",
+        "--manifest",
+        "/tmp/digitalequity-track06/p2-recovery-native/jobs/public_panel_is_not_import_producer.json",
+        "--output",
+        "/tmp/digitalequity-track06/p2-recovery-native/outputs/public_panel_is_not_import_producer"
+      ],
+      "elapsed_seconds": 1.8197238430002471,
+      "expected": "reject",
+      "status": "passed"
+    }
+  ],
+  "counts": {
+    "passed": 31
+  },
+  "runtime_sha256": "0c6963ebb806c4b4a3eb5960e539dcc00b4f36b992f9af68a101cee5ef5661b2",
+  "status": "passed"
+}

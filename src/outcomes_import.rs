@@ -17,7 +17,12 @@ use std::{
 
 const ADAPTER: &str = "aihw_hpf76_sa3_v1";
 const RELEASE_SHA: &str = "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332";
-const TERMS_SHA: &str = "a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9";
+// Each snapshot is independently reviewed and remains an exact byte pin. The
+// recovery snapshot does not replace or imply equality with the original HTML.
+const TERMS_SHAS: [&str; 2] = [
+    "a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9",
+    "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+];
 const MEMBER_SHA: &str = "0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638";
 const METADATA_SHA: &str = "a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f";
 const SOURCE_NAME: &str =
@@ -150,7 +155,9 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         ensure!(
             asset.receipt["source_id"] == "AIHW_PPH_2017_2024"
                 && asset.receipt["sha256"] == RELEASE_SHA
-                && asset.receipt["terms_sha256"] == TERMS_SHA,
+                && asset.receipt["terms_sha256"]
+                    .as_str()
+                    .is_some_and(|hash| TERMS_SHAS.contains(&hash)),
             "unqualified AIHW release or terms bytes; review a new immutable source release explicitly"
         );
         ensure!(

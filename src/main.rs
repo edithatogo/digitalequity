@@ -70,7 +70,7 @@ enum Commands {
     /// Import bounded building/terrain assets for indoor reception scenarios.
     #[command(subcommand)]
     Indoor(IndoorCommand),
-    /// Admit native outcomes and build a qualified intervention panel.
+    /// Import outcomes, qualify panels, estimate effects and produce local reports.
     #[command(subcommand)]
     Outcomes(OutcomesCommand),
     /// Verify system-call denial in this process and an inherited child.
@@ -173,6 +173,7 @@ struct OutcomesJob {
 enum OutcomesCommand {
     Import(OutcomesJob),
     Panel(OutcomesJob),
+    Report(OutcomesJob),
     Estimate {
         #[arg(long)]
         design: PathBuf,
@@ -186,6 +187,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "outcomes-import" => dhe::outcomes_import::run(ctx),
         "outcomes-panel" => dhe::outcomes_panel::run(ctx),
         "outcomes-estimate" => dhe::outcomes_analysis::run(ctx),
+        "outcomes-report" => dhe::outcomes_report::run(ctx),
         "indoor-import" => dhe::indoor_import::run(ctx),
         "indoor-scenarios" => dhe::indoor_analysis::run(ctx),
         "indoor-validate" => dhe::indoor_validate::run(ctx),
@@ -475,6 +477,7 @@ fn main_result() -> Result<Value> {
             let (job, operation) = match command {
                 OutcomesCommand::Import(job) => (job, "outcomes-import"),
                 OutcomesCommand::Panel(job) => (job, "outcomes-panel"),
+                OutcomesCommand::Report(job) => (job, "outcomes-report"),
                 OutcomesCommand::Estimate { design, job } => {
                     verify_outcome_design_argument(&job.manifest, &design)?;
                     (job, "outcomes-estimate")

@@ -1,6 +1,6 @@
 # TRACK-06 — Infrastructure interventions and health outcomes
 
-Status: **[~] In progress — implementation authorised 15 December 2026.** This is GAP-06. P1 contracts and fixtures are qualified; later phases retain their own implementation and scientific gates. The requirements below originated in the architecture-approved bootstrap.
+Status: **[x] Completed — implementation authorised 15 December 2026.** This is GAP-06. P1 contracts and fixtures are qualified; later phases retain their own implementation and scientific gates. The requirements below originated in the architecture-approved bootstrap.
 
 ## Overview and research question
 

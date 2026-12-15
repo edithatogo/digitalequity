@@ -1,0 +1,86 @@
+{
+  "artifacts": [
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/final-rust-unit.log",
+      "sha256": "d93793a5d6e1e325e262037046b706f334c86d213e6df99cbc074af4e0427328",
+      "size": 20514
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/final-clippy.log",
+      "sha256": "998fe2159525833db30054c29c431216c7290e9dd3f7b82e443993538b2eec97",
+      "size": 133
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/final-native-build.log",
+      "sha256": "fc201e80b8283168ce1c376abab1436841300c320c668a470bb261ea88887a90",
+      "size": 132
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/final-build-metadata.txt",
+      "sha256": "2aa120d30dfdf8d18b26b36aedc7b4a4d19fbd1272b427972742b76e86cdb630",
+      "size": 766
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/estimator-qualification.json",
+      "sha256": "504413c6bff0fb170d581dd20aa2e4f7f2ab494d004f872c20d0bfa1f6c8d224",
+      "size": 1221
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/runtime-files.json",
+      "sha256": "6d4faa946c1e03f96aae4b6e277a4dcfadbc99e59b0de2a3bcdd28a9733f3998",
+      "size": 2979795
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/wheel-lock.json",
+      "sha256": "22bcef75a7f07829c2582cfc17e330cdc8b9de93d4818e60a9d1538f2f1348f2",
+      "size": 7903
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/track06-recovery-evidence/runtime.analysis.json",
+      "sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261",
+      "size": 2129232
+    },
+    {
+      "path": "/tmp/digitalequity-track06/dhe-final-qualified",
+      "sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+      "size": 45390104
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/digitalequity/src/outcomes_analysis.rs",
+      "sha256": "46cd7254e8cc305235c3f96e3e4cd3fe0a9d21669773aaacdfaf721db06d3cc4",
+      "size": 56676
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/digitalequity/src/outcomes_report.rs",
+      "sha256": "1458d3517f33845ff19520c78c454d0510221378d44601f7c0f8cadf5b7abd98",
+      "size": 32496
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/digitalequity/src/outcomes_import.rs",
+      "sha256": "74a2791e3b331cfaf621a076ec79b2b9d976ecd5e05cea2f35dc0152ed33f65c",
+      "size": 20455
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/digitalequity/tools/outcomes_estimator.py",
+      "sha256": "ab82b4ba4970fc2a024a9feab1c200c1d2286559b15225a2f151ae5e560084b4",
+      "size": 18872
+    },
+    {
+      "path": "/workspace/scratch/bb951971d7cd/digitalequity/requirements-outcomes.txt",
+      "sha256": "2f57e8d26dc092efe8c13ba86fbc4f6229aa134ce2277629904cd37addf3a07f",
+      "size": 2297
+    }
+  ],
+  "binary_path": "/tmp/digitalequity-track06/dhe-final-qualified",
+  "binary_sha256": "456dad6ada1194d077d7978ce3173b0b392d51d097a9c8502e90fbf99fe2f1c7",
+  "build_source_dirty": false,
+  "clippy": "all-targets -D warnings passed",
+  "estimator_tests_passed": 14,
+  "git_commit": "0b3a01ef19cabca296e34e809e61c84264134ff9",
+  "runtime_path": "/tmp/digitalequity-track06/runtime.analysis.json",
+  "runtime_sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261",
+  "rust_tests_passed": 232,
+  "schema_version": "outcomes-native-build-1",
+  "scope": "Clean final build after the reviewed exact AIHW terms hash addition; native P2/P4 cases use this frozen binary.",
+  "status": "passed"
+}
