@@ -142,6 +142,13 @@ def semantic_errors(bundle):
         missing = sum(o["population"] is None for o in selected)
         require(row["unknown_population_origins"] == missing, "missing population origin count differs from support")
         require(row["partial_known_population"] == known_population, "partial known population does not conserve origin mass")
+        # These independent quantities remain checkable with unknown population.
+        lower, upper = row["mobile_outage_duration_lower_s"], row["mobile_outage_duration_upper_s"]
+        require((lower is None) == (upper is None), "partial outage-duration bounds")
+        if lower is not None and upper is not None:
+            require(0 <= lower <= upper, "scenario outage duration bounds reversed")
+        if row["route_change_basis"] == "closures_only_same_static_graph" and row["mean_route_change_s"] is not None:
+            require(row["mean_route_change_s"] >= 0, "edge removal improved static shortest travel time")
         if missing:
             require(row["scenario_population"] is None, "missing population promoted to known total")
             continue
@@ -164,12 +171,6 @@ def semantic_errors(bundle):
                 require(max(0, ml + rl - total) <= jl <= min(ml, rl), "joint lower bound is not an intersection")
                 require(jl <= ju <= min(mu, ru), "joint upper bound is not an intersection")
                 require(max(mu - ml, ru - rl, ju - jl) <= row["unknown_population"], "uncertainty width exceeds declared unknown population")
-        lower, upper = row["mobile_outage_duration_lower_s"], row["mobile_outage_duration_upper_s"]
-        require((lower is None) == (upper is None), "partial outage-duration bounds")
-        if lower is not None:
-            require(0 <= lower <= upper, "scenario outage duration bounds reversed")
-        if row["route_change_basis"] == "closures_only_same_static_graph" and row["mean_route_change_s"] is not None:
-            require(row["mean_route_change_s"] >= 0, "edge removal improved static shortest travel time")
     return errors
 
 
@@ -202,6 +203,64 @@ class DisasterContracts(unittest.TestCase):
         value = deepcopy(self.fixture)
         value["tables"][name]["rows"][index].update(fields)
         return value
+
+    def missing_population_fixture(self):
+        value = deepcopy(self.fixture)
+        value["tables"]["population"]["rows"][0].update(
+            source_count=None, source_count_status="unknown", value_status="unknown")
+        for origin in value["tables"]["care_origin"]["rows"]:
+            origin.update(population=None, population_status="unknown")
+        value["tables"]["isolation_scenario"]["rows"] = value["tables"]["isolation_scenario"]["rows"][:1]
+        row = value["tables"]["isolation_scenario"]["rows"][0]
+        row.update(unknown_population_origins=3, partial_known_population=0)
+        fields = ["baseline_population", "scenario_population", "unknown_population", "comparable_route_population"]
+        fields += [prefix + "_" + bound for prefix in ["exposed_population", "mobile_loss", "ground_route_loss", "joint_isolation", "conditional_person_hours", "vulnerability_union"] for bound in ["lower", "upper"]]
+        for field in fields:
+            row[field] = None
+            if row[field + "_status"] != "not_applicable":
+                row[field + "_status"] = "unknown"
+        return value
+
+    def test_validity_instants_accept_subseconds_and_offsets(self):
+        for start in ["2026-07-01T00:00:00Z", "2026-07-01T10:00:00+10:00"]:
+            value = self.changed("infrastructure_dependency", valid_from=start, valid_to="2026-07-01T00:00:00.500Z")
+            self.assertEqual(semantic_errors(value), [])
+
+    def test_validity_instants_reject_equivalent_and_reversed_endpoints(self):
+        for start, end in [
+            ("2026-07-01T00:00:00Z", "2026-07-01T10:00:00+10:00"),
+            ("2026-07-01T00:00:00.500Z", "2026-07-01T00:00:00Z"),
+            ("2026-07-01T00:00:01Z", "2026-07-01T10:00:00+10:00"),
+        ]:
+            value = self.changed("infrastructure_dependency", valid_from=start, valid_to=end)
+            self.assertIn("dependency validity is reversed", semantic_errors(value))
+
+    def test_missing_population_preserves_valid_independent_duration(self):
+        for lower, upper in [(3600, 7200), (0, 0), (None, None)]:
+            value = self.missing_population_fixture()
+            row = value["tables"]["isolation_scenario"]["rows"][0]
+            for field, bound in [("mobile_outage_duration_lower_s", lower), ("mobile_outage_duration_upper_s", upper)]:
+                row[field], row[field + "_status"] = bound, "unknown" if bound is None else "estimated"
+            self.assertEqual(self.row_errors("isolation_scenario", row), [])
+            self.assertEqual(semantic_errors(value), [])
+
+    def test_missing_population_cannot_bypass_duration_bounds(self):
+        for lower, upper, message in [
+            (7200, 3600, "scenario outage duration bounds reversed"),
+            (3600, None, "partial outage-duration bounds"),
+            (None, 7200, "partial outage-duration bounds"),
+        ]:
+            with self.subTest(lower=lower, upper=upper):
+                value = self.missing_population_fixture()
+                row = value["tables"]["isolation_scenario"]["rows"][0]
+                for field, bound in [("mobile_outage_duration_lower_s", lower), ("mobile_outage_duration_upper_s", upper)]:
+                    row[field], row[field + "_status"] = bound, "unknown" if bound is None else "estimated"
+                self.assertIn(message, semantic_errors(value))
+
+    def test_missing_population_does_not_skip_static_route_monotonicity(self):
+        value = self.missing_population_fixture()
+        value["tables"]["isolation_scenario"]["rows"][0]["mean_route_change_s"] = -1
+        self.assertIn("edge removal improved static shortest travel time", semantic_errors(value))
 
     def test_owned_definitions_do_not_replace_shared_contracts(self):
         self.assertFalse(set(self.shared["$defs"]) & set(self.extension["$defs"]))

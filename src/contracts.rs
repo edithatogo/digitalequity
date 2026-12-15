@@ -413,21 +413,26 @@ pub fn validate(bundle: &Value) -> Result<()> {
                 ("observed_start", "observed_end"),
             ] {
                 if let (Some(a), Some(b)) = (row[start].as_str(), row[end].as_str()) {
-                    let increasing = if start == "observed_start" {
-                        let first = chrono::DateTime::parse_from_rfc3339(a)?;
-                        let last = chrono::DateTime::parse_from_rfc3339(b)?;
-                        if name == "crash_event"
-                            && row["time_basis"] == "source_timestamp"
-                            && row["period_type"] == "instant"
-                            && row["date_precision"] == "second"
-                        {
-                            last == first
+                    // Shared validity fields are dates; dependency validity is
+                    // timestamped. Text ordering loses subsecond/offset meaning.
+                    let increasing =
+                        if schema()["$defs"][name]["properties"][start]["format"] == "date" {
+                            chrono::NaiveDate::parse_from_str(b, "%Y-%m-%d")?
+                                > chrono::NaiveDate::parse_from_str(a, "%Y-%m-%d")?
                         } else {
-                            last > first
-                        }
-                    } else {
-                        b > a
-                    };
+                            let first = chrono::DateTime::parse_from_rfc3339(a)?;
+                            let last = chrono::DateTime::parse_from_rfc3339(b)?;
+                            if start == "observed_start"
+                                && name == "crash_event"
+                                && row["time_basis"] == "source_timestamp"
+                                && row["period_type"] == "instant"
+                                && row["date_precision"] == "second"
+                            {
+                                last == first
+                            } else {
+                                last > first
+                            }
+                        };
                     ensure!(increasing, "{name}: invalid half-open date interval");
                 }
             }
@@ -1534,6 +1539,52 @@ mod tests {
         let bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
         validate(&bundle).unwrap();
     }
+
+    #[test]
+    fn validity_timestamps_compare_instants_with_subseconds_and_offsets() {
+        for start in ["2026-07-01T00:00:00Z", "2026-07-01T10:00:00+10:00"] {
+            let mut bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+            let row = &mut bundle["tables"]["infrastructure_dependency"]["rows"][0];
+            row["valid_from"] = json!(start);
+            row["valid_to"] = json!("2026-07-01T00:00:00.500Z");
+            validate(&bundle).unwrap();
+        }
+    }
+
+    #[test]
+    fn validity_timestamps_reject_equivalent_and_reversed_instants() {
+        for (start, end) in [
+            ("2026-07-01T00:00:00Z", "2026-07-01T10:00:00+10:00"),
+            ("2026-07-01T00:00:00.500Z", "2026-07-01T00:00:00Z"),
+            ("2026-07-01T00:00:01Z", "2026-07-01T10:00:00+10:00"),
+        ] {
+            let mut bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+            let row = &mut bundle["tables"]["infrastructure_dependency"]["rows"][0];
+            row["valid_from"] = json!(start);
+            row["valid_to"] = json!(end);
+            let error = validate(&bundle).unwrap_err().to_string();
+            assert!(error.contains("invalid half-open date interval"), "{error}");
+        }
+    }
+
+    #[test]
+    fn shared_validity_dates_remain_date_only_and_half_open() {
+        for table in ["area", "radio_site", "radio_transmitter", "facility"] {
+            for (end, valid) in [
+                ("2026-07-02", true),
+                ("2026-07-01", false),
+                ("2026-06-30", false),
+            ] {
+                let mut bundle =
+                    parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap();
+                let row = &mut bundle["tables"][table]["rows"][0];
+                row["valid_from"] = json!("2026-07-01");
+                row["valid_to"] = json!(end);
+                assert_eq!(validate(&bundle).is_ok(), valid, "{table}: {end}");
+            }
+        }
+    }
+
     #[test]
     fn instant_crash_support_is_distinct_from_half_open_calendar_support() {
         let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();

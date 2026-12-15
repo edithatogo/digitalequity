@@ -347,6 +347,24 @@ fn check_isolation(row: &Value, bundle: &Value, origins: &Index<'_>) -> Result<(
             "isolation facility version is absent"
         );
     }
+    // Duration and static-route ordering do not depend on population mass.
+    let dl = row["mobile_outage_duration_lower_s"].as_f64();
+    let du = row["mobile_outage_duration_upper_s"].as_f64();
+    ensure!(
+        dl.is_some() == du.is_some(),
+        "partial outage-duration bounds"
+    );
+    if let (Some(lower), Some(upper)) = (dl, du) {
+        ensure!(lower <= upper, "reversed outage-duration bounds");
+    }
+    if row["route_change_basis"] == "closures_only_same_static_graph"
+        && let Some(delta) = row["mean_route_change_s"].as_f64()
+    {
+        ensure!(
+            delta >= 0.0,
+            "closures improved the same static shortest route"
+        );
+    }
     if missing > 0 {
         for field in [
             "baseline_population",
@@ -412,24 +430,7 @@ fn check_isolation(row: &Value, bundle: &Value, origins: &Index<'_>) -> Result<(
             "uncertainty width exceeds unknown population"
         );
     }
-    let dl = row["mobile_outage_duration_lower_s"].as_f64();
-    let du = row["mobile_outage_duration_upper_s"].as_f64();
-    ensure!(
-        dl.is_some() == du.is_some(),
-        "partial outage-duration bounds"
-    );
-    if let (Some(lower), Some(upper)) = (dl, du) {
-        ensure!(lower <= upper, "reversed outage-duration bounds");
-    }
     optional_bounds(row, "conditional_person_hours", None)?;
-    if row["route_change_basis"] == "closures_only_same_static_graph"
-        && let Some(delta) = row["mean_route_change_s"].as_f64()
-    {
-        ensure!(
-            delta >= 0.0,
-            "closures improved the same static shortest route"
-        );
-    }
     Ok(())
 }
 
@@ -510,6 +511,100 @@ mod tests {
     }
     fn rejected(bundle: Value, message: &str) {
         assert!(validate(&bundle).unwrap_err().to_string().contains(message));
+    }
+
+    fn missing_population_fixture() -> Value {
+        let mut bundle = fixture();
+        let population = &mut bundle["tables"]["population"]["rows"][0];
+        population["source_count"] = Value::Null;
+        population["source_count_status"] = json!("unknown");
+        population["value_status"] = json!("unknown");
+        for origin in bundle["tables"]["care_origin"]["rows"]
+            .as_array_mut()
+            .unwrap()
+        {
+            origin["population"] = Value::Null;
+            origin["population_status"] = json!("unknown");
+        }
+        bundle["tables"]["isolation_scenario"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .truncate(1);
+        let row = &mut bundle["tables"]["isolation_scenario"]["rows"][0];
+        row["unknown_population_origins"] = json!(3);
+        row["partial_known_population"] = json!(0);
+        for field in [
+            "baseline_population",
+            "scenario_population",
+            "unknown_population",
+            "comparable_route_population",
+            "exposed_population_lower",
+            "exposed_population_upper",
+            "mobile_loss_lower",
+            "mobile_loss_upper",
+            "ground_route_loss_lower",
+            "ground_route_loss_upper",
+            "joint_isolation_lower",
+            "joint_isolation_upper",
+            "conditional_person_hours_lower",
+            "conditional_person_hours_upper",
+            "vulnerability_union_lower",
+            "vulnerability_union_upper",
+        ] {
+            row[field] = Value::Null;
+            if row[format!("{field}_status")] != "not_applicable" {
+                row[format!("{field}_status")] = json!("unknown");
+            }
+        }
+        bundle
+    }
+
+    fn with_duration(mut bundle: Value, lower: Value, upper: Value) -> Value {
+        let row = &mut bundle["tables"]["isolation_scenario"]["rows"][0];
+        for (field, value) in [
+            ("mobile_outage_duration_lower_s", lower),
+            ("mobile_outage_duration_upper_s", upper),
+        ] {
+            row[format!("{field}_status")] = json!(if value.is_null() {
+                "unknown"
+            } else {
+                "estimated"
+            });
+            row[field] = value;
+        }
+        bundle
+    }
+
+    #[test]
+    fn missing_population_preserves_valid_independent_duration() {
+        for (lower, upper) in [
+            (json!(3600), json!(7200)),
+            (json!(0), json!(0)),
+            (Value::Null, Value::Null),
+        ] {
+            let bundle = with_duration(missing_population_fixture(), lower, upper);
+            crate::contracts::validate(&bundle).unwrap();
+        }
+    }
+
+    #[test]
+    fn missing_population_cannot_bypass_duration_bounds() {
+        for (lower, upper, message) in [
+            (json!(7200), json!(3600), "reversed outage-duration bounds"),
+            (json!(3600), Value::Null, "partial outage-duration bounds"),
+            (Value::Null, json!(7200), "partial outage-duration bounds"),
+        ] {
+            let bundle = with_duration(missing_population_fixture(), lower, upper);
+            let error = crate::contracts::validate(&bundle).unwrap_err().to_string();
+            assert!(error.contains(message), "{error}");
+        }
+    }
+
+    #[test]
+    fn missing_population_cannot_skip_independent_route_monotonicity() {
+        let mut bundle = missing_population_fixture();
+        bundle["tables"]["isolation_scenario"]["rows"][0]["mean_route_change_s"] = json!(-1);
+        rejected(bundle, "closures improved the same static shortest route");
     }
 
     #[test]
