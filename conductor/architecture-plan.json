@@ -762,7 +762,7 @@
       "id": "TRACK-04-PR-1",
       "track_id": "TRACK-04",
       "title": "TRACK-04-PR-1: Hazard, outage and scenario contracts",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "GATE-ARCH-01",
         "TRACK-00-PR-1"
@@ -772,13 +772,17 @@
       "inputs_outputs_reference": "tracks/track_04_disaster_continuity_20261214/plan.md \u2014 1 \u2014 TRACK-04-PR-1: Hazard, outage and scenario contracts",
       "proposed_cli": [
         "dhe disaster validate-contracts --fixture continuity-small"
+      ],
+      "verification": "verification/track-04/p1-contracts.json",
+      "implemented_cli": [
+        "dhe contracts validate --fixture disaster-continuity-small"
       ]
     },
     {
       "id": "TRACK-04-PR-2",
       "track_id": "TRACK-04",
       "title": "TRACK-04-PR-2: One bounded hazard import and source-admission receipts",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-04-PR-1",
         "TRACK-00-PR-2",
@@ -790,13 +794,17 @@
       "proposed_cli": [
         "dhe disaster import-hazard --source ga-fire-history --release <receipt> --area-type <type> --area-code <code> --geography-version <version>",
         "dhe disaster import-outages --source <carrier-id> --release <receipt>"
+      ],
+      "verification": "verification/track-04/p2-hazard-import.json",
+      "implemented_cli": [
+        "dhe --offline disaster import-hazard --job <job.json> --output <new-directory>"
       ]
     },
     {
       "id": "TRACK-04-PR-3",
       "track_id": "TRACK-04",
       "title": "TRACK-04-PR-3: Exposure and conditional infrastructure scenarios",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-04-PR-2",
         "TRACK-00-PR-3",

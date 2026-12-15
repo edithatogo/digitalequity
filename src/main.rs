@@ -64,6 +64,9 @@ enum Commands {
     /// Import bounded crash evidence and qualify emergency-corridor scenarios.
     #[command(subcommand)]
     Corridor(CorridorCommand),
+    /// Import bounded hazards and calculate explicitly labelled continuity scenarios.
+    #[command(subcommand)]
+    Disaster(DisasterCommand),
     /// Verify system-call denial in this process and an inherited child.
     OfflineProbe,
     /// Emit the exact production envelope using unchanged shared row definitions.
@@ -129,6 +132,11 @@ enum CorridorCommand {
     Report(AnalyticalJob),
 }
 
+#[derive(Subcommand)]
+enum DisasterCommand {
+    ImportHazard(AnalyticalJob),
+}
+
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
         "abs-boundaries" => dhe::geography::run(ctx),
@@ -146,6 +154,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "corridor-import" => dhe::corridor_import::run(ctx),
         "corridor-analyse" => dhe::corridor_analysis::run(ctx),
         "corridor-report" => dhe::corridor_report::run(ctx),
+        "disaster-import-hazard" => dhe::hazard_import::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -357,6 +366,13 @@ fn main_result() -> Result<Value> {
                 CorridorCommand::ImportCrashes(job) => (job, "corridor-import"),
                 CorridorCommand::Analyse(job) => (job, "corridor-analyse"),
                 CorridorCommand::Report(job) => (job, "corridor-report"),
+            };
+            run(&job.job, &job.output, &cli.runtime, Some(operation))
+        }
+        Commands::Disaster(command) => {
+            ensure!(cli.offline, "--offline is required");
+            let (job, operation) = match command {
+                DisasterCommand::ImportHazard(job) => (job, "disaster-import-hazard"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

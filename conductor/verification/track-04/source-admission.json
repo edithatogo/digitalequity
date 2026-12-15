@@ -1,0 +1,269 @@
+{
+  "metadata_version": "1",
+  "track": "TRACK-04",
+  "scope": "Repository-safe source admission metadata; raw original features, source/terms snapshots and native evidence remain outside Git. Production acceptance is recorded separately from the earlier 50-check source qualification.",
+  "preservation_path_basis": "Relative to the separately preserved workspace/evidence collection, not repository paths.",
+  "acquisition_count_definition": "One original analytical EsriJSON response with 19 source features. Supporting metadata/count/IDs/terminal proofs and terms are provenance evidence. Native GeoPackages, 15 canonical features and audit outputs are prepared derivatives. The CC BY 4.0 legal text was reused unchanged from the Track03 capture and is not a new acquisition.",
+  "sources": [
+    {
+      "source_id": "GA_FIRE_HISTORY",
+      "source_release_id": "GA_FIRE_HISTORY_2020_25_FNQ_bf88fa2381a38e55",
+      "publisher": "Commonwealth of Australia (Geoscience Australia), with jurisdictional custodians; selected agency QPWS",
+      "landing_url": "https://digital.atlas.gov.au/pages/8b124790a8f54ccd9b3288288e21cfd2",
+      "evidence_url": "https://www.arcgis.com/sharing/rest/content/items/8f7e2ae98cdd40feacfc06e001615243/info/metadata/metadata.xml?format=default&output=html",
+      "retrieved_at": "2026-12-15T06:50:34.006733Z",
+      "release_label": "Historical Bushfire Extents2020–25; web service version1(2025), underlying geodatabase version4; layer3 Other States; bounded Queensland/Cairns-region query",
+      "sha256": "bf88fa2381a38e554fec247bee5452299665cfd64cc52c3cc31fd86d27621bb2",
+      "source_crs": "EPSG:4283",
+      "native_geography": "Source-native jurisdictional burnt-extent Polygon/MultiPolygon features; custodian state QLD (Queensland); GDA94 bbox intersection selection retaining whole features",
+      "native_resolution": "One source feature/revision, not proved one incident; native boundary positional accuracy and capture method unknown; source time precision unqualified",
+      "licence_name": "Creative Commons Attribution4.0 International (resource-specific)",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "terms_sha256": "ec27ee8cff537dba2947f190b17f50235d3f01fd680493e030208fc0cc928fd4",
+      "attribution": "Source: © Commonwealth of Australia Geoscience Australia, Historical Bushfire Extents2020–25, with Queensland custodian QPWS. CC BY4.0. Bounded selection and any datum conversion, exclusions or analytical changes must be identified. No endorsement implied.",
+      "receipt_status": "verified_asset",
+      "analysis_eligibility": "eligible",
+      "access_status": "public_api",
+      "reuse_status": "permitted",
+      "redistribution_status": "permitted",
+      "admission": "Historical burnt-extent input only; selected whole source features remain feature proxies rather than independent incidents.",
+      "request": {
+        "item_id": "8f7e2ae98cdd40feacfc06e001615243",
+        "service_layer": 3,
+        "source_state": "QLD (Queensland)",
+        "GDA94_intersection_envelope": [
+          145.6,
+          -17.05,
+          145.85,
+          -16.75
+        ],
+        "order": "objectid ASC",
+        "limit": 1000,
+        "offsets": [
+          0,
+          1000
+        ],
+        "complete_returned_features": 19,
+        "whole_features_retained": true,
+        "simplification": false,
+        "server_side_datum_conversion": false,
+        "query_completeness": "Count/IDs/attributes/nonempty response/terminal empty page and stable before/after item/layer reconcile. This is not a complete LGA, incident or fire census; spatial queries cannot retrieve unlocated features."
+      },
+      "native_schema": {
+        "format": "ArcGIS EsriJSON",
+        "field_count": 16,
+        "source_feature_key": [
+          "layer",
+          "objectid",
+          "globalid"
+        ],
+        "source_incident_ids_present": 0,
+        "date_field_storage": {
+          "ignition_date": {
+            "type": "esriFieldTypeDate",
+            "length": 8
+          },
+          "extinguish_date": {
+            "type": "esriFieldTypeDate",
+            "length": 8
+          },
+          "capture_date": {
+            "type": "esriFieldTypeString",
+            "length": 200
+          }
+        },
+        "date_storage_width_is_operational_precision": false,
+        "source_properties_preserved": true
+      },
+      "admission_counts": {
+        "original_features": 19,
+        "valid_native_geometries": 16,
+        "canonical_features": 15,
+        "excluded_features": 4,
+        "source_type_counts": {
+          "bushfire": 6,
+          "prescribed_burn": 12,
+          "unknown": 1
+        },
+        "canonical_type_counts": {
+          "bushfire": 5,
+          "prescribed_burn": 9,
+          "unknown": 1
+        },
+        "excluded_objectids": {
+          "5829": "invalid_interval",
+          "6468": "invalid_geometry",
+          "6842": "invalid_geometry",
+          "6866": "invalid_geometry"
+        },
+        "canonical_admission": "Native-valid geometry and strictly ordered source dates. Original cohort remains all 19 in audit; no repair, date swapping, rewritten 15-feature publisher input or invented duration."
+      },
+      "time_policy": {
+        "nominal_product_start_inclusive": "2020-07-01",
+        "nominal_product_end_inclusive": "2025-06-30",
+        "selected_ignition_years": [
+          2020,
+          2021,
+          2022,
+          2023
+        ],
+        "source_timezone": "UTC",
+        "storage": "epoch milliseconds",
+        "date_precision": "unknown",
+        "time_basis": "source_epoch_ms_utc_declared",
+        "source_dates_establish_active_fire_or_outage_duration": false,
+        "equal_or_reversed_dates": "Explicit invalid interval exclusion; no constructed instant or positive duration.",
+        "publication_date_evidence": "2025-11-14 date-only citation; conflicting metadata update date/template pointer are preserved rather than treated as incident dates."
+      },
+      "coordinate_operation": {
+        "source_crs": "EPSG:4283",
+        "target_crs": "EPSG:7844",
+        "operation_id": "EPSG:8048",
+        "coordinate_operation": "+proj=pipeline +step +proj=axisswap +order=2,1 +step +proj=unitconvert +xy_in=deg +xy_out=rad +step +proj=push +v_3 +step +proj=cart +ellps=GRS80 +step +proj=helmert +x=0.06155 +y=-0.01087 +z=-0.04019 +rx=-0.0394924 +ry=-0.0327221 +rz=-0.0328979 +s=-0.009994 +convention=coordinate_frame +step +inv +proj=cart +ellps=GRS80 +step +proj=pop +v_3 +step +proj=unitconvert +xy_in=rad +xy_out=deg +step +proj=axisswap +order=2,1",
+        "operation_accuracy_m": 0.01,
+        "operation_accuracy_status": "estimated",
+        "source_coordinate_accuracy_m": null,
+        "source_coordinate_accuracy_status": "unknown",
+        "axis_order": "xy",
+        "grid_files_required": [],
+        "grid_files_used": [],
+        "proj_network": "OFF",
+        "operation_ballpark": false,
+        "geometry_repair": "none",
+        "dimensionality": "XY",
+        "promotion": "Polygon/MultiPolygon to MultiPolygon without simplification or clipping",
+        "gdal_system_proj_version": "9.6.0",
+        "duckdb_embedded_proj_version": "9.1.1"
+      },
+      "limits": [
+        "All 19 fire_id values are null. Do not infer event independence, frequency or cross-release deduplication from source feature identifiers.",
+        "Separate bushfire, prescribed burn and unknown type; do not infer type from names.",
+        "Source boundary/capture-method/time precision is unknown. The datum-operation accuracy is not source positional accuracy.",
+        "Published area/perimeter zeros remain observed source values; Shape__Area/Length are not metric area/length evidence.",
+        "Exposure intersection establishes neither telecom/power/backhaul failure nor road closure, facility readiness, outage or restoration duration.",
+        "Real pilot must remain historical exposure-only unless independently admitted failure/dependency evidence supports another typed scenario."
+      ],
+      "source_only_qualification": {
+        "checks_passed": 50,
+        "scope": "acquisition/schema/rights/completeness and native transformation qualification",
+        "production_acceptance_is_separate": true
+      },
+      "production_native_acceptance": {
+        "status": "passed",
+        "checks_passed": 55,
+        "synthetic_checks_passed": 44,
+        "public_checks_passed": 11,
+        "numeric_driver_returncode": 0,
+        "code_commit": "537251a6110db7b15995a23827d4400338dc0481",
+        "build_source_dirty": false,
+        "binary_sha256": "0d3f4d21d4f59ec62c4c6ae53862cdafffefd17e3f8c29c91f32006f0a556e30",
+        "driver_sha256": "d66dd3c6930fd268ef2c62a4d540fd195d768cb8b9d386f4eb4759b2faf88fa2",
+        "canonical_valid_nonempty_geometries": 15,
+        "canonical_vertex_count": 1012,
+        "source_originals_retained": 19,
+        "audit_exclusions": 4,
+        "native_manifest_verified": true,
+        "scope": "Source importer and original bounded source; no downstream exposure, failure or outage analysis.",
+        "prior_failures_preserved": [
+          "native-v1: driver used a native accessor unavailable in the pinned engine; corrected to supported ST_Dump path.",
+          "native-v2: wrong Date-width expectation in importer/fixture; corrected to exact publisher length 8 with missing/wrong-width negatives.",
+          "accepted-p2: native SUM/HUGEINT serialized as a string; driver-only BIGINT cast corrects the numeric oracle. All 15 admitted feature vertex counts conserved before and after this driver correction."
+        ],
+        "qualification_artifacts": [
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2/qualification.json",
+            "sha256": "740ee79b4b149683bd5c0b22f06daf56212703065ec43361c59da1856f311d95",
+            "bytes": 14418
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2-invocation.json",
+            "sha256": "12f47f6a80bb457a8ddcc4cc711336a085844460629b85b48b0999eb7675055c",
+            "bytes": 1348
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2-handoff.json",
+            "sha256": "526c49fb7083372c173a14ad985823e62f4a61b0b0d5a0ddc59c81d7689f9404",
+            "bytes": 2777
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2/public-ga-fire-history/bundle.json",
+            "sha256": "f8b78e19642b81947d2c00903b9d21bfe1a506911abd61d5c9c8008f1aaf5590",
+            "bytes": 110398
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2/public-ga-fire-history/manifest.json",
+            "sha256": "c9cd30f839958b8f55d1c6b495d1f245cca3c4414c78045fc85a7dc0bcdc7fc1",
+            "bytes": 9651
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2/public-ga-fire-history/hazard_extent.parquet",
+            "sha256": "f5be15986783e471beccb2807a10704138022301623bd237b8e3444785df6c4e",
+            "bytes": 33382
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2/public-ga-fire-history/admission.json",
+            "sha256": "9b24cbde7141485fdf4eae987eab84b5293d04e9da911c3cf340e748e8c48a39",
+            "bytes": 367316
+          },
+          {
+            "preservation_path": "track04-import-qualification/accepted-p2-v2/public-ga-fire-history/native-operation.json",
+            "sha256": "221e77c138dbe9186efb249dedacae2bccbb343d580d2d2a9179588c5a5f2570",
+            "bytes": 121531
+          }
+        ]
+      },
+      "preserved_artifacts": [
+        {
+          "preservation_path": "track04-sources/ga-fire-history/qld-fnq-features-000.json",
+          "sha256": "bf88fa2381a38e554fec247bee5452299665cfd64cc52c3cc31fd86d27621bb2",
+          "bytes": 55908
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/source-receipt.json",
+          "sha256": "7a81ed10cb6b22acb5ae983f7d2653c4367a374e8855f9d315d9f82c88f5a7d9",
+          "bytes": 4881
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/terms-snapshot.json",
+          "sha256": "ec27ee8cff537dba2947f190b17f50235d3f01fd680493e030208fc0cc928fd4",
+          "bytes": 150721
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/field-dictionary.json",
+          "sha256": "382a579958214a56ca35ea85b494ce5395f1dddb95c8a8d01c1e0f6c7e721b9a",
+          "bytes": 7752
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/native-response.schema.json",
+          "sha256": "812ada179b3995af40fd77d592185e7c0cf1b542486ef0994e859ed683deb371",
+          "bytes": 9009
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/qualification.json",
+          "sha256": "a35a5145d1002cee45f1e37079d41791872015f3b03fe44c13e25290804d98b7",
+          "bytes": 7699
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/admission-review.json",
+          "sha256": "dec192b2430294b35f3c82c8dd28f50c1e6fd61c76686dd2d3f4db58ceccefa2",
+          "bytes": 24263
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/native-operation.json",
+          "sha256": "cd5905030a8d32db5ddc3eabdea35dcc5f6729dd502bcca9104dd9d6eaf995f6",
+          "bytes": 3599
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/acquisition-index.json",
+          "sha256": "c3add5d444fe932ca4efba69c4fb97e5be922c78b9c4bbadf33afcd863ae3308",
+          "bytes": 10258
+        },
+        {
+          "preservation_path": "track04-sources/ga-fire-history/handoff.json",
+          "sha256": "0b4a5875c75cf795e716dd9761463db62f4d994859fa37a97a8fd36111b7854b",
+          "bytes": 2439
+        }
+      ]
+    }
+  ]
+}

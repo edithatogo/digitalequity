@@ -17,9 +17,10 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "p1_completed_p2_in_progress",
+    "status": "p1_p2_completed_p3_in_progress",
     "receipts": [
-      "../../verification/track-04/p1-contracts.json"
+      "../../verification/track-04/p1-contracts.json",
+      "../../verification/track-04/p2-hazard-import.json"
     ],
     "commands": [
       "dhe contracts validate --fixture disaster-continuity-small"
@@ -36,5 +37,9 @@
     "evidence": "../../verification/track-00-source-availability.json",
     "analytical_implementation_started": true
   },
-  "implementation_authorization": "User requested completion of Track04 using conductor-implement after Track03 review and archive; bounded source/contract preparation proceeds while final Track03 report gates run."
+  "implementation_authorization": "User requested completion of Track04 using conductor-implement after Track03 review and archive; bounded source/contract preparation proceeds while final Track03 report gates run.",
+  "completed_slices": [
+    "TRACK-04-PR-1",
+    "TRACK-04-PR-2"
+  ]
 }

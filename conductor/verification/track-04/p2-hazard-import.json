@@ -1,0 +1,126 @@
+{
+  "track_id": "TRACK-04",
+  "slice_id": "TRACK-04-PR-2",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "production_build": {
+    "code_commit": "537251a6110db7b15995a23827d4400338dc0481",
+    "build_source_dirty": false,
+    "build_jobs": 1,
+    "binary": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-build-single-job/dhe-under-test",
+    "binary_sha256": "0d3f4d21d4f59ec62c4c6ae53862cdafffefd17e3f8c29c91f32006f0a556e30"
+  },
+  "validation": {
+    "rust_tests_passed": 132,
+    "clippy_warnings_denied": "passed",
+    "native_checks_passed": 55,
+    "synthetic_checks": 44,
+    "public_checks": 11,
+    "native_driver": {
+      "path": "/workspace/scratch/d26a21322449/digital-health-equity/tests/qualify_hazard_import.py",
+      "sha256": "d66dd3c6930fd268ef2c62a4d540fd195d768cb8b9d386f4eb4759b2faf88fa2"
+    }
+  },
+  "qualification_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-p2-v2/qualification.json",
+    "sha256": "740ee79b4b149683bd5c0b22f06daf56212703065ec43361c59da1856f311d95"
+  },
+  "public_outputs": {
+    "bundle.json": {
+      "path": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-p2-v2/public-ga-fire-history/bundle.json",
+      "sha256": "f8b78e19642b81947d2c00903b9d21bfe1a506911abd61d5c9c8008f1aaf5590"
+    },
+    "manifest.json": {
+      "path": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-p2-v2/public-ga-fire-history/manifest.json",
+      "sha256": "c9cd30f839958b8f55d1c6b495d1f245cca3c4414c78045fc85a7dc0bcdc7fc1"
+    },
+    "hazard_extent.parquet": {
+      "path": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-p2-v2/public-ga-fire-history/hazard_extent.parquet",
+      "sha256": "f5be15986783e471beccb2807a10704138022301623bd237b8e3444785df6c4e"
+    },
+    "admission.json": {
+      "path": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-p2-v2/public-ga-fire-history/admission.json",
+      "sha256": "9b24cbde7141485fdf4eae987eab84b5293d04e9da911c3cf340e748e8c48a39"
+    },
+    "native-operation.json": {
+      "path": "/workspace/scratch/d26a21322449/track04-import-qualification/accepted-p2-v2/public-ga-fire-history/native-operation.json",
+      "sha256": "221e77c138dbe9186efb249dedacae2bccbb343d580d2d2a9179588c5a5f2570"
+    }
+  },
+  "public_run_id": "dhe_dd475555c9c553de1012bd9c36f9a8c57f22ec7b44f7f66c78f6ebbd4538102e",
+  "diagnostics": {
+    "adapter": "ga_historical_fire_esrijson_v1",
+    "admitted_feature_count": 15,
+    "admitted_type_counts": {
+      "bushfire": 5,
+      "prescribed_burn": 9,
+      "unknown": 1
+    },
+    "analysis_mode": "historical_exposure_input_only",
+    "canonical_table": "hazard_extent",
+    "excluded_feature_count": 4,
+    "exclusion_counts": {
+      "empty_geometry": 0,
+      "invalid_coordinates": 0,
+      "invalid_geometry": 3,
+      "invalid_interval": 1,
+      "missing_geometry": 0,
+      "outside_product_period": 0,
+      "unknown_interval": 0,
+      "unsupported_dimensions": 0
+    },
+    "geometry_repair": "none",
+    "incident_identity": "source_feature_proxy",
+    "limitations": "Historical publisher burnt-extent features, not current hazard, active-fire duration, a complete incident census, hazard intensity, outage, road closure or asset failure. Source incident IDs are absent; feature proxies do not establish independent incidents or cross-release identity. Prescribed burns, bushfires and unknown types remain separate. Source coordinate and operational time precision are unknown. Datum-operation accuracy is not boundary accuracy. Missing values remain unknown; reported zero area/perimeter are retained. No incident deduplication, source repair, date swapping, administrative assignment, infrastructure topology or failure inference is performed.",
+    "source_feature_count": 19,
+    "source_release_id": "GA_FIRE_HISTORY_2020_25_FNQ_bf88fa2381a38e55",
+    "source_type_counts": {
+      "bushfire": 6,
+      "prescribed_burn": 12,
+      "unknown": 1
+    }
+  },
+  "source": {
+    "receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-sources/ga-fire-history/source-receipt.json",
+      "sha256": "7a81ed10cb6b22acb5ae983f7d2653c4367a374e8855f9d315d9f82c88f5a7d9"
+    },
+    "terms": {
+      "path": "/workspace/scratch/d26a21322449/track04-sources/ga-fire-history/terms-snapshot.json",
+      "sha256": "ec27ee8cff537dba2947f190b17f50235d3f01fd680493e030208fc0cc928fd4"
+    },
+    "input_features": 19,
+    "admitted_features": 15,
+    "excluded_features": 4,
+    "admitted_vertices": 1012,
+    "type_counts": {
+      "bushfire": 5,
+      "prescribed_burn": 9,
+      "unknown": 1
+    },
+    "crs": "EPSG:4283 to EPSG:7844 using pinned EPSG:8048 pipeline",
+    "source_incident_ids": "absent; feature proxies only"
+  },
+  "review_corrections": [
+    {
+      "kind": "production_dictionary",
+      "detail": "Both date fields have exact declared length8 in preserved query and layer metadata; synthetic fixtures now match and missing/wrong widths are rejected.",
+      "receipt": {
+        "path": "/workspace/scratch/d26a21322449/track04-import-qualification/date-width-correction.json",
+        "sha256": "32980f553e2b192f39dcc67444929d464f810a8a0a997b8ba53cd7b3b52feda8"
+      }
+    },
+    {
+      "kind": "driver_only",
+      "detail": "ST_Dump replaces an unavailable ST_GeometryN oracle; bounded vertex SUM is cast toBIGINT to preserve integer JSON representation. Production byte hashes unchanged for driver corrections."
+    }
+  ],
+  "limits": [
+    "The complete19-feature query is not an incident census or regional completeness claim.",
+    "Three invalid polygons and one reversed interval are excluded without repair or date swapping.",
+    "Historical burn perimeters do not prove active-fire duration, outage, road closure or asset failure.",
+    "Raster masks and provider-outage examples remain contract-only checks; no real raster/outage adapter or engineering topology is claimed.",
+    "Source accuracy and operational time precision remain unknown; operation accuracy does not establish boundary accuracy.",
+    "Real source rows and canonical geometries remain outsideGit."
+  ]
+}
