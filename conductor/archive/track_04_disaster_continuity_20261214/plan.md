@@ -1,6 +1,6 @@
 # TRACK-04 plan — Four stacked PRs
 
-**Status:** [x] Completed and unarchived. TRACK-04-PR-1 through TRACK-04-PR-4 have accepted receipts. Source, synthetic scenario, bounded public exposure and report gates remain separate. See the [completion receipt](../../verification/track-04-completion.json); the explicit deferred observed-outage task below is not a completed analysis.
+**Status:** [x] Completed, reviewed and archived. TRACK-04-PR-1 through TRACK-04-PR-4 have accepted receipts. Source, synthetic scenario, bounded public exposure and report gates remain separate. See the [completion receipt](../../verification/track-04-completion.json); the explicit deferred observed-outage task below is not a completed analysis.
 
 Stack: `TRACK-04-PR-1 -> TRACK-04-PR-2 -> TRACK-04-PR-3 -> TRACK-04-PR-4`. `00-Pn` denotes TRACK-00 slice n, `TRACK-02-PR-2` the facility receipt, and `GATE-ARCH-01` the recorded human decision. PRs record exact parent commits and input hashes. No TRACK-03 dependency.
 
@@ -89,7 +89,7 @@ The separately qualified public pilot used the same clean executable. None of it
 - [-] Deferred source/method task: admit real provider-outage bytes and rights, then qualify a retrospective comparison at the reported spatial/time support with selective-reporting and shared-event handling. No such import or observed validation was performed; see [follow-ons](./follow-ons.md). This is not a completed observed-analysis claim.
 - [x] Task: Verify report replay and the accepted shuffled producer preserve sorted metrics/hashes, separately from original P3 computation.
 - [x] Task: Qualify accessible aggregate tables and local-only map, explicit unknown/not_applicable CSV statuses, the 117-object public zero-exposure summary, source attribution and unchanged local-review rights; no automatic publication.
-- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): the [clean P4 CLI/report receipt](../../verification/track-04/p4-disaster-report.json) and [bounded completion record](../../verification/track-04-completion.json) passed, with `observed_outage_validation_available=false` retained. Track04 is completed and unarchived; final receiving delivery is separate.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): the [clean P4 CLI/report receipt](../../verification/track-04/p4-disaster-report.json) and [bounded completion record](../../verification/track-04-completion.json) passed, with `observed_outage_validation_available=false` retained. Track04 was completed at P4 acceptance and is now reviewed and archived; final receiving delivery is separate.
 
 **Rollback:** revert report/validation changes and restore the previous accepted run pointer. Preserve unvalidated/rejected status rather than replacing it with a success label.
 
@@ -104,3 +104,9 @@ TRACK-00 PR-1 through PR-9 and the required TRACK-02 facility handoff are comple
 ## Explicit later source and method work
 
 The [follow-on register](./follow-ons.md) retains real carrier import/retrospective validation, raster/other-hazard adapters, actual engineering topology, richer backup/restoration and wider population/clinical evidence. P1 contract examples do not close those source tasks. The first public pilot makes no service-loss assertion.
+
+## Phase: Formal review and archive — 15 December 2026
+
+- [x] Task: Apply the requested formal review fixes (`f673c9c`; typed-cycle driver `46e89e0`; report formatting `4224955`/`87acc2d`) for native route-origin binding, explicit host/service cohort binding, feasible ternary population bounds, duration/person-hour support, half-open hazard cutoffs and safe Markdown text.
+- [x] Task: Run the relevant independent negative/positive native controls and contract/build checks; retain all original qualification identities and the new correction evidence.
+- [x] Task: Archive the completed engineering track, preserve all eight source/method follow-ons and reconcile links/lifecycle. Actual receiving GitHub checks are recorded separately after delivery; they are not inferred from local acceptance.

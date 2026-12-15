@@ -1,6 +1,6 @@
 # Ponytail architecture
 
-Status: architecture approved; TRACK-00–03 completed, reviewed and archived. TRACK-04 has four accepted slices and remains unarchived; TRACK-05–06 remain planned. See [approval](./architecture-approval.json), [registry](./tracks.md) and [Track03 receiving delivery](./verification/track-03-delivery-20261215.json).
+Status: architecture approved; TRACK-00–04 completed, reviewed and archived; TRACK-05–06 remain planned. See [approval](./architecture-approval.json), [registry](./tracks.md) and [Track03 receiving delivery](./verification/track-03-delivery-20261215.json).
 
 ## Decision
 

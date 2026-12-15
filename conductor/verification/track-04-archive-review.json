@@ -1,0 +1,137 @@
+{
+  "track_id": "TRACK-04",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "status": "review_passed_with_fixes",
+  "reviewed_receiving_range": {
+    "base": "ad717cebaa5348c7cd5b5e68da942839de62c6ec",
+    "implementation_head": "d48fbcca363928bf04768ea9919e617e424776d7",
+    "current_base": "473c801fba35dab5c38ba2a41a7935f845426cc3",
+    "unrelated_renovate_configuration_preserved": true
+  },
+  "clean_source_commit": "87acc2d966e2d6442a2745d3f3d67778227095a0",
+  "binary_sha256": "0ad78576695e13f75dc8eab7248d6dfec3ac5e1deb9112020cecd38e456ba234",
+  "source_dirty": false,
+  "native_analysis_source_commit": "f673c9cfbb61d046eeb9c57de240133e79df3a27",
+  "native_analysis_binary_sha256": "8f0e6564e20931e14d8c352329acf7851feac8d1b9dc97634abf959a78ed56b3",
+  "analysis_contract_and_import_source_unchanged_between_qualified_builds": true,
+  "driver_correction_commit": "46e89e0",
+  "findings_resolved": [
+    {
+      "id": "T04-R01",
+      "severity": "high",
+      "file": "src/disaster_analysis.rs",
+      "finding": "Native route labels did not bind the actual queried origin point to canonical population support.",
+      "fix": "Direct verified producer closure, hashed original job/query, qualified CRS comparison and exact destination version/geometry."
+    },
+    {
+      "id": "T04-R02",
+      "severity": "high",
+      "file": "src/disaster_analysis.rs",
+      "finding": "Selected host labels did not bind the evaluated service graph.",
+      "fix": "Explicit host-to-versioned-service membership, complete reachable service coverage and explicit unknown host propagation; unknown host rejects the uniform backup model."
+    },
+    {
+      "id": "T04-R03",
+      "severity": "medium",
+      "file": "src/disaster_contracts.rs",
+      "finding": "Individually valid marginal bounds admitted an impossible three-valued joint population partition.",
+      "fix": "Feasibility constraints verified by exhaustive independent nine-state enumeration for populations zero through three and native negative controls."
+    },
+    {
+      "id": "T04-R04",
+      "severity": "medium",
+      "file": "src/disaster_contracts.rs",
+      "finding": "Outage duration/person-hours could exceed scenario time and supported mobile population.",
+      "fix": "Actual UTC duration and conservative mobile-population/time ceilings, including missing full population."
+    },
+    {
+      "id": "T04-R05",
+      "severity": "medium",
+      "file": "src/connectivity_report.rs",
+      "finding": "Authored title or cell text could remain active Markdown/HTML.",
+      "fix": "Shared Markdown escaping with unchanged canonical JSON and scientific CSV semantics."
+    },
+    {
+      "id": "T04-R06",
+      "severity": "medium",
+      "file": "src/hazard_import.rs",
+      "finding": "Half-open source intervals ending exactly at the product end were excluded.",
+      "fix": "Include a valid end equal to the product cutoff while rejecting later ends and starts at the excluded endpoint."
+    }
+  ],
+  "verification": {
+    "rust_tests": 169,
+    "python_contract_tests": 168,
+    "rust_cli_parity_cases": 36,
+    "native_analysis_checks": 46,
+    "native_report_checks": 24,
+    "hazard_boundary_and_public_controls": 6,
+    "contract_red_green_cases": 6,
+    "markup_title_replay": "passed",
+    "format": "passed",
+    "clippy_warnings_denied": "passed"
+  },
+  "evidence": {
+    "build": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/final-build/receipt.json",
+      "sha256": "6b4b4b6552f5ae13b89d65858fb14bd2126b4fda599e48e15da8fa203d2ec314"
+    },
+    "analysis_build": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/fixed-build/receipt.json",
+      "sha256": "a635610af228d16de5d0c5fd42e880a5a572e143ce6fb3476f288d52f789c5a6"
+    },
+    "standard_checks": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/standard-checks.json",
+      "sha256": "ed47d12bd10922a5776a7963a72f02119f1bd195e21c3b58c38d516f0e9904d8"
+    },
+    "analysis": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/native-analysis-v2/qualification.json",
+      "sha256": "02d13f2f79531a24afb35e0cd2b252f72c07cf981543ab68abf034ebfefffd25"
+    },
+    "report": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/native-report-v3/qualification.json",
+      "sha256": "7813ab88488ecd2abe1ccb354aacbb9bd2b9312e82e3cae2d32decaeb81d9aea"
+    },
+    "hazard": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/hazard-boundary-green/qualification.json",
+      "sha256": "cdc5dc5c821e75dd884ac1cebac1679ebaa9a0515bbd83576b26aa8b5c0685d8"
+    },
+    "contract_and_markup": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/report-contract-probes-20261215/green-f673c9c/green-receipt.json",
+      "sha256": "e949484ab452d7f227cd59e5b08f3457778ba5300a6951e541dad1d1e6b7a34c"
+    },
+    "cycle_fixture_correction": {
+      "path": "/workspace/scratch/d26a21322449/track04-formal-review/cyclic-fixture-correction/fixture-correction.json",
+      "sha256": "047a4004163a7c023dfdb00af197807e3198268f6402b0d064841a899b9bdde8"
+    }
+  },
+  "failed_attempts_preserved": [
+    "native-analysis/qualification-failure.json",
+    "cyclic-fixture-correction/fixture-correction.json",
+    "native-report/failure.json",
+    "native-report-v2/failure.json",
+    "report-invocation-correction.json"
+  ],
+  "original_qualification_identities_unchanged": true,
+  "public_import_retained": {
+    "source_features": 19,
+    "admitted": 15,
+    "excluded": 4,
+    "canonical_rows_equal_except_producer_run_id": true
+  },
+  "scientific_review_state": "conditional_and_exposure_scenarios_not_empirically_validated",
+  "external_scientific_or_human_approval_claimed": false,
+  "follow_on_ids": [
+    "T04-F01",
+    "T04-F02",
+    "T04-F03",
+    "T04-F04",
+    "T04-F05",
+    "T04-F06",
+    "T04-F07",
+    "T04-F08"
+  ],
+  "review_decision": "All six substantive findings fixed and independently exercised; bounded engineering scope accepted for archival. Follow-ons remain unperformed.",
+  "delivery": "Actual receiving head, review state and hosted checks recorded in a separate dated delivery receipt."
+}

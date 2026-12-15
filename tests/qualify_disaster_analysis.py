@@ -27,6 +27,7 @@ GRAPH = 'SYN-DISASTER-G1'
 PROFILE = 'c'*64
 FACILITY = 'FAC-SYN-DISASTER'
 VERSION = 'native-v1'
+SERVICE_VERSION = 'synthetic-service-v1'
 START, END = '2026-07-01T00:00:00Z', '2026-07-01T16:00:00Z'
 
 
@@ -151,6 +152,10 @@ class Qualification(Base):
                     e=copy.deepcopy(current[0]);e.update(dependency_edge_id=f'{version}-{upstream}',upstream_asset_type=typ,upstream_asset_id=upstream,downstream_asset_type='ran',downstream_asset_id='RAN-SHARED',dependency_group_id='RAN-SHARED:power',group_rule='any_of',relation_type='backup' if typ=='backup_supply' else 'grid',common_failure_group=None);current.append(e)
             if kind=='backhaul':
                 e=copy.deepcopy(current[0]);e.update(dependency_edge_id=f'{version}-backhaul',upstream_asset_type='backhaul',upstream_asset_id=None,downstream_asset_type='ran',downstream_asset_id='RAN-SHARED',dependency_group_id='RAN-SHARED:backhaul',group_rule='all_of',relation_type='backhaul',common_failure_group=None,evidence_state='unknown',topology_complete=False);current.append(e)
+            for edge in current:
+                for side in ['upstream','downstream']:
+                    if edge[side+'_asset_type']=='service':
+                        edge[side+'_asset_version']=SERVICE_VERSION
             edges.extend(current)
         if shuffle:edges.reverse()
         c['dependency']=self.canonical(label+'-dependencies','infrastructure_dependency',edges,[route_dep]);c['route_dep']=route_dep;c['origins']=origins;c['edges']=edges
@@ -160,7 +165,7 @@ class Qualification(Base):
         return {'scenario_id':scenario,'evidence_mode':'hazard_exposure_screening' if exposure else 'conditional_infrastructure_scenario','scenario_start':START,'scenario_end':END,'temporal_alignment':'synthetic_same_period',
                 'hazard_refs':[{'source_release_id':c['source_id'],'hazard_id':'SYN-FIRE','feature_id':'FIRE-1'}],'hazard_time_rule':'selected_historical_footprints',
                 'origin_ids':sorted(o['origin_id'] for o in c['origins']),'origin_run_id':None,'population_concept':'usual_residence','reference_period':'2026-Q1','population_basis':'source_count','origin_method':'qualified_population_point',
-                'service_id':'ordinary_mobile_voice_or_data','access_threshold_s':3600,'required_host_ids':[] if exposure else ['HOST-A','HOST-B','HOST-Z'],'coverage_release_set_id':'synthetic-mobile-context-v1','coverage_regime':'acma_2026',
+                'service_id':'ordinary_mobile_voice_or_data','access_threshold_s':3600,'required_host_ids':[] if exposure else ['HOST-A','HOST-B'] if c['solo'] else ['HOST-A','HOST-B','HOST-Z'],'coverage_release_set_id':'synthetic-mobile-context-v1','coverage_regime':'acma_2026',
                 'dependency_version':'NATIVE-'+kind.upper(),'dependency_scenario_id':kind,'assumption_set_id':'ASSUMPTIONS-'+kind,'failure_model_id':None if exposure else 'declared-'+kind,
                 'exposure_population_basis':'declared_serving_asset_context','exposure_assets':[ref('radio_site','SITE-SHARED'),ref('radio_site','SITE-Z'),ref('facility',FACILITY,VERSION)],
                 'facility_receipt_id':c['dependency']['sha256'],'facility_versions':[{'facility_id':FACILITY,'facility_version':VERSION}],'facility_service_type':'hospital','required_capability_code':'emergency_department','capability_scenario_date':'2026-07-01','opening_hours_policy':'reported_status','freshness_max_days':None,
@@ -172,7 +177,13 @@ class Qualification(Base):
         exposure=p['evidence_mode']=='hazard_exposure_screening'
         if exposure:
             for s in states:s['disrupted_available']=None
-        a={'assumption_set_id':p['assumption_set_id'],'failure_model_id':p['failure_model_id'],'purpose':'Synthetic concurrent failure-phase qualification; no observed or real topology claim.','asset_states':states,'failed_common_groups':['SHARED-RAN'] if failed and not exposure else [],'backup_model':None}
+        bindings=[]
+        for host in p['required_host_ids']:
+            service=None if p['dependency_version']=='no_admitted_topology' else ref('service',{'HOST-A':'SERVICE-A','HOST-B':'SERVICE-B','HOST-Z':'SERVICE-Z'}[host],SERVICE_VERSION)
+            bindings.append({'host_network_id':host,'service_asset':service,
+                             'evidence_state':'unknown' if service is None else 'assumed',
+                             'assumption_note':'Explicit authored host/service identity, or explicit unavailable topology; not an inferred operator identity.'})
+        a={'assumption_set_id':p['assumption_set_id'],'failure_model_id':p['failure_model_id'],'purpose':'Synthetic concurrent failure-phase qualification; no observed or real topology claim.','host_service_bindings':bindings,'asset_states':states,'failed_common_groups':['SHARED-RAN'] if failed and not exposure else [],'backup_model':None}
         if power_hours is not None:
             grid,backup=power_hours;a['failed_common_groups']=[];a['asset_states'] +=[state('grid_supply','GRID'),state('backup_supply','BATTERY')]
             a['backup_model']={'grid_asset':ref('grid_supply','GRID'),'backup_asset':ref('backup_supply','BATTERY'),'grid_outage_duration_s':grid*3600,'backup_duration_lower_s':backup*3600,'backup_duration_upper_s':backup*3600,'grid_duration_raw':f'{grid}hours','backup_duration_raw':f'{backup}hours','assumption_note':'Common outage start, fixed load, no recharge, grid restored at declared end; uniform power branch is the sole mobile-failure mechanism.'}
@@ -294,8 +305,11 @@ def synthetic(q):
     out,_=q.run('no-links-conditional',q.job('no-links-conditional',no_links,p,a))
     q.expected(out,{'mobile_loss_lower':0,'mobile_loss_upper':100,'ground_route_loss_lower':35,
                     'joint_isolation_lower':0,'joint_isolation_upper':35,'unknown_population':100})
+    unknown_origins=read(out/'disaster-origin-evidence.json')['origins']
+    assert all(r['baseline_mobile_available'] is None and r['disrupted_mobile_available'] is None
+               and r['mobile_unknown_reason']=='explicit_unknown_host_service_binding' for r in unknown_origins)
     q.verify(out)
-    q.record('known_baseline_without_serving_topology_remains_unknown',{'mobile_bounds':[0,100],'joint_bounds':[0,35],'unknown_population':100})
+    q.record('explicit_unknown_host_bindings_without_topology_remain_unknown',{'mobile_bounds':[0,100],'joint_bounds':[0,35],'unknown_population':100,'baseline_and_disrupted_mobile':'unknown'})
     bad=copy.deepcopy(a);next(r for r in bad['asset_states'] if r['asset']['asset_id']=='ORIGIN-X')['disrupted_available']=False
     q.run('direct-origin-failure-no-links',q.job('direct-origin-failure-no-links',no_links,p,bad),'direct disrupted origin')
     p=q.parameters(cohort,'direct-origin-failure-incomplete','incomplete');a=q.assumptions(p)
@@ -307,6 +321,30 @@ def synthetic(q):
     q.run('protocol-mismatch',bad,'protocol')
     p=q.parameters(cohort,'conditional-empty-hosts');p['required_host_ids']=[]
     q.run('conditional-empty-hosts',q.job('conditional-empty-hosts',cohort,p,q.assumptions(p)),'conditional scenarios require at least one named host')
+    p=q.parameters(cohort,'host-set-mismatch');a=q.assumptions(p)
+    p['required_host_ids']=['HOST-NOT-IN-ADMITTED-TOPOLOGY']
+    q.run('host-set-mismatch',q.job('host-set-mismatch',cohort,p,a),'required hosts differ from explicit host service bindings')
+    p=q.parameters(cohort,'silent-missing-host-bindings');a=q.assumptions(p);a.pop('host_service_bindings')
+    q.run('silent-missing-host-bindings',q.job('silent-missing-host-bindings',cohort,p,a),'required hosts differ from explicit host service bindings')
+    p=q.parameters(cohort,'uncovered-service-node');a=q.assumptions(p)
+    p['required_host_ids'].remove('HOST-B');a['host_service_bindings']=[b for b in a['host_service_bindings'] if b['host_network_id']!='HOST-B']
+    q.run('uncovered-service-node',q.job('uncovered-service-node',cohort,p,a),'do not cover every reachable service node')
+    p=q.parameters(cohort,'unversioned-service-binding');a=q.assumptions(p)
+    a['host_service_bindings'][0]['service_asset']['asset_version']=None
+    q.run('unversioned-service-binding',q.job('unversioned-service-binding',cohort,p,a),'explicitly assumed versioned service node')
+    unknown_binding={'host_network_id':'HOST-EXPLICITLY-UNKNOWN','service_asset':None,'evidence_state':'unknown',
+                     'assumption_note':'Selected host has no admitted serving-service identity; preserve uncertainty, not inferred failure.'}
+    p=q.parameters(cohort,'mixed-known-unknown-host');a=q.assumptions(p)
+    p['required_host_ids'].append(unknown_binding['host_network_id']);a['host_service_bindings'].append(copy.deepcopy(unknown_binding))
+    out,_=q.run('mixed-known-unknown-host',q.job('mixed-known-unknown-host',cohort,p,a))
+    q.expected(out,{'mobile_loss_lower':0,'mobile_loss_upper':100,'ground_route_loss_lower':35,
+                    'ground_route_loss_upper':35,'joint_isolation_lower':0,'joint_isolation_upper':35,'unknown_population':100})
+    assert all(r['baseline_mobile_available'] is None and r['disrupted_mobile_available'] is None
+               for r in read(out/'disaster-origin-evidence.json')['origins'])
+    q.record('unknown_host_binding_cannot_coexist_with_definite_mobile_loss',{'mobile_bounds':[0,100],'ground_loss':35,'joint_bounds':[0,35],'unknown_population':100})
+    p=q.parameters(cohort,'unknown-host-with-backup','power');a=q.assumptions(p,power_hours=(16,12))
+    p['required_host_ids'].append(unknown_binding['host_network_id']);a['host_service_bindings'].append(copy.deepcopy(unknown_binding))
+    q.run('unknown-host-with-backup',q.job('unknown-host-with-backup',cohort,p,a),'uniform backup duration cannot cover an unknown host service binding')
     p=q.parameters(cohort,'static-route-improvement');p['disrupted_route']['scenario_id']='improving'
     q.run('static-route-improvement',q.job('static-route-improvement',cohort,p,q.assumptions(p)),'improved')
     p=q.parameters(cohort,'invalid-window');p['scenario_end']=p['scenario_start']
@@ -350,8 +388,13 @@ def synthetic(q):
     # Add a real cycle to otherwise canonical scenario edges; graph must fail closed.
     edges=copy.deepcopy([r for r in cohort['edges'] if r['dependency_version']=='NATIVE-KNOWN'])
     for e in edges:e['dependency_version']='NATIVE-CYCLE';e['dependency_edge_id']='cycle-'+e['dependency_edge_id']
-    cycle=copy.deepcopy(edges[0]);cycle.update(dependency_edge_id='cycle-return',upstream_asset_type='ran',upstream_asset_id='RAN-SHARED',downstream_asset_type='radio_site',downstream_asset_id='SITE-SHARED',dependency_group_id='SITE-SHARED:return')
+    cycle=copy.deepcopy(edges[0]);cycle.update(dependency_edge_id='cycle-return',upstream_asset_type='ran',upstream_asset_id='RAN-SHARED',upstream_asset_version=None,downstream_asset_type='radio_site',downstream_asset_id='SITE-SHARED',downstream_asset_version=None,dependency_group_id='SITE-SHARED:return')
     edges.append(cycle)
+    typed_edges={
+        (tuple(e['upstream_asset_'+field] for field in ('type','id','version')),
+         tuple(e['downstream_asset_'+field] for field in ('type','id','version'))) for e in edges}
+    site=('radio_site','SITE-SHARED',None);ran=('ran','RAN-SHARED',None)
+    assert (site,ran) in typed_edges and (ran,site) in typed_edges, 'Cyclic fixture must contain the two exact reversed type/id/version edges'
     c=copy.deepcopy(cohort);c['dependency']=q.canonical('cycle-edges','infrastructure_dependency',edges,[cohort['dependency']])
     p=q.parameters(c,'cyclic');p['dependency_version']='NATIVE-CYCLE'
     q.run('cyclic',q.job('cyclic',c,p,q.assumptions(p)),'cycle')
@@ -430,6 +473,39 @@ def native_closure(q):
     origins=read(out/'disaster-origin-evidence.json')['origins'];assert origins[0]['baseline_duration_s']==1200 and origins[0]['disrupted_duration_s']==2400
     q.verify(out)
     q.record('native_OSRM_closure_1200to2400_seconds_preserves_static_monotonicity',{'before_s':1200,'after_s':2400,'threshold_s':1800,'new_ground_loss':40,'same_source_profile_receipts_verified':True})
+
+    # Preserve both valid native input modes and reject a reused label at a
+    # different query point. Origin population/support never moves with a label.
+    original_baseline_job=read(q.work/'jobs/native-baseline.json')
+    mismatched=copy.deepcopy(original_baseline_job)
+    original_points=next(a for a in mismatched['assets'] if a['role']=='points')
+    wrong_points=read(Path(original_points['path']))
+    wrong_points['origins'][0]['coordinates']=[145.02,-17.0]
+    wrong_asset=q.source('native-mismatched-origin-points',wrong_points,'points')
+    wrong_asset['receipt']['source_crs']=wrong_points['source_crs']
+    mismatched['assets']=[wrong_asset if a['role']=='points' else a for a in mismatched['assets']]
+    mismatched['parameters']['scenario_id']='native-mismatched-origin'
+    changed,d=q.run('native-mismatched-origin',mismatched)
+    changed_p=copy.deepcopy(p);changed_p['scenario_id']='reject-mismatched-native-origin'
+    changed_p['baseline_route']={'graph_version':d['graph_version'],'profile_hash':d['profile_hash'],'scenario_id':'native-mismatched-origin'}
+    changed_job=q.job('reject-mismatched-native-origin',c,changed_p,q.assumptions(changed_p,failed=False))
+    changed_job['dependencies'] += [{'path':str(path/'bundle.json'),'sha256':sha(path/'bundle.json')} for path in [changed,paths[1]]]
+    q.run('reject-mismatched-native-origin',changed_job,'native route origin coordinates differ from selected canonical care_origin')
+    canonical=copy.deepcopy(original_baseline_job)
+    canonical['assets']=[a for a in canonical['assets'] if a['role']!='points']
+    canonical['parameters'].update(scenario_id='native-canonical-origin',care_origin_ids=['ORIGIN-X'],
+                                    facility_versions=[{'facility_id':FACILITY,'facility_version':VERSION}])
+    changed,d=q.run('native-canonical-origin',canonical)
+    changed_p=copy.deepcopy(p);changed_p['scenario_id']='canonical-native-origin-binding'
+    changed_p['baseline_route']={'graph_version':d['graph_version'],'profile_hash':d['profile_hash'],'scenario_id':'native-canonical-origin'}
+    changed_job=q.job('canonical-native-origin-binding',c,changed_p,q.assumptions(changed_p,failed=False))
+    changed_job['dependencies'] += [{'path':str(path/'bundle.json'),'sha256':sha(path/'bundle.json')} for path in [changed,paths[1]]]
+    out,d=q.run('canonical-native-origin-binding',changed_job)
+    q.expected(out,{'scenario_population':40,'ground_route_loss_lower':40,'mean_route_change_s':1200,'comparable_route_population':40})
+    bindings=[v['input_binding'] for selection in d['route_provenance']['selections'] for v in selection['native']]
+    assert {b['origin_source'] for b in bindings}=={'canonical_care_origin_dependency','qualified_points_asset'}
+    assert all(b['origin_count']==1 and b['facility_version_count']==1 for b in bindings)
+    q.record('both_native_origin_modes_bind_exact_population_point_and_destination',{'before_s':1200,'after_s':2400,'coordinate_tolerance_degrees':1e-9,'facility_version':VERSION})
     base_route_job=read(q.work/'jobs/native-closed.json')
     helper_path=profile_dir/'qualified-helper.lua'
     helper_path.write_text('-- Synthetic receipt control: changing an admitted helper changes the route model identity.\nreturn { synthetic_control = true }\n')

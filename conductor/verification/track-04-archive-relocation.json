@@ -1,0 +1,36 @@
+{
+  "track_id": "TRACK-04",
+  "date_local": "2026-12-15",
+  "status": "archived",
+  "original_directory": "conductor/tracks/track_04_disaster_continuity_20261214",
+  "archive_directory": "conductor/archive/track_04_disaster_continuity_20261214",
+  "original_file_sha256": {
+    "plan.md": "c77bec3b3e8a98f15ccb51058acb95578ef42ac78cfd87893c3cca7414a9f580",
+    "metadata.json": "49af6b5d6beb45c58dbb8a30a58c63faa05f5d5cbadb70538861799c29723361",
+    "follow-ons.md": "66d73b1cf09f4a42574368dab6401717b6a04a9732544d6cfdb06befcb898912",
+    "spec.md": "f795569965983ab3c492e0c3c881331500ac2d196518a151644af0740492bd96",
+    "index.md": "a48bffec16b9f520ea2909dce6bdff5f9ccc4ef8d714b8b079299742ab594050"
+  },
+  "archived_file_sha256": {
+    "plan.md": "9b69e5d789527718f71a21596bcfaaf6fad905ee1b53265fabaa61dabac6841d",
+    "metadata.json": "f9cd8a2ab71936c6c329b7450a0db5e9f5b4cc64bcfc419f3cfa4c48eb9ae4eb",
+    "follow-ons.md": "df7d6c37565696d012764752845676c2eef225a3eb5886d1b8b0bd193d5e0dd7",
+    "spec.md": "a4f13cb55eab8321d22fef99a82bd0e18396b16f5039de3d5f3efb14a26ec25e",
+    "index.md": "463250976e05eb2f2e8924195d2301d6fa50c8018210eb2dc84e61f31728f3ce"
+  },
+  "historical_receipts_unchanged": true,
+  "preserved_receipt_count": 97,
+  "execution_slices_remain_completed": true,
+  "compatibility_locator": "conductor/tracks/track_04_disaster_continuity_20261214/follow-ons.md",
+  "follow_on_ids": [
+    "T04-F01",
+    "T04-F02",
+    "T04-F03",
+    "T04-F04",
+    "T04-F05",
+    "T04-F06",
+    "T04-F07",
+    "T04-F08"
+  ],
+  "delivery_status": "Actual receiving head and checks recorded separately."
+}

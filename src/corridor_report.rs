@@ -993,7 +993,7 @@ fn markdown(summary: &Value) -> Result<String> {
     out.push_str("**Local descriptive research report.** Reported crash burden, modelled carrier reception and modelled ground access are separate evidence. External scientific review is pending; this report does not establish policy effectiveness, successful Triple Zero calls, ambulance response or current clinical readiness.\n\n");
     writeln!(
         out,
-        "Frozen protocol: `{}`; SHA256 `{}`. Exact producing settings matched. A matched protocol is not proof of prospective preregistration.\n",
+        "Frozen protocol: {}; SHA256 {}. Exact producing settings matched. A matched protocol is not proof of prospective preregistration.\n",
         cell(&summary["protocol"]["protocol_id"]),
         cell(&summary["protocol"]["sha256"])
     )?;
@@ -1024,7 +1024,7 @@ fn markdown(summary: &Value) -> Result<String> {
         let p = &scenario["settings"];
         writeln!(
             out,
-            "### {}\n\nAnalysis `{}`; code `{}`; dirty build: {}.\n",
+            "### {}\n\nAnalysis {}; code {}; dirty build: {}.\n",
             cell(&scenario["scenario_id"]),
             cell(&scenario["analysis_run_id"]),
             cell(&scenario["code_commit"]),

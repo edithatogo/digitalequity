@@ -320,7 +320,7 @@ fn context_markdown(markdown: &mut String, run: &Value) -> Result<()> {
     for group in run["groups"].as_array().unwrap() {
         writeln!(
             markdown,
-            "- **{}** (producing run {}): {} origins; known mass **{}**, status **{}**; missing-population origins **{}**. Route counts `{}`; coverage counts `{}`.",
+            "- **{}** (producing run {}): {} origins; known mass **{}**, status **{}**; missing-population origins **{}**. Route counts {}; coverage counts {}.",
             cell(&group["area"]),
             cell(&run["run_id"]),
             cell(&group["origin_count"]),
@@ -386,7 +386,7 @@ fn context_markdown(markdown: &mut String, run: &Value) -> Result<()> {
                             cell(&row["denominator"]),
                             cell(&row["denominator_status"])
                         )?,
-                        _ => writeln!(markdown, "    - Native context row: `{}`.", cell(row))?,
+                        _ => writeln!(markdown, "    - Native context row: {}.", cell(row))?,
                     }
                 }
             }
@@ -613,7 +613,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     for run in &analysis_runs {
         writeln!(
             markdown,
-            "- **Producing run {}:** {}. Protocol `{}`. Scientific settings `{}`. Facility selection `{}`. Route summary `{}`. Coverage summary `{}`. Population allocation `{}`.",
+            "- **Producing run {}:** {}. Protocol {}. Scientific settings {}. Facility selection {}. Route summary {}. Coverage summary {}. Population allocation {}.",
             cell(&run["run_id"]),
             if run["qualified_method"] == true {
                 "matched method protocol"
@@ -684,7 +684,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     for admission in &facility_admissions {
         writeln!(
             markdown,
-            "\nHospital admission counts and limits (run {}): `{}`. Unlocated, closed and unselected source units stay in the local admission audit and are not evidence of current accessible services.",
+            "\nHospital admission counts and limits (run {}): {}. Unlocated, closed and unselected source units stay in the local admission audit and are not evidence of current accessible services.",
             cell(&admission["run_id"]),
             cell(&admission["diagnostics"])
         )?;
@@ -694,7 +694,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     for source in &source_vintages {
         writeln!(
             markdown,
-            "- **{}:** publisher {}; release {}; reference period {} ({}; precision {}); observed {} to {}; published {}; retrieved {}; native geography {}; native resolution {}. Source SHA256 `{}`; terms SHA256 `{}`.",
+            "- **{}:** publisher {}; release {}; reference period {} ({}; precision {}); observed {} to {}; published {}; retrieved {}; native geography {}; native resolution {}. Source SHA256 {}; terms SHA256 {}.",
             cell(&source["source_release_id"]),
             cell(&source["publisher"]),
             cell(&source["release_label"]),

@@ -2,7 +2,7 @@
 
 ## Implementation status and bounded acceptance
 
-All four bounded implementation slices are accepted in their separate [receipts](../../verification/track-04/). The [P4 local report](../../verification/track-04/p4-disaster-report.json) passed 24 native checks, and the [completion receipt](../../verification/track-04-completion.json) records completed status. The track remains unarchived.
+All four bounded implementation slices are accepted in their separate [receipts](../../verification/track-04/). The [P4 local report](../../verification/track-04/p4-disaster-report.json) passed 24 native checks, and the [completion receipt](../../verification/track-04-completion.json) records completed status. The track is reviewed and archived.
 
 The implemented modes are `hazard_exposure_screening` and `conditional_infrastructure_scenario`. A real carrier-outage importer, retrospective observed-outage comparison and raster import are later source/method work; their contract examples are not evidence of implementation. Exact field names, statuses, keys and geometry are authoritative in the composed [schema/catalogue](../../../contracts/track-04/0.1.0/README.md), not in the earlier illustrative field dictionary below.
 
@@ -107,4 +107,4 @@ Keep event timestamps, weather windows, population vintage and coverage regime a
 - [x] Pass the [plan's](./plan.md) bounded P1–P3 numerical examples, separately from public exposure and report acceptance.
 - [x] Qualify the local report, including exact producer/protocol checks, missingness, aggregate-only privacy and source rights. The separate [P4 native receipt](../../verification/track-04/p4-disaster-report.json) preserves actual results and clean build identity.
 
-The approved bounded implementation does not provide operational dispatch/evacuation guidance, real-time life-safety decisions, invented fibre/grid topology, clinical outcome causation, patient-level inference, default probabilistic failure rates or automatic publication. Observed validation and further sources remain explicit follow-ons. P4 acceptance completes only the bounded implementation; the track remains unarchived.
+The approved bounded implementation does not provide operational dispatch/evacuation guidance, real-time life-safety decisions, invented fibre/grid topology, clinical outcome causation, patient-level inference, default probabilistic failure rates or automatic publication. Observed validation and further sources remain explicit follow-ons. P4 acceptance completes only the bounded implementation; the track is reviewed and archived.
