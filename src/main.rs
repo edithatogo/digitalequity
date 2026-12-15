@@ -67,6 +67,9 @@ enum Commands {
     /// Import bounded hazards and calculate explicitly labelled continuity scenarios.
     #[command(subcommand)]
     Disaster(DisasterCommand),
+    /// Import bounded building/terrain assets for indoor reception scenarios.
+    #[command(subcommand)]
+    Indoor(IndoorCommand),
     /// Verify system-call denial in this process and an inherited child.
     OfflineProbe,
     /// Emit the exact production envelope using unchanged shared row definitions.
@@ -139,8 +142,22 @@ enum DisasterCommand {
     Report(AnalyticalJob),
 }
 
+#[derive(Args)]
+struct IndoorJob {
+    #[arg(long, visible_alias = "job")]
+    manifest: PathBuf,
+    #[arg(long)]
+    output: PathBuf,
+}
+
+#[derive(Subcommand)]
+enum IndoorCommand {
+    Import(IndoorJob),
+}
+
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
+        "indoor-import" => dhe::indoor_import::run(ctx),
         "abs-boundaries" => dhe::geography::run(ctx),
         "crosswalk" => dhe::geography::crosswalk(ctx),
         "abs-covariates" => dhe::covariates::run(ctx),
@@ -382,6 +399,13 @@ fn main_result() -> Result<Value> {
                 DisasterCommand::Report(job) => (job, "disaster-report"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
+        }
+        Commands::Indoor(command) => {
+            ensure!(cli.offline, "--offline is required");
+            let (job, operation) = match command {
+                IndoorCommand::Import(job) => (job, "indoor-import"),
+            };
+            run(&job.manifest, &job.output, &cli.runtime, Some(operation))
         }
         Commands::Care(command) => {
             ensure!(cli.offline, "--offline is required");

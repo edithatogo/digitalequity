@@ -1,6 +1,6 @@
 # TRACK-05 execution plan
 
-**[~] In progress.** Four ordered implementation slices are authorised. P1 contracts are verified; P2 bounded import implementation is active. Track 04 review/archive PR #20 is merged with receiving checks passed. Follow [the shared workflow](../../workflow.md).
+**[~] In progress.** Four ordered implementation slices are authorised. P1 contracts and P2 bounded native imports are verified; P3 scenario implementation is active. Track 04 review/archive PR #20 is merged with receiving checks passed. Follow [the shared workflow](../../workflow.md).
 
 ## Phase 1 — TRACK-05-PR-1: Output contracts and fixture specification
 
@@ -18,11 +18,13 @@ P1 evidence: [contract and independent/native CLI qualification](../../verificat
 
 **Depends on:** TRACK-05-PR-1; TRACK-00-PR-2; TRACK-00-PR-3; TRACK-00-PR-4; TRACK-00-PR-6; TRACK-00-PR-7. **Base:** PR-1, then restack onto merged prerequisites. **Inputs:** pinned ELVIS/SRTM and building manifests plus shared `population`, `covariate`, `area`, `coverage_prediction`, `radio_site`, `radio_transmitter`. **Outputs:** `building` GeoParquet, `terrain_tile` GeoParquet manifest, local immutable raster assets and import receipt.
 
-- [~] Task: Review asset-specific licences and geographical/temporal coverage; select one bounded pilot asset set. Exclude Geoscape unless a suitable separate entitlement is evidenced.
-- [ ] Task: Write fixture checks for source versus publication date, unknown height/material, raster nodata and vertical datum; then add minimal adapters through the shared importer.
-- [ ] Task: Implement the planned `dhe indoor import --manifest <path>` interface using local stored assets and shared CRS normalization; retain original raster units/resolution and provenance.
-- [ ] Task: Document footprint duplication/completeness and transmitter-association uncertainty; keep technical fields separate from restricted client information.
-- [ ] Task: Phase Verification & Checkpoint — verify hashes, licences, CRS/units, date preservation and no data acquisition beyond the admitted manifest; record the immutable pilot input receipt.
+- [x] Task: Review asset-specific licences and geographical/temporal coverage; select one bounded pilot asset set. Exclude Geoscape unless a suitable separate entitlement is evidenced.
+- [x] Task: Write fixture checks for source versus publication date, unknown height/material, raster nodata and vertical datum; then add minimal adapters through the shared importer.
+- [x] Task: Implement the planned `dhe indoor import --manifest <path>` interface using local stored assets and shared CRS normalization; retain original raster units/resolution and provenance.
+- [x] Task: Document footprint duplication/completeness and transmitter-association uncertainty; keep technical fields separate from restricted client information.
+- [x] Task: Phase Verification & Checkpoint — verify hashes, licences, CRS/units, date preservation and no data acquisition beyond the admitted manifest; record the immutable pilot input receipt.
+
+P2 evidence: [bounded native import qualification](../../verification/track-05/p2-indoor-imports.json), 30 actual offline CLI checks with immutable-source replay, and nine shared-runtime regression checks. The qualified pilot retains 11,406 selected buildings and 39,277 valid terrain cells; admission is not empirical indoor performance validation.
 
 ## Phase 3 — TRACK-05-PR-3: Attenuation scenarios and area estimates
 

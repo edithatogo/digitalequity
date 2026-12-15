@@ -895,7 +895,7 @@
       "id": "TRACK-05-PR-2",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-2: Bounded local source imports",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-05-PR-1",
         "TRACK-00-PR-2",
@@ -909,13 +909,18 @@
       "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 2 \u2014 TRACK-05-PR-2: Bounded local source imports",
       "proposed_cli": [
         "dhe indoor import --manifest <path>"
+      ],
+      "verification": "verification/track-05/p2-indoor-imports.json",
+      "acceptance_status": "bounded_native_public_and_synthetic_import_passed",
+      "implemented_cli": [
+        "dhe indoor import --manifest <path>"
       ]
     },
     {
       "id": "TRACK-05-PR-3",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-3: Attenuation scenarios and area estimates",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-05-PR-2"
       ],

@@ -1,0 +1,1022 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-05",
+  "slice": "TRACK-05-PR-2",
+  "status": "passed",
+  "status_date": "2026-12-15 Australia/Brisbane",
+  "scope": "Bounded offline building/terrain import, exact source and derivative admission, physical GeoParquet and unchanged raster support. No attenuation, population allocation or empirical indoor calibration is claimed by this slice.",
+  "prerequisite": {
+    "pull_request": 21,
+    "receiving_commit": "6dcf4ad909352e2b9e12672e77806e756fd9506f",
+    "note": "Accepted P1 Indoor contracts; shared contract definitions are unchanged."
+  },
+  "qualified_build": {
+    "status": "passed",
+    "code_commit": "80b0c8e0c9dde90116c09a3ce3bd6044edbb2b15",
+    "tree_sha": "44542ee020fc3097a0c6e9428a7490c1bbc07935",
+    "build_source_dirty": false,
+    "binary_path": "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+    "binary_sha256": "fe20f579e3376363c4e7969ae26c74638eac597cb830c8777c80efb3402538a1",
+    "checks": [
+      "cargo fmt --all -- --check",
+      "cargo test --locked --offline --lib",
+      "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "cargo build --locked --offline"
+    ],
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)\n",
+    "runtime_native_qualification": "separate"
+  },
+  "qualified_build_receipt": {
+    "path": "/tmp/digitalequity-qualification/p2/build-80b0c8e/build-receipt.json",
+    "sha256": "981da986f347cf3f50bfc49bc7dcfe8af4b8285b8eb7fed4f4f01c50085bab75",
+    "bytes": 856
+  },
+  "code_file_sha256_at_qualified_revision": {
+    "src/indoor_import.rs": "fa972b21c01fbaa0359417237b09abb25a434e658c3b7c79b9605511a0795154",
+    "src/indoor_contracts.rs": "7ad72130c604a6bc4e15842054ec311a5f169b956d19ee7a204cd79b02b002b8",
+    "src/runtime.rs": "56933adf8b42c90b0aa18599e5a403c6f436ced39a9ae146a46831ac5b4f4626",
+    "fixtures/indoor-import/qualified-microsoft-receipt.json": "bc0cb2d49a88b23942be9768be83154d1b08ef72127137496a7a758317747939",
+    "fixtures/indoor-import/qualified-srtm-receipt.json": "1291e74bc71a927db8ea387d1309e30820eaa37c909c96b291daae9f1173bb2d"
+  },
+  "build_checks": {
+    "rust_tests_passed": 189,
+    "rust_tests_failed": 0,
+    "formatting": "passed",
+    "clippy_all_targets_warnings_denied": "passed",
+    "locked_offline_build": "passed",
+    "log": {
+      "path": "/workspace/scratch/cb28bb68939f/p2-clean-build-80b0c8e.log",
+      "sha256": "a1a40eee1f958ca122507101e34eb163d4f1ee9d8161ba7c402887b32eff48e6",
+      "bytes": 17392
+    }
+  },
+  "native_qualification": {
+    "receipt": {
+      "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/qualification.json",
+      "sha256": "0277665dc22c717bec1de997fd9429265ae6e4d0cc238536a03b289ef3475a4e",
+      "bytes": 32460
+    },
+    "checks_passed": 30,
+    "positive_cases": 11,
+    "negative_cases": 19,
+    "frozen_driver": {
+      "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/qualify_indoor_import.py",
+      "sha256": "2343cee1f624271c06fac58817345ed14d8d8638cd9008d77d903f6b09eac1b2",
+      "bytes": 29047
+    },
+    "frozen_raster_fixture_helper": {
+      "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/indoor_fixture_raster.py",
+      "sha256": "5e9582ae8456fe63c957114b85d1c4ead59e1d73725593115a643fc515849939",
+      "bytes": 1687
+    },
+    "runtime_configuration": {
+      "path": "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+      "sha256": "ca01bcac05701ae518434c10bc27e154db9a604143e53d69d162688c07da4927",
+      "bytes": 26775
+    },
+    "driver_log": {
+      "path": "/workspace/scratch/cb28bb68939f/p2-final-native-80b0c8e.log",
+      "sha256": "a06cf22e317613f4b567f7278b5f1c25b591810e6c9af4abfeaae48bf301bef4",
+      "bytes": 3424
+    },
+    "cases": [
+      {
+        "case": "accepted-known-fixture",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/accepted-known-fixture.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/accepted-known-fixture"
+        ],
+        "elapsed_seconds": 7.75091509000049,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "10d120401f84d5b4d457e5cd97f4cd7bc32b91c48d0bd8f83bd61621551d5d81",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e3bcbb220ea784b8a6a926ccd9ed346cbca065a17ddedc2e7ab2ca9e98c9498b"
+      },
+      {
+        "case": "public-original",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/public-original.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original"
+        ],
+        "elapsed_seconds": 16.795521241998358,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "561f593ffad51a1196effd9c5b62f2488c11b732d82ee7e958fd6abd197bb23b",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "da3405f6de64d91184e75ddda0ef2138f6540f00981acc877b278d766254ee37"
+      },
+      {
+        "case": "public-replay",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/public-replay.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-replay"
+        ],
+        "elapsed_seconds": 16.736339957999007,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "561f593ffad51a1196effd9c5b62f2488c11b732d82ee7e958fd6abd197bb23b",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "06e9db0681266ca6d01f0c8d4c51b38f500977164116391786b1a637b334bff1"
+      },
+      {
+        "case": "raster-nodata",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/raster-nodata.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/raster-nodata"
+        ],
+        "elapsed_seconds": 7.526881909005169,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "24d4a93a55e46f275427b157e735a54fc8fb9324aac7bbab371036f8ec107791",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "4a5703d73b1bb1adbf10ee3ba3388464eebcf26fc22c548ac4a8e5a0cb06c55c"
+      },
+      {
+        "case": "raster-internal_mask",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/raster-internal_mask.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/raster-internal_mask"
+        ],
+        "elapsed_seconds": 7.056996420003998,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "ddb06daf2b4f9a381eb3de56a35d8eaa430ae58c765634eadfe77697f7546f7d",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "e6be20611ac52611d9e99904df6d29288deb119efd126c41ad2fc5e305cfb52c"
+      },
+      {
+        "case": "raster-nan",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/raster-nan.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/raster-nan"
+        ],
+        "elapsed_seconds": 2.928411101005622,
+        "expectation": "reject",
+        "expected_error_contains": "unmasked nonfinite terrain cell",
+        "job_sha256": "7f986bb1d0b106d270e1c07580d88d9a81b7a3c960736fa461669972f3f56ab5",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "4bd6a6af27a4dc213ff73c702aff01d33ad054b5263d68f378acc46081c26e45",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "raster-unknown_crs",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/raster-unknown_crs.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/raster-unknown_crs"
+        ],
+        "elapsed_seconds": 2.673466903004737,
+        "expectation": "reject",
+        "expected_error_contains": "raster native horizontal CRS",
+        "job_sha256": "b0525d132951262d1565d38e4c19e64d8d693062119854506281ba5fa5850530",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "2b44fb5599b7df905ff84b8bb2610b8ee3fac3d46f3968b0f871d0647b6e0756",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "raster-rgb",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/raster-rgb.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/raster-rgb"
+        ],
+        "elapsed_seconds": 2.8242006200016476,
+        "expectation": "reject",
+        "expected_error_contains": "single Float32 terrain band required",
+        "job_sha256": "c68d707ab8d82c4575a8151a8a6e2f006aa446f395e91c100d8b354ca37700fb",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "4608446be7e4b86d348c31625f101535295c453bcc1c72bdffdee5e14fd51993",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "subset-byte-tamper",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/subset-byte-tamper.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/subset-byte-tamper"
+        ],
+        "elapsed_seconds": 1.9264012810017448,
+        "expectation": "reject",
+        "expected_error_contains": "selected derivative differs from original record bytes",
+        "job_sha256": "fcdda2aeacd322574fd5c1bb22266c3e3e2cd5d9b700145a4086ed3a1aca8315",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "2dded94ac50dc443df7ef1c4ee30229658d1806cc9bc63b63b38aec62b672e21",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "index-record-tamper",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/index-record-tamper.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/index-record-tamper"
+        ],
+        "elapsed_seconds": 1.9464479079979355,
+        "expectation": "reject",
+        "expected_error_contains": "selection index has stale",
+        "job_sha256": "3a0742a8df74412cf5bd5c50ddbd6e50746f27a70e3d8e12d4ca113ddf8714c2",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "62ac8080aa65005827fb0595966d67c54f04c88692a1e9fa3699f47645574c31",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "index-parent-tamper",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/index-parent-tamper.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/index-parent-tamper"
+        ],
+        "elapsed_seconds": 1.9844823780003935,
+        "expectation": "reject",
+        "expected_error_contains": "selection index has stale",
+        "job_sha256": "793db1328795d662097ed174225eb6786b6e93b69ba26c8a1ab0884bcfdd8188",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "62ac8080aa65005827fb0595966d67c54f04c88692a1e9fa3699f47645574c31",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "duplicate-index",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/duplicate-index.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/duplicate-index"
+        ],
+        "elapsed_seconds": 1.909058728000673,
+        "expectation": "reject",
+        "expected_error_contains": "selection index must enumerate",
+        "job_sha256": "c6f93cfd7db16ec2f3c3f3c50fab69125478ff96cad33886a4f1d5342aaa89fb",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "624dc17b643db0232a8d4fe6859ce3594b868200f5a1ab6fd3ac02e061b1d64d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "omitted-selection",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/omitted-selection.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/omitted-selection"
+        ],
+        "elapsed_seconds": 2.0530682079988765,
+        "expectation": "reject",
+        "expected_error_contains": "selection index must enumerate",
+        "job_sha256": "26950239c4e0be4b0e807bbe750b715502cf1f83aa7e814ce88650c8a2e23a2a",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "624dc17b643db0232a8d4fe6859ce3594b868200f5a1ab6fd3ac02e061b1d64d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "parent-byte-tamper",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/parent-byte-tamper.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/parent-byte-tamper"
+        ],
+        "elapsed_seconds": 1.7441631400070037,
+        "expectation": "reject",
+        "expected_error_contains": "selection index has stale",
+        "job_sha256": "5c14ae3ed063c54a441e5d2e3b7aaae5bc3b1cb65f51de133731a158b0adba24",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "62ac8080aa65005827fb0595966d67c54f04c88692a1e9fa3699f47645574c31",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "vrt-wrapper",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/vrt-wrapper.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/vrt-wrapper"
+        ],
+        "elapsed_seconds": 2.7041269110050052,
+        "expectation": "reject",
+        "expected_error_contains": "not recognized as being in a supported file format",
+        "job_sha256": "766787553e419635ba569d50fc486a043d6f5983725bbc6b6091696219ba3eaa",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "976a14ed8c0a9b3c9ace40175799243b819bb84c1f5a5424840f0b77992ba51d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "decompression-bound",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/decompression-bound.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/decompression-bound"
+        ],
+        "elapsed_seconds": 1.0674057509968407,
+        "expectation": "reject",
+        "expected_error_contains": "decompression exceeds declared byte bound",
+        "job_sha256": "595e4052c0ba99324cdf0fc1d6e7b0a610eb8202debc8681e91ba068ef88e98b",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "9808278f8f156b166b2a5632b67aea47fea2538cb108e774b65ea79efa96161d",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "raster-pixel-bound",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/raster-pixel-bound.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/raster-pixel-bound"
+        ],
+        "elapsed_seconds": 2.69955481600482,
+        "expectation": "reject",
+        "expected_error_contains": "raster pixel count exceeds declared bound",
+        "job_sha256": "9a250cc043c54c465c29e6157fdcbe00ec364c51ae730907de40fd01286debe7",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "49b46aa394b64b8331fa7d403984fda3dc5c5eb8e830e89b9f3de4eea1b2e15a",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "unknown-building-crs",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/unknown-building-crs.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/unknown-building-crs"
+        ],
+        "elapsed_seconds": 0.9304766029963503,
+        "expectation": "reject",
+        "expected_error_contains": "synthetic source requires qualified CRS",
+        "job_sha256": "ec29508f25d7b9cf78385ef020074980a188f16f9de5172914bd1d605546f7cd",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "eeae4f8500e54eafeb00a88cc0f1b26aaa3e5cd1ef975758902f8070a1d0c0dc",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "operation-substitution",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/operation-substitution.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/operation-substitution"
+        ],
+        "elapsed_seconds": 1.0190176800024346,
+        "expectation": "reject",
+        "expected_error_contains": "qualified inverse EPSG8450",
+        "job_sha256": "cd594d0c6a89384b1010e53cf2650a9a41290bc8cb86e23d7a2c42a2813cfa88",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "bd423dc68d1ce54e1c703f397c35e55d45abd9a98fb342affb091bff54b39743",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "empty-buildings",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/empty-buildings.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/empty-buildings"
+        ],
+        "elapsed_seconds": 6.222469938998984,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "996572ddfe2a40e2fe8991dd96d1379ba8c915101b2c19b34fd3735041faf6e8",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "fb7690814c48d12212591dea1bdfeeaaef0d2a7638fad16eadbbebbcec28bb1e"
+      },
+      {
+        "case": "zero-selected",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/zero-selected.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/zero-selected"
+        ],
+        "elapsed_seconds": 7.170016019001196,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "88fea028067d5fa7bd65b74b27f9f042d6a1475503dce813bb276cdd137ee294",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "00fac6b0f4bf6ff4b6bfc4f865be23552897d22a394c63fa04f339ca6ad76a2b"
+      },
+      {
+        "case": "unqualified-height-sentinel",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/unqualified-height-sentinel.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/unqualified-height-sentinel"
+        ],
+        "elapsed_seconds": 1.1077989669938688,
+        "expectation": "reject",
+        "expected_error_contains": "unqualified height sentinel or range",
+        "job_sha256": "b30ad86c0588ea3713669a8d1059b90a25e68085930c9f5de86504ab402b13a4",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "92b9feafd6202ac6c6816da86e6a0ef887141c971e04d02682f3cc627eea6051",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "ambient-sidecar",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/ambient-sidecar.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/ambient-sidecar"
+        ],
+        "elapsed_seconds": 7.620068519994675,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "c473969941aed8a7b0e17e53073c1e3e7a22a7b53fb2338af6af82c25b88db8e",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "65499c6bcb04934d432da08acc53d70563b30014d11cc5f4c57173235d34bcab"
+      },
+      {
+        "case": "corrupt-crc",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/corrupt-crc.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/corrupt-crc"
+        ],
+        "elapsed_seconds": 1.5175781049983925,
+        "expectation": "reject",
+        "expected_error_contains": "gzip decoder CRC/stream failure",
+        "job_sha256": "2db580d8bccaf78a20eca66fe0508d7fb2533f2a268f6bf7bbe794449beaefca",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "8092c160b46a69d46b7bef11d215c1292e4d17cd8d6194f4d1a8b30a15aaf230",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "zero-measures",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/zero-measures.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/zero-measures"
+        ],
+        "elapsed_seconds": 8.106502415997966,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "7a33d00cde79767990f3995a5d2ce44da628fc2bda7547231f18c4c9f1744117",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "79d23d1d810097f703fa089e2a08baaefb98dd064a86c0253354423a29c9302d"
+      },
+      {
+        "case": "invalid-selected-only",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/invalid-selected-only.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/invalid-selected-only"
+        ],
+        "elapsed_seconds": 8.421986000998004,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "4449b88129ab31ef5c7be8177b351d5976367632e01da1505fc892bc70aea290",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "8619d68132e482749dacc5131d7b8fd2c47a47376f70f1bf15703eeb8032b86c"
+      },
+      {
+        "case": "known-fixture-replay",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/known-fixture-replay.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/known-fixture-replay"
+        ],
+        "elapsed_seconds": 9.201186134996533,
+        "expectation": "accept",
+        "expected_error_contains": null,
+        "job_sha256": "10d120401f84d5b4d457e5cd97f4cd7bc32b91c48d0bd8f83bd61621551d5d81",
+        "output_published": true,
+        "process_group_clean": true,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_sha256": "aeab3d6bf8bbb5ac342a5228461497c7c4a8420de073dc5568191a5a74131398"
+      },
+      {
+        "case": "public-rights-substitution",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/public-rights-substitution.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-rights-substitution"
+        ],
+        "elapsed_seconds": 1.3441275130026042,
+        "expectation": "reject",
+        "expected_error_contains": "qualified public buildings receipt changed",
+        "job_sha256": "0b5a0582083a2ddbd80a11aaacef2ea098602a0cd75b2f1b0614373f8683503e",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "c45faecfd139275671cc2767a720c0febcdfce4b4cd820ea9fc9c324f88e0d0f",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "public-capture-substitution",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/public-capture-substitution.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-capture-substitution"
+        ],
+        "elapsed_seconds": 1.2292396030024975,
+        "expectation": "reject",
+        "expected_error_contains": "qualified public terrain receipt changed",
+        "job_sha256": "1068689fe39085f3ee838cf6bf7d2741143158153e6d5e615d11f59b6ecd15cb",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "02fec1c3f652bdc017ac04827d149ea99f94fecacc5bed897f22066ea54fa382",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "public-synthetic-relabel",
+        "command": [
+          "/tmp/digitalequity-qualification/p2/build-80b0c8e/dhe",
+          "--runtime",
+          "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+          "--offline",
+          "indoor",
+          "import",
+          "--manifest",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/jobs/public-synthetic-relabel.json",
+          "--output",
+          "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-synthetic-relabel"
+        ],
+        "elapsed_seconds": 1.1973695609995048,
+        "expectation": "reject",
+        "expected_error_contains": "public source bytes cannot be relabelled synthetic",
+        "job_sha256": "9e0d2417513bc4600a26b294c83e2d87e0632bbb1532c54772c934d140a5da08",
+        "output_published": false,
+        "process_group_clean": true,
+        "returncode": 1,
+        "status": "passed",
+        "stderr_sha256": "b77c7d73faeb039d11fb1ce5c9bcb3b06df8433854d9bb46fd57faa1147db6d4",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "rejection_evidence": "Every rejection matched the declared diagnostic, returned nonzero and published no output. Every native command left no surviving process group.",
+    "positive_evidence": "Every accepted producer passed actual manifest verification and an independent physical GeoParquet query. Synthetic coordinate/WKB, cell values, mask/nodata and valid zero/negative values have fixed independent expected answers."
+  },
+  "shared_runtime_regression": {
+    "tests_passed": 9,
+    "failed": 0,
+    "log": {
+      "path": "/workspace/scratch/cb28bb68939f/p2-runtime-regression.log",
+      "sha256": "a2566217cb0b4cb249650dba7fb4042d86364306b2b8485e4e788d2973b9cd83",
+      "bytes": 1777
+    },
+    "binary_sha256": "fe20f579e3376363c4e7969ae26c74638eac597cb830c8777c80efb3402538a1",
+    "scope": "Existing actual offline CLI checks of terms/provenance closure, replay, geometry type and UTC intervals cover the shared JSON geometry reader correction."
+  },
+  "public_producer": {
+    "run_id": "dhe_8c22ee7002dd998706c0d9a65dc38845b773d21e9860c23afb2842228ea7e803",
+    "code_commit": "80b0c8e0c9dde90116c09a3ce3bd6044edbb2b15",
+    "build_source_dirty": false,
+    "bundle": {
+      "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/bundle.json",
+      "sha256": "74c72bfae0d89ca4d40acbc932e1d1136422f414648852c93dce47a7a24cb39d",
+      "bytes": 19158306
+    },
+    "manifest": {
+      "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/manifest.json",
+      "sha256": "038c845e7d3107afd0b8dda5058947b4dbe5c6ee1ee3f140731d2191c47285fd",
+      "bytes": 11838
+    },
+    "artifacts": {
+      "building.parquet": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/building.parquet",
+        "sha256": "e8cbc0fe2ffc669f5781a8acbbcc11d358e1e1e88f30d03669547727e0433c5d",
+        "bytes": 1562286
+      },
+      "terrain_tile.parquet": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/terrain_tile.parquet",
+        "sha256": "ce57366e5f361d0d09146edd7f293653fdedbe70280f0eb046a1c2e206050ddd",
+        "bytes": 9599
+      },
+      "admission.json": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/admission.json",
+        "sha256": "f21459f37e75ff6593ed70431abf42ebadf08e45de8961e7dd37c445e98a6055",
+        "bytes": 20999804
+      },
+      "selection-domain.json": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/selection-domain.json",
+        "sha256": "6cf3861a3a7a3efe07d0c68ea8f1fcaf508ceea5290578f4550e4931703b8f0f",
+        "bytes": 914
+      },
+      "terrain-cells.json": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/terrain-cells.json",
+        "sha256": "8c782d2242f83055fd7789ff1a33082c58838b853456aa8aa1f0f239bc00bc6b",
+        "bytes": 6551009
+      },
+      "native-operation.json": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-original/native-operation.json",
+        "sha256": "33dfbfff7288f51f5293d68a675d77ced2097a7744abad872eb6cc2f384821fb",
+        "bytes": 12235
+      }
+    },
+    "counts": {
+      "admitted_buildings": 11406,
+      "admitted_unknown_heights": 916,
+      "exact_duplicate_groups": 0,
+      "excluded_selected_geometry": 0,
+      "native_candidates": 68245,
+      "original_records": 68245,
+      "outside_selection_records": 56839,
+      "selected_records": 11406,
+      "unknown_location_records": 0
+    },
+    "terrain_cell_summary": {
+      "height": 217,
+      "masked_cells": 0,
+      "maximum_valid_value": 605.9970092773438,
+      "minimum_valid_value": -5.0,
+      "negative_valid_cells": 172,
+      "nodata_cells": 0,
+      "pixel_count": 39277,
+      "valid_cells": 39277,
+      "width": 181,
+      "zero_valid_cells": 63
+    },
+    "source_domain_complete": true,
+    "output_rights": "Public source receipts and downstream licence conditions remain attached. Raw source/geometry/analytical artifacts remain outside Git."
+  },
+  "public_source_job": {
+    "path": "/workspace/scratch/d26a21322449/track05-staging/importer/manifest.example.json",
+    "sha256": "0b7f26591989f1414c0a6d89be2ede3c8c5fdd35694790d6f7390812bd2aff56",
+    "bytes": 9113
+  },
+  "replay": {
+    "synthetic_case": "known-fixture-replay",
+    "public_case": "public-replay",
+    "public_producer": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/outputs/public-replay",
+    "byte_identical_artifacts": {
+      "building.parquet": "e8cbc0fe2ffc669f5781a8acbbcc11d358e1e1e88f30d03669547727e0433c5d",
+      "terrain_tile.parquet": "ce57366e5f361d0d09146edd7f293653fdedbe70280f0eb046a1c2e206050ddd",
+      "admission.json": "f21459f37e75ff6593ed70431abf42ebadf08e45de8961e7dd37c445e98a6055",
+      "selection-domain.json": "6cf3861a3a7a3efe07d0c68ea8f1fcaf508ceea5290578f4550e4931703b8f0f",
+      "terrain-cells.json": "8c782d2242f83055fd7789ff1a33082c58838b853456aa8aa1f0f239bc00bc6b"
+    },
+    "limits": "Invocation timestamps and native temporary descriptions are separate audit metadata; no byte-identity claim is made for all manifest or runtime metadata."
+  },
+  "review_findings_resolved": [
+    {
+      "finding": "Terrain canonical type and physical JSON geometry reader mismatches",
+      "fix_commits": [
+        "14408bf"
+      ],
+      "proof": "Clean native positive cases, physical WKB control and nine inherited native runtime regressions pass."
+    },
+    {
+      "finding": "Canonical selected geometry could be incomplete although source-domain completeness was true",
+      "fix_commit": "80b0c8e",
+      "proof": "invalid-selected-only preserves one excluded selected footprint, zero unknown-location records and source_complete_for_declared_selection=false."
+    },
+    {
+      "finding": "Preparation scaffold proposed a local terrain asset_uri contrary to accepted P1 immutable source identity",
+      "fix": "Keep original receipt asset_uri; bind the unchanged producer-relative TIFF through uncertainty_metadata.local_asset_path and artifact inventory. Both original URI and local byte hash are checked."
+    }
+  ],
+  "driver_portability_update": {
+    "qualified_driver_sha256": "2343cee1f624271c06fac58817345ed14d8d8638cd9008d77d903f6b09eac1b2",
+    "repository_driver_sha256": "8334831cca8d4fa4deaa170f91352aab063f3a1c4fe8fc8f9dd21487610ab0f1",
+    "change": "One default argument now resolves the repository root from the driver path instead of the historical workspace. Every native qualification passed --project-root explicitly; native checks and assertions are unchanged.",
+    "focused_check": {
+      "command": [
+        "python3",
+        "tools/qualify_indoor_import.py",
+        "--help"
+      ],
+      "returncode": 0,
+      "stdout": {
+        "path": "/tmp/digitalequity-qualification/p2/qualified-80b0c8e/portable-default-help.stdout",
+        "sha256": "9a3042f0b83a73ae506b88e6a27582e08914b375fe16869b6f4db4a7e9ba71e8",
+        "bytes": 717
+      }
+    },
+    "default_repository_root": "/workspace/scratch/cb28bb68939f/digitalequity"
+  },
+  "failure_history": [
+    {
+      "attempt": "development-v1",
+      "evidence": {
+        "path": "/workspace/scratch/cb28bb68939f/p2-development-native-v1/jobs/accepted-known-fixture.stderr",
+        "sha256": "63d9ad7223faeb8fe070c29378b646936c936aea793a9d44a74c8c28d26d2623",
+        "bytes": 77
+      },
+      "disposition": "Native terrain footprint was Polygon while the accepted terrain contract requires MultiPolygon; native promotion fixed without changing vertices.",
+      "counts_as_acceptance": false
+    },
+    {
+      "attempt": "development-v2",
+      "evidence": {
+        "path": "/tmp/digitalequity-qualification/p2/development-v2/jobs/accepted-known-fixture.stderr",
+        "sha256": "d1c38e84d881b2092baa2773f8e15c45957098cc49cc7ee3f9d985022c448101",
+        "bytes": 592
+      },
+      "disposition": "Native JSON-to-Parquet writer treated hex geometry as BLOB before from_hex; read the JSON representation as VARCHAR while preserving physical BLOB.",
+      "counts_as_acceptance": false
+    },
+    {
+      "attempt": "development-v3",
+      "evidence": {
+        "path": "/tmp/digitalequity-qualification/p2/development-v3/outputs/accepted-known-fixture/manifest.json",
+        "sha256": "5e7c50d03e9d8a37e2bd1dcdb5035dfb82716f8f80a631813a280ba083bea40b",
+        "bytes": 11443
+      },
+      "disposition": "Actual CLI and manifest passed; independent physical-query wrapper compared integer 20 with DuckDB JSON SUM string \"20\". The oracle now parses the numeric representation and still requires exactly 20 vertices.",
+      "counts_as_acceptance": false
+    }
+  ],
+  "development_only_receipt": {
+    "path": "/tmp/digitalequity-qualification/p2/development-v4/qualification.json",
+    "sha256": "cff292032343cbd768e16d7efcadf119428257973d8e888c149f50eb8e4eb13c",
+    "bytes": 25745
+  },
+  "development_evidence_limit": "Prior dirty development binaries are not treated as qualified production builds. Failed diagnostics and successful development receipts are preserved; final acceptance is the clean immutable build above.",
+  "interpretation_limits": [
+    "11,406 admitted source footprints are not an independent physical-building or household census.",
+    "Height is unknown for 916 selected footprints. Source confidence, material, residential probability and exact capture dates are unknown for every selected footprint.",
+    "The native TIFF has no vertical-CRS, band-unit or nodata tag. Product-level metres and historical EGM96 evidence remain separate; no AHD relabelling occurs.",
+    "No building-scale line of sight, active serving transmitter, received power, joint upload/RTT performance or calibrated indoor score is established.",
+    "Source reuse/redistribution conditions persist; no new licence entitlement is inferred from source access or successful computation."
+  ],
+  "reviewer_disposition": "Independent root source review and shared native regression review; no new human acceptance or receiving GitHub merge is inferred."
+}
