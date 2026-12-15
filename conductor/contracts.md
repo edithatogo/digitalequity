@@ -1,6 +1,6 @@
 # Canonical data contracts — accepted 0.1.0
 
-The approved shared catalogue is encoded in [JSON Schema](../contracts/0.1.0/schema.json) and the [key/measure catalogue](../contracts/0.1.0/catalogue.json). See [format and validation boundaries](../contracts/0.1.0/README.md). TRACK-00 PR-1 qualified synthetic JSON row representations, explicit GeoParquet metadata and relational invariants. PR-2 through PR-9 now qualify physical Parquet/GeoParquet, bounded sources and native processing; see the [completion receipt](./verification/track-00-completion.json). Track 01 has accepted its two [owned 0.1.0 contracts](../contracts/track-01/0.1.0/README.md), composed with the unchanged shared contracts. Track 02–06 result extensions remain planned. DuckDB SQL type annotations describe interchange semantics.
+The approved shared catalogue is encoded in [JSON Schema](../contracts/0.1.0/schema.json) and the [key/measure catalogue](../contracts/0.1.0/catalogue.json). See [format and validation boundaries](../contracts/0.1.0/README.md). TRACK-00 PR-1 qualified synthetic JSON row representations, explicit GeoParquet metadata and relational invariants. PR-2 through PR-9 now qualify physical Parquet/GeoParquet, bounded sources and native processing; see the [completion receipt](./verification/track-00-completion.json). Track 01 has accepted its two [owned 0.1.0 contracts](../contracts/track-01/0.1.0/README.md), composed with the unchanged shared contracts. Tracks 02 and 03 have accepted owned contracts composed with the unchanged shared definitions. Track 04 implementation is active; Tracks 05–06 remain planned. DuckDB SQL type annotations describe interchange semantics.
 
 ## 1. Rules shared by every table
 
@@ -91,7 +91,7 @@ Every result includes its natural output key, `run_id`, `metric_definition_versi
 |---|---|---|---|
 | TRACK-01 | `connectivity_observation` | `coverage_discrepancy` | Accepted 0.1.0 [schema](../contracts/track-01/0.1.0/schema.json), [catalogue](../contracts/track-01/0.1.0/catalogue.json) and [spec](./archive/track_01_coverage_discrepancy_20261214/spec.md) |
 | TRACK-02 | Accepted shared `facility`, `workforce_area`, `service_use_area`; owned `care_origin` | `care_access` | Accepted 0.1.0 [schema](../contracts/track-02/0.1.0/schema.json), [catalogue](../contracts/track-02/0.1.0/catalogue.json) and [spec](./archive/track_02_care_access_20261214/spec.md) |
-| TRACK-03 | `crash_event` | `corridor_risk` | [Spec](./tracks/track_03_emergency_corridors_20261214/spec.md) |
+| TRACK-03 | `crash_event` | `corridor_risk`, `corridor_area_allocation` | [Spec](./archive/track_03_emergency_corridors_20261214/spec.md) |
 | TRACK-04 | `hazard_extent`, `outage_event`, `infrastructure_dependency` | `isolation_scenario` | [Spec](./tracks/track_04_disaster_continuity_20261214/spec.md) |
 | TRACK-05 | `terrain_tile`, `building` | `indoor_viability` | [Spec](./tracks/track_05_indoor_reception_20261214/spec.md) |
 | TRACK-06 | `outcome_panel`, `exposure_panel` | `event_study_estimate` | [Spec](./tracks/track_06_intervention_outcomes_20261214/spec.md) |

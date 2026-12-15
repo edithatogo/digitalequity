@@ -1271,16 +1271,22 @@
       "id": "QTM_CRASHES",
       "title": "Queensland casualty crash data",
       "url": "https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads",
-      "access": "Public CSV resources documented; not acquired",
+      "access": "Public original CKAN response acquired for the exact Cairns Region/2025 filter; no national ingestion claim",
       "license": "CC-BY-4.0",
       "cadence": "Non-regular; reviewed 18 November 2026 metadata and severity-specific reporting lags",
       "spatial_unit": "Crash points/casualty counts, GDA2020",
-      "limitations": "Preserve partial time, revisions and completeness windows. Hospitalised is not automatically a standardised national serious-injury measure.",
+      "limitations": "Exactly435 returned reported crashes for source LGA Cairns Region and 2025, not all unreported crashes or a full national/road-network census. Source labels lack boundary vintage; unknown/unassigned LGA incidents cannot be attributed to Cairns by this filter. Resource ends31Dec2025 although broader TMR reportability cutoffs are later. Last12months may remain preliminary; no row-level finality flag. IDs are deidentified and may change across releases; no date can be derived from them. No incident day or timestamp; source timezone and coordinate accuracy unknown. Fatalities include deaths within30days; hospitalised count is publisher-defined persons sent to hospital, not proven admission or standardised serious injury. Property-damage-only reporting stopped after2010. Missing or invalid fields must remain explicit and never become zero or(0,0). No compatible traffic exposure, causality, emergency-call success, ambulance/retrieval response time or current-road completeness is established.",
       "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "verification_scope": "Complete returned 435-row publisher filter, 52 source text fields plus native row ID, resource-specific terms and exact GDA2020 admission; 49 native importer checks.",
       "track_ids": [
         "TRACK-03"
-      ]
+      ],
+      "availability_status": "bounded_original_asset_qualified",
+      "qualification_evidence": "verification/track-03/p2-crash-import.json",
+      "source_release_id": "QTM_CRASHES_CAIRNS2025_d4b608c1bd0069dd",
+      "asset_sha256": "d4b608c1bd0069dd7c21c98682e9571c4778f3e8a62c709d9fbd37f1766f8303",
+      "terms_sha256": "b5489d78dac0cca65024a25c6957fcc9c0301c10efbc06f1dd5e7d7a47236755",
+      "source_receipt": "track03-sources/qld-crashes/source-receipt.json"
     },
     {
       "id": "VIC_CRASHES",
@@ -1841,6 +1847,25 @@
       "track_ids": [
         "TRACK-06"
       ]
+    },
+    {
+      "id": "CURATED_CAIRNS_EMERGENCY_CAPABILITY",
+      "title": "Reviewed Cairns emergency-capability mapping bound to official Queensland Health evidence",
+      "url": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-hospital",
+      "access": "Prepared local nonspatial factual mapping; underlying official page bytes preserved unchanged",
+      "license": "Prepared local factual capability mapping; underlying Queensland Health CC BY-ND4.0 and exceptions retained",
+      "cadence": "Requalify on source, facility-version or operational scenario change",
+      "spatial_unit": "One exact hospital-version capability receipt; no new location",
+      "limitations": "Documented service presence and published hours are not real-time operational verification, staffing, trauma designation, triage capability, ambulance dispatch or response time. Document modification/retrieval dates are not facility verification dates or a guarantee that the service existed throughout a past crash window. The inherited QSpatial location is a modelled hospital-ground point, not an emergency entrance. Queensland Health applies CC BY-ND4.0 with exceptions, distinct from the CC BY4.0 crash dataset; downstream redistribution remains conditional. The service-specific page returned403; no restricted access was attempted and it is not an admitted evidence source. This JSON is a prepared reviewed derivative, not an original publisher data object.",
+      "track_ids": [
+        "TRACK-03"
+      ],
+      "availability_status": "bounded_prepared_mapping_qualified",
+      "qualification_evidence": "verification/track-03/p3-capability-review-fix.json",
+      "source_release_id": "CURATED_CAIRNS_ED_CAPABILITY_5c70d094e07a9a78",
+      "asset_sha256": "5c70d094e07a9a78fd3e5005160bc6c8f2f7595679608be06c60bd946f78deb5",
+      "terms_sha256": "48ea1f5d192ddbca34c58e6aa9f384ecaff1128b56d9199bc1adacae51cafb96",
+      "source_receipt": "track03-sources/cairns-emergency-capability/capability-source-receipt.json"
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",

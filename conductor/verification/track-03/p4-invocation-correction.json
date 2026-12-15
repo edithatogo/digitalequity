@@ -1,0 +1,14 @@
+{
+  "status": "invocation_error_not_production_failure",
+  "failure": {
+    "status": "failed",
+    "checks_passed": 17,
+    "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+    "error": "[Errno 2] No such file or directory: '/workspace/scratch/d26a21322449/track03-public-qualification/baseline/manifest.json'",
+    "last_invocation_receipt": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4/invocations/0017.json"
+  },
+  "cause": "Root supplied nonexistent public baseline path baseline/bundle.json; the frozen public producer is cairns_baseline/bundle.json",
+  "correction": "Fresh complete driver invocation accepted-projected-p4-v2 uses exact existing immutable Cairns baseline; source and executable unchanged",
+  "source_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+  "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8"
+}

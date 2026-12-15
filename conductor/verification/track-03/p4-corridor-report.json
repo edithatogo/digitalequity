@@ -1,0 +1,91 @@
+{
+  "track_id": "TRACK-03",
+  "slice_id": "TRACK-03-PR-4",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "production_build": {
+    "status": "passed",
+    "commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+    "commands": [
+      {
+        "label": "tests",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "test",
+          "--offline",
+          "--jobs",
+          "1"
+        ],
+        "returncode": 0,
+        "elapsed_s": 13.93499115099985,
+        "log_sha256": "c3e5ea5f135b4796ec69b7f5238623d9103bad3db0b641bdb64670cd19a3d006"
+      },
+      {
+        "label": "clippy",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "clippy",
+          "--offline",
+          "--all-targets",
+          "--jobs",
+          "1",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "elapsed_s": 6.350066989001789,
+        "log_sha256": "5e687f3b31674847bb0dde33426c41b4b5802cdc5974006310bf9df73b3b5d95"
+      },
+      {
+        "label": "build",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "build",
+          "--offline",
+          "--jobs",
+          "1"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.4876112819983973,
+        "log_sha256": "cedea57b428dffa1935c7a7fca63933743ddd4dd86da53b20d676edf6d7b5f6e"
+      }
+    ],
+    "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+    "source_tree": "7dba9dedd9827ef1f274724b01eb1d02ca4b496a"
+  },
+  "validation": {
+    "rust_tests_passed": 121,
+    "clippy_warnings_denied": "passed",
+    "native_checks_passed": 19,
+    "synthetic_checks": 17,
+    "public_checks": 2,
+    "qualification_receipt": {
+      "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4-v2/qualification.json",
+      "sha256": "d9d0fdf5ba588230bb8168d3d06bc3af556c40ddf8f1d76b4ec7021bf17f2cf6"
+    }
+  },
+  "public_six_scenario_report": {
+    "receipt": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/qualification.json",
+    "sha256": "c52df9aa8de4e8dd69bc13291fdc7f1afd08edd85d30c0163c1b91d2553f5f78",
+    "protocol_declared_scenarios": 6,
+    "protocol_reported_scenarios": 6,
+    "status": "passed"
+  },
+  "independent_source_review": {
+    "path": "/workspace/scratch/d26a21322449/track03-formal-review/report-memory-projection-review.json",
+    "sha256": "6278d3b11cbe98a0590416c2811ef9d1584bd3363e5928c09553c49be08711c7"
+  },
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
+  "scope": "Bounded local descriptive aggregate report, exact producing lineage and original source/terms/output verification; raw evidence stays outside portable report and source rights remain explicit. External scientific validation is not claimed.",
+  "failure_history": {
+    "six_producer_prior_signal": -9,
+    "confirmed_cause": null,
+    "observed_peak_rss_kib": 1189128,
+    "successful_projected_report_peak_rss_kib": 958508,
+    "superseded_attempts_preserved": true,
+    "wrapper_path_correction": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4-invocation-correction.json"
+  },
+  "report_directory": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected/report"
+}

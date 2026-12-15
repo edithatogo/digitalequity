@@ -1,0 +1,274 @@
+{
+  "status": "passed",
+  "code_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+  "build_source_dirty": false,
+  "protocol_declared_scenarios": 6,
+  "protocol_reported_scenarios": 6,
+  "scenario_checks": [
+    {
+      "scenario_id": "cairns_baseline",
+      "analysis_run_id": "dhe_99bac452d6d335e899a1b6c1c5ed5eb4d31ac78231a8a7589873e625db9cefb8",
+      "producer_bundle_sha256": "085b1bf581addfa776474b8e0e2dacbf003f179d0ff38b7903c3a2e94e4d653f",
+      "scientific_projection_sha256": "3313bafb31db4eb5a6e09d257018dbad5d999646da7224a4b51f51dc9b6c1ad7",
+      "segments": 3011,
+      "length_m": 61678.468963981475,
+      "coverage_unknown_length_m": 61678.468963981475,
+      "unreachable_length_m": 1872.2377855721704,
+      "matching": {
+        "unmatched": 206,
+        "excluded": 174,
+        "ambiguous": 49,
+        "matched": 6
+      },
+      "traffic_rates": null,
+      "aggregate_checks": "passed"
+    },
+    {
+      "scenario_id": "cairns_match10",
+      "analysis_run_id": "dhe_2abf367b1f694a9cf148cdf70435042dfe13c6304014d49258ef3a681edabe67",
+      "producer_bundle_sha256": "0946fd22305370e149e40008f4bba06f9e55e5d4f4f9da240a3d9e5b064f8cfa",
+      "scientific_projection_sha256": "f3bd2b1a8f339006cd3711d3fbdd077ffa040344e94d620f2c36d810d8cdf5dc",
+      "segments": 3011,
+      "length_m": 61678.468963981475,
+      "coverage_unknown_length_m": 61678.468963981475,
+      "unreachable_length_m": 1872.2377855721702,
+      "matching": {
+        "unmatched": 211,
+        "excluded": 174,
+        "ambiguous": 43,
+        "matched": 7
+      },
+      "traffic_rates": null,
+      "aggregate_checks": "passed"
+    },
+    {
+      "scenario_id": "cairns_sample500",
+      "analysis_run_id": "dhe_9205cb08fa6ec2253cba00881e85bd22bcdcd629e3c3bb5f4e1025ba6b76c33e",
+      "producer_bundle_sha256": "f9a25b9982bb0063bc826afaf71dd252b262f822f490b4b28b953ce9a1515745",
+      "scientific_projection_sha256": "43573ff8f7f9ad69b6b5790adff3dc0a51d7a9fc3a859cf8a954192911de34be",
+      "segments": 3005,
+      "length_m": 61678.46896396935,
+      "coverage_unknown_length_m": 61678.46896396935,
+      "unreachable_length_m": 1872.237785572171,
+      "matching": {
+        "unmatched": 206,
+        "excluded": 174,
+        "ambiguous": 49,
+        "matched": 6
+      },
+      "traffic_rates": null,
+      "aggregate_checks": "passed"
+    },
+    {
+      "scenario_id": "cairns_firsthalf",
+      "analysis_run_id": "dhe_8cb2471088d891873c3f675cea752992df22325deb75eb6375ef3f07224f4e15",
+      "producer_bundle_sha256": "ac151cdded4600c3377b1d011f9fe042ab72591c59b3e3cfb9fd80159b823618",
+      "scientific_projection_sha256": "c9d03676747c934f702ec15e78d08cde3ae6078d061004209fd8e83fe7e4a093",
+      "segments": 3011,
+      "length_m": 61678.468963981475,
+      "coverage_unknown_length_m": 61678.468963981475,
+      "unreachable_length_m": 1872.2377855721704,
+      "matching": {
+        "unmatched": 104,
+        "excluded": 305,
+        "ambiguous": 23,
+        "matched": 3
+      },
+      "traffic_rates": null,
+      "aggregate_checks": "passed"
+    },
+    {
+      "scenario_id": "cairns_speed80",
+      "analysis_run_id": "dhe_905dc272019fad69205c36545599ecce5662b2bebb0b28912b31c1dadb10c105",
+      "producer_bundle_sha256": "eeae23dc5d9945cc90b7c43ff107d1b497555568f0eaf67366d7ca7b4da20567",
+      "scientific_projection_sha256": "98a65add942a5d39197a79391359f9b4b7cef56b5d81a1de67c16d201a0f0852",
+      "segments": 3011,
+      "length_m": 61678.468963981475,
+      "coverage_unknown_length_m": 61678.468963981475,
+      "unreachable_length_m": 1872.2377855721709,
+      "matching": {
+        "unmatched": 206,
+        "excluded": 174,
+        "ambiguous": 49,
+        "matched": 6
+      },
+      "traffic_rates": null,
+      "aggregate_checks": "passed"
+    },
+    {
+      "scenario_id": "cairns_no_carrier_maps",
+      "analysis_run_id": "dhe_77208f08e5cbec2a6994be09e687b48291e00585c06b64ac21e2443a97256e8f",
+      "producer_bundle_sha256": "10d99736aa04bb4ef6958846296498859c8b5e0584e7b9acf507f1b8259532ec",
+      "scientific_projection_sha256": "fcc63a32f8280e16a850c517cf6082071ed70438e980d1e0ea405d52bc215a6b",
+      "segments": 3011,
+      "length_m": 61678.468963981475,
+      "coverage_unknown_length_m": 61678.468963981475,
+      "unreachable_length_m": 1872.2377855721707,
+      "matching": {
+        "unmatched": 206,
+        "excluded": 174,
+        "ambiguous": 49,
+        "matched": 6
+      },
+      "traffic_rates": null,
+      "aggregate_checks": "passed"
+    }
+  ],
+  "portable_file_sha256": {
+    "report.md": "3d6187e3cedcaa37ecb204ba14b475dc978d8d06bfdc95d1e164b969806e3a27",
+    "summary.json": "716f802e65a5c857b61b0e036e93232e11f36250ec1f523c78295887ff32d66f",
+    "sensitivity.csv": "ee012e06284d8010e6af8afc260a46a4f576d53be50871cff7fbc49266723767",
+    "source-licences.json": "1291dcd615a2e48e4aa2afd936d242ea84b3d574e1a1fe3bf3fffa50f7e8cbe5",
+    "manifest.json": "ca99d150e20e037ce637c6b788ff7438756bc7b5253a43470d5ff386dd557860"
+  },
+  "raw_point_geometries_checked": 423,
+  "forbidden_portable_keys": [],
+  "rights_decision": "local_report_no_redistribution_permission",
+  "dependency_projection": {
+    "all_road_identity_conflicts_checked": true,
+    "dependencies": [
+      {
+        "admission_kind": "verified_producing_manifest",
+        "dependency_bundle_sha256": "085b1bf581addfa776474b8e0e2dacbf003f179d0ff38b7903c3a2e94e4d653f",
+        "discarded_row_count": 61273,
+        "reason": "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        "required_key_count": 3135,
+        "required_key_sha256": "982f868683da5b6f4d07a2183b13c157207711c061d7707c348f8d90dede1ffa",
+        "retained_row_count": 3135,
+        "source_row_count": 64408,
+        "status": "projected",
+        "table": "road_edge"
+      },
+      {
+        "admission_kind": "verified_producing_manifest",
+        "dependency_bundle_sha256": "0946fd22305370e149e40008f4bba06f9e55e5d4f4f9da240a3d9e5b064f8cfa",
+        "discarded_row_count": 61273,
+        "reason": "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        "required_key_count": 3135,
+        "required_key_sha256": "982f868683da5b6f4d07a2183b13c157207711c061d7707c348f8d90dede1ffa",
+        "retained_row_count": 3135,
+        "source_row_count": 64408,
+        "status": "projected",
+        "table": "road_edge"
+      },
+      {
+        "admission_kind": "verified_producing_manifest",
+        "dependency_bundle_sha256": "f9a25b9982bb0063bc826afaf71dd252b262f822f490b4b28b953ce9a1515745",
+        "discarded_row_count": 61273,
+        "reason": "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        "required_key_count": 3135,
+        "required_key_sha256": "982f868683da5b6f4d07a2183b13c157207711c061d7707c348f8d90dede1ffa",
+        "retained_row_count": 3135,
+        "source_row_count": 64408,
+        "status": "projected",
+        "table": "road_edge"
+      },
+      {
+        "admission_kind": "verified_producing_manifest",
+        "dependency_bundle_sha256": "ac151cdded4600c3377b1d011f9fe042ab72591c59b3e3cfb9fd80159b823618",
+        "discarded_row_count": 61273,
+        "reason": "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        "required_key_count": 3135,
+        "required_key_sha256": "982f868683da5b6f4d07a2183b13c157207711c061d7707c348f8d90dede1ffa",
+        "retained_row_count": 3135,
+        "source_row_count": 64408,
+        "status": "projected",
+        "table": "road_edge"
+      },
+      {
+        "admission_kind": "verified_producing_manifest",
+        "dependency_bundle_sha256": "eeae23dc5d9945cc90b7c43ff107d1b497555568f0eaf67366d7ca7b4da20567",
+        "discarded_row_count": 61273,
+        "reason": "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        "required_key_count": 3135,
+        "required_key_sha256": "27197046bc57d1347b0a7bfbdbef8de65749eccd5d941871404bf933ef4f4dad",
+        "retained_row_count": 3135,
+        "source_row_count": 64408,
+        "status": "projected",
+        "table": "road_edge"
+      },
+      {
+        "admission_kind": "verified_producing_manifest",
+        "dependency_bundle_sha256": "10d99736aa04bb4ef6958846296498859c8b5e0584e7b9acf507f1b8259532ec",
+        "discarded_row_count": 61273,
+        "reason": "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        "required_key_count": 3135,
+        "required_key_sha256": "982f868683da5b6f4d07a2183b13c157207711c061d7707c348f8d90dede1ffa",
+        "retained_row_count": 3135,
+        "source_row_count": 64408,
+        "status": "projected",
+        "table": "road_edge"
+      }
+    ],
+    "full_native_geometry_checked_before_projection": true,
+    "full_producer_bundles_verified": true,
+    "non_road_tables_unchanged": true,
+    "original_bundle_bytes_preserved": true,
+    "policy": "corridor_report_road_inventory_projection_v1",
+    "scope": "Referenced canonical road subset for local reporting; not a complete routing graph"
+  },
+  "interpretation": "Descriptive model/source qualification only; coverage unknown is not no coverage, and no emergency-call, clinical-readiness or external scientific validation claim.",
+  "report_invocation": {
+    "status": "exited",
+    "command": [
+      "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-build/dhe-under-test",
+      "--runtime",
+      "/workspace/scratch/d26a21322449/digital-health-equity/runtime.local.json",
+      "--offline",
+      "corridor",
+      "report",
+      "--job",
+      "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios.job.json",
+      "--output",
+      "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected"
+    ],
+    "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+    "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+    "stdout_path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/report.stdout",
+    "stderr_path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/report.stderr",
+    "returncode": 0,
+    "elapsed_s": 86.89875719300107,
+    "kernel_wait4_maxrss_kib": 958508,
+    "sampled_descendant_tree_peak_rss_kib": 948992,
+    "signal_number": null,
+    "signal_name": null,
+    "sampling_interval_s": 0.1,
+    "sampling_samples": 862,
+    "sampling_errors": 0,
+    "memory_measurement": "Linux wait4 ru_maxrss plus a 100ms sampled sum of the invoked process and its descendants; sampling can miss brief peaks, shared pages can be counted more than once.",
+    "stdout_sha256": "7242cc12c780f6cc6a05706ff1df23b4329f6b1dc2b83c50ecdf62093172c787",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "manifest_verification_invocation": {
+    "status": "exited",
+    "command": [
+      "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-build/dhe-under-test",
+      "--runtime",
+      "/workspace/scratch/d26a21322449/digital-health-equity/runtime.local.json",
+      "--offline",
+      "manifest",
+      "verify",
+      "--input",
+      "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected/manifest.json"
+    ],
+    "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+    "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+    "stdout_path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/manifest-verify.stdout",
+    "stderr_path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/manifest-verify.stderr",
+    "returncode": 0,
+    "elapsed_s": 8.771968388999085,
+    "kernel_wait4_maxrss_kib": 635212,
+    "sampled_descendant_tree_peak_rss_kib": 634264,
+    "signal_number": null,
+    "signal_name": null,
+    "sampling_interval_s": 0.1,
+    "sampling_samples": 88,
+    "sampling_errors": 0,
+    "memory_measurement": "Linux wait4 ru_maxrss plus a 100ms sampled sum of the invoked process and its descendants; sampling can miss brief peaks, shared pages can be counted more than once.",
+    "stdout_sha256": "738d0a5cbc4515298f91f92776d975e746a24f2ea8dfb8461667702b9302e47a",
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "output_path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected",
+  "bundle_sha256": "25e1a3f68450d1ae6fea78b299f25ab0151a927befb108d3efce09d0e8fd89f5",
+  "manifest_sha256": "6976b252be84b1a7c0a8393ca59a8a4b7a4217173b19c7be62775a35acacc40c"
+}

@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00, TRACK-01 and TRACK-02 reviewed and archived; TRACK-03 in progress; TRACK-04–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). The current review/archive and Track 02 delivery is the ordered PR #4–8 stack, ending with [PR #8](https://github.com/edithatogo/digitalequity/pull/8). Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00–03 reviewed and archived; TRACK-04 in progress; TRACK-05–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). The current review/archive and Track 02 delivery is the ordered PR #4–8 stack, ending with [PR #8](https://github.com/edithatogo/digitalequity/pull/8). Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -63,6 +63,15 @@ The first empirical report is qualified for local review only. Broader redistrib
 - [Separate source and analytical follow-ons](./archive/track_02_care_access_20261214/follow-ons.md)
 
 The first real report is hospital-only, mixed-vintage and restricted to selected origin support. Legacy carrier predictions do not establish standard coverage tiers; all 94 selected residents remain coverage-unknown. Clinical readiness, complete GP/pharmacy access and national prevalence are not established.
+
+## Implemented and archived emergency-corridor analysis
+
+- [Track 03 completion and limits](../docs/track-03-completion.md)
+- [Final review and fixes](../docs/reviews/track-03-archive-review.md)
+- [Corridor CLI and replay guide](../docs/corridor-runtime.md)
+- [Source admission](../docs/track-03-sources.md)
+- [Completion receipt](./verification/track-03-completion.json)
+- [Separate follow-ons](./archive/track_03_emergency_corridors_20261214/follow-ons.md)
 
 ## Tracks
 

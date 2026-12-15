@@ -1,6 +1,6 @@
 # TRACK-03 plan — Four stacked PRs
 
-**Status:** [~] In progress. The user authorised completion on 15 December 2026. The accepted bounded Queensland scope and four contract-first slices below govern implementation.
+**Status:** [x] Verified complete within the bounded Queensland scope. Final source `e8bc478` passes 19 native report checks and the complete six-scenario public report. Review approves archival; receiving delivery and the actual archive move remain to be recorded by root.
 
 Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-Pn` denotes TRACK-00 slice n; `TRACK-02-PR-2` denotes the facility receipt; `GATE-ARCH-01` denotes the recorded human decision. Each PR records exact parent commit and input-receipt hashes. Planned checkboxes never satisfy dependencies.
 
@@ -10,11 +10,11 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Inputs:** shared geometry, provenance, area, coverage, facility, road-edge and route-time contract definitions.
 
-**Outputs:** versioned `crash_event` and `corridor_risk` schemas plus one deterministic fixture, created after approval; reuse shared fixture helpers.
+**Outputs:** versioned `crash_event`, `corridor_risk` and nonspatial `corridor_area_allocation` contracts plus the independent synthetic fixture; shared definitions remain reused.
 
 **Verified command:** `dhe contracts validate --fixture emergency-corridor-small`. Reuses the shared validator.
 
-**Acceptance:** [P1 contracts receipt](../../verification/track-03/p1-contracts.json); source commit `429c1ef`,105Rust checks,123independent Python checks and36CLI parity checks. No native pipeline claim. The subsequent [PR review fix](../../verification/track-03/p1-review-fix.json) admits typed crash instants while retaining strict calendar intervals;106 Rust checks passed.
+**Acceptance:** [P1 contracts receipt](../../verification/track-03/p1-contracts.json); source commit `429c1ef`, 105 Rust checks, 123 independent Python checks and 36 CLI parity checks. No native pipeline claim. The subsequent [PR review fix](../../verification/track-03/p1-review-fix.json) admits typed crash instants while retaining strict calendar intervals; 106 Rust checks passed.
 
 - [x] Task: Freeze grain, string keys, provenance, units, null semantics and evidence enums from [spec.md](./spec.md).
 - [x] Task: Write the minimal fixture assertions before the constrained implementation.
@@ -34,11 +34,11 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Inputs:** one bounded Queensland crash release, `source_release`, `area`, `area_crosswalk`. RRL, MBSP and facility imports stay with their owners. BITRE/Victorian adapters are optional later source slices; they are not bundled into this PR.
 
-**Outputs:** `crash_event.geoparquet`, per-measure missingness, precision/completeness fields, source receipt and validation summary. National aggregate references remain distinct from these geocoded rows.
+**Outputs:** `crash_event.parquet` with GeoParquet metadata, per-measure missingness, precision/completeness fields, source receipt and validation summary. National aggregate references remain distinct from these geocoded rows.
 
 **Verified command:** `dhe --runtime runtime.local.json --offline corridor import-crashes --job <job.json> --output <new-directory>`.
 
-**Acceptance:** [P2 import receipt](../../verification/track-03/p2-crash-import.json),49 native checks and435 admitted source crashes from a clean `882582c` build.
+**Acceptance:** [P2 import receipt](../../verification/track-03/p2-crash-import.json), 49 native checks and 435 admitted source crashes from a clean `882582c` build.
 
 - [x] Task: Confirm checksum, licence, datum, severity definition, incident window and release lag; freeze them in `source_release`.
 - [x] Task: Write assertions for duplicate IDs, -9, missing coordinates, partial dates and injury-completeness cutoffs.
@@ -57,11 +57,11 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Inputs:** `crash_event`, `coverage_prediction`, `radio_site`, `radio_transmitter`, `intervention`, `road_edge`, `route_time`, `area`, `population`, `classification`, `facility`, `source_release`, `run_manifest`.
 
-**Outputs:** `corridor_risk.geoparquet` and deterministic completeness diagnostics. Site-serving links and infrastructure independence remain unknown when unproven.
+**Outputs:** `corridor_risk.parquet` with GeoParquet metadata and deterministic completeness diagnostics. Site-serving links and infrastructure independence remain unknown when unproven.
 
 **Verified command:** `dhe --runtime runtime.local.json --offline corridor analyse --job <job.json> --output <new-directory>`. Exact source/graph/settings are pinned by the frozen job and protocol.
 
-**Acceptance:** [P3 receipt](../../verification/track-03/p3-corridor-analysis.json), clean production `716af9a`,23native scenarios,6focused review checks,8shared routing regressions and a real61.68km bounded road run.
+**Acceptance:** [P3 receipt](../../verification/track-03/p3-corridor-analysis.json), clean production `716af9a`, 23 native scenarios, 6 focused review checks, 8 shared routing regressions and a real 61.68 km bounded road run.
 
 - [x] Task: Write checks for conserved length, boundary matching, missing coverage extent, MVNO/MOCN semantics, ambiguous road matches and mismatched dates.
 - [x] Task: Split at coverage transitions, preserve `coverage_regime` (`carrier_legacy`, `acma_2026`, `unknown`), and reuse routing/capability filters with matching `facility_version`.
@@ -82,22 +82,34 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Outputs:** Markdown/JSON planning summary, spatial metric release, hashes, uncertainty/completeness table and offline reproduction manifest. Rights govern sharing.
 
-**Planned commands:** `dhe corridor validate --run <run-id>`; `dhe corridor report --run <run-id> --format markdown,json`.
+**Implemented commands:** `dhe --runtime runtime.local.json --offline corridor report --job <report-job.json> --output <new-directory>`; `dhe --runtime runtime.local.json --offline manifest verify --input <run-directory>/manifest.json`. The generic contracts/manifest validators supersede the original proposed track-specific validation alias.
 
-- [~] Task: Predefine perturbations of edge/match tolerance, road speeds, windows and missing networks.
-- [ ] Task: Assert B at 45 minutes contributes 3 km beyond 30 and 0 beyond 60; at 65 minutes it contributes 3 km to both.
-- [ ] Task: Assert unresolved C gives 3 km known modelled no coverage, at most 8 km possible no coverage, and a separately reported unknown 5 km.
-- [ ] Task: Shuffle fixture input order and confirm identical sorted metrics/hashes under shared reproducibility rules.
-- [ ] Task: Present burden, access, geographic scope and uncertainty separately, with relevant emergency/retrieval interpretation limits.
-- [ ] Task: Verify attribution and aggregate sharing eligibility; no automated publication.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): record successful CLI receipt and scientific-review state before policy use.
+**Acceptance:** [Final build](../../verification/track-03/p4-report-build.json), [19 native report checks](../../verification/track-03/p4-report-native.json) and [six-scenario report](../../verification/track-03/p4-six-scenario-report.json), clean `e8bc478`, executable `217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8`. All producer projections, protocol coverage, 435-record partitions, portable hashes and privacy checks pass. The report-only road projection preserves full pre-projection validation and all-road conflicts. The earlier SIGKILL and corrected wrapper path remain preserved in separate receipts; they are not relabelled as successful runs.
+
+- [x] Task: Predefine perturbations of edge/match tolerance, road speeds, windows and missing networks.
+- [x] Task: Assert B at 45 minutes contributes 3 km beyond 30 and 0 beyond 60; at 65 minutes it contributes 3 km to both.
+- [x] Task: Assert unresolved C gives 3 km known modelled no coverage, at most 8 km possible no coverage, and a separately reported unknown 5 km.
+- [x] Task: Shuffle fixture input order and confirm identical sorted metrics/hashes under shared reproducibility rules.
+- [x] Task: Present burden, access, geographic scope and uncertainty separately, with relevant emergency/retrieval interpretation limits.
+- [x] Task: Verify attribution and aggregate sharing eligibility; no automated publication.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): record the final successful CLI/manifest receipt and scientific-review state. Implementation acceptance is not permission for policy or emergency-service use.
 
 **Rollback:** revert report/validation changes and prior run pointer. Rejected outputs stay rejected.
 
 ## Review boundary
 
-- [x] Task: Human architectural approval recorded on 15 December 2026 in [approval](../../architecture-approval.json); implementation dependencies remain pending.
+- [x] Task: Human architectural approval recorded on 15 December 2026 in [approval](../../architecture-approval.json); the completed shared prerequisites are preserved under their original acceptance receipts.
 
 ## Foundation handoff — 15 December 2026
 
-TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track remains planned. Crash data and TRACK-02-PR-2 facility receipts remain required; no emergency-calling guarantee is inferred from a coverage polygon. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+This paragraph supersedes the original bootstrap-only handoff. TRACK-00 PR-1 through PR-9 and TRACK-02-PR-2 are verified complete, with exact source/facility receipts admitted for the bounded execution. All four bounded slices and final review are accepted; receiving delivery and archival are recorded separately; no emergency-calling guarantee is inferred from a coverage polygon. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+
+## Completion and archive handoff
+
+- [x] Bind the final clean code commit, executable hash and 19-check report qualification.
+- [x] Verify the six-producer public report and the exact frozen protocol; confirm exact outcome rows and aggregate agreement within tolerance, preserved rights and no raw identifiers in `report/`.
+- [x] Record verified source/runtime identity and review approval in the final review; preserve all historical receipts.
+- [ ] Root records receiving delivery and the final completion/relocation record.
+- [x] Root moves the completed track to the archive and updates navigation, preserving all four completed slice IDs and historical receipts.
+
+Source-specific expansion remains in [follow-ons](./follow-ons.md); it is not silently added to this closeout.

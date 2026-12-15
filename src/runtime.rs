@@ -7,7 +7,7 @@ use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fs,
-    io::{Read, Write},
+    io::{BufWriter, Read, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},
     sync::OnceLock,
@@ -331,6 +331,202 @@ impl RuntimeConfig {
     }
 }
 
+// Report consumers retain exact outcome rows, but do not need the complete
+// inherited routing inventories. Keep compact bytes for every admitted road so
+// removing an unused row never hides a conflict with another dependency.
+#[derive(Default)]
+struct ReportRoadAdmission {
+    rows: BTreeMap<String, Vec<u8>>,
+}
+impl ReportRoadAdmission {
+    fn admit(&mut self, bundle: &Value) -> Result<()> {
+        let key_fields = &contracts::catalogue()["tables"]["road_edge"]["primary_key"];
+        for row in contracts::rows(bundle, "road_edge") {
+            let key = contracts::key(row, key_fields);
+            let encoded = serde_json::to_vec(row)?;
+            if let Some(old) = self.rows.get(&key) {
+                // Equal serialized bytes are the normal fast path. Value Eq
+                // remains authoritative for equivalent encodings such as -0.0.
+                ensure!(
+                    *old == encoded || serde_json::from_slice::<Value>(old)? == *row,
+                    "conflicting dependency or output row in road_edge: {key}"
+                );
+            } else {
+                self.rows.insert(key, encoded);
+            }
+        }
+        Ok(())
+    }
+}
+
+fn project_corridor_report_roads(bundle: &mut Value) -> Result<Value> {
+    let before = contracts::rows(bundle, "road_edge").len();
+    let result = |status: &str,
+                  reason: &str,
+                  retained: usize,
+                  required: Option<&BTreeSet<String>>|
+     -> Result<Value> {
+        Ok(json!({"table":"road_edge","status":status,"reason":reason,
+            "source_row_count":before,"retained_row_count":retained,"discarded_row_count":before-retained,
+            "required_key_count":required.map(BTreeSet::len),
+            "required_key_sha256":required.map(|keys|serde_json::to_vec(keys).map(|bytes|sha256_bytes(&bytes))).transpose()?}))
+    };
+    if before == 0 {
+        return result(
+            "not_present",
+            "No road inventory in this dependency",
+            0,
+            None,
+        );
+    }
+    // Typed infrastructure references are not catalogue foreign keys. Until a
+    // report-specific closure is qualified for them, retain the entire graph.
+    if !contracts::rows(bundle, "infrastructure_dependency").is_empty() {
+        return result(
+            "retained",
+            "Typed infrastructure dependencies require the full admitted road inventory",
+            before,
+            None,
+        );
+    }
+    let key_fields = &contracts::catalogue()["tables"]["road_edge"]["primary_key"];
+    let mut required = BTreeSet::new();
+    for (name, spec) in contracts::catalogue()["tables"].as_object().unwrap() {
+        for fk in spec["foreign_keys"].as_array().unwrap() {
+            if fk["table"] != "road_edge" {
+                continue;
+            }
+            if fk["references"] != *key_fields {
+                return result(
+                    "retained",
+                    "Unqualified non-primary-key road relationship",
+                    before,
+                    None,
+                );
+            }
+            for row in contracts::rows(bundle, name) {
+                let values: Vec<_> = fk["fields"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|field| &row[field.as_str().unwrap()])
+                    .collect();
+                if fk["nullable"] == true && values.iter().all(|value| value.is_null()) {
+                    continue;
+                }
+                required.insert(serde_json::to_string(&values)?);
+            }
+        }
+    }
+    for row in contracts::rows(bundle, "corridor_risk") {
+        for alias in row["parent_edge_aliases"]
+            .as_array()
+            .context("corridor road aliases missing")?
+        {
+            required.insert(serde_json::to_string(&[&row["graph_version"], alias])?);
+        }
+    }
+    let rows = bundle["tables"]["road_edge"]["rows"]
+        .as_array_mut()
+        .unwrap();
+    rows.retain(|row| required.contains(&contracts::key(row, key_fields)));
+    let retained = rows.len();
+    ensure!(
+        retained == required.len(),
+        "corridor report road projection lost a required graph-qualified reference"
+    );
+    result(
+        "projected",
+        "Exact graph-qualified corridor parent, alias and declared foreign-key support",
+        retained,
+        Some(&required),
+    )
+}
+
+fn native_query(runtime: &RuntimeConfig, workspace: &Path, sql: &str) -> Result<Vec<Value>> {
+    let args = vec![
+        "-no-init".into(),
+        "-json".into(),
+        workspace.join("work.duckdb").to_string_lossy().into_owned(),
+    ];
+    let prefix = format!(
+        "SET autoinstall_known_extensions=false; SET autoload_known_extensions=false; SET threads=1; SET TimeZone='UTC'; LOAD {}; ",
+        sql_literal(&runtime.spatial.path.to_string_lossy())
+    );
+    let tool = runtime
+        .tools
+        .get("duckdb")
+        .context("missing pinned native tool duckdb")?;
+    let text = run_tool(
+        &tool.path,
+        &args,
+        Some(format!("{prefix}{sql}\n").as_bytes()),
+    )?;
+    if text.trim().is_empty() {
+        return Ok(Vec::new());
+    }
+    let mut value = contracts::parse_json(text.trim()).with_context(|| {
+        format!(
+            "native query JSON: {}",
+            text.chars().take(400).collect::<String>()
+        )
+    })?;
+    Ok(std::mem::take(
+        value
+            .as_array_mut()
+            .context("native query did not return an array")?,
+    ))
+}
+
+fn validate_bundle_geometry(
+    bundle: &Value,
+    runtime: &RuntimeConfig,
+    workspace: &Path,
+) -> Result<()> {
+    #[derive(Serialize)]
+    struct Geometry<'a> {
+        geometry: &'a str,
+        expected: String,
+    }
+    let path = workspace.join("dependency-geometry.json");
+    let mut writer = BufWriter::new(fs::File::create(&path)?);
+    writer.write_all(b"[")?;
+    let mut count = 0;
+    for table in contracts::catalogue()["tables"].as_object().unwrap().keys() {
+        if contracts::allowed_geometry_types(table).is_some() {
+            for row in contracts::rows(bundle, table) {
+                if let Some(geometry) = row["geometry"].as_str() {
+                    let expected = contracts::wkb_geometry_type(geometry)?.to_ascii_uppercase();
+                    if count > 0 {
+                        writer.write_all(b",")?;
+                    }
+                    serde_json::to_writer(&mut writer, &Geometry { geometry, expected })?;
+                    count += 1;
+                }
+            }
+        }
+    }
+    writer.write_all(b"]")?;
+    writer.flush()?;
+    drop(writer);
+    if count > 0 {
+        let result = native_query(
+            runtime,
+            workspace,
+            &format!(
+                "SELECT count(*) AS bad FROM (SELECT ST_GeomFromHEXWKB(geometry) AS g, expected FROM read_json({},columns={{geometry:'VARCHAR',expected:'VARCHAR'}})) WHERE NOT ST_IsValid(g) OR ST_IsEmpty(g) OR ST_HasZ(g) OR ST_HasM(g) OR ST_GeometryType(g)::VARCHAR != expected OR NOT isfinite(ST_XMin(g)) OR NOT isfinite(ST_YMin(g)) OR NOT isfinite(ST_XMax(g)) OR NOT isfinite(ST_YMax(g)) OR ST_XMin(g)<-180 OR ST_XMax(g)>180 OR ST_YMin(g)<-90 OR ST_YMax(g)>90;",
+                sql_literal(&path.to_string_lossy())
+            ),
+        )?;
+        ensure!(
+            result[0]["bad"] == 0,
+            "dependency contains invalid or mislabelled canonical geometry"
+        );
+    }
+    fs::remove_file(path)?;
+    Ok(())
+}
+
 pub struct Context {
     pub job: Job,
     pub output: PathBuf,
@@ -341,6 +537,7 @@ pub struct Context {
     input_sources: BTreeMap<String, Value>,
     inputs: BTreeMap<String, Value>,
     file_receipts: Vec<Value>,
+    dependency_projection: Vec<Value>,
 }
 impl Context {
     pub fn new(
@@ -359,6 +556,9 @@ impl Context {
         let mut input_sources = BTreeMap::new();
         let mut inputs = BTreeMap::new();
         let mut files = Vec::new();
+        let mut report_roads =
+            (job.operation == "corridor-report").then(ReportRoadAdmission::default);
+        let mut dependency_projection = Vec::new();
         for a in &mut job.assets {
             ensure!(roles.insert(a.role.clone()), "duplicate asset role");
             a.path = local_path(&a.path, job_base)?;
@@ -408,17 +608,17 @@ impl Context {
         for dep in &mut job.dependencies {
             dep.path = local_path(&dep.path, job_base)?;
             verify_file(dep)?;
-            let prior = contracts::read_json(&dep.path)?;
-            contracts::validate(&prior)?;
+            let mut prior = contracts::read_json(&dep.path)?;
             let parent = dep.path.parent().context("dependency has no directory")?;
             let prior_receipts = if parent.join("manifest.json").is_file() {
                 ensure!(
                     sha256_file(&parent.join("bundle.json"))? == dep.sha256,
                     "dependency differs from its producing bundle"
                 );
-                verify_manifest(&parent.join("manifest.json"))?;
+                verify_manifest_with_bundle(&parent.join("manifest.json"), &prior)?;
                 contracts::read_json(&parent.join("input-receipts.json"))?
             } else {
+                contracts::validate(&prior)?;
                 ensure!(
                     contracts::rows(&prior, "run_manifest").is_empty()
                         && prior["tables"]
@@ -434,9 +634,6 @@ impl Context {
                 );
                 json!([])
             };
-            for (name, table) in prior["tables"].as_object().unwrap() {
-                contracts::merge(&mut bundle, name, table["rows"].as_array().unwrap().clone())?;
-            }
             for source in contracts::rows(&prior, "source_release") {
                 let id = source["source_release_id"].as_str().unwrap().to_string();
                 if source["receipt_status"] != "verified_asset"
@@ -496,8 +693,38 @@ impl Context {
                 }
                 inputs.entry(id).or_insert(input);
             }
+            if let Some(admission) = report_roads.as_mut() {
+                // Validate every original geometry, including roads that will
+                // not be retained. The temporary native workspace is owned by
+                // this invocation and is discarded on either success or error.
+                let workspace = tempfile::Builder::new()
+                    .prefix(".dhe-report-admission-")
+                    .tempdir_in(output.parent().context("output has no parent")?)?;
+                validate_bundle_geometry(&prior, &runtime, workspace.path())?;
+                admission.admit(&prior)?;
+                let mut projection = project_corridor_report_roads(&mut prior)?;
+                contracts::validate(&prior)?;
+                projection["dependency_bundle_sha256"] = json!(dep.sha256);
+                projection["admission_kind"] =
+                    json!(if contracts::rows(&prior, "run_manifest").is_empty() {
+                        "validated_standalone_source_only"
+                    } else {
+                        "verified_producing_manifest"
+                    });
+                dependency_projection.push(projection);
+            }
+            // The admitted rows are owned by this dependency. Move them after
+            // collecting provenance rather than cloning the entire road inventory.
+            // merge still validates every row and rejects conflicting identities.
+            for (name, table) in prior["tables"].as_object_mut().unwrap() {
+                let rows = std::mem::take(table["rows"].as_array_mut().unwrap());
+                contracts::merge(&mut bundle, name, rows)?;
+            }
             files.push(json!({"dependency":dep.path,"sha256":dep.sha256}));
         }
+        // Conflict evidence is only needed while admitting the dependency set.
+        // Do not retain full compact graph inventories during report generation.
+        drop(report_roads);
         ensure!(
             !inputs.is_empty(),
             "run requires qualified source provenance, directly or through dependencies"
@@ -526,9 +753,22 @@ impl Context {
             input_sources,
             inputs,
             file_receipts: files,
+            dependency_projection,
         };
         ctx.validate_dependency_geometry()?;
         Ok(ctx)
+    }
+    pub(crate) fn dependency_projection(&self) -> Option<Value> {
+        (!self.dependency_projection.is_empty()).then(|| json!({
+            "policy":"corridor_report_road_inventory_projection_v1",
+            "full_producer_bundles_verified":true,
+            "full_native_geometry_checked_before_projection":true,
+            "all_road_identity_conflicts_checked":true,
+            "non_road_tables_unchanged":true,
+            "original_bundle_bytes_preserved":true,
+            "scope":"Referenced canonical road subset for local reporting; not a complete routing graph",
+            "dependencies":self.dependency_projection
+        }))
     }
     pub fn asset(&self, role: &str) -> Result<&Asset> {
         self.job
@@ -578,70 +818,15 @@ impl Context {
         }
         Ok(row)
     }
-    fn sql_prefix(&self) -> String {
-        format!(
-            "SET autoinstall_known_extensions=false; SET autoload_known_extensions=false; SET threads=1; SET TimeZone='UTC'; LOAD {}; ",
-            sql_literal(&self.runtime.spatial.path.to_string_lossy())
-        )
-    }
     pub fn query(&self, sql: &str) -> Result<Vec<Value>> {
-        let args = vec![
-            "-no-init".into(),
-            "-json".into(),
-            self.output
-                .join("work.duckdb")
-                .to_string_lossy()
-                .into_owned(),
-        ];
-        let text = run_tool(
-            self.tool("duckdb")?,
-            &args,
-            Some(format!("{}{}\n", self.sql_prefix(), sql).as_bytes()),
-        )?;
-        if text.trim().is_empty() {
-            return Ok(Vec::new());
-        }
-        // One result set per call. Native CLI emits a JSON array; never interpolate
-        // untrusted job SQL. Modules use quoted identifiers/literals exclusively.
-        let value = contracts::parse_json(text.trim()).with_context(|| {
-            format!(
-                "native query JSON: {}",
-                text.chars().take(400).collect::<String>()
-            )
-        })?;
-        Ok(value
-            .as_array()
-            .context("native query did not return an array")?
-            .clone())
+        native_query(&self.runtime, &self.output, sql)
     }
     pub fn execute(&self, sql: &str) -> Result<()> {
         self.query(sql)?;
         Ok(())
     }
     fn validate_dependency_geometry(&self) -> Result<()> {
-        let mut geometries = Vec::new();
-        for table in contracts::catalogue()["tables"].as_object().unwrap().keys() {
-            if contracts::allowed_geometry_types(table).is_some() {
-                for row in contracts::rows(&self.bundle, table) {
-                    if let Some(geometry) = row["geometry"].as_str() {
-                        let kind = contracts::wkb_geometry_type(geometry)?;
-                        geometries.push(json!({"geometry":row["geometry"],"expected":kind.to_ascii_uppercase()}));
-                    }
-                }
-            }
-        }
-        if geometries.is_empty() {
-            return Ok(());
-        }
-        let path = self.output.join("dependency-geometry.json");
-        fs::write(&path, serde_json::to_vec(&geometries)?)?;
-        let result=self.query(&format!("SELECT count(*) AS bad FROM (SELECT ST_GeomFromHEXWKB(geometry) AS g, expected FROM read_json({},columns={{geometry:'VARCHAR',expected:'VARCHAR'}})) WHERE NOT ST_IsValid(g) OR ST_IsEmpty(g) OR ST_HasZ(g) OR ST_HasM(g) OR ST_GeometryType(g)::VARCHAR != expected OR NOT isfinite(ST_XMin(g)) OR NOT isfinite(ST_YMin(g)) OR NOT isfinite(ST_XMax(g)) OR NOT isfinite(ST_YMax(g)) OR ST_XMin(g)<-180 OR ST_XMax(g)>180 OR ST_YMin(g)<-90 OR ST_YMax(g)>90;",sql_literal(&path.to_string_lossy())))?;
-        ensure!(
-            result[0]["bad"] == 0,
-            "dependency contains invalid or mislabelled canonical geometry"
-        );
-        fs::remove_file(path)?;
-        Ok(())
+        validate_bundle_geometry(&self.bundle, &self.runtime, &self.output)
     }
     pub fn write_table(&mut self, name: &str, rows: Vec<Value>) -> Result<()> {
         contracts::merge(&mut self.bundle, name, rows)?;
@@ -836,6 +1021,9 @@ impl Context {
         parameters["runtime_inventory_sha256"] =
             json!(sha256_bytes(&serde_json::to_vec_pretty(&self.runtime)?));
         parameters["adapter_diagnostics"] = diagnostics.clone();
+        if let Some(projection) = self.dependency_projection() {
+            parameters["dependency_projection"] = projection;
+        }
         parameters["artifact_files"] = json!(artifacts);
         let crs_operations = self
             .job
@@ -864,10 +1052,10 @@ impl Context {
             "source_licence_report":licences,"validation_results":[{"check_id":if corridor {"corridor_boundary"} else if care {"care_boundary"} else if connectivity {"connectivity_boundary"} else {"foundation_boundary"},"status":"passed","detail":"Source and terms bytes, dependency hashes, composed row schema, relationships, explicit CRS and physical Parquet checked; network system calls denied."}],"feasibility_status":if self.produced.contains("coverage_discrepancy") || self.produced.contains("care_access") || self.produced.contains("corridor_risk") {"descriptive_only"} else {"not_applicable"}});
         contracts::merge(&mut self.bundle, "run_manifest", vec![run.clone()])?;
         contracts::validate(&self.bundle)?;
-        fs::write(
-            self.output.join("bundle.json"),
-            serde_json::to_vec_pretty(&self.bundle)?,
-        )?;
+        let mut bundle_file = BufWriter::new(fs::File::create(self.output.join("bundle.json"))?);
+        serde_json::to_writer_pretty(&mut bundle_file, &self.bundle)?;
+        bundle_file.flush()?;
+        drop(bundle_file);
         fs::write(
             self.output.join("manifest.json"),
             serde_json::to_vec_pretty(&run)?,
@@ -879,13 +1067,21 @@ impl Context {
 }
 
 pub fn verify_manifest(input: &Path) -> Result<Value> {
+    let parent = input.parent().unwrap_or(Path::new("."));
+    let bundle = contracts::read_json(&parent.join("bundle.json"))?;
+    verify_manifest_with_bundle(input, &bundle)
+}
+
+// Context has already read the exact dependency bytes and checked their hash
+// against the producer bundle. Reuse that value, preserving every manifest,
+// source, terms, artifact, dependency and canonical-output check below.
+fn verify_manifest_with_bundle(input: &Path, bundle: &Value) -> Result<Value> {
     let manifest = contracts::read_json(input)?;
     contracts::validate_row("run_manifest", &manifest)?;
     let parent = input.parent().unwrap_or(Path::new("."));
-    let bundle = contracts::read_json(&parent.join("bundle.json"))?;
-    contracts::validate(&bundle)?;
+    contracts::validate(bundle)?;
     ensure!(
-        contracts::rows(&bundle, "run_manifest").contains(&manifest),
+        contracts::rows(bundle, "run_manifest").contains(&manifest),
         "manifest does not occur in canonical bundle"
     );
     let inventory = parent.join("runtime-inventory.json");
@@ -956,7 +1152,7 @@ pub fn verify_manifest(input: &Path) -> Result<Value> {
             path: parent.join(relative),
             sha256: item["sha256"].as_str().unwrap().to_string(),
         })?;
-        let rows = contracts::rows(&bundle, item["table"].as_str().unwrap());
+        let rows = contracts::rows(bundle, item["table"].as_str().unwrap());
         ensure!(
             sha256_bytes(&serde_json::to_vec(rows)?) == item["content_sha256"],
             "sorted content hash mismatch"
@@ -979,7 +1175,7 @@ pub fn verify_manifest(input: &Path) -> Result<Value> {
                 receipt_sources.insert(id.to_owned()),
                 "duplicate source terms receipt"
             );
-            let source = contracts::rows(&bundle, "source_release")
+            let source = contracts::rows(bundle, "source_release")
                 .iter()
                 .find(|s| s["source_release_id"] == id)
                 .context("receipt source absent")?;
@@ -1046,4 +1242,104 @@ pub fn verify_manifest(input: &Path) -> Result<Value> {
     Ok(
         json!({"status":"passed","run_id":manifest["run_id"],"verified":"source, terms, dependencies, actual output bytes and canonical content hashes"}),
     )
+}
+
+#[cfg(test)]
+mod report_admission_tests {
+    use super::*;
+
+    fn fixture() -> Value {
+        serde_json::from_str(include_str!("../fixtures/corridor/minimal.json")).unwrap()
+    }
+
+    #[test]
+    fn report_projection_preserves_exact_outcomes_aliases_and_semantic_closure() {
+        let mut bundle = fixture();
+        let original = bundle.clone();
+        let mut unused = contracts::rows(&bundle, "road_edge")[0].clone();
+        unused["edge_id"] = json!("UNREFERENCED-ROAD");
+        bundle["tables"]["road_edge"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .push(unused);
+        let mut other_graph = contracts::rows(&bundle, "road_edge")[0].clone();
+        other_graph["graph_version"] = json!("OTHER-GRAPH-SAME-EDGE-ID");
+        bundle["tables"]["road_edge"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .push(other_graph);
+        contracts::validate(&bundle).unwrap();
+        let receipt = project_corridor_report_roads(&mut bundle).unwrap();
+        assert_eq!(receipt["discarded_row_count"], 2);
+        assert_eq!(bundle, original);
+        contracts::validate(&bundle).unwrap();
+    }
+
+    #[test]
+    fn discarded_road_conflict_is_still_rejected() {
+        let mut row = contracts::rows(&fixture(), "road_edge")[0].clone();
+        row["edge_id"] = json!("UNREFERENCED-ROAD");
+        let mut first = json!({"tables":{"road_edge":{"rows":[row.clone()]}}});
+        let mut admission = ReportRoadAdmission::default();
+        admission.admit(&first).unwrap();
+        let projection = project_corridor_report_roads(&mut first).unwrap();
+        assert_eq!(projection["retained_row_count"], 0);
+        row["surface"] = json!("conflicting-surface");
+        let second = json!({"tables":{"road_edge":{"rows":[row]}}});
+        assert!(
+            admission
+                .admit(&second)
+                .unwrap_err()
+                .to_string()
+                .contains("conflicting dependency or output row in road_edge")
+        );
+    }
+
+    #[test]
+    fn compact_conflict_cache_preserves_value_equality_for_signed_zero() {
+        let mut negative = contracts::rows(&fixture(), "road_edge")[0].clone();
+        negative["duration_s"] = json!(-0.0);
+        negative["duration_s_status"] = json!("observed");
+        let mut positive = negative.clone();
+        positive["duration_s"] = json!(0.0);
+        assert_eq!(negative, positive);
+        assert_ne!(
+            serde_json::to_vec(&negative).unwrap(),
+            serde_json::to_vec(&positive).unwrap()
+        );
+        let mut admission = ReportRoadAdmission::default();
+        admission
+            .admit(&json!({"tables":{"road_edge":{"rows":[negative]}}}))
+            .unwrap();
+        admission
+            .admit(&json!({"tables":{"road_edge":{"rows":[positive]}}}))
+            .unwrap();
+    }
+
+    #[test]
+    fn unknown_typed_dependency_semantics_keep_the_complete_inventory() {
+        let mut bundle = fixture();
+        bundle["tables"]["infrastructure_dependency"] =
+            json!({"rows":[{"upstream_asset_type":"road_edge"}]});
+        let original = bundle.clone();
+        let receipt = project_corridor_report_roads(&mut bundle).unwrap();
+        assert_eq!(receipt["status"], "retained");
+        assert_eq!(receipt["discarded_row_count"], 0);
+        assert_eq!(bundle, original);
+    }
+
+    #[test]
+    fn report_projection_rejects_a_missing_graph_qualified_alias() {
+        let mut bundle = fixture();
+        bundle["tables"]["corridor_risk"]["rows"][0]["parent_edge_aliases"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!("ABSENT-ALIAS"));
+        assert!(
+            project_corridor_report_roads(&mut bundle)
+                .unwrap_err()
+                .to_string()
+                .contains("lost a required graph-qualified reference")
+        );
+    }
 }

@@ -1,0 +1,644 @@
+{
+  "report_schema": "conductor-review-receipt-1",
+  "track_id": "track_03_emergency_corridors_20261214",
+  "display_id": "TRACK-03",
+  "state": "passed_and_archived",
+  "verdict": "Passed: all four bounded implementation slices and four review findings accepted; documentation archived with original verification receipts preserved. Receiving delivery is recorded separately.",
+  "archive_performed": true,
+  "completion_claimed": true,
+  "draft_scope": "Final review and archival of the accepted bounded implementation; no scientific, operational or redistribution approval is implied.",
+  "original_review": {
+    "path": "/workspace/scratch/d26a21322449/track03-formal-review/review-draft.json",
+    "sha256": "d3398f0290bcdf13270de12f9004a593b08c00e1eaadb8e6a919424cef6b0cc6"
+  },
+  "resolved_findings": [
+    {
+      "id": "T03-INSTANT-BOUNDARY",
+      "severity": "medium",
+      "files": [
+        "src/corridor_contracts.rs:110",
+        "src/corridor_analysis.rs:713"
+      ],
+      "before": [
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-formal-review/instant-cutoff-control/finding.json",
+          "sha256": "28a05763fa5b69a6f9e588b35a17ff51251e5f0d46142ca43da3fdfe62e2eb21"
+        },
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-formal-review/instant-window-control/finding.json",
+          "sha256": "1550b7014e6df69362de0116d2676de255cb390b6298c6752ebccd90473bedc1"
+        }
+      ],
+      "after": {
+        "path": "/workspace/scratch/d26a21322449/track03-formal-review/verified-fixes-716af9a/qualification.json",
+        "sha256": "a0f9db9e16bc852802d820f7f7ccf1d10e3418c02aab8870c8f8a26a896e1a07"
+      },
+      "status": "fixed_and_native_verified",
+      "impact": "A timestamp at the exclusive next-day cutoff was wrongly admitted as complete; an instant at the analysis-window end was admitted to matching and caused the entire run to fail canonical validation. Calendar interval endpoint behavior remains preserved."
+    },
+    {
+      "id": "T03-CRS-PROVENANCE",
+      "severity": "medium",
+      "files": [
+        "src/corridor_analysis.rs:1298",
+        "src/route.rs:1134"
+      ],
+      "before": {
+        "path": "/workspace/scratch/d26a21322449/track03-formal-review/crs-provenance-control/finding.json",
+        "sha256": "0b249f6971727ad2c5d6137f83225c107ac9258e63033397ff70131e4403e7f5"
+      },
+      "after": {
+        "path": "/workspace/scratch/d26a21322449/track03-formal-review/verified-fixes-716af9a/qualification.json",
+        "sha256": "a0f9db9e16bc852802d820f7f7ccf1d10e3418c02aab8870c8f8a26a896e1a07"
+      },
+      "status": "fixed_and_native_verified",
+      "impact": "Actual native 7844-to-4326 and 7844-to-7855 operations were missing from the typed manifest. Fixed records name actual embedded PROJ9.1.1, XY axis order, and explicit unknown/not-applicable accuracy without claiming observed coordinate error."
+    },
+    {
+      "id": "T03-REAL-SYNTHETIC-CAPABILITY",
+      "severity": "high",
+      "origin": "independent parent review reported after initial draft",
+      "file": "src/corridor_analysis.rs::validate_request",
+      "status": "fixed_and_native_verified",
+      "description": "A new synthetic capability asset with a different hash can accompany real native roads because complete synthetic source closure was enforced only for constant routing or synthetic temporal alignment. Require fully synthetic closure for synthetic capability admission; preserve valid non-synthetic qualified documentary capability.",
+      "after": {
+        "path": "/workspace/scratch/d26a21322449/track03-formal-review/synthetic-capability-control/finding-and-fix.json",
+        "sha256": "fe7e5dc20fff4ba0dd93e1b828bf47c3ada97b9bccedfd2c774d821a522d0ebb"
+      },
+      "fixed_source_commit": "b343edf06775b57a491c754b7e167725be5e9789",
+      "fixed_binary_sha256": "06223db4558fba4a729ee9ab817e079b66b34c3eb8248f12c0af4a8b95c7022f"
+    },
+    {
+      "id": "T03-REPORT-SCALE",
+      "severity": "medium",
+      "status": "fixed_and_native_verified",
+      "observation": "The six-producer report exited with SIGKILL (-9) after116.07688649199918 seconds; peak RSS1189128KiB. The signal cause is not independently established.",
+      "before": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/six-scenario-final-execution.json",
+        "sha256": "94cc096b4102fc800bb79df8961aa3a6b03f3d60e844fd1f13f686d1dda15d3e"
+      },
+      "previous_single_producer_and_synthetic_qualification": {
+        "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-scalable-p4/qualification.json",
+        "sha256": "48edacd627d23062a2f6fdef922db815217ec10ee0db77da72587240dd6f7452"
+      },
+      "correction": "Report-only road projection after full original dependency and native geometry validation; compact all-road identity cache preserves conflicts and Value equality; exact parent/alias/FK closure; conservative full retention for unqualified semantic dependencies. All other tables and exact producer comparisons remain unchanged. Geometry staging and final canonical JSON serialization stream to files.",
+      "candidate_source_files": [
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-p4-source/src/runtime.rs",
+          "sha256": "7cea512684115f8da3df653b7083c0f57be8e9e3fe846e16c2da64eed9b33dee"
+        },
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-p4-source/src/corridor_report.rs",
+          "sha256": "ddddf60994f47fb42f472c6ed0f17e0c8c6c18d800da132a644898e131a49b9d"
+        },
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-p4-source/tests/qualify_corridor_report.py",
+          "sha256": "366c96db26859737a9cc6c65de81166e566ceb0b12567a6f8d4995666947903b"
+        }
+      ],
+      "authored_tests": {
+        "rust": 5,
+        "additional_native_negative_controls": 2,
+        "positive_unused_road_projection": "Included in existing report/replay checks"
+      },
+      "preflight": {
+        "path": "/workspace/scratch/d26a21322449/track03-report-qualification/projection-fixture-preflight/preflight.json",
+        "sha256": "8b102bdf2423a83fc862cfe39529cc256042ee6f41c8ab5c64ec6f9bd2516859"
+      },
+      "after_receipt": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/qualification.json",
+        "sha256": "c52df9aa8de4e8dd69bc13291fdc7f1afd08edd85d30c0163c1b91d2553f5f78"
+      },
+      "fixed_source_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+      "fixed_binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+      "native_report_receipt": {
+        "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4-v2/qualification.json",
+        "sha256": "d9d0fdf5ba588230bb8168d3d06bc3af556c40ddf8f1d76b4ec7021bf17f2cf6"
+      },
+      "qualified_source_files": [
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-p4-source/src/runtime.rs",
+          "sha256": "7cea512684115f8da3df653b7083c0f57be8e9e3fe846e16c2da64eed9b33dee"
+        },
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-p4-source/src/corridor_report.rs",
+          "sha256": "ddddf60994f47fb42f472c6ed0f17e0c8c6c18d800da132a644898e131a49b9d"
+        },
+        {
+          "path": "/workspace/scratch/d26a21322449/track03-p4-source/tests/qualify_corridor_report.py",
+          "sha256": "366c96db26859737a9cc6c65de81166e566ceb0b12567a6f8d4995666947903b"
+        }
+      ],
+      "final_code_checks": {
+        "rust_tests_passed": 121,
+        "clippy_all_targets_warnings_denied": "passed",
+        "receipt": {
+          "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-build/receipt.json",
+          "sha256": "1807a32dbe9fe07d571cd86b7acb09010e988b51af33a02c1877006c592fcb43"
+        }
+      }
+    }
+  ],
+  "open_findings": [],
+  "verification": {
+    "fresh_contract_python": {
+      "checks_passed": 31,
+      "stdout": "/workspace/scratch/d26a21322449/track03-formal-review/contracts-python.stdout.log",
+      "stderr": "/workspace/scratch/d26a21322449/track03-formal-review/contracts-python.stderr.log"
+    },
+    "native_analysis": {
+      "path": "/workspace/scratch/d26a21322449/track03-analysis-qualification/accepted-p3/qualification.json",
+      "sha256": "b535c00d0cd4ab134583bf4ebca1373f20d697e46b83ce08987f7078da548cd5",
+      "checks_passed": 23
+    },
+    "focused_review": {
+      "path": "/workspace/scratch/d26a21322449/track03-formal-review/verified-fixes-716af9a/qualification.json",
+      "sha256": "a0f9db9e16bc852802d820f7f7ccf1d10e3418c02aab8870c8f8a26a896e1a07",
+      "checks_passed": 6
+    },
+    "clean_manifest_identity": {
+      "path": "/workspace/scratch/d26a21322449/track03-formal-review/clean-p3-manifest-inventory.json",
+      "sha256": "8ec653d5eff89d39d14a8f5a27f54b74ddc2acad8a1b39678961f77608985fad",
+      "count": 26
+    },
+    "shared_routing_regression": {
+      "path": "/workspace/scratch/d26a21322449/track03-analysis-qualification/routing-regression/acceptance-summary.json",
+      "sha256": "cc702067f4a279483e690a9212fec9e365c194adbd95f95f8bfd8d28ebec95a8",
+      "checks_passed": 8
+    },
+    "accepted_importer": {
+      "path": "/workspace/scratch/d26a21322449/track03-import-qualification/accepted-p2/qualification.json",
+      "sha256": "e65a1bdd4719efd8b17fc5f59a2509d94035ba55c23347b43bb857d726da1329",
+      "checks_passed": 49
+    },
+    "public_baseline": {
+      "bundle": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_baseline/bundle.json",
+        "sha256": "085b1bf581addfa776474b8e0e2dacbf003f179d0ff38b7903c3a2e94e4d653f"
+      },
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_baseline/manifest.json",
+        "sha256": "bd49671f715b5bc74f948f55b386c80f24e1571524e9545ab1ebc7b075a0ee63"
+      },
+      "summary": {
+        "ambiguous_crash_count": 49,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 6,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 206,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 255,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false
+    }
+  },
+  "prior_report_qualification": {
+    "receipt": {
+      "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-scalable-p4/qualification.json",
+      "sha256": "48edacd627d23062a2f6fdef922db815217ec10ee0db77da72587240dd6f7452"
+    },
+    "checks_passed": 17,
+    "code_commit": "3b6c49ab4815ae2332ebdb15593731e041999f5c",
+    "binary_sha256": "fa9f8fd46b4a3ecfbe2145309d7af0350ecc0b8b34d350d9185062a800f3324b",
+    "scope": "Historical15synthetic plus2single-public report checks; does not close the newer projection or combined-six gate."
+  },
+  "public_scenarios": [
+    {
+      "scenario_id": "cairns_baseline",
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_baseline/manifest.json",
+        "sha256": "bd49671f715b5bc74f948f55b386c80f24e1571524e9545ab1ebc7b075a0ee63"
+      },
+      "run_id": "dhe_99bac452d6d335e899a1b6c1c5ed5eb4d31ac78231a8a7589873e625db9cefb8",
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false,
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "recorded_summary": {
+        "ambiguous_crash_count": 49,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 6,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 206,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 255,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "review_scope": "Historical producer diagnostics; combined-report acceptance is separately established by the final six-scenario qualification receipt."
+    },
+    {
+      "scenario_id": "cairns_match10",
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_match10/manifest.json",
+        "sha256": "2e6d46a50a9716ee230718455937b92231d6ccc87712f6868e7f11878d06cdc0"
+      },
+      "run_id": "dhe_2abf367b1f694a9cf148cdf70435042dfe13c6304014d49258ef3a681edabe67",
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false,
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "recorded_summary": {
+        "ambiguous_crash_count": 43,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 7,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 7
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 211,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 7
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 254,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "review_scope": "Historical producer diagnostics; combined-report acceptance is separately established by the final six-scenario qualification receipt."
+    },
+    {
+      "scenario_id": "cairns_sample500",
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_sample500/manifest.json",
+        "sha256": "415264013da2ff7b4758577ca8d99417017dc0d5d71d11e80b1817503110bbb9"
+      },
+      "run_id": "dhe_9205cb08fa6ec2253cba00881e85bd22bcdcd629e3c3bb5f4e1025ba6b76c33e",
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false,
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "recorded_summary": {
+        "ambiguous_crash_count": 49,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 6,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896396919,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896396919,
+        "outside_match_tolerance_crash_count": 206,
+        "segment_count": 3005,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "traffic_unknown_segments": 3005,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896396919,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 255,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "review_scope": "Historical producer diagnostics; combined-report acceptance is separately established by the final six-scenario qualification receipt."
+    },
+    {
+      "scenario_id": "cairns_firsthalf",
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_firsthalf/manifest.json",
+        "sha256": "9dfdc6055202eb835b4a1214bb07eb0cd0368f66515080cdcc4e11a5fec03e4b"
+      },
+      "run_id": "dhe_8cb2471088d891873c3f675cea752992df22325deb75eb6375ef3f07224f4e15",
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false,
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "recorded_summary": {
+        "ambiguous_crash_count": 23,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 3,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 305,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 3
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 104,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 3
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 127,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "review_scope": "Historical producer diagnostics; combined-report acceptance is separately established by the final six-scenario qualification receipt."
+    },
+    {
+      "scenario_id": "cairns_speed80",
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_speed80/manifest.json",
+        "sha256": "d27dab7ca1b245512847519c8524322d7dc20e02579f4bc1812d7d6858a7107a"
+      },
+      "run_id": "dhe_905dc272019fad69205c36545599ecce5662b2bebb0b28912b31c1dadb10c105",
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false,
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "recorded_summary": {
+        "ambiguous_crash_count": 49,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 6,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 206,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 255,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "review_scope": "Historical producer diagnostics; combined-report acceptance is separately established by the final six-scenario qualification receipt."
+    },
+    {
+      "scenario_id": "cairns_no_carrier_maps",
+      "manifest": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/cairns_no_carrier_maps/manifest.json",
+        "sha256": "3a558b7a341a03ae5d444f36d4ec930c0a66509c7396ada36c1ae021be6f2e4b"
+      },
+      "run_id": "dhe_77208f08e5cbec2a6994be09e687b48291e00585c06b64ac21e2443a97256e8f",
+      "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+      "build_source_dirty": false,
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "recorded_summary": {
+        "ambiguous_crash_count": 49,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 6,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 206,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 255,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "review_scope": "Historical producer diagnostics; combined-report acceptance is separately established by the final six-scenario qualification receipt."
+    }
+  ],
+  "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
+  "rights_scope": "local_review; no redistribution permission or publication implied",
+  "historical_evidence_policy": "Preserve all existing source, terms, protocol, run, qualification and failure receipts byte-for-byte. Add a superseding completion/review receipt; do not relabel old outputs with a new code identity.",
+  "finalization_instruction": "Review and bounded implementation are accepted. Root may now reconcile/copy documents, record receiving delivery separately, and execute archival. Preserve original receipts and failures. No archive move is claimed by this staged file.",
+  "gate_status": [
+    {
+      "gate_id": "T03-P4-FINAL-NATIVE",
+      "status": "passed",
+      "expected_checks": 19,
+      "expected_synthetic_checks": 17,
+      "expected_public_checks": 2,
+      "receipt": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4-v2/qualification.json",
+      "receipt_sha256": "d9d0fdf5ba588230bb8168d3d06bc3af556c40ddf8f1d76b4ec7021bf17f2cf6",
+      "code_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+      "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+      "build_source_dirty": false,
+      "checks_passed": 19
+    },
+    {
+      "gate_id": "T03-P4-SIX-PRODUCER-REPORT",
+      "status": "passed",
+      "expected_scenario_count": 6,
+      "expected_protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "report_manifest": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected/report/manifest.json",
+      "report_manifest_sha256": "ca99d150e20e037ce637c6b788ff7438756bc7b5253a43470d5ff386dd557860",
+      "execution_receipt": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/qualification.json",
+        "sha256": "c52df9aa8de4e8dd69bc13291fdc7f1afd08edd85d30c0163c1b91d2553f5f78"
+      },
+      "manifest_verification_receipt": {
+        "path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/qualification.json",
+        "sha256": "c52df9aa8de4e8dd69bc13291fdc7f1afd08edd85d30c0163c1b91d2553f5f78"
+      },
+      "projection_counts_verified": true,
+      "scientific_outcome_rows_exact": true,
+      "aggregate_metrics_match_within_declared_tolerance": true,
+      "protocol_declared_scenarios": 6,
+      "protocol_reported_scenarios": 6
+    },
+    {
+      "gate_id": "T03-FINAL-CODE-AND-DELIVERY",
+      "status": "source_identity_verified_receiving_delivery_pending",
+      "code_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+      "code_tree": "7dba9dedd9827ef1f274724b01eb1d02ca4b496a",
+      "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+      "receiving_pr": null,
+      "receiving_merge_commit": null,
+      "receiving_ci": null,
+      "build_source_dirty": false,
+      "required_before_local_archive": false
+    },
+    {
+      "gate_id": "T03-ARCHIVE",
+      "status": "passed",
+      "archive_performed": true,
+      "archive_directory": "conductor/archive/track_03_emergency_corridors_20261214",
+      "relocation_receipt": "conductor/verification/track-03-archive-relocation.json",
+      "historical_hashes_preserved": true
+    }
+  ],
+  "final_native_report_qualification": {
+    "receipt": {
+      "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4-v2/qualification.json",
+      "sha256": "d9d0fdf5ba588230bb8168d3d06bc3af556c40ddf8f1d76b4ec7021bf17f2cf6"
+    },
+    "checks_passed": 19,
+    "synthetic_checks": 17,
+    "public_checks": 2
+  },
+  "final_six_scenario_report": {
+    "receipt": {
+      "path": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected-evidence/qualification.json",
+      "sha256": "c52df9aa8de4e8dd69bc13291fdc7f1afd08edd85d30c0163c1b91d2553f5f78"
+    },
+    "output": "/workspace/scratch/d26a21322449/track03-public-qualification/report-six-scenarios-projected",
+    "bundle_sha256": "25e1a3f68450d1ae6fea78b299f25ab0151a927befb108d3efce09d0e8fd89f5",
+    "manifest_sha256": "6976b252be84b1a7c0a8393ca59a8a4b7a4217173b19c7be62775a35acacc40c",
+    "portable_file_sha256": {
+      "report.md": "3d6187e3cedcaa37ecb204ba14b475dc978d8d06bfdc95d1e164b969806e3a27",
+      "summary.json": "716f802e65a5c857b61b0e036e93232e11f36250ec1f523c78295887ff32d66f",
+      "sensitivity.csv": "ee012e06284d8010e6af8afc260a46a4f576d53be50871cff7fbc49266723767",
+      "source-licences.json": "1291dcd615a2e48e4aa2afd936d242ea84b3d574e1a1fe3bf3fffa50f7e8cbe5",
+      "manifest.json": "ca99d150e20e037ce637c6b788ff7438756bc7b5253a43470d5ff386dd557860"
+    },
+    "rights_decision": "local_report_no_redistribution_permission"
+  },
+  "final_build": {
+    "receipt": {
+      "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-build/receipt.json",
+      "sha256": "1807a32dbe9fe07d571cd86b7acb09010e988b51af33a02c1877006c592fcb43"
+    },
+    "code_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+    "source_tree": "7dba9dedd9827ef1f274724b01eb1d02ca4b496a",
+    "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+    "rust_tests_passed": 121,
+    "clippy": "passed",
+    "build_source_dirty": false
+  },
+  "invocation_correction": {
+    "path": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-p4-invocation-correction.json",
+    "sha256": "1ed8d27352cefdb593f4587d663a04b23292212c5bbc0f92edfd272ecdb833e4"
+  },
+  "scope_limits": [
+    "Bounded Queensland source and selected roads; no national completeness claim.",
+    "Descriptive model/source qualification; external scientific review remains pending.",
+    "Local-review-only output; no redistribution grant or automatic publication.",
+    "Another native platform or unbounded inventory size requires separate qualification."
+  ],
+  "final_p4_acceptance_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track03-p4-source/conductor/verification/track-03/p4-corridor-report.json",
+    "sha256": "a386233da4d199323affb3c60b723673e9f8e99f80986e9f6e320557a3f49bd6"
+  },
+  "external_evidence_path_basis": "Original execution paths are historical locators. Root has archived large producer directories in a verified evidence pack; restore its exact layout and hashes before replay. Git does not contain the full empirical source or native-runtime payload.",
+  "date_local": "2026-12-15",
+  "evidence_storage": {
+    "public_archive": "digitalequity-track03-public-qualification-evidence.tar.gz",
+    "public_archive_sha256": "6096b90d04d34dd7fa0d4d7b0a30c17759a1aee8ec4157e3fe1b3c3d0de0c424",
+    "development_archive": "digitalequity-track03-report-development-evidence.tar.gz",
+    "development_archive_sha256": "6709d69b09fce8d0f71e57639123cf9550eb28086834bb417a1b3c740c06ba8b",
+    "restore_rule": "Verified archives are saved in the user Library. Restore removed relative paths before future ancestor verification. Successful native report/manifest verification preceded storage relocation."
+  }
+}
