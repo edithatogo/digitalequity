@@ -7,6 +7,7 @@ native DuckDB. It does not implement the production import or spatial analysis.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 from pathlib import Path
@@ -283,6 +284,16 @@ class Qualification:
         assert first["source_latency_ms"] == 40.0 and first["loaded_download_latency_ms"] == 1289.0 and first["loaded_upload_latency_ms"] == 1430.0
         self.verify(out)
         self.record("pinned_public_quarter_and_brinsmead_native_selection", {"tile_records": 11, "source_tile_test_sum": 236, "independent_count": None, "certified_rtt": None, "source_sha256": source["sha256"]})
+        # The unchanged public bytes and exact known terms must not acquire
+        # broader report rights through a copied or mistyped receipt label.
+        for name, field, value, error in [
+            ("public-terms-not-cc0", "licence_url", "https://creativecommons.org/publicdomain/zero/1.0/", "pinned Ookla terms require canonical CC BY-NC-SA"),
+            ("public-terms-name-not-cc0", "licence_name", "CC0-1.0", "pinned Ookla terms require canonical CC BY-NC-SA"),
+            ("public-terms-not-unconditional", "redistribution_status", "permitted", "pinned Ookla terms require conditional redistribution"),
+        ]:
+            candidate = copy.deepcopy(job)
+            candidate["assets"][0]["receipt"][field] = value
+            self.run(name, candidate, error)
 
 
 def main():

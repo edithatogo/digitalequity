@@ -241,6 +241,59 @@ class Qualification:
         canonical = read(text_output / "bundle.json")["tables"]["coverage_discrepancy"]["rows"][0]
         assert canonical["native_resolution_description"] == "\n=1+1"
         self.record("csv_leading_control_formula_text_is_literal_canonical_text_unchanged", {"prefix": "apostrophe", "spreadsheet_execution_tested": False})
+        self.group_exclusions()
+
+    def group_exclusions(self):
+        """Three authored tiles, one incompatible setting, two emitted rows."""
+        def polygon(x0, x1):
+            wkt = f"MULTIPOLYGON((({x0:.2f} -17,{x1:.2f} -17,{x1:.2f} -16.99,{x0:.2f} -16.99,{x0:.2f} -17)))"
+            return self.native("SELECT lower(ST_AsHEXWKB(ST_GeomFromText(" + literal(wkt) + "))) g;")[0]["g"]
+
+        area = copy.deepcopy(read(ROOT / "fixtures/foundation/runtime/area.json")[0])
+        area.update(area_type="SA2", area_code="EXCLUSIONS", geography_version="ASGS2021",
+                    geometry=polygon(145, 145.03), valid_to=None)
+        area_dependency = self.canonical("report_group_area", "area", [area])
+        fixture = read(ROOT / "fixtures/connectivity/minimal.json")["tables"]["connectivity_observation"]["rows"]
+        template = next(r for r in fixture if r["evidence_kind"] == "tile_aggregate")
+        observations = []
+        for i in range(3):
+            row = copy.deepcopy(template)
+            row.update(observation_id=f"group-tile-{i}", source_record_id=f"group-tile-{i}",
+                       metric_support_id=f"group-support-{i}", geometry=polygon(145 + i / 100, 145 + (i + 1) / 100),
+                       observed_start="2025-01-01T00:00:00Z", observed_end="2025-04-01T00:00:00Z",
+                       setting="indoor" if i == 2 else "unknown")
+            observations.append(row)
+        observation_dependency = self.canonical("report_group_tiles", "connectivity_observation", observations, [area_dependency])
+        scenario = {
+            "scenario_id": "source-latency", "upload": {"threshold": 5, "comparison": ">=", "evidence_status": "scenario_only"},
+            "latency": {"threshold": 100, "comparison": "<=", "evidence_status": "scenario_only"},
+            "latency_measure": "source_latency_ms", "latency_context": "source_default", "interpretation": "research_screening",
+        }
+        comparison_job = {"operation": "coverage-compare", "assets": [], "dependencies": [observation_dependency], "parameters": {
+            "observation_source_release_id": "report_group_tiles", "evidence_kind": "tile_aggregate",
+            "area_type": "SA2", "geography_version": "ASGS2021", "area_codes": ["EXCLUSIONS"],
+            "observed_start": "2025-01-01T00:00:00Z", "observed_end": "2025-04-01T00:00:00Z", "setting": "unknown",
+            "network": {"scope": "network_agnostic", "operator_id": None, "host_network_id": None, "brand_id": None,
+                        "footprint_id": None, "network_sharing_group": None, "technology": None, "technology_mode": None},
+            "metrics": ["mean_tile_threshold_flag"], "scenarios": [{"threshold_scenario": scenario, "max_time_gap_days": 90}],
+            "minimum_independent_units": 20, "uncertainty": {"method": "none"},
+        }}
+        comparison = self.run("report-group-comparison", comparison_job)
+        dependency = {"path": str(comparison / "bundle.json"), "sha256": sha(comparison / "bundle.json")}
+        output = self.run("report-group-exclusions", self.report_job(dependency))
+        rows, manifest = self.verify(output, False)
+        group, = manifest["analysis_runs"][0]["group_summaries"]
+        assert group["candidate_observations"] == 3 and group["eligible_observations"] == 2
+        assert group["exclusion_counts"]["setting_mismatch"] == 1 and sum(group["exclusion_counts"].values()) == 1
+        assert len(rows) == 2 and all(sum(json.loads(r["exclusion_counts"]).values()) == 0 for r in rows)
+        markdown = (output / "report/report.md").read_text()
+        assert "SA2:EXCLUSIONS@ASGS2021 / source-latency" in markdown
+        assert 'candidates **3**, eligible **2**' in markdown and '"setting_mismatch":1' in markdown
+        assert "excluded candidates that produced no tile row" in markdown
+        self.record("tile_report_discloses_excluded_candidates_with_area_and_scenario", {
+            "candidates": 3, "eligible": 2, "setting_exclusions": 1, "csv_rows": 2,
+            "per_tile_counts_unchanged": True, "aggregate_diagnostic_visible_in_markdown": True,
+        })
 
     def empirical(self, bundle):
         dependency = {"path": str(bundle.resolve()), "sha256": sha(bundle)}

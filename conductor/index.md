@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00 complete and reviewed; TRACK-01 complete within its four accepted slices; TRACK-02–06 planned**. The implementation is received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2), with successful receiving-main CI. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00 archived after completed review; TRACK-01 archived after final review corrections were verified; TRACK-02 implementation active; TRACK-03–06 planned**. The implementation is received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2), with successful receiving-main CI. Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -31,6 +31,7 @@ Status: **TRACK-00 complete and reviewed; TRACK-01 complete within its four acce
 - [Synthetic fixture explanation](../fixtures/contracts/README.md)
 - [Track 00 completion report](../docs/track-00-completion.md)
 - [Track 00 review and resolved findings](../docs/reviews/track-00.md)
+- [Final Track 00 archive review](../docs/reviews/track-00-archive-review.md)
 - [Reviewed foundation acceptance](./verification/track-00-review-closeout.json)
 - [XML dependency correction](./verification/track-00-xml-addendum.json)
 - [Completion receipt](./verification/track-00-completion.json)
@@ -46,14 +47,15 @@ Status: **TRACK-00 complete and reviewed; TRACK-01 complete within its four acce
 - [Track 01 review](../docs/reviews/track-01.md)
 - [Qualification receipt](./verification/track-01-completion.json)
 - [Verified repository delivery](./verification/track-01-delivery.json)
-- [Remaining source-specific follow-ons](./tracks/track_01_coverage_discrepancy_20261214/follow-ons.md)
+- [Remaining source-specific follow-ons](./archive/track_01_coverage_discrepancy_20261214/follow-ons.md)
 
 The first empirical report is qualified for local review only. Broader redistribution remains subject to the recorded ABS source-terms qualification; carrier-specific performance, verified RTT and complete population exposure remain unavailable for the admitted Ookla slice.
 
 ## Tracks
 
-- [Tracks Registry](./tracks.md)
-- [Tracks Directory](./tracks/)
+- [Active Tracks Registry](./tracks.md)
+- [Active Tracks Directory](./tracks/)
+- [Completed Tracks Archive](./archive/index.md)
 
 ## Capabilities
 

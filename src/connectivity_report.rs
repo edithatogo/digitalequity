@@ -495,8 +495,29 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     for counts in exclusions {
         writeln!(
             markdown,
-            "- Recorded exclusion counts for a result group: `{counts}`."
+            "- Recorded row-level exclusion counts: `{counts}`."
         )?;
+    }
+    markdown.push_str("\n### Candidate exclusions by reporting group\n\nThese counts include excluded candidates that produced no tile row. The CSV's exclusion counts describe each emitted row: a retained tile has zero row-level exclusions even when its reporting group has excluded candidates. Group counts below retain their area, scenario and producing run.\n\n");
+    let mut has_groups = false;
+    for run in &analysis_runs {
+        for group in run["group_summaries"].as_array().unwrap() {
+            has_groups = true;
+            writeln!(
+                markdown,
+                "- **{} / {}** (analysis run `{}`): candidates **{}**, eligible **{}**; exclusion counts `{}`.",
+                cell(&group["area"]),
+                cell(&group["scenario_id"]),
+                cell(&run["run_id"]),
+                cell(&group["candidate_observations"]),
+                cell(&group["eligible_observations"]),
+                cell(&group["exclusion_counts"])
+            )?;
+        }
+    }
+    if !has_groups {
+        markdown
+            .push_str("No producing-run group exclusion diagnostic is available for this input.\n");
     }
     markdown.push_str("\n## Reporting-area observation support and native context\n\nGeographic support measures the union of admitted source geometries within the reporting-area polygon. It is separate from the fraction of tests that meet a threshold, population exposure, and each tile's coverage of its own support. It does not establish mobile reception outside measured support.\n\n");
     let mut group_contexts = BTreeSet::new();

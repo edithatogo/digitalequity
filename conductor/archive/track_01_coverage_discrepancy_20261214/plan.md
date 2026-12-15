@@ -78,3 +78,9 @@ The protocol was frozen in `df6422f90d95dea0f4e564f3aca8281c8f3c18f3` before emp
 - [x] Correct quick-xml to 0.41.0 in `f49131781c4edca6399a28d5e89975c802338d88` and rerun native routing, inherited runtime review and the final Track 01 suite.
 - [x] Restore the original history bundles into a fresh checkout and verify the reviewed production tree.
 - [x] Reconcile registry, metadata, DAG, source register and project documentation against the final receipts.
+
+## Final requested review and archival — 15 December 2026
+
+- [x] Resolve contradictory known-source licence metadata and disclose group exclusions for omitted candidates. Verified in `6671438ce50fbcff2cc4fa286d33c7e43b022540`.
+- [x] Preserve14 indexed Track01 receipts and the prior numerical/public results; add focused positive/negative import and report checks.
+- [x] Archive after verified corrections, retaining follow-ons and satisfied downstream dependencies. See [final review](../../../docs/reviews/track-01-archive-review.md) and [review receipt](../../verification/track-01-archive-review.json).

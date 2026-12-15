@@ -1,9 +1,9 @@
 {
   "track_id": "track_01_coverage_discrepancy_20261214",
   "type": "feature",
-  "status": "completed",
+  "status": "archived",
   "created_at": "2026-12-14T13:57:00Z",
-  "updated_at": "2026-12-15T02:47:34.958302+00:00",
+  "updated_at": "2026-12-15T03:45:26Z",
   "description": "Predicted and observed coverage discrepancy",
   "repositories": [
     "."
@@ -50,5 +50,13 @@
     "TRACK-01-PR-4": "4da04a7a114c4e064fd8aa32f8d0cebf7f730297"
   },
   "final_code_commit": "f49131781c4edca6399a28d5e89975c802338d88",
-  "repository": "edithatogo/digitalequity"
+  "repository": "edithatogo/digitalequity",
+  "archived_at": "2026-12-15T03:45:26Z",
+  "archive_reason": "User requested review, fixes and archival before Track 02 implementation.",
+  "completion_status": "completed",
+  "archive_review_status": "passed",
+  "archive_relocation_receipt": "../../verification/track-00-01-archive-relocation.json",
+  "archive_review_note": "Both final findings resolved and qualified; historical completion remains preserved.",
+  "archive_review_receipt": "../../verification/track-01-archive-review.json",
+  "archive_review_fix_commit": "6671438ce50fbcff2cc4fa286d33c7e43b022540"
 }

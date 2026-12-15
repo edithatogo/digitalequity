@@ -14,9 +14,9 @@
       "gap_id": null,
       "title": "Core spatial and ingestion spine",
       "status": "completed",
-      "metadata_status": "completed",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "pr_ids": [
         "TRACK-00-PR-1",
         "TRACK-00-PR-2",
@@ -45,7 +45,10 @@
         "SRC-G05-OSM-BUILDINGS"
       ],
       "completion_evidence": "verification/track-00-completion.json",
-      "review_closeout": "verification/track-00-review-closeout.json"
+      "review_closeout": "verification/track-00-review-closeout.json",
+      "lifecycle_status": "archived",
+      "archive_index": "archive/track_00_foundation_20261214/index.md",
+      "archive_review_status": "passed"
     },
     {
       "id": "TRACK-01",
@@ -53,9 +56,9 @@
       "gap_id": "GAP-01",
       "title": "Predicted and observed coverage discrepancy",
       "status": "completed",
-      "metadata_status": "completed",
-      "spec_path": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
-      "plan_path": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "pr_ids": [
         "TRACK-01-PR-1",
         "TRACK-01-PR-2",
@@ -79,15 +82,18 @@
         "MLAB_LOCATION_LIMITS",
         "OPENCELLID"
       ],
-      "completion_evidence": "verification/track-01-completion.json"
+      "completion_evidence": "verification/track-01-completion.json",
+      "lifecycle_status": "archived",
+      "archive_index": "archive/track_01_coverage_discrepancy_20261214/index.md",
+      "archive_review_status": "passed"
     },
     {
       "id": "TRACK-02",
       "conductor_track_id": "track_02_care_access_20261214",
       "gap_id": "GAP-02",
       "title": "Clinical facilities, workforce and care access",
-      "status": "planned",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_02_care_access_20261214/spec.md",
       "plan_path": "tracks/track_02_care_access_20261214/plan.md",
       "pr_ids": [
@@ -261,9 +267,9 @@
       "depends_on": [
         "GATE-ARCH-01"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 1 \u2014 TRACK-00-PR-1: Common schemas and fixture contract",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 1 \u2014 TRACK-00-PR-1: Common schemas and fixture contract",
       "proposed_cli": [
         "dhe contracts validate --fixture minimal"
       ],
@@ -281,9 +287,9 @@
       "depends_on": [
         "TRACK-00-PR-1"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 2 \u2014 TRACK-00-PR-2: Local runner and provenance validation",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 2 \u2014 TRACK-00-PR-2: Local runner and provenance validation",
       "proposed_cli": [
         "dhe manifest verify --offline",
         "dhe contracts validate --input manifest.json"
@@ -304,9 +310,9 @@
       "depends_on": [
         "TRACK-00-PR-2"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 3 \u2014 TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 3 \u2014 TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
       "proposed_cli": [
         "dhe import abs-boundaries",
         "dhe crosswalk --basis area"
@@ -327,9 +333,9 @@
       "depends_on": [
         "TRACK-00-PR-3"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 4 \u2014 TRACK-00-PR-4: Population and Census/SEIFA covariates",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 4 \u2014 TRACK-00-PR-4: Population and Census/SEIFA covariates",
       "proposed_cli": [
         "dhe import abs-covariates --reference 2021"
       ],
@@ -348,9 +354,9 @@
       "depends_on": [
         "TRACK-00-PR-4"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 5 \u2014 TRACK-00-PR-5: Contextual classifications and lawful file receipts",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 5 \u2014 TRACK-00-PR-5: Contextual classifications and lawful file receipts",
       "proposed_cli": [
         "dhe import classification --source <id>"
       ],
@@ -369,9 +375,9 @@
       "depends_on": [
         "TRACK-00-PR-2"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 6 \u2014 TRACK-00-PR-6: Coverage predictions and regime preservation",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 6 \u2014 TRACK-00-PR-6: Coverage predictions and regime preservation",
       "proposed_cli": [
         "dhe import coverage --regime <declared>"
       ],
@@ -390,9 +396,9 @@
       "depends_on": [
         "TRACK-00-PR-2"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 7 \u2014 TRACK-00-PR-7: ACMA technical site/transmitter inventory",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 7 \u2014 TRACK-00-PR-7: ACMA technical site/transmitter inventory",
       "proposed_cli": [
         "dhe import rrl --technical-only"
       ],
@@ -411,9 +417,9 @@
       "depends_on": [
         "TRACK-00-PR-2"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 8 \u2014 TRACK-00-PR-8: Infrastructure intervention records",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 8 \u2014 TRACK-00-PR-8: Infrastructure intervention records",
       "proposed_cli": [
         "dhe import interventions --program mbsp"
       ],
@@ -433,9 +439,9 @@
         "TRACK-00-PR-2",
         "TRACK-00-PR-3"
       ],
-      "plan_path": "tracks/track_00_foundation_20261214/plan.md",
-      "spec_path": "tracks/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_00_foundation_20261214/plan.md \u2014 9 \u2014 TRACK-00-PR-9: Directed road network and local travel-time primitive",
+      "plan_path": "archive/track_00_foundation_20261214/plan.md",
+      "spec_path": "archive/track_00_foundation_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 9 \u2014 TRACK-00-PR-9: Directed road network and local travel-time primitive",
       "proposed_cli": [
         "dhe route table --offline --profile car"
       ],
@@ -454,9 +460,9 @@
       "depends_on": [
         "TRACK-00-PR-1"
       ],
-      "plan_path": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
-      "spec_path": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
+      "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
       "proposed_cli": [
         "dhe contracts validate --contract connectivity_observation --input <fixture>"
       ],
@@ -478,9 +484,9 @@
         "TRACK-00-PR-3",
         "TRACK-00-PR-6"
       ],
-      "plan_path": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
-      "spec_path": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
+      "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
       "proposed_cli": [
         "dhe connectivity import --source OOKLA_MOBILE_TILES --release <release-id> --input <local-file> --offline"
       ],
@@ -503,9 +509,9 @@
         "TRACK-00-PR-5",
         "TRACK-00-PR-6"
       ],
-      "plan_path": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
-      "spec_path": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
+      "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
       "proposed_cli": [
         "dhe connectivity compare --scenario video-upload5-rtt100 --release-manifest <path> --offline"
       ],
@@ -524,9 +530,9 @@
       "depends_on": [
         "TRACK-01-PR-3"
       ],
-      "plan_path": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
-      "spec_path": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
+      "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
       "proposed_cli": [
         "dhe connectivity report --run <run-id> --offline"
       ],
@@ -541,7 +547,7 @@
       "id": "TRACK-02-PR-1",
       "track_id": "TRACK-02",
       "title": "Facility, context and access contracts",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-00-PR-1"
       ],
@@ -550,13 +556,14 @@
       "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 1 / TRACK-02-PR-1 \u2014 Facility, context and access contracts",
       "proposed_cli": [
         "dhe contracts validate --contract facility --input <fixture>"
-      ]
+      ],
+      "implementation_commit": "f46f33c"
     },
     {
       "id": "TRACK-02-PR-2",
       "track_id": "TRACK-02",
       "title": "Bounded facility and contextual data imports",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-02-PR-1",
         "TRACK-00-PR-2",
