@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00 complete — all nine foundation slices and offline integration verified; six analytical tracks planned**. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00 complete and reviewed; TRACK-01 complete within its four accepted slices; TRACK-02–06 planned**. The implementation is received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2), with successful receiving-main CI. Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -30,10 +30,25 @@ Status: **TRACK-00 complete — all nine foundation slices and offline integrati
 - [Shared contracts 0.1.0](../contracts/0.1.0/README.md)
 - [Synthetic fixture explanation](../fixtures/contracts/README.md)
 - [Track 00 completion report](../docs/track-00-completion.md)
+- [Track 00 review and resolved findings](../docs/reviews/track-00.md)
+- [Reviewed foundation acceptance](./verification/track-00-review-closeout.json)
+- [XML dependency correction](./verification/track-00-xml-addendum.json)
 - [Completion receipt](./verification/track-00-completion.json)
 - [Runtime and replay guide](../docs/foundation-runtime.md)
 - [Source availability and downstream dependencies](./verification/track-00-source-availability.json)
 - [Historical PR-1 verification](./verification/track-00-pr-1.json)
+
+## Implemented connectivity analysis
+
+- [Track 01 completion report](../docs/track-01-completion.md)
+- [Owned contracts 0.1.0](../contracts/track-01/0.1.0/README.md)
+- [Connectivity runtime and replay guide](../docs/connectivity-runtime.md)
+- [Track 01 review](../docs/reviews/track-01.md)
+- [Qualification receipt](./verification/track-01-completion.json)
+- [Verified repository delivery](./verification/track-01-delivery.json)
+- [Remaining source-specific follow-ons](./tracks/track_01_coverage_discrepancy_20261214/follow-ons.md)
+
+The first empirical report is qualified for local review only. Broader redistribution remains subject to the recorded ABS source-terms qualification; carrier-specific performance, verified RTT and complete population exposure remain unavailable for the admitted Ookla slice.
 
 ## Tracks
 

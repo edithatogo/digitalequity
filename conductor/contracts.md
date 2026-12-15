@@ -1,6 +1,6 @@
 # Canonical data contracts — accepted 0.1.0
 
-The approved catalogue is encoded in [JSON Schema](../contracts/0.1.0/schema.json) and the [key/measure catalogue](../contracts/0.1.0/catalogue.json). See [format and validation boundaries](../contracts/0.1.0/README.md). TRACK-00 PR-1 qualified synthetic JSON row representations, explicit GeoParquet metadata and relational invariants. PR-2 through PR-9 now qualify physical Parquet/GeoParquet, bounded sources and native processing; see the [completion receipt](./verification/track-00-completion.json). Analytical-track PR-1 slices will formalise their result extensions. DuckDB SQL type annotations describe interchange semantics.
+The approved shared catalogue is encoded in [JSON Schema](../contracts/0.1.0/schema.json) and the [key/measure catalogue](../contracts/0.1.0/catalogue.json). See [format and validation boundaries](../contracts/0.1.0/README.md). TRACK-00 PR-1 qualified synthetic JSON row representations, explicit GeoParquet metadata and relational invariants. PR-2 through PR-9 now qualify physical Parquet/GeoParquet, bounded sources and native processing; see the [completion receipt](./verification/track-00-completion.json). Track 01 has accepted its two [owned 0.1.0 contracts](../contracts/track-01/0.1.0/README.md), composed with the unchanged shared contracts. Track 02–06 result extensions remain planned. DuckDB SQL type annotations describe interchange semantics.
 
 ## 1. Rules shared by every table
 
@@ -89,7 +89,7 @@ Every result includes its natural output key, `run_id`, `metric_definition_versi
 
 | Owner | Additional inputs | Output contract | Definition authority |
 |---|---|---|---|
-| TRACK-01 | `connectivity_observation` | `coverage_discrepancy` | [Spec](./tracks/track_01_coverage_discrepancy_20261214/spec.md) |
+| TRACK-01 | `connectivity_observation` | `coverage_discrepancy` | Accepted 0.1.0 [schema](../contracts/track-01/0.1.0/schema.json), [catalogue](../contracts/track-01/0.1.0/catalogue.json) and [spec](./tracks/track_01_coverage_discrepancy_20261214/spec.md) |
 | TRACK-02 | `facility`, `workforce_area`, `service_use_area` | `care_access` | [Spec](./tracks/track_02_care_access_20261214/spec.md) |
 | TRACK-03 | `crash_event` | `corridor_risk` | [Spec](./tracks/track_03_emergency_corridors_20261214/spec.md) |
 | TRACK-04 | `hazard_extent`, `outage_event`, `infrastructure_dependency` | `isolation_scenario` | [Spec](./tracks/track_04_disaster_continuity_20261214/spec.md) |
