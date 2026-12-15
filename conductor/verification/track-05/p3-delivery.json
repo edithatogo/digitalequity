@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-05",
+  "slice": "TRACK-05-PR-3",
+  "status": "received_with_successful_main_ci",
+  "status_date": "2026-12-15 Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 23,
+  "pull_request_url": "https://github.com/edithatogo/digitalequity/pull/23",
+  "qualified_native_source_commit": "fc0075a239334008e739709f338785d321f812aa",
+  "qualified_native_source_tree": "1e4909502122b485bad76a71ba53d18e5494038b",
+  "qualified_binary_sha256": "75cb2321698c7309f23c99aee25f0e3192c86eb43b374ae51d3d59e586f479f8",
+  "local_evidence_checkpoint": "d1452147ceee58498988038e10a0183e7e84bdad",
+  "receiving_head": "08792055df5020e650507209b7e016f142dac13c",
+  "receiving_merge": "fddb5b896b4a6f55da8c2e516d96fe3c4a825a9a",
+  "receiving_tree": "18cc15240c312f5e482026d96134fd324b0b5f54",
+  "tree_equivalence": "Receiving source/documentation tree exactly matches the local evidence checkpoint. The original clean native executable source identity remains separately preserved.",
+  "head_workflows": [
+    {
+      "id": 49524892435,
+      "event": "pull_request",
+      "head_sha": "08792055df5020e650507209b7e016f142dac13c",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49524892435"
+    },
+    {
+      "id": 49524884203,
+      "event": "push",
+      "head_sha": "08792055df5020e650507209b7e016f142dac13c",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49524884203"
+    }
+  ],
+  "receiving_workflows": [
+    {
+      "id": 49525443994,
+      "event": "push",
+      "head_sha": "fddb5b896b4a6f55da8c2e516d96fe3c4a825a9a",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49525443994"
+    }
+  ],
+  "unresolved_review_threads": 0,
+  "review_submissions": 0,
+  "native_acceptance": "p3-indoor-scenarios.json",
+  "native_commands": 35,
+  "science_replay_groups": 6,
+  "numerical_vectors": 22,
+  "rust_tests": 193,
+  "limits": [
+    "Automated source/native review and root inspection; no new human checkpoint acceptance asserted.",
+    "No empirical indoor service score or rural transportability claim.",
+    "P4 independent validation/reporting remains a separate native and receiving slice."
+  ]
+}

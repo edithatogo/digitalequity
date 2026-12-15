@@ -21,6 +21,8 @@ pub mod hazard_import;
 pub mod indoor_analysis;
 pub mod indoor_contracts;
 pub mod indoor_import;
+pub mod indoor_report;
+pub mod indoor_validate;
 pub mod interventions;
 pub mod offline;
 pub mod radio;

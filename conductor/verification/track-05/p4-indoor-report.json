@@ -1,0 +1,1623 @@
+{
+  "schema_version": "track05-native-validation-report-completion-1",
+  "status": "passed",
+  "phase": "P4 exact-producer scenario integrity validation and local report",
+  "scientific_review_state": "entry_loss_scenarios_not_indoor_service_validation",
+  "build": {
+    "status": "passed",
+    "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+    "tree_sha": "7fbf7cf33d916931204ee13c123f85b70284af22",
+    "build_source_dirty": false,
+    "binary_path": "/tmp/digitalequity-qualification/p4/build-clean/dhe",
+    "binary_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+    "checks": [
+      "cargo fmt --all -- --check",
+      "cargo test --locked --offline --lib",
+      "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "cargo build --locked --offline"
+    ],
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)\n",
+    "runtime_native_qualification": "separate"
+  },
+  "build_receipt": {
+    "path": "/tmp/digitalequity-qualification/p4/build-clean/build-receipt.json",
+    "sha256": "6b75f4d632d39b99be0dee443dd74e4ef51657343038f9ba1f091c2ba0299ac0"
+  },
+  "qualified_source_files": [
+    {
+      "repository_path": "src/indoor_validate.rs",
+      "sha256": "b2e706dadcee199e0db914c7b989bd3fd282bcc418b8122cda40f5afd063292d"
+    },
+    {
+      "repository_path": "src/indoor_report.rs",
+      "sha256": "8f6c26a06aac20e09550ebefcddb530dfaa6dcab4b1086941faa758c7389ad9e"
+    },
+    {
+      "repository_path": "tools/qualify_indoor_report.py",
+      "sha256": "46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db"
+    },
+    {
+      "repository_path": "tools/prepare_indoor_report_qualification.py",
+      "sha256": "9eac7ba14b0b0f945a37839f80ee1ed782066a6ceb136d96f309a5073b685443"
+    },
+    {
+      "repository_path": "tests/test_indoor_report_oracles.py",
+      "sha256": "33545f19f687b18100a184cfa73a7880f4fe4b86485859be06fc0872b40d9917"
+    },
+    {
+      "repository_path": "docs/indoor-validation-report.md",
+      "sha256": "ac679b5cd0ebf11c2007f0327d5590b3af127c8ee61398e7572883f5f81c0f7e"
+    }
+  ],
+  "full_clean_gate": {
+    "status": "passed",
+    "log": {
+      "path": "/workspace/scratch/cb28bb68939f/p4-clean-build.log",
+      "sha256": "820edb35dd46e08704dc083f123102ea79049cd673b099e2c09de1b961278272"
+    },
+    "rust_tests": 203,
+    "independent_python_tests": 214,
+    "independent_python_suite_counts": [
+      40,
+      35,
+      17,
+      31,
+      45,
+      34,
+      12
+    ],
+    "general_rust_cli_parity_tests": 36,
+    "indoor_rust_cli_tests": 34,
+    "indoor_rust_cli_contract_decisions": 60,
+    "indoor_cli_receipt": {
+      "path": "/tmp/digitalequity-p4-source/qualified-indoor-contracts.json",
+      "sha256": "64b859e3017647872d504e4d031afaca4fc61b38471c80a9d4650c4b7cdac7e7"
+    },
+    "counting_note": "The 34 indoor Rust unit tests are a subset of 203 total. The 214 independent Python tests are separate from the 36 general and 34 indoor CLI parity tests. Native runtime qualification below is separate."
+  },
+  "native_gate": {
+    "status": "passed",
+    "receipt": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/qualification.json",
+      "sha256": "2834b8473004e447c84de43216fce7614b56a104d2ce14cd08771024323bbfed"
+    },
+    "driver": {
+      "path": "/tmp/digitalequity-p4-source/tools/qualify_indoor_report.py",
+      "sha256": "46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db"
+    },
+    "prepared_handoff": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-prepared-fc0075a-v2/handoff.json",
+      "sha256": "f8e13899b1fe105eeec521a59f2c443355cd52f81a2a9f9ca3e06563cda9d616"
+    },
+    "runtime": {
+      "path": "/workspace/scratch/d26a21322449/track05-sources/runtime-indoor.local.json",
+      "sha256": "ca01bcac05701ae518434c10bc27e154db9a604143e53d69d162688c07da4927"
+    },
+    "acceptance_controls": 26,
+    "main_controls": 23,
+    "post_output_controls": 3,
+    "native_cli_commands_executed": 41,
+    "accepted_analytical_runs": 11,
+    "accepted_output_manifest_verifications": 11,
+    "accepted_input_producer_manifest_verifications": 4,
+    "expected_rejection_controls": 15,
+    "explicit_file_value_oracles": 171,
+    "counting_note": "26 acceptance controls plus 11 successful-output and 4 input-producer manifest verifications produce 41 executed native CLI commands. Expected rejections are successful negative controls, not failed gates.",
+    "driver_scope_flags": {
+      "production_build": false,
+      "source_acquisition": false,
+      "empirical_calibration": false,
+      "interpretation": "production_build=false means this qualification driver did not compile a binary. It executed the separately built clean 1a37ee26 executable identified by the build receipt; every accepted output verifies that exact executable, source commit and build_source_dirty=false. The original native receipt remains unchanged."
+    },
+    "commands": [
+      {
+        "name": "producer-00-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-00-verify.execution.json",
+          "sha256": "eb77ff156b1976c25181ddce3ea1c6e2f92ad35c10a84f07438f655edfbcb95a"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-00-verify.stdout",
+          "sha256": "4be20efd132e4c59a38bcdb2713b8ceaa7ef7c1ad123d0ce83bc2650fe0b6c9e"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-00-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "producer-01-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-01-verify.execution.json",
+          "sha256": "8ca5d51ec801d3311c790a20347d84a58cd3ff6d96ddbe7d93ca45092480e342"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-01-verify.stdout",
+          "sha256": "3b0cff3451098c644dba3e8a498254f0b642c5a3a72b249f0c0f53e0b640587b"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-01-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "producer-02-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-02-verify.execution.json",
+          "sha256": "abe29512f22ad982f0ea58935c5c6bfeb6a1dfc674e819e15f29a3ab14facfa6"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-02-verify.stdout",
+          "sha256": "23f58344187176fe46da91109e70c4963d05fc756217f95f6e0f0d7a90e20a58"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-02-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "producer-03-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-03-verify.execution.json",
+          "sha256": "2da571a40773074cb61c5c5d4afb8da1d259be5d2e1754cd7c70233cd3e38467"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-03-verify.stdout",
+          "sha256": "146a682f5e65c14581642ee76f3cc919f928c3f4749206d0bc6fac365c0cc204"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/producer-03-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "reject-baseline",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-baseline.execution.json",
+          "sha256": "19f413d08a041cebb2c2f5b8edcfcd902f0cb53f340f372a403cbc91a0a29830"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-baseline.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-baseline.stderr",
+          "sha256": "6d92bdf0b6045aba592af1dfc720b2936ff65e9d6e389feba410f783eae9e816"
+        }
+      },
+      {
+        "name": "reject-duplicate-producer",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-duplicate-producer.execution.json",
+          "sha256": "a07cbaf0a3d14a5f7cc40cc54286b37b8dd07941fdad7d1772815bbd5a6b9cf1"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-duplicate-producer.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-duplicate-producer.stderr",
+          "sha256": "e6a8988b0e2383e6e99f0304e708cf5206263f007fd044a0eb71c837c7cb099d"
+        }
+      },
+      {
+        "name": "reject-empirical-upgrade",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-empirical-upgrade.execution.json",
+          "sha256": "df7512eeb9bc0fd1590156e4a52e8c6fcf51d2f7656bcfdb8d67bea78285dae8"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-empirical-upgrade.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-empirical-upgrade.stderr",
+          "sha256": "2c8d97e98898f8134d9f5fea7ed59b131b8f94757f2b0e4abb675256607009b6"
+        }
+      },
+      {
+        "name": "reject-geometry-export",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-geometry-export.execution.json",
+          "sha256": "60bdea8d19c76fff7b30efd91c111ca2d0b1109105d7598832e836ab99153ad4"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-geometry-export.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-geometry-export.stderr",
+          "sha256": "a6837628ef8d7fedbc5059a8a9abc1f1b420314d9a6113897c9cbd588f50c555"
+        }
+      },
+      {
+        "name": "reject-output-licence",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-output-licence.execution.json",
+          "sha256": "932cff6812ac9bb90086bddf7affeef00621d7f84207ad1366c3f448d2f66d46"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-output-licence.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-output-licence.stderr",
+          "sha256": "a6837628ef8d7fedbc5059a8a9abc1f1b420314d9a6113897c9cbd588f50c555"
+        }
+      },
+      {
+        "name": "reject-preexisting-report-synthetic",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-preexisting-report-synthetic.execution.json",
+          "sha256": "613582f93cbefc2685a474c39e15a8e8df5e81689c81983aa05c6eb5f41049f8"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-preexisting-report-synthetic.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-preexisting-report-synthetic.stderr",
+          "sha256": "aeee70e2c22517442f898744a6e9a40aab377c27c7cb5bd86d1107c8e6a6f782"
+        }
+      },
+      {
+        "name": "reject-redistribution",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-redistribution.execution.json",
+          "sha256": "6a2984d26450ccfd0bb30d111c9f1dfb820592b24af19062807e1a314489a18b"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-redistribution.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-redistribution.stderr",
+          "sha256": "a6837628ef8d7fedbc5059a8a9abc1f1b420314d9a6113897c9cbd588f50c555"
+        }
+      },
+      {
+        "name": "reject-tampered-indoor-allocation-audit",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-allocation-audit.execution.json",
+          "sha256": "674784dec3ae59c385f51982a264bbdf028a63ff2605f58d3f821f44ceb770dd"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-allocation-audit.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-allocation-audit.stderr",
+          "sha256": "ec0918bbdb1c5f44bc77769ba5d81c123dd284da8e88d11dcf34e0f3af77ff0b"
+        }
+      },
+      {
+        "name": "reject-tampered-indoor-analysis",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-analysis.execution.json",
+          "sha256": "a2a895f0a3f80e4f362a5b2a6eaea4ca2c2911c1821837fea399efd433b40da7"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-analysis.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-analysis.stderr",
+          "sha256": "3cc75b706386778d24afbb20427344fd1ec62171104092d4b738fc2fb91fdc5c"
+        }
+      },
+      {
+        "name": "reject-tampered-indoor-cohort-receipt",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-cohort-receipt.execution.json",
+          "sha256": "a72b654598876894423139403687cfd70f1462e5143e3a04ac74dace004670b0"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-cohort-receipt.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-cohort-receipt.stderr",
+          "sha256": "e20d19561297617fa708eae22e676c658154b87a386344696b1dcfae57ced4e2"
+        }
+      },
+      {
+        "name": "reject-tampered-indoor-protocol",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-protocol.execution.json",
+          "sha256": "69d0bd25b7e94c5fa6094505088c6967fb686898585a4a8ca180bc691019b25d"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-protocol.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-indoor-protocol.stderr",
+          "sha256": "d814d884fcb2374d02f48c123201cdb5c6bfaafadd412d8a534b5521111a5d12"
+        }
+      },
+      {
+        "name": "reject-tampered-local-map-map-html",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-local-map-map-html.execution.json",
+          "sha256": "d7581f3f4f463d5c94bd3e34e94394e70e00442b93f13bdf09d5133ae7491f75"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-local-map-map-html.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-local-map-map-html.stderr",
+          "sha256": "a2534816d0b38995edccd0598de21a708ad6b454052d10624619e4c025a42ce3"
+        }
+      },
+      {
+        "name": "reject-tampered-report-summary-json",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-report-summary-json.execution.json",
+          "sha256": "46a1c5f1cff711328fc7dc83d8259ec04554b0bc5405b91b98c3774dd2564586"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-report-summary-json.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-tampered-report-summary-json.stderr",
+          "sha256": "5fed0db1ee5208fff0aa10554c4e5b2f8f9555cff064467f349b9250acef89c3"
+        }
+      },
+      {
+        "name": "reject-wrong-operation",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-wrong-operation.execution.json",
+          "sha256": "55b3a6d89fb5ed260c087607fbff4b3d261fc711ba82b358cb7996f4130486a9"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-wrong-operation.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-wrong-operation.stderr",
+          "sha256": "7c68fff08027967cd4ca90e6d8055b47851bf57525245bd41e4224e67778d339"
+        }
+      },
+      {
+        "name": "reject-wrong-validator",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-wrong-validator.execution.json",
+          "sha256": "b9d7582d868b8211a4fb1dc769aa7f4749922278556a82266ce17d6216f6dfae"
+        },
+        "returncode": 1,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-wrong-validator.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/reject-wrong-validator.stderr",
+          "sha256": "6c739f846874c6a2f1155b4fe4b9da5469b597f14010fd40440e8dd93cb94c87"
+        }
+      },
+      {
+        "name": "report-incomplete-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-incomplete-verify.execution.json",
+          "sha256": "c9bc0dc318b66c07b3989787f14639d69486f27bb9529ee90c5b4c47318f7fd3"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-incomplete-verify.stdout",
+          "sha256": "11dd67543cb23799791b948335c81499dec930df3ff7453790fa7fcb3c3cf9b5"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-incomplete-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-incomplete",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-incomplete.execution.json",
+          "sha256": "f7d9e7dac0611127be7e2804f3a387c51f8fba1169503c3eae108687ba3a64ef"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-incomplete.stdout",
+          "sha256": "51caf21b33ffe62023a68221c724c2f4f27da1d33294af940c99f10c028fd584"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-incomplete.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-literal-title-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-literal-title-verify.execution.json",
+          "sha256": "f410ae9d23c380c76ca34b98a0c833922d2123812c464a11a2cb25b420fa2aa4"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-literal-title-verify.stdout",
+          "sha256": "5ba93fd8f2ebc2b01853d43b376c7e7f081bb42295568eea20d9e1f9043b2394"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-literal-title-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-literal-title",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-literal-title.execution.json",
+          "sha256": "febe7e87f72a49d28f9dc8436125472c0a639e1cfeef9aab752b0d0a941f404e"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-literal-title.stdout",
+          "sha256": "2a4f2e4bd4b601c224db4409b2611b8a46d0d52692e0146de0208c0700b17f30"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-literal-title.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-nodata-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-nodata-verify.execution.json",
+          "sha256": "1a5c5eecb5d8fbda24e9062c7dad3634dd928fc99f9b650a117952ad27a8319d"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-nodata-verify.stdout",
+          "sha256": "59ead82975e8e0477e5d3f272e23ae59c718e20e320ebbae4abac60b41af4959"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-nodata-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-nodata",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-nodata.execution.json",
+          "sha256": "2d9e8dbfbe6b7a28025e16bf033ad7d8d4bdbec5c8425b1540f4f1a8138b5ab3"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-nodata.stdout",
+          "sha256": "a0f82081503494a299e370d27aff08fb59372c40ea6acd02746fe84552d013ab"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-nodata.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-public-replay-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-replay-verify.execution.json",
+          "sha256": "45a1f4ef89a4078474415ad3c26127cfcbfa7cc29b1487388cdd1b379b7eab98"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-replay-verify.stdout",
+          "sha256": "bfb0cac3cd232f4dd44a13a7ca3a60223330149a5a5d5c99bc7ec9fa390e370c"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-replay-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-public-replay",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-replay.execution.json",
+          "sha256": "1fec218b95857703ac6462766251f024c200fe208f1b071b8c73004ee805f754"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-replay.stdout",
+          "sha256": "b7325fb17789fc1cfc51ac250bc728f0ce814f4daeace1c3e850fde3e23be8ea"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-replay.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-public-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-verify.execution.json",
+          "sha256": "efae56957b50e00d994f58c5221335f093ffd45e6ef546494d80c76c06582e93"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-verify.stdout",
+          "sha256": "bfb0cac3cd232f4dd44a13a7ca3a60223330149a5a5d5c99bc7ec9fa390e370c"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-public",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public.execution.json",
+          "sha256": "e39ac7e3e44f9cc26ba82f58965ba84eb66356a3598292cebc104f03a3b81d4e"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public.stdout",
+          "sha256": "389ba98e0e4e2ec547324439760b41dda3277257ff21af900b6830f821845440"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-public.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-stipulated-comparison-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-stipulated-comparison-verify.execution.json",
+          "sha256": "5208d03d230d5b3bfdc856b2dc917398a361ab5a5b1a7ac7b66dc6ac93a94d08"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-stipulated-comparison-verify.stdout",
+          "sha256": "7e9722ab92c68c6f62b5bfb56a5c9f8fbabf8bea4efd3dbc076e50b4897ff3f7"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-stipulated-comparison-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-stipulated-comparison",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-stipulated-comparison.execution.json",
+          "sha256": "03dbdf373cc21382359ceae79a93c5771ccddfd3e8bc7ad9ac0b8ca25c4d805c"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-stipulated-comparison.stdout",
+          "sha256": "56270d4302aca52a85e3ef46d9820015e9132feffee12e78506a88527913f141"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-stipulated-comparison.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-synthetic-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-synthetic-verify.execution.json",
+          "sha256": "b404d563ea8b654fbc8e3f95e562e30098aaaef4141382296518b19c29c0a10c"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-synthetic-verify.stdout",
+          "sha256": "f659a4b59f298ad59a91643571a5af0216e3de296719364d6cc3a95e6c33f1dc"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-synthetic-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "report-synthetic",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-synthetic.execution.json",
+          "sha256": "079ff0d1afab19e22b7cf3b8ff2b3da747e68302e127b2f5a55a70d76f73b3ad"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-synthetic.stdout",
+          "sha256": "b1db44ab8d0f37ce1861888de320bdb844c6e3ce2c6dba389aef6425af4bd7d2"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/report-synthetic.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-incomplete-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-incomplete-verify.execution.json",
+          "sha256": "768611ad12f047319e22801400f37a153912e7d88656507b0788eec19b7c96fe"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-incomplete-verify.stdout",
+          "sha256": "6070a513c37e0926dd86e58e392fbe892d0e8b8d6d7ccb1524260c6a559387de"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-incomplete-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-incomplete",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-incomplete.execution.json",
+          "sha256": "230dea10bec2637fb22f01586bc00246c5f0efd80e3e5695bf06cbba2df1ba07"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-incomplete.stdout",
+          "sha256": "251e67a6ff0644fbb80f541c39cc9f1fc79d93de1184ecd713c0ef6dc66da144"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-incomplete.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-nodata-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-nodata-verify.execution.json",
+          "sha256": "f53115a1a74c6c77d20e53fea91df1560ec2952f17ab0cf4b648e230b100bf98"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-nodata-verify.stdout",
+          "sha256": "a6d5430ae7033a71b11a85fb98eed25b6963d920bb4b0b4776bab4d05a77eea7"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-nodata-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-nodata",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-nodata.execution.json",
+          "sha256": "213f89eecea7f9d208658ebd6a03337199fbac8e8063ffaf7ed09fbfc1cb53f2"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-nodata.stdout",
+          "sha256": "7c9156a00844ea801613907489bf175cb6cfc23b2f347063dc9a34a6058ba7d2"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-nodata.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-public-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-public-verify.execution.json",
+          "sha256": "64324b763324a72da9368927621963fe769e2d7f4e93ce1a6a03c496454109d5"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-public-verify.stdout",
+          "sha256": "1c98aa222bb1a541550286ce02e83e31e40db8e7968f175c20da9ce1989488c2"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-public-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-public",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-public.execution.json",
+          "sha256": "6616f0762be71bfebf82b5e0c4576b44cd96ad2e8d54aa2612fe963659d4e368"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-public.stdout",
+          "sha256": "d793e1cb952b80b79b3a5e16c6d4a806abd4f6b39e277c8eceb2c4df48202576"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-public.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-synthetic-verify",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-synthetic-verify.execution.json",
+          "sha256": "326742d22980020d3b058611a4166fc78f22dcb095b8ebba21024e99fb266749"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-synthetic-verify.stdout",
+          "sha256": "7af1c23e25c3ac2dee5c2d0263cab5d28a4493452d5f8ed1f8e97a4e67de8c3b"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-synthetic-verify.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      {
+        "name": "validate-synthetic",
+        "execution": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-synthetic.execution.json",
+          "sha256": "194e1645ae5f52face53ba9b33cfdcc47698efe6cb729af9f323df8275594576"
+        },
+        "returncode": 0,
+        "stdout": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-synthetic.stdout",
+          "sha256": "fba710bc9df33059125d6e254f6ad5abd707f047c1f059b7dbaf6679b7ebf1a8"
+        },
+        "stderr": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/logs/validate-synthetic.stderr",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      }
+    ],
+    "controls": [
+      {
+        "name": "validate-public",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 1
+      },
+      {
+        "name": "report-public",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 8
+      },
+      {
+        "name": "validate-synthetic",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 1
+      },
+      {
+        "name": "report-synthetic",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 45
+      },
+      {
+        "name": "validate-incomplete",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 1
+      },
+      {
+        "name": "report-incomplete",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 45
+      },
+      {
+        "name": "validate-nodata",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 1
+      },
+      {
+        "name": "report-nodata",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 54
+      },
+      {
+        "name": "report-public-replay",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 9
+      },
+      {
+        "name": "report-literal-title",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 5
+      },
+      {
+        "name": "report-stipulated-comparison",
+        "status": "passed",
+        "expected_outcome": "pass",
+        "oracle_count": 1
+      },
+      {
+        "name": "reject-duplicate-producer",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-wrong-operation",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-empirical-upgrade",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-baseline",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-redistribution",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-output-licence",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-geometry-export",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-wrong-validator",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-tampered-indoor-allocation-audit",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-tampered-indoor-analysis",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-tampered-indoor-protocol",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-tampered-indoor-cohort-receipt",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-tampered-local-map-map-html",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-tampered-report-summary-json",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      },
+      {
+        "name": "reject-preexisting-report-synthetic",
+        "status": "passed",
+        "expected_outcome": "reject",
+        "oracle_count": 0
+      }
+    ]
+  },
+  "actual_clean_p3_inputs": [
+    {
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/public/bundle.json",
+        "sha256": "92f9759ea3a1e565a3c7a1f20997abf026d0aeee46ef7d7dde81ed338da4e745"
+      },
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/public/manifest.json",
+        "sha256": "c0e3860a9fd5cc1f9b580a6e75342cba1715f2fccef16ae3782f21de339d4e67"
+      },
+      "run_id": "dhe_dcf0deb9c9516972de1d901e107f5d1d0d000a72fab39381b899cd01bfcdd125",
+      "code_commit": "fc0075a239334008e739709f338785d321f812aa",
+      "binary_sha256": "75cb2321698c7309f23c99aee25f0e3192c86eb43b374ae51d3d59e586f479f8",
+      "build_source_dirty": false
+    },
+    {
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/synthetic/bundle.json",
+        "sha256": "5dfbe8a60819b172832fc9e06d7359c598ca6f7bf9128be7b929dfa918ae3df6"
+      },
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/synthetic/manifest.json",
+        "sha256": "fbcccc5cdd77320774ddb203c9f892f5abf699d9b0d7ff7db49af6db7d7f16f6"
+      },
+      "run_id": "dhe_515c7b06803abfb41ae741f338c51c2c9779f547dd23f7e7948d0b75d2da2607",
+      "code_commit": "fc0075a239334008e739709f338785d321f812aa",
+      "binary_sha256": "75cb2321698c7309f23c99aee25f0e3192c86eb43b374ae51d3d59e586f479f8",
+      "build_source_dirty": false
+    },
+    {
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/incomplete-source-domain/bundle.json",
+        "sha256": "418e115af04777dae28a552df50915f5fac7223100b332a6b6c07ee90ecf2ada"
+      },
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/incomplete-source-domain/manifest.json",
+        "sha256": "77b4a57f0c5f90358d195868aca032e2312ba22b44fa5bec0144d3b3ab2d20de"
+      },
+      "run_id": "dhe_bc1a6c638f775e17374f7f50d90b550a18ac9f72a7ac8104b3aa9e284d84d551",
+      "code_commit": "fc0075a239334008e739709f338785d321f812aa",
+      "binary_sha256": "75cb2321698c7309f23c99aee25f0e3192c86eb43b374ae51d3d59e586f479f8",
+      "build_source_dirty": false
+    },
+    {
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/nodata-context/bundle.json",
+        "sha256": "5e3efade6fd83b98600715734245b26b119f2640c01a75809b192d36f2bad7c2"
+      },
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p3/qualified-fc0075a/outputs/nodata-context/manifest.json",
+        "sha256": "013ced7d79c42b131cc23d1ec702f22faca7b307dcad00643443ed7552a21611"
+      },
+      "run_id": "dhe_53781a07d8d0f41e1516993303ef5ce7048f47e2b82fbac38dcc144fa8c6b962",
+      "code_commit": "fc0075a239334008e739709f338785d321f812aa",
+      "binary_sha256": "75cb2321698c7309f23c99aee25f0e3192c86eb43b374ae51d3d59e586f479f8",
+      "build_source_dirty": false
+    }
+  ],
+  "actual_clean_p4_producers": [
+    {
+      "case": "validate-public",
+      "run_id": "dhe_7d11799a4063be39022cf1b58835413d807ecf0047756836e3729759df7cd129",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-public/manifest.json",
+        "sha256": "2579db09c893b75d701f1b17de3a592ab7af9c8b78cc461d556fb13ed8cf4007"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-public/bundle.json",
+        "sha256": "3ee5f955f07d92374049d5d4f3973d1b906a75ae66330237c08d30e0236ea360"
+      }
+    },
+    {
+      "case": "report-public",
+      "run_id": "dhe_97d7cd0c58e527c5345c36b75d8dd741d977dc296a79d822b46e8e62ecc86bbd",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/manifest.json",
+        "sha256": "232b538dea6977943fb8d122a5da55c22af5032bca9fef6fd0d4d9276fccce96"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/bundle.json",
+        "sha256": "effe3c41b62fe9d3d9aadd6541d8a8e47b204baba0bff6a3abdaf2846f7ec3ce"
+      }
+    },
+    {
+      "case": "validate-synthetic",
+      "run_id": "dhe_7b4c9b2e6eb0dc8a76246353e986e4fbf0f100a85ce4947fa158a0af94e3d9f0",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-synthetic/manifest.json",
+        "sha256": "825e815374b12532238c8d1937bf885bd35b4c8b8b2daa38ecc1e0d639ebadff"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-synthetic/bundle.json",
+        "sha256": "60f13abe6593a1dfcfbd64f17aa15ebfff1539c8858ae3f43f0eeb96c30fe552"
+      }
+    },
+    {
+      "case": "report-synthetic",
+      "run_id": "dhe_9b5ed459958a44e870f031c08eae5415acfb1dab339501ce0859699afdea6818",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-synthetic/manifest.json",
+        "sha256": "16d8900d55da49a8dc21b61f3bf1f0224dd63f0f407e859425568903583e53cf"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-synthetic/bundle.json",
+        "sha256": "aca4ff7ad6f9bb3dbb7e974a7fd23651ada88880d28e2af93520148e53952258"
+      }
+    },
+    {
+      "case": "validate-incomplete",
+      "run_id": "dhe_086b213c2223f97d602d93a6d5762cb53977eb831b017b32ad18e7c03864acdf",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-incomplete/manifest.json",
+        "sha256": "d589f07356fa4c7a3e399d5cdf394973b8f11101ad756b0de4b70720482409c1"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-incomplete/bundle.json",
+        "sha256": "189472869cea78b0d3003237f6cbaff492f23063a066adfff9e5f2ee72c4038c"
+      }
+    },
+    {
+      "case": "report-incomplete",
+      "run_id": "dhe_83f67c2c1fa4f340eb781f37062526aebc4e77e1f0c3d1c205b5c29dc6cb9057",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-incomplete/manifest.json",
+        "sha256": "d1b0860bd4b2db9094f3106564b95b8ce6f511ecfe063261ff69fd737f395148"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-incomplete/bundle.json",
+        "sha256": "298e51f65afef2ee81cc16c6b28f9e60a6af6f05bb29aa962502298740be5772"
+      }
+    },
+    {
+      "case": "validate-nodata",
+      "run_id": "dhe_af0824136b9ea6785f8b2709d015a7a48666ea6c89a3d528c3a81fdac16e51a5",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-nodata/manifest.json",
+        "sha256": "274af671623f6a4870ec236dd9c9185e7c2f06fc69c681f59ad40a567139e552"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-nodata/bundle.json",
+        "sha256": "79c61185d86601272f0bb8174bd5a6865d3537b0562855c0c4e1c1ef8d6b924c"
+      }
+    },
+    {
+      "case": "report-nodata",
+      "run_id": "dhe_7e0fd371eb52dcf34a82dd4cac74123dcfd5da9015eb8feda5e850fff6f25156",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-nodata/manifest.json",
+        "sha256": "7740a8270d54cc07fda840e3abfff6d2f0e62800718fee093fde3fe88940c963"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-nodata/bundle.json",
+        "sha256": "f36f0a98f2541e339ca5d78036d87454ce3afd1d1bbe3eb6da50c2514f66c397"
+      }
+    },
+    {
+      "case": "report-public-replay",
+      "run_id": "dhe_97d7cd0c58e527c5345c36b75d8dd741d977dc296a79d822b46e8e62ecc86bbd",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/manifest.json",
+        "sha256": "973a0c4682bf6487a8be4de672eeb2854d23fe9b09dfa15457e3ac6166ba2fcf"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/bundle.json",
+        "sha256": "c9f8adff62790199e0086ab99da6b89cb09397527387e8037436c6ca03ae15ea"
+      }
+    },
+    {
+      "case": "report-literal-title",
+      "run_id": "dhe_4c241d800e8203b3aea51c8960162086b39dfa1bdd7bbda965ff6b561f4fd5c0",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-literal-title/manifest.json",
+        "sha256": "cec2f431849a3a0fd9330a6e85bb144a37b5b90050f66a409b31101573a6c44b"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-literal-title/bundle.json",
+        "sha256": "831dc406fe468989643edacbf11287ea53ea42b0a3b0198879c155561015c9ee"
+      }
+    },
+    {
+      "case": "report-stipulated-comparison",
+      "run_id": "dhe_81ba1cbf33c1a5b9c72ba84d7d29293d28374167c6a7c68040fe83b64e260f54",
+      "code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+      "build_source_dirty": false,
+      "executable_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+      "manifest": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-stipulated-comparison/manifest.json",
+        "sha256": "59fe86b3d8a94851eec20321ec107f2fae72cd083480d6a485b03821288784b1"
+      },
+      "bundle": {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-stipulated-comparison/bundle.json",
+        "sha256": "79d810e4f64bb9bdacfd75804f7c4976935ba3157b96f9ee56d44ab014d8fd9d"
+      }
+    }
+  ],
+  "public_validation": {
+    "manifest": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-public/manifest.json",
+      "sha256": "2579db09c893b75d701f1b17de3a592ab7af9c8b78cc461d556fb13ed8cf4007"
+    },
+    "receipt": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-public/validation/indoor-validation.json",
+      "sha256": "973c9774b0e151013d4bd11748ad6bca774b1df0cdbd9c9a205b3917d14b5f46"
+    },
+    "independent_native_recompute": [
+      {
+        "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/validate-public/validation/native-recompute-f9d2e478f522dc52.json",
+        "sha256": "fcb92b2c316c456574c7afa9ad3966c05372c70b331bf7b1236a6a1061bac40b"
+      }
+    ],
+    "qualification_kind": "scenario_integrity_and_support_only",
+    "empirical_calibration": "unavailable",
+    "empirical_model_validated": false,
+    "calibration_receipt_created": false
+  },
+  "public_report": {
+    "directory": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public",
+    "portable_directory": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report",
+    "local_map_directory": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/local-map",
+    "manifest": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/manifest.json",
+      "sha256": "232b538dea6977943fb8d122a5da55c22af5032bca9fef6fd0d4d9276fccce96"
+    },
+    "portable_manifest": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/manifest.json",
+      "sha256": "9b16e7622b8c87be6be0fa6acd941d3412ff44ec07ae2eabc65d4b107a4f1515"
+    },
+    "portable_html": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/report.html",
+      "sha256": "54fc1fbe280c5d2d854d32832f54afa35900bcb3c56311ae4ad2485c3a5b9f21"
+    },
+    "portable_markdown": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/report.md",
+      "sha256": "7252e53ecf4a41fb22d8add1d1852bb7cb4bbc0a703dc7cef400e3c3327c0ce3"
+    },
+    "summary": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/summary.json",
+      "sha256": "bcb59960aa4ef3e5b3af0f9ca03ba7613c1ebf1403c3fb9099b79ab8d9bef806"
+    },
+    "local_map_html": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/local-map/map.html",
+      "sha256": "81fa6f7eb7854fa65eda4cc22bf1660ad628182aaf51b0c3b97b2d87e0e037b5"
+    },
+    "local_map_geoparquet": {
+      "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/local-map/area-support.parquet",
+      "sha256": "cc2049fe0ceb97253844481a3170b5c5d9edbdc994b8f4e89c9c0e48a2eaa7ec"
+    },
+    "protocol": {
+      "prospective_preregistration_verified": false,
+      "protocol_id": "track05-brinsmead-indoor-entry-loss-pilot-v1",
+      "sha256": "121ed9f2fd3763f0b9b6b671c658ceddaee24d15399f51359a2690dd2efd2753"
+    },
+    "selected_producers": [
+      {
+        "analysis_artifact_sha256": "3f835c431f74852d312efad9e12cc09dfad88bde74dff766cba3834396aadf77",
+        "analysis_run_id": "dhe_dcf0deb9c9516972de1d901e107f5d1d0d000a72fab39381b899cd01bfcdd125",
+        "audit_artifact_sha256": "660cf13e2fd36c9b61e81e474b05228486f9bb84982d8cbc2e704efac85f9aa6",
+        "build_source_dirty": false,
+        "bundle_sha256": "92f9759ea3a1e565a3c7a1f20997abf026d0aeee46ef7d7dde81ed338da4e745",
+        "code_commit": "fc0075a239334008e739709f338785d321f812aa",
+        "dependency_bundle_sha256s": [
+          "74c72bfae0d89ca4d40acbc932e1d1136422f414648852c93dce47a7a24cb39d",
+          "9ff082c0ccbe6eb5a62951de45df4d0ae830fda57f73f9139cc3ba117bc27194",
+          "a9dbc44c14b431dc0d29dd30683a694d093ba11a24dd7b7d765b38d67db4bfc7",
+          "c24ae6ea58860de9a07859437e562cc6f6be96cece7f7421445089cf17628202",
+          "c6311b04a21a69ed913a817c9c670cb0c1d1afef538be4ad4cce1411992fb127"
+        ],
+        "executable_sha256": "75cb2321698c7309f23c99aee25f0e3192c86eb43b374ae51d3d59e586f479f8",
+        "manifest_sha256": "c0e3860a9fd5cc1f9b580a6e75342cba1715f2fccef16ae3782f21de339d4e67",
+        "scenario_manifest_sha256s": [
+          "712821024061fb724480dcfa7bc5631b00af9ba0f822f45df4814ebaec42a3f3",
+          "3a605b5638055de3fcfd43d5020842c095e1fa65af6473edcd3dba5e54e8b3c1",
+          "2d5f13eec152d1b7106e5add7013ef8e537f128f8da4e3caa441fdcea67bbcf8",
+          "9a8a5063508162b92fefa4f6b9a50033a3ec1e50331b8e56981249074173dcca",
+          "36633aefab51d2c5ebc6725463ee4b968a5aa2104e87c4961b67a9e996782b49",
+          "bab788045183280d2c2ec9acf54106bc68b3ed32f2de906945dac2a113913ae6",
+          "c68421afcaa826ef7730c0b0683f56dcb472d8922fe30bc4bd1398758be52f72",
+          "363293b6848182a1e8398aaa5d962031cd87ec50acf30fbbdcbb1e03f14a6da1"
+        ],
+        "scientific_projection_sha256": "867a39c6e1e2c68aa861722187688b8cb52edae1bdefbb4a8d394ba0ee46a42f",
+        "source_asset_sha256s": [
+          {
+            "sha256": "121ed9f2fd3763f0b9b6b671c658ceddaee24d15399f51359a2690dd2efd2753",
+            "source_release_id": "TRACK05_INDOOR_POLICY_V1_121ed9f2fd3763f0"
+          },
+          {
+            "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+            "source_release_id": "ABS_ASGS2021_SA1_177adac8fcc9"
+          },
+          {
+            "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+            "source_release_id": "ABS_MB_COUNTS2021_1ab520c2ff0e"
+          },
+          {
+            "sha256": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+            "source_release_id": "ABS_SEIFA2021_SA2_372124bbf104"
+          },
+          {
+            "sha256": "373b12967765a5f18a3a5d5b159711c0141acdb54a5c05bb740d4952dbc36796",
+            "source_release_id": "MS_GLOBAL_20261112_AU_311023111_373b12967765a5f1"
+          },
+          {
+            "sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+            "source_release_id": "ABS_GCP2021_QLD_SA2_62f6f97abe65"
+          },
+          {
+            "sha256": "73f147dda329f7cbfd8c71278d487db385bd612140cd80aa9d47ac95e9fd9357",
+            "source_release_id": "MMM2023_SA1_BOUNDED_73f147dda329"
+          },
+          {
+            "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+            "source_release_id": "ABS_ASGS2021_SA2_c4dc5bac209f"
+          },
+          {
+            "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+            "source_release_id": "ABS_ASGS2021_MB_d855af24e898"
+          },
+          {
+            "sha256": "fab65428a016413605f18634bace748ccb886b362bdb4f7bd9077670dde92f77",
+            "source_release_id": "GA_SRTM_WCS1_FNQ_NATIVE_GRID_fab65428a0164136"
+          }
+        ]
+      }
+    ],
+    "scenarios": 8,
+    "canonical_result_rows": 16,
+    "native_mesh_blocks": 16,
+    "observed_zero_mesh_blocks": 5,
+    "frozen_expected_people_per_scenario": 906,
+    "population_support_alternatives": [
+      {
+        "area_type": "SA1",
+        "area_code": "30601113802",
+        "geography_version": "ASGS2021",
+        "population_concept": "usual_resident_persons_area_allocated",
+        "reference_period": "2021-08-10",
+        "population_basis": "population_estimate",
+        "weight_method": "mb_uniform_area_to_footprint_union",
+        "eligible_population_persons": 418.99999999999994,
+        "evaluated_population_persons": 101.78653859201704,
+        "unevaluated_population_persons": 317.2134614079829,
+        "evaluated_fraction": 0.24292729974228414,
+        "zero_population_cell_count": 0,
+        "missing_population_cell_count": 0,
+        "source_domain_incomplete_cell_count": 0,
+        "no_footprint_cell_count": 0
+      },
+      {
+        "area_type": "SA1",
+        "area_code": "30601113802",
+        "geography_version": "ASGS2021",
+        "population_concept": "usual_resident_persons_area_allocated",
+        "reference_period": "2021-08-10",
+        "population_basis": "population_estimate",
+        "weight_method": "mb_footprint_area_conditional",
+        "eligible_population_persons": 418.99999999999994,
+        "evaluated_population_persons": 418.99999999999994,
+        "unevaluated_population_persons": 0.0,
+        "evaluated_fraction": 1.0,
+        "zero_population_cell_count": 0,
+        "missing_population_cell_count": 0,
+        "source_domain_incomplete_cell_count": 0,
+        "no_footprint_cell_count": 0
+      },
+      {
+        "area_type": "SA1",
+        "area_code": "30601113810",
+        "geography_version": "ASGS2021",
+        "population_concept": "usual_resident_persons_area_allocated",
+        "reference_period": "2021-08-10",
+        "population_basis": "population_estimate",
+        "weight_method": "mb_footprint_area_conditional",
+        "eligible_population_persons": 487.0,
+        "evaluated_population_persons": 487.0,
+        "unevaluated_population_persons": 0.0,
+        "evaluated_fraction": 1.0,
+        "zero_population_cell_count": 5,
+        "missing_population_cell_count": 0,
+        "source_domain_incomplete_cell_count": 0,
+        "no_footprint_cell_count": 0
+      },
+      {
+        "area_type": "SA1",
+        "area_code": "30601113810",
+        "geography_version": "ASGS2021",
+        "population_concept": "usual_resident_persons_area_allocated",
+        "reference_period": "2021-08-10",
+        "population_basis": "population_estimate",
+        "weight_method": "mb_uniform_area_to_footprint_union",
+        "eligible_population_persons": 487.0,
+        "evaluated_population_persons": 84.11622286417553,
+        "unevaluated_population_persons": 402.88377713582446,
+        "evaluated_fraction": 0.17272325023444668,
+        "zero_population_cell_count": 5,
+        "missing_population_cell_count": 0,
+        "source_domain_incomplete_cell_count": 0,
+        "no_footprint_cell_count": 0
+      }
+    ],
+    "public_mmm_class_codes": [
+      "2"
+    ],
+    "native_mmm_rows": 2,
+    "native_covariate_rows_by_geography": {
+      "MB": 16,
+      "SA2": 11
+    },
+    "terrain_context": [
+      {
+        "acquired_from": null,
+        "acquired_to": null,
+        "asset_id": "terrain:fab65428a016413605f18634bace748ccb886b362bdb4f7bd9077670dde92f77",
+        "asset_sha256": "fab65428a016413605f18634bace748ccb886b362bdb4f7bd9077670dde92f77",
+        "date_precision": "unknown",
+        "height_unit": null,
+        "height_unit_status": "unknown",
+        "horizontal_crs": "EPSG:4326",
+        "native_capture_status": "unknown",
+        "native_grid_support": {
+          "incomplete_support": false,
+          "interpretation": "Native terrain context only; masked or nodata cells are unavailable and do not alter entry-loss or population allocation formulas",
+          "invalid_cell_count": 0,
+          "mask_qualification": {
+            "artifact": "terrain-cells.json",
+            "artifact_sha256": "8c782d2242f83055fd7789ff1a33082c58838b853456aa8aa1f0f239bc00bc6b",
+            "import_run_id": "dhe_8c22ee7002dd998706c0d9a65dc38845b773d21e9860c23afb2842228ea7e803",
+            "manifest_sha256": "038c845e7d3107afd0b8dda5058947b4dbe5c6ee1ee3f140731d2191c47285fd"
+          },
+          "native_nodata": null,
+          "summary": {
+            "height": 217,
+            "masked_cells": 0,
+            "maximum_valid_value": 605.9970092773438,
+            "minimum_valid_value": -5.0,
+            "negative_valid_cells": 172,
+            "nodata_cells": 0,
+            "pixel_count": 39277,
+            "valid_cells": 39277,
+            "width": 181,
+            "zero_valid_cells": 63
+          }
+        },
+        "nodata_encoding": null,
+        "nodata_status": "unknown",
+        "pixel_size_unit": "degree",
+        "pixel_size_x": 0.0002777777777823,
+        "pixel_size_y": 0.0002777777777822,
+        "product_kind": "DEM",
+        "published_at": null,
+        "source_release_id": "GA_SRTM_WCS1_FNQ_NATIVE_GRID_fab65428a0164136",
+        "usage": "context_only",
+        "vertical_crs": null,
+        "vertical_crs_status": "unknown"
+      }
+    ],
+    "illustrative_joint_endpoints": [
+      {
+        "admitted_joint_sample_count": 0,
+        "assessment_status": "not_estimable",
+        "calibrated_score": null,
+        "calibrated_score_status": "not_applicable",
+        "clinical_universality_claim": false,
+        "matched_sample_count": 0,
+        "maximum_rtt_ms": 100,
+        "minimum_upload_mbps": 5,
+        "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+        "scenario_id": "illustrative_5mbps_100ms"
+      },
+      {
+        "admitted_joint_sample_count": 0,
+        "assessment_status": "not_estimable",
+        "calibrated_score": null,
+        "calibrated_score_status": "not_applicable",
+        "clinical_universality_claim": false,
+        "matched_sample_count": 0,
+        "maximum_rtt_ms": 150,
+        "minimum_upload_mbps": 3,
+        "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+        "scenario_id": "illustrative_3mbps_150ms"
+      },
+      {
+        "admitted_joint_sample_count": 0,
+        "assessment_status": "not_estimable",
+        "calibrated_score": null,
+        "calibrated_score_status": "not_applicable",
+        "clinical_universality_claim": false,
+        "matched_sample_count": 0,
+        "maximum_rtt_ms": 50,
+        "minimum_upload_mbps": 10,
+        "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+        "scenario_id": "illustrative_10mbps_50ms"
+      }
+    ],
+    "calibrated_scores_all_null": true,
+    "source_licence_decision": "local_report_no_redistribution_permission",
+    "portable_geometry_included": false,
+    "publication_performed": false
+  },
+  "report_review_regressions": {
+    "actual_declared_quantiles_stipulated_and_ordinal_labels": "passed",
+    "stipulated_20_to_30_db_changed_dimensions": "passed via report-stipulated-comparison",
+    "native_nodata_report_summary": {
+      "incomplete_support": true,
+      "interpretation": "Native terrain context only; masked or nodata cells are unavailable and do not alter entry-loss or population allocation formulas",
+      "invalid_cell_count": 1,
+      "mask_qualification": {
+        "artifact": "terrain-cells.json",
+        "artifact_sha256": "d8e80adce98c76a883b7355572a95874d8834e640c8635664eb055026f2d84c2",
+        "import_run_id": "dhe_7f186cb62ea3cd5576f30f5a825f43b7c4d0b0b61f8d56fb35bf00fbab95e6cb",
+        "manifest_sha256": "b02ed8e35423f11d726f7510fd30dae093cc7444da1bc2bec27d81c87074047a"
+      },
+      "native_nodata": -9999.0,
+      "summary": {
+        "height": 2,
+        "masked_cells": 1,
+        "maximum_valid_value": 40.0,
+        "minimum_valid_value": -2.0,
+        "negative_valid_cells": 1,
+        "nodata_cells": 1,
+        "pixel_count": 6,
+        "valid_cells": 5,
+        "width": 3,
+        "zero_valid_cells": 1
+      }
+    },
+    "all_source_domain_incomplete_variant": "passed; conditional evaluated mass zero with known areal support retained",
+    "positive_sliver_zero_distinction": "passed; exact positivity is preserved independently of area tolerance",
+    "literal_html_markdown_and_csv_formula_text": "passed; canonical JSON retains original values"
+  },
+  "public_exact_replay": {
+    "file_count": 9,
+    "all_exact_sha256_matches": true,
+    "files": [
+      {
+        "artifact": "report/report.md",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/report.md",
+          "sha256": "7252e53ecf4a41fb22d8add1d1852bb7cb4bbc0a703dc7cef400e3c3327c0ce3"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/report/report.md",
+          "sha256": "7252e53ecf4a41fb22d8add1d1852bb7cb4bbc0a703dc7cef400e3c3327c0ce3"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "report/report.html",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/report.html",
+          "sha256": "54fc1fbe280c5d2d854d32832f54afa35900bcb3c56311ae4ad2485c3a5b9f21"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/report/report.html",
+          "sha256": "54fc1fbe280c5d2d854d32832f54afa35900bcb3c56311ae4ad2485c3a5b9f21"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "report/area-results.csv",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/area-results.csv",
+          "sha256": "08e78cc5ad086bb6b541c0f7c8586177e847c3d1196f5e00844f33dad5e852a2"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/report/area-results.csv",
+          "sha256": "08e78cc5ad086bb6b541c0f7c8586177e847c3d1196f5e00844f33dad5e852a2"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "report/summary.json",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/summary.json",
+          "sha256": "bcb59960aa4ef3e5b3af0f9ca03ba7613c1ebf1403c3fb9099b79ab8d9bef806"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/report/summary.json",
+          "sha256": "bcb59960aa4ef3e5b3af0f9ca03ba7613c1ebf1403c3fb9099b79ab8d9bef806"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "report/source-licences.json",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/source-licences.json",
+          "sha256": "35fe40102d6c75f7933ff0503d008a6270a7b39e17db3e18b228104cbf544842"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/report/source-licences.json",
+          "sha256": "35fe40102d6c75f7933ff0503d008a6270a7b39e17db3e18b228104cbf544842"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "report/manifest.json",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/report/manifest.json",
+          "sha256": "9b16e7622b8c87be6be0fa6acd941d3412ff44ec07ae2eabc65d4b107a4f1515"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/report/manifest.json",
+          "sha256": "9b16e7622b8c87be6be0fa6acd941d3412ff44ec07ae2eabc65d4b107a4f1515"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "local-map/map.html",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/local-map/map.html",
+          "sha256": "81fa6f7eb7854fa65eda4cc22bf1660ad628182aaf51b0c3b97b2d87e0e037b5"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/local-map/map.html",
+          "sha256": "81fa6f7eb7854fa65eda4cc22bf1660ad628182aaf51b0c3b97b2d87e0e037b5"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "local-map/area-support.parquet",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/local-map/area-support.parquet",
+          "sha256": "cc2049fe0ceb97253844481a3170b5c5d9edbdc994b8f4e89c9c0e48a2eaa7ec"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/local-map/area-support.parquet",
+          "sha256": "cc2049fe0ceb97253844481a3170b5c5d9edbdc994b8f4e89c9c0e48a2eaa7ec"
+        },
+        "exact_sha256_match": true
+      },
+      {
+        "artifact": "local-map/map-manifest.json",
+        "original": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public/local-map/map-manifest.json",
+          "sha256": "9f72b62731814af1d70c9faaf4e877e7561e772b2b29d9bb9bb4822b9bb4b698"
+        },
+        "replay": {
+          "path": "/tmp/digitalequity-qualification/p4/qualified-1a37ee2/report-public-replay/local-map/map-manifest.json",
+          "sha256": "9f72b62731814af1d70c9faaf4e877e7561e772b2b29d9bb9bb4822b9bb4b698"
+        },
+        "exact_sha256_match": true
+      }
+    ]
+  },
+  "development_evidence": {
+    "full_development_gate": {
+      "path": "/tmp/digitalequity-qualification/p4/development-v4-results/qualification.json",
+      "sha256": "2193761eec2114a01896861e64333778187c80e43ac26305ff92444b86de6213"
+    },
+    "positive_sliver_followup": {
+      "path": "/tmp/digitalequity-qualification/p4/development-v5-results/qualification.json",
+      "sha256": "d69d205b58c484088cceb4a8e56e6bbae478e073fc7d60d20c622431ec9e2f45"
+    },
+    "scope": "Development evidence is retained for history only; the clean final gate is authoritative. Earlier integer/float identity and DuckDB GeoJSON integration failures remain preserved under development-v1 and development-v2 logs."
+  },
+  "limits": [
+    "Software, native support and producer integrity are verified; empirical indoor service adequacy is unavailable.",
+    "All public loss bounds remain stipulated material/frequency model quantiles, not local confidence intervals or calibrated service scores.",
+    "Conditional footprint allocation assumes residents occupy selected footprints; materials, occupancy and detection completeness remain unobserved.",
+    "The public pilot has MMM2 context only, with health and SEIFA covariates at native SA2 support and dwelling context at native MB support; no rural/remote or temporal holdout and no health-rate downscaling is claimed.",
+    "Terrain masking/nodata and unknown capture, vertical datum and unit support remain context only; no line of sight or serving transmitter is inferred.",
+    "All three illustrative joint indoor upload/RTT alternatives are not_estimable, with zero admitted joint samples and null calibrated scores.",
+    "Portable aggregate files and separate local geometry retain inherited source conditions; no redistribution licence or publication is performed."
+  ]
+}

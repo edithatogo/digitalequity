@@ -45,3 +45,5 @@ OSRM exposes route/table/nearest/match/trip/tile services, not a native isochron
 ## Track 01 dependency correction
 
 The OSM parser uses quick-xml 0.41.0 following the reachable attribute-parser advisory. Duplicate checks remain enabled. The [security addendum](../docs/reviews/xml-dependency-20261215.md) and [final qualification](./verification/track-01-completion.json) identify the exact patched executable and native routing checks.
+
+Track 05 reuses the same qualified GDAL/PROJ/DuckDB Spatial runtime for native building/terrain import, footprint unions, equal-area support and separate GeoParquet map export. Rust owns the frozen ITU-R P.2109-2 numerical model and the orchestration; independent vectors and native scenario/report checks qualify the bounded implementation. The [completion receipt](./verification/track-05-completion.json) distinguishes clean native execution, receiving CI and unavailable empirical calibration.
