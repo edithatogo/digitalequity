@@ -1,0 +1,68 @@
+{
+  "slice": "TRACK-02-PR-2",
+  "status": "completed_development_qualification",
+  "date_local": "2026-12-15",
+  "scope": "Five selected MyHospitals reporting units with separately qualified QSpatial hospital-ground points; independent facility-only milestone.",
+  "accepted_contracts": {
+    "facility": "0.1.0",
+    "source_release": "0.1.0",
+    "run_manifest": "0.1.0"
+  },
+  "source_checks": {
+    "myhospitals": 27,
+    "qspatial_identity": 18
+  },
+  "native_checks": {
+    "base_suite": 41,
+    "base_suite_synthetic": 39,
+    "base_suite_real": 2,
+    "rights_before_adversarial_acceptances": 6,
+    "rights_after_checks": 8,
+    "rights_after_public_original_cases": 2,
+    "rights_after_new_rejections": 6,
+    "distinct_acceptance_cases": 47
+  },
+  "evidence": {
+    "base_suite": {
+      "path": "/workspace/scratch/d26a21322449/track02-import-qualification/native-v3/qualification.json",
+      "sha256": "9ef2123acd4b776dca231270be20f0f9e5f2f4958c8c54b99d2a12b989262a14"
+    },
+    "rights_review": {
+      "path": "/workspace/scratch/d26a21322449/track02-import-qualification/source-rights-review.json",
+      "sha256": "a764cad854c139163a3f08f510ba43b355e0c3bc9c20bb8f137efb8c9055554a"
+    },
+    "rights_after": {
+      "path": "/workspace/scratch/d26a21322449/track02-import-qualification/rights-after/qualification.json",
+      "sha256": "afdf159fcf9093a87539c357eba1eafb59a90c529615a23a63e3f8e28fcf371a"
+    }
+  },
+  "source_files_sha256": {
+    "src/care_import.rs": "3efe0ac9836bddb4f621838bcded3e87777412c43f9a7efa0485d03135a44ec2",
+    "tests/qualify_care_import.py": "3e0a48ed752049a22517ad63de12ecae6f1158a3228d11a73d673a55011c1503"
+  },
+  "facility_handoff": {
+    "bundle": "/workspace/scratch/d26a21322449/track02-import-qualification/rights-after/public-myhospitals-qspatial/bundle.json",
+    "sha256": "7fa4bcf6db4b21c9f63380b6a5b934d1c7715185a5deeebc7164573c858837d8",
+    "facility_rows": 5,
+    "upstream_analytical_dependencies": 0,
+    "retained_admission_rows": 1168,
+    "dataset_date_is_facility_verification": false,
+    "geometry": "Native point-on-surface of declared GDA2020 hospital footprint, projected via EPSG:9473; not entrance",
+    "unknown_fields": [
+      "capability",
+      "hours",
+      "verification_date",
+      "validity_dates",
+      "positional_accuracy",
+      "telehealth_modality"
+    ],
+    "redistribution": "Conditional combined source package; local review only"
+  },
+  "fixes": [
+    "CRLF normalization in authored identity evidence corrected without relaxing original byte-hash check.",
+    "Public source terms hash/licence/redistribution/attribution must match qualified source snapshot; six contradictory metadata candidates rejected."
+  ],
+  "clean_release_qualification": "Recorded separately at final integrated source commit. These are accurately labelled development executables.",
+  "follow_ons": "../../tracks/track_02_care_access_20261214/follow-ons.md",
+  "rollback": "Revert adapter and invalidate only candidate outputs from its code identity; preserve source snapshots and accepted shared schemas."
+}
