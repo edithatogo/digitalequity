@@ -14,3 +14,7 @@
 - [P4 qualification](../../verification/track-05/p4-indoor-report.json)
 
 Dependencies are TRACK-00 contract/data slices only. All bounded software and source gates are verified; calibrated service scores remain null because suitable indoor observations are unavailable. The accepted scenario-only result does not create a mandatory analytical-track dependency. Receiving CI and native qualification retain separate receipts.
+
+- [Formal archive review](../../../docs/reviews/track-05-archive-review.md)
+- [Archive review receipt](../../verification/track-05-archive-review.json)
+- [Research and source follow-ons](./follow-ons.md)

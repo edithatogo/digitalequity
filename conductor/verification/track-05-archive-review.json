@@ -1,0 +1,307 @@
+{
+  "schema_version": "1.0.0",
+  "track_id": "TRACK-05",
+  "track_directory_id": "track_05_indoor_reception_20261214",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "status": "review_passed_no_new_findings",
+  "review_method": "conductor-review; carry forward the preceding independent bounded source assessment on the same unchanged receiving commit, then check archive readiness and qualification identity",
+  "review_authority": "User explicitly requested Track 05 review, application of fixes and archival.",
+  "reviewed_receiving_range": {
+    "base_before_track_05": "072fd1e3bd59886978f8da4b3ece16215784289d",
+    "receiving_main": "982f6f994caeef0cc9b971fdf4f34fc8b728dd8d",
+    "final_implementation_head": "4de2ff640699ad76db1b7d54b40b673571b4fb85",
+    "final_implementation_pr": 24,
+    "final_implementation_pr_url": "https://github.com/edithatogo/digitalequity/pull/24",
+    "non_conductor_diff_files": 41,
+    "non_conductor_diff_insertions": 14767,
+    "non_conductor_diff_deletions": 6,
+    "unrelated_merged_dependency_update_preserved": true,
+    "diff_review_mode": "bounded module inspection carried forward; no assertion of a repeated native qualification"
+  },
+  "skill": {
+    "repository_path": "skills/conductor/skills/conductor-review/SKILL.md",
+    "upstream_submodule_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "sha256": "a1c83c807f8f3a9c11d5f6d084319cfec72c9a00920c141c29fd670aa2072ebc",
+    "upstream_skill_modified": false
+  },
+  "plan_compliance": {
+    "status": "passed_within_original_bounded_scenario_scope",
+    "accepted_slices": [
+      "TRACK-05-PR-1",
+      "TRACK-05-PR-2",
+      "TRACK-05-PR-3",
+      "TRACK-05-PR-4"
+    ],
+    "unfinished_accepted_implementation_tasks_found": 0,
+    "empirical_calibration_required_for_scenario_only_completion": false,
+    "source_and_scientific_limits_preserved": true
+  },
+  "fresh_assessment_checks": {
+    "qualified_receipt_bindings": [
+      {
+        "slice": "TRACK-05-PR-1",
+        "repository_path": "conductor/verification/track-05/p1-indoor-contracts.json",
+        "sha256": "1503aab144950745099335c7d14f3463507b16cfbe771bc180ec802743134224",
+        "matches_original_completion_receipt": true
+      },
+      {
+        "slice": "TRACK-05-PR-2",
+        "repository_path": "conductor/verification/track-05/p2-indoor-imports.json",
+        "sha256": "3a54215f64dc9a00e21db32183acdc78cd3d6bb966a138b059434e2b4fcf5aa7",
+        "matches_original_completion_receipt": true
+      },
+      {
+        "slice": "TRACK-05-PR-3",
+        "repository_path": "conductor/verification/track-05/p3-indoor-scenarios.json",
+        "sha256": "eb0a45abc9b72b5afce271d7b29a135e6b5ea90b49e65cb1c2b2ab5c7ec2bb2f",
+        "matches_original_completion_receipt": true
+      },
+      {
+        "slice": "TRACK-05-PR-4",
+        "repository_path": "conductor/verification/track-05/p4-indoor-report.json",
+        "sha256": "4140af59a7ccf4f77160697e6209522e21711eda373400659e9e9744f7c810a7",
+        "matches_original_completion_receipt": true
+      }
+    ],
+    "qualified_source_bindings": [
+      {
+        "qualification_receipt": "conductor/verification/track-05/p2-indoor-imports.json",
+        "repository_path": "src/indoor_import.rs",
+        "sha256": "fa972b21c01fbaa0359417237b09abb25a434e658c3b7c79b9605511a0795154",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p2-indoor-imports.json",
+        "repository_path": "src/indoor_contracts.rs",
+        "sha256": "7ad72130c604a6bc4e15842054ec311a5f169b956d19ee7a204cd79b02b002b8",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p2-indoor-imports.json",
+        "repository_path": "src/runtime.rs",
+        "sha256": "56933adf8b42c90b0aa18599e5a403c6f436ced39a9ae146a46831ac5b4f4626",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p2-indoor-imports.json",
+        "repository_path": "fixtures/indoor-import/qualified-microsoft-receipt.json",
+        "sha256": "bc0cb2d49a88b23942be9768be83154d1b08ef72127137496a7a758317747939",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p2-indoor-imports.json",
+        "repository_path": "fixtures/indoor-import/qualified-srtm-receipt.json",
+        "sha256": "1291e74bc71a927db8ea387d1309e30820eaa37c909c96b291daae9f1173bb2d",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p4-indoor-report.json",
+        "repository_path": "src/indoor_validate.rs",
+        "sha256": "b2e706dadcee199e0db914c7b989bd3fd282bcc418b8122cda40f5afd063292d",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p4-indoor-report.json",
+        "repository_path": "src/indoor_report.rs",
+        "sha256": "8f6c26a06aac20e09550ebefcddb530dfaa6dcab4b1086941faa758c7389ad9e",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p4-indoor-report.json",
+        "repository_path": "tools/qualify_indoor_report.py",
+        "sha256": "46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p4-indoor-report.json",
+        "repository_path": "tools/prepare_indoor_report_qualification.py",
+        "sha256": "9eac7ba14b0b0f945a37839f80ee1ed782066a6ceb136d96f309a5073b685443",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p4-indoor-report.json",
+        "repository_path": "tests/test_indoor_report_oracles.py",
+        "sha256": "33545f19f687b18100a184cfa73a7880f4fe4b86485859be06fc0872b40d9917",
+        "matches_qualified_source": true
+      },
+      {
+        "qualification_receipt": "conductor/verification/track-05/p4-indoor-report.json",
+        "repository_path": "docs/indoor-validation-report.md",
+        "sha256": "ac679b5cd0ebf11c2007f0327d5590b3af127c8ee61398e7572883f5f81c0f7e",
+        "matches_qualified_source": true
+      }
+    ],
+    "entry_loss_oracle": {
+      "repository_path": "fixtures/indoor/entry-loss-oracles.json",
+      "sha256": "2a58c6b5c85a3d35a557641e813fc7656b8bbc74fd72bdbc6ec034a879b5ec47",
+      "matches_p3_qualification": true
+    },
+    "selected_core_track05_and_indoor_documentation_links": {
+      "status": "passed",
+      "missing_local_targets": 0,
+      "scope": "checked before archival; archive moves and final link reconciliation are recorded by the archive change"
+    },
+    "source_inspection": {
+      "modules": [
+        "src/indoor_contracts.rs",
+        "src/indoor_import.rs",
+        "src/indoor_analysis.rs",
+        "src/indoor_validate.rs",
+        "src/indoor_report.rs"
+      ],
+      "boundaries": [
+        "source/run identity and status consistency",
+        "bounded source and raster admission",
+        "frozen model protocol and numerical guards",
+        "complete native membership and population conservation",
+        "duplicate/overlap footprint unions",
+        "missing and unevaluated support",
+        "exact validation/report producer selection",
+        "null real calibrated scores",
+        "literal report rendering and local-use source conditions"
+      ],
+      "new_actionable_findings": 0
+    },
+    "orchestrator_python_recheck": {
+      "status": "passed",
+      "reviewed_main": "982f6f994caeef0cc9b971fdf4f34fc8b728dd8d",
+      "total_tests": 214,
+      "batches": [
+        {
+          "description": "contract suites",
+          "tests": 202,
+          "reported_seconds": 9.411,
+          "exit_code": 0
+        },
+        {
+          "description": "indoor report oracle suite",
+          "tests": 12,
+          "reported_seconds": 0.01,
+          "exit_code": 0
+        }
+      ],
+      "evidence_kind": "orchestrator-observed terminal results during the immediately preceding assessment in this session on this unchanged main",
+      "saved_log": null,
+      "log_sha256": null,
+      "rerun_for_documentation_only_archive_closeout": false
+    },
+    "new_rust_build_performed_for_archive_closeout": false,
+    "new_native_data_replay_performed_for_archive_closeout": false,
+    "new_tests_added": false,
+    "runtime_or_contract_changes_required": false
+  },
+  "persisted_receiving_ci": {
+    "observed_by": "primary agent through GitHub workflow and job-log retrieval",
+    "workflow_id": 49528200295,
+    "workflow_url": "https://github.com/edithatogo/digitalequity/actions/runs/49528200295",
+    "job_id": 152485214422,
+    "job_url": "https://github.com/edithatogo/digitalequity/actions/runs/49528200295/job/152485214422",
+    "head_sha": "982f6f994caeef0cc9b971fdf4f34fc8b728dd8d",
+    "status": "completed",
+    "conclusion": "success",
+    "rust_tests": 203,
+    "independent_python_tests": 214,
+    "general_cli_parity_tests": 36,
+    "indoor_cli_parity_tests": 34,
+    "indoor_contract_decisions": 60,
+    "format": "passed",
+    "clippy_warnings_denied": "passed",
+    "scope": "hosted software and contract verification; not new native geospatial or empirical qualification"
+  },
+  "previous_qualification_preserved": {
+    "completion_receipt": {
+      "repository_path": "conductor/verification/track-05-completion.json",
+      "sha256": "380b2639885fb91783a300a409583100a1ef6b47a87aa7220d5339616094fade"
+    },
+    "native_receipts_reexecuted_for_this_closeout": false,
+    "final_clean_source_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+    "final_clean_source_tree": "7fbf7cf33d916931204ee13c123f85b70284af22",
+    "final_clean_binary_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+    "build_source_dirty": false,
+    "checks_recorded_by_original_receipts": {
+      "rust_tests": 203,
+      "independent_python_tests": 214,
+      "general_rust_cli_parity_tests": 36,
+      "indoor_rust_cli_parity_tests": 34,
+      "indoor_contract_native_decisions": 60,
+      "native_import_controls": 30,
+      "inherited_native_runtime_regressions": 9,
+      "scenario_native_commands": 35,
+      "independent_model_vectors": 22,
+      "report_controls": 26,
+      "report_native_commands": 41
+    },
+    "original_receipt_bytes_rewritten": false,
+    "original_native_data_and_full_logs_published_to_git": false,
+    "interpretation": "Counts and executable identities are historical qualification evidence, not newly executed native tests. The observed receiving gate and this session integrity checks are recorded separately."
+  },
+  "prior_findings": {
+    "status": "already_resolved_before_reviewed_receiving_commit",
+    "implementation_review": {
+      "repository_path": "docs/reviews/track-05-implementation-review.md",
+      "sha256": "b26ec2df912cacaf068db754fed3393ff0047d2a4847b3d39658b80b309fa8c9"
+    },
+    "count": 8,
+    "summary": [
+      "canonical native MultiPolygon promotion",
+      "physical WKB decoding",
+      "excluded-source completeness",
+      "equivalent numeric source identity",
+      "declared quantile labels",
+      "native terrain nodata context",
+      "positive sliver and zero distinction",
+      "stipulated-loss comparison labels"
+    ]
+  },
+  "new_findings": [],
+  "unresolved_findings": [],
+  "original_track_documents": [
+    {
+      "path_at_reviewed_commit": "conductor/tracks/track_05_indoor_reception_20261214/plan.md",
+      "reviewed_commit": "982f6f994caeef0cc9b971fdf4f34fc8b728dd8d",
+      "sha256_at_reviewed_commit": "19601f3cf5892b847dc432ba380bd413ee90d9aeab0c5e96499eb487ecb2db7f"
+    },
+    {
+      "path_at_reviewed_commit": "conductor/tracks/track_05_indoor_reception_20261214/spec.md",
+      "reviewed_commit": "982f6f994caeef0cc9b971fdf4f34fc8b728dd8d",
+      "sha256_at_reviewed_commit": "021fc7c54bdb564f21e7d48e84f52aedd1d53d531cfc8ee356b37b47af6b4cc5"
+    }
+  ],
+  "report": {
+    "repository_path": "docs/reviews/track-05-archive-review.md",
+    "sha256": "2ea0bea151bcf30b1689307b4c4fe133c2f73a44289c65eb8f871fff38b9a063"
+  },
+  "review_decision": "Accept the completed P1-P4 engineering scope for archival without new code fixes or weakened acceptance criteria. Archive lifecycle and receiving delivery are recorded separately.",
+  "archive_execution_owned_by": "primary agent; move and reconcile plan/index/metadata/registry/DAG in the archive change",
+  "scientific_review_state": "entry_loss_scenarios_not_indoor_service_validation",
+  "empirical_calibration": "unavailable_no_admitted_joint_indoor_measurements",
+  "calibrated_score_available": false,
+  "human_scientific_checkpoint_asserted": false,
+  "remaining_research_scope": [
+    "Independently admitted joint indoor measurements and prespecified holdouts before empirical calibration",
+    "Fresh asset/licence/coverage admission before geographical or source expansion",
+    "Source-supported occupancy/materials and any finer terrain before more detailed physical inference"
+  ],
+  "additional_limits": [
+    "Public pilot MMM2 context does not establish rural or remote transportability.",
+    "Eight scenarios retain the same 906-person denominator; alternatives are not independent populations.",
+    "Source data, native runtime and full evidence remain outside Git under existing preservation arrangements."
+  ],
+  "path_base": "repository_root; historical track document paths resolve at reviewed_commit",
+  "archived_track": {
+    "repository_path": "conductor/archive/track_05_indoor_reception_20261214",
+    "index": "conductor/archive/track_05_indoor_reception_20261214/index.md",
+    "specification": "conductor/archive/track_05_indoor_reception_20261214/spec.md",
+    "plan": "conductor/archive/track_05_indoor_reception_20261214/plan.md",
+    "follow_ons": "conductor/archive/track_05_indoor_reception_20261214/follow-ons.md",
+    "follow_on_ids": [
+      "T05-F01",
+      "T05-F02",
+      "T05-F03",
+      "T05-F04"
+    ],
+    "follow_ons_completed_by_archival": false,
+    "verification_preservation_receipt": "conductor/verification/track-05-archive-relocation.json"
+  }
+}
