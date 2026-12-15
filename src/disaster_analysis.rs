@@ -11,10 +11,13 @@ use serde_json::{Map, Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fs,
+    path::{Path, PathBuf},
 };
 
 const ENGINE: &str = "native_duckdb_spatial_with_shared_care";
 const REVIEW: &str = "conditional_and_exposure_scenarios_not_empirically_validated";
+// Computational equality after the pinned CRS transform, not source accuracy.
+const ROUTE_INPUT_TOLERANCE_DEGREES: f64 = 1e-9;
 const LIMITS: &str = "Selected native origin support only. Hazard intersection is exposure, not failure. Losses are conditional newly lost baseline mobile/ground access, not all-modality healthcare isolation. No independent carrier failure probabilities, nearest-neighbour engineering links, emergency-call success, response time, staffing, entrance, clinical readiness or real battery runtime is established. Native vulnerability groups can overlap and are not summed as unique people.";
 
 type Truth = Option<bool>;
@@ -194,9 +197,20 @@ struct Assumptions {
     assumption_set_id: String,
     failure_model_id: Option<String>,
     purpose: String,
+    #[serde(default)]
+    host_service_bindings: Vec<HostServiceBinding>,
     asset_states: Vec<AssetState>,
     failed_common_groups: Vec<String>,
     backup_model: Option<Backup>,
+}
+
+#[derive(Clone, Debug, Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+struct HostServiceBinding {
+    host_network_id: String,
+    service_asset: Option<AssetRef>,
+    evidence_state: String,
+    assumption_note: String,
 }
 
 // The Context already verified the complete dependency. Deserialize only its
@@ -209,6 +223,8 @@ struct FacilityProjection {
 #[derive(Deserialize)]
 struct FacilityProjectionTables {
     facility: FacilityProjectionRows,
+    #[serde(default)]
+    care_origin: Option<FacilityProjectionRows>,
 }
 #[derive(Deserialize)]
 struct FacilityProjectionRows {
@@ -507,6 +523,96 @@ fn selected_dependencies(ctx: &Context, p: &Parameters) -> Result<Vec<Value>> {
     Ok(edges)
 }
 
+fn validate_host_bindings(p: &Parameters, edges: &[Value], a: &Assumptions) -> Result<()> {
+    if p.evidence_mode == "hazard_exposure_screening" {
+        return Ok(());
+    }
+    let mut upstream: BTreeMap<String, Vec<AssetRef>> = BTreeMap::new();
+    for edge in edges {
+        let downstream =
+            AssetRef::from_edge(edge, "downstream").context("typed downstream asset required")?;
+        if let Some(asset) = AssetRef::from_edge(edge, "upstream") {
+            upstream.entry(downstream.key()).or_default().push(asset);
+        }
+    }
+    let mut pending = p
+        .origin_ids
+        .iter()
+        .map(|id| AssetRef {
+            asset_type: "care_origin".into(),
+            asset_id: id.clone(),
+            asset_version: None,
+        })
+        .collect::<Vec<_>>();
+    let mut visited = BTreeSet::new();
+    let mut reachable_services = BTreeSet::new();
+    while let Some(asset) = pending.pop() {
+        let key = asset.key();
+        if !visited.insert(key.clone()) {
+            continue;
+        }
+        if asset.asset_type == "service" {
+            reachable_services.insert(key.clone());
+        }
+        if let Some(parents) = upstream.get(&key) {
+            pending.extend(parents.iter().cloned());
+        }
+    }
+    let mut hosts = BTreeSet::new();
+    let mut bound_services = BTreeSet::new();
+    let mut unknown = false;
+    for binding in &a.host_service_bindings {
+        ensure!(
+            !binding.host_network_id.trim().is_empty()
+                && hosts.insert(binding.host_network_id.as_str()),
+            "host service bindings must have distinct nonblank host identities"
+        );
+        ensure!(
+            !binding.assumption_note.trim().is_empty(),
+            "host service binding requires an explicit assumption or unknown reason"
+        );
+        if let Some(service) = &binding.service_asset {
+            ensure!(
+                binding.evidence_state == "assumed"
+                    && service.asset_type == "service"
+                    && service
+                        .asset_version
+                        .as_ref()
+                        .is_some_and(|version| !version.trim().is_empty()),
+                "host binding requires an explicitly assumed versioned service node"
+            );
+            ensure!(
+                reachable_services.contains(&service.key()),
+                "host binding service node is outside the selected origin dependency graph"
+            );
+            bound_services.insert(service.key());
+        } else {
+            ensure!(
+                binding.evidence_state == "unknown",
+                "null host service binding must be explicitly unknown"
+            );
+            unknown = true;
+        }
+    }
+    ensure!(
+        hosts
+            == p.required_host_ids
+                .iter()
+                .map(String::as_str)
+                .collect::<BTreeSet<_>>(),
+        "required hosts differ from explicit host service bindings; missing bindings cannot certify mobile loss"
+    );
+    ensure!(
+        bound_services == reachable_services,
+        "host service bindings do not cover every reachable service node"
+    );
+    ensure!(
+        !unknown || a.backup_model.is_none(),
+        "uniform backup duration cannot cover an unknown host service binding"
+    );
+    Ok(())
+}
+
 fn assumptions(ctx: &Context, p: &Parameters, edges: &[Value]) -> Result<Option<Assumptions>> {
     let asset = ctx.job.assets.iter().find(|a| a.role == "assumptions");
     let Some(asset) = asset else {
@@ -556,6 +662,7 @@ fn assumptions(ctx: &Context, p: &Parameters, edges: &[Value]) -> Result<Option<
             "exposure-only cannot apply failure or backup assumptions"
         );
     }
+    validate_host_bindings(p, edges, &a)?;
     if let Some(b) = &a.backup_model {
         ensure!(
             a.failed_common_groups.is_empty(),
@@ -1157,6 +1264,240 @@ fn route_for_origin(
     })
 }
 
+fn producing_artifact(directory: &Path, run: &Value, name: &str) -> Result<Value> {
+    let record = run["parameters"]["artifact_files"]
+        .as_array()
+        .context("native producing artifact inventory missing")?
+        .iter()
+        .find(|record| record["path"] == name)
+        .with_context(|| format!("native producing artifact absent: {name}"))?;
+    let path = directory.join(name);
+    ensure!(
+        sha256_file(&path)? == record["sha256"],
+        "native producing artifact hash differs: {name}"
+    );
+    contracts::read_json(&path)
+}
+
+fn native_route_input_binding(
+    ctx: &Context,
+    p: &Parameters,
+    run: &Value,
+    route_rows: &[&Value],
+) -> Result<Value> {
+    let mut direct: Option<(PathBuf, &Path)> = None;
+    for dependency in &ctx.job.dependencies {
+        let directory = dependency
+            .path
+            .parent()
+            .context("route dependency directory absent")?;
+        let manifest_path = directory.join("manifest.json");
+        if !manifest_path.is_file() {
+            continue;
+        }
+        let candidate = contracts::read_json(&manifest_path)?;
+        if candidate["run_id"] == run["run_id"] {
+            ensure!(candidate == *run, "native route producer manifest differs");
+            ensure!(direct.is_none(), "duplicate direct native route producer");
+            direct = Some((directory.to_path_buf(), dependency.path.as_path()));
+        }
+    }
+    let (directory, bundle_path) = direct
+        .context("native route input binding requires its direct verified producing dependency")?;
+    let job: crate::runtime::Job =
+        serde_json::from_value(producing_artifact(&directory, run, "job.original.json")?)?;
+    ensure!(
+        job.operation == "route",
+        "native route original job differs"
+    );
+    let producer_support: FacilityProjection =
+        serde_json::from_reader(std::io::BufReader::new(fs::File::open(bundle_path)?))?;
+    let relevant = route_rows
+        .iter()
+        .copied()
+        .filter(|row| {
+            row["run_id"] == run["run_id"]
+                && p.origin_ids.iter().any(|id| row["origin_id"] == *id)
+                && p.facility_versions.iter().any(|f| {
+                    row["facility_id"] == f.facility_id
+                        && row["facility_version"] == f.facility_version
+                })
+        })
+        .collect::<Vec<_>>();
+    let origin_ids = relevant
+        .iter()
+        .map(|row| text(row, "origin_id"))
+        .collect::<Result<BTreeSet<_>>>()?;
+    let facility_ids = relevant
+        .iter()
+        .map(|row| Ok((text(row, "facility_id")?, text(row, "facility_version")?)))
+        .collect::<Result<BTreeSet<_>>>()?;
+    let points_assets = job
+        .assets
+        .iter()
+        .filter(|a| a.role == "points")
+        .collect::<Vec<_>>();
+    let origin_source = text(&run["parameters"]["adapter_diagnostics"], "origin_source")?;
+    let (declared_facilities, coordinate_basis) = if origin_source == "qualified_points_asset" {
+        ensure!(
+            points_assets.len() == 1,
+            "native route points asset is absent or ambiguous"
+        );
+        let asset = points_assets[0];
+        let hash = sha256_file(&asset.path)?;
+        ensure!(
+            hash == asset.receipt["sha256"],
+            "native route points bytes differ"
+        );
+        ensure!(
+            run["inputs"]
+                .as_array()
+                .context("native route inputs missing")?
+                .iter()
+                .any(|input| {
+                    input["source_release_id"] == asset.receipt["source_release_id"]
+                        && input["sha256"] == hash
+                        && input["path"].as_str() == asset.path.to_str()
+                }),
+            "native route points asset is outside the exact producing input closure"
+        );
+        let points = contracts::read_json(&asset.path)?;
+        let crs = text(&points, "source_crs")?;
+        ensure!(
+            ["EPSG:4326", "EPSG:7844"].contains(&crs) && asset.receipt["source_crs"] == crs,
+            "native route points CRS differs from its admitted receipt"
+        );
+        let source_origins = points["origins"]
+            .as_array()
+            .context("native point origins absent")?;
+        let mut comparisons = Vec::new();
+        for id in &origin_ids {
+            let candidates = source_origins
+                .iter()
+                .filter(|row| row["origin_id"].as_str() == Some(*id))
+                .collect::<Vec<_>>();
+            ensure!(
+                candidates.len() == 1,
+                "native route origin input absent or ambiguous"
+            );
+            let coordinates = candidates[0]["coordinates"]
+                .as_array()
+                .context("native route coordinates absent")?;
+            ensure!(
+                coordinates.len() == 2,
+                "native route coordinates are not XY"
+            );
+            let x = coordinates[0]
+                .as_f64()
+                .filter(|v| v.is_finite())
+                .context("native route x is not finite")?;
+            let y = coordinates[1]
+                .as_f64()
+                .filter(|v| v.is_finite())
+                .context("native route y is not finite")?;
+            let canonical = contracts::rows(&ctx.bundle, "care_origin")
+                .iter()
+                .find(|row| row["origin_id"].as_str() == Some(*id))
+                .context("selected canonical route origin absent")?;
+            comparisons.push(
+                json!({"origin_id":id,"x":x,"y":y,"canonical_geometry":canonical["geometry"]}),
+            );
+        }
+        if !comparisons.is_empty() {
+            let name = format!(
+                "disaster-native-route-origin-binding-{}.json",
+                sha256_bytes(text(run, "run_id")?.as_bytes())
+            );
+            let path = save(ctx, &name, &json!(comparisons))?;
+            let checked = ctx.query(&format!(
+                "WITH inputs AS (SELECT origin_id,x,y,ST_GeomFromHEXWKB(canonical_geometry) g FROM read_json({path},columns={{origin_id:'VARCHAR',x:'DOUBLE',y:'DOUBLE',canonical_geometry:'VARCHAR'}})), expected AS (SELECT origin_id,x,y,ST_Transform(g,'EPSG:7844',{},always_xy:=true) g FROM inputs) SELECT origin_id,abs(x-ST_X(g)) AS dx,abs(y-ST_Y(g)) AS dy FROM expected ORDER BY origin_id;",
+                sql_literal(crs)
+            ))?;
+            ensure!(
+                checked.len() == origin_ids.len(),
+                "native route origin binding lost rows"
+            );
+            for row in checked {
+                ensure!(
+                    ["dx", "dy"].iter().all(|field| row[*field]
+                        .as_f64()
+                        .is_some_and(|v| v.is_finite() && v <= ROUTE_INPUT_TOLERANCE_DEGREES)),
+                    "native route origin coordinates differ from selected canonical care_origin after declared CRS transform: {}",
+                    row["origin_id"]
+                );
+            }
+        }
+        (
+            points["facilities"].clone(),
+            format!(
+                "canonical EPSG:7844 transformed natively to declared {crs}; numerical XY tolerance {ROUTE_INPUT_TOLERANCE_DEGREES} degrees, not positional accuracy"
+            ),
+        )
+    } else {
+        ensure!(
+            origin_source == "canonical_care_origin_dependency" && points_assets.is_empty(),
+            "unqualified native route origin source"
+        );
+        let inputs = producing_artifact(&directory, run, "routing-origin-inputs.json")?;
+        let inputs = inputs
+            .as_array()
+            .context("native canonical origin inputs missing")?;
+        let producer_origins = producer_support
+            .tables
+            .care_origin
+            .as_ref()
+            .context("native producer lacks canonical care-origin support")?;
+        for id in &origin_ids {
+            let canonical = contracts::rows(&ctx.bundle, "care_origin")
+                .iter()
+                .find(|row| row["origin_id"].as_str() == Some(*id))
+                .context("selected canonical origin absent")?;
+            ensure!(
+                producer_origins
+                    .rows
+                    .iter()
+                    .any(|row| row["origin_id"].as_str() == Some(*id)
+                        && row["geometry"] == canonical["geometry"])
+                    && inputs
+                        .iter()
+                        .any(|row| row["origin_id"].as_str() == Some(*id)
+                            && row["geometry"] == canonical["geometry"])
+                    && job.parameters["care_origin_ids"]
+                        .as_array()
+                        .is_some_and(|ids| ids.iter().any(|value| value.as_str() == Some(*id))),
+                "native producer canonical origin geometry or original selection differs"
+            );
+        }
+        (job.parameters["facility_versions"].clone(), "exact canonical EPSG:7844 origin geometry in producer bundle, hashed native query artifact and original selection".into())
+    };
+    let declared_facilities = declared_facilities
+        .as_array()
+        .context("native facility input selection absent")?;
+    for (id, version) in &facility_ids {
+        let canonical = contracts::rows(&ctx.bundle, "facility")
+            .iter()
+            .find(|row| row["facility_id"] == *id && row["facility_version"] == *version)
+            .context("selected canonical destination absent")?;
+        ensure!(
+            declared_facilities
+                .iter()
+                .any(|row| row["facility_id"] == *id && row["facility_version"] == *version)
+                && producer_support
+                    .tables
+                    .facility
+                    .rows
+                    .iter()
+                    .any(|row| row["facility_id"] == *id
+                        && row["facility_version"] == *version
+                        && row["geometry"] == canonical["geometry"]),
+            "native route destination facility version or canonical geometry differs"
+        );
+    }
+    Ok(
+        json!({"origin_source":origin_source,"origin_count":origin_ids.len(),"facility_version_count":facility_ids.len(),"origin_coordinate_binding":coordinate_basis,"destination_binding":"exact admitted facility ID/version/geometry in producing canonical bundle and original native query selection"}),
+    )
+}
+
 fn route_provenance(ctx: &Context, p: &Parameters, all_synthetic: bool) -> Result<Value> {
     if p.evidence_mode == "hazard_exposure_screening" {
         return Ok(
@@ -1194,6 +1535,7 @@ fn route_provenance(ctx: &Context, p: &Parameters, all_synthetic: bool) -> Resul
                         && run["parameters"]["scenario_id"] == selection.scenario_id,
                     "selected route identity differs from its native producing run"
                 );
+                let input_binding = native_route_input_binding(ctx, p, run, &rows)?;
                 let mut profile_files = BTreeMap::new();
                 for file in d["profile_files"]
                     .as_array()
@@ -1246,7 +1588,7 @@ fn route_provenance(ctx: &Context, p: &Parameters, all_synthetic: bool) -> Resul
                         json!({"sha256":text(pin,"sha256")?,"version":text(pin,"version")?}),
                     );
                 }
-                native.push(json!({"run_id":id,"source_osm_sha256":d["source_osm_sha256"],"base_profile_sha256":d["base_profile_sha256"],"profile_model":d["profile_model"],"algorithm":d["algorithm"],"profile_files":profile_files,"native_pins":native_pins,"closed_way_ids":run["parameters"]["closed_way_ids"],"selection":selection}));
+                native.push(json!({"run_id":id,"source_osm_sha256":d["source_osm_sha256"],"base_profile_sha256":d["base_profile_sha256"],"profile_model":d["profile_model"],"algorithm":d["algorithm"],"profile_files":profile_files,"native_pins":native_pins,"closed_way_ids":run["parameters"]["closed_way_ids"],"selection":selection,"input_binding":input_binding}));
             } else {
                 ensure!(
                     all_synthetic,
@@ -1438,6 +1780,13 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         .as_ref()
         .and_then(|a| a.backup_model.as_ref())
         .map(Backup::durations);
+    let unknown_host_ids = declared
+        .as_ref()
+        .into_iter()
+        .flat_map(|a| &a.host_service_bindings)
+        .filter(|binding| binding.service_asset.is_none())
+        .map(|binding| binding.host_network_id.clone())
+        .collect::<Vec<_>>();
     let mut history = Vec::new();
     let mut cache = BTreeMap::new();
     let mut exposure_cache = BTreeMap::new();
@@ -1462,8 +1811,10 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
             (None, None, None, None);
         let (mut before_route, mut after_route) = (None, None);
         if assessed {
-            baseline_mobile = graph.evaluate(&asset, false, &mut history, &mut cache)?;
-            disrupted_mobile = graph.evaluate(&asset, true, &mut history, &mut cache)?;
+            if unknown_host_ids.is_empty() {
+                baseline_mobile = graph.evaluate(&asset, false, &mut history, &mut cache)?;
+                disrupted_mobile = graph.evaluate(&asset, true, &mut history, &mut cache)?;
+            }
             let before =
                 route_for_origin(ctx, &p, origin, false, &graph, &mut history, &mut cache)?;
             let after = route_for_origin(ctx, &p, origin, true, &graph, &mut history, &mut cache)?;
@@ -1525,6 +1876,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         };
         per_origin.push(json!({"scenario_id":p.scenario_id,"area_type":origin["area_type"],"area_code":origin["area_code"],"geography_version":origin["geography_version"],"service_id":p.service_id,"access_threshold_s":p.access_threshold_s,"vulnerability_stratum":"all","origin_id":origin["origin_id"],"population":population,"population_status":origin["population_status"],"exposure_state":exposure_state,
             "baseline_mobile_available":baseline_mobile,"disrupted_mobile_available":disrupted_mobile,"baseline_ground_eligible":baseline_ground,"disrupted_ground_eligible":disrupted_ground,
+            "mobile_unknown_reason":if assessed && !unknown_host_ids.is_empty(){Some("explicit_unknown_host_service_binding")}else{None},
             "mobile_loss_state":mobile_loss,"ground_route_loss_state":ground_loss,"joint_loss_state":joint,"unknown_state":!assessed||mobile_loss.is_none()||ground_loss.is_none(),
             "baseline_mobile_deficit":baseline_mobile.map(|v|!v),"disrupted_mobile_deficit":disrupted_mobile.map(|v|!v),"baseline_ground_deficit":baseline_ground.map(|v|!v),"disrupted_ground_deficit":disrupted_ground.map(|v|!v),
             "baseline_route_status":before_route.as_ref().map(|r|r.status.clone()),"disrupted_route_status":after_route.as_ref().map(|r|r.status.clone()),"baseline_duration_s":before_route.as_ref().and_then(|r|r.duration),"disrupted_duration_s":after_route.as_ref().and_then(|r|r.duration),"route_change_s":route_change,
@@ -1773,7 +2125,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     save(
         ctx,
         "disaster-assumption-evidence.json",
-        &json!({"selected_dependency_version":p.dependency_version,"dependency_scenario_id":p.dependency_scenario_id,"edges":edges,"declared_assumptions":declared,"evaluation_history":history,"route_provenance":routes,"native_context":contexts,"shared_duration_basis":"One explicitly shared grid-outage/backup window; repeated per area, never summed; fixed load/no recharge/common start and restored grid assumptions. Person-hours use newly lost mobile bounds only.","failure_probabilities_assigned":false}),
+        &json!({"selected_dependency_version":p.dependency_version,"dependency_scenario_id":p.dependency_scenario_id,"edges":edges,"declared_assumptions":declared,"unknown_host_ids":unknown_host_ids,"host_binding_rule":"Explicit host-to-versioned-service cohort binding; graph all_of/any_of rules unchanged. Any explicitly unknown host binding leaves selected mobile baseline and disrupted availability unknown and cannot use the uniform backup-duration model.","evaluation_history":history,"route_provenance":routes,"native_context":contexts,"shared_duration_basis":"One explicitly shared grid-outage/backup window; repeated per area, never summed; fixed load/no recharge/common start and restored grid assumptions. Person-hours use newly lost mobile bounds only.","failure_probabilities_assigned":false}),
     )?;
     // Preserve every inherited edge identity. Selected scenario evidence remains
     // the exact subset above; the physical table includes the admitted closure.

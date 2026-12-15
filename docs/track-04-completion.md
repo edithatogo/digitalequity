@@ -1,6 +1,6 @@
 # Track04 implementation, evidence and completion boundary
 
-**Current status:** Completed and unarchived. All four bounded implementation slices are accepted. P4 independently qualified local reporting through 24 native report checks (21 synthetic/negative and 3 public), 160 Rust tests, formatting and Clippy with warnings denied. The [completion receipt](../conductor/verification/track-04-completion.json) preserves the exact boundary; final receiving delivery/checks are recorded separately.
+**Current status:** Completed, reviewed and archived. All four bounded implementation slices are accepted. P4 independently qualified local reporting through 24 native report checks (21 synthetic/negative and 3 public), 160 Rust tests, formatting and Clippy with warnings denied. The [completion receipt](../conductor/verification/track-04-completion.json) preserves the exact boundary; final receiving delivery/checks are recorded separately.
 
 ## What the bounded implementation answers
 
@@ -8,7 +8,7 @@ The workflow asks which selected populations could newly lose mobile service, el
 
 The accepted source slice imports one bounded GA historical-fire vector cohort. The source response contains 19 original features; 15 are admitted, while three invalid geometries and one reversed interval remain in an explicit audit. The accepted analytical slice performs native geometry intersections, three-valued dependency evaluation, baseline/scenario access comparisons, conditional backup-duration arithmetic, and native-support vulnerability union bounds. The report implementation consumes exact verified producing runs and a matching protocol, independently recomputes aggregate arithmetic, and separates a portable aggregate directory from local geometry/evidence.
 
-Real carrier-outage ingestion, retrospective empirical validation and raster adapters are **not implemented**. The `outage_event` contract and P1 raster/outage examples provide future admission rules only. Missing those sources does not invalidate an honestly labelled historical exposure result, but it prevents observed-resilience claims. Their scope and acceptance targets remain in the [follow-ons](../conductor/tracks/track_04_disaster_continuity_20261214/follow-ons.md).
+Real carrier-outage ingestion, retrospective empirical validation and raster adapters are **not implemented**. The `outage_event` contract and P1 raster/outage examples provide future admission rules only. Missing those sources does not invalidate an honestly labelled historical exposure result, but it prevents observed-resilience claims. Their scope and acceptance targets remain in the [follow-ons](../conductor/archive/track_04_disaster_continuity_20261214/follow-ons.md).
 
 ## Accepted evidence, kept separate
 
@@ -91,4 +91,8 @@ The second interrupted report gate was a qualification-driver comparison error: 
 
 ## Scientific limits and next work
 
-The scientific state remains `conditional_and_exposure_scenarios_not_empirically_validated`. No observed carrier outage, probability of failure, actual battery endurance, emergency-call success, real-time healthcare capacity or all-modality isolation has been validated. Further sources and methods require their own admitted bytes/terms, native support and meaningful acceptance tests. See the [runtime guide](disaster-runtime.md), [contracts](../contracts/track-04/0.1.0/README.md) and [follow-on register](../conductor/tracks/track_04_disaster_continuity_20261214/follow-ons.md).
+The scientific state remains `conditional_and_exposure_scenarios_not_empirically_validated`. No observed carrier outage, probability of failure, actual battery endurance, emergency-call success, real-time healthcare capacity or all-modality isolation has been validated. Further sources and methods require their own admitted bytes/terms, native support and meaningful acceptance tests. See the [runtime guide](disaster-runtime.md), [contracts](../contracts/track-04/0.1.0/README.md) and [follow-on register](../conductor/archive/track_04_disaster_continuity_20261214/follow-ons.md).
+
+## Subsequent requested review and archive
+
+The [formal review](reviews/track-04-archive-review.md) resolves six findings and preserves this original P4 acceptance identity. The [dated receipt](../conductor/verification/track-04-archive-review.json) records the corrected native gates; the track is now archived. All eight source/method follow-ons remain open.

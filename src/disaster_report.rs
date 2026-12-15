@@ -1283,7 +1283,7 @@ fn markdown(summary: &Value) -> Result<String> {
     out.push_str("**Local conditional research report. External scientific review is pending.** Hazard exposure, stipulated infrastructure failure and observed outage are separate evidence. No empirical outage validation is available. Mobile/ground-access isolation does not establish all-modality healthcare isolation.\n\n");
     writeln!(
         out,
-        "Frozen protocol `{}`; SHA256 `{}`. Exact producing settings matched; prospective preregistration is not inferred.\n",
+        "Frozen protocol {}; SHA256 {}. Exact producing settings matched; prospective preregistration is not inferred.\n",
         cell(&summary["protocol"]["protocol_id"]),
         cell(&summary["protocol"]["sha256"])
     )?;
@@ -1296,7 +1296,11 @@ fn markdown(summary: &Value) -> Result<String> {
                     && row[format!("{prefix}_lower_status")]
                         == row[format!("{prefix}_upper_status")]
                 {
-                    return cell(&row[format!("{prefix}_lower_status")]).replace('_', " ");
+                    let status = row[format!("{prefix}_lower_status")]
+                        .as_str()
+                        .unwrap_or("unavailable")
+                        .replace('_', " ");
+                    return clean_text(&status);
                 }
                 format!(
                     "{}–{}",
@@ -1393,7 +1397,7 @@ fn markdown(summary: &Value) -> Result<String> {
         let a = &admission["summary"];
         writeln!(
             out,
-            "Source admission `{}`: {} original features, {} admitted, {} excluded. Exclusion counts: {}. Original source bytes and exclusions remain in the local audit; no geometry repair or date swapping is inferred.\n",
+            "Source admission {}: {} original features, {} admitted, {} excluded. Exclusion counts: {}. Original source bytes and exclusions remain in the local audit; no geometry repair or date swapping is inferred.\n",
             cell(&a["source_release_id"]),
             cell(&a["source_feature_count"]),
             cell(&a["admitted_feature_count"]),
@@ -1407,7 +1411,7 @@ fn markdown(summary: &Value) -> Result<String> {
     {
         writeln!(
             out,
-            "- **{}** — {}; terms SHA256 `{}`.\n",
+            "- **{}** — {}; terms SHA256 {}.\n",
             cell(&source["source_release_id"]),
             cell(&source["attribution"]),
             cell(&source["terms_sha256"])
@@ -1645,5 +1649,31 @@ mod tests {
     #[test]
     fn map_text_is_escaped() {
         assert_eq!(escaped("<script>\"&"), "&lt;script&gt;&quot;&amp;");
+    }
+    #[test]
+    fn markdown_status_labels_are_humanized_before_escaping() {
+        let mut row = json!({"scenario_id":"example_with_underscores"});
+        for prefix in [
+            "exposed_population",
+            "mobile_loss",
+            "ground_route_loss",
+            "joint_isolation",
+            "conditional_person_hours",
+            "vulnerability_union",
+        ] {
+            row[format!("{prefix}_lower_status")] = json!("not_applicable");
+            row[format!("{prefix}_upper_status")] = json!("not_applicable");
+        }
+        let summary = json!({"report_title":"Literal <svg> [link](target)",
+            "protocol":{"protocol_id":"protocol_with_underscores","sha256":"abc"},
+            "scenarios":[{"scenario_id":"example_with_underscores", "per_area":[row],
+                "asset_exposure_support":{"by_asset_type":{}},"hazard_source_support":{}}],
+            "source_admission_summaries":[], "source_licence_report":{"sources":[]}});
+        let result = markdown(&summary).unwrap();
+        assert!(result.contains("| not applicable |"));
+        assert!(!result.contains("not\\ applicable"));
+        assert!(result.contains("example\\_with\\_underscores"));
+        assert!(!result.contains("`protocol\\_with\\_underscores`"));
+        assert!(!result.contains("<svg>"));
     }
 }

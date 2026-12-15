@@ -89,6 +89,32 @@ def union_bounds(total, groups):
     return max(groups), min(total, sum(groups))
 
 
+def ternary_partition_exists(total, mobile, ground, joint, unknown):
+    """Construct a nonnegative 3x3 witness; do not choose a true overlap."""
+    ml, mu = mobile
+    rl, ru = ground
+    jl, ju = joint
+    if not (0 <= ml <= mu <= total and 0 <= rl <= ru <= total
+            and 0 <= jl <= ju <= total and 0 <= unknown <= total):
+        return False
+    both_unknown = (mu - ml) + (ru - rl) - unknown
+    mixed = ju - jl - both_unknown
+    # Choose true/unknown cell c so unknown/true=mixed-c and every
+    # remaining cell is nonnegative. Different feasible c values and
+    # different exact joint totals remain valid possibilities.
+    lower_c = max(0, mixed - (rl - jl), mixed - (mu - ml - both_unknown))
+    upper_c = min(mixed, ml - jl, ru - rl - both_unknown)
+    tolerance = max(1e-8, abs(total) * 1e-12)
+    if lower_c > upper_c + tolerance:
+        return False
+    c = (lower_c + upper_c) / 2
+    g = mixed - c
+    cells = [jl, ml - jl - c, c,
+             rl - jl - g, total - mu - ru + ju, ru - rl - c - both_unknown,
+             g, mu - ml - g - both_unknown, both_unknown]
+    return min(cells) >= -tolerance and abs(sum(cells) - total) <= tolerance
+
+
 def semantic_errors(bundle):
     errors = []
     tables = {key: value["rows"] for key, value in bundle["tables"].items()}
@@ -147,6 +173,8 @@ def semantic_errors(bundle):
         require((lower is None) == (upper is None), "partial outage-duration bounds")
         if lower is not None and upper is not None:
             require(0 <= lower <= upper, "scenario outage duration bounds reversed")
+            window_s = (utc(row["scenario_end"]) - utc(row["scenario_start"])).total_seconds()
+            require(upper <= window_s + max(1e-8, window_s * 1e-12), "outage duration exceeds scenario window")
         if row["route_change_basis"] == "closures_only_same_static_graph" and row["mean_route_change_s"] is not None:
             require(row["mean_route_change_s"] >= 0, "edge removal improved static shortest travel time")
         if missing:
@@ -171,6 +199,16 @@ def semantic_errors(bundle):
                 require(max(0, ml + rl - total) <= jl <= min(ml, rl), "joint lower bound is not an intersection")
                 require(jl <= ju <= min(mu, ru), "joint upper bound is not an intersection")
                 require(max(mu - ml, ru - rl, ju - jl) <= row["unknown_population"], "uncertainty width exceeds declared unknown population")
+                require(ternary_partition_exists(total, (ml, mu), (rl, ru), (jl, ju), row["unknown_population"]),
+                        "infeasible per-origin ternary loss partition")
+        person_hours = row["conditional_person_hours_upper"]
+        if person_hours is not None:
+            window_s = (utc(row["scenario_end"]) - utc(row["scenario_start"])).total_seconds()
+            affected = row["mobile_loss_upper"] if row["mobile_loss_upper"] is not None else total
+            duration = row["mobile_outage_duration_upper_s"]
+            ceiling = affected * ((window_s if duration is None else duration) / 3600)
+            require(person_hours <= ceiling + max(1e-8, abs(ceiling) * 1e-12),
+                    "person-hours exceed mobile population and time support")
     return errors
 
 
@@ -312,6 +350,58 @@ class DisasterContracts(unittest.TestCase):
 
     def test_unknown_population_explains_interval_width(self):
         self.assertIn("uncertainty width exceeds declared unknown population", semantic_errors(self.changed("isolation_scenario", 1, unknown_population=0)))
+
+    def test_ternary_partition_rejects_impossible_unknown_union_and_joint(self):
+        for values in [
+            dict(joint_isolation_lower=10, joint_isolation_upper=35, unknown_population=25),
+            dict(mobile_loss_lower=0, mobile_loss_upper=25,
+                 ground_route_loss_lower=0, ground_route_loss_upper=25,
+                 joint_isolation_lower=0, joint_isolation_upper=0, unknown_population=25),
+        ]:
+            with self.subTest(values=values):
+                self.assertIn("infeasible per-origin ternary loss partition",
+                              semantic_errors(self.changed("isolation_scenario", **values)))
+        # Marginal totals do not identify the actual overlap. Any feasible
+        # exact overlap is permitted when all per-origin outcomes are known.
+        for joint in (10, 20, 35):
+            value = self.changed("isolation_scenario", joint_isolation_lower=joint,
+                                 joint_isolation_upper=joint, unknown_population=0)
+            self.assertEqual(semantic_errors(value), [])
+
+    def test_person_hours_cannot_exceed_mobile_mass_and_time_support(self):
+        for duration, hours, rejected in [
+            (14400, 300, False), (14400, 10000, True),
+            (0, 0, False), (0, 1, True),
+            (None, 1200, False), (None, 1201, True),
+        ]:
+            value = self.changed("isolation_scenario",
+                                 conditional_person_hours_lower=0,
+                                 conditional_person_hours_upper=hours,
+                                 conditional_person_hours_lower_status="estimated",
+                                 conditional_person_hours_upper_status="estimated")
+            row = value["tables"]["isolation_scenario"]["rows"][0]
+            for side in ("lower", "upper"):
+                row["mobile_outage_duration_" + side + "_s"] = duration
+                row["mobile_outage_duration_" + side + "_s_status"] = "unknown" if duration is None else "estimated"
+            errors = semantic_errors(value)
+            if rejected:
+                self.assertIn("person-hours exceed mobile population and time support", errors)
+            else:
+                self.assertEqual(errors, [])
+
+    def test_outage_window_bound_applies_even_with_missing_population(self):
+        for missing in (False, True):
+            for duration, rejected in [(57600, False), (57600.5, True)]:
+                value = self.missing_population_fixture() if missing else deepcopy(self.fixture)
+                row = value["tables"]["isolation_scenario"]["rows"][0]
+                for side in ("lower", "upper"):
+                    row["mobile_outage_duration_" + side + "_s"] = duration
+                    row["mobile_outage_duration_" + side + "_s_status"] = "estimated"
+                errors = semantic_errors(value)
+                if rejected:
+                    self.assertIn("outage duration exceeds scenario window", errors)
+                else:
+                    self.assertEqual(errors, [])
 
     def test_missing_population_origin_is_not_zero(self):
         value = self.changed("care_origin", 1, population=None, population_status="unknown")

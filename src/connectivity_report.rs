@@ -31,13 +31,30 @@ fn local_use() -> String {
 }
 
 pub(crate) fn clean_text(value: &str) -> String {
-    value.replace(['\r', '\n'], " ").replace('|', "\\|")
+    // These values are data inside Markdown headings, prose and table cells.
+    // Preserve them as literal text in renderers that permit raw HTML, images
+    // or links; canonical JSON and CSV keep their own original value/escaping.
+    let mut output = String::with_capacity(value.len());
+    for character in value.chars() {
+        match character {
+            '\r' | '\n' => output.push(' '),
+            '&' => output.push_str("&amp;"),
+            '<' => output.push_str("&lt;"),
+            '>' => output.push_str("&gt;"),
+            '\\' | '|' | '[' | ']' | '(' | ')' | '!' | '`' | '*' | '_' => {
+                output.push('\\');
+                output.push(character);
+            }
+            other => output.push(other),
+        }
+    }
+    output
 }
 pub(crate) fn cell(value: &Value) -> String {
     match value {
         Value::Null => "unavailable".into(),
         Value::String(s) => clean_text(s),
-        other => other.to_string(),
+        other => clean_text(&other.to_string()),
     }
 }
 pub(crate) fn csv_cell(value: &Value) -> String {
@@ -520,7 +537,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
             has_groups = true;
             writeln!(
                 markdown,
-                "- **{} / {}** (analysis run `{}`): candidates **{}**, eligible **{}**; exclusion counts `{}`.",
+                "- **{} / {}** (analysis run {}): candidates **{}**, eligible **{}**; exclusion counts {}.",
                 cell(&group["area"]),
                 cell(&group["scenario_id"]),
                 cell(&run["run_id"]),
@@ -577,7 +594,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
             };
             writeln!(
                 markdown,
-                "- Native context for {}: **{}**, version {}, reference period {}; status **{}**; values `{}`.",
+                "- Native context for {}: **{}**, version {}, reference period {}; status **{}**; values {}.",
                 cell(&group["area"]),
                 cell(name),
                 cell(version),
@@ -591,10 +608,10 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     for run in &analysis_runs {
         writeln!(
             markdown,
-            "- Analysis run `{}`: minimum independent units **{}**; uncertainty configuration `{}`; random seed **{}**. Code commit `{}`; executable SHA-256 `{}`.\n",
+            "- Analysis run {}: minimum independent units **{}**; uncertainty configuration {}; random seed **{}**. Code commit {}; executable SHA-256 {}.\n",
             cell(&run["run_id"]),
             cell(&run["minimum_independent_units"]),
-            run["uncertainty"],
+            cell(&run["uncertainty"]),
             cell(&run["random_seed"]),
             cell(&run["code_commit"]),
             cell(&run["executable_sha256"])
@@ -700,6 +717,32 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn markdown_source_text_is_not_active_html_or_link_markup() {
+        assert_eq!(
+            clean_text("<svg onload=\"alert(1)\">x</svg> & [x](javascript:1)"),
+            "&lt;svg onload=\"alert\\(1\\)\"&gt;x&lt;/svg&gt; &amp; \\[x\\]\\(javascript:1\\)"
+        );
+        assert_eq!(
+            clean_text("![remote](https://example.invalid/x) `literal` *text* _text_"),
+            "\\!\\[remote\\]\\(https://example.invalid/x\\) \\`literal\\` \\*text\\* \\_text\\_"
+        );
+        assert_eq!(clean_text("A\r\nB|C"), "A  B\\|C");
+        assert_eq!(clean_text("Plain 94 persons"), "Plain 94 persons");
+        assert_eq!(clean_text("&#60;svg&#62;"), "&amp;#60;svg&amp;#62;");
+    }
+
+    #[test]
+    fn structured_markdown_cells_cannot_reintroduce_raw_markup() {
+        let value = json!({"source":"<svg>x</svg>","label":"[x](javascript:1)"});
+        let rendered = cell(&value);
+        assert!(!rendered.contains('<'));
+        assert!(rendered.contains("&lt;svg&gt;"));
+        assert!(rendered.contains("\\[x\\]\\(javascript:1\\)"));
+        assert_eq!(value["source"], "<svg>x</svg>");
+        assert_eq!(csv_cell(&json!("[x](javascript:1)")), "[x](javascript:1)");
+    }
     fn source(licence: &str, status: &str) -> Value {
         json!({"source_release_id":"s","licence_url":licence,"reuse_status":"permitted","redistribution_status":status,"attribution":"Publisher"})
     }

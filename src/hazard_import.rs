@@ -275,9 +275,9 @@ fn interval(a: &Value) -> (Option<String>, Option<String>, &'static str) {
     // exact instant when source operational precision is unknown.
     let status = if end <= start {
         "invalid_interval"
-    } else if !(1_593_561_600_000..1_751_328_000_000).contains(&start)
-        || !(1_593_561_600_000..1_751_328_000_000).contains(&end)
-    {
+    // Containment of [start,end) permits end == product_end: that instant is
+    // not part of the observed interval. The start must still precede it.
+    } else if !(1_593_561_600_000..1_751_328_000_000).contains(&start) || end > 1_751_328_000_000 {
         "outside_product_period"
     } else {
         "valid_interval"
@@ -697,6 +697,29 @@ mod tests {
         assert_eq!(status, "invalid_interval");
         assert_eq!(start, end);
         assert_eq!(start.as_deref(), Some("2021-01-01T00:00:00Z"));
+    }
+
+    #[test]
+    fn half_open_interval_can_end_at_product_cutoff() {
+        let (_, end, status) = interval(
+            &json!({"ignition_date":1751241600000_i64,"extinguish_date":1751328000000_i64}),
+        );
+        assert_eq!(status, "valid_interval");
+        assert_eq!(end.as_deref(), Some("2025-07-01T00:00:00Z"));
+    }
+
+    #[test]
+    fn product_cutoff_does_not_admit_time_outside_its_half_open_support() {
+        for (start, end) in [
+            (1593561599999_i64, 1593561600001_i64),
+            (1751241600000_i64, 1751328000001_i64),
+            (1751328000000_i64, 1751414400000_i64),
+        ] {
+            assert_eq!(
+                interval(&json!({"ignition_date":start,"extinguish_date":end})).2,
+                "outside_product_period"
+            );
+        }
     }
 
     #[test]

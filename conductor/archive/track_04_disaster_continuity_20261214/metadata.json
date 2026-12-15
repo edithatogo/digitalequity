@@ -1,7 +1,7 @@
 {
   "track_id": "track_04_disaster_continuity_20261214",
   "type": "feature",
-  "status": "completed",
+  "status": "archived",
   "created_at": "2026-12-14T13:57:00Z",
   "updated_at": "2026-12-15",
   "description": "Hazards, infrastructure resilience and care continuity",
@@ -34,7 +34,10 @@
       "dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json"
     ],
     "p4_native_checks_passed": 24,
-    "p4_native_receipt_sha256": "e7a71de1504f52883a40aaed5eac1c1659641a981fc582c65634e9c24fd2fb1d"
+    "p4_native_receipt_sha256": "e7a71de1504f52883a40aaed5eac1c1659641a981fc582c65634e9c24fd2fb1d",
+    "archive_review": "../../verification/track-04-archive-review.json",
+    "reviewed_native_analysis_checks": 46,
+    "reviewed_native_report_checks": 24
   },
   "display_id": "TRACK-04",
   "gap_id": "GAP-04",
@@ -47,7 +50,7 @@
     "evidence": "../../verification/track-00-source-availability.json",
     "analytical_implementation_started": true
   },
-  "implementation_authorization": "User requested completion of Track04 using conductor-implement after Track03 review and archive. All four bounded implementation slices now have accepted receipts; the completed track remains unarchived.",
+  "implementation_authorization": "User authorised formal Track04 review, all fixes and archive, and Track05 implementation on 15 December 2026.",
   "completed_slices": [
     "TRACK-04-PR-1",
     "TRACK-04-PR-2",
@@ -55,7 +58,7 @@
     "TRACK-04-PR-4"
   ],
   "active_slice": null,
-  "archived": false,
+  "archived": true,
   "scientific_review_state": "conditional_and_exposure_scenarios_not_empirically_validated",
   "implemented_modes": [
     "hazard_exposure_screening",
@@ -71,5 +74,7 @@
   ],
   "completion_note": "The accepted clean P4 native report gate completes bounded exposure/conditional functionality. Real provider-outage ingestion, retrospective empirical validation and raster adapters remain explicit follow-ons. Final receiving delivery is recorded separately; historical verification bytes are preserved.",
   "observed_outage_validation_available": false,
-  "completion_receipt": "../../verification/track-04-completion.json"
+  "completion_receipt": "../../verification/track-04-completion.json",
+  "lifecycle_status": "archived",
+  "archive_review_status": "passed"
 }

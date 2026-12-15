@@ -11,8 +11,10 @@ import argparse
 import copy
 import csv
 import hashlib
+import html
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 
@@ -60,7 +62,11 @@ def csv_rows(output):
 
 
 def markdown_exposure(output, row):
-    lines = (output / "report/report.md").read_text().splitlines()
+    raw = (output / "report/report.md").read_text()
+    assert "not\\ applicable" not in raw, "Status labels must be humanized before Markdown escaping"
+    # Compare the literal fixture labels after CommonMark punctuation escapes,
+    # not the serializer's backslashes. HTML entities are literal text here.
+    lines = [html.unescape(re.sub(r"\\([^\w\s]|_)", r"\1", line)) for line in raw.splitlines()]
     header = next(line for line in lines if line.startswith("| Scenario |"))
     index = [cell.strip() for cell in header.strip("|").split("|")].index("Exposed population")
     area = f"{row['area_type']} {row['area_code']} / {row['geography_version']}"

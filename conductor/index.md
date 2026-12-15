@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–03 reviewed and archived; TRACK-04 completed and unarchived; TRACK-05–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00–04 reviewed and archived; TRACK-05–06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -82,9 +82,9 @@ The first real report is hospital-only, mixed-vintage and restricted to selected
 - [Accepted P1 contracts](./verification/track-04/p1-contracts.json)
 - [Accepted P2 import](./verification/track-04/p2-hazard-import.json)
 - [Accepted P3 scenarios and public exposure](./verification/track-04/p3-disaster-analysis.json)
-- [Remaining source/method work](./tracks/track_04_disaster_continuity_20261214/follow-ons.md)
+- [Remaining source/method work](./archive/track_04_disaster_continuity_20261214/follow-ons.md)
 
-P4 reporting passed 24 native checks on the exact accepted producers. The public result is exposure-only; no observed carrier-outage import, raster adapter, engineering topology or empirical resilience validation is claimed. Track04 is completed and remains unarchived; final receiving delivery is recorded separately.
+P4 reporting passed 24 native checks on the exact accepted producers. The public result is exposure-only; no observed carrier-outage import, raster adapter, engineering topology or empirical resilience validation is claimed. Track04 is completed, reviewed and archived; its formal review and exact receiving delivery are recorded separately.
 
 ## Tracks
 

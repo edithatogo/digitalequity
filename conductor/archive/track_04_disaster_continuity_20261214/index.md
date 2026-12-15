@@ -1,6 +1,6 @@
 # TRACK-04 — Disaster healthcare continuity
 
-**Status:** [x] Completed. All four bounded implementation slices are accepted, including 24 native P4 report checks. The track remains unarchived; exact receiving delivery is recorded separately.
+**Status:** [x] Completed, reviewed and archived. All four bounded implementation slices are accepted, including 24 native P4 report checks. The track is reviewed and archived; exact receiving delivery is recorded separately.
 
 The first public pilot combines 15 admitted historical fire features with two native population origins (94 people and observed zero), five hospital-ground points and 110 directed road-context rows. None of the 117 selected objects intersects those admitted footprints. This is a bounded historical geometry result; mobile/ground loss, outage duration, person-hours and clinical readiness remain unassessed.
 
@@ -20,3 +20,6 @@ The first public pilot combines 15 admitted historical fire features with two na
 - [Master registry](../../tracks.md)
 
 Owns `hazard_extent`, `outage_event`, `infrastructure_dependency` and `isolation_scenario`; reuses foundation and Track02 contracts. The outage contract has no admitted real carrier adapter. Observed retrospective validation, raster imports and external scientific validation are follow-ons, not completed analyses.
+
+- [Formal archive review](../../../docs/reviews/track-04-archive-review.md)
+- [Dated review receipt](../../verification/track-04-archive-review.json)

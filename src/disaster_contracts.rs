@@ -241,6 +241,51 @@ fn optional_bounds(row: &Value, prefix: &str, maximum: Option<f64>) -> Result<Op
     Ok(Some((lower, upper)))
 }
 
+/// Feasibility of the documented per-origin true/false/unknown loss aggregate.
+/// This admits every possible overlap; it does not infer one from marginals.
+fn check_loss_partition(
+    total: f64,
+    mobile: (f64, f64),
+    ground: (f64, f64),
+    joint: (f64, f64),
+    unknown: f64,
+) -> Result<()> {
+    let (ml, mu) = mobile;
+    let (rl, ru) = ground;
+    let (jl, ju) = joint;
+    let tolerance = 1e-8_f64.max(total.abs() * 1e-12);
+    ensure!(
+        jl + tolerance >= (ml + rl - total).max(0.0) && jl <= ml.min(rl) + tolerance,
+        "joint lower bound is not an intersection"
+    );
+    ensure!(
+        ju + tolerance >= (mu + ru - total).max(0.0) && ju <= mu.min(ru) + tolerance,
+        "joint upper bound is not an intersection"
+    );
+    let mobile_unknown = mu - ml;
+    let ground_unknown = ru - rl;
+    ensure!(
+        mobile_unknown.max(ground_unknown).max(ju - jl) <= unknown + tolerance,
+        "uncertainty width exceeds unknown population"
+    );
+    // Unknown population is the union of the two unknown-state marginals.
+    // Their intersection is therefore fixed by inclusion/exclusion.
+    let both_unknown = mobile_unknown + ground_unknown - unknown;
+    let mixed_joint = ju - jl - both_unknown;
+    let mobile_true_ground_unknown = (ml - jl).min(ground_unknown - both_unknown);
+    let mobile_unknown_ground_true = (rl - jl).min(mobile_unknown - both_unknown);
+    ensure!(
+        both_unknown >= -tolerance
+            && both_unknown <= mobile_unknown.min(ground_unknown) + tolerance
+            && mixed_joint >= -tolerance
+            && mobile_true_ground_unknown >= -tolerance
+            && mobile_unknown_ground_true >= -tolerance
+            && mixed_joint <= mobile_true_ground_unknown + mobile_unknown_ground_true + tolerance,
+        "infeasible per-origin ternary loss partition"
+    );
+    Ok(())
+}
+
 fn check_dependencies(bundle: &Value) -> Result<()> {
     let mut groups: BTreeMap<String, Vec<&Value>> = BTreeMap::new();
     for row in rows(bundle, "infrastructure_dependency") {
@@ -297,10 +342,13 @@ fn check_isolation(row: &Value, bundle: &Value, origins: &Index<'_>) -> Result<(
         row["geometry"] == area["geometry"],
         "isolation geometry differs from exact shared-area support"
     );
+    let scenario_start = instant(text(row, "scenario_start"))?;
+    let scenario_end = instant(text(row, "scenario_end"))?;
     ensure!(
-        instant(text(row, "scenario_start"))? < instant(text(row, "scenario_end"))?,
+        scenario_start < scenario_end,
         "empty or reversed scenario interval"
     );
+    let scenario_duration_s = (scenario_end - scenario_start).to_std()?.as_secs_f64();
     let mut mass = 0.0;
     let mut missing = 0_u64;
     for id in array(row, "origin_ids") {
@@ -356,6 +404,10 @@ fn check_isolation(row: &Value, bundle: &Value, origins: &Index<'_>) -> Result<(
     );
     if let (Some(lower), Some(upper)) = (dl, du) {
         ensure!(lower <= upper, "reversed outage-duration bounds");
+        ensure!(
+            upper <= scenario_duration_s + 1e-8_f64.max(scenario_duration_s * 1e-12),
+            "outage duration exceeds scenario window"
+        );
     }
     if row["route_change_basis"] == "closures_only_same_static_graph"
         && let Some(delta) = row["mean_route_change_s"].as_f64()
@@ -416,21 +468,22 @@ fn check_isolation(row: &Value, bundle: &Value, origins: &Index<'_>) -> Result<(
     let mobile = optional_bounds(row, "mobile_loss", Some(total))?;
     let ground = optional_bounds(row, "ground_route_loss", Some(total))?;
     let joint = optional_bounds(row, "joint_isolation", Some(total))?;
-    if let (Some((ml, mu)), Some((rl, ru)), Some((jl, ju))) = (mobile, ground, joint) {
+    if let (Some(mobile), Some(ground), Some(joint)) = (mobile, ground, joint) {
+        check_loss_partition(total, mobile, ground, joint, unknown)?;
+    }
+    if let Some((_, upper)) = optional_bounds(row, "conditional_person_hours", None)? {
+        // A necessary ceiling, not a claim that every possible mobile loss
+        // lasts the full window. Exact qualified arithmetic is rechecked by
+        // the report against private per-origin evidence.
+        let affected_population = mobile.map_or(total, |(_, upper)| upper);
+        let duration = du.unwrap_or(scenario_duration_s);
+        let maximum = affected_population * (duration / 3600.0);
+        ensure!(maximum.is_finite(), "person-hour support overflow");
         ensure!(
-            jl + 1e-8 >= (ml + rl - total).max(0.0) && jl <= ml.min(rl) + 1e-8,
-            "joint lower bound is not an intersection"
-        );
-        ensure!(
-            ju + 1e-8 >= (mu + ru - total).max(0.0) && ju <= mu.min(ru) + 1e-8,
-            "joint upper bound is not an intersection"
-        );
-        ensure!(
-            (mu - ml).max(ru - rl).max(ju - jl) <= unknown + 1e-8,
-            "uncertainty width exceeds unknown population"
+            upper <= maximum + 1e-8_f64.max(maximum.abs() * 1e-12),
+            "person-hours exceed mobile population and time support"
         );
     }
-    optional_bounds(row, "conditional_person_hours", None)?;
     Ok(())
 }
 
@@ -699,6 +752,131 @@ mod tests {
         let mut bundle = fixture();
         bundle["tables"]["isolation_scenario"]["rows"][1]["unknown_population"] = json!(0);
         rejected(bundle, "uncertainty width");
+    }
+
+    #[test]
+    fn unknown_union_and_joint_require_a_feasible_ternary_partition() {
+        let mut bundle = fixture();
+        let row = &mut bundle["tables"]["isolation_scenario"]["rows"][0];
+        row["joint_isolation_lower"] = json!(10);
+        row["unknown_population"] = json!(25);
+        rejected(bundle, "infeasible per-origin ternary loss partition");
+
+        // The same 25 people must occupy both unknown marginal sets, hence
+        // they necessarily enter the possible joint loss as well.
+        assert!(check_loss_partition(100.0, (0.0, 25.0), (0.0, 25.0), (0.0, 0.0), 25.0).is_err());
+        for overlap in [10.0, 20.0, 35.0] {
+            check_loss_partition(100.0, (75.0, 75.0), (35.0, 35.0), (overlap, overlap), 0.0)
+                .unwrap();
+        }
+    }
+
+    #[test]
+    fn ternary_guard_matches_independent_exhaustive_small_populations() {
+        // Directly enumerate each person's 3x3 outcome pair. The oracle never
+        // uses the production feasibility algebra or a dependency engine.
+        for population in 0_u32..=3 {
+            let mut feasible = BTreeSet::new();
+            for mut assignment in 0..9_u32.pow(population) {
+                let mut tuple = [0_u32; 7];
+                for _ in 0..population {
+                    let pair = assignment % 9;
+                    assignment /= 9;
+                    let mobile = pair / 3; // false=0, true=1, unknown=2
+                    let ground = pair % 3;
+                    tuple[0] += u32::from(mobile == 1);
+                    tuple[1] += u32::from(mobile != 0);
+                    tuple[2] += u32::from(ground == 1);
+                    tuple[3] += u32::from(ground != 0);
+                    tuple[4] += u32::from(mobile == 1 && ground == 1);
+                    tuple[5] += u32::from(mobile != 0 && ground != 0);
+                    tuple[6] += u32::from(mobile == 2 || ground == 2);
+                }
+                feasible.insert(tuple);
+            }
+            let intervals: Vec<_> = (0..=population)
+                .flat_map(|lower| (lower..=population).map(move |upper| (lower, upper)))
+                .collect();
+            for &(ml, mu) in &intervals {
+                for &(rl, ru) in &intervals {
+                    for &(jl, ju) in &intervals {
+                        for unknown in 0..=population {
+                            let candidate = [ml, mu, rl, ru, jl, ju, unknown];
+                            assert_eq!(
+                                check_loss_partition(
+                                    f64::from(population),
+                                    (f64::from(ml), f64::from(mu)),
+                                    (f64::from(rl), f64::from(ru)),
+                                    (f64::from(jl), f64::from(ju)),
+                                    f64::from(unknown),
+                                )
+                                .is_ok(),
+                                feasible.contains(&candidate),
+                                "population={population}, candidate={candidate:?}"
+                            );
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn person_hours_are_bounded_by_possible_mobile_loss_and_time() {
+        for (duration, hours, valid) in [
+            (Some(14400.0), 300.0, true),
+            (Some(14400.0), 10000.0, false),
+            (Some(0.0), 0.0, true),
+            (Some(0.0), 1.0, false),
+            (None, 1200.0, true),
+            (None, 1201.0, false),
+        ] {
+            let mut bundle = with_duration(fixture(), json!(duration), json!(duration));
+            let row = &mut bundle["tables"]["isolation_scenario"]["rows"][0];
+            row["conditional_person_hours_lower"] = json!(0);
+            row["conditional_person_hours_upper"] = json!(hours);
+            row["conditional_person_hours_lower_status"] = json!("estimated");
+            row["conditional_person_hours_upper_status"] = json!("estimated");
+            let result = crate::contracts::validate(&bundle);
+            if valid {
+                result.unwrap();
+            } else {
+                assert!(
+                    result
+                        .unwrap_err()
+                        .to_string()
+                        .contains("person-hours exceed mobile population and time support")
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn outage_duration_cannot_exceed_the_scenario_even_with_unknown_population() {
+        for missing in [false, true] {
+            for (seconds, valid) in [(57600.0, true), (57600.5, false)] {
+                let bundle = with_duration(
+                    if missing {
+                        missing_population_fixture()
+                    } else {
+                        fixture()
+                    },
+                    json!(seconds),
+                    json!(seconds),
+                );
+                let result = crate::contracts::validate(&bundle);
+                if valid {
+                    result.unwrap();
+                } else {
+                    assert!(
+                        result
+                            .unwrap_err()
+                            .to_string()
+                            .contains("outage duration exceeds scenario window")
+                    );
+                }
+            }
+        }
     }
 
     #[test]
