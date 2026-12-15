@@ -1,0 +1,25 @@
+{
+  "slice": "TRACK-02-PR-1",
+  "status": "resolved",
+  "date_local": "2026-12-15",
+  "review_url": "https://github.com/edithatogo/digitalequity/pull/4#discussion_r4924302493",
+  "finding": "Generic care-access validation allowed finite, unknown-route and unreachable diagnostic support to omit population and allowed an unknown union inconsistent with its marginals.",
+  "reproduction": "Known120 fixture with finite90, unknown_route0, unreachable0 and unknown30 was accepted before the new regression.",
+  "fix": "Require finite+unknown_route+unreachable=total; bound unknown union by its route/coverage marginals while allowing unknown coverage among known unreachable support.",
+  "checks": {
+    "negative_cases": 3,
+    "positive_unreachable_unknown_coverage_case": 1,
+    "focused_rust_contract_tests": 34
+  },
+  "before_log": {
+    "path": "/workspace/scratch/d26a21322449/track02-p1-route-partition-before.log",
+    "sha256": "934c192fea8f8da4df5da9dbc51a24118bc3d963f901f84c77c9fe87267ea882"
+  },
+  "after_log": {
+    "path": "/workspace/scratch/d26a21322449/track02-p1-route-partition-after.log",
+    "sha256": "25c0b5b787dce80dfaf2aaf0adf1f1835535f8a820316de1593e0ce82040d6d3"
+  },
+  "source_sha256": "73ba679a1718f4bb5d69eb2c2f1babbe2f67813517ed3bc9e241523a1cece9ed",
+  "scientific_estimator_changed": false,
+  "integration": "Final clean native outputs are subsequently revalidated with the strengthened guard; the final public pipeline uses the corrected clean binary."
+}

@@ -537,6 +537,15 @@ fn validate_care(bundle: &Value) -> Result<()> {
         let basis = origin["population_basis"]
             .as_str()
             .context("population basis required")?;
+        if basis == "source_count" && !population[basis].is_null() {
+            let count = population[basis]
+                .as_u64()
+                .context("care source count must be an exact integer")?;
+            ensure!(
+                count <= 9_007_199_254_740_991,
+                "care source count exceeds exact binary64 support"
+            );
+        }
         let weight = origin["sampling_weight"]
             .as_f64()
             .context("origin weight missing")?;
@@ -599,6 +608,20 @@ fn validate_care(bundle: &Value) -> Result<()> {
         ensure!(
             evaluable <= finite + 1e-8 && finite + unreachable <= total + 1e-8,
             "care access finite route denominator includes unknown or unreachable support"
+        );
+        let unknown_route = value("unknown_route_population")?;
+        let unknown_coverage = value("unknown_coverage_population")?;
+        ensure!(
+            close_number(finite + unknown_route + unreachable, total),
+            "care access route partition does not conserve mass"
+        );
+        // Unknown coverage can overlap either unknown routing or known
+        // unreachable support. Only finite routes with unknown coverage join
+        // the unknown-access category; do not turn unreachable into unknown.
+        ensure!(
+            unknown <= unknown_route + unknown_coverage + 1e-8
+                && unknown_coverage <= unknown + unreachable + 1e-8,
+            "care access unknown union contradicts its route/coverage marginals"
         );
         for field in [
             "unknown_route_population",
@@ -823,15 +846,25 @@ pub fn merge(bundle: &mut Value, name: &str, new_rows: Vec<Value>) -> Result<()>
         bundle["tables"][name] = json!({"rows":[]});
     }
     let old = bundle["tables"][name]["rows"].as_array_mut().unwrap();
+    // A road inventory can contain tens of thousands of rows. Index existing
+    // primary keys once; repeatedly scanning the growing vector is quadratic.
+    // Preserve exact-row idempotency and reject conflicting values as before.
+    let mut positions = BTreeMap::new();
+    for (index, row) in old.iter().enumerate() {
+        positions
+            .entry(key(row, &spec["primary_key"]))
+            .or_insert(index);
+    }
     for row in new_rows {
         validate_row(name, &row)?;
         let k = key(&row, &spec["primary_key"]);
-        if let Some(prior) = old.iter().find(|r| key(r, &spec["primary_key"]) == k) {
+        if let Some(index) = positions.get(&k) {
             ensure!(
-                *prior == row,
+                old[*index] == row,
                 "conflicting dependency or output row in {name}: {k}"
             );
         } else {
+            positions.insert(k, old.len());
             old.push(row);
         }
     }
@@ -951,6 +984,15 @@ mod tests {
     }
 
     #[test]
+    fn care_origin_cannot_round_an_oversized_native_integer() {
+        let mut bundle = care_fixture();
+        bundle["tables"]["population"]["rows"][0]["source_count"] =
+            json!(9_007_199_254_740_993_u64);
+        bundle["tables"]["care_origin"]["rows"][0]["population"] = json!(9_007_199_254_740_992_f64);
+        assert!(super::validate_care(&bundle).is_err());
+    }
+
+    #[test]
     fn care_population_partition_and_fractions_are_checked() {
         for (field, value) in [
             ("total_population", json!(121)),
@@ -961,6 +1003,53 @@ mod tests {
             bundle["tables"]["care_access"]["rows"][0][field] = value;
             assert!(super::validate_care(&bundle).is_err(), "{field}");
         }
+    }
+
+    #[test]
+    fn care_route_and_coverage_diagnostics_cannot_lose_unknown_mass() {
+        for changes in [
+            json!({"unknown_route_population":0,"unknown_coverage_population":0}),
+            json!({"finite_route_evaluable_population":100,"unknown_route_population":20,"unknown_coverage_population":0}),
+            json!({"unknown_coverage_population":50}),
+        ] {
+            let mut bundle = care_fixture();
+            for (field, value) in changes.as_object().unwrap() {
+                bundle["tables"]["care_access"]["rows"][0][field] = value.clone();
+            }
+            assert!(super::validate_care(&bundle).is_err(), "accepted {changes}");
+        }
+    }
+
+    #[test]
+    fn care_unreachable_can_overlap_unknown_coverage_without_becoming_unknown_route() {
+        let mut bundle = care_fixture();
+        let row = &mut bundle["tables"]["care_access"]["rows"][0];
+        for field in [
+            "finite_route_evaluable_population",
+            "joint_evaluable_population",
+            "joint_flagged_population",
+            "travel_only_population",
+            "coverage_only_population",
+            "neither_population",
+            "unknown_population",
+            "unknown_route_population",
+            "travel_concern_population",
+            "coverage_concern_population",
+        ] {
+            row[field] = json!(0);
+        }
+        for field in [
+            "total_population",
+            "unreachable_population",
+            "unknown_coverage_population",
+        ] {
+            row[field] = json!(10);
+        }
+        row["joint_fraction_evaluable"] = Value::Null;
+        row["joint_fraction_evaluable_status"] = json!("not_applicable");
+        row["joint_fraction_total"] = json!(0);
+        super::validate_row("care_access", row).unwrap();
+        super::validate_care(&bundle).unwrap();
     }
 
     #[test]
@@ -1006,6 +1095,35 @@ mod tests {
     #[test]
     fn connectivity_rows_compose_with_foundation() {
         validate(&connectivity_fixture()).unwrap();
+    }
+    #[test]
+    fn batched_dependency_merge_is_order_independent_and_idempotent() {
+        let fixture = connectivity_fixture();
+        let input = rows(&fixture, "connectivity_observation").to_vec();
+        let mut forward = empty_bundle();
+        merge(&mut forward, "connectivity_observation", input.clone()).unwrap();
+        let accepted = forward.clone();
+        merge(&mut forward, "connectivity_observation", input.clone()).unwrap();
+        assert_eq!(forward, accepted);
+        let mut reverse = empty_bundle();
+        for row in input.into_iter().rev() {
+            merge(
+                &mut reverse,
+                "connectivity_observation",
+                vec![row.clone(), row],
+            )
+            .unwrap();
+        }
+        assert_eq!(reverse, accepted);
+        let mut conflict = rows(&accepted, "connectivity_observation")[0].clone();
+        conflict["method_version"] = json!("conflicting-method-version");
+        assert!(
+            merge(&mut reverse, "connectivity_observation", vec![conflict])
+                .unwrap_err()
+                .to_string()
+                .contains("conflicting dependency")
+        );
+        assert_eq!(reverse, accepted);
     }
     #[test]
     fn connectivity_metadata_must_match_actual_types() {
