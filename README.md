@@ -3,11 +3,12 @@
 **Track 00 is complete:** the local Rust foundation imports bounded source data,
 validates provenance, writes canonical Parquet/GeoParquet and runs native offline
 OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. **Tracks 00–04 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. **Track 04 is complete, reviewed and archived:** accepted contracts, a bounded historical-fire importer, native exposure/conditional analysis and independently qualified local reports. Track 05 is in progress: its contracts are received and qualified; native imports, scenarios and reports retain their separate acceptance gates. Track 06 remains planned.
+passed on 15 December 2026. **Tracks 00–04 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. **Track 04 is complete, reviewed and archived:** accepted contracts, a bounded historical-fire importer, native exposure/conditional analysis and independently qualified local reports. **Track 05 is complete:** bounded building/terrain imports, frozen indoor entry-loss/allocation scenarios, independent native validation and attributable local reports. Calibrated service scores remain null because suitable indoor measurements are unavailable. Track 06 remains planned.
 
 - [Track 04 review fixes and archive](docs/reviews/track-04-archive-review.md)
 - [Track 04 completion and qualified local reports](docs/track-04-completion.md)
-- [Track 05 contract delivery](conductor/verification/track-05/p1-delivery.json)
+- [Track 05 completion and public pilot](docs/track-05-completion.md)
+- [Track 05 offline runtime](docs/indoor-runtime.md)
 - [Disaster CLI and reproducibility guide](docs/disaster-runtime.md)
 - [Admitted historical-fire source](docs/track-04-sources.md)
 - [Track 03 verified receiving delivery](conductor/verification/track-03-delivery-20261215.json)

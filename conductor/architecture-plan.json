@@ -232,8 +232,8 @@
       "conductor_track_id": "track_05_indoor_reception_20261214",
       "gap_id": "GAP-05",
       "title": "Terrain, buildings and indoor reception",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
       "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
       "pr_ids": [
@@ -253,7 +253,10 @@
         "SRC-G05-GEOSCAPE",
         "SRC-G05-ABS-STRD",
         "SRC-G05-ITU2109"
-      ]
+      ],
+      "completion_evidence": "verification/track-05-completion.json",
+      "lifecycle_status": "completed",
+      "review_status": "passed"
     },
     {
       "id": "TRACK-06",
@@ -940,7 +943,7 @@
       "id": "TRACK-05-PR-4",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-4: Validation and reproducible CLI report",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-05-PR-3"
       ],
@@ -948,6 +951,12 @@
       "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
       "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 4 \u2014 TRACK-05-PR-4: Validation and reproducible CLI report",
       "proposed_cli": [
+        "dhe indoor validate --manifest <path>",
+        "dhe indoor report --manifest <path>"
+      ],
+      "verification": "verification/track-05/p4-indoor-report.json",
+      "acceptance_status": "clean_native_scenario_integrity_and_reporting_passed",
+      "implemented_cli": [
         "dhe indoor validate --manifest <path>",
         "dhe indoor report --manifest <path>"
       ]

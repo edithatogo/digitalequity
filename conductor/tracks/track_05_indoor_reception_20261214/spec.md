@@ -1,6 +1,6 @@
 # TRACK-05 — Terrain, buildings and indoor reception
 
-Status: **[~] In progress — P1 contracts verified; native imports and later analytical slices in progress.** This is GAP-05. The accepted [P1 contract](../../../contracts/track-05/0.1.0/README.md) and [verification](../../verification/track-05/p1-indoor-contracts.json) distinguish implemented contracts from the remaining planned operations.
+Status: **[x] Completed — all four bounded implementation slices qualified.** This is GAP-05. The [completion report](../../../docs/track-05-completion.md) and [receipt](../../verification/track-05-completion.json) bind implementation to actual evidence. The original scenario-only acceptance remains in force: no empirical indoor adequacy calibration is asserted.
 
 ## Overview and research question
 
@@ -101,7 +101,7 @@ Join SA1 results to pinned assistance/chronic-condition/older-adult covariates a
 
 ## Functional and non-functional requirements
 
-- Planned CLI: `dhe indoor import --manifest <path>`, `dhe indoor scenarios --manifest <path>`, `dhe indoor validate --manifest <path>`, `dhe indoor report --manifest <path>`. These command names specify intended interfaces and are not runnable today.
+- Implemented CLI: `dhe indoor import --manifest <path>`, `dhe indoor scenarios --manifest <path>`, `dhe indoor validate --manifest <path>`, `dhe indoor report --manifest <path>`. Each requires the pinned runtime, `--offline` and a new `--output` directory; see the [runtime guide](../../../docs/indoor-runtime.md).
 - All computation is local/CLI; internet access is limited to authorized acquisition of pinned inputs. Offline reruns use the local content manifest, DuckDB Spatial/GDAL and Rust orchestration; no cloud GIS or LLM service is required.
 - A single shared importer/provenance mechanism is reused. No separate service, bespoke RF engine or general plugin framework is introduced without demonstrated need.
 - Every output includes source/model/scenario versions, evaluated support, assumptions, status and licences. Unknown construction, terrain or measurements remain explicit.
@@ -117,4 +117,4 @@ Join SA1 results to pinned assistance/chronic-condition/older-adult covariates a
 
 ## Out of scope
 
-No field study, individual health linkage, hidden handset tracking, raw data acquisition, package scaffolding, model fitting, fixture implementation or code is part of this turn. Nationwide calibrated indoor service estimates, precise construction-material inference and guaranteed telehealth readiness are not promised. Implementation begins only after the root architectural review gate.
+The 14 December architecture-only bootstrap restriction was superseded by architecture approval and the user’s subsequent explicit Track 05 implementation instruction. Bounded source admission, fixtures and code are now implemented and qualified. Field studies, individual health linkage, hidden handset tracking, nationwide calibrated indoor service estimates, precise construction-material inference and guaranteed telehealth readiness remain outside scope. Model fitting and empirical calibration were not performed.

@@ -1,6 +1,6 @@
 # TRACK-05 execution plan
 
-**[~] In progress.** Four ordered implementation slices are authorised. P1 contracts, P2 bounded native imports and P3 scenarios are verified; P4 independent validation and reporting are active. Track 04 review/archive PR #20 is merged with receiving checks passed. Follow [the shared workflow](../../workflow.md).
+**[x] Completed.** All four ordered implementation slices are verified. The accepted scenario-only outcome preserves null calibrated scores and unavailable empirical validation. Track 04 review/archive PR #20 is merged with receiving checks passed. Follow [the shared workflow](../../workflow.md).
 
 ## Phase 1 — TRACK-05-PR-1: Output contracts and fixture specification
 
@@ -42,11 +42,13 @@ P3 evidence: [clean native scenario qualification](../../verification/track-05/p
 
 **Depends on:** TRACK-05-PR-3. **Base:** PR-3. **Inputs:** scenario output, optional suitable indoor measurements and validation manifest. **Outputs:** validation receipt, status-qualified GeoParquet and local Markdown/HTML report.
 
-- [ ] Task: Specify spatial/temporal holdouts and joint endpoint requirements before using any measurements; distinguish reception evidence from proof of upload/latency.
-- [ ] Task: Implement planned `dhe indoor validate --manifest <path>` and `dhe indoor report --manifest <path>`; if data are unavailable, emit a scenario-only report with null calibrated scores.
-- [ ] Task: Compare justified allocation/attenuation scenarios and alternate thresholds; show rural support, uncertainty, ecological limits and affordability/device/fixed-broadband confounding.
-- [ ] Task: Verify an offline rerun from the frozen manifest reproduces normalized tables and report metrics; distinguish deterministic file requirements from permitted serialization differences.
-- [ ] Task: Phase Verification & Checkpoint — review claim wording, calibration status, source attribution and missing-data map; record command, toolchain, input/output hashes and reviewer disposition.
+- [x] Task: Specify spatial/temporal holdouts and joint endpoint requirements before using any measurements; distinguish reception evidence from proof of upload/latency.
+- [x] Task: Implement planned `dhe indoor validate --manifest <path>` and `dhe indoor report --manifest <path>`; if data are unavailable, emit a scenario-only report with null calibrated scores.
+- [x] Task: Compare justified allocation/attenuation scenarios and alternate thresholds; show rural support, uncertainty, ecological limits and affordability/device/fixed-broadband confounding.
+- [x] Task: Verify an offline rerun from the frozen manifest reproduces normalized tables and report metrics; distinguish deterministic file requirements from permitted serialization differences.
+- [x] Task: Phase Verification & Checkpoint — review claim wording, calibration status, source attribution and missing-data map; record command, toolchain, input/output hashes and reviewer disposition.
+
+P4 evidence: [clean independent validation/report qualification](../../verification/track-05/p4-indoor-report.json). Actual public and synthetic runs, source/support negatives, native nodata context, exact report/map replay and literal rendering passed. [Completion](../../../docs/track-05-completion.md) and [review](../../../docs/reviews/track-05-implementation-review.md) preserve the distinction between software integrity and empirical calibration.
 
 ## Rollout and rollback
 
@@ -54,4 +56,4 @@ Future PRs merge in order after their recorded gates. Start with a bounded pilot
 
 ## Foundation handoff — 15 December 2026
 
-TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track is now in progress. Terrain, buildings and empirical reception validation remain required; indoor performance is not established by outdoor coverage. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; all four bounded analytical slices are now verified complete. Terrain and building admission and the bounded scenario workflow are now verified; empirical reception validation remains unavailable and calibrated scores stay null. Indoor performance is not established by outdoor coverage. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).

@@ -154,12 +154,16 @@ struct IndoorJob {
 enum IndoorCommand {
     Import(IndoorJob),
     Scenarios(IndoorJob),
+    Validate(IndoorJob),
+    Report(IndoorJob),
 }
 
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
         "indoor-import" => dhe::indoor_import::run(ctx),
         "indoor-scenarios" => dhe::indoor_analysis::run(ctx),
+        "indoor-validate" => dhe::indoor_validate::run(ctx),
+        "indoor-report" => dhe::indoor_report::run(ctx),
         "abs-boundaries" => dhe::geography::run(ctx),
         "crosswalk" => dhe::geography::crosswalk(ctx),
         "abs-covariates" => dhe::covariates::run(ctx),
@@ -407,6 +411,8 @@ fn main_result() -> Result<Value> {
             let (job, operation) = match command {
                 IndoorCommand::Import(job) => (job, "indoor-import"),
                 IndoorCommand::Scenarios(job) => (job, "indoor-scenarios"),
+                IndoorCommand::Validate(job) => (job, "indoor-validate"),
+                IndoorCommand::Report(job) => (job, "indoor-report"),
             };
             run(&job.manifest, &job.output, &cli.runtime, Some(operation))
         }

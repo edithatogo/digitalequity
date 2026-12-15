@@ -1,7 +1,7 @@
 {
   "track_id": "track_05_indoor_reception_20261214",
   "type": "feature",
-  "status": "in_progress",
+  "status": "completed",
   "created_at": "2026-12-14T13:57:00Z",
   "updated_at": "2026-12-15",
   "description": "Terrain, buildings and indoor reception",
@@ -16,17 +16,16 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "partial",
+    "status": "passed",
     "completed_slices": [
       "TRACK-05-PR-1",
       "TRACK-05-PR-2",
-      "TRACK-05-PR-3"
+      "TRACK-05-PR-3",
+      "TRACK-05-PR-4"
     ],
-    "evidence": [
-      "../../verification/track-05/p1-indoor-contracts.json",
-      "../../verification/track-05/p2-indoor-imports.json",
-      "../../verification/track-05/p3-indoor-scenarios.json"
-    ]
+    "evidence": "../../verification/track-05-completion.json",
+    "empirical_calibration": "unavailable_no_admitted_joint_indoor_measurements",
+    "calibrated_score_available": false
   },
   "display_id": "TRACK-05",
   "gap_id": "GAP-05",
@@ -40,5 +39,5 @@
     "analytical_implementation_started": true
   },
   "implementation_authorization": "User requested completion of Track 05 using conductor-implement, following Track 04 review and archival.",
-  "active_slice": "TRACK-05-PR-4"
+  "active_slice": null
 }

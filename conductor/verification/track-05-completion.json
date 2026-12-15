@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-05",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "scope": "Four bounded source/contract/scenario/validation/report slices under the original scenario-only acceptance criteria",
+  "slices": [
+    {
+      "slice": "TRACK-05-PR-1",
+      "receipt": "verification/track-05/p1-indoor-contracts.json",
+      "sha256": "1503aab144950745099335c7d14f3463507b16cfbe771bc180ec802743134224"
+    },
+    {
+      "slice": "TRACK-05-PR-2",
+      "receipt": "verification/track-05/p2-indoor-imports.json",
+      "sha256": "3a54215f64dc9a00e21db32183acdc78cd3d6bb966a138b059434e2b4fcf5aa7"
+    },
+    {
+      "slice": "TRACK-05-PR-3",
+      "receipt": "verification/track-05/p3-indoor-scenarios.json",
+      "sha256": "eb0a45abc9b72b5afce271d7b29a135e6b5ea90b49e65cb1c2b2ab5c7ec2bb2f"
+    },
+    {
+      "slice": "TRACK-05-PR-4",
+      "receipt": "verification/track-05/p4-indoor-report.json",
+      "sha256": "4140af59a7ccf4f77160697e6209522e21711eda373400659e9e9744f7c810a7"
+    }
+  ],
+  "final_clean_code_commit": "1a37ee26f7c2d2885c48ca5e0b59758162d09630",
+  "final_clean_source_tree": "7fbf7cf33d916931204ee13c123f85b70284af22",
+  "final_clean_binary_sha256": "d3e32a080363bf376837603818846cc554070b828e813029dd6691193a44b2ae",
+  "build_source_dirty": false,
+  "checks": {
+    "rust_tests": 203,
+    "independent_python_tests": 214,
+    "general_rust_cli_parity_tests": 36,
+    "indoor_rust_cli_parity_tests": 34,
+    "indoor_contract_native_decisions": 60,
+    "native_import_controls": 30,
+    "inherited_native_runtime_regressions": 9,
+    "scenario_native_commands": 35,
+    "independent_model_vectors": 22,
+    "report_controls": 26,
+    "report_native_commands": 41
+  },
+  "population": {
+    "native_mesh_blocks": 16,
+    "observed_zero_mesh_blocks": 5,
+    "target_sa1s": 2,
+    "eligible_persons_per_scenario": 906,
+    "scenarios": 8,
+    "canonical_result_rows": 16
+  },
+  "empirical_calibration": "unavailable_no_admitted_joint_indoor_measurements",
+  "calibrated_score_available": false,
+  "human_checkpoint_acceptance_asserted": false,
+  "review": "../docs/reviews/track-05-implementation-review.md",
+  "track_lifecycle": "completed_not_archived",
+  "receiving_delivery": "Native completion is recorded before the final receiving merge. Exact receiving PR/head/merge and CI are added in the dated delivery receipt without rewriting these original acceptance identities.",
+  "remaining_research": [
+    "Independently admitted joint indoor measurements and prespecified holdouts before empirical calibration",
+    "Fresh asset/licence/coverage admission before geographical or source expansion",
+    "Source-supported occupancy/materials and any finer terrain before more detailed physical inference"
+  ],
+  "no_remaining_implementation_tasks_within_accepted_scope": true,
+  "path_base": "conductor/"
+}
