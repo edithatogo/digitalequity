@@ -2459,7 +2459,7 @@
             "pattern": "\\S",
             "x-sql-type": "TEXT"
           },
-          "minItems": 1,
+          "minItems": 0,
           "uniqueItems": true,
           "x-sql-type": "JSON"
         },
@@ -3479,6 +3479,9 @@
               },
               "failure_model_id": {
                 "type": "string"
+              },
+              "required_host_ids": {
+                "minItems": 1
               }
             }
           }

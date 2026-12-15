@@ -17,13 +17,17 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "p1_p2_completed_p3_in_progress",
+    "status": "p1_p2_p3_completed_p4_in_progress",
     "receipts": [
       "../../verification/track-04/p1-contracts.json",
-      "../../verification/track-04/p2-hazard-import.json"
+      "../../verification/track-04/p2-hazard-import.json",
+      "../../verification/track-04/p3-disaster-analysis.json"
     ],
     "commands": [
-      "dhe contracts validate --fixture disaster-continuity-small"
+      "dhe contracts validate --fixture disaster-continuity-small",
+      "dhe --runtime runtime.local.json --offline disaster import-hazard --job <job.json> --output <new-directory>",
+      "dhe --runtime runtime.local.json --offline disaster analyse --job <job.json> --output <new-directory>",
+      "dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json"
     ]
   },
   "display_id": "TRACK-04",
@@ -37,9 +41,11 @@
     "evidence": "../../verification/track-00-source-availability.json",
     "analytical_implementation_started": true
   },
-  "implementation_authorization": "User requested completion of Track04 using conductor-implement after Track03 review and archive; bounded source/contract preparation proceeds while final Track03 report gates run.",
+  "implementation_authorization": "User requested completion of Track04 using conductor-implement after Track03 review and archive. Implementation is underway with accepted P1/P2/P3 receipts; P4 reporting remains active.",
   "completed_slices": [
     "TRACK-04-PR-1",
-    "TRACK-04-PR-2"
-  ]
+    "TRACK-04-PR-2",
+    "TRACK-04-PR-3"
+  ],
+  "active_slice": "TRACK-04-PR-4"
 }

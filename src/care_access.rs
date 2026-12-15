@@ -528,7 +528,28 @@ fn facility_exclusion(
     p: &Parameters,
     as_of: NaiveDate,
 ) -> Result<Option<&'static str>> {
-    if row["service_type"] != p.service_type {
+    facility_exclusion_for_policy(
+        row,
+        &p.service_type,
+        as_of,
+        &p.opening_hours_policy,
+        p.freshness_max_days,
+    )
+}
+
+/// Shared facility policy; capability selection remains with the calling analysis.
+pub(crate) fn facility_exclusion_for_policy(
+    row: &Value,
+    service_type: &str,
+    as_of: NaiveDate,
+    opening_hours_policy: &str,
+    freshness_max_days: Option<u64>,
+) -> Result<Option<&'static str>> {
+    ensure!(
+        ["reported_status", "verified_24h"].contains(&opening_hours_policy),
+        "invalid facility opening-hours policy"
+    );
+    if row["service_type"] != service_type {
         return Ok(Some("service_type_mismatch"));
     }
     match row["operational_status"].as_str() {
@@ -550,7 +571,7 @@ fn facility_exclusion(
     if verified.is_some_and(|d| d > as_of) {
         return Ok(Some("verification_after_as_of"));
     }
-    if let Some(limit) = p.freshness_max_days {
+    if let Some(limit) = freshness_max_days {
         let Some(d) = verified else {
             return Ok(Some("unknown_verification_date"));
         };
@@ -558,7 +579,7 @@ fn facility_exclusion(
             return Ok(Some("stale_verification"));
         }
     }
-    if p.opening_hours_policy == "verified_24h" {
+    if opening_hours_policy == "verified_24h" {
         if row["operational_status"] != "open" {
             return Ok(Some("unverified_operational_status"));
         }
@@ -600,6 +621,20 @@ fn route_state(row: Option<&Value>, maximum_snap: f64) -> (RouteState, Option<&'
         Some("unreachable") if row["duration_s"].is_null() => (RouteState::Unreachable, None),
         _ => (RouteState::Unknown, Some("unknown_route_status")),
     }
+}
+
+/// Preserve the same unknown-snap, finite-duration and unreachable distinctions
+/// used by care access when a later track compares admitted route scenarios.
+pub(crate) fn route_outcome(
+    row: Option<&Value>,
+    maximum_snap: f64,
+) -> (String, Option<f64>, Option<&'static str>) {
+    let (state, reason) = route_state(row, maximum_snap);
+    let duration = match state {
+        RouteState::Finite(value) => Some(value),
+        _ => None,
+    };
+    (route_name(state).to_owned(), duration, reason)
 }
 
 fn route_name(state: RouteState) -> &'static str {
