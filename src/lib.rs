@@ -29,6 +29,7 @@ pub mod outcomes_analysis;
 pub mod outcomes_contracts;
 pub mod outcomes_import;
 pub mod outcomes_panel;
+pub mod outcomes_report;
 pub mod radio;
 pub mod route;
 pub mod runtime;
