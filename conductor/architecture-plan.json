@@ -264,8 +264,8 @@
       "conductor_track_id": "track_06_intervention_outcomes_20261214",
       "gap_id": "GAP-06",
       "title": "Infrastructure intervention and health outcomes",
-      "status": "planned",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_06_intervention_outcomes_20261214/spec.md",
       "plan_path": "tracks/track_06_intervention_outcomes_20261214/plan.md",
       "pr_ids": [
@@ -292,7 +292,8 @@
         "SRC-G06-MBS-GEOGRAPHY",
         "METHOD-G06-CS",
         "METHOD-G06-SA"
-      ]
+      ],
+      "lifecycle_status": "active"
     }
   ],
   "pull_request_slices": [
@@ -966,7 +967,7 @@
       "id": "TRACK-06-PR-1",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-1: Panel and estimand contracts",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-00-PR-1"
       ],
@@ -975,13 +976,15 @@
       "inputs_outputs_reference": "tracks/track_06_intervention_outcomes_20261214/plan.md \u2014 1 \u2014 TRACK-06-PR-1: Panel and estimand contracts",
       "proposed_cli": [
         "dhe outcomes"
-      ]
+      ],
+      "verification_receipt": "verification/track-06/p1-contracts.json",
+      "acceptance_status": "contracts_and_independent_cli_parity_passed"
     },
     {
       "id": "TRACK-06-PR-2",
       "track_id": "TRACK-06",
       "title": "TRACK-06-PR-2: Bounded imports and comparable panels",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-06-PR-1",
         "TRACK-00-PR-2",

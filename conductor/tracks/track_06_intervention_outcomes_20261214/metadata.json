@@ -1,9 +1,9 @@
 {
   "track_id": "track_06_intervention_outcomes_20261214",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-14T13:57:00Z",
-  "updated_at": "2026-12-14T14:40:28.509839+00:00",
+  "updated_at": "2026-12-15",
   "description": "Infrastructure intervention and health outcomes",
   "repositories": [
     "."
@@ -16,18 +16,32 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "not_run",
-    "commands": []
+    "status": "partial",
+    "completed_slices": [
+      "TRACK-06-PR-1"
+    ],
+    "evidence": [
+      "../../verification/track-06/p1-contracts.json"
+    ],
+    "commands": [
+      "cargo test --locked --offline --lib",
+      "cargo fmt --all -- --check",
+      "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "python -m unittest discover -s tests -p test_outcomes_contracts.py",
+      "DHE_BINARY=<qualified-binary> python tools/check_outcomes_contracts.py --output <receipt>"
+    ]
   },
   "display_id": "TRACK-06",
   "gap_id": "GAP-06",
   "planned_pr_count": 4,
   "architecture_status": "approved",
-  "implementation_started": false,
+  "implementation_started": true,
   "foundation_handoff": {
     "status": "completed",
     "date_local": "2026-12-15",
     "evidence": "../../verification/track-00-source-availability.json",
-    "analytical_implementation_started": false
-  }
+    "analytical_implementation_started": true
+  },
+  "implementation_authorization": "User requested complete Track06 with conductor-implement following Track05 review and archival.",
+  "active_slice": "TRACK-06-PR-2"
 }

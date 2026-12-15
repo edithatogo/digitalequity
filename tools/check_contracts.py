@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import argparse
+from copy import deepcopy
 from collections import defaultdict
 from datetime import datetime, timezone
 from functools import lru_cache
@@ -104,6 +105,18 @@ def absolute_uri(value):
 def contract():
     schema = load_json(ROOT / "contracts/0.1.0/schema.json")
     catalogue = load_json(ROOT / "contracts/0.1.0/catalogue.json")["tables"]
+    extension = load_json(ROOT / "contracts/track-06/0.1.0/schema.json")
+    extension_catalogue = load_json(ROOT / "contracts/track-06/0.1.0/catalogue.json")["tables"]
+    if set(extension["$defs"]) & set(schema["$defs"]):
+        raise ValueError("Track 06 must not replace a shared definition")
+    schema["$defs"].update(extension["$defs"])
+    for name, table in extension_catalogue.items():
+        envelope = deepcopy(schema["properties"]["tables"]["properties"]["population"])
+        envelope["properties"]["rows"]["items"] = {"$ref": f"#/$defs/{name}"}
+        schema["properties"]["tables"]["properties"][name] = envelope
+        schema["$defs"]["run_output"]["properties"]["table"]["enum"].append(name)
+        schema["$defs"]["run_manifest"]["properties"]["contract_versions"]["propertyNames"]["enum"].append(name)
+        catalogue[name] = table
     Draft202012Validator.check_schema(schema)
     # An explicit empty registry never retrieves external references. All contract
     # references are embedded; checking a format does not contact its URI.

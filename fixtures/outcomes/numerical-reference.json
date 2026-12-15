@@ -1,0 +1,68 @@
+{
+  "schema_version": "outcomes-arithmetic-reference-1",
+  "qualification_kind": "synthetic_arithmetic",
+  "production_inference_qualified": false,
+  "periods": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "untreated_trend_per_period": 10,
+  "groups": [
+    {
+      "unit": "C",
+      "cohort": null,
+      "values": [
+        100,
+        110,
+        120,
+        130
+      ]
+    },
+    {
+      "unit": "A",
+      "cohort": 2,
+      "values": [
+        80,
+        90,
+        95,
+        102
+      ]
+    },
+    {
+      "unit": "B",
+      "cohort": 3,
+      "values": [
+        60,
+        70,
+        80,
+        83
+      ]
+    }
+  ],
+  "expected_group_time_att": [
+    {
+      "cohort": "A",
+      "time": 2,
+      "effect": -5
+    },
+    {
+      "cohort": "A",
+      "time": 3,
+      "effect": -8
+    },
+    {
+      "cohort": "B",
+      "time": 3,
+      "effect": -7
+    }
+  ],
+  "event_zero_equal_cohort_weight_effect": -6,
+  "production_window_gate": {
+    "minimum_pre_periods": 3,
+    "minimum_post_periods": 2,
+    "tiny_fixture_satisfies_gate": false
+  },
+  "method": "Hand calculation: treated change from final preperiod minus the same-period never-treated control change. Arithmetic only; no estimated variance or causal permission."
+}

@@ -1,0 +1,22 @@
+{
+  "design_id": "synthetic-window-gate-v1",
+  "qualification_kind": "production",
+  "area_type": "SA3",
+  "geography_version": "ASGS2021",
+  "outcome_id": "synthetic_rate",
+  "outcome_definition_version": "synthetic-rate-v1",
+  "measure_type": "crude_rate",
+  "subgroup_id": "all_persons_v1",
+  "exposure_definition_version": "synthetic-commissioning-v1",
+  "network_scope_id": "outcomes-scope:2b7910e7cffa23c22410010a504c29680019174dadb0c78f6374dc3ba3e0c19b",
+  "event_time_unit": "years",
+  "estimand_id": "ATT",
+  "minimum_pre_periods": 3,
+  "minimum_post_periods": 2,
+  "control_rule": "never_treated",
+  "anticipation_periods": 0,
+  "covariates": [],
+  "assumptions": [
+    "This toy panel is insufficient for production windows and has no qualified inference."
+  ]
+}

@@ -1,6 +1,6 @@
 # TRACK-06 — Infrastructure interventions and health outcomes
 
-Status: **[ ] Planned — architecture approved; track implementation planned.** This is GAP-06. All contracts, estimators, commands and fixtures below are future specifications; this bootstrap performs no data acquisition or analysis.
+Status: **[~] In progress — implementation authorised 15 December 2026.** This is GAP-06. P1 contracts and fixtures are qualified; later phases retain their own implementation and scientific gates. The requirements below originated in the architecture-approved bootstrap.
 
 ## Overview and research question
 
@@ -130,4 +130,4 @@ Additional fixtures must reject funding-only dates as actual commissioning, pres
 
 ## Out of scope
 
-No patient-level linkage, restricted records, tower-site verification contact, new paid access, raw-data download, code, statistical fitting or implemented fixtures in this bootstrap. No guarantee that all requested outcome/geography combinations admit causal inference. Human architectural approval precedes implementation.
+No patient-level linkage, restricted records, tower-site verification contact or new paid access. The user authorised bounded source acquisition, code, fixtures and qualified local fitting on 15 December 2026. Original source assets and analytical outputs remain outside Git. No guarantee that all requested outcome/geography combinations admit causal inference. The existing architectural approval remains in force.
