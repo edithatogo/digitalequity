@@ -1,4 +1,7 @@
 pub mod classification;
+pub mod connectivity_compare;
+pub mod connectivity_import;
+pub mod connectivity_report;
 pub mod contracts;
 pub mod covariates;
 pub mod coverage;

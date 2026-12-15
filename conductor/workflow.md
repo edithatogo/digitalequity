@@ -44,7 +44,7 @@ Every source release records its exact licence/terms URL, archived terms checksu
 
 ABS public statistical products generally use CC-BY with exceptions; verify each product. ACMA RRL has bespoke terms and restrictions concerning natural-person client information; ingest only the necessary technical site/transmitter fields. PHIDU uses CC BY-NC-SA 3.0 AU, Ookla open data CC BY-NC-SA 4.0 and OSM ODbL. NHSD and Geoscape require separate terms/access. See the [source register](./sources.md).
 
-The future export command computes an input-licence provenance report and permits redistribution only where the resulting use is supported. Keep incompatible or restricted derivatives separate; a manifest does not erase share-alike or noncommercial obligations. Repository code/document licensing is a separate future decision. Public raw snapshots and derived outputs remain outside Git. Small synthetic fixtures and acceptance receipts are versioned.
+The Track 01 report command computes an input-licence provenance report and permits numeric or geometry redistribution only where the resulting use is supported. Keep incompatible or restricted derivatives separate; a manifest does not erase share-alike or noncommercial obligations. Repository code/document licensing is a separate future decision. Public raw snapshots and derived outputs remain outside Git. Small synthetic fixtures and acceptance receipts are versioned.
 
 ## Research validity and disclosure
 

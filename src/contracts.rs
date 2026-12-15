@@ -3,6 +3,7 @@ use anyhow::{Context, Result, ensure};
 use serde::de::{self, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value, json};
+use sha2::{Digest, Sha256};
 use std::{
     collections::{BTreeMap, BTreeSet},
     fmt, fs,
@@ -10,26 +11,187 @@ use std::{
     sync::OnceLock,
 };
 
+pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverage_discrepancy"];
+
 pub fn schema() -> &'static Value {
     static VALUE: OnceLock<Value> = OnceLock::new();
     VALUE.get_or_init(|| {
-        serde_json::from_str(include_str!("../contracts/0.1.0/schema.json")).unwrap()
+        let mut shared: Value =
+            serde_json::from_str(include_str!("../contracts/0.1.0/schema.json")).unwrap();
+        let extension: Value = serde_json::from_str(include_str!(
+            "../contracts/track-01/0.1.0/schema.json"
+        ))
+        .unwrap();
+        for (name, definition) in extension["$defs"].as_object().unwrap() {
+            assert!(shared["$defs"].get(name).is_none(), "extension replaces a shared definition");
+            shared["$defs"][name] = definition.clone();
+        }
+        for name in CONNECTIVITY_TABLES {
+            let mut envelope = shared["properties"]["tables"]["properties"]["area"].clone();
+            envelope["properties"]["rows"]["items"] = json!({"$ref":format!("#/$defs/{name}")});
+            let kinds = allowed_geometry_types(name).expect("spatial connectivity contract");
+            let geometry_types = &mut envelope["properties"]["geo"]["properties"]["columns"]
+                ["properties"]["geometry"]["properties"]["geometry_types"];
+            *geometry_types = if catalogue()["tables"][name]["geometry_type"].is_array() {
+                json!({"type":"array","items":{"type":"string","enum":kinds},"uniqueItems":true})
+            } else {
+                json!({"type":"array","const":kinds})
+            };
+            shared["properties"]["tables"]["properties"][name] = envelope;
+            shared["$defs"]["run_output"]["properties"]["table"]["enum"]
+                .as_array_mut().unwrap().push(json!(name));
+            shared["$defs"]["run_manifest"]["properties"]["contract_versions"]
+                ["propertyNames"]["enum"]
+                .as_array_mut().unwrap().push(json!(name));
+        }
+        shared
     })
 }
 pub fn catalogue() -> &'static Value {
     static VALUE: OnceLock<Value> = OnceLock::new();
     VALUE.get_or_init(|| {
-        serde_json::from_str(include_str!("../contracts/0.1.0/catalogue.json")).unwrap()
+        let mut shared: Value =
+            serde_json::from_str(include_str!("../contracts/0.1.0/catalogue.json")).unwrap();
+        let extension: Value =
+            serde_json::from_str(include_str!("../contracts/track-01/0.1.0/catalogue.json"))
+                .unwrap();
+        for (name, table) in extension["tables"].as_object().unwrap() {
+            assert!(
+                shared["tables"].get(name).is_none(),
+                "extension replaces a shared table"
+            );
+            shared["tables"][name] = table.clone();
+        }
+        shared
     })
 }
+
+pub fn allowed_geometry_types(name: &str) -> Option<Vec<String>> {
+    let kinds = &catalogue()["tables"][name]["geometry_type"];
+    if let Some(kind) = kinds.as_str() {
+        Some(vec![kind.to_owned()])
+    } else {
+        kinds.as_array().map(|array| {
+            array
+                .iter()
+                .map(|v| v.as_str().expect("geometry type string").to_owned())
+                .collect()
+        })
+    }
+}
+
+// Only the standard 2D WKB type header is inspected here. Geometry parsing,
+// topology, coordinate dimensions and finite extents remain native operations.
+pub fn wkb_geometry_type(geometry: &str) -> Result<&'static str> {
+    let header = hex::decode(geometry.get(..10).context("short WKB type header")?)?;
+    let bytes: [u8; 4] = header[1..5].try_into().unwrap();
+    let code = match header[0] {
+        0 => u32::from_be_bytes(bytes),
+        1 => u32::from_le_bytes(bytes),
+        _ => anyhow::bail!("invalid WKB byte order"),
+    };
+    match code {
+        1 => Ok("Point"),
+        2 => Ok("LineString"),
+        3 => Ok("Polygon"),
+        4 => Ok("MultiPoint"),
+        5 => Ok("MultiLineString"),
+        6 => Ok("MultiPolygon"),
+        7 => Ok("GeometryCollection"),
+        _ => anyhow::bail!("nonstandard or non-2D WKB type header"),
+    }
+}
+
+pub fn actual_geometry_types(name: &str, rows: &[Value]) -> Result<Vec<String>> {
+    let allowed = allowed_geometry_types(name).context("nonspatial table has no geometry types")?;
+    let mut actual = BTreeSet::new();
+    for row in rows {
+        if let Some(geometry) = row["geometry"].as_str() {
+            let kind = wkb_geometry_type(geometry)?;
+            ensure!(
+                allowed.iter().any(|allowed| allowed == kind),
+                "{name}: disallowed geometry type {kind}"
+            );
+            actual.insert(kind.to_owned());
+        }
+    }
+    Ok(actual.into_iter().collect())
+}
+
+fn geometry_metadata(kinds: Vec<String>) -> Value {
+    json!({"version":"1.1.0","primary_column":"geometry","columns":{"geometry":{
+        "encoding":"WKB","geometry_types":kinds,
+        "crs":serde_json::from_str::<Value>(include_str!("../contracts/0.1.0/crs/7844.projjson")).unwrap()
+    }}})
+}
+
+// An empty mixed-type table has no known emitted types. Scalar foundation
+// contracts retain their original fixed metadata, including nullable tables.
 pub fn geo(name: &str) -> Option<Value> {
-    let kind = catalogue()["tables"][name]["geometry_type"].as_str()?;
-    Some(
-        json!({"version":"1.1.0","primary_column":"geometry","columns":{"geometry":{
-            "encoding":"WKB","geometry_types":[kind],
-            "crs":serde_json::from_str::<Value>(include_str!("../contracts/0.1.0/crs/7844.projjson")).unwrap()
-        }}}),
-    )
+    allowed_geometry_types(name).map(|kinds| {
+        geometry_metadata(if catalogue()["tables"][name]["geometry_type"].is_array() {
+            vec![]
+        } else {
+            kinds
+        })
+    })
+}
+
+pub fn geo_for_rows(name: &str, rows: &[Value]) -> Result<Option<Value>> {
+    let Some(allowed) = allowed_geometry_types(name) else {
+        return Ok(None);
+    };
+    let actual = actual_geometry_types(name, rows)?;
+    Ok(Some(geometry_metadata(
+        if catalogue()["tables"][name]["geometry_type"].is_array() {
+            actual
+        } else {
+            allowed
+        },
+    )))
+}
+
+fn validate_geometry_metadata(name: &str, table: &Value) -> Result<()> {
+    let Some(mut expected) = geo_for_rows(name, table["rows"].as_array().unwrap())? else {
+        return Ok(());
+    };
+    if catalogue()["tables"][name]["geometry_type"].is_array() {
+        let actual: BTreeSet<_> = expected["columns"]["geometry"]["geometry_types"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v.as_str().unwrap())
+            .collect();
+        let declared: BTreeSet<_> = table["geo"]["columns"]["geometry"]["geometry_types"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|v| v.as_str().unwrap())
+            .collect();
+        ensure!(
+            actual == declared,
+            "{name}: geometry metadata does not match actual WKB types"
+        );
+        // GeoParquet type lists are sets; emission is sorted, but input order is
+        // immaterial once uniqueness and exact membership have been checked.
+        expected["columns"]["geometry"]["geometry_types"] =
+            table["geo"]["columns"]["geometry"]["geometry_types"].clone();
+    }
+    ensure!(
+        table["geo"] == expected,
+        "{name}: complete GeoParquet CRS metadata mismatch"
+    );
+    Ok(())
+}
+
+pub fn contract_versions(bundle: &Value) -> Value {
+    let mut versions = json!({"shared":"0.1.0"});
+    for name in CONNECTIVITY_TABLES {
+        if bundle["tables"].get(name).is_some() {
+            versions[name] = json!("0.1.0");
+        }
+    }
+    versions
 }
 pub fn empty_bundle() -> Value {
     json!({"schema_version":"0.1.0","bundle_kind":"canonical","tables":{}})
@@ -124,12 +286,24 @@ pub fn validate(bundle: &Value) -> Result<()> {
     };
     for (name, table) in tables {
         let spec = &catalogue()["tables"][name];
+        validate_geometry_metadata(name, table)?;
         let mut seen = BTreeSet::new();
+        let unique_keys = spec["unique_keys"]
+            .as_array()
+            .map(Vec::as_slice)
+            .unwrap_or(&[]);
+        let mut unique_seen = vec![BTreeSet::new(); unique_keys.len()];
         for row in table["rows"].as_array().unwrap() {
             ensure!(
                 seen.insert(key(row, &spec["primary_key"])),
                 "{name}: duplicate primary key"
             );
+            for (fields, seen) in unique_keys.iter().zip(unique_seen.iter_mut()) {
+                ensure!(
+                    seen.insert(key(row, fields)),
+                    "{name}: duplicate natural key {fields}"
+                );
+            }
             for fk in spec["foreign_keys"].as_array().unwrap() {
                 let values: Vec<_> = fk["fields"]
                     .as_array()
@@ -157,21 +331,31 @@ pub fn validate(bundle: &Value) -> Result<()> {
                 );
             }
             if name != "source_release" && name != "run_manifest" {
-                if let Some(id) = row["source_release_id"].as_str() {
-                    ensure!(
-                        eligible(id),
-                        "{name}: source is not an eligible verified asset"
-                    );
+                for source_field in ["source_release_id", "coverage_source_release_id"] {
+                    if let Some(id) = row[source_field].as_str() {
+                        ensure!(
+                            eligible(id),
+                            "{name}: {source_field} is not an eligible verified asset"
+                        );
+                    }
                 }
                 if let Some(run) = row["run_id"].as_str().and_then(|id| runs.get(id)) {
                     let inputs = run["inputs"].as_array().unwrap();
                     ensure!(!inputs.is_empty(), "run has no inputs");
-                    if !row["source_release_id"].is_null() {
+                    for source_field in ["source_release_id", "coverage_source_release_id"] {
+                        if !row[source_field].is_null() {
+                            ensure!(
+                                inputs
+                                    .iter()
+                                    .any(|i| i["source_release_id"] == row[source_field]),
+                                "{name}: {source_field} absent from run provenance"
+                            );
+                        }
+                    }
+                    if CONNECTIVITY_TABLES.contains(&name.as_str()) {
                         ensure!(
-                            inputs
-                                .iter()
-                                .any(|i| i["source_release_id"] == row["source_release_id"]),
-                            "{name}: row source absent from run provenance"
+                            run["contract_versions"][name] == "0.1.0",
+                            "{name}: run does not declare the owned contract version"
                         );
                     }
                 }
@@ -205,6 +389,15 @@ pub fn validate(bundle: &Value) -> Result<()> {
         }
     }
     for run in runs.values() {
+        for output in run["outputs"].as_array().unwrap() {
+            let table = output["table"].as_str().unwrap();
+            if CONNECTIVITY_TABLES.contains(&table) {
+                ensure!(
+                    run["contract_versions"][table] == "0.1.0",
+                    "{table}: output contract version is not declared"
+                );
+            }
+        }
         let ids: BTreeSet<_> = run["inputs"]
             .as_array()
             .unwrap()
@@ -308,6 +501,193 @@ pub fn validate(bundle: &Value) -> Result<()> {
             );
         }
     }
+    validate_connectivity(bundle, &runs)?;
+    Ok(())
+}
+
+fn close_number(a: f64, b: f64) -> bool {
+    (a - b).abs() <= 1e-9 * a.abs().max(b.abs()).max(1.0)
+}
+
+fn validate_connectivity(bundle: &Value, runs: &BTreeMap<&str, &Value>) -> Result<()> {
+    for row in rows(bundle, "connectivity_observation") {
+        for smaller in ["n_devices", "n_independent_units"] {
+            if let (Some(n), Some(tests)) = (row[smaller].as_u64(), row["n_tests"].as_u64()) {
+                ensure!(
+                    n <= tests,
+                    "connectivity observation: {smaller} exceeds test count"
+                );
+            }
+        }
+    }
+    for row in rows(bundle, "coverage_discrepancy") {
+        if !row["coverage_source_release_id"].is_null() {
+            ensure!(
+                rows(bundle, "coverage_prediction")
+                    .iter()
+                    .any(|prediction| {
+                        prediction["source_release_id"] == row["coverage_source_release_id"]
+                            && prediction["coverage_regime"] == row["coverage_regime"]
+                            && prediction["model_version"] == row["map_model_id"]
+                            && prediction["map_reference_date"] == row["map_reference_date"]
+                    }),
+                "discrepancy coverage tuple is absent from admitted prediction metadata"
+            );
+        }
+        let scenario_hash = hex::encode(Sha256::digest(serde_json::to_vec(
+            &row["threshold_scenario"],
+        )?));
+        ensure!(
+            row["scenario_hash"] == scenario_hash,
+            "discrepancy scenario hash mismatch"
+        );
+        let numerator = row["numerator"].as_f64();
+        let evaluated = row["evaluated_denominator"].as_f64();
+        let unknown = row["unknown_denominator"].as_f64();
+        let total = row["total_denominator"].as_f64();
+        let value = row["value"].as_f64();
+        if let (Some(evaluated), Some(unknown), Some(total)) = (evaluated, unknown, total) {
+            ensure!(
+                close_number(evaluated + unknown, total),
+                "discrepancy denominator mass is not conserved"
+            );
+        }
+        if let (Some(numerator), Some(evaluated)) = (numerator, evaluated) {
+            ensure!(
+                numerator <= evaluated || close_number(numerator, evaluated),
+                "discrepancy numerator exceeds evaluated denominator"
+            );
+        }
+        let metric = row["metric_id"].as_str().unwrap();
+        if let Some(value) = value {
+            let numerator = numerator.context("numeric discrepancy needs a numeric numerator")?;
+            match metric {
+                "observed_test_failure_fraction" | "population_weighted_screening_exposure" => {
+                    let evaluated =
+                        evaluated.context("numeric fraction needs evaluated support")?;
+                    ensure!(
+                        evaluated > 0.0 && close_number(value, numerator / evaluated),
+                        "discrepancy fraction differs from numerator/evaluated denominator"
+                    );
+                }
+                "mean_tile_threshold_flag" | "audit_nonalignment_length" => {
+                    ensure!(
+                        close_number(value, numerator),
+                        "discrepancy flag/length differs from numerator"
+                    );
+                }
+                _ => unreachable!("schema enumerates metric IDs"),
+            }
+        }
+        if metric == "observed_test_failure_fraction" {
+            if let (Some(total), Some(tests)) = (total, row["n_tests"].as_f64()) {
+                ensure!(
+                    total <= tests || close_number(total, tests),
+                    "discrepancy eligible tests exceed all test count"
+                );
+            }
+            if value.is_some() {
+                let run = runs[row["run_id"].as_str().unwrap()];
+                let minimum = run["parameters"]["minimum_independent_units"]
+                    .as_u64()
+                    .unwrap_or(20);
+                ensure!(
+                    minimum >= 2
+                        && row["n_independent_units"]
+                            .as_u64()
+                            .is_some_and(|n| n >= minimum),
+                    "individual fraction lacks the declared minimum independent support"
+                );
+            }
+        }
+        let excluded = row["exclusion_counts"]
+            .as_object()
+            .unwrap()
+            .values()
+            .try_fold(0_u64, |sum, count| {
+                sum.checked_add(count.as_u64().unwrap())
+                    .context("exclusion count overflow")
+            })?;
+        if let Some(observations) = row["n_observations"].as_u64() {
+            ensure!(
+                excluded <= observations,
+                "exclusion counts exceed admitted native observations"
+            );
+        }
+        if let (Some(independent), Some(tests)) =
+            (row["n_independent_units"].as_u64(), row["n_tests"].as_u64())
+        {
+            ensure!(independent <= tests, "independent count exceeds test count");
+        }
+        if let (Some(lower), Some(upper)) = (
+            row["uncertainty_lower"].as_f64(),
+            row["uncertainty_upper"].as_f64(),
+        ) {
+            ensure!(
+                lower <= upper,
+                "discrepancy uncertainty interval is reversed"
+            );
+        }
+        if row["uncertainty_status"] == "available" {
+            ensure!(
+                metric == "observed_test_failure_fraction" && value.is_some(),
+                "only estimable individual-test fractions have a sampling interval"
+            );
+            let run = runs[row["run_id"].as_str().unwrap()];
+            let minimum = run["parameters"]["minimum_independent_units"]
+                .as_u64()
+                .unwrap_or(20);
+            ensure!(
+                minimum >= 2
+                    && row["n_independent_units"]
+                        .as_u64()
+                        .is_some_and(|n| n >= minimum),
+                "uncertainty lacks the declared minimum independent support"
+            );
+            let config = &run["parameters"]["uncertainty"];
+            ensure!(
+                config["method"] == "cluster_bootstrap"
+                    && config["replicates"].as_u64().is_some_and(|n| n >= 2)
+                    && config["seed"].as_u64().is_some()
+                    && config["confidence_level"] == row["confidence_level"],
+                "uncertainty configuration is missing from run provenance"
+            );
+        }
+        // This is a conservative provenance bound, not a reconstruction of a
+        // spatial estimator. Actual selection/evaluable-cluster support is
+        // qualified by the native comparison engine. It still prevents two
+        // repeated tests being counted as two independent known clusters when
+        // the corresponding source lineage supplies only one qualified cluster.
+        // A grouping label cannot upgrade explicitly unknown independence.
+        if metric == "observed_test_failure_fraction" {
+            let candidates: Vec<_> = rows(bundle, "connectivity_observation")
+                .iter()
+                .filter(|observation| {
+                    observation["evidence_kind"] == "individual_test"
+                        && observation["source_release_id"] == row["source_release_id"]
+                        && observation["method_id"] == row["method_id"]
+                        && observation["method_version"] == row["method_version"]
+                })
+                .collect();
+            if !candidates.is_empty() {
+                let clusters: BTreeSet<_> = candidates
+                    .iter()
+                    .filter(|r| {
+                        r["n_independent_units"] == 1
+                            && r["n_independent_units_status"] == "observed"
+                            && r["cluster_id"].is_string()
+                    })
+                    .map(|r| r["cluster_id"].as_str().unwrap())
+                    .collect();
+                if let Some(independent) = row["n_independent_units"].as_u64() {
+                    ensure!(
+                        independent <= clusters.len() as u64,
+                        "independent count exceeds qualified source clusters"
+                    );
+                }
+            }
+        }
+    }
     Ok(())
 }
 pub fn merge(bundle: &mut Value, name: &str, new_rows: Vec<Value>) -> Result<()> {
@@ -315,9 +695,6 @@ pub fn merge(bundle: &mut Value, name: &str, new_rows: Vec<Value>) -> Result<()>
     ensure!(spec.is_object(), "unknown canonical table {name}");
     if bundle["tables"].get(name).is_none() {
         bundle["tables"][name] = json!({"rows":[]});
-        if let Some(g) = geo(name) {
-            bundle["tables"][name]["geo"] = g;
-        }
     }
     let old = bundle["tables"][name]["rows"].as_array_mut().unwrap();
     for row in new_rows {
@@ -333,6 +710,10 @@ pub fn merge(bundle: &mut Value, name: &str, new_rows: Vec<Value>) -> Result<()>
         }
     }
     old.sort_by_key(|r| key(r, &spec["primary_key"]));
+    let geometry = geo_for_rows(name, old)?;
+    if let Some(geometry) = geometry {
+        bundle["tables"][name]["geo"] = geometry;
+    }
     Ok(())
 }
 
@@ -413,6 +794,284 @@ pub fn read_json(path: &Path) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    fn connectivity_fixture() -> Value {
+        let mut b = parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap();
+        let extension = parse_json(include_str!("../fixtures/connectivity/minimal.json")).unwrap();
+        for (name, table) in extension["tables"].as_object().unwrap() {
+            b["tables"][name] = table.clone();
+        }
+        b["tables"]["run_manifest"]["rows"][0]["contract_versions"]["connectivity_observation"] =
+            json!("0.1.0");
+        b["tables"]["run_manifest"]["rows"][0]["contract_versions"]["coverage_discrepancy"] =
+            json!("0.1.0");
+        b["tables"]["run_manifest"]["rows"][0]["parameters"]["minimum_independent_units"] =
+            json!(2);
+        b
+    }
+    #[test]
+    fn connectivity_rows_compose_with_foundation() {
+        validate(&connectivity_fixture()).unwrap();
+    }
+    #[test]
+    fn connectivity_metadata_must_match_actual_types() {
+        let mut b = connectivity_fixture();
+        b["tables"]["connectivity_observation"]["geo"]["columns"]["geometry"]["geometry_types"] =
+            json!(["Point", "MultiPolygon"]);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("actual WKB types")
+        );
+    }
+    #[test]
+    fn complete_crs_definition_is_checked() {
+        let mut b = connectivity_fixture();
+        b["tables"]["connectivity_observation"]["geo"]["columns"]["geometry"]["crs"]["name"] =
+            json!("GDA94");
+        assert!(validate(&b).is_err());
+    }
+    #[test]
+    fn mixed_metadata_is_recomputed_on_every_merge() {
+        let fixture = connectivity_fixture();
+        let point = rows(&fixture, "connectivity_observation")[0].clone();
+        let polygon = rows(&fixture, "connectivity_observation")
+            .iter()
+            .find(|r| r["evidence_kind"] == "tile_aggregate")
+            .unwrap()
+            .clone();
+        let mut bundle = empty_bundle();
+        merge(&mut bundle, "connectivity_observation", vec![polygon]).unwrap();
+        assert_eq!(
+            bundle["tables"]["connectivity_observation"]["geo"]["columns"]["geometry"]["geometry_types"],
+            json!(["MultiPolygon"])
+        );
+        merge(&mut bundle, "connectivity_observation", vec![point]).unwrap();
+        assert_eq!(
+            bundle["tables"]["connectivity_observation"]["geo"]["columns"]["geometry"]["geometry_types"],
+            json!(["MultiPolygon", "Point"])
+        );
+    }
+    #[test]
+    fn all_null_mixed_geometry_has_no_actual_types() {
+        let fixture = connectivity_fixture();
+        let region = rows(&fixture, "connectivity_observation")
+            .iter()
+            .find(|r| r["evidence_kind"] == "region_aggregate")
+            .unwrap()
+            .clone();
+        let mut bundle = empty_bundle();
+        merge(&mut bundle, "connectivity_observation", vec![region]).unwrap();
+        assert_eq!(
+            bundle["tables"]["connectivity_observation"]["geo"]["columns"]["geometry"]["geometry_types"],
+            json!([])
+        );
+    }
+    #[test]
+    fn short_invalid_and_non_xy_wkb_headers_are_errors() {
+        for invalid in [
+            "",
+            "0101",
+            "0201000000",
+            "01e9030000",
+            "0101000080",
+            "ééééé",
+        ] {
+            assert!(wkb_geometry_type(invalid).is_err(), "{invalid}");
+        }
+        assert_eq!(wkb_geometry_type("0000000001").unwrap(), "Point");
+        assert_eq!(wkb_geometry_type("0102000000").unwrap(), "LineString");
+    }
+    #[test]
+    fn different_ids_do_not_evade_natural_uniqueness() {
+        let mut b = connectivity_fixture();
+        let mut duplicate = b["tables"]["coverage_discrepancy"]["rows"][0].clone();
+        duplicate["discrepancy_id"] = json!("different-id-same-grain");
+        b["tables"]["coverage_discrepancy"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .push(duplicate);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("duplicate natural key")
+        );
+    }
+    #[test]
+    fn metadata_only_coverage_source_is_not_admitted() {
+        let mut b = connectivity_fixture();
+        b["tables"]["coverage_discrepancy"]["rows"][0]["coverage_source_release_id"] =
+            json!("fixture_metadata_only");
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("coverage_source_release_id is not an eligible")
+        );
+    }
+    #[test]
+    fn coverage_source_must_appear_in_its_run_inputs() {
+        let mut b = connectivity_fixture();
+        let mut source = b["tables"]["source_release"]["rows"][0].clone();
+        source["source_release_id"] = json!("other-eligible-coverage-source");
+        b["tables"]["source_release"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .push(source);
+        b["tables"]["coverage_discrepancy"]["rows"][0]["coverage_source_release_id"] =
+            json!("other-eligible-coverage-source");
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("coverage_source_release_id absent from run provenance")
+        );
+    }
+    #[test]
+    fn requested_map_labels_cannot_relabel_an_admitted_release() {
+        for (field, value) in [
+            ("coverage_regime", json!("acma_2026")),
+            ("map_model_id", json!("unverified-model")),
+            ("map_reference_date", json!("2026-09-01")),
+        ] {
+            let mut b = connectivity_fixture();
+            b["tables"]["coverage_discrepancy"]["rows"][0][field] = value;
+            assert!(
+                validate(&b)
+                    .unwrap_err()
+                    .to_string()
+                    .contains("coverage tuple"),
+                "{field}"
+            );
+        }
+    }
+    #[test]
+    fn row_run_must_declare_its_owned_contract() {
+        let mut b = connectivity_fixture();
+        b["tables"]["run_manifest"]["rows"][0]["contract_versions"]
+            .as_object_mut()
+            .unwrap()
+            .remove("connectivity_observation");
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("owned contract version")
+        );
+    }
+    #[test]
+    fn discrepancy_ratios_and_denominator_mass_are_checked() {
+        let mut b = connectivity_fixture();
+        b["tables"]["coverage_discrepancy"]["rows"][0]["numerator"] = json!(1);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("fraction differs")
+        );
+        let mut b = connectivity_fixture();
+        b["tables"]["coverage_discrepancy"]["rows"][0]["total_denominator"] = json!(5);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("mass is not conserved")
+        );
+    }
+    #[test]
+    fn threshold_scenario_hash_is_checked() {
+        let mut b = connectivity_fixture();
+        b["tables"]["coverage_discrepancy"]["rows"][0]["scenario_hash"] = json!("0".repeat(64));
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("scenario hash")
+        );
+    }
+    #[test]
+    fn source_counts_cannot_claim_more_devices_than_tests() {
+        let mut b = connectivity_fixture();
+        b["tables"]["connectivity_observation"]["rows"][0]["n_devices"] = json!(2);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("n_devices exceeds test count")
+        );
+    }
+    #[test]
+    fn insufficient_independent_support_cannot_publish_a_fraction() {
+        let mut b = connectivity_fixture();
+        b["tables"]["run_manifest"]["rows"][0]["parameters"]["minimum_independent_units"] =
+            json!(4);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("minimum independent support")
+        );
+    }
+    #[test]
+    fn repeated_cluster_cannot_become_two_independent_units() {
+        let mut b = connectivity_fixture();
+        b["tables"]["connectivity_observation"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .truncate(2);
+        b["tables"]["connectivity_observation"]["geo"]["columns"]["geometry"]["geometry_types"] =
+            json!(["Point"]);
+        b["tables"]["coverage_discrepancy"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .truncate(1);
+        let row = &mut b["tables"]["coverage_discrepancy"]["rows"][0];
+        row["value"] = json!(0.5);
+        row["numerator"] = json!(1);
+        row["evaluated_denominator"] = json!(2);
+        row["unknown_denominator"] = json!(0);
+        row["total_denominator"] = json!(2);
+        row["n_tests"] = json!(2);
+        row["n_observations"] = json!(2);
+        row["n_independent_units"] = json!(2);
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("qualified source clusters")
+        );
+        let row = &mut b["tables"]["coverage_discrepancy"]["rows"][0];
+        row["value"] = Value::Null;
+        row["value_status"] = json!("unknown");
+        row["n_independent_units"] = json!(1);
+        validate(&b).unwrap();
+    }
+    #[test]
+    fn cluster_labels_do_not_upgrade_unknown_source_independence() {
+        let mut b = connectivity_fixture();
+        for observation in b["tables"]["connectivity_observation"]["rows"]
+            .as_array_mut()
+            .unwrap()
+        {
+            if observation["evidence_kind"] == "individual_test" {
+                observation["n_independent_units"] = Value::Null;
+                observation["n_independent_units_status"] = json!("unknown");
+            }
+        }
+        assert!(
+            validate(&b)
+                .unwrap_err()
+                .to_string()
+                .contains("qualified source clusters")
+        );
+        let row = &mut b["tables"]["coverage_discrepancy"]["rows"][0];
+        row["value"] = Value::Null;
+        row["value_status"] = json!("unknown");
+        row["n_independent_units"] = Value::Null;
+        row["n_independent_units_status"] = json!("unknown");
+        validate(&b).unwrap();
+    }
     #[test]
     fn utc_spellings_and_fractional_seconds_compare_as_instants() {
         let mut b = parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap();

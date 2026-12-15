@@ -1,6 +1,6 @@
 # Source register
 
-**96 source, policy, specification and method references.** The architecture register was established on 14 December 2026. On 15 December, Track 00 qualified 13 admitted analytical input files across nine source families. National completeness and the six analytical tracks remain unqualified.
+**96 source, policy, specification and method references.** The architecture register was established on 14 December 2026. On 15 December, Track 00 qualified 13 admitted input files across nine source families. Track 01 adds one complete pinned Ookla mobile-quarter object and one source family: 14 files across ten families. Track 01 acceptance is bounded to Brinsmead, 2025 Q1. National completeness and Track 02–06 remain unqualified.
 
 Exact asset and archived-terms hashes, bounded results, deferred inputs and downstream PR IDs are in the [source availability receipt](./verification/track-00-source-availability.json). The [machine-readable register](./sources.json) preserves source-specific access, rights and review scope. Public access is not a common data licence. Unchanged entries retain their original metadata-only verification scope.
 
@@ -336,16 +336,18 @@ Primary source: [National Audit non-alignment CSV September 2026](https://www.in
 - **Limits:** Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.
 - **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
 
-## OOKLA_MOBILE_TILES — Speedtest by Ookla Global Fixed and Mobile Network Performance Map Tiles
+## OOKLA_MOBILE_TILES — Speedtest by Ookla mobile tile aggregates
 
-Primary source: [Speedtest by Ookla Global Fixed and Mobile Network Performance Map Tiles](https://github.com/teamookla/ookla-open-data)
+Primary source: [publisher documentation](https://github.com/teamookla/ookla-open-data)
 
-- **Access:** Public unauthenticated object downloads
-- **Licence / terms:** CC BY-NC-SA 4.0
-- **Cadence:** Quarterly from 2019; historic files may be reaggregated
-- **Native support:** z16 tile aggregates, WGS84 geometries, approximately 611 m at equator
-- **Limits:** Mean upload kbps and latency ms plus test/device counts; no carrier ID in public schema. Means cannot identify joint individual pass/fail probabilities. Use cellular mobile layer separately from fixed/Wi-Fi. The reviewed README lists Q1 2026 as the latest completed quarter and notes regional-availability changes in April 2026; verify the exact Australian quarter/footprint, especially post-standard, before admission.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Access:** public unauthenticated object download; exact S3 version and complete source hash retained.
+- **Licence / terms:** CC BY-NC-SA 4.0; pinned publisher declaration and full legalcode preserved in the hashed terms bundle.
+- **Qualified release:** 2025 Q1 mobile, 11 whole native tiles intersecting Brinsmead SA2 306011138 (ASGS2021).
+- **Availability:** bounded_public_asset_qualified; [source receipt](./verification/track-01/source-availability.json) and [completion evidence](./verification/track-01-completion.json).
+- **Asset SHA-256:** `d4449428743a4a64a96be8b23738cfba4cfa1b3aa54e7cf4491bcdf3c68fccae`.
+- **Terms SHA-256:** `24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414`.
+- **Limits:** Quarterly crowdsourced tile means, not representative individual joint test outcomes. Tests/devices describe the tile only; cross-tile independence unknown. Carrier, technology generation, indoor/outdoor setting, individual timestamps and GPS uncertainty absent. Source default latency is distinct from loaded download/upload latency. No observed tile is not evidence of no mobile coverage. Historical source can be reaggregated; pinned version and SHA identify this snapshot. Published_at unknown: S3 Last-Modified is object modification evidence only. CC legalcode SHA256 e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd. Publisher test count is overall tile context; per-metric valid-test denominators, including loaded-latency denominators, are not published. Verified RTT is unavailable; source default latency is used only in separately named mean-screening scenarios.
+
 
 ## MLAB_NDT — Measurement Lab NDT dataset
 

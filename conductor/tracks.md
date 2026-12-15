@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. TRACK-00 has completed all nine slices and offline integration; the six analytical tracks remain planned. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. TRACK-00 has completed all nine slices and offline integration; TRACK-01 has completed its four bounded slices; TRACK-02–06 remain planned. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -16,11 +16,11 @@ Mapping: shared foundation. Planned PRs: 9. Dependencies: GATE-ARCH-01 (approved
 
 ---
 
-## [ ] Track: TRACK-01 — Predicted and observed coverage discrepancy
+## [x] Track: TRACK-01 — Predicted and observed coverage discrepancy
 
 *Link: [./tracks/track_01_coverage_discrepancy_20261214/index.md](./tracks/track_01_coverage_discrepancy_20261214/index.md)*
 
-Mapping: GAP-01. Planned PRs: 4. Dependencies: TRACK-00. Status: **[ ] Planned**.
+Mapping: GAP-01. Planned PRs: 4. Dependencies: TRACK-00. Status: **[x] Complete — owned contracts, bounded Ookla import, source-specific comparison and attributable reports verified**. [Completion evidence](./verification/track-01-completion.json).
 
 ---
 

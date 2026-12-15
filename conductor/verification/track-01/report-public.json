@@ -1,0 +1,57 @@
+{
+  "status": "passed",
+  "checks_passed": 3,
+  "checks": [
+    {
+      "case": "bounded_empirical_local_report_preserves_unknowns_and_native_context",
+      "status": "passed",
+      "detail": {
+        "rows": 66,
+        "scenario_groups": 6,
+        "baseline_rows_unknown": 11,
+        "source_observations_with_unknown_rtt": 11,
+        "unknown_independence_rows": 66,
+        "geographic_support_fraction": 0.4174546503376417,
+        "irsd_national_decile": 8,
+        "irsd_score": 1059.603666,
+        "mmm_status": "unknown",
+        "report": "/workspace/scratch/d26a21322449/track01-final-qualification-patched/report-public-local-review/public-brinsmead-report/report"
+      }
+    },
+    {
+      "case": "local_only_scope_preserves_all_source_conditions_and_attributions",
+      "status": "passed",
+      "detail": {
+        "source_receipts": 3,
+        "source_release_ids": [
+          "ABS_ASGS2021_SA2_c4dc5bac209f",
+          "ABS_SEIFA2021_SA2_372124bbf104",
+          "OOKLA_MOBILE_2025Q1_d4449428743a4a64"
+        ],
+        "geometry_exported": false,
+        "redistribution_granted": false,
+        "publication_performed": false,
+        "separate_blocked_export_evidence": "/workspace/scratch/d26a21322449/track01-final-qualification-patched/report-public/failure-diagnosis.json"
+      }
+    },
+    {
+      "case": "local_public_report_exact_replay_and_portable_hashes",
+      "status": "passed",
+      "detail": {
+        "portable_files": {
+          "coverage-discrepancy.csv": "672ce81b9d8b71ad1c86d4354ffbb2ff69705193dc770859c13d2f0615dd86e7",
+          "manifest.json": "13d0a5456f567e1c836d919401e6811c88426870d7fe8af66be4e62fe7032180",
+          "report.md": "6d2a4ac77ea6c997fed3563824ac303e3c1d45017430c23bae7ff08e18c33a30",
+          "source-licences.json": "1bfa00618dddfc9b8b3ae7c4d7cfa5cb615ee53e67d7f5afd96071e37e56262b"
+        },
+        "manifest_sha256": "13d0a5456f567e1c836d919401e6811c88426870d7fe8af66be4e62fe7032180",
+        "report_run_id": "dhe_83e6b31f94ae6f0e4a554dc45277047c812b342537bbf7c63ae57796b1c28cd1",
+        "replay": "/workspace/scratch/d26a21322449/track01-final-qualification-patched/report-public-local-review/public-brinsmead-report-replay/report"
+      }
+    }
+  ],
+  "binary_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "scope": "Local review only. No output redistribution licence granted; source-specific ABS redistribution remains unqualified.",
+  "blocked_export_evidence": "/workspace/scratch/d26a21322449/track01-final-qualification-patched/report-public/failure-diagnosis.json"
+}

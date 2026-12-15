@@ -1,0 +1,3345 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dhe:contracts:track-01:0.1.0:extension",
+  "title": "Track 01 owned row-contract extension 0.1.0",
+  "description": "Compose these definitions with contracts/0.1.0/schema.json in memory. Only Track 01 owns the two rows and connectivity-prefixed helpers. Shared definitions, shared envelopes and source admission are not duplicated here.",
+  "$defs": {
+    "connectivity_threshold_scenario": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "upload": {
+          "type": "object",
+          "x-sql-type": "JSON",
+          "$ref": "#/$defs/quality_requirement"
+        },
+        "latency": {
+          "type": "object",
+          "x-sql-type": "JSON",
+          "$ref": "#/$defs/quality_requirement"
+        },
+        "latency_measure": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "rtt_ms",
+            "source_latency_ms",
+            "loaded_download_latency_ms",
+            "loaded_upload_latency_ms",
+            null
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "latency_context": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "unloaded",
+            "loaded",
+            "source_default",
+            "unknown",
+            "not_applicable",
+            null
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "interpretation": {
+          "type": "string",
+          "enum": [
+            "research_screening",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "upload",
+        "latency",
+        "latency_measure",
+        "latency_context",
+        "interpretation"
+      ],
+      "additionalProperties": false,
+      "description": "A declared research screening scenario, never a clinical validation. The selected latency field and context are part of the scenario identity. Unspecified source latency cannot satisfy a scenario selecting rtt_ms.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "interpretation": {
+                "const": "research_screening"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "upload": {
+                "properties": {
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "comparison": {
+                    "const": ">="
+                  },
+                  "evidence_status": {
+                    "const": "scenario_only"
+                  }
+                }
+              },
+              "latency": {
+                "properties": {
+                  "threshold": {
+                    "type": "number",
+                    "minimum": 0
+                  },
+                  "comparison": {
+                    "const": "<="
+                  },
+                  "evidence_status": {
+                    "const": "scenario_only"
+                  }
+                }
+              },
+              "latency_measure": {
+                "type": "string"
+              },
+              "latency_context": {
+                "type": "string",
+                "not": {
+                  "const": "not_applicable"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "upload": {
+                "properties": {
+                  "threshold": {
+                    "type": "null"
+                  },
+                  "comparison": {
+                    "type": "null"
+                  },
+                  "evidence_status": {
+                    "const": "not_applicable"
+                  }
+                }
+              },
+              "latency": {
+                "properties": {
+                  "threshold": {
+                    "type": "null"
+                  },
+                  "comparison": {
+                    "type": "null"
+                  },
+                  "evidence_status": {
+                    "const": "not_applicable"
+                  }
+                }
+              },
+              "latency_measure": {
+                "type": "null"
+              },
+              "latency_context": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "latency_measure": {
+                "enum": [
+                  "loaded_download_latency_ms",
+                  "loaded_upload_latency_ms"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "latency_context": {
+                "const": "loaded"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "connectivity_exclusion_counts": {
+      "type": "object",
+      "properties": {
+        "duplicate": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "regime_mismatch": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "time_mismatch": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "network_mismatch": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "technology_mismatch": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "setting_mismatch": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "unsupported_support": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "incompatible_latency": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "not_predicted_covered": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        }
+      },
+      "required": [
+        "duplicate",
+        "regime_mismatch",
+        "time_mismatch",
+        "network_mismatch",
+        "technology_mismatch",
+        "setting_mismatch",
+        "unsupported_support",
+        "incompatible_latency",
+        "not_predicted_covered"
+      ],
+      "additionalProperties": false,
+      "description": "Counts of native observation/support rows excluded before estimation, by mutually exclusive first applicable reason. Missing performance is retained in unknown_denominator, not excluded. The run pins the reason-priority rule."
+    },
+    "connectivity_observation": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/area/properties/schema_version"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/source_release/properties/source_release_id"
+        },
+        "run_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/run_manifest/properties/run_id"
+        },
+        "observation_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_record_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "metric_support_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "method_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "method_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "evidence_kind": {
+          "type": "string",
+          "enum": [
+            "individual_test",
+            "tile_aggregate",
+            "road_segment",
+            "region_aggregate",
+            "cell_location_only"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "BYTE_ARRAY",
+          "pattern": "^(?:0101000000|0000000001|0102000000|0000000002|0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "description": "Lowercase hexadecimal native-support 2D WKB in JSON only. Canonical geometry is transformed to EPSG:7844; native_crs records its source CRS. Production GeoParquet stores binary WKB. Topology and full CRS metadata require native validation."
+        },
+        "native_crs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "^EPSG:[1-9][0-9]*$"
+        },
+        "native_resolution_description": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "native_resolution_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "native_resolution_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "location_method": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "location_uncertainty_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "location_uncertainty_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "observed_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "x-sql-type": "TIMESTAMP"
+        },
+        "observed_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "x-sql-type": "TIMESTAMP"
+        },
+        "captured_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "x-sql-type": "TIMESTAMP"
+        },
+        "date_precision": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/source_release/properties/date_precision"
+        },
+        "source_timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "time_normalization": {
+          "type": "string",
+          "enum": [
+            "source_utc",
+            "source_timezone_converted",
+            "calendar_interval_utc",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "operator_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/operator_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "host_network_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/host_network_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "network_sharing_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/network_sharing_group"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brand_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/brand_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footprint_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/footprint_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technology": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/technology"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technology_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "access_mode": {
+          "type": "string",
+          "enum": [
+            "mobile",
+            "fixed",
+            "mixed",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "access_mode_evidence": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "upload_mbps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "upload_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_upload_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_upload_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "download_mbps": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "download_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_download_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_download_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "rtt_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "description": "Verified round-trip latency in milliseconds only; an unspecified average source latency belongs in source_latency_ms."
+        },
+        "rtt_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_rtt_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_rtt_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "description": "Source-provided latency in milliseconds whose direction, idle/load state, or exact RTT definition has not been verified; never silently substituted for rtt_ms."
+        },
+        "source_latency_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_latency_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_latency_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "loaded_download_latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "loaded_download_latency_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_loaded_download_latency_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_loaded_download_latency_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "loaded_upload_latency_ms": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "loaded_upload_latency_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_loaded_upload_latency_metric": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_loaded_upload_latency_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "latency_context": {
+          "type": "string",
+          "enum": [
+            "unloaded",
+            "loaded",
+            "source_default",
+            "unknown",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "statistic_kind": {
+          "type": "string",
+          "enum": [
+            "individual",
+            "mean",
+            "quantile",
+            "none"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "quantile": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "quantile_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "joint_support": {
+          "type": "string",
+          "enum": [
+            "same_test",
+            "marginal_aggregate",
+            "not_joint",
+            "unknown",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "n_tests": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "n_tests_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "n_devices": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "n_devices_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "n_independent_units": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "n_independent_units_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "cluster_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "denominator_basis": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sample_filter_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "setting": {
+          "type": "string",
+          "enum": [
+            "outdoor",
+            "in_vehicle",
+            "indoor",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "setting_correction": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "observation_id",
+        "source_record_id",
+        "metric_support_id",
+        "method_id",
+        "method_version",
+        "evidence_kind",
+        "geometry",
+        "native_crs",
+        "native_resolution_description",
+        "native_resolution_m",
+        "native_resolution_status",
+        "location_method",
+        "location_uncertainty_m",
+        "location_uncertainty_status",
+        "observed_start",
+        "observed_end",
+        "captured_at",
+        "date_precision",
+        "source_timezone",
+        "time_normalization",
+        "operator_id",
+        "host_network_id",
+        "network_sharing_group",
+        "brand_id",
+        "footprint_id",
+        "technology",
+        "technology_mode",
+        "access_mode",
+        "access_mode_evidence",
+        "upload_mbps",
+        "upload_status",
+        "source_upload_metric",
+        "source_upload_unit",
+        "download_mbps",
+        "download_status",
+        "source_download_metric",
+        "source_download_unit",
+        "rtt_ms",
+        "rtt_status",
+        "source_rtt_metric",
+        "source_rtt_unit",
+        "source_latency_ms",
+        "source_latency_status",
+        "source_latency_metric",
+        "source_latency_unit",
+        "loaded_download_latency_ms",
+        "loaded_download_latency_status",
+        "source_loaded_download_latency_metric",
+        "source_loaded_download_latency_unit",
+        "loaded_upload_latency_ms",
+        "loaded_upload_latency_status",
+        "source_loaded_upload_latency_metric",
+        "source_loaded_upload_latency_unit",
+        "latency_context",
+        "statistic_kind",
+        "quantile",
+        "quantile_status",
+        "joint_support",
+        "n_tests",
+        "n_tests_status",
+        "n_devices",
+        "n_devices_status",
+        "n_independent_units",
+        "n_independent_units_status",
+        "cluster_id",
+        "denominator_basis",
+        "sample_filter_version",
+        "setting",
+        "setting_correction",
+        "value_status"
+      ],
+      "additionalProperties": false,
+      "description": "One source-native observation or marginal aggregate at its original metric support, period, method and network scope. Row value_status is overall quality; it never replaces individual measure statuses. No demographic area assignment is part of this observation contract.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "native_resolution_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "native_resolution_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "native_resolution_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "location_uncertainty_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "location_uncertainty_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "location_uncertainty_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "upload_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "upload_mbps": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "upload_mbps": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "download_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "download_mbps": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "download_mbps": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rtt_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "rtt_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "rtt_ms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_latency_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_latency_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_latency_ms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "loaded_download_latency_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "loaded_download_latency_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "loaded_download_latency_ms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "loaded_upload_latency_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "loaded_upload_latency_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "loaded_upload_latency_ms": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quantile_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quantile": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quantile": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_tests_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_tests": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_tests": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_devices_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_devices": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_devices": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_independent_units_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_independent_units": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_independent_units": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "upload_mbps": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_upload_metric": {
+                "type": "string"
+              },
+              "source_upload_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_upload_metric": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_upload_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_upload_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "download_mbps": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_download_metric": {
+                "type": "string"
+              },
+              "source_download_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_download_metric": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_download_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_download_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "rtt_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_rtt_metric": {
+                "type": "string"
+              },
+              "source_rtt_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_rtt_metric": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_rtt_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_rtt_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_latency_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_latency_metric": {
+                "type": "string"
+              },
+              "source_latency_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_latency_metric": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_latency_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_latency_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "loaded_download_latency_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_loaded_download_latency_metric": {
+                "type": "string"
+              },
+              "source_loaded_download_latency_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_loaded_download_latency_metric": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_loaded_download_latency_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_loaded_download_latency_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "loaded_upload_latency_ms": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_loaded_upload_latency_metric": {
+                "type": "string"
+              },
+              "source_loaded_upload_latency_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_loaded_upload_latency_metric": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_loaded_upload_latency_unit": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_loaded_upload_latency_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "geometry": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "native_crs": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observed_start": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observed_end": {
+                "type": "null"
+              },
+              "date_precision": {
+                "const": "unknown"
+              },
+              "time_normalization": {
+                "const": "unknown"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "observed_end": {
+                "type": "string"
+              },
+              "date_precision": {
+                "not": {
+                  "const": "unknown"
+                }
+              },
+              "time_normalization": {
+                "not": {
+                  "const": "unknown"
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "time_normalization": {
+                "const": "source_utc"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_timezone": {
+                "const": "UTC"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "time_normalization": {
+                "const": "source_timezone_converted"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_timezone": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "statistic_kind": {
+                "const": "quantile"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "quantile": {
+                "type": "number"
+              },
+              "quantile_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "quantile": {
+                "type": "null"
+              },
+              "quantile_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "individual_test"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "statistic_kind": {
+                "const": "individual"
+              },
+              "joint_support": {
+                "enum": [
+                  "same_test",
+                  "unknown",
+                  "not_joint"
+                ]
+              },
+              "geometry": {
+                "pattern": "^(?:0101000000|0000000001)(?:[0-9a-f]{2})+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "tile_aggregate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "statistic_kind": {
+                "enum": [
+                  "mean",
+                  "quantile"
+                ]
+              },
+              "joint_support": {
+                "enum": [
+                  "marginal_aggregate",
+                  "not_joint",
+                  "unknown"
+                ]
+              },
+              "geometry": {
+                "type": "string",
+                "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "road_segment"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "pattern": "^(?:0102000000|0000000002)(?:[0-9a-f]{2})+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "region_aggregate"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "statistic_kind": {
+                "enum": [
+                  "mean",
+                  "quantile"
+                ]
+              },
+              "joint_support": {
+                "enum": [
+                  "marginal_aggregate",
+                  "not_joint",
+                  "unknown"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "cell_location_only"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "upload_mbps": {
+                "type": "null"
+              },
+              "download_mbps": {
+                "type": "null"
+              },
+              "rtt_ms": {
+                "type": "null"
+              },
+              "source_latency_ms": {
+                "type": "null"
+              },
+              "loaded_download_latency_ms": {
+                "type": "null"
+              },
+              "loaded_upload_latency_ms": {
+                "type": "null"
+              },
+              "statistic_kind": {
+                "const": "none"
+              },
+              "joint_support": {
+                "const": "not_applicable"
+              },
+              "geometry": {
+                "pattern": "^(?:0101000000|0000000001)(?:[0-9a-f]{2})+$"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "setting_correction": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value_status": {
+                "const": "estimated"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverage_discrepancy": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/area/properties/schema_version"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/source_release/properties/source_release_id"
+        },
+        "run_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/run_manifest/properties/run_id"
+        },
+        "discrepancy_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/area/properties/area_type"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/area/properties/area_code"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/area/properties/geography_version"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "BYTE_ARRAY",
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "description": "Lowercase hexadecimal native-support 2D WKB in JSON only. Canonical geometry is transformed to EPSG:7844; native_crs records its source CRS. Production GeoParquet stores binary WKB. Topology and full CRS metadata require native validation."
+        },
+        "observed_start": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "x-sql-type": "TIMESTAMP"
+        },
+        "observed_end": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?Z$",
+          "x-sql-type": "TIMESTAMP"
+        },
+        "method_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "method_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "metric_support_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "support_definition": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "metric_id": {
+          "type": "string",
+          "enum": [
+            "observed_test_failure_fraction",
+            "mean_tile_threshold_flag",
+            "population_weighted_screening_exposure",
+            "audit_nonalignment_length"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "statistic_kind": {
+          "type": "string",
+          "enum": [
+            "individual_fraction",
+            "tile_mean_flag",
+            "population_screening_exposure",
+            "audit_length"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "coverage_source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source_release/properties/source_release_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "coverage_regime": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/coverage_prediction/properties/coverage_regime"
+        },
+        "map_model_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "map_reference_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "network_scope": {
+          "type": "string",
+          "enum": [
+            "network_agnostic",
+            "host_network",
+            "operator",
+            "footprint"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "network_scope_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "operator_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/operator_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "host_network_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/host_network_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "network_sharing_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/network_sharing_group"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "brand_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/brand_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "footprint_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/footprint_id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technology": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "anyOf": [
+            {
+              "$ref": "#/$defs/coverage_prediction/properties/technology"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "technology_mode": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "setting": {
+          "type": "string",
+          "enum": [
+            "outdoor",
+            "in_vehicle",
+            "indoor",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "threshold_scenario": {
+          "type": "object",
+          "x-sql-type": "JSON",
+          "$ref": "#/$defs/connectivity_threshold_scenario"
+        },
+        "scenario_hash": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "stratum_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "mmm_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "irsd_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "enum": [
+            "fraction",
+            "flag",
+            "m"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "denominator_unit": {
+          "type": "string",
+          "enum": [
+            "tests",
+            "supports",
+            "persons",
+            "m"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "denominator_definition": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "value_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "numerator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "numerator_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "evaluated_denominator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "evaluated_denominator_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "unknown_denominator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "unknown_denominator_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "total_denominator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "total_denominator_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "n_observations": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807,
+          "description": "Number of admitted native observation/support rows considered before exclusions, not the number of underlying tests in an aggregate."
+        },
+        "n_observations_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "n_tests": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "n_tests_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "n_devices": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "n_devices_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "n_independent_units": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "n_independent_units_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "exclusion_counts": {
+          "type": "object",
+          "x-sql-type": "JSON",
+          "$ref": "#/$defs/connectivity_exclusion_counts"
+        },
+        "native_resolution_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "native_resolution_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "native_resolution_description": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observation_coverage_fraction": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "observation_coverage_fraction_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "observation_coverage_basis": {
+          "type": "string",
+          "enum": [
+            "land_area",
+            "population",
+            "road_length",
+            "unknown",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "observation_coverage_definition": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "population_weighting_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "population_reference_period": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "max_time_gap_days": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "uncertainty_method": {
+          "type": "string",
+          "enum": [
+            "none",
+            "cluster_bootstrap"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "uncertainty_status": {
+          "type": "string",
+          "enum": [
+            "available",
+            "unavailable",
+            "insufficient_independent_support",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "uncertainty_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "uncertainty_lower_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "uncertainty_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "uncertainty_upper_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        },
+        "confidence_level": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "confidence_level_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "discrepancy_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "geometry",
+        "observed_start",
+        "observed_end",
+        "method_id",
+        "method_version",
+        "metric_support_id",
+        "support_definition",
+        "metric_id",
+        "statistic_kind",
+        "coverage_source_release_id",
+        "coverage_regime",
+        "map_model_id",
+        "map_reference_date",
+        "network_scope",
+        "network_scope_id",
+        "operator_id",
+        "host_network_id",
+        "network_sharing_group",
+        "brand_id",
+        "footprint_id",
+        "technology",
+        "technology_mode",
+        "setting",
+        "threshold_scenario",
+        "scenario_hash",
+        "stratum_id",
+        "mmm_version",
+        "irsd_version",
+        "unit",
+        "denominator_unit",
+        "denominator_definition",
+        "value",
+        "value_status",
+        "numerator",
+        "numerator_status",
+        "evaluated_denominator",
+        "evaluated_denominator_status",
+        "unknown_denominator",
+        "unknown_denominator_status",
+        "total_denominator",
+        "total_denominator_status",
+        "n_observations",
+        "n_observations_status",
+        "n_tests",
+        "n_tests_status",
+        "n_devices",
+        "n_devices_status",
+        "n_independent_units",
+        "n_independent_units_status",
+        "exclusion_counts",
+        "native_resolution_m",
+        "native_resolution_status",
+        "native_resolution_description",
+        "observation_coverage_fraction",
+        "observation_coverage_fraction_status",
+        "observation_coverage_basis",
+        "observation_coverage_definition",
+        "population_weighting_method",
+        "population_reference_period",
+        "max_time_gap_days",
+        "uncertainty_method",
+        "uncertainty_status",
+        "uncertainty_lower",
+        "uncertainty_lower_status",
+        "uncertainty_upper",
+        "uncertainty_upper_status",
+        "confidence_level",
+        "confidence_level_status"
+      ],
+      "additionalProperties": false,
+      "description": "Source-specific discrepancy or screening result. The natural grain includes metric_support_id: each mean-tile flag retains its tile support even where several tiles intersect the same area. Population screening is an ecological approximation; numeric values do not imply clinical suitability or representative individual probabilities.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "value_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "numerator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "numerator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "numerator": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluated_denominator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluated_denominator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evaluated_denominator": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unknown_denominator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unknown_denominator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unknown_denominator": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "total_denominator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "total_denominator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "total_denominator": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_observations_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_observations": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_observations": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_tests_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_tests": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_tests": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_devices_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_devices": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_devices": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "n_independent_units_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "n_independent_units": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "n_independent_units": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "native_resolution_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "native_resolution_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "native_resolution_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observation_coverage_fraction_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observation_coverage_fraction": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "observation_coverage_fraction": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "uncertainty_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncertainty_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "uncertainty_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "uncertainty_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncertainty_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "uncertainty_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "confidence_level_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "confidence_level": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "confidence_level": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "coverage_source_release_id": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "coverage_regime": {
+                "const": "unknown"
+              },
+              "map_model_id": {
+                "type": "null"
+              },
+              "map_reference_date": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "network_scope": {
+                "const": "network_agnostic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operator_id": {
+                "type": "null"
+              },
+              "host_network_id": {
+                "type": "null"
+              },
+              "network_sharing_group": {
+                "type": "null"
+              },
+              "brand_id": {
+                "type": "null"
+              },
+              "footprint_id": {
+                "type": "null"
+              },
+              "network_scope_id": {
+                "const": "network_agnostic"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "network_scope": {
+                "const": "operator"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "operator_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "network_scope": {
+                "const": "host_network"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "host_network_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "network_scope": {
+                "const": "footprint"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "footprint_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "enum": [
+                  "observed_test_failure_fraction",
+                  "population_weighted_screening_exposure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "minimum": 0,
+                "maximum": 1
+              },
+              "unit": {
+                "const": "fraction"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "enum": [
+                  "observed_test_failure_fraction",
+                  "population_weighted_screening_exposure"
+                ]
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluated_denominator": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "numerator": {
+                "type": "number"
+              },
+              "unknown_denominator": {
+                "type": "number"
+              },
+              "total_denominator": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "observed_test_failure_fraction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "denominator_unit": {
+                "const": "tests"
+              },
+              "statistic_kind": {
+                "const": "individual_fraction"
+              },
+              "threshold_scenario": {
+                "properties": {
+                  "interpretation": {
+                    "const": "research_screening"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "mean_tile_threshold_flag"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "enum": [
+                  0,
+                  1,
+                  null
+                ]
+              },
+              "unit": {
+                "const": "flag"
+              },
+              "denominator_unit": {
+                "const": "supports"
+              },
+              "statistic_kind": {
+                "const": "tile_mean_flag"
+              },
+              "evaluated_denominator": {
+                "enum": [
+                  0,
+                  1,
+                  null
+                ]
+              },
+              "unknown_denominator": {
+                "enum": [
+                  0,
+                  1,
+                  null
+                ]
+              },
+              "total_denominator": {
+                "const": 1
+              },
+              "numerator": {
+                "enum": [
+                  0,
+                  1,
+                  null
+                ]
+              },
+              "threshold_scenario": {
+                "properties": {
+                  "interpretation": {
+                    "const": "research_screening"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "mean_tile_threshold_flag"
+              },
+              "value": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "evaluated_denominator": {
+                "const": 1
+              },
+              "unknown_denominator": {
+                "const": 0
+              },
+              "numerator": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "population_weighted_screening_exposure"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "denominator_unit": {
+                "const": "persons"
+              },
+              "statistic_kind": {
+                "const": "population_screening_exposure"
+              },
+              "population_weighting_method": {
+                "type": "string"
+              },
+              "population_reference_period": {
+                "type": "string"
+              },
+              "threshold_scenario": {
+                "properties": {
+                  "interpretation": {
+                    "const": "research_screening"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "audit_nonalignment_length"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unit": {
+                "const": "m"
+              },
+              "denominator_unit": {
+                "const": "m"
+              },
+              "statistic_kind": {
+                "const": "audit_length"
+              },
+              "threshold_scenario": {
+                "properties": {
+                  "interpretation": {
+                    "const": "not_applicable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observation_coverage_basis": {
+                "enum": [
+                  "unknown",
+                  "not_applicable"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observation_coverage_fraction": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "uncertainty_status": {
+                "const": "available"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncertainty_method": {
+                "const": "cluster_bootstrap"
+              },
+              "uncertainty_lower": {
+                "type": "number"
+              },
+              "uncertainty_upper": {
+                "type": "number"
+              },
+              "confidence_level": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "exclusiveMaximum": 1
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "uncertainty_lower": {
+                "type": "null"
+              },
+              "uncertainty_upper": {
+                "type": "null"
+              },
+              "confidence_level": {
+                "type": "null"
+              },
+              "uncertainty_method": {
+                "const": "none"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "observed_test_failure_fraction"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "numerator": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "evaluated_denominator": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "unknown_denominator": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "total_denominator": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "enum": [
+                  "observed_test_failure_fraction",
+                  "population_weighted_screening_exposure"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncertainty_lower": {
+                "maximum": 1
+              },
+              "uncertainty_upper": {
+                "maximum": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "metric_id": {
+                "const": "mean_tile_threshold_flag"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "uncertainty_status": {
+                "not": {
+                  "const": "available"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

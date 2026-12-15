@@ -1,0 +1,226 @@
+{
+  "track_id": "TRACK-01",
+  "status": "completed",
+  "completed_at": "2026-12-15T02:47:34.958302+00:00",
+  "completed_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "scope": "Four planned bounded slices: owned contracts, one empirical Ookla adapter, source-specific comparison, uncertainty and attributable portable reports",
+  "accepted_foundation_commit": "2170343a5fecc4daf5f29c7feadb1e7101f307c1",
+  "original_foundation_base": "eb4e157522f78d78546cbcf6b349f6e0804626ca",
+  "phase_commits": {
+    "TRACK-01-PR-1": "18755da0695184676a1925be8f2a87bc017081d9",
+    "TRACK-01-PR-2": "6aa7d5d2e6869f40121c7807a4d55793536d0b89",
+    "TRACK-01-PR-3": "77dff411e60d7256f7ecfbb8da2f5178d5158eda",
+    "TRACK-01-PR-4": "4da04a7a114c4e064fd8aa32f8d0cebf7f730297"
+  },
+  "final_code_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "release_executable_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "build_source_dirty": false,
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "qualification_platform": "Linux x86_64",
+  "qualification_counts": {
+    "rust_unit": 65,
+    "python_shared_contracts": 40,
+    "python_owned_contracts": 35,
+    "rust_cli_contract_parity": 36,
+    "geometry": 6,
+    "import": 38,
+    "compare_synthetic": 27,
+    "compare_public": 3,
+    "report_synthetic": 18,
+    "report_public": 3,
+    "routing": 8,
+    "runtime_review": 9,
+    "cli": 6
+  },
+  "rustfmt": "passed",
+  "clippy": "passed",
+  "owned_contracts": {
+    "connectivity_observation": "0.1.0",
+    "coverage_discrepancy": "0.1.0"
+  },
+  "shared_0_1_0_contract_files_unchanged": true,
+  "analysis_protocol": {
+    "path": "track-01-analysis-protocol.json",
+    "sha256": "0d7714739e03e8360613bf0bdac9f9e7b24b1180b9c060ade2e1aa50ac1f328f",
+    "frozen_before_empirical_comparison": true,
+    "source_schema_and_record_counts_previously_inspected": true
+  },
+  "empirical_result": {
+    "area_type": "SA2",
+    "area_code": "306011138",
+    "geography_version": "ASGS2021",
+    "area_name": "Brinsmead",
+    "period": "2025Q1",
+    "native_tiles": 11,
+    "arithmetic_source_tests": 236,
+    "discrepancy_rows": 66,
+    "scenarios": [
+      {
+        "scenario_id": "video-upload5-rtt100",
+        "failing_tile_means": 0,
+        "passing_tile_means": 0,
+        "unknown_tile_means": 11
+      },
+      {
+        "scenario_id": "published-mean-upload5-source-latency100",
+        "failing_tile_means": 3,
+        "passing_tile_means": 8,
+        "unknown_tile_means": 0
+      },
+      {
+        "scenario_id": "published-mean-upload2-source-latency100",
+        "failing_tile_means": 0,
+        "passing_tile_means": 11,
+        "unknown_tile_means": 0
+      },
+      {
+        "scenario_id": "published-mean-upload10-source-latency100",
+        "failing_tile_means": 7,
+        "passing_tile_means": 4,
+        "unknown_tile_means": 0
+      },
+      {
+        "scenario_id": "published-mean-upload5-source-latency50",
+        "failing_tile_means": 4,
+        "passing_tile_means": 7,
+        "unknown_tile_means": 0
+      },
+      {
+        "scenario_id": "published-mean-upload5-source-latency150",
+        "failing_tile_means": 3,
+        "passing_tile_means": 8,
+        "unknown_tile_means": 0
+      }
+    ],
+    "context": {
+      "mmm_at_sa2": "unavailable",
+      "irsd_national_decile": 8,
+      "irsd_score": 1059.603666,
+      "population_screening": "unavailable: complete Mesh Block support not admitted",
+      "reporting_area_observation_coverage": {
+        "basis": "land_area",
+        "definition": "Fraction of the published reporting-area polygon area intersecting the union of admitted whole tile supports, including unknown selected performance. No separate land-only mask was acquired; this does not measure population, test prevalence or geographic precision.",
+        "fraction": 0.4174546503376417,
+        "observed_support_area_m2": 2136657.905317337,
+        "selected_area_m2": 5118299.445434817
+      }
+    },
+    "canonical_content_sha256": "fb35e2aeae0dd1925d41b50dd0bac4df5b9dd262b357b6c7ec36c74319f85cd3",
+    "meaning": "Tile-mean research screening only; not individual failures, carrier-specific discrepancy or resident population coverage"
+  },
+  "empirical_report_rights": {
+    "use_scope": "local_review",
+    "geometry_export": false,
+    "output_licence_grant": null,
+    "redistribution_attempt": "Blocked as unqualified: inherited ABS publisher terms URLs and conditional permissions are not covered by the report export compatibility rules. Source receipts retained without alteration.",
+    "blocked_receipt": "track-01/report-redistribution-blocked.json"
+  },
+  "review": {
+    "report": "../../docs/reviews/track-01.md",
+    "unresolved_blockers": 0,
+    "xml_dependency_addendum": "../../docs/reviews/xml-dependency-20261215.md"
+  },
+  "evidence": {
+    "geometry": {
+      "path": "track-01/geometry.json",
+      "sha256": "b2d3fce1323d0437e79f9f76369bf71b39d151e0ba9a7d392163511143e03f6c"
+    },
+    "import": {
+      "path": "track-01/import.json",
+      "sha256": "c80be48b926cd6a1597974ca479a82f876c92d3ae56414f235334365867cf08f"
+    },
+    "compare-synthetic": {
+      "path": "track-01/compare-synthetic.json",
+      "sha256": "47806a86be6ba3f4bca37f99ae731c11e18a9d7de73a89d30867f76750f4c85c"
+    },
+    "compare-public": {
+      "path": "track-01/compare-public.json",
+      "sha256": "e24ec43ac6eadfb2f8aadc39ab1cea8645b475ffd52ca912bd94d92e93703ac5"
+    },
+    "report-synthetic": {
+      "path": "track-01/report-synthetic.json",
+      "sha256": "013f2669a6363576a6b1c9b1a35a696a43580ea72de952acecf3ac9e3fd9aeb8"
+    },
+    "report-public": {
+      "path": "track-01/report-public.json",
+      "sha256": "cb9c333cf656f7e295ed8dd1606e3d7c70ecd0e330d2afd3b151363c9bdbb303"
+    },
+    "routing": {
+      "path": "track-01/routing.json",
+      "sha256": "8e4175fd1d1591a700f8c153f1940a1e01673a48582ee7af19f3f87c4e9051ae"
+    },
+    "runtime-review": {
+      "path": "track-01/runtime-review.json",
+      "sha256": "182bd93f055ae3b4582965fb9d093d3673df18cfbb302d45aa1f17430a365f50"
+    },
+    "cli": {
+      "path": "track-01/cli.json",
+      "sha256": "c143f14851009db9657c3331809f1c8778d9978fb1772d89296ab63f7c1f2676"
+    },
+    "freeze": {
+      "path": "track-01/freeze.json",
+      "sha256": "9dac1c8f6e995c8ccf0c15d6b1c37856a9f7d92962289d2e84b8c2c898d80015"
+    },
+    "history-restore": {
+      "path": "track-01/history-restore.json",
+      "sha256": "929b360e3a13b477b2b604011ada6836ed488cd3357c0cffe4f4c3ab1ace5b35"
+    },
+    "report-export-allowlist-review": {
+      "path": "track-01/report-export-allowlist-review.json",
+      "sha256": "0384e7ee56d4103d20a27e5bc24c8f17f802954df7d8e9abfc9970d98e1c1435"
+    },
+    "unit-contract-checks": {
+      "path": "track-01/unit-contract-checks.json",
+      "sha256": "18e5c263588a9036b5ee4985ce2aa39a205997d60766d407d563870d8f3fa8e0"
+    },
+    "source-availability": {
+      "path": "track-01/source-availability.json",
+      "sha256": "7d32b2b2475ecc73a519500403409cbdc7bc71ae879450d0ac6132e039716751"
+    }
+  },
+  "repository": "edithatogo/digitalequity",
+  "delivery": {
+    "strategy": "One consolidated receiving PR; original four review commits preserved in the incremental source-history bundle",
+    "branch": "complete/track-01",
+    "state_at_document_commit": "prepared_for_verified_delivery",
+    "current_state_locator": "https://github.com/edithatogo/digitalequity/pulls?q=is%3Apr+head%3Acomplete%2Ftrack-01",
+    "receipt_policy": "Receiving commit, exact-head GitHub Actions result and receiving-main verification are recorded in the PR and externally preserved delivery receipt; this preparation snapshot does not assert remote success."
+  },
+  "history_restore": {
+    "status": "passed",
+    "commit": "f49131781c4edca6399a28d5e89975c802338d88",
+    "tree": "b2b8064d7492153b5d443b39c78f7b3efb6479dd",
+    "bundle": "../../history/track01-local-history.bundle",
+    "sha256": "fb6228c8e235fdb0f200c8267431e6e2efd2e9c0d32ccabd7ac594163b7bcaa3"
+  },
+  "remaining_limits": [
+    "The source's avg_lat_ms is not established to be RTT; baseline unknown is retained.",
+    "Each flag describes two marginal tile means, not individual success or clinical suitability.",
+    "No carrier or technology is assigned; no sampling interval is fabricated.",
+    "IRSD is native SA2 context; MMM is unavailable at that exact area.",
+    "No population score is emitted from an incomplete Mesh Block sample.",
+    "Native runtime qualified only on Linux x86_64.",
+    "Only one bounded empirical adapter; audit, M-Lab, OpenCellID and standard-tier extracts remain separately gated follow-ons.",
+    "No national estimate, population exposure estimate, individual joint failure probability or clinical certification.",
+    "Geographic observation support is the published reporting polygon area, with no separate land-only mask.",
+    "Real source and derived artifacts remain outside Git, with source-specific attribution and noncommercial share-alike conditions."
+  ],
+  "external_artifacts": {
+    "original_ookla_source_snapshot": {
+      "filename": "ookla-mobile-2025q1-preservation-f4913178.zip",
+      "sha256": "1cf62b1eca6a32735db50c32bc05c011452ed62b9d7cdbd39c5c4fe59eb91809",
+      "bytes": 186544439
+    },
+    "local_review_report": {
+      "filename": "brinsmead-mobile-screening-2025q1-local-report.zip",
+      "sha256": "e22477eb55b6b05655eaa9602af270ab94c77d424d258b3a67beb76e842b4f8c",
+      "bytes": 18422
+    },
+    "reviewed_foundation_evidence": {
+      "filename": "digital-equity-track00-reviewed-evidence-20261215.zip",
+      "sha256": "78cba0d279266128396ab6629aec5c2865601eef3ad9572ba0260fdc49e565fc",
+      "bytes": 63053720
+    }
+  }
+}

@@ -52,8 +52,8 @@
       "conductor_track_id": "track_01_coverage_discrepancy_20261214",
       "gap_id": "GAP-01",
       "title": "Predicted and observed coverage discrepancy",
-      "status": "planned",
-      "metadata_status": "new",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
       "plan_path": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
       "pr_ids": [
@@ -78,7 +78,8 @@
         "MLAB_NDT",
         "MLAB_LOCATION_LIMITS",
         "OPENCELLID"
-      ]
+      ],
+      "completion_evidence": "verification/track-01-completion.json"
     },
     {
       "id": "TRACK-02",
@@ -449,7 +450,7 @@
       "id": "TRACK-01-PR-1",
       "track_id": "TRACK-01",
       "title": "Output contracts and synthetic examples",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-00-PR-1"
       ],
@@ -458,13 +459,19 @@
       "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
       "proposed_cli": [
         "dhe contracts validate --contract connectivity_observation --input <fixture>"
+      ],
+      "original_code_commit": "18755da0695184676a1925be8f2a87bc017081d9",
+      "completion_evidence": "verification/track-01-completion.json",
+      "delivery_group": "TRACK-01 consolidated receiving PR",
+      "implemented_cli": [
+        "dhe contracts validate --contract connectivity_observation --input <rows.json>"
       ]
     },
     {
       "id": "TRACK-01-PR-2",
       "track_id": "TRACK-01",
       "title": "Bounded empirical imports",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-01-PR-1",
         "TRACK-00-PR-2",
@@ -476,13 +483,19 @@
       "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
       "proposed_cli": [
         "dhe connectivity import --source OOKLA_MOBILE_TILES --release <release-id> --input <local-file> --offline"
+      ],
+      "original_code_commit": "6aa7d5d2e6869f40121c7807a4d55793536d0b89",
+      "completion_evidence": "verification/track-01-completion.json",
+      "delivery_group": "TRACK-01 consolidated receiving PR",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline connectivity import --job <job.json> --output <new-directory>"
       ]
     },
     {
       "id": "TRACK-01-PR-3",
       "track_id": "TRACK-01",
       "title": "Matched discrepancy and population summaries",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-01-PR-2",
         "TRACK-00-PR-3",
@@ -495,13 +508,19 @@
       "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
       "proposed_cli": [
         "dhe connectivity compare --scenario video-upload5-rtt100 --release-manifest <path> --offline"
+      ],
+      "original_code_commit": "77dff411e60d7256f7ecfbb8da2f5178d5158eda",
+      "completion_evidence": "verification/track-01-completion.json",
+      "delivery_group": "TRACK-01 consolidated receiving PR",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline connectivity compare --job <job.json> --output <new-directory>"
       ]
     },
     {
       "id": "TRACK-01-PR-4",
       "track_id": "TRACK-01",
       "title": "Uncertainty, validation and local report",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-01-PR-3"
       ],
@@ -510,6 +529,12 @@
       "inputs_outputs_reference": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
       "proposed_cli": [
         "dhe connectivity report --run <run-id> --offline"
+      ],
+      "original_code_commit": "4da04a7a114c4e064fd8aa32f8d0cebf7f730297",
+      "completion_evidence": "verification/track-01-completion.json",
+      "delivery_group": "TRACK-01 consolidated receiving PR",
+      "implemented_cli": [
+        "dhe --runtime <runtime.json> --offline connectivity report --job <job.json> --output <new-directory>"
       ]
     },
     {

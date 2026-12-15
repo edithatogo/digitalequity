@@ -1,0 +1,231 @@
+{
+  "schema_version": "0.1.0",
+  "tables": {
+    "connectivity_observation": {
+      "primary_key": [
+        "source_release_id",
+        "source_record_id",
+        "metric_support_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "native_resolution_m",
+          "status": "native_resolution_status"
+        },
+        {
+          "value": "location_uncertainty_m",
+          "status": "location_uncertainty_status"
+        },
+        {
+          "value": "upload_mbps",
+          "status": "upload_status"
+        },
+        {
+          "value": "download_mbps",
+          "status": "download_status"
+        },
+        {
+          "value": "rtt_ms",
+          "status": "rtt_status"
+        },
+        {
+          "value": "source_latency_ms",
+          "status": "source_latency_status"
+        },
+        {
+          "value": "loaded_download_latency_ms",
+          "status": "loaded_download_latency_status"
+        },
+        {
+          "value": "loaded_upload_latency_ms",
+          "status": "loaded_upload_latency_status"
+        },
+        {
+          "value": "quantile",
+          "status": "quantile_status"
+        },
+        {
+          "value": "n_tests",
+          "status": "n_tests_status"
+        },
+        {
+          "value": "n_devices",
+          "status": "n_devices_status"
+        },
+        {
+          "value": "n_independent_units",
+          "status": "n_independent_units_status"
+        }
+      ],
+      "geometry_type": [
+        "Point",
+        "MultiPolygon",
+        "LineString"
+      ],
+      "nullable_geometry": true
+    },
+    "coverage_discrepancy": {
+      "primary_key": [
+        "discrepancy_id"
+      ],
+      "unique_keys": [
+        [
+          "area_type",
+          "area_code",
+          "geography_version",
+          "observed_start",
+          "observed_end",
+          "source_release_id",
+          "method_id",
+          "method_version",
+          "network_scope",
+          "network_scope_id",
+          "operator_id",
+          "host_network_id",
+          "network_sharing_group",
+          "brand_id",
+          "footprint_id",
+          "technology",
+          "technology_mode",
+          "setting",
+          "coverage_source_release_id",
+          "coverage_regime",
+          "map_model_id",
+          "map_reference_date",
+          "scenario_hash",
+          "metric_id",
+          "metric_support_id",
+          "stratum_id"
+        ]
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "coverage_source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "value",
+          "status": "value_status"
+        },
+        {
+          "value": "numerator",
+          "status": "numerator_status"
+        },
+        {
+          "value": "evaluated_denominator",
+          "status": "evaluated_denominator_status"
+        },
+        {
+          "value": "unknown_denominator",
+          "status": "unknown_denominator_status"
+        },
+        {
+          "value": "total_denominator",
+          "status": "total_denominator_status"
+        },
+        {
+          "value": "n_observations",
+          "status": "n_observations_status"
+        },
+        {
+          "value": "n_tests",
+          "status": "n_tests_status"
+        },
+        {
+          "value": "n_devices",
+          "status": "n_devices_status"
+        },
+        {
+          "value": "n_independent_units",
+          "status": "n_independent_units_status"
+        },
+        {
+          "value": "native_resolution_m",
+          "status": "native_resolution_status"
+        },
+        {
+          "value": "observation_coverage_fraction",
+          "status": "observation_coverage_fraction_status"
+        },
+        {
+          "value": "uncertainty_lower",
+          "status": "uncertainty_lower_status"
+        },
+        {
+          "value": "uncertainty_upper",
+          "status": "uncertainty_upper_status"
+        },
+        {
+          "value": "confidence_level",
+          "status": "confidence_level_status"
+        }
+      ],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": true
+    }
+  }
+}

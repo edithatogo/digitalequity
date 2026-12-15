@@ -1,0 +1,193 @@
+{
+  "schema_version": "1",
+  "track_id": "TRACK-01",
+  "status": "frozen_before_empirical_comparison",
+  "frozen_at_utc": "2026-12-15T02:03:47Z",
+  "date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "question": "What do the original public mobile quarterly tile means show under separately named research screening scenarios in the Brinsmead development slice?",
+  "predeclaration_scope": "Fixed before production empirical comparison. Source schema, footprint selection and counts were inspected during admission; this is not a preregistration before data collection or inspection.",
+  "accepted_foundation_remote_commit": "2170343a5fecc4daf5f29c7feadb1e7101f307c1",
+  "source": {
+    "family": "OOKLA_MOBILE_TILES",
+    "period": "2025Q1",
+    "raw_sha256": "d4449428743a4a64a96be8b23738cfba4cfa1b3aa54e7cf4491bcdf3c68fccae",
+    "s3_version_id": "toeN6T.jsHhEfy.W5SzPiYXNf0.IlMeH",
+    "terms_sha256": "24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414",
+    "readme_commit": "71a1575a5bd5d9d805307ba01d43fe032098c102"
+  },
+  "selection_area": {
+    "area_type": "SA2",
+    "area_code": "306011138",
+    "geography_version": "ASGS2021",
+    "name": "Brinsmead"
+  },
+  "observation_interval": {
+    "start_inclusive": "2025-01-01T00:00:00Z",
+    "end_exclusive": "2025-04-01T00:00:00Z"
+  },
+  "geometry_rule": "Exact intersection selects original native tiles; retain the entire tile geometry. Overlay does not improve native measurement resolution.",
+  "network_scope": "network_agnostic",
+  "measurement_setting": "unknown",
+  "scenarios": [
+    {
+      "threshold_scenario": {
+        "scenario_id": "video-upload5-rtt100",
+        "upload": {
+          "threshold": 5,
+          "comparison": ">=",
+          "evidence_status": "scenario_only"
+        },
+        "latency": {
+          "threshold": 100,
+          "comparison": "<=",
+          "evidence_status": "scenario_only"
+        },
+        "latency_measure": "rtt_ms",
+        "latency_context": "unloaded",
+        "interpretation": "research_screening"
+      },
+      "max_time_gap_days": 90
+    },
+    {
+      "threshold_scenario": {
+        "scenario_id": "published-mean-upload5-source-latency100",
+        "upload": {
+          "threshold": 5,
+          "comparison": ">=",
+          "evidence_status": "scenario_only"
+        },
+        "latency": {
+          "threshold": 100,
+          "comparison": "<=",
+          "evidence_status": "scenario_only"
+        },
+        "latency_measure": "source_latency_ms",
+        "latency_context": "source_default",
+        "interpretation": "research_screening"
+      },
+      "max_time_gap_days": 90
+    },
+    {
+      "threshold_scenario": {
+        "scenario_id": "published-mean-upload2-source-latency100",
+        "upload": {
+          "threshold": 2,
+          "comparison": ">=",
+          "evidence_status": "scenario_only"
+        },
+        "latency": {
+          "threshold": 100,
+          "comparison": "<=",
+          "evidence_status": "scenario_only"
+        },
+        "latency_measure": "source_latency_ms",
+        "latency_context": "source_default",
+        "interpretation": "research_screening"
+      },
+      "max_time_gap_days": 90
+    },
+    {
+      "threshold_scenario": {
+        "scenario_id": "published-mean-upload10-source-latency100",
+        "upload": {
+          "threshold": 10,
+          "comparison": ">=",
+          "evidence_status": "scenario_only"
+        },
+        "latency": {
+          "threshold": 100,
+          "comparison": "<=",
+          "evidence_status": "scenario_only"
+        },
+        "latency_measure": "source_latency_ms",
+        "latency_context": "source_default",
+        "interpretation": "research_screening"
+      },
+      "max_time_gap_days": 90
+    },
+    {
+      "threshold_scenario": {
+        "scenario_id": "published-mean-upload5-source-latency50",
+        "upload": {
+          "threshold": 5,
+          "comparison": ">=",
+          "evidence_status": "scenario_only"
+        },
+        "latency": {
+          "threshold": 50,
+          "comparison": "<=",
+          "evidence_status": "scenario_only"
+        },
+        "latency_measure": "source_latency_ms",
+        "latency_context": "source_default",
+        "interpretation": "research_screening"
+      },
+      "max_time_gap_days": 90
+    },
+    {
+      "threshold_scenario": {
+        "scenario_id": "published-mean-upload5-source-latency150",
+        "upload": {
+          "threshold": 5,
+          "comparison": ">=",
+          "evidence_status": "scenario_only"
+        },
+        "latency": {
+          "threshold": 150,
+          "comparison": "<=",
+          "evidence_status": "scenario_only"
+        },
+        "latency_measure": "source_latency_ms",
+        "latency_context": "source_default",
+        "interpretation": "research_screening"
+      },
+      "max_time_gap_days": 90
+    }
+  ],
+  "uncertainty": {
+    "method_for_first_empirical_slice": "none",
+    "reason": "Published marginal means and counts do not supply joint individual success, individual variance, or known independent clusters.",
+    "minimum_independent_units": 20,
+    "future_eligible_individual_test_method": {
+      "method": "cluster_bootstrap",
+      "resampling_unit": "declared independent location/time cluster",
+      "rng": "ChaCha12Rng",
+      "resamples": 2000,
+      "confidence_level": 0.95,
+      "seed": 20261215,
+      "quantile": "Hyndman-Fan type 8, statrs 0.18.0",
+      "statistic": "ratio of summed failures to summed jointly evaluable tests after resampling whole clusters"
+    }
+  },
+  "coverage_time_sensitivity": {
+    "max_time_gap_days": [
+      0,
+      31,
+      90
+    ],
+    "applies_to": "Eligible predictions matched on source reference period, network, technology, footprint and setting.",
+    "first_empirical_slice_status": "not_applicable",
+    "reason": "Carrier, technology, footprint and measurement setting are unresolved. No carrier-specific discrepancy is calculated."
+  },
+  "missingness": "Missing either required metric gives unknown, even when the other metric fails. RTT is never inferred from avg_lat_ms or a loaded-latency field.",
+  "population_weighting": {
+    "permitted_basis": "Complete nonoverlapping Mesh Block population supports with explicit reference period, native area union/difference and conserved known plus unknown mass.",
+    "status_if_unavailable": "unknown; do not replace by area-only population weights",
+    "interpretation": "Area allocation within a Mesh Block is an ecological approximation."
+  },
+  "context": "Join MMM/IRSD/covariates only to the exact reporting-area triple and declared version. Mixed or absent context stays mixed/unknown. Whole-tile rows label this selection-area context, not finer measurement support.",
+  "exclusions": "Report reason counts, unknown tests/population, geographic observation coverage, native support and source-specific denominator alongside results.",
+  "export": {
+    "default": "Local aggregate Markdown/CSV report; no individual identifiers or personal test locations.",
+    "geometry_requires": "Declared purpose, compatible licence, source-by-source rights decision, exact attribution and terms hashes.",
+    "publication": false
+  },
+  "interpretation_limits": [
+    "Research screening only; thresholds are not clinical service certification.",
+    "Self-selected tests are not a representative population sample.",
+    "The baseline RTT scenario may be wholly unknown for the admitted source.",
+    "A source-latency mean flag is not an RTT result, individual success probability, or carrier-specific failure rate.",
+    "Do not count tests or cross-tile device totals as independent people."
+  ]
+}

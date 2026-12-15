@@ -109,7 +109,7 @@ pub fn sql_literal(text: &str) -> String {
 pub fn sql_ident(text: &str) -> String {
     format!("\"{}\"", text.replace('"', "\"\""))
 }
-fn sql_type(s: &Value) -> String {
+pub(crate) fn sql_type(s: &Value) -> String {
     if let Some(t) = s["x-sql-type"].as_str() {
         return match t {
             "BYTE_ARRAY" | "TEXT" => "VARCHAR".into(),
@@ -508,7 +508,8 @@ impl Context {
             "assets":job.assets.iter().map(|a|json!({"role":a.role,"receipt":a.receipt})).collect::<Vec<_>>(),
             "dependencies":job.dependencies.iter().map(|d|&d.sha256).collect::<Vec<_>>(),
             "engines":runtime.environment(),"native_library_hashes":runtime.native_libraries.iter().map(|f|&f.sha256).collect::<Vec<_>>(),"code_sha256":executable_sha256()?,
-            "contract_sha256":sha256_bytes(include_bytes!("../contracts/0.1.0/schema.json"))});
+            "contract_sha256":sha256_bytes(&serde_json::to_vec(contracts::schema())?),
+            "catalogue_sha256":sha256_bytes(&serde_json::to_vec(contracts::catalogue())?)});
         let run_id = format!("dhe_{}", sha256_bytes(&serde_json::to_vec(&seed)?));
         fs::create_dir_all(&output)?;
         fs::write(
@@ -619,10 +620,11 @@ impl Context {
     }
     fn validate_dependency_geometry(&self) -> Result<()> {
         let mut geometries = Vec::new();
-        for (table, spec) in contracts::catalogue()["tables"].as_object().unwrap() {
-            if let Some(kind) = spec["geometry_type"].as_str() {
+        for table in contracts::catalogue()["tables"].as_object().unwrap().keys() {
+            if contracts::allowed_geometry_types(table).is_some() {
                 for row in contracts::rows(&self.bundle, table) {
-                    if !row["geometry"].is_null() {
+                    if let Some(geometry) = row["geometry"].as_str() {
+                        let kind = contracts::wkb_geometry_type(geometry)?;
                         geometries.push(json!({"geometry":row["geometry"],"expected":kind.to_ascii_uppercase()}));
                     }
                 }
@@ -670,7 +672,8 @@ impl Context {
             cols.join(",")
         );
         let path = self.output.join(format!("{name}.parquet"));
-        let metadata = contracts::geo(name)
+        let metadata = self.bundle["tables"][name]
+            .get("geo")
             .map(|g| format!(",KV_METADATA {{geo:{}}}", sql_literal(&g.to_string())))
             .unwrap_or_default();
         let order = contracts::catalogue()["tables"][name]["primary_key"]
@@ -684,7 +687,7 @@ impl Context {
             "COPY ({query} ORDER BY {order}) TO {} (FORMAT PARQUET,COMPRESSION ZSTD{metadata});",
             sql_literal(&path.to_string_lossy())
         ))?;
-        if contracts::geo(name).is_some() {
+        if contracts::allowed_geometry_types(name).is_some() {
             self.validate_geometry(&path, name)?;
         }
         let count = self.query(&format!(
@@ -708,11 +711,14 @@ impl Context {
             physical[0]["n"] == 1,
             "geometry must be physical binary WKB"
         );
-        let expected = contracts::catalogue()["tables"][name]["geometry_type"]
-            .as_str()
-            .unwrap()
-            .to_ascii_uppercase();
-        let results=self.query(&format!("SELECT count(*) AS bad FROM (SELECT geometry AS g FROM read_parquet({p}) WHERE geometry IS NOT NULL) WHERE ST_GeometryType(g)::VARCHAR != {} OR NOT ST_IsValid(g) OR ST_IsEmpty(g) OR ST_HasZ(g) OR ST_HasM(g) OR NOT isfinite(ST_XMin(g)) OR NOT isfinite(ST_YMin(g)) OR NOT isfinite(ST_XMax(g)) OR NOT isfinite(ST_YMax(g)) OR ST_XMin(g)<-180 OR ST_XMax(g)>180 OR ST_YMin(g)<-90 OR ST_YMax(g)>90;",sql_literal(&expected)))?;
+        let allowed =
+            contracts::allowed_geometry_types(name).context("spatial table type set missing")?;
+        let expected = allowed
+            .iter()
+            .map(|kind| sql_literal(&kind.to_ascii_uppercase()))
+            .collect::<Vec<_>>()
+            .join(",");
+        let results=self.query(&format!("SELECT count(*) AS bad FROM (SELECT geometry AS g FROM read_parquet({p}) WHERE geometry IS NOT NULL) WHERE ST_GeometryType(g)::VARCHAR NOT IN ({expected}) OR NOT ST_IsValid(g) OR ST_IsEmpty(g) OR ST_HasZ(g) OR ST_HasM(g) OR NOT isfinite(ST_XMin(g)) OR NOT isfinite(ST_YMin(g)) OR NOT isfinite(ST_XMax(g)) OR NOT isfinite(ST_YMax(g)) OR ST_XMin(g)<-180 OR ST_XMax(g)>180 OR ST_YMin(g)<-90 OR ST_YMax(g)>90;"))?;
         ensure!(
             results[0]["bad"] == 0,
             "invalid/nonfinite/out-of-bounds geometry in {name}"
@@ -723,9 +729,29 @@ impl Context {
         ensure!(meta.len() == 1, "GeoParquet metadata missing");
         ensure!(
             contracts::parse_json(meta[0]["value"].as_str().unwrap())?
-                == contracts::geo(name).unwrap(),
+                == self.bundle["tables"][name]["geo"],
             "GeoParquet CRS metadata mismatch"
         );
+        if contracts::catalogue()["tables"][name]["geometry_type"].is_array() {
+            let actual = self.query(&format!(
+                "SELECT DISTINCT ST_GeometryType(geometry)::VARCHAR AS kind FROM read_parquet({p}) WHERE geometry IS NOT NULL ORDER BY kind;"
+            ))?;
+            let actual: BTreeSet<_> = actual
+                .iter()
+                .map(|row| row["kind"].as_str().unwrap().to_owned())
+                .collect();
+            let declared: BTreeSet<_> =
+                self.bundle["tables"][name]["geo"]["columns"]["geometry"]["geometry_types"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|kind| kind.as_str().unwrap().to_ascii_uppercase())
+                    .collect();
+            ensure!(
+                actual == declared,
+                "GeoParquet metadata does not describe actual emitted geometry types"
+            );
+        }
         Ok(())
     }
     pub fn finish(mut self, diagnostics: Value) -> Result<Value> {
@@ -793,6 +819,10 @@ impl Context {
         parameters["executable_sha256"] = json!(executable_sha256()?);
         parameters["build_source_dirty"] = json!(env!("DHE_BUILD_SOURCE_DIRTY") == "true");
         parameters["code_commit_basis"] = json!("embedded build checkout revision");
+        parameters["contract_sha256"] =
+            json!(sha256_bytes(&serde_json::to_vec(contracts::schema())?));
+        parameters["catalogue_sha256"] =
+            json!(sha256_bytes(&serde_json::to_vec(contracts::catalogue())?));
         parameters["offline_enforcement"] = json!(
             "Linux seccomp: IPv4/IPv6 socket, connect, sendto denied with EPERM; inherited by native children"
         );
@@ -813,13 +843,23 @@ impl Context {
             .get("crs_operations")
             .cloned()
             .unwrap_or(json!([]));
+        let connectivity = contracts::CONNECTIVITY_TABLES
+            .iter()
+            .any(|name| self.produced.contains(*name));
+        let random_seed = if self.produced.contains("coverage_discrepancy")
+            && self.job.parameters["uncertainty"]["method"] == "cluster_bootstrap"
+        {
+            self.job.parameters["uncertainty"]["seed"].clone()
+        } else {
+            Value::Null
+        };
         let run = json!({"schema_version":"0.1.0","run_id":self.run_id,"created_at":created,"code_commit":commit,
-            "contract_versions":{"shared":"0.1.0"},"inputs":self.inputs.values().collect::<Vec<_>>(),"outputs":outputs,
+            "contract_versions":contracts::contract_versions(&self.bundle),"inputs":self.inputs.values().collect::<Vec<_>>(),"outputs":outputs,
             "command":format!("dhe run {} --offline",self.job.operation),"parameters":parameters,
-            "environment":self.runtime.environment(),"crs_operations":crs_operations,"random_seed":null,
+            "environment":self.runtime.environment(),"crs_operations":crs_operations,"random_seed":random_seed,
             "network_mode":"offline","thread_policy":"single_thread",
-            "quality_profile":{"service":"foundation_no_clinical_quality_claim","upload_mbps":absent,"download_mbps":absent,"rtt_ms":absent,"jitter_ms":absent,"packet_loss_fraction":absent,"availability_fraction":absent},
-            "source_licence_report":licences,"validation_results":[{"check_id":"foundation_boundary","status":"passed","detail":"Source and terms bytes, dependency hashes, row schema, relationships, explicit CRS and physical Parquet checked; network system calls denied."}],"feasibility_status":"not_applicable"});
+            "quality_profile":{"service":if connectivity {"source_specific_research_scenarios_in_rows_no_clinical_claim"} else {"foundation_no_clinical_quality_claim"},"upload_mbps":absent,"download_mbps":absent,"rtt_ms":absent,"jitter_ms":absent,"packet_loss_fraction":absent,"availability_fraction":absent},
+            "source_licence_report":licences,"validation_results":[{"check_id":if connectivity {"connectivity_boundary"} else {"foundation_boundary"},"status":"passed","detail":"Source and terms bytes, dependency hashes, composed row schema, relationships, explicit CRS and physical Parquet checked; network system calls denied."}],"feasibility_status":if self.produced.contains("coverage_discrepancy") {"descriptive_only"} else {"not_applicable"}});
         contracts::merge(&mut self.bundle, "run_manifest", vec![run.clone()])?;
         contracts::validate(&self.bundle)?;
         fs::write(

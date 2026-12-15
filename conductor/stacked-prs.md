@@ -1,6 +1,6 @@
 # Stacked PR register
 
-**33 slices: all nine TRACK-00 slices completed locally; 24 analytical slices remain planned. No GitHub PRs have been created.** GATE-ARCH-01 is approved. The [completion receipt](./verification/track-00-completion.json) records the final qualification. The local implementation is one coherent foundation commit following the earlier PR-1 commit; per-slice evidence preserves the planned review boundaries. Source-specific plans record interfaces, acceptance and rollback.
+**33 planned review slices: nine TRACK-00 and four TRACK-01 slices complete; 20 TRACK-02–06 slices remain planned.** Track 00 is received on the user-supplied repository. The four reviewed Track 01 commits are preserved in the source-history bundle and consolidated into one receiving PR. [Track 00 evidence](./verification/track-00-review-closeout.json) and [Track 01 evidence](./verification/track-01-completion.json) retain exact acceptance scope. Source-specific follow-ons remain separate.
 
 A branch may be developed against accepted fixtures after its contract prerequisite. It may merge/run on real inputs only after all listed prerequisites and source receipts are satisfied. Child PRs target their unmerged parent; multiple prerequisites must land on a shared base before the child merges. Optional new provider adapters become separate follow-on slices if they exceed the bounded source scope.
 

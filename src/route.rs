@@ -77,7 +77,11 @@ fn attributes(
             let a = a?;
             Ok((
                 std::str::from_utf8(a.key.as_ref())?.to_owned(),
-                a.decode_and_unescape_value(reader.decoder())?.into_owned(),
+                a.decoded_and_normalized_value(
+                    quick_xml::XmlVersion::Implicit1_0,
+                    reader.decoder(),
+                )?
+                .into_owned(),
             ))
         })
         .collect()
@@ -916,5 +920,30 @@ mod tests {
         assert!(checked_xy([f64::INFINITY, -17.0]).is_err());
         assert!(identifier("102; os.execute('x')").is_err());
         assert!(identifier("-1").is_err());
+    }
+
+    #[test]
+    fn many_xml_attributes_keep_duplicate_detection_enabled() {
+        let source = include_str!("../fixtures/foundation/routing/network.osm");
+        let attributes = (0..2048)
+            .map(|i| format!(" a{i}=\"ordinary\""))
+            .collect::<String>();
+        let expanded = source.replacen(
+            "<osm version=\"0.6\"",
+            &format!("<osm{attributes} version=\"0.6\""),
+            1,
+        );
+        let directory = tempfile::tempdir().unwrap();
+        let path = directory.path().join("network.osm");
+        fs::write(&path, &expanded).unwrap();
+        assert_eq!(read_network(&path).unwrap().nodes.len(), 11);
+        let duplicated =
+            expanded.replacen(" version=\"0.6\"", " a0=\"duplicate\" version=\"0.6\"", 1);
+        fs::write(&path, duplicated).unwrap();
+        let error = match read_network(&path) {
+            Ok(_) => panic!("duplicate XML attribute was accepted"),
+            Err(error) => format!("{error:#}"),
+        };
+        assert!(error.contains("duplicated"), "{error}");
     }
 }

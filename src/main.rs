@@ -1,5 +1,5 @@
 use anyhow::{Context as _, Result, bail, ensure};
-use clap::{Parser, Subcommand};
+use clap::{Args, Parser, Subcommand};
 use dhe::{
     contracts,
     runtime::{self, Context, Job, RuntimeConfig},
@@ -11,7 +11,7 @@ use std::{
 };
 
 #[derive(Parser)]
-#[command(version, about = "Offline digital health equity foundation")]
+#[command(version, about = "Offline digital health equity analysis")]
 struct Cli {
     #[arg(long, global = true, default_value = "runtime.local.json")]
     runtime: PathBuf,
@@ -55,6 +55,9 @@ enum Commands {
     },
     #[command(subcommand)]
     Route(RouteCommand),
+    /// Import observations, compare compatible supports, or create a local report.
+    #[command(subcommand)]
+    Connectivity(ConnectivityCommand),
     /// Verify system-call denial in this process and an inherited child.
     OfflineProbe,
     /// Emit the exact production envelope using unchanged shared row definitions.
@@ -63,6 +66,9 @@ enum Commands {
 #[derive(Subcommand)]
 enum ContractCommand {
     Validate {
+        /// Validate one row or an array against a named row contract only.
+        #[arg(long, conflicts_with = "fixture", requires = "input")]
+        contract: Option<String>,
         #[arg(long)]
         input: Option<PathBuf>,
         #[arg(long)]
@@ -88,6 +94,20 @@ enum RouteCommand {
     },
 }
 
+#[derive(Args)]
+struct AnalyticalJob {
+    #[arg(long)]
+    job: PathBuf,
+    #[arg(long)]
+    output: PathBuf,
+}
+#[derive(Subcommand)]
+enum ConnectivityCommand {
+    Import(AnalyticalJob),
+    Compare(AnalyticalJob),
+    Report(AnalyticalJob),
+}
+
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
         "abs-boundaries" => dhe::geography::run(ctx),
@@ -95,6 +115,9 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "abs-covariates" => dhe::covariates::run(ctx),
         "classification" => dhe::classification::run(ctx),
         "coverage" => dhe::coverage::run(ctx),
+        "connectivity-import" => dhe::connectivity_import::run(ctx),
+        "coverage-compare" => dhe::connectivity_compare::run(ctx),
+        "connectivity-report" => dhe::connectivity_report::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -215,12 +238,29 @@ fn main_result() -> Result<Value> {
     dhe::offline::enforce()?;
     match cli.command {
         Commands::ContractSchema => Ok(contracts::production_schema()),
-        Commands::Contracts(ContractCommand::Validate { input, fixture }) => {
+        Commands::Contracts(ContractCommand::Validate {
+            input,
+            fixture,
+            contract,
+        }) => {
             let path = input.unwrap_or_else(|| PathBuf::from("fixtures/contracts/minimal.json"));
             if let Some(f) = fixture {
                 ensure!(f == "minimal", "unknown fixture");
             }
             let value = contracts::read_json(&path)?;
+            if let Some(name) = contract {
+                let rows = value.as_array().cloned().unwrap_or_else(|| vec![value]);
+                ensure!(
+                    !rows.is_empty(),
+                    "named row validation requires at least one row"
+                );
+                for row in &rows {
+                    contracts::validate_row(&name, row)?;
+                }
+                return Ok(
+                    json!({"status":"passed","scope":"named row schema only; source bytes and foreign keys require bundle validation","contract":name,"rows":rows.len()}),
+                );
+            }
             if value.get("tables").is_none() && value.get("run_id").is_some() {
                 contracts::validate_row("run_manifest", &value)?;
                 return Ok(
@@ -266,6 +306,15 @@ fn main_result() -> Result<Value> {
         } => {
             ensure!(cli.offline, "--offline is required");
             run(&job, &output, &cli.runtime, Some(&source))
+        }
+        Commands::Connectivity(command) => {
+            ensure!(cli.offline, "--offline is required");
+            let (job, operation) = match command {
+                ConnectivityCommand::Import(job) => (job, "connectivity-import"),
+                ConnectivityCommand::Compare(job) => (job, "coverage-compare"),
+                ConnectivityCommand::Report(job) => (job, "connectivity-report"),
+            };
+            run(&job.job, &job.output, &cli.runtime, Some(operation))
         }
         Commands::Crosswalk { job, output, basis } => {
             ensure!(cli.offline, "--offline is required");

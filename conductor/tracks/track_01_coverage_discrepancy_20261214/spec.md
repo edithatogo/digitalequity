@@ -6,7 +6,7 @@ For an Australian location, period, network footprint and measurement scenario, 
 
 Primary target: nationwide comparable evidence, with a bounded Queensland/Far North Queensland development slice. Measurement support determines reporting resolution: a coarse observation is never made precise by intersecting it with SA1 or an H3 cell. All outputs describe their observed support, unavailable inputs and uncertainty.
 
-This phase contains specifications and plans only. No import, spatial join, fixture generator or statistical program is authorized before architectural review. Future execution is local CLI only; downloading a licensed public file does not authorize hosted analysis.
+Architecture was approved and all four bounded slices were implemented and qualified on 15 December 2026. Execution is local CLI only. The acceptance result and remaining source gates are recorded in [the completion receipt](../../verification/track-01-completion.json); a permitted download does not authorize hosted analysis.
 
 ## Source and availability map
 
@@ -37,7 +37,7 @@ Open baseline: historical ACCC predictions plus a legally usable empirical relea
 
 Both tables use GeoParquet for a geometry-bearing export and corresponding DuckDB relational types. Shared provenance fields reference `source_release`; runs reference `run_manifest`. Every area reference uses `(area_type, area_code, geography_version)`. Dates and times use ISO 8601/UTC; measurements retain their source reporting timezone and interval semantics. Canonical geographic geometry is EPSG:7844; the foundation's explicit projected/geodesic operations apply. Never change a CRS label without transforming coordinates. Each nullable numerical measure retains its own status/reason; row-level `value_status` describes overall quality and never replaces per-measure status.
 
-### `connectivity_observation` 0.1.0-draft
+### `connectivity_observation` 0.1.0
 
 Grain: one source-native observation or aggregate for one metric support, period, method and footprint. Primary key `(source_release_id, source_record_id, metric_support_id)`.
 
@@ -49,14 +49,14 @@ Grain: one source-native observation or aggregate for one metric support, period
 | Network | nullable `operator_id`, `host_network_id`, `network_sharing_group`, `brand_id`, `footprint_id`, `technology`, technology mode, `access_mode`, `access_mode_evidence`; shared identities match `coverage_prediction`; absence remains null/unknown, not an inferred carrier |
 | Performance | nullable nonnegative `upload_mbps`, `rtt_ms`, individual `upload_status` and `rtt_status`, source-native metric names, `statistic_kind` and nullable quantile with its status; original units retained; 1000 kbps = 1 Mbps |
 | Sampling | nullable `n_tests`, `n_devices`, `n_independent_units` with individual `n_tests_status`, `n_devices_status`, `n_independent_units_status`, nullable `cluster_id`, denominator basis and sample-filter version; positive count when a computed rate requires it |
-| Measurement setting | `setting` (`outdoor`, `in_vehicle`, `indoor`, `unknown`), correction provenance and `quality_status`; corrected outdoor evidence remains marked derived |
+| Measurement setting | `setting` (`outdoor`, `in_vehicle`, `indoor`, `unknown`), `setting_correction` provenance and `value_status`; corrected outdoor evidence remains marked derived |
 | Rights | `source_release_id`, permitted use/export status and exact attribution carried through release metadata |
 
 Do not construct upload/RTT pairs from different tests without a documented joint-support rule. Source duplicates and reused quarter objects must not inflate counts. Device counts are not additive across tiles or quarters without evidence that their contributing devices are distinct. Two tests from one known cluster count as two tests and one independent cluster; otherwise `n_independent_units` remains null with its own unknown status.
 
-### `coverage_discrepancy` 0.1.0-draft
+### `coverage_discrepancy` 0.1.0
 
-Grain: `(area_type, area_code, geography_version)` × time interval × source/method × footprint/technology × threshold scenario × metric ID. Include that area key, denominator/support definition, `coverage_regime` in `{carrier_legacy, acma_2026, unknown}`, map model ID, classification versions, numerator, evaluated denominator, unknown denominator, sample counts, statistic, uncertainty method/bounds/status, population-weighting method, native support resolution, time-gap limit and exclusion counts. Nullable numerical measures carry individual status/reason fields.
+Grain: `(area_type, area_code, geography_version)` × native `metric_support_id` × `stratum_id` × time interval × source/method × footprint/technology × threshold scenario × metric ID. The [owned catalogue](../../../contracts/track-01/0.1.0/catalogue.json) defines the complete natural key, including network and map identity. Include that area key, denominator/support definition, `coverage_regime` in `{carrier_legacy, acma_2026, unknown}`, map model ID, classification versions, numerator, evaluated denominator, unknown denominator, sample counts, statistic, uncertainty method/bounds/status, population-weighting method, native support resolution, time-gap limit and exclusion counts. Nullable numerical measures carry individual status/reason fields.
 
 Metric IDs distinguish `observed_test_failure_fraction`, `mean_tile_threshold_flag`, `population_weighted_screening_exposure`, and `audit_nonalignment_length`. No metric can silently substitute for another. Values are nullable when non-estimable. Rates require positive denominator, lie in [0,1], and retain unknown support separately.
 
@@ -67,7 +67,7 @@ Metric IDs distinguish `observed_test_failure_fraction`, `mean_tile_threshold_fl
 3. For eligible individual observations, estimate failure among jointly evaluable tests in predicted-covered support: `failure_fraction = failures / (passes + failures)`. Report unknown tests and geographic observation coverage alongside it. Do not use samples that were unable to run a speed test as observed successes or discard known failed attempts without explanation.
 4. For Ookla, apply thresholds only to the published tile means and name the result accordingly. Two marginal means cannot determine the probability that an individual test meets both thresholds. No carrier-specific estimator is available from the public tile schema.
 5. Aggregate spatial screening exposure using shared Mesh Block population weights. Intersect original supports before aggregation; use H3 only as an optional candidate index. Report mass-conservation error, unknown population and weight provenance. An area-weighted assignment within a Mesh Block is an approximation, with sensitivity to population concentration; it is not household truth.
-6. Stratify by SA1/SA2, MMM and IRSD at a justified resolution. Compare source-specific results before any harmonized summary. Use blocked resampling by independent location/time clusters when available; aggregate products without sampling variances do not acquire manufactured confidence intervals. Set minimum independent-support rules before real analysis and return `not_estimable` when unmet.
+6. Stratify by SA1/SA2, MMM and IRSD at a justified resolution. Compare source-specific results before any harmonized summary. Use blocked resampling by independent location/time clusters when available; aggregate products without sampling variances do not acquire manufactured confidence intervals. Set minimum independent-support rules before real analysis and return `value=null` with `value_status=unknown` and an explicit uncertainty status such as `insufficient_independent_support` or `unavailable` when unmet.
 
 ## Caveats and non-functional requirements
 
@@ -89,4 +89,4 @@ Licensed input artifacts remain local and immutable. Output export requires rele
 
 ## Out of scope
 
-Acquiring private subscriber records, testing live networks, emergency-call validation, clinical certification, radio propagation reconstruction, hosted analytics, proprietary-map scraping and causal health-effect attribution. TRACK-06 owns the latter research question. No pipeline implementation occurs in the present design phase.
+Acquiring private subscriber records, testing live networks, emergency-call validation, clinical certification, radio propagation reconstruction, hosted analytics, proprietary-map scraping and causal health-effect attribution. TRACK-06 owns the latter research question. The bounded implementation described above is complete; broader source acquisition and analysis retain their follow-on gates.
