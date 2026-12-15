@@ -15,6 +15,7 @@ pub mod covariates;
 pub mod coverage;
 pub mod disaster_analysis;
 pub mod disaster_contracts;
+pub mod disaster_report;
 pub mod geography;
 pub mod hazard_import;
 pub mod interventions;

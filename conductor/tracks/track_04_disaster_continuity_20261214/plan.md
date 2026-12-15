@@ -1,6 +1,6 @@
 # TRACK-04 plan — Four stacked PRs
 
-**Status:** [~] In progress. TRACK-04-PR-1 through TRACK-04-PR-3 have accepted receipts. TRACK-04-PR-4 is active; report qualification and final track closeout remain pending. Source, synthetic scenario, bounded public exposure and report gates remain separate.
+**Status:** [x] Completed and unarchived. TRACK-04-PR-1 through TRACK-04-PR-4 have accepted receipts. Source, synthetic scenario, bounded public exposure and report gates remain separate. See the [completion receipt](../../verification/track-04-completion.json); the explicit deferred observed-outage task below is not a completed analysis.
 
 Stack: `TRACK-04-PR-1 -> TRACK-04-PR-2 -> TRACK-04-PR-3 -> TRACK-04-PR-4`. `00-Pn` denotes TRACK-00 slice n, `TRACK-02-PR-2` the facility receipt, and `GATE-ARCH-01` the recorded human decision. PRs record exact parent commits and input hashes. No TRACK-03 dependency.
 
@@ -12,7 +12,7 @@ Stack: `TRACK-04-PR-1 -> TRACK-04-PR-2 -> TRACK-04-PR-3 -> TRACK-04-PR-4`. `00-P
 
 **Outputs:** composed schemas for `hazard_extent`, `outage_event`, `infrastructure_dependency`, `isolation_scenario`, and the accepted minimal synthetic fixture. The earlier approval boundary is preserved by the recorded architecture decision and P1 receipt.
 
-**Accepted command:** `dhe contracts validate --fixture disaster-continuity-small`. The common validator composes all owned contracts. [Acceptance receipt](../../verification/track-04/p1-contracts.json): clean source `1a02180`, 128 Rust tests, 37 independent Python checks and 74 actual CLI comparisons.
+**Accepted command:** `dhe contracts validate --fixture disaster-continuity-small`. The common validator composes all owned contracts. [Acceptance receipt](../../verification/track-04/p1-contracts.json): clean source `1a02180`, 128 Rust tests, 37 independent Python checks and 74 actual CLI comparisons. The separate [P1 review addendum](../../verification/track-04/p1-review-fixes.json) closes subsequent interval/missing-mass guards with 42 Python checks and 25/25 actual CLI cases; the original P1 receipt remains unchanged.
 
 - [x] Task: Freeze grains, evidence states, units, source/assumption references, topology-completeness and nullable fields from [spec.md](./spec.md).
 - [x] Task: Write the minimal failing assertions before the implementation they constrain.
@@ -71,25 +71,25 @@ The separately qualified public pilot used the same clean executable. None of it
 
 **Rollback:** revert scenario algorithm and new run pointer. Preserve previous input/assumption receipts; rejected scenario edges stay flagged and never change shared site truth.
 
-## Phase 4 — TRACK-04-PR-4: Uncertainty, retrospective comparison and CLI report
+## Phase 4 — TRACK-04-PR-4: Uncertainty and local CLI report; retrospective validation deferred
 
-**Status:** [~] Active. P3 handoffs are accepted; independent report qualification and final closeout remain pending.
+**Status:** [x] Accepted. The [P4 receipt](../../verification/track-04/p4-disaster-report.json) records 24 native report checks (21 synthetic/negative and 3 public), 160 Rust tests, formatting and Clippy with warnings denied, clean production `799b8403232f33821bcb32d78fc2e5c76ea529b0` and the exact executable/receipt hashes. Original P3 producer identities remain unchanged.
 
 **Dependencies:** `TRACK-04-PR-3` accepted receipts. Observed validation requires independently admitted outage/hazard observations; lack of them limits the report to unvalidated scenarios.
 
-**Inputs:** `isolation_scenario`, outage/hazard observations, assumption/quality receipts, population-stratum denominators and geometry/time uncertainty.
+**Inputs:** Direct verified `disaster-analyse` producers with `isolation_scenario`, origin/exposure/assumption/projection evidence, exact frozen protocol, native population/covariate support and complete source/terms closure. Independently admitted outage observations are unavailable and are not substituted with hazard footprints.
 
-**Outputs:** Markdown/JSON report, scenario bounds, source/assumption catalogue, validation status and reproducible offline run manifest. Reports distinguish mobile/road isolation from all-modality healthcare isolation.
+**Outputs:** `report/report.md`, `summary.json`, `scenarios.csv`, `source-licences.json` and a portable manifest; a separate local-only `local-map/map.html`; the enclosing reproducible run manifest. Markdown shows exposure and new-loss bounds/time support; CSV retains all exported measure statuses and partial/missing population. Safe per-asset-type counts omit identifiers/geometry/topology. Reports distinguish mobile/road loss from all-modality healthcare isolation and assign no redistribution licence.
 
-**Job commands:** `dhe --runtime runtime.local.json --offline disaster report --job <report-job.json> --output <new-directory>`; verify the emitted run with `dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json`. The report job selects exact `analysis_run_ids`, `baseline_scenario_id` and `report_title`; there is no separate `disaster validate --run` interface. These commands still require P4 acceptance.
+**Job commands:** `dhe --runtime runtime.local.json --offline disaster report --job <report-job.json> --output <new-directory>`; verify the emitted run with `dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json`. The report job selects exact `analysis_run_ids`, `baseline_scenario_id` and `report_title`; there is no separate `disaster validate --run` interface. These commands passed the separate P4 native gate on exact accepted synthetic and public producers.
 
-- [ ] Task: Predefine backup-duration, closure, serving-link and shared-failure sensitivity cases; never assign independent failure probabilities from carrier IDs alone.
-- [ ] Task: Reproduce Y-link-unknown bounds: mobile loss 40–75, ground-route loss 35, intersection 0–35; unknown 35 people are shown explicitly.
-- [ ] Task: Verify older-alone = 20 and chronic-condition = 30 within a 40-person origin do not yield 50 unique people; absent overlap data, union bounds are 30–40.
-- [ ] Task: Match observed outages only at their reported spatial/time resolution; flag selective reporting thresholds and duplicated supply-chain reports. No carrier-wide event is presented as an exact tower footprint.
-- [ ] Task: Re-run shuffled fixture input and confirm identical sorted metrics/hashes under shared reproducibility rules.
-- [ ] Task: Generate accessible tables/static maps with evidence-mode labels, unknowns, source attribution and sharing eligibility; no automatic publication.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): retain accepted CLI receipt and scientific review, explicitly recording whether empirical validation was possible.
+- [x] Task: Freeze backup-duration, closure, serving-link and shared-failure cases in the accepted P3 protocols; no independent failure probabilities are assigned from carrier IDs.
+- [x] Task: Independently reproduce the accepted producer Y-link-unknown bounds in the report: mobile loss 40–75, ground-route loss 35, intersection 0–35; unknown 35 people are shown explicitly.
+- [x] Task: Independently verify older-alone = 20 and chronic-condition = 30 within a 40-person origin do not yield 50 unique people; absent overlap data, union bounds are 30–40.
+- [-] Deferred source/method task: admit real provider-outage bytes and rights, then qualify a retrospective comparison at the reported spatial/time support with selective-reporting and shared-event handling. No such import or observed validation was performed; see [follow-ons](./follow-ons.md). This is not a completed observed-analysis claim.
+- [x] Task: Verify report replay and the accepted shuffled producer preserve sorted metrics/hashes, separately from original P3 computation.
+- [x] Task: Qualify accessible aggregate tables and local-only map, explicit unknown/not_applicable CSV statuses, the 117-object public zero-exposure summary, source attribution and unchanged local-review rights; no automatic publication.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): the [clean P4 CLI/report receipt](../../verification/track-04/p4-disaster-report.json) and [bounded completion record](../../verification/track-04-completion.json) passed, with `observed_outage_validation_available=false` retained. Track04 is completed and unarchived; final receiving delivery is separate.
 
 **Rollback:** revert report/validation changes and restore the previous accepted run pointer. Preserve unvalidated/rejected status rather than replacing it with a success label.
 
@@ -99,4 +99,8 @@ The separately qualified public pilot used the same clean executable. None of it
 
 ## Foundation handoff — 15 December 2026
 
-TRACK-00 PR-1 through PR-9 and the required TRACK-02 facility handoff are complete. Those prerequisites now support accepted Track04 contracts, the bounded historical-fire importer and P3 scenario/exposure analysis. The original bootstrap description of this track as planned is historical; P4 reporting remains active. No real outage adapter or engineering serving/backhaul/power topology has been admitted, so observed resilience validation remains unavailable. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+TRACK-00 PR-1 through PR-9 and the required TRACK-02 facility handoff are complete. Those prerequisites now support accepted Track04 contracts, the bounded historical-fire importer and P3 scenario/exposure analysis. The original bootstrap description of this track as planned is historical; P4 reporting now has a separate accepted native receipt. No real outage adapter or engineering serving/backhaul/power topology has been admitted, so observed resilience validation remains unavailable. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+
+## Explicit later source and method work
+
+The [follow-on register](./follow-ons.md) retains real carrier import/retrospective validation, raster/other-hazard adapters, actual engineering topology, richer backup/restoration and wider population/clinical evidence. P1 contract examples do not close those source tasks. The first public pilot makes no service-loss assertion.

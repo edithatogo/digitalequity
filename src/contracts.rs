@@ -1505,6 +1505,11 @@ mod tests {
         assert!(geo("corridor_area_allocation").is_none());
     }
     #[test]
+    fn disaster_fixture_composes_with_shared_care_origins_and_provenance() {
+        let bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+        validate(&bundle).unwrap();
+    }
+    #[test]
     fn composite_foreign_key_cannot_mix_values_from_different_parent_rows() {
         let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
         let mut second_graph = bundle["tables"]["road_edge"]["rows"][0].clone();
@@ -1532,12 +1537,6 @@ mod tests {
             error.contains("physical alias is not in the admitted graph"),
             "{error}"
         );
-    }
-
-    #[test]
-    fn disaster_fixture_composes_with_shared_care_origins_and_provenance() {
-        let bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
-        validate(&bundle).unwrap();
     }
 
     #[test]

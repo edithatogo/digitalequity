@@ -136,6 +136,7 @@ enum CorridorCommand {
 enum DisasterCommand {
     ImportHazard(AnalyticalJob),
     Analyse(AnalyticalJob),
+    Report(AnalyticalJob),
 }
 
 fn dispatch(ctx: &mut Context) -> Result<Value> {
@@ -157,6 +158,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "corridor-report" => dhe::corridor_report::run(ctx),
         "disaster-import-hazard" => dhe::hazard_import::run(ctx),
         "disaster-analyse" => dhe::disaster_analysis::run(ctx),
+        "disaster-report" => dhe::disaster_report::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -376,6 +378,7 @@ fn main_result() -> Result<Value> {
             let (job, operation) = match command {
                 DisasterCommand::ImportHazard(job) => (job, "disaster-import-hazard"),
                 DisasterCommand::Analyse(job) => (job, "disaster-analyse"),
+                DisasterCommand::Report(job) => (job, "disaster-report"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

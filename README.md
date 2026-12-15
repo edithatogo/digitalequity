@@ -3,8 +3,12 @@
 **Track 00 is complete:** the local Rust foundation imports bounded source data,
 validates provenance, writes canonical Parquet/GeoParquet and runs native offline
 OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. **Tracks 00–03 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. Track 04 is in progress; Tracks 05–06 remain planned.
+passed on 15 December 2026. **Tracks 00–03 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 supplies bounded crash import, native corridor analysis and verified aggregate sensitivity reports. **Track 04 is complete and unarchived:** accepted contracts, a bounded historical-fire importer, native exposure/conditional analysis and independently qualified local reports. Tracks 05–06 remain planned.
 
+- [Track 04 completion and qualified local reports](docs/track-04-completion.md)
+- [Disaster CLI and reproducibility guide](docs/disaster-runtime.md)
+- [Admitted historical-fire source](docs/track-04-sources.md)
+- [Track 03 verified receiving delivery](conductor/verification/track-03-delivery-20261215.json)
 - [Track 03 completion and limits](docs/track-03-completion.md)
 - [Track 03 final review](docs/reviews/track-03-archive-review.md)
 - [Corridor CLI and reproducibility guide](docs/corridor-runtime.md)
@@ -36,7 +40,7 @@ external LLM or public routing endpoint is used during computation.
 Implemented jobs cover ABS boundaries and exact area crosswalks; 2021 population,
 Census and SEIFA mappings; MMM and canonical classifications at native geographic
 support; coverage predictions; technical ACMA RRL selections; MBSP interventions;
-directed road routing; assembly of qualified foundation outputs; mobile-connectivity import, comparison and portable report generation; and bounded hospital import, population origins, predicted care-access concern and local sensitivity reporting.
+directed road routing; assembly of qualified foundation outputs; mobile-connectivity import, comparison and portable report generation; bounded hospital import, population origins, predicted care-access concern and local sensitivity reporting; qualified crash/corridor analysis; and historical-fire import with exposure/conditional infrastructure scenarios. The Track04 local report is qualified by 24 native checks and preserves exposure, conditional loss, missingness and inherited source rights.
 
 ## Start
 
@@ -47,7 +51,7 @@ and create `runtime.local.json` as described in the runtime guide. Then:
 cargo fetch --locked
 cargo build --locked --offline --release
 target/release/dhe contracts validate --fixture minimal
-target/release/dhe --runtime runtime.local.json --offline manifest verify
+target/release/dhe --runtime runtime.local.json --offline manifest verify --input /absolute/output/manifest.json
 target/release/dhe --runtime runtime.local.json --offline run --job fixtures/foundation/runtime/job.json --output /absolute/new/output
 ```
 
@@ -69,5 +73,7 @@ inputs and the analytical-track sources retain their separate admission gates.
 macOS and Windows runtime execution remain unqualified.
 
 The first care-access report selects two 2021 population supports and Cairns Hospital from five qualified hospital locations. It does not enumerate either full reporting SA1. The admitted carrier-legacy map cannot supply compatible standard tiers, so the 94 selected residents remain coverage-unknown; zero known joint flags is not evidence of no concern. Source dates, unknown facility readiness and conditional sharing remain explicit.
+
+The first disaster pilot uses 15 admitted historical fire features and 117 predetermined objects: two native origins, five hospital-ground points and 110 directed road rows. No object intersects those features; the two source populations remain 94 and observed zero. Mobile/ground/joint loss, duration and person-hours remain unassessed. This is selected historical exposure, not a validated outage or regional safety claim.
 
 The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*`, `TRACK-01-PR-*` and `TRACK-02-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.

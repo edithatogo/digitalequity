@@ -1,0 +1,132 @@
+{
+  "track_id": "TRACK-04",
+  "slice_id": "TRACK-04-PR-1",
+  "date_local": "2026-12-15",
+  "status": "review_fixes_verified",
+  "reviewed_pr": 14,
+  "original_head": "c78a30d9647ef360d13f3f092a3db0de64e18024",
+  "fixed_head": "85fd66d5eac03f31ce0ca7de4831a4d5a4de9604",
+  "fixed_tree": "bc63133132fc1a99cba215f5b8435e4f1d1e45d5",
+  "local_slice_commit": "25025054a037abfc8a6d41522d174fd1e3711868",
+  "merge_commit": "8eda132f55a36093c54d442756f65ef1429cfaad",
+  "findings": [
+    {
+      "id": "D04-CON-01",
+      "review_comment_id": 4926513013,
+      "fix": "Compare date-only shared values as dates and RFC3339 validity timestamps as instants. Valid half-second/offset intervals pass; empty/reversed intervals fail.",
+      "status": "closed"
+    },
+    {
+      "id": "D04-CON-02",
+      "review_comment_id": 4926513020,
+      "fix": "Independent duration pair/order and static-route ordering checks precede unknown-population return in Rust and independent Python oracle.",
+      "status": "closed"
+    }
+  ],
+  "regressions": {
+    "rust_methods_added": 6,
+    "python_tests_passed": 42,
+    "actual_cli_cases": 25,
+    "actual_cli_matches": 25,
+    "red_defects_reproduced": 5
+  },
+  "review_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track04-contract-review/review-receipt.json",
+    "sha256": "8fa98f1061a1df37bb7897a3a114c0228e103214822b88319a8667fb57a1f871"
+  },
+  "red_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track04-contract-review/accepted-p1-red/qualification.json",
+    "sha256": "3038650702bfa7a5c6324577328f0a99a94c515ec36896185def999b34eb2be2"
+  },
+  "green_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track04-contract-review/accepted-final-green/qualification.json",
+    "sha256": "e5ba0ba86a3118b993646c407a951e062e2199fa953232b2a05211db54a4d342"
+  },
+  "probe": {
+    "path": "/workspace/scratch/d26a21322449/track04-contract-review/probe.py",
+    "sha256": "f329d1c56b81d144f60a785f078c5a5397408865ac3bd0ae210b72739a9323b4"
+  },
+  "integrated_build": {
+    "status": "passed",
+    "code_commit": "b217b041dffb9501db05598ab2b3e3f713c00f72",
+    "source_tree": "2ba5687e8f8fa2bbee3713bd4c0f0c2c8aa2df12",
+    "build_source_dirty": false,
+    "build_jobs": 1,
+    "commands": [
+      {
+        "label": "format",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.276010382000095,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/format.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "tests",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "test",
+          "--offline",
+          "--jobs",
+          "1"
+        ],
+        "returncode": 0,
+        "elapsed_s": 16.45185484600006,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/tests.log",
+        "log_sha256": "9c4a8f835c7d8c8b3b9b9fcd943444bf6a8c31b4bc88d5daa026b5cbebacf508",
+        "tests_passed": 160
+      },
+      {
+        "label": "clippy",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "clippy",
+          "--offline",
+          "--all-targets",
+          "--jobs",
+          "1",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "elapsed_s": 8.557244528998126,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/clippy.log",
+        "log_sha256": "3c4e9f331ee937ec703ca9fb10f533f8fd2efad50bb70de58dade723dc67d7ad"
+      },
+      {
+        "label": "build",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "build",
+          "--offline",
+          "--jobs",
+          "1"
+        ],
+        "returncode": 0,
+        "elapsed_s": 9.283875068998896,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/build.log",
+        "log_sha256": "03fcb310249208532c57f2390354999b5188ad0b51129a6ff9dd1b3399542081"
+      }
+    ],
+    "binary": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/dhe-under-test",
+    "binary_sha256": "b5f1c21eea89bd67bc383a7ce96a118b7192a5e38224b16b23d4517935b919fd"
+  },
+  "integrated_build_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/receipt.json",
+    "sha256": "d84e2956e650e8d9f5892b22b2c296084985758d8cbbde0bf4d2232b86497c26"
+  },
+  "hosting": {
+    "pr_workflow_run": 49501554940,
+    "job": 152393022402,
+    "conclusion": "success",
+    "receiving_main_ci_recorded_separately": true
+  },
+  "scope": "This addendum closes the two P1 contract findings. The clean integrated executable also contains P4 source; these 25 CLI checks qualify only contract interval/missing-mass boundaries. P4 report acceptance is separately required. Original P1 source and qualification receipts remain unchanged."
+}

@@ -1,0 +1,76 @@
+{
+  "track_id": "TRACK-04",
+  "date_local": "2026-12-15",
+  "status": "first_three_slices_received_and_verified",
+  "scope": "Receiving evidence for phases 1–3 only. Native qualification and final report delivery retain separate receipts.",
+  "repository": "edithatogo/digitalequity",
+  "phases": [
+    {
+      "phase": "TRACK-04-PR-1",
+      "pr": 14,
+      "head": "85fd66d5eac03f31ce0ca7de4831a4d5a4de9604",
+      "merge": "8eda132f55a36093c54d442756f65ef1429cfaad",
+      "tree": "bc63133132fc1a99cba215f5b8435e4f1d1e45d5",
+      "local_equivalent": "25025054a037abfc8a6d41522d174fd1e3711868",
+      "pr_ci": {
+        "run": 49501554940,
+        "job": 152393022402,
+        "conclusion": "success"
+      },
+      "receiving_ci": {
+        "run": 49501858284,
+        "job": 152394041669,
+        "conclusion": "success"
+      },
+      "review": "Two reproduced findings fixed; both review threads resolved after 25/25 focused CLI checks and successful exact-head CI.",
+      "url": "https://github.com/edithatogo/digitalequity/pull/14"
+    },
+    {
+      "phase": "TRACK-04-PR-2",
+      "pr": 15,
+      "head": "6d2f90091628b6930bd1929d7c7b08b01ea7cb19",
+      "merge": "24fb16b902e68e7745490a4d04cab0e5f27d9b3f",
+      "tree": "365e665aadd4492f62c24036aefd0111d9473493",
+      "local_equivalent": "0113ebc28f958fec44088f0a8116f0b9768bcff5",
+      "pr_ci": {
+        "run": 49501953140,
+        "job": 152394369096,
+        "conclusion": "success"
+      },
+      "receiving_ci": {
+        "run": 49502280645,
+        "job": 152395493049,
+        "conclusion": "success"
+      },
+      "review": "Codex review completed with no findings.",
+      "url": "https://github.com/edithatogo/digitalequity/pull/15"
+    },
+    {
+      "phase": "TRACK-04-PR-3",
+      "pr": 16,
+      "head": "4a8ad0cbb89759b4746960a214b88716d78be190",
+      "merge": "a9268ed9c6f73565d9a66ae93241370c9b1c1446",
+      "tree": "d4d003b0d36e5b3fd97cbcd7ce0fda8491fc3704",
+      "local_equivalent": "9937370e42536e837fc88b7bfb0bd25d1fd67af0",
+      "pr_ci": {
+        "run": 49502300789,
+        "job": 152395563862,
+        "conclusion": "success"
+      },
+      "receiving_ci": {
+        "run": 49502866074,
+        "job": 152397506962,
+        "conclusion": "success"
+      },
+      "review": "Codex review completed with no findings.",
+      "url": "https://github.com/edithatogo/digitalequity/pull/16"
+    }
+  ],
+  "optional_review_service": {
+    "name": "Qodo",
+    "status": "subscription_inactive",
+    "billing_changed": false
+  },
+  "protection_changes": false,
+  "force_pushes": false
+}

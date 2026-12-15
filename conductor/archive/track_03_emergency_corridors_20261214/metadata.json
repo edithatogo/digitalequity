@@ -53,7 +53,8 @@
     "final_review_receipt": "../../verification/track-03-archive-review.json",
     "archive_relocation_receipt": "../../verification/track-03-archive-relocation.json",
     "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
-    "receiving_delivery_status": "pending_root_record"
+    "receiving_delivery_status": "verified",
+    "receiving_delivery_receipt": "../../verification/track-03-delivery-20261215.json"
   },
   "archived_at": "2026-12-15",
   "archive_review_status": "passed",
@@ -62,5 +63,17 @@
     "TRACK-03-PR-2",
     "TRACK-03-PR-3",
     "TRACK-03-PR-4"
-  ]
+  ],
+  "delivery": {
+    "status": "verified",
+    "date_local": "2026-12-15",
+    "pr": 13,
+    "url": "https://github.com/edithatogo/digitalequity/pull/13",
+    "merge_commit": "ad717cebaa5348c7cd5b5e68da942839de62c6ec",
+    "source_tree": "a6f6deb2b74883c07f3081bd7a9b4bb5cb9b697c",
+    "receiving_ci_run_id": 49500119436,
+    "receiving_contracts_job_id": 152388149271,
+    "receiving_ci_conclusion": "success",
+    "receipt": "../../verification/track-03-delivery-20261215.json"
+  }
 }

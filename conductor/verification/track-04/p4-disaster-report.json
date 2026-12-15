@@ -1,0 +1,477 @@
+{
+  "track_id": "TRACK-04",
+  "slice_id": "TRACK-04-PR-4",
+  "date_local": "2026-12-15",
+  "status": "completed",
+  "production_build": {
+    "status": "passed",
+    "code_commit": "799b8403232f33821bcb32d78fc2e5c76ea529b0",
+    "source_tree": "2242feed861144c1fda5982e825aa6c1058d076b",
+    "build_source_dirty": false,
+    "build_jobs": 1,
+    "commands": [
+      {
+        "label": "format",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "fmt",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.3170582460006699,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/format.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "tests",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "test",
+          "--offline",
+          "--jobs",
+          "1"
+        ],
+        "returncode": 0,
+        "elapsed_s": 16.96116861599876,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/tests.log",
+        "log_sha256": "48e38f47ee61a06b6acd474ba4d930a187642a66b779783ca65c6e4fefe888b9",
+        "tests_passed": 160
+      },
+      {
+        "label": "clippy",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "clippy",
+          "--offline",
+          "--all-targets",
+          "--jobs",
+          "1",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "returncode": 0,
+        "elapsed_s": 7.8201918640006625,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/clippy.log",
+        "log_sha256": "0e3408bd35a9ec4602fc48c8bac4bc1fd6c75d938b7223250c5580d38ffd1ee7"
+      },
+      {
+        "label": "build",
+        "command": [
+          "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+          "build",
+          "--offline",
+          "--jobs",
+          "1"
+        ],
+        "returncode": 0,
+        "elapsed_s": 0.5395879249990685,
+        "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/build.log",
+        "log_sha256": "d90268e89c2c2e9eaa8330d5cca278b40ca3e5ddada565280cf4f60ee4536182"
+      }
+    ],
+    "binary": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/dhe-under-test",
+    "binary_sha256": "9e19c15ab03c684c3112b7123160740f8f7956ca7029e4a7af25db3c0b1e6be3"
+  },
+  "qualification": {
+    "native_checks_passed": 24,
+    "synthetic_or_negative_checks": 21,
+    "public_checks": 3,
+    "rust_tests_passed": 160,
+    "format": "passed",
+    "clippy_warnings_denied": "passed",
+    "native_receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/qualification.json",
+      "sha256": "e7a71de1504f52883a40aaed5eac1c1659641a981fc582c65634e9c24fd2fb1d"
+    },
+    "build_receipt": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/receipt.json",
+      "sha256": "505d416469d541daf826d9dcc6f4729771f8edca6e0b635cbab4f2052527cf7a"
+    },
+    "driver_commit": "20300c534a1c573e01d0795c2632cd6c33b29a91",
+    "driver": {
+      "path": "/workspace/scratch/d26a21322449/digital-health-equity/tests/qualify_disaster_report.py",
+      "sha256": "e99892a089a03237194c4eda398dbde051fca4e8611527c6154afd5ca7b05ca5"
+    },
+    "stdout": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3.stdout.log",
+      "sha256": "522e102fee1764a73360521a293e0e4095f47b3bf5a5fa737952e6d11eb552f3"
+    },
+    "stderr": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "invocation": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3-invocation.json",
+      "sha256": "ee96d7b66b17808073dc056667721d2b062b4ec3f73850fbd623ffb16147bd18"
+    },
+    "handoff": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3-handoff.json",
+      "sha256": "88079c33235daa51cb446f4fedd7a7730548c2ff06489e954c7d9f5c139f85b6"
+    },
+    "manifest_audit": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3-manifest-audit.json",
+      "sha256": "7388ef4bd521f6e06e238511f54d9d9b58c2262abf859a92d0f5d522c3a22613"
+    },
+    "producing_report_manifests": 7,
+    "distinct_report_run_ids": 5,
+    "portable_manifests": 7,
+    "artifact_hashes_checked": 63
+  },
+  "accepted_command": "dhe --runtime runtime.local.json --offline disaster report --job <job.json> --output <new-directory>",
+  "manifest_command": "dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json",
+  "checks": [
+    {
+      "case": "independent_new_loss_75_35_35_conserves_100",
+      "status": "passed",
+      "detail": {
+        "mobile": 75,
+        "ground": 35,
+        "joint": 35,
+        "population": 100
+      }
+    },
+    {
+      "case": "incomplete_link_retains_40_75_and_0_35",
+      "status": "passed",
+      "detail": {
+        "unknown": 35
+      }
+    },
+    {
+      "case": "exposure_does_not_assign_service_failure",
+      "status": "passed",
+      "detail": {
+        "exposed_context": 75,
+        "loss": null
+      }
+    },
+    {
+      "case": "exposure_markdown_and_csv_preserve_bounds_and_not_applicable",
+      "status": "passed",
+      "detail": {
+        "exposed_context": 75,
+        "csv_loss_status": "not_applicable"
+      }
+    },
+    {
+      "case": "shared_backup_window_has_300_conditional_person_hours",
+      "status": "passed",
+      "detail": {
+        "duration_s": 14400,
+        "person_hours": 300
+      }
+    },
+    {
+      "case": "exact_protocol_privacy_source_rights_and_local_map",
+      "status": "passed",
+      "detail": {
+        "portable_files": 5,
+        "map_separate": true,
+        "redistribution_granted": false
+      }
+    },
+    {
+      "case": "exact_report_and_map_replay",
+      "status": "passed",
+      "detail": {
+        "portable_files": 5,
+        "local_map": true
+      }
+    },
+    {
+      "case": "overlapping_vulnerability_union_is_30_40_not_50",
+      "status": "passed",
+      "detail": {
+        "lower": 30,
+        "upper": 40
+      }
+    },
+    {
+      "case": "shuffled_producer_retains_sorted_scientific_metrics",
+      "status": "passed",
+      "detail": {
+        "same_area_measures": true,
+        "exact_facility_receipts_preserved": true
+      }
+    },
+    {
+      "case": "absent-baseline-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "baseline scenario was not selected",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "duplicate-producer-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "duplicate selected disaster analysis run",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "missing-protocol-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "exactly one protocol asset",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "different-protocol-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "protocol hash or identity mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "geometry-export-option-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "overlapping-strata-sum-option-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unverified-scientific-upgrade-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "rights-upgrade-option-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "authored-canonical-bundle-is-not-analysis",
+      "status": "passed",
+      "detail": {
+        "reason": "exact disaster-analyse producer",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "tampered-origin-evidence-rejected",
+      "status": "passed",
+      "detail": {
+        "reason": "checksum mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "missing_population_preserves_partial_mass_only",
+      "status": "passed",
+      "detail": {
+        "total": null,
+        "partial": 0,
+        "unknown_population_origins": 3,
+        "applicable_loss_status": "unknown",
+        "unassessed_duration_status": "not_applicable"
+      }
+    },
+    {
+      "case": "csv_distinguishes_unknown_mass_from_unassessed_duration",
+      "status": "passed",
+      "detail": {
+        "partial_known_population": 0,
+        "unknown_population_origins": 3,
+        "mobile_loss_status": "unknown",
+        "person_hours_status": "not_applicable"
+      }
+    },
+    {
+      "case": "public_source_19_15_4_feature_proxy_and_local_only",
+      "status": "passed",
+      "detail": {
+        "original": 19,
+        "admitted": 15,
+        "excluded": 4,
+        "observed_outage_validation": false
+      }
+    },
+    {
+      "case": "public_zero_exposure_is_visible_with_117_selected_objects",
+      "status": "passed",
+      "detail": {
+        "population_support": [
+          0,
+          94
+        ],
+        "exposure_bounds": [
+          0,
+          0
+        ],
+        "objects": 117,
+        "features": 15,
+        "geometric_intersections": 0,
+        "new_loss_status": "not_applicable"
+      }
+    },
+    {
+      "case": "public_aggregate_exact_replay",
+      "status": "passed",
+      "detail": {
+        "portable_files": 5
+      }
+    }
+  ],
+  "public_report": {
+    "run_id": "dhe_d96e2905be1e8c82ee027adb564159efb1a9cc1e4531ffb4104c1cb58c3d308e",
+    "outer_manifest": {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/bounded-public-disaster-report/manifest.json",
+      "sha256": "b1237bf0364362961ec4d6ab780f4994bf514f3f92db13152c269a1257516be3"
+    },
+    "portable_files": [
+      {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/bounded-public-disaster-report/report/manifest.json",
+        "sha256": "815ca1635f87fb89702d90034d37d2053e68b2b95bd766727f180148eff84c94"
+      },
+      {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/bounded-public-disaster-report/report/report.md",
+        "sha256": "8c65d89b785dd64b63ba60fe897166f3d72737b72b495dfe204a82bd2b7d7026"
+      },
+      {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/bounded-public-disaster-report/report/scenarios.csv",
+        "sha256": "8c6c2280eebb8d8cadecf929fb4643457658a9d44ade9ec5fdd4451480d1fced"
+      },
+      {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/bounded-public-disaster-report/report/source-licences.json",
+        "sha256": "70239718c1dcdec21fc3a4d64a1dae56c1c3fec7233f2a7ed7402f7edad1a990"
+      },
+      {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v3/bounded-public-disaster-report/report/summary.json",
+        "sha256": "ccdb254e8c1c663469a0611e36a458b5bd9e993a37ffb09a78b1845c641e3a7d"
+      }
+    ],
+    "exact_portable_replay": true,
+    "local_map_separate": true,
+    "asset_exposure_support": {
+      "by_asset_type": {
+        "care_origin": {
+          "exposure_negative_count": 2,
+          "exposure_positive_count": 0,
+          "exposure_unknown_count": 0,
+          "geometric_intersection_count": 0,
+          "no_geometric_intersection_count": 2,
+          "object_count": 2,
+          "unknown_geometry_count": 0
+        },
+        "facility": {
+          "exposure_negative_count": 5,
+          "exposure_positive_count": 0,
+          "exposure_unknown_count": 0,
+          "geometric_intersection_count": 0,
+          "no_geometric_intersection_count": 5,
+          "object_count": 5,
+          "unknown_geometry_count": 0
+        },
+        "road_edge": {
+          "exposure_negative_count": 110,
+          "exposure_positive_count": 0,
+          "exposure_unknown_count": 0,
+          "geometric_intersection_count": 0,
+          "no_geometric_intersection_count": 110,
+          "object_count": 110,
+          "unknown_geometry_count": 0
+        }
+      },
+      "hazard_time_rule": "selected_historical_footprints",
+      "interpretation": "Counts refer only to selected objects and admitted features. Geometric intersection is separate from exposure after time/quality/observation checks. A negative result is not absence of all hazards or proof of safety; no asset failure or service loss is inferred.",
+      "object_count": 117,
+      "object_identities_exported": false,
+      "selected_feature_count": 15,
+      "topology_exported": false
+    },
+    "selected_source_populations": [
+      94,
+      0
+    ],
+    "admitted_hazard_features": 15,
+    "original_hazard_features": 19,
+    "audited_exclusions": 4,
+    "service_loss_assessed": false,
+    "loss_duration_person_hours_route_change": "null/not_applicable",
+    "interpretation": "No selected object intersects these admitted historical fire features. This bounded result does not establish regional hazard absence, household exposure, current connectivity, engineering resilience or clinical readiness."
+  },
+  "review_fixes": [
+    {
+      "id": "D04-RPT-01",
+      "status": "closed",
+      "change": "Markdown exposes population bounds and actual scenario/population periods; count-only exposure summaries preserve exact selected membership and separate geometric intersection from assessed exposure."
+    },
+    {
+      "id": "D04-RPT-02",
+      "status": "closed",
+      "change": "CSV exports all 20 numeric measures with individual statuses, the partial known subtotal and missing-population origin count. Applicable unknown and not-applicable values remain distinct."
+    },
+    {
+      "id": "D04-RPT-03",
+      "status": "closed",
+      "change": "Request ST_AsGeoJSON as explicit VARCHAR at the native query boundary; parsed text exactly matches the original JSON object, with no geometry or CRS change.",
+      "diagnosis": {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/native-map-diagnostic-v1/diagnosis.json",
+        "sha256": "b38b1377a03f9c127e33790f5c71d1c7a2d483fe473b25a386a3efae4722d340"
+      }
+    },
+    {
+      "id": "D04-TEST-01",
+      "status": "closed",
+      "change": "The shuffled-input assertion verifies each exact facility receipt against its producing dependency before comparing unchanged scientific fields. Only scenario identity and byte-derived facility receipt differ across that comparison; reporter provenance is preserved.",
+      "diagnosis": {
+        "path": "/workspace/scratch/d26a21322449/track04-report-qualification/shuffled-diagnostic-v1/diagnosis.json",
+        "sha256": "40c10a8edf977ecfb9d4c900d0c77d74311536aa0da89f7631b20f53213141e3"
+      }
+    }
+  ],
+  "preserved_prior_attempts": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-build/receipt.json",
+      "sha256": "34f9de1ac525f697feb2247d839a75fea3ab37abf37ccf6fb55c644bf1836ad3"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-fixed-build/receipt.json",
+      "sha256": "7a9c0d9081025a9f3cb9840cd0ee43279cab39769609678f47a55aa41492f6a2"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-final-build/receipt.json",
+      "sha256": "d84e2956e650e8d9f5892b22b2c296084985758d8cbbde0bf4d2232b86497c26"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4/failure.json",
+      "sha256": "aad69d99ac9ff1a236059366c2e009d16e66732ff6b8dc38e1c8c76598b8c876"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-p4-v2/failure.json",
+      "sha256": "8430a739390161aa3562583490cdfb9b2238f9afc23329f9e857d30634d93c2d"
+    }
+  ],
+  "scientific_review_state": "conditional_and_exposure_scenarios_not_empirically_validated",
+  "observed_outage_validation_available": false,
+  "publication_performed": false,
+  "rights": "Local review only. A portable directory is not a redistribution permission; inherited terms and attribution remain explicit.",
+  "limits": [
+    "Real provider-outage import, retrospective empirical validation and raster adapters are deferred source/method work.",
+    "Synthetic conditional failures, shared backup assumptions and vulnerability bounds are not observed service outages or measured engineering runtime.",
+    "Exact source grain, population vintage, missingness and facility versions remain unchanged; mobile/ground loss is not all-modality healthcare isolation."
+  ],
+  "archived": false
+}

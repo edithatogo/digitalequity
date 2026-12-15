@@ -1,4 +1,4 @@
-# Technology stack — qualified foundation and connectivity
+# Technology stack — qualified foundation and analytical workflows
 
 ## Minimal local stack
 
@@ -21,6 +21,8 @@ The design phase installed no runtime packages. TRACK-00 PR-2 subsequently quali
 The shared contracts are language-neutral JSON Schema 2020-12 and a machine-readable key/measure catalogue. A development-only Python checker reuses the existing `jsonschema` package; a separate GDAL/OGR check verifies synthetic WKB and independent coordinate/area references. At the historical PR-1 checkpoint, the workspace had no Rust compiler or Cargo, so that receipt claimed no Rust application or build. Rust orchestration and its locked offline release build are now qualified in PR-2. The original Python checks remain an independent development oracle.
 
 ## Local execution and reproducibility
+
+Tracks 02–04 reuse this qualified toolchain for care access, emergency corridors and disaster exposure/conditional continuity. Track 04 adds no runtime dependency or hosted analytical service; its [native report receipt](./verification/track-04/p4-disaster-report.json) records the clean executable, source identities and local report verification. Scientific validation of observed outages remains a separate method/source gate.
 
 Acquisition may download permitted public files, separately from computation. Computation uses local files and native programs, with internet-family socket operations denied by the inherited Linux seccomp guard. OSRM uses its native local addon and does not need a loopback service. DuckDB extensions, PROJ grid files and any required statistical package must be provisioned, pinned and verified before the offline run; no extension autoinstall, HTTP scans, cloud database or cloud LLM API in an analytical run.
 

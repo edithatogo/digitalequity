@@ -1,0 +1,72 @@
+{
+  "status": "passed",
+  "code_commit": "799b8403232f33821bcb32d78fc2e5c76ea529b0",
+  "source_tree": "2242feed861144c1fda5982e825aa6c1058d076b",
+  "build_source_dirty": false,
+  "build_jobs": 1,
+  "commands": [
+    {
+      "label": "format",
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.3170582460006699,
+      "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/format.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "tests",
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "test",
+        "--offline",
+        "--jobs",
+        "1"
+      ],
+      "returncode": 0,
+      "elapsed_s": 16.96116861599876,
+      "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/tests.log",
+      "log_sha256": "48e38f47ee61a06b6acd474ba4d930a187642a66b779783ca65c6e4fefe888b9",
+      "tests_passed": 160
+    },
+    {
+      "label": "clippy",
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "clippy",
+        "--offline",
+        "--all-targets",
+        "--jobs",
+        "1",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "returncode": 0,
+      "elapsed_s": 7.8201918640006625,
+      "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/clippy.log",
+      "log_sha256": "0e3408bd35a9ec4602fc48c8bac4bc1fd6c75d938b7223250c5580d38ffd1ee7"
+    },
+    {
+      "label": "build",
+      "command": [
+        "/workspace/scratch/d26a21322449/runtime/cargo-task.sh",
+        "build",
+        "--offline",
+        "--jobs",
+        "1"
+      ],
+      "returncode": 0,
+      "elapsed_s": 0.5395879249990685,
+      "log": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/build.log",
+      "log_sha256": "d90268e89c2c2e9eaa8330d5cca278b40ca3e5ddada565280cf4f60ee4536182"
+    }
+  ],
+  "binary": "/workspace/scratch/d26a21322449/track04-report-qualification/accepted-map-build/dhe-under-test",
+  "binary_sha256": "9e19c15ab03c684c3112b7123160740f8f7956ca7029e4a7af25db3c0b1e6be3"
+}

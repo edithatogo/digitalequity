@@ -1,6 +1,6 @@
 # TRACK-03 plan — Four stacked PRs
 
-**Status:** [x] Verified complete within the bounded Queensland scope. Final source `e8bc478` passes 19 native report checks and the complete six-scenario public report. Review approves archival; receiving delivery and the actual archive move remain to be recorded by root.
+**Status:** [x] Verified complete within the bounded Queensland scope. Final source `e8bc478` passes 19 native report checks and the complete six-scenario public report. Review, archival and receiving delivery are recorded. The separate dated delivery receipt confirms PR #13 and successful receiving CI.
 
 Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-Pn` denotes TRACK-00 slice n; `TRACK-02-PR-2` denotes the facility receipt; `GATE-ARCH-01` denotes the recorded human decision. Each PR records exact parent commit and input-receipt hashes. Planned checkboxes never satisfy dependencies.
 
@@ -109,7 +109,7 @@ This paragraph supersedes the original bootstrap-only handoff. TRACK-00 PR-1 thr
 - [x] Bind the final clean code commit, executable hash and 19-check report qualification.
 - [x] Verify the six-producer public report and the exact frozen protocol; confirm exact outcome rows and aggregate agreement within tolerance, preserved rights and no raw identifiers in `report/`.
 - [x] Record verified source/runtime identity and review approval in the final review; preserve all historical receipts.
-- [ ] Root records receiving delivery and the final completion/relocation record.
+- [x] Receiving delivery and final completion/relocation are recorded. [PR #13](https://github.com/edithatogo/digitalequity/pull/13) merged at `ad717cebaa5348c7cd5b5e68da942839de62c6ec`, exact tree `a6f6deb2b74883c07f3081bd7a9b4bb5cb9b697c`; receiving CI run `49500119436`, contracts job `152388149271`, succeeded. See the [dated delivery receipt](../../verification/track-03-delivery-20261215.json); historical qualification and archive receipts are unchanged.
 - [x] Root moves the completed track to the archive and updates navigation, preserving all four completed slice IDs and historical receipts.
 
 Source-specific expansion remains in [follow-ons](./follow-ons.md); it is not silently added to this closeout.

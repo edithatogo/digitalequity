@@ -1,5 +1,15 @@
 # TRACK-04 specification — Disaster healthcare continuity
 
+## Implementation status and bounded acceptance
+
+All four bounded implementation slices are accepted in their separate [receipts](../../verification/track-04/). The [P4 local report](../../verification/track-04/p4-disaster-report.json) passed 24 native checks, and the [completion receipt](../../verification/track-04-completion.json) records completed status. The track remains unarchived.
+
+The implemented modes are `hazard_exposure_screening` and `conditional_infrastructure_scenario`. A real carrier-outage importer, retrospective observed-outage comparison and raster import are later source/method work; their contract examples are not evidence of implementation. Exact field names, statuses, keys and geometry are authoritative in the composed [schema/catalogue](../../../contracts/track-04/0.1.0/README.md), not in the earlier illustrative field dictionary below.
+
+The public exposure pilot retains the complete 19-feature GA source response, admits 15 valid historical features and audits four exclusions. It uses two native ASGS2021 Mesh Block origins with populations 94 and observed zero, five hospital-ground points and 110 directed road-context rows. Native intersections find no overlap with any of the 15 admitted footprints. All loss/duration/person-hour/route-change methods remain null/not_applicable, with an empty host selection and empty physical dependency table. The result does not establish regional hazard absence, household exposure, working connectivity or clinical readiness.
+
+See [completion scope](../../../docs/track-04-completion.md), [runtime](../../../docs/disaster-runtime.md) and [follow-ons](./follow-ons.md).
+
 ## Overview and research question
 
 **GAP-04:** Climate hazard, power-outage resilience and disaster healthcare continuity.
@@ -10,19 +20,19 @@ Under documented natural-hazard and infrastructure-failure scenarios, which popu
 
 ## Scope and dependency boundary
 
-National contracts with a bounded Queensland event/region pilot after approval. All raster/vector operations, graph evaluation, statistics and reports run locally from frozen source snapshots. No cloud GIS processing, browser computation or external LLM API.
+National contracts with an accepted bounded Queensland historical-fire vector pilot. Implemented vector operations, graph evaluation and reports run locally from frozen source snapshots; raster adapters remain deferred. No cloud GIS processing, browser computation or external LLM API.
 
 Consumes TRACK-00 `source_release`, `run_manifest`, `area`, `area_crosswalk`, `population`, `covariate`, `classification`, `coverage_prediction`, `radio_site`, `radio_transmitter`, `intervention`, `road_edge`, `route_time`; all area references use `(area_type, area_code, geography_version)`. TRACK-02-PR-2 provides `facility` keyed by `(facility_id, facility_version)` with service/capability evidence; `route_time` preserves that facility version. `coverage_regime` is `carrier_legacy`, `acma_2026` or `unknown`. No dependency on TRACK-03. Shared imports/routing remain in their existing owners.
 
 Three analysis modes remain distinct:
 
-1. **Observed retrospective outage:** associate published outage intervals and coarse affected geography with compatible hazard observations and healthcare access. This supports ecological comparisons, not a declaration that every premise inside a named postcode was offline.
-2. **Hazard exposure screening:** report exposed sites, roads/facilities and overlapping population vulnerability without assigning an asset failure.
-3. **Conditional infrastructure scenario:** evaluate declared asset failures and backup/restore assumptions only over documented or explicitly assumed serving/dependency links. Incomplete topology yields uncertainty/bounds, not invented links or definitive outage predictions.
+1. **Observed retrospective outage — deferred:** a later admitted source and validated method would associate published outage intervals and coarse affected geography with compatible hazard observations and healthcare access. This supports ecological comparisons, not a declaration that every premise inside a named postcode was offline.
+2. **Hazard exposure screening — implemented:** report exposed sites, roads/facilities and overlapping population vulnerability without assigning an asset failure.
+3. **Conditional infrastructure scenario — implemented:** evaluate declared asset failures and backup/restore assumptions only over documented or explicitly assumed serving/dependency links. Incomplete topology yields uncertainty/bounds, not invented links or definitive outage predictions.
 
 ## Authoritative source mapping
 
-Documentation/metadata reviewed 14 December 2026; no records or raster tiles acquired.
+The original candidate-source audit was reviewed on 14 December 2026. GA historical-fire source bytes were subsequently admitted and qualified; see [source admission](../../../docs/track-04-sources.md). Other listed hazard/outage candidates retain their individual metadata-only or existing shared-track status. No real carrier-outage or raster source has been imported by Track04.
 
 | Source ID and primary entry point | Resolution/cadence | Admission and interpretation |
 |---|---|---|
@@ -60,30 +70,30 @@ Canonical vector geometry is EPSG:7844. Area derivatives use the approved Austra
 
 ### `isolation_scenario`
 
-**Grain/key:** scenario/run × `(area_type, area_code, geography_version)` × service/access threshold × vulnerability stratum. Fields: evidence mode; baseline and scenario population denominators; mobile-loss lower/upper counts; no-eligible-ground-route lower/upper counts; intersection lower/upper counts; travel-time change on comparable reachable routes; unknown population; scenario/restore/backup assumptions; source/quality provenance. Each nullable measure has its own missingness/reason, with facility-version and coverage-regime receipts retained. `mobile_and_road_isolated` is not automatically total healthcare isolation because fixed broadband, satellite, Wi-Fi calling and household power are separate unmeasured modalities.
+**Grain/key:** scenario/run × `(area_type, area_code, geography_version)` × service/access threshold × vulnerability stratum. Fields: evidence mode; baseline and scenario population denominators; mobile-loss lower/upper counts; new-ground-access-loss lower/upper counts; intersection lower/upper counts; travel-time change on comparable reachable routes; unknown population; scenario/restore/backup assumptions; source/quality provenance. Each nullable measure has its own missingness/reason, with facility-version and coverage-regime receipts retained. `mobile_and_road_isolated` is not automatically total healthcare isolation because fixed broadband, satellite, Wi-Fi calling and household power are separate unmeasured modalities.
 
 ## Method and invariants
 
 ### Typed field dictionary and dependency logic
 
-These are documentation-only declarations. All nullable numeric measures carry an independent `<field>_status TEXT` using the shared status enum. Counts of observed events are BIGINT; allocated population and scenario bounds are DOUBLE. Nonspatial records use ordinary Parquet; only explicit vector exports use GeoParquet.
+The following is the original abbreviated field guide. The implemented [0.1.0 schema and catalogue](../../../contracts/track-04/0.1.0/README.md) govern exact field names, nullable types and keys. In particular, the implemented raw outage field is `reported_duration_raw`, and `isolation_scenario` includes explicit native-origin support, baseline/new-loss and partial-mass fields. All nullable numeric measures carry an independent `<field>_status TEXT` using the shared status enum. Counts of observed events are BIGINT; allocated population and scenario bounds are DOUBLE. Nonspatial records use ordinary Parquet; only explicit vector exports use GeoParquet.
 
-| Table | Required typed fields |
-|---|---|
-| `hazard_extent` | PK `source_release_id TEXT, hazard_id TEXT, feature_id TEXT`; `hazard_type TEXT`, `evidence_kind TEXT`, `observed_start/end TIMESTAMPTZ?`, `scenario_horizon_year INTEGER?`, `annual_exceedance_probability DOUBLE?`, `severity_value DOUBLE?`, `severity_unit TEXT?`, `native_resolution_m DOUBLE?`, `quality_status TEXT`, `raster_asset_id TEXT?`, `geometry MultiPolygon?` |
-| `outage_event` | PK `source_release_id TEXT, provider_outage_id TEXT`; `operator_id TEXT`, `host_network_id TEXT?`, `network_sharing_group TEXT?`, `start_at/end_at TIMESTAMPTZ?`, `source_timezone TEXT`, `date_precision TEXT`, `outage_duration_s DOUBLE?`, `reported_duration_raw TEXT?`, `affected_services BIGINT?`, `cause_code TEXT?`, `weather_related BOOLEAN?`, `affected_area_keys JSON`, `spatial_precision TEXT`, `common_event_id TEXT?` |
-| `infrastructure_dependency` | PK `dependency_version TEXT, dependency_edge_id TEXT`; `upstream_asset_type/id TEXT`, `downstream_asset_type/id TEXT`, `dependency_group_id TEXT`, `group_rule TEXT` (`all_of`/`any_of`), `group_required BOOLEAN`, `relation_type TEXT`, `evidence_state TEXT`, `common_failure_group TEXT?`, `scenario_id TEXT?`, `valid_from/to TIMESTAMPTZ?`, `topology_complete BOOLEAN?`, `backup_duration_lower_s DOUBLE?`, `backup_duration_upper_s DOUBLE?`, `backup_duration_raw TEXT?` |
-| `isolation_scenario` | PK `run_id TEXT, scenario_id TEXT, area_type TEXT, area_code TEXT, geography_version TEXT, service_id TEXT, access_threshold_s DOUBLE, vulnerability_stratum TEXT`; `evidence_mode TEXT`, `baseline_population DOUBLE`, `scenario_population DOUBLE`, `mobile_loss_lower/upper DOUBLE?`, `ground_route_loss_lower/upper DOUBLE?`, `joint_isolation_lower/upper DOUBLE?`, `unknown_population DOUBLE`, `mean_route_change_s DOUBLE?`, `facility_receipt_id TEXT`, `coverage_release_set_id TEXT`, `dependency_version TEXT`, `assumption_set_id TEXT` |
+| Table | Executable grain and principal nullable measures |
+| --- | --- |
+| `hazard_extent` | Source release × hazard identity × feature identity; 45 fields; nullable EPSG:7844 MultiPolygon or admitted raster reference; event/feature identity, time precision, severity/AEP, native resolution and accuracy remain explicit |
+| `outage_event` | Source release × provider outage reference; 42 fields; nullable geometry with native spatial-support description; elapsed seconds, raw duration, affected counts and statuses. No real carrier adapter is claimed |
+| `infrastructure_dependency` | Dependency version × edge identity; 33 fields; typed upstream/downstream versions, group rule/completeness, evidence/scenario/assumption references and nullable LineString |
+| `isolation_scenario` | Run × scenario × full native area key × service × threshold × vulnerability stratum; 80 fields, including 20 numeric measures/status pairs, exact origin support, partial known mass and missing-origin count; exact shared-area MultiPolygon |
 
-Slash-separated declarations above expand to separate fields with the stated type (for example `mobile_loss_lower DOUBLE?` and `mobile_loss_upper DOUBLE?`). Event times use UTC; source-local timezone is retained. Bounds must be ordered, nonnegative and no larger than their eligible population. A hazard record must reference an admitted raster or have valid vector geometry. Observed extents cannot carry a future-scenario evidence label.
+Every lower/upper measure is a separate nullable numeric field with its own status. Baseline/scenario totals are null when selected source population is incomplete; an observed zero remains zero. Event times use UTC; source-local timezone is retained. Bounds must be ordered, nonnegative and no larger than their eligible population. A hazard record must reference an admitted raster or have valid vector geometry. Observed extents cannot carry a future-scenario evidence label.
 
 An asset's availability requires **all required dependency groups** to be satisfied. Within a group, `all_of` requires all members and `any_of` requires one. Alternatives from different groups cannot substitute for each other. Thus `RAN AND (grid OR battery) AND (backhaul A OR backhaul B)` uses separate RAN, power and backhaul groups. Group rule is consistent for all edges in a group. Unknown or incomplete membership remains unknown unless the result is already determined by known true/false members. Shared failure-group assumptions apply across the affected assets; different operator IDs do not imply independent probabilities.
 
 The duration fixture must convert a 10-hour grid outage and 4-hour backup to 36,000 seconds and 14,400 seconds before calculating 21,600 seconds (6 hours) of the stipulated mobile outage. It is a scenario calculation, not evidence of a site's actual battery life.
 
-For origin j with population p(j), let M(j,s) be simulated loss of the specified mobile modality under scenario s, and R(j,s) absence of an eligible directed ground route. Report sum p(j)M(j,s), sum p(j)R(j,s), and sum p(j)M(j,s)R(j,s) separately. The third is an intersection, not the sum of two risks. Unknown serving/dependency/route facts propagate to lower/upper bounds and an unknown denominator. Any population interpolation uses the foundation's validated weights and preserves mass; fine geometry does not create fine-resolution health observations.
+For origin j with population p(j), let M(j,s) be newly lost mobile availability (baseline available AND scenario unavailable), and R(j,s) newly lost eligible directed ground access under the declared threshold. Existing baseline deficits are reported separately; unknown baseline does not become an assumed connection. Report sum p(j)M(j,s), sum p(j)R(j,s), and sum p(j)M(j,s)R(j,s) separately. The third is an intersection, not the sum of two risks. Unknown serving/dependency/route facts propagate to lower/upper bounds and an unknown denominator. Any population interpolation uses the foundation's validated weights and preserves mass; fine geometry does not create fine-resolution health observations.
 
-Apply hazard exposure first; apply failure only through observed evidence or a declared scenario. Convert all input durations to seconds. For a specified grid outage and evidenced/assumed backup, the simplified window is `mobile_outage_duration_s = max(0, grid_outage_duration_s - backup_duration_s)`. Preserve any raw hours separately and report recharge, load and restoration assumptions. Shared sites, MOCN RAN, common backhaul and grid links fail together when the same scenario targets their shared asset. Independent-failure probabilities are not assigned merely because carriers differ.
+Apply hazard exposure first; apply failure only through observed evidence or a declared scenario. Convert all input durations to seconds. The bounded simplified model requires grid/backup leaves paired exactly within complete required `any_of` power groups, a common start, stipulated load/recharge/restoration assumptions and no additional failure mechanism. For a specified grid outage and evidenced/assumed backup, the simplified window is `mobile_outage_duration_s = max(0, grid_outage_duration_s - backup_duration_s)`. Preserve any raw hours separately and report recharge, load and restoration assumptions. Shared sites, MOCN RAN, common backhaul and grid links fail together when the same scenario targets their shared asset. Independent-failure probabilities are not assigned merely because carriers differ.
 
 Directed routing excludes declared closed edges/facilities and respects one-way, ferry, seasonal and capability constraints. Removing edges cannot improve static shortest-path reachability. Do not infer road closure from a broad water polygon without the chosen closure rule, uncertainty and structure elevation evidence.
 
@@ -91,10 +101,10 @@ Keep event timestamps, weather windows, population vintage and coverage regime a
 
 ## Acceptance criteria and out of scope
 
-- [ ] Distinguish observed outage, exposed asset and assumed failure in every output.
-- [ ] Preserve incomplete-topology uncertainty, shared infrastructure and non-independent carrier failures.
-- [ ] Enforce temporal/CRS/licence/quality provenance and population conservation.
-- [ ] Pass the [plan's](./plan.md) numerical examples with no real data required.
-- [ ] Produce scenario bounds and reproducible local CLI reports with source omissions and non-exclusive vulnerability denominators.
+- [x] Distinguish exposure and stipulated failure in accepted P1–P3 outputs; observed-outage mode remains unavailable.
+- [x] Preserve incomplete-topology uncertainty, shared infrastructure and non-independent carrier failures.
+- [x] Enforce temporal/CRS/licence/quality provenance and population conservation.
+- [x] Pass the [plan's](./plan.md) bounded P1–P3 numerical examples, separately from public exposure and report acceptance.
+- [x] Qualify the local report, including exact producer/protocol checks, missingness, aggregate-only privacy and source rights. The separate [P4 native receipt](../../verification/track-04/p4-disaster-report.json) preserves actual results and clean build identity.
 
-No implementation in this phase. No operational dispatch/evacuation map, real-time life-safety decision support, invented fibre/grid topology, clinical outcome causation, patient-level inference, default probabilistic failure rates or automatic publishing. Human architecture review precedes TRACK-00-PR-1 and every implementation slice.
+The approved bounded implementation does not provide operational dispatch/evacuation guidance, real-time life-safety decisions, invented fibre/grid topology, clinical outcome causation, patient-level inference, default probabilistic failure rates or automatic publication. Observed validation and further sources remain explicit follow-ons. P4 acceptance completes only the bounded implementation; the track remains unarchived.
