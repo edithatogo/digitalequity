@@ -1,0 +1,2072 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "tables": {
+    "source_release": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "source_id": "SYNTHETIC_DISASTER_CONTINUITY",
+          "publisher": "Project synthetic fixture authors",
+          "landing_url": "https://example.org/synthetic-disaster-continuity",
+          "asset_uri": "fixtures/disaster/source.txt",
+          "release_label": "Project-authored disaster contract reference v1",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "f82a639114d05217003c7fde66902a39e4f852b93388b0c92e8bf35903b66af2",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Authored MB00123 / ASGS2021 population support; not an empirical geography claim",
+          "native_resolution": "Schematic synthetic geometry; not measured real-world precision",
+          "licence_name": "CC0 1.0 Universal",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "terms_sha256": "f82a639114d05217003c7fde66902a39e4f852b93388b0c92e8bf35903b66af2",
+          "attribution": "Project-authored synthetic fixture; not empirical evidence.",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "All identities, counts, durations and service statements are synthetic. Geometry bytes are reused from authored shared fixtures; this reference executes no native overlay, dependency engine or routing."
+        }
+      ]
+    },
+    "run_manifest": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "run_id": "disaster_fixture_run_v1",
+          "created_at": "2026-12-14T00:00:00Z",
+          "code_commit": "ca4fabe528e5b6c21c051dcb9809468d884ba823",
+          "contract_versions": {
+            "source_release": "0.1.0",
+            "run_manifest": "0.1.0",
+            "area": "0.1.0",
+            "population": "0.1.0",
+            "care_origin": "0.1.0",
+            "facility": "0.1.0",
+            "road_edge": "0.1.0",
+            "route_time": "0.1.0",
+            "hazard_extent": "0.1.0",
+            "outage_event": "0.1.0",
+            "infrastructure_dependency": "0.1.0",
+            "isolation_scenario": "0.1.0"
+          },
+          "inputs": [
+            {
+              "source_release_id": "disaster_fixture_source_v1",
+              "path": "fixtures/disaster/source.txt",
+              "sha256": "f82a639114d05217003c7fde66902a39e4f852b93388b0c92e8bf35903b66af2"
+            }
+          ],
+          "outputs": [],
+          "command": "authored disaster contract fixture; no scenario engine executed",
+          "parameters": {
+            "fixture_kind": "synthetic",
+            "evidence_mode": "authored_reference_no_native_execution"
+          },
+          "environment": {
+            "operating_system": "Linux",
+            "architecture": "x86_64",
+            "tools": [
+              {
+                "name": "python_fixture_authoring",
+                "version": "3.12.16",
+                "sha256": null
+              }
+            ],
+            "duckdb_extensions": [],
+            "proj_version": null,
+            "proj_database_sha256": null,
+            "proj_grid_files": []
+          },
+          "crs_operations": [],
+          "random_seed": null,
+          "network_mode": "offline",
+          "thread_policy": "single_thread",
+          "quality_profile": {
+            "service": "synthetic_disaster_contract_no_measured_outage_claim",
+            "upload_mbps": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "download_mbps": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "rtt_ms": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "jitter_ms": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "packet_loss_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "availability_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            }
+          },
+          "source_licence_report": [
+            {
+              "source_release_id": "disaster_fixture_source_v1",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic fixture; not empirical evidence."
+            }
+          ],
+          "validation_results": [
+            {
+              "check_id": "analytical_execution",
+              "status": "not_run",
+              "detail": "Synthetic manifest example only; no ingestion, analytical pipeline or quality measurement was executed."
+            }
+          ],
+          "feasibility_status": "not_assessed"
+        }
+      ]
+    },
+    "area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": null,
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "area_name": "Synthetic 100-person support",
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "population": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": null,
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "source_count": 100,
+          "source_count_status": "observed",
+          "population_estimate": null,
+          "population_estimate_status": "not_applicable",
+          "value_status": "observed",
+          "allocation_method": null,
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    },
+    "care_origin": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "origin_id": "ORIGIN-X",
+          "origin_method": "qualified_population_point",
+          "sampling_weight": 0.4,
+          "population": 40.0,
+          "population_status": "estimated",
+          "support_note": "Authored representative support and weights only; no spatial or household inference.",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "population_basis": "source_count"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "origin_id": "ORIGIN-Y",
+          "origin_method": "qualified_population_point",
+          "sampling_weight": 0.35,
+          "population": 35.0,
+          "population_status": "estimated",
+          "support_note": "Authored representative support and weights only; no spatial or household inference.",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "population_basis": "source_count"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "origin_id": "ORIGIN-Z",
+          "origin_method": "qualified_population_point",
+          "sampling_weight": 0.25,
+          "population": 25.0,
+          "population_status": "estimated",
+          "support_note": "Authored representative support and weights only; no spatial or household inference.",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "population_basis": "source_count"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "facility": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": null,
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "source_facility_id": "SYN-ED",
+          "source_service_id": "SYN-ED",
+          "source_location_id": "SYN-LOCATION",
+          "service_type": "hospital",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "open",
+          "verification_date": "2026-03-01",
+          "location_accuracy_m": 1.0,
+          "location_accuracy_m_status": "estimated",
+          "geometry": "010100000085eb51b81e356240e17a14ae47e130c0",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "road_edge": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "edge_id": "EDGE-X",
+          "from_node": "X-start",
+          "to_node": "X-end",
+          "osm_way_id": "SYN-WAY-A",
+          "length_m": 2000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "geometry": "010200000002000000cdcccccccc3462406766666666e630c041b75b94663562409110f65766e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "edge_id": "EDGE-Y",
+          "from_node": "Y-start",
+          "to_node": "Y-end",
+          "osm_way_id": "SYN-WAY-B",
+          "length_m": 3000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "geometry": "010200000003000000cdcccccccc346240ed51b81e85eb30c043c4a7b2193562402b141b1b85eb30c0b99b5d7eb33562402a2631fe84eb30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "edge_id": "EDGE-Z",
+          "from_node": "Z-start",
+          "to_node": "Z-end",
+          "osm_way_id": "SYN-WAY-C",
+          "length_m": 5000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "geometry": "010200000002000000cdcccccccc346240713d0ad7a3f030c03b4778544d366240f744927ca3f030c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "route_time": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "origin_id": "ORIGIN-X",
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "duration_s": 1200.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "origin_id": "ORIGIN-X",
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "scenario_id": "declared-bridge-closure",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "duration_s": 1200.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "origin_id": "ORIGIN-Y",
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "duration_s": 2400.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "origin_id": "ORIGIN-Y",
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "scenario_id": "declared-bridge-closure",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "duration_s": null,
+          "duration_s_status": "not_applicable",
+          "distance_m": null,
+          "distance_m_status": "not_applicable",
+          "route_status": "unreachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "origin_id": "ORIGIN-Z",
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "duration_s": 900.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "graph_version": "SYN-DISASTER-G1",
+          "origin_id": "ORIGIN-Z",
+          "facility_id": "FAC-SYN-DISASTER",
+          "facility_version": "v1",
+          "scenario_id": "declared-bridge-closure",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "duration_s": 900.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "hazard_extent": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "hazard_id": "disaster_fixture_source_v1:feature-1",
+          "feature_id": "feature-1",
+          "source_event_id": null,
+          "identity_kind": "source_feature_proxy",
+          "hazard_type": "fire",
+          "evidence_kind": "observed_extent",
+          "footprint_meaning": "Source-reported historical burn extent; not a prospective probability or measured asset failure.",
+          "fire_type": "bushfire",
+          "fire_type_raw": "Bushfire",
+          "scenario_id": null,
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-07-02T00:00:00Z",
+          "time_status": "observed",
+          "date_precision": "unknown",
+          "time_basis": "source_epoch_ms_utc_declared",
+          "temporal_status": "valid_interval",
+          "source_timezone": "UTC",
+          "source_time_fields": {
+            "start_raw": 1782864000000,
+            "end_raw": 1782950400000,
+            "capture_raw": null,
+            "encoding": "epoch_milliseconds",
+            "declared_timezone": "UTC"
+          },
+          "source_properties": {
+            "objectid": "feature-1",
+            "fire_id": null,
+            "fire_type": "Bushfire"
+          },
+          "capture_method": null,
+          "ignition_cause": null,
+          "scenario_horizon_year": null,
+          "scenario_horizon_year_status": "not_applicable",
+          "annual_exceedance_probability": null,
+          "annual_exceedance_probability_status": "not_applicable",
+          "severity_unit": null,
+          "observation_state": "positive_extent",
+          "quality_status": "source_reported",
+          "quality_note": "Authored feature; incident precision and capture accuracy unknown.",
+          "source_crs": "EPSG:7844",
+          "geometry_status": "valid",
+          "raster_asset_id": null,
+          "duplicate_group_id": null,
+          "duplicate_evidence_url": null,
+          "limitations": "Synthetic source feature proxy, not a distinct-fire assertion. Reversed time remains raw and canonical times unknown.",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0",
+          "severity_value": null,
+          "severity_value_status": "unknown",
+          "native_resolution_m": null,
+          "native_resolution_m_status": "unknown",
+          "coordinate_accuracy_m": null,
+          "coordinate_accuracy_m_status": "unknown"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "hazard_id": "disaster_fixture_source_v1:feature-reversed",
+          "feature_id": "feature-reversed",
+          "source_event_id": null,
+          "identity_kind": "source_feature_proxy",
+          "hazard_type": "fire",
+          "evidence_kind": "observed_extent",
+          "footprint_meaning": "Source-reported historical burn extent; not a prospective probability or measured asset failure.",
+          "fire_type": "bushfire",
+          "fire_type_raw": "Bushfire",
+          "scenario_id": null,
+          "observed_start": null,
+          "observed_end": null,
+          "time_status": "unknown",
+          "date_precision": "unknown",
+          "time_basis": "source_epoch_ms_utc_declared",
+          "temporal_status": "invalid_interval",
+          "source_timezone": "UTC",
+          "source_time_fields": {
+            "start_raw": 1782864000000,
+            "end_raw": 1782777600000,
+            "capture_raw": null,
+            "encoding": "epoch_milliseconds",
+            "declared_timezone": "UTC"
+          },
+          "source_properties": {
+            "objectid": "feature-reversed",
+            "fire_id": null,
+            "fire_type": "Bushfire"
+          },
+          "capture_method": null,
+          "ignition_cause": null,
+          "scenario_horizon_year": null,
+          "scenario_horizon_year_status": "not_applicable",
+          "annual_exceedance_probability": null,
+          "annual_exceedance_probability_status": "not_applicable",
+          "severity_unit": null,
+          "observation_state": "positive_extent",
+          "quality_status": "source_reported",
+          "quality_note": "Authored feature; incident precision and capture accuracy unknown.",
+          "source_crs": "EPSG:7844",
+          "geometry_status": "valid",
+          "raster_asset_id": null,
+          "duplicate_group_id": null,
+          "duplicate_evidence_url": null,
+          "limitations": "Synthetic source feature proxy, not a distinct-fire assertion. Reversed time remains raw and canonical times unknown.",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0",
+          "severity_value": null,
+          "severity_value_status": "unknown",
+          "native_resolution_m": null,
+          "native_resolution_m_status": "unknown",
+          "coordinate_accuracy_m": null,
+          "coordinate_accuracy_m_status": "unknown"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "outage_event": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "provider_outage_id": "report-HOST-A",
+          "operator_id": "HOST-A",
+          "host_network_id": "HOST-A",
+          "network_sharing_group": "RAN-SHARED",
+          "service_types": [
+            "mobile_voice",
+            "mobile_data"
+          ],
+          "start_at": "2026-07-01T00:00:00Z",
+          "end_at": "2026-07-01T02:21:00Z",
+          "time_status": "observed",
+          "source_timezone": "Australia/Brisbane",
+          "source_start_raw": "2026-07-01T10:00:00+10:00",
+          "source_end_raw": "2026-07-01T12:21:00+10:00",
+          "source_start_utc_offset": "+10:00",
+          "source_end_utc_offset": "+10:00",
+          "date_precision": "second",
+          "interval_status": "valid",
+          "reported_duration_raw": "02:21",
+          "reported_duration_format": "hh:mm",
+          "affected_service_counts": [
+            {
+              "service_type": "mobile_voice",
+              "count": null,
+              "count_status": "unknown"
+            },
+            {
+              "service_type": "mobile_data",
+              "count": null,
+              "count_status": "unknown"
+            }
+          ],
+          "service_count_interpretation": "Provider-reported services; categories are not assumed to represent disjoint people.",
+          "cause_code": null,
+          "weather_related": null,
+          "weather_related_status": "unknown",
+          "affected_area_keys": [
+            {
+              "area_type": "MB",
+              "area_code": "00123",
+              "geography_version": "ASGS2021"
+            }
+          ],
+          "spatial_precision": "coarse_area_reference",
+          "all_premises_affected_verified": false,
+          "first_published_at": "2026-07-02T00:00:00Z",
+          "last_published_at": "2026-07-03T00:00:00Z",
+          "revision_note": "Authored revised provider record; reported geography is not a precise engineering footprint.",
+          "common_event_id": "COMMON-EVENT-1",
+          "common_event_evidence_url": "https://example.invalid/synthetic/common-event-1",
+          "record_grain": "provider_report",
+          "limitations": "Two provider reports, one explicitly stipulated common event. No premise-level outage assertion.",
+          "geometry": null,
+          "outage_duration_s": 8460.0,
+          "outage_duration_s_status": "estimated",
+          "reported_duration_s": 8460.0,
+          "reported_duration_s_status": "observed",
+          "affected_services": null,
+          "affected_services_status": "unknown"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "provider_outage_id": "report-HOST-B",
+          "operator_id": "HOST-B",
+          "host_network_id": "HOST-B",
+          "network_sharing_group": "RAN-SHARED",
+          "service_types": [
+            "mobile_voice",
+            "mobile_data"
+          ],
+          "start_at": "2026-07-01T00:00:00Z",
+          "end_at": "2026-07-01T02:21:00Z",
+          "time_status": "observed",
+          "source_timezone": "Australia/Brisbane",
+          "source_start_raw": "2026-07-01T10:00:00+10:00",
+          "source_end_raw": "2026-07-01T12:21:00+10:00",
+          "source_start_utc_offset": "+10:00",
+          "source_end_utc_offset": "+10:00",
+          "date_precision": "second",
+          "interval_status": "valid",
+          "reported_duration_raw": "02:21",
+          "reported_duration_format": "hh:mm",
+          "affected_service_counts": [
+            {
+              "service_type": "mobile_voice",
+              "count": null,
+              "count_status": "unknown"
+            },
+            {
+              "service_type": "mobile_data",
+              "count": null,
+              "count_status": "unknown"
+            }
+          ],
+          "service_count_interpretation": "Provider-reported services; categories are not assumed to represent disjoint people.",
+          "cause_code": null,
+          "weather_related": null,
+          "weather_related_status": "unknown",
+          "affected_area_keys": [
+            {
+              "area_type": "MB",
+              "area_code": "00123",
+              "geography_version": "ASGS2021"
+            }
+          ],
+          "spatial_precision": "coarse_area_reference",
+          "all_premises_affected_verified": false,
+          "first_published_at": "2026-07-02T00:00:00Z",
+          "last_published_at": "2026-07-03T00:00:00Z",
+          "revision_note": "Authored revised provider record; reported geography is not a precise engineering footprint.",
+          "common_event_id": "COMMON-EVENT-1",
+          "common_event_evidence_url": "https://example.invalid/synthetic/common-event-1",
+          "record_grain": "provider_report",
+          "limitations": "Two provider reports, one explicitly stipulated common event. No premise-level outage assertion.",
+          "geometry": null,
+          "outage_duration_s": 8460.0,
+          "outage_duration_s_status": "estimated",
+          "reported_duration_s": 8460.0,
+          "reported_duration_s_status": "observed",
+          "affected_services": null,
+          "affected_services_status": "unknown"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "infrastructure_dependency": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-0",
+          "upstream_asset_type": "ran",
+          "upstream_asset_id": "RAN-SHARED",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "service",
+          "downstream_asset_id": "SERVICE-A",
+          "downstream_asset_version": null,
+          "dependency_group_id": "SERVICE-A:ran",
+          "group_rule": "all_of",
+          "group_required": true,
+          "relation_type": "ran",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-1",
+          "upstream_asset_type": "ran",
+          "upstream_asset_id": "RAN-SHARED",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "service",
+          "downstream_asset_id": "SERVICE-B",
+          "downstream_asset_version": null,
+          "dependency_group_id": "SERVICE-B:ran",
+          "group_rule": "all_of",
+          "group_required": true,
+          "relation_type": "ran",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-2",
+          "upstream_asset_type": "ran",
+          "upstream_asset_id": "RAN-Z",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "service",
+          "downstream_asset_id": "SERVICE-Z",
+          "downstream_asset_version": null,
+          "dependency_group_id": "SERVICE-Z:ran",
+          "group_rule": "all_of",
+          "group_required": true,
+          "relation_type": "ran",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "INDEPENDENT-Z",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-3",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-A",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-X",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-X:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-4",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-B",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-X",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-X:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-5",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-A",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-Y",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-Y:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-6",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-B",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-Y",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-Y:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-COMPLETE",
+          "dependency_edge_id": "D-COMPLETE-7",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-Z",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-Z",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-Z:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "INDEPENDENT-Z",
+          "scenario_id": "conditional",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-0",
+          "upstream_asset_type": "ran",
+          "upstream_asset_id": "RAN-SHARED",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "service",
+          "downstream_asset_id": "SERVICE-A",
+          "downstream_asset_version": null,
+          "dependency_group_id": "SERVICE-A:ran",
+          "group_rule": "all_of",
+          "group_required": true,
+          "relation_type": "ran",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-1",
+          "upstream_asset_type": "ran",
+          "upstream_asset_id": "RAN-SHARED",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "service",
+          "downstream_asset_id": "SERVICE-B",
+          "downstream_asset_version": null,
+          "dependency_group_id": "SERVICE-B:ran",
+          "group_rule": "all_of",
+          "group_required": true,
+          "relation_type": "ran",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-2",
+          "upstream_asset_type": "ran",
+          "upstream_asset_id": "RAN-Z",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "service",
+          "downstream_asset_id": "SERVICE-Z",
+          "downstream_asset_version": null,
+          "dependency_group_id": "SERVICE-Z:ran",
+          "group_rule": "all_of",
+          "group_required": true,
+          "relation_type": "ran",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "INDEPENDENT-Z",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-3",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-A",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-X",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-X:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-4",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-B",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-X",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-X:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-5",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": null,
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-Y",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-Y:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "unknown",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Y serving relation is unknown and remains unfilled.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": false,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-6",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": null,
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-Y",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-Y:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "unknown",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "SHARED-RAN",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Y serving relation is unknown and remains unfilled.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": false,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "dependency_version": "D-INCOMPLETE",
+          "dependency_edge_id": "D-INCOMPLETE-7",
+          "upstream_asset_type": "service",
+          "upstream_asset_id": "SERVICE-Z",
+          "upstream_asset_version": null,
+          "downstream_asset_type": "care_origin",
+          "downstream_asset_id": "ORIGIN-Z",
+          "downstream_asset_version": null,
+          "dependency_group_id": "ORIGIN-Z:serving",
+          "group_rule": "any_of",
+          "group_required": true,
+          "relation_type": "serving",
+          "evidence_state": "assumed",
+          "evidence_id": null,
+          "primary_evidence_url": null,
+          "common_failure_group": "INDEPENDENT-Z",
+          "scenario_id": "incomplete",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "assumption_note": "Explicit authored serving/dependency scenario; no nearest-neighbour inference.",
+          "valid_from": null,
+          "valid_to": null,
+          "topology_complete": true,
+          "backup_duration_raw": null,
+          "geometry_basis": "unavailable",
+          "limitations": "Synthetic relation only; line endpoints are not inferred.",
+          "geometry": null,
+          "backup_duration_lower_s": null,
+          "backup_duration_lower_s_status": "not_applicable",
+          "backup_duration_upper_s": null,
+          "backup_duration_upper_s_status": "not_applicable"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "isolation_scenario": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "isolation_id": "ISOLATION-conditional",
+          "scenario_id": "conditional",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "service_id": "ordinary_mobile_voice_or_data",
+          "access_threshold_s": 3600.0,
+          "vulnerability_stratum": "all",
+          "vulnerability_overlap_basis": "all_population",
+          "evidence_mode": "conditional_infrastructure_scenario",
+          "scenario_start": "2026-07-01T00:00:00Z",
+          "scenario_end": "2026-07-01T16:00:00Z",
+          "temporal_alignment": "synthetic_same_period",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "origin_ids": [
+            "ORIGIN-X",
+            "ORIGIN-Y",
+            "ORIGIN-Z"
+          ],
+          "origin_method": "qualified_population_point",
+          "unknown_population_origins": 0,
+          "exposure_population_basis": "declared_serving_asset_context",
+          "dependency_version": "D-COMPLETE",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "failure_model_id": "declared-shared-ran-failure-and-bridge-closure",
+          "facility_receipt_id": "synthetic-facility-v1",
+          "facility_versions": [
+            {
+              "facility_id": "FAC-SYN-DISASTER",
+              "facility_version": "v1"
+            }
+          ],
+          "coverage_release_set_id": "synthetic-mobile-context-v1",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-A",
+            "HOST-B",
+            "HOST-Z"
+          ],
+          "graph_version": "SYN-DISASTER-G1",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "baseline_route_scenario_id": "baseline",
+          "disrupted_route_scenario_id": "declared-bridge-closure",
+          "route_change_basis": "closures_only_same_static_graph",
+          "uncertainty_kind": "logical_bounds_no_failure_probabilities",
+          "all_modality_healthcare_isolation_verified": false,
+          "limitations": "Conditional mobile-and-ground-route scenario only; no all-modality healthcare isolation, failure probability or observed outage claim.",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0",
+          "baseline_population": 100.0,
+          "baseline_population_status": "estimated",
+          "scenario_population": 100.0,
+          "scenario_population_status": "estimated",
+          "partial_known_population": 100.0,
+          "partial_known_population_status": "estimated",
+          "exposed_population_lower": 75.0,
+          "exposed_population_lower_status": "estimated",
+          "exposed_population_upper": 75.0,
+          "exposed_population_upper_status": "estimated",
+          "mobile_loss_lower": 75.0,
+          "mobile_loss_lower_status": "estimated",
+          "mobile_loss_upper": 75.0,
+          "mobile_loss_upper_status": "estimated",
+          "ground_route_loss_lower": 35.0,
+          "ground_route_loss_lower_status": "estimated",
+          "ground_route_loss_upper": 35.0,
+          "ground_route_loss_upper_status": "estimated",
+          "joint_isolation_lower": 35.0,
+          "joint_isolation_lower_status": "estimated",
+          "joint_isolation_upper": 35.0,
+          "joint_isolation_upper_status": "estimated",
+          "unknown_population": 0.0,
+          "unknown_population_status": "estimated",
+          "comparable_route_population": 65.0,
+          "comparable_route_population_status": "estimated",
+          "mobile_outage_duration_lower_s": null,
+          "mobile_outage_duration_lower_s_status": "not_applicable",
+          "mobile_outage_duration_upper_s": null,
+          "mobile_outage_duration_upper_s_status": "not_applicable",
+          "conditional_person_hours_lower": null,
+          "conditional_person_hours_lower_status": "not_applicable",
+          "conditional_person_hours_upper": null,
+          "conditional_person_hours_upper_status": "not_applicable",
+          "vulnerability_union_lower": null,
+          "vulnerability_union_lower_status": "not_applicable",
+          "vulnerability_union_upper": null,
+          "vulnerability_union_upper_status": "not_applicable",
+          "mean_route_change_s": 0.0,
+          "mean_route_change_s_status": "estimated"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "isolation_id": "ISOLATION-incomplete",
+          "scenario_id": "incomplete",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "service_id": "ordinary_mobile_voice_or_data",
+          "access_threshold_s": 3600.0,
+          "vulnerability_stratum": "all",
+          "vulnerability_overlap_basis": "all_population",
+          "evidence_mode": "conditional_infrastructure_scenario",
+          "scenario_start": "2026-07-01T00:00:00Z",
+          "scenario_end": "2026-07-01T16:00:00Z",
+          "temporal_alignment": "synthetic_same_period",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "origin_ids": [
+            "ORIGIN-X",
+            "ORIGIN-Y",
+            "ORIGIN-Z"
+          ],
+          "origin_method": "qualified_population_point",
+          "unknown_population_origins": 0,
+          "exposure_population_basis": "declared_serving_asset_context",
+          "dependency_version": "D-INCOMPLETE",
+          "assumption_set_id": "ASSUMPTIONS-incomplete",
+          "failure_model_id": "declared-shared-ran-failure-and-bridge-closure",
+          "facility_receipt_id": "synthetic-facility-v1",
+          "facility_versions": [
+            {
+              "facility_id": "FAC-SYN-DISASTER",
+              "facility_version": "v1"
+            }
+          ],
+          "coverage_release_set_id": "synthetic-mobile-context-v1",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-A",
+            "HOST-B",
+            "HOST-Z"
+          ],
+          "graph_version": "SYN-DISASTER-G1",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "baseline_route_scenario_id": "baseline",
+          "disrupted_route_scenario_id": "declared-bridge-closure",
+          "route_change_basis": "closures_only_same_static_graph",
+          "uncertainty_kind": "logical_bounds_no_failure_probabilities",
+          "all_modality_healthcare_isolation_verified": false,
+          "limitations": "Conditional mobile-and-ground-route scenario only; no all-modality healthcare isolation, failure probability or observed outage claim.",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0",
+          "baseline_population": 100.0,
+          "baseline_population_status": "estimated",
+          "scenario_population": 100.0,
+          "scenario_population_status": "estimated",
+          "partial_known_population": 100.0,
+          "partial_known_population_status": "estimated",
+          "exposed_population_lower": 75.0,
+          "exposed_population_lower_status": "estimated",
+          "exposed_population_upper": 75.0,
+          "exposed_population_upper_status": "estimated",
+          "mobile_loss_lower": 40.0,
+          "mobile_loss_lower_status": "estimated",
+          "mobile_loss_upper": 75.0,
+          "mobile_loss_upper_status": "estimated",
+          "ground_route_loss_lower": 35.0,
+          "ground_route_loss_lower_status": "estimated",
+          "ground_route_loss_upper": 35.0,
+          "ground_route_loss_upper_status": "estimated",
+          "joint_isolation_lower": 0.0,
+          "joint_isolation_lower_status": "estimated",
+          "joint_isolation_upper": 35.0,
+          "joint_isolation_upper_status": "estimated",
+          "unknown_population": 35.0,
+          "unknown_population_status": "estimated",
+          "comparable_route_population": 65.0,
+          "comparable_route_population_status": "estimated",
+          "mobile_outage_duration_lower_s": null,
+          "mobile_outage_duration_lower_s_status": "not_applicable",
+          "mobile_outage_duration_upper_s": null,
+          "mobile_outage_duration_upper_s_status": "not_applicable",
+          "conditional_person_hours_lower": null,
+          "conditional_person_hours_lower_status": "not_applicable",
+          "conditional_person_hours_upper": null,
+          "conditional_person_hours_upper_status": "not_applicable",
+          "vulnerability_union_lower": null,
+          "vulnerability_union_lower_status": "not_applicable",
+          "vulnerability_union_upper": null,
+          "vulnerability_union_upper_status": "not_applicable",
+          "mean_route_change_s": 0.0,
+          "mean_route_change_s_status": "estimated"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "disaster_fixture_source_v1",
+          "run_id": "disaster_fixture_run_v1",
+          "isolation_id": "ISOLATION-exposure-only",
+          "scenario_id": "exposure-only",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "service_id": "ordinary_mobile_voice_or_data",
+          "access_threshold_s": 3600.0,
+          "vulnerability_stratum": "all",
+          "vulnerability_overlap_basis": "all_population",
+          "evidence_mode": "hazard_exposure_screening",
+          "scenario_start": "2026-07-01T00:00:00Z",
+          "scenario_end": "2026-07-01T16:00:00Z",
+          "temporal_alignment": "synthetic_same_period",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "population_basis": "source_count",
+          "origin_ids": [
+            "ORIGIN-X",
+            "ORIGIN-Y",
+            "ORIGIN-Z"
+          ],
+          "origin_method": "qualified_population_point",
+          "unknown_population_origins": 0,
+          "exposure_population_basis": "declared_serving_asset_context",
+          "dependency_version": "D-COMPLETE",
+          "assumption_set_id": "ASSUMPTIONS-conditional",
+          "failure_model_id": null,
+          "facility_receipt_id": "synthetic-facility-v1",
+          "facility_versions": [
+            {
+              "facility_id": "FAC-SYN-DISASTER",
+              "facility_version": "v1"
+            }
+          ],
+          "coverage_release_set_id": "synthetic-mobile-context-v1",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-A",
+            "HOST-B",
+            "HOST-Z"
+          ],
+          "graph_version": "SYN-DISASTER-G1",
+          "profile_hash": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+          "baseline_route_scenario_id": "baseline",
+          "disrupted_route_scenario_id": "declared-bridge-closure",
+          "route_change_basis": "not_assessed",
+          "uncertainty_kind": "logical_bounds_no_failure_probabilities",
+          "all_modality_healthcare_isolation_verified": false,
+          "limitations": "Conditional mobile-and-ground-route scenario only; no all-modality healthcare isolation, failure probability or observed outage claim.",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0",
+          "baseline_population": 100.0,
+          "baseline_population_status": "estimated",
+          "scenario_population": 100.0,
+          "scenario_population_status": "estimated",
+          "partial_known_population": 100.0,
+          "partial_known_population_status": "estimated",
+          "exposed_population_lower": 75.0,
+          "exposed_population_lower_status": "estimated",
+          "exposed_population_upper": 75.0,
+          "exposed_population_upper_status": "estimated",
+          "mobile_loss_lower": null,
+          "mobile_loss_lower_status": "not_applicable",
+          "mobile_loss_upper": null,
+          "mobile_loss_upper_status": "not_applicable",
+          "ground_route_loss_lower": null,
+          "ground_route_loss_lower_status": "not_applicable",
+          "ground_route_loss_upper": null,
+          "ground_route_loss_upper_status": "not_applicable",
+          "joint_isolation_lower": null,
+          "joint_isolation_lower_status": "not_applicable",
+          "joint_isolation_upper": null,
+          "joint_isolation_upper_status": "not_applicable",
+          "unknown_population": 100.0,
+          "unknown_population_status": "estimated",
+          "comparable_route_population": null,
+          "comparable_route_population_status": "not_applicable",
+          "mobile_outage_duration_lower_s": null,
+          "mobile_outage_duration_lower_s_status": "not_applicable",
+          "mobile_outage_duration_upper_s": null,
+          "mobile_outage_duration_upper_s_status": "not_applicable",
+          "conditional_person_hours_lower": null,
+          "conditional_person_hours_lower_status": "not_applicable",
+          "conditional_person_hours_upper": null,
+          "conditional_person_hours_upper_status": "not_applicable",
+          "vulnerability_union_lower": null,
+          "vulnerability_union_lower_status": "not_applicable",
+          "vulnerability_union_upper": null,
+          "vulnerability_union_upper_status": "not_applicable",
+          "mean_route_change_s": null,
+          "mean_route_change_s_status": "not_applicable"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

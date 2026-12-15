@@ -1,0 +1,10 @@
+Project-authored synthetic disaster-continuity contract fixture. CC0-1.0.
+No real outage, fire, serving relation, battery runtime or emergency readiness is asserted.
+Origins X/Y/Z carry40/35/25 people. Their initial routes are20/40/15minutes.
+Two declared carrier services for X/Y share one synthetic RAN failure group; Z uses a separate source.
+A declared shared-RAN failure and closure of Y's sole bridge imply75 mobile-loss,35 no-ground-route and35 jointly affected people.
+If Y's serving relation is unknown, mobile loss is40..75 and joint isolation0..35;35people have unknown outcome.
+Exposure alone gives75people with serving-asset exposure context, not an observed or assumed service loss.
+The10-hour/4-hour grid-backup example yields21600seconds;16hours/12hours yields14400seconds and300person-hours for75people.
+Two synthetic provider reports refer to one explicitly documented common event. Older-alone20 and chronic30 among40people yield union bounds30..40.
+Geometry bytes are inherited from existing authored fixtures only; no new native overlay or routing execution is claimed.

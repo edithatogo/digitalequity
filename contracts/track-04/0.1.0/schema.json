@@ -1,0 +1,3591 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digital-health-equity.invalid/contracts/track-04/0.1.0/schema.json",
+  "title": "Track04 disaster continuity extension 0.1.0",
+  "$defs": {
+    "disaster_area_key": {
+      "type": "object",
+      "properties": {
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "area_type",
+        "area_code",
+        "geography_version"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "disaster_raw_time": {
+      "type": "object",
+      "properties": {
+        "start_raw": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "end_raw": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "capture_raw": {
+          "type": [
+            "string",
+            "integer",
+            "null"
+          ]
+        },
+        "encoding": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "epoch_milliseconds",
+            "iso8601",
+            "date_text",
+            "unknown"
+          ]
+        },
+        "declared_timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "start_raw",
+        "end_raw",
+        "capture_raw",
+        "encoding",
+        "declared_timezone"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "disaster_service_count": {
+      "type": "object",
+      "properties": {
+        "service_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "count_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "service_type",
+        "count",
+        "count_status"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "count_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "count": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "count": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "disaster_facility_identity": {
+      "type": "object",
+      "properties": {
+        "facility_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "facility_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "facility_id",
+        "facility_version"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "hazard_extent": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "hazard_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "feature_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_event_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "identity_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "source_event_id",
+            "source_feature_proxy",
+            "scenario_id",
+            "raster_asset"
+          ]
+        },
+        "hazard_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "fire",
+            "water",
+            "cyclone_wind",
+            "storm_tide",
+            "other"
+          ]
+        },
+        "evidence_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "observed_extent",
+            "susceptibility",
+            "probabilistic",
+            "scenario"
+          ]
+        },
+        "footprint_meaning": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "fire_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "bushfire",
+            "prescribed_burn",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "fire_type_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "observed_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "observed_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "time_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "time_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "source_epoch_ms_utc_declared",
+            "source_timestamp",
+            "calendar_envelope_utc_encoding",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "temporal_status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "valid_interval",
+            "unknown",
+            "invalid_interval",
+            "not_applicable"
+          ]
+        },
+        "source_timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_time_fields": {
+          "$ref": "#/$defs/disaster_raw_time",
+          "x-sql-type": "JSON"
+        },
+        "source_properties": {
+          "type": "object",
+          "x-sql-type": "JSON"
+        },
+        "capture_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "ignition_cause": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_horizon_year": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 1800,
+          "maximum": 9999
+        },
+        "scenario_horizon_year_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "annual_exceedance_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "annual_exceedance_probability_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "severity_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "observation_state": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "positive_extent",
+            "wet",
+            "dry",
+            "cloud",
+            "no_data",
+            "unknown",
+            "not_applicable"
+          ]
+        },
+        "quality_status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "source_reported",
+            "provisional",
+            "unknown",
+            "invalid",
+            "no_data"
+          ]
+        },
+        "quality_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_crs": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry_status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "valid",
+            "invalid",
+            "missing",
+            "not_vector"
+          ]
+        },
+        "raster_asset_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "duplicate_group_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "duplicate_evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "format": "uri"
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        },
+        "severity_value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "severity_value_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "native_resolution_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "native_resolution_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "coordinate_accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "coordinate_accuracy_m_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "hazard_id",
+        "feature_id",
+        "source_event_id",
+        "identity_kind",
+        "hazard_type",
+        "evidence_kind",
+        "footprint_meaning",
+        "fire_type",
+        "fire_type_raw",
+        "scenario_id",
+        "observed_start",
+        "observed_end",
+        "time_status",
+        "date_precision",
+        "time_basis",
+        "temporal_status",
+        "source_timezone",
+        "source_time_fields",
+        "source_properties",
+        "capture_method",
+        "ignition_cause",
+        "scenario_horizon_year",
+        "scenario_horizon_year_status",
+        "annual_exceedance_probability",
+        "annual_exceedance_probability_status",
+        "severity_unit",
+        "observation_state",
+        "quality_status",
+        "quality_note",
+        "source_crs",
+        "geometry_status",
+        "raster_asset_id",
+        "duplicate_group_id",
+        "duplicate_evidence_url",
+        "limitations",
+        "geometry",
+        "severity_value",
+        "severity_value_status",
+        "native_resolution_m",
+        "native_resolution_m_status",
+        "coordinate_accuracy_m",
+        "coordinate_accuracy_m_status"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "scenario_horizon_year_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scenario_horizon_year": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "scenario_horizon_year": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "annual_exceedance_probability_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "annual_exceedance_probability": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "annual_exceedance_probability": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "severity_value_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity_value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "severity_value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "native_resolution_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "native_resolution_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "native_resolution_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "coordinate_accuracy_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "coordinate_accuracy_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "coordinate_accuracy_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "identity_kind": {
+                "const": "source_feature_proxy"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_event_id": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "identity_kind": {
+                "const": "source_event_id"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_event_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "observed_extent"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scenario_id": {
+                "type": "null"
+              },
+              "scenario_horizon_year": {
+                "type": "null"
+              },
+              "scenario_horizon_year_status": {
+                "const": "not_applicable"
+              },
+              "annual_exceedance_probability": {
+                "type": "null"
+              },
+              "annual_exceedance_probability_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "scenario"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_kind": {
+                "const": "probabilistic"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "annual_exceedance_probability": {
+                "type": "number",
+                "exclusiveMinimum": 0,
+                "maximum": 1
+              },
+              "annual_exceedance_probability_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "temporal_status": {
+                "const": "valid_interval"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observed_start": {
+                "type": "string"
+              },
+              "observed_end": {
+                "type": "string"
+              },
+              "time_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "observed_start": {
+                "type": "null"
+              },
+              "observed_end": {
+                "type": "null"
+              },
+              "time_status": {
+                "not": {
+                  "enum": [
+                    "observed",
+                    "estimated"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "geometry": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry_status": {
+                "const": "valid"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "raster_asset_id": {
+                "type": "string"
+              },
+              "geometry_status": {
+                "const": "not_vector"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "quality_status": {
+                "const": "no_data"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "observation_state": {
+                "enum": [
+                  "cloud",
+                  "no_data",
+                  "unknown"
+                ]
+              },
+              "severity_value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "observation_state": {
+                "enum": [
+                  "cloud",
+                  "no_data"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity_value": {
+                "type": "null"
+              },
+              "severity_value_status": {
+                "not": {
+                  "enum": [
+                    "observed",
+                    "estimated"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "severity_value": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "severity_unit": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "native_resolution_m": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "native_resolution_m": {
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "duplicate_group_id": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "duplicate_evidence_url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "outage_event": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "provider_outage_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "operator_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "host_network_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "network_sharing_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "service_types": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "x-sql-type": "TEXT"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "x-sql-type": "JSON"
+        },
+        "start_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "end_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "time_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_timezone": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_start_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_end_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_start_utc_offset": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_end_utc_offset": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "interval_status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "valid",
+            "unknown",
+            "invalid"
+          ]
+        },
+        "reported_duration_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "reported_duration_format": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "hh:mm",
+            "decimal_hours",
+            "seconds",
+            "ambiguous",
+            "unknown"
+          ]
+        },
+        "affected_service_counts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/disaster_service_count"
+          },
+          "minItems": 0,
+          "uniqueItems": true,
+          "x-sql-type": "JSON"
+        },
+        "service_count_interpretation": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "cause_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "weather_related": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-sql-type": "BOOLEAN"
+        },
+        "weather_related_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "affected_area_keys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/disaster_area_key"
+          },
+          "minItems": 0,
+          "uniqueItems": true,
+          "x-sql-type": "JSON"
+        },
+        "spatial_precision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "documented_engineering_footprint",
+            "coarse_area_reference",
+            "coarse_overbound",
+            "unlocated"
+          ]
+        },
+        "all_premises_affected_verified": {
+          "type": "boolean",
+          "const": false,
+          "x-sql-type": "BOOLEAN"
+        },
+        "first_published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "last_published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "revision_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "common_event_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "common_event_evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "format": "uri"
+        },
+        "record_grain": {
+          "type": "string",
+          "const": "provider_report",
+          "x-sql-type": "TEXT"
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        },
+        "outage_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "outage_duration_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "reported_duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "reported_duration_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "affected_services": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "affected_services_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "provider_outage_id",
+        "operator_id",
+        "host_network_id",
+        "network_sharing_group",
+        "service_types",
+        "start_at",
+        "end_at",
+        "time_status",
+        "source_timezone",
+        "source_start_raw",
+        "source_end_raw",
+        "source_start_utc_offset",
+        "source_end_utc_offset",
+        "date_precision",
+        "interval_status",
+        "reported_duration_raw",
+        "reported_duration_format",
+        "affected_service_counts",
+        "service_count_interpretation",
+        "cause_code",
+        "weather_related",
+        "weather_related_status",
+        "affected_area_keys",
+        "spatial_precision",
+        "all_premises_affected_verified",
+        "first_published_at",
+        "last_published_at",
+        "revision_note",
+        "common_event_id",
+        "common_event_evidence_url",
+        "record_grain",
+        "limitations",
+        "geometry",
+        "outage_duration_s",
+        "outage_duration_s_status",
+        "reported_duration_s",
+        "reported_duration_s_status",
+        "affected_services",
+        "affected_services_status"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "weather_related_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "weather_related": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "weather_related": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "outage_duration_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "outage_duration_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outage_duration_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reported_duration_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reported_duration_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "reported_duration_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "affected_services_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "affected_services": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "affected_services": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "interval_status": {
+                "const": "valid"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "start_at": {
+                "type": "string"
+              },
+              "end_at": {
+                "type": "string"
+              },
+              "time_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              },
+              "outage_duration_s": {
+                "type": "number"
+              },
+              "outage_duration_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "outage_duration_s": {
+                "type": "null"
+              },
+              "outage_duration_s_status": {
+                "not": {
+                  "enum": [
+                    "observed",
+                    "estimated"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reported_duration_format": {
+                "enum": [
+                  "ambiguous",
+                  "unknown"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reported_duration_s": {
+                "type": "null"
+              },
+              "reported_duration_s_status": {
+                "not": {
+                  "enum": [
+                    "observed",
+                    "estimated"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "reported_duration_s": {
+                "type": "number"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "reported_duration_raw": {
+                "type": "string"
+              },
+              "reported_duration_format": {
+                "enum": [
+                  "hh:mm",
+                  "decimal_hours",
+                  "seconds"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "spatial_precision": {
+                "enum": [
+                  "coarse_area_reference",
+                  "unlocated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "spatial_precision": {
+                "enum": [
+                  "coarse_overbound",
+                  "documented_engineering_footprint"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "common_event_id": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "common_event_evidence_url": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "infrastructure_dependency": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "dependency_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "dependency_edge_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "upstream_asset_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "ran",
+            "radio_site",
+            "radio_transmitter",
+            "backhaul",
+            "grid_supply",
+            "backup_supply",
+            "road_edge",
+            "facility",
+            "service",
+            "care_origin"
+          ]
+        },
+        "upstream_asset_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "upstream_asset_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "downstream_asset_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "ran",
+            "radio_site",
+            "radio_transmitter",
+            "backhaul",
+            "grid_supply",
+            "backup_supply",
+            "road_edge",
+            "facility",
+            "service",
+            "care_origin"
+          ]
+        },
+        "downstream_asset_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "downstream_asset_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "dependency_group_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "group_rule": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "all_of",
+            "any_of"
+          ]
+        },
+        "group_required": {
+          "type": "boolean",
+          "x-sql-type": "BOOLEAN"
+        },
+        "relation_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "serving",
+            "ran",
+            "backhaul",
+            "grid",
+            "backup",
+            "access"
+          ]
+        },
+        "evidence_state": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "known",
+            "assumed",
+            "unknown"
+          ]
+        },
+        "evidence_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "primary_evidence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "format": "uri"
+        },
+        "common_failure_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "assumption_set_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "assumption_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "topology_complete": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-sql-type": "BOOLEAN"
+        },
+        "backup_duration_raw": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "documented_endpoints",
+            "declared_scenario_endpoints",
+            "unavailable"
+          ]
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0102000000|0000000002)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        },
+        "backup_duration_lower_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "backup_duration_lower_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "backup_duration_upper_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "backup_duration_upper_s_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "dependency_version",
+        "dependency_edge_id",
+        "upstream_asset_type",
+        "upstream_asset_id",
+        "upstream_asset_version",
+        "downstream_asset_type",
+        "downstream_asset_id",
+        "downstream_asset_version",
+        "dependency_group_id",
+        "group_rule",
+        "group_required",
+        "relation_type",
+        "evidence_state",
+        "evidence_id",
+        "primary_evidence_url",
+        "common_failure_group",
+        "scenario_id",
+        "assumption_set_id",
+        "assumption_note",
+        "valid_from",
+        "valid_to",
+        "topology_complete",
+        "backup_duration_raw",
+        "geometry_basis",
+        "limitations",
+        "geometry",
+        "backup_duration_lower_s",
+        "backup_duration_lower_s_status",
+        "backup_duration_upper_s",
+        "backup_duration_upper_s_status"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "backup_duration_lower_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "backup_duration_lower_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "backup_duration_lower_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "backup_duration_upper_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "backup_duration_upper_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "backup_duration_upper_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_state": {
+                "const": "known"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "source_release_id": {
+                "type": "string"
+              },
+              "evidence_id": {
+                "type": "string"
+              },
+              "primary_evidence_url": {
+                "type": "string"
+              },
+              "upstream_asset_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_state": {
+                "const": "assumed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scenario_id": {
+                "type": "string"
+              },
+              "assumption_set_id": {
+                "type": "string"
+              },
+              "assumption_note": {
+                "type": "string"
+              },
+              "upstream_asset_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_state": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "type": "null"
+              },
+              "geometry_basis": {
+                "const": "unavailable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "geometry": {
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry_basis": {
+                "enum": [
+                  "documented_endpoints",
+                  "declared_scenario_endpoints"
+                ]
+              },
+              "upstream_asset_id": {
+                "type": "string"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "geometry_basis": {
+                "const": "unavailable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "upstream_asset_type": {
+                "enum": [
+                  "facility",
+                  "road_edge"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "upstream_asset_version": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "downstream_asset_type": {
+                "enum": [
+                  "facility",
+                  "road_edge"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "downstream_asset_version": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "relation_type": {
+                "not": {
+                  "const": "backup"
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "backup_duration_lower_s": {
+                "type": "null"
+              },
+              "backup_duration_upper_s": {
+                "type": "null"
+              },
+              "backup_duration_lower_s_status": {
+                "const": "not_applicable"
+              },
+              "backup_duration_upper_s_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "isolation_scenario": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "isolation_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "service_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "access_threshold_s": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "vulnerability_stratum": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "vulnerability_overlap_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "all_population",
+            "nonexclusive_single_group",
+            "supported_union_bounds"
+          ]
+        },
+        "evidence_mode": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "observed_retrospective_outage",
+            "hazard_exposure_screening",
+            "conditional_infrastructure_scenario"
+          ]
+        },
+        "scenario_start": {
+          "type": "string",
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "scenario_end": {
+          "type": "string",
+          "format": "date-time",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "temporal_alignment": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "same_period_evidence",
+            "mixed_vintage_declared_scenario",
+            "synthetic_same_period"
+          ]
+        },
+        "population_concept": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "reference_period": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "population_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "source_count",
+            "population_estimate"
+          ]
+        },
+        "origin_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "x-sql-type": "TEXT"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "x-sql-type": "JSON"
+        },
+        "origin_method": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "point_on_surface",
+            "centroid",
+            "qualified_population_point"
+          ]
+        },
+        "unknown_population_origins": {
+          "type": "integer",
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "exposure_population_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "origin_hazard_intersection",
+            "declared_serving_asset_context",
+            "not_assessed"
+          ]
+        },
+        "dependency_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "assumption_set_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "failure_model_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "facility_receipt_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "facility_versions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/disaster_facility_identity"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "x-sql-type": "JSON"
+        },
+        "coverage_release_set_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "coverage_regime": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "carrier_legacy",
+            "acma_2026",
+            "unknown"
+          ]
+        },
+        "required_host_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "x-sql-type": "TEXT"
+          },
+          "minItems": 1,
+          "uniqueItems": true,
+          "x-sql-type": "JSON"
+        },
+        "graph_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "profile_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "baseline_route_scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "disrupted_route_scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "route_change_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "closures_only_same_static_graph",
+            "declared_route_model_change",
+            "not_assessed"
+          ]
+        },
+        "uncertainty_kind": {
+          "type": "string",
+          "const": "logical_bounds_no_failure_probabilities",
+          "x-sql-type": "TEXT"
+        },
+        "all_modality_healthcare_isolation_verified": {
+          "type": "boolean",
+          "const": false,
+          "x-sql-type": "BOOLEAN"
+        },
+        "limitations": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        },
+        "baseline_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "baseline_population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "scenario_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "scenario_population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "partial_known_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "partial_known_population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "exposed_population_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "exposed_population_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "exposed_population_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "exposed_population_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "mobile_loss_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "mobile_loss_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "mobile_loss_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "mobile_loss_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "ground_route_loss_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "ground_route_loss_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "ground_route_loss_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "ground_route_loss_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "joint_isolation_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "joint_isolation_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "joint_isolation_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "joint_isolation_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "unknown_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "unknown_population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "comparable_route_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "comparable_route_population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "mobile_outage_duration_lower_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "mobile_outage_duration_lower_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "mobile_outage_duration_upper_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "mobile_outage_duration_upper_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "conditional_person_hours_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "conditional_person_hours_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "conditional_person_hours_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "conditional_person_hours_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "vulnerability_union_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "vulnerability_union_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "vulnerability_union_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "vulnerability_union_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "mean_route_change_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "mean_route_change_s_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "isolation_id",
+        "scenario_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "service_id",
+        "access_threshold_s",
+        "vulnerability_stratum",
+        "vulnerability_overlap_basis",
+        "evidence_mode",
+        "scenario_start",
+        "scenario_end",
+        "temporal_alignment",
+        "population_concept",
+        "reference_period",
+        "population_basis",
+        "origin_ids",
+        "origin_method",
+        "unknown_population_origins",
+        "exposure_population_basis",
+        "dependency_version",
+        "assumption_set_id",
+        "failure_model_id",
+        "facility_receipt_id",
+        "facility_versions",
+        "coverage_release_set_id",
+        "coverage_regime",
+        "required_host_ids",
+        "graph_version",
+        "profile_hash",
+        "baseline_route_scenario_id",
+        "disrupted_route_scenario_id",
+        "route_change_basis",
+        "uncertainty_kind",
+        "all_modality_healthcare_isolation_verified",
+        "limitations",
+        "geometry",
+        "baseline_population",
+        "baseline_population_status",
+        "scenario_population",
+        "scenario_population_status",
+        "partial_known_population",
+        "partial_known_population_status",
+        "exposed_population_lower",
+        "exposed_population_lower_status",
+        "exposed_population_upper",
+        "exposed_population_upper_status",
+        "mobile_loss_lower",
+        "mobile_loss_lower_status",
+        "mobile_loss_upper",
+        "mobile_loss_upper_status",
+        "ground_route_loss_lower",
+        "ground_route_loss_lower_status",
+        "ground_route_loss_upper",
+        "ground_route_loss_upper_status",
+        "joint_isolation_lower",
+        "joint_isolation_lower_status",
+        "joint_isolation_upper",
+        "joint_isolation_upper_status",
+        "unknown_population",
+        "unknown_population_status",
+        "comparable_route_population",
+        "comparable_route_population_status",
+        "mobile_outage_duration_lower_s",
+        "mobile_outage_duration_lower_s_status",
+        "mobile_outage_duration_upper_s",
+        "mobile_outage_duration_upper_s_status",
+        "conditional_person_hours_lower",
+        "conditional_person_hours_lower_status",
+        "conditional_person_hours_upper",
+        "conditional_person_hours_upper_status",
+        "vulnerability_union_lower",
+        "vulnerability_union_lower_status",
+        "vulnerability_union_upper",
+        "vulnerability_union_upper_status",
+        "mean_route_change_s",
+        "mean_route_change_s_status"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "baseline_population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "baseline_population": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "baseline_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "scenario_population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "scenario_population": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "scenario_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "partial_known_population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "partial_known_population": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "partial_known_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exposed_population_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exposed_population_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "exposed_population_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exposed_population_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "exposed_population_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "exposed_population_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mobile_loss_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mobile_loss_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "mobile_loss_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mobile_loss_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mobile_loss_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "mobile_loss_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ground_route_loss_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ground_route_loss_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ground_route_loss_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "ground_route_loss_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "ground_route_loss_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "ground_route_loss_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "joint_isolation_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "joint_isolation_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "joint_isolation_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "joint_isolation_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "joint_isolation_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "joint_isolation_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unknown_population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "unknown_population": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unknown_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "comparable_route_population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "comparable_route_population": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "comparable_route_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mobile_outage_duration_lower_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mobile_outage_duration_lower_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "mobile_outage_duration_lower_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mobile_outage_duration_upper_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mobile_outage_duration_upper_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "mobile_outage_duration_upper_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "conditional_person_hours_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "conditional_person_hours_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "conditional_person_hours_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "conditional_person_hours_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "conditional_person_hours_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "conditional_person_hours_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "vulnerability_union_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vulnerability_union_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "vulnerability_union_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "vulnerability_union_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "vulnerability_union_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "vulnerability_union_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "mean_route_change_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mean_route_change_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "mean_route_change_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_mode": {
+                "const": "hazard_exposure_screening"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "failure_model_id": {
+                "type": "null"
+              },
+              "mobile_loss_lower": {
+                "type": "null"
+              },
+              "mobile_loss_upper": {
+                "type": "null"
+              },
+              "ground_route_loss_lower": {
+                "type": "null"
+              },
+              "ground_route_loss_upper": {
+                "type": "null"
+              },
+              "joint_isolation_lower": {
+                "type": "null"
+              },
+              "joint_isolation_upper": {
+                "type": "null"
+              },
+              "mobile_outage_duration_lower_s": {
+                "type": "null"
+              },
+              "mobile_outage_duration_upper_s": {
+                "type": "null"
+              },
+              "conditional_person_hours_lower": {
+                "type": "null"
+              },
+              "conditional_person_hours_upper": {
+                "type": "null"
+              },
+              "mobile_loss_lower_status": {
+                "const": "not_applicable"
+              },
+              "mobile_loss_upper_status": {
+                "const": "not_applicable"
+              },
+              "ground_route_loss_lower_status": {
+                "const": "not_applicable"
+              },
+              "ground_route_loss_upper_status": {
+                "const": "not_applicable"
+              },
+              "joint_isolation_lower_status": {
+                "const": "not_applicable"
+              },
+              "joint_isolation_upper_status": {
+                "const": "not_applicable"
+              },
+              "mobile_outage_duration_lower_s_status": {
+                "const": "not_applicable"
+              },
+              "mobile_outage_duration_upper_s_status": {
+                "const": "not_applicable"
+              },
+              "conditional_person_hours_lower_status": {
+                "const": "not_applicable"
+              },
+              "conditional_person_hours_upper_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evidence_mode": {
+                "const": "conditional_infrastructure_scenario"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "assumption_set_id": {
+                "type": "string"
+              },
+              "failure_model_id": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "route_change_basis": {
+                "const": "closures_only_same_static_graph"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mean_route_change_s": {
+                "minimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "route_change_basis": {
+                "const": "not_assessed"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "mean_route_change_s": {
+                "type": "null"
+              },
+              "mean_route_change_s_status": {
+                "const": "not_applicable"
+              },
+              "comparable_route_population": {
+                "type": "null"
+              },
+              "comparable_route_population_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unknown_population_origins": {
+                "minimum": 1
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "baseline_population": {
+                "type": "null"
+              },
+              "scenario_population": {
+                "type": "null"
+              },
+              "unknown_population": {
+                "type": "null"
+              },
+              "comparable_route_population": {
+                "type": "null"
+              },
+              "mobile_loss_lower": {
+                "type": "null"
+              },
+              "mobile_loss_upper": {
+                "type": "null"
+              },
+              "ground_route_loss_lower": {
+                "type": "null"
+              },
+              "ground_route_loss_upper": {
+                "type": "null"
+              },
+              "joint_isolation_lower": {
+                "type": "null"
+              },
+              "joint_isolation_upper": {
+                "type": "null"
+              },
+              "exposed_population_lower": {
+                "type": "null"
+              },
+              "exposed_population_upper": {
+                "type": "null"
+              },
+              "conditional_person_hours_lower": {
+                "type": "null"
+              },
+              "conditional_person_hours_upper": {
+                "type": "null"
+              },
+              "vulnerability_union_lower": {
+                "type": "null"
+              },
+              "vulnerability_union_upper": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

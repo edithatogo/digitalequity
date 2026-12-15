@@ -14,12 +14,19 @@ use std::{
 pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverage_discrepancy"];
 pub const CARE_TABLES: [&str; 2] = ["care_origin", "care_access"];
 pub const CORRIDOR_TABLES: [&str; 3] = ["crash_event", "corridor_risk", "corridor_area_allocation"];
+pub const DISASTER_TABLES: [&str; 4] = [
+    "hazard_extent",
+    "outage_event",
+    "infrastructure_dependency",
+    "isolation_scenario",
+];
 
 fn owned_tables() -> impl Iterator<Item = &'static str> {
     CONNECTIVITY_TABLES
         .into_iter()
         .chain(CARE_TABLES)
         .chain(CORRIDOR_TABLES)
+        .chain(DISASTER_TABLES)
 }
 
 pub fn schema() -> &'static Value {
@@ -31,6 +38,7 @@ pub fn schema() -> &'static Value {
             include_str!("../contracts/track-01/0.1.0/schema.json"),
             include_str!("../contracts/track-02/0.1.0/schema.json"),
             include_str!("../contracts/track-03/0.1.0/schema.json"),
+            include_str!("../contracts/track-04/0.1.0/schema.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, definition) in extension["$defs"].as_object().unwrap() {
@@ -70,6 +78,7 @@ pub fn catalogue() -> &'static Value {
             include_str!("../contracts/track-01/0.1.0/catalogue.json"),
             include_str!("../contracts/track-02/0.1.0/catalogue.json"),
             include_str!("../contracts/track-03/0.1.0/catalogue.json"),
+            include_str!("../contracts/track-04/0.1.0/catalogue.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, table) in extension["tables"].as_object().unwrap() {
@@ -552,6 +561,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
     validate_connectivity(bundle, &runs)?;
     validate_care(bundle)?;
     crate::corridor_contracts::validate(bundle)?;
+    crate::disaster_contracts::validate(bundle)?;
     Ok(())
 }
 
@@ -1519,6 +1529,11 @@ mod tests {
         );
     }
 
+    #[test]
+    fn disaster_fixture_composes_with_shared_care_origins_and_provenance() {
+        let bundle = parse_json(include_str!("../fixtures/disaster/minimal.json")).unwrap();
+        validate(&bundle).unwrap();
+    }
     #[test]
     fn instant_crash_support_is_distinct_from_half_open_calendar_support() {
         let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();

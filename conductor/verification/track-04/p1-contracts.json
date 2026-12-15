@@ -1,0 +1,86 @@
+{
+  "track_id": "TRACK-04",
+  "slice_id": "TRACK-04-PR-1",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "production_build": {
+    "code_commit": "1a02180ef7ccd3594caf9f7c04ba6ea8cc3406c6",
+    "build_source_dirty": false,
+    "binary_sha256": "ac2e5256bd7b7685cf4df752f84bdd769fceddd771d4af11d7dd2c29528b40b0",
+    "binary": "/workspace/scratch/d26a21322449/track04-contract-qualification/accepted-fixed-build/dhe-under-test"
+  },
+  "validation": {
+    "rust_tests_passed": 128,
+    "clippy_warnings_denied": "passed",
+    "python_tests_passed": 37,
+    "cli_comparisons_passed": 74,
+    "qualified_native_geometry_claim": false
+  },
+  "qualification_receipt": {
+    "path": "/workspace/scratch/d26a21322449/track04-contract-qualification/cli-parity-final/qualification.json",
+    "sha256": "abaf2d7e16a0b52ba21be5978f12760ac809e557152f0de481648ab7b5839892"
+  },
+  "logs": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-contract-qualification/fixed-rust-tests.log",
+      "sha256": "b1a3ea0230de694ca650d57945a695163168134047ebd92875d3ac7971003fee"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-contract-qualification/fixed-clippy.log",
+      "sha256": "880cc699f7f157d09bd4040410a948dbd2b3e3d985a58a2cd752aadc2b1b0b16"
+    }
+  ],
+  "red_evidence": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-staging/evidence/schema-red.stderr.log",
+      "sha256": "09652af7dc859c18cf4bbf8ed1b21a858483e25882b879a6a3d8a71ee092acce"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-staging/evidence/empty-interval-red.stderr.log",
+      "sha256": "117b8092928084b0f1aaded9635e32972e38a19ee94c297df488f9e93f8d0cb4"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-staging/evidence/missing-totals-red.stderr.log",
+      "sha256": "8ac679e5a2aef7f7a16101094c931d1d2c8a2c124cd4d780e847f8117f4eaaf3"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track04-contract-qualification/pre-integration.json",
+      "sha256": "e383bc87936b9d7ea83e5725ade36ab70a3535d3ad79e0645727b9b3e5e267f8"
+    }
+  ],
+  "fixtures": {
+    "tables": 12,
+    "rows": 40,
+    "path": "fixtures/disaster/minimal.json",
+    "sha256": "a09d34c117487eb4cb736a3bc5a2ee870d4c9f28a34f48e49980fe1ef14023d7"
+  },
+  "known_answers": {
+    "total_population": 100,
+    "mobile_loss": 75,
+    "ground_route_loss": 35,
+    "joint_loss": 35,
+    "incomplete_serving_link_mobile_bounds": [
+      40,
+      75
+    ],
+    "incomplete_joint_bounds": [
+      0,
+      35
+    ],
+    "incomplete_unknown_population": 35,
+    "backup_person_hours": 300,
+    "vulnerability_union_bounds": [
+      30,
+      40
+    ],
+    "reported_hh_mm_02_21_seconds": 8460
+  },
+  "review_correction": "Missing population at any origin nulls all full-area population-dependent totals; partial_known_population and independent shared duration retain their own meanings. No source, inferred link, outage probability or observed validation is invented.",
+  "scope": [
+    "Four owned contracts compose with unchanged foundation contracts.",
+    "Exposure-only, conditional failure and observation are distinct evidence states.",
+    "Shared RAN and power dependencies are explicit; carrier names do not establish independent infrastructure.",
+    "Raster masks and provider outage examples remain contract-only fixtures; no real raster or outage adapter is claimed.",
+    "No raw public source records or real geometries are stored in Git."
+  ]
+}

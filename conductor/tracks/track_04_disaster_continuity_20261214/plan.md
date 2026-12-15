@@ -1,6 +1,6 @@
 # TRACK-04 plan — Four stacked PRs
 
-**Status:** [ ] Planned. All commands, fixtures and tests below describe future work; none is implemented.
+**Status:** [~] In progress. The bounded source and contract preparation is authorised. Only tasks with accepted receipts are marked complete; source, native scenario and report gates remain separate.
 
 Stack: `TRACK-04-PR-1 -> TRACK-04-PR-2 -> TRACK-04-PR-3 -> TRACK-04-PR-4`. `00-Pn` denotes TRACK-00 slice n, `TRACK-02-PR-2` the facility receipt, and `GATE-ARCH-01` the recorded human decision. PRs record exact parent commits and input hashes. No TRACK-03 dependency.
 
@@ -12,16 +12,16 @@ Stack: `TRACK-04-PR-1 -> TRACK-04-PR-2 -> TRACK-04-PR-3 -> TRACK-04-PR-4`. `00-P
 
 **Outputs:** schemas for `hazard_extent`, `outage_event`, `infrastructure_dependency`, `isolation_scenario`; one minimal synthetic fixture created after approval.
 
-**Planned command:** `dhe disaster validate-contracts --fixture continuity-small`.
+**Accepted command:** `dhe contracts validate --fixture disaster-continuity-small`. The common validator composes all owned contracts. [Acceptance receipt](../../verification/track-04/p1-contracts.json): clean source `1a02180`, 128 Rust tests, 37 independent Python checks and 74 actual CLI comparisons.
 
-- [ ] Task: Freeze grains, evidence states, units, source/assumption references, topology-completeness and nullable fields from [spec.md](./spec.md).
-- [ ] Task: Write the minimal failing assertions before the implementation they constrain.
-- [ ] Task: Specify origins X/Y/Z with 40/35/25 people, initially connected and with eligible care routes of 20/40/15 minutes.
-- [ ] Task: Specify one shared RAN failure group serving X/Y and an independent source for Z; two carrier services on that shared RAN remain one failure group.
-- [ ] Task: Define a declared scenario that fails that shared asset and closes Y's only bridge; expected mobile loss = 75 people, no ground route = 35, intersection = 35, unknown = 0.
-- [ ] Task: Define exposure-only variant with the same hazard: 75 people have an assumed serving-site exposure context, while actual service-loss fields remain unknown/unasserted until a failure model is selected.
-- [ ] Task: Define incomplete-link variant: Y's serving relation unknown gives mobile-loss lower/upper = 40/75 and joint-isolation lower/upper = 0/35; no invented link may close the interval.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): review arithmetic, labels and scope; record approved contracts/fixture receipt.
+- [x] Task: Freeze grains, evidence states, units, source/assumption references, topology-completeness and nullable fields from [spec.md](./spec.md).
+- [x] Task: Write the minimal failing assertions before the implementation they constrain.
+- [x] Task: Specify origins X/Y/Z with 40/35/25 people, initially connected and with eligible care routes of 20/40/15 minutes.
+- [x] Task: Specify one shared RAN failure group serving X/Y and an independent source for Z; two carrier services on that shared RAN remain one failure group.
+- [x] Task: Define a declared scenario that fails that shared asset and closes Y's only bridge; expected mobile loss = 75 people, no ground route = 35, intersection = 35, unknown = 0.
+- [x] Task: Define exposure-only variant with the same hazard: 75 people have an assumed serving-site exposure context, while actual service-loss fields remain unknown/unasserted until a failure model is selected.
+- [x] Task: Define incomplete-link variant: Y's serving relation unknown gives mobile-loss lower/upper = 40/75 and joint-isolation lower/upper = 0/35; no invented link may close the interval.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): review arithmetic, labels and scope; record approved contracts/fixture receipt.
 
 **Rollback:** revert unconsumed schemas/fixture. Once consumed, version contract changes rather than silently changing prior scenario meaning.
 
