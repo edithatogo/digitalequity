@@ -40,7 +40,7 @@
 
 **Checkpoint:** [P3 completion](../../verification/track-06/p3-completion.json) binds 14 established-estimator checks, 17 offline native cases, 18 independently calculated group-time effects, deterministic analytical/bootstrap replay and 226 Rust tests. The real two-SA3 public pilot succeeds as `not_estimable` with an empty estimate table; its source observations remain intact.
 
-**Review follow-up:** The [diagnostic flag correction](../../verification/track-06/p3-diagnostics-review.json) is implemented and awaits fresh native qualification following a temporary-workspace reset. Prior qualification receipts remain unchanged.
+**Review follow-up:** The [diagnostic flag correction](../../verification/track-06/p3-diagnostics-review.json) is fixed and [freshly requalified](../../verification/track-06/p3-requalification.json) after a temporary-workspace reset. All 17 native cases pass again, and the public pipeline explicitly reports no empirical claim. Prior qualification receipts remain unchanged.
 
 ## Phase 4 — TRACK-06-PR-4: Sensitivity analysis and reproducible report
 

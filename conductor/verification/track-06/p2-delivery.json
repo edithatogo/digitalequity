@@ -1,0 +1,43 @@
+{
+  "schema_version": "conductor-delivery-1",
+  "date_local": "2026-12-15",
+  "track": "TRACK-06",
+  "phase": "P2",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 27,
+  "url": "https://github.com/edithatogo/digitalequity/pull/27",
+  "head_sha": "31d1091396db045535fd09db23c62caa2b1f8bf6",
+  "tree_sha": "5034deff5b67a40333201f1106991f43068d12cd",
+  "merge_sha": "77cd5ca4867857269ec3daa6f79f4eba293b3fd0",
+  "status": "merged_receiving_checks_passed",
+  "head_checks": [
+    {
+      "name": "contracts",
+      "job_id": 152526737764,
+      "run_id": 49540104336,
+      "conclusion": "success"
+    },
+    {
+      "name": "contracts",
+      "job_id": 152526708809,
+      "run_id": 49540096137,
+      "conclusion": "success"
+    }
+  ],
+  "receiving_push": {
+    "run_id": 49540631545,
+    "conclusion": "success"
+  },
+  "review_threads": [
+    {
+      "id": "PRRT_kwDOWTwZbM7EYICl",
+      "resolved": true,
+      "finding": "Missing native polygons could establish false never-treated controls."
+    }
+  ],
+  "qualification_receipts": [
+    "p2-completion.json",
+    "p2-provenance-fixes.json"
+  ],
+  "remaining_scope": "No empirical treatment timing or complete public inventory was established."
+}
