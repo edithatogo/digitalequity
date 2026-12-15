@@ -8,5 +8,11 @@
   "observed_initial_branches": 0,
   "prior_instruction": "Local repository only for now",
   "scope": "Source code, documentation, synthetic fixtures and compact qualification receipts; downloaded source snapshots and real derived data remain outside Git.",
-  "publication_status": "pending_verified_completion"
+  "publication_status": "verified_source_import",
+  "verified_source_import_commit": "d02cfe16b07a6282d2a180627e0699b93943b995",
+  "verified_source_tree": "6b0eb2429def00cfc9b457d85f67a8bae7d6ff2b",
+  "github_actions": {
+    "run_id": 49441911567,
+    "conclusion": "success"
+  }
 }

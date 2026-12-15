@@ -8,11 +8,11 @@ The canonical dependency graph and all 33 planned execution slices are in [stack
 
 ---
 
-## [~] Track: TRACK-00 — Core spatial and ingestion spine
+## [x] Track: TRACK-00 — Core spatial and ingestion spine
 
 *Link: [./tracks/track_00_foundation_20261214/index.md](./tracks/track_00_foundation_20261214/index.md)*
 
-Mapping: shared foundation. Planned PRs: 9. Dependencies: GATE-ARCH-01 (approved). Status: **[~] Review closeout and repository handoff in progress — prior PR-1 through PR-9 acceptance retained**. [Completion evidence](./verification/track-00-completion.json).
+Mapping: shared foundation. Planned PRs: 9. Dependencies: GATE-ARCH-01 (approved). Status: **[x] Complete — nine foundation slices, independent review fixes, renewed native acceptance and repository delivery verified**. [Completion evidence](./verification/track-00-completion.json).
 
 ---
 

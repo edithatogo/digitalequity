@@ -1,6 +1,6 @@
 # TRACK-00 implementation plan
 
-Status: [~] **Review closeout and repository handoff in progress.** All nine bounded foundation slices and offline integration were verified on 15 December 2026; their evidence remains historical. GATE-ARCH-01 remains approved. The named slices are local review units; no GitHub PRs were created. Optional provider follow-ons remain explicitly deferred under the accepted scope.
+Status: [x] **Complete — review fixes and repository handoff verified.** All nine bounded foundation slices and offline integration were verified on 15 December 2026; their evidence remains historical. GATE-ARCH-01 remains approved. The named slices are local review units; no GitHub PRs were created. Optional provider follow-ons remain explicitly deferred under the accepted scope.
 
 ## Phase 1 — TRACK-00-PR-1: Common schemas and fixture contract
 
@@ -126,6 +126,8 @@ The user requested `conductor-review`, reiterated `conductor-implement` for Trac
 - [x] Task: Independently review implementation, contracts, native execution and provenance; reproduce and resolve confirmed findings.
 - [x] Task: Restore pinned tools and rerun the relevant acceptance checks with current executable and immutable receipts.
 - [x] Task: Synchronize factual project status, record the repository destination, and preserve the prior evidence and source limitations.
-- [~] Task: Deliver the verified foundation to the supplied repository and verify its exact receiving revision.
+- [x] Task: Deliver the verified foundation to the supplied repository and verify its exact receiving revision.
 
 **Review fixes verified:** two High provenance defects and one Medium source-attribution defect resolved in `ccafe0dd3faa499bd7a50b83b92b0cf779889c8b`; all nine review regressions and the native 13-table integration pass. See [review](../../../docs/reviews/track-00.md) and [renewed evidence](../../verification/track-00-review-closeout.json).
+
+**Repository handoff verified:** the reviewed source tree `6b0eb2429def00cfc9b457d85f67a8bae7d6ff2b` is present at GitHub import commit `d02cfe16b07a6282d2a180627e0699b93943b995`. Foundation contracts workflow run `49441911567` passed. The original source history is retained in `history/track00-local-history.bundle`. This closeout changes status documents only.

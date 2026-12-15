@@ -1,6 +1,6 @@
 {
   "track_id": "TRACK-00",
-  "status": "implementation_verified_repository_handoff_pending",
+  "status": "completed",
   "review_date_local": "2026-12-15",
   "timezone": "Australia/Brisbane",
   "accepted_base": "eb4e157522f78d78546cbcf6b349f6e0804626ca",
@@ -66,5 +66,14 @@
     "No clinical facility certification, empirical reception validity or causal health inference",
     "Optional source-specific follow-ons retain original admission gates"
   ],
-  "public_delivery_scope": "Code, documentation, synthetic fixtures, compact receipts and original source-history bundle; real source bytes remain outside Git."
+  "public_delivery_scope": "Code, documentation, synthetic fixtures, compact receipts and original source-history bundle; real source bytes remain outside Git.",
+  "repository_delivery": {
+    "status": "verified",
+    "source_import_commit": "d02cfe16b07a6282d2a180627e0699b93943b995",
+    "reviewed_tree": "6b0eb2429def00cfc9b457d85f67a8bae7d6ff2b",
+    "github_actions_run": 49441911567,
+    "github_actions_conclusion": "success",
+    "original_history_bundle": "history/track00-local-history.bundle",
+    "source_only_no_real_dataset_upload": true
+  }
 }

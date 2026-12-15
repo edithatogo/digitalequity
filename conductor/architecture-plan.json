@@ -13,8 +13,8 @@
       "conductor_track_id": "track_00_foundation_20261214",
       "gap_id": null,
       "title": "Core spatial and ingestion spine",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_00_foundation_20261214/spec.md",
       "plan_path": "tracks/track_00_foundation_20261214/plan.md",
       "pr_ids": [
@@ -44,7 +44,8 @@
         "ACMA_RRL_LICENSE",
         "SRC-G05-OSM-BUILDINGS"
       ],
-      "completion_evidence": "verification/track-00-completion.json"
+      "completion_evidence": "verification/track-00-completion.json",
+      "review_closeout": "verification/track-00-review-closeout.json"
     },
     {
       "id": "TRACK-01",
