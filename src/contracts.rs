@@ -13,9 +13,13 @@ use std::{
 
 pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverage_discrepancy"];
 pub const CARE_TABLES: [&str; 2] = ["care_origin", "care_access"];
+pub const CORRIDOR_TABLES: [&str; 3] = ["crash_event", "corridor_risk", "corridor_area_allocation"];
 
 fn owned_tables() -> impl Iterator<Item = &'static str> {
-    CONNECTIVITY_TABLES.into_iter().chain(CARE_TABLES)
+    CONNECTIVITY_TABLES
+        .into_iter()
+        .chain(CARE_TABLES)
+        .chain(CORRIDOR_TABLES)
 }
 
 pub fn schema() -> &'static Value {
@@ -26,6 +30,7 @@ pub fn schema() -> &'static Value {
         for bytes in [
             include_str!("../contracts/track-01/0.1.0/schema.json"),
             include_str!("../contracts/track-02/0.1.0/schema.json"),
+            include_str!("../contracts/track-03/0.1.0/schema.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, definition) in extension["$defs"].as_object().unwrap() {
@@ -34,16 +39,18 @@ pub fn schema() -> &'static Value {
             }
         }
         for name in owned_tables() {
-            let mut envelope = shared["properties"]["tables"]["properties"]["area"].clone();
+            let template = if allowed_geometry_types(name).is_some() { "area" } else { "population" };
+            let mut envelope = shared["properties"]["tables"]["properties"][template].clone();
             envelope["properties"]["rows"]["items"] = json!({"$ref":format!("#/$defs/{name}")});
-            let kinds = allowed_geometry_types(name).expect("spatial owned contract");
-            let geometry_types = &mut envelope["properties"]["geo"]["properties"]["columns"]
-                ["properties"]["geometry"]["properties"]["geometry_types"];
-            *geometry_types = if catalogue()["tables"][name]["geometry_type"].is_array() {
-                json!({"type":"array","items":{"type":"string","enum":kinds},"uniqueItems":true})
-            } else {
-                json!({"type":"array","const":kinds})
-            };
+            if let Some(kinds) = allowed_geometry_types(name) {
+                let geometry_types = &mut envelope["properties"]["geo"]["properties"]["columns"]
+                    ["properties"]["geometry"]["properties"]["geometry_types"];
+                *geometry_types = if catalogue()["tables"][name]["geometry_type"].is_array() {
+                    json!({"type":"array","items":{"type":"string","enum":kinds},"uniqueItems":true})
+                } else {
+                    json!({"type":"array","const":kinds})
+                };
+            }
             shared["properties"]["tables"]["properties"][name] = envelope;
             shared["$defs"]["run_output"]["properties"]["table"]["enum"]
                 .as_array_mut().unwrap().push(json!(name));
@@ -62,6 +69,7 @@ pub fn catalogue() -> &'static Value {
         for bytes in [
             include_str!("../contracts/track-01/0.1.0/catalogue.json"),
             include_str!("../contracts/track-02/0.1.0/catalogue.json"),
+            include_str!("../contracts/track-03/0.1.0/catalogue.json"),
         ] {
             let extension: Value = serde_json::from_str(bytes).unwrap();
             for (name, table) in extension["tables"].as_object().unwrap() {
@@ -376,8 +384,17 @@ pub fn validate(bundle: &Value) -> Result<()> {
             ] {
                 if let (Some(a), Some(b)) = (row[start].as_str(), row[end].as_str()) {
                     let increasing = if start == "observed_start" {
-                        chrono::DateTime::parse_from_rfc3339(b)?
-                            > chrono::DateTime::parse_from_rfc3339(a)?
+                        let first = chrono::DateTime::parse_from_rfc3339(a)?;
+                        let last = chrono::DateTime::parse_from_rfc3339(b)?;
+                        if name == "crash_event"
+                            && row["time_basis"] == "source_timestamp"
+                            && row["period_type"] == "instant"
+                            && row["date_precision"] == "second"
+                        {
+                            last == first
+                        } else {
+                            last > first
+                        }
                     } else {
                         b > a
                     };
@@ -513,6 +530,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
     }
     validate_connectivity(bundle, &runs)?;
     validate_care(bundle)?;
+    crate::corridor_contracts::validate(bundle)?;
     Ok(())
 }
 
@@ -1442,6 +1460,37 @@ mod tests {
     #[test]
     fn existing_contract_bundle_passes() {
         validate(&parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap()).unwrap();
+    }
+
+    #[test]
+    fn corridor_fixture_composes_with_shared_provenance_and_nonspatial_allocation() {
+        let bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        validate(&bundle).unwrap();
+        assert!(geo("corridor_area_allocation").is_none());
+    }
+    #[test]
+    fn instant_crash_support_is_distinct_from_half_open_calendar_support() {
+        let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        let event = &mut bundle["tables"]["crash_event"]["rows"][0];
+        for (key, value) in [
+            ("time_basis", "source_timestamp"),
+            ("period_type", "instant"),
+            ("date_precision", "second"),
+            ("time_status", "observed"),
+            ("observed_start", "2025-02-15T03:00:00Z"),
+            ("observed_end", "2025-02-15T03:00:00Z"),
+            ("source_timezone", "UTC"),
+        ] {
+            event[key] = json!(value);
+        }
+        event["source_time_fields"]["timestamp"] = json!("2025-02-15T03:00:00Z");
+        validate(&bundle).unwrap();
+        bundle["tables"]["crash_event"]["rows"][0]["observed_end"] = json!("2025-02-15T03:00:01Z");
+        assert!(validate(&bundle).is_err());
+        let mut calendar = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        calendar["tables"]["crash_event"]["rows"][0]["observed_end"] =
+            calendar["tables"]["crash_event"]["rows"][0]["observed_start"].clone();
+        assert!(validate(&calendar).is_err());
     }
     #[test]
     fn production_envelope_is_distinct() {

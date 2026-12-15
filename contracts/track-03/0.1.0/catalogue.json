@@ -1,0 +1,297 @@
+{
+  "schema_version": "0.1.0",
+  "adopted_shared_tables": [
+    "source_release",
+    "run_manifest",
+    "area",
+    "population",
+    "classification",
+    "coverage_domain",
+    "coverage_prediction",
+    "facility",
+    "road_edge",
+    "route_time"
+  ],
+  "tables": {
+    "crash_event": {
+      "primary_key": [
+        "source_release_id",
+        "source_crash_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "fatalities",
+          "status": "fatalities_status"
+        },
+        {
+          "value": "hospitalised_casualties",
+          "status": "hospitalised_casualties_status"
+        },
+        {
+          "value": "total_casualties",
+          "status": "total_casualties_status"
+        },
+        {
+          "value": "coordinate_accuracy_m",
+          "status": "coordinate_accuracy_m_status"
+        }
+      ],
+      "geometry_type": "Point",
+      "nullable_geometry": true
+    },
+    "corridor_risk": {
+      "primary_key": [
+        "corridor_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "graph_version",
+            "parent_edge_id"
+          ],
+          "table": "road_edge",
+          "references": [
+            "graph_version",
+            "edge_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "facility_id",
+            "facility_version"
+          ],
+          "table": "facility",
+          "references": [
+            "facility_id",
+            "facility_version"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "traffic_source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "available_host_lower",
+          "status": "available_host_lower_status"
+        },
+        {
+          "value": "available_host_upper",
+          "status": "available_host_upper_status"
+        },
+        {
+          "value": "documented_ran_group_count",
+          "status": "documented_ran_group_count_status"
+        },
+        {
+          "value": "covered_length_m",
+          "status": "covered_length_m_status"
+        },
+        {
+          "value": "uncovered_length_m",
+          "status": "uncovered_length_m_status"
+        },
+        {
+          "value": "unknown_length_m",
+          "status": "unknown_length_m_status"
+        },
+        {
+          "value": "crash_count",
+          "status": "crash_count_status"
+        },
+        {
+          "value": "fatal_crash_count",
+          "status": "fatal_crash_count_status"
+        },
+        {
+          "value": "fatalities",
+          "status": "fatalities_status"
+        },
+        {
+          "value": "hospitalised_casualties",
+          "status": "hospitalised_casualties_status"
+        },
+        {
+          "value": "total_casualties",
+          "status": "total_casualties_status"
+        },
+        {
+          "value": "crash_match_tolerance_m",
+          "status": "crash_match_tolerance_m_status"
+        },
+        {
+          "value": "sampling_spacing_m",
+          "status": "sampling_spacing_m_status"
+        },
+        {
+          "value": "duration_s",
+          "status": "duration_s_status"
+        },
+        {
+          "value": "over_30min",
+          "status": "over_30min_status"
+        },
+        {
+          "value": "over_60min",
+          "status": "over_60min_status"
+        },
+        {
+          "value": "origin_snap_distance_m",
+          "status": "origin_snap_distance_m_status"
+        },
+        {
+          "value": "destination_snap_distance_m",
+          "status": "destination_snap_distance_m_status"
+        },
+        {
+          "value": "traffic_vehicle_km",
+          "status": "traffic_vehicle_km_status"
+        },
+        {
+          "value": "crash_rate_per_million_vehicle_km",
+          "status": "crash_rate_per_million_vehicle_km_status"
+        },
+        {
+          "value": "casualty_rate_per_million_vehicle_km",
+          "status": "casualty_rate_per_million_vehicle_km_status"
+        }
+      ],
+      "geometry_type": "LineString",
+      "nullable_geometry": false,
+      "unique_keys": [
+        [
+          "run_id",
+          "scenario_id",
+          "segment_id",
+          "crash_window_id",
+          "coverage_release_set_id",
+          "graph_version",
+          "profile_hash",
+          "facility_receipt_id"
+        ]
+      ]
+    },
+    "corridor_area_allocation": {
+      "primary_key": [
+        "corridor_id",
+        "area_type",
+        "area_code",
+        "geography_version"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "corridor_id"
+          ],
+          "table": "corridor_risk",
+          "references": [
+            "corridor_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [],
+      "geometry_type": null,
+      "nullable_geometry": false
+    }
+  }
+}

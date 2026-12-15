@@ -1,0 +1,73 @@
+{
+  "contract_version": "0.1.0",
+  "fixture_scope": "Synthetic contract arithmetic; production/native qualification is separate.",
+  "baseline": {
+    "segments": [
+      "A",
+      "B",
+      "C"
+    ],
+    "total_length_m": 10000,
+    "covered_length_m": 2000,
+    "known_no_host_length_m": 3000,
+    "unknown_reception_length_m": 5000,
+    "possible_no_host_upper_length_m": 8000,
+    "no_host_over_30min_length_m": 3000,
+    "no_host_over_60min_length_m": 0,
+    "unreachable_length_m": 5000,
+    "crash_count": 2,
+    "fatal_crash_count": 1,
+    "fatalities": 2,
+    "hospitalised_casualties": 1,
+    "host_count_A": 1
+  },
+  "mocn": {
+    "available_hosts": 2,
+    "documented_ran_groups": 1,
+    "physical_independence": "unknown outside documented shared RAN"
+  },
+  "split_B": {
+    "lengths_m": [
+      1000,
+      2000
+    ],
+    "fatal_crash_counts": [
+      1,
+      0
+    ],
+    "fatalities": [
+      2,
+      0
+    ]
+  },
+  "thresholds": {
+    "seconds": [
+      1800,
+      1801,
+      3600,
+      3601
+    ],
+    "over_30min": [
+      false,
+      true,
+      true,
+      true
+    ],
+    "over_60min": [
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "duration_65min": {
+    "no_host_over_30min_length_m": 3000,
+    "no_host_over_60min_length_m": 3000
+  },
+  "traffic": {
+    "crashes": 2,
+    "vehicle_km": 2000000,
+    "crashes_per_million_vehicle_km": 1,
+    "unknown_exposure_rate": null
+  }
+}

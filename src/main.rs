@@ -258,10 +258,16 @@ fn main_result() -> Result<Value> {
             fixture,
             contract,
         }) => {
-            let path = input.unwrap_or_else(|| PathBuf::from("fixtures/contracts/minimal.json"));
-            if let Some(f) = fixture {
-                ensure!(f == "minimal", "unknown fixture");
-            }
+            let path = if let Some(f) = fixture {
+                ensure!(input.is_none(), "fixture and input cannot be combined");
+                PathBuf::from(match f.as_str() {
+                    "minimal" => "fixtures/contracts/minimal.json",
+                    "emergency-corridor-small" => "fixtures/corridor/minimal.json",
+                    _ => bail!("unknown fixture"),
+                })
+            } else {
+                input.unwrap_or_else(|| PathBuf::from("fixtures/contracts/minimal.json"))
+            };
             let value = contracts::read_json(&path)?;
             if let Some(name) = contract {
                 let rows = value.as_array().cloned().unwrap_or_else(|| vec![value]);

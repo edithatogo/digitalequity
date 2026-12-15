@@ -1,0 +1,271 @@
+{
+  "schema_version": "synthetic-corridor-analysis-oracle-1",
+  "fixture_kind": "synthetic",
+  "canonical_crs": "EPSG:7844",
+  "axis_order": "longitude_latitude_xy",
+  "ellipsoid": "GRS80",
+  "construction": {
+    "tool": "pyproj.Geod forward/inverse with explicit ellps=GRS80; OGR ISO2D little-endian WKB",
+    "pyproj_version": "3.7.1",
+    "proj_version": "9.6.0",
+    "azimuth_degrees": 90,
+    "note": "Synthetic anchors near FNQ only; these are not observed roads, coverage, crashes or facilities. Production computes metric geometry using native DuckDB; Python is qualification-only."
+  },
+  "tolerances": {
+    "physical_length_m": 0.01,
+    "split_parent_conservation_m": 0.02,
+    "fraction": 1e-08
+  },
+  "parents": {
+    "A": {
+      "length_m": 2000,
+      "coordinates_xy": [
+        [
+          145.65,
+          -16.900000000000002
+        ],
+        [
+          145.66877191460847,
+          -16.899999139379876
+        ]
+      ],
+      "wkb": "010200000002000000cdcccccccc3462406766666666e630c041b75b94663562409110f65766e630c0",
+      "positions": {
+        "0": {
+          "xy": [
+            145.65,
+            -16.900000000000002
+          ],
+          "wkb": "0101000000cdcccccccc3462406766666666e630c0"
+        },
+        "1000": {
+          "xy": [
+            145.65938595732553,
+            -16.89999978484497
+          ],
+          "wkb": "0101000000f44494b019356240f150ca6266e630c0"
+        },
+        "2000": {
+          "xy": [
+            145.66877191460847,
+            -16.899999139379876
+          ],
+          "wkb": "010100000041b75b94663562409110f65766e630c0"
+        }
+      },
+      "coverage_polygon_wkb": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0",
+      "inverse_length_m": 2000.0000000001849
+    },
+    "B": {
+      "length_m": 3000,
+      "coordinates_xy": [
+        [
+          145.65,
+          -16.920000000000005
+        ],
+        [
+          145.6593869473164,
+          -16.91999978457549
+        ],
+        [
+          145.67816084177846,
+          -16.919998061179435
+        ]
+      ],
+      "wkb": "010200000003000000cdcccccccc346240ed51b81e85eb30c043c4a7b2193562402b141b1b85eb30c0b99b5d7eb33562402a2631fe84eb30c0",
+      "positions": {
+        "0": {
+          "xy": [
+            145.65,
+            -16.920000000000005
+          ],
+          "wkb": "0101000000cdcccccccc346240ed51b81e85eb30c0"
+        },
+        "1000": {
+          "xy": [
+            145.6593869473164,
+            -16.91999978457549
+          ],
+          "wkb": "010100000043c4a7b2193562402b141b1b85eb30c0"
+        },
+        "1500.0": {
+          "xy": [
+            145.66408042096126,
+            -16.919999515294855
+          ],
+          "wkb": "0101000000293e952540356240fa86961685eb30c0"
+        },
+        "2000": {
+          "xy": [
+            145.66877389459012,
+            -16.91999913830196
+          ],
+          "wkb": "0101000000dcb5829866356240e85a431085eb30c0"
+        },
+        "3000": {
+          "xy": [
+            145.67816084177846,
+            -16.919998061179435
+          ],
+          "wkb": "0101000000b99b5d7eb33562402a2631fe84eb30c0"
+        }
+      },
+      "coverage_polygon_wkb": "0106000000010000000103000000010000000500000054e3a59bc4346240b39defa7c6eb30c0328584afbb356240b39defa7c6eb30c0328584afbb3562402506819543eb30c054e3a59bc43462402506819543eb30c054e3a59bc4346240b39defa7c6eb30c0",
+      "inverse_length_m": 3000.0000000003774,
+      "parts": [
+        {
+          "length_m": 1000,
+          "coordinates_xy": [
+            [
+              145.65,
+              -16.920000000000005
+            ],
+            [
+              145.6593869473164,
+              -16.91999978457549
+            ]
+          ],
+          "wkb": "010200000002000000cdcccccccc346240ed51b81e85eb30c043c4a7b2193562402b141b1b85eb30c0",
+          "polygon_wkb": "0106000000010000000103000000010000000500000054e3a59bc4346240b39defa7c6eb30c043c4a7b219356240b39defa7c6eb30c043c4a7b2193562402506819543eb30c054e3a59bc43462402506819543eb30c054e3a59bc4346240b39defa7c6eb30c0"
+        },
+        {
+          "length_m": 2000,
+          "coordinates_xy": [
+            [
+              145.6593869473164,
+              -16.91999978457549
+            ],
+            [
+              145.67816084177846,
+              -16.919998061179435
+            ]
+          ],
+          "wkb": "01020000000200000043c4a7b2193562402b141b1b85eb30c0b99b5d7eb33562402a2631fe84eb30c0",
+          "polygon_wkb": "0106000000010000000103000000010000000500000043c4a7b219356240b39defa7c6eb30c0328584afbb356240b39defa7c6eb30c0328584afbb3562402506819543eb30c043c4a7b2193562402506819543eb30c043c4a7b219356240b39defa7c6eb30c0"
+        }
+      ]
+    },
+    "C": {
+      "length_m": 5000,
+      "coordinates_xy": [
+        [
+          145.65,
+          -16.94
+        ],
+        [
+          145.69693969241948,
+          -16.939994607649137
+        ]
+      ],
+      "wkb": "010200000002000000cdcccccccc346240713d0ad7a3f030c03b4778544d366240f744927ca3f030c0",
+      "positions": {
+        "0": {
+          "xy": [
+            145.65,
+            -16.94
+          ],
+          "wkb": "0101000000cdcccccccc346240713d0ad7a3f030c0"
+        },
+        "1000": {
+          "xy": [
+            145.65938793865507,
+            -16.939999784305954
+          ],
+          "wkb": "0101000000d0fcbbb41935624054d76bd3a3f030c0"
+        },
+        "2000": {
+          "xy": [
+            145.66877587726734,
+            -16.939999137223815
+          ],
+          "wkb": "0101000000f126ab9c66356240fea490c8a3f030c0"
+        },
+        "2500.0": {
+          "xy": [
+            145.67346984654407,
+            -16.939998651912216
+          ],
+          "wkb": "0101000000f7b7a2108d3562403f3f6cc0a3f030c0"
+        },
+        "5000": {
+          "xy": [
+            145.69693969241948,
+            -16.939994607649137
+          ],
+          "wkb": "01010000003b4778544d366240f744927ca3f030c0"
+        }
+      },
+      "coverage_polygon_wkb": "0106000000010000000103000000010000000500000054e3a59bc434624038894160e5f030c0b4309f855536624038894160e5f030c0b4309f8555366240aaf1d24d62f030c054e3a59bc4346240aaf1d24d62f030c054e3a59bc434624038894160e5f030c0",
+      "inverse_length_m": 5000.000000001039
+    }
+  },
+  "region_wkb": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0",
+  "ab_domain_wkb": "0106000000010000000103000000010000000500000014ae47e17a346240ae47e17a14ee30c01f85eb51b8366240ae47e17a14ee30c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a346240ae47e17a14ee30c0",
+  "facility_point": {
+    "xy": [
+      145.66,
+      -16.88
+    ],
+    "wkb": "010100000085eb51b81e356240e17a14ae47e130c0"
+  },
+  "expectations": {
+    "total_length_m": 10000,
+    "covered_length_m": 2000,
+    "known_no_host_length_m": 3000,
+    "unknown_length_m": 5000,
+    "potential_no_host_upper_length_m": 8000,
+    "known_no_host_over30_length_m": 3000,
+    "known_no_host_over60_length_m": 0,
+    "unreachable_length_m": 5000,
+    "A_available_hosts": 1,
+    "B_crash_count": 1,
+    "B_fatalities": 2,
+    "C_crash_count": 1,
+    "C_hospitalised_casualties": 1,
+    "MOCN_available_hosts": 2,
+    "MOCN_ran_groups": 1,
+    "traffic_crashes": 2,
+    "traffic_vehicle_km": 2000000,
+    "crash_rate_per_million_vehicle_km": 1
+  },
+  "ambiguous_parallel_B": [
+    {
+      "name": "north",
+      "offset_m": 10,
+      "coordinates_xy": [
+        [
+          145.65,
+          -16.91990963996138
+        ],
+        [
+          145.6593869473164,
+          -16.91990942453686
+        ],
+        [
+          145.67816084177846,
+          -16.919907701140787
+        ]
+      ],
+      "wkb": "010200000003000000cdcccccccc346240c5e8ba327feb30c043c4a7b21935624002ab1d2f7feb30c0b99b5d7eb3356240fcbc33127feb30c0"
+    },
+    {
+      "name": "south",
+      "offset_m": 10,
+      "coordinates_xy": [
+        [
+          145.65,
+          -16.920090360037836
+        ],
+        [
+          145.6593869473164,
+          -16.92009014461332
+        ],
+        [
+          145.67816084177846,
+          -16.920088421217283
+        ]
+      ],
+      "wkb": "010200000003000000cdcccccccc34624035bab50a8beb30c043c4a7b219356240727c18078beb30c0b99b5d7eb3356240778e2eea8aeb30c0"
+    }
+  ]
+}

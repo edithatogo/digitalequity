@@ -141,7 +141,7 @@
       "gap_id": "GAP-03",
       "title": "Emergency road corridors and acute-care vulnerability",
       "status": "in_progress",
-      "metadata_status": "new",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
       "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
       "pr_ids": [
@@ -667,7 +667,7 @@
       "id": "TRACK-03-PR-1",
       "track_id": "TRACK-03",
       "title": "TRACK-03-PR-1: Output contracts and synthetic fixture",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "GATE-ARCH-01",
         "TRACK-00-PR-1"
@@ -677,13 +677,17 @@
       "inputs_outputs_reference": "tracks/track_03_emergency_corridors_20261214/plan.md \u2014 1 \u2014 TRACK-03-PR-1: Output contracts and synthetic fixture",
       "proposed_cli": [
         "dhe corridor validate-contracts --fixture emergency-corridor-small"
+      ],
+      "verification": "verification/track-03/p1-contracts.json",
+      "implemented_cli": [
+        "dhe contracts validate --fixture emergency-corridor-small"
       ]
     },
     {
       "id": "TRACK-03-PR-2",
       "track_id": "TRACK-03",
       "title": "TRACK-03-PR-2: Bounded, licensed crash-source imports",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-03-PR-1",
         "TRACK-00-PR-2",

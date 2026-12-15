@@ -12,17 +12,19 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Outputs:** versioned `crash_event` and `corridor_risk` schemas plus one deterministic fixture, created after approval; reuse shared fixture helpers.
 
-**Planned command:** `dhe corridor validate-contracts --fixture emergency-corridor-small`.
+**Verified command:** `dhe contracts validate --fixture emergency-corridor-small`. Reuses the shared validator.
 
-- [~] Task: Freeze grain, string keys, provenance, units, null semantics and evidence enums from [spec.md](./spec.md).
-- [ ] Task: Write the minimal fixture assertions before the constrained implementation.
-- [ ] Task: Specify three segments A/B/C of 2/3/5 km; eligible emergency-facility routes take 20/45/unreachable minutes.
-- [ ] Task: Give A coverage on one host and two MVNO brands sharing that host; B complete no-coverage evidence across hosts; C one unknown host and no confirmed coverage.
-- [ ] Task: Put one fatal crash with two deaths on B and one hospitalised-injury crash on C; all identities are synthetic.
-- [ ] Task: Assert A host count = 1; known modelled no-coverage length = 3 km; unknown = 5 km; all-host-gap length beyond 30 minutes = 3 km and beyond 60 = 0 km; B fatal crashes = 1/fatalities = 2; C remains unreachable with unknown reception.
-- [ ] Task: Add a separate two-host MOCN case: two available host IDs, one documented RAN failure group; do not call it two independent physical networks.
-- [ ] Task: Specify missing-time/coordinate and licence rejection cases; no real records are needed.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): review schema and arithmetic, recording contract version/parent receipt.
+**Acceptance:** [P1 contracts receipt](../../verification/track-03/p1-contracts.json); source commit `429c1ef`,105Rust checks,123independent Python checks and36CLI parity checks. No native pipeline claim. The subsequent [PR review fix](../../verification/track-03/p1-review-fix.json) admits typed crash instants while retaining strict calendar intervals;106 Rust checks passed.
+
+- [x] Task: Freeze grain, string keys, provenance, units, null semantics and evidence enums from [spec.md](./spec.md).
+- [x] Task: Write the minimal fixture assertions before the constrained implementation.
+- [x] Task: Specify three segments A/B/C of 2/3/5 km; eligible emergency-facility routes take 20/45/unreachable minutes.
+- [x] Task: Give A coverage on one host and two MVNO brands sharing that host; B complete no-coverage evidence across hosts; C one unknown host and no confirmed coverage.
+- [x] Task: Put one fatal crash with two deaths on B and one hospitalised-injury crash on C; all identities are synthetic.
+- [x] Task: Assert A host count = 1; known modelled no-coverage length = 3 km; unknown = 5 km; all-host-gap length beyond 30 minutes = 3 km and beyond 60 = 0 km; B fatal crashes = 1/fatalities = 2; C remains unreachable with unknown reception.
+- [x] Task: Add a separate two-host MOCN case: two available host IDs, one documented RAN failure group; do not call it two independent physical networks.
+- [x] Task: Specify missing-time/coordinate and licence rejection cases; no real records are needed.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): review schema and arithmetic, recording contract version/parent receipt.
 
 **Rollback:** revert before consumers merge; after consumption, use a versioned compatible correction rather than rewriting receipts.
 
@@ -36,7 +38,7 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Planned command:** `dhe corridor import-crashes --source qtm --release <receipt> --area-type <type> --area-code <code> --geography-version <version>`.
 
-- [ ] Task: Confirm checksum, licence, datum, severity definition, incident window and release lag; freeze them in `source_release`.
+- [~] Task: Confirm checksum, licence, datum, severity definition, incident window and release lag; freeze them in `source_release`.
 - [ ] Task: Write assertions for duplicate IDs, -9, missing coordinates, partial dates and injury-completeness cutoffs.
 - [ ] Task: Implement admitted mappings using the shared CLI/provenance/CRS spine; add no downloader framework.
 - [ ] Task: Preserve string ID `0007` and source crash grain. Contract-level fixture expectation for any later fatality-grain adapter is two rows for one crash/two deaths, with no fabricated point; implementing that optional adapter is deferred.

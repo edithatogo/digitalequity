@@ -1,0 +1,1916 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "tables": {
+    "source_release": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "source_id": "project_corridor_synthetic",
+          "publisher": "Project synthetic fixture authors",
+          "landing_url": "https://example.org/synthetic-corridor",
+          "asset_uri": "fixtures/corridor/source.txt",
+          "release_label": "corridor_fixture_source_v1",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Synthetic MB/SA1; ASGS2021 and ASGS2026 are fixture version labels",
+          "native_resolution": "Schematic synthetic geometry; not measured real-world precision",
+          "licence_name": "CC0 1.0 Universal",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "terms_sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186",
+          "attribution": "Project-authored synthetic fixture; not empirical evidence.",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "All identities, counts, durations and service statements are synthetic. Geometry reference was independently constructed with PROJ/GeographicLib; no production analysis executed."
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "source_id": "project_corridor_synthetic",
+          "publisher": "Project synthetic fixture authors",
+          "landing_url": "https://example.org/synthetic-corridor",
+          "asset_uri": "fixtures/corridor/source.txt",
+          "release_label": "corridor_fixture_mocn_v1",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Synthetic MB/SA1; ASGS2021 and ASGS2026 are fixture version labels",
+          "native_resolution": "Schematic synthetic geometry; not measured real-world precision",
+          "licence_name": "CC0 1.0 Universal",
+          "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "terms_sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186",
+          "attribution": "Project-authored synthetic fixture; not empirical evidence.",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "All identities, counts, durations and service statements are synthetic. Geometry reference was independently constructed with PROJ/GeographicLib; no production analysis executed."
+        }
+      ]
+    },
+    "run_manifest": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "run_id": "corridor_fixture_run_v1",
+          "created_at": "2026-12-14T00:00:00Z",
+          "code_commit": "ca4fabe528e5b6c21c051dcb9809468d884ba823",
+          "contract_versions": {
+            "shared": "0.1.0",
+            "crash_event": "0.1.0",
+            "corridor_risk": "0.1.0",
+            "corridor_area_allocation": "0.1.0"
+          },
+          "inputs": [
+            {
+              "source_release_id": "corridor_fixture_source_v1",
+              "path": "fixtures/corridor/source.txt",
+              "sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186"
+            },
+            {
+              "source_release_id": "corridor_fixture_mocn_v1",
+              "path": "fixtures/corridor/source.txt",
+              "sha256": "cbf066406f04d52bda145b7895473ed5fa7d60af1beb06a5087d4ffd89c90186"
+            }
+          ],
+          "outputs": [],
+          "command": "Authored Track03 contract example; no analytical execution claimed",
+          "parameters": {
+            "fixture_kind": "synthetic",
+            "execution_claim": false,
+            "clinical_reliability_claim": false
+          },
+          "environment": {
+            "operating_system": "Linux",
+            "architecture": "x86_64",
+            "tools": [
+              {
+                "name": "python_fixture_authoring",
+                "version": "3.12.16",
+                "sha256": null
+              }
+            ],
+            "duckdb_extensions": [],
+            "proj_version": null,
+            "proj_database_sha256": null,
+            "proj_grid_files": []
+          },
+          "crs_operations": [],
+          "random_seed": null,
+          "network_mode": "offline",
+          "thread_policy": "single_thread",
+          "quality_profile": {
+            "service": "synthetic_corridor_contract",
+            "upload_mbps": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "download_mbps": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "rtt_ms": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "jitter_ms": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "packet_loss_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "availability_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            }
+          },
+          "source_licence_report": [
+            {
+              "source_release_id": "corridor_fixture_source_v1",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic fixture; not empirical evidence."
+            },
+            {
+              "source_release_id": "corridor_fixture_mocn_v1",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic fixture; not empirical evidence."
+            }
+          ],
+          "validation_results": [
+            {
+              "check_id": "analytical_execution",
+              "status": "not_run",
+              "detail": "Synthetic manifest example only; no ingestion, analytical pipeline or quality measurement was executed."
+            }
+          ],
+          "feasibility_status": "not_assessed"
+        }
+      ]
+    },
+    "area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA2",
+          "area_code": "SYN-CORRIDOR-AREA",
+          "geography_version": "ASGS2021",
+          "area_name": "Synthetic corridor support only",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01",
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "facility": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "facility_id": "FAC-SYN-ED",
+          "facility_version": "v1",
+          "source_facility_id": "SYN-ED",
+          "source_service_id": "SYN-ED",
+          "source_location_id": "SYN-LOCATION",
+          "service_type": "hospital",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "open",
+          "verification_date": "2026-03-01",
+          "location_accuracy_m": 1.0,
+          "location_accuracy_m_status": "estimated",
+          "geometry": "010100000085eb51b81e356240e17a14ae47e130c0",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "road_edge": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-CORRIDOR-G1",
+          "edge_id": "EDGE-A",
+          "from_node": "A0",
+          "to_node": "A1",
+          "osm_way_id": "SYN-WAY-A",
+          "length_m": 2000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "geometry": "010200000002000000cdcccccccc3462406766666666e630c041b75b94663562409110f65766e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-CORRIDOR-G1",
+          "edge_id": "EDGE-B",
+          "from_node": "B0",
+          "to_node": "B1",
+          "osm_way_id": "SYN-WAY-B",
+          "length_m": 3000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "geometry": "010200000003000000cdcccccccc346240ed51b81e85eb30c043c4a7b2193562402b141b1b85eb30c0b99b5d7eb33562402a2631fe84eb30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-CORRIDOR-G1",
+          "edge_id": "EDGE-C",
+          "from_node": "C0",
+          "to_node": "C1",
+          "osm_way_id": "SYN-WAY-C",
+          "length_m": 5000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "geometry": "010200000002000000cdcccccccc346240713d0ad7a3f030c03b4778544d366240f744927ca3f030c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-CORRIDOR-G1",
+          "edge_id": "EDGE-A-REVERSE",
+          "from_node": "A1",
+          "to_node": "A0",
+          "osm_way_id": "SYN-WAY-A",
+          "length_m": 2000,
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "No edge timing claim in the contract fixture",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "geometry": "010200000002000000cdcccccccc3462406766666666e630c041b75b94663562409110f65766e630c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage_domain": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-MVNO-ONE",
+          "operator_id": "HOST-1",
+          "technology": "4G",
+          "footprint_id": "HOST-1-MVNO-ONE",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-MVNO-TWO",
+          "operator_id": "HOST-1",
+          "technology": "4G",
+          "footprint_id": "HOST-1-MVNO-TWO",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-2-RETAIL",
+          "operator_id": "HOST-2",
+          "technology": "4G",
+          "footprint_id": "HOST-2-RETAIL",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-3-RETAIL",
+          "operator_id": "HOST-3",
+          "technology": "4G",
+          "footprint_id": "HOST-3-RETAIL",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a346240ae47e17a14ee30c01f85eb51b8366240ae47e17a14ee30c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a346240ae47e17a14ee30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-RETAIL",
+          "operator_id": "HOST-1",
+          "technology": "4G",
+          "footprint_id": "HOST-1-RETAIL",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_mocn_v1-HOST-1-RETAIL",
+          "operator_id": "HOST-1",
+          "technology": "4G",
+          "footprint_id": "HOST-1-RETAIL",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_mocn_v1-HOST-2-RETAIL",
+          "operator_id": "HOST-2",
+          "technology": "4G",
+          "footprint_id": "HOST-2-RETAIL",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a3462403333333333f330c01f85eb51b83662403333333333f330c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a3462403333333333f330c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "run_id": null,
+          "coverage_domain_id": "corridor_fixture_mocn_v1-HOST-3-RETAIL",
+          "operator_id": "HOST-3",
+          "technology": "4G",
+          "footprint_id": "HOST-3-RETAIL",
+          "is_exhaustive": false,
+          "domain_basis": "Synthetic explicit-feature scope; absent features never infer no coverage.",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "0106000000010000000103000000010000000500000014ae47e17a346240ae47e17a14ee30c01f85eb51b8366240ae47e17a14ee30c01f85eb51b8366240a4703d0ad7e330c014ae47e17a346240a4703d0ad7e330c014ae47e17a346240ae47e17a14ee30c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage_prediction": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-1-A-MVNO-ONE",
+          "operator_id": "HOST-1",
+          "host_network_id": "HOST-1",
+          "network_sharing_group": null,
+          "brand_id": "MVNO-ONE",
+          "footprint_id": "HOST-1-MVNO-ONE",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-MVNO-ONE",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-1-A-MVNO-TWO",
+          "operator_id": "HOST-1",
+          "host_network_id": "HOST-1",
+          "network_sharing_group": null,
+          "brand_id": "MVNO-TWO",
+          "footprint_id": "HOST-1-MVNO-TWO",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-MVNO-TWO",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-2-A-retail",
+          "operator_id": "HOST-2",
+          "host_network_id": "HOST-2",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-2-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-2-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-3-A-retail",
+          "operator_id": "HOST-3",
+          "host_network_id": "HOST-3",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-3-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-3-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-1-B-retail",
+          "operator_id": "HOST-1",
+          "host_network_id": "HOST-1",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-1-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc4346240b39defa7c6eb30c0328584afbb356240b39defa7c6eb30c0328584afbb3562402506819543eb30c054e3a59bc43462402506819543eb30c054e3a59bc4346240b39defa7c6eb30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-2-B-retail",
+          "operator_id": "HOST-2",
+          "host_network_id": "HOST-2",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-2-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-2-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc4346240b39defa7c6eb30c0328584afbb356240b39defa7c6eb30c0328584afbb3562402506819543eb30c054e3a59bc43462402506819543eb30c054e3a59bc4346240b39defa7c6eb30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-3-B-retail",
+          "operator_id": "HOST-3",
+          "host_network_id": "HOST-3",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-3-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-3-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc4346240b39defa7c6eb30c0328584afbb356240b39defa7c6eb30c0328584afbb3562402506819543eb30c054e3a59bc43462402506819543eb30c054e3a59bc4346240b39defa7c6eb30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-1-C-retail",
+          "operator_id": "HOST-1",
+          "host_network_id": "HOST-1",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-1-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-1-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc434624038894160e5f030c0b4309f855536624038894160e5f030c0b4309f8555366240aaf1d24d62f030c054e3a59bc4346240aaf1d24d62f030c054e3a59bc434624038894160e5f030c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_source_v1-HOST-2-C-retail",
+          "operator_id": "HOST-2",
+          "host_network_id": "HOST-2",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-2-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_source_v1-HOST-2-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc434624038894160e5f030c0b4309f855536624038894160e5f030c0b4309f8555366240aaf1d24d62f030c054e3a59bc4346240aaf1d24d62f030c054e3a59bc434624038894160e5f030c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_mocn_v1-HOST-1-A-retail",
+          "operator_id": "HOST-1",
+          "host_network_id": "HOST-1",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-1-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_mocn_v1-HOST-1-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_mocn_v1-HOST-2-A-retail",
+          "operator_id": "HOST-2",
+          "host_network_id": "HOST-2",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-2-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_mocn_v1-HOST-2-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_mocn_v1",
+          "run_id": null,
+          "coverage_feature_id": "corridor_fixture_mocn_v1-HOST-3-A-retail",
+          "operator_id": "HOST-3",
+          "host_network_id": "HOST-3",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "HOST-3-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile_data",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "https://example.org/synthetic-standard",
+          "original_label": "no_coverage",
+          "standard_tier": "no_coverage",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "corridor_fixture_mocn_v1-HOST-3-RETAIL",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "0106000000010000000103000000010000000500000054e3a59bc43462402db29defa7e630c0baa082c56e3562402db29defa7e630c0baa082c56e3562409f1a2fdd24e630c054e3a59bc43462409f1a2fdd24e630c054e3a59bc43462402db29defa7e630c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "crash_event": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "source_crash_id": "0007",
+          "jurisdiction": "QLD",
+          "source_record_grain": "crash",
+          "source_severity_label": "Fatal",
+          "severity_class": "fatal",
+          "severity_definition_version": "synthetic-QLD-source-definition-v1",
+          "reference_period": "2025-02",
+          "period_type": "month",
+          "date_precision": "month",
+          "observed_start": "2025-02-01T00:00:00Z",
+          "observed_end": "2025-03-01T00:00:00Z",
+          "time_status": "estimated",
+          "time_basis": "calendar_month_envelope_utc_encoding_not_incident_time",
+          "source_timezone": null,
+          "source_time_fields": {
+            "year": "2025",
+            "month": "February",
+            "day": null,
+            "weekday": "Monday",
+            "hour": "8",
+            "timestamp": null
+          },
+          "fatalities": 2,
+          "fatalities_status": "observed",
+          "hospitalised_casualties": 0,
+          "hospitalised_casualties_status": "observed",
+          "total_casualties": 2,
+          "total_casualties_status": "observed",
+          "fatalities_reporting_cutoff": "2026-06-30",
+          "hospitalised_reporting_cutoff": "2026-01-31",
+          "fatalities_completeness": "within_reporting_window",
+          "hospitalised_completeness": "within_reporting_window",
+          "revision_status": "may_be_revised",
+          "source_crs": "EPSG:7844",
+          "location_status": "located",
+          "source_coordinates": {
+            "longitude": "145.6593869473164",
+            "latitude": "-16.91999978457549"
+          },
+          "coordinate_accuracy_m": null,
+          "coordinate_accuracy_m_status": "unknown",
+          "area_type": null,
+          "area_code": null,
+          "geography_version": null,
+          "area_assignment_method": null,
+          "missingness_notes": {},
+          "limitations": "Synthetic counts. Hospitalised means source-labelled sent-to-hospital, not verified admission or national serious-injury equivalence.",
+          "geometry": "010100000043c4a7b2193562402b141b1b85eb30c0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "source_crash_id": "0008",
+          "jurisdiction": "QLD",
+          "source_record_grain": "crash",
+          "source_severity_label": "Hospitalisation",
+          "severity_class": "hospitalisation",
+          "severity_definition_version": "synthetic-QLD-source-definition-v1",
+          "reference_period": "2025-02",
+          "period_type": "month",
+          "date_precision": "month",
+          "observed_start": "2025-02-01T00:00:00Z",
+          "observed_end": "2025-03-01T00:00:00Z",
+          "time_status": "estimated",
+          "time_basis": "calendar_month_envelope_utc_encoding_not_incident_time",
+          "source_timezone": null,
+          "source_time_fields": {
+            "year": "2025",
+            "month": "February",
+            "day": null,
+            "weekday": "Monday",
+            "hour": "8",
+            "timestamp": null
+          },
+          "fatalities": 0,
+          "fatalities_status": "observed",
+          "hospitalised_casualties": 1,
+          "hospitalised_casualties_status": "observed",
+          "total_casualties": 1,
+          "total_casualties_status": "observed",
+          "fatalities_reporting_cutoff": "2026-06-30",
+          "hospitalised_reporting_cutoff": "2026-01-31",
+          "fatalities_completeness": "within_reporting_window",
+          "hospitalised_completeness": "within_reporting_window",
+          "revision_status": "may_be_revised",
+          "source_crs": "EPSG:7844",
+          "location_status": "located",
+          "source_coordinates": {
+            "longitude": "145.65938793865507",
+            "latitude": "-16.939999784305954"
+          },
+          "coordinate_accuracy_m": null,
+          "coordinate_accuracy_m_status": "unknown",
+          "area_type": null,
+          "area_code": null,
+          "geography_version": null,
+          "area_assignment_method": null,
+          "missingness_notes": {},
+          "limitations": "Synthetic counts. Hospitalised means source-labelled sent-to-hospital, not verified admission or national serious-injury equivalence.",
+          "geometry": "0101000000d0fcbbb41935624054d76bd3a3f030c0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "corridor_risk": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-baseline-A",
+          "scenario_id": "baseline",
+          "metric_definition_version": "corridor-burden-v1",
+          "evidence_class": "modelled_scenario",
+          "segment_id": "A",
+          "parent_edge_id": "EDGE-A",
+          "parent_edge_aliases": [
+            "EDGE-A",
+            "EDGE-A-REVERSE"
+          ],
+          "parent_length_m": 2000,
+          "segment_start_fraction": 0,
+          "segment_end_fraction": 1,
+          "length_m": 2000,
+          "length_method": "declared_synthetic",
+          "length_tolerance_m": 0.02,
+          "crash_window_id": "calendar2025",
+          "window_start": "2025-01-01T00:00:00Z",
+          "window_end": "2026-01-01T00:00:00Z",
+          "crash_source_release_ids": [
+            "corridor_fixture_source_v1"
+          ],
+          "coverage_release_set_id": "synthetic-baseline",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-1",
+            "HOST-2",
+            "HOST-3"
+          ],
+          "host_evidence": [
+            {
+              "host_network_id": "HOST-1",
+              "brand_ids": [
+                "MVNO-ONE",
+                "MVNO-TWO"
+              ],
+              "state": "covered",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-1-A-MVNO-ONE",
+                "corridor_fixture_source_v1-HOST-1-A-MVNO-TWO"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-1-MVNO-ONE",
+                "corridor_fixture_source_v1-HOST-1-MVNO-TWO"
+              ],
+              "no_coverage_basis": null,
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-2",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-2-A-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-2-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-3",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-3-A-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-3-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            }
+          ],
+          "available_host_lower": 1,
+          "available_host_lower_status": "estimated",
+          "available_host_upper": 1,
+          "available_host_upper_status": "estimated",
+          "documented_ran_group_count": null,
+          "documented_ran_group_count_status": "unknown",
+          "network_sharing_group": null,
+          "ran_group_evidence": [],
+          "independence_status": "unknown",
+          "reception_state": "predicted_any_host_coverage",
+          "covered_length_m": 2000,
+          "covered_length_m_status": "estimated",
+          "uncovered_length_m": 0,
+          "uncovered_length_m_status": "estimated",
+          "unknown_length_m": 0,
+          "unknown_length_m_status": "estimated",
+          "crash_count": 0,
+          "crash_count_status": "estimated",
+          "fatal_crash_count": 0,
+          "fatal_crash_count_status": "estimated",
+          "fatalities": 0,
+          "fatalities_status": "estimated",
+          "hospitalised_casualties": 0,
+          "hospitalised_casualties_status": "estimated",
+          "total_casualties": 0,
+          "total_casualties_status": "estimated",
+          "crash_completeness": "within_reporting_window",
+          "crash_match_method": "synthetic_assignment",
+          "crash_match_tolerance_m": null,
+          "crash_match_tolerance_m_status": "not_applicable",
+          "graph_version": "SYN-CORRIDOR-G1",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "route_scenario_id": "constant-reference",
+          "facility_receipt_id": "synthetic-facility-receipt",
+          "facility_id": "FAC-SYN-ED",
+          "facility_version": "v1",
+          "required_capability_code": "emergency_department",
+          "capability_receipt_id": "synthetic-ED-capability-v1",
+          "capability_status": "confirmed",
+          "route_origin_id": "SYN-MIDPOINT-A",
+          "route_support_method": "constant_synthetic",
+          "sampling_spacing_m": null,
+          "sampling_spacing_m_status": "not_applicable",
+          "duration_s": 1200,
+          "duration_s_status": "estimated",
+          "route_status": "reachable",
+          "over_30min": false,
+          "over_30min_status": "estimated",
+          "over_60min": false,
+          "over_60min_status": "estimated",
+          "origin_snap_distance_m": 0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0,
+          "destination_snap_distance_m_status": "estimated",
+          "max_snap_distance_m": 100,
+          "traffic_vehicle_km": null,
+          "traffic_vehicle_km_status": "not_collected",
+          "traffic_source_release_id": null,
+          "traffic_period_start": null,
+          "traffic_period_end": null,
+          "crash_rate_per_million_vehicle_km": null,
+          "crash_rate_per_million_vehicle_km_status": "not_collected",
+          "casualty_rate_per_million_vehicle_km": null,
+          "casualty_rate_per_million_vehicle_km_status": "not_collected",
+          "uncertainty_note": "Constant synthetic subsegment timing; no population, emergency-call or dispatch inference.",
+          "limitations": "Synthetic reference only. Host availability predictions do not establish physical independence or emergency-call success.",
+          "geometry": "010200000002000000cdcccccccc3462406766666666e630c041b75b94663562409110f65766e630c0",
+          "matched_crash_refs": []
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-baseline-B",
+          "scenario_id": "baseline",
+          "metric_definition_version": "corridor-burden-v1",
+          "evidence_class": "modelled_scenario",
+          "segment_id": "B",
+          "parent_edge_id": "EDGE-B",
+          "parent_edge_aliases": [
+            "EDGE-B"
+          ],
+          "parent_length_m": 3000,
+          "segment_start_fraction": 0,
+          "segment_end_fraction": 1,
+          "length_m": 3000,
+          "length_method": "declared_synthetic",
+          "length_tolerance_m": 0.02,
+          "crash_window_id": "calendar2025",
+          "window_start": "2025-01-01T00:00:00Z",
+          "window_end": "2026-01-01T00:00:00Z",
+          "crash_source_release_ids": [
+            "corridor_fixture_source_v1"
+          ],
+          "coverage_release_set_id": "synthetic-baseline",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-1",
+            "HOST-2",
+            "HOST-3"
+          ],
+          "host_evidence": [
+            {
+              "host_network_id": "HOST-1",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-1-B-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-1-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-2",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-2-B-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-2-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-3",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-3-B-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-3-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            }
+          ],
+          "available_host_lower": 0,
+          "available_host_lower_status": "estimated",
+          "available_host_upper": 0,
+          "available_host_upper_status": "estimated",
+          "documented_ran_group_count": null,
+          "documented_ran_group_count_status": "unknown",
+          "network_sharing_group": null,
+          "ran_group_evidence": [],
+          "independence_status": "unknown",
+          "reception_state": "predicted_no_host_coverage",
+          "covered_length_m": 0,
+          "covered_length_m_status": "estimated",
+          "uncovered_length_m": 3000,
+          "uncovered_length_m_status": "estimated",
+          "unknown_length_m": 0,
+          "unknown_length_m_status": "estimated",
+          "crash_count": 1,
+          "crash_count_status": "estimated",
+          "fatal_crash_count": 1,
+          "fatal_crash_count_status": "estimated",
+          "fatalities": 2,
+          "fatalities_status": "estimated",
+          "hospitalised_casualties": 0,
+          "hospitalised_casualties_status": "estimated",
+          "total_casualties": 2,
+          "total_casualties_status": "estimated",
+          "crash_completeness": "within_reporting_window",
+          "crash_match_method": "synthetic_assignment",
+          "crash_match_tolerance_m": null,
+          "crash_match_tolerance_m_status": "not_applicable",
+          "graph_version": "SYN-CORRIDOR-G1",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "route_scenario_id": "constant-reference",
+          "facility_receipt_id": "synthetic-facility-receipt",
+          "facility_id": "FAC-SYN-ED",
+          "facility_version": "v1",
+          "required_capability_code": "emergency_department",
+          "capability_receipt_id": "synthetic-ED-capability-v1",
+          "capability_status": "confirmed",
+          "route_origin_id": "SYN-MIDPOINT-B",
+          "route_support_method": "constant_synthetic",
+          "sampling_spacing_m": null,
+          "sampling_spacing_m_status": "not_applicable",
+          "duration_s": 2700,
+          "duration_s_status": "estimated",
+          "route_status": "reachable",
+          "over_30min": true,
+          "over_30min_status": "estimated",
+          "over_60min": false,
+          "over_60min_status": "estimated",
+          "origin_snap_distance_m": 0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0,
+          "destination_snap_distance_m_status": "estimated",
+          "max_snap_distance_m": 100,
+          "traffic_vehicle_km": null,
+          "traffic_vehicle_km_status": "not_collected",
+          "traffic_source_release_id": null,
+          "traffic_period_start": null,
+          "traffic_period_end": null,
+          "crash_rate_per_million_vehicle_km": null,
+          "crash_rate_per_million_vehicle_km_status": "not_collected",
+          "casualty_rate_per_million_vehicle_km": null,
+          "casualty_rate_per_million_vehicle_km_status": "not_collected",
+          "uncertainty_note": "Constant synthetic subsegment timing; no population, emergency-call or dispatch inference.",
+          "limitations": "Synthetic reference only. Host availability predictions do not establish physical independence or emergency-call success.",
+          "geometry": "010200000003000000cdcccccccc346240ed51b81e85eb30c043c4a7b2193562402b141b1b85eb30c0b99b5d7eb33562402a2631fe84eb30c0",
+          "matched_crash_refs": [
+            {
+              "source_release_id": "corridor_fixture_source_v1",
+              "source_crash_id": "0007"
+            }
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-baseline-C",
+          "scenario_id": "baseline",
+          "metric_definition_version": "corridor-burden-v1",
+          "evidence_class": "modelled_scenario",
+          "segment_id": "C",
+          "parent_edge_id": "EDGE-C",
+          "parent_edge_aliases": [
+            "EDGE-C"
+          ],
+          "parent_length_m": 5000,
+          "segment_start_fraction": 0,
+          "segment_end_fraction": 1,
+          "length_m": 5000,
+          "length_method": "declared_synthetic",
+          "length_tolerance_m": 0.02,
+          "crash_window_id": "calendar2025",
+          "window_start": "2025-01-01T00:00:00Z",
+          "window_end": "2026-01-01T00:00:00Z",
+          "crash_source_release_ids": [
+            "corridor_fixture_source_v1"
+          ],
+          "coverage_release_set_id": "synthetic-baseline",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-1",
+            "HOST-2",
+            "HOST-3"
+          ],
+          "host_evidence": [
+            {
+              "host_network_id": "HOST-1",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-1-C-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-1-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-2",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_source_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_source_v1-HOST-2-C-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_source_v1-HOST-2-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-3",
+              "brand_ids": [],
+              "state": "unknown",
+              "source_release_ids": [],
+              "coverage_feature_ids": [],
+              "coverage_domain_ids": [],
+              "no_coverage_basis": null,
+              "reason": "No declared domain support for this host on C"
+            }
+          ],
+          "available_host_lower": 0,
+          "available_host_lower_status": "estimated",
+          "available_host_upper": 1,
+          "available_host_upper_status": "estimated",
+          "documented_ran_group_count": null,
+          "documented_ran_group_count_status": "unknown",
+          "network_sharing_group": null,
+          "ran_group_evidence": [],
+          "independence_status": "unknown",
+          "reception_state": "unknown",
+          "covered_length_m": 0,
+          "covered_length_m_status": "estimated",
+          "uncovered_length_m": 0,
+          "uncovered_length_m_status": "estimated",
+          "unknown_length_m": 5000,
+          "unknown_length_m_status": "estimated",
+          "crash_count": 1,
+          "crash_count_status": "estimated",
+          "fatal_crash_count": 0,
+          "fatal_crash_count_status": "estimated",
+          "fatalities": 0,
+          "fatalities_status": "estimated",
+          "hospitalised_casualties": 1,
+          "hospitalised_casualties_status": "estimated",
+          "total_casualties": 1,
+          "total_casualties_status": "estimated",
+          "crash_completeness": "within_reporting_window",
+          "crash_match_method": "synthetic_assignment",
+          "crash_match_tolerance_m": null,
+          "crash_match_tolerance_m_status": "not_applicable",
+          "graph_version": "SYN-CORRIDOR-G1",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "route_scenario_id": "constant-reference",
+          "facility_receipt_id": "synthetic-facility-receipt",
+          "facility_id": null,
+          "facility_version": null,
+          "required_capability_code": "emergency_department",
+          "capability_receipt_id": "synthetic-ED-capability-v1",
+          "capability_status": "confirmed",
+          "route_origin_id": "SYN-MIDPOINT-C",
+          "route_support_method": "constant_synthetic",
+          "sampling_spacing_m": null,
+          "sampling_spacing_m_status": "not_applicable",
+          "duration_s": null,
+          "duration_s_status": "not_applicable",
+          "route_status": "unreachable",
+          "over_30min": null,
+          "over_30min_status": "not_applicable",
+          "over_60min": null,
+          "over_60min_status": "not_applicable",
+          "origin_snap_distance_m": 0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0,
+          "destination_snap_distance_m_status": "estimated",
+          "max_snap_distance_m": 100,
+          "traffic_vehicle_km": null,
+          "traffic_vehicle_km_status": "not_collected",
+          "traffic_source_release_id": null,
+          "traffic_period_start": null,
+          "traffic_period_end": null,
+          "crash_rate_per_million_vehicle_km": null,
+          "crash_rate_per_million_vehicle_km_status": "not_collected",
+          "casualty_rate_per_million_vehicle_km": null,
+          "casualty_rate_per_million_vehicle_km_status": "not_collected",
+          "uncertainty_note": "Constant synthetic subsegment timing; no population, emergency-call or dispatch inference.",
+          "limitations": "Synthetic reference only. Host availability predictions do not establish physical independence or emergency-call success.",
+          "geometry": "010200000002000000cdcccccccc346240713d0ad7a3f030c03b4778544d366240f744927ca3f030c0",
+          "matched_crash_refs": [
+            {
+              "source_release_id": "corridor_fixture_source_v1",
+              "source_crash_id": "0008"
+            }
+          ]
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-mocn-A",
+          "scenario_id": "mocn",
+          "metric_definition_version": "corridor-burden-v1",
+          "evidence_class": "modelled_scenario",
+          "segment_id": "A",
+          "parent_edge_id": "EDGE-A",
+          "parent_edge_aliases": [
+            "EDGE-A",
+            "EDGE-A-REVERSE"
+          ],
+          "parent_length_m": 2000,
+          "segment_start_fraction": 0,
+          "segment_end_fraction": 1,
+          "length_m": 2000,
+          "length_method": "declared_synthetic",
+          "length_tolerance_m": 0.02,
+          "crash_window_id": "calendar2025",
+          "window_start": "2025-01-01T00:00:00Z",
+          "window_end": "2026-01-01T00:00:00Z",
+          "crash_source_release_ids": [
+            "corridor_fixture_source_v1"
+          ],
+          "coverage_release_set_id": "synthetic-mocn",
+          "coverage_regime": "acma_2026",
+          "required_host_ids": [
+            "HOST-1",
+            "HOST-2",
+            "HOST-3"
+          ],
+          "host_evidence": [
+            {
+              "host_network_id": "HOST-1",
+              "brand_ids": [],
+              "state": "covered",
+              "source_release_ids": [
+                "corridor_fixture_mocn_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_mocn_v1-HOST-1-A-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_mocn_v1-HOST-1-RETAIL"
+              ],
+              "no_coverage_basis": null,
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-2",
+              "brand_ids": [],
+              "state": "covered",
+              "source_release_ids": [
+                "corridor_fixture_mocn_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_mocn_v1-HOST-2-A-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_mocn_v1-HOST-2-RETAIL"
+              ],
+              "no_coverage_basis": null,
+              "reason": null
+            },
+            {
+              "host_network_id": "HOST-3",
+              "brand_ids": [],
+              "state": "no_coverage",
+              "source_release_ids": [
+                "corridor_fixture_mocn_v1"
+              ],
+              "coverage_feature_ids": [
+                "corridor_fixture_mocn_v1-HOST-3-A-retail"
+              ],
+              "coverage_domain_ids": [
+                "corridor_fixture_mocn_v1-HOST-3-RETAIL"
+              ],
+              "no_coverage_basis": "explicit_no_coverage_feature",
+              "reason": null
+            }
+          ],
+          "available_host_lower": 2,
+          "available_host_lower_status": "estimated",
+          "available_host_upper": 2,
+          "available_host_upper_status": "estimated",
+          "documented_ran_group_count": 1,
+          "documented_ran_group_count_status": "estimated",
+          "network_sharing_group": "SYN-RAN-GROUP",
+          "ran_group_evidence": [
+            {
+              "group_id": "SYN-RAN-GROUP",
+              "scope": "RAN",
+              "host_network_ids": [
+                "HOST-1",
+                "HOST-2"
+              ],
+              "source_release_id": "corridor_fixture_mocn_v1",
+              "evidence_url": "https://example.org/synthetic-mocn"
+            }
+          ],
+          "independence_status": "documented_shared_ran",
+          "reception_state": "predicted_any_host_coverage",
+          "covered_length_m": 2000,
+          "covered_length_m_status": "estimated",
+          "uncovered_length_m": 0,
+          "uncovered_length_m_status": "estimated",
+          "unknown_length_m": 0,
+          "unknown_length_m_status": "estimated",
+          "crash_count": 0,
+          "crash_count_status": "estimated",
+          "fatal_crash_count": 0,
+          "fatal_crash_count_status": "estimated",
+          "fatalities": 0,
+          "fatalities_status": "estimated",
+          "hospitalised_casualties": 0,
+          "hospitalised_casualties_status": "estimated",
+          "total_casualties": 0,
+          "total_casualties_status": "estimated",
+          "crash_completeness": "within_reporting_window",
+          "crash_match_method": "synthetic_assignment",
+          "crash_match_tolerance_m": null,
+          "crash_match_tolerance_m_status": "not_applicable",
+          "graph_version": "SYN-CORRIDOR-G1",
+          "profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "route_scenario_id": "constant-reference",
+          "facility_receipt_id": "synthetic-facility-receipt",
+          "facility_id": "FAC-SYN-ED",
+          "facility_version": "v1",
+          "required_capability_code": "emergency_department",
+          "capability_receipt_id": "synthetic-ED-capability-v1",
+          "capability_status": "confirmed",
+          "route_origin_id": "SYN-MIDPOINT-A",
+          "route_support_method": "constant_synthetic",
+          "sampling_spacing_m": null,
+          "sampling_spacing_m_status": "not_applicable",
+          "duration_s": 1200,
+          "duration_s_status": "estimated",
+          "route_status": "reachable",
+          "over_30min": false,
+          "over_30min_status": "estimated",
+          "over_60min": false,
+          "over_60min_status": "estimated",
+          "origin_snap_distance_m": 0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0,
+          "destination_snap_distance_m_status": "estimated",
+          "max_snap_distance_m": 100,
+          "traffic_vehicle_km": null,
+          "traffic_vehicle_km_status": "not_collected",
+          "traffic_source_release_id": null,
+          "traffic_period_start": null,
+          "traffic_period_end": null,
+          "crash_rate_per_million_vehicle_km": null,
+          "crash_rate_per_million_vehicle_km_status": "not_collected",
+          "casualty_rate_per_million_vehicle_km": null,
+          "casualty_rate_per_million_vehicle_km_status": "not_collected",
+          "uncertainty_note": "Constant synthetic subsegment timing; no population, emergency-call or dispatch inference.",
+          "limitations": "Synthetic reference only. Host availability predictions do not establish physical independence or emergency-call success.",
+          "geometry": "010200000002000000cdcccccccc3462406766666666e630c041b75b94663562409110f65766e630c0",
+          "matched_crash_refs": []
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "corridor_area_allocation": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-baseline-A",
+          "segment_id": "A",
+          "area_type": "SA2",
+          "area_code": "SYN-CORRIDOR-AREA",
+          "geography_version": "ASGS2021",
+          "overlap_length_m": 2000,
+          "overlap_weight": 1,
+          "uncovered_weight": 0,
+          "weight_basis": "length",
+          "allocation_method": "synthetic_known",
+          "quality_status": "estimated"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-baseline-B",
+          "segment_id": "B",
+          "area_type": "SA2",
+          "area_code": "SYN-CORRIDOR-AREA",
+          "geography_version": "ASGS2021",
+          "overlap_length_m": 3000,
+          "overlap_weight": 1,
+          "uncovered_weight": 0,
+          "weight_basis": "length",
+          "allocation_method": "synthetic_known",
+          "quality_status": "estimated"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-baseline-C",
+          "segment_id": "C",
+          "area_type": "SA2",
+          "area_code": "SYN-CORRIDOR-AREA",
+          "geography_version": "ASGS2021",
+          "overlap_length_m": 5000,
+          "overlap_weight": 1,
+          "uncovered_weight": 0,
+          "weight_basis": "length",
+          "allocation_method": "synthetic_known",
+          "quality_status": "estimated"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "corridor_fixture_source_v1",
+          "run_id": "corridor_fixture_run_v1",
+          "corridor_id": "CORRIDOR-mocn-A",
+          "segment_id": "A",
+          "area_type": "SA2",
+          "area_code": "SYN-CORRIDOR-AREA",
+          "geography_version": "ASGS2021",
+          "overlap_length_m": 2000,
+          "overlap_weight": 1,
+          "uncovered_weight": 0,
+          "weight_basis": "length",
+          "allocation_method": "synthetic_known",
+          "quality_status": "estimated"
+        }
+      ]
+    }
+  }
+}
