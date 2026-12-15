@@ -1,0 +1,31 @@
+{
+  "binary_sha256": "3de035c49f11b2523b8729941efdd264f82c43fca6beab6adad2383194118ff4",
+  "mutation": "one-site sensitivity dynamic event 0 n_cohorts from 2 to 99; diagnostics and canonical manifest copies rehashed; originals untouched",
+  "results": [
+    {
+      "command": [
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-review-provenance/tampered-sensitivity-producer/manifest.json"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"run_id\": \"dhe_3125a8f241f66f6ceea034451c391cb3a21cc4264f09e0b20128c4302516ac53\",\n  \"status\": \"passed\",\n  \"verified\": \"source, terms, dependencies, actual output bytes and canonical content hashes\"\n}\n"
+    },
+    {
+      "command": [
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06-review-provenance/tampered-sensitivity-report-job.json",
+        "--output",
+        "/tmp/digitalequity-track06-review-provenance/tampered-sensitivity-report"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "{\n  \"bundle_sha256\": \"07baa9e1efae0417ec119e9eaf42d9f0dc7351156a223fb1ef4c729d9354c6c4\",\n  \"diagnostics\": {\n    \"assessment_status\": \"identified_under_assumptions\",\n    \"canonical_estimates_match_native_output\": true,\n    \"causal_estimate_available\": true,\n    \"estimate_rows\": 28,\n    \"files\": 6,\n    \"independent_eligibility_recomputed\": true,\n    \"outcome_rows\": 300,\n    \"publication_performed\": false,\n    \"source_kind\": \"synthetic\"\n  },\n  \"outputs\": [\n    {\n      \"content_sha256\": \"feac9f3f00c31b9c240b904f7af0474b88638814deb063f25697866aca4016b2\",\n      \"path\": \"event_study_estimate.parquet\",\n      \"sha256\": \"f632a618c39097af49b470fba2909c03eed4f8c8c6cffe6c94ec46019edbc9b3\",\n      \"table\": \"event_study_estimate\"\n    }\n  ],\n  \"run_id\": \"dhe_909e82e5a8c907935c72a3d4c00ccf32aa9d53ca3cc1285cade3de77af4b0348\",\n  \"status\": \"passed\"\n}\n"
+    }
+  ],
+  "reviewed_main": "5577159d3d9f53df6195dfdb9b0b5c9e7e49a726"
+}

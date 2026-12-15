@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "checks": [
+    {
+      "name": "final-rust-library",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-task.sh",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 12.937,
+      "log": "/tmp/digitalequity-track06-archive/final-rust-library.log",
+      "log_sha256": "eb0ae912c1dee63073d5236ea83af7303b11fef08166eb42d6fc3bd457b70a58"
+    },
+    {
+      "name": "final-clippy",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-task.sh",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "seconds": 13.328,
+      "log": "/tmp/digitalequity-track06-archive/final-clippy.log",
+      "log_sha256": "b15fe3515297cb5dfb3c6a125b1461138c018862309ff72b2033ca2b68224c17"
+    },
+    {
+      "name": "final-format",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-task.sh",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.388,
+      "log": "/tmp/digitalequity-track06-archive/final-format.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

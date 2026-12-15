@@ -148,6 +148,33 @@ def tamper_support(genuine, destination):
     save(destination / "manifest.json", manifest)
 
 
+def tamper_sensitivity(genuine, destination, edit):
+    """Change one embedded fit in a COPY, retaining the genuine panel/design.
+
+    Rehash its diagnostics and canonical manifest so the consumer's scientific
+    checks, rather than a stale artifact checksum, must detect the contradiction.
+    Leave the exact canonical table number spellings untouched.
+    """
+    shutil.copytree(genuine, destination)
+    diagnostics_path = destination / "outcomes-diagnostics.json"
+    diagnostics = read(diagnostics_path)
+    sensitivity = next(row for row in diagnostics["sensitivities"] if row["id"] == "one-site")
+    edit(sensitivity["result"])
+    save(diagnostics_path, diagnostics)
+    manifest = read(destination / "manifest.json")
+    manifest["parameters"]["adapter_diagnostics"] = copy.deepcopy(diagnostics)
+    artifact = next(row for row in manifest["parameters"]["artifact_files"]
+                    if row["path"] == "outcomes-diagnostics.json")
+    artifact["sha256"] = sha(diagnostics_path)
+    text = (destination / "bundle.json").read_text()
+    begin, end = rows_slice(text, "run_manifest")
+    runs = json.loads(text[begin:end])
+    runs[next(i for i, row in enumerate(runs) if row["run_id"] == manifest["run_id"])] = manifest
+    (destination / "bundle.json").write_text(
+        text[:begin] + json.dumps(runs, indent=2, sort_keys=True, allow_nan=False) + text[end:])
+    save(destination / "manifest.json", manifest)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--analysis-work", type=Path, required=True)
@@ -253,6 +280,18 @@ def main():
         assert path.read_bytes() == (replay / "report" / path.name).read_bytes(), path.name
     bootstrap = run("bootstrap-report", report_job(args.analysis_work.resolve() / "outputs/bootstrap"))
     check_report(bootstrap, "identified_under_assumptions", "synthetic", "multiplier_bootstrap")
+    not_yet = run("not-yet-treated-report", report_job(args.analysis_work.resolve() / "outputs/not-yet-treated"))
+    check_report(not_yet, "identified_under_assumptions", "synthetic")
+    # The new native-result consumer independently reconstructs control sets
+    # and reference periods, including nonzero anticipation.
+    anticipated_design = read(baseline / "design.json")
+    anticipated_design.update(design_id=anticipated_design["design_id"] + "-anticipation-one",
+                              anticipation=1, control_group="notyettreated")
+    anticipated_job = make_estimate_job(jobs, "anticipation-one", anticipated_design, panel,
+                                        read(baseline / "job.original.json")["parameters"]["outcomes_contracts"])
+    anticipated_analysis = run("anticipation-one-analysis", anticipated_job)
+    anticipated_report = run("anticipation-one-report", report_job(anticipated_analysis))
+    check_report(anticipated_report, "identified_under_assumptions", "synthetic")
     nonestimable = run("nonestimable", report_job(unavailable))
     check_report(nonestimable, "not_estimable", "synthetic")
     narrowed = run("narrowed-periods", report_job(args.analysis_work.resolve() / "outputs/insufficient-pre"))
@@ -313,6 +352,26 @@ def main():
     tamper_support(baseline, tampered)
     verify(tampered)
     run("rehashed-count-tamper", report_job(tampered), "canonical n_units differs")
+
+    def event_zero(result):
+        return next(row for row in result["dynamic"] if row["event_time"] == 0)
+
+    for name, edit, reason in [
+        ("cohort-count99", lambda result: event_zero(result).update(n_cohorts=99),
+         "native dynamic support differs at n_cohorts"),
+        ("cohort-count-within-bound", lambda result: event_zero(result).update(n_cohorts=1),
+         "native dynamic support differs at n_cohorts"),
+        ("inference-options", lambda result: result["options"].update(alpha=0.10),
+         "native estimator options differ"),
+        ("duplicate-event", lambda result: result["dynamic"][0].update(
+            event_time=result["dynamic"][1]["event_time"]), "native dynamic"),
+        ("cohort-weight", lambda result: event_zero(result)["cohort_weights"][0].update(weight=0.75),
+         "native dynamic composition differs"),
+    ]:
+        changed = args.work / ("tampered-sensitivity-" + name)
+        tamper_sensitivity(baseline, changed, edit)
+        verify(changed)
+        run("rehashed-sensitivity-" + name, report_job(changed), reason)
     if args.public_analysis:
         public = run("bounded-public-feasibility", report_job(args.public_analysis.resolve(), "Bounded public outcome feasibility"))
         check_report(public, "not_estimable", "public")
@@ -320,7 +379,9 @@ def main():
                "counts": {"passed": len(cases)}, "binary_sha256": sha(binary), "runtime_sha256": sha(runtime),
                "driver_sha256": sha(Path(__file__)), "analysis_qualification_sha256": sha(args.analysis_work / "qualification.json"),
                "baseline_report": str(accepted), "scope": "Local consumer qualification; no publication or empirical causal claim.",
-               "rehashed_tamper_started_from_genuine_producer": True, "spreadsheet_execution_tested": False}
+               "rehashed_tamper_started_from_genuine_producer": True,
+               "native_sensitivity_support_and_options_checked": True,
+               "spreadsheet_execution_tested": False}
     save(args.work / "qualification.json", receipt)
     print(json.dumps({"status": "passed", "cases": len(cases), "receipt": str(args.work / "qualification.json")}))
 

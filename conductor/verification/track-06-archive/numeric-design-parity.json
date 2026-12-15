@@ -1,0 +1,333 @@
+{
+  "accepted_design_spellings": [
+    "integer",
+    "decimal",
+    "exponent"
+  ],
+  "baseline_job": {
+    "path": "/tmp/digitalequity-track06/p3-recovered/jobs/baseline.json",
+    "sha256": "310337ecf380b19c30b14b43b83c4588b3e524ff66db4e9a991e5dcf466b861a"
+  },
+  "binary": {
+    "path": "/tmp/digitalequity-track06-archive/dhe-review-final",
+    "sha256": "ed691a6cc2e495ab4eaa817d3d91196b85ba88223c7f47da08057d0a7881e897"
+  },
+  "canonical_effects_identical_except_recorded_run_and_design_hash": true,
+  "cases": [
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/integer-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/integer-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/integer-estimate"
+      ],
+      "expected_accept": true,
+      "name": "integer-estimate",
+      "returncode": 0,
+      "seconds": 26.9759250759962
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/integer-estimate/manifest.json"
+      ],
+      "expected_accept": true,
+      "name": "integer-estimate-verify",
+      "returncode": 0,
+      "seconds": 2.7270648970006732
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/integer-report.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/integer-report"
+      ],
+      "expected_accept": true,
+      "name": "integer-report",
+      "returncode": 0,
+      "seconds": 7.082447479995608
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/integer-report/manifest.json"
+      ],
+      "expected_accept": true,
+      "name": "integer-report-verify",
+      "returncode": 0,
+      "seconds": 3.0120373709942214
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/decimal-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/decimal-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/decimal-estimate"
+      ],
+      "expected_accept": true,
+      "name": "decimal-estimate",
+      "returncode": 0,
+      "seconds": 26.99598347400024
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/decimal-estimate/manifest.json"
+      ],
+      "expected_accept": true,
+      "name": "decimal-estimate-verify",
+      "returncode": 0,
+      "seconds": 3.2847586930001853
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/decimal-report.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/decimal-report"
+      ],
+      "expected_accept": true,
+      "name": "decimal-report",
+      "returncode": 0,
+      "seconds": 6.918614088994218
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/decimal-report/manifest.json"
+      ],
+      "expected_accept": true,
+      "name": "decimal-report-verify",
+      "returncode": 0,
+      "seconds": 2.945347231994674
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/exponent-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/exponent-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/exponent-estimate"
+      ],
+      "expected_accept": true,
+      "name": "exponent-estimate",
+      "returncode": 0,
+      "seconds": 27.0846708579993
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/exponent-estimate/manifest.json"
+      ],
+      "expected_accept": true,
+      "name": "exponent-estimate-verify",
+      "returncode": 0,
+      "seconds": 3.2303586449997965
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "report",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/exponent-report.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/exponent-report"
+      ],
+      "expected_accept": true,
+      "name": "exponent-report",
+      "returncode": 0,
+      "seconds": 7.150506671001494
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "manifest",
+        "verify",
+        "--input",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/exponent-report/manifest.json"
+      ],
+      "expected_accept": true,
+      "name": "exponent-report-verify",
+      "returncode": 0,
+      "seconds": 3.454345309997734
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/fractional-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/fractional-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/fractional-estimate"
+      ],
+      "expected_accept": false,
+      "name": "fractional-estimate",
+      "returncode": 1,
+      "seconds": 3.533343747003528
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/negative-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/negative-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/negative-estimate"
+      ],
+      "expected_accept": false,
+      "name": "negative-estimate",
+      "returncode": 1,
+      "seconds": 3.7903778809995856
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/boolean-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/boolean-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/boolean-estimate"
+      ],
+      "expected_accept": false,
+      "name": "boolean-estimate",
+      "returncode": 1,
+      "seconds": 3.771577186998911
+    },
+    {
+      "command": [
+        "/tmp/digitalequity-track06-archive/dhe-review-final",
+        "--runtime",
+        "/tmp/digitalequity-track06/runtime.analysis.json",
+        "--offline",
+        "outcomes",
+        "estimate",
+        "--manifest",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/overflow-estimate.json",
+        "--design",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/jobs/overflow-design.json",
+        "--output",
+        "/tmp/digitalequity-track06-archive/numeric-design-final/outputs/overflow-estimate"
+      ],
+      "expected_accept": false,
+      "name": "overflow-estimate",
+      "returncode": 1,
+      "seconds": 3.4727633869988495
+    }
+  ],
+  "distinct_design_hashes": [
+    "21e32c73f24aaf640a9a98d1c4dd62cc7624676fce9b40891f97da66a1064c84",
+    "503c90df0232d30c6af563b9696c621b7d35f42d96018fc9bd57c1aea95100b4",
+    "f2f31394406ad0f140ebb01e321823d1633ccf765b8e24262a90e86b7485b676"
+  ],
+  "native_estimator_result_bytes_identical": true,
+  "negative_design_cases": 4,
+  "original_design_bytes_preserved": true,
+  "public_format_csv_bytes_identical": true,
+  "report_template": {
+    "path": "/tmp/digitalequity-track06/received-main/synthetic-report-job.json",
+    "sha256": "9a704050303c34ff2e88442d2886f31473d64b6841c0ceb1061680029c21381c"
+  },
+  "runtime": {
+    "path": "/tmp/digitalequity-track06/runtime.analysis.json",
+    "sha256": "8c2b49f2397a268fb572af6fa3a33dc05892a746c419dfcd951867e1f402a261"
+  },
+  "schema_version": "outcomes-design-numeric-parity-1",
+  "scope": "Synthetic computation and provenance only; no empirical claim.",
+  "sensitivity_results_identical": true,
+  "status": "passed",
+  "test": {
+    "path": "/workspace/scratch/bb951971d7cd/digitalequity/tests/qualify_outcomes_design_numbers.py",
+    "sha256": "2b5c2f0944427301d11b5b4f633c4683be604bd12a9886358d4343d714015d19"
+  }
+}

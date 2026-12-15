@@ -1,0 +1,210 @@
+{
+  "schema_version": "track06-archive-checks-1",
+  "reviewed_commit": "5577159d3d9f53df6195dfdb9b0b5c9e7e49a726",
+  "status": "passed",
+  "checks": [
+    {
+      "name": "rust-format",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-task.sh",
+        "fmt",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "seconds": 0.605,
+      "log": "/tmp/digitalequity-track06-archive/rust-format.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "rust-library",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-task.sh",
+        "test",
+        "--locked",
+        "--offline",
+        "--lib"
+      ],
+      "exit_code": 0,
+      "seconds": 12.055,
+      "log": "/tmp/digitalequity-track06-archive/rust-library.log",
+      "log_sha256": "c122f0d26ecf8aa8a8c1289d46886c6d8b2d4ecb6076136bd3ea86db062e13a4"
+    },
+    {
+      "name": "clippy",
+      "command": [
+        "/tmp/digitalequity-track06/cargo-task.sh",
+        "clippy",
+        "--locked",
+        "--offline",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "seconds": 13.083,
+      "log": "/tmp/digitalequity-track06-archive/clippy.log",
+      "log_sha256": "dae61b0f0e418ca4f736c94c3f8e44d8282b8183502247dffc9ec80ace95ea4d"
+    },
+    {
+      "name": "test_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.763,
+      "log": "/tmp/digitalequity-track06-archive/test_contracts.log",
+      "log_sha256": "10841103a8a3cb38980216600436a3c9f4a075fbdd7e47cae9e5db4aeb53e2ab"
+    },
+    {
+      "name": "test_connectivity_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_connectivity_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.579,
+      "log": "/tmp/digitalequity-track06-archive/test_connectivity_contracts.log",
+      "log_sha256": "f691dea2adf660b4463489569843bb58cbc671fa4e642508099ae4832b0ebc6e"
+    },
+    {
+      "name": "test_care_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_care_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 1.192,
+      "log": "/tmp/digitalequity-track06-archive/test_care_contracts.log",
+      "log_sha256": "53c96efe31c7d17677de51a78bfad6a8d1275d881a725a01c96d5564b5b99791"
+    },
+    {
+      "name": "test_corridor_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_corridor_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.362,
+      "log": "/tmp/digitalequity-track06-archive/test_corridor_contracts.log",
+      "log_sha256": "f00cc90e75fa87a92f446d0beed5cfec58ecea3063bd442f39ce8dd25d86d3d4"
+    },
+    {
+      "name": "test_disaster_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_disaster_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.935,
+      "log": "/tmp/digitalequity-track06-archive/test_disaster_contracts.log",
+      "log_sha256": "24a9582b06d0efe728d5cd9387bb71ef1c07f9871118f4062ca2c0c0cf353aa3"
+    },
+    {
+      "name": "test_indoor_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_indoor_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 2.855,
+      "log": "/tmp/digitalequity-track06-archive/test_indoor_contracts.log",
+      "log_sha256": "244c8680f4aa56c74733f03d006a900dc2d62de5752c0ff77ccde1fc741a29c0"
+    },
+    {
+      "name": "test_indoor_report_oracles",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_indoor_report_oracles.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.064,
+      "log": "/tmp/digitalequity-track06-archive/test_indoor_report_oracles.log",
+      "log_sha256": "84d8772355e571485804666521d02c4d9d3dc524b3389ba7950c37dc4c70d799"
+    },
+    {
+      "name": "test_outcomes_contracts",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_outcomes_contracts.py"
+      ],
+      "exit_code": 0,
+      "seconds": 0.819,
+      "log": "/tmp/digitalequity-track06-archive/test_outcomes_contracts.log",
+      "log_sha256": "9586b6172ddb3a5e52093c8f3079c4cd76b1ed476367e5baaa2af82d31a14352"
+    },
+    {
+      "name": "outcomes-contract-parity",
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/check_outcomes_contracts.py",
+        "--output",
+        "/tmp/digitalequity-track06-archive/outcomes-contracts.json"
+      ],
+      "exit_code": 0,
+      "seconds": 5.823,
+      "log": "/tmp/digitalequity-track06-archive/outcomes-contract-parity.log",
+      "log_sha256": "8ea5fe1bfa95c0bfa09502b99cc358f967ecbab5011d707fc62200e127425511"
+    }
+  ]
+}

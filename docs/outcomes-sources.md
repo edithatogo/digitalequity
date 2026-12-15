@@ -14,13 +14,16 @@ reviewed source mapping.
 
 ## Publisher assets and terms
 
+The original and recovered source qualifications retain distinct identities. The original terms checksum remains admitted; the recovered public source uses only the separately reviewed exact snapshot below. The [source-recovery receipt](../conductor/verification/track-06/p2-source-recovery.json) records the changed HTML and byte-identical analytical assets without rewriting historical qualification.
+
 | Asset | Scope | SHA256 |
 | --- | --- | --- |
 | AIHW HPF76 CSV ZIP | Published 25 February 2026; 6,906,798 bytes | `7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332` |
 | Original CSV member | 252,540,398 uncompressed bytes, 868,000 records, CP1252 | `0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638` |
 | Embedded metadata workbook | Original HPF76 data dictionary | `a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f` |
 | Embedded readme | Original publisher source definitions | `5a3763d5c959c8efc70be7b7c5c3935cf2ae862fb16ab15a2befd39af013644c` |
-| AIHW terms snapshot | Copyright page retrieved 15 December 2026 | `a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9` |
+| Original AIHW terms snapshot | Historical qualification on 15 December 2026; original HTML bytes were lost during the temporary-workspace reset and are unavailable | `a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9` |
+| Separately admitted recovered AIHW terms snapshot | Newly acquired and independently reviewed copyright HTML used by the recovered public source; byte or semantic equality to the missing original is not asserted | `24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5` |
 | ABS SA3 pair | Two complete MultiPolygons, delivered EPSG:7844, 144,102 bytes | `64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8` |
 | ABS service terms | Source-specific CC BY 4.0 declaration | `510f865ed5a69b8612fc0049495862768ab767e44d73f51f32cc202bfdcad117` |
 

@@ -1,6 +1,6 @@
 # Ponytail architecture
 
-Status: architecture approved; TRACK-00–04 completed, reviewed and archived; TRACK-05 completed; TRACK-06 remains planned. See [approval](./architecture-approval.json), [registry](./tracks.md) and [Track03 receiving delivery](./verification/track-03-delivery-20261215.json).
+Status: architecture approved; TRACK-00–06 completed, reviewed and archived. Track 06 provides a qualified bounded offline outcome workflow; its public pilot remains not estimable and its [scientific/source follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md) remain separate. See [approval](./architecture-approval.json), [registry](./tracks.md) and [Track03 receiving delivery](./verification/track-03-delivery-20261215.json).
 
 ## Decision
 

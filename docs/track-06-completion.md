@@ -157,8 +157,7 @@ source history are retained in the delivery artifacts.
 - [P3 recovered native and public qualification](../conductor/verification/track-06/p3-requalification.json)
 - [P4 report qualification](../conductor/verification/track-06/p4-completion.json)
 
-Track 06 remains completed in the active track directory; it has not been
-archived. Later empirical work needs source-backed commissioning histories and
+Track 06 is completed and archived following the separate [formal review](reviews/track-06-archive-review.md). Its [archived specification and plan](../conductor/archive/track_06_intervention_outcomes_20261214/index.md) and [research/source follow-ons](../conductor/archive/track_06_intervention_outcomes_20261214/follow-ons.md) preserve the original requirements and evidence levels. Later empirical work needs source-backed commissioning histories and
 a complete treatment/control inventory, enough independent rollout comparisons,
 and a defensible design for confounding and spillovers. PHIDU, mortality,
 modality-specific MBS data, measured coverage gains and alternative native

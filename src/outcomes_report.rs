@@ -2,7 +2,7 @@
 use crate::{
     connectivity_report::{cell, clean_text, csv_cell, source_licence_report},
     contracts,
-    outcomes_analysis::{Design, assess},
+    outcomes_analysis::{Assessment, Design, assess},
     runtime::{Context, FileRef, Job, sha256_file, verify_file, verify_manifest},
 };
 use anyhow::{Context as _, Result, ensure};
@@ -52,6 +52,304 @@ fn near(a: &Value, b: &Value) -> bool {
         _ => false,
     }
 }
+
+fn native_index(row: &Value, field: &str) -> Result<i64> {
+    row[field]
+        .as_i64()
+        .with_context(|| format!("native {field} is not an integer"))
+}
+
+fn native_fields(row: &Value, expected: &Value, label: &str) -> Result<()> {
+    for (field, value) in expected
+        .as_object()
+        .context("expected native fields missing")?
+    {
+        ensure!(row[field] == *value, "native {label} differs at {field}");
+    }
+    Ok(())
+}
+
+fn native_uncertainty(row: &Value, reference: bool, alpha: f64) -> Result<()> {
+    let effect = row["estimate"]
+        .as_f64()
+        .filter(|value| value.is_finite())
+        .context("native effect is unavailable")?;
+    if reference {
+        ensure!(
+            effect.abs() <= 1e-12
+                && row["estimate_status"] == "normalized_reference"
+                && row["inference_status"] == "not_applicable"
+                && ["standard_error", "ci_low", "ci_high", "interval_level"]
+                    .iter()
+                    .all(|field| row[*field].is_null()),
+            "native normalized reference must retain zero normalization and no inference"
+        );
+    } else {
+        let number = |field: &str| {
+            row[field]
+                .as_f64()
+                .filter(|value| value.is_finite())
+                .with_context(|| format!("native {field} is unavailable"))
+        };
+        let se = number("standard_error")?;
+        let low = number("ci_low")?;
+        let high = number("ci_high")?;
+        ensure!(
+            row["estimate_status"] == "estimated"
+                && row["inference_status"] == "available"
+                && se > 0.0
+                && low <= effect
+                && effect <= high
+                && near(&row["interval_level"], &json!(1.0 - alpha))
+                // Compare half-widths at their own scale. Reconstructing a
+                // small midpoint from wide endpoints loses floating precision.
+                && near(
+                    &json!(effect / 2.0 - low / 2.0),
+                    &json!(high / 2.0 - effect / 2.0),
+                ),
+            "native uncertainty differs from the frozen inference contract"
+        );
+    }
+    Ok(())
+}
+
+/// Verify support bookkeeping against the selected panel, without refitting
+/// effects or implementing a statistical estimator in the report consumer.
+/// Sensitivity fits live inside diagnostics and need the same admission as the
+/// baseline result; checking only their outer eligibility leaves their native
+/// counts, settings and event composition unchecked.
+fn validate_native_result(result: &Value, design: &Design, assessment: &Assessment) -> Result<()> {
+    ensure!(
+        result["schema_version"] == "outcomes-estimator-1"
+            && result["status"] == "ok"
+            && result["estimator"]["package"] == "moderndid"
+            && result["estimator"]["version"] == "0.4.1"
+            && result["estimator"]["method"] == "att_gt_dr_intercept_and_aggte_dynamic",
+        "native estimator identity or status is unqualified"
+    );
+    ensure!(
+        result["options"]
+            == json!({"control_group":design.control_group,"anticipation":design.anticipation,
+                "base_period":"universal","bootstrap_iterations":design.bootstrap_iterations,
+                "seed":design.seed,"alpha":design.alpha,"inference":design.inference})
+            && result["interval_type"]
+                == if design.inference == "multiplier_bootstrap" {
+                    "simultaneous_multiplier_bootstrap"
+                } else {
+                    "pointwise_analytical"
+                },
+        "native estimator options differ from the frozen design"
+    );
+    struct SupportUnit {
+        cohort: i64,
+        cluster: i64,
+        weight: f64,
+    }
+    let mut units = BTreeMap::new();
+    for row in &assessment.composition {
+        ensure!(
+            units
+                .insert(
+                    native_index(row, "unit_id")?,
+                    SupportUnit {
+                        cohort: native_index(row, "cohort")?,
+                        cluster: native_index(row, "cluster_id")?,
+                        weight: row["weight"]
+                            .as_f64()
+                            .context("native unit weight missing")?,
+                    },
+                )
+                .is_none(),
+            "independent assessment repeats a unit"
+        );
+    }
+    let times: BTreeSet<_> = assessment
+        .rows
+        .iter()
+        .map(|row| native_index(row, "time"))
+        .collect::<Result<_>>()?;
+    let cohorts: BTreeSet<_> = units.values().map(|unit| unit.cohort).collect();
+    let selected_cohort = |cohort: i64| -> BTreeSet<i64> {
+        units
+            .iter()
+            .filter_map(|(id, unit)| (unit.cohort == cohort).then_some(*id))
+            .collect()
+    };
+    let cluster_count = |ids: &BTreeSet<i64>| {
+        ids.iter()
+            .map(|id| units[id].cluster)
+            .collect::<BTreeSet<_>>()
+            .len()
+    };
+    let cohort_mass: BTreeMap<_, f64> = cohorts
+        .iter()
+        .map(|cohort| {
+            (
+                *cohort,
+                units
+                    .values()
+                    .filter(|u| u.cohort == *cohort)
+                    .map(|u| u.weight)
+                    .sum(),
+            )
+        })
+        .collect();
+    native_fields(
+        &result["support"],
+        &json!({"n_units":assessment.n_units,"n_clusters":assessment.n_clusters,
+            "n_cohorts":assessment.n_cohorts,"periods":times}),
+        "overall support",
+    )?;
+    let native_cohorts = result["support"]["cohorts"]
+        .as_array()
+        .context("native cohort support missing")?;
+    ensure!(
+        native_cohorts.len() == cohorts.len(),
+        "native cohort inventory differs"
+    );
+    let mut seen = BTreeSet::new();
+    for row in native_cohorts {
+        let cohort = native_index(row, "cohort")?;
+        ensure!(
+            cohorts.contains(&cohort) && seen.insert(cohort),
+            "native cohort inventory differs"
+        );
+        let selected = selected_cohort(cohort);
+        native_fields(
+            row,
+            &json!({"n_units":selected.len(),"n_clusters":cluster_count(&selected)}),
+            "cohort support",
+        )?;
+        ensure!(
+            near(&row["total_weight"], &json!(cohort_mass[&cohort])),
+            "native cohort weight differs"
+        );
+    }
+    let treated_cohorts: BTreeSet<_> = cohorts
+        .iter()
+        .copied()
+        .filter(|cohort| *cohort > 0)
+        .collect();
+    let group_rows = result["group_time"]
+        .as_array()
+        .context("native group-time rows missing")?;
+    ensure!(
+        group_rows.len() == treated_cohorts.len() * times.len(),
+        "native group-time grain differs"
+    );
+    let mut cells = BTreeMap::new();
+    for row in group_rows {
+        let cohort = native_index(row, "cohort")?;
+        let time = native_index(row, "time")?;
+        ensure!(
+            treated_cohorts.contains(&cohort) && times.contains(&time),
+            "native group-time grain differs"
+        );
+        let base = cohort - design.anticipation as i64 - 1;
+        let threshold = time.max(base) + design.anticipation as i64;
+        let treated = selected_cohort(cohort);
+        let controls: BTreeSet<_> = units
+            .iter()
+            .filter_map(|(id, unit)| {
+                (unit.cohort == 0
+                    || (design.control_group == "notyettreated"
+                        && unit.cohort > threshold
+                        && unit.cohort != cohort))
+                    .then_some(*id)
+            })
+            .collect();
+        let selected: BTreeSet<_> = treated.union(&controls).copied().collect();
+        native_fields(
+            row,
+            &json!({"event_time":time-cohort,"base_time":base,
+            "n_units":selected.len(),"n_clusters":cluster_count(&selected),"n_cohorts":1,
+            "n_treated_units":treated.len(),"n_control_units":controls.len(),
+            "n_treated_clusters":cluster_count(&treated),"n_control_clusters":cluster_count(&controls)}),
+            "group-time support",
+        )?;
+        native_uncertainty(row, time == base, design.alpha)?;
+        ensure!(
+            cells.insert((cohort, time), (row, selected)).is_none(),
+            "native group-time grain differs"
+        );
+    }
+    let events: BTreeSet<_> = cells.keys().map(|(cohort, time)| time - cohort).collect();
+    let dynamic = result["dynamic"]
+        .as_array()
+        .context("native dynamic rows missing")?;
+    ensure!(
+        dynamic.len() == events.len(),
+        "native dynamic grain differs"
+    );
+    let mut seen = BTreeSet::new();
+    for row in dynamic {
+        let event = native_index(row, "event_time")?;
+        ensure!(
+            events.contains(&event) && seen.insert(event),
+            "native dynamic grain differs"
+        );
+        let contributors: BTreeMap<_, _> = cells
+            .iter()
+            .filter(|((cohort, time), _)| time - cohort == event)
+            .map(|(key, value)| (*key, value))
+            .collect();
+        let selected: BTreeSet<_> = contributors
+            .values()
+            .flat_map(|(_, ids)| ids.iter().copied())
+            .collect();
+        native_fields(
+            row,
+            &json!({"n_units":selected.len(),"n_clusters":cluster_count(&selected),"n_cohorts":contributors.len()}),
+            "dynamic support",
+        )?;
+        let total_mass: f64 = contributors
+            .keys()
+            .map(|(cohort, _)| cohort_mass[cohort])
+            .sum();
+        let weights = row["cohort_weights"]
+            .as_array()
+            .context("native dynamic composition missing")?;
+        ensure!(
+            weights.len() == contributors.len(),
+            "native dynamic composition differs"
+        );
+        let mut seen_weights = BTreeSet::new();
+        for weight in weights {
+            let key = (
+                native_index(weight, "cohort")?,
+                native_index(weight, "time")?,
+            );
+            ensure!(
+                contributors.contains_key(&key) && seen_weights.insert(key),
+                "native dynamic composition differs"
+            );
+            let mass = cohort_mass[&key.0];
+            ensure!(
+                near(&weight["weight"], &json!(mass / total_mass))
+                    && near(&weight["total_unit_weight"], &json!(mass))
+                    && weight["n_units"] == selected_cohort(key.0).len(),
+                "native dynamic composition differs"
+            );
+        }
+        native_uncertainty(
+            row,
+            event == -(design.anticipation as i64) - 1,
+            design.alpha,
+        )?;
+        let weighted_effect: f64 = contributors
+            .iter()
+            .map(|((cohort, _), (cell, _))| {
+                cell["estimate"].as_f64().unwrap() * (cohort_mass[cohort] / total_mass)
+            })
+            .sum();
+        ensure!(
+            near(&row["estimate"], &json!(weighted_effect)),
+            "native dynamic effect differs from its declared cohort weights"
+        );
+    }
+    Ok(())
+}
+
 fn validate_estimates(
     rows: &[Value],
     native: Option<&Value>,
@@ -271,12 +569,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     };
     validate_estimates(&estimates, native.as_ref(), design.alpha, &design.inference)?;
     if let Some(result) = &native {
-        ensure!(
-            result["support"]["n_units"] == recomputed.n_units
-                && result["support"]["n_clusters"] == recomputed.n_clusters
-                && result["support"]["n_cohorts"] == recomputed.n_cohorts,
-            "native report support differs from independently reviewed panel support"
-        );
+        validate_native_result(result, &design, &recomputed)?;
     }
     ensure!(
         diagnostics["pretrend"]
@@ -325,6 +618,10 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
             r["result"].is_null() == !check.reasons.is_empty(),
             "sensitivity result contradicts feasibility"
         );
+        if !r["result"].is_null() {
+            validate_native_result(&r["result"], &design, &check)
+                .with_context(|| format!("sensitivity {} native result is inconsistent", s.id))?;
+        }
         if s.kind == "outcome_lag" && !r["result"].is_null() {
             let expected: Vec<_> = r["result"]["dynamic"]
                 .as_array()
@@ -650,6 +947,21 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn wide_native_intervals_preserve_small_effects_without_accepting_asymmetry() {
+        for effect in [0.1, -0.1] {
+            let radius = 2e9;
+            let mut row = json!({
+                "estimate":effect,"estimate_status":"estimated",
+                "standard_error":1e9,"ci_low":effect-radius,"ci_high":effect+radius,
+                "interval_level":0.95,"inference_status":"available"
+            });
+            assert!(native_uncertainty(&row, false, 0.05).is_ok());
+            row["ci_high"] = json!(effect + radius + 10.0);
+            assert!(native_uncertainty(&row, false, 0.05).is_err());
+        }
+    }
 
     #[test]
     fn csv_preserves_literal_multiline_cells_and_numeric_effects() {
