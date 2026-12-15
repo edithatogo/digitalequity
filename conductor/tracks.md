@@ -4,8 +4,11 @@ Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-0
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
-The canonical dependency graph and all 33 planned execution slices are in [stacked PRs](./stacked-prs.md) and [architecture plan](./architecture-plan.json). Archived prerequisite slices retain their completed execution status; later slices wait on their actual receipts.
+The canonical dependency graph and the original 33 execution slices and bounded source continuation are in [stacked PRs](./stacked-prs.md) and [architecture plan](./architecture-plan.json). Archived prerequisite slices retain their completed execution status; later slices wait on their actual receipts.
 
 ---
 
-No active implementation tracks remain in the original seven-track scope. Completed records and their separate research/source follow-ons are retained in the [archive](./archive/index.md).
+The original seven-track scope remains complete. The following bounded source continuation is active; broader scientific/source follow-ons remain separate.
+
+- [~] **Track: Category-specific PPH outcomes and complete Queensland MBSP programme inventory**
+  *Link: [Track 06 source extensions](./tracks/track_06_source_extensions_20261216/index.md)*

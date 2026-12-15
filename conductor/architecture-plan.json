@@ -301,6 +301,29 @@
       "archive_review": "verification/track-06-archive-review.json",
       "archive_index": "archive/track_06_intervention_outcomes_20261214/index.md",
       "follow_ons": "archive/track_06_intervention_outcomes_20261214/follow-ons.md"
+    },
+    {
+      "id": "TRACK-06-SOURCES",
+      "conductor_track_id": "track_06_source_extensions_20261216",
+      "gap_id": "GAP-06",
+      "title": "Category-specific PPH outcomes and complete Queensland MBSP programme inventory",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_06_source_extensions_20261216/spec.md",
+      "plan_path": "tracks/track_06_source_extensions_20261216/plan.md",
+      "pr_ids": [
+        "TRACK-06-SOURCES-PR-1",
+        "TRACK-06-SOURCES-PR-2"
+      ],
+      "source_ids": [
+        "SRC-G06-AIHW-PPH",
+        "INFRA_MBSP_LAYER"
+      ],
+      "follow_on_ids": [
+        "T06-F01",
+        "T06-F02"
+      ],
+      "scope": "Two bounded source extensions; broad scientific follow-ons remain open."
     }
   ],
   "pull_request_slices": [
@@ -1053,6 +1076,40 @@
       "acceptance_status": "native_reports_and_public_non_estimability_passed",
       "implemented_cli": [
         "dhe outcomes report --manifest <path>"
+      ]
+    },
+    {
+      "id": "TRACK-06-SOURCES-PR-1",
+      "track_id": "TRACK-06-SOURCES",
+      "title": "Category-specific PPH admission",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-06-PR-2",
+        "TRACK-06-PR-4"
+      ],
+      "plan_path": "tracks/track_06_source_extensions_20261216/plan.md",
+      "spec_path": "tracks/track_06_source_extensions_20261216/spec.md",
+      "inputs_outputs_reference": "tracks/track_06_source_extensions_20261216/plan.md \u2014 P1",
+      "proposed_cli": [
+        "dhe outcomes import --manifest <path>",
+        "dhe outcomes panel --manifest <path>"
+      ]
+    },
+    {
+      "id": "TRACK-06-SOURCES-PR-2",
+      "track_id": "TRACK-06-SOURCES",
+      "title": "Complete Queensland MBSP programme inventory",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-00-PR-8",
+        "TRACK-06-PR-2"
+      ],
+      "plan_path": "tracks/track_06_source_extensions_20261216/plan.md",
+      "spec_path": "tracks/track_06_source_extensions_20261216/spec.md",
+      "inputs_outputs_reference": "tracks/track_06_source_extensions_20261216/plan.md \u2014 P2",
+      "proposed_cli": [
+        "python tools/acquire_mbsp_inventory.py --output <path>",
+        "dhe import interventions --job <path>"
       ]
     }
   ],

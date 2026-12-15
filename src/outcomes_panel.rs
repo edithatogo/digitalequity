@@ -83,6 +83,78 @@ fn timestamp(t: DateTime<Utc>) -> String {
     t.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
 }
 
+/// Each rate and both companions must belong to the same published category.
+/// An available Total PPH ERP cannot fill a suppressed component denominator.
+fn bound_pph_records(
+    row: &Value,
+    originals: &BTreeMap<u64, &Value>,
+    category: &crate::outcomes_import::CategoryDefinition,
+    explicit_category: bool,
+) -> bool {
+    let record = &row["source_record"];
+    if row["outcome_id"] != category.outcome_id
+        || row["outcome_definition_version"] != category.definition_id
+        || (explicit_category
+            && (record["pph_category"] != category.slug
+                || record["native_pph_group"] != category.group
+                || record["native_pph_condition"] != category.condition))
+    {
+        return false;
+    }
+    let measure = match row["measure_type"].as_str() {
+        Some("count") => "Number of hospitalisations",
+        Some("crude_rate") => "Hospitalisations per 100,000 people (crude)",
+        Some("direct_standardised_rate") => {
+            "Hospitalisations per 100,000 people (age-standardised)"
+        }
+        _ => return false,
+    };
+    if record["native_measure_name"] != measure {
+        return false;
+    }
+    let group = match record["native_demographic_group"].as_str() {
+        Some("All persons") => "all_persons",
+        Some("Females") => "females",
+        Some("Males") => "males",
+        Some("0–64") => "age_0_64",
+        Some("65+") => "age_65_plus",
+        _ => return false,
+    };
+    if row["subgroup_id"] != group {
+        return false;
+    }
+    [
+        ("", "publisher_flag", measure),
+        ("numerator_", "numerator_flag", "Number of hospitalisations"),
+        (
+            "denominator_",
+            "denominator_flag",
+            "Estimated resident population",
+        ),
+    ]
+    .iter()
+    .all(|(prefix, flag, native_measure)| {
+        record[format!("{prefix}record_ordinal")]
+            .as_u64()
+            .and_then(|ordinal| originals.get(&ordinal))
+            .is_some_and(|original| {
+                let native = &original["values"];
+                original["original_record_sha256"]
+                    == record[format!("{prefix}original_record_sha256")]
+                    && native["GeographicUnit"] == "SA3"
+                    && native["GeographicCode"] == row["area_code"]
+                    && native["Year"] == row["source_period_label"]
+                    && native["DemographicGroup"] == record["native_demographic_group"]
+                    && native["PPHGroup"] == category.group
+                    && native["PPHCondition"] == category.condition
+                    && native["MeasureName"] == *native_measure
+                    && native["Flag"] == record[*flag]
+                    && (!prefix.is_empty()
+                        || native["FlagExplanation"] == record["publisher_flag_explanation"])
+            })
+    })
+}
+
 /// A source ZIP and its terms do not prove that caller-authored public values
 /// came from that source. Empirical rows must remain the exact selected output
 /// of the source-specific importer; source-only fixtures must be synthetic.
@@ -124,6 +196,8 @@ fn outcome_provenance(
         }
         let job: Job =
             serde_json::from_value(contracts::read_json(&parent.join("job.original.json"))?)?;
+        let category = crate::outcomes_import::category_for_parameters(&job.parameters)?;
+        let explicit_category = job.parameters["adapter"] == "aihw_hpf76_sa3_category_v1";
         let originals: Vec<_> = job
             .assets
             .iter()
@@ -134,9 +208,10 @@ fn outcome_provenance(
             .collect();
         ensure!(
             job.operation == "outcomes-import"
-                && job.parameters["adapter"] == "aihw_hpf76_sa3_v1"
                 && originals.len() == 1
-                && originals[0].receipt == *source,
+                && originals[0].receipt == *source
+                && selector.outcome_id == category.outcome_id
+                && selector.outcome_definition_version == category.definition_id,
             "public outcome producer does not bind the selected original source and adapter"
         );
         let diagnostics = &manifest["parameters"]["adapter_diagnostics"];
@@ -147,6 +222,12 @@ fn outcome_provenance(
                 && ["area_codes", "subgroups", "measure_types"]
                     .iter()
                     .all(|key| diagnostics[*key] == job.parameters[*key])
+                && (!explicit_category
+                    || (diagnostics["pph_category"] == job.parameters["pph_category"]
+                        && diagnostics["native_pph_group"] == category.group
+                        && diagnostics["native_pph_condition"] == category.condition
+                        && diagnostics["outcome_id"] == category.outcome_id
+                        && diagnostics["outcome_definition_version"] == category.definition_id))
                 && manifest["outputs"].as_array().is_some_and(|outputs| outputs
                     .iter()
                     .any(|output| output["table"] == "outcome_panel"))
@@ -169,14 +250,21 @@ fn outcome_provenance(
             .find(|file| file["path"] == "source-selection.json")
             .context("public outcome producer lacks its hashed source selection")?;
         let selection = contracts::read_json(&parent.join("source-selection.json"))?;
-        let source_rows: BTreeMap<_, _> = selection["rows"]
+        let selection_rows = selection["rows"]
             .as_array()
-            .context("public outcome source selection records missing")?
+            .context("public outcome source selection records missing")?;
+        let source_rows: BTreeMap<_, _> = selection_rows
             .iter()
-            .map(|row| (row["record_ordinal"].as_u64(), row))
+            .filter_map(|row| {
+                row["record_ordinal"]
+                    .as_u64()
+                    .filter(|ordinal| *ordinal > 0)
+                    .map(|ordinal| (ordinal, row))
+            })
             .collect();
         ensure!(
-            selection["member_sha256"] == diagnostics["source_member_sha256"]
+            source_rows.len() == selection_rows.len()
+                && selection["member_sha256"] == diagnostics["source_member_sha256"]
                 && rows.iter().all(|row| {
                     let record = &row["source_record"];
                     record["synthetic"] == false
@@ -192,18 +280,7 @@ fn outcome_provenance(
                             .is_some_and(|groups| {
                                 groups.contains(&record["native_demographic_group"])
                             })
-                        && source_rows
-                            .get(&record["record_ordinal"].as_u64())
-                            .is_some_and(|original| {
-                                original["original_record_sha256"]
-                                    == record["original_record_sha256"]
-                                    && original["values"]["GeographicCode"] == row["area_code"]
-                                    && original["values"]["Year"] == row["source_period_label"]
-                                    && original["values"]["DemographicGroup"]
-                                        == record["native_demographic_group"]
-                                    && original["values"]["MeasureName"]
-                                        == record["native_measure_name"]
-                            })
+                        && bound_pph_records(row, &source_rows, &category, explicit_category)
                 }),
             "public outcome producer source selection does not bind the selected native records"
         );
@@ -848,6 +925,122 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    fn category_records(slug: &str) -> (Value, Vec<Value>) {
+        let category = crate::outcomes_import::category_for_parameters(&json!({
+            "adapter":"aihw_hpf76_sa3_category_v1", "pph_category":slug
+        }))
+        .unwrap();
+        let measures = [
+            "Hospitalisations per 100,000 people (crude)",
+            "Number of hospitalisations",
+            "Estimated resident population",
+        ];
+        let originals: Vec<_> = measures
+            .iter()
+            .enumerate()
+            .map(|(i, measure)| {
+                json!({"record_ordinal":i+1,"original_record_sha256":format!("record-{}",i+1),
+                    "values":{"GeographicUnit":"SA3","GeographicCode":"80103","Year":"2017–18",
+                        "DemographicGroup":"All persons","PPHGroup":category.group,
+                        "PPHCondition":category.condition,"MeasureName":measure,
+                        "MeasureValue":"","Flag":"n.p.","FlagExplanation":"Not published"}})
+            })
+            .collect();
+        let row = json!({"outcome_id":category.outcome_id,
+            "outcome_definition_version":category.definition_id,"area_code":"80103",
+            "source_period_label":"2017–18","subgroup_id":"all_persons","measure_type":"crude_rate",
+            "source_record":{"record_ordinal":1,"original_record_sha256":"record-1",
+                "native_measure_name":measures[0],"native_demographic_group":"All persons",
+                "pph_category":category.slug,"native_pph_group":category.group,"native_pph_condition":category.condition,
+                "publisher_flag":"n.p.","publisher_flag_explanation":"Not published",
+                "numerator_record_ordinal":2,"numerator_original_record_sha256":"record-2","numerator_flag":"n.p.",
+                "denominator_record_ordinal":3,"denominator_original_record_sha256":"record-3","denominator_flag":"n.p."}});
+        (row, originals)
+    }
+
+    fn category_binding(row: &Value, originals: &[Value], slug: &str, explicit: bool) -> bool {
+        let category = crate::outcomes_import::category_for_parameters(&json!({
+            "adapter":"aihw_hpf76_sa3_category_v1", "pph_category":slug
+        }))
+        .unwrap();
+        let records = originals
+            .iter()
+            .map(|record| (record["record_ordinal"].as_u64().unwrap(), record))
+            .collect();
+        bound_pph_records(row, &records, &category, explicit)
+    }
+
+    #[test]
+    fn suppressed_category_cannot_borrow_total_pph_population_or_numerator() {
+        let (row, originals) = category_records("chronic");
+        assert!(category_binding(&row, &originals, "chronic", true));
+        for companion in [1, 2] {
+            let mut changed = originals.clone();
+            changed[companion]["values"]["PPHGroup"] = json!("Total PPH");
+            changed[companion]["values"]["PPHCondition"] = json!("Total PPH");
+            // Even a consistently rehashed companion still has the wrong meaning.
+            changed[companion]["original_record_sha256"] = json!("replacement");
+            let mut rebound = row.clone();
+            let field = if companion == 1 {
+                "numerator_original_record_sha256"
+            } else {
+                "denominator_original_record_sha256"
+            };
+            rebound["source_record"][field] = json!("replacement");
+            assert!(!category_binding(&rebound, &changed, "chronic", true));
+        }
+    }
+
+    #[test]
+    fn category_binding_rejects_changed_native_grain_measure_and_flags() {
+        let (row, originals) = category_records("vaccine_preventable");
+        for (field, value) in [
+            ("PPHCondition", "Total acute"),
+            ("GeographicCode", "30601"),
+            ("Year", "2018–19"),
+            ("DemographicGroup", "Females"),
+            ("MeasureName", "Number of hospitalisations"),
+            ("Flag", ""),
+        ] {
+            let mut changed = originals.clone();
+            changed[2]["values"][field] = json!(value);
+            assert!(!category_binding(
+                &row,
+                &changed,
+                "vaccine_preventable",
+                true
+            ));
+        }
+        let mut changed = row.clone();
+        changed["source_record"]["denominator_record_ordinal"] = json!(999);
+        assert!(!category_binding(
+            &changed,
+            &originals,
+            "vaccine_preventable",
+            true
+        ));
+        changed = row.clone();
+        changed["outcome_id"] = json!("potentially_preventable_hospitalisations");
+        assert!(!category_binding(
+            &changed,
+            &originals,
+            "vaccine_preventable",
+            true
+        ));
+    }
+
+    #[test]
+    fn legacy_total_binding_preserves_original_record_shape() {
+        let (mut row, originals) = category_records("total_pph");
+        for field in ["pph_category", "native_pph_group", "native_pph_condition"] {
+            row["source_record"].as_object_mut().unwrap().remove(field);
+        }
+        assert!(category_binding(&row, &originals, "total_pph", false));
+        assert!(!category_binding(&row, &originals, "total_pph", true));
+        assert!(!category_binding(&row, &originals, "acute", false));
+    }
+
     #[test]
     fn generic_completion_does_not_create_an_operational_event() {
         let row = json!({"status":"Complete","award_date":"2019-01-01","construction_date":null,
