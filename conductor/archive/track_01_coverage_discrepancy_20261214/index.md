@@ -1,6 +1,7 @@
 # TRACK-01 — Coverage prediction and observed performance discrepancy
 
-Status: [x] Complete — all four bounded slices and final clean-build qualification passed on 15 December 2026.
+Status: **Archived — implementation complete**. The original completion and qualification remain recorded below.
+Archive review: **passed with both review corrections verified**. Original completed slices remain preserved. Both final corrections are recorded in the [review receipt](../../verification/track-01-archive-review.json). See the [archive relocation receipt](../../verification/track-00-01-archive-relocation.json).
 
 - [Completion evidence](../../verification/track-01-completion.json)
 - [Verified repository delivery](../../verification/track-01-delivery.json)

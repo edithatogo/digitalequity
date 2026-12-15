@@ -1,26 +1,10 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. TRACK-00 has completed all nine slices and offline integration; TRACK-01 has completed its four bounded slices; TRACK-02 implementation is active; TRACK-03–06 remain planned. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00 and TRACK-01 are in the [archive](./archive/index.md). TRACK-02 implementation is active; TRACK-03–06 remain planned. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
-The canonical dependency graph and all 33 planned execution slices are in [stacked PRs](./stacked-prs.md) and [architecture plan](./architecture-plan.json). Six analytical PR-1 slices can start after TRACK-00 PR-1; later slices wait on their actual receipts.
-
----
-
-## [x] Track: TRACK-00 — Core spatial and ingestion spine
-
-*Link: [./tracks/track_00_foundation_20261214/index.md](./tracks/track_00_foundation_20261214/index.md)*
-
-Mapping: shared foundation. Planned PRs: 9. Dependencies: GATE-ARCH-01 (approved). Status: **[x] Complete — nine foundation slices, independent review fixes, renewed native acceptance and repository delivery verified**. [Completion evidence](./verification/track-00-completion.json).
-
----
-
-## [x] Track: TRACK-01 — Predicted and observed coverage discrepancy
-
-*Link: [./tracks/track_01_coverage_discrepancy_20261214/index.md](./tracks/track_01_coverage_discrepancy_20261214/index.md)*
-
-Mapping: GAP-01. Planned PRs: 4. Dependencies: TRACK-00. Status: **[x] Complete — owned contracts, bounded Ookla import, source-specific comparison and attributable reports verified**. [Completion evidence](./verification/track-01-completion.json).
+The canonical dependency graph and all 33 planned execution slices are in [stacked PRs](./stacked-prs.md) and [architecture plan](./architecture-plan.json). Archived prerequisite slices retain their completed execution status; later slices wait on their actual receipts.
 
 ---
 

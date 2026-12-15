@@ -13,7 +13,7 @@ The key distinction is between a provider's prediction, a measurement at a parti
 - CLI-generated analytical summaries for each of the six gaps; portable Markdown/CSV and optional static map exports, with no hosted GIS requirement.
 - Transparent feasibility findings when available data cannot identify the requested quantity.
 
-The policy questions and estimands are specified separately in [the seven tracks](./tracks.md). No composite score may hide its component measures, missingness, assumed weights or sensitivity results.
+The seven-track architecture retains its policy questions and estimands in the [active tracks](./tracks.md) and [completed track archive](./archive/index.md). No composite score may hide its component measures, missingness, assumed weights or sensitivity results.
 
 ## Scope and first geography
 

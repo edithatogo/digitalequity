@@ -1,24 +1,24 @@
 # Stacked PR register
 
-**33 planned review slices: nine TRACK-00 and four TRACK-01 slices complete; 20 TRACK-02–06 slices remain planned.** Track 00 is received on the user-supplied repository. The four reviewed Track 01 commits are preserved in the source-history bundle and consolidated into one receiving PR. [Track 00 evidence](./verification/track-00-review-closeout.json) and [Track 01 evidence](./verification/track-01-completion.json) retain exact acceptance scope. Source-specific follow-ons remain separate.
+**33 review slices: nine TRACK-00 and four TRACK-01 slices completed and archived; TRACK-02 implementation active; TRACK-03–06 planned.** Track 00 is received on the user-supplied repository. The four reviewed Track 01 commits are preserved in the source-history bundle and consolidated into one receiving PR. [Track 00 evidence](./verification/track-00-review-closeout.json) and [Track 01 evidence](./verification/track-01-completion.json) retain exact acceptance scope. Source-specific follow-ons remain separate.
 
 A branch may be developed against accepted fixtures after its contract prerequisite. It may merge/run on real inputs only after all listed prerequisites and source receipts are satisfied. Child PRs target their unmerged parent; multiple prerequisites must land on a shared base before the child merges. Optional new provider adapters become separate follow-on slices if they exceed the bounded source scope.
 
 | Slice | Review unit | Direct prerequisites | Detailed plan |
 |---|---|---|---|
-| TRACK-00-PR-1 | TRACK-00-PR-1: Common schemas and fixture contract | GATE-ARCH-01 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-2 | TRACK-00-PR-2: Local runner and provenance validation | TRACK-00-PR-1 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-3 | TRACK-00-PR-3: ABS boundaries and vintage crosswalk | TRACK-00-PR-2 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-4 | TRACK-00-PR-4: Population and Census/SEIFA covariates | TRACK-00-PR-3 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-5 | TRACK-00-PR-5: Contextual classifications and lawful file receipts | TRACK-00-PR-4 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-6 | TRACK-00-PR-6: Coverage predictions and regime preservation | TRACK-00-PR-2 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-7 | TRACK-00-PR-7: ACMA technical site/transmitter inventory | TRACK-00-PR-2 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-8 | TRACK-00-PR-8: Infrastructure intervention records | TRACK-00-PR-2 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-00-PR-9 | TRACK-00-PR-9: Directed road network and local travel-time primitive | TRACK-00-PR-2, TRACK-00-PR-3 | [Plan](./tracks/track_00_foundation_20261214/plan.md) |
-| TRACK-01-PR-1 | Output contracts and synthetic examples | TRACK-00-PR-1 | [Plan](./tracks/track_01_coverage_discrepancy_20261214/plan.md) |
-| TRACK-01-PR-2 | Bounded empirical imports | TRACK-01-PR-1, TRACK-00-PR-2, TRACK-00-PR-3, TRACK-00-PR-6 | [Plan](./tracks/track_01_coverage_discrepancy_20261214/plan.md) |
-| TRACK-01-PR-3 | Matched discrepancy and population summaries | TRACK-01-PR-2, TRACK-00-PR-3, TRACK-00-PR-4, TRACK-00-PR-5, TRACK-00-PR-6 | [Plan](./tracks/track_01_coverage_discrepancy_20261214/plan.md) |
-| TRACK-01-PR-4 | Uncertainty, validation and local report | TRACK-01-PR-3 | [Plan](./tracks/track_01_coverage_discrepancy_20261214/plan.md) |
+| TRACK-00-PR-1 | TRACK-00-PR-1: Common schemas and fixture contract | GATE-ARCH-01 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-2 | TRACK-00-PR-2: Local runner and provenance validation | TRACK-00-PR-1 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-3 | TRACK-00-PR-3: ABS boundaries and vintage crosswalk | TRACK-00-PR-2 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-4 | TRACK-00-PR-4: Population and Census/SEIFA covariates | TRACK-00-PR-3 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-5 | TRACK-00-PR-5: Contextual classifications and lawful file receipts | TRACK-00-PR-4 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-6 | TRACK-00-PR-6: Coverage predictions and regime preservation | TRACK-00-PR-2 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-7 | TRACK-00-PR-7: ACMA technical site/transmitter inventory | TRACK-00-PR-2 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-8 | TRACK-00-PR-8: Infrastructure intervention records | TRACK-00-PR-2 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-00-PR-9 | TRACK-00-PR-9: Directed road network and local travel-time primitive | TRACK-00-PR-2, TRACK-00-PR-3 | [Plan](./archive/track_00_foundation_20261214/plan.md) |
+| TRACK-01-PR-1 | Output contracts and synthetic examples | TRACK-00-PR-1 | [Plan](./archive/track_01_coverage_discrepancy_20261214/plan.md) |
+| TRACK-01-PR-2 | Bounded empirical imports | TRACK-01-PR-1, TRACK-00-PR-2, TRACK-00-PR-3, TRACK-00-PR-6 | [Plan](./archive/track_01_coverage_discrepancy_20261214/plan.md) |
+| TRACK-01-PR-3 | Matched discrepancy and population summaries | TRACK-01-PR-2, TRACK-00-PR-3, TRACK-00-PR-4, TRACK-00-PR-5, TRACK-00-PR-6 | [Plan](./archive/track_01_coverage_discrepancy_20261214/plan.md) |
+| TRACK-01-PR-4 | Uncertainty, validation and local report | TRACK-01-PR-3 | [Plan](./archive/track_01_coverage_discrepancy_20261214/plan.md) |
 | TRACK-02-PR-1 | Facility, context and access contracts | TRACK-00-PR-1 | [Plan](./tracks/track_02_care_access_20261214/plan.md) |
 | TRACK-02-PR-2 | Bounded facility and contextual data imports | TRACK-02-PR-1, TRACK-00-PR-2, TRACK-00-PR-3 | [Plan](./tracks/track_02_care_access_20261214/plan.md) |
 | TRACK-02-PR-3 | Local travel and joint concern metric | TRACK-02-PR-2, TRACK-00-PR-3, TRACK-00-PR-4, TRACK-00-PR-5, TRACK-00-PR-6, TRACK-00-PR-9 | [Plan](./tracks/track_02_care_access_20261214/plan.md) |

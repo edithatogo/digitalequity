@@ -31,4 +31,4 @@ The original four phase commits are preserved in [the incremental Git history](.
 
 ## Remaining scope
 
-Track 02–06 remain planned. Provider-specific audit, M-Lab and OpenCellID adapters, standard-tier map extracts, more complete population supports, national analysis and macOS/Windows qualification remain explicit [follow-ons](../conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md). Their absence does not turn unknown real quantities into inferred values.
+Track 02–06 remain planned. Provider-specific audit, M-Lab and OpenCellID adapters, standard-tier map extracts, more complete population supports, national analysis and macOS/Windows qualification remain explicit [follow-ons](../conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md). Their absence does not turn unknown real quantities into inferred values.

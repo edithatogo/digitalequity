@@ -1,0 +1,1647 @@
+{
+  "schema_version": "1.0",
+  "review_kind": "bounded_final_track00_review_and_archive_preparation",
+  "status": "passed",
+  "reviewed_head": "961eb41dd153f199ed3d9524e5b9f295fa0648ed",
+  "qualified_production_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "qualified_executable_sha256": "11c202547edc606bdca945b9f52c192430756dcba8a32d28620aad5458c4e041",
+  "production_paths_compared": [
+    "src",
+    "Cargo.toml",
+    "Cargo.lock",
+    "build.rs",
+    "contracts",
+    "tests",
+    "tools"
+  ],
+  "changed_production_paths": [],
+  "scope": "No fresh full source review or analytical re-execution: previous full inspection, resolved defects, immutable execution evidence, unchanged production code and archive navigation.",
+  "skill": {
+    "path": "skills/conductor/skills/conductor-review/SKILL.md",
+    "sha256": "a1c83c807f8f3a9c11d5f6d084319cfec72c9a00920c141c29fd670aa2072ebc",
+    "gitlink": "160000 commit 6e8f9a860bcdd6a2c423473c12e745200688c633\tskills/conductor"
+  },
+  "findings": [],
+  "unresolved_blockers": 0,
+  "resolved_findings": [
+    {
+      "severity": "high",
+      "finding": "Indirect vector wrappers bypassed source-byte closure",
+      "current_guards": [
+        "src/runtime.rs:209",
+        "src/coverage.rs:98",
+        "src/coverage.rs:117",
+        "src/interventions.rs:145",
+        "src/interventions.rs:162"
+      ],
+      "status": "resolved and unchanged"
+    },
+    {
+      "severity": "high",
+      "finding": "Detached derived dependencies bypassed producing manifests",
+      "current_guards": [
+        "src/runtime.rs:433"
+      ],
+      "status": "resolved and unchanged"
+    },
+    {
+      "severity": "medium",
+      "finding": "Executable commit attribution depended on caller checkout",
+      "current_guards": [
+        "build.rs:33",
+        "build.rs:34",
+        "src/runtime.rs:814",
+        "src/runtime.rs:820"
+      ],
+      "status": "resolved and unchanged"
+    },
+    {
+      "severity": "security dependency correction",
+      "finding": "Reachable XML attribute parser advisory",
+      "resolution": "quick-xml 0.41.0; final affected native routing and inherited runtime-review receipts passed",
+      "status": "resolved and unchanged"
+    }
+  ],
+  "evidence_hash_checks": [
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "runtime",
+      "file": "conductor/verification/track-00/runtime.json",
+      "expected_sha256": "91446da4db1b8314f47c5366a8322f7654229e60ee6748cc10d9693f1fe96cd5",
+      "actual_sha256": "91446da4db1b8314f47c5366a8322f7654229e60ee6748cc10d9693f1fe96cd5",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "geography-synthetic",
+      "file": "conductor/verification/track-00/geography-synthetic.json",
+      "expected_sha256": "a189130ab4f4be1b53f634a7130ef103fc5087eb2e5d77bc6b7c10e5f3d97150",
+      "actual_sha256": "a189130ab4f4be1b53f634a7130ef103fc5087eb2e5d77bc6b7c10e5f3d97150",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "geography-public",
+      "file": "conductor/verification/track-00/geography-public.json",
+      "expected_sha256": "4414e53fef2927cec080ccc1d24631c3d967d66bbc4dc3a9ddd46818078cf582",
+      "actual_sha256": "4414e53fef2927cec080ccc1d24631c3d967d66bbc4dc3a9ddd46818078cf582",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "telecom-interventions",
+      "file": "conductor/verification/track-00/telecom-interventions.json",
+      "expected_sha256": "7dd4faebedf21ab5270d7c5ecdbd0e3c8191b962df7179a41c999e9b12765175",
+      "actual_sha256": "7dd4faebedf21ab5270d7c5ecdbd0e3c8191b962df7179a41c999e9b12765175",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "routing",
+      "file": "conductor/verification/track-00/routing.json",
+      "expected_sha256": "d0170013c831b197857c81e7f57ba420113c609054114b123801c331d69cb6f3",
+      "actual_sha256": "d0170013c831b197857c81e7f57ba420113c609054114b123801c331d69cb6f3",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "routing-public",
+      "file": "conductor/verification/track-00/routing-public.json",
+      "expected_sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+      "actual_sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "independent-review",
+      "file": "conductor/verification/track-00/independent-review.json",
+      "expected_sha256": "a8722ca1f88e737d15640d4c944aa04d9aa6ede83f3fba9df7a9193b2994c0c4",
+      "actual_sha256": "a8722ca1f88e737d15640d4c944aa04d9aa6ede83f3fba9df7a9193b2994c0c4",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-completion.json",
+      "name": "integration",
+      "file": "conductor/verification/track-00/integration.json",
+      "expected_sha256": "d48f67701507958ba396227067622b31b64c95119b654a6fd47622a38b6be7d2",
+      "actual_sha256": "d48f67701507958ba396227067622b31b64c95119b654a6fd47622a38b6be7d2",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "runtime",
+      "file": "conductor/verification/track-00-review/runtime.json",
+      "expected_sha256": "24abe4474b4aa5ce39cc838a187a2d7dfa555685dee52b438467a6108dfa5076",
+      "actual_sha256": "24abe4474b4aa5ce39cc838a187a2d7dfa555685dee52b438467a6108dfa5076",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "review-regressions",
+      "file": "conductor/verification/track-00-review/review-regressions.json",
+      "expected_sha256": "5bc8fc261c8b77604177239276484e583fbdabe6b6a0bf274501749321487276",
+      "actual_sha256": "5bc8fc261c8b77604177239276484e583fbdabe6b6a0bf274501749321487276",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "geography-synthetic",
+      "file": "conductor/verification/track-00-review/geography-synthetic.json",
+      "expected_sha256": "427dbc647c34ba331cb4959b368254ede1352e53a4033ba9700916e19daaaa22",
+      "actual_sha256": "427dbc647c34ba331cb4959b368254ede1352e53a4033ba9700916e19daaaa22",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "geography-public",
+      "file": "conductor/verification/track-00-review/geography-public.json",
+      "expected_sha256": "ef514a98e6290da97976249b6e01c7a159e2bc6e54e2c0b40291aedfbf79df3e",
+      "actual_sha256": "ef514a98e6290da97976249b6e01c7a159e2bc6e54e2c0b40291aedfbf79df3e",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "telecom-interventions",
+      "file": "conductor/verification/track-00-review/telecom-interventions.json",
+      "expected_sha256": "d2f9448ffd51af6adcf159eb7783596e7dcd1eab747f42d0f5c646a386a1e1ee",
+      "actual_sha256": "d2f9448ffd51af6adcf159eb7783596e7dcd1eab747f42d0f5c646a386a1e1ee",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "routing",
+      "file": "conductor/verification/track-00-review/routing.json",
+      "expected_sha256": "165d0633f6c1f5528896cfe8cf3e11c0cf0eb82b5e1ba517f7aecd4604a0d0f7",
+      "actual_sha256": "165d0633f6c1f5528896cfe8cf3e11c0cf0eb82b5e1ba517f7aecd4604a0d0f7",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-00-review-closeout.json",
+      "name": "integration",
+      "file": "conductor/verification/track-00-review/integration.json",
+      "expected_sha256": "d74b7fb9ffd3fedeea9b8ef34adee5c9b6babe86aa2f1a6f1eda6756d3169522",
+      "actual_sha256": "d74b7fb9ffd3fedeea9b8ef34adee5c9b6babe86aa2f1a6f1eda6756d3169522",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "geometry",
+      "file": "conductor/verification/track-01/geometry.json",
+      "expected_sha256": "b2d3fce1323d0437e79f9f76369bf71b39d151e0ba9a7d392163511143e03f6c",
+      "actual_sha256": "b2d3fce1323d0437e79f9f76369bf71b39d151e0ba9a7d392163511143e03f6c",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "import",
+      "file": "conductor/verification/track-01/import.json",
+      "expected_sha256": "c80be48b926cd6a1597974ca479a82f876c92d3ae56414f235334365867cf08f",
+      "actual_sha256": "c80be48b926cd6a1597974ca479a82f876c92d3ae56414f235334365867cf08f",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "compare-synthetic",
+      "file": "conductor/verification/track-01/compare-synthetic.json",
+      "expected_sha256": "47806a86be6ba3f4bca37f99ae731c11e18a9d7de73a89d30867f76750f4c85c",
+      "actual_sha256": "47806a86be6ba3f4bca37f99ae731c11e18a9d7de73a89d30867f76750f4c85c",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "compare-public",
+      "file": "conductor/verification/track-01/compare-public.json",
+      "expected_sha256": "e24ec43ac6eadfb2f8aadc39ab1cea8645b475ffd52ca912bd94d92e93703ac5",
+      "actual_sha256": "e24ec43ac6eadfb2f8aadc39ab1cea8645b475ffd52ca912bd94d92e93703ac5",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "report-synthetic",
+      "file": "conductor/verification/track-01/report-synthetic.json",
+      "expected_sha256": "013f2669a6363576a6b1c9b1a35a696a43580ea72de952acecf3ac9e3fd9aeb8",
+      "actual_sha256": "013f2669a6363576a6b1c9b1a35a696a43580ea72de952acecf3ac9e3fd9aeb8",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "report-public",
+      "file": "conductor/verification/track-01/report-public.json",
+      "expected_sha256": "cb9c333cf656f7e295ed8dd1606e3d7c70ecd0e330d2afd3b151363c9bdbb303",
+      "actual_sha256": "cb9c333cf656f7e295ed8dd1606e3d7c70ecd0e330d2afd3b151363c9bdbb303",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "routing",
+      "file": "conductor/verification/track-01/routing.json",
+      "expected_sha256": "8e4175fd1d1591a700f8c153f1940a1e01673a48582ee7af19f3f87c4e9051ae",
+      "actual_sha256": "8e4175fd1d1591a700f8c153f1940a1e01673a48582ee7af19f3f87c4e9051ae",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "runtime-review",
+      "file": "conductor/verification/track-01/runtime-review.json",
+      "expected_sha256": "182bd93f055ae3b4582965fb9d093d3673df18cfbb302d45aa1f17430a365f50",
+      "actual_sha256": "182bd93f055ae3b4582965fb9d093d3673df18cfbb302d45aa1f17430a365f50",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "cli",
+      "file": "conductor/verification/track-01/cli.json",
+      "expected_sha256": "c143f14851009db9657c3331809f1c8778d9978fb1772d89296ab63f7c1f2676",
+      "actual_sha256": "c143f14851009db9657c3331809f1c8778d9978fb1772d89296ab63f7c1f2676",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "freeze",
+      "file": "conductor/verification/track-01/freeze.json",
+      "expected_sha256": "9dac1c8f6e995c8ccf0c15d6b1c37856a9f7d92962289d2e84b8c2c898d80015",
+      "actual_sha256": "9dac1c8f6e995c8ccf0c15d6b1c37856a9f7d92962289d2e84b8c2c898d80015",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "history-restore",
+      "file": "conductor/verification/track-01/history-restore.json",
+      "expected_sha256": "929b360e3a13b477b2b604011ada6836ed488cd3357c0cffe4f4c3ab1ace5b35",
+      "actual_sha256": "929b360e3a13b477b2b604011ada6836ed488cd3357c0cffe4f4c3ab1ace5b35",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "report-export-allowlist-review",
+      "file": "conductor/verification/track-01/report-export-allowlist-review.json",
+      "expected_sha256": "0384e7ee56d4103d20a27e5bc24c8f17f802954df7d8e9abfc9970d98e1c1435",
+      "actual_sha256": "0384e7ee56d4103d20a27e5bc24c8f17f802954df7d8e9abfc9970d98e1c1435",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "unit-contract-checks",
+      "file": "conductor/verification/track-01/unit-contract-checks.json",
+      "expected_sha256": "18e5c263588a9036b5ee4985ce2aa39a205997d60766d407d563870d8f3fa8e0",
+      "actual_sha256": "18e5c263588a9036b5ee4985ce2aa39a205997d60766d407d563870d8f3fa8e0",
+      "match": true
+    },
+    {
+      "index": "conductor/verification/track-01-completion.json",
+      "name": "source-availability",
+      "file": "conductor/verification/track-01/source-availability.json",
+      "expected_sha256": "7d32b2b2475ecc73a519500403409cbdc7bc71ae879450d0ac6132e039716751",
+      "actual_sha256": "7d32b2b2475ecc73a519500403409cbdc7bc71ae879450d0ac6132e039716751",
+      "match": true
+    }
+  ],
+  "retained_execution_counts": {
+    "foundation_runtime": 14,
+    "foundation_geography_synthetic": 24,
+    "foundation_geography_public": 6,
+    "foundation_telecom_interventions": 26,
+    "foundation_native_routing": 8,
+    "foundation_review_regressions": 9,
+    "foundation_integrated_tables": 13,
+    "final_patched_native_routing": 8,
+    "final_patched_runtime_review": 9
+  },
+  "new_test_execution": false,
+  "test_execution_reason": "No changed production code or new reproducible defect. Reused retained passing acceptance per bounded task; did not claim a rerun.",
+  "ci": {
+    "retained_delivery": {
+      "path": "conductor/verification/track-01-delivery.json",
+      "sha256": "ea5b921382b35cbe07ed95a54a4fec8826249406f0ad9eec1376b03db308d987",
+      "premerge_checks": [
+        {
+          "id": 152222299278,
+          "name": "contracts",
+          "head_sha": "9a65cfdddcf644fb6c37c315b91f7353ae9174f4",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/49450450560/job/152222299278"
+        },
+        {
+          "id": 152222126712,
+          "name": "contracts",
+          "head_sha": "9a65cfdddcf644fb6c37c315b91f7353ae9174f4",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/49450398594/job/152222126712"
+        }
+      ],
+      "receiving_main_checks": [
+        {
+          "id": 152223119186,
+          "name": "contracts",
+          "head_sha": "974473966b49b24a740743b5e7ee3d2f97fed828",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/49450695622/job/152223119186"
+        }
+      ]
+    },
+    "git_tree_checks": {
+      "received_main": {
+        "commit": "974473966b49b24a740743b5e7ee3d2f97fed828",
+        "expected_tree": "a1f6d1191769fbfae88ac6613be760e722a107fc",
+        "actual_tree": "a1f6d1191769fbfae88ac6613be760e722a107fc",
+        "match": true
+      },
+      "reviewed_completion": {
+        "commit": "7a43c700278fdf0ea96352859236699b488d57ce",
+        "expected_tree": "a1f6d1191769fbfae88ac6613be760e722a107fc",
+        "actual_tree": "a1f6d1191769fbfae88ac6613be760e722a107fc",
+        "match": true
+      }
+    },
+    "current_main_parent_verification": {
+      "head_sha": "961eb41dd153f199ed3d9524e5b9f295fa0648ed",
+      "run_id": 49455318760,
+      "job_id": 152238764967,
+      "conclusion": "success",
+      "verification_basis": "Parent reports exact-head remote verification at end of prior turn; this bounded child review did not repeat the remote API call.",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49455318760/job/152238764967"
+    },
+    "scope": "Hosted workflow tests Rust formatting/unit/lints, independent Python contracts and CLI parity; full GDAL/PROJ/DuckDB/OSRM acceptance is separately pinned local evidence."
+  },
+  "archive": {
+    "status": "ready_for_root_migration_not_yet_performed",
+    "old_roots": [
+      "conductor/tracks/track_00_foundation_20261214",
+      "conductor/tracks/track_01_coverage_discrepancy_20261214"
+    ],
+    "new_roots": [
+      "conductor/archive/track_00_foundation_20261214",
+      "conductor/archive/track_01_coverage_discrepancy_20261214"
+    ],
+    "files": [
+      {
+        "old": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "new": "conductor/archive/track_00_foundation_20261214/index.md",
+        "sha256": "5c492fd00755785fd728b5ea2f17380120b7f60471dfe1e8743d5f4de64f6e45"
+      },
+      {
+        "old": "conductor/tracks/track_00_foundation_20261214/metadata.json",
+        "new": "conductor/archive/track_00_foundation_20261214/metadata.json",
+        "sha256": "84bc2b5efcc81899ecb763ab51af6e2d0bbe8e9cacee21f8a6990f080108f7dd"
+      },
+      {
+        "old": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "new": "conductor/archive/track_00_foundation_20261214/plan.md",
+        "sha256": "857fac07f25fc1648b7e5cd3deff4bd5284dcb1d092e5b0e30cd5792441672dc"
+      },
+      {
+        "old": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "new": "conductor/archive/track_00_foundation_20261214/spec.md",
+        "sha256": "7e1c8af4d7c6249df0e047162caefb71db0e161340189d3c3bcfe74fd0d7a3e3"
+      },
+      {
+        "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "new": "conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "sha256": "24347a67395906367ca4463136a58d7d4cfa0c5b307806a7b3c414da9a9313f1"
+      },
+      {
+        "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "new": "conductor/archive/track_01_coverage_discrepancy_20261214/index.md",
+        "sha256": "57665b028ddf2260fdd85fc5bc1d71412f1f44e1154a2f05eccdac38440c3271"
+      },
+      {
+        "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/metadata.json",
+        "new": "conductor/archive/track_01_coverage_discrepancy_20261214/metadata.json",
+        "sha256": "ae321093e05beb61a4ae6cd666188f00803390ab67993025392704266d46c74e"
+      },
+      {
+        "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "new": "conductor/archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "sha256": "af0188cccd347f71fc009eaa3953d3930bed488dbc69470739042ff3104b2953"
+      },
+      {
+        "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "new": "conductor/archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "sha256": "5ef3ddedb11dca5fd5ca6f7b4b0ea689ec58724f4723acbacef7f3b04fdd3ce7"
+      }
+    ],
+    "live_markdown_references": [
+      {
+        "file": "conductor/contracts.md",
+        "line": 92,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/index.md",
+        "line": 49,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 9,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 10,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 11,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 12,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 13,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 14,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 15,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 16,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 17,
+        "old_target": "./tracks/track_00_foundation_20261214/plan.md",
+        "new_target": "./archive/track_00_foundation_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 18,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 19,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 20,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/stacked-prs.md",
+        "line": 21,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "conductor/tracks.md",
+        "line": 13,
+        "old_target": "./tracks/track_00_foundation_20261214/index.md",
+        "new_target": "./archive/track_00_foundation_20261214/index.md",
+        "exists_before": true,
+        "action": "remove active track entry and replace with archive index navigation"
+      },
+      {
+        "file": "conductor/tracks.md",
+        "line": 21,
+        "old_target": "./tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "new_target": "./archive/track_01_coverage_discrepancy_20261214/index.md",
+        "exists_before": true,
+        "action": "remove active track entry and replace with archive index navigation"
+      },
+      {
+        "file": "docs/connectivity-runtime.md",
+        "line": 228,
+        "old_target": "../conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "new_target": "../conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      },
+      {
+        "file": "docs/track-01-completion.md",
+        "line": 34,
+        "old_target": "../conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "new_target": "../conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "exists_before": true,
+        "action": "retarget live link"
+      }
+    ],
+    "json_path_references": [
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/tracks/0/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/tracks/0/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/tracks/1/spec_path",
+        "line": 57,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/tracks/1/plan_path",
+        "line": 58,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/0/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/0/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/0/inputs_outputs_reference",
+        "line": 266,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 1 \u2014 TRACK-00-PR-1: Common schemas and fixture contract",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 1 \u2014 TRACK-00-PR-1: Common schemas and fixture contract",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/1/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/1/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/1/inputs_outputs_reference",
+        "line": 286,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 2 \u2014 TRACK-00-PR-2: Local runner and provenance validation",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 2 \u2014 TRACK-00-PR-2: Local runner and provenance validation",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/2/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/2/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/2/inputs_outputs_reference",
+        "line": 309,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 3 \u2014 TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 3 \u2014 TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/3/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/3/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/3/inputs_outputs_reference",
+        "line": 332,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 4 \u2014 TRACK-00-PR-4: Population and Census/SEIFA covariates",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 4 \u2014 TRACK-00-PR-4: Population and Census/SEIFA covariates",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/4/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/4/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/4/inputs_outputs_reference",
+        "line": 353,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 5 \u2014 TRACK-00-PR-5: Contextual classifications and lawful file receipts",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 5 \u2014 TRACK-00-PR-5: Contextual classifications and lawful file receipts",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/5/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/5/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/5/inputs_outputs_reference",
+        "line": 374,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 6 \u2014 TRACK-00-PR-6: Coverage predictions and regime preservation",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 6 \u2014 TRACK-00-PR-6: Coverage predictions and regime preservation",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/6/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/6/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/6/inputs_outputs_reference",
+        "line": 395,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 7 \u2014 TRACK-00-PR-7: ACMA technical site/transmitter inventory",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 7 \u2014 TRACK-00-PR-7: ACMA technical site/transmitter inventory",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/7/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/7/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/7/inputs_outputs_reference",
+        "line": 416,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 8 \u2014 TRACK-00-PR-8: Infrastructure intervention records",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 8 \u2014 TRACK-00-PR-8: Infrastructure intervention records",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/8/plan_path",
+        "line": 19,
+        "value": "tracks/track_00_foundation_20261214/plan.md",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/8/spec_path",
+        "line": 18,
+        "value": "tracks/track_00_foundation_20261214/spec.md",
+        "resolution_target": "archive/track_00_foundation_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/8/inputs_outputs_reference",
+        "line": 438,
+        "value": "tracks/track_00_foundation_20261214/plan.md \u2014 9 \u2014 TRACK-00-PR-9: Directed road network and local travel-time primitive",
+        "resolution_target": "archive/track_00_foundation_20261214/plan.md \u2014 9 \u2014 TRACK-00-PR-9: Directed road network and local travel-time primitive",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/9/plan_path",
+        "line": 58,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/9/spec_path",
+        "line": 57,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/9/inputs_outputs_reference",
+        "line": 459,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/10/plan_path",
+        "line": 58,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/10/spec_path",
+        "line": 57,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/10/inputs_outputs_reference",
+        "line": 483,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/11/plan_path",
+        "line": 58,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/11/spec_path",
+        "line": 57,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/11/inputs_outputs_reference",
+        "line": 508,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/12/plan_path",
+        "line": 58,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/12/spec_path",
+        "line": 57,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/spec.md",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/pull_request_slices/12/inputs_outputs_reference",
+        "line": 529,
+        "value": "tracks/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
+        "resolution_target": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
+        "action": "retarget mutable navigation",
+        "immutable": false,
+        "file_sha256": null
+      },
+      {
+        "file": "conductor/verification/track-01/source-availability.json",
+        "pointer": "/remaining_sources",
+        "line": 45,
+        "value": "../../tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "resolution_target": "../../archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "action": "preserve bytes; compatibility redirect and relocation map",
+        "immutable": true,
+        "file_sha256": "7d32b2b2475ecc73a519500403409cbdc7bc71ae879450d0ac6132e039716751"
+      }
+    ],
+    "stable_identity_references": [
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/tracks/0/conductor_track_id",
+        "value": "track_00_foundation_20261214",
+        "action": "retain identity unchanged"
+      },
+      {
+        "file": "conductor/architecture-plan.json",
+        "pointer": "/tracks/1/conductor_track_id",
+        "value": "track_01_coverage_discrepancy_20261214",
+        "action": "retain identity unchanged"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/metadata.json",
+        "pointer": "/track_id",
+        "value": "track_00_foundation_20261214",
+        "action": "retain identity unchanged"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/metadata.json",
+        "pointer": "/track_id",
+        "value": "track_01_coverage_discrepancy_20261214",
+        "action": "retain identity unchanged"
+      }
+    ],
+    "internal_relative_links": [
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 5,
+        "target": "./spec.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_00_foundation_20261214/spec.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 6,
+        "target": "./plan.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_00_foundation_20261214/plan.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 7,
+        "target": "./metadata.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_00_foundation_20261214/metadata.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 8,
+        "target": "../../verification/track-00-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 9,
+        "target": "../../../docs/reviews/track-00.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/reviews/track-00.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 10,
+        "target": "../../verification/track-00-review-closeout.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-review-closeout.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 11,
+        "target": "../../verification/track-00-xml-addendum.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-xml-addendum.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 12,
+        "target": "../../verification/track-00-source-availability.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-source-availability.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 13,
+        "target": "../../../docs/foundation-runtime.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/foundation-runtime.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/index.md",
+        "line": 15,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 7,
+        "target": "../../contracts.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/contracts.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 13,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 15,
+        "target": "../../verification/track-00-pr-1.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-1.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 25,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 27,
+        "target": "../../verification/track-00-pr-2.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-2.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 37,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 39,
+        "target": "../../verification/track-00-pr-3.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-3.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 49,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 51,
+        "target": "../../verification/track-00-pr-4.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-4.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 61,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 63,
+        "target": "../../verification/track-00-pr-5.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-5.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 73,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 75,
+        "target": "../../verification/track-00-pr-6.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-6.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 85,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 87,
+        "target": "../../verification/track-00-pr-7.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-7.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 97,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 99,
+        "target": "../../verification/track-00-pr-8.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-8.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 109,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 111,
+        "target": "../../verification/track-00-pr-9.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-pr-9.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 120,
+        "target": "../../verification/track-00/integration.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00/integration.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 120,
+        "target": "../../verification/track-00-source-availability.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-source-availability.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 131,
+        "target": "../../../docs/reviews/track-00.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/reviews/track-00.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 131,
+        "target": "../../verification/track-00-review-closeout.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-review-closeout.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 138,
+        "target": "../../verification/track-01-delivery.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-delivery.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/plan.md",
+        "line": 138,
+        "target": "../../../docs/reviews/track-00.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/reviews/track-00.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 20,
+        "target": "../../sources.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/sources.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 24,
+        "target": "../../sources.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/sources.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 27,
+        "target": "../../sources.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/sources.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 27,
+        "target": "../../verification/track-00-source-availability.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-00-source-availability.json"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 31,
+        "target": "../../tech-stack.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/tech-stack.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 43,
+        "target": "../../contracts.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/contracts.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 45,
+        "target": "../../../docs/foundation-runtime.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/foundation-runtime.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 53,
+        "target": "../../contracts.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/contracts.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 59,
+        "target": "../../stacked-prs.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/stacked-prs.md"
+      },
+      {
+        "file": "conductor/tracks/track_00_foundation_20261214/spec.md",
+        "line": 61,
+        "target": "../../architecture-approval.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/architecture-approval.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+        "line": 24,
+        "target": "../../verification/track-01/report-redistribution-diagnosis.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01/report-redistribution-diagnosis.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 5,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 6,
+        "target": "../../verification/track-01-delivery.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-delivery.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 7,
+        "target": "../../../docs/track-01-completion.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/track-01-completion.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 8,
+        "target": "../../../docs/reviews/track-01.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/reviews/track-01.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 9,
+        "target": "./follow-ons.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 11,
+        "target": "./spec.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_01_coverage_discrepancy_20261214/spec.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 12,
+        "target": "./plan.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_01_coverage_discrepancy_20261214/plan.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 13,
+        "target": "./metadata.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_01_coverage_discrepancy_20261214/metadata.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 14,
+        "target": "../../workflow.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/workflow.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+        "line": 15,
+        "target": "../../tracks.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/tracks.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 3,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 3,
+        "target": "../../../docs/reviews/track-01.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/reviews/track-01.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 3,
+        "target": "../../../docs/connectivity-runtime.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/connectivity-runtime.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 68,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 69,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 70,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 71,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+        "line": 77,
+        "target": "../../../docs/reviews/track-01.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "docs/reviews/track-01.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "line": 9,
+        "target": "../../verification/track-01-completion.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/verification/track-01-completion.json"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "line": 32,
+        "target": "./plan.md",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "conductor/archive/track_01_coverage_discrepancy_20261214/plan.md"
+      },
+      {
+        "file": "conductor/tracks/track_01_coverage_discrepancy_20261214/spec.md",
+        "line": 59,
+        "target": "../../../contracts/track-01/0.1.0/catalogue.json",
+        "before_exists": true,
+        "preserved_by_equal_depth_move": true,
+        "after_resolved": "contracts/track-01/0.1.0/catalogue.json"
+      }
+    ],
+    "internal_link_errors": [],
+    "preservation_manifest": "preserved-receipt-hashes.json",
+    "compatibility_redirect": "conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md should become a minimal relative redirect to ../../archive/track_01_coverage_discrepancy_20261214/follow-ons.md; no metadata or active track registration at old path.",
+    "migration_plan": "archive-migration-plan.md",
+    "current_markdown_reference_count": 19,
+    "mutable_json_path_count": 43,
+    "immutable_locator_count": 1
+  },
+  "limits": [
+    "Review is restricted to Track00 unchanged qualified source and archive preparation; Track01 independent analytical review is assigned elsewhere.",
+    "Native platform qualification remains Linux x86_64; bounded source samples do not establish national completeness.",
+    "No claim of live facility certification, reception quality or causal health effects.",
+    "Current-main CI reported by parent; retained historical delivery trees/hashes independently checked locally."
+  ],
+  "core_context_files": [
+    {
+      "path": "conductor/index.md",
+      "exists": true,
+      "sha256": "71f77ca3217d8000a0fecc4cf3deec0ef2a12646d538530096fd29433e75c12b"
+    },
+    {
+      "path": "conductor/tracks.md",
+      "exists": true,
+      "sha256": "051daeba28b7df7c6e8474597e6decc8699fe7222d816343fc9af53dc945f072"
+    },
+    {
+      "path": "conductor/product.md",
+      "exists": true,
+      "sha256": "2bf8875dcfba70379210900ae2c12b107b5263dd44dffc5ff55f0dca239825a3"
+    },
+    {
+      "path": "conductor/tech-stack.md",
+      "exists": true,
+      "sha256": "1a02baeae4b328b881bfe2674c2b10d33b378ac59f09f79073c274906ad93014"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "exists": true,
+      "sha256": "28a7e09be4887195720786853b41617ac917925a5468092b7f31044a4ef66f50"
+    },
+    {
+      "path": "conductor/product-guidelines.md",
+      "exists": true,
+      "sha256": "d9dec0478d4fbd4f77294958b421ce7cf8d8b84ccdb4468c4dda4c21e1418855"
+    },
+    {
+      "path": "conductor/code_styleguides/general.md",
+      "exists": true,
+      "sha256": "3d18ef8dae5fcf954e30c3ec3dc8bbf70d9ee8fc9ca4ecadd6a0d605fffcdf1c"
+    }
+  ],
+  "initial_worktree_clean": true,
+  "reviewed_text_delta": [
+    "README.md",
+    "docs/reviews/track-00.md",
+    "docs/reviews/track-01.md",
+    "docs/track-00-completion.md",
+    "docs/track-01-completion.md",
+    "history/README.md"
+  ],
+  "unchanged_protocol_sha256": "0d7714739e03e8360613bf0bdac9f9e7b24b1180b9c060ade2e1aa50ac1f328f"
+}

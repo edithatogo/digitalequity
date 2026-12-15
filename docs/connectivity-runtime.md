@@ -225,7 +225,7 @@ full immutable source/terms/dependency closure. See the generated `qualification
 for observed results and executable/runtime hashes.
 
 Provider-specific audit, M-Lab and OpenCellID importers remain separately scoped
-[follow-ons](../conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md).
+[follow-ons](../conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md).
 The accepted scope is the first bounded adapter and the four qualified metric
 interfaces, not national coverage completeness, clinical certification or causal
 health-effect inference.

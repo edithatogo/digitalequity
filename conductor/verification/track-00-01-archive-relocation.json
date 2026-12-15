@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0",
+  "status": "passed",
+  "prepared_at": "2026-12-15T03:45:26Z",
+  "base_commit": "008ea1e9176cc779c7740b701657adbcbf9a4f82",
+  "reason": "User-authorized archive of completed Tracks 00 and 01 before implementing Track 02.",
+  "commit_recording": "The archive commit is identified by Git history; no future commit hash is asserted.",
+  "tracks": [
+    {
+      "id": "TRACK-00",
+      "old_directory": "conductor/tracks/track_00_foundation_20261214",
+      "new_directory": "conductor/archive/track_00_foundation_20261214",
+      "execution_status": "completed",
+      "metadata_status": "archived",
+      "archive_review_status": "passed"
+    },
+    {
+      "id": "TRACK-01",
+      "old_directory": "conductor/tracks/track_01_coverage_discrepancy_20261214",
+      "new_directory": "conductor/archive/track_01_coverage_discrepancy_20261214",
+      "execution_status": "completed",
+      "metadata_status": "archived",
+      "archive_review_status": "passed"
+    }
+  ],
+  "files": [
+    {
+      "old": "conductor/tracks/track_00_foundation_20261214/index.md",
+      "new": "conductor/archive/track_00_foundation_20261214/index.md",
+      "sha256": "5c492fd00755785fd728b5ea2f17380120b7f60471dfe1e8743d5f4de64f6e45",
+      "archived_sha256": "4feba13bec07dff575855db99bd5625ece118973dbf5a5868740eb8093d8b4e4"
+    },
+    {
+      "old": "conductor/tracks/track_00_foundation_20261214/metadata.json",
+      "new": "conductor/archive/track_00_foundation_20261214/metadata.json",
+      "sha256": "84bc2b5efcc81899ecb763ab51af6e2d0bbe8e9cacee21f8a6990f080108f7dd",
+      "archived_sha256": "00877e64381bef19630bff1c95b3c8c4aa4e38b939ccc4d448c6390b020b35a6"
+    },
+    {
+      "old": "conductor/tracks/track_00_foundation_20261214/plan.md",
+      "new": "conductor/archive/track_00_foundation_20261214/plan.md",
+      "sha256": "857fac07f25fc1648b7e5cd3deff4bd5284dcb1d092e5b0e30cd5792441672dc",
+      "archived_sha256": "857fac07f25fc1648b7e5cd3deff4bd5284dcb1d092e5b0e30cd5792441672dc"
+    },
+    {
+      "old": "conductor/tracks/track_00_foundation_20261214/spec.md",
+      "new": "conductor/archive/track_00_foundation_20261214/spec.md",
+      "sha256": "7e1c8af4d7c6249df0e047162caefb71db0e161340189d3c3bcfe74fd0d7a3e3",
+      "archived_sha256": "7e1c8af4d7c6249df0e047162caefb71db0e161340189d3c3bcfe74fd0d7a3e3"
+    },
+    {
+      "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+      "new": "conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+      "sha256": "24347a67395906367ca4463136a58d7d4cfa0c5b307806a7b3c414da9a9313f1",
+      "archived_sha256": "24347a67395906367ca4463136a58d7d4cfa0c5b307806a7b3c414da9a9313f1"
+    },
+    {
+      "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/index.md",
+      "new": "conductor/archive/track_01_coverage_discrepancy_20261214/index.md",
+      "sha256": "57665b028ddf2260fdd85fc5bc1d71412f1f44e1154a2f05eccdac38440c3271",
+      "archived_sha256": "08081b3b1d5387afad2ecbc09df5dbc9494ebfbe01b58c2502e02d1b33f9ae15"
+    },
+    {
+      "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/metadata.json",
+      "new": "conductor/archive/track_01_coverage_discrepancy_20261214/metadata.json",
+      "sha256": "ae321093e05beb61a4ae6cd666188f00803390ab67993025392704266d46c74e",
+      "archived_sha256": "eef3a2be9bb6fa1e39a5b584d98ec2f3a51dbca54977ad87b3f7c8875d01a1f7"
+    },
+    {
+      "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/plan.md",
+      "new": "conductor/archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "sha256": "af0188cccd347f71fc009eaa3953d3930bed488dbc69470739042ff3104b2953",
+      "archived_sha256": "8dc9bd230c93fb576c8d5c6b0eb4b362f50309cb8383be2426ebe2e113440729"
+    },
+    {
+      "old": "conductor/tracks/track_01_coverage_discrepancy_20261214/spec.md",
+      "new": "conductor/archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "sha256": "5ef3ddedb11dca5fd5ca6f7b4b0ea689ec58724f4723acbacef7f3b04fdd3ce7",
+      "archived_sha256": "5ef3ddedb11dca5fd5ca6f7b4b0ea689ec58724f4723acbacef7f3b04fdd3ce7"
+    }
+  ],
+  "compatibility_links": [
+    {
+      "path": "conductor/tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+      "target": "conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+      "immutable_receipt": "conductor/verification/track-01/source-availability.json",
+      "json_pointer": "/remaining_sources",
+      "original_value": "../../tracks/track_01_coverage_discrepancy_20261214/follow-ons.md",
+      "immutable_receipt_sha256": "7d32b2b2475ecc73a519500403409cbdc7bc71ae879450d0ac6132e039716751",
+      "reason": "Preserve the accepted source-availability receipt and its completion-indexed hash; this is a compatibility document, not an active track."
+    }
+  ],
+  "preservation_manifest": {
+    "path": "archive-preserved-receipts.json",
+    "sha256": "9191b10a6957ebc7af6a7dfe1a63a7955c97df308fef87a6f9cd7f79077b564e",
+    "protected_file_count": 58
+  },
+  "track00_review": {
+    "report": "../../docs/reviews/track-00-archive-review.md",
+    "report_sha256": "c63be9d2e08b6c497866983482fc1f807e8cb493a5e06e208d92704f459e0d40",
+    "receipt": "track-00-archive-review.json",
+    "receipt_sha256": "c46dc37c5ce53f79fa1730ccc0474340e4383cb7131f63cc419285d83c81592e"
+  },
+  "dependency_policy": "Original TRACK IDs, prerequisite IDs and completed execution statuses are retained. Archive lifecycle does not invalidate completed prerequisites.",
+  "validation": {
+    "status": "passed",
+    "relative_markdown_targets": 194,
+    "architecture_navigation_targets": 115,
+    "protected_receipts_unchanged": 58,
+    "protected_receipt_count": 58,
+    "completed_prerequisite_slices_retained": 13,
+    "track02_active_registry_entry_preserved": true,
+    "track02_architecture_entry_preserved": true,
+    "old_track00_directory_absent": true,
+    "old_track01_contains_only_compatibility_document": true,
+    "json_files_parsed": 6,
+    "new_test_execution": false,
+    "issues": []
+  },
+  "remaining_action": "None for the requested review and archive scope; subsequent Track02 work uses the completed prerequisites.",
+  "track01_review": {
+    "report": "../../docs/reviews/track-01-archive-review.md",
+    "report_sha256": "744aa33358e70ba48b33011bb39350111699613bed4203df63e268395edb8f8c",
+    "receipt": "track-01-archive-review.json",
+    "receipt_sha256": "b1c2304ce9a9ab5864f12f779f54bc1668114407f17359bdd5e4f4c8ab5c5b81",
+    "fix_commit": "6671438ce50fbcff2cc4fa286d33c7e43b022540"
+  }
+}

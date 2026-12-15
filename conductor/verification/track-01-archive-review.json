@@ -1,0 +1,151 @@
+{
+  "track_id": "TRACK-01",
+  "review_kind": "formal bounded final conductor-review with authorized fixes",
+  "review_base_commit": "961eb41dd153f199ed3d9524e5b9f295fa0648ed",
+  "original_qualification_commit": "f49131781c4edca6399a28d5e89975c802338d88",
+  "decision": "approved_for_archiving_with_verified_review_fixes",
+  "unresolved_blockers": 0,
+  "findings": [
+    {
+      "id": "T01-ARCHIVE-01",
+      "severity": "medium",
+      "status": "resolved",
+      "title": "Pinned Ookla terms could be admitted with contradictory source licence metadata",
+      "file": "src/connectivity_import.rs",
+      "lines_after_fix": [
+        76,
+        93
+      ],
+      "reproduction": "Retain the real public file, pinned NC-SA terms and verified area dependency; change only licence_url/name to CC0 and redistribution_status to permitted in the candidate job. The old binary accepted all 11 rows.",
+      "before": "ookla-contradictory-licence.finding.json",
+      "after": "import-after-v2/qualification.json",
+      "resolution": "The known non-synthetic adapter now binds the already-pinned terms to the canonical NC-SA URL/name and conditional redistribution. Generic receipt/report rights policy is unchanged.",
+      "original_inputs_unchanged": true,
+      "publication_performed": false
+    },
+    {
+      "id": "T01-ARCHIVE-02",
+      "severity": "medium",
+      "status": "resolved",
+      "title": "Tile-only Markdown omitted group exclusions for candidates with no output row",
+      "file": "src/connectivity_report.rs",
+      "lines_after_fix": [
+        498,
+        522
+      ],
+      "reproduction": "Four synthetic tile records with one incompatible setting produce three retained rows. The old report manifest retained candidate4/eligible3/setting_mismatch1, while Markdown showed only per-tile zero counts.",
+      "before": "tile-exclusion-repro/finding.json",
+      "negative_control": "group-regression-before/negative-control.json",
+      "after": "report-after/qualification.json",
+      "resolution": "Render existing aggregate candidate/eligible/exclusion diagnostics with area, scenario and producing run, and label row-level counts accurately. Per-tile CSV semantics and the privacy allowlist remain unchanged.",
+      "publication_performed": false
+    }
+  ],
+  "owned_modified_files": [
+    "src/connectivity_import.rs",
+    "src/connectivity_report.rs",
+    "tests/qualify_connectivity_import.py",
+    "tests/qualify_connectivity_report.py"
+  ],
+  "final_owned_file_sha256": {
+    "src/connectivity_import.rs": "b5b1ba42a4ee423e9e51681ff5a99efbb980418663f31f1225ec001131a8899e",
+    "src/connectivity_report.rs": "9768f9b58b95a166b11c29e0437638bb4b937483968f88342bfb84ca276abd77",
+    "tests/qualify_connectivity_import.py": "612ced75d8b61ca28247239a0a2d0415af7d6e01ae42a6f323198b1ea30290f5",
+    "tests/qualify_connectivity_report.py": "43472535876cea4a921e5e0ccc12af4c998d554f8425b132d42b857c98561a88"
+  },
+  "fix_patch_sha256": "c6980db1fed3645ac7e2f28e2d97b59a6197ddc98a81f3a0064155e799df8118",
+  "validation": {
+    "indexed_receipt_hashes_matched": 14,
+    "fresh_owned_python_contract_tests": 35,
+    "focused_rust_tests": 16,
+    "targeted_public_import_checks": 5,
+    "targeted_report_checks": 4,
+    "full_preserved_public_manifest_verification": "passed",
+    "clippy_library_warnings_denied": "passed",
+    "owned_rustfmt_and_diff_whitespace": "passed",
+    "full_historical_native_suites_repeated": false,
+    "qualification_executable_sha256": "96bf99c760d6387d6df7d424610d5d5674b46c5cd6612ed24bf6962c06d68660",
+    "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+    "build_source_dirty": true,
+    "embedded_code_commit": "008ea1e9176cc779c7740b701657adbcbf9a4f82",
+    "build_scope": "Targeted development build with authorized working-tree fixes; not represented as a new clean release."
+  },
+  "public_result": {
+    "rows": 66,
+    "baseline_unknown_rows": 11,
+    "independence_unknown_rows": 66,
+    "geographic_support_fraction": 0.4174546503376417,
+    "irsd_national_decile": 8,
+    "irsd_score": 1059.603666,
+    "mmm_status": "unknown",
+    "csv_sha256": "672ce81b9d8b71ad1c86d4354ffbb2ff69705193dc770859c13d2f0615dd86e7",
+    "source_licences_sha256": "1bfa00618dddfc9b8b3ae7c4d7cfa5cb615ee53e67d7f5afd96071e37e56262b",
+    "csv_and_licence_disclosures_unchanged": true,
+    "revised_local_report_replay": "byte-identical",
+    "use_scope": "local_review",
+    "geometry_exported": false,
+    "output_licence_granted": false
+  },
+  "remaining_limits": [
+    "Exact inherited ABS publisher terms remain unqualified for redistribution; the existing failed export and local-only scope are preserved.",
+    "Only the admitted Ookla source adapter and qualified metric interfaces are implemented. No future providers or licensing combinations were added.",
+    "The real source does not establish RTT, carrier/RAT/setting, independent people, individual joint outcomes, complete Mesh Block population exposure or native SA2 MMM.",
+    "Geographic support is published reporting-polygon area, not a separately acquired land-only mask, population reception, or representative testing.",
+    "This final pass validates preserved unchanged-source evidence and the two focused corrections; it is not an exhaustive security audit or qualification of another platform."
+  ],
+  "operational_notes": [
+    "An initial direct Python script invocation had a module-path error; the documented unittest-discovery invocation passed all 35 tests.",
+    "The first added public negative-test loop stopped on a missing Python copy import after the positive control passed. The import was corrected; the successful fresh follow-up is import-after-v2.",
+    "No original source/terms bytes, old indexed receipts, production schemas or report redistribution policy were changed. Root owns committing fixes and final archive metadata."
+  ],
+  "evidence": {
+    "evidence-integrity.json": {
+      "path": "evidence-integrity.json",
+      "sha256": "6a0de25621f781328ea72baaa4992f7811572a5da72b34a424e4459aa4bc0c4a"
+    },
+    "contracts-discovery.log": {
+      "path": "contracts-discovery.log",
+      "sha256": "ca575c2b25da87df054d01a0be1fab96decd520f8518a3f6d698a928ebb84417"
+    },
+    "public-manifest-verify.log": {
+      "path": "public-manifest-verify.log",
+      "sha256": "3452aab8d4f0717fa2760f6c08905e89c8e69822f9ccad5dc0bf0ef2b74deead"
+    },
+    "rust-focused-tests.log": {
+      "path": "rust-focused-tests.log",
+      "sha256": "7e84af6258b8457631975cae25cea83ab71572ae7d12c1964045d4a649e7f50b"
+    },
+    "clippy.log": {
+      "path": "clippy.log",
+      "sha256": "b09787d2d3fd1003321c187d32741accddca75c7277fdf8826b6259eb72e86e8"
+    },
+    "patch-build.json": {
+      "path": "patch-build.json",
+      "sha256": "dce50586b71dea238aa987ef49a9afac42b9020c9b410d375c5b03b78197a508"
+    },
+    "ookla-contradictory-licence.finding.json": {
+      "path": "ookla-contradictory-licence.finding.json",
+      "sha256": "c0cc485432a4851378980143f91d30586bf52f8b881e5591904ae0f2e801fd64"
+    },
+    "tile-exclusion-repro/finding.json": {
+      "path": "tile-exclusion-repro/finding.json",
+      "sha256": "1c7fccde14b09baef9ff715411b603313899296e0609f506702a294e038aba86"
+    },
+    "group-regression-before/negative-control.json": {
+      "path": "group-regression-before/negative-control.json",
+      "sha256": "9d72a4404631885a763850a9f687c1b11c22bc1c3b60f4c36d8ce5b1c0cd2269"
+    },
+    "import-after-v2/qualification.json": {
+      "path": "import-after-v2/qualification.json",
+      "sha256": "64c69ecd380d4fb6d2cdbeb162d8cd9ad9de3e90d15fdfbf3205f89a18310619"
+    },
+    "report-after/qualification.json": {
+      "path": "report-after/qualification.json",
+      "sha256": "98f7b97c7885316de9395499a6a9edff21260c9207ef6f9116f359e71d1bd03c"
+    },
+    "fixes.patch": {
+      "path": "fixes.patch",
+      "sha256": "c6980db1fed3645ac7e2f28e2d97b59a6197ddc98a81f3a0064155e799df8118"
+    }
+  }
+}

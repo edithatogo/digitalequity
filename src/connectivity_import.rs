@@ -17,6 +17,9 @@ const DOCUMENTATION_SHA256: &str =
 const TERMS_SNAPSHOT_SHA256: &str =
     "24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414";
 const DOCUMENTATION_COMMIT: &str = "71a1575a5bd5d9d805307ba01d43fe032098c102";
+const LICENCE_URL: &str = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
+const LICENCE_NAME: &str =
+    "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International";
 const SOURCE_SCHEMA: &[(&str, &str)] = &[
     ("quadkey", "VARCHAR"),
     ("tile", "VARCHAR"),
@@ -68,6 +71,25 @@ fn same_instant(value: &Value, expected: &str) -> bool {
         .as_str()
         .and_then(|s| DateTime::parse_from_rfc3339(s).ok())
         == DateTime::parse_from_rfc3339(expected).ok()
+}
+
+fn validate_publisher_terms(receipt: &Value) -> Result<()> {
+    ensure!(
+        receipt["terms_sha256"] == TERMS_SNAPSHOT_SHA256,
+        "unqualified publisher documentation; require the pinned Ookla declaration and complete licence terms snapshot"
+    );
+    // This adapter already knows the exact archived terms. A caller's metadata
+    // must not contradict those terms and later grant a broader report licence.
+    // Generic receipt admission and unrelated publishers keep their own policy.
+    ensure!(
+        receipt["licence_url"] == LICENCE_URL && receipt["licence_name"] == LICENCE_NAME,
+        "pinned Ookla terms require canonical CC BY-NC-SA 4.0 licence metadata"
+    );
+    ensure!(
+        receipt["redistribution_status"] == "conditional",
+        "pinned Ookla terms require conditional redistribution"
+    );
+    Ok(())
 }
 
 fn set_measure(
@@ -141,10 +163,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
             asset.receipt["source_id"] == "OOKLA_MOBILE_TILES",
             "unsupported empirical source identity"
         );
-        ensure!(
-            asset.receipt["terms_sha256"] == TERMS_SNAPSHOT_SHA256,
-            "unqualified publisher documentation; require the pinned Ookla declaration and complete licence terms snapshot"
-        );
+        validate_publisher_terms(&asset.receipt)?;
         let prefix = format!(
             "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=mobile/year={}/quarter={}/{:04}-{:02}-01_performance_mobile_tiles.parquet",
             p.year,
@@ -488,4 +507,39 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
     )?;
     ctx.write_table("connectivity_observation", normalized)?;
     Ok(receipt)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn publisher_receipt() -> Value {
+        json!({
+            "terms_sha256":TERMS_SNAPSHOT_SHA256,
+            "licence_url":LICENCE_URL,
+            "licence_name":LICENCE_NAME,
+            "redistribution_status":"conditional"
+        })
+    }
+
+    #[test]
+    fn pinned_publisher_rights_are_accepted_without_widening_them() {
+        validate_publisher_terms(&publisher_receipt()).unwrap();
+    }
+
+    #[test]
+    fn known_terms_cannot_be_relabelled_or_grant_unconditional_redistribution() {
+        for (field, value) in [
+            (
+                "licence_url",
+                "https://creativecommons.org/publicdomain/zero/1.0/",
+            ),
+            ("licence_name", "CC0-1.0"),
+            ("redistribution_status", "permitted"),
+        ] {
+            let mut receipt = publisher_receipt();
+            receipt[field] = json!(value);
+            assert!(validate_publisher_terms(&receipt).is_err(), "{field}");
+        }
+    }
 }

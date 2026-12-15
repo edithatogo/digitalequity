@@ -1,9 +1,9 @@
 {
   "track_id": "track_00_foundation_20261214",
   "type": "chore",
-  "status": "completed",
+  "status": "archived",
   "created_at": "2026-12-14T13:57:00Z",
-  "updated_at": "2026-12-15T01:54:25.764647+00:00",
+  "updated_at": "2026-12-15T03:45:26Z",
   "description": "Core spatial and ingestion spine",
   "repositories": [
     "."
@@ -44,5 +44,11 @@
   "review_fix_commit": "ccafe0dd3faa499bd7a50b83b92b0cf779889c8b",
   "repository": "edithatogo/digitalequity",
   "verified_source_import_commit": "d02cfe16b07a6282d2a180627e0699b93943b995",
-  "dependency_security_addendum": "../../verification/track-00-xml-addendum.json"
+  "dependency_security_addendum": "../../verification/track-00-xml-addendum.json",
+  "archived_at": "2026-12-15T03:45:26Z",
+  "archive_reason": "User requested review, fixes and archival before Track 02 implementation.",
+  "completion_status": "completed",
+  "archive_review_status": "passed",
+  "archive_relocation_receipt": "../../verification/track-00-01-archive-relocation.json",
+  "archive_review_receipt": "../../verification/track-00-archive-review.json"
 }
