@@ -23,7 +23,8 @@ jobs:
         with:
           python-version: '3.12'
       - name: Provision exact qualified wheels
-        run: python -m pip install --require-hashes --only-binary=:all: -r requirements-outcomes.txt
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-outcomes.txt
       - name: Verify numerical effects, clustered inference and invalid designs
         run: python -I -B tests/qualify_outcomes_estimator.py --receipt qualified-outcomes-estimator.json
       - name: Retain numerical qualification receipt
