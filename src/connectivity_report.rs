@@ -30,17 +30,17 @@ fn local_use() -> String {
     "local_review".into()
 }
 
-fn clean_text(value: &str) -> String {
+pub(crate) fn clean_text(value: &str) -> String {
     value.replace(['\r', '\n'], " ").replace('|', "\\|")
 }
-fn cell(value: &Value) -> String {
+pub(crate) fn cell(value: &Value) -> String {
     match value {
         Value::Null => "unavailable".into(),
         Value::String(s) => clean_text(s),
         other => other.to_string(),
     }
 }
-fn csv_cell(value: &Value) -> String {
+pub(crate) fn csv_cell(value: &Value) -> String {
     if value.is_null() {
         return String::new();
     }
@@ -73,27 +73,42 @@ fn licence_family(url: &str) -> &str {
 }
 
 fn rights(sources: &[Value], parameters: &Parameters) -> Result<Value> {
+    source_licence_report(
+        sources,
+        &parameters.use_scope,
+        parameters.export_geometry,
+        parameters.output_licence_url.as_deref(),
+    )
+}
+
+/// The qualified portable-export policy is shared unchanged by local reports.
+/// Neither an aggregate CSV nor omission of geometry upgrades source rights.
+pub(crate) fn source_licence_report(
+    sources: &[Value],
+    use_scope: &str,
+    export_geometry: bool,
+    output_licence: Option<&str>,
+) -> Result<Value> {
     ensure!(
         !sources.is_empty(),
         "report requires admitted source receipts"
     );
     ensure!(
         matches!(
-            parameters.use_scope.as_str(),
+            use_scope,
             "local_review" | "noncommercial_research" | "permitted_redistribution"
         ),
         "unknown export use scope"
     );
-    let redistribution = parameters.use_scope != "local_review";
+    let redistribution = use_scope != "local_review";
     ensure!(
-        redistribution || parameters.output_licence_url.is_none(),
+        redistribution || output_licence.is_none(),
         "a local report cannot grant an output redistribution licence"
     );
     ensure!(
-        !parameters.export_geometry || redistribution,
+        !export_geometry || redistribution,
         "geometry export requires an explicit redistribution purpose and licence"
     );
-    let output_licence = parameters.output_licence_url.as_deref();
     if redistribution {
         ensure!(
             output_licence.is_some_and(|url| [CC0, BY, BY_SA, NC_SA].contains(&url)),
@@ -128,7 +143,7 @@ fn rights(sources: &[Value], parameters: &Parameters) -> Result<Value> {
             );
             if licence == licence_family(NC_SA) {
                 ensure!(
-                    parameters.use_scope == "noncommercial_research" && output_licence == NC_SA,
+                    use_scope == "noncommercial_research" && output_licence == NC_SA,
                     "CC BY-NC-SA exports require noncommercial research and the same output licence"
                 );
             } else if licence == licence_family(BY_SA) {
@@ -179,9 +194,9 @@ fn rights(sources: &[Value], parameters: &Parameters) -> Result<Value> {
     }
     entries.sort_by_key(|r| r["source_release_id"].as_str().unwrap().to_owned());
     Ok(json!({
-        "policy":"track01-portable-export-v1", "use_scope":parameters.use_scope,
-        "geometry_included":parameters.export_geometry,
-        "output_licence_url":parameters.output_licence_url,
+        "policy":"track01-portable-export-v1", "use_scope":use_scope,
+        "geometry_included":export_geometry,
+        "output_licence_url":output_licence,
         "decision":if redistribution {"permitted_for_declared_use"} else {"local_report_no_redistribution_permission"},
         "sources":entries,
         "publication_performed":false,

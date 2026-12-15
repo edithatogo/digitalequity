@@ -58,15 +58,17 @@ Acceptance: numerical examples hold; lack of TRACK-01 does not block baseline; n
 
 Dependencies: TRACK-02-PR-3. Inputs: `care_access`, optional legitimate workforce/use context and `run_manifest`. Outputs: local Markdown/CSV/GeoParquet access report, scenario comparison and provenance/uncertainty receipt. Future CLI: `dhe care report --run <run-id> --offline`.
 
-- [ ] Task: Predeclare sensitivity settings for route profile, origin sampling, service freshness/opening hours,30/60minute thresholds and coverage concern definitions.
-- [ ] Task: Separate observed-data uncertainty, source incompleteness and model sensitivity. Do not add precision to coarse utilization estimates or call a modelled catchment a measured patient flow.
-- [ ] Task: Verify nondecreasing flagged population when30min replaces60min for otherwise identical inputs; the fixture must show50 ≥20. Unknown population remains30 when only that threshold changes.
-- [ ] Task: Report population with both concerns, each concern alone and unknown support, plus service-class scope, actual vintages, workforce/access distinctions and conditional source limits.
-- [ ] Task: Confirm a hospital-only run is labelled hospital-only, and an unverified GP/pharmacy class has no national completeness claim. Electronic prescribing and clinical telehealth readiness remain separately qualified.
-- [ ] Task: Rerun offline with pinned inputs and compare canonical output content and numerical values; verify licensed output attribution and downstream sharing conditions.
-- [ ] Task: Phase Verification & Checkpoint — manually review the complete report and downstream facility compatibility; record reviewed parent SHA, input release versions, exclusions and remaining limits.
+- [x] Task: Predeclare sensitivity settings for route profile, origin sampling, service freshness/opening hours,30/60minute thresholds and coverage concern definitions.
+- [x] Task: Separate observed-data uncertainty, source incompleteness and model sensitivity. Do not add precision to coarse utilization estimates or call a modelled catchment a measured patient flow.
+- [x] Task: Verify nondecreasing flagged population when30min replaces60min for otherwise identical inputs; the fixture must show50 ≥20. Unknown population remains30 when only that threshold changes.
+- [x] Task: Report population with both concerns, each concern alone and unknown support, plus service-class scope, actual vintages, workforce/access distinctions and conditional source limits.
+- [x] Task: Confirm a hospital-only run is labelled hospital-only, and an unverified GP/pharmacy class has no national completeness claim. Electronic prescribing and clinical telehealth readiness remain separately qualified.
+- [x] Task: Rerun offline with pinned inputs and compare canonical output content and numerical values; verify licensed output attribution and downstream sharing conditions.
+- [~] Task: Phase Verification & Checkpoint — manually review the complete report and downstream facility compatibility; record reviewed parent SHA, input release versions, exclusions and remaining limits.
 
 Acceptance: a fully local reproducible report with the explicit120-person example and monotonic threshold sensitivity; uncertain service readiness never appears as a confident Boolean. Rollback: revert report/sensitivity additions while retaining P3 products and earlier immutable report versions. Checkpoint: reviewed local policy-screening report, not clinical or emergency routing advice.
+
+**Development qualification 15 December 2026:**16 report checks and12 complete public-pipeline checks passed, including two native graphs, eight predeclared scenarios, exact portable replay and manifest verification. Independent review is closed. Final clean-source integration remains the last checkpoint; [P4 receipt](../../verification/track-02/p4-report.json).
 
 ## Foundation handoff — 15 December 2026
 
