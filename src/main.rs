@@ -58,6 +58,9 @@ enum Commands {
     /// Import observations, compare compatible supports, or create a local report.
     #[command(subcommand)]
     Connectivity(ConnectivityCommand),
+    /// Import qualified hospital reporting units and modelled site locations.
+    #[command(subcommand)]
+    Care(CareCommand),
     /// Verify system-call denial in this process and an inherited child.
     OfflineProbe,
     /// Emit the exact production envelope using unchanged shared row definitions.
@@ -108,6 +111,11 @@ enum ConnectivityCommand {
     Report(AnalyticalJob),
 }
 
+#[derive(Subcommand)]
+enum CareCommand {
+    Import(AnalyticalJob),
+}
+
 fn dispatch(ctx: &mut Context) -> Result<Value> {
     match ctx.job.operation.as_str() {
         "abs-boundaries" => dhe::geography::run(ctx),
@@ -118,6 +126,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "connectivity-import" => dhe::connectivity_import::run(ctx),
         "coverage-compare" => dhe::connectivity_compare::run(ctx),
         "connectivity-report" => dhe::connectivity_report::run(ctx),
+        "care-import" => dhe::care_import::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -313,6 +322,13 @@ fn main_result() -> Result<Value> {
                 ConnectivityCommand::Import(job) => (job, "connectivity-import"),
                 ConnectivityCommand::Compare(job) => (job, "coverage-compare"),
                 ConnectivityCommand::Report(job) => (job, "connectivity-report"),
+            };
+            run(&job.job, &job.output, &cli.runtime, Some(operation))
+        }
+        Commands::Care(command) => {
+            ensure!(cli.offline, "--offline is required");
+            let (job, operation) = match command {
+                CareCommand::Import(job) => (job, "care-import"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

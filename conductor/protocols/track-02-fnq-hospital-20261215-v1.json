@@ -1,0 +1,503 @@
+{
+  "protocol_id": "TRACK02-FNQ-HOSPITAL-20261215-v1",
+  "created_at": "2026-12-15T04:17:04.348715Z",
+  "scope": "Source-bounded demonstration: two2021 Brinsmead Mesh Blocks, Cairns Hospital reporting unit, December2026 bounded local OSM network. Not complete regional health-service access.",
+  "pre_analysis_disclosure": [
+    "Source schema, identifiers, public terms, raw coordinates, footprint geometry and population counts were inspected before this freeze. No real population origins, travel durations or access outcomes were calculated before protocol preparation.",
+    "Five hospital locations were qualified; this bounded road scenario selects Cairns Hospital only. No nearest-service claim extends beyond that selection.",
+    "Population totals refer to2021, facilities/road snapshots to2026, and the admitted TPG5G map to2025. This mixed-vintage model cannot estimate contemporary2026 population prevalence.",
+    "The admitted carrier-legacy map cannot supply ACMA standard tiers; real joint concern is expected to remain unqualified/unknown where no compatible tier exists. Sensitivity machinery is independently tested on synthetic standard-tier support.",
+    "Point-on-surface and centroid represent an area, not observed homes. Hospital grounds point is not a verified entrance. All native road snaps are bounded; no straight-line replacement."
+  ],
+  "origin_design": {
+    "area_type": "MB",
+    "geography_version": "ASGS2021",
+    "area_codes": [
+      "30182690000",
+      "30184210000"
+    ],
+    "population_source_rows": [
+      {
+        "area_code": "30182690000",
+        "source_count": 94,
+        "source_count_status": "observed",
+        "reference_period": "2021-08-10"
+      },
+      {
+        "area_code": "30184210000",
+        "source_count": 0,
+        "source_count_status": "observed",
+        "reference_period": "2021-08-10"
+      }
+    ],
+    "methods": [
+      "point_on_surface",
+      "centroid"
+    ],
+    "sampling_weight": 1.0
+  },
+  "routing_graphs": {
+    "routability": {
+      "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+      "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b"
+    },
+    "duration": {
+      "profile_hash": "ec9afffb66ba0450cf1b4f53d82abcb49746a72557d78eefb03792dc6a1cd14a",
+      "graph_version": "osrm_3fdc0e20fd9722848a5aae2a66c66ae9aa954c00b7fb4760ef4d65552e54b032"
+    }
+  },
+  "road_source_sha256": "6520b8dcdfee8b7ca0747b73b3ff066bca7be5f06e32955ef19a2a2ac25c5f4e",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "scenarios": [
+    {
+      "scenario_id": "drive30-basic-or-none",
+      "settings": {
+        "scenario_id": "drive30-basic-or-none",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive60-basic-or-none",
+      "settings": {
+        "scenario_id": "drive60-basic-or-none",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 3600,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive30-moderate-inclusive",
+      "settings": {
+        "scenario_id": "drive30-moderate-inclusive",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_moderate_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive30-centroid",
+      "settings": {
+        "scenario_id": "drive30-centroid",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "centroid",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive30-verified-24h",
+      "settings": {
+        "scenario_id": "drive30-verified-24h",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "verified_24h",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive30-verified-within365",
+      "settings": {
+        "scenario_id": "drive30-verified-within365",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": 365,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive30-strict-snap50",
+      "settings": {
+        "scenario_id": "drive30-strict-snap50",
+        "graph_version": "osrm_019fcb2c507191f0ca99ccc4e6281d9579106f4c1334bf28e92f7a7f6ed3b75b",
+        "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+        "route_scenario_id": "bounded-hospital-routability",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 50.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "scenario_id": "drive30-duration-profile",
+      "settings": {
+        "scenario_id": "drive30-duration-profile",
+        "graph_version": "osrm_3fdc0e20fd9722848a5aae2a66c66ae9aa954c00b7fb4760ef4d65552e54b032",
+        "profile_hash": "ec9afffb66ba0450cf1b4f53d82abcb49746a72557d78eefb03792dc6a1cd14a",
+        "route_scenario_id": "bounded-hospital-duration",
+        "facility_versions": [
+          {
+            "facility_id": "AIHW_MYHOSPITALS:H0494",
+            "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c"
+          }
+        ],
+        "service_type": "hospital",
+        "facility_scope": "bounded_hospital_selection",
+        "as_of_date": "2026-12-15",
+        "origin_method": "point_on_surface",
+        "population_basis": "source_count",
+        "population_concept": "usual_resident_persons",
+        "reference_period": "2021-08-10",
+        "threshold_s": 1800,
+        "coverage_definition": "basic_or_none",
+        "max_snap_distance_m": 250.0,
+        "opening_hours_policy": "reported_status",
+        "freshness_max_days": null,
+        "coverage_selection": {
+          "source_release_id": "accc_tpg5g_20250131_object337",
+          "operator_id": "TPG",
+          "host_network_id": "TPG",
+          "brand_id": null,
+          "network_sharing_group": null,
+          "footprint_id": "accc_20250131_tpg_5g_outdoor",
+          "technology": "5G",
+          "service_type": "ordinary_mobile_prediction",
+          "coverage_regime": "carrier_legacy",
+          "model_version": null,
+          "map_reference_date": "2025-01-31",
+          "indoor_outdoor": "outdoor"
+        },
+        "target_area_type": "SA1",
+        "target_geography_version": "ASGS2021",
+        "crosswalk_weight_basis": "area",
+        "crosswalk_reference_period": "2021",
+        "context": {
+          "workforce_reference_period": null,
+          "service_use_reference_period": null,
+          "covariates": [],
+          "classifications": [
+            {
+              "classification_id": "MMM",
+              "classification_version": "MMM2023"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "uncertainty": "Report observed-data unknowns, source incompleteness and model sensitivities separately. No statistical confidence interval or causal/clinical-readiness inference.",
+  "sharing": "Local review only. Preserve all original source, noncommercial/share-alike and conditional reuse decisions; no geometry or real raw-source publication."
+}

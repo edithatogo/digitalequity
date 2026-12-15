@@ -22,7 +22,9 @@
       "cargo test --locked --offline --lib contracts::"
     ],
     "phase_receipts": [
-      "../../verification/track-02/p1-contracts.json"
+      "../../verification/track-02/p1-contracts.json",
+      "../../verification/track-02/p1-review-fix.json",
+      "../../verification/track-02/p2-facility-import.json"
     ]
   },
   "display_id": "TRACK-02",
@@ -38,6 +40,7 @@
   },
   "implementation_authorization": "User requested completion using conductor-implement on 15 December 2026.",
   "completed_slices": [
-    "TRACK-02-PR-1"
+    "TRACK-02-PR-1",
+    "TRACK-02-PR-2"
   ]
 }

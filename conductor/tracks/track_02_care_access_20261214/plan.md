@@ -1,6 +1,6 @@
 # TRACK-02 plan — four atomic stacked PRs
 
-Status: [~] Active. Commands are **proposed future CLI interfaces** only. Architectural approval and accepted shared contracts precede implementation. See [specification](./spec.md) and [workflow](../../workflow.md).
+Status: [~] Active. P1 contracts and P2 bounded facility import are verified; native P3/P4 qualification is in progress. The original proposed command sketches below are superseded by the implemented job-based interfaces documented with the runtime. See [specification](./spec.md) and [workflow](../../workflow.md).
 
 Stack: `TRACK-02-PR-1 → TRACK-02-PR-2 → TRACK-02-PR-3 → TRACK-02-PR-4`. Proposed branches: `track-02/p1-contracts` through `track-02/p4-report`. Each child targets its parent until merge, then is retargeted/rebased and rechecked. TRACK-02-PR-2 facility output is an independent downstream milestone for TRACK-03/04; no reciprocal dependency exists. TRACK-01 is optional.
 
@@ -23,16 +23,18 @@ Acceptance: valid/unknown/invalid examples are distinguishable; no facility-leve
 
 Dependencies: TRACK-02-PR-1 and TRACK-00-PR-2, TRACK-00-PR-3. Inputs: one permitted local MyHospitals hospital release, `source_release`, `area` and `area_crosswalk`. Outputs: `facility` plus its admission/rejection receipt. Future CLI: `dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline`. Acceptance is bounded to the first hospital adapter and facility receipt. NHSD, additional service classes, workforce and utilization adapters belong to separately scoped follow-on PRs; none is required for this slice.
 
-- [~] Task: Select a bounded current hospital release as the first open facility slice; use the documented MyHospitals schema, verifying its resource-specific license and nullable coordinates.
-- [ ] Task: Write failing checks for service identity, closed/current status, coordinates and source dates before implementing the shared-path adapter.
-- [ ] Task: Record NHSD agreement/rights and deprecated GA service restrictions as admission requirements for a separate follow-on adapter; implement neither in this PR.
-- [ ] Task: Record GP/pharmacy/urgent-care completeness as unavailable for this hospital-only slice, with follow-on source requirements; do not synthesize missing classes from hospitals or OSM absence.
-- [ ] Task: Record workforce/utilization sheet, canonical geography, modality and reuse requirements for separate follow-on PRs. Their unavailable receipts do not require implementing those adapters or block the hospital receipt.
-- [ ] Task: Assert fixture counts: two services at one location remain two; a duplicate of one source service is rejected; one closed service is retained historically and excluded from a current active selection. Distinct versions of a revised facility remain distinguishable.
-- [ ] Task: Produce a minimal facility-only receipt for TRACK-03/04 with release/source/contract identifiers and permitted geometry fields; no dependency on access analysis or optional context.
-- [ ] Task: Phase Verification & Checkpoint — manually review facility completeness, metadata dates, deduplication and rights; accept TRACK-02-PR-2 as a downstream milestone only for its stated source scope.
+- [x] Task: Select a bounded current hospital release as the first open facility slice; use the documented MyHospitals schema, verifying its resource-specific license and nullable coordinates.
+- [x] Task: Write failing checks for service identity, closed/current status, coordinates and source dates before implementing the shared-path adapter.
+- [x] Task: Record NHSD agreement/rights and deprecated GA service restrictions as admission requirements for a separate follow-on adapter; implement neither in this PR.
+- [x] Task: Record GP/pharmacy/urgent-care completeness as unavailable for this hospital-only slice, with follow-on source requirements; do not synthesize missing classes from hospitals or OSM absence.
+- [x] Task: Record workforce/utilization sheet, canonical geography, modality and reuse requirements for separate follow-on PRs. Their unavailable receipts do not require implementing those adapters or block the hospital receipt.
+- [x] Task: Assert fixture counts: two services at one location remain two; a duplicate of one source service is rejected; one closed service is retained historically and excluded from a current active selection. Distinct versions of a revised facility remain distinguishable.
+- [x] Task: Produce a minimal facility-only receipt for TRACK-03/04 with release/source/contract identifiers and permitted geometry fields; no dependency on access analysis or optional context.
+- [x] Task: Phase Verification & Checkpoint — manually review facility completeness, metadata dates, deduplication and rights; accept TRACK-02-PR-2 as a downstream milestone only for its stated source scope.
 
 Acceptance: the single bounded hospital source normalizes without invented hours/capacity; withheld NHSD/workforce data do not stop the hospital baseline. Other source adapters are explicitly outside this PR. Rollback: revert the adapter and invalidate candidate normalized outputs only; immutable source releases and previously accepted outputs remain intact. Checkpoint: independently usable `facility` receipt with explicit hospital-only scope.
+
+**Verified 15 December 2026:** 45 source/identity checks, 39 synthetic adapter cases and eight current public-source/rights checks establish the bounded facility milestone. Six contradictory rights candidates failed after the review fix. See [P2 receipt](../../verification/track-02/p2-facility-import.json) and [source handoff](../../../docs/track-02-sources.md). Clean integrated qualification is recorded separately.
 
 ## Phase 3 / TRACK-02-PR-3 — Local travel and joint concern metric
 

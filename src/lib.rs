@@ -1,3 +1,4 @@
+pub mod care_import;
 pub mod classification;
 pub mod connectivity_compare;
 pub mod connectivity_import;
