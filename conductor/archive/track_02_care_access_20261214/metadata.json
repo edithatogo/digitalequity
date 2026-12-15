@@ -1,7 +1,7 @@
 {
   "track_id": "track_02_care_access_20261214",
   "type": "feature",
-  "status": "completed",
+  "status": "archived",
   "created_at": "2026-12-14T13:57:00Z",
   "updated_at": "2026-12-15",
   "description": "Clinical facilities, workforce and care access",
@@ -73,5 +73,8 @@
     "url": "https://github.com/edithatogo/digitalequity/pull/8",
     "implementation_status": "verified_complete",
     "status_source": "Receiving PR #8 is authoritative for its exact head, checks and merge; the final delivery receipt records receiving-main verification."
-  }
+  },
+  "archived_at": "2026-12-15",
+  "archive_review_status": "passed",
+  "archive_review": "../../verification/track-02-archive-review.json"
 }

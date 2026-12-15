@@ -90,7 +90,7 @@ Every result includes its natural output key, `run_id`, `metric_definition_versi
 | Owner | Additional inputs | Output contract | Definition authority |
 |---|---|---|---|
 | TRACK-01 | `connectivity_observation` | `coverage_discrepancy` | Accepted 0.1.0 [schema](../contracts/track-01/0.1.0/schema.json), [catalogue](../contracts/track-01/0.1.0/catalogue.json) and [spec](./archive/track_01_coverage_discrepancy_20261214/spec.md) |
-| TRACK-02 | Accepted shared `facility`, `workforce_area`, `service_use_area`; owned `care_origin` | `care_access` | Accepted 0.1.0 [schema](../contracts/track-02/0.1.0/schema.json), [catalogue](../contracts/track-02/0.1.0/catalogue.json) and [spec](./tracks/track_02_care_access_20261214/spec.md) |
+| TRACK-02 | Accepted shared `facility`, `workforce_area`, `service_use_area`; owned `care_origin` | `care_access` | Accepted 0.1.0 [schema](../contracts/track-02/0.1.0/schema.json), [catalogue](../contracts/track-02/0.1.0/catalogue.json) and [spec](./archive/track_02_care_access_20261214/spec.md) |
 | TRACK-03 | `crash_event` | `corridor_risk` | [Spec](./tracks/track_03_emergency_corridors_20261214/spec.md) |
 | TRACK-04 | `hazard_extent`, `outage_event`, `infrastructure_dependency` | `isolation_scenario` | [Spec](./tracks/track_04_disaster_continuity_20261214/spec.md) |
 | TRACK-05 | `terrain_tile`, `building` | `indoor_viability` | [Spec](./tracks/track_05_indoor_reception_20261214/spec.md) |

@@ -3,7 +3,7 @@
 **Track 00 is complete:** the local Rust foundation imports bounded source data,
 validates provenance, writes canonical Parquet/GeoParquet and runs native offline
 OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. **Tracks 00 and 01 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Tracks 03–06 remain planned.
+passed on 15 December 2026. **Tracks 00, 01 and 02 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Track 03 is in progress; Tracks 04–06 remain planned.
 
 - [Track 02 completion and limits](docs/track-02-completion.md)
 - [Care CLI and reproducibility guide](docs/care-runtime.md)

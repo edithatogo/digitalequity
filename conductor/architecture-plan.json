@@ -92,10 +92,10 @@
       "conductor_track_id": "track_02_care_access_20261214",
       "gap_id": "GAP-02",
       "title": "Clinical facilities, workforce and care access",
-      "status": "completed",
+      "status": "archived",
       "metadata_status": "completed",
-      "spec_path": "tracks/track_02_care_access_20261214/spec.md",
-      "plan_path": "tracks/track_02_care_access_20261214/plan.md",
+      "spec_path": "archive/track_02_care_access_20261214/spec.md",
+      "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "pr_ids": [
         "TRACK-02-PR-1",
         "TRACK-02-PR-2",
@@ -130,14 +130,17 @@
       "completion_evidence": "verification/track-02-completion.json",
       "scope": "Bounded hospital import, modelled access and local-review reports; workforce and broader service adapters remain separate follow-ons.",
       "receiving_pr": 8,
-      "delivery_note": "Verified complete. Receiving PR #8 records its exact head, checks and merge; the final delivery receipt records receiving-main verification. Track retained in tracks/."
+      "delivery_note": "All four slices complete and received through PR #8, merge 49102d9c25347ca7d5d9bd13d27a5ea551378c74; final review passed and track archived.",
+      "archive_review_status": "passed",
+      "archive_review": "verification/track-02-archive-review.json",
+      "archived_at": "2026-12-15"
     },
     {
       "id": "TRACK-03",
       "conductor_track_id": "track_03_emergency_corridors_20261214",
       "gap_id": "GAP-03",
       "title": "Emergency road corridors and acute-care vulnerability",
-      "status": "planned",
+      "status": "in_progress",
       "metadata_status": "new",
       "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
       "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
@@ -557,9 +560,9 @@
       "depends_on": [
         "TRACK-00-PR-1"
       ],
-      "plan_path": "tracks/track_02_care_access_20261214/plan.md",
-      "spec_path": "tracks/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 1 / TRACK-02-PR-1 \u2014 Facility, context and access contracts",
+      "plan_path": "archive/track_02_care_access_20261214/plan.md",
+      "spec_path": "archive/track_02_care_access_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 1 / TRACK-02-PR-1 \u2014 Facility, context and access contracts",
       "proposed_cli": [
         "dhe contracts validate --contract facility --input <fixture>"
       ],
@@ -585,9 +588,9 @@
         "TRACK-00-PR-2",
         "TRACK-00-PR-3"
       ],
-      "plan_path": "tracks/track_02_care_access_20261214/plan.md",
-      "spec_path": "tracks/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 2 / TRACK-02-PR-2 \u2014 Bounded facility and contextual data imports",
+      "plan_path": "archive/track_02_care_access_20261214/plan.md",
+      "spec_path": "archive/track_02_care_access_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 2 / TRACK-02-PR-2 \u2014 Bounded facility and contextual data imports",
       "proposed_cli": [
         "dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline"
       ],
@@ -615,9 +618,9 @@
         "TRACK-00-PR-6",
         "TRACK-00-PR-9"
       ],
-      "plan_path": "tracks/track_02_care_access_20261214/plan.md",
-      "spec_path": "tracks/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 3 / TRACK-02-PR-3 \u2014 Local travel and joint concern metric",
+      "plan_path": "archive/track_02_care_access_20261214/plan.md",
+      "spec_path": "archive/track_02_care_access_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 3 / TRACK-02-PR-3 \u2014 Local travel and joint concern metric",
       "proposed_cli": [
         "dhe care access --scenario drive30-basic-or-none --run-manifest <path> --offline",
         "dhe route table"
@@ -643,9 +646,9 @@
       "depends_on": [
         "TRACK-02-PR-3"
       ],
-      "plan_path": "tracks/track_02_care_access_20261214/plan.md",
-      "spec_path": "tracks/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_02_care_access_20261214/plan.md \u2014 4 / TRACK-02-PR-4 \u2014 Sensitivity validation and local report",
+      "plan_path": "archive/track_02_care_access_20261214/plan.md",
+      "spec_path": "archive/track_02_care_access_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 4 / TRACK-02-PR-4 \u2014 Sensitivity validation and local report",
       "proposed_cli": [
         "dhe care report --run <run-id> --offline"
       ],
@@ -664,7 +667,7 @@
       "id": "TRACK-03-PR-1",
       "track_id": "TRACK-03",
       "title": "TRACK-03-PR-1: Output contracts and synthetic fixture",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "GATE-ARCH-01",
         "TRACK-00-PR-1"

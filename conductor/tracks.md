@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. Completed TRACK-00 and TRACK-01 are in the [archive](./archive/index.md). TRACK-02 is verified complete and remains in the active track directory; TRACK-03–06 remain planned. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01 and TRACK-02 are in the [archive](./archive/index.md). TRACK-03 is in progress; TRACK-04–06 remain planned. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -8,19 +8,11 @@ The canonical dependency graph and all 33 planned execution slices are in [stack
 
 ---
 
-## [x] Track: TRACK-02 — Clinical facilities, workforce and care access
-
-*Link: [./tracks/track_02_care_access_20261214/index.md](./tracks/track_02_care_access_20261214/index.md)*
-
-Mapping: GAP-02. Completed slices: 4 of 4. Dependencies: TRACK-00. Status: **[x] Verified complete — bounded hospital import, native access and local reports; receiving [PR #8](https://github.com/edithatogo/digitalequity/pull/8) records delivery, checks and merge**. The independently accepted TRACK-02-PR-2 facility receipt satisfies the declared hospital-source prerequisite for Tracks 03/04 without starting those tracks.
-
----
-
-## [ ] Track: TRACK-03 — Emergency road corridors and acute-care vulnerability
+## [~] Track: TRACK-03 — Emergency road corridors and acute-care vulnerability
 
 *Link: [./tracks/track_03_emergency_corridors_20261214/index.md](./tracks/track_03_emergency_corridors_20261214/index.md)*
 
-Mapping: GAP-03. Planned PRs: 4. Dependencies: TRACK-00, TRACK-02-PR-2. Status: **[ ] Planned**.
+Mapping: GAP-03. Planned PRs: 4. Dependencies: TRACK-00, TRACK-02-PR-2. Status: **[~] In progress — contract-first bounded Queensland corridor implementation**.
 
 ---
 

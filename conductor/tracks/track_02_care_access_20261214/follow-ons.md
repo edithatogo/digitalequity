@@ -1,16 +1,3 @@
-# Track 02 follow-on source and analytical work
+# Track 02 follow-ons — compatibility locator
 
-These are separate scopes beyond the accepted first hospital adapter and bounded care-access implementation. They are not hidden prerequisites for the hospital facility milestone. No missing class is synthesized from OSM absence or a hospital point.
-
-| Follow-on | Required admission evidence | Constraint on current results |
-|---|---|---|
-| NHSD service/location import | Authorized local export, executed access/licence schedule, permitted fields, current source schema, service and location IDs, dated change/closure handling and completeness by service class. The public finder is not bulk-access permission. | No admitted NHSD source; no national GP, pharmacy or urgent-care completeness claim. |
-| Legacy GA HealthDirect facilities | A legitimately retained historical snapshot and its exact historical terms. The documented former endpoint is deprecated; a restricted successor is not an open replacement. | Do not use stale metadata as evidence of a current available service. |
-| Additional open facility classes | Source-specific service identity, qualified CRS/location, hours/capability definitions, dated completeness and redistribution terms. Qualify one adapter per coherent source. | Hospital identity cannot establish GP, pharmacy, emergency capability, 24-hour opening or telehealth readiness. |
-| Health workforce | Exact permitted workbook/export and sheet, profession/role/employment basis, headcount and FTE definitions, reference period, native area type/code/vintage, suppression and source terms. | The generic wide-table contract and synthetic context are qualified; no real workforce import or clinic-level FTE inference. |
-| MBS/utilization | Exact permitted workbook/sheet, geography and residence/provider basis, modality and dated item-definition set, counts versus rates, services versus patients, suppression and joint cross-tab availability. | No real utilization import. Phone/video/in-person remain distinct; a landing-page list of dimensions does not prove their joint cells exist. |
-| Compatible current coverage tiers | A permitted, complete provider-standard geospatial extract, documented ACMA tier definitions and observation/model vintage, exact operator/host/footprint identities and explicit support domain. | The admitted carrier-legacy map cannot be relabelled as ACMA tiers. No compatible tier means unknown joint concern. |
-| Track 01 measured performance enhancement | An explicitly versioned compatible population/support estimator with empirical quality measures, representativeness checks and appropriate uncertainty. | Track 02 currently computes predicted-tier concern only; it does not imply observed video quality or electronic-prescribing safety. |
-| Broader access analysis | Qualified population points/supports, complete candidate services for the stated class, adequate road extent, entrance/access evidence, sensitivity protocol and refreshed source dates. | The two-area Cairns demonstration does not estimate full-SA1, regional or national prevalence. |
-
-Workforce and utilization remain at their native released area/time grain. Crosswalks allocate supported population counts; they do not manufacture observed small-area health outcomes or identify individual patients. Preserve restrictions on the source package and derived sharing even if a later source family is open.
+The completed track is archived. The authoritative [follow-on register](../../archive/track_02_care_access_20261214/follow-ons.md) retains the accepted scope and separate source requirements. This locator preserves the path in the immutable P2 facility-import receipt.

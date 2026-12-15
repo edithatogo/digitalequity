@@ -1,6 +1,6 @@
 # TRACK-03 plan — Four stacked PRs
 
-**Status:** [ ] Planned. This is future work only; no pipeline, fixture data, test implementation or CLI was created.
+**Status:** [~] In progress. The user authorised completion on 15 December 2026. The accepted bounded Queensland scope and four contract-first slices below govern implementation.
 
 Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-Pn` denotes TRACK-00 slice n; `TRACK-02-PR-2` denotes the facility receipt; `GATE-ARCH-01` denotes the recorded human decision. Each PR records exact parent commit and input-receipt hashes. Planned checkboxes never satisfy dependencies.
 
@@ -14,7 +14,7 @@ Stack: `TRACK-03-PR-1 -> TRACK-03-PR-2 -> TRACK-03-PR-3 -> TRACK-03-PR-4`. `00-P
 
 **Planned command:** `dhe corridor validate-contracts --fixture emergency-corridor-small`.
 
-- [ ] Task: Freeze grain, string keys, provenance, units, null semantics and evidence enums from [spec.md](./spec.md).
+- [~] Task: Freeze grain, string keys, provenance, units, null semantics and evidence enums from [spec.md](./spec.md).
 - [ ] Task: Write the minimal fixture assertions before the constrained implementation.
 - [ ] Task: Specify three segments A/B/C of 2/3/5 km; eligible emergency-facility routes take 20/45/unreachable minutes.
 - [ ] Task: Give A coverage on one host and two MVNO brands sharing that host; B complete no-coverage evidence across hosts; C one unknown host and no confirmed coverage.

@@ -1,6 +1,6 @@
 # TRACK-02 plan — four atomic stacked PRs
 
-Status: [x] Verified complete for all four accepted phases. TRACK-02 remains in the active track directory as a completed track. The receiving [PR #8](https://github.com/edithatogo/digitalequity/pull/8) records the final documentation and contract-guard delivery, receiving checks and merge. See the [completion receipt](../../verification/track-02-completion.json), [completion report](../../../docs/track-02-completion.md), [specification](./spec.md) and [workflow](../../workflow.md).
+Status: [x] Verified complete for all four accepted phases. TRACK-02 is archived following the requested final review. The receiving [PR #8](https://github.com/edithatogo/digitalequity/pull/8) records the final documentation and contract-guard delivery, receiving checks and merge. See the [completion receipt](../../verification/track-02-completion.json), [completion report](../../../docs/track-02-completion.md), [specification](./spec.md) and [workflow](../../workflow.md).
 
 Stack: `TRACK-02-PR-1 → TRACK-02-PR-2 → TRACK-02-PR-3 → TRACK-02-PR-4`. The implemented job interfaces below supersede the original command and branch sketches. TRACK-02-PR-2 facility output is an independent downstream milestone for TRACK-03/04; no reciprocal dependency exists. TRACK-01 is optional. Tracks 03–06 remain planned.
 
@@ -90,3 +90,8 @@ TRACK-00 PR-1 through PR-9 were already verified complete when this track began.
 ### P1 independent review correction
 
 A second reviewer found that the coverage-source foreign key named the wrong target column. A new check failed before correction and all17 contract checks passed after it. The target is now `source_release.source_release_id`; [correction receipt](../../verification/track-02/p1-review-fix.json).
+
+## Phase: Final review and archive
+
+- [x] Task: Review the completed hospital-only scope with `conductor-review`; no new production defect found and no fix required. Fresh contract/parity and native boundary checks passed; all 55 indexed hashes match. See [review](../../../docs/reviews/track-02-archive-review.md) and [receipt](../../verification/track-02-archive-review.json).
+- [x] Task: Archive the completed track, preserve historical evidence and the facility prerequisite for Tracks 03/04, and reconcile current links and dependency references.

@@ -1,0 +1,28 @@
+{
+  "track_id": "TRACK-02",
+  "date_local": "2026-12-15",
+  "status": "archived",
+  "review": "conductor/verification/track-02-archive-review.json",
+  "review_sha256": "c38d6fd7dcedb8c8799f590a8c3b2d8ec7b4bdf72a8be309a6ad9e1e2efd4bf8",
+  "original_directory": "conductor/tracks/track_02_care_access_20261214",
+  "archive_directory": "conductor/archive/track_02_care_access_20261214",
+  "original_file_sha256": {
+    "plan.md": "99884422cbf0855946d64debb1d49651d8e7795e0bbd2aa8abc3a857f4d1af08",
+    "metadata.json": "ad6b6dda83991a1753aca043e66b0f341d4ac78c2780f96eae2e2391f7e6255d",
+    "follow-ons.md": "bab62e7a5ed7d28953de4e1da955bcdc8c94e0e55a1d6ec9c2093c3f10fcdfea",
+    "spec.md": "6dae8228967b63d4d98d38d9819998dd8dea7ca929595731598cdb561741e624",
+    "index.md": "271c1575142e0dcfc381954849d7ee36a7cdd86111aad57c0c41d520cf5f9817"
+  },
+  "archived_file_sha256": {
+    "plan.md": "0fb837a40395f7af7d98153c39b95e6454fa77d4555e6ebc1c5c432b4199fa21",
+    "metadata.json": "e4d80b7239d32aeb8bbfd08e80b1309ae3db25daadaa4b20950fc4ea1c13d765",
+    "follow-ons.md": "bab62e7a5ed7d28953de4e1da955bcdc8c94e0e55a1d6ec9c2093c3f10fcdfea",
+    "spec.md": "6dae8228967b63d4d98d38d9819998dd8dea7ca929595731598cdb561741e624",
+    "index.md": "fef9049fbb40f9ddbde965b6fe65c2f22839463753c563d62c2c78ceb59e168d"
+  },
+  "preserved_receipt_count": 68,
+  "historical_receipts_unchanged": true,
+  "execution_slices_remain_completed": true,
+  "compatibility_locator": "conductor/tracks/track_02_care_access_20261214/follow-ons.md",
+  "production_changes": false
+}

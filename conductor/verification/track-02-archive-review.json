@@ -1,0 +1,125 @@
+{
+  "review_id": "track02-archive-review-20261215",
+  "track_id": "TRACK-02",
+  "decision": "approved_for_archiving",
+  "status": "completed",
+  "findings": [],
+  "unresolved_findings": 0,
+  "review_method": "Pinned conductor-review1.0; logical diff chunks; unchanged-source historical evidence plus fresh targeted checks; authorized confirmation waiver in project workflow.",
+  "source_identity": {
+    "requested_commit": "f31e6fc640583cfa6fc37d0fa410a81f9e3e8974",
+    "receiving_commit": "49102d9c25347ca7d5d9bd13d27a5ea551378c74",
+    "accepted_tree": "4aa66cfa34b1f3cf6203432b11d3fd3bcc3b2dc5",
+    "first_implementation_commit": "340903af25093272cbf7883b1104b6e2697d8c94",
+    "diff_base": "961eb41dd153f199ed3d9524e5b9f295fa0648ed",
+    "qualified_commit": "35f4341e15abf88eb413ebd23c803e763f582ef6",
+    "source_sha256_by_path": {
+      "src/care_import.rs": "3efe0ac9836bddb4f621838bcded3e87777412c43f9a7efa0485d03135a44ec2",
+      "src/care_origins.rs": "fbb6c949ba9e0527f29b4b251206be65ce7b9a335d10a24ddeb18e5c4e4930b0",
+      "src/care_access.rs": "e0a0b68ed0707f5e1f278310a3ca6d342149a4daa49dbd574e322534381ad172",
+      "src/care_report.rs": "f268659ea681937f2dc76fbad4749d70fefdf171d908cf985694aa98ad91f9fb",
+      "src/contracts.rs": "f002194d3ce80e5dd33c790803c817ea1b9b1dd7399c7091ad9c310392bc8aae",
+      "src/runtime.rs": "dba3f4d3794a7de44ead4b69760c03fc2534132f03c138a85cf7d63d5574acf7",
+      "src/route.rs": "d101beeb362a83d84ba73e519a710094d2ba6b705bdfca1788c970889809a2a1",
+      "src/connectivity_report.rs": "13ef82d2b215c850a17dfa21726e0f0e418201991c2d9b648a953ad08d99bfad",
+      "src/lib.rs": "b2b673f1167c339adf32b02418e836bfc63bc3e2d9b8caba7bad7e23addbca23",
+      "src/main.rs": "211e91b9db4b66719d1d645b00993eac9b24e33a17555451f8d4a437ff1bbe16",
+      "contracts/track-02/0.1.0/schema.json": "72748832e5a318e9b17b8bcc3270b4d4588f821fef7ad065c3faa4a3a9e5e865",
+      "contracts/track-02/0.1.0/catalogue.json": "0ed7fd9b9bd45ea58905587595441c444cf0ee8057f5a6b389ca893fc5f638c5"
+    },
+    "qualified_production_matches_receiving": true,
+    "frozen_binary": "/workspace/scratch/d26a21322449/track02-final-qualification/acceptance-runtime/dhe-under-test",
+    "binary_sha256": "a24a8ec40883bb4d2aae4cae267840215de76959a047356291955c901df2be51",
+    "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69"
+  },
+  "checks": {
+    "plan_compliance": "yes_accepted_bounded_scope",
+    "style_compliance": "pass",
+    "new_tests": "yes_existing_track_additions",
+    "test_coverage": "accepted_boundary",
+    "fresh_contract_cases": {
+      "python_foundation": 40,
+      "python_connectivity": 35,
+      "python_care": 17,
+      "rust_cli_foundation_parity": 36
+    },
+    "fresh_native_commands": 5,
+    "indexed_hashes_verified": 55,
+    "historical_native_checks_reused": 127,
+    "historical_final_bundles_revalidated": 86,
+    "historical_final_guard_controls": 8,
+    "historical_rust_tests": 96,
+    "all_passed": true
+  },
+  "numerical_reinspection": {
+    "known120": {
+      "total": 120,
+      "joint_evaluable": 90,
+      "flagged30": 50,
+      "unknown": 30
+    },
+    "public_rows": 16,
+    "public_scenarios": 8,
+    "public_area_totals": {
+      "30601113802": 94,
+      "30601113810": 0
+    },
+    "absolute_tolerance": 1e-09,
+    "all_public_coverage_unknown": true,
+    "all_public_joint_denominators_zero": true
+  },
+  "harness_correction": {
+    "initial_assertion": "total_population in [0,94]",
+    "actual_fractional_crosswalk_value": 93.99999999999996,
+    "correction": "Use absolute1e-9 tolerance for floating crosswalk allocations; original source integer remains94. This was a review-harness exact-equality error, not a product failure. No production or historical evidence was altered; successful native command logs were retained without replay."
+  },
+  "rights_decision": "local_review_only_no_output_licence_no_geometry_no_publication",
+  "resolved_prior_boundaries": [
+    "coverage_source_foreign_key",
+    "exact_integer_population",
+    "zero_weight_crosswalk_diagnostic",
+    "source_terms_metadata_binding",
+    "complete_route_partition",
+    "unknown_union_bounds",
+    "concern_marginal_feasibility",
+    "indexed_merge_equivalence"
+  ],
+  "remaining_separate_scopes": [
+    "NHSD/GP/pharmacy/urgent-care completeness",
+    "real workforce/utilization adapters",
+    "compatible current standard coverage tiers",
+    "Track01 measured-performance enhancement",
+    "broader geographic/clinical validity",
+    "non-Linux native runtime qualification"
+  ],
+  "reviewer_actions": {
+    "repository_edits": false,
+    "conductor_edits": false,
+    "commits": false,
+    "rebuilds": false,
+    "network_acquisition": false,
+    "remote_mutations": false,
+    "publication": false,
+    "historical_evidence_rewritten": false,
+    "full_native_pipeline_repeated": false
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track02-archive-review-20261215/review.md",
+      "sha256": "a654c6231fb6b71e079ca93e763fb534c5f3e6a665c36ad9aff1e5d31bf48108"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track02-archive-review-20261215/evidence-integrity.json",
+      "sha256": "e02929e587c0ed4e42d7b57ea3251ccd975db7aa638a274628635fb6b915bc32"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track02-archive-review-20261215/contract-tests.json",
+      "sha256": "83fbc0b88ed12032ba571b78d88b6f8064148137137993d1c7cc07c1f03665d2"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track02-archive-review-20261215/native-boundary-checks.json",
+      "sha256": "5dc37203bfdda97eab654d3e2cc92b76e374f3948885f5e7ff174616d839f621"
+    }
+  ],
+  "archive_action_owner": "parent/root; authorized by user, no additional confirmation requested"
+}
