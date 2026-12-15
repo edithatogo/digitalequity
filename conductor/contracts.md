@@ -93,7 +93,7 @@ Each owned schema declares its exact natural key, run/source provenance, evidenc
 | TRACK-02 | Accepted shared `facility`, `workforce_area`, `service_use_area`; owned `care_origin` | `care_access` | Accepted 0.1.0 [schema](../contracts/track-02/0.1.0/schema.json), [catalogue](../contracts/track-02/0.1.0/catalogue.json) and [spec](./archive/track_02_care_access_20261214/spec.md) |
 | TRACK-03 | `crash_event` | `corridor_risk`, `corridor_area_allocation` | [Spec](./archive/track_03_emergency_corridors_20261214/spec.md) |
 | TRACK-04 | `hazard_extent`, `infrastructure_dependency`; `outage_event` contract with real-source adapter deferred | `isolation_scenario` | Accepted 0.1.0 [schema](../contracts/track-04/0.1.0/schema.json), [catalogue](../contracts/track-04/0.1.0/catalogue.json) and [spec](./archive/track_04_disaster_continuity_20261214/spec.md) |
-| TRACK-05 | `terrain_tile`, `building` | `indoor_viability` | [Spec](./tracks/track_05_indoor_reception_20261214/spec.md) |
+| TRACK-05 | `terrain_tile`, `building` | `indoor_viability` | [Spec](./archive/track_05_indoor_reception_20261214/spec.md) |
 | TRACK-06 | `outcome_panel`, `exposure_panel` | `event_study_estimate` | [Spec](./tracks/track_06_intervention_outcomes_20261214/spec.md) |
 
 The `corridor_risk` contract reports predicted multi-host coverage gap or observed failed tests at recorded locations/times; it cannot assert zero triple-zero reachability. `indoor_viability` is a proxy/scenario unless independent indoor measurements calibrate its probability. `event_study_estimate` stays unavailable if treatment timing, longitudinal outcome support or comparison design fails feasibility checks.

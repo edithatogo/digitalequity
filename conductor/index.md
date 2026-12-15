@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–04 reviewed and archived; TRACK-05 completed; TRACK-06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00–05 reviewed and archived; TRACK-06 planned**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -103,3 +103,5 @@ The supplied brief authorises automatic preparation of all seven draft tracks an
 Track04 implementation evidence: [P1 review fixes](./verification/track-04/p1-review-fixes.json), [P4 local report](./verification/track-04/p4-disaster-report.json), and [completion receipt](./verification/track-04-completion.json). No receiving merge result is inferred from local acceptance.
 
 [Track 05 completion](../docs/track-05-completion.md) records the qualified building/terrain, scenario, validation and report workflow. Its [completion receipt](./verification/track-05-completion.json) preserves actual native evidence and explicitly unavailable empirical calibration.
+
+[Track 05 formal archive review](../docs/reviews/track-05-archive-review.md) confirms the bounded completed scope and retained [research/source follow-ons](./archive/track_05_indoor_reception_20261214/follow-ons.md).

@@ -233,9 +233,9 @@
       "gap_id": "GAP-05",
       "title": "Terrain, buildings and indoor reception",
       "status": "completed",
-      "metadata_status": "completed",
-      "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
-      "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
+      "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "pr_ids": [
         "TRACK-05-PR-1",
         "TRACK-05-PR-2",
@@ -255,8 +255,9 @@
         "SRC-G05-ITU2109"
       ],
       "completion_evidence": "verification/track-05-completion.json",
-      "lifecycle_status": "completed",
-      "review_status": "passed"
+      "lifecycle_status": "archived",
+      "review_status": "passed",
+      "archive_review": "verification/track-05-archive-review.json"
     },
     {
       "id": "TRACK-06",
@@ -885,9 +886,9 @@
       "depends_on": [
         "TRACK-00-PR-1"
       ],
-      "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
-      "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 1 \u2014 TRACK-05-PR-1: Output contracts and fixture specification",
+      "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
+      "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 1 \u2014 TRACK-05-PR-1: Output contracts and fixture specification",
       "proposed_cli": [
         "dhe indoor"
       ],
@@ -907,9 +908,9 @@
         "TRACK-00-PR-6",
         "TRACK-00-PR-7"
       ],
-      "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
-      "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 2 \u2014 TRACK-05-PR-2: Bounded local source imports",
+      "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
+      "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 2 \u2014 TRACK-05-PR-2: Bounded local source imports",
       "proposed_cli": [
         "dhe indoor import --manifest <path>"
       ],
@@ -927,9 +928,9 @@
       "depends_on": [
         "TRACK-05-PR-2"
       ],
-      "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
-      "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 3 \u2014 TRACK-05-PR-3: Attenuation scenarios and area estimates",
+      "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
+      "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 3 \u2014 TRACK-05-PR-3: Attenuation scenarios and area estimates",
       "proposed_cli": [
         "dhe indoor scenarios --manifest <path>"
       ],
@@ -947,9 +948,9 @@
       "depends_on": [
         "TRACK-05-PR-3"
       ],
-      "plan_path": "tracks/track_05_indoor_reception_20261214/plan.md",
-      "spec_path": "tracks/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 4 \u2014 TRACK-05-PR-4: Validation and reproducible CLI report",
+      "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
+      "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 4 \u2014 TRACK-05-PR-4: Validation and reproducible CLI report",
       "proposed_cli": [
         "dhe indoor validate --manifest <path>",
         "dhe indoor report --manifest <path>"
