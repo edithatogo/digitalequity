@@ -1,0 +1,59 @@
+{
+  "slice": "TRACK-02-PR-4",
+  "status": "implemented_development_qualified_pending_clean_integration",
+  "date_local": "2026-12-15",
+  "accepted_parent_commit": "6226a3f9ea2caf6aee99c2d2fd59cca5800fc8d9",
+  "protocol": {
+    "path": "conductor/protocols/track-02-fnq-hospital-20261215-v1.json",
+    "sha256": "9e6519aca7698d00d2ceb1509b8af63d4fba91c1796674dd73bc1bf327ed5d1e",
+    "freeze_commit": "4bc670ed48da53a210c6ba3a49bd4e4715fe9d0c",
+    "scenarios": 8,
+    "freeze_precedes_first_real_origin_route_access_run": true
+  },
+  "checks": {
+    "native_report": 16,
+    "focused_report_shared_policy_unit": 17,
+    "public_pipeline": 12,
+    "public_graphs": 2,
+    "public_scenarios": 8
+  },
+  "evidence": {
+    "report_native": {
+      "path": "/workspace/scratch/d26a21322449/track02-report-qualification/synthetic-v4/qualification.json",
+      "sha256": "b8ecbc468a5374c159f7e7b3792f14c44d4ecca30b90d2ab4b2c812ae86b21a5"
+    },
+    "report_review": {
+      "path": "/workspace/scratch/d26a21322449/track02-report-qualification/handoff.json",
+      "sha256": "c2ea440613175b0038cb5d79587db46ea510956b415f27a6d94a89f7add5b03e"
+    },
+    "access_review": {
+      "path": "/workspace/scratch/d26a21322449/track02-access-independent-review/review.json",
+      "sha256": "6ccb4b4e1c8d5f20a2f80d410f653d3533b369ac1d1d92759e30dbcfc7f12abc"
+    },
+    "public_pipeline": {
+      "path": "/workspace/scratch/d26a21322449/track02-public-qualification/development-v2/qualification.json",
+      "sha256": "08d04b845a4e60ddd52e4d5b7756f351d4e12a9425a1421f4c78e57b386741c6"
+    }
+  },
+  "source_sha256": {
+    "src/care_report.rs": "f268659ea681937f2dc76fbad4749d70fefdf171d908cf985694aa98ad91f9fb",
+    "src/connectivity_report.rs": "13ef82d2b215c850a17dfa21726e0f0e418201991c2d9b648a953ad08d99bfad",
+    "tests/qualify_care_report.py": "5b35a16278c645100c33094586bc2f34840e36eaedc9063e01e8c7da31e90cb2",
+    "tests/qualify_care_public.py": "a47b215028162c72b6eb1d4b4e234a9c91081dcf2e5170cb7e16feeee20d946a"
+  },
+  "review": "Root inspected report lineage, matched-method requirements, source closure, unchanged shared rights helper and denominators; independent access review closed with zero unresolved findings. Added explicit selected-origin denominator prose.",
+  "portable_outputs": [
+    "report.md",
+    "care-access.csv",
+    "source-licences.json",
+    "manifest.json"
+  ],
+  "public_result_limits": [
+    "All94 selected residents lack compatible standard-tier coverage; zero known joint flags is zero evaluable evidence, not absence of concern.",
+    "Verified24h/freshness and stricter snapping appropriately make travel support unknown.",
+    "Two selected MBs do not enumerate either reporting SA1;94 is selected2021 support, not contemporary prevalence.",
+    "Conditional combined rights permit local review only; no geometry or raw-data publication."
+  ],
+  "clean_integration": "Final source commit, current executable and bounded native replay recorded in the final integration receipt.",
+  "rollback": "Revert report/sensitivity additions; retain prior immutable facility/access products and reports."
+}

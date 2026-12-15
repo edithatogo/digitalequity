@@ -1,6 +1,7 @@
 pub mod care_access;
 pub mod care_import;
 pub mod care_origins;
+pub mod care_report;
 pub mod classification;
 pub mod connectivity_compare;
 pub mod connectivity_import;

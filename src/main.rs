@@ -116,6 +116,7 @@ enum CareCommand {
     Import(AnalyticalJob),
     Origins(AnalyticalJob),
     Access(AnalyticalJob),
+    Report(AnalyticalJob),
 }
 
 fn dispatch(ctx: &mut Context) -> Result<Value> {
@@ -131,6 +132,7 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "care-origins" => dhe::care_origins::run(ctx),
         "care-import" => dhe::care_import::run(ctx),
         "care-access" => dhe::care_access::run(ctx),
+        "care-report" => dhe::care_report::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -335,6 +337,7 @@ fn main_result() -> Result<Value> {
                 CareCommand::Import(job) => (job, "care-import"),
                 CareCommand::Origins(job) => (job, "care-origins"),
                 CareCommand::Access(job) => (job, "care-access"),
+                CareCommand::Report(job) => (job, "care-report"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

@@ -1,7 +1,7 @@
 {
   "track_id": "track_02_care_access_20261214",
   "type": "feature",
-  "status": "in_progress",
+  "status": "completed",
   "created_at": "2026-12-14T13:57:00Z",
   "updated_at": "2026-12-15",
   "description": "Clinical facilities, workforce and care access",
@@ -16,17 +16,39 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "partial",
-    "commands": [
-      "python3 -m unittest tests.test_care_contracts",
-      "cargo test --locked --offline --lib contracts::"
-    ],
+    "status": "passed",
     "phase_receipts": [
       "../../verification/track-02/p1-contracts.json",
       "../../verification/track-02/p1-review-fix.json",
       "../../verification/track-02/p2-facility-import.json",
-      "../../verification/track-02/p3-access.json"
-    ]
+      "../../verification/track-02/p3-access.json",
+      "../../verification/track-02/p4-report.json",
+      "../../verification/track-02/p1-route-partition-review.json",
+      "../../verification/track-02/p1-concern-marginal-review.json"
+    ],
+    "completion_evidence": "../../verification/track-02-completion.json",
+    "final_code_commit": "35f4341e15abf88eb413ebd23c803e763f582ef6",
+    "initial_contract_commands": [
+      "python3 -m unittest tests.test_care_contracts",
+      "cargo test --locked --offline --lib contracts::"
+    ],
+    "native_checks": {
+      "clean_c1b991a": 115,
+      "clean_13b87fd_public": 12,
+      "total": 127
+    },
+    "final_guard": {
+      "existing_bundles": 86,
+      "controls": 8,
+      "original_hashes_unchanged": true
+    },
+    "code_checks": {
+      "rust": 96,
+      "python_foundation": 40,
+      "python_connectivity": 35,
+      "python_care": 17,
+      "rust_foundation_parity": 36
+    }
   },
   "display_id": "TRACK-02",
   "gap_id": "GAP-02",
@@ -43,6 +65,13 @@
   "completed_slices": [
     "TRACK-02-PR-1",
     "TRACK-02-PR-2",
-    "TRACK-02-PR-3"
-  ]
+    "TRACK-02-PR-3",
+    "TRACK-02-PR-4"
+  ],
+  "delivery": {
+    "receiving_pr": 8,
+    "url": "https://github.com/edithatogo/digitalequity/pull/8",
+    "implementation_status": "verified_complete",
+    "status_source": "Receiving PR #8 is authoritative for its exact head, checks and merge; the final delivery receipt records receiving-main verification."
+  }
 }

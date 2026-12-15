@@ -623,6 +623,18 @@ fn validate_care(bundle: &Value) -> Result<()> {
                 && unknown_coverage <= unknown + unreachable + 1e-8,
             "care access unknown union contradicts its route/coverage marginals"
         );
+        let travel_concern = value("travel_concern_population")?;
+        let coverage_concern = value("coverage_concern_population")?;
+        ensure!(
+            travel_concern + 1e-8 >= joint + travel_only
+                && travel_concern <= joint + travel_only + (finite - evaluable) + 1e-8,
+            "care access travel-concern marginal contradicts known joint categories"
+        );
+        ensure!(
+            coverage_concern + 1e-8 >= joint + coverage_only
+                && coverage_concern <= total - unknown_coverage - travel_only - neither + 1e-8,
+            "care access coverage-concern marginal contradicts known joint categories"
+        );
         for field in [
             "unknown_route_population",
             "unknown_coverage_population",
@@ -1017,6 +1029,36 @@ mod tests {
                 bundle["tables"]["care_access"]["rows"][0][field] = value.clone();
             }
             assert!(super::validate_care(&bundle).is_err(), "accepted {changes}");
+        }
+    }
+
+    #[test]
+    fn care_concern_marginals_must_agree_with_joint_categories() {
+        for (field, value) in [
+            ("travel_concern_population", 0),
+            ("coverage_concern_population", 0),
+            ("coverage_concern_population", 100),
+        ] {
+            let mut bundle = care_fixture();
+            bundle["tables"]["care_access"]["rows"][0][field] = json!(value);
+            assert!(
+                super::validate_care(&bundle).is_err(),
+                "accepted {field}={value}"
+            );
+        }
+    }
+
+    #[test]
+    fn care_concern_marginals_can_include_their_known_part_of_unknown_support() {
+        for changes in [
+            json!({"unknown_coverage_population":0,"coverage_concern_population":80}),
+            json!({"finite_route_evaluable_population":110,"unknown_route_population":10,"travel_concern_population":70}),
+        ] {
+            let mut bundle = care_fixture();
+            for (field, value) in changes.as_object().unwrap() {
+                bundle["tables"]["care_access"]["rows"][0][field] = value.clone();
+            }
+            super::validate_care(&bundle).unwrap();
         }
     }
 

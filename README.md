@@ -3,8 +3,13 @@
 **Track 00 is complete:** the local Rust foundation imports bounded source data,
 validates provenance, writes canonical Parquet/GeoParquet and runs native offline
 OSRM routing. All nine foundation slices and the combined 13-table integration
-passed on 15 December 2026. **Track 01 is also complete:** bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. Track 02–06 remain planned.
+passed on 15 December 2026. **Tracks 00 and 01 are reviewed and archived.** Track 01 supplies bounded mobile-tile import, source-specific comparison, qualified uncertainty and attributable reports. **Track 02 is complete:** a qualified hospital facility handoff, native population-origin/access calculation and attributable local sensitivity reports. Tracks 03–06 remain planned.
 
+- [Track 02 completion and limits](docs/track-02-completion.md)
+- [Care CLI and reproducibility guide](docs/care-runtime.md)
+- [Hospital source admission and downstream handoff](docs/track-02-sources.md)
+- [Track 02 qualification receipt](conductor/verification/track-02-completion.json)
+- [Reviewed Track 00/01 archive](conductor/archive/index.md)
 - [Track 01 completion and limits](docs/track-01-completion.md)
 - [Connectivity CLI and reproducibility guide](docs/connectivity-runtime.md)
 - [Track 01 verification receipt](conductor/verification/track-01-completion.json)
@@ -28,7 +33,7 @@ external LLM or public routing endpoint is used during computation.
 Implemented jobs cover ABS boundaries and exact area crosswalks; 2021 population,
 Census and SEIFA mappings; MMM and canonical classifications at native geographic
 support; coverage predictions; technical ACMA RRL selections; MBSP interventions;
-directed road routing; assembly of qualified foundation outputs; and mobile-connectivity import, comparison and portable report generation.
+directed road routing; assembly of qualified foundation outputs; mobile-connectivity import, comparison and portable report generation; and bounded hospital import, population origins, predicted care-access concern and local sensitivity reporting.
 
 ## Start
 
@@ -60,4 +65,6 @@ provider-specific assets, complete standardized carrier tiers, real ASGS2026
 inputs and the analytical-track sources retain their separate admission gates.
 macOS and Windows runtime execution remain unqualified.
 
-The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*` and `TRACK-01-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.
+The first care-access report selects two 2021 population supports and Cairns Hospital from five qualified hospital locations. It does not enumerate either full reporting SA1. The admitted carrier-legacy map cannot supply compatible standard tiers, so the 94 selected residents remain coverage-unknown; zero known joint flags is not evidence of no concern. Source dates, unknown facility readiness and conditional sharing remain explicit.
+
+The project repository is [edithatogo/digitalequity](https://github.com/edithatogo/digitalequity), supplied by the user on 15 December 2026. Gemini Conductor is pinned at `skills/conductor`; its upstream files are unchanged. The `TRACK-00-PR-*`, `TRACK-01-PR-*` and `TRACK-02-PR-*` labels identify the accepted review slices. The prior local Git history is preserved in a source-history bundle during the initial repository import. Downloaded real source assets and real derived datasets stay outside Git.
