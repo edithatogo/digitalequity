@@ -1,6 +1,6 @@
 # Track 02 completion — bounded care access
 
-Track 02 implements the four accepted slices: owned contracts, an independent hospital facility import, native population-origin/access calculation, and attributable local sensitivity reports. It remains in the completed track registry. Tracks 00 and 01 are separately archived after their requested final reviews and fixes.
+Track 02 implements the four accepted slices: owned contracts, an independent hospital facility import, native population-origin/access calculation, and attributable local sensitivity reports. It is archived after the requested final review. Tracks 00 and 01 are also archived after their reviews and fixes.
 
 ## Delivered capability
 
@@ -11,7 +11,7 @@ Track 02 implements the four accepted slices: owned contracts, an independent ho
 | P3 | Native representative origins, shared OSRM handoff and predicted-tier access | Strict 30/60 minute thresholds, hours/freshness/snap/profile selection, count-conserving crosswalks and native-area context. |
 | P4 | Markdown, aggregate CSV, source-licence JSON and portable manifest | Matched method documents, otherwise-identical threshold comparisons, exact replay, source dates, unknowns and sharing conditions. |
 
-Production is Rust with pinned native GDAL, PROJ, DuckDB Spatial and OSRM. Python constructs qualification cases and inspects actual CLI outputs. See the [runtime guide](care-runtime.md), [source handoff](track-02-sources.md), [plan](../conductor/tracks/track_02_care_access_20261214/plan.md) and [completion receipt](../conductor/verification/track-02-completion.json).
+Production is Rust with pinned native GDAL, PROJ, DuckDB Spatial and OSRM. Python constructs qualification cases and inspects actual CLI outputs. See the [runtime guide](care-runtime.md), [source handoff](track-02-sources.md), [plan](../conductor/archive/track_02_care_access_20261214/plan.md) and [completion receipt](../conductor/verification/track-02-completion.json).
 
 ## Qualification
 
@@ -51,6 +51,10 @@ The real road case also exposed quadratic canonical merging. An indexed lookup p
 
 ## Remaining separate scopes
 
-NHSD agreements/exports, GP/pharmacy/urgent-care completeness, real workforce/utilization adapters, complete compatible standard coverage tiers and a measured-performance enhancement remain [explicit follow-ons](../conductor/tracks/track_02_care_access_20261214/follow-ons.md). They do not block the accepted hospital-only milestone. This mixed-vintage model does not establish national prevalence, appointment availability, emergency response, clinical readiness, measured video quality or electronic-prescribing safety.
+NHSD agreements/exports, GP/pharmacy/urgent-care completeness, real workforce/utilization adapters, complete compatible standard coverage tiers and a measured-performance enhancement remain [explicit follow-ons](../conductor/archive/track_02_care_access_20261214/follow-ons.md). They do not block the accepted hospital-only milestone. This mixed-vintage model does not establish national prevalence, appointment availability, emergency response, clinical readiness, measured video quality or electronic-prescribing safety.
 
 The combined real-source report is qualified for local review only. Its source terms, attribution and conditional redistribution remain intact. Raw snapshots and real derived datasets remain outside Git; code licensing does not grant data-sharing rights. Native execution on macOS/Windows and broader source completeness remain unqualified.
+
+## Final archive review
+
+The [15 December archive review](reviews/track-02-archive-review.md) found no new production defect. Fresh checks passed and all indexed evidence hashes remained unchanged.

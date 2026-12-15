@@ -1,6 +1,6 @@
 # TRACK-02 — Care access and catchment connectivity
 
-Status: [x] Verified complete. All four phases are implemented and qualified for the accepted bounded hospital scope. TRACK-02 remains in `conductor/tracks/` as a completed track; it is not archived. Receiving [PR #8](https://github.com/edithatogo/digitalequity/pull/8) records final delivery, receiving checks and merge.
+Status: **Archived after verified completion and final review.** All four phases are implemented and qualified for the accepted bounded hospital scope. The user requested review and archiving on 15 December 2026. Receiving [PR #8](https://github.com/edithatogo/digitalequity/pull/8) records final delivery, receiving checks and merge.
 
 - [Specification](./spec.md)
 - [Stacked PR plan](./plan.md)
@@ -14,3 +14,7 @@ Status: [x] Verified complete. All four phases are implemented and qualified for
 - [Track registry](../../tracks.md)
 
 Qualification comprises 127 native checks, followed by final guard validation of 86 preserved bundles and eight controls. The real demonstration remains hospital-only and mixed-vintage; the combined report is qualified for local review. Tracks 00/01 are archived, and Tracks 03–06 remain planned.
+
+## Final archive review
+
+The [formal review](../../../docs/reviews/track-02-archive-review.md) passed with no new production fix required. The [review receipt](../../verification/track-02-archive-review.json) preserves exact source, executable and verification evidence.
