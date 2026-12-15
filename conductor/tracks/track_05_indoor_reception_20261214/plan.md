@@ -1,6 +1,6 @@
 # TRACK-05 execution plan
 
-**[~] In progress.** Four ordered implementation slices are authorised. P1 contracts and P2 bounded native imports are verified; P3 scenario implementation is active. Track 04 review/archive PR #20 is merged with receiving checks passed. Follow [the shared workflow](../../workflow.md).
+**[~] In progress.** Four ordered implementation slices are authorised. P1 contracts, P2 bounded native imports and P3 scenarios are verified; P4 independent validation and reporting are active. Track 04 review/archive PR #20 is merged with receiving checks passed. Follow [the shared workflow](../../workflow.md).
 
 ## Phase 1 — TRACK-05-PR-1: Output contracts and fixture specification
 
@@ -30,11 +30,13 @@ P2 evidence: [bounded native import qualification](../../verification/track-05/p
 
 **Depends on:** TRACK-05-PR-2. **Base:** PR-2. **Inputs:** admitted shared spatial tables plus `building` and `terrain_tile`. **Outputs:** `indoor_viability` ordinary Parquet with scenario bounds, evaluated denominators and explicit calibration status.
 
-- [ ] Task: Add numerical fixtures before calculations: -90 dBm minus 20 dB = -110 dBm; the extra 10 dB loss cannot improve RF margin; an ordinal outdoor tier cannot be treated as power.
-- [ ] Task: Implement only documented scenario calculations using established local tools; avoid a custom propagation engine. Pin parameter/model versions and record where terrain is too coarse.
-- [ ] Task: Implement the planned `dhe indoor scenarios --manifest <path>` operation and population-conserving aggregation; expose missing support rather than renormalizing it invisibly.
-- [ ] Task: Keep `calibrated_score` null until independent calibration passes; optional TRACK-01 measurements must not become a hard dependency.
-- [ ] Task: Phase Verification & Checkpoint — inspect score bounds, weighting assumptions, missingness and material-scenario sensitivity; record output and model hashes.
+- [x] Task: Add numerical fixtures before calculations: -90 dBm minus 20 dB = -110 dBm; the extra 10 dB loss cannot improve RF margin; an ordinal outdoor tier cannot be treated as power.
+- [x] Task: Implement only documented scenario calculations using established local tools; avoid a custom propagation engine. Pin parameter/model versions and record where terrain is too coarse.
+- [x] Task: Implement the planned `dhe indoor scenarios --manifest <path>` operation and population-conserving aggregation; expose missing support rather than renormalizing it invisibly.
+- [x] Task: Keep `calibrated_score` null until independent calibration passes; optional TRACK-01 measurements must not become a hard dependency.
+- [x] Task: Phase Verification & Checkpoint — inspect score bounds, weighting assumptions, missingness and material-scenario sensitivity; record output and model hashes.
+
+P3 evidence: [clean native scenario qualification](../../verification/track-05/p3-indoor-scenarios.json). The immutable executable passed 35 native CLI/manifest cases and six grouped science/replay checks, including 22 numerical vectors. The bounded public pilot retains 16 Mesh Blocks, five observed-zero cells, two SA1s and 906 people across eight scenarios. Both allocation assumptions conserve the original denominator; calibrated scores remain null.
 
 ## Phase 4 — TRACK-05-PR-4: Validation and reproducible CLI report
 

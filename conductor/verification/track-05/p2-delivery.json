@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-05",
+  "slice": "TRACK-05-PR-2",
+  "status": "received_with_successful_main_ci",
+  "status_date": "2026-12-15 Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 22,
+  "pull_request_url": "https://github.com/edithatogo/digitalequity/pull/22",
+  "qualified_native_source_commit": "80b0c8e0c9dde90116c09a3ce3bd6044edbb2b15",
+  "qualified_native_source_tree": "44542ee020fc3097a0c6e9428a7490c1bbc07935",
+  "local_evidence_checkpoint": "636f8816170d1a7ee57d7fc6262b392ff501934f",
+  "receiving_head": "62bb860b1115d1eb8ca2589d726ce8ea0d0c9169",
+  "receiving_merge": "03acf701c45044be80665db7d761865c613a6615",
+  "receiving_tree": "37bbb1418029aa9b78ac5ae17d4e8f4e0100c05e",
+  "tree_equivalence": "Receiving final source/documentation tree exactly matches the local P2 evidence checkpoint. The code-only native executable identity remains separately recorded; later evidence/doc additions do not replace that identity.",
+  "head_workflows": [
+    {
+      "id": 49523110793,
+      "event": "pull_request",
+      "head_sha": "62bb860b1115d1eb8ca2589d726ce8ea0d0c9169",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49523110793"
+    },
+    {
+      "id": 49523098272,
+      "event": "push",
+      "head_sha": "62bb860b1115d1eb8ca2589d726ce8ea0d0c9169",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49523098272"
+    }
+  ],
+  "receiving_workflows": [
+    {
+      "id": 49523597700,
+      "event": "push",
+      "head_sha": "03acf701c45044be80665db7d761865c613a6615",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49523597700"
+    }
+  ],
+  "unresolved_review_threads": 0,
+  "review_submissions": 0,
+  "review_scope": "Independent automated source/native review and root inspection; no new human checkpoint approval asserted.",
+  "native_acceptance": "p2-indoor-imports.json",
+  "native_cases": 30,
+  "shared_runtime_regressions": 9,
+  "rust_tests": 189,
+  "preservation": [
+    {
+      "filename": "digitalequity-track05-source-and-import-evidence-20261215.tar.gz",
+      "library_file_id": "libfile_fde3_f-ba40d86545a48191850f4e6119fbe441_605af75a60648191a02355f2b028b722",
+      "bytes": 79540007
+    },
+    {
+      "filename": "digitalequity-track05-source-and-import-evidence-20261215.receipt.json",
+      "library_file_id": "libfile_fde3_f-600932c416888191862497665f8e9843_605af75a60648191a02355f2b028b722",
+      "bytes": 557118
+    }
+  ],
+  "limits": [
+    "Native qualification, GitHub compilation/contract checks and empirical calibration are separate claims.",
+    "No calibrated indoor service score is produced.",
+    "P3/P4 remain separate implementation slices."
+  ]
+}

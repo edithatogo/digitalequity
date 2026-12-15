@@ -920,7 +920,7 @@
       "id": "TRACK-05-PR-3",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-3: Attenuation scenarios and area estimates",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-05-PR-2"
       ],
@@ -929,13 +929,18 @@
       "inputs_outputs_reference": "tracks/track_05_indoor_reception_20261214/plan.md \u2014 3 \u2014 TRACK-05-PR-3: Attenuation scenarios and area estimates",
       "proposed_cli": [
         "dhe indoor scenarios --manifest <path>"
+      ],
+      "verification": "verification/track-05/p3-indoor-scenarios.json",
+      "acceptance_status": "clean_native_synthetic_and_frozen_public_scenarios_passed",
+      "implemented_cli": [
+        "dhe indoor scenarios --manifest <path>"
       ]
     },
     {
       "id": "TRACK-05-PR-4",
       "track_id": "TRACK-05",
       "title": "TRACK-05-PR-4: Validation and reproducible CLI report",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-05-PR-3"
       ],

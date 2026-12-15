@@ -1,0 +1,261 @@
+{
+  "model_reference": {
+    "version": "ITU-R P.2109-2 (08/2023)",
+    "url": "https://www.itu.int/rec/R-REC-P.2109-2-202308-I/en",
+    "pdf_sha256": "2843570ac56c17eeda3b1db664683a8d8520cb6dbe6f3d657a70e61f36f09281",
+    "location": "Annex 1, equations 1-10, Table 1, recommendation pages 3-4"
+  },
+  "oracle_method": {
+    "primary": "mpmath 80-decimal inverse-erf normal quantile and direct published equations",
+    "crosscheck": "Python statistics.NormalDist inverse-CDF plus separately written stable binary64 log-sum-exp",
+    "production_code_imported": false,
+    "production_binary_executed": false,
+    "native_geometric_cases_executed": false
+  },
+  "coefficients": {
+    "traditional": {
+      "r": "12.64",
+      "s": "3.72",
+      "t": ".96",
+      "u": "9.6",
+      "v": "2",
+      "w": "9.1",
+      "x": "-3",
+      "y": "4.5",
+      "z": "-2"
+    },
+    "thermally_efficient": {
+      "r": "28.19",
+      "s": "-3",
+      "t": "8.48",
+      "u": "13.5",
+      "v": "3.8",
+      "w": "27.8",
+      "x": "-2.9",
+      "y": "9.4",
+      "z": "-2.1"
+    }
+  },
+  "model_cases": [
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 1,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "14.3128133414058370648246936497355577118724225",
+      "entry_loss_db": 14.312813341405837,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 1,
+      "facade_elevation_angle_degrees": 30,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "19.4479010237420393295111634068891308156822641",
+      "entry_loss_db": 19.44790102374204,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 3.552713678800501e-15
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 1,
+      "facade_elevation_angle_degrees": -30,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "19.4479010237420393295111634068891308156822641",
+      "entry_loss_db": 19.44790102374204,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 3.552713678800501e-15
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 0.7,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.1,
+      "entry_loss_db_decimal": "5.7192304142825071760658545170459690280815808",
+      "entry_loss_db": 5.7192304142825074,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 2.6645352591003757e-15
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 0.7,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "14.1020948913750265313486348845227313074546669",
+      "entry_loss_db": 14.102094891375026,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 0.7,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.9,
+      "entry_loss_db_decimal": "24.6039556020833595145108911984587317979363738",
+      "entry_loss_db": 24.60395560208336,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 3.5,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.1,
+      "entry_loss_db_decimal": "5.88211454505178722223500115255515909544243208",
+      "entry_loss_db": 5.882114545051787,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 8.881784197001252e-16
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 3.5,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "15.7206026728594088791444417402328033380449015",
+      "entry_loss_db": 15.720602672859409,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 1.7763568394002505e-15
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 3.5,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.9,
+      "entry_loss_db_decimal": "28.7381070423361779216026364700081409770893621",
+      "entry_loss_db": 28.73810704233618,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 7.105427357601002e-15
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 0.08,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.01,
+      "entry_loss_db_decimal": "0.641182878098965281269828329137544038213400008",
+      "entry_loss_db": 0.6411828780989652,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 2.220446049250313e-15
+    },
+    {
+      "material_class": "traditional",
+      "frequency_ghz": 100,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.99,
+      "entry_loss_db_decimal": "55.5583693701306136379724200955748567515705495",
+      "entry_loss_db": 55.55836937013061,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 7.105427357601002e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 1,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "31.0114010433993829369680070737622148068234104",
+      "entry_loss_db": 31.01140104339938,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 3.552713678800501e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 1,
+      "facade_elevation_angle_degrees": 30,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "35.3833227144675266683203226529516901627575274",
+      "entry_loss_db": 35.383322714467525,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 1,
+      "facade_elevation_angle_degrees": -30,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "35.3833227144675266683203226529516901627575274",
+      "entry_loss_db": 35.383322714467525,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 0.7,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.1,
+      "entry_loss_db_decimal": "17.4369318303742934349215773128394229751937448",
+      "entry_loss_db": 17.436931830374295,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 3.552713678800501e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 0.7,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "31.5761771594390348751158588319074840310788189",
+      "entry_loss_db": 31.576177159439034,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 3.552713678800501e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 0.7,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.9,
+      "entry_loss_db_decimal": "46.6741207252585324865022923236469329182159607",
+      "entry_loss_db": 46.67412072525853,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 7.105427357601002e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 3.5,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.1,
+      "entry_loss_db_decimal": "16.5614317546827235434801598162443748392214937",
+      "entry_loss_db": 16.561431754682722,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 3.5,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.5,
+      "entry_loss_db_decimal": "30.8861915689812957414506742357027037497679114",
+      "entry_loss_db": 30.886191568981296,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 3.552713678800501e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 3.5,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.9,
+      "entry_loss_db_decimal": "49.2718059507844896365724427563321155349673034",
+      "entry_loss_db": 49.27180595078449,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 7.105427357601002e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 0.08,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.01,
+      "entry_loss_db_decimal": "20.0988860093183175609520101138183450508791792",
+      "entry_loss_db": 20.098886009318317,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 7.105427357601002e-15
+    },
+    {
+      "material_class": "thermally_efficient",
+      "frequency_ghz": 100,
+      "facade_elevation_angle_degrees": 0,
+      "nonexceedance_probability": 0.99,
+      "entry_loss_db_decimal": "105.195940479530343799980878598256657844229359",
+      "entry_loss_db": 105.19594047953035,
+      "absolute_tolerance_db": 1e-09,
+      "independent_binary64_difference_db": 0.0
+    }
+  ]
+}
