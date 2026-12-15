@@ -17,8 +17,12 @@
     "GATE-ARCH-01"
   ],
   "verification": {
-    "status": "p1_verified_p2_in_progress",
-    "evidence": "../../verification/track-03/p1-contracts.json"
+    "status": "p1_p2_verified_p3_in_progress",
+    "evidence": [
+      "../../verification/track-03/p1-contracts.json",
+      "../../verification/track-03/p1-review-fix.json",
+      "../../verification/track-03/p2-crash-import.json"
+    ]
   },
   "display_id": "TRACK-03",
   "gap_id": "GAP-03",
