@@ -1,5 +1,7 @@
 # TRACK-03 specification — Emergency retrieval and road corridors
 
+**Implementation status:** all four bounded slices and final review are accepted. Final source `e8bc478` passes 19 native report checks and the six-scenario public report. Receiving delivery and archival are recorded separately. The source-specific limits below remain part of the acceptance boundary.
+
 ## Overview and research question
 
 **GAP-03:** Emergency retrieval, road-corridor blackspots and trauma/acute-care vulnerability.
@@ -12,15 +14,15 @@ The headline is **modelled multi-network reception gap**, not verified inability
 
 ## Scope and dependencies
 
-National aggregate design; a bounded Queensland geocoded pilot is the first executable case after approval. Additional jurisdictions are admitted with their own injury definitions and release windows. All processing and routing is local/CLI.
+The national aggregate design remains a future source-specific extension. The implemented first case is the qualified bounded Queensland geocoded pilot. Additional jurisdictions are admitted with their own injury definitions and release windows. All processing and routing is local/CLI.
 
 Shared TRACK-00 contracts: `source_release`, `run_manifest`, `area`, `area_crosswalk`, `population`, `classification`, `coverage_prediction`, `radio_site`, `radio_transmitter`, `intervention`, `road_edge`, `route_time`. All area references use `(area_type, area_code, geography_version)`. TRACK-02-PR-2 supplies `facility` keyed by `(facility_id, facility_version)`, including location, service type, capability status and provenance; `route_time` retains `facility_version`. A facility point never implies staffed emergency capacity.
 
-This track owns `crash_event` and `corridor_risk`. It reuses routing and facility imports; TRACK-04 is not a dependency. Optional RFDS inventories must not block the ground-access pilot.
+This track owns `crash_event`, `corridor_risk` and the separate nonspatial `corridor_area_allocation` table. It reuses routing and facility imports; TRACK-04 is not a dependency. Optional RFDS inventories must not block the ground-access pilot.
 
 ## Authoritative source mapping
 
-Documentation/metadata reviewed 14 December 2026; no data ingested.
+The table preserves the original source-design map reviewed on 14 December 2026. Actual admission is now narrower and explicit: the complete returned Cairns Region/2025 Queensland CKAN response is acquired and qualified (435 crashes), with shared graph/facility/context dependencies and a separately reviewed Cairns emergency-capability mapping. Other candidate families below are not implied to be ingested. The [P2 receipt](../../verification/track-03/p2-crash-import.json) and [P3 receipt](../../verification/track-03/p3-corridor-analysis.json) govern actual hashes, rights and scope.
 
 | Source ID and primary entry point | Spatial/temporal grain and cadence | Admission limits |
 |---|---|---|
@@ -61,16 +63,19 @@ Required fields: segment/parent IDs; length; available-host count bounds; shared
 
 ## Mathematical and spatial method
 
-### Typed field dictionary
+### Implemented typed field dictionary
 
-These declarations are documentation for PR-1, not implemented schemas. `TEXT` keys preserve leading zeroes; `TIMESTAMPTZ` is UTC. All nullable numeric fields carry a corresponding `<field>_status TEXT` from the shared missingness enum. An overall row status cannot replace field-level status.
+The executable contracts are [schema.json](../../../contracts/track-03/0.1.0/schema.json), [catalogue.json](../../../contracts/track-03/0.1.0/catalogue.json) and their [contract notes](../../../contracts/track-03/0.1.0/README.md). They supersede the bootstrap field sketch and are the authority for required fields, closed enums and per-measure statuses. String identifiers preserve leading zeroes. Native UTC-encoded calendar envelopes do not invent occurrence timestamps.
 
-| Table | Required typed fields |
-|---|---|
-| `crash_event` | PK `source_release_id TEXT, source_crash_id TEXT`; `jurisdiction TEXT`, `observed_start TIMESTAMPTZ?`, `observed_end TIMESTAMPTZ?`, `date_precision TEXT`, `fatalities BIGINT?`, `hospitalised_casualties BIGINT?`, `severity_definition_version TEXT`, `coordinate_accuracy_m DOUBLE?`, `location_status TEXT`, `area_type TEXT?`, `area_code TEXT?`, `geography_version TEXT?`, `geometry Point?` |
-| `corridor_risk` | PK `segment_id TEXT, crash_window_id TEXT, coverage_release_set_id TEXT, graph_version TEXT, profile_hash TEXT, facility_receipt_id TEXT`; `parent_edge_id TEXT`, `geometry LineString`, `length_m DOUBLE`, `coverage_regime TEXT`, `reception_state TEXT`, `available_host_lower BIGINT?`, `available_host_upper BIGINT?`, `network_sharing_group TEXT?`, `independence_status TEXT`, `covered_length_m DOUBLE?`, `uncovered_length_m DOUBLE?`, `unknown_length_m DOUBLE?`, `crash_count BIGINT?`, `fatalities BIGINT?`, `hospitalised_casualties BIGINT?`, `facility_id TEXT?`, `facility_version TEXT?`, `duration_s DOUBLE?`, `route_status TEXT`, `over_30min BOOLEAN?`, `over_60min BOOLEAN?`, `traffic_vehicle_km DOUBLE?`, `casualty_rate_per_million_vehicle_km DOUBLE?`, `run_id TEXT` |
+| Table | Actual key and support | Physical output |
+|---|---|---|
+| `crash_event` | PK `(source_release_id, source_crash_id)`; source crash grain, original severity/time fields, separate casualty counts/statuses, completeness and revision state; source-only missing-location evidence retained outside the located import | `crash_event.parquet`, Point GeoParquet; the schema permits nullable geometry, while this adapter emits located rows only and preserves exclusions in local evidence |
+| `corridor_risk` | PK `corridor_id`; unique natural grain `(run_id, scenario_id, segment_id, crash_window_id, coverage_release_set_id, graph_version, profile_hash, facility_receipt_id)`; graph-qualified physical parent/aliases and exact facility version | `corridor_risk.parquet`, LineString GeoParquet |
+| `corridor_area_allocation` | PK `(corridor_id, area_type, area_code, geography_version)`; explicit length, overlap/uncovered weights and allocation method; no arbitrary single area assignment | `corridor_area_allocation.parquet`, ordinary nonspatial Parquet |
 
-For source rows without a defensible coordinate, preserve a nonspatial Parquet evidence/rejection record; admit to the point GeoParquet only with `location_status=located`. Do not force an area-grain observation into a point. Corridor outputs are GeoParquet; event counts are BIGINT and allocated population context, when present, is DOUBLE. Area allocations are separate `segment_id × (area_type,area_code,geography_version)` records with `overlap_weight DOUBLE` rather than a single arbitrary area for a boundary-crossing segment.
+Every nullable numeric or Boolean measure retains its own status. `matched_crash_refs` exists for local canonical integrity and single counting, but is excluded from the aggregate report. Canonical geometry is EPSG:7844; physical length and matching operations record their actual native engines and CRS paths.
+
+For source rows without a defensible coordinate, preserve a nonspatial Parquet evidence/rejection record; admit to the point GeoParquet only with `location_status=located`. Do not force an area-grain observation into a point. Corridor outputs are GeoParquet; event counts are BIGINT and allocated population context, when present, is DOUBLE. Area allocations are separate `corridor_id × (area_type,area_code,geography_version)` records, retaining `segment_id`, with `overlap_weight DOUBLE` rather than a single arbitrary area for a boundary-crossing segment.
 
 `route_status` is `reachable`, `unreachable` or `unknown`. An unknown facility receipt or snap cannot certify unreachable status. Route durations are nonnegative seconds; threshold flags are null unless their comparison is supported. Coverage lengths are mutually exclusive and sum to segment length within tolerance. Host lower/upper bounds are ordered, and carrier service count never implies physical independence.
 
@@ -86,15 +91,25 @@ Sensitivity covers road matching, coordinate and coverage-boundary uncertainty, 
 
 ## Functional requirements and acceptance criteria
 
-- [ ] Preserve predicted, measured, unknown and operationally verified evidence separately.
-- [ ] Reuse shared imports/routing and exact facility receipts; no circular dependencies.
-- [ ] Report length, crash burden, casualties and access with explicit denominators/completeness.
-- [ ] Reject unsupported commissioning, injury-equivalence, physical-independence or emergency-call claims.
-- [ ] Reproduce the numerical cases in the [plan](./plan.md) locally from frozen inputs.
-- [ ] Emit an attributed CLI report and machine-readable output with visible source omissions.
+- [x] Preserve predicted, measured, unknown and operationally verified evidence separately.
+- [x] Reuse shared imports/routing and exact facility receipts; no circular dependencies.
+- [x] Report length, crash burden, casualties and access with explicit denominators/completeness.
+- [x] Reject unsupported commissioning, injury-equivalence, physical-independence or emergency-call claims.
+- [x] Reproduce the numerical cases in the [plan](./plan.md) locally from frozen inputs.
+- [x] Emit an attributed CLI report and machine-readable output with visible source omissions.
 
 ## Non-functional requirements and out of scope
 
 Rust-first thin orchestration of shared local DuckDB Spatial/GDAL/OSRM; stable IDs, deterministic sorting, bounded memory and immutable source receipts. Restricted sources remain unadmitted optional inputs.
 
-No implementation in this phase. No real-time navigation, dispatch advice, test Triple Zero calls, patient-level linkage, inferred aircraft response times, invented BITRE points or causal claims about injury outcomes. Human architecture approval is required before TRACK-00-PR-1 or this track's implementation.
+This implementation remains a bounded local research workflow. It provides no real-time navigation, dispatch advice, test Triple Zero calls, patient-level linkage, inferred aircraft response times, invented BITRE points or causal claims about injury outcomes. Architecture approval and implementation authorisation are recorded in Conductor; final review is accepted, and root records receiving delivery and archival separately.
+
+## Implemented command and report boundary
+
+`dhe --runtime runtime.local.json --offline corridor import-crashes|analyse|report --job <job.json> --output <new-directory>` consumes explicit frozen jobs. `dhe contracts validate --fixture emergency-corridor-small` checks the independent contract fixture, and `dhe --runtime runtime.local.json --offline manifest verify --input <manifest.json>` checks full local receipt/output closure. The original proposed `corridor validate --run` interface is superseded by these implemented validators.
+
+The report is fixed to `local_review` and emits five aggregate files under `report/`; its parent bundle remains local audit evidence. No raw crash IDs, coordinates, geometry or raw engineering identities appear in the portable report. ODbL, conditional CC BY-ND and all source attributions remain visible; numeric CSV does not bypass rights. No redistribution or publication is performed.
+
+The report-scale correction fully validates every dependency and geometry before retaining only referenced road rows; it preserves all-road conflict checks and exact producing outcomes. Its final clean 19-check native gate and six-producer report both pass; [the native receipt](../../verification/track-03/p4-report-native.json) and [six-scenario receipt](../../verification/track-03/p4-six-scenario-report.json) preserve the actual proof.
+
+Broader sources and validation are recorded in [follow-ons](./follow-ons.md). Their deferral does not change the accepted bounded estimand or silently claim national or operational completeness.

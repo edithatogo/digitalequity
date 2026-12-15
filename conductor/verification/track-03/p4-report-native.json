@@ -1,0 +1,171 @@
+{
+  "status": "passed",
+  "checks_passed": 19,
+  "checks": [
+    {
+      "case": "independent_ten_kilometre_counts_and_30_60_sensitivity",
+      "status": "passed",
+      "detail": {
+        "baseline_known_gap_m": 3000,
+        "unknown_m": 5000,
+        "fatal_crashes": 1,
+        "fatalities": 2,
+        "sixty_five_gap_m": 3000
+      }
+    },
+    {
+      "case": "exact_protocol_retains_different_input_identities",
+      "status": "passed",
+      "detail": {
+        "same_road_support": true,
+        "same_source_assets": false,
+        "prospective_claim": false
+      }
+    },
+    {
+      "case": "unknown_exposure_source_time_and_separate_crash_access",
+      "status": "passed",
+      "detail": {
+        "rates": null,
+        "unknown_accuracy": 2,
+        "unreachable_crash_origins": 1
+      }
+    },
+    {
+      "case": "portable_privacy_source_terms_and_interpretation",
+      "status": "passed",
+      "detail": {
+        "files": 5,
+        "raw_identifiers_or_points": false,
+        "redistribution_granted": false
+      }
+    },
+    {
+      "case": "exact_replay_preserves_every_portable_hash",
+      "status": "passed",
+      "detail": {
+        "files": 5
+      }
+    },
+    {
+      "case": "subset_report_discloses_unreported_frozen_scenario",
+      "status": "passed",
+      "detail": {
+        "reported": 1,
+        "unreported": 1
+      }
+    },
+    {
+      "case": "discarded-road-invalid-native-geometry-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "dependency contains invalid or mislabelled canonical geometry",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "discarded-road-conflicting-identity-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "conflicting dependency or output row in road_edge",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "absent-baseline-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "baseline scenario was not selected",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "duplicate-selected-analysis-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "duplicate selected corridor analysis run",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "authored-canonical-source-is-not-qualified-analysis",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "exact corridor-analyse producer",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "raw-geometry-option-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "rights-upgrade-option-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "unknown field",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "missing-protocol-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "exactly one protocol asset",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "different-protocol-hash-rejected",
+      "status": "passed",
+      "detail": {
+        "expected_reason": "protocol hash or identity mismatch",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "nonzero_ambiguous_unmatched_counts_visible_without_ids",
+      "status": "passed",
+      "detail": {
+        "matched": 0,
+        "unmatched_including_ambiguous": 1,
+        "ambiguous": 1
+      }
+    },
+    {
+      "case": "canonical_producer_lineage_and_artifact_hashes_verified",
+      "status": "passed",
+      "detail": {
+        "analysis_runs": 2,
+        "selected_operation": "corridor-analyse"
+      }
+    },
+    {
+      "case": "bounded_public_aggregate_keeps_odbl_nd_and_source_omissions",
+      "status": "passed",
+      "detail": {
+        "scenario_count": 1,
+        "source_count": 11,
+        "redistribution": "not granted",
+        "source_admission_summaries": 1
+      }
+    },
+    {
+      "case": "bounded_public_report_exact_replay",
+      "status": "passed",
+      "detail": {
+        "files": 5
+      }
+    }
+  ],
+  "binary": "/workspace/scratch/d26a21322449/track03-report-qualification/accepted-projected-build/dhe-under-test",
+  "binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "expected_clean_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+  "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
+  "scope": "Actual offline report CLI, computed producer lineage and local aggregate artefacts. No source acquisition, routing rerun, publication or external scientific validation."
+}

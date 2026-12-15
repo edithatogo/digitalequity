@@ -5,7 +5,7 @@ use serde::{Deserialize, Deserializer};
 use serde_json::{Map, Value, json};
 use sha2::{Digest, Sha256};
 use std::{
-    collections::{BTreeMap, BTreeSet},
+    collections::{BTreeMap, BTreeSet, HashSet},
     fmt, fs,
     path::Path,
     sync::OnceLock,
@@ -311,6 +311,29 @@ pub fn validate(bundle: &Value) -> Result<()> {
             .map(Vec::as_slice)
             .unwrap_or(&[]);
         let mut unique_seen = vec![BTreeSet::new(); unique_keys.len()];
+        // Index full typed reference tuples once per relationship. Public road
+        // bundles contain tens of thousands of rows; a per-corridor scan would
+        // repeat the same comparison millions of times. Value's Eq/Hash keeps
+        // the original typed equality, including null and numeric semantics.
+        let foreign_keys: Vec<_> = spec["foreign_keys"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|fk| {
+                let referenced: HashSet<Vec<&Value>> = rows(bundle, fk["table"].as_str().unwrap())
+                    .iter()
+                    .map(|row| {
+                        fk["references"]
+                            .as_array()
+                            .unwrap()
+                            .iter()
+                            .map(|field| &row[field.as_str().unwrap()])
+                            .collect()
+                    })
+                    .collect();
+                (fk, referenced)
+            })
+            .collect();
         for row in table["rows"].as_array().unwrap() {
             ensure!(
                 seen.insert(key(row, &spec["primary_key"])),
@@ -322,7 +345,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
                     "{name}: duplicate natural key {fields}"
                 );
             }
-            for fk in spec["foreign_keys"].as_array().unwrap() {
+            for (fk, referenced) in &foreign_keys {
                 let values: Vec<_> = fk["fields"]
                     .as_array()
                     .unwrap()
@@ -332,13 +355,11 @@ pub fn validate(bundle: &Value) -> Result<()> {
                 if fk["nullable"] == true && values.iter().all(|v| v.is_null()) {
                     continue;
                 }
-                let found = rows(bundle, fk["table"].as_str().unwrap()).iter().any(|r| {
-                    values
-                        .iter()
-                        .zip(fk["references"].as_array().unwrap())
-                        .all(|(v, f)| **v == r[f.as_str().unwrap()])
-                });
-                ensure!(found, "{name}: missing foreign key {}", fk["fields"]);
+                ensure!(
+                    referenced.contains(&values),
+                    "{name}: missing foreign key {}",
+                    fk["fields"]
+                );
             }
             for measure in spec["measures"].as_array().unwrap() {
                 let val = field(row, measure["value"].as_str().unwrap());
@@ -1468,6 +1489,36 @@ mod tests {
         validate(&bundle).unwrap();
         assert!(geo("corridor_area_allocation").is_none());
     }
+    #[test]
+    fn composite_foreign_key_cannot_mix_values_from_different_parent_rows() {
+        let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();
+        let mut second_graph = bundle["tables"]["road_edge"]["rows"][0].clone();
+        second_graph["graph_version"] = json!("SYN-CORRIDOR-G2");
+        second_graph["edge_id"] = json!("EDGE-OTHER-GRAPH");
+        bundle["tables"]["road_edge"]["rows"]
+            .as_array_mut()
+            .unwrap()
+            .push(second_graph);
+        validate(&bundle).unwrap();
+        // Both component values occur in the road inventory, but never together.
+        bundle["tables"]["corridor_risk"]["rows"][0]["parent_edge_id"] = json!("EDGE-OTHER-GRAPH");
+        let error = validate(&bundle).unwrap_err().to_string();
+        assert!(
+            error.contains("corridor_risk: missing foreign key"),
+            "{error}"
+        );
+        bundle["tables"]["corridor_risk"]["rows"][0]["parent_edge_id"] = json!("EDGE-A");
+        bundle["tables"]["corridor_risk"]["rows"][0]["parent_edge_aliases"]
+            .as_array_mut()
+            .unwrap()
+            .push(json!("EDGE-OTHER-GRAPH"));
+        let error = validate(&bundle).unwrap_err().to_string();
+        assert!(
+            error.contains("physical alias is not in the admitted graph"),
+            "{error}"
+        );
+    }
+
     #[test]
     fn instant_crash_support_is_distinct_from_half_open_calendar_support() {
         let mut bundle = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();

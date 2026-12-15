@@ -10,6 +10,7 @@ pub mod contracts;
 pub mod corridor_analysis;
 pub mod corridor_contracts;
 pub mod corridor_import;
+pub mod corridor_report;
 pub mod covariates;
 pub mod coverage;
 pub mod geography;

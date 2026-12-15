@@ -1,0 +1,66 @@
+{
+  "track_id": "track_03_emergency_corridors_20261214",
+  "type": "feature",
+  "status": "archived",
+  "created_at": "2026-12-14T13:57:00Z",
+  "updated_at": "2026-12-15",
+  "description": "Emergency road corridors and acute-care vulnerability",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-00",
+    "TRACK-02-PR-2"
+  ],
+  "owners": [],
+  "decisions": [
+    "GATE-ARCH-01"
+  ],
+  "verification": {
+    "status": "all_four_slices_and_final_review_verified",
+    "evidence": [
+      "../../verification/track-03/p1-contracts.json",
+      "../../verification/track-03/p1-review-fix.json",
+      "../../verification/track-03/p2-crash-import.json",
+      "../../verification/track-03/p3-corridor-analysis.json",
+      "../../verification/track-03/p3-capability-review-fix.json",
+      "../../verification/track-03/p4-report-build.json",
+      "../../verification/track-03/p4-report-native.json",
+      "../../verification/track-03/p4-six-scenario-report.json",
+      "../../verification/track-03-archive-review.json",
+      "../../verification/track-03/p4-corridor-report.json"
+    ]
+  },
+  "display_id": "TRACK-03",
+  "gap_id": "GAP-03",
+  "planned_pr_count": 4,
+  "architecture_status": "approved",
+  "implementation_started": true,
+  "foundation_handoff": {
+    "status": "completed",
+    "date_local": "2026-12-15",
+    "evidence": "../../verification/track-00-source-availability.json",
+    "analytical_implementation_started": true
+  },
+  "implementation_authorization": "User requested complete Track 03 using conductor-implement on 15 December 2026.",
+  "review_and_archive_authorization": "User requested formal Track03 review, fixes and archival after completion, followed by Track04 implementation.",
+  "review_closeout": {
+    "status": "passed_and_archived",
+    "archive_performed": true,
+    "final_code_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+    "final_binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+    "final_completion_receipt": "../../verification/track-03-completion.json",
+    "final_review_receipt": "../../verification/track-03-archive-review.json",
+    "archive_relocation_receipt": "../../verification/track-03-archive-relocation.json",
+    "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
+    "receiving_delivery_status": "pending_root_record"
+  },
+  "archived_at": "2026-12-15",
+  "archive_review_status": "passed",
+  "completed_slices": [
+    "TRACK-03-PR-1",
+    "TRACK-03-PR-2",
+    "TRACK-03-PR-3",
+    "TRACK-03-PR-4"
+  ]
+}

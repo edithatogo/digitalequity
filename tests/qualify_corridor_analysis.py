@@ -142,15 +142,20 @@ class Qualification(SharedQualification):
         return {"source_id": source_id, "tables": tables,
                 "source_dep": {"path": str(bundle), "sha256": sha(bundle)}}
 
-    def cohort(self, label, edit=None, reverse=False, durations=(1200, 2700, None)):
-        cohort = self.source_bundle(label, edit, reverse)
+    def cohort(self, label, edit=None, reverse=False, durations=(1200, 2700, None),
+               source=None, route_scenario="baseline"):
+        if source is not None:
+            assert edit is None and not reverse, "shared cohort must retain identical source bytes"
+            cohort = copy.deepcopy(source)
+        else:
+            cohort = self.source_bundle(label, edit, reverse)
         routes = []
         for road in cohort["tables"]["road_edge"]["rows"]:
             if road["edge_id"].endswith("REVERSE"):
                 continue
             duration = dict(zip(("EDGE-A", "EDGE-B", "EDGE-C"), durations)).get(road["edge_id"], 2700)
             row = copy.deepcopy(self.base["tables"]["route_time"]["rows"][0])
-            row.update(graph_version=GRAPH, profile_hash=PROFILE, scenario_id="baseline",
+            row.update(graph_version=GRAPH, profile_hash=PROFILE, scenario_id=route_scenario,
                        origin_id=road["edge_id"], facility_id=FACILITY, facility_version=VERSION,
                        duration_s=duration, duration_s_status="estimated" if duration is not None else "not_applicable",
                        distance_m=1000 if duration is not None else None,
@@ -163,6 +168,7 @@ class Qualification(SharedQualification):
         if reverse:
             routes.reverse()
         cohort["route_dep"] = self.canonical("analysis-" + label + "-routes", "route_time", routes, [cohort["source_dep"]])
+        cohort["route_scenario"] = route_scenario
         return cohort
 
     def parameters(self, cohort, scenario):
@@ -184,7 +190,7 @@ class Qualification(SharedQualification):
                 "allowed_severity_classes": ["fatal", "hospitalisation"], "allow_provisional": True,
                 "temporal_alignment": "synthetic_same_period",
                 "route": {"mode": "constant_synthetic", "graph_version": GRAPH, "profile_hash": PROFILE,
-                          "scenario_id": "baseline", "max_snap_distance_m": 100.0}}
+                          "scenario_id": cohort["route_scenario"], "max_snap_distance_m": 100.0}}
 
     @staticmethod
     def coverage_inputs(rows):
@@ -241,7 +247,8 @@ class Qualification(SharedQualification):
 
     def synthetic(self):
         baseline = self.cohort("baseline")
-        higher = self.cohort("sixty-five", durations=(1200, 3900, None))
+        higher = self.cohort("sixty-five", durations=(1200, 3900, None),
+                             source=baseline, route_scenario="sixty-five")
         p0 = self.parameters(baseline, "baseline")
         p65 = self.parameters(higher, "sixty-five")
         protocol = self.protocol("baseline-and-sensitivity-frozen", [p0, p65])

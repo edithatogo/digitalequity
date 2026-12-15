@@ -1,0 +1,71 @@
+{
+  "track_id": "TRACK-03",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "archived": true,
+  "archive_directory": "conductor/archive/track_03_emergency_corridors_20261214",
+  "review": {
+    "path": "conductor/verification/track-03-archive-review.json",
+    "sha256": "cf6e6e546b03cdac9d19e9f5191af46e497db5230d8915b0ea8b41415f7406dd"
+  },
+  "final_report_code_commit": "e8bc478e67b50734232c57ea9603b36f589ffa4e",
+  "final_report_binary_sha256": "217c54d189363f7cf6685e878326daeacc84e33b693d040a8da84ac447d08bd8",
+  "phase_receipts": [
+    {
+      "path": "conductor/verification/track-03/p1-contracts.json",
+      "sha256": "0759f480645938c603572e1cf4fe40c92a558f80833169647df146b0e0acdedf"
+    },
+    {
+      "path": "conductor/verification/track-03/p2-crash-import.json",
+      "sha256": "808422e076e2fead6e9ed2b18990d1028e2034eb1f0557d819534c52015867f0"
+    },
+    {
+      "path": "conductor/verification/track-03/p3-corridor-analysis.json",
+      "sha256": "384734b9e7fe11b6f1fe8c686e1e8ff1cc6efbb319e825ab149f01ee62752592"
+    },
+    {
+      "path": "conductor/verification/track-03/p4-corridor-report.json",
+      "sha256": "a386233da4d199323affb3c60b723673e9f8e99f80986e9f6e320557a3f49bd6"
+    }
+  ],
+  "verified_boundaries": {
+    "final_rust_tests": 121,
+    "final_native_report_checks": 19,
+    "public_scenarios": 6,
+    "historical_native_import_checks": 49,
+    "historical_native_analysis_checks": 23,
+    "focused_review_checks": 6,
+    "shared_routing_regressions": 8,
+    "all_four_findings_closed": true
+  },
+  "public_scope": {
+    "crash_records": 435,
+    "records_with_geometry": 435,
+    "distinct_crash_coordinate_pairs": 408,
+    "baseline_physical_road_length_m": 61678.46896398131,
+    "baseline_matched": 6,
+    "baseline_ambiguous": 49,
+    "baseline_outside_tolerance": 206,
+    "baseline_excluded": 174,
+    "coverage": "all_selected_support_unknown",
+    "traffic_rates": null
+  },
+  "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
+  "rights_scope": "local_review; no redistribution permission or publication implied",
+  "delivery": {
+    "status": "local_complete_receiving_final_PR_pending",
+    "previous_slices": {
+      "P1": 10,
+      "P2": 11,
+      "P3": 12
+    },
+    "final_delivery_evidence": "Exact receiving PR head, tree and CI will be recorded after repository delivery."
+  },
+  "evidence_storage": {
+    "public_archive": "digitalequity-track03-public-qualification-evidence.tar.gz",
+    "public_archive_sha256": "6096b90d04d34dd7fa0d4d7b0a30c17759a1aee8ec4157e3fe1b3c3d0de0c424",
+    "development_archive": "digitalequity-track03-report-development-evidence.tar.gz",
+    "development_archive_sha256": "6709d69b09fce8d0f71e57639123cf9550eb28086834bb417a1b3c740c06ba8b",
+    "restore_rule": "Verified archives are saved in the user Library. Restore removed relative paths before future ancestor verification. Successful native report/manifest verification preceded storage relocation."
+  }
+}

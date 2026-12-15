@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01 and TRACK-02 are in the [archive](./archive/index.md). TRACK-03 is in progress; TRACK-04–06 remain planned. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02 and TRACK-03 are in the [archive](./archive/index.md). TRACK-04 is in progress; TRACK-05–06 remain planned. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -8,19 +8,11 @@ The canonical dependency graph and all 33 planned execution slices are in [stack
 
 ---
 
-## [~] Track: TRACK-03 — Emergency road corridors and acute-care vulnerability
-
-*Link: [./tracks/track_03_emergency_corridors_20261214/index.md](./tracks/track_03_emergency_corridors_20261214/index.md)*
-
-Mapping: GAP-03. Planned PRs: 4. Dependencies: TRACK-00, TRACK-02-PR-2. Status: **[~] In progress — contract-first bounded Queensland corridor implementation**.
-
----
-
-## [ ] Track: TRACK-04 — Hazards, infrastructure resilience and care continuity
+## [~] Track: TRACK-04 — Hazards, infrastructure resilience and care continuity
 
 *Link: [./tracks/track_04_disaster_continuity_20261214/index.md](./tracks/track_04_disaster_continuity_20261214/index.md)*
 
-Mapping: GAP-04. Planned PRs: 4. Dependencies: TRACK-00, TRACK-02-PR-2. Status: **[ ] Planned**.
+Mapping: GAP-04. Planned PRs: 4. Dependencies: TRACK-00, TRACK-02-PR-2. Status: **[~] In progress — bounded hazard and continuity implementation**.
 
 ---
 

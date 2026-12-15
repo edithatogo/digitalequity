@@ -1,0 +1,27 @@
+{
+  "track_id": "TRACK-03",
+  "date_local": "2026-12-15",
+  "status": "archived",
+  "review": "conductor/verification/track-03-archive-review.json",
+  "review_sha256": "cf6e6e546b03cdac9d19e9f5191af46e497db5230d8915b0ea8b41415f7406dd",
+  "original_directory": "conductor/tracks/track_03_emergency_corridors_20261214",
+  "archive_directory": "conductor/archive/track_03_emergency_corridors_20261214",
+  "original_file_sha256": {
+    "plan.md": "f1f2d9b3cafc62ba8391a3c013fc60b1afb8f838c8d3ca65cc4bed5603259780",
+    "metadata.json": "53f546109d018583b2044935dc7cc22f52aab0e03ccba29bc8b37680bd091238",
+    "spec.md": "f26530c5bc9ac1b9c5d685cf80153bb0471f66b870db69f58aa4c464875fc1aa",
+    "index.md": "6a26f2a1d9e17261b74668c334c1b29e91dd953eac550b12f955bd5463cf02ba"
+  },
+  "archived_file_sha256": {
+    "plan.md": "5133f3bb36bdef7e2f28a908ae4f49ebf986e32d32ac11f0c6a171461f85ca3c",
+    "metadata.json": "061c076d1500b094abbaa2a37b0eddfbb9b693f8187bc0f5a40f273bfcb5e188",
+    "follow-ons.md": "e1570ad33f84d0028a9f43f6f140d66135386196739e3bbc7de56b6e27f30f3a",
+    "spec.md": "ce268360c489e88c9464fb75e3393721f712aac7c5281834d19008e76b1f0ce3",
+    "index.md": "505430f0bd839f4721e52a02e047b366464f93c6c82c85bb2dbe4f5136571bb7"
+  },
+  "preserved_receipt_count": 76,
+  "historical_receipts_unchanged": true,
+  "execution_slices_remain_completed": true,
+  "compatibility_locator": null,
+  "delivery_status": "Exact receiving PR and checks recorded separately."
+}

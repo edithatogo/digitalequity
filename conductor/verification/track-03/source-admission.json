@@ -1,0 +1,322 @@
+{
+  "metadata_version": "1",
+  "track": "TRACK-03",
+  "scope": "Repository-safe source admission metadata; raw records, source pages and terms snapshots remain outside Git. These notes do not replace accepted implementation, run-manifest or report receipts.",
+  "preservation_path_basis": "Relative to the separately preserved workspace/evidence collection, not repository paths.",
+  "acquisition_count_definition": "One analytical crash response and two admitted official capability documents. Supporting metadata, dictionary, count/terminal proofs and terms are evidence objects, not additional analytical releases; the capability mapping is a separately identified prepared derivative.",
+  "sources": [
+    {
+      "source_id": "QTM_CRASHES",
+      "source_release_id": "QTM_CRASHES_CAIRNS2025_d4b608c1bd0069dd",
+      "publisher": "The State of Queensland (Department of Transport and Main Roads)",
+      "landing_url": "https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads",
+      "evidence_url": "https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads/resource/e88943c0-5968-4972-a15f-38e120d72ec0",
+      "retrieved_at": "2026-12-15T06:08:34.032733Z",
+      "release_label": "rqC46393- November 2026; resource e88943c0-5968-4972-a15f-38e120d72ec0; complete returned Cairns Region/2025 filter",
+      "sha256": "d4b608c1bd0069dd7c21c98682e9571c4778f3e8a62c709d9fbd37f1766f8303",
+      "source_crs": "EPSG:7844",
+      "native_geography": "Source LGA label Cairns Region; point coordinates in declared GDA2020; source LGA/SA-name boundary vintage unspecified",
+      "native_resolution": "One deidentified reported crash, month-grain temporal support; long decimal coordinate strings do not establish positional accuracy",
+      "licence_name": "Creative Commons Attribution4.0 International (resource-specific)",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "terms_sha256": "b5489d78dac0cca65024a25c6957fcc9c0301c10efbc06f1dd5e7d7a47236755",
+      "attribution": "Source: The State of Queensland (Department of Transport and Main Roads), Road crash locations, rqC46393- November 2026. Selected Cairns Region crashes for2025. CC BY4.0; selection and any transformations must be identified. No endorsement implied.",
+      "receipt_status": "verified_asset",
+      "analysis_eligibility": "eligible",
+      "access_status": "public_api",
+      "reuse_status": "permitted",
+      "redistribution_status": "permitted",
+      "admission": "Bounded public reported-crash burden input; not a national or all-crashes census.",
+      "request": {
+        "resource_id": "e88943c0-5968-4972-a15f-38e120d72ec0",
+        "filters": {
+          "Crash_Year": "2025",
+          "Loc_Local_Government_Area": "Cairns Region"
+        },
+        "sort": "_id asc",
+        "limit": 500,
+        "offsets": [
+          0,
+          500
+        ],
+        "rows": 435,
+        "nonempty_data_pages": 1,
+        "terminal_empty_page_preserved": true,
+        "selection_uses_LGA_not_coordinate_bbox": true
+      },
+      "native_schema": {
+        "format": "CKAN datastore_search JSON",
+        "row_pointer": "/result/records",
+        "publisher_fields": 52,
+        "CKAN_auxiliary_fields": [
+          "_id"
+        ],
+        "total_returned_fields": 53,
+        "identity_field": "Crash_Ref_Number",
+        "identity_policy": "Preserve exact text with source_release_id; _id is an API paging field, not the crash identity. Duplicate coordinates do not identify duplicates.",
+        "distinct_crash_ids": 435,
+        "distinct_coordinate_pairs": 408,
+        "missing_coordinate_rows_in_acquired_cohort": 0
+      },
+      "time_and_revision": {
+        "source_resource_start_inclusive": "2001-01-01",
+        "source_resource_fatal_nonfatal_end_inclusive": "2025-12-31",
+        "source_resource_fatal_nonfatal_end_exclusive": "2026-01-01",
+        "source_resource_property_damage_end_inclusive": "2010-12-31",
+        "publisher_full_characteristics_fatal_to_inclusive": "2026-06-30",
+        "publisher_full_characteristics_nonfatal_to_inclusive": "2026-01-31",
+        "date_bound_interpretation": "Publisher uses to and calendar dates. Inclusive named end dates are retained; exclusive next-date bounds are a declared normalisation, not a source incident time.",
+        "selection_calendar_start_inclusive": "2025-01-01",
+        "selection_calendar_end_exclusive": "2026-01-01",
+        "within_reportable_window": true,
+        "within_reportable_window_means_finalised": false,
+        "publisher_revision_warning": "Events within the last12months are preliminary; investigation can take up to1year. No per-row preliminary/final flag is supplied.",
+        "selected_revision_policy": "Preserve provisional/revision-possible source state for this snapshot. Do not mark all2025 rows final solely from the nonfatal cutoff.",
+        "publisher_resource_last_modified_raw": "2026-11-17T22:31:10.684052",
+        "publisher_resource_metadata_modified_raw": "2026-11-17T22:59:41.738969",
+        "publisher_package_metadata_modified_raw": "2026-11-18T01:57:15.797873",
+        "publisher_timestamp_timezone": "Not encoded in these raw metadata strings; not assumed UTC. Landing page displays18November2026.",
+        "observed_source_years": [
+          2001,
+          2002,
+          2003,
+          2004,
+          2005,
+          2006,
+          2007,
+          2008,
+          2009,
+          2010,
+          2011,
+          2012,
+          2013,
+          2014,
+          2015,
+          2016,
+          2017,
+          2018,
+          2019,
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025
+        ]
+      },
+      "canonical_time_policy": {
+        "basis": "calendar_month_envelope_utc_encoding_not_incident_time",
+        "source_timezone": null,
+        "incident_day_and_timestamp_supplied": false,
+        "weekday_and_hour": "Preserve source context separately; never reconstruct an incident day."
+      },
+      "spatial_policy": {
+        "source_datum": "GDA2020 / EPSG:7844",
+        "coordinate_accuracy_m": null,
+        "coordinate_accuracy_status": "unknown",
+        "source_administrative_labels": "Names only; no canonical code/vintage assignment without separately qualified boundaries.",
+        "missing_location_policy": "Retain missing/invalid/unpaired coordinates as explicit nonspatial evidence; never (0,0). Unknown-LGA records cannot be assigned to this cohort."
+      },
+      "observed_cohort_counts": {
+        "reported_crashes": 435,
+        "severity": {
+          "fatal": 5,
+          "hospitalisation": 256,
+          "medical_treatment": 117,
+          "minor_injury": 57
+        },
+        "fatalities": 5,
+        "hospitalised_casualties": 301,
+        "total_casualties": 557
+      },
+      "measure_limits": [
+        "Fatality is publisher-defined death within 30 days.",
+        "Hospitalised casualties means people sent to hospital in the source definition, not verified admission or a harmonised serious-injury measure.",
+        "Observed zero counts stay observed zero; no qualified -9 meaning was established and none appears in this slice.",
+        "Property-damage-only reporting ends after 2010.",
+        "No vehicle-kilometre/exposure denominator, causal road-risk estimate, emergency-call success or ambulance/retrieval response time is supplied.",
+        "Within-reporting-cutoff does not mean final; revision-possible source status remains explicit."
+      ],
+      "qualification": {
+        "scope": "source acquisition, schema, rights, count and completeness qualification",
+        "checks_passed": 29,
+        "production_acceptance_is_separate": true
+      },
+      "preserved_artifacts": [
+        {
+          "preservation_path": "track03-sources/qld-crashes/cairns-2025-page-000.json",
+          "sha256": "d4b608c1bd0069dd7c21c98682e9571c4778f3e8a62c709d9fbd37f1766f8303",
+          "bytes": 795697
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/cairns-2025-page-001-terminal.json",
+          "sha256": "61183887153cfaf051bb2825fc2799a96059bc2ac819d50efaf76d65767b28ab",
+          "bytes": 11570
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/source-receipt.json",
+          "sha256": "3f7354547e3e314fe1a5948b86a3a85079fb6a8924b350574d99008046e13293",
+          "bytes": 3708
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/terms-snapshot.json",
+          "sha256": "b5489d78dac0cca65024a25c6957fcc9c0301c10efbc06f1dd5e7d7a47236755",
+          "bytes": 203649
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/native-data-dictionary.json",
+          "sha256": "4f9a008e524f9daa70b5ffd3b8c21fa3bf600c85dd903b97f89c00ebab2d8385",
+          "bytes": 14406
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/native-response.schema.json",
+          "sha256": "fbe8dc4c1a0d1836a4230bd576c5fcc20aba51d7ba4d2b41b127609fe7af6b63",
+          "bytes": 30053
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/temporal-and-completeness.json",
+          "sha256": "f411c38cf7d4ea6f43ffcf803f4b3ed82a7c7683dd258fc06162f8a306658d0c",
+          "bytes": 1753
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/qualification.json",
+          "sha256": "15c42c45d6ee762f5f439d0ac36c35d9f3bdfa06dcf0980664d15f9d23aefe2f",
+          "bytes": 9189
+        },
+        {
+          "preservation_path": "track03-sources/qld-crashes/adapter-handoff.json",
+          "sha256": "7a809cc8704698b36c79a5df2670664d11211dbb215584851b0a08833e61ae46",
+          "bytes": 11823
+        }
+      ]
+    },
+    {
+      "source_id": "QLD_CHHHS_CAIRNS_EMERGENCY",
+      "source_release_id": "QLD_CHHHS_CAIRNS_ED_9f096943befb132e",
+      "publisher": "The State of Queensland (Queensland Health), Cairns and Hinterland Hospital and Health Service",
+      "landing_url": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-hospital",
+      "evidence_url": "https://www.cairns-hinterland.health.qld.gov.au/patients-and-visitors/going-to-hospital/emergency-department",
+      "retrieved_at": "2026-12-15T06:05:26.123183Z",
+      "release_label": "Cairns Hospital public page; document modified2026-11-04T09:23:52+10:00; exact acquired snapshot",
+      "sha256": "9f096943befb132eac9a40d1b7282ed9e0e828843362dac9f922762d80220ea0",
+      "source_crs": null,
+      "native_geography": "One explicitly named hospital at165The Esplanade, Cairns North; nonspatial service evidence",
+      "native_resolution": "Published emergency-department and24-hour opening statement; no operational staffing, trauma-level, entrance or response-time measurement",
+      "licence_name": "Creative Commons Attribution-NoDerivatives4.0 International (Queensland Health default; exceptions retained)",
+      "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+      "terms_sha256": "48ea1f5d192ddbca34c58e6aa9f384ecaff1128b56d9199bc1adacae51cafb96",
+      "attribution": "Source: The State of Queensland (Queensland Health), Cairns and Hinterland Hospital and Health Service, Cairns Hospital public page, document modified4November2026, captured15December2026. CC BY-ND4.0 and publisher exceptions retained. No endorsement implied.",
+      "receipt_status": "verified_asset",
+      "analysis_eligibility": "eligible",
+      "access_status": "public_metadata",
+      "reuse_status": "permitted",
+      "redistribution_status": "conditional",
+      "admission": "Published emergency-department presence and opening-hours statement for one exact hospital version; local documented-service filtering only.",
+      "facility_binding": {
+        "facility_id": "AIHW_MYHOSPITALS:H0494",
+        "facility_version": "care_v1_b9707d0be5a4ca3c643950c0f966d28235e20bebaf32f0e053accd8f66250a3c",
+        "facility_source_facility_id": "H0494",
+        "facility_source_location_id": "QSPATIAL:111001000002061"
+      },
+      "source_document_issued_at": "2026-11-04T09:23:49+10:00",
+      "source_document_modified_at": "2026-11-04T09:23:52+10:00",
+      "evidence_retrieved_at": "2026-12-15T06:05:26.123183Z",
+      "capability": "emergency_department",
+      "capability_status": "documented",
+      "published_24_hour_opening_statement": true,
+      "retrospective_2025_capability_verified": false,
+      "operational_verification_status": "unknown",
+      "entrance_verification_status": "unknown",
+      "limits": [
+        "actual staffing or bed/trauma capacity",
+        "clinical readiness or specialty availability",
+        "verified emergency entrance",
+        "ambulance dispatch, travel speed or response time",
+        "retrospective service validity throughout2025",
+        "emergency-call success",
+        "national facility completeness",
+        "The inherited QSpatial point is a modelled point on hospital grounds, not an emergency entrance.",
+        "Document issue/modification/retrieval dates are not facility verification dates or an operational validity interval.",
+        "Any join to 2025 crash burden must declare the 2026 documentation vintage."
+      ],
+      "rights_policy": "Underlying Queensland Health CC BY-ND 4.0 and exceptions are retained; redistribution is conditional. Do not relabel as CC BY 4.0 or assume the local factual mapping grants broader redistribution rights.",
+      "prepared_capability": {
+        "source_id": "CURATED_CAIRNS_EMERGENCY_CAPABILITY",
+        "source_release_id": "CURATED_CAIRNS_ED_CAPABILITY_5c70d094e07a9a78",
+        "publisher": "Digital Health Equity project; exact official Queensland Health service evidence",
+        "landing_url": "https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-hospital",
+        "evidence_url": "https://www.cairns-hinterland.health.qld.gov.au/patients-and-visitors/going-to-hospital/emergency-department",
+        "retrieved_at": "2026-12-15T06:05:26.123183Z",
+        "release_label": "Prepared bounded documented-service capability receipt, bound to the exact inherited facility and official source hashes",
+        "sha256": "5c70d094e07a9a78fd3e5005160bc6c8f2f7595679608be06c60bd946f78deb5",
+        "source_crs": null,
+        "native_geography": "One explicitly named hospital at165The Esplanade, Cairns North; nonspatial service evidence",
+        "native_resolution": "One reviewed hospital-version capability claim; nonspatial prepared derivative",
+        "licence_name": "Prepared local factual capability mapping; underlying Queensland Health CC BY-ND4.0 and exceptions retained",
+        "licence_url": "https://creativecommons.org/licenses/by-nd/4.0/",
+        "terms_sha256": "48ea1f5d192ddbca34c58e6aa9f384ecaff1128b56d9199bc1adacae51cafb96",
+        "attribution": "Source: The State of Queensland (Queensland Health), Cairns and Hinterland Hospital and Health Service, Cairns Hospital public page, document modified4November2026, captured15December2026. CC BY-ND4.0 and publisher exceptions retained. No endorsement implied.",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "access_status": "public_metadata",
+        "reuse_status": "permitted",
+        "redistribution_status": "conditional"
+      },
+      "qualification": {
+        "scope": "exact official service evidence, rights and facility-version binding",
+        "checks_passed": 14,
+        "raw_evidence_rewritten": false,
+        "clinical_service_geolocation_created": false
+      },
+      "acquisition_count_definition": {
+        "admitted_official_capability_documents": 2,
+        "supporting_terms_documents": 3,
+        "prepared_capability_derivatives": 1,
+        "unadmitted_403_attempts": 1,
+        "unadmitted_attempt_counted_as_acquisition": false
+      },
+      "preserved_artifacts": [
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/cairns-hospital.html",
+          "sha256": "9f096943befb132eac9a40d1b7282ed9e0e828843362dac9f922762d80220ea0",
+          "bytes": 280512
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/emergency-department.html",
+          "sha256": "900758d6459c4c4ec689e5a34144ada34413ede24cbefb5e49e7a17455b554fa",
+          "bytes": 69603
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/source-receipt.json",
+          "sha256": "b389192a82920ed9747201fc58a95433bc03d81a8a59c15df38d5735dacd4579",
+          "bytes": 3368
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/capability-review.json",
+          "sha256": "5c70d094e07a9a78fd3e5005160bc6c8f2f7595679608be06c60bd946f78deb5",
+          "bytes": 3717
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/capability-source-receipt.json",
+          "sha256": "6cc4541732def266ea654b7a7bf769bd57c9f0e65b5acd1b7d44ecb78ad955c5",
+          "bytes": 3286
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/terms-and-evidence-snapshot.json",
+          "sha256": "48ea1f5d192ddbca34c58e6aa9f384ecaff1128b56d9199bc1adacae51cafb96",
+          "bytes": 606952
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/qualification.json",
+          "sha256": "6edc26a75dbdd097b8103d4f6e5039d425e7bdf4ba5ee85c5c5e265da4ec6ebf",
+          "bytes": 5486
+        },
+        {
+          "preservation_path": "track03-sources/cairns-emergency-capability/adapter-handoff.json",
+          "sha256": "d3b7eebe4aa5170a352f7728b26633b61cdc554074773a27674e585281d93f76",
+          "bytes": 1762
+        }
+      ]
+    }
+  ]
+}

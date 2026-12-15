@@ -140,10 +140,10 @@
       "conductor_track_id": "track_03_emergency_corridors_20261214",
       "gap_id": "GAP-03",
       "title": "Emergency road corridors and acute-care vulnerability",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
-      "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
-      "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
+      "status": "archived",
+      "metadata_status": "completed",
+      "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
+      "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "pr_ids": [
         "TRACK-03-PR-1",
         "TRACK-03-PR-2",
@@ -152,31 +152,37 @@
       ],
       "source_ids": [
         "ACCC_MIR",
+        "ACMA_EMERGENCY_OUTAGES",
+        "ACMA_RRL_LICENSE",
+        "BITRE_ARDD",
         "CARRIER_TIER_MAPS",
+        "CURATED_CAIRNS_EMERGENCY_CAPABILITY",
+        "GA_HEALTHDIRECT_DEPRECATED",
         "GA_NHSD_LEGACY",
+        "INFRA_EMERGENCY_CALLING",
+        "INFRA_MBSP_CATALOGUE",
         "INFRA_MBSP_LAYER",
         "INFRA_MBSP_PROGRAMME",
-        "INFRA_MBSP_CATALOGUE",
         "INFRA_RRAMP",
-        "ACMA_RRL_LICENSE",
-        "RFNSA_PORTAL",
-        "BITRE_ARDD",
-        "QTM_CRASHES",
-        "VIC_CRASHES",
         "QLD_EMERGENCY_FACILITIES",
+        "QTM_CRASHES",
         "RFDS_RETRIEVAL",
-        "INFRA_EMERGENCY_CALLING",
-        "ACMA_EMERGENCY_OUTAGES",
-        "GA_HEALTHDIRECT_DEPRECATED"
-      ]
+        "RFNSA_PORTAL",
+        "VIC_CRASHES"
+      ],
+      "completion_evidence": "verification/track-03-completion.json",
+      "archive_review": "verification/track-03-archive-review.json",
+      "archive_review_status": "passed",
+      "archived_at": "2026-12-15",
+      "scope": "Bounded Queensland crash admission, native emergency-corridor analysis and local aggregate reports; external scientific and operational validation remain separate."
     },
     {
       "id": "TRACK-04",
       "conductor_track_id": "track_04_disaster_continuity_20261214",
       "gap_id": "GAP-04",
       "title": "Hazards, infrastructure resilience and care continuity",
-      "status": "planned",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_04_disaster_continuity_20261214/spec.md",
       "plan_path": "tracks/track_04_disaster_continuity_20261214/plan.md",
       "pr_ids": [
@@ -672,9 +678,9 @@
         "GATE-ARCH-01",
         "TRACK-00-PR-1"
       ],
-      "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
-      "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_03_emergency_corridors_20261214/plan.md \u2014 1 \u2014 TRACK-03-PR-1: Output contracts and synthetic fixture",
+      "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
+      "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 1 \u2014 TRACK-03-PR-1: Output contracts and synthetic fixture",
       "proposed_cli": [
         "dhe corridor validate-contracts --fixture emergency-corridor-small"
       ],
@@ -693,9 +699,9 @@
         "TRACK-00-PR-2",
         "TRACK-00-PR-3"
       ],
-      "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
-      "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_03_emergency_corridors_20261214/plan.md \u2014 2 \u2014 TRACK-03-PR-2: Bounded, licensed crash-source imports",
+      "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
+      "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 2 \u2014 TRACK-03-PR-2: Bounded, licensed crash-source imports",
       "proposed_cli": [
         "dhe corridor import-crashes --source qtm --release <receipt> --area-type <type> --area-code <code> --geography-version <version>"
       ],
@@ -720,9 +726,9 @@
         "TRACK-00-PR-9",
         "TRACK-02-PR-2"
       ],
-      "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
-      "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_03_emergency_corridors_20261214/plan.md \u2014 3 \u2014 TRACK-03-PR-3: Corridor intersections and ground-care access",
+      "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
+      "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 3 \u2014 TRACK-03-PR-3: Corridor intersections and ground-care access",
       "proposed_cli": [
         "dhe corridor analyse --area-type <type> --area-code <code> --geography-version <version> --window <period> --threshold-minutes 30,60 --inputs <manifest>"
       ],
@@ -735,16 +741,21 @@
       "id": "TRACK-03-PR-4",
       "track_id": "TRACK-03",
       "title": "TRACK-03-PR-4: Uncertainty, validation and CLI report",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-03-PR-3"
       ],
-      "plan_path": "tracks/track_03_emergency_corridors_20261214/plan.md",
-      "spec_path": "tracks/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "tracks/track_03_emergency_corridors_20261214/plan.md \u2014 4 \u2014 TRACK-03-PR-4: Uncertainty, validation and CLI report",
+      "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
+      "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 4 \u2014 TRACK-03-PR-4: Uncertainty, validation and CLI report",
       "proposed_cli": [
         "dhe corridor validate --run <run-id>",
         "dhe corridor report --run <run-id> --format markdown,json"
+      ],
+      "verification": "verification/track-03/p4-corridor-report.json",
+      "implemented_cli": [
+        "dhe --offline corridor report --job <job.json> --output <new-directory>",
+        "dhe --offline manifest verify --input <manifest.json>"
       ]
     },
     {

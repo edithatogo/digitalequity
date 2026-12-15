@@ -535,6 +535,10 @@ pub fn validate(bundle: &Value) -> Result<()> {
     for event in events.values() {
         check_event(event, &sources, &runs)?;
     }
+    let road_keys: BTreeSet<_> = rows(bundle, "road_edge")
+        .iter()
+        .map(|row| (text(row, "graph_version"), text(row, "edge_id")))
+        .collect();
     let mut assigned = BTreeSet::new();
     let mut parents: BTreeMap<Vec<String>, Vec<&Value>> = BTreeMap::new();
     let mut physical_aliases: BTreeMap<Vec<String>, &str> = BTreeMap::new();
@@ -557,10 +561,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
         for alias in array(row, "parent_edge_aliases") {
             let alias = alias.as_str().unwrap();
             ensure!(
-                rows(bundle, "road_edge")
-                    .iter()
-                    .any(|edge| edge["graph_version"] == row["graph_version"]
-                        && edge["edge_id"] == alias),
+                road_keys.contains(&(text(row, "graph_version"), alias)),
                 "physical alias is not in the admitted graph"
             );
             let mut identity = controls(row);
