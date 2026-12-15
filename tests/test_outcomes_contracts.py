@@ -223,6 +223,10 @@ def errors(bundle):
             require(row["n_units"] <= len(unique_units), "repeated rows cannot inflate unit count")
         if row["n_clusters"] is not None and row["n_units"] is not None:
             require(row["n_clusters"] <= row["n_units"], "cluster count exceeds units")
+        exposure_rows = [r for r in tables.get("exposure_panel", []) if all(r[k] == d[k] for k in ("area_type", "geography_version", "network_scope_id", "exposure_definition_version"))]
+        cohorts = {r["treatment_cohort_id"] for r in exposure_rows if r["treatment_cohort_id"] is not None}
+        if row["n_cohorts"] is not None:
+            require(row["n_cohorts"] <= len(cohorts), "repeated exposure rows cannot inflate cohort count")
         if d["qualification_kind"] == "production":
             require(d["minimum_pre_periods"] >= 3 and d["minimum_post_periods"] >= 2, "production windows cannot inherit toy qualification")
         if row["assessment_status"] != "identified_under_assumptions":
@@ -260,6 +264,27 @@ class OutcomesContracts(unittest.TestCase):
         catalogue = read(ROOT / "contracts/track-06/0.1.0/catalogue.json")["tables"]
         self.assertEqual(set(catalogue), set(OWNED))
         self.assertTrue(all("geometry_type" not in row for row in catalogue.values()))
+
+    def test_integral_decimal_period_counts_have_integer_semantics(self):
+        design = self.row("run_manifest")["parameters"]["outcomes_contracts"]["designs"][0]["definition"]
+        design.update(minimum_pre_periods=3.0, minimum_post_periods=2.0)
+        self.accepted()
+
+    def test_integral_decimal_support_counts_have_integer_semantics(self):
+        self.row("event_study_estimate").update(n_units=3.0, n_clusters=3.0, n_cohorts=2.0)
+        self.accepted()
+
+    def test_integral_decimal_units_cannot_bypass_support_bound(self):
+        self.row("event_study_estimate")["n_units"] = 1000.0
+        self.rejected()
+
+    def test_integral_decimal_clusters_cannot_bypass_support_bound(self):
+        self.row("event_study_estimate")["n_clusters"] = 4.0
+        self.rejected()
+
+    def test_integral_decimal_cohorts_cannot_bypass_support_bound(self):
+        self.row("event_study_estimate")["n_cohorts"] = 3.0
+        self.rejected()
 
     def test_each_nullable_numeric_has_its_own_status(self):
         row = self.row("outcome_panel")

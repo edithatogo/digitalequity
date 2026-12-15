@@ -199,9 +199,16 @@ fn manifest_support<'a>(
             "outcome design must bind the external input bytes"
         );
         if definition["qualification_kind"] == "production" {
+            // JSON Schema integer includes decimal/exponent tokens such as
+            // 3.0. These bounds are numerical comparisons, not Rust-token casts.
+            let pre = definition["minimum_pre_periods"]
+                .as_f64()
+                .context("minimum pre-period count is not numerical")?;
+            let post = definition["minimum_post_periods"]
+                .as_f64()
+                .context("minimum post-period count is not numerical")?;
             ensure!(
-                definition["minimum_pre_periods"].as_u64().unwrap() >= 3
-                    && definition["minimum_post_periods"].as_u64().unwrap() >= 2,
+                pre >= 3.0 && post >= 2.0,
                 "production design requires at least three pre and two post periods"
             );
         }
@@ -592,13 +599,16 @@ fn validate_estimate(
         .iter()
         .map(|candidate| AREA.map(|field| text(candidate, field)))
         .collect();
-    if let Some(count) = row["n_units"].as_u64() {
+    // Schema has already required nonnegative integral values. Comparing as
+    // f64 preserves 3 and 3.0 admission equally; accepted counts are bounded by
+    // the actual finite in-memory unit/cohort sets below.
+    if let Some(count) = row["n_units"].as_f64() {
         ensure!(
-            count <= units.len() as u64,
+            count <= units.len() as f64,
             "repeated outcome rows cannot inflate unit count"
         );
     }
-    if let (Some(clusters), Some(units)) = (row["n_clusters"].as_u64(), row["n_units"].as_u64()) {
+    if let (Some(clusters), Some(units)) = (row["n_clusters"].as_f64(), row["n_units"].as_f64()) {
         ensure!(
             clusters <= units,
             "cluster count exceeds independent unit count"
@@ -621,9 +631,9 @@ fn validate_estimate(
         .iter()
         .filter_map(|candidate| candidate["treatment_cohort_id"].as_str())
         .collect();
-    if let Some(count) = row["n_cohorts"].as_u64() {
+    if let Some(count) = row["n_cohorts"].as_f64() {
         ensure!(
-            count <= cohorts.len() as u64,
+            count <= cohorts.len() as f64,
             "repeated exposure rows cannot inflate cohort count"
         );
     }
@@ -688,7 +698,7 @@ fn validate_estimate(
         ensure!(
             ["n_units", "n_clusters", "n_cohorts"]
                 .iter()
-                .all(|field| row[*field].as_u64().is_some_and(|v| v > 0)),
+                .all(|field| row[*field].as_f64().is_some_and(|v| v > 0.0)),
             "identified estimate requires independent support counts"
         );
         ensure!(

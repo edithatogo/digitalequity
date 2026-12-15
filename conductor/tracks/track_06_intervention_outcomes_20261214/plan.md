@@ -13,7 +13,7 @@
 - [x] Task: Phase Verification & Checkpoint — contract review of estimands, nullability and source-licence handling; record reviewed contract version and commit.
 
 
-**Checkpoint:** [P1 qualification](../../verification/track-06/p1-contracts.json), 207 Rust tests and 43 independent Python checks passed. Automated engineering review follows the shared workflow; no human scientific acceptance is asserted.
+**Checkpoint:** [P1 qualification](../../verification/track-06/p1-contracts.json), 207 Rust tests and 43 initial independent Python checks passed. Hosted review then found and fixed integral-decimal admission defects; [the regression](../../verification/track-06/p1-decimal-regression.json) passes 48 Python checks, 46 native decisions and six lexical probes. Automated engineering review follows the shared workflow; no human scientific acceptance is asserted.
 
 ## Phase 2 — TRACK-06-PR-2: Bounded imports and comparable panels
 

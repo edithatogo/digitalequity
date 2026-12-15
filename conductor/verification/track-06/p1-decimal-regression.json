@@ -1,0 +1,397 @@
+{
+  "status": "passed",
+  "scope": "Track 06 contract admission; no estimator or empirical inference",
+  "checkout_commit": "acac65aef915d90b60bc76e8d7b837001b6a2c49",
+  "working_tree_status": " M src/lib.rs\n M src/main.rs\n M src/outcomes_contracts.rs\n M tests/test_outcomes_contracts.py\n?? .github/workflows/outcomes-estimator.yml\n?? docs/outcomes-design.md\n?? docs/outcomes-estimator.md\n?? docs/outcomes-sources.md\n?? requirements-outcomes.txt\n?? src/outcomes_analysis.rs\n?? src/outcomes_import.rs\n?? src/outcomes_panel.rs\n?? src/outcomes_report.rs\n?? tests/outcomes_fixture.py\n?? tests/qualify_outcomes_analysis.py\n?? tests/qualify_outcomes_estimator.py\n?? tests/qualify_outcomes_import.py\n?? tests/qualify_outcomes_report.py\n?? tools/outcomes_estimator.py\n?? tools/outcomes_source_extract.py\n",
+  "qualified_source_hashes": {
+    "src/outcomes_contracts.rs": "2ecff732a1c017c9eef79e61e64617491e964462822d24b4c1e65614a8d519e7",
+    "src/contracts.rs": "1c80478d25eb40b058b5f6271eb59ac07de4958ec7325ed99eb2d076845eabb0",
+    "src/lib.rs": "4d8c4d4a2547157fdec39981acd5c0245d349a9705267507e2b861e5c76b65c5",
+    "src/main.rs": "8b3ddd355af792c80c2178b4b5294229ea02c85e9cc557d583714a56c024b8ec",
+    "tools/check_contracts.py": "3f73315fae1363dddf64eb4d7519c0f11033e20406ce485294fc2c27dcce441a",
+    "tests/test_outcomes_contracts.py": "a3fd4fa8305cff3990a183ae03b1fe1bf3176aaaeeceb421e4a652b8a9766550",
+    "tools/check_outcomes_contracts.py": "6199a91841d2e15b44d386438d8f211401100a1ddcca8d8f66646913f0cb3f33",
+    "contracts/track-06/0.1.0/schema.json": "07a4302353b33691b61becdd69c6eaf4822bd2ad1c6898e892c94b75e91ed183",
+    "contracts/track-06/0.1.0/catalogue.json": "37459ad151a3a5eb90c7218b40088027a65388d29a83590b1e53b61ac1ea14f7",
+    "fixtures/outcomes/minimal.json": "899f33fb39fb22227bd37526faafa7fc30e77d6aefffc2cafd9984632feab469",
+    "fixtures/outcomes/numerical-reference.json": "66f8dfd678551b194bc029c132740200f86513c1ea7796f4dbff0c2bd719470d",
+    "fixtures/outcomes/window-reference.json": "8c0dd94e9ce50365a42ae608074d7e55928fdf86925259138b3d2f64b5137645",
+    "fixtures/outcomes/design.json": "6143d89e0df7c1041e1498090ed97d4572397ad68317b7d63264ce21408c0eb2"
+  },
+  "binary_sha256": "5e2b3ff8ecef7474b50db5ae32d7365491ab029bd4243a4f68436d81ba139bc4",
+  "python_test_count": 48,
+  "native_decision_count": 46,
+  "decisions": [
+    {
+      "test": "__main__.RustOutcomesParity.test_caller_identification_label_is_not_a_producer",
+      "input_sha256": "142cc0c93e0d2ca6d96de881e9ffb30c6e236bb45b17a399056ff80ed2ebe9fb",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"identified estimate requires the actual qualified producer\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_category_only_change_cannot_create_commissioning",
+      "input_sha256": "017109006b613d1382dd6791ec146387f917c670694bd5bd39cf2a850f027a01",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"funding or cartography does not establish commissioning\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_cluster_count_is_bounded_by_independent_units",
+      "input_sha256": "f2c1e94068529f720c5ddab7cff56024b71f4d7da2cda626d99568385fccf58f",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"cluster count exceeds independent unit count\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_cohort_status_cannot_hide_an_observed_identifier",
+      "input_sha256": "1a27ca93633dd53756cc123e0a3f15a25b509cd4770b409ec0e0c2983b48d7e7",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"cohort identity contradicts its status\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_different_subgroups_and_definitions_have_distinct_keys",
+      "input_sha256": "e0e929b163dcadb435757f12bfe927bdab5f8d420bba1353db2031fbd794ce21",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_downscaled_native_support_label_rejects",
+      "input_sha256": "a9f93327e3e085b7fa784dec6a999ea407c8fd718694318506759d88d2b543a9",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome support differs from native geographic key\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_duplicate_manifest_definitions_reject",
+      "input_sha256": "3a19a3c1cf5d53f832ee6865384e541ff354b38f77774cb70dec4c0cf9322c2e",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcomes manifest contract: [{\\\"exposure_definition_version\\\":\\\"synthetic-commissioning-v1\\\",\\\"intensity_maximum\\\":1,\\\"intensity_minimum\\\":0,\\\"intensity_unit\\\":\\\"site_count\\\",\\\"study_end\\\":\\\"2022-01-01T00:00:00Z\\\",\\\"study_start\\\":\\\"2018-01-01T00:00:00Z\\\",\\\"treatment_kind\\\":\\\"commissioning\\\"},{\\\"exposure_definition_version\\\":\\\"synthetic-commissioning-v1\\\",\\\"intensity_maximum\\\":1,\\\"intensity_minimum\\\":0,\\\"intensity_unit\\\":\\\"site_count\\\",\\\"study_end\\\":\\\"2022-01-01T00:00:00Z\\\",\\\"study_start\\\":\\\"2018-01-01T00:00:00Z\\\",\\\"treatment_kind\\\":\\\"commissioning\\\"}] has non-unique elements\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_duplicate_outcome_key_rejects",
+      "input_sha256": "ecda5bdea763a95e7d77428f8949e93b6535fc3a185253d975193db61c6772cf",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome_panel: duplicate primary key\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_each_nullable_numeric_has_its_own_status",
+      "input_sha256": "cbe3cceae823624fc89fde0791ea5f1fefe2e655f067516b1d09b3f71cbc6053",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_each_nullable_numeric_has_its_own_status",
+      "input_sha256": "27d11362a7f97ad5fdcd84e973cd5c6c1845f850dd4f0d25ec57387d469e53c8",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"contract validation: 0 is not of type \\\"null\\\"\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_each_published_interval_bound_retains_its_own_status",
+      "input_sha256": "036296a4023c5ffcf366f37f36e959fcf796fe9e09fac3e5a9548236205157a4",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_empty_or_reversed_window_rejects",
+      "input_sha256": "c45aacb51f76f739c8a248e10310de4895aa890ecf08fd81ec5d7651c6a65cef",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome/exposure reference period must be nonempty\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_estimate_definition_and_subgroup_cannot_drift",
+      "input_sha256": "775e14052f29ed01e5a2a22db5c7d75c6602ffd2c509efaa294b7403218c2dd7",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"estimate identity differs from frozen design: subgroup_id\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_explicit_overlapping_source_windows_are_preserved",
+      "input_sha256": "935029f45078367a3fe4707311f485b866274017875fbf1dda043debd4bbb8ee",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_exposure_cannot_extend_the_frozen_study_window",
+      "input_sha256": "05639604e0d066e22acd588a7aabd2364a5019f2b86c3e037c35d33ff2ff7564",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"exposure period is outside the frozen study window\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_exposure_intensity_obeys_its_definition",
+      "input_sha256": "e8564d8201a54554ac58944271d9c5c4985a0bb861ac162a0088f78833d452c0",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"exposure intensity above admissible range\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_external_design_hash_must_match",
+      "input_sha256": "5316dde6bf57e7e79dbb431bf4d986fa7133ccb0aad7d4e4996701528e35fdc7",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"estimate external design hash mismatch\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_fixture_is_valid_but_does_not_claim_an_effect",
+      "input_sha256": "0764bc79768163a69db8e8fbd8483386d574cc346bd5984012ecc530036841f1",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_fractional_estimated_counts_remain_estimates",
+      "input_sha256": "9d0e409574f19c585172d79d6b013de4cb0f8bef461bf38ded77c0f7a30f53e4",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_fractional_observed_event_counts_reject",
+      "input_sha256": "5c12fa4411a5552f8af1cd43515831a8846a935b40628dd31937f08e970a2309",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"observed outcome count must be integral\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_funding_is_not_an_actual_live_date",
+      "input_sha256": "80471c655cba0edd1229534cf53f3c30449744fb7a51928c3eea598546deed45",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"treatment timing does not retain actual operational evidence\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_hidden_boundary_edition_collision_rejects",
+      "input_sha256": "4add4f7db4e70c2e115436b80197eee5fb66bb057dbeafde66453dc7faa209e8",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome window hides a boundary edition change\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_integral_decimal_clusters_cannot_bypass_support_bound",
+      "input_sha256": "1d4959d4197d65895989f5ea94c627c83f24b09a9a6da0d105e7633c6810689c",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"cluster count exceeds independent unit count\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_integral_decimal_cohorts_cannot_bypass_support_bound",
+      "input_sha256": "ad6a46d70b868b240d306fe430a27826014ec490c7c0cee8202482c7cc88c0be",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"repeated exposure rows cannot inflate cohort count\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_integral_decimal_period_counts_have_integer_semantics",
+      "input_sha256": "d8c34b5a34148a19d9d219918a7609e6868bfe620ec84231bb3703a1ade9148d",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_integral_decimal_support_counts_have_integer_semantics",
+      "input_sha256": "c2c59a3fc375cace4d59c63824ce719b6052dfcc6a5193698f8ddbe8a56f7f4a",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_integral_decimal_units_cannot_bypass_support_bound",
+      "input_sha256": "a7483a41acdf75cde912674bd2b663d8228c22852d550aae40431d28252bcb99",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"repeated outcome rows cannot inflate unit count\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_interval_censored_service_dates_are_retained",
+      "input_sha256": "3344c5f431cc5876bf9c73f47cac9d70f50e15b3b7bcb9e9fe2ee00fd1abf1d4",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_missing_native_foreign_key_rejects",
+      "input_sha256": "f6de2ff7846d6e2ccd2b3aedc77ac9d765d75c55e74f858d81c24a1ce765b10a",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome_panel: missing foreign key [\\\"area_type\\\",\\\"area_code\\\",\\\"geography_version\\\"]\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_n_units_is_not_number_of_panel_rows",
+      "input_sha256": "4bc0487cbab99c0d98a1a290ed534f61665a198ee61e0cd960b916ad5b98ee94",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"repeated outcome rows cannot inflate unit count\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_nonestimable_causal_effect_must_be_null",
+      "input_sha256": "eda2109d70a2a4a9d3329ee84404aa0912a29defa877c4796676262daa985bfa",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"unqualified estimate must leave causal fields null\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_overlapping_windows_cannot_be_independent_annual_values",
+      "input_sha256": "a1851bf227f20470dc8a51f52b3ca41093a6aea0b4d38f266c9d0a0c98f16f20",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"overlapping outcome windows must retain their dependency\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_production_gate_cannot_use_tiny_fixture_windows",
+      "input_sha256": "3abf6331bed167c44d3bf06daa8f426198903a160682f1d1fb3e93635c4b06e8",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"production design requires at least three pre and two post periods\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_scope_membership_cannot_change_under_the_same_identifier",
+      "input_sha256": "676637c3bf886c243c84e2c40e5189ade5acc3dde600262a08f360db08c5ca25",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome scope membership hash mismatch\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_source_date_interval_cannot_be_narrowed_silently",
+      "input_sha256": "06018e942cc740423a6d1ed2d944019e30e3efc8869ac1c277bfd9e10c7a76ae",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"treatment timing does not retain actual operational evidence\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_source_hash_or_run_membership_cannot_be_changed",
+      "input_sha256": "e47f6ddfc9d1301c967eb92107b0acd5c03ec381237c89f0d7fdc7d71f8c7647",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome feature source hash mismatch\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_source_only_outcomes_need_no_estimator_manifest",
+      "input_sha256": "ef906a85059de8d6adc5623eed1b210906da0d15c265c843c3c7c9ffcc8538aa",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_standardised_rate_is_not_recomputed_as_crude",
+      "input_sha256": "f9db62b7bc8b9220bc29241ba25f6a520309632c85a562b35b1e12b99186bb48",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_standardised_rate_needs_reference_population",
+      "input_sha256": "5d8eaee2903e78afd55455f1026a49160dbfae42dd26a5b7e7c498eac07786b8",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"standardised outcome requires its reference population\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_suppression_requires_documented_reason",
+      "input_sha256": "faa9d6cf65d1efa172f6bfac839e75c9508e5136bb131b6e13e9942e3547302f",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"suppressed outcome measure requires a reason\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_unavailable_variance_is_not_zero",
+      "input_sha256": "5dac4aca00db273829865cb752edf500f87a8a938447df65c3502afc8ede50fa",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"contract validation: 0 is not of type \\\"null\\\"\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_unevaluated_population_cannot_exceed_denominator",
+      "input_sha256": "d989fc84a36acfd81c726ac43ac7634112c5dac09c6c6e9e454617eff57d4847",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"unevaluated population exceeds eligible population\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_unknown_exposure_is_not_zero",
+      "input_sha256": "5713c2d39f7170ec58489161d976ba3aa71b9d31cee75d85600adde35023ea54",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"unknown treatment cannot be zero or a qualified control\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_unknown_exposure_remains_a_valid_unavailable_result",
+      "input_sha256": "be7494d5a4b5581c9fe846a679298e51fb92275c550fdd0f059e4df7e7c72e90",
+      "python_accept": true,
+      "rust_returncode": 0,
+      "rust_stderr": ""
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_unknown_manifest_keys_reject",
+      "input_sha256": "dfdc0acdf0326030d89c42e6a041296ca26d753bd7aa45db49f352398526f413",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcomes manifest contract: Additional properties are not allowed ('qualified' was unexpected)\",\"status\":\"failed\"}\n"
+    },
+    {
+      "test": "__main__.RustOutcomesParity.test_zero_rate_denominator_rejects",
+      "input_sha256": "47e172a816c09f8c7564699943e1c83ad5099907298e20101c511b6659bd0f39",
+      "python_accept": false,
+      "rust_returncode": 1,
+      "rust_stderr": "{\"error\":\"outcome rate denominator must be positive\",\"status\":\"failed\"}\n"
+    }
+  ],
+  "lexical_checks": [
+    {
+      "token": "-0",
+      "expected_accept": false,
+      "returncode": 1,
+      "stderr": "{\"error\":\"indoor bare integer -0 is ambiguous; use 0 or -0.0\",\"status\":\"failed\"}\n",
+      "passed": true
+    },
+    {
+      "token": "0",
+      "expected_accept": true,
+      "returncode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "token": "-0.0",
+      "expected_accept": true,
+      "returncode": 0,
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "token": "18446744073709551616",
+      "expected_accept": false,
+      "returncode": 1,
+      "stderr": "{\"error\":\"indoor bare integer is outside i64/u64; do not round silently\",\"status\":\"failed\"}\n",
+      "passed": true
+    },
+    {
+      "token": "-9223372036854775809",
+      "expected_accept": false,
+      "returncode": 1,
+      "stderr": "{\"error\":\"indoor bare integer is outside i64/u64; do not round silently\",\"status\":\"failed\"}\n",
+      "passed": true
+    },
+    {
+      "token": "1e20",
+      "expected_accept": true,
+      "returncode": 0,
+      "stderr": "",
+      "passed": true
+    }
+  ],
+  "fixture_alias": {
+    "returncode": 0,
+    "stdout": "{\n  \"scope\": \"JSON row contracts and relational invariants\",\n  \"status\": \"passed\",\n  \"tables\": 7\n}\n",
+    "stderr": ""
+  }
+}

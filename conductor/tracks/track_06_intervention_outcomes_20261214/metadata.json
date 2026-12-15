@@ -21,7 +21,8 @@
       "TRACK-06-PR-1"
     ],
     "evidence": [
-      "../../verification/track-06/p1-contracts.json"
+      "../../verification/track-06/p1-contracts.json",
+      "../../verification/track-06/p1-review-fix.json"
     ],
     "commands": [
       "cargo test --locked --offline --lib",
