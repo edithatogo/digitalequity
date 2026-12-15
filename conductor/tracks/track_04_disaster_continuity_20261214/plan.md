@@ -33,16 +33,18 @@ Stack: `TRACK-04-PR-1 -> TRACK-04-PR-2 -> TRACK-04-PR-3 -> TRACK-04-PR-4`. `00-P
 
 **Outputs:** `hazard_extent.geoparquet` and source/validation receipts for that single vector source. The `outage_event` contract is available with synthetic examples; no real outage output is claimed until its optional adapter and rights are separately admitted. No fabricated topology is emitted.
 
-**Planned command:** `dhe disaster import-hazard --source ga-fire-history --release <receipt> --area-type <type> --area-code <code> --geography-version <version>`. Optional later command: `dhe disaster import-outages --source <carrier-id> --release <receipt>`.
+**Accepted command:** `dhe --offline disaster import-hazard --job <job.json> --output <new-directory>`. [Acceptance receipt](../../verification/track-04/p2-hazard-import.json): clean `537251a`, 132 Rust tests and55 native checks. Optional outage import remains a separate source slice.
 
-- [ ] Task: Admit exact product/version/licence/quality/CRS metadata; separate event observations, planning susceptibility, AEP surfaces and future-climate scenarios.
-- [ ] Task: Write checks for cloud/invalid masks, projected-future labels, prescribed-burn distinction, cross-border duplicates and coarse outage geography.
-- [ ] Task: Implement only the bounded historical fire-vector import through the shared spine. Preserve planned/unplanned fire type and deduplicate documented cross-border copies. Defer raster/other-source adapters until needed.
-- [ ] Task: Retain a contract-only specification for a later raster adapter: wet/dry/cloud/no-data in four equal-area cells gives 25% wet, 25% dry and 50% unknown of total area, or 50% wet among valid cells. No raster implementation enters this PR.
-- [ ] Task: Retain a contract-only outage expectation: two provider entries for a documented shared outage remain two source records/one physical event; postcode references use full area keys and are not precise footprints.
-- [ ] Task: Verify declared `hh:mm` duration `02:21` = 8,460 seconds; untagged `2.21` remains ambiguous, not silently interpreted as decimal hours. Negative computed duration fails validation.
-- [ ] Task: Preserve source UTC offsets/time precision and revision dates; new revised bytes produce a new receipt.
-- [ ] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): approve bounded records, explicit exclusions and provenance before scenario evaluation.
+The complete captured19-feature query yields15 admitted and four audited exclusions. Documented cross-border incident equivalence is unavailable, so feature identities are preserved without incident deduplication. Raster-mask and coarse provider-outage expectations are tested contract-only examples fromP1; no corresponding real adapter is asserted.
+
+- [x] Task: Admit exact product/version/licence/quality/CRS metadata; separate event observations, planning susceptibility, AEP surfaces and future-climate scenarios.
+- [x] Task: Write checks for cloud/invalid masks, projected-future labels, prescribed-burn distinction, cross-border duplicates and coarse outage geography.
+- [x] Task: Implement only the bounded historical fire-vector import through the shared spine. Preserve planned/unplanned fire type and deduplicate documented cross-border copies. Defer raster/other-source adapters until needed.
+- [x] Task: Retain a contract-only specification for a later raster adapter: wet/dry/cloud/no-data in four equal-area cells gives 25% wet, 25% dry and 50% unknown of total area, or 50% wet among valid cells. No raster implementation enters this PR.
+- [x] Task: Retain a contract-only outage expectation: two provider entries for a documented shared outage remain two source records/one physical event; postcode references use full area keys and are not precise footprints.
+- [x] Task: Verify declared `hh:mm` duration `02:21` = 8,460 seconds; untagged `2.21` remains ambiguous, not silently interpreted as decimal hours. Negative computed duration fails validation.
+- [x] Task: Preserve source UTC offsets/time precision and revision dates; new revised bytes produce a new receipt.
+- [x] Task: Phase Verification & Checkpoint (Refer to [workflow.md](../../workflow.md)): approve bounded records, explicit exclusions and provenance before scenario evaluation.
 
 **Rollback:** revert derivative pointers/import slice while preserving immutable accepted inputs and prior outputs. Failed/unknown assets are never relabelled admitted.
 
