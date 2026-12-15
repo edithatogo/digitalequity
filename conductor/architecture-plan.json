@@ -708,7 +708,7 @@
       "id": "TRACK-03-PR-3",
       "track_id": "TRACK-03",
       "title": "TRACK-03-PR-3: Corridor intersections and ground-care access",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-03-PR-2",
         "TRACK-00-PR-3",
@@ -725,13 +725,17 @@
       "inputs_outputs_reference": "tracks/track_03_emergency_corridors_20261214/plan.md \u2014 3 \u2014 TRACK-03-PR-3: Corridor intersections and ground-care access",
       "proposed_cli": [
         "dhe corridor analyse --area-type <type> --area-code <code> --geography-version <version> --window <period> --threshold-minutes 30,60 --inputs <manifest>"
+      ],
+      "verification": "verification/track-03/p3-corridor-analysis.json",
+      "implemented_cli": [
+        "dhe --offline corridor analyse --job <job.json> --output <new-directory>"
       ]
     },
     {
       "id": "TRACK-03-PR-4",
       "track_id": "TRACK-03",
       "title": "TRACK-03-PR-4: Uncertainty, validation and CLI report",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-03-PR-3"
       ],

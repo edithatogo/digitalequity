@@ -1,0 +1,173 @@
+{
+  "track_id": "TRACK-03",
+  "slice_id": "TRACK-03-PR-3",
+  "status": "completed",
+  "date_local": "2026-12-15",
+  "production_build": {
+    "code_commit": "716af9aa5d1a09ef50ba6a93c39d34d881a20546",
+    "git_tree": "d46713f3e8093e91b54438c5d08b2df183e53a24",
+    "code_dirty": false,
+    "binary_path": "/workspace/scratch/d26a21322449/track03-analysis-qualification/accepted-build/dhe-under-test",
+    "binary_sha256": "09e36d86d5e4888b81914488e7252a98e755aca434bf247e6b6c2037df21f8a3",
+    "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+    "status": "clean_production_build_pending_native_qualification"
+  },
+  "rust_tests_passed": 108,
+  "clippy": "all targets, warnings denied, passed",
+  "native_analysis_cases_passed": 23,
+  "focused_review_fix_checks_passed": 6,
+  "native_shared_routing_regression_tests_passed": 8,
+  "evidence": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track03-analysis-qualification/accepted-build/build-receipt.json",
+      "sha256": "fb1767fe2d3f7215deaccd185a2a3428edd1a596edc843209b468d4c6b71ab89"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track03-analysis-qualification/accepted-p3/qualification.json",
+      "sha256": "b535c00d0cd4ab134583bf4ebca1373f20d697e46b83ce08987f7078da548cd5"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track03-formal-review/verified-fixes-716af9a/qualification.json",
+      "sha256": "a0f9db9e16bc852802d820f7f7ccf1d10e3418c02aab8870c8f8a26a896e1a07"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track03-analysis-qualification/routing-regression/acceptance-summary.json",
+      "sha256": "cc702067f4a279483e690a9212fec9e365c194adbd95f95f8bfd8d28ebec95a8"
+    }
+  ],
+  "public_baseline": {
+    "run_id": "dhe_99bac452d6d335e899a1b6c1c5ed5eb4d31ac78231a8a7589873e625db9cefb8",
+    "bundle_sha256": "085b1bf581addfa776474b8e0e2dacbf003f179d0ff38b7903c3a2e94e4d653f",
+    "manifest_sha256": "bd49671f715b5bc74f948f55b386c80f24e1571524e9545ab1ebc7b075a0ee63",
+    "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+    "diagnostics": {
+      "capability_scenario_date": "2026-12-15",
+      "coverage": {
+        "host_service_count_proves_independent_infrastructure": false,
+        "missing_service_or_polygon_is_no_coverage": false,
+        "reference_date": "2025-01-31",
+        "regime": "carrier_legacy",
+        "required_host_ids": [
+          "Telstra",
+          "Optus",
+          "TPG"
+        ],
+        "required_service_type": "ordinary_mobile_prediction",
+        "required_technologies": [
+          "4G",
+          "5G"
+        ]
+      },
+      "engine": "native_duckdb_spatial_with_shared_routing",
+      "graph_version": "osrm_3fdc0e20fd9722848a5aae2a66c66ae9aa954c00b7fb4760ef4d65552e54b032",
+      "length_method": "DuckDB Spatial geodesic after explicit EPSG:7844 to EPSG:4326 PROJ transformation; opposite directed inventory edges count once for physical length.",
+      "limitations": [
+        "Reported crashes and casualties measure burden; they are not collision risk without compatible vehicle-km exposure.",
+        "Hospitalisation follows the source definition and is not automatically a nationally harmonised serious injury category.",
+        "Coverage describes only the declared carrier service/technology universe at its source vintage. It does not establish successful Triple Zero calls.",
+        "Ground access is modelled on the declared graph and documented facility point. Ambulance dispatch, staffing, entrance, current road conditions, aircraft availability and clinical outcomes are unverified.",
+        "Unknown areas, carriers, crash matches and route outcomes stay separate; this bounded cohort is not a national completeness claim."
+      ],
+      "matching": {
+        "ambiguity_margin_m": 5.0,
+        "crs": "EPSG:7855",
+        "method": "nearest_unique_physical_parent_then_nearest_child_once",
+        "statuses": {
+          "ambiguous": 49,
+          "excluded": 174,
+          "matched": 6,
+          "unmatched": 206
+        },
+        "tolerance_m": 30.0
+      },
+      "metric_definition_version": "bounded-corridor-0.1.0",
+      "physical_parent_count": 3003,
+      "profile_hash": "ec9afffb66ba0450cf1b4f53d82abcb49746a72557d78eefb03792dc6a1cd14a",
+      "protocol_id": "FNQ_CORRIDOR_20261215",
+      "protocol_sha256": "0d5d4ce4752578980e3971a339b97c0906153d73ec5a5b1cbdb0f685207f8914",
+      "road_class_selection": {
+        "highway_classes": [
+          "trunk",
+          "trunk_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link"
+        ]
+      },
+      "route_mode": "native_osrm",
+      "sampling": {
+        "continuous_road_travel_time_verified": false,
+        "method": "fixed_spacing_midpoint",
+        "spacing_m": 250.0
+      },
+      "scenario_id": "cairns_baseline",
+      "scientific_projection_sha256": "096d54a1fe0b0c47dff67a7e6194f6f34299ac05a4fb9b28b48dbd1ce0c50bda",
+      "scientific_review_state": "descriptive_fixture_and_bounded_source_qualified_pending_external_scientific_review",
+      "summary": {
+        "ambiguous_crash_count": 49,
+        "casualty_rate_per_million_vehicle_km": null,
+        "covered_length_m": 0.0,
+        "crash_count": 6,
+        "crash_rate_per_million_vehicle_km": null,
+        "excluded_crash_count": 174,
+        "fatal_crash_count": 0,
+        "fatalities": {
+          "unknown_segments": 0,
+          "value": 0
+        },
+        "hospitalised_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "input_crash_records": 435,
+        "length_m": 61678.46896398131,
+        "no_coverage_lower_length_m": 0.0,
+        "no_coverage_over_30min_length_m": -0.0,
+        "no_coverage_over_60min_length_m": -0.0,
+        "no_coverage_upper_length_m": 61678.46896398131,
+        "outside_match_tolerance_crash_count": 206,
+        "segment_count": 3011,
+        "total_casualties": {
+          "unknown_segments": 0,
+          "value": 6
+        },
+        "traffic_unknown_segments": 3011,
+        "traffic_vehicle_km": null,
+        "uncovered_length_m": 0.0,
+        "unknown_length_m": 61678.46896398131,
+        "unknown_route_length_m": -0.0,
+        "unmatched_crash_count": 255,
+        "unreachable_length_m": 1872.2377855721713
+      },
+      "temporal_alignment": "mixed_vintage_documented_scenario"
+    }
+  },
+  "review_fixes": [
+    "Clip each coverage prediction to its admitted domain before splitting; absent support remains unknown.",
+    "Endpoint-only and tiny boundary touches do not turn into covered segments under absolute tolerance.",
+    "Compare overlap sum against native union length to diagnose equal overlap-plus-gap area allocations.",
+    "Keep casualty/crash counts as checked u64 rather than summing via f64.",
+    "Pin public facility capability bytes and its conditional CC BY-ND rights metadata.",
+    "Typed crash instants are strictly before an inclusive reporting cutoff plus one day, while calendar end boundaries may equal it.",
+    "Exclude crash instants at the analysis window exclusive end before matching.",
+    "Record actual geodesic/local-MGA coordinate operations, embedded PROJ version, axis order and unknown ensemble accuracy."
+  ],
+  "limits": [
+    "The bounded source demonstrates execution, not empirical emergency-call or clinical-response validation.",
+    "Only six eligible crashes match unambiguously to the selected bounded arterial inventory; other eligible records retain ambiguity/outside-tolerance status.",
+    "Available carrier evidence supports no positive or known-negative coverage conclusion along these selected roads; all61.68km remain unknown.",
+    "No traffic vehicle-km denominator: rates remain null.",
+    "Facility documentation and graph/coverage/crash vintages differ explicitly."
+  ],
+  "delivery": {
+    "prerequisite_prs": [
+      10,
+      11
+    ],
+    "p1_merge_commit": "d4cc133c0887295f51ba2d9c1fb011ddfd3c15db",
+    "p2_merge_commit": "821531c666d0ba9aed5e2c0b8e3336ea31fc2171",
+    "p1_receiving_ci_run": 49483952393,
+    "p2_receiving_ci_run": 49485356546
+  }
+}

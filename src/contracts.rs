@@ -1485,6 +1485,18 @@ mod tests {
         }
         event["source_time_fields"]["timestamp"] = json!("2025-02-15T03:00:00Z");
         validate(&bundle).unwrap();
+        let mut cutoff = bundle.clone();
+        let event = &mut cutoff["tables"]["crash_event"]["rows"][0];
+        event["observed_start"] = json!("2025-02-01T00:00:00Z");
+        event["observed_end"] = json!("2025-02-01T00:00:00Z");
+        event["source_time_fields"]["timestamp"] = json!("2025-02-01T00:00:00Z");
+        event["fatalities_reporting_cutoff"] = json!("2025-01-31");
+        assert!(validate(&cutoff).is_err());
+        let event = &mut cutoff["tables"]["crash_event"]["rows"][0];
+        event["observed_start"] = json!("2025-01-31T23:59:59Z");
+        event["observed_end"] = json!("2025-01-31T23:59:59Z");
+        event["source_time_fields"]["timestamp"] = json!("2025-01-31T23:59:59Z");
+        validate(&cutoff).unwrap();
         bundle["tables"]["crash_event"]["rows"][0]["observed_end"] = json!("2025-02-15T03:00:01Z");
         assert!(validate(&bundle).is_err());
         let mut calendar = parse_json(include_str!("../fixtures/corridor/minimal.json")).unwrap();

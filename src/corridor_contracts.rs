@@ -118,7 +118,11 @@ fn check_event(row: &Value, sources: &Index<'_>, runs: &Index<'_>) -> Result<()>
                     .unwrap()
                     .and_utc();
                 ensure!(
-                    end <= boundary,
+                    if start == end {
+                        start < boundary
+                    } else {
+                        end <= boundary
+                    },
                     "crash period is beyond the reporting cutoff"
                 );
             }
