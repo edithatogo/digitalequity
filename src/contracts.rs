@@ -12,24 +12,31 @@ use std::{
 };
 
 pub const CONNECTIVITY_TABLES: [&str; 2] = ["connectivity_observation", "coverage_discrepancy"];
+pub const CARE_TABLES: [&str; 2] = ["care_origin", "care_access"];
+
+fn owned_tables() -> impl Iterator<Item = &'static str> {
+    CONNECTIVITY_TABLES.into_iter().chain(CARE_TABLES)
+}
 
 pub fn schema() -> &'static Value {
     static VALUE: OnceLock<Value> = OnceLock::new();
     VALUE.get_or_init(|| {
         let mut shared: Value =
             serde_json::from_str(include_str!("../contracts/0.1.0/schema.json")).unwrap();
-        let extension: Value = serde_json::from_str(include_str!(
-            "../contracts/track-01/0.1.0/schema.json"
-        ))
-        .unwrap();
-        for (name, definition) in extension["$defs"].as_object().unwrap() {
-            assert!(shared["$defs"].get(name).is_none(), "extension replaces a shared definition");
-            shared["$defs"][name] = definition.clone();
+        for bytes in [
+            include_str!("../contracts/track-01/0.1.0/schema.json"),
+            include_str!("../contracts/track-02/0.1.0/schema.json"),
+        ] {
+            let extension: Value = serde_json::from_str(bytes).unwrap();
+            for (name, definition) in extension["$defs"].as_object().unwrap() {
+                assert!(shared["$defs"].get(name).is_none(), "extension replaces a shared definition");
+                shared["$defs"][name] = definition.clone();
+            }
         }
-        for name in CONNECTIVITY_TABLES {
+        for name in owned_tables() {
             let mut envelope = shared["properties"]["tables"]["properties"]["area"].clone();
             envelope["properties"]["rows"]["items"] = json!({"$ref":format!("#/$defs/{name}")});
-            let kinds = allowed_geometry_types(name).expect("spatial connectivity contract");
+            let kinds = allowed_geometry_types(name).expect("spatial owned contract");
             let geometry_types = &mut envelope["properties"]["geo"]["properties"]["columns"]
                 ["properties"]["geometry"]["properties"]["geometry_types"];
             *geometry_types = if catalogue()["tables"][name]["geometry_type"].is_array() {
@@ -52,15 +59,18 @@ pub fn catalogue() -> &'static Value {
     VALUE.get_or_init(|| {
         let mut shared: Value =
             serde_json::from_str(include_str!("../contracts/0.1.0/catalogue.json")).unwrap();
-        let extension: Value =
-            serde_json::from_str(include_str!("../contracts/track-01/0.1.0/catalogue.json"))
-                .unwrap();
-        for (name, table) in extension["tables"].as_object().unwrap() {
-            assert!(
-                shared["tables"].get(name).is_none(),
-                "extension replaces a shared table"
-            );
-            shared["tables"][name] = table.clone();
+        for bytes in [
+            include_str!("../contracts/track-01/0.1.0/catalogue.json"),
+            include_str!("../contracts/track-02/0.1.0/catalogue.json"),
+        ] {
+            let extension: Value = serde_json::from_str(bytes).unwrap();
+            for (name, table) in extension["tables"].as_object().unwrap() {
+                assert!(
+                    shared["tables"].get(name).is_none(),
+                    "extension replaces a shared table"
+                );
+                shared["tables"][name] = table.clone();
+            }
         }
         shared
     })
@@ -186,7 +196,7 @@ fn validate_geometry_metadata(name: &str, table: &Value) -> Result<()> {
 
 pub fn contract_versions(bundle: &Value) -> Value {
     let mut versions = json!({"shared":"0.1.0"});
-    for name in CONNECTIVITY_TABLES {
+    for name in owned_tables() {
         if bundle["tables"].get(name).is_some() {
             versions[name] = json!("0.1.0");
         }
@@ -352,7 +362,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
                             );
                         }
                     }
-                    if CONNECTIVITY_TABLES.contains(&name.as_str()) {
+                    if owned_tables().any(|owned| owned == name) {
                         ensure!(
                             run["contract_versions"][name] == "0.1.0",
                             "{name}: run does not declare the owned contract version"
@@ -391,7 +401,7 @@ pub fn validate(bundle: &Value) -> Result<()> {
     for run in runs.values() {
         for output in run["outputs"].as_array().unwrap() {
             let table = output["table"].as_str().unwrap();
-            if CONNECTIVITY_TABLES.contains(&table) {
+            if owned_tables().any(|owned| owned == table) {
                 ensure!(
                     run["contract_versions"][table] == "0.1.0",
                     "{table}: output contract version is not declared"
@@ -502,11 +512,127 @@ pub fn validate(bundle: &Value) -> Result<()> {
         }
     }
     validate_connectivity(bundle, &runs)?;
+    validate_care(bundle)?;
     Ok(())
 }
 
 fn close_number(a: f64, b: f64) -> bool {
     (a - b).abs() <= 1e-9 * a.abs().max(b.abs()).max(1.0)
+}
+
+fn validate_care(bundle: &Value) -> Result<()> {
+    let population_key = json!([
+        "area_type",
+        "area_code",
+        "geography_version",
+        "population_concept",
+        "reference_period"
+    ]);
+    let mut weight_groups: BTreeMap<String, f64> = BTreeMap::new();
+    for origin in rows(bundle, "care_origin") {
+        let population = rows(bundle, "population")
+            .iter()
+            .find(|row| key(row, &population_key) == key(origin, &population_key))
+            .context("care origin has no native population support")?;
+        let basis = origin["population_basis"]
+            .as_str()
+            .context("population basis required")?;
+        let weight = origin["sampling_weight"]
+            .as_f64()
+            .context("origin weight missing")?;
+        match (population[basis].as_f64(), origin["population"].as_f64()) {
+            (Some(source), Some(value)) => ensure!(
+                close_number(source * weight, value),
+                "care origin population differs from its weighted native support"
+            ),
+            (None, None) => {}
+            _ => anyhow::bail!("care origin cannot invent or discard known population"),
+        }
+        let group = json!([
+            origin["run_id"],
+            key(origin, &population_key),
+            origin["origin_method"],
+            basis
+        ])
+        .to_string();
+        *weight_groups.entry(group).or_default() += weight;
+    }
+    for weight in weight_groups.values() {
+        ensure!(
+            close_number(*weight, 1.0),
+            "care origin sampling weights do not conserve population"
+        );
+    }
+    for row in rows(bundle, "care_access") {
+        let Some(total) = row["total_population"].as_f64() else {
+            ensure!(
+                row["unknown_population_origins"].as_u64().unwrap_or(0) > 0,
+                "unknown aggregate population requires missing-support evidence"
+            );
+            continue;
+        };
+        ensure!(
+            row["unknown_population_origins"] == 0,
+            "known total hides unknown population support"
+        );
+        let value = |field: &str| {
+            row[field]
+                .as_f64()
+                .with_context(|| format!("care access {field} missing"))
+        };
+        let joint = value("joint_flagged_population")?;
+        let travel_only = value("travel_only_population")?;
+        let coverage_only = value("coverage_only_population")?;
+        let neither = value("neither_population")?;
+        let unknown = value("unknown_population")?;
+        let unreachable = value("unreachable_population")?;
+        let evaluable = value("joint_evaluable_population")?;
+        let finite = value("finite_route_evaluable_population")?;
+        ensure!(
+            close_number(joint + travel_only + coverage_only + neither, evaluable),
+            "care access joint categories differ from the evaluable denominator"
+        );
+        ensure!(
+            close_number(evaluable + unknown + unreachable, total),
+            "care access population partition does not conserve mass"
+        );
+        ensure!(
+            evaluable <= finite + 1e-8 && finite + unreachable <= total + 1e-8,
+            "care access finite route denominator includes unknown or unreachable support"
+        );
+        for field in [
+            "unknown_route_population",
+            "unknown_coverage_population",
+            "travel_concern_population",
+            "coverage_concern_population",
+        ] {
+            ensure!(
+                value(field)? <= total + 1e-8,
+                "care access marginal exceeds total population"
+            );
+        }
+        ensure!(
+            value("unknown_route_population")? <= unknown + 1e-8,
+            "known unreachable support cannot become unknown routing"
+        );
+        for (denom, field) in [
+            (evaluable, "joint_fraction_evaluable"),
+            (total, "joint_fraction_total"),
+        ] {
+            if denom > 0.0 {
+                ensure!(
+                    close_number(value(field)?, joint / denom),
+                    "care access fraction differs from its declared denominator"
+                );
+            } else {
+                ensure!(
+                    row[field].is_null(),
+                    "zero denominator requires a null care access fraction"
+                );
+            }
+        }
+    }
+    Ok(())
 }
 
 fn validate_connectivity(bundle: &Value, runs: &BTreeMap<&str, &Value>) -> Result<()> {
@@ -793,6 +919,75 @@ pub fn read_json(path: &Path) -> Result<Value> {
 
 #[cfg(test)]
 mod tests {
+    fn care_fixture() -> Value {
+        let mut fixture: Value =
+            serde_json::from_str(include_str!("../fixtures/care/minimal.json")).unwrap();
+        let shared: Value =
+            serde_json::from_str(include_str!("../fixtures/contracts/minimal.json")).unwrap();
+        let mut population = shared["tables"]["population"]["rows"][0].clone();
+        population["source_count"] = json!(40);
+        fixture["tables"]["population"] = json!({"rows":[population]});
+        fixture
+    }
+
+    #[test]
+    fn care_known_answer_denominators_are_consistent() {
+        super::validate_care(&care_fixture()).unwrap();
+    }
+
+    #[test]
+    fn care_origin_weights_must_conserve_native_population() {
+        let mut bundle = care_fixture();
+        bundle["tables"]["care_origin"]["rows"][0]["sampling_weight"] = json!(0.5);
+        bundle["tables"]["care_origin"]["rows"][0]["population"] = json!(20);
+        assert!(super::validate_care(&bundle).is_err());
+    }
+
+    #[test]
+    fn care_origin_cannot_invent_population() {
+        let mut bundle = care_fixture();
+        bundle["tables"]["population"]["rows"][0]["source_count"] = Value::Null;
+        assert!(super::validate_care(&bundle).is_err());
+    }
+
+    #[test]
+    fn care_population_partition_and_fractions_are_checked() {
+        for (field, value) in [
+            ("total_population", json!(121)),
+            ("joint_fraction_evaluable", json!(0.5)),
+            ("unknown_route_population", json!(40)),
+        ] {
+            let mut bundle = care_fixture();
+            bundle["tables"]["care_access"]["rows"][0][field] = value;
+            assert!(super::validate_care(&bundle).is_err(), "{field}");
+        }
+    }
+
+    #[test]
+    fn care_unreachable_population_is_not_finite_route_support() {
+        let mut bundle = care_fixture();
+        let row = &mut bundle["tables"]["care_access"]["rows"][0];
+        row["unknown_population"] = json!(20);
+        row["unknown_route_population"] = json!(20);
+        row["unreachable_population"] = json!(10);
+        row["finite_route_evaluable_population"] = json!(120);
+        assert!(super::validate_care(&bundle).is_err());
+    }
+
+    #[test]
+    fn care_rows_are_adopted_without_mutating_shared_versions() {
+        let shared: Value =
+            serde_json::from_str(include_str!("../contracts/0.1.0/schema.json")).unwrap();
+        for name in [
+            "facility",
+            "route_time",
+            "workforce_area",
+            "service_use_area",
+        ] {
+            assert_eq!(super::schema()["$defs"][name], shared["$defs"][name]);
+        }
+    }
+
     use super::*;
     fn connectivity_fixture() -> Value {
         let mut b = parse_json(include_str!("../fixtures/contracts/minimal.json")).unwrap();

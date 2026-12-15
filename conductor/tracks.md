@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. TRACK-00 has completed all nine slices and offline integration; TRACK-01 has completed its four bounded slices; TRACK-02–06 remain planned. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. TRACK-00 has completed all nine slices and offline integration; TRACK-01 has completed its four bounded slices; TRACK-02 implementation is active; TRACK-03–06 remain planned. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -24,11 +24,11 @@ Mapping: GAP-01. Planned PRs: 4. Dependencies: TRACK-00. Status: **[x] Complete 
 
 ---
 
-## [ ] Track: TRACK-02 — Clinical facilities, workforce and care access
+## [~] Track: TRACK-02 — Clinical facilities, workforce and care access
 
 *Link: [./tracks/track_02_care_access_20261214/index.md](./tracks/track_02_care_access_20261214/index.md)*
 
-Mapping: GAP-02. Planned PRs: 4. Dependencies: TRACK-00. Status: **[ ] Planned**.
+Mapping: GAP-02. Planned PRs: 4. Dependencies: TRACK-00. Status: **[~] Active — owned contracts and bounded hospital source qualification**.
 
 ---
 

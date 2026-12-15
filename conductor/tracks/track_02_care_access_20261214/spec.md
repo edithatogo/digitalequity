@@ -6,7 +6,7 @@ Which populations face both long road journeys to a relevant health service and 
 
 Report primary care, urgent/emergency care and pharmacy access separately for >30-minute and >60-minute travel scenarios. A nearby hospital is not automatically a GP service or pharmacy. Nationwide contracts support an initial bounded Queensland/Far North Queensland slice. Reachability is not an appointment, clinical capability, affordability or cultural-safety assessment.
 
-Only design artifacts are produced in this phase. No source acquisition, route building, spatial join, test fixture or modelling code precedes architectural approval.
+Implementation authorised on 15 December 2026, following GATE-ARCH-01 approval and the explicit request to complete Track 02. The initial bounded implementation adopts the accepted shared facility/workforce/service-use contracts and adds care-origin and access contracts. Source acquisition and offline native qualification follow the plan.
 
 ## Source and availability map
 
@@ -76,4 +76,4 @@ All outputs must identify whether they are hospital-only, source-bounded or appr
 
 ## Out of scope
 
-Patient/address linkage; calling the live NHSD without agreement; appointment scheduling; clinician-level availability inference; emergency dispatch; prescriptions; a universal service-completeness claim; cloud routing/hosted GIS; circular dependence on analytical tracks. No implementation is authorized in the design phase.
+Patient/address linkage; calling the live NHSD without agreement; appointment scheduling; clinician-level availability inference; emergency dispatch; prescriptions; a universal service-completeness claim; cloud routing/hosted GIS; circular dependence on analytical tracks. The historical design-only gate is superseded by the dated implementation authorisation above.

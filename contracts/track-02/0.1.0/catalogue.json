@@ -1,0 +1,192 @@
+{
+  "schema_version": "0.1.0",
+  "adopted_shared_tables": [
+    "facility",
+    "workforce_area",
+    "service_use_area"
+  ],
+  "tables": {
+    "care_origin": {
+      "primary_key": [
+        "origin_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version",
+            "population_concept",
+            "reference_period"
+          ],
+          "table": "population",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version",
+            "population_concept",
+            "reference_period"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "population",
+          "status": "population_status"
+        }
+      ],
+      "geometry_type": "Point",
+      "nullable_geometry": false
+    },
+    "care_access": {
+      "primary_key": [
+        "access_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "coverage_source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "coverage_source_release_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "total_population",
+          "status": "population_status"
+        },
+        {
+          "value": "finite_route_evaluable_population",
+          "status": "population_status"
+        },
+        {
+          "value": "joint_evaluable_population",
+          "status": "population_status"
+        },
+        {
+          "value": "joint_flagged_population",
+          "status": "population_status"
+        },
+        {
+          "value": "travel_only_population",
+          "status": "population_status"
+        },
+        {
+          "value": "coverage_only_population",
+          "status": "population_status"
+        },
+        {
+          "value": "neither_population",
+          "status": "population_status"
+        },
+        {
+          "value": "unknown_population",
+          "status": "population_status"
+        },
+        {
+          "value": "unreachable_population",
+          "status": "population_status"
+        },
+        {
+          "value": "unknown_route_population",
+          "status": "population_status"
+        },
+        {
+          "value": "unknown_coverage_population",
+          "status": "population_status"
+        },
+        {
+          "value": "travel_concern_population",
+          "status": "population_status"
+        },
+        {
+          "value": "coverage_concern_population",
+          "status": "population_status"
+        },
+        {
+          "value": "joint_fraction_evaluable",
+          "status": "joint_fraction_evaluable_status"
+        },
+        {
+          "value": "joint_fraction_total",
+          "status": "joint_fraction_total_status"
+        }
+      ],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": true
+    }
+  }
+}

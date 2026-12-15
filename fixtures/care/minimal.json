@@ -1,0 +1,234 @@
+{
+  "fixture_kind": "synthetic_care_acceptance",
+  "tables": {
+    "facility": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "facility_id": "GP1",
+          "facility_version": "v1",
+          "source_facility_id": "SOURCE-FAC-C",
+          "source_service_id": "SERVICE-GP1",
+          "source_location_id": "SOURCE-LOCATION-C",
+          "service_type": "gp",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "open",
+          "verification_date": null,
+          "location_accuracy_m": 1.0,
+          "location_accuracy_m_status": "estimated",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "valid_from": null,
+          "valid_to": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "facility_id": "PHARM1",
+          "facility_version": "v1",
+          "source_facility_id": "SOURCE-FAC-C",
+          "source_service_id": "SERVICE-PHARM1",
+          "source_location_id": "SOURCE-LOCATION-C",
+          "service_type": "pharmacy",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "open",
+          "verification_date": null,
+          "location_accuracy_m": 1.0,
+          "location_accuracy_m_status": "estimated",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "valid_from": null,
+          "valid_to": null
+        }
+      ]
+    },
+    "workforce_area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "profession": "medical_practitioner",
+          "role": "synthetic_role",
+          "headcount": 8,
+          "headcount_status": "observed",
+          "fte": null,
+          "fte_status": "suppressed",
+          "employment_basis": "practice_location",
+          "reference_period": "2026-Q1",
+          "value_status": "unknown",
+          "native_support": "SA1:00001@ASGS2021",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "fte_definition": null
+        }
+      ]
+    },
+    "service_use_area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "modality": "telephone",
+          "item_group": "synthetic-item-group",
+          "reference_period": "2026-Q1",
+          "residence_or_provider_basis": "residence",
+          "services": 100,
+          "services_status": "observed",
+          "patients": null,
+          "patients_status": "unknown",
+          "denominator": 100.0,
+          "denominator_status": "estimated",
+          "item_definition_version": "synthetic-2026",
+          "value_status": "unknown",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    },
+    "care_origin": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "synthetic_care_run",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "origin_id": "origin-1",
+          "origin_method": "qualified_population_point",
+          "sampling_weight": 1.0,
+          "population": 40.0,
+          "population_status": "estimated",
+          "support_note": "Synthetic representative point; no household inference.",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "population_basis": "source_count"
+        }
+      ]
+    },
+    "care_access": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "synthetic_care_run",
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "access_id": "synthetic-drive30",
+          "scenario_id": "drive30-basic-or-none",
+          "scenario_hash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "metric_id": "predicted_joint_care_access_concern",
+          "service_type": "hospital",
+          "facility_scope": "synthetic_services",
+          "as_of_date": "2026-12-15",
+          "threshold_s": 1800,
+          "coverage_definition": "basic_or_none",
+          "coverage_source_release_id": "fixture_source_v1",
+          "coverage_scope": "synthetic-one-network",
+          "coverage_regime": "acma_2026",
+          "route_profile_hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+          "graph_version": "synthetic-graph",
+          "route_scenario_id": "baseline",
+          "origin_method": "qualified_population_point",
+          "population_status": "estimated",
+          "unknown_population_origins": 0,
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0",
+          "total_population": 120.0,
+          "finite_route_evaluable_population": 90.0,
+          "joint_evaluable_population": 90.0,
+          "joint_flagged_population": 50.0,
+          "travel_only_population": 0.0,
+          "coverage_only_population": 0.0,
+          "neither_population": 40.0,
+          "unknown_population": 30.0,
+          "unreachable_population": 0.0,
+          "unknown_route_population": 30.0,
+          "unknown_coverage_population": 30.0,
+          "travel_concern_population": 50.0,
+          "coverage_concern_population": 50.0,
+          "joint_fraction_evaluable": 0.5555555555555556,
+          "joint_fraction_evaluable_status": "estimated",
+          "joint_fraction_total": 0.4166666666666667,
+          "joint_fraction_total_status": "estimated",
+          "population_basis": "source_count"
+        }
+      ]
+    }
+  },
+  "expectations": {
+    "thresholds_s": [
+      1800,
+      1801,
+      3600,
+      3601
+    ],
+    "populations": [
+      40,
+      30,
+      20,
+      30
+    ],
+    "route_durations_s": [
+      900,
+      2700,
+      4500,
+      null
+    ],
+    "coverage_tiers": [
+      "good",
+      "basic",
+      "no_coverage",
+      null
+    ],
+    "drive30": {
+      "joint_flagged_population": 50,
+      "joint_evaluable_population": 90,
+      "unknown_population": 30,
+      "unreachable_population": 0,
+      "joint_fraction_evaluable": 0.5555555555555556,
+      "joint_fraction_total": 0.4166666666666667
+    },
+    "drive60": {
+      "joint_flagged_population": 20,
+      "unknown_population": 30
+    },
+    "unreachable": {
+      "unreachable_population": 10,
+      "unknown_route_population": 0,
+      "finite_route_evaluable_population": 0,
+      "joint_fraction_evaluable": null
+    },
+    "crosswalk": {
+      "source_population": 100,
+      "weights": [
+        0.6,
+        0.4
+      ],
+      "allocated_population": [
+        60,
+        40
+      ]
+    }
+  }
+}
