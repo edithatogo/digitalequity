@@ -1,0 +1,43 @@
+{
+  "scope": "Synthetic contract arithmetic only; no estimator execution or empirical calibration",
+  "calibrated_full": {
+    "weighted_success_persons": 56,
+    "evaluated_persons": 100,
+    "unevaluated_persons": 0,
+    "score": 56
+  },
+  "calibrated_partial": {
+    "weighted_success_persons": 48,
+    "evaluated_persons": 60,
+    "unevaluated_persons": 40,
+    "score": 80
+  },
+  "rf_arithmetic": {
+    "outdoor_dbm": -90,
+    "entry_loss_db": [
+      20,
+      30
+    ],
+    "indoor_dbm": [
+      -110,
+      -120
+    ]
+  },
+  "raw_height_values": [
+    12,
+    -1,
+    null
+  ],
+  "canonical_height_values": [
+    12,
+    null,
+    null
+  ],
+  "known_confidence_zero_is_not_height_accuracy": true,
+  "nodata_value": -9999,
+  "valid_terrain_values_include": [
+    0,
+    -3
+  ],
+  "same_host_distinct_footprints_have_distinct_scope_ids": true
+}

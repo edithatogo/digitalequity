@@ -1,12 +1,12 @@
 # TRACK-05 execution plan
 
-**[ ] Planned.** Four future atomic stacked PRs; no PR is opened or implemented here. Root architectural approval is recorded; implementation waits for its prerequisite contracts. Every task remains unchecked. Follow [the shared workflow](../../workflow.md).
+**[~] In progress.** Four ordered implementation slices are authorised. Foundation dependencies are accepted; contract work is active. Review and archival of Track 04 proceeds independently and will be received before the Track 05 PR series. Follow [the shared workflow](../../workflow.md).
 
 ## Phase 1 — TRACK-05-PR-1: Output contracts and fixture specification
 
 **Depends on:** TRACK-00-PR-1. **Base:** accepted shared-contract commit. **Inputs:** shared table definitions. **Outputs:** versioned `building`, `terrain_tile`, `indoor_viability` contracts and lightweight synthetic fixtures in the later implementation PR.
 
-- [ ] Task: Finalise table grains, keys, units, nullability, calibration state and source/licence envelope against [the specification](spec.md).
+- [~] Task: Finalise table grains, keys, units, nullability, calibration state and source/licence envelope against [the specification](spec.md).
 - [ ] Task: Write the smallest meaningful contract checks before implementing validators; specify 60/40 weights and 0.8/0.2 probabilities giving 56, missing 40-person support, null materials, duplicate footprints and legacy -1 height.
 - [ ] Task: Specify `dhe indoor` inputs, outputs, nonzero failure for invalid contracts and successful explicit `not_estimable` reports for scientifically insufficient data.
 - [ ] Task: Verify dependency and ownership boundaries; this PR adds no public-data import or estimator.

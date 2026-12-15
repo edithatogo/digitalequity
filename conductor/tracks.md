@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03 and TRACK-04 are in the [archive](./archive/index.md). TRACK-05–06 remain planned. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03 and TRACK-04 are in the [archive](./archive/index.md). TRACK-05 contract implementation is in progress; TRACK-06 remains planned. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -8,11 +8,11 @@ The canonical dependency graph and all 33 planned execution slices are in [stack
 
 ---
 
-## [ ] Track: TRACK-05 — Terrain, buildings and indoor reception
+## [~] Track: TRACK-05 — Terrain, buildings and indoor reception
 
 *Link: [./tracks/track_05_indoor_reception_20261214/index.md](./tracks/track_05_indoor_reception_20261214/index.md)*
 
-Mapping: GAP-05. Planned PRs: 4. Dependencies: TRACK-00. Status: **[ ] Planned**.
+Mapping: GAP-05. Planned PRs: 4. Dependencies: TRACK-00. Status: **[~] Contract implementation in progress under the user’s completion instruction**.
 
 ---
 

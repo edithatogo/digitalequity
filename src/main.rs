@@ -290,6 +290,7 @@ fn main_result() -> Result<Value> {
                     "minimal" => "fixtures/contracts/minimal.json",
                     "emergency-corridor-small" => "fixtures/corridor/minimal.json",
                     "disaster-continuity-small" => "fixtures/disaster/minimal.json",
+                    "indoor-small" => "fixtures/indoor/minimal.json",
                     _ => bail!("unknown fixture"),
                 })
             } else {

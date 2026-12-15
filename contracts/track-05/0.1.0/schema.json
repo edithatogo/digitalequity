@@ -1,0 +1,2385 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digital-health-equity.invalid/contracts/track-05/0.1.0/schema.json",
+  "title": "Track05 indoor reception contracts 0.1.0",
+  "$defs": {
+    "indoor_source_hash": {
+      "type": "object",
+      "properties": {
+        "source_release_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "source_release_id",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_scope_member": {
+      "type": "object",
+      "properties": {
+        "source_release_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "operator_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "host_network_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "brand_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "footprint_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "technology": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "service_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "source_release_id",
+        "operator_id",
+        "host_network_id",
+        "brand_id",
+        "footprint_id",
+        "technology",
+        "service_type"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_scope_definition": {
+      "type": "object",
+      "properties": {
+        "scope_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scope_status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "identified_members",
+            "not_assessed"
+          ]
+        },
+        "aggregation_rule": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "single_member",
+            "any_eligible_member",
+            "all_required_members",
+            "not_assessed"
+          ]
+        },
+        "retail_wholesale_eligibility": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "retail",
+            "wholesale",
+            "mixed_explicit",
+            "unknown"
+          ]
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_scope_member",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 0,
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "scope_version",
+        "scope_status",
+        "aggregation_rule",
+        "retail_wholesale_eligibility",
+        "members"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_network_scope": {
+      "type": "object",
+      "properties": {
+        "network_scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "definition": {
+          "$ref": "#/$defs/indoor_scope_definition",
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "network_scope_id",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_scenario_definition": {
+      "type": "object",
+      "properties": {
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "network_scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "metric_definition_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "period_start": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "period_end": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "metric_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "attenuation_scenario",
+            "calibrated_viability"
+          ]
+        },
+        "model_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "ordinal_susceptibility",
+            "stipulated_entry_loss",
+            "itu_p2109_entry_loss",
+            "synthetic_calibrated_reference",
+            "not_estimable"
+          ]
+        },
+        "outdoor_evidence_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "ordinal_prediction",
+            "quantitative_power",
+            "none"
+          ]
+        },
+        "weight_method": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "attenuation_statistic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "exposure_definition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "feature_source_hashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_source_hash",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 1,
+          "x-sql-type": "JSON"
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "x-sql-type": "TEXT"
+          },
+          "minItems": 0,
+          "x-sql-type": "JSON"
+        },
+        "model_parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          },
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "scenario_id",
+        "network_scope_id",
+        "model_version",
+        "metric_definition_version",
+        "period_start",
+        "period_end",
+        "metric_kind",
+        "model_kind",
+        "outdoor_evidence_kind",
+        "weight_method",
+        "attenuation_statistic",
+        "exposure_definition",
+        "feature_source_hashes",
+        "assumptions",
+        "model_parameters"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_scenario_manifest": {
+      "type": "object",
+      "properties": {
+        "scenario_manifest_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "definition": {
+          "$ref": "#/$defs/indoor_scenario_definition",
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "scenario_manifest_sha256",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_reference_sample": {
+      "type": "object",
+      "properties": {
+        "sample_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "weight_persons": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "adequacy_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "sample_id",
+        "weight_persons",
+        "adequacy_probability"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_reference_definition": {
+      "type": "object",
+      "properties": {
+        "receipt_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "synthetic_arithmetic_reference"
+          ]
+        },
+        "scenario_manifest_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "network_scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "metric_definition_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_start": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "period_end": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "weight_method": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_reference_sample",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 1,
+          "x-sql-type": "JSON"
+        },
+        "claim": {
+          "type": "string",
+          "const": "Synthetic arithmetic reference only; not empirical calibration.",
+          "x-sql-type": "TEXT"
+        },
+        "population_concept": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "reference_period": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "population_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "source_count",
+            "population_estimate"
+          ]
+        }
+      },
+      "required": [
+        "receipt_kind",
+        "scenario_manifest_sha256",
+        "network_scope_id",
+        "model_version",
+        "metric_definition_version",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "period_start",
+        "period_end",
+        "weight_method",
+        "samples",
+        "claim",
+        "population_concept",
+        "reference_period",
+        "population_basis"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_validation_receipt": {
+      "type": "object",
+      "properties": {
+        "validation_receipt_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "validation_receipt_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "definition": {
+          "$ref": "#/$defs/indoor_reference_definition",
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "validation_receipt_uri",
+        "validation_receipt_sha256",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "indoor_contract_manifest": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "network_scopes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_network_scope",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 0,
+          "x-sql-type": "JSON"
+        },
+        "scenarios": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_scenario_manifest",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 0,
+          "x-sql-type": "JSON"
+        },
+        "validation_receipts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_validation_receipt",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 0,
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "version",
+        "network_scopes",
+        "scenarios",
+        "validation_receipts"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON"
+    },
+    "building": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "source_building_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^[a-f0-9]+$",
+          "minLength": 18,
+          "x-sql-type": "BLOB"
+        },
+        "acquired_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "acquired_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "height_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "height_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "residential_probability": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "residential_probability_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "source_confidence": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "source_confidence_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "height_reference": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "confidence_scale": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "material_class": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "material_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "material_evidence": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "observed",
+            "modelled",
+            "scenario",
+            "unknown"
+          ]
+        },
+        "material_evidence_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "duplicate_group_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "raw_id_mapping": {
+          "type": "object",
+          "properties": {
+            "source_asset_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-f0-9]{64}$",
+              "x-sql-type": "TEXT"
+            },
+            "source_record_sha256": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "^[a-f0-9]{64}$",
+              "x-sql-type": "TEXT"
+            },
+            "source_record_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "pattern": "\\S",
+              "x-sql-type": "TEXT"
+            },
+            "source_record_index": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 1,
+              "x-sql-type": "BIGINT",
+              "maximum": 9223372036854775807
+            },
+            "raw_properties": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/json_value"
+              },
+              "x-sql-type": "JSON"
+            }
+          },
+          "required": [
+            "source_asset_sha256",
+            "source_record_sha256",
+            "source_record_id",
+            "source_record_index",
+            "raw_properties"
+          ],
+          "additionalProperties": false,
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "source_building_id",
+        "geometry",
+        "acquired_from",
+        "acquired_to",
+        "date_precision",
+        "height_m",
+        "height_m_status",
+        "residential_probability",
+        "residential_probability_status",
+        "source_confidence",
+        "source_confidence_status",
+        "height_reference",
+        "confidence_scale",
+        "material_class",
+        "material_status",
+        "material_evidence",
+        "material_evidence_uri",
+        "duplicate_group_id",
+        "raw_id_mapping"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "height_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "height_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "height_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "height_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "residential_probability_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "residential_probability_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "residential_probability": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "residential_probability": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_confidence_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "source_confidence_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_confidence": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_confidence": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "material_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "material_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "material_class": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "material_class": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "height_m": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "height_m"
+            ]
+          },
+          "then": {
+            "properties": {
+              "height_reference": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source_confidence": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "source_confidence"
+            ]
+          },
+          "then": {
+            "properties": {
+              "confidence_scale": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "material_evidence": {
+                "const": "unknown"
+              }
+            },
+            "required": [
+              "material_evidence"
+            ]
+          },
+          "then": {
+            "properties": {
+              "material_class": {
+                "type": "null"
+              },
+              "material_evidence_uri": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "material_class": {
+                "type": "string"
+              },
+              "material_evidence_uri": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "terrain_tile": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "asset_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "asset_uri": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "asset_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^[a-f0-9]+$",
+          "minLength": 18,
+          "x-sql-type": "BLOB"
+        },
+        "acquired_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "acquired_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "horizontal_crs": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "vertical_crs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "vertical_crs_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "height_unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "height_unit_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "pixel_size_x": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "exclusiveMinimum": 0
+        },
+        "pixel_size_y": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "exclusiveMinimum": 0
+        },
+        "pixel_size_unit": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "nodata_encoding": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "nodata_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "raster_mask_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "product_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "DEM",
+            "DSM",
+            "DEM-S",
+            "DEM-H"
+          ]
+        },
+        "uncertainty_metadata": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          },
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "asset_id",
+        "asset_uri",
+        "asset_sha256",
+        "geometry",
+        "acquired_from",
+        "acquired_to",
+        "published_at",
+        "date_precision",
+        "horizontal_crs",
+        "vertical_crs",
+        "vertical_crs_status",
+        "height_unit",
+        "height_unit_status",
+        "pixel_size_x",
+        "pixel_size_y",
+        "pixel_size_unit",
+        "nodata_encoding",
+        "nodata_status",
+        "raster_mask_uri",
+        "product_kind",
+        "uncertainty_metadata"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "vertical_crs_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "vertical_crs_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "vertical_crs": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "vertical_crs": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "height_unit_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "height_unit_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "height_unit": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "height_unit": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "nodata_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "nodata_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "nodata_encoding": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "nodata_encoding": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "indoor_viability": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_start": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "period_end": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "Z$",
+          "x-sql-type": "TIMESTAMPTZ",
+          "format": "date-time"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "network_scope_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "model_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "metric_kind": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "attenuation_scenario",
+            "calibrated_viability"
+          ]
+        },
+        "assessment_status": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "scenario_only",
+            "calibrated",
+            "not_estimable"
+          ]
+        },
+        "population_concept": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "reference_period": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "population_basis": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "source_count",
+            "population_estimate"
+          ]
+        },
+        "weight_method": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "metric_definition_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "evidence_class": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "scenario",
+            "synthetic_arithmetic_reference",
+            "insufficient_evidence"
+          ]
+        },
+        "scenario_manifest_sha256": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "validation_receipt_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "validation_receipt_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "^[a-f0-9]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "attenuation_lower_db": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "attenuation_lower_db_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "attenuation_upper_db": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "attenuation_upper_db_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "exposed_population_lower_persons": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "exposed_population_lower_persons_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "exposed_population_upper_persons": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "exposed_population_upper_persons_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "eligible_population_persons": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "eligible_population_persons_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "evaluated_population_persons": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "evaluated_population_persons_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "unevaluated_population_persons": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "unevaluated_population_persons_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "calibrated_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "calibrated_score_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "score_lower": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "score_lower_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "score_upper": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "score_upper_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "interval_level": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1,
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "interval_level_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "attenuation_statistic": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "susceptibility_class": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "susceptibility_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "uncertainty_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT",
+          "enum": [
+            "none",
+            "scenario_bounds",
+            "statistical_interval"
+          ]
+        },
+        "feature_source_hashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/indoor_source_hash",
+            "x-sql-type": "JSON"
+          },
+          "minItems": 1,
+          "x-sql-type": "JSON"
+        },
+        "limitations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "x-sql-type": "TEXT"
+          },
+          "minItems": 1,
+          "x-sql-type": "JSON"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "period_start",
+        "period_end",
+        "period_type",
+        "date_precision",
+        "network_scope_id",
+        "scenario_id",
+        "model_version",
+        "metric_kind",
+        "assessment_status",
+        "population_concept",
+        "reference_period",
+        "population_basis",
+        "weight_method",
+        "metric_definition_version",
+        "evidence_class",
+        "scenario_manifest_sha256",
+        "validation_receipt_uri",
+        "validation_receipt_sha256",
+        "attenuation_lower_db",
+        "attenuation_lower_db_status",
+        "attenuation_upper_db",
+        "attenuation_upper_db_status",
+        "exposed_population_lower_persons",
+        "exposed_population_lower_persons_status",
+        "exposed_population_upper_persons",
+        "exposed_population_upper_persons_status",
+        "eligible_population_persons",
+        "eligible_population_persons_status",
+        "evaluated_population_persons",
+        "evaluated_population_persons_status",
+        "unevaluated_population_persons",
+        "unevaluated_population_persons_status",
+        "calibrated_score",
+        "calibrated_score_status",
+        "score_lower",
+        "score_lower_status",
+        "score_upper",
+        "score_upper_status",
+        "interval_level",
+        "interval_level_status",
+        "attenuation_statistic",
+        "susceptibility_class",
+        "susceptibility_status",
+        "uncertainty_type",
+        "feature_source_hashes",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "x-sql-type": "JSON",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "attenuation_lower_db_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "attenuation_lower_db_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attenuation_lower_db": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "attenuation_lower_db": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "attenuation_upper_db_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "attenuation_upper_db_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "attenuation_upper_db": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "attenuation_upper_db": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exposed_population_lower_persons_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "exposed_population_lower_persons_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "exposed_population_lower_persons": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "exposed_population_lower_persons": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "exposed_population_upper_persons_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "exposed_population_upper_persons_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "exposed_population_upper_persons": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "exposed_population_upper_persons": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "eligible_population_persons_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "eligible_population_persons_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "eligible_population_persons": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "eligible_population_persons": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "evaluated_population_persons_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "evaluated_population_persons_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evaluated_population_persons": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "evaluated_population_persons": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "unevaluated_population_persons_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "unevaluated_population_persons_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unevaluated_population_persons": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unevaluated_population_persons": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "calibrated_score_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "calibrated_score_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "calibrated_score": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "calibrated_score": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "score_lower_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "score_lower_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score_lower": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "score_lower": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "score_upper_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "score_upper_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "score_upper": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "score_upper": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "interval_level_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "interval_level_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "interval_level": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "interval_level": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "susceptibility_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "susceptibility_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "susceptibility_class": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "susceptibility_class": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_status": {
+                "enum": [
+                  "scenario_only",
+                  "not_estimable"
+                ]
+              }
+            },
+            "required": [
+              "assessment_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "calibrated_score": {
+                "type": "null"
+              },
+              "score_lower": {
+                "type": "null"
+              },
+              "score_upper": {
+                "type": "null"
+              },
+              "validation_receipt_uri": {
+                "type": "null"
+              },
+              "validation_receipt_sha256": {
+                "type": "null"
+              },
+              "calibrated_score_status": {
+                "const": "not_applicable"
+              },
+              "score_lower_status": {
+                "const": "not_applicable"
+              },
+              "score_upper_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_status": {
+                "const": "calibrated"
+              }
+            },
+            "required": [
+              "assessment_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "metric_kind": {
+                "const": "calibrated_viability"
+              },
+              "evidence_class": {
+                "const": "synthetic_arithmetic_reference"
+              },
+              "validation_receipt_uri": {
+                "type": "string"
+              },
+              "validation_receipt_sha256": {
+                "type": "string"
+              },
+              "calibrated_score": {
+                "type": "number"
+              },
+              "evaluated_population_persons": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_status": {
+                "const": "scenario_only"
+              }
+            },
+            "required": [
+              "assessment_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "metric_kind": {
+                "const": "attenuation_scenario"
+              },
+              "evidence_class": {
+                "const": "scenario"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assessment_status": {
+                "const": "not_estimable"
+              }
+            },
+            "required": [
+              "assessment_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "evidence_class": {
+                "const": "insufficient_evidence"
+              },
+              "attenuation_lower_db": {
+                "type": "null"
+              },
+              "attenuation_upper_db": {
+                "type": "null"
+              },
+              "exposed_population_lower_persons": {
+                "type": "null"
+              },
+              "exposed_population_upper_persons": {
+                "type": "null"
+              },
+              "susceptibility_class": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "uncertainty_type": {
+                "const": "statistical_interval"
+              }
+            },
+            "required": [
+              "uncertainty_type"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assessment_status": {
+                "const": "calibrated"
+              },
+              "score_lower": {
+                "type": "number"
+              },
+              "score_upper": {
+                "type": "number"
+              },
+              "interval_level": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "interval_level": {
+                "type": "null"
+              },
+              "interval_level_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
