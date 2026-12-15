@@ -1,0 +1,1055 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://digital-health-equity.invalid/contracts/track-02/0.1.0/schema.json",
+  "$defs": {
+    "care_origin": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "population_concept": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "origin_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "origin_method": {
+          "type": "string",
+          "enum": [
+            "point_on_surface",
+            "centroid",
+            "qualified_population_point"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "sampling_weight": {
+          "type": "number",
+          "minimum": 0,
+          "x-sql-type": "DOUBLE",
+          "maximum": 1,
+          "exclusiveMinimum": 0
+        },
+        "population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "support_note": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^(?:0101000000|0000000001)(?:[0-9a-f]{2})+$",
+          "minLength": 42,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        },
+        "population_basis": {
+          "type": "string",
+          "enum": [
+            "source_count",
+            "population_estimate"
+          ],
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "population_concept",
+        "reference_period",
+        "origin_id",
+        "origin_method",
+        "sampling_weight",
+        "population",
+        "population_status",
+        "support_note",
+        "geometry",
+        "population_basis"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "population": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "care_access": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "type": "string",
+          "const": "0.1.0",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "population_concept": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "access_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "scenario_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "metric_id": {
+          "type": "string",
+          "const": "predicted_joint_care_access_concern",
+          "x-sql-type": "TEXT"
+        },
+        "service_type": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "facility_scope": {
+          "type": "string",
+          "enum": [
+            "bounded_hospital_selection",
+            "synthetic_services"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "as_of_date": {
+          "type": "string",
+          "format": "date",
+          "x-sql-type": "TEXT"
+        },
+        "threshold_s": {
+          "type": "integer",
+          "minimum": 1,
+          "x-sql-type": "BIGINT"
+        },
+        "coverage_definition": {
+          "type": "string",
+          "enum": [
+            "basic_or_none",
+            "basic_moderate_or_none"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "coverage_source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "coverage_scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "coverage_regime": {
+          "type": "string",
+          "enum": [
+            "acma_2026",
+            "carrier_legacy",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "route_profile_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "graph_version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "route_scenario_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "x-sql-type": "TEXT"
+        },
+        "origin_method": {
+          "type": "string",
+          "enum": [
+            "point_on_surface",
+            "centroid",
+            "qualified_population_point"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "population_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "unknown_population_origins": {
+          "type": "integer",
+          "minimum": 0,
+          "x-sql-type": "BIGINT"
+        },
+        "total_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "finite_route_evaluable_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "joint_evaluable_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "joint_flagged_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "travel_only_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "coverage_only_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "neither_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "unknown_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "unreachable_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "unknown_route_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "unknown_coverage_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "travel_concern_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "coverage_concern_population": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE"
+        },
+        "joint_fraction_evaluable": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE",
+          "maximum": 1
+        },
+        "joint_fraction_evaluable_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "joint_fraction_total": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "x-sql-type": "DOUBLE",
+          "maximum": 1
+        },
+        "joint_fraction_total_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        },
+        "population_basis": {
+          "type": "string",
+          "enum": [
+            "source_count",
+            "population_estimate"
+          ],
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "population_concept",
+        "reference_period",
+        "access_id",
+        "scenario_id",
+        "scenario_hash",
+        "metric_id",
+        "service_type",
+        "facility_scope",
+        "as_of_date",
+        "threshold_s",
+        "coverage_definition",
+        "coverage_source_release_id",
+        "coverage_scope",
+        "coverage_regime",
+        "route_profile_hash",
+        "graph_version",
+        "route_scenario_id",
+        "origin_method",
+        "population_status",
+        "unknown_population_origins",
+        "total_population",
+        "finite_route_evaluable_population",
+        "joint_evaluable_population",
+        "joint_flagged_population",
+        "travel_only_population",
+        "coverage_only_population",
+        "neither_population",
+        "unknown_population",
+        "unreachable_population",
+        "unknown_route_population",
+        "unknown_coverage_population",
+        "travel_concern_population",
+        "coverage_concern_population",
+        "joint_fraction_evaluable",
+        "joint_fraction_evaluable_status",
+        "joint_fraction_total",
+        "joint_fraction_total_status",
+        "geometry",
+        "population_basis"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "total_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "total_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "finite_route_evaluable_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "finite_route_evaluable_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_evaluable_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "joint_evaluable_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_flagged_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "joint_flagged_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "travel_only_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "travel_only_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "coverage_only_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "coverage_only_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "neither_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "neither_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknown_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unknown_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unreachable_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unreachable_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknown_route_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unknown_route_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "unknown_coverage_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "unknown_coverage_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "travel_concern_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "travel_concern_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "coverage_concern_population": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "coverage_concern_population": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "joint_fraction_evaluable_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "joint_fraction_evaluable_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_fraction_evaluable": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "joint_fraction_evaluable": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "joint_fraction_total_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "joint_fraction_total_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_fraction_total": {
+                "type": "number"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "joint_fraction_total": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "joint_evaluable_population": {
+                "const": 0
+              }
+            },
+            "required": [
+              "joint_evaluable_population"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_fraction_evaluable": {
+                "type": "null"
+              },
+              "joint_fraction_evaluable_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "total_population": {
+                "const": 0
+              }
+            },
+            "required": [
+              "total_population"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_fraction_total": {
+                "type": "null"
+              },
+              "joint_fraction_total_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "total_population": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "total_population"
+            ]
+          },
+          "then": {
+            "properties": {
+              "joint_fraction_evaluable": {
+                "type": "null"
+              },
+              "joint_fraction_total": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,6 +1,6 @@
 # TRACK-02 plan — four atomic stacked PRs
 
-Status: [ ] Planned. Commands are **proposed future CLI interfaces** only. Architectural approval and accepted shared contracts precede implementation. See [specification](./spec.md) and [workflow](../../workflow.md).
+Status: [~] Active. Commands are **proposed future CLI interfaces** only. Architectural approval and accepted shared contracts precede implementation. See [specification](./spec.md) and [workflow](../../workflow.md).
 
 Stack: `TRACK-02-PR-1 → TRACK-02-PR-2 → TRACK-02-PR-3 → TRACK-02-PR-4`. Proposed branches: `track-02/p1-contracts` through `track-02/p4-report`. Each child targets its parent until merge, then is retargeted/rebased and rechecked. TRACK-02-PR-2 facility output is an independent downstream milestone for TRACK-03/04; no reciprocal dependency exists. TRACK-01 is optional.
 
@@ -8,20 +8,22 @@ Stack: `TRACK-02-PR-1 → TRACK-02-PR-2 → TRACK-02-PR-3 → TRACK-02-PR-4`. Pr
 
 Dependencies: TRACK-00-PR-1. Inputs: `source_release`, `run_manifest`, `area`, `area_crosswalk`, proposed `route_time` and `coverage_prediction`. Outputs: reviewed `0.1.0-draft` definitions of `facility`, `workforce_area`, `service_use_area`, `care_access`, with minimal synthetic fixture definitions. Future CLI: `dhe contracts validate --contract facility --input <fixture>` and corresponding validation for the other owned tables, when TRACK-00-PR-2 exists.
 
-- [ ] Task: Define facility primary key `(facility_id, facility_version)` with required source-service/source-location IDs, valid dates, `verification_date`, `location_accuracy_m`, unknown capability/hours, source completeness and permitted exports. Shared routes reference the exact facility version.
-- [ ] Task: Use the canonical area triple and wide workforce/utilization grains. Workforce keys include profession/role/employment basis/period; service-use keys include modality/item group/period/residence-or-provider basis with explicit `item_definition_version`. Preserve FTE units and separate headcount/FTE and services/patients statuses.
-- [ ] Task: Define access metric IDs that distinguish predicted concern from empirically measured performance and retain unknown/evaluable/total populations.
-- [ ] Task: Write the smallest failing schema checks before import/routing code; GP and pharmacy at one address must remain two services, a suppressed FTE must be null, and unknown opening hours must not become24h.
-- [ ] Task: Specify threshold fixtures1800/1801 and3600/3601seconds and the120-person population case; computation is added in P3.
-- [ ] Task: Phase Verification & Checkpoint — manually approve owned contracts against shared names and downstream needs, record contract versions and accepted TRACK-00-PR-1 SHA.
+- [x] Task: Define facility primary key `(facility_id, facility_version)` with required source-service/source-location IDs, valid dates, `verification_date`, `location_accuracy_m`, unknown capability/hours, source completeness and permitted exports. Shared routes reference the exact facility version.
+- [x] Task: Use the canonical area triple and wide workforce/utilization grains. Workforce keys include profession/role/employment basis/period; service-use keys include modality/item group/period/residence-or-provider basis with explicit `item_definition_version`. Preserve FTE units and separate headcount/FTE and services/patients statuses.
+- [x] Task: Define access metric IDs that distinguish predicted concern from empirically measured performance and retain unknown/evaluable/total populations.
+- [x] Task: Write the smallest failing schema checks before import/routing code; GP and pharmacy at one address must remain two services, a suppressed FTE must be null, and unknown opening hours must not become24h.
+- [x] Task: Specify threshold fixtures1800/1801 and3600/3601seconds and the120-person population case; computation is added in P3.
+- [x] Task: Phase Verification & Checkpoint — manually approve owned contracts against shared names and downstream needs, record contract versions and accepted TRACK-00-PR-1 SHA.
 
 Acceptance: valid/unknown/invalid examples are distinguishable; no facility-level readiness inferred from a point, no duplicate shared routing schema, and all schemas are reviewable without data access. Rollback: revert this contract-only PR; no migration. Checkpoint: reviewed contract receipt, not a claim of available national GP/pharmacy data.
+
+**Verified 15 December 2026:** accepted shared facility/workforce/service-use0.1.0 definitions adopted unchanged; care_origin and care_access0.1.0 composed with native provenance. Sixteen Python contract checks and30 Rust contract tests passed. See [P1 receipt](../../verification/track-02/p1-contracts.json) and [owned contract](../../../contracts/track-02/0.1.0/README.md). Source admission and native computation remain later phases.
 
 ## Phase 2 / TRACK-02-PR-2 — Bounded facility and contextual data imports
 
 Dependencies: TRACK-02-PR-1 and TRACK-00-PR-2, TRACK-00-PR-3. Inputs: one permitted local MyHospitals hospital release, `source_release`, `area` and `area_crosswalk`. Outputs: `facility` plus its admission/rejection receipt. Future CLI: `dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline`. Acceptance is bounded to the first hospital adapter and facility receipt. NHSD, additional service classes, workforce and utilization adapters belong to separately scoped follow-on PRs; none is required for this slice.
 
-- [ ] Task: Select a bounded current hospital release as the first open facility slice; use the documented MyHospitals schema, verifying its resource-specific license and nullable coordinates.
+- [~] Task: Select a bounded current hospital release as the first open facility slice; use the documented MyHospitals schema, verifying its resource-specific license and nullable coordinates.
 - [ ] Task: Write failing checks for service identity, closed/current status, coordinates and source dates before implementing the shared-path adapter.
 - [ ] Task: Record NHSD agreement/rights and deprecated GA service restrictions as admission requirements for a separate follow-on adapter; implement neither in this PR.
 - [ ] Task: Record GP/pharmacy/urgent-care completeness as unavailable for this hospital-only slice, with follow-on source requirements; do not synthesize missing classes from hospitals or OSM absence.
@@ -65,3 +67,7 @@ Acceptance: a fully local reproducible report with the explicit120-person exampl
 ## Foundation handoff — 15 December 2026
 
 TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track remains planned. Verified clinical facilities, workforce and service-use imports remain required; routing fixtures do not certify service capability. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).
+
+### P1 independent review correction
+
+A second reviewer found that the coverage-source foreign key named the wrong target column. A new check failed before correction and all17 contract checks passed after it. The target is now `source_release.source_release_id`; [correction receipt](../../verification/track-02/p1-review-fix.json).

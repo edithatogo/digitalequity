@@ -1,0 +1,43 @@
+{
+  "track": "TRACK-02",
+  "phase": "PR-1",
+  "status": "passed",
+  "prepared_on_parent": "008ea1e9176cc779c7740b701657adbcbf9a4f82",
+  "date_local": "2026-12-15",
+  "accepted_foundation_receipt": "../track-00-pr-1.json",
+  "foundation_tested_base_commit": "ca4fabe528e5b6c21c051dcb9809468d884ba823",
+  "contract_version": "0.1.0",
+  "adopted_unchanged_shared_rows": [
+    "facility",
+    "workforce_area",
+    "service_use_area"
+  ],
+  "new_owned_rows": [
+    "care_origin",
+    "care_access"
+  ],
+  "tests": [
+    {
+      "command": "python3 -m unittest tests.test_care_contracts",
+      "passed": 16
+    },
+    {
+      "command": "cargo test --locked --offline --lib contracts::",
+      "passed": 30,
+      "new_care_tests": 6
+    }
+  ],
+  "initial_failure": "Before adding the extension, the care contract suite failed because the new contract did not exist. Subsequent cases exercise unknown/status, service identity, counts, mass and denominator invariants.",
+  "review": "Independent schema/API review by sources_gap05_06 found no blocker after population_basis was explicit in origins and access; historical shared schema is unchanged.",
+  "artefact_sha256": {
+    "contracts/track-02/0.1.0/schema.json": "72748832e5a318e9b17b8bcc3270b4d4588f821fef7ad065c3faa4a3a9e5e865",
+    "contracts/track-02/0.1.0/catalogue.json": "8c8ba134de46af57590b660c06ebbbbfc96f94efafd63452dfc0311fcb8bf835",
+    "fixtures/care/minimal.json": "149fefb4dbd68e9ebc02cf7a2bb1623d15e155057b4bd37baad4ee1604738065",
+    "src/contracts.rs": "f048b9bd8cf77e99cdc68204e6ab911872d6fe889bdfdc6e735d7ce913eadbf4",
+    "tests/test_care_contracts.py": "dc4b5c7ac2f6189cb876f7fe785c62dbef3977a928455d7dc175aea7db3f46df"
+  },
+  "limits": [
+    "Schema/synthetic contract qualification only; source adapter/native travel and reporting require later phases.",
+    "Raw null/unknown-CRS facility coordinates remain outside canonical geometry, preserved in admission artifacts."
+  ]
+}

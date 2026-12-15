@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "finding": "care_access.coverage_source_release_id foreign key must reference source_release.source_release_id",
+  "severity": "medium",
+  "reviewer": "sources_gap03_04",
+  "before": "New independent FK target assertion failed: coverage_source_release_id != source_release_id",
+  "after": "17 Python care contract tests passed; native nonnull coverage paths are part of P3 qualification",
+  "parent_commit": "05dc710d3b26c37f8bda0d3afe549cc4db8e251a",
+  "catalogue_sha256": "0ed7fd9b9bd45ea58905587595441c444cf0ee8057f5a6b389ca893fc5f638c5",
+  "historical_p1_receipt_preserved": true
+}
