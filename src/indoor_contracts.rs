@@ -82,7 +82,10 @@ pub fn definition_sha256(definition: &Value) -> Result<String> {
 /// Scope the lexical check to Indoor protocol/table envelopes, leaving historic
 /// JSON behavior unchanged for all other tracks.
 pub fn contains_indoor_contracts(value: &Value) -> bool {
-    if value["parameters"].get("indoor_contracts").is_some()
+    if value["operation"]
+        .as_str()
+        .is_some_and(|operation| operation.starts_with("indoor-"))
+        || value["parameters"].get("indoor_contracts").is_some()
         || ["building", "terrain_tile", "indoor_viability"]
             .iter()
             .any(|table| value["tables"].get(*table).is_some())
@@ -826,6 +829,21 @@ mod tests {
         crate::contracts::parse_json(r#"{"parameters":{"indoor_contracts":{}},"identifier":"embedded\"18446744073709551616\\suffix"}"#).unwrap();
         // Scope is deliberate: historical non-Indoor JSON behavior is unchanged.
         crate::contracts::parse_json(r#"{"value":18446744073709551616}"#).unwrap();
+    }
+    #[test]
+    fn standalone_indoor_jobs_enforce_the_identity_numeric_domain() {
+        for token in ["-0", "18446744073709551616", "-9223372036854775809"] {
+            let raw =
+                format!(r#"{{"operation":"indoor-scenarios","parameters":{{"value":{token}}}}}"#);
+            assert!(crate::contracts::parse_json(&raw).is_err());
+        }
+        for token in ["0", "-0.0", "1e20"] {
+            let raw =
+                format!(r#"{{"operation":"indoor-scenarios","parameters":{{"value":{token}}}}}"#);
+            crate::contracts::parse_json(&raw).unwrap();
+        }
+        crate::contracts::parse_json(r#"{"operation":"coverage","parameters":{"value":-0}}"#)
+            .unwrap();
     }
     #[test]
     fn raw_record_and_terrain_asset_aliases_fail() {

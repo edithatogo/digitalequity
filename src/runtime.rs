@@ -307,7 +307,7 @@ impl RuntimeConfig {
             versions[0]["proj"] == self.duckdb_proj_version,
             "embedded DuckDB PROJ differs from pin"
         );
-        for name in ["ogr2ogr", "ogrinfo"] {
+        for name in ["ogr2ogr", "ogrinfo", "gdalinfo", "gdal_translate"] {
             if let Some(pin) = self.tools.get(name) {
                 let v = run_tool(&pin.path, &["--version".into()], None)?;
                 ensure!(
@@ -315,6 +315,13 @@ impl RuntimeConfig {
                     "actual {name} version differs from pin"
                 );
             }
+        }
+        if let Some(pin) = self.tools.get("gzip") {
+            let version = run_tool(&pin.path, &["--version".into()], None)?;
+            ensure!(
+                version.lines().next() == Some(&format!("gzip {}", pin.version)),
+                "actual gzip version differs from pin"
+            );
         }
         verify_file(&self.proj_database)?;
         for f in self.proj_grids.iter().chain(&self.native_libraries) {
@@ -533,6 +540,7 @@ pub struct Context {
     pub run_id: String,
     pub runtime: RuntimeConfig,
     pub bundle: Value,
+    job_base: PathBuf,
     produced: BTreeSet<String>,
     input_sources: BTreeMap<String, Value>,
     inputs: BTreeMap<String, Value>,
@@ -745,6 +753,7 @@ impl Context {
         )?;
         let ctx = Self {
             job,
+            job_base: local_path(Path::new("."), job_base)?,
             output,
             run_id,
             runtime,
@@ -783,6 +792,15 @@ impl Context {
             .get(name)
             .map(|t| t.path.as_path())
             .with_context(|| format!("missing pinned native tool {name}"))
+    }
+    /// Resolve a manifest parameter relative to its original job directory.
+    pub fn resolve_parameter_file(&self, file: &FileRef) -> Result<FileRef> {
+        let resolved = FileRef {
+            path: local_path(&file.path, &self.job_base)?,
+            sha256: file.sha256.clone(),
+        };
+        verify_file(&resolved)?;
+        Ok(resolved)
     }
     pub fn row(&self, name: &str, source_id: Option<&str>) -> Result<Map<String, Value>> {
         let props = contracts::schema()["$defs"][name]["properties"]
@@ -842,7 +860,14 @@ impl Context {
         let mut cols = Vec::new();
         let mut selects = Vec::new();
         for (field, s) in props {
-            let sql_type = sql_type(s);
+            // JSON envelopes encode WKB as hex text even when the accepted
+            // physical field contract names BLOB. Decode only after reading
+            // that textual representation; from_hex does not accept a BLOB.
+            let sql_type = if field == "geometry" {
+                "VARCHAR".into()
+            } else {
+                sql_type(s)
+            };
             cols.push(format!("{}:{}", sql_literal(field), sql_literal(&sql_type)));
             selects.push(if field == "geometry" {
                 format!("from_hex({}) AS {}", sql_ident(field), sql_ident(field))
