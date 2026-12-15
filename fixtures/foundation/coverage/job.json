@@ -1,0 +1,48 @@
+{
+  "operation": "coverage",
+  "assets": [
+    {
+      "role": "coverage",
+      "path": "coverage.geojson",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "synthetic-coverage-coverage-v1",
+        "source_id": "synthetic-coverage-coverage-v1",
+        "publisher": "Project-authored synthetic fixtures",
+        "landing_url": "urn:dhe:synthetic:synthetic-coverage-coverage-v1",
+        "asset_uri": "coverage.geojson",
+        "release_label": "synthetic-coverage-coverage-v1",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": "2026-12-14T00:00:00Z",
+        "observed_start": "2026-01-01T00:00:00Z",
+        "observed_end": "2026-12-14T00:00:00Z",
+        "reference_period": "2026",
+        "period_type": "interval",
+        "date_precision": "day",
+        "sha256": "244b2da4e8c348c0398345e02a212a93a47ae47ea611bb6a148a781adf68dde8",
+        "source_crs": "EPSG:7844",
+        "native_geography": "Entirely synthetic test geometry",
+        "native_resolution": "Declared synthetic values only",
+        "licence_name": "Synthetic fixture local-use terms",
+        "licence_url": null,
+        "terms_sha256": "4dd65d6be1e0b84cf87ca073bdb1f66499fef12450e059066f133b8cd425d4e0",
+        "attribution": "Project-authored synthetic fixture",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Local synthetic acceptance testing only",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "unknown",
+        "evidence_url": "urn:dhe:synthetic:synthetic-coverage-coverage-v1",
+        "limitations": "Not an external source or operational/analytical claim."
+      }
+    }
+  ],
+  "parameters": {
+    "format": "canonical_geojson",
+    "source_crs": "EPSG:7844",
+    "max_features": 20
+  },
+  "dependencies": []
+}

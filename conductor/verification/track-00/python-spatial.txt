@@ -1,0 +1,18 @@
+test_bundle_cannot_relabel_canonical_crs (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_cannot_relabel_canonical_crs) ... ok
+test_bundle_coordinates_must_be_within_canonical_bounds (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_coordinates_must_be_within_canonical_bounds) ... ok
+test_bundle_nonempty_hex_must_be_valid_wkb (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_nonempty_hex_must_be_valid_wkb) ... ok
+test_bundle_required_geometry_cannot_be_null (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_required_geometry_cannot_be_null) ... ok
+test_changed_crs_hash_is_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_changed_crs_hash_is_rejected) ... ok
+test_corrupt_wrong_type_empty_nonfinite_3d_and_invalid_wkb_are_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_corrupt_wrong_type_empty_nonfinite_3d_and_invalid_wkb_are_rejected) ... ok
+test_fixed_references_pass_offline (test_spatial_fixtures.SpatialFixtureAcceptance.test_fixed_references_pass_offline) ... ok
+test_fractional_population_cannot_be_rounded (test_spatial_fixtures.SpatialFixtureAcceptance.test_fractional_population_cannot_be_rounded) ... ok
+test_mislabelled_gda94_definition_is_rejected_even_with_matching_hash (test_spatial_fixtures.SpatialFixtureAcceptance.test_mislabelled_gda94_definition_is_rejected_even_with_matching_hash) ... ok
+test_reversed_axis_contract_is_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_reversed_axis_contract_is_rejected) ... ok
+test_swapped_coordinate_values_are_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_swapped_coordinate_values_are_rejected) ... ok
+test_uncovered_population_cannot_be_erased (test_spatial_fixtures.SpatialFixtureAcceptance.test_uncovered_population_cannot_be_erased) ... ok
+test_wrong_expected_area_is_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_wrong_expected_area_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 2.926s
+
+OK

@@ -1,0 +1,24 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "source_release_id": null,
+    "run_id": "synthetic-input",
+    "area_type": "SA2",
+    "area_code": "00123",
+    "geography_version": "ASGS2021",
+    "variable_id": "ADII_total_index_synthetic",
+    "reference_period": "2024",
+    "period_type": "calendar_year",
+    "date_precision": "year",
+    "stratum_id": "all",
+    "value": 65.5,
+    "unit": "index_score",
+    "numerator": null,
+    "numerator_status": "not_applicable",
+    "denominator": null,
+    "denominator_status": "unknown",
+    "value_status": "estimated",
+    "native_support": "SA2:ASGS2021:synthetic_survey_cell",
+    "definition_version": "synthetic_ADII_2024"
+  }
+]

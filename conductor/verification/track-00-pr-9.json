@@ -1,0 +1,33 @@
+{
+  "slice_id": "TRACK-00-PR-9",
+  "title": "Directed road network and local travel-time primitive",
+  "status": "passed",
+  "completion_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "implementation_commit": "fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9",
+  "executable_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "contract_version": "0.1.0",
+  "local_only": true,
+  "evidence": [
+    {
+      "path": "track-00/routing.json",
+      "sha256": "d0170013c831b197857c81e7f57ba420113c609054114b123801c331d69cb6f3",
+      "retained_artifact_path": "pr9/acceptance-summary.json"
+    },
+    {
+      "path": "track-00/routing-public.json",
+      "sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+      "retained_artifact_path": "pr9-public/qualification.json"
+    },
+    {
+      "path": "track-00/integration.json",
+      "sha256": "d48f67701507958ba396227067622b31b64c95119b654a6fd47622a38b6be7d2",
+      "retained_artifact_path": "integration/qualification.json"
+    }
+  ],
+  "limits": [
+    "Bounded OSM XML and small native OSRM tables only; no isochrone engine or national performance claim.",
+    "Real-route destination is an authored test point, not a verified healthcare facility; driving times are uncalibrated model outputs."
+  ],
+  "review": "Source-family known answers plus independent runtime review; no unresolved material finding within the qualified bounded scope."
+}

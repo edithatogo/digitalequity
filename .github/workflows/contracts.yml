@@ -1,0 +1,38 @@
+name: Foundation contracts
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  contracts:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Provision pinned build dependencies
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+          python -m pip install jsonschema==4.26.0
+          cargo fetch --locked
+      - name: Rust formatting, unit checks and lints
+        run: |
+          cargo fmt --all -- --check
+          cargo test --locked --offline --lib
+          cargo clippy --locked --offline --all-targets -- -D warnings
+          cargo build --locked --offline
+      - name: Independent contract oracle and CLI parity
+        run: |
+          python -m unittest discover -s tests -p test_contracts.py
+          DHE_BINARY=target/debug/dhe python tools/check_rust_contracts.py
+
+# Full GDAL/PROJ/DuckDB/OSRM acceptance is a separately pinned qualification.
+# This hosted job qualifies contracts and Rust code, not a new native runtime.

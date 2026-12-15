@@ -1,0 +1,170 @@
+{
+  "schema_version": "0.1.0",
+  "bundle_kind": "canonical",
+  "tables": {
+    "source_release": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "routing_facility_source_synthetic_v1",
+          "source_id": "authored_routing_facility_source",
+          "publisher": "Digital Health Equity authored routing fixtures",
+          "landing_url": "urn:dhe:routing:synthetic-v1:facility_source",
+          "asset_uri": "fixtures/foundation/routing/facility-source.json",
+          "release_label": "synthetic-routing-v1",
+          "retrieved_at": "2026-12-14T20:54:35Z",
+          "published_at": null,
+          "observed_start": null,
+          "observed_end": null,
+          "reference_period": "synthetic-fixture-v1",
+          "period_type": "unknown",
+          "date_precision": "unknown",
+          "sha256": "416bc193d2cc20a1bd104123691db8bbcaa0c7393e1348c299c2951ad470cf7a",
+          "source_crs": "EPSG:4326",
+          "native_geography": "Authored synthetic FNQ coordinate scenario; no real roads or facilities",
+          "native_resolution": "Schematic exact fixture coordinates; no real positional accuracy claim",
+          "licence_name": "Project-authored synthetic fixture; local test use authorised",
+          "licence_url": null,
+          "terms_sha256": "c75195540d55f186b09fd77fa5df60e42cda2421ea6491e46260bea102f0054b",
+          "attribution": "Project-authored synthetic routing fixture; no copied OpenStreetMap data",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for local synthetic implementation acceptance",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:routing:synthetic-v1:facility_source",
+          "limitations": "Synthetic fixed costs and locations. No road condition, clinical capability or real travel-time observation is represented."
+        }
+      ]
+    },
+    "facility": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "routing_facility_source_synthetic_v1",
+          "run_id": null,
+          "facility_id": "ROUTING-MAIN",
+          "facility_version": "synthetic-v1",
+          "source_facility_id": "ROUTING-MAIN",
+          "source_service_id": "ROUTING-MAIN-SERVICE",
+          "source_location_id": "ROUTING-MAIN-LOCATION",
+          "service_type": "synthetic_routing_destination",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "unknown",
+          "verification_date": null,
+          "location_accuracy_m": null,
+          "location_accuracy_m_status": "unknown",
+          "geometry": "0101000000713d0ad7a320624000000000000031c0",
+          "valid_from": "2026-01-01",
+          "valid_to": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "routing_facility_source_synthetic_v1",
+          "run_id": null,
+          "facility_id": "ROUTING-ISLAND",
+          "facility_version": "synthetic-v1",
+          "source_facility_id": "ROUTING-ISLAND",
+          "source_service_id": "ROUTING-ISLAND-SERVICE",
+          "source_location_id": "ROUTING-ISLAND-LOCATION",
+          "service_type": "synthetic_routing_destination",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "unknown",
+          "verification_date": null,
+          "location_accuracy_m": null,
+          "location_accuracy_m_status": "unknown",
+          "geometry": "0101000000ec51b81e852362406666666666e630c0",
+          "valid_from": "2026-01-01",
+          "valid_to": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "routing_facility_source_synthetic_v1",
+          "run_id": null,
+          "facility_id": "ROUTING-TURN",
+          "facility_version": "synthetic-v1",
+          "source_facility_id": "ROUTING-TURN",
+          "source_service_id": "ROUTING-TURN-SERVICE",
+          "source_location_id": "ROUTING-TURN-LOCATION",
+          "service_type": "synthetic_routing_destination",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "unknown",
+          "verification_date": null,
+          "location_accuracy_m": null,
+          "location_accuracy_m_status": "unknown",
+          "geometry": "0101000000d7a3703d0a27624000000000000031c0",
+          "valid_from": "2026-01-01",
+          "valid_to": null
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

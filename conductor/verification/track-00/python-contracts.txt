@@ -1,0 +1,45 @@
+test_client_details_cannot_enter_radio_inventory (test_contracts.ContractAcceptance.test_client_details_cannot_enter_radio_inventory) ... ok
+test_complete_synthetic_bundle (test_contracts.ContractAcceptance.test_complete_synthetic_bundle) ... ok
+test_cross_vintage_reference_is_rejected (test_contracts.ContractAcceptance.test_cross_vintage_reference_is_rejected) ... ok
+test_crosswalk_inconsistent_residual_is_rejected (test_contracts.ContractAcceptance.test_crosswalk_inconsistent_residual_is_rejected) ... ok
+test_crosswalk_lost_population_is_rejected (test_contracts.ContractAcceptance.test_crosswalk_lost_population_is_rejected) ... ok
+test_duplicate_composite_area_key_is_rejected (test_contracts.ContractAcceptance.test_duplicate_composite_area_key_is_rejected) ... ok
+test_explicit_observed_zero_is_valid (test_contracts.ContractAcceptance.test_explicit_observed_zero_is_valid) ... ok
+test_integer_spelling_cannot_overflow_a_double (test_contracts.ContractAcceptance.test_integer_spelling_cannot_overflow_a_double) ... ok
+test_invalid_calendar_date_is_rejected (test_contracts.ContractAcceptance.test_invalid_calendar_date_is_rejected) ... ok
+test_leading_zero_identifier_remains_a_string (test_contracts.ContractAcceptance.test_leading_zero_identifier_remains_a_string) ... ok
+test_legacy_prediction_cannot_claim_standard_tier (test_contracts.ContractAcceptance.test_legacy_prediction_cannot_claim_standard_tier) ... ok
+test_licence_report_cannot_invent_a_source (test_contracts.ContractAcceptance.test_licence_report_cannot_invent_a_source) ... ok
+test_licence_report_cannot_upgrade_source_permissions (test_contracts.ContractAcceptance.test_licence_report_cannot_upgrade_source_permissions) ... ok
+test_licence_report_must_cover_all_inputs (test_contracts.ContractAcceptance.test_licence_report_must_cover_all_inputs) ... ok
+test_manifest_hash_must_match_the_source_receipt (test_contracts.ContractAcceptance.test_manifest_hash_must_match_the_source_receipt) ... ok
+test_metadata_only_source_cannot_feed_a_run (test_contracts.ContractAcceptance.test_metadata_only_source_cannot_feed_a_run) ... ok
+test_metadata_only_source_cannot_feed_canonical_rows (test_contracts.ContractAcceptance.test_metadata_only_source_cannot_feed_canonical_rows) ... ok
+test_mislabelled_datum_is_rejected (test_contracts.ContractAcceptance.test_mislabelled_datum_is_rejected) ... ok
+test_missing_vintage_is_rejected (test_contracts.ContractAcceptance.test_missing_vintage_is_rejected) ... ok
+test_non_utc_timestamp_is_rejected (test_contracts.ContractAcceptance.test_non_utc_timestamp_is_rejected) ... ok
+test_numeric_geographic_code_is_rejected (test_contracts.ContractAcceptance.test_numeric_geographic_code_is_rejected) ... ok
+test_observed_value_cannot_be_null (test_contracts.ContractAcceptance.test_observed_value_cannot_be_null) ... ok
+test_prediction_cannot_borrow_another_operator_domain (test_contracts.ContractAcceptance.test_prediction_cannot_borrow_another_operator_domain) ... ok
+test_residual_mass_is_counted_once (test_contracts.ContractAcceptance.test_residual_mass_is_counted_once) ... ok
+test_reversed_validity_interval_is_rejected (test_contracts.ContractAcceptance.test_reversed_validity_interval_is_rejected) ... ok
+test_row_source_must_belong_to_its_run (test_contracts.ContractAcceptance.test_row_source_must_belong_to_its_run) ... ok
+test_same_code_in_different_vintages_is_valid (test_contracts.ContractAcceptance.test_same_code_in_different_vintages_is_valid) ... ok
+test_source_url_cannot_embed_credentials (test_contracts.ContractAcceptance.test_source_url_cannot_embed_credentials) ... ok
+test_stale_facility_version_is_rejected (test_contracts.ContractAcceptance.test_stale_facility_version_is_rejected) ... ok
+test_suppressed_value_cannot_be_numeric (test_contracts.ContractAcceptance.test_suppressed_value_cannot_be_numeric) ... ok
+test_unknown_column_is_rejected (test_contracts.ContractAcceptance.test_unknown_column_is_rejected) ... ok
+test_unreachable_is_not_a_zero_minute_route (test_contracts.ContractAcceptance.test_unreachable_is_not_a_zero_minute_route) ... ok
+test_unstated_crs_is_rejected (test_contracts.ContractAcceptance.test_unstated_crs_is_rejected) ... ok
+test_validation_does_not_open_a_network_socket (test_contracts.ContractAcceptance.test_validation_does_not_open_a_network_socket) ... ok
+test_verified_asset_needs_a_hash (test_contracts.ContractAcceptance.test_verified_asset_needs_a_hash) ... ok
+test_zero_minute_reachable_route_is_valid (test_contracts.ContractAcceptance.test_zero_minute_reachable_route_is_valid) ... ok
+test_duplicate_json_member_is_rejected (test_contracts.StrictJsonAcceptance.test_duplicate_json_member_is_rejected) ... ok
+test_integer_spelling_cannot_bypass_numeric_range (test_contracts.StrictJsonAcceptance.test_integer_spelling_cannot_bypass_numeric_range) ... ok
+test_malformed_envelope_returns_json_failure (test_contracts.StrictJsonAcceptance.test_malformed_envelope_returns_json_failure) ... ok
+test_nonfinite_json_is_rejected (test_contracts.StrictJsonAcceptance.test_nonfinite_json_is_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 1.807s
+
+OK

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ADII",
+    "title": "Australian Digital Inclusion Index reports",
+    "url": "https://digitalinclusionindex.org.au/download-reports/",
+    "access": "public_dashboard_download",
+    "license": "CC BY-NC-SA 4.0 on current dashboard; verify extract",
+    "cadence": "Survey/report waves",
+    "spatial_unit": "Actual survey cells, not assumed SA1",
+    "limitations": "2021 instrument break and 2024 affordability break; no unsupported spatial disaggregation.",
+    "reviewed_date": "2026-12-14",
+    "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+    "track_ids": [
+      "TRACK-00"
+    ]
+  },
+  {
+    "id": "PHIDU_GEOGRAPHY",
+    "title": "PHIDU geographical structures",
+    "url": "https://phidu.torrens.edu.au/help-and-information/help-guides-and-faq/geographical-structures",
+    "access": "public_metadata",
+    "license": "PHIDU per-asset CC BY-NC-SA 3.0 AU assessment",
+    "cadence": "Release-specific",
+    "spatial_unit": "PHA, PHN, LGA, IARE",
+    "limitations": "PHA is separately defined; require exact concordance and vintage.",
+    "reviewed_date": "2026-12-14",
+    "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+    "track_ids": [
+      "TRACK-00"
+    ]
+  },
+  {
+    "id": "PHN_BOUNDARIES",
+    "title": "Primary Health Networks official boundary concordances",
+    "url": "https://www.health.gov.au/resources/collections/primary-health-networks-phns-collection-of-concordance-files",
+    "access": "Public correspondence files and spatial-source links",
+    "license": "Per-resource metadata and terms required",
+    "cadence": "Irregular revisions;2017/2023 boundary versions and2021 geographies",
+    "spatial_unit": "PHN, SA1/SA2/SA3, LGA and other correspondence units",
+    "limitations": "Areas may split between geographies; preserve weight basis and versions rather than force a one-to-one join.",
+    "reviewed_date": "2026-12-14",
+    "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+    "track_ids": [
+      "TRACK-02"
+    ]
+  }
+]

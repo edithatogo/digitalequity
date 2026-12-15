@@ -1,0 +1,10 @@
+{
+  "synthetic": true,
+  "source_crs": "EPSG:4326",
+  "facilities": [
+    {"facility_id": "ROUTING-MAIN", "facility_version": "synthetic-v1", "coordinates": [145.02, -17.0]},
+    {"facility_id": "ROUTING-ISLAND", "facility_version": "synthetic-v1", "coordinates": [145.11, -16.9]},
+    {"facility_id": "ROUTING-TURN", "facility_version": "synthetic-v1", "coordinates": [145.22, -17.0]}
+  ],
+  "limitations": "Authored acceptance points only. They are not real facilities or evidence of care capability."
+}

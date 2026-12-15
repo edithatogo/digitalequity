@@ -1,0 +1,1 @@
+Entirely synthetic fixture data authored for local qualification. No source records or personal data. Permission to use and redistribute with this notice.

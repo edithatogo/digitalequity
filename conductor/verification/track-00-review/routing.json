@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "tests_run": 8,
+  "failures": 0,
+  "errors": 0,
+  "work_dir": "/workspace/scratch/d26a21322449/track00-review-qualification/routing",
+  "scope": "actual offline native OSRM + Rust CLI + physical canonical outputs"
+}

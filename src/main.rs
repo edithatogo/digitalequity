@@ -1,0 +1,297 @@
+use anyhow::{Context as _, Result, bail, ensure};
+use clap::{Parser, Subcommand};
+use dhe::{
+    contracts,
+    runtime::{self, Context, Job, RuntimeConfig},
+};
+use serde_json::{Value, json};
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
+
+#[derive(Parser)]
+#[command(version, about = "Offline digital health equity foundation")]
+struct Cli {
+    #[arg(long, global = true, default_value = "runtime.local.json")]
+    runtime: PathBuf,
+    #[arg(
+        long,
+        global = true,
+        help = "All analytical commands require and enforce offline mode"
+    )]
+    offline: bool,
+    #[command(subcommand)]
+    command: Commands,
+}
+#[derive(Subcommand)]
+enum Commands {
+    #[command(subcommand)]
+    Contracts(ContractCommand),
+    #[command(subcommand)]
+    Manifest(ManifestCommand),
+    /// Execute a reviewed local job in a new immutable output directory.
+    Run {
+        #[arg(long)]
+        job: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+    },
+    /// Source-specific interface; operation is checked against the job.
+    Import {
+        source: String,
+        #[arg(long)]
+        job: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+    },
+    Crosswalk {
+        #[arg(long)]
+        job: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+        #[arg(long, default_value = "area")]
+        basis: String,
+    },
+    #[command(subcommand)]
+    Route(RouteCommand),
+    /// Verify system-call denial in this process and an inherited child.
+    OfflineProbe,
+    /// Emit the exact production envelope using unchanged shared row definitions.
+    ContractSchema,
+}
+#[derive(Subcommand)]
+enum ContractCommand {
+    Validate {
+        #[arg(long)]
+        input: Option<PathBuf>,
+        #[arg(long)]
+        fixture: Option<String>,
+    },
+}
+#[derive(Subcommand)]
+enum ManifestCommand {
+    Verify {
+        #[arg(long)]
+        input: Option<PathBuf>,
+    },
+}
+#[derive(Subcommand)]
+enum RouteCommand {
+    Table {
+        #[arg(long)]
+        job: PathBuf,
+        #[arg(long)]
+        output: PathBuf,
+        #[arg(long, default_value = "car")]
+        profile: String,
+    },
+}
+
+fn dispatch(ctx: &mut Context) -> Result<Value> {
+    match ctx.job.operation.as_str() {
+        "abs-boundaries" => dhe::geography::run(ctx),
+        "crosswalk" => dhe::geography::crosswalk(ctx),
+        "abs-covariates" => dhe::covariates::run(ctx),
+        "classification" => dhe::classification::run(ctx),
+        "coverage" => dhe::coverage::run(ctx),
+        "rrl" => dhe::radio::run(ctx),
+        "interventions" => dhe::interventions::run(ctx),
+        "route" => dhe::route::run(ctx),
+        "assemble-foundation" => {
+            ensure!(
+                ctx.job.assets.is_empty(),
+                "assembly accepts previously qualified dependency bundles"
+            );
+            let tables = ctx.bundle["tables"]
+                .as_object()
+                .unwrap()
+                .keys()
+                .filter(|n| n.as_str() != "source_release" && n.as_str() != "run_manifest")
+                .cloned()
+                .collect::<Vec<_>>();
+            ensure!(!tables.is_empty(), "assembly has no canonical data tables");
+            let mut counts = serde_json::Map::new();
+            for name in tables {
+                let rows = contracts::rows(&ctx.bundle, &name).to_vec();
+                counts.insert(name.clone(), json!(rows.len()));
+                ctx.write_table(&name, rows)?;
+            }
+            Ok(
+                json!({"assembly":"canonical foundation dependency closure","table_rows":counts,"row_provenance":"preserved from producing runs","analytical_estimator_executed":false}),
+            )
+        }
+        "canonical-table" => {
+            let asset = ctx.asset("table")?.clone();
+            let value = contracts::read_json(&asset.path)?;
+            let name = ctx.job.parameters["table"]
+                .as_str()
+                .context("table parameter required")?
+                .to_string();
+            ensure!(
+                name != "source_release" && name != "run_manifest",
+                "canonical source/run receipts are managed by the runner"
+            );
+            let mut rows = value
+                .as_array()
+                .context("canonical-table asset must be an array")?
+                .clone();
+            for row in &mut rows {
+                row["schema_version"] = json!("0.1.0");
+                row["source_release_id"] = asset.receipt["source_release_id"].clone();
+                row["run_id"] = json!(ctx.run_id);
+            }
+            let n = rows.len();
+            ctx.write_table(&name, rows)?;
+            Ok(json!({"table":name,"rows":n,"mapping":"validated canonical local table"}))
+        }
+        other => bail!("unsupported operation {other}"),
+    }
+}
+fn run(job_path: &Path, output: &Path, runtime: &Path, expected: Option<&str>) -> Result<Value> {
+    let config = RuntimeConfig::load(runtime)?;
+    let job: Job = serde_json::from_value(contracts::read_json(job_path)?)?;
+    if let Some(expected) = expected {
+        ensure!(
+            job.operation == expected,
+            "job operation does not match selected command"
+        );
+    }
+    let parent = output
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or(Path::new("."));
+    fs::create_dir_all(parent)?;
+    ensure!(
+        !output.exists(),
+        "output already exists; choose a new output directory"
+    );
+    // PID namespaces can give independent invocations the same process ID.
+    // tempfile creates this directory atomically with a random suffix; its guard
+    // can clean only this invocation's owned staging tree.
+    let staging_owner = tempfile::Builder::new()
+        .prefix(".dhe-staging-")
+        .tempdir_in(parent)?;
+    let staging = staging_owner.path().join("run");
+    let mut ctx = Context::new(
+        job,
+        job_path.parent().unwrap_or(Path::new(".")),
+        staging.clone(),
+        config,
+    )?;
+    let diagnostics = dispatch(&mut ctx)?;
+    let report = ctx.finish(diagnostics)?;
+    publish_no_replace(&staging, output)?;
+    Ok(report)
+}
+fn publish_no_replace(source: &Path, target: &Path) -> Result<()> {
+    use std::{ffi::CString, os::unix::ffi::OsStrExt};
+    let a = CString::new(source.as_os_str().as_bytes())?;
+    let b = CString::new(target.as_os_str().as_bytes())?;
+    let rc = unsafe {
+        libc::renameat2(
+            libc::AT_FDCWD,
+            a.as_ptr(),
+            libc::AT_FDCWD,
+            b.as_ptr(),
+            libc::RENAME_NOREPLACE,
+        )
+    };
+    ensure!(
+        rc == 0,
+        "atomic immutable publication failed: {}",
+        std::io::Error::last_os_error()
+    );
+    Ok(())
+}
+fn verify_manifest(input: &Path) -> Result<Value> {
+    runtime::verify_manifest(input)
+}
+
+fn main_result() -> Result<Value> {
+    let cli = Cli::parse();
+    // Even read-only validation refuses network resolvers; native analysis also
+    // inherits this kernel filter. No environment variable can disable it.
+    dhe::offline::enforce()?;
+    match cli.command {
+        Commands::ContractSchema => Ok(contracts::production_schema()),
+        Commands::Contracts(ContractCommand::Validate { input, fixture }) => {
+            let path = input.unwrap_or_else(|| PathBuf::from("fixtures/contracts/minimal.json"));
+            if let Some(f) = fixture {
+                ensure!(f == "minimal", "unknown fixture");
+            }
+            let value = contracts::read_json(&path)?;
+            if value.get("tables").is_none() && value.get("run_id").is_some() {
+                contracts::validate_row("run_manifest", &value)?;
+                return Ok(
+                    json!({"status":"passed","scope":"run_manifest row schema; use manifest verify for asset bytes"}),
+                );
+            }
+            contracts::validate(&value)?;
+            Ok(
+                json!({"status":"passed","scope":"JSON row contracts and relational invariants","tables":value["tables"].as_object().unwrap().len()}),
+            )
+        }
+        Commands::Manifest(ManifestCommand::Verify { input }) => {
+            ensure!(cli.offline, "--offline is required");
+            let config = RuntimeConfig::load(&cli.runtime)?;
+            if let Some(p) = input {
+                verify_manifest(&p)
+            } else {
+                Ok(
+                    json!({"status":"passed","environment":config.environment(),"offline_enforcement":"kernel seccomp"}),
+                )
+            }
+        }
+        Commands::OfflineProbe => {
+            let child = std::process::Command::new(std::env::current_exe()?)
+                .args(["contracts", "validate", "--fixture", "minimal"])
+                .output()?;
+            ensure!(
+                child.status.success(),
+                "child process failed under inherited network filter"
+            );
+            Ok(
+                json!({"status":"passed","ipv4":"EPERM","ipv6":"EPERM","native_children":"inherit seccomp filter"}),
+            )
+        }
+        Commands::Run { job, output } => {
+            ensure!(cli.offline, "--offline is required");
+            run(&job, &output, &cli.runtime, None)
+        }
+        Commands::Import {
+            source,
+            job,
+            output,
+        } => {
+            ensure!(cli.offline, "--offline is required");
+            run(&job, &output, &cli.runtime, Some(&source))
+        }
+        Commands::Crosswalk { job, output, basis } => {
+            ensure!(cli.offline, "--offline is required");
+            ensure!(
+                basis == "area",
+                "only qualified area crosswalk basis supported"
+            );
+            run(&job, &output, &cli.runtime, Some("crosswalk"))
+        }
+        Commands::Route(RouteCommand::Table {
+            job,
+            output,
+            profile,
+        }) => {
+            ensure!(cli.offline, "--offline is required");
+            ensure!(profile == "car", "job must supply a reviewed car profile");
+            run(&job, &output, &cli.runtime, Some("route"))
+        }
+    }
+}
+fn main() {
+    match main_result() {
+        Ok(value) => println!("{}", serde_json::to_string_pretty(&value).unwrap()),
+        Err(e) => {
+            eprintln!("{}", json!({"status":"failed","error":format!("{e:#}")}));
+            std::process::exit(1);
+        }
+    }
+}

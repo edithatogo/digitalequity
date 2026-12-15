@@ -1,0 +1,70 @@
+{
+  "track_id": "TRACK-00",
+  "status": "implementation_verified_repository_handoff_pending",
+  "review_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "accepted_base": "eb4e157522f78d78546cbcf6b349f6e0804626ca",
+  "fix_commit": "ccafe0dd3faa499bd7a50b83b92b0cf779889c8b",
+  "release_executable_sha256": "06bfaa30f6789f68d5d6a1c0b46ff57534f296e08aac291d1612672c600f21b5",
+  "build_source_dirty": false,
+  "native_tools_match_original_qualified_hashes": true,
+  "findings": {
+    "high_fixed": 2,
+    "medium_fixed": 1,
+    "low_documentation_fixed": 1,
+    "unresolved_review_blockers": 0
+  },
+  "qualification_counts": {
+    "rust_unit": 35,
+    "python_contract": 40,
+    "python_spatial": 13,
+    "rust_contract_parity": 36,
+    "runtime": 14,
+    "geography_synthetic": 24,
+    "geography_public": 6,
+    "telecom_interventions": 26,
+    "native_routing": 8,
+    "review_regressions": 9,
+    "integrated_data_tables": 13
+  },
+  "evidence": {
+    "runtime": {
+      "path": "track-00-review/runtime.json",
+      "sha256": "24abe4474b4aa5ce39cc838a187a2d7dfa555685dee52b438467a6108dfa5076"
+    },
+    "review-regressions": {
+      "path": "track-00-review/review-regressions.json",
+      "sha256": "5bc8fc261c8b77604177239276484e583fbdabe6b6a0bf274501749321487276"
+    },
+    "geography-synthetic": {
+      "path": "track-00-review/geography-synthetic.json",
+      "sha256": "427dbc647c34ba331cb4959b368254ede1352e53a4033ba9700916e19daaaa22"
+    },
+    "geography-public": {
+      "path": "track-00-review/geography-public.json",
+      "sha256": "ef514a98e6290da97976249b6e01c7a159e2bc6e54e2c0b40291aedfbf79df3e"
+    },
+    "telecom-interventions": {
+      "path": "track-00-review/telecom-interventions.json",
+      "sha256": "d2f9448ffd51af6adcf159eb7783596e7dcd1eab747f42d0f5c646a386a1e1ee"
+    },
+    "routing": {
+      "path": "track-00-review/routing.json",
+      "sha256": "165d0633f6c1f5528896cfe8cf3e11c0cf0eb82b5e1ba517f7aecd4604a0d0f7"
+    },
+    "integration": {
+      "path": "track-00-review/integration.json",
+      "sha256": "d74b7fb9ffd3fedeea9b8ef34adee5c9b6babe86aa2f1a6f1eda6756d3169522"
+    }
+  },
+  "review_report": "../../docs/reviews/track-00.md",
+  "historical_completion_receipt": "track-00-completion.json",
+  "repository": "edithatogo/digitalequity",
+  "limits": [
+    "Linux x86_64 only",
+    "Bounded source samples, no national completeness",
+    "No clinical facility certification, empirical reception validity or causal health inference",
+    "Optional source-specific follow-ons retain original admission gates"
+  ],
+  "public_delivery_scope": "Code, documentation, synthetic fixtures, compact receipts and original source-history bundle; real source bytes remain outside Git."
+}

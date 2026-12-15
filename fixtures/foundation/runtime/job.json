@@ -1,0 +1,46 @@
+{
+  "operation": "canonical-table",
+  "assets": [
+    {
+      "role": "table",
+      "path": "area.json",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "runtime_fixture_area_v1",
+        "source_id": "runtime_fixture_area",
+        "publisher": "Digital Health Equity synthetic fixtures",
+        "landing_url": "urn:dhe:fixture:source:0.1.0",
+        "asset_uri": "fixtures/foundation/runtime/area.json",
+        "release_label": "synthetic-contract-source-0.1.0",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": "2026-12-14T00:00:00Z",
+        "observed_start": "2026-01-01T00:00:00Z",
+        "observed_end": "2026-12-14T00:00:00Z",
+        "reference_period": "2026",
+        "period_type": "interval",
+        "date_precision": "day",
+        "sha256": "240de597ea3fb3bbf1ee0b29f0e259514fa6131d8ffd702552e7c43cd3a61050",
+        "source_crs": "EPSG:7844",
+        "native_geography": "Synthetic MB/SA1; ASGS2021 and ASGS2026 are fixture version labels",
+        "native_resolution": "Schematic synthetic geometry; not measured real-world precision",
+        "licence_name": "CC0-1.0",
+        "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "terms_sha256": "d6bc8a6ee33ad1557f627a9b63bf6e68b8adbdd194c330426d8f832b8ace6c1d",
+        "attribution": "Project-authored synthetic area fixture for offline runtime qualification",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "urn:dhe:fixture:source:0.1.0",
+        "limitations": "Entirely synthetic. Graph costs are declared inputs; their schematic line geometry is not a metric-distance oracle."
+      }
+    }
+  ],
+  "parameters": {
+    "table": "area"
+  },
+  "dependencies": []
+}

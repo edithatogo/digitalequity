@@ -1,0 +1,58 @@
+{
+  "operation": "classification",
+  "assets": [
+    {
+      "role": "classification",
+      "path": "mmm2023.json",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "mmm",
+        "source_id": "SYNTHETIC_FOUNDATION",
+        "publisher": "Synthetic fixture authors",
+        "landing_url": "https://example.invalid/synthetic-foundation",
+        "asset_uri": "urn:dhe:synthetic:mmm",
+        "release_label": "mmm",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": null,
+        "observed_start": null,
+        "observed_end": null,
+        "reference_period": "2023",
+        "period_type": "calendar_year",
+        "date_precision": "year",
+        "sha256": "f5c06b785e3260c97639ce4a40fff627a5dc303c38b8c9566bec7d9e49ae9e7e",
+        "source_crs": null,
+        "native_geography": "SA1:ASGS2021",
+        "native_resolution": "synthetic exact support",
+        "licence_name": "Synthetic fixture permission",
+        "licence_url": "https://example.invalid/synthetic-permission",
+        "terms_sha256": "d1b948265942f2bdce6ac8562a102d8bd5db1d93640e93b2e93a67d0886ce9ae",
+        "attribution": "Synthetic fixture authors; entirely synthetic data",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Reviewed synthetic bytes and attached permission notice",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "https://example.invalid/synthetic-foundation",
+        "limitations": "Synthetic qualification only. No estimate of real populations, geography or service quality."
+      }
+    }
+  ],
+  "parameters": {
+    "dataset": "mmm2023",
+    "native_area_type": "SA1",
+    "geography_version": "ASGS2021",
+    "classification_version": "MMM2023",
+    "area_codes": [
+      "00000000001",
+      "00000000002",
+      "00000000003",
+      "00000000004",
+      "00000000005",
+      "00000000006",
+      "00000000007"
+    ]
+  },
+  "dependencies": []
+}

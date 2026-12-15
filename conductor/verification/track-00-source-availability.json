@@ -1,0 +1,1590 @@
+{
+  "status": "reconciled",
+  "date_local": "2026-12-15",
+  "source_updates": {
+    "ABS_ASGS2021": {
+      "status": "bounded_public_asset_qualified",
+      "analytical_asset_bytes_acquired": true,
+      "assets": [
+        {
+          "source_release_id": "ABS_ASGS2021_MB_d855af24e898",
+          "source_id": "ABS_ASGS2021_MB",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_mb_2021_gda2020.zip",
+          "asset_bytes": 228000896,
+          "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+          "asset_sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_mb_2021_metadata.xml",
+          "terms_bytes": 25449,
+          "terms_sha256": "a94cd7f39c6966894e276cd9a8bbc989d8dec0a9158d7ce8a6c26589117c1bde",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "MB:ASGS2021",
+          "source_crs": "EPSG:7844",
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:49:44.582993Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "layer": "MB_2021_AUST_GDA2020",
+            "area_type": "MB",
+            "geography_version": "ASGS2021",
+            "code_column": "MB_CODE21",
+            "codes": [
+              "30182690000",
+              "30184210000"
+            ],
+            "nonspatial_codes": [],
+            "valid_from": "2021-07-01",
+            "valid_to": "2026-07-01"
+          },
+          "run_id": "dhe_04775b46f63d02d70de2ae0925942c1d236a6dd91205e7f3f31a9b8092c70b5a",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-boundaries-mb/manifest.json",
+          "manifest_sha256": "ea50b6611cb9f6e37f1abeeede7261005040048f21e1added514fad9f181e05b",
+          "bundle_sha256": "2623e8c7fdc815344b9bb221204a8219b64cc553439ddd646844fef7ff85cc3a"
+        },
+        {
+          "source_release_id": "ABS_ASGS2021_SA1_177adac8fcc9",
+          "source_id": "ABS_ASGS2021_SA1",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa1_2021_gda2020.zip",
+          "asset_bytes": 100630598,
+          "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+          "asset_sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa1_2021_metadata.xml",
+          "terms_bytes": 25585,
+          "terms_sha256": "9f2f78c8ffc08064629bae6810b56098dfb1cf4e47432a59f0eac0f41ee591f0",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA1:ASGS2021",
+          "source_crs": "EPSG:7844",
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:49:40.915108Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "layer": "SA1_2021_AUST_GDA2020",
+            "area_type": "SA1",
+            "geography_version": "ASGS2021",
+            "code_column": "SA1_CODE21",
+            "codes": [
+              "30601113801",
+              "30601113802",
+              "30601113803",
+              "30601113804",
+              "30601113805",
+              "30601113806",
+              "30601113807",
+              "30601113808",
+              "30601113809",
+              "30601113810",
+              "30601113811",
+              "30601113812",
+              "30601113813",
+              "30601113814"
+            ],
+            "nonspatial_codes": [],
+            "valid_from": "2021-07-01",
+            "valid_to": "2026-07-01"
+          },
+          "run_id": "dhe_9f2957ccfdd5da3550c2c68bf0e5d47a32ac053d71c2a21d7405aff953bd0e60",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-boundaries-sa1/manifest.json",
+          "manifest_sha256": "5e4d21776bbbe7c7d50c623faf19ff5748aae1da5fed660e325270084d94f487",
+          "bundle_sha256": "93bece9fef473843e63c8da3630f5a2d4d4c6994d66a32d5c44cfef787da5d26"
+        },
+        {
+          "source_release_id": "ABS_ASGS2021_SA2_c4dc5bac209f",
+          "source_id": "ABS_ASGS2021_SA2",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa2_2021_gda2020.zip",
+          "asset_bytes": 50678443,
+          "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+          "asset_sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa2_2021_metadata.xml",
+          "terms_bytes": 25419,
+          "terms_sha256": "dd4e93d88f7a186824ce64b6a12929077b8bf619d49c07c808535df3439470ef",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA2:ASGS2021",
+          "source_crs": "EPSG:7844",
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:52.167932Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "layer": "SA2_2021_AUST_GDA2020",
+            "area_type": "SA2",
+            "geography_version": "ASGS2021",
+            "code_column": "SA2_CODE21",
+            "codes": [
+              "306011138"
+            ],
+            "nonspatial_codes": [],
+            "valid_from": "2021-07-01",
+            "valid_to": "2026-07-01",
+            "name_column": "SA2_NAME21"
+          },
+          "run_id": "dhe_d0a79a2f7eed96188f2bf19a8d1d98cee810984a347d6157f00b2fddcae7c5f3",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-boundaries-sa2/manifest.json",
+          "manifest_sha256": "6aa6c9feea6079c1c9957eb0dbb449670314fbde07849dfb9f906b7bca87009f",
+          "bundle_sha256": "d90f8f1f734a5f0da47c35ac1b40801d30edb0127af0e9bc67a5fdce2b6382d0"
+        }
+      ],
+      "verification_scope": "Actual national ASGS2021 GDA2020 Shapefile ZIP bytes and embedded terms metadata admitted; bounded native import of two Mesh Blocks, fourteen SA1s and one Brinsmead SA2. Canonical output EPSG:7844; exact crosswalk area EPSG:9473.",
+      "limits": [
+        "No national geometry-completeness claim. Only the selected codes were analysed.",
+        "No real ASGS2026 asset, GDA94/datum-grid operation, LGA/IARE/ILOC/SA3/SA4 source or official correspondence file was qualified.",
+        "Crosswalks use native exact area intersections with explicit residuals; they are not an independently released ABS population correspondence."
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Actual national ASGS2021 GDA2020 Shapefile ZIP bytes and embedded terms metadata admitted; bounded native import of two Mesh Blocks, fourteen SA1s and one Brinsmead SA2. Canonical output EPSG:7844; exact crosswalk area EPSG:9473.",
+        "limitations": "No national geometry-completeness claim. Only the selected codes were analysed. No real ASGS2026 asset, GDA94/datum-grid operation, LGA/IARE/ILOC/SA3/SA4 source or official correspondence file was qualified. Crosswalks use native exact area intersections with explicit residuals; they are not an independently released ABS population correspondence."
+      },
+      "qualified_assets": [
+        {
+          "source_release_id": "ABS_ASGS2021_MB_d855af24e898",
+          "source_id": "ABS_ASGS2021_MB",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_mb_2021_gda2020.zip",
+          "asset_bytes": 228000896,
+          "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+          "asset_sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_mb_2021_metadata.xml",
+          "terms_bytes": 25449,
+          "terms_sha256": "a94cd7f39c6966894e276cd9a8bbc989d8dec0a9158d7ce8a6c26589117c1bde",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "MB:ASGS2021",
+          "source_crs": "EPSG:7844",
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:49:44.582993Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "layer": "MB_2021_AUST_GDA2020",
+            "area_type": "MB",
+            "geography_version": "ASGS2021",
+            "code_column": "MB_CODE21",
+            "codes": [
+              "30182690000",
+              "30184210000"
+            ],
+            "nonspatial_codes": [],
+            "valid_from": "2021-07-01",
+            "valid_to": "2026-07-01"
+          },
+          "run_id": "dhe_04775b46f63d02d70de2ae0925942c1d236a6dd91205e7f3f31a9b8092c70b5a",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-boundaries-mb/manifest.json",
+          "manifest_sha256": "ea50b6611cb9f6e37f1abeeede7261005040048f21e1added514fad9f181e05b",
+          "bundle_sha256": "2623e8c7fdc815344b9bb221204a8219b64cc553439ddd646844fef7ff85cc3a"
+        },
+        {
+          "source_release_id": "ABS_ASGS2021_SA1_177adac8fcc9",
+          "source_id": "ABS_ASGS2021_SA1",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa1_2021_gda2020.zip",
+          "asset_bytes": 100630598,
+          "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+          "asset_sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa1_2021_metadata.xml",
+          "terms_bytes": 25585,
+          "terms_sha256": "9f2f78c8ffc08064629bae6810b56098dfb1cf4e47432a59f0eac0f41ee591f0",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA1:ASGS2021",
+          "source_crs": "EPSG:7844",
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:49:40.915108Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "layer": "SA1_2021_AUST_GDA2020",
+            "area_type": "SA1",
+            "geography_version": "ASGS2021",
+            "code_column": "SA1_CODE21",
+            "codes": [
+              "30601113801",
+              "30601113802",
+              "30601113803",
+              "30601113804",
+              "30601113805",
+              "30601113806",
+              "30601113807",
+              "30601113808",
+              "30601113809",
+              "30601113810",
+              "30601113811",
+              "30601113812",
+              "30601113813",
+              "30601113814"
+            ],
+            "nonspatial_codes": [],
+            "valid_from": "2021-07-01",
+            "valid_to": "2026-07-01"
+          },
+          "run_id": "dhe_9f2957ccfdd5da3550c2c68bf0e5d47a32ac053d71c2a21d7405aff953bd0e60",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-boundaries-sa1/manifest.json",
+          "manifest_sha256": "5e4d21776bbbe7c7d50c623faf19ff5748aae1da5fed660e325270084d94f487",
+          "bundle_sha256": "93bece9fef473843e63c8da3630f5a2d4d4c6994d66a32d5c44cfef787da5d26"
+        },
+        {
+          "source_release_id": "ABS_ASGS2021_SA2_c4dc5bac209f",
+          "source_id": "ABS_ASGS2021_SA2",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa2_2021_gda2020.zip",
+          "asset_bytes": 50678443,
+          "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+          "asset_sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_sa2_2021_metadata.xml",
+          "terms_bytes": 25419,
+          "terms_sha256": "dd4e93d88f7a186824ce64b6a12929077b8bf619d49c07c808535df3439470ef",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA2:ASGS2021",
+          "source_crs": "EPSG:7844",
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:52.167932Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "layer": "SA2_2021_AUST_GDA2020",
+            "area_type": "SA2",
+            "geography_version": "ASGS2021",
+            "code_column": "SA2_CODE21",
+            "codes": [
+              "306011138"
+            ],
+            "nonspatial_codes": [],
+            "valid_from": "2021-07-01",
+            "valid_to": "2026-07-01",
+            "name_column": "SA2_NAME21"
+          },
+          "run_id": "dhe_d0a79a2f7eed96188f2bf19a8d1d98cee810984a347d6157f00b2fddcae7c5f3",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-boundaries-sa2/manifest.json",
+          "manifest_sha256": "6aa6c9feea6079c1c9957eb0dbb449670314fbde07849dfb9f906b7bca87009f",
+          "bundle_sha256": "d90f8f1f734a5f0da47c35ac1b40801d30edb0127af0e9bc67a5fdce2b6382d0"
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "ABS_COUNTS2021": {
+      "status": "bounded_public_asset_qualified",
+      "analytical_asset_bytes_acquired": true,
+      "assets": [
+        {
+          "source_release_id": "ABS_MB_COUNTS2021_1ab520c2ff0e",
+          "source_id": "ABS_MB_COUNTS2021",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_mb_counts_2021.xlsx",
+          "asset_bytes": 15147466,
+          "asset_url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+          "asset_sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_copyright.html",
+          "terms_bytes": 98540,
+          "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "MB:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:50.476182Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "mesh_block_counts",
+            "area_type": "MB",
+            "geography_version": "ASGS2021",
+            "reference": "2021",
+            "area_codes": [
+              "30182690000",
+              "30184210000"
+            ],
+            "sheets": [
+              "Table 3",
+              "Table 3.1"
+            ]
+          },
+          "run_id": "dhe_d48fce8d05335ac672ba5a194c5e829566949fe02bc55675eff8411d796d80ab",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-mb-counts/manifest.json",
+          "manifest_sha256": "b9d947af2d9e1834cb7c419d294ae4356fcdd086fdcaefd537b506a486ac486d",
+          "bundle_sha256": "5834573d4e1585d515c91a520a9393e267274a1aa0f253b98a25bc064df304c7"
+        }
+      ],
+      "verification_scope": "Actual 2021 Mesh Block Counts XLSX admitted. Queensland Table 3/Table 3.1 mapping qualified for MB 30182690000 (94 residents) and MB 30184210000 (observed zero).",
+      "limits": [
+        "Two-MB check only; does not represent the full SA2 population.",
+        "Counts are publisher usual-resident/dwelling observations with perturbation, not household coordinates.",
+        "Area allocation conserves the sampled 94 residents within floating-point tolerance, assumes uniform population within source polygons, and retains uncovered mass without rounding."
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Actual 2021 Mesh Block Counts XLSX admitted. Queensland Table 3/Table 3.1 mapping qualified for MB 30182690000 (94 residents) and MB 30184210000 (observed zero).",
+        "limitations": "Two-MB check only; does not represent the full SA2 population. Counts are publisher usual-resident/dwelling observations with perturbation, not household coordinates. Area allocation conserves the sampled 94 residents within floating-point tolerance, assumes uniform population within source polygons, and retains uncovered mass without rounding."
+      },
+      "qualified_assets": [
+        {
+          "source_release_id": "ABS_MB_COUNTS2021_1ab520c2ff0e",
+          "source_id": "ABS_MB_COUNTS2021",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_mb_counts_2021.xlsx",
+          "asset_bytes": 15147466,
+          "asset_url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+          "asset_sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_copyright.html",
+          "terms_bytes": 98540,
+          "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "MB:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:50.476182Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "mesh_block_counts",
+            "area_type": "MB",
+            "geography_version": "ASGS2021",
+            "reference": "2021",
+            "area_codes": [
+              "30182690000",
+              "30184210000"
+            ],
+            "sheets": [
+              "Table 3",
+              "Table 3.1"
+            ]
+          },
+          "run_id": "dhe_d48fce8d05335ac672ba5a194c5e829566949fe02bc55675eff8411d796d80ab",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-mb-counts/manifest.json",
+          "manifest_sha256": "b9d947af2d9e1834cb7c419d294ae4356fcdd086fdcaefd537b506a486ac486d",
+          "bundle_sha256": "5834573d4e1585d515c91a520a9393e267274a1aa0f253b98a25bc064df304c7"
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "ABS_DATAPACKS": {
+      "status": "bounded_public_asset_qualified",
+      "analytical_asset_bytes_acquired": true,
+      "assets": [
+        {
+          "source_release_id": "ABS_GCP2021_QLD_SA2_62f6f97abe65",
+          "source_id": "ABS_GCP2021_QLD_SA2",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_gcp_sa2_qld_2021.zip",
+          "asset_bytes": 12635378,
+          "asset_url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_QLD_short-header.zip",
+          "asset_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/gcp_terms.txt",
+          "terms_bytes": 1988,
+          "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA2:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:52.044070Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "gcp",
+            "area_type": "SA2",
+            "geography_version": "ASGS2021",
+            "reference": "2021",
+            "area_codes": [
+              "306011138"
+            ],
+            "state": "QLD"
+          },
+          "run_id": "dhe_c0a7506bda730535b0a258e174f81a0f0cf3f5c4811737bc9bc3c731caa43d35",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-gcp/manifest.json",
+          "manifest_sha256": "67820eaef2cb9563548207cab11a69389acbb274431e7ebfbe8c7fc6a7400176",
+          "bundle_sha256": "82076e4aa9b9a837d47240a86f10f3f09114f37f0145bad6edf2c1695766d013"
+        }
+      ],
+      "verification_scope": "Actual 2021 Queensland SA2 General Community Profile ZIP admitted. G01/G18/G20A/G20B/G27B mappings qualified for Brinsmead SA2 306011138.",
+      "limits": [
+        "One SA2 in one state release; no national or every-table qualification.",
+        "Published total population 5537, age 65+ 656, assistance 202, one-or-more long-term conditions 1292, older living alone 112; G27 denominator 5265 persons in occupied private dwellings is kept separate from G01 population.",
+        "Not-stated category counts remain observed counts; overlapping diagnosis counts are not summed; perturbed components are not forced to match totals."
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Actual 2021 Queensland SA2 General Community Profile ZIP admitted. G01/G18/G20A/G20B/G27B mappings qualified for Brinsmead SA2 306011138.",
+        "limitations": "One SA2 in one state release; no national or every-table qualification. Published total population 5537, age 65+ 656, assistance 202, one-or-more long-term conditions 1292, older living alone 112; G27 denominator 5265 persons in occupied private dwellings is kept separate from G01 population. Not-stated category counts remain observed counts; overlapping diagnosis counts are not summed; perturbed components are not forced to match totals."
+      },
+      "qualified_assets": [
+        {
+          "source_release_id": "ABS_GCP2021_QLD_SA2_62f6f97abe65",
+          "source_id": "ABS_GCP2021_QLD_SA2",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_gcp_sa2_qld_2021.zip",
+          "asset_bytes": 12635378,
+          "asset_url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_QLD_short-header.zip",
+          "asset_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/gcp_terms.txt",
+          "terms_bytes": 1988,
+          "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA2:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:52.044070Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "gcp",
+            "area_type": "SA2",
+            "geography_version": "ASGS2021",
+            "reference": "2021",
+            "area_codes": [
+              "306011138"
+            ],
+            "state": "QLD"
+          },
+          "run_id": "dhe_c0a7506bda730535b0a258e174f81a0f0cf3f5c4811737bc9bc3c731caa43d35",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-gcp/manifest.json",
+          "manifest_sha256": "67820eaef2cb9563548207cab11a69389acbb274431e7ebfbe8c7fc6a7400176",
+          "bundle_sha256": "82076e4aa9b9a837d47240a86f10f3f09114f37f0145bad6edf2c1695766d013"
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "ABS_SEIFA2021": {
+      "status": "bounded_public_asset_qualified",
+      "analytical_asset_bytes_acquired": true,
+      "assets": [
+        {
+          "source_release_id": "ABS_SEIFA2021_SA2_372124bbf104",
+          "source_id": "ABS_SEIFA2021_SA2",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_seifa_sa2_2021.xlsx",
+          "asset_bytes": 1316059,
+          "asset_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%202%2C%20Indexes%2C%20SEIFA%202021.xlsx",
+          "asset_sha256": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_copyright.html",
+          "terms_bytes": 98540,
+          "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA2:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:50.306366Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "seifa",
+            "area_type": "SA2",
+            "geography_version": "ASGS2021",
+            "reference": "2021",
+            "area_codes": [
+              "306011138"
+            ]
+          },
+          "run_id": "dhe_c056e14edcac84a6637ea742276b3425021ba03d44050fbefdb7d527bc529fc9",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-seifa/manifest.json",
+          "manifest_sha256": "2368548ae0d83af6414522c38b3a631bdb7d61d05fcd853f9fdf3dd0aa7c5040",
+          "bundle_sha256": "f0fbc6ebca6e08ae42f914121fd253f7170babacaa26aa165d0c549d66d2afaf"
+        }
+      ],
+      "verification_scope": "Actual SEIFA2021 SA2 XLSX admitted. Brinsmead IRSD score 1059.603666, national decile 8 and state decile 9 reproduced from Table 2.",
+      "limits": [
+        "IRSD/SA2 mapping only; no claim for every SEIFA index or geography.",
+        "Table 6 exclusion handling and missing deciles were qualified with synthetic source-format fixtures; a genuine excluded-area case was not included in the public bounded sample.",
+        "Area scores and ranks are contextual measures, not individual characteristics. National/state deciles remain separate and are not averaged or re-ranked."
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Actual SEIFA2021 SA2 XLSX admitted. Brinsmead IRSD score 1059.603666, national decile 8 and state decile 9 reproduced from Table 2.",
+        "limitations": "IRSD/SA2 mapping only; no claim for every SEIFA index or geography. Table 6 exclusion handling and missing deciles were qualified with synthetic source-format fixtures; a genuine excluded-area case was not included in the public bounded sample. Area scores and ranks are contextual measures, not individual characteristics. National/state deciles remain separate and are not averaged or re-ranked."
+      },
+      "qualified_assets": [
+        {
+          "source_release_id": "ABS_SEIFA2021_SA2_372124bbf104",
+          "source_id": "ABS_SEIFA2021_SA2",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_seifa_sa2_2021.xlsx",
+          "asset_bytes": 1316059,
+          "asset_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%202%2C%20Indexes%2C%20SEIFA%202021.xlsx",
+          "asset_sha256": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/abs_copyright.html",
+          "terms_bytes": 98540,
+          "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+          "licence_name": "Creative Commons Attribution 4.0 International (data fields; documented exceptions retained)",
+          "licence_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+          "attribution": "Based on Australian Bureau of Statistics data. ABS data used with permission from the Australian Bureau of Statistics. Source product and access date retained in this receipt.",
+          "access_status": "public_download",
+          "reuse_status": "permitted",
+          "redistribution_status": "conditional",
+          "native_geography": "SA2:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2021",
+          "retrieved_at": "2026-12-14T20:39:50.306366Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "seifa",
+            "area_type": "SA2",
+            "geography_version": "ASGS2021",
+            "reference": "2021",
+            "area_codes": [
+              "306011138"
+            ]
+          },
+          "run_id": "dhe_c056e14edcac84a6637ea742276b3425021ba03d44050fbefdb7d527bc529fc9",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-seifa/manifest.json",
+          "manifest_sha256": "2368548ae0d83af6414522c38b3a631bdb7d61d05fcd853f9fdf3dd0aa7c5040",
+          "bundle_sha256": "f0fbc6ebca6e08ae42f914121fd253f7170babacaa26aa165d0c549d66d2afaf"
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "MMM_2023": {
+      "status": "bounded_public_asset_qualified",
+      "analytical_asset_bytes_acquired": true,
+      "assets": [
+        {
+          "source_release_id": "MMM2023_SA1_BOUNDED_73f147dda329",
+          "source_id": "MMM2023_SA1_BOUNDED",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/mmm_brinsmead_2023.json",
+          "asset_bytes": 2361,
+          "asset_url": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/arcgis/rest/services/Modified_Monash_Model_2023/FeatureServer/2/query?where=SA1_CODE21+LIKE+%27306011138%25%27&outFields=SA1_CODE21%2CMMM_CODE23%2CMMM_NAME23%2CSTE_CODE21&returnGeometry=false&orderByFields=SA1_CODE21&resultRecordCount=2000&f=json",
+          "asset_sha256": "73f147dda329f7cbfd8c71278d487db385bd612140cd80aa9d47ac95e9fd9357",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/mmm_item.json",
+          "terms_bytes": 4298,
+          "terms_sha256": "3131d3813fbc661731d849df4e82399d459ac27b4d19eab03f31aa3f2340b11d",
+          "licence_name": "Creative Commons Attribution 4.0 International",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Based on Australian Bureau of Statistics data; Department of Health, Disability and Ageing",
+          "access_status": "public_api",
+          "reuse_status": "permitted",
+          "redistribution_status": "permitted",
+          "native_geography": "SA1:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2023",
+          "retrieved_at": "2026-12-14T20:43:57.942575Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "mmm2023",
+            "native_area_type": "SA1",
+            "geography_version": "ASGS2021",
+            "classification_version": "MMM2023",
+            "area_codes": [
+              "30601113801",
+              "30601113802",
+              "30601113803",
+              "30601113804",
+              "30601113805",
+              "30601113806",
+              "30601113807",
+              "30601113808",
+              "30601113809",
+              "30601113810",
+              "30601113811",
+              "30601113812",
+              "30601113813",
+              "30601113814"
+            ]
+          },
+          "run_id": "dhe_0f39a51798834d92c1869776b0f65cce6aaeb51f873c7b3a08cb0cc4c4db644f",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-mmm/manifest.json",
+          "manifest_sha256": "f8e14acc0469db1dd13c1f57d65ac7144efcb453a17f58ac436149e3bb7d476b",
+          "bundle_sha256": "5cd6a064a80d47e2e3c36ae34b9dc841d9a791938f048349e5c996bb387b5e4b"
+        }
+      ],
+      "verification_scope": "Actual bounded official ArcGIS layer 2 response admitted: fourteen Brinsmead ASGS2021 SA1s, each MMM2023 class 2, Regional centres. Exact archived item metadata establishes the retained CC BY4.0 terms.",
+      "limits": [
+        "One bounded SA1 allocation response; not national completeness, not all classification polygons.",
+        "MMM2023 is a classification version built on ASGS2021 SA1 support, not a 2023 census geography or a direct health-service availability observation.",
+        "Official item full-response bytes are volatile: re-download changed lastViewed and numViews while licenseInfo remained identical. Preserve the reviewed item snapshot; do not silently replace its terms hash."
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Actual bounded official ArcGIS layer 2 response admitted: fourteen Brinsmead ASGS2021 SA1s, each MMM2023 class 2, Regional centres. Exact archived item metadata establishes the retained CC BY4.0 terms.",
+        "limitations": "One bounded SA1 allocation response; not national completeness, not all classification polygons. MMM2023 is a classification version built on ASGS2021 SA1 support, not a 2023 census geography or a direct health-service availability observation. Official item full-response bytes are volatile: re-download changed lastViewed and numViews while licenseInfo remained identical. Preserve the reviewed item snapshot; do not silently replace its terms hash."
+      },
+      "qualified_assets": [
+        {
+          "source_release_id": "MMM2023_SA1_BOUNDED_73f147dda329",
+          "source_id": "MMM2023_SA1_BOUNDED",
+          "asset_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/mmm_brinsmead_2023.json",
+          "asset_bytes": 2361,
+          "asset_url": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/arcgis/rest/services/Modified_Monash_Model_2023/FeatureServer/2/query?where=SA1_CODE21+LIKE+%27306011138%25%27&outFields=SA1_CODE21%2CMMM_CODE23%2CMMM_NAME23%2CSTE_CODE21&returnGeometry=false&orderByFields=SA1_CODE21&resultRecordCount=2000&f=json",
+          "asset_sha256": "73f147dda329f7cbfd8c71278d487db385bd612140cd80aa9d47ac95e9fd9357",
+          "terms_path": "/workspace/scratch/d26a21322449/investigation_pr3_5/mmm_item.json",
+          "terms_bytes": 4298,
+          "terms_sha256": "3131d3813fbc661731d849df4e82399d459ac27b4d19eab03f31aa3f2340b11d",
+          "licence_name": "Creative Commons Attribution 4.0 International",
+          "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+          "attribution": "Based on Australian Bureau of Statistics data; Department of Health, Disability and Ageing",
+          "access_status": "public_api",
+          "reuse_status": "permitted",
+          "redistribution_status": "permitted",
+          "native_geography": "SA1:ASGS2021",
+          "source_crs": null,
+          "reference_period": "2023",
+          "retrieved_at": "2026-12-14T20:43:57.942575Z",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "bounded_parameters": {
+            "dataset": "mmm2023",
+            "native_area_type": "SA1",
+            "geography_version": "ASGS2021",
+            "classification_version": "MMM2023",
+            "area_codes": [
+              "30601113801",
+              "30601113802",
+              "30601113803",
+              "30601113804",
+              "30601113805",
+              "30601113806",
+              "30601113807",
+              "30601113808",
+              "30601113809",
+              "30601113810",
+              "30601113811",
+              "30601113812",
+              "30601113813",
+              "30601113814"
+            ]
+          },
+          "run_id": "dhe_0f39a51798834d92c1869776b0f65cce6aaeb51f873c7b3a08cb0cc4c4db644f",
+          "manifest_path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-public/public-mmm/manifest.json",
+          "manifest_sha256": "f8e14acc0469db1dd13c1f57d65ac7144efcb453a17f58ac436149e3bb7d476b",
+          "bundle_sha256": "5cd6a064a80d47e2e3c36ae34b9dc841d9a791938f048349e5c996bb387b5e4b"
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "PHN_BOUNDARIES": {
+      "status": "provider_adapter_deferred",
+      "analytical_asset_bytes_acquired": false,
+      "available_implementation": "Validated canonical local classification/covariate receipt interface; synthetic nonnested PHN fractions 0.4/0.6 passed.",
+      "qualification_limit": "No real PHN boundary or concordance asset was acquired or admitted. Need per-asset terms, exact boundary/concordance vintage and split-weight basis before provider-specific import.",
+      "availability_status": "provider_adapter_deferred",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Validated canonical local classification/covariate receipt interface; synthetic nonnested PHN fractions 0.4/0.6 passed.",
+        "limitations": "No real PHN boundary or concordance asset was acquired or admitted. Need per-asset terms, exact boundary/concordance vintage and split-weight basis before provider-specific import."
+      },
+      "track_ids_to_add": []
+    },
+    "PHIDU_GEOGRAPHY": {
+      "source_family": "PHA/PHIDU",
+      "status": "provider_adapter_deferred",
+      "analytical_asset_bytes_acquired": false,
+      "available_implementation": "Validated canonical local receipt interface; synthetic nonnested PHA fractions 0.4/0.6 passed.",
+      "qualification_limit": "No real PHA or PHIDU data asset was acquired. Preserve source-specific CC BY-NC-SA 3.0 AU assessment, attribution, geography/concordance version and redistribution restrictions.",
+      "availability_status": "provider_adapter_deferred",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Validated canonical local receipt interface; synthetic nonnested PHA fractions 0.4/0.6 passed.",
+        "limitations": "No real PHA or PHIDU data asset was acquired. Preserve source-specific CC BY-NC-SA 3.0 AU assessment, attribution, geography/concordance version and redistribution restrictions."
+      },
+      "track_ids_to_add": []
+    },
+    "ADII": {
+      "status": "provider_adapter_deferred",
+      "analytical_asset_bytes_acquired": false,
+      "available_implementation": "Native-support canonical covariate receipt interface; synthetic score 65.5 at declared SA2 support retained, unsupported SA1 output and caller support relabelling rejected.",
+      "qualification_limit": "No empirical ADII extract admitted. The synthetic SA2 example does not establish ADII publication geography. Need actual survey-cell support, wave/instrument definitions, uncertainty and per-asset CC BY-NC-SA 4.0 terms.",
+      "availability_status": "provider_adapter_deferred",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Native-support canonical covariate receipt interface; synthetic score 65.5 at declared SA2 support retained, unsupported SA1 output and caller support relabelling rejected.",
+        "limitations": "No empirical ADII extract admitted. The synthetic SA2 example does not establish ADII publication geography. Need actual survey-cell support, wave/instrument definitions, uncertainty and per-asset CC BY-NC-SA 4.0 terms."
+      },
+      "track_ids_to_add": []
+    },
+    "ABS_ASGS2026": {
+      "status": "optional_real_asset_deferred",
+      "analytical_asset_bytes_acquired": false,
+      "available_implementation": "Synthetic two-vintage geography/crosswalk fixture qualified full versioned keys and missing-vintage rejection.",
+      "qualification_limit": "No actual ASGS2026 boundary or official 2021-to-2026 correspondence file was admitted. Public metadata availability is not qualification of real bytes.",
+      "availability_status": "optional_real_asset_deferred",
+      "proposed_catalogue_fields": {
+        "verification_scope": "Synthetic two-vintage geography/crosswalk fixture qualified full versioned keys and missing-vintage rejection.",
+        "limitations": "No actual ASGS2026 boundary or official 2021-to-2026 correspondence file was admitted. Public metadata availability is not qualification of real bytes."
+      },
+      "track_ids_to_add": []
+    },
+    "ACCC_2025_REST": {
+      "existing_source_id": "ACCC_2025_REST",
+      "existing_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer",
+      "availability_status": "bounded_asset_qualified",
+      "proposed_catalogue_fields": {
+        "access": "Public ArcGIS REST; bounded GeoJSON query acquired and qualified",
+        "license": "Layer 23 iteminfo explicitly grants CC BY 2.5 Australia; exact terms bytes retained; no blanket licence assignment to other layers",
+        "limitations": "January 2025 carrier-legacy 5G outdoor claim, not ACMA 2026 standardized tiers. OBJECTID 337 qualified; OBJECTID 336 quarantined for native-confirmed ring self-intersection without repair. Domain is nonexhaustive and absence unknown. WGS84 ensemble epoch unknown; qualified operation uncertainty at least 3 m.",
+        "verification_scope": "Exact layer 23 terms, raw GeoJSON bytes, native CRS and geometry, and bounded offline canonical import verified; one admitted positive polygon, no national acquisition."
+      },
+      "qualified_scope": [
+        "One valid positive polygon, OBJECTID 337, produces one coverage_prediction and one nonexhaustive coverage_domain.",
+        "Exact accepted source bytes and terms SHA256 are in the qualified source receipt.",
+        "Native source EPSG:4326 verified; explicit inverse EPSG:8450 noop to EPSG:7844 with 3 m operation uncertainty."
+      ],
+      "deferred_or_unverified": [
+        "Complete national release and other carrier/RAT layers not acquired.",
+        "No standard-tier data, measured service quality, actual Triple Zero reachability or infrastructure independence established."
+      ],
+      "evidence": [
+        {
+          "file": "accc-tpg5g-layer.json",
+          "kind": "evidence",
+          "bytes": 7841,
+          "sha256": "2421acec00acace9dfcafef5006f13d6e596218b83ba9503abeb1d0fc14a6f80",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer/23?f=pjson"
+        },
+        {
+          "file": "accc-terms.json",
+          "kind": "evidence",
+          "bytes": 5262,
+          "sha256": "8a87e5fc5066b15cb80f2553a675ba4aa7fa85e792ea8fb3d089a09e55949f20",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer/23/iteminfo?f=pjson"
+        },
+        {
+          "file": "accc-valid-candidate-acquisition.json",
+          "kind": "evidence",
+          "bytes": 478,
+          "sha256": "cbfaf449b85223a705e60e958b7e0f07932fa6a03cc945da4ad541d136a3556e",
+          "reason": "Source acquisition or qualification evidence"
+        },
+        {
+          "file": "accc-source-quarantine.json",
+          "kind": "evidence",
+          "bytes": 611,
+          "sha256": "573dc71d5dd740648b4bb0e69cf1be637703885f8a01b939dcb577f082b7297c",
+          "reason": "Source acquisition or qualification evidence"
+        }
+      ],
+      "qualified_assets": [
+        {
+          "role": "coverage",
+          "local_file": "accc-tpg5g-object337.geojson",
+          "terms_file": "accc-terms.json",
+          "receipt": {
+            "schema_version": "0.1.0",
+            "source_release_id": "accc_tpg5g_20250131_object337",
+            "source_id": "accc_tpg5g_20250131_object337",
+            "publisher": "Australian Competition and Consumer Commission; Department of Infrastructure republisher",
+            "landing_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer/23",
+            "asset_uri": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer/23/query?objectIds=337&outFields=OBJECTID%2CFID_GRID_Web&returnGeometry=true&outSR=4326&f=geojson",
+            "release_label": "accc_tpg5g_20250131_object337",
+            "retrieved_at": "2026-12-14T21:21:21.027807+00:00",
+            "published_at": null,
+            "observed_start": "2025-01-31T00:00:00Z",
+            "observed_end": null,
+            "reference_period": "2025-01-31",
+            "period_type": "day",
+            "date_precision": "day",
+            "sha256": "1f9180e3b8d830bf5b6b20c91b757aa10f635176aaf7a32d8214788bf0f910ed",
+            "source_crs": "EPSG:4326",
+            "native_geography": "Bounded Queensland source selection",
+            "native_resolution": "Publisher source geometry; accuracy not established",
+            "licence_name": "Creative Commons Attribution 2.5 Australia",
+            "licence_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer/23",
+            "terms_sha256": "8a87e5fc5066b15cb80f2553a675ba4aa7fa85e792ea8fb3d089a09e55949f20",
+            "attribution": "Australian Competition and Consumer Commission; Department of Infrastructure republisher",
+            "receipt_status": "verified_asset",
+            "analysis_eligibility": "eligible",
+            "analysis_eligibility_reason": "Exact asset terms read and admitted for this bounded local use",
+            "access_status": "public_api",
+            "reuse_status": "permitted",
+            "redistribution_status": "conditional",
+            "evidence_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer/23",
+            "limitations": "One positive polygon selected by OBJECTID 337. Initial candidate336 was invalid and quarantined without repair. Not an exhaustive study domain; absence remains unknown. January2025 carrier claim is not an ACMA2026 standard tier. WGS84 ensemble epoch unknown; operation accuracy3m does not establish map accuracy."
+          }
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "ACCC_MIR_DATA": {
+      "existing_source_id": "ACCC_MIR_DATA",
+      "existing_url": "https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release",
+      "availability_status": "deferred_access_or_terms",
+      "proposed_catalogue_fields": {
+        "access": "Official data.gov.au catalogue; session CKAN retrieval returned 403",
+        "limitations": "Do not treat this session access failure as universal unavailability. Current resource inventory, exact per-resource terms and latest 2026 asset bytes remain unverified.",
+        "verification_scope": "Primary portal identified; direct CKAN package requests returned 403 in this environment. No data.gov.au analytical asset acquired. The separate admitted January 2025 mirror is recorded under ACCC_2025_REST."
+      },
+      "qualified_scope": [
+        "Official catalogue identity preserved; no access restriction bypass attempted."
+      ],
+      "deferred_or_unverified": [
+        "Current 2026 release and data.gov.au resource licences remain deferred."
+      ],
+      "evidence": [
+        {
+          "file": "metadata-acquisition.json",
+          "kind": "evidence",
+          "bytes": 1426,
+          "sha256": "8dbd05585c3dec6c0e4e319aba8b2f8154a623e47e66663fa7a9207f1e44002a",
+          "reason": "Source acquisition or qualification evidence"
+        }
+      ],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "ACCC_MIR": {
+      "existing_source_id": "ACCC_MIR",
+      "existing_url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026",
+      "availability_status": "reference_only",
+      "proposed_catalogue_fields": {
+        "limitations": "January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus–TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.",
+        "verification_scope": "Report remains a primary interpretive reference. This slice acquired a separate January 2025 mirror, not the report 2026 analytical release."
+      },
+      "qualified_scope": [
+        "Host, brand and sharing-group fields retained; no independence inference."
+      ],
+      "deferred_or_unverified": [
+        "No additional report 2026 raw dataset acquired."
+      ],
+      "evidence": [],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "ACMA_MAP_STANDARD": {
+      "existing_source_id": "ACMA_MAP_STANDARD",
+      "existing_url": "https://www.legislation.gov.au/F2026L00381/asmade/2026-03-31/text/original/epub/OEBPS/document_1/document_1.html",
+      "availability_status": "conditional_provider_asset",
+      "proposed_catalogue_fields": {
+        "limitations": "Formal commencement 1 April 2026; map-publication deadline 30 June 2026. Section 8(6) extraction entitlement is for specified organizations. Tier is predicted signal strength, not measured upload/RTT or indoor performance. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.",
+        "verification_scope": "Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired."
+      },
+      "qualified_scope": [
+        "Synthetic Good/Moderate/Basic/No coverage partitions have independently expected 250,000 m² each.",
+        "Regime is explicit evidence, never inferred from publication date."
+      ],
+      "deferred_or_unverified": [
+        "Legitimate provider-standard extract and its per-asset rights required before real standardized-tier analysis.",
+        "No scraping of proprietary tiles and no substitution of legacy ACCC claims for standardized tiers."
+      ],
+      "evidence": [],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "ACMA_MAP_GUIDE": {
+      "existing_source_id": "ACMA_MAP_GUIDE",
+      "existing_url": "https://www.acma.gov.au/mobile-network-coverage-maps-standard",
+      "availability_status": "conditional_provider_asset",
+      "proposed_catalogue_fields": {
+        "limitations": "Good, Moderate, Basic and No coverage are predictions; no indoor or in-vehicle service guarantee. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.",
+        "verification_scope": "Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired."
+      },
+      "qualified_scope": [
+        "Synthetic Good/Moderate/Basic/No coverage partitions have independently expected 250,000 m² each.",
+        "Regime is explicit evidence, never inferred from publication date."
+      ],
+      "deferred_or_unverified": [
+        "Legitimate provider-standard extract and its per-asset rights required before real standardized-tier analysis.",
+        "No scraping of proprietary tiles and no substitution of legacy ACCC claims for standardized tiers."
+      ],
+      "evidence": [],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "CARRIER_TIER_MAPS": {
+      "existing_source_id": "CARRIER_TIER_MAPS",
+      "existing_url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage",
+      "availability_status": "conditional_provider_asset",
+      "proposed_catalogue_fields": {
+        "limitations": "Do not scrape proprietary map tiles; obtain a permitted extract. Brand counts are not counts of independent networks or failure domains. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.",
+        "verification_scope": "Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired."
+      },
+      "qualified_scope": [
+        "Synthetic Good/Moderate/Basic/No coverage partitions have independently expected 250,000 m² each.",
+        "Regime is explicit evidence, never inferred from publication date."
+      ],
+      "deferred_or_unverified": [
+        "Legitimate provider-standard extract and its per-asset rights required before real standardized-tier analysis.",
+        "No scraping of proprietary tiles and no substitution of legacy ACCC claims for standardized tiers."
+      ],
+      "evidence": [],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "ACMA_RRL_LICENSE": {
+      "existing_source_id": "ACMA_RRL_LICENSE",
+      "existing_url": "https://www.acma.gov.au/radiocomms-licence-data",
+      "availability_status": "bounded_technical_derivatives_qualified",
+      "proposed_catalogue_fields": {
+        "access": "Public CSV ZIP member ranges used for bounded technical extraction; Digital-ID API not used",
+        "license": "Bespoke ACMA RRL data licence; exact LICENCE.TXT retained; required derivative attribution retained; identifiable client information excluded",
+        "limitations": "Licensed locations/parameters do not prove live mobile cells, serving footprint, commissioning, battery capacity or independence. SITE datum is publisher-documented GDA94 EPSG:4283, explicitly transformed using qualified grid-free EPSG:8048. Source position precision remains separate. Bandwidth unit unqualified in this bounded source and preserved unknown. Full archive not downloaded or hashed; CLIENT not downloaded.",
+        "verification_scope": "Exact ACMA terms and Spectra dictionary acquired; technical ZIP member ranges recorded with ETag and hashes. Three small technical-only CSV derivatives admitted and imported offline. One site and two transmitter records qualified."
+      },
+      "qualified_scope": [
+        "Preserved derivatives: one SITE row, two transmitting DEVICE_DETAILS rows, one LICENCE row; technical columns only.",
+        "Frozen GDA94 control matches GDA2020 (153.04110502977048,-27.49137844673896); SITE_PRECISION remains 10 m.",
+        "Native licensed EIRP watts converted to dBm; unknown values and units preserved.",
+        "Exact attribution: Based on Australian Communications and Media Authority information."
+      ],
+      "deferred_or_unverified": [
+        "No national technical inventory, full-archive content hash, CLIENT data, operator mapping, live service or topology verification.",
+        "No missing-grid/ballpark fallback; unqualified pipelines fail.",
+        "Compact preservation reproduces bounded imports; it does not reconstruct the full upstream extraction after compressed ranges are omitted."
+      ],
+      "evidence": [
+        {
+          "file": "rrl-terms.txt",
+          "kind": "evidence",
+          "bytes": 3941,
+          "sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://cdn.acma.gov.au/offline-rrl/doc/LICENCE.TXT"
+        },
+        {
+          "file": "rrl-format.xlsx",
+          "kind": "evidence",
+          "bytes": 23889,
+          "sha256": "ec3076e3dd0e694599f0e9edfb2b83e2cbb384ff7983828517576fab87e6d207",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://cdn.acma.gov.au/offline-rrl/doc/Summary_of_Spectra_RRL_Format.xlsx"
+        },
+        {
+          "file": "metadata-acquisition.json",
+          "kind": "evidence",
+          "bytes": 1426,
+          "sha256": "8dbd05585c3dec6c0e4e319aba8b2f8154a623e47e66663fa7a9207f1e44002a",
+          "reason": "Source acquisition or qualification evidence"
+        },
+        {
+          "file": "rrl-technical-ranges.json",
+          "kind": "evidence",
+          "bytes": 3885,
+          "sha256": "3d87b14ecdff7fb6fafac1420bc196f52194a556fc5ad5e79d8bca743a1a1c7f",
+          "reason": "Source acquisition or qualification evidence"
+        }
+      ],
+      "qualified_assets": [
+        {
+          "role": "sites",
+          "local_file": "rrl-sample-site.csv",
+          "terms_file": "rrl-terms.txt",
+          "receipt": {
+            "schema_version": "0.1.0",
+            "source_release_id": "acma_rrl_20261214_bounded_sites",
+            "source_id": "acma_rrl_20261214_bounded_sites",
+            "publisher": "Australian Communications and Media Authority",
+            "landing_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "asset_uri": "file:/workspace/scratch/d26a21322449/pr6_8_research/rrl-sample-site.csv",
+            "release_label": "acma_rrl_20261214_bounded_sites",
+            "retrieved_at": "2026-12-14T20:43:10.661172+00:00",
+            "published_at": null,
+            "observed_start": "2026-12-14T20:36:16Z",
+            "observed_end": null,
+            "reference_period": "2026-12-14T20:36:16Z",
+            "period_type": "instant",
+            "date_precision": "second",
+            "sha256": "2110de2bcbfb35ada4209b05aff960f1946152727c53e67d85d7b6369d03f859",
+            "source_crs": "EPSG:4283",
+            "native_geography": "Bounded Queensland source selection",
+            "native_resolution": "SITE_PRECISION states Within 10 metres for selected site; operation accuracy separate",
+            "licence_name": "ACMA Register of Radiocommunications Licences data licence",
+            "licence_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "terms_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad",
+            "attribution": "Based on Australian Communications and Media Authority information",
+            "receipt_status": "verified_asset",
+            "analysis_eligibility": "eligible",
+            "analysis_eligibility_reason": "Exact asset terms read and admitted for this bounded local use",
+            "access_status": "public_download",
+            "reuse_status": "permitted",
+            "redistribution_status": "conditional",
+            "evidence_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "limitations": "Local technical-only derivative of the public RRL archive, selected site 400807 and two transmitters. Source archive ETag and byte ranges are retained in parameters. Full archive not downloaded or hashed. No CLIENT table downloaded; no names, addresses or contact fields ingested. Licensed location and parameters do not establish live mobile service. Bandwidth unit unqualified and therefore canonical bandwidth stays unknown. GDA94 datum from the official Spectra dictionary; no distortion grid available."
+          }
+        },
+        {
+          "role": "devices",
+          "local_file": "rrl-sample-device_details.csv",
+          "terms_file": "rrl-terms.txt",
+          "receipt": {
+            "schema_version": "0.1.0",
+            "source_release_id": "acma_rrl_20261214_bounded_devices",
+            "source_id": "acma_rrl_20261214_bounded_devices",
+            "publisher": "Australian Communications and Media Authority",
+            "landing_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "asset_uri": "file:/workspace/scratch/d26a21322449/pr6_8_research/rrl-sample-device_details.csv",
+            "release_label": "acma_rrl_20261214_bounded_devices",
+            "retrieved_at": "2026-12-14T20:43:19.620989+00:00",
+            "published_at": null,
+            "observed_start": "2026-12-14T20:36:16Z",
+            "observed_end": null,
+            "reference_period": "2026-12-14T20:36:16Z",
+            "period_type": "instant",
+            "date_precision": "second",
+            "sha256": "aab0baba1cce7f846a9900f28825fcdf6989a7b88da9f33207f652ce9318a038",
+            "source_crs": null,
+            "native_geography": "Bounded Queensland source selection",
+            "native_resolution": "SITE_PRECISION states Within 10 metres for selected site; operation accuracy separate",
+            "licence_name": "ACMA Register of Radiocommunications Licences data licence",
+            "licence_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "terms_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad",
+            "attribution": "Based on Australian Communications and Media Authority information",
+            "receipt_status": "verified_asset",
+            "analysis_eligibility": "eligible",
+            "analysis_eligibility_reason": "Exact asset terms read and admitted for this bounded local use",
+            "access_status": "public_download",
+            "reuse_status": "permitted",
+            "redistribution_status": "conditional",
+            "evidence_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "limitations": "Local technical-only derivative of the public RRL archive, selected site 400807 and two transmitters. Source archive ETag and byte ranges are retained in parameters. Full archive not downloaded or hashed. No CLIENT table downloaded; no names, addresses or contact fields ingested. Licensed location and parameters do not establish live mobile service. Bandwidth unit unqualified and therefore canonical bandwidth stays unknown. GDA94 datum from the official Spectra dictionary; no distortion grid available."
+          }
+        },
+        {
+          "role": "licences",
+          "local_file": "rrl-sample-licence.csv",
+          "terms_file": "rrl-terms.txt",
+          "receipt": {
+            "schema_version": "0.1.0",
+            "source_release_id": "acma_rrl_20261214_bounded_licences",
+            "source_id": "acma_rrl_20261214_bounded_licences",
+            "publisher": "Australian Communications and Media Authority",
+            "landing_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "asset_uri": "file:/workspace/scratch/d26a21322449/pr6_8_research/rrl-sample-licence.csv",
+            "release_label": "acma_rrl_20261214_bounded_licences",
+            "retrieved_at": "2026-12-14T20:43:27.773893+00:00",
+            "published_at": null,
+            "observed_start": "2026-12-14T20:36:16Z",
+            "observed_end": null,
+            "reference_period": "2026-12-14T20:36:16Z",
+            "period_type": "instant",
+            "date_precision": "second",
+            "sha256": "7127df7f95d0f60af2a66f57ca9630fcf8739dea133ce8e77d36112ab91dabee",
+            "source_crs": null,
+            "native_geography": "Bounded Queensland source selection",
+            "native_resolution": "SITE_PRECISION states Within 10 metres for selected site; operation accuracy separate",
+            "licence_name": "ACMA Register of Radiocommunications Licences data licence",
+            "licence_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "terms_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad",
+            "attribution": "Based on Australian Communications and Media Authority information",
+            "receipt_status": "verified_asset",
+            "analysis_eligibility": "eligible",
+            "analysis_eligibility_reason": "Exact asset terms read and admitted for this bounded local use",
+            "access_status": "public_download",
+            "reuse_status": "permitted",
+            "redistribution_status": "conditional",
+            "evidence_url": "https://www.acma.gov.au/radiocomms-licence-data",
+            "limitations": "Local technical-only derivative of the public RRL archive, selected site 400807 and two transmitters. Source archive ETag and byte ranges are retained in parameters. Full archive not downloaded or hashed. No CLIENT table downloaded; no names, addresses or contact fields ingested. Licensed location and parameters do not establish live mobile service. Bandwidth unit unqualified and therefore canonical bandwidth stays unknown. GDA94 datum from the official Spectra dictionary; no distortion grid available."
+          }
+        }
+      ],
+      "track_ids_to_add": []
+    },
+    "INFRA_MBSP_LAYER": {
+      "existing_source_id": "INFRA_MBSP_LAYER",
+      "existing_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1",
+      "availability_status": "bounded_asset_qualified",
+      "proposed_catalogue_fields": {
+        "access": "Public feature-service GeoJSON query acquired: five bounded Queensland funded locations",
+        "license": "Exact layer 1 iteminfo explicitly grants CC BY 4.0; scoped to this asset, without changing the broader catalogue or other programme assets",
+        "limitations": "All five records are marked Complete with generic completion months. Commissioned_date and service_start_date stay null for all five. Funding and generic completion are not activation evidence. Preserve string MBSP_ID. Publisher suitability 1:500,000 does not establish metre accuracy. WGS84 ensemble epoch unknown and operation uncertainty at least 3 m.",
+        "verification_scope": "Exact layer 1 point-service iteminfo establishes CC BY 4.0 for this asset; five raw Queensland records acquired, terms hashed, native CRS checked, and bounded offline import qualified. No activation evidence acquired."
+      },
+      "qualified_scope": [
+        "Five canonical intervention rows, all with unknown commissioning/service start and unknown position accuracy.",
+        "Generic source completion strings and month bounds retained only in diagnostics.",
+        "Separately evidenced event dates and uncertainty intervals are qualified through synthetic fixtures."
+      ],
+      "deferred_or_unverified": [
+        "No independent real commissioning/service-start evidence or national funded-site inventory acquired.",
+        "Operational status, power/backhaul dependencies and physical asset identity remain unverified."
+      ],
+      "evidence": [
+        {
+          "file": "mbsp-layer.json",
+          "kind": "evidence",
+          "bytes": 18759,
+          "sha256": "91b5e83a70e4884265bee8cdb6af357089f39e4bb1cce07dfc9062aa3eaef96c",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=pjson"
+        },
+        {
+          "file": "mbsp-terms.json",
+          "kind": "evidence",
+          "bytes": 3666,
+          "sha256": "50bb273263b2afbe2bc6914e726975eca68cc7a991f1f08436c42ab3b0420e7a",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=pjson"
+        },
+        {
+          "file": "bounded-acquisition.json",
+          "kind": "evidence",
+          "bytes": 2101,
+          "sha256": "2b44773447c5b47eb4146e102ea2d777fe47c024e41ae0b1de0f55faf98fb590",
+          "reason": "Source acquisition or qualification evidence"
+        }
+      ],
+      "qualified_assets": [
+        {
+          "role": "interventions",
+          "local_file": "mbsp-qld-five.geojson",
+          "terms_file": "mbsp-terms.json",
+          "receipt": {
+            "schema_version": "0.1.0",
+            "source_release_id": "mbsp_qld_first5_20261214",
+            "source_id": "mbsp_qld_first5_20261214",
+            "publisher": "Australian Government Department of Infrastructure",
+            "landing_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1",
+            "asset_uri": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State+%3D+%27QLD%27&outFields=OBJECTID%2CRound%2CMBSP_ID%2CGrantee%2CState%2CSite_Status%2CCompletion_Date%2CLongitude%2CLatitude&returnGeometry=true&orderByFields=OBJECTID+ASC&resultRecordCount=5&outSR=4326&f=geojson",
+            "release_label": "mbsp_qld_first5_20261214",
+            "retrieved_at": "2026-12-14T20:39:33.688721+00:00",
+            "published_at": null,
+            "observed_start": null,
+            "observed_end": null,
+            "reference_period": "unknown; rolling funded-site register",
+            "period_type": "unknown",
+            "date_precision": "unknown",
+            "sha256": "702e3d96ebfaed0a03eb2479e29b218d3a5646768388ea5ff2c844c8df22fad1",
+            "source_crs": "EPSG:4326",
+            "native_geography": "Bounded Queensland source selection",
+            "native_resolution": "Publisher states suitable mapping at 1:500000; metre accuracy unknown",
+            "licence_name": "Creative Commons Attribution 4.0 International",
+            "licence_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1",
+            "terms_sha256": "50bb273263b2afbe2bc6914e726975eca68cc7a991f1f08436c42ab3b0420e7a",
+            "attribution": "Australian Government Department of Infrastructure",
+            "receipt_status": "verified_asset",
+            "analysis_eligibility": "eligible",
+            "analysis_eligibility_reason": "Exact asset terms read and admitted for this bounded local use",
+            "access_status": "public_api",
+            "reuse_status": "permitted",
+            "redistribution_status": "conditional",
+            "evidence_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1",
+            "limitations": "Five funded locations, not all funded sites or operational towers. Site_Status and Completion_Date retained without promotion to commissioned or service-start events. Exact point-service iteminfo grants CC BY4; does not extend to other catalogues/assets. WGS84 ensemble epoch unknown."
+          }
+        }
+      ],
+      "track_ids_to_add": [
+        "TRACK-00"
+      ]
+    },
+    "INFRA_MBSP_CATALOGUE": {
+      "existing_source_id": "INFRA_MBSP_CATALOGUE",
+      "existing_url": "https://catalogue.data.infrastructure.gov.au/dataset/rdh-mobileblackspotprogram",
+      "availability_status": "metadata_only_asset_exception_recorded",
+      "proposed_catalogue_fields": {
+        "limitations": "Open access classification does not specify reuse rights; resolve each chosen asset. Chosen layer 1 terms are resolved separately under INFRA_MBSP_LAYER; no blanket programme licence upgrade.",
+        "verification_scope": "Catalogue record remains metadata-only and says No Licence Provided. The separately acquired layer 1 iteminfo grants CC BY 4.0 for the selected point-service asset; record the scoped exception without changing the catalogue licence."
+      },
+      "qualified_scope": [
+        "Catalogue/asset distinction preserved."
+      ],
+      "deferred_or_unverified": [
+        "Other catalogue resources still require per-asset rights review."
+      ],
+      "evidence": [
+        {
+          "file": "mbsp-terms.json",
+          "kind": "evidence",
+          "bytes": 3666,
+          "sha256": "50bb273263b2afbe2bc6914e726975eca68cc7a991f1f08436c42ab3b0420e7a",
+          "reason": "Source acquisition or qualification evidence",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=pjson"
+        }
+      ],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "INFRA_MBSP_PROGRAMME": {
+      "existing_source_id": "INFRA_MBSP_PROGRAMME",
+      "existing_url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program",
+      "availability_status": "programme_reference_only",
+      "proposed_catalogue_fields": {
+        "limitations": "Activated, scheduled, delayed, relocated and cancelled projects are distinct. Planned delivery dates cannot be used as observed treatment dates. No programme spreadsheet or independently evidenced operational event dataset was acquired in PR8.",
+        "verification_scope": "Programme pages and round lists remain references; actual acquisition in this slice is confined to the separately catalogued five-record point-service sample."
+      },
+      "qualified_scope": [
+        "Local MBSP importer preserves distinct award, construction, commissioned and service-start evidence."
+      ],
+      "deferred_or_unverified": [
+        "Programme round-list imports, rollout reconciliation and observed activation dates remain deferred."
+      ],
+      "evidence": [],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "RFNSA_PORTAL": {
+      "existing_source_id": "RFNSA_PORTAL",
+      "existing_url": "https://www.rfnsa.com.au/",
+      "availability_status": "deferred_unverified_bulk_rights",
+      "proposed_catalogue_fields": {
+        "verification_scope": "No RFNSA records or reports acquired. Public discovery does not establish bulk extraction entitlement; no scraper implemented."
+      },
+      "qualified_scope": [],
+      "deferred_or_unverified": [
+        "Bulk access, per-asset rights and active-site corroboration remain unverified."
+      ],
+      "evidence": [],
+      "qualified_assets": [],
+      "track_ids_to_add": []
+    },
+    "OSM_ROADS": {
+      "availability_status": "bounded_asset_qualified",
+      "qualified_scope": [
+        "211,335-byte official OSM map extract; 966 nodes, 42 ways and 4 relations. Native OSRM route qualification; not a national road release."
+      ],
+      "evidence": {
+        "path": "track-00/routing-public.json",
+        "sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+        "retained_artifact_path": "pr9-public/qualification.json"
+      }
+    },
+    "OSRM_LOCAL": {
+      "availability_status": "bounded_native_runtime_qualified",
+      "qualified_scope": [
+        "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route."
+      ],
+      "evidence": {
+        "path": "track-00/routing-public.json",
+        "sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+        "retained_artifact_path": "pr9-public/qualification.json"
+      }
+    },
+    "OSM_AU_EXTRACT": {
+      "availability_status": "unacquired_optional_source",
+      "qualified_scope": [
+        "Geofabrik national extract not acquired. A separate small official OSM map API extract qualified the bounded adapter."
+      ],
+      "evidence": {
+        "path": "track-00/routing-public.json",
+        "sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+        "retained_artifact_path": "pr9-public/qualification.json"
+      }
+    }
+  },
+  "unsupported_releases": {
+    "ABS_CENSUS2026_AND_SEIFA2026": {
+      "status": "unverified_release_not_supported",
+      "analytical_asset_bytes_acquired": false,
+      "available_implementation": "2021 covariate adapter explicitly rejects inferred 2026 population or SEIFA requests.",
+      "qualification_limit": "No 2026 population/SEIFA release was verified or admitted. Do not infer count or index availability from availability of 2026 boundaries."
+    }
+  },
+  "analytical_assets_acquired": 13,
+  "native_runtime": "Linux x86_64",
+  "downstream_tracks": [
+    {
+      "track_id": "TRACK-01",
+      "implementation_status": "planned",
+      "foundation_dependencies_status": "completed",
+      "dependent_slices": [
+        {
+          "slice_id": "TRACK-01-PR-1",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-1"
+          ],
+          "other_dependencies": []
+        },
+        {
+          "slice_id": "TRACK-01-PR-2",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-2",
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-6"
+          ],
+          "other_dependencies": [
+            "TRACK-01-PR-1"
+          ]
+        },
+        {
+          "slice_id": "TRACK-01-PR-3",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-4",
+            "TRACK-00-PR-5",
+            "TRACK-00-PR-6"
+          ],
+          "other_dependencies": [
+            "TRACK-01-PR-2"
+          ]
+        },
+        {
+          "slice_id": "TRACK-01-PR-4",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-01-PR-3"
+          ]
+        }
+      ],
+      "remaining_source_and_method_gate": "Empirical connectivity observations and licensed standard-tier assets still need source-specific admission; discrepancy estimation is not implemented."
+    },
+    {
+      "track_id": "TRACK-02",
+      "implementation_status": "planned",
+      "foundation_dependencies_status": "completed",
+      "dependent_slices": [
+        {
+          "slice_id": "TRACK-02-PR-1",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-1"
+          ],
+          "other_dependencies": []
+        },
+        {
+          "slice_id": "TRACK-02-PR-2",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-2",
+            "TRACK-00-PR-3"
+          ],
+          "other_dependencies": [
+            "TRACK-02-PR-1"
+          ]
+        },
+        {
+          "slice_id": "TRACK-02-PR-3",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-4",
+            "TRACK-00-PR-5",
+            "TRACK-00-PR-6",
+            "TRACK-00-PR-9"
+          ],
+          "other_dependencies": [
+            "TRACK-02-PR-2"
+          ]
+        },
+        {
+          "slice_id": "TRACK-02-PR-4",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-02-PR-3"
+          ]
+        }
+      ],
+      "remaining_source_and_method_gate": "Verified clinical facilities, workforce and service-use imports remain required; routing fixtures do not certify service capability."
+    },
+    {
+      "track_id": "TRACK-03",
+      "implementation_status": "planned",
+      "foundation_dependencies_status": "completed",
+      "dependent_slices": [
+        {
+          "slice_id": "TRACK-03-PR-1",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-1"
+          ],
+          "other_dependencies": [
+            "GATE-ARCH-01"
+          ]
+        },
+        {
+          "slice_id": "TRACK-03-PR-2",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-2",
+            "TRACK-00-PR-3"
+          ],
+          "other_dependencies": [
+            "TRACK-03-PR-1"
+          ]
+        },
+        {
+          "slice_id": "TRACK-03-PR-3",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-4",
+            "TRACK-00-PR-5",
+            "TRACK-00-PR-6",
+            "TRACK-00-PR-7",
+            "TRACK-00-PR-8",
+            "TRACK-00-PR-9"
+          ],
+          "other_dependencies": [
+            "TRACK-03-PR-2",
+            "TRACK-02-PR-2"
+          ]
+        },
+        {
+          "slice_id": "TRACK-03-PR-4",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-03-PR-3"
+          ]
+        }
+      ],
+      "remaining_source_and_method_gate": "Crash data and TRACK-02-PR-2 facility receipts remain required; no emergency-calling guarantee is inferred from a coverage polygon."
+    },
+    {
+      "track_id": "TRACK-04",
+      "implementation_status": "planned",
+      "foundation_dependencies_status": "completed",
+      "dependent_slices": [
+        {
+          "slice_id": "TRACK-04-PR-1",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-1"
+          ],
+          "other_dependencies": [
+            "GATE-ARCH-01"
+          ]
+        },
+        {
+          "slice_id": "TRACK-04-PR-2",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-2",
+            "TRACK-00-PR-3"
+          ],
+          "other_dependencies": [
+            "TRACK-04-PR-1"
+          ]
+        },
+        {
+          "slice_id": "TRACK-04-PR-3",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-4",
+            "TRACK-00-PR-5",
+            "TRACK-00-PR-6",
+            "TRACK-00-PR-7",
+            "TRACK-00-PR-8",
+            "TRACK-00-PR-9"
+          ],
+          "other_dependencies": [
+            "TRACK-04-PR-2",
+            "TRACK-02-PR-2"
+          ]
+        },
+        {
+          "slice_id": "TRACK-04-PR-4",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-04-PR-3"
+          ]
+        }
+      ],
+      "remaining_source_and_method_gate": "Hazard/outage sources and TRACK-02-PR-2 facility receipts remain required; conditional infrastructure scenarios are not observed resilience."
+    },
+    {
+      "track_id": "TRACK-05",
+      "implementation_status": "planned",
+      "foundation_dependencies_status": "completed",
+      "dependent_slices": [
+        {
+          "slice_id": "TRACK-05-PR-1",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-1"
+          ],
+          "other_dependencies": []
+        },
+        {
+          "slice_id": "TRACK-05-PR-2",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-2",
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-4",
+            "TRACK-00-PR-6",
+            "TRACK-00-PR-7"
+          ],
+          "other_dependencies": [
+            "TRACK-05-PR-1"
+          ]
+        },
+        {
+          "slice_id": "TRACK-05-PR-3",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-05-PR-2"
+          ]
+        },
+        {
+          "slice_id": "TRACK-05-PR-4",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-05-PR-3"
+          ]
+        }
+      ],
+      "remaining_source_and_method_gate": "Terrain, buildings and empirical reception validation remain required; indoor performance is not established by outdoor coverage."
+    },
+    {
+      "track_id": "TRACK-06",
+      "implementation_status": "planned",
+      "foundation_dependencies_status": "completed",
+      "dependent_slices": [
+        {
+          "slice_id": "TRACK-06-PR-1",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-1"
+          ],
+          "other_dependencies": []
+        },
+        {
+          "slice_id": "TRACK-06-PR-2",
+          "completed_foundation_dependencies": [
+            "TRACK-00-PR-2",
+            "TRACK-00-PR-3",
+            "TRACK-00-PR-4",
+            "TRACK-00-PR-5",
+            "TRACK-00-PR-6",
+            "TRACK-00-PR-8"
+          ],
+          "other_dependencies": [
+            "TRACK-06-PR-1"
+          ]
+        },
+        {
+          "slice_id": "TRACK-06-PR-3",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-06-PR-2"
+          ]
+        },
+        {
+          "slice_id": "TRACK-06-PR-4",
+          "completed_foundation_dependencies": [],
+          "other_dependencies": [
+            "TRACK-06-PR-3"
+          ]
+        }
+      ],
+      "remaining_source_and_method_gate": "Comparable outcomes, credible activation evidence and a qualified estimation design remain required; funding/completion is not treatment timing."
+    }
+  ],
+  "limits": "Bounded asset qualification does not establish national completeness or completion of analytical tracks."
+}

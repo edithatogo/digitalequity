@@ -1,0 +1,17 @@
+{
+  "source_crs": "EPSG:4326",
+  "synthetic": true,
+  "origins": [
+    {"origin_id": "main_origin", "coordinates": [145.0, -17.0]},
+    {"origin_id": "island_origin", "coordinates": [145.1, -16.9]},
+    {"origin_id": "oneway_midpoint", "coordinates": [145.025, -17.0]},
+    {"origin_id": "turn_origin", "coordinates": [145.2, -17.0]},
+    {"origin_id": "colocated_main", "coordinates": [145.02, -17.0]},
+    {"origin_id": "excessive_snap", "coordinates": [147.0, -18.0]}
+  ],
+  "facilities": [
+    {"facility_id": "ROUTING-MAIN", "facility_version": "synthetic-v1"},
+    {"facility_id": "ROUTING-ISLAND", "facility_version": "synthetic-v1"},
+    {"facility_id": "ROUTING-TURN", "facility_version": "synthetic-v1"}
+  ]
+}

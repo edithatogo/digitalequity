@@ -1,0 +1,122 @@
+{
+  "schema_version": "0.1.0",
+  "slice_id": "TRACK-00-PR-1",
+  "status": "passed",
+  "contract_version": "0.1.0",
+  "acceptance": "accepted_locally",
+  "user_date": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "verified_at_utc": "2026-12-14T15:05:15.080331+00:00",
+  "architecture_approval": "../architecture-approval.json",
+  "tested_base_commit": "ca4fabe528e5b6c21c051dcb9809468d884ba823",
+  "tested_tree": "Working tree identified by the artifact hashes below; final Git commit is in the delivery receipt",
+  "scope": "Shared contracts and development-only synthetic qualification; no production pipeline",
+  "runtime": {
+    "python": "3.12.16",
+    "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "jsonschema": "4.26.0",
+    "referencing": "0.37.0",
+    "gdal": "3.10.3",
+    "proj": "9.6.0",
+    "rust_toolchain_available": false,
+    "packages_installed_for_this_slice": false
+  },
+  "counts": {
+    "shared_interfaces": 17,
+    "synthetic_rows": 41,
+    "acceptance_test_methods": 53,
+    "contract_test_methods": 40,
+    "spatial_test_methods": 13,
+    "allocations": 3,
+    "coordinates": 3,
+    "crs": 2,
+    "projected_areas": 4,
+    "non_null_geometries": 21,
+    "permitted_null_geometries": 4,
+    "spatial_tables": 8
+  },
+  "coordinate_errors": {
+    "forward_max_absolute_error_m": 4.6868808567523956e-07,
+    "inverse_max_absolute_error_degree": 4.575895218295045e-12
+  },
+  "synthetic_source_and_terms_bytes_verified": true,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "tools/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"contract_version\": \"0.1.0\",\n  \"status\": \"passed\",\n  \"scope\": \"synthetic JSON rows, declared metadata and relational invariants\",\n  \"errors\": [],\n  \"actual_parquet_or_asset_bytes_validated\": false,\n  \"tables\": 17,\n  \"rows\": 41\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/usr/bin/python3",
+        "tools/check_spatial_fixtures.py"
+      ],
+      "exit_code": 0,
+      "stdout": "{\n  \"bundle_geometry_counts\": {\n    \"non_null_geometries\": 21,\n    \"permitted_null_geometries\": 4,\n    \"spatial_tables\": 8\n  },\n  \"coordinate_errors\": {\n    \"forward_max_absolute_error_m\": 4.6868808567523956e-07,\n    \"inverse_max_absolute_error_degree\": 4.575895218295045e-12\n  },\n  \"counts\": {\n    \"allocations\": 3,\n    \"coordinates\": 3,\n    \"crs\": 2,\n    \"projected_areas\": 4\n  },\n  \"errors\": [],\n  \"geoparquet_container_validation\": \"not_performed\",\n  \"inputs\": {\n    \"/workspace/scratch/d26a21322449/digital-health-equity/contracts/0.1.0/catalogue.json\": \"7f20847b47f09e2cd08eecf3c88fe8e2068f2f727c2bd40cacefdae4e3c30f3a\",\n    \"/workspace/scratch/d26a21322449/digital-health-equity/fixtures/contracts/minimal.json\": \"2acedd883ce87dd19caeccc83d75876a21b23f09a46972201e87e1f7beca4b80\",\n    \"/workspace/scratch/d26a21322449/digital-health-equity/fixtures/contracts/spatial-reference.json\": \"5cd83f1b61dc7233cec645c40fb3b0e9e68da7c78a91fad3f4df5848d92d5156\"\n  },\n  \"production_overlay_validation\": \"not_performed\",\n  \"production_runner_validation\": \"not_performed\",\n  \"runtime\": {\n    \"gdal_version\": \"3.10.3\",\n    \"proj_network_enabled\": false,\n    \"proj_version\": \"9.6.0\",\n    \"python_executable\": \"/usr/bin/python3\"\n  },\n  \"scope\": \"dev_only_synthetic_fixture_checks\",\n  \"status\": \"passed\"\n}\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_client_details_cannot_enter_radio_inventory (test_contracts.ContractAcceptance.test_client_details_cannot_enter_radio_inventory) ... ok\ntest_complete_synthetic_bundle (test_contracts.ContractAcceptance.test_complete_synthetic_bundle) ... ok\ntest_cross_vintage_reference_is_rejected (test_contracts.ContractAcceptance.test_cross_vintage_reference_is_rejected) ... ok\ntest_crosswalk_inconsistent_residual_is_rejected (test_contracts.ContractAcceptance.test_crosswalk_inconsistent_residual_is_rejected) ... ok\ntest_crosswalk_lost_population_is_rejected (test_contracts.ContractAcceptance.test_crosswalk_lost_population_is_rejected) ... ok\ntest_duplicate_composite_area_key_is_rejected (test_contracts.ContractAcceptance.test_duplicate_composite_area_key_is_rejected) ... ok\ntest_explicit_observed_zero_is_valid (test_contracts.ContractAcceptance.test_explicit_observed_zero_is_valid) ... ok\ntest_integer_spelling_cannot_overflow_a_double (test_contracts.ContractAcceptance.test_integer_spelling_cannot_overflow_a_double) ... ok\ntest_invalid_calendar_date_is_rejected (test_contracts.ContractAcceptance.test_invalid_calendar_date_is_rejected) ... ok\ntest_leading_zero_identifier_remains_a_string (test_contracts.ContractAcceptance.test_leading_zero_identifier_remains_a_string) ... ok\ntest_legacy_prediction_cannot_claim_standard_tier (test_contracts.ContractAcceptance.test_legacy_prediction_cannot_claim_standard_tier) ... ok\ntest_licence_report_cannot_invent_a_source (test_contracts.ContractAcceptance.test_licence_report_cannot_invent_a_source) ... ok\ntest_licence_report_cannot_upgrade_source_permissions (test_contracts.ContractAcceptance.test_licence_report_cannot_upgrade_source_permissions) ... ok\ntest_licence_report_must_cover_all_inputs (test_contracts.ContractAcceptance.test_licence_report_must_cover_all_inputs) ... ok\ntest_manifest_hash_must_match_the_source_receipt (test_contracts.ContractAcceptance.test_manifest_hash_must_match_the_source_receipt) ... ok\ntest_metadata_only_source_cannot_feed_a_run (test_contracts.ContractAcceptance.test_metadata_only_source_cannot_feed_a_run) ... ok\ntest_metadata_only_source_cannot_feed_canonical_rows (test_contracts.ContractAcceptance.test_metadata_only_source_cannot_feed_canonical_rows) ... ok\ntest_mislabelled_datum_is_rejected (test_contracts.ContractAcceptance.test_mislabelled_datum_is_rejected) ... ok\ntest_missing_vintage_is_rejected (test_contracts.ContractAcceptance.test_missing_vintage_is_rejected) ... ok\ntest_non_utc_timestamp_is_rejected (test_contracts.ContractAcceptance.test_non_utc_timestamp_is_rejected) ... ok\ntest_numeric_geographic_code_is_rejected (test_contracts.ContractAcceptance.test_numeric_geographic_code_is_rejected) ... ok\ntest_observed_value_cannot_be_null (test_contracts.ContractAcceptance.test_observed_value_cannot_be_null) ... ok\ntest_prediction_cannot_borrow_another_operator_domain (test_contracts.ContractAcceptance.test_prediction_cannot_borrow_another_operator_domain) ... ok\ntest_residual_mass_is_counted_once (test_contracts.ContractAcceptance.test_residual_mass_is_counted_once) ... ok\ntest_reversed_validity_interval_is_rejected (test_contracts.ContractAcceptance.test_reversed_validity_interval_is_rejected) ... ok\ntest_row_source_must_belong_to_its_run (test_contracts.ContractAcceptance.test_row_source_must_belong_to_its_run) ... ok\ntest_same_code_in_different_vintages_is_valid (test_contracts.ContractAcceptance.test_same_code_in_different_vintages_is_valid) ... ok\ntest_source_url_cannot_embed_credentials (test_contracts.ContractAcceptance.test_source_url_cannot_embed_credentials) ... ok\ntest_stale_facility_version_is_rejected (test_contracts.ContractAcceptance.test_stale_facility_version_is_rejected) ... ok\ntest_suppressed_value_cannot_be_numeric (test_contracts.ContractAcceptance.test_suppressed_value_cannot_be_numeric) ... ok\ntest_unknown_column_is_rejected (test_contracts.ContractAcceptance.test_unknown_column_is_rejected) ... ok\ntest_unreachable_is_not_a_zero_minute_route (test_contracts.ContractAcceptance.test_unreachable_is_not_a_zero_minute_route) ... ok\ntest_unstated_crs_is_rejected (test_contracts.ContractAcceptance.test_unstated_crs_is_rejected) ... ok\ntest_validation_does_not_open_a_network_socket (test_contracts.ContractAcceptance.test_validation_does_not_open_a_network_socket) ... ok\ntest_verified_asset_needs_a_hash (test_contracts.ContractAcceptance.test_verified_asset_needs_a_hash) ... ok\ntest_zero_minute_reachable_route_is_valid (test_contracts.ContractAcceptance.test_zero_minute_reachable_route_is_valid) ... ok\ntest_duplicate_json_member_is_rejected (test_contracts.StrictJsonAcceptance.test_duplicate_json_member_is_rejected) ... ok\ntest_integer_spelling_cannot_bypass_numeric_range (test_contracts.StrictJsonAcceptance.test_integer_spelling_cannot_bypass_numeric_range) ... ok\ntest_malformed_envelope_returns_json_failure (test_contracts.StrictJsonAcceptance.test_malformed_envelope_returns_json_failure) ... ok\ntest_nonfinite_json_is_rejected (test_contracts.StrictJsonAcceptance.test_nonfinite_json_is_rejected) ... ok\ntest_bundle_cannot_relabel_canonical_crs (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_cannot_relabel_canonical_crs) ... ok\ntest_bundle_coordinates_must_be_within_canonical_bounds (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_coordinates_must_be_within_canonical_bounds) ... ok\ntest_bundle_nonempty_hex_must_be_valid_wkb (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_nonempty_hex_must_be_valid_wkb) ... ok\ntest_bundle_required_geometry_cannot_be_null (test_spatial_fixtures.SpatialFixtureAcceptance.test_bundle_required_geometry_cannot_be_null) ... ok\ntest_changed_crs_hash_is_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_changed_crs_hash_is_rejected) ... ok\ntest_corrupt_wrong_type_empty_nonfinite_3d_and_invalid_wkb_are_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_corrupt_wrong_type_empty_nonfinite_3d_and_invalid_wkb_are_rejected) ... ok\ntest_fixed_references_pass_offline (test_spatial_fixtures.SpatialFixtureAcceptance.test_fixed_references_pass_offline) ... ok\ntest_fractional_population_cannot_be_rounded (test_spatial_fixtures.SpatialFixtureAcceptance.test_fractional_population_cannot_be_rounded) ... ok\ntest_mislabelled_gda94_definition_is_rejected_even_with_matching_hash (test_spatial_fixtures.SpatialFixtureAcceptance.test_mislabelled_gda94_definition_is_rejected_even_with_matching_hash) ... ok\ntest_reversed_axis_contract_is_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_reversed_axis_contract_is_rejected) ... ok\ntest_swapped_coordinate_values_are_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_swapped_coordinate_values_are_rejected) ... ok\ntest_uncovered_population_cannot_be_erased (test_spatial_fixtures.SpatialFixtureAcceptance.test_uncovered_population_cannot_be_erased) ... ok\ntest_wrong_expected_area_is_rejected (test_spatial_fixtures.SpatialFixtureAcceptance.test_wrong_expected_area_is_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 53 tests in 8.086s\n\nOK\n"
+    }
+  ],
+  "qualified_artifact_sha256": {
+    "contracts/0.1.0/catalogue.json": "7f20847b47f09e2cd08eecf3c88fe8e2068f2f727c2bd40cacefdae4e3c30f3a",
+    "contracts/0.1.0/crs/7844.projjson": "662ef6bcfdf04450a1a70eb4b73dacd857b07c73f9dae6c304e9aff310a76983",
+    "contracts/0.1.0/crs/9473.projjson": "7efb47425357adb24281d3d521ae567b89c0652906e3d42f02baa7415b71097d",
+    "contracts/0.1.0/schema.json": "03d2751d6fa140225bfe9a8b102955116f11c4a56081a4742fbf9cfcf67855d9",
+    "fixtures/contracts/minimal.json": "2acedd883ce87dd19caeccc83d75876a21b23f09a46972201e87e1f7beca4b80",
+    "fixtures/contracts/source.txt": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+    "fixtures/contracts/spatial-reference.json": "5cd83f1b61dc7233cec645c40fb3b0e9e68da7c78a91fad3f4df5848d92d5156",
+    "requirements-contracts.txt": "1c71f126a43893109bde9cd261cf7ee92d23d40578279c1a0b70932eb5f6ceae",
+    "tests/test_contracts.py": "d3eeb933c4d4292cd264c07c60612c9504d1999d1ea0e8935b1be3386e761eeb",
+    "tests/test_spatial_fixtures.py": "a37885fa03543bede5d0ec8e138e863f95ad5d930fcafe4c6bf3653041f242bb",
+    "tools/check_contracts.py": "65965c12b3f90b23122fe2a0755933ceaa321228b7dd310a85afc163d6251c9f",
+    "tools/check_spatial_fixtures.py": "1393cb5ee4138cf3ed5fa443b432a2bbe3bd1f49e51ee6bf5590399d19fd5e87"
+  },
+  "independent_review": {
+    "status": "passed_after_corrections",
+    "material_findings": 4,
+    "findings_closed": [
+      "Row/source/run provenance agreement",
+      "Licence-report references, input coverage and source-claim consistency",
+      "Finite DOUBLE bounds for integer-spelled numeric values",
+      "Structured JSON failure for malformed input envelopes"
+    ],
+    "regression_cases_failed_before_correction": true,
+    "reviewer_rechecked_original_failures": true
+  },
+  "not_validated": [
+    "Rust compilation or production CLI",
+    "Physical Parquet containers/writers",
+    "Production data imports, spatial overlays or analytical models",
+    "General acquired-file hashing and source-rights qualification",
+    "macOS/Windows runtime portability"
+  ],
+  "next_foundation_slice": "TRACK-00-PR-2",
+  "structural_checks": {
+    "relative_markdown_links": 178,
+    "dependency_dag": "passed_acyclic",
+    "completed_slices": 1,
+    "planned_slices": 32,
+    "git_diff_whitespace": "passed",
+    "qualified_artifact_hashes": "all_match",
+    "conductor_pin": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "conductor_worktree": "clean",
+    "parent_remotes": []
+  }
+}

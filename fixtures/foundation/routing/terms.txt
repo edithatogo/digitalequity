@@ -1,0 +1,9 @@
+Project-authored synthetic routing fixtures for local development and acceptance tests.
+The XML uses the OpenStreetMap file format but contains no downloaded OpenStreetMap database content.
+Declared edge durations are artificial test inputs, not travel-time observations or a calibrated car profile.
+No real facility, patient, road closure or service capability is represented.
+Local testing and analysis of these authored fixtures are permitted by the implementation task.
+This local-use record does not assign a repository-wide publication licence.
+If a real OpenStreetMap extract is substituted, its source receipt must retain the exact snapshot,
+OpenStreetMap contributor attribution and applicable Open Database Licence obligations:
+https://www.openstreetmap.org/copyright

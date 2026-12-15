@@ -1,0 +1,2 @@
+# Development-only schema qualification. Production orchestration remains Rust.
+jsonschema==4.26.0

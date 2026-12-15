@@ -1,0 +1,12 @@
+{
+  "repository": "edithatogo/digitalequity",
+  "url": "https://github.com/edithatogo/digitalequity",
+  "selected_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "basis": "User supplied this repository and instructed completion of Track 00.",
+  "observed_visibility": "public",
+  "observed_initial_branches": 0,
+  "prior_instruction": "Local repository only for now",
+  "scope": "Source code, documentation, synthetic fixtures and compact qualification receipts; downloaded source snapshots and real derived data remain outside Git.",
+  "publication_status": "pending_verified_completion"
+}

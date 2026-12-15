@@ -1,0 +1,33 @@
+Digital Health Equity shared-contract fixture source, version 0.1.0.
+
+All identifiers, populations, measurements, services and geometries in the
+accompanying minimal.json are synthetic. They do not describe actual people,
+facilities, networks or Australian statistical areas. No external dataset was
+downloaded to create them. Local repository contract-test use is permitted.
+
+The synthetic MB code 00123 exists in geography versions 2021 and 2026.
+Only the 2021 MB has a source population count: 100 persons. Its declared
+crosswalk to two 2021 SA1 targets has weights 0.25 and 0.75, residual zero.
+Those weights imply estimates of 25 and 75 persons, never observed target
+counts. An alternative incomplete-support test has weights 0.40 and 0.50
+and one group residual of 0.10, implying 90 allocated and 10 unallocated.
+
+Two synthetic MVNO brands share one host. Carrier service availability and
+physical network independence are separate facts. Legacy map labels remain
+legacy even when their publication date is after 30 June 2026. A release
+whose exhaustive domain is unknown cannot establish no coverage by absence.
+
+Synthetic directed graph costs are declared independently: A to B costs
+10 seconds and 100 metres; B to C costs 20 seconds and 200 metres; C to D
+costs 30 seconds and 300 metres. D has no outgoing edge. Line geometry is
+schematic, not the oracle for those deliberately supplied graph costs.
+
+The facility at C has two distinct versions. Route keys must retain that
+version. A to C under the baseline graph costs 30 seconds and 300 metres.
+D to C is unreachable and has null duration and distance. An unknown route
+is different from an unreachable route. A valid zero-cost co-located route
+is different from both. Known zero, suppressed and unknown numeric measures
+retain their own status fields rather than a common row-level substitute.
+
+Fixture dates and times are fixed test values. All outputs are synthetic
+contract examples, not ingestion results, analytical findings or health advice.

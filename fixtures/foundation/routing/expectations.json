@@ -1,0 +1,27 @@
+{
+  "kind": "independent_declared_graph_costs",
+  "duration_absolute_tolerance_s": 0.1,
+  "max_snap_distance_m": 100,
+  "baseline": {
+    "main_origin:ROUTING-MAIN": {"route_status": "reachable", "duration_s": 1200},
+    "island_origin:ROUTING-MAIN": {"route_status": "unreachable", "duration_s": null},
+    "oneway_midpoint:ROUTING-MAIN": {"route_status": "unreachable", "duration_s": null},
+    "turn_origin:ROUTING-TURN": {"route_status": "reachable", "duration_s": 1500},
+    "colocated_main:ROUTING-MAIN": {"route_status": "reachable", "duration_s": 0},
+    "excessive_snap:ROUTING-MAIN": {"route_status": "unknown", "duration_s": null}
+  },
+  "closed_way_102": {
+    "closed_way_ids": ["102"],
+    "main_origin:ROUTING-MAIN": {"route_status": "reachable", "duration_s": 2400}
+  },
+  "reasoning": [
+    "Baseline main path is way101 plus way102: 600 + 600 = 1200 seconds.",
+    "Closing way102 forces way103 plus way104: 1200 + 1200 = 2400 seconds.",
+    "Way999 would cost 60 seconds but access=no excludes it.",
+    "The island component has no connection to the main component.",
+    "The midpoint of way105 can travel only toward its terminal node, away from the main destination.",
+    "Relation201 prohibits the direct 107-to-108 turn. The permitted path costs 300 + 600 + 600 = 1500 seconds.",
+    "A colocated origin and destination may have valid zero duration.",
+    "An origin farther than the 100 metre snap limit yields unknown access, not a fabricated route."
+  ]
+}

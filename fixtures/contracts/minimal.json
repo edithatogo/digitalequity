@@ -1,0 +1,1409 @@
+{
+  "schema_version": "0.1.0",
+  "fixture_kind": "synthetic",
+  "tables": {
+    "source_release": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "source_id": "local_synthetic_contract_data",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": "fixtures/contracts/source.txt",
+          "release_label": "synthetic-contract-source-0.1.0",
+          "retrieved_at": "2026-12-14T00:00:00Z",
+          "published_at": "2026-12-14T00:00:00Z",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-12-14T00:00:00Z",
+          "reference_period": "2026",
+          "period_type": "interval",
+          "date_precision": "day",
+          "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "source_crs": "EPSG:7844",
+          "native_geography": "Synthetic MB/SA1; ASGS2021 and ASGS2026 are fixture version labels",
+          "native_resolution": "Schematic synthetic geometry; not measured real-world precision",
+          "licence_name": "Project-authored synthetic fixture; local contract-test use permitted",
+          "licence_url": null,
+          "terms_sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "verified_asset",
+          "analysis_eligibility": "eligible",
+          "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+          "access_status": "synthetic",
+          "reuse_status": "permitted",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:source:0.1.0",
+          "limitations": "Entirely synthetic. Graph costs are declared inputs; their schematic line geometry is not a metric-distance oracle."
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_metadata_only",
+          "source_id": "synthetic_unavailable_candidate",
+          "publisher": "Digital Health Equity synthetic fixtures",
+          "landing_url": "urn:dhe:fixture:source:0.1.0",
+          "asset_uri": null,
+          "release_label": "synthetic-metadata-only",
+          "retrieved_at": null,
+          "published_at": "2026-01-01T00:00:00Z",
+          "observed_start": null,
+          "observed_end": null,
+          "reference_period": "unknown",
+          "period_type": "unknown",
+          "date_precision": "unknown",
+          "sha256": null,
+          "source_crs": null,
+          "native_geography": "unknown",
+          "native_resolution": "unknown",
+          "licence_name": "Unverified synthetic candidate terms",
+          "licence_url": null,
+          "terms_sha256": null,
+          "attribution": "Project-authored synthetic contract fixture",
+          "receipt_status": "metadata_only",
+          "analysis_eligibility": "pending",
+          "analysis_eligibility_reason": "Intentionally isolated metadata-only candidate; cannot feed data or runs",
+          "access_status": "synthetic",
+          "reuse_status": "unknown",
+          "redistribution_status": "unknown",
+          "evidence_url": "urn:dhe:fixture:metadata-only",
+          "limitations": "No asset was retrieved; no data table or run input may reference this receipt."
+        }
+      ]
+    },
+    "run_manifest": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "run_id": "fixture_run_v1",
+          "created_at": "2026-12-14T00:00:00Z",
+          "code_commit": "ca4fabe528e5b6c21c051dcb9809468d884ba823",
+          "contract_versions": {
+            "shared": "0.1.0"
+          },
+          "inputs": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "path": "fixtures/contracts/source.txt",
+              "sha256": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4"
+            }
+          ],
+          "outputs": [],
+          "command": "synthetic contract example; no analytical command executed",
+          "parameters": {
+            "fixture_kind": "synthetic",
+            "execution_claim": false,
+            "clinical_reliability_claim": false
+          },
+          "environment": {
+            "operating_system": "Linux",
+            "architecture": "x86_64",
+            "tools": [
+              {
+                "name": "python_fixture_authoring",
+                "version": "3.12.16",
+                "sha256": null
+              }
+            ],
+            "duckdb_extensions": [],
+            "proj_version": null,
+            "proj_database_sha256": null,
+            "proj_grid_files": []
+          },
+          "crs_operations": [],
+          "random_seed": null,
+          "network_mode": "offline",
+          "thread_policy": "single_thread",
+          "quality_profile": {
+            "service": "synthetic_video_scenario",
+            "upload_mbps": {
+              "threshold": 5,
+              "comparison": ">=",
+              "evidence_status": "scenario_only"
+            },
+            "download_mbps": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "rtt_ms": {
+              "threshold": 100,
+              "comparison": "<=",
+              "evidence_status": "scenario_only"
+            },
+            "jitter_ms": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "packet_loss_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            },
+            "availability_fraction": {
+              "threshold": null,
+              "comparison": null,
+              "evidence_status": "absent"
+            }
+          },
+          "source_licence_report": [
+            {
+              "source_release_id": "fixture_source_v1",
+              "analysis_eligibility": "eligible",
+              "reuse_status": "permitted",
+              "redistribution_status": "unknown",
+              "attribution": "Project-authored synthetic contract fixture"
+            }
+          ],
+          "validation_results": [
+            {
+              "check_id": "analytical_execution",
+              "status": "not_run",
+              "detail": "Synthetic manifest example only; no ingestion, analytical pipeline or quality measurement was executed."
+            }
+          ],
+          "feasibility_status": "not_assessed"
+        }
+      ]
+    },
+    "area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "area_name": "Repeated synthetic area name",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01",
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2026",
+          "area_name": "Repeated synthetic area name",
+          "valid_from": "2026-07-01",
+          "valid_to": null,
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "area_name": "Repeated synthetic area name",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01",
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0b81e85eb51c062400000000000003ec0b81e85eb51c062403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00002",
+          "geography_version": "ASGS2021",
+          "area_name": "Repeated synthetic area name",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01",
+          "publisher": "Synthetic fixture publisher",
+          "boundary_version": "synthetic-boundary-v1",
+          "is_spatial": true,
+          "geometry": "01060000000100000001030000000100000005000000b81e85eb51c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc0b81e85eb51c062403d0ad7a370fd3dc0b81e85eb51c062400000000000003ec0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "area_crosswalk": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "source_area_type": "MB",
+          "source_area_code": "00123",
+          "source_geography_version": "ASGS2021",
+          "target_area_type": "SA1",
+          "target_area_code": "00001",
+          "target_geography_version": "ASGS2021",
+          "weight": 0.25,
+          "weight_basis": "area",
+          "reference_period": "2026-Q1",
+          "method": "synthetic_declared_fraction",
+          "uncovered_weight": 0.0,
+          "quality_status": "estimated",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "source_area_type": "MB",
+          "source_area_code": "00123",
+          "source_geography_version": "ASGS2021",
+          "target_area_type": "SA1",
+          "target_area_code": "00002",
+          "target_geography_version": "ASGS2021",
+          "weight": 0.75,
+          "weight_basis": "area",
+          "reference_period": "2026-Q1",
+          "method": "synthetic_declared_fraction",
+          "uncovered_weight": 0.0,
+          "quality_status": "estimated",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    },
+    "population": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "MB",
+          "area_code": "00123",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "source_count": 100,
+          "source_count_status": "observed",
+          "population_estimate": null,
+          "population_estimate_status": "not_applicable",
+          "value_status": "observed",
+          "allocation_method": null,
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "source_count": null,
+          "source_count_status": "not_collected",
+          "population_estimate": 25.0,
+          "population_estimate_status": "estimated",
+          "value_status": "estimated",
+          "allocation_method": "synthetic_declared_crosswalk",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "area_type": "SA1",
+          "area_code": "00002",
+          "geography_version": "ASGS2021",
+          "population_concept": "usual_residence",
+          "reference_period": "2026-Q1",
+          "source_count": null,
+          "source_count_status": "not_collected",
+          "population_estimate": 75.0,
+          "population_estimate_status": "estimated",
+          "value_status": "estimated",
+          "allocation_method": "synthetic_declared_crosswalk",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    },
+    "covariate": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "variable_id": "synthetic_zero",
+          "reference_period": "2026-Q1",
+          "stratum_id": "all",
+          "value": 0.0,
+          "unit": "persons",
+          "numerator": 0.0,
+          "numerator_status": "observed",
+          "denominator": 100.0,
+          "denominator_status": "observed",
+          "value_status": "observed",
+          "native_support": "SA1:00001@ASGS2021",
+          "definition_version": "synthetic-v1",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "variable_id": "synthetic_suppressed",
+          "reference_period": "2026-Q1",
+          "stratum_id": "all",
+          "value": null,
+          "unit": "persons",
+          "numerator": null,
+          "numerator_status": "suppressed",
+          "denominator": 100.0,
+          "denominator_status": "observed",
+          "value_status": "suppressed",
+          "native_support": "SA1:00001@ASGS2021",
+          "definition_version": "synthetic-v1",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    },
+    "classification": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "classification_id": "MMM",
+          "classification_version": "synthetic-2026",
+          "class_code": "1",
+          "class_label": "Synthetic class 1",
+          "assignment_method": "synthetic_direct_assignment",
+          "assigned_weight": 1.0,
+          "assigned_weight_status": "observed",
+          "value_status": "observed"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00002",
+          "geography_version": "ASGS2021",
+          "classification_id": "MMM",
+          "classification_version": "synthetic-2026",
+          "class_code": "__unknown__",
+          "class_label": null,
+          "assignment_method": "unknown",
+          "assigned_weight": null,
+          "assigned_weight_status": "unknown",
+          "value_status": "unknown"
+        }
+      ]
+    },
+    "coverage_domain": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "DOM-1",
+          "operator_id": "MNO-A",
+          "technology": "4G",
+          "footprint_id": "A-WHOLESALE-1",
+          "is_exhaustive": true,
+          "domain_basis": "synthetic_declared_complete",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "DOM-2",
+          "operator_id": "MNO-A",
+          "technology": "4G",
+          "footprint_id": "A-WHOLESALE-2",
+          "is_exhaustive": true,
+          "domain_basis": "synthetic_declared_complete",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "DOM-3",
+          "operator_id": "MNO-B",
+          "technology": "4G",
+          "footprint_id": "B-RETAIL",
+          "is_exhaustive": true,
+          "domain_basis": "synthetic_declared_complete",
+          "observed_start": "2026-01-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_domain_id": "DOM-4",
+          "operator_id": "MNO-C",
+          "technology": "4G",
+          "footprint_id": "C-UNCLASSIFIED",
+          "is_exhaustive": null,
+          "domain_basis": "synthetic_completeness_unknown",
+          "observed_start": "2026-07-01T00:00:00Z",
+          "observed_end": "2026-10-01T00:00:00Z",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "coverage_prediction": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "COV-1",
+          "operator_id": "MNO-A",
+          "host_network_id": "MNO-A",
+          "network_sharing_group": "SYN-RAN-SHARED",
+          "brand_id": "MVNO-ONE",
+          "footprint_id": "A-WHOLESALE-1",
+          "technology": "4G",
+          "service_type": "mobile",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "urn:dhe:fixture:regime:acma_2026",
+          "original_label": "Good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "DOM-1",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0b81e85eb51c062400000000000003ec0b81e85eb51c062403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "COV-2",
+          "operator_id": "MNO-A",
+          "host_network_id": "MNO-A",
+          "network_sharing_group": "SYN-RAN-SHARED",
+          "brand_id": "MVNO-TWO",
+          "footprint_id": "A-WHOLESALE-2",
+          "technology": "4G",
+          "service_type": "mobile",
+          "coverage_regime": "acma_2026",
+          "regime_evidence_url": "urn:dhe:fixture:regime:acma_2026",
+          "original_label": "Good",
+          "standard_tier": "good",
+          "source_threshold": null,
+          "map_reference_date": "2026-07-01",
+          "publication_date": "2026-07-02",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "DOM-2",
+          "indoor_outdoor": "outdoor_ground_level",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0b81e85eb51c062400000000000003ec0b81e85eb51c062403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "COV-3",
+          "operator_id": "MNO-B",
+          "host_network_id": "MNO-B",
+          "network_sharing_group": "SYN-RAN-SHARED",
+          "brand_id": null,
+          "footprint_id": "B-RETAIL",
+          "technology": "4G",
+          "service_type": "mobile",
+          "coverage_regime": "carrier_legacy",
+          "regime_evidence_url": "urn:dhe:fixture:regime:carrier_legacy",
+          "original_label": "External antenna",
+          "standard_tier": null,
+          "source_threshold": null,
+          "map_reference_date": "2026-01-15",
+          "publication_date": "2026-09-15",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "DOM-3",
+          "indoor_outdoor": "outdoor",
+          "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0b81e85eb51c062400000000000003ec0b81e85eb51c062403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "coverage_feature_id": "COV-4",
+          "operator_id": "MNO-C",
+          "host_network_id": "MNO-C",
+          "network_sharing_group": null,
+          "brand_id": null,
+          "footprint_id": "C-UNCLASSIFIED",
+          "technology": "4G",
+          "service_type": "mobile",
+          "coverage_regime": "unknown",
+          "regime_evidence_url": "urn:dhe:fixture:regime:unknown",
+          "original_label": "Unclassified",
+          "standard_tier": null,
+          "source_threshold": null,
+          "map_reference_date": null,
+          "publication_date": "2026-09-15",
+          "model_version": "synthetic-v1",
+          "coverage_domain_id": "DOM-4",
+          "indoor_outdoor": "outdoor",
+          "geometry": "01060000000100000001030000000100000005000000b81e85eb51c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc0b81e85eb51c062403d0ad7a370fd3dc0b81e85eb51c062400000000000003ec0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "MultiPolygon"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "radio_site": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "site_id": "SITE-1",
+          "source_site_id": "SOURCE-SITE-1",
+          "site_group_id": "SYN-COLOC-1",
+          "operator_id": "MNO-A",
+          "position_accuracy_m": null,
+          "position_accuracy_m_status": "unknown",
+          "site_status": "licensed",
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "geometry": "0101000000f2d24d6210c062401f85eb51b8fe3dc0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "site_id": "SITE-2",
+          "source_site_id": "SOURCE-SITE-2",
+          "site_group_id": "SYN-COLOC-1",
+          "operator_id": "MNO-B",
+          "position_accuracy_m": null,
+          "position_accuracy_m_status": "unknown",
+          "site_status": "licensed",
+          "valid_from": "2026-01-01",
+          "valid_to": null,
+          "geometry": "0101000000f2d24d6210c062401f85eb51b8fe3dc0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "radio_transmitter": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "transmitter_id": "TX-1",
+          "site_id": "SITE-1",
+          "licence_id": "LIC-SYN-1",
+          "frequency_hz": 700000000.0,
+          "bandwidth_hz": 10000000.0,
+          "eirp_dbm": null,
+          "antenna_height_m": 15.0,
+          "azimuth_deg": 0.0,
+          "downtilt_deg": null,
+          "parameter_status": {
+            "frequency_hz": "observed",
+            "bandwidth_hz": "observed",
+            "eirp_dbm": "unknown",
+            "antenna_height_m": "estimated",
+            "azimuth_deg": "observed",
+            "downtilt_deg": "not_collected"
+          },
+          "valid_from": "2026-01-01",
+          "valid_to": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "transmitter_id": "TX-2",
+          "site_id": "SITE-2",
+          "licence_id": "LIC-SYN-2",
+          "frequency_hz": 3500000000.0,
+          "bandwidth_hz": 10000000.0,
+          "eirp_dbm": null,
+          "antenna_height_m": 15.0,
+          "azimuth_deg": 359.0,
+          "downtilt_deg": null,
+          "parameter_status": {
+            "frequency_hz": "observed",
+            "bandwidth_hz": "observed",
+            "eirp_dbm": "unknown",
+            "antenna_height_m": "estimated",
+            "azimuth_deg": "observed",
+            "downtilt_deg": "not_collected"
+          },
+          "valid_from": "2026-01-01",
+          "valid_to": null
+        }
+      ]
+    },
+    "intervention": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "intervention_id": "INT-SYN-1",
+          "program_id": "PROGRAM-SYN",
+          "round_id": "R0",
+          "funded_site_id": "FUNDED-SYN-1",
+          "operator_id": "MNO-C",
+          "site_id": null,
+          "award_date": "2026-02-01",
+          "construction_date": null,
+          "commissioned_date": null,
+          "service_start_date": null,
+          "date_precision": "day",
+          "status": "funded",
+          "status_evidence_url": "urn:dhe:fixture:funded-only",
+          "position_accuracy_m": null,
+          "position_accuracy_m_status": "unknown",
+          "geometry": null,
+          "date_intervals": []
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "road_edge": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-G1",
+          "edge_id": "E-A-B",
+          "from_node": "A",
+          "to_node": "B",
+          "osm_way_id": "SYN-0001",
+          "length_m": 100.0,
+          "duration_s": 10.0,
+          "duration_s_status": "estimated",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "declared_synthetic_cost",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "geometry": "01020000000200000079e9263108c062401f85eb51b8fe3dc0f2d24d6210c062401f85eb51b8fe3dc0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-G1",
+          "edge_id": "E-B-C",
+          "from_node": "B",
+          "to_node": "C",
+          "osm_way_id": "SYN-0002",
+          "length_m": 200.0,
+          "duration_s": 20.0,
+          "duration_s_status": "estimated",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "declared_synthetic_cost",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "geometry": "010200000002000000f2d24d6210c062401f85eb51b8fe3dc0e3a59bc420c062401f85eb51b8fe3dc0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "graph_version": "SYN-G1",
+          "edge_id": "E-C-D",
+          "from_node": "C",
+          "to_node": "D",
+          "osm_way_id": "SYN-0003",
+          "length_m": 300.0,
+          "duration_s": 30.0,
+          "duration_s_status": "estimated",
+          "access_class": "motor_vehicle",
+          "surface": "sealed",
+          "ferry": false,
+          "seasonal_status": "all_season_synthetic",
+          "speed_source": "declared_synthetic_cost",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "geometry": "010200000002000000e3a59bc420c062401f85eb51b8fe3dc04e62105839c062401f85eb51b8fe3dc0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "route_time": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "graph_version": "SYN-G1",
+          "origin_id": "A",
+          "facility_id": "FAC-C",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "duration_s": 30.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": "01020000000300000079e9263108c062401f85eb51b8fe3dc0f2d24d6210c062401f85eb51b8fe3dc0e3a59bc420c062401f85eb51b8fe3dc0"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "graph_version": "SYN-G1",
+          "origin_id": "D",
+          "facility_id": "FAC-C",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "duration_s": null,
+          "duration_s_status": "not_applicable",
+          "distance_m": null,
+          "distance_m_status": "not_applicable",
+          "route_status": "unreachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "graph_version": "SYN-G1",
+          "origin_id": "U",
+          "facility_id": "FAC-C",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "duration_s": null,
+          "duration_s_status": "unknown",
+          "distance_m": null,
+          "distance_m_status": "unknown",
+          "route_status": "unknown",
+          "origin_snap_distance_m": null,
+          "origin_snap_distance_m_status": "unknown",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "graph_version": "SYN-G1",
+          "origin_id": "C",
+          "facility_id": "FAC-C",
+          "facility_version": "v1",
+          "scenario_id": "baseline",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "duration_s": 0.0,
+          "duration_s_status": "estimated",
+          "distance_m": 0.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": null
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": "fixture_run_v1",
+          "graph_version": "SYN-G1",
+          "origin_id": "A",
+          "facility_id": "FAC-C",
+          "facility_version": "v2",
+          "scenario_id": "baseline",
+          "profile_hash": "4d103da72ab45aabb31190da817e4eff593e0622b3fcf8683cae934523c4f8b4",
+          "duration_s": 30.0,
+          "duration_s_status": "estimated",
+          "distance_m": 300.0,
+          "distance_m_status": "estimated",
+          "route_status": "reachable",
+          "origin_snap_distance_m": 0.0,
+          "origin_snap_distance_m_status": "estimated",
+          "destination_snap_distance_m": 0.0,
+          "destination_snap_distance_m_status": "estimated",
+          "closure_set_hash": null,
+          "geometry": "01020000000300000079e9263108c062401f85eb51b8fe3dc0f2d24d6210c062401f85eb51b8fe3dc0e3a59bc420c062401f85eb51b8fe3dc0"
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "LineString"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "facility": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "facility_id": "FAC-C",
+          "facility_version": "v1",
+          "source_facility_id": "SOURCE-FAC-C",
+          "source_service_id": "SOURCE-SERVICE-C",
+          "source_location_id": "SOURCE-LOCATION-C",
+          "service_type": "synthetic_care_service",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "open",
+          "verification_date": "2026-03-01",
+          "location_accuracy_m": 1.0,
+          "location_accuracy_m_status": "estimated",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "valid_from": "2026-01-01",
+          "valid_to": "2026-07-01"
+        },
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "facility_id": "FAC-C",
+          "facility_version": "v2",
+          "source_facility_id": "SOURCE-FAC-C",
+          "source_service_id": "SOURCE-SERVICE-C",
+          "source_location_id": "SOURCE-LOCATION-C",
+          "service_type": "synthetic_care_service",
+          "capability_code": null,
+          "capability_status": "unknown",
+          "telehealth_modality": null,
+          "opening_hours": null,
+          "hours_status": "unknown",
+          "operational_status": "open",
+          "verification_date": "2026-07-01",
+          "location_accuracy_m": 1.0,
+          "location_accuracy_m_status": "estimated",
+          "geometry": "0101000000e3a59bc420c062401f85eb51b8fe3dc0",
+          "valid_from": "2026-07-01",
+          "valid_to": null
+        }
+      ],
+      "geo": {
+        "version": "1.1.0",
+        "primary_column": "geometry",
+        "columns": {
+          "geometry": {
+            "encoding": "WKB",
+            "geometry_types": [
+              "Point"
+            ],
+            "crs": {
+              "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+              "type": "GeographicCRS",
+              "name": "GDA2020",
+              "datum": {
+                "type": "GeodeticReferenceFrame",
+                "name": "Geocentric Datum of Australia 2020",
+                "ellipsoid": {
+                  "name": "GRS 1980",
+                  "semi_major_axis": 6378137,
+                  "inverse_flattening": 298.257222101
+                }
+              },
+              "coordinate_system": {
+                "subtype": "ellipsoidal",
+                "axis": [
+                  {
+                    "name": "Geodetic latitude",
+                    "abbreviation": "Lat",
+                    "direction": "north",
+                    "unit": "degree"
+                  },
+                  {
+                    "name": "Geodetic longitude",
+                    "abbreviation": "Lon",
+                    "direction": "east",
+                    "unit": "degree"
+                  }
+                ]
+              },
+              "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+              "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+              "bbox": {
+                "south_latitude": -60.55,
+                "west_longitude": 93.41,
+                "north_latitude": -8.47,
+                "east_longitude": 173.34
+              },
+              "id": {
+                "authority": "EPSG",
+                "code": 7844
+              }
+            }
+          }
+        }
+      }
+    },
+    "workforce_area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "profession": "medical_practitioner",
+          "role": "synthetic_role",
+          "headcount": 0.0,
+          "headcount_status": "observed",
+          "fte": null,
+          "fte_status": "suppressed",
+          "employment_basis": "practice_location",
+          "reference_period": "2026-Q1",
+          "value_status": "unknown",
+          "native_support": "SA1:00001@ASGS2021",
+          "period_type": "quarter",
+          "date_precision": "quarter",
+          "fte_definition": null
+        }
+      ]
+    },
+    "service_use_area": {
+      "rows": [
+        {
+          "schema_version": "0.1.0",
+          "source_release_id": "fixture_source_v1",
+          "run_id": null,
+          "area_type": "SA1",
+          "area_code": "00001",
+          "geography_version": "ASGS2021",
+          "modality": "video",
+          "item_group": "synthetic-item-group",
+          "reference_period": "2026-Q1",
+          "residence_or_provider_basis": "residence",
+          "services": 0,
+          "services_status": "observed",
+          "patients": null,
+          "patients_status": "unknown",
+          "denominator": 100.0,
+          "denominator_status": "estimated",
+          "item_definition_version": "synthetic-2026",
+          "value_status": "unknown",
+          "period_type": "quarter",
+          "date_precision": "quarter"
+        }
+      ]
+    }
+  }
+}

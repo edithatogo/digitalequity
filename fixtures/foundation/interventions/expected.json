@@ -1,0 +1,11 @@
+{
+  "intervention_count": 4,
+  "exact_service_start_count": 1,
+  "interval_service_start_count": 1,
+  "unknown_service_start_count": 2,
+  "funded_only_site": "SYN-01",
+  "exact_service_start": "2022-06-15",
+  "interval_start": "2022-11-01",
+  "interval_end": "2022-12-01",
+  "completion_dates_promoted_to_activation": 0
+}

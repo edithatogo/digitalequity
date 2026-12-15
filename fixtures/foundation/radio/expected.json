@@ -1,0 +1,13 @@
+{
+  "site_count": 1,
+  "transmitter_count": 2,
+  "excluded_receivers": 1,
+  "source_site_id": "00123",
+  "known_eirp_dbm": 40.0,
+  "unknown_eirp_count": 1,
+  "known_downtilt_deg": 4.0,
+  "unknown_downtilt_count": 1,
+  "position_accuracy_m": null,
+  "nonmobile_category_retained": "Point to Point",
+  "independent_live_cells_established": false
+}

@@ -1,0 +1,342 @@
+{
+  "status": "passed",
+  "scope": "native PR6\u20138 bounded import qualification",
+  "binary_sha256": "06bfaa30f6789f68d5d6a1c0b46ff57534f296e08aac291d1612672c600f21b5",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "cases": [
+    {
+      "case": "coverage_partition_and_network_semantics",
+      "status": "passed",
+      "detail": {
+        "areas_m2": {
+          "good": 250000.0,
+          "moderate": 750000.0
+        },
+        "duplicate_removed": 1,
+        "brands_on_HOST_A": 2,
+        "hosts": 3,
+        "independent_failures_claimed": false
+      }
+    },
+    {
+      "case": "four_tiers_are_exclusive",
+      "status": "passed",
+      "detail": [
+        {
+          "area_m2": 250000.0,
+          "footprint_id": "WHOLESALE-1",
+          "operator_id": "MNO-A",
+          "standard_tier": "good"
+        },
+        {
+          "area_m2": 250000.0,
+          "footprint_id": "WHOLESALE-1",
+          "operator_id": "MNO-A",
+          "standard_tier": "moderate"
+        },
+        {
+          "area_m2": 250000.0,
+          "footprint_id": "WHOLESALE-1",
+          "operator_id": "MNO-A",
+          "standard_tier": "basic"
+        },
+        {
+          "area_m2": 250000.0,
+          "footprint_id": "WHOLESALE-1",
+          "operator_id": "MNO-A",
+          "standard_tier": "no_coverage"
+        }
+      ]
+    },
+    {
+      "case": "absence_is_unknown",
+      "status": "passed",
+      "detail": {
+        "prediction_rows": 0,
+        "is_exhaustive": null,
+        "no_coverage_rows_invented": 0
+      }
+    },
+    {
+      "case": "legacy-tier-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "legacy/unknown coverage cannot carry a standard tier",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "native-crs-mismatch-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "native source CRS disagrees",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "coverage-z-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "not 2D",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "coverage-invalid-ring-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "source coverage is null, invalid",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unqualified-grid-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "other pipelines/grids are not qualified",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "technical_radio_inventory",
+      "status": "passed",
+      "detail": {
+        "site_code": "00123",
+        "transmitters": 2,
+        "excluded_receivers": 1,
+        "10W_dbm": 40,
+        "unknown_power": null,
+        "source_negative_tilt_to_downtilt": 4
+      }
+    },
+    {
+      "case": "bandwidth_unit_not_invented",
+      "status": "passed",
+      "detail": {
+        "unknown": 2
+      }
+    },
+    {
+      "case": "client-field-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "unreviewed/prohibited RRL column",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "zero-watts-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "EIRP watts must be positive",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unmatched-radio-licence-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "unmatched RRL licence",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "funding_and_activation_are_separate",
+      "status": "passed",
+      "detail": {
+        "exact_service": 1,
+        "interval_service": 1,
+        "unknown_service": 2,
+        "month_interval": {
+          "date_precision": "month",
+          "end": "2022-12-01",
+          "event": "service_start",
+          "start": "2022-11-01"
+        },
+        "completion_promoted": 0
+      }
+    },
+    {
+      "case": "conflicting-event-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "duplicate/conflicting intervention event evidence",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "unmatched-event-site-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "event evidence references an absent funded site",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "intervention-z-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "valid 2D point or explicit null",
+        "partial_output": false
+      }
+    },
+    {
+      "case": "coverage_physical_receipt",
+      "status": "passed",
+      "detail": {
+        "physical_parquet_and_manifest": "verified",
+        "crs_operations": [
+          {
+            "accuracy_m": 0.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "identity; source CRS independently inspected",
+            "source_crs": "EPSG:7844",
+            "target_crs": "EPSG:7844"
+          },
+          {
+            "accuracy_m": 0.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "GDA2020 / Australian Albers; native DuckDB Spatial ST_Transform",
+            "source_crs": "EPSG:7844",
+            "target_crs": "EPSG:9473"
+          },
+          {
+            "accuracy_m": 0.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "Inverse GDA2020 / Australian Albers; native DuckDB Spatial ST_Transform",
+            "source_crs": "EPSG:9473",
+            "target_crs": "EPSG:7844"
+          }
+        ]
+      }
+    },
+    {
+      "case": "radio_physical_receipt",
+      "status": "passed",
+      "detail": {
+        "physical_parquet_and_manifest": "verified",
+        "crs_operations": [
+          {
+            "accuracy_m": 0.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "identity; synthetic XY columns",
+            "source_crs": "EPSG:7844",
+            "target_crs": "EPSG:7844"
+          }
+        ]
+      }
+    },
+    {
+      "case": "intervention_physical_receipt",
+      "status": "passed",
+      "detail": {
+        "physical_parquet_and_manifest": "verified",
+        "crs_operations": [
+          {
+            "accuracy_m": 0.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "identity; source CRS independently inspected",
+            "source_crs": "EPSG:7844",
+            "target_crs": "EPSG:7844"
+          }
+        ]
+      }
+    },
+    {
+      "case": "real_accc_bounded_positive_polygon",
+      "status": "passed",
+      "detail": {
+        "features": 1,
+        "regime": "carrier_legacy",
+        "domain_exhaustive": false
+      }
+    },
+    {
+      "case": "real_rrl_gda94_control",
+      "status": "passed",
+      "detail": {
+        "transmitters": 2,
+        "gda2020_xy": [
+          153.04110502977048,
+          -27.49137844673896
+        ],
+        "source_accuracy_m": 10,
+        "bandwidth_unknown": 2,
+        "no_client_data": true
+      }
+    },
+    {
+      "case": "real_mbsp_completion_is_not_activation",
+      "status": "passed",
+      "detail": {
+        "funded_locations": 5,
+        "unknown_service_start": 5,
+        "wgs84_ensemble_operation_accuracy_m": 3.0
+      }
+    },
+    {
+      "case": "real_accc_receipt",
+      "status": "passed",
+      "detail": {
+        "physical_parquet_and_manifest": "verified",
+        "crs_operations": [
+          {
+            "accuracy_m": 3.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "INVERSE(EPSG):8450; native GDAL explicit +proj=noop; WGS84 ensemble epoch unknown",
+            "source_crs": "EPSG:4326",
+            "target_crs": "EPSG:7844"
+          }
+        ]
+      }
+    },
+    {
+      "case": "real_rrl_receipt",
+      "status": "passed",
+      "detail": {
+        "physical_parquet_and_manifest": "verified",
+        "crs_operations": [
+          {
+            "accuracy_m": 0.01,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "EPSG:8048; native GDAL explicit grid-free GDA94 to GDA2020 Helmert",
+            "source_crs": "EPSG:4283",
+            "target_crs": "EPSG:7844"
+          }
+        ]
+      }
+    },
+    {
+      "case": "real_mbsp_receipt",
+      "status": "passed",
+      "detail": {
+        "physical_parquet_and_manifest": "verified",
+        "crs_operations": [
+          {
+            "accuracy_m": 3.0,
+            "accuracy_m_status": "estimated",
+            "axis_order": "xy",
+            "grid_files": [],
+            "operation_id": "INVERSE(EPSG):8450; native GDAL explicit +proj=noop; WGS84 ensemble epoch unknown",
+            "source_crs": "EPSG:4326",
+            "target_crs": "EPSG:7844"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,288 @@
+{
+  "status": "passed",
+  "scope": "local foundation dependency assembly; no new analytical estimator",
+  "required_data_contract_count": 13,
+  "required_data_contracts": [
+    "area",
+    "area_crosswalk",
+    "classification",
+    "covariate",
+    "coverage_domain",
+    "coverage_prediction",
+    "facility",
+    "intervention",
+    "population",
+    "radio_site",
+    "radio_transmitter",
+    "road_edge",
+    "route_time"
+  ],
+  "future_interfaces_not_required": [
+    "workforce_area",
+    "service_use_area"
+  ],
+  "dependency_count": 10,
+  "dependencies": [
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-synthetic/mmm-classification/bundle.json",
+      "sha256": "3db4ae38bbdfd79307a413824b89e30bf2d08ef3d20a00e8109798bc15c4c7d0"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr6-8/radio/bundle.json",
+      "sha256": "6a8afca8978c4021576a029407dab48e3f4c3886fb347fd13b52e3c4c2e054a9"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-synthetic/population-allocation/bundle.json",
+      "sha256": "810650e6e84ffe40a307e12529477ec6982345078a599c1e26d4867362cec875"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-synthetic/gcp-covariates/bundle.json",
+      "sha256": "880dabf2d77f60706cb4edec3f9539f54a85e12a0f71a8debada0fa117477b58"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr9/baseline.output/bundle.json",
+      "sha256": "9568462e1c5043ac55d77ea517de750579d8c15764ce58e8323c21df9ac07fac"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr6-8/interventions/bundle.json",
+      "sha256": "982b442ae101e0e4d4f1764e48f88f0ec9ff57b480fc742984d0acdc74ee1f2b"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-synthetic/seifa-covariates/bundle.json",
+      "sha256": "c625531d910f36150f75a8a13762f713a765d429fc27521e413b09251d74c418"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-synthetic/fractional-classifications/bundle.json",
+      "sha256": "d2f65f0811b726e59e91a902b27f0e28f6b6cfa3ff2c81d77228106684ed86a9"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr3-5-synthetic/adii-native-support/bundle.json",
+      "sha256": "f6344e536b22390c8b70f6aadfb5a03c72d3a2817e9286f2f88fd03434ea1082"
+    },
+    {
+      "path": "/workspace/scratch/d26a21322449/track00-final-evidence/pr6-8/coverage/bundle.json",
+      "sha256": "fab8e1a2f89b13c92037d49fc01009fff6ce513ac3976fba4f965e332d1b8b8f"
+    }
+  ],
+  "tables": {
+    "area": {
+      "rows": 22,
+      "sha256": "ea8417fa2d9ead28b19dad6260208c8c6178ea46515c76784530ff0f73f350ff",
+      "content_sha256": "1433c11e765df75ed7bc97df2c2b38ee2b378336d78c0705d69c07730b28e2ec",
+      "original_row_provenance": "preserved"
+    },
+    "area_crosswalk": {
+      "rows": 5,
+      "sha256": "71ca96fbac296f9a5ccf8ac8138e0c7df87eaec6ec6630483260d67247adf1a5",
+      "content_sha256": "c7213e056e8d9bb0d7a1207f96d0da867546256f5ed1592b85c4436ce716e856",
+      "original_row_provenance": "preserved"
+    },
+    "classification": {
+      "rows": 15,
+      "sha256": "56db904092d545213b15a706337a63274bf37a11aa97c87a990b894e400ecd6c",
+      "content_sha256": "557c2bb8cc79b0c5559433dee321cf97231bcc1f42db0c34969b38b9d877b8bf",
+      "original_row_provenance": "preserved"
+    },
+    "covariate": {
+      "rows": 26,
+      "sha256": "9c03c7ed51dcef6875d750fed2bb8a3f4ddd5e3ecf5ef6b93b5dc0de39e1bca6",
+      "content_sha256": "0df50a65991b7d5483a4b8800d2e7052659704303e367288dcd9c9e6c1f21360",
+      "original_row_provenance": "preserved"
+    },
+    "coverage_domain": {
+      "rows": 4,
+      "sha256": "57ed6040de91c215f1f1176628fbe02f4f94049dcab6d0831f66830ebf7f6434",
+      "content_sha256": "53b80ba775ce68fde8048c68e9fd48e777c624014409ab2d5fb9a56441f3e43a",
+      "original_row_provenance": "preserved"
+    },
+    "coverage_prediction": {
+      "rows": 5,
+      "sha256": "4af9577d0d0f0868a6eee1b6c51d68feec56cadba1de6311ddb4d3a917e45f96",
+      "content_sha256": "47a6679a4e1cf3b03b3cc04fccf8fb9d0ebea7da55fa348d6f79990471f7e38e",
+      "original_row_provenance": "preserved"
+    },
+    "facility": {
+      "rows": 3,
+      "sha256": "94bbb5380a1f186990e0e398e74c45d3ee2c69b2aa651f09091488810dbd3cef",
+      "content_sha256": "83b8997435bd765bb8f6e35107a082c9f237c60375717f4e1d1ffc056a39b1c4",
+      "original_row_provenance": "preserved"
+    },
+    "intervention": {
+      "rows": 4,
+      "sha256": "1e59670685ae13291a95714550a1f136bdfc3bfad5d7c5c000a54576bb930bba",
+      "content_sha256": "f901568e01dd9c4e64677309f9e2338d0b6c9cfeebea06267f80fcb61798b5ab",
+      "original_row_provenance": "preserved"
+    },
+    "population": {
+      "rows": 8,
+      "sha256": "149d9dc37edf088251db4bed6e033e3f6100e6bda84e6328623d2f690b4806bb",
+      "content_sha256": "a75998e3e4d479606e3a74cfdb0bdef74ddea471a744c915a5db971e743967ce",
+      "original_row_provenance": "preserved"
+    },
+    "radio_site": {
+      "rows": 1,
+      "sha256": "939e05634aeaad362eb9d3923504d55cc2301f7d444b39d8bcfeb8251c31054d",
+      "content_sha256": "05390d38159f6b9677b4ec7a54a939c47103d6e42b41c622bebe6d0d52f965ad",
+      "original_row_provenance": "preserved"
+    },
+    "radio_transmitter": {
+      "rows": 2,
+      "sha256": "cbb0b1a69eb47e414b8e5521ca9d749b9996293e33365435face4c920029e3a8",
+      "content_sha256": "3c49afb9f9554c5225b76bf8a38d567f1e17ec9d6a93b12aeaa38a49c55a6bcb",
+      "original_row_provenance": "preserved"
+    },
+    "road_edge": {
+      "rows": 15,
+      "sha256": "3b66f5ba39c30ffe7e5c735bfd9fe5049233df211b7b5f787f5573f154888bce",
+      "content_sha256": "27cd48d0951626473695a17919be42d5ff4515f70634e7a1b98746ffd4e4392d",
+      "original_row_provenance": "preserved"
+    },
+    "route_time": {
+      "rows": 18,
+      "sha256": "8eb936405ceb1f578d193a31198e51178df523947aff24bdae6593ead8bd4cba",
+      "content_sha256": "1dc94a0725607b1e6151dd6cc94a6915228cb2d5add9bd6df93131036bcd92fd",
+      "original_row_provenance": "preserved"
+    }
+  },
+  "known_numeric_checks": [
+    {
+      "check": "synthetic_source_population",
+      "value": 100
+    },
+    {
+      "check": "synthetic_allocated_population",
+      "area_code": "A",
+      "value": 24.99999999930126
+    },
+    {
+      "check": "synthetic_allocated_population",
+      "area_code": "B",
+      "value": 75.00000000058232
+    },
+    {
+      "check": "synthetic_80_of_100",
+      "value": 0.8
+    },
+    {
+      "check": "synthetic_disconnected_island",
+      "duration_s": null
+    },
+    {
+      "check": "synthetic_native_route",
+      "scenario": "baseline",
+      "duration_s": 1200.0
+    }
+  ],
+  "source_release_count": 20,
+  "preserved_ancestor_run_count": 16,
+  "assembly_run_id": "dhe_761cc5f5c0907b37e8c2ffd2e4bbf8e886c22fb37b3edc58783ad9ffc9e3caf3",
+  "bundle_sha256": "5534609b8dac3ac2d1895e8f21cb45eb440f9f967f4fe1e9cd57c98958419610",
+  "binary_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "runtime_sha256": "601216a494128402f59753e1001b4bf0e6adbea8a91581ab27be2c828ebe12ed",
+  "offline_manifest_verification": "passed",
+  "assembly_report": {
+    "bundle_sha256": "5534609b8dac3ac2d1895e8f21cb45eb440f9f967f4fe1e9cd57c98958419610",
+    "diagnostics": {
+      "analytical_estimator_executed": false,
+      "assembly": "canonical foundation dependency closure",
+      "row_provenance": "preserved from producing runs",
+      "table_rows": {
+        "area": 22,
+        "area_crosswalk": 5,
+        "classification": 15,
+        "covariate": 26,
+        "coverage_domain": 4,
+        "coverage_prediction": 5,
+        "facility": 3,
+        "intervention": 4,
+        "population": 8,
+        "radio_site": 1,
+        "radio_transmitter": 2,
+        "road_edge": 15,
+        "route_time": 18
+      }
+    },
+    "outputs": [
+      {
+        "content_sha256": "1433c11e765df75ed7bc97df2c2b38ee2b378336d78c0705d69c07730b28e2ec",
+        "path": "area.parquet",
+        "sha256": "ea8417fa2d9ead28b19dad6260208c8c6178ea46515c76784530ff0f73f350ff",
+        "table": "area"
+      },
+      {
+        "content_sha256": "c7213e056e8d9bb0d7a1207f96d0da867546256f5ed1592b85c4436ce716e856",
+        "path": "area_crosswalk.parquet",
+        "sha256": "71ca96fbac296f9a5ccf8ac8138e0c7df87eaec6ec6630483260d67247adf1a5",
+        "table": "area_crosswalk"
+      },
+      {
+        "content_sha256": "557c2bb8cc79b0c5559433dee321cf97231bcc1f42db0c34969b38b9d877b8bf",
+        "path": "classification.parquet",
+        "sha256": "56db904092d545213b15a706337a63274bf37a11aa97c87a990b894e400ecd6c",
+        "table": "classification"
+      },
+      {
+        "content_sha256": "0df50a65991b7d5483a4b8800d2e7052659704303e367288dcd9c9e6c1f21360",
+        "path": "covariate.parquet",
+        "sha256": "9c03c7ed51dcef6875d750fed2bb8a3f4ddd5e3ecf5ef6b93b5dc0de39e1bca6",
+        "table": "covariate"
+      },
+      {
+        "content_sha256": "53b80ba775ce68fde8048c68e9fd48e777c624014409ab2d5fb9a56441f3e43a",
+        "path": "coverage_domain.parquet",
+        "sha256": "57ed6040de91c215f1f1176628fbe02f4f94049dcab6d0831f66830ebf7f6434",
+        "table": "coverage_domain"
+      },
+      {
+        "content_sha256": "47a6679a4e1cf3b03b3cc04fccf8fb9d0ebea7da55fa348d6f79990471f7e38e",
+        "path": "coverage_prediction.parquet",
+        "sha256": "4af9577d0d0f0868a6eee1b6c51d68feec56cadba1de6311ddb4d3a917e45f96",
+        "table": "coverage_prediction"
+      },
+      {
+        "content_sha256": "83b8997435bd765bb8f6e35107a082c9f237c60375717f4e1d1ffc056a39b1c4",
+        "path": "facility.parquet",
+        "sha256": "94bbb5380a1f186990e0e398e74c45d3ee2c69b2aa651f09091488810dbd3cef",
+        "table": "facility"
+      },
+      {
+        "content_sha256": "f901568e01dd9c4e64677309f9e2338d0b6c9cfeebea06267f80fcb61798b5ab",
+        "path": "intervention.parquet",
+        "sha256": "1e59670685ae13291a95714550a1f136bdfc3bfad5d7c5c000a54576bb930bba",
+        "table": "intervention"
+      },
+      {
+        "content_sha256": "a75998e3e4d479606e3a74cfdb0bdef74ddea471a744c915a5db971e743967ce",
+        "path": "population.parquet",
+        "sha256": "149d9dc37edf088251db4bed6e033e3f6100e6bda84e6328623d2f690b4806bb",
+        "table": "population"
+      },
+      {
+        "content_sha256": "05390d38159f6b9677b4ec7a54a939c47103d6e42b41c622bebe6d0d52f965ad",
+        "path": "radio_site.parquet",
+        "sha256": "939e05634aeaad362eb9d3923504d55cc2301f7d444b39d8bcfeb8251c31054d",
+        "table": "radio_site"
+      },
+      {
+        "content_sha256": "3c49afb9f9554c5225b76bf8a38d567f1e17ec9d6a93b12aeaa38a49c55a6bcb",
+        "path": "radio_transmitter.parquet",
+        "sha256": "cbb0b1a69eb47e414b8e5521ca9d749b9996293e33365435face4c920029e3a8",
+        "table": "radio_transmitter"
+      },
+      {
+        "content_sha256": "27cd48d0951626473695a17919be42d5ff4515f70634e7a1b98746ffd4e4392d",
+        "path": "road_edge.parquet",
+        "sha256": "3b66f5ba39c30ffe7e5c735bfd9fe5049233df211b7b5f787f5573f154888bce",
+        "table": "road_edge"
+      },
+      {
+        "content_sha256": "1dc94a0725607b1e6151dd6cc94a6915228cb2d5add9bd6df93131036bcd92fd",
+        "path": "route_time.parquet",
+        "sha256": "8eb936405ceb1f578d193a31198e51178df523947aff24bdae6593ead8bd4cba",
+        "table": "route_time"
+      }
+    ],
+    "run_id": "dhe_761cc5f5c0907b37e8c2ffd2e4bbf8e886c22fb37b3edc58783ad9ffc9e3caf3",
+    "status": "passed"
+  }
+}

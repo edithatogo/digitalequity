@@ -1,0 +1,3 @@
+[submodule "skills/conductor"]
+	path = skills/conductor
+	url = https://github.com/gemini-cli-extensions/conductor.git

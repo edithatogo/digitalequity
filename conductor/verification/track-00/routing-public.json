@@ -1,0 +1,41 @@
+{
+  "status": "passed",
+  "scope": "One real OSM extract and native OSRM car-profile route; bounded public-data smoke test",
+  "implementation_commit": "fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9",
+  "binary_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "source_bytes": 211335,
+  "nodes": 966,
+  "ways": 42,
+  "relations": 4,
+  "osm_sha256": "557bca3cf839c7c33c277b34f472871130effb13ccc6637eeece173a5b08cc6c",
+  "road_edge_rows": 170,
+  "route_time_rows": 1,
+  "route": {
+    "closure_set_hash": null,
+    "destination_snap_distance_m": 0.0,
+    "destination_snap_distance_m_status": "estimated",
+    "distance_m": 261.3,
+    "distance_m_status": "estimated",
+    "duration_s": 37.6,
+    "duration_s_status": "estimated",
+    "facility_id": "OSM-QUALIFICATION-DESTINATION",
+    "facility_version": "synthetic-v1",
+    "geometry": null,
+    "graph_version": "osrm_910f5007d1cc73eb6276a0c95cc097c457bf5272f70c420b9c6c5de6bd72f865",
+    "origin_id": "osm-road-origin",
+    "origin_snap_distance_m": 0.0,
+    "origin_snap_distance_m_status": "estimated",
+    "profile_hash": "0972dc63f242c7004067953b1b763c4dedc3d9901e4ad9ccd158d12736105b41",
+    "route_status": "reachable",
+    "run_id": "dhe_f7f90c89eb3d0c6c599da24c3895c81c2e980767a18be7516abb75f55e827540",
+    "scenario_id": "bounded_osm_upstream_car_left_hand_driving",
+    "schema_version": "0.1.0",
+    "source_release_id": "real_osm_cairns_osm_v1"
+  },
+  "manifest_verification": "passed",
+  "limitations": [
+    "Destination is an authored test point, not a healthcare facility.",
+    "Modelled route: no empirical trip-time or national completeness qualification.",
+    "Official car profile optimises a routability-weighted cost; returned duration need not be a global minimum-time path."
+  ]
+}

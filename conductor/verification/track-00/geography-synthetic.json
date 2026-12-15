@@ -1,0 +1,210 @@
+{
+  "status": "passed",
+  "scope": "synthetic native PR3 through PR5 qualification",
+  "binary_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "runtime_sha256": "601216a494128402f59753e1001b4bf0e6adbea8a91581ab27be2c828ebe12ed",
+  "cases": [
+    {
+      "case": "independent_coordinate_and_area_controls",
+      "status": "passed",
+      "detail": {
+        "coordinate_cases_per_engine": 3,
+        "area_cases": 4,
+        "tolerance_m": 0.001,
+        "gdal_proj": "9.6.0",
+        "duckdb_proj": "9.1.1"
+      }
+    },
+    {
+      "case": "text_codes_and_nonspatial_support",
+      "status": "passed",
+      "detail": {
+        "leading_zero_code": "00123",
+        "nonspatial_geometry": null
+      }
+    },
+    {
+      "case": "identical_native_content_hash",
+      "status": "passed",
+      "detail": "72f8706052c8a92e6eed1e4f2fca198136e28ff487e4550d3262bcf10823d96e"
+    },
+    {
+      "case": "invalid-ring-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "boundary quarantine"
+      }
+    },
+    {
+      "case": "crs-mismatch-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "source CRS differs"
+      }
+    },
+    {
+      "case": "exact_crosswalk_and_conservative_candidates",
+      "status": "passed",
+      "detail": {
+        "split": [
+          0.2499999999930126,
+          0.7500000000058231
+        ],
+        "sliver": 4.999997564586307e-05,
+        "unmapped_residual": 1.0
+      }
+    },
+    {
+      "case": "uncovered_mass_not_rescaled",
+      "status": "passed",
+      "detail": {
+        "weight": 0.8999999999698124,
+        "residual": 0.10000000003018761
+      }
+    },
+    {
+      "case": "overlap_cancelled_by_gap_rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "target intersections overlap"
+      }
+    },
+    {
+      "case": "mixed_vintage_rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "missing or mixed vintage"
+      }
+    },
+    {
+      "case": "population_zero_and_suppression",
+      "status": "passed",
+      "detail": {
+        "usual_residents": 100,
+        "zero": 0,
+        "suppressed": null
+      }
+    },
+    {
+      "case": "population_conservation_and_zero_land",
+      "status": "passed",
+      "detail": {
+        "A": 24.99999999930126,
+        "B": 75.00000000058232,
+        "Z": 0.0
+      }
+    },
+    {
+      "case": "covariate_denominators_and_missingness",
+      "status": "passed",
+      "detail": {
+        "80_of_100": 0.8,
+        "not_stated_count": 20,
+        "household_denominator": 80,
+        "zero_rate": null
+      }
+    },
+    {
+      "case": "national_state_deciles_and_excluded_area",
+      "status": "passed",
+      "detail": {
+        "national": 5,
+        "state": 6,
+        "excluded": "__unknown__"
+      }
+    },
+    {
+      "case": "unverified_2026_covariates_rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "no inferred 2026"
+      }
+    },
+    {
+      "case": "mmm_all_seven_classes",
+      "status": "passed",
+      "detail": {
+        "classes": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "geography": "ASGS2021",
+        "model": "MMM2023"
+      }
+    },
+    {
+      "case": "mmm8-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "MMM code must be 1..7"
+      }
+    },
+    {
+      "case": "truncated-mmm-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "response is truncated"
+      }
+    },
+    {
+      "case": "nonnested_phn_pha_fractional_support",
+      "status": "passed",
+      "detail": {
+        "PHN": [
+          0.4,
+          0.6
+        ],
+        "PHA": [
+          0.4,
+          0.6
+        ]
+      }
+    },
+    {
+      "case": "canonical-mmm8-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "not one of"
+      }
+    },
+    {
+      "case": "native_survey_estimate_retained",
+      "status": "passed",
+      "detail": {
+        "value": 65.5,
+        "native_support": "SA2:ASGS2021"
+      }
+    },
+    {
+      "case": "adii-disaggregation-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "change the source's native geographic support"
+      }
+    },
+    {
+      "case": "adii-caller-relabel-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "caller relabelling is prohibited"
+      }
+    },
+    {
+      "case": "licence-blocked-file-rejected",
+      "status": "passed",
+      "detail": {
+        "rejected": "does not permit analysis"
+      }
+    },
+    {
+      "case": "physical_output_and_manifest_verification",
+      "status": "passed",
+      "detail": "passed"
+    }
+  ]
+}

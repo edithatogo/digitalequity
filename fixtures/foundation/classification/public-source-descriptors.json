@@ -1,0 +1,16 @@
+{
+  "acquisition_separate": true,
+  "reviewed_at_utc": "2026-12-14",
+  "status": "bounded_native_validation_passed",
+  "sources": [
+    {
+      "dataset": "MMM2023_SA1",
+      "asset_url": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/arcgis/rest/services/Modified_Monash_Model_2023/FeatureServer/2/query?where=SA1_CODE21+LIKE+%27306011138%25%27&outFields=SA1_CODE21%2CMMM_CODE23%2CMMM_NAME23%2CSTE_CODE21&returnGeometry=false&orderByFields=SA1_CODE21&resultRecordCount=2000&f=json",
+      "asset_sha256": "73f147dda329f7cbfd8c71278d487db385bd612140cd80aa9d47ac95e9fd9357",
+      "terms_sha256": "3131d3813fbc661731d849df4e82399d459ac27b4d19eab03f31aa3f2340b11d",
+      "terms_url": "https://www.arcgis.com/sharing/rest/content/items/c582d51d0d604e9aba79c2b6786ef72d?f=pjson",
+      "native_geography": "SA1:ASGS2021",
+      "limitations": "MMM2023 class version, ASGS2021 SA1 support. Bounded public query only; no inference that all health access is equivalent within a class."
+    }
+  ]
+}

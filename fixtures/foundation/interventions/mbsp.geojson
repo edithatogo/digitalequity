@@ -1,0 +1,73 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::7844"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "MBSP_ID": "SYN-01",
+        "Round": "Synthetic Round",
+        "Grantee": "Fixture Grantee",
+        "Site_Status": "Funded",
+        "Completion_Date": ""
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "MBSP_ID": "SYN-02",
+        "Round": "Synthetic Round",
+        "Grantee": "Fixture Grantee",
+        "Site_Status": "Constructed",
+        "Completion_Date": "May, 2021"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.02,
+          -17
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "MBSP_ID": "SYN-03",
+        "Round": "Synthetic Round",
+        "Grantee": "Fixture Grantee",
+        "Site_Status": "Complete",
+        "Completion_Date": "Dec, 2022"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.03,
+          -17
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "MBSP_ID": "SYN-04",
+        "Round": "Synthetic Round",
+        "Grantee": "Fixture Grantee",
+        "Site_Status": "Complete",
+        "Completion_Date": "Jun, 2022"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          145.04,
+          -17
+        ]
+      }
+    }
+  ]
+}

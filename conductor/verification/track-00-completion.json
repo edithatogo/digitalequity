@@ -1,0 +1,108 @@
+{
+  "implementation_commit": "fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9",
+  "release_executable_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "runtime_sha256": "601216a494128402f59753e1001b4bf0e6adbea8a91581ab27be2c828ebe12ed",
+  "cargo_lock_sha256": "320b3b7f9c456fbf2cab76d2ffbc77467420cb081450f391f4bc8fa4fd398716",
+  "contract_schema_sha256": "03d2751d6fa140225bfe9a8b102955116f11c4a56081a4742fbf9cfcf67855d9",
+  "conductor_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "qualified_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "platform": "Linux x86_64",
+  "source_tree_clean_at_freeze": true,
+  "track_id": "TRACK-00",
+  "status": "completed",
+  "completed_slices": [
+    "TRACK-00-PR-1",
+    "TRACK-00-PR-2",
+    "TRACK-00-PR-3",
+    "TRACK-00-PR-4",
+    "TRACK-00-PR-5",
+    "TRACK-00-PR-6",
+    "TRACK-00-PR-7",
+    "TRACK-00-PR-8",
+    "TRACK-00-PR-9"
+  ],
+  "completed_slice_count": 9,
+  "remaining_analytical_slices": 24,
+  "evidence": {
+    "runtime": {
+      "path": "track-00/runtime.json",
+      "sha256": "91446da4db1b8314f47c5366a8322f7654229e60ee6748cc10d9693f1fe96cd5",
+      "retained_artifact_path": "pr2.json"
+    },
+    "geography-synthetic": {
+      "path": "track-00/geography-synthetic.json",
+      "sha256": "a189130ab4f4be1b53f634a7130ef103fc5087eb2e5d77bc6b7c10e5f3d97150",
+      "retained_artifact_path": "pr3-5-synthetic/qualification.json"
+    },
+    "geography-public": {
+      "path": "track-00/geography-public.json",
+      "sha256": "4414e53fef2927cec080ccc1d24631c3d967d66bbc4dc3a9ddd46818078cf582",
+      "retained_artifact_path": "pr3-5-public/qualification.json"
+    },
+    "telecom-interventions": {
+      "path": "track-00/telecom-interventions.json",
+      "sha256": "7dd4faebedf21ab5270d7c5ecdbd0e3c8191b962df7179a41c999e9b12765175",
+      "retained_artifact_path": "pr6-8/qualification.json"
+    },
+    "routing": {
+      "path": "track-00/routing.json",
+      "sha256": "d0170013c831b197857c81e7f57ba420113c609054114b123801c331d69cb6f3",
+      "retained_artifact_path": "pr9/acceptance-summary.json"
+    },
+    "routing-public": {
+      "path": "track-00/routing-public.json",
+      "sha256": "49f114ffa3953fbb1a326bcf33d3daf09958e466fc9eb7fdda0d63636b9528fc",
+      "retained_artifact_path": "pr9-public/qualification.json"
+    },
+    "independent-review": {
+      "path": "track-00/independent-review.json",
+      "sha256": "a8722ca1f88e737d15640d4c944aa04d9aa6ede83f3fba9df7a9193b2994c0c4",
+      "retained_artifact_path": "runtime-review/review-summary.json"
+    },
+    "integration": {
+      "path": "track-00/integration.json",
+      "sha256": "d48f67701507958ba396227067622b31b64c95119b654a6fd47622a38b6be7d2",
+      "retained_artifact_path": "integration/qualification.json"
+    }
+  },
+  "language_checks": "track-00/language-checks.json",
+  "source_availability": "track-00-source-availability.json",
+  "data_table_count": 13,
+  "data_table_rows": {
+    "area": 22,
+    "area_crosswalk": 5,
+    "classification": 15,
+    "covariate": 26,
+    "coverage_domain": 4,
+    "coverage_prediction": 5,
+    "facility": 3,
+    "intervention": 4,
+    "population": 8,
+    "radio_site": 1,
+    "radio_transmitter": 2,
+    "road_edge": 15,
+    "route_time": 18
+  },
+  "integration_run_id": "dhe_761cc5f5c0907b37e8c2ffd2e4bbf8e886c22fb37b3edc58783ad9ffc9e3caf3",
+  "review_findings_resolved": [
+    "Exclusive staging under equal-PID namespaces",
+    "Mandatory artifact/terms receipts and transitive source closure",
+    "Parsed UTC half-open intervals",
+    "Original job replay before adapter metadata",
+    "Explicit physical geometry type validation"
+  ],
+  "scope": "All nine bounded foundation slices and final offline integration. Six analytical tracks remain planned.",
+  "local_only": true,
+  "closeout_consistency": {
+    "status": "passed",
+    "foundation_task_checkboxes": 47,
+    "completed_foundation_slices": 9,
+    "planned_analytical_slices": 24,
+    "relative_document_links": "resolved",
+    "conductor_json": "parsed",
+    "qualified_code_fixtures_and_binary": "unchanged since implementation commit",
+    "parent_remotes": 0,
+    "upstream_conductor": "unchanged and clean"
+  }
+}

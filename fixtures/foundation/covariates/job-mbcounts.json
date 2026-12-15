@@ -1,0 +1,57 @@
+{
+  "operation": "abs-covariates",
+  "assets": [
+    {
+      "role": "covariates",
+      "path": "mesh-block-counts.xlsx",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "mbcounts",
+        "source_id": "SYNTHETIC_FOUNDATION",
+        "publisher": "Synthetic fixture authors",
+        "landing_url": "https://example.invalid/synthetic-foundation",
+        "asset_uri": "urn:dhe:synthetic:mbcounts",
+        "release_label": "mbcounts",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": null,
+        "observed_start": null,
+        "observed_end": null,
+        "reference_period": "2021",
+        "period_type": "calendar_year",
+        "date_precision": "year",
+        "sha256": "e80cd17092a6bfbff8d8b183d22a3fec2f4bcadec3744da22fb8363eb670d2f6",
+        "source_crs": null,
+        "native_geography": "MB:ASGS2021",
+        "native_resolution": "synthetic exact support",
+        "licence_name": "Synthetic fixture permission",
+        "licence_url": "https://example.invalid/synthetic-permission",
+        "terms_sha256": "d1b948265942f2bdce6ac8562a102d8bd5db1d93640e93b2e93a67d0886ce9ae",
+        "attribution": "Synthetic fixture authors; entirely synthetic data",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Reviewed synthetic bytes and attached permission notice",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "https://example.invalid/synthetic-foundation",
+        "limitations": "Synthetic qualification only. No estimate of real populations, geography or service quality."
+      }
+    }
+  ],
+  "parameters": {
+    "dataset": "mesh_block_counts",
+    "area_type": "MB",
+    "geography_version": "ASGS2021",
+    "reference": "2021",
+    "area_codes": [
+      "00123",
+      "zero",
+      "island"
+    ],
+    "sheets": [
+      "Table 3"
+    ]
+  },
+  "dependencies": []
+}

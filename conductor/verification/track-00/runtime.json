@@ -1,0 +1,143 @@
+{
+  "slice_id": "TRACK-00-PR-2",
+  "status": "passed",
+  "checks": {
+    "outbound_denied_in_parent_and_child": {
+      "ipv4": "EPERM",
+      "ipv6": "EPERM",
+      "native_children": "inherit seccomp filter",
+      "status": "passed"
+    },
+    "runtime_inventory": {
+      "environment": {
+        "architecture": "x86_64",
+        "duckdb_extensions": [
+          {
+            "name": "spatial",
+            "sha256": "5413c21f3fe612eb42e010ba9bb301cc77974a02672198c9a3c6d7e5a968ff43",
+            "version": "2.0.1"
+          }
+        ],
+        "operating_system": "Linux",
+        "proj_database_sha256": "8bbb2ea3a88c44383f51e205755c32bff09b8aff7937eca001a1cd519714be60",
+        "proj_grid_files": [],
+        "proj_version": "GDAL PROJ 9.6.0; DuckDB embedded PROJ 9.1.1",
+        "tools": [
+          {
+            "name": "duckdb",
+            "sha256": "47d96c334a04beb3b6b9d6571eb49b97af9f6ab2d4f96d4d8eb9a3f406962117",
+            "version": "2.0.1"
+          },
+          {
+            "name": "git",
+            "sha256": "56fcec578e2552192690a8ed9afca51f4a779425d8e8147299685557b8c9ad3c",
+            "version": "git version 2.56.1"
+          },
+          {
+            "name": "node",
+            "sha256": "564f3d4289b0ce68b048c6ec3555e7b37154ff4419409c7f1319ab211609d9cd",
+            "version": "24.24.0"
+          },
+          {
+            "name": "ogr2ogr",
+            "sha256": "3e0f60d9993c15cadb8ad9daf173f8a2336bb27b0430a808d03f5919302e1982",
+            "version": "3.10.3"
+          },
+          {
+            "name": "ogrinfo",
+            "sha256": "8d6190a8ac360e4f2ffafd49a5ae3437f275c247e5379bcfa00e3dfe33c24cc7",
+            "version": "3.10.3"
+          },
+          {
+            "name": "osrm_bridge",
+            "sha256": "788486d392cee2a74362aefdab05d80229a7db0c0ed64880cd01060b68020083",
+            "version": "repository-versioned"
+          },
+          {
+            "name": "osrm_customize",
+            "sha256": "f05cbe47d16847da2bf6def4a31451340f91a2ddb3f23cf4e969398860a657d9",
+            "version": "26.6.5"
+          },
+          {
+            "name": "osrm_extract",
+            "sha256": "bbcf81a0876f1ad5dd2e3394bb02ce2e15f776cced0e0279addf78ecd1c9794a",
+            "version": "26.6.5"
+          },
+          {
+            "name": "osrm_node",
+            "sha256": "f423678f1055f916a6417af7c46d71a7dfdfd117b07e0ad6e9220cb7426876ec",
+            "version": "26.6.5"
+          },
+          {
+            "name": "osrm_partition",
+            "sha256": "8e3733fec7e14abebfa71fb1f6d491c8c798263f15a89a959d411b807e8a0f9a",
+            "version": "26.6.5"
+          },
+          {
+            "name": "projinfo",
+            "sha256": "df7f7acb2e64ca63180da6e10fba50bee052f8ea5fc602a886d365e55209968b",
+            "version": "9.6.0"
+          }
+        ]
+      },
+      "offline_enforcement": "kernel seccomp",
+      "status": "passed"
+    },
+    "two_offline_runs_identical_sorted_content": [
+      {
+        "content_sha256": "869d823358f427ee3940699410d50790c85778f27c40c5cdd6afecebb6d52769",
+        "path": "area.parquet",
+        "sha256": "a0f7db08ceb2800ba1b937e2e77a3e23a5d13e74201e117a6b207e935c304080",
+        "table": "area"
+      }
+    ],
+    "physical_parquet_and_manifest_verified": {
+      "run_id": "dhe_8604bd9bc374dfbee64e3b5157411187516f612e475479820a52c31f06898a4d",
+      "status": "passed",
+      "verified": "source, terms, dependencies, actual output bytes and canonical content hashes"
+    },
+    "immutable_output_rejected": {
+      "error": "output already exists; choose a new output directory",
+      "status": "failed"
+    },
+    "same_pid_parallel_staging_isolated": {
+      "runs": 3,
+      "outputs_equal": true
+    },
+    "changed_source_rejected": {
+      "error": "source checksum mismatch for table",
+      "status": "failed"
+    },
+    "dependent_manifest_invalidated": {
+      "error": "checksum mismatch: /tmp/dhe-runtime-o4d2tjv_/fixture/area.json",
+      "status": "failed"
+    },
+    "updated_input_creates_new_content_identity": [
+      {
+        "content_sha256": "31ad7ec246540760c2cab756c3a5c5a89a3a9c007c16cb09a915aa9c30851975",
+        "path": "area.parquet",
+        "sha256": "bc03c30efd9512064f50284dc921e3a2c2e617ae8099329f04a09016f472763d",
+        "table": "area"
+      }
+    ],
+    "incompatible_extension_rejected": {
+      "error": "incompatible DuckDB extension version",
+      "status": "failed"
+    },
+    "missing_grid_rejected": {
+      "error": "missing local input /tmp/dhe-runtime-o4d2tjv_/missing-grid.tif: No such file or directory (os error 2)",
+      "status": "failed"
+    },
+    "prohibited_reuse_rejected": {
+      "error": "source_release row contract: \"permitted\" was expected",
+      "status": "failed"
+    },
+    "failed_runs_publish_no_partial_outputs": true,
+    "duplicate_json_member_rejected": {
+      "error": "duplicate JSON member schema_version at line 1 column 51",
+      "status": "failed"
+    }
+  },
+  "check_count": 14,
+  "executable_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5"
+}

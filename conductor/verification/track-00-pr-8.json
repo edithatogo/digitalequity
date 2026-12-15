@@ -1,0 +1,23 @@
+{
+  "slice_id": "TRACK-00-PR-8",
+  "title": "Infrastructure intervention records",
+  "status": "passed",
+  "completion_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "implementation_commit": "fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9",
+  "executable_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "contract_version": "0.1.0",
+  "local_only": true,
+  "evidence": [
+    {
+      "path": "track-00/telecom-interventions.json",
+      "sha256": "7dd4faebedf21ab5270d7c5ecdbd0e3c8191b962df7179a41c999e9b12765175",
+      "retained_artifact_path": "pr6-8/qualification.json"
+    }
+  ],
+  "limits": [
+    "Five real funded MBSP sites; completion is not commissioning or service start.",
+    "All five real service-start dates remain unknown."
+  ],
+  "review": "Source-family known answers plus independent runtime review; no unresolved material finding within the qualified bounded scope."
+}

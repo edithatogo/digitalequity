@@ -1,0 +1,51 @@
+# TRACK-06 execution plan
+
+**[ ] Planned.** Four future stacked PRs; no implementation or PR publication in this bootstrap. Architectural approval is recorded; implementation waits for its prerequisite contracts. Follow [the shared workflow](../../workflow.md).
+
+## Phase 1 — TRACK-06-PR-1: Panel and estimand contracts
+
+**Depends on:** TRACK-00-PR-1. **Base:** accepted shared-contract commit. **Inputs:** shared `intervention`, spatial, source/run and temporal contracts. **Outputs:** `outcome_panel`, `exposure_panel`, `event_study_estimate` contracts and future synthetic fixtures.
+
+- [ ] Task: Finalise keys, outcome support, period windows, suppression states, exposure intensity, date precision, estimator version and identification status against [the specification](spec.md).
+- [ ] Task: Specify meaningful fixtures before validators: planned versus live dates, interval censoring, boundary-edition collision, `n.p.` suppression, overlapping windows and the known-ATT panel (-5, -8, -7; event-zero average -6).
+- [ ] Task: Define the planned `dhe outcomes` CLI and distinguish invalid-input failure from a successful scientifically non-estimable report.
+- [ ] Task: Record the production feasibility gate separately from the small numerical qualification fixture; no ingestion or estimator code enters this slice.
+- [ ] Task: Phase Verification & Checkpoint — human review of estimands, nullability and source-licence handling; record reviewed contract version and commit.
+
+## Phase 2 — TRACK-06-PR-2: Bounded imports and comparable panels
+
+**Depends on:** TRACK-06-PR-1; TRACK-00-PR-2; TRACK-00-PR-3; TRACK-00-PR-4; TRACK-00-PR-5; TRACK-00-PR-6; TRACK-00-PR-8. **Base:** PR-1, restacked onto merged prerequisites. **Inputs:** approved outcome workbooks, source receipts, native geography metadata, shared `intervention` and `coverage_prediction`. **Outputs:** `outcome_panel` and `exposure_panel` Parquet, manifest and comparability ledger.
+
+- [ ] Task: Freeze a bounded outcome/site-history pilot; verify actual availability, PHIDU non-commercial/share-alike terms, other resource-specific licences and claimed modality/geography cross-tabs.
+- [ ] Task: Write checks for outcome reference dates, operational-event evidence, unique panel keys, boundary versions, overlapping windows and preserved suppression; then implement minimal adapters through the shared importer.
+- [ ] Task: Implement planned `dhe outcomes import --manifest <path>` and `dhe outcomes panel --manifest <path>`; preserve native outcomes and use qualified crosswalks only where mathematically and substantively valid.
+- [ ] Task: Build the coverage-regime and event-evidence ledger; do not infer live dates from funding or label map-standard changes interventions. No estimate is produced in this slice.
+- [ ] Task: Phase Verification & Checkpoint — review panel support and missingness, operational dates, temporal alignment and licences; retain the exact asset hashes and excluded-source reasons.
+
+## Phase 3 — TRACK-06-PR-3: Qualified exposure design and estimation
+
+**Depends on:** TRACK-06-PR-2. **Base:** PR-2. **Inputs:** qualified panels and a versioned, prespecified design record. **Outputs:** `event_study_estimate` Parquet, design eligibility receipt and numerical qualification receipt.
+
+- [ ] Task: Review commissioning versus measured-coverage estimand, cohort definition, control rule, anticipation, outcome lags, common support, treatment reversals and spillovers before inspecting effects.
+- [ ] Task: Qualify an established local estimator against the synthetic -5/-8/-7 effects and enlarged feasibility fixtures; prove no-controls and insufficient-period cases cannot produce a causal claim.
+- [ ] Task: Keep Rust orchestration; document an evidence-based local R fallback only if needed to use an established qualified estimator. Avoid a bespoke complex statistical implementation.
+- [ ] Task: Implement planned `dhe outcomes estimate --design <path> --manifest <path>` with appropriate staggered-adoption methods and cluster/spatial uncertainty; fail scientific gates to explicit non-estimability.
+- [ ] Task: Phase Verification & Checkpoint — review estimator/reference agreement, assumptions, effective cluster counts, event-time composition and effect units; record toolchain and manifest hashes.
+
+## Phase 4 — TRACK-06-PR-4: Sensitivity analysis and reproducible report
+
+**Depends on:** TRACK-06-PR-3. **Base:** PR-3. **Inputs:** panels, eligibility and estimator receipts. **Outputs:** diagnostics, status-qualified estimates and local Markdown/HTML report.
+
+- [ ] Task: Specify and execute focused pretrend, placebo-timing, exposure-threshold, outcome-lag and spatial-spillover checks; report sensitivity to geographic/measurement-regime and standardisation choices.
+- [ ] Task: Implement planned `dhe outcomes report --manifest <path>` with observed data support, causal-assumption limits, uncertainty, missingness, source/licence attribution and descriptive fallback when required.
+- [ ] Task: Verify local offline reproduction from frozen inputs; preserve suppression and prevent reconstruction by disaggregation or subtraction.
+- [ ] Task: Review patient-residence versus service-location interpretation, video/phone distinctions, pandemic/billing confounding and appropriate Indigenous-area governance before policy-grade conclusions.
+- [ ] Task: Phase Verification & Checkpoint — record reviewer disposition, commands, source/model hashes, numerical qualification and inference limitations; do not mark a data-limited result as a demonstrated null effect.
+
+## Rollout and rollback
+
+Merge the four slices in dependency order after review. Begin with source/panel feasibility and a bounded pilot; geographical scale-up follows evidence of comparable support and adequate local resources. A contract or design change gets a new version and a fresh qualification receipt. Preserve original releases, old design manifests and prior outputs. Revert the affected implementation commit or select a previous manifest to roll back; never rewrite historical commissioning evidence or silently modify a prespecified estimand. Later ingestion of new years is a new release, not an overwrite of old evidence.
+
+## Foundation handoff — 15 December 2026
+
+TRACK-00 PR-1 through PR-9 are verified complete. The exact foundation dependencies above are satisfied; this analytical track remains planned. Comparable outcomes, credible activation evidence and a qualified estimation design remain required; funding/completion is not treatment timing. See [source availability and dependency receipts](../../verification/track-00-source-availability.json).

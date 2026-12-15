@@ -1,0 +1,28 @@
+{
+  "slice_id": "TRACK-00-PR-5",
+  "title": "Contextual classifications and lawful file receipts",
+  "status": "passed",
+  "completion_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "implementation_commit": "fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9",
+  "executable_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "contract_version": "0.1.0",
+  "local_only": true,
+  "evidence": [
+    {
+      "path": "track-00/geography-synthetic.json",
+      "sha256": "a189130ab4f4be1b53f634a7130ef103fc5087eb2e5d77bc6b7c10e5f3d97150",
+      "retained_artifact_path": "pr3-5-synthetic/qualification.json"
+    },
+    {
+      "path": "track-00/geography-public.json",
+      "sha256": "4414e53fef2927cec080ccc1d24631c3d967d66bbc4dc3a9ddd46818078cf582",
+      "retained_artifact_path": "pr3-5-public/qualification.json"
+    }
+  ],
+  "limits": [
+    "Real MMM2023 on ASGS2021 SA1 support qualified; PHN/PHA/ADII provider-specific acquisitions remain deferred.",
+    "Canonical local-table receipt interface preserves native support and rejects unsupported ADII downscaling."
+  ],
+  "review": "Source-family known answers plus independent runtime review; no unresolved material finding within the qualified bounded scope."
+}

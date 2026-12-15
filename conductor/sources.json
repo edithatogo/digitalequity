@@ -1,0 +1,1501 @@
+{
+  "schema_version": "0.1.0-draft",
+  "review_reference_date": "2026-12-15",
+  "status": "bounded_foundation_assets_qualified",
+  "analytical_assets_acquired": 13,
+  "sources": [
+    {
+      "id": "ABS_ASGS2021",
+      "title": "ABS ASGS Edition 3 digital boundaries",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files",
+      "access": "public_download",
+      "license": "CC BY 4.0 subject to product exceptions",
+      "cadence": "Five-year edition; annual updates to some non-ABS structures",
+      "spatial_unit": "MB, SA1-SA4, LGA, IARE, ILOC",
+      "limitations": "No national geometry-completeness claim. Only the selected codes were analysed. No real ASGS2026 asset, GDA94/datum-grid operation, LGA/IARE/ILOC/SA3/SA4 source or official correspondence file was qualified. Crosswalks use native exact area intersections with explicit residuals; they are not an independently released ABS population correspondence.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Actual national ASGS2021 GDA2020 Shapefile ZIP bytes and embedded terms metadata admitted; bounded native import of two Mesh Blocks, fourteen SA1s and one Brinsmead SA2. Canonical output EPSG:7844; exact crosswalk area EPSG:9473.",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ABS_ASGS2026",
+      "title": "ABS ASGS Edition 4 digital boundaries",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files",
+      "access": "public_download",
+      "license": "CC BY 4.0 subject to product exceptions",
+      "cadence": "Progressive 2026-2030 releases",
+      "spatial_unit": "Published 2026 structures",
+      "limitations": "No actual ASGS2026 boundary or official 2021-to-2026 correspondence file was admitted. Public metadata availability is not qualification of real bytes.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Synthetic two-vintage geography/crosswalk fixture qualified full versioned keys and missing-vintage rejection.",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "optional_real_asset_deferred",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ABS_COUNTS2021",
+      "title": "2021 Census Mesh Block counts",
+      "url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/latest-release",
+      "access": "public_download",
+      "license": "CC BY 4.0 subject to product exceptions",
+      "cadence": "Census cycle",
+      "spatial_unit": "Mesh Block usual residents and dwellings",
+      "limitations": "Two-MB check only; does not represent the full SA2 population. Counts are publisher usual-resident/dwelling observations with perturbation, not household coordinates. Area allocation conserves the sampled 94 residents within floating-point tolerance, assumes uniform population within source polygons, and retains uncovered mass without rounding.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Actual 2021 Mesh Block Counts XLSX admitted. Queensland Table 3/Table 3.1 mapping qualified for MB 30182690000 (94 residents) and MB 30184210000 (observed zero).",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ABS_DATAPACKS",
+      "title": "ABS Census DataPacks",
+      "url": "https://www.abs.gov.au/census/find-census-data/datapacks",
+      "access": "public_download",
+      "license": "CC BY 4.0 subject to product exceptions",
+      "cadence": "Census cycle",
+      "spatial_unit": "SA1 and coarser released geographies",
+      "limitations": "One SA2 in one state release; no national or every-table qualification. Published total population 5537, age 65+ 656, assistance 202, one-or-more long-term conditions 1292, older living alone 112; G27 denominator 5265 persons in occupied private dwellings is kept separate from G01 population. Not-stated category counts remain observed counts; overlapping diagnosis counts are not summed; perturbed components are not forced to match totals.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Actual 2021 Queensland SA2 General Community Profile ZIP admitted. G01/G18/G20A/G20B/G27B mappings qualified for Brinsmead SA2 306011138.",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ABS_SEIFA2021",
+      "title": "ABS SEIFA 2021 methodology",
+      "url": "https://www.abs.gov.au/methodologies/socio-economic-indexes-areas-seifa-australia-methodology/2021",
+      "access": "public_download",
+      "license": "CC BY 4.0 subject to product exceptions",
+      "cadence": "Census cycle",
+      "spatial_unit": "SA1/SA2/LGA/SAL/POA",
+      "limitations": "IRSD/SA2 mapping only; no claim for every SEIFA index or geography. Table 6 exclusion handling and missing deciles were qualified with synthetic source-format fixtures; a genuine excluded-area case was not included in the public bounded sample. Area scores and ranks are contextual measures, not individual characteristics. National/state deciles remain separate and are not averaged or re-ranked.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Actual SEIFA2021 SA2 XLSX admitted. Brinsmead IRSD score 1059.603666, national decile 8 and state decile 9 reproduced from Table 2.",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ABS_2026_RELEASE",
+      "title": "2026 Census release plan",
+      "url": "https://www.abs.gov.au/statistics/research/2026-census-topics-and-data-release-plan",
+      "access": "public_metadata",
+      "license": "ABS website terms",
+      "cadence": "Schedule updates",
+      "spatial_unit": "National schedule",
+      "limitations": "First data June 2027; SEIFA from 2028.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "ABS_DATA_API",
+      "title": "ABS Data API user guide",
+      "url": "https://www.abs.gov.au/statistics/application-programming-interfaces-apis/data-api-user-guide",
+      "access": "public_api",
+      "license": "ABS terms and product exceptions",
+      "cadence": "Dataflow-specific; beta",
+      "spatial_unit": "Dataflow-specific",
+      "limitations": "Current base https://data.api.abs.gov.au/rest/; discover dataflow and DSD before constructing queries; no API key required since November 2024.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "ABS_LICENSE",
+      "title": "ABS copyright and exceptions",
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "access": "public_metadata",
+      "license": "CC BY 4.0 with explicit exceptions",
+      "cadence": "Policy updates",
+      "spatial_unit": "Not applicable",
+      "limitations": "Microdata and third-party exceptions; per-product notices prevail.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "ADII",
+      "title": "Australian Digital Inclusion Index reports",
+      "url": "https://digitalinclusionindex.org.au/download-reports/",
+      "access": "public_dashboard_download",
+      "license": "CC BY-NC-SA 4.0 on current dashboard; verify extract",
+      "cadence": "Survey/report waves",
+      "spatial_unit": "Actual survey cells, not assumed SA1",
+      "limitations": "No empirical ADII extract admitted. The synthetic SA2 example does not establish ADII publication geography. Need actual survey-cell support, wave/instrument definitions, uncertainty and per-asset CC BY-NC-SA 4.0 terms.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Native-support canonical covariate receipt interface; synthetic score 65.5 at declared SA2 support retained, unsupported SA1 output and caller support relabelling rejected.",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "provider_adapter_deferred",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ADII_DASHBOARD",
+      "title": "ADII Total Index dashboard",
+      "url": "https://dashboard.digitalinclusionindex.org.au/Total.aspx",
+      "access": "public_dashboard_download",
+      "license": "CC BY-NC-SA 4.0",
+      "cadence": "Survey waves; current display 2024",
+      "spatial_unit": "Published demographic/geographic cells",
+      "limitations": "Export files for local computation; unknown sample support preserved.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "PHIDU_GEOGRAPHY",
+      "title": "PHIDU geographical structures",
+      "url": "https://phidu.torrens.edu.au/help-and-information/help-guides-and-faq/geographical-structures",
+      "access": "public_metadata",
+      "license": "PHIDU per-asset CC BY-NC-SA 3.0 AU assessment",
+      "cadence": "Release-specific",
+      "spatial_unit": "PHA, PHN, LGA, IARE",
+      "limitations": "No real PHA or PHIDU data asset was acquired. Preserve source-specific CC BY-NC-SA 3.0 AU assessment, attribution, geography/concordance version and redistribution restrictions.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Validated canonical local receipt interface; synthetic nonnested PHA fractions 0.4/0.6 passed.",
+      "track_ids": [
+        "TRACK-00"
+      ],
+      "availability_status": "provider_adapter_deferred",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "GEOPARQUET11",
+      "title": "GeoParquet 1.1.0 specification",
+      "url": "https://geoparquet.org/releases/v1.1.0/",
+      "access": "public_specification",
+      "license": "Reference only",
+      "cadence": "Versioned",
+      "spatial_unit": "Vector geometry/metadata",
+      "limitations": "Explicit PROJJSON and WKB; no missing-CRS default for GDA2020; .parquet filenames.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "DUCKDB_SPATIAL",
+      "title": "DuckDB Spatial documentation",
+      "url": "https://duckdb.org/docs/2.0/core_extensions/spatial/overview",
+      "access": "public_documentation",
+      "license": "Verify dependency licences at pinning",
+      "cadence": "Versioned",
+      "spatial_unit": "Local engine",
+      "limitations": "No version installed; pin compatible extension artifacts before offline runs.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "PROJ_ALBERS",
+      "title": "PROJ Albers Equal Area",
+      "url": "https://proj.org/en/stable/operations/projections/aea.html",
+      "access": "public_documentation",
+      "license": "Reference only",
+      "cadence": "Versioned",
+      "spatial_unit": "Projection",
+      "limitations": "Equal-area does not guarantee distance accuracy.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "GDA2020_MANUAL",
+      "title": "ICSM GDA2020 technical manual",
+      "url": "https://www.icsm.gov.au/sites/default/files/GDA2020TechnicalManualV1.1.1.pdf",
+      "access": "public_documentation",
+      "license": "Check reference notice before redistribution",
+      "cadence": "Version 1.1.1",
+      "spatial_unit": "Datum",
+      "limitations": "EPSG7844 GDA2020; record transform operation and grids.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "GA_ALBERS3577",
+      "title": "GA DEA Coastlines CRS metadata",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-coastlines/",
+      "access": "public_metadata",
+      "license": "CRS reference only; no dataset ingestion planned",
+      "cadence": "Versioned",
+      "spatial_unit": "EPSG3577",
+      "limitations": "GDA94 Australian Albers, not GDA2020.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "GA_ALBERS9473",
+      "title": "GA metadata confirming GDA2020 Australian Albers",
+      "url": "https://ecat.ga.gov.au/geonetwork/srv/api/records/fbf3327c-1b47-4690-b3c8-ed81072ba639?language=eng",
+      "access": "public_metadata",
+      "license": "CRS reference only; no radiometric data ingestion",
+      "cadence": "2026 metadata",
+      "spatial_unit": "EPSG9473",
+      "limitations": "Approved area CRS on 15 December 2026; actual runtime and transform qualification remain slice-specific.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "H3_REGIONS",
+      "title": "H3 region functions",
+      "url": "https://h3geo.org/docs/api/regions/",
+      "access": "public_documentation",
+      "license": "Apache 2.0 software; reference only",
+      "cadence": "Versioned",
+      "spatial_unit": "Hexagonal index",
+      "limitations": "Default centre containment is insufficient for exact polygon intersection; use conservative candidates and exact geometry.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "ACMA_MAP_STANDARD",
+      "title": "Telecommunications (Mobile Network Coverage Maps) Industry Standard 2026, F2026L00381",
+      "url": "https://www.legislation.gov.au/F2026L00381/asmade/2026-03-31/text/original/epub/OEBPS/document_1/document_1.html",
+      "access": "Public legal specification; carrier geospatial extraction is conditional, not universally open",
+      "license": "Instrument is a reference; no carrier dataset reuse licence established by public map requirement",
+      "cadence": "Maps reviewed at least every three months and updated when changes are known",
+      "spatial_unit": "100 m model grid; outdoor 4G/5G tiers",
+      "limitations": "Formal commencement 1 April 2026; map-publication deadline 30 June 2026. Section 8(6) extraction entitlement is for specified organizations. Tier is predicted signal strength, not measured upload/RTT or indoor performance. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.",
+      "track_ids": [
+        "TRACK-01"
+      ],
+      "availability_status": "conditional_provider_asset",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ACMA_MAP_GUIDE",
+      "title": "ACMA mobile network coverage maps standard guidance",
+      "url": "https://www.acma.gov.au/mobile-network-coverage-maps-standard",
+      "access": "Public documentation",
+      "license": "Documentation only; dataset license must be obtained separately",
+      "cadence": "Page updated 30 July 2026; map reviews at least quarterly",
+      "spatial_unit": "Outdoor ground-level coverage categories",
+      "limitations": "Good, Moderate, Basic and No coverage are predictions; no indoor or in-vehicle service guarantee. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-01"
+      ],
+      "availability_status": "conditional_provider_asset",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ACCC_MIR",
+      "title": "ACCC Mobile Infrastructure Report 2026",
+      "url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026",
+      "access": "Public report and linked data release",
+      "license": "Resolve each data.gov.au asset's license; do not apply a blanket CC BY 4.0 label",
+      "cadence": "Annual snapshots referenced to 31 January; report published 22 September 2026",
+      "spatial_unit": "Carrier/RAT coverage polygons and mobile sites, 2018–2026",
+      "limitations": "January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus–TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Report remains a primary interpretive reference. This slice acquired a separate January 2025 mirror, not the report 2026 analytical release.",
+      "track_ids": [
+        "TRACK-01",
+        "TRACK-02",
+        "TRACK-03",
+        "TRACK-04"
+      ],
+      "availability_status": "reference_only",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ACCC_MIR_DATA",
+      "title": "ACCC Mobile Infrastructure Report official data release",
+      "url": "https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release",
+      "access": "Official data.gov.au catalogue; session CKAN retrieval returned 403",
+      "license": "Per-resource verification required",
+      "cadence": "Annual",
+      "spatial_unit": "Site records and historical coverage files",
+      "limitations": "Do not treat this session access failure as universal unavailability. Current resource inventory, exact per-resource terms and latest 2026 asset bytes remain unverified.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Primary portal identified; direct CKAN package requests returned 403 in this environment. No data.gov.au analytical asset acquired. The separate admitted January 2025 mirror is recorded under ACCC_2025_REST.",
+      "track_ids": [
+        "TRACK-01",
+        "TRACK-06"
+      ],
+      "availability_status": "deferred_access_or_terms",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "ACCC_2025_REST",
+      "title": "DITRDCSA Mobile Coverages and Sites ACCC January 2025 REST service",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer",
+      "access": "Public ArcGIS REST; bounded GeoJSON query acquired and qualified",
+      "license": "Layer 23 iteminfo explicitly grants CC BY 2.5 Australia; exact terms bytes retained; no blanket licence assignment to other layers",
+      "cadence": "Current mirrored reference January 2025, annual underlying source",
+      "spatial_unit": "Carrier coverage polygons and sites",
+      "limitations": "January 2025 carrier-legacy 5G outdoor claim, not ACMA 2026 standardized tiers. OBJECTID 337 qualified; OBJECTID 336 quarantined for native-confirmed ring self-intersection without repair. Domain is nonexhaustive and absence unknown. WGS84 ensemble epoch unknown; qualified operation uncertainty at least 3 m.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Exact layer 23 terms, raw GeoJSON bytes, native CRS and geometry, and bounded offline canonical import verified; one admitted positive polygon, no national acquisition.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-01"
+      ],
+      "availability_status": "bounded_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "CARRIER_TIER_MAPS",
+      "title": "Official carrier coverage-map links and publication requirements",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage",
+      "access": "Public web maps; usable local geospatial extracts conditional",
+      "license": "No general open download/redistribution right verified",
+      "cadence": "Review at least quarterly under standard",
+      "spatial_unit": "Retail/wholesale footprint, RAT and predicted tier",
+      "limitations": "Do not scrape proprietary map tiles; obtain a permitted extract. Brand counts are not counts of independent networks or failure domains. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-01",
+        "TRACK-03",
+        "TRACK-06"
+      ],
+      "availability_status": "conditional_provider_asset",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "TELSTRA_WHOLESALE_MAP",
+      "title": "Telstra Wholesale standardized mobile coverage map",
+      "url": "https://www.telstrawholesale.com.au/products/mobiles/coverage.html",
+      "access": "Public map/documentation; bulk extract not verified",
+      "license": "Conditional carrier terms",
+      "cadence": "At least quarterly review under standard",
+      "spatial_unit": "Wholesale footprint, 4G/5G and tier",
+      "limitations": "Wholesale footprint uses part of the parent network; cannot assume equality with full Telstra retail service or all 5G SA plan/device entitlements.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "MOBILE_AUDIT",
+      "title": "National Audit of Mobile Coverage",
+      "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage",
+      "access": "Public visualization; full raw/bulk access unverified",
+      "license": "Per-dataset terms need verification; methodology PDF carries Accenture copyright",
+      "cadence": "Road/static monthly and crowdsourced quarterly; programme through June 2027",
+      "spatial_unit": "Drive-test routes, static locations, crowd-source aggregates",
+      "limitations": "Road, static and crowd-source metrics differ. Corrected outdoor scenario is not a direct outdoor observation. Public visualization alone is not an ingestion API.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "AUDIT_METHODOLOGY",
+      "title": "National Audit methodology fact sheet October 2025",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national-audit-of-mobile-coverage-methodology-fact-sheet-october2025.pdf",
+      "access": "Public methods document",
+      "license": "Copyright Accenture 2025; reference rather than redistribute full document",
+      "cadence": "Method version October 2025",
+      "spatial_unit": "Road/static tests and crowd-source aggregate methodology",
+      "limitations": "In-vehicle attenuation corrections and source-specific fields require method/scenario versioning; pilot high-gain scenario was excluded from main audit.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "AUDIT_NONALIGNMENT",
+      "title": "National Audit mobile coverage non-alignments, September 2026 download",
+      "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
+      "access": "Official public CSV link verified; bytes not acquired",
+      "license": "Explicit CSV reuse terms need admission-time verification",
+      "cadence": "Monthly visualization updates; linked September 2026 CSV published 18 September 2026",
+      "spatial_unit": "Non-aligned road segments and operator feedback categories",
+      "limitations": "Compares with January 2025 ACCC map reference; outage/development/coverage-not-found/feedback status cannot be converted into a measured telehealth failure.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "AUDIT_NONALIGNMENT_CSV",
+      "title": "National Audit non-alignment CSV September 2026",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+      "access": "Exact official linked download URL; direct read unavailable in research tool",
+      "license": "Verification required before import/export",
+      "cadence": "September 2026 snapshot",
+      "spatial_unit": "Road-segment observations/categories; column schema unverified",
+      "limitations": "Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "OOKLA_MOBILE_TILES",
+      "title": "Speedtest by Ookla Global Fixed and Mobile Network Performance Map Tiles",
+      "url": "https://github.com/teamookla/ookla-open-data",
+      "access": "Public unauthenticated object downloads",
+      "license": "CC BY-NC-SA 4.0",
+      "cadence": "Quarterly from 2019; historic files may be reaggregated",
+      "spatial_unit": "z16 tile aggregates, WGS84 geometries, approximately 611 m at equator",
+      "limitations": "Mean upload kbps and latency ms plus test/device counts; no carrier ID in public schema. Means cannot identify joint individual pass/fail probabilities. Use cellular mobile layer separately from fixed/Wi-Fi. The reviewed README lists Q1 2026 as the latest completed quarter and notes regional-availability changes in April 2026; verify the exact Australian quarter/footprint, especially post-standard, before admission.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "MLAB_NDT",
+      "title": "Measurement Lab NDT dataset",
+      "url": "https://www.measurementlab.net/data/ndt/",
+      "access": "Public raw downloadable archives and aggregate products; no hosted compute required",
+      "license": "CC0 1.0",
+      "cadence": "Continuous since 2009",
+      "spatial_unit": "IP-geolocated test support, usually city/region",
+      "limitations": "Raw global volume roughly4TB/month; use bounded archives/products. ASN/IP do not prove mobile access or SA1 location. No BigQuery dependency.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "MLAB_LOCATION_LIMITS",
+      "title": "Measurement Lab geographic precision FAQ",
+      "url": "https://www.measurementlab.net/frequently-asked-questions/",
+      "access": "Public methods guidance",
+      "license": "Dataset CC0; documentation CC BY 4.0 unless specified",
+      "cadence": "Current documentation",
+      "spatial_unit": "City or county/region precision recommendation",
+      "limitations": "IP-derived latitude/longitude are not GPS coordinates or home addresses; do not manufacture SA1 observations.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "OPENCELLID",
+      "title": "OpenCellID downloadable datasets",
+      "url": "https://docs.opencellid.org/docs/downloads/overview",
+      "access": "API-token-gated country/full/daily downloads",
+      "license": "CC BY-SA 4.0",
+      "cadence": "Daily by02:00GMT; downloaded cells observed in preceding18months",
+      "spatial_unit": "Community-derived cell positions/observations",
+      "limitations": "Incomplete inventory; cell-location evidence is not throughput or RTT. Credential and access limits apply.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-01"
+      ]
+    },
+    {
+      "id": "NHSD_FHIR",
+      "title": "Healthdirect NHSD integration process",
+      "url": "https://about.healthdirect.gov.au/what-we-do/portfolio/nhsd/integration-hub/getting-started",
+      "access": "Conditional registration, agreement, cybersecurity checklist and integration onboarding",
+      "license": "NHSD Data and API Licence Agreement with permitted-use scope",
+      "cadence": "API real-time; bulk exports plus agreed delta cadence",
+      "spatial_unit": "Service/location/practitioner resources; only permitted facility/service fields proposed",
+      "limitations": "Public finder is not evidence of unrestricted bulk access. Service presence does not establish FTE, appointment availability or telehealth readiness.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "GA_NHSD_LEGACY",
+      "title": "Former Geoscience Australia National HealthDirect Health Facilities service",
+      "url": "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer",
+      "access": "Deprecated/historical; notice says decommission30Nov2026, restricted successor",
+      "license": "Historical metadata states CC BY4 with G-NAF notices; does not grant current successor access",
+      "cadence": "Historical annual service; current extraction unsupported",
+      "spatial_unit": "GP/hospital/pharmacy points in GDA2020",
+      "limitations": "Search indexes retain stale public metadata; do not treat the old endpoint as a current open facility baseline. Cross-confirm notice with source reviewer before final publication.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "AIHW_MYHOSPITALS",
+      "title": "AIHW MyHospitals API",
+      "url": "https://www.aihw.gov.au/hospitals/other-resources/myhospitals-api",
+      "access": "Public free API, no authentication in current documentation",
+      "license": "Resource schema explicitly says CC BY3.0; current site default CC BY4.0 with resource-specific exceptions. Retain resource notice.",
+      "cadence": "Collection-specific releases; API cache refreshed daily and on updates",
+      "spatial_unit": "Hospital reporting-unit points and area mappings; nonspatial aggregate units also present",
+      "limitations": "Not a complete GP/pharmacy inventory. Closed/private flags and nullable coordinates require validation; location is not clinical readiness.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "AIHW_MYHOSPITALS_SCHEMA",
+      "title": "MyHospitals Data API v1 OpenAPI specification",
+      "url": "https://myhospitalsapi.aihw.gov.au/swagger/v1/swagger.json",
+      "access": "Public schema",
+      "license": "Explicit CC BY3.0 metadata linked to AIHW copyright page",
+      "cadence": "Versioned API; pin response hash",
+      "spatial_unit": "Reporting units, reporting-unit types, measures and caveats",
+      "limitations": "Verified paths include /api/v1/reporting-units and /api/v1/caveats; fields latitude/longitude can be null. Do not assume undocumented endpoint names.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "NHWDS",
+      "title": "Department Health Workforce Data medical summary",
+      "url": "https://hwd.health.gov.au/resources/data/summary-mdcl.html",
+      "access": "Public summaries; customized Data Tool export can require registration",
+      "license": "HWD default allows specified unaltered personal/internal noncommercial use; no blanket CC-BY permission established",
+      "cadence": "Annual; indexed medical summary2025",
+      "spatial_unit": "National/state/MMM summaries; other areas depend on actual authorized export",
+      "limitations": "Department of Health, Disability and Ageing custodian. Headcount, total FTE and clinical FTE differ; area aggregates cannot infer staff at an individual facility.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "NHWDS_LICENSE",
+      "title": "Health Workforce Data copyright terms",
+      "url": "https://hwd.health.gov.au/using-our-website/copyright.html",
+      "access": "Public terms",
+      "license": "Commonwealth copyright; specified unaltered personal/internal noncommercial reproduction, other rights reserved unless separately allowed",
+      "cadence": "Current terms",
+      "spatial_unit": "Not applicable",
+      "limitations": "Individual exported dataset terms must be recorded; do not publish modified workforce tables under an invented CC-BY license.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "MBS_GPNRA",
+      "title": "Medicare GP Non-Referred Attendance statistics, September2026–27",
+      "url": "https://www.health.gov.au/resources/publications/medicare-statistics-gp-non-referred-attendance-statistics?language=en",
+      "access": "Public Excel download linked from publisher",
+      "license": "Resource-specific terms must be inspected; no blanket permission assumed",
+      "cadence": "Quarterly and annual; published16Nov2026",
+      "spatial_unit": "Landing lists PHN, SA3, SEIFA and primary-care service type dimensions",
+      "limitations": "Joint modality × geography × time cross-tab not established by listing these dimensions; source workbook schema is a required admission gate.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "MBS_SERVICE_TYPE",
+      "title": "Medicare Primary Care Service Type statistics, September2026–27",
+      "url": "https://www.health.gov.au/resources/publications/medicare-statistics-primary-care-service-type-statistics?language=en",
+      "access": "Public Excel download linked from publisher",
+      "license": "Resource-specific terms must be inspected",
+      "cadence": "Quarterly and annual; published16Nov2026",
+      "spatial_unit": "State/territory and MMM on official landing page",
+      "limitations": "Cannot assume SA3/PHN modality data. Distinguish video/phone and version MBS item sets and policy breaks.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "AIHW_MBS_LOCAL",
+      "title": "AIHW non-hospital Medicare services across local areas",
+      "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about",
+      "access": "Public report and data-download page",
+      "license": "AIHW default CC BY4 subject to source-specific exceptions",
+      "cadence": "Annual2017–18 through2024–25; report26Mar2026",
+      "spatial_unit": "National, PHN and SA3",
+      "limitations": "Not verified as complete telehealth-modality cross-tab. Utilization geography based on patient Medicare enrolment postcode rather than service location.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "AIHW_MBS_GEOGRAPHY",
+      "title": "AIHW Medicare local-area geography methods",
+      "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/geography",
+      "access": "Public technical notes",
+      "license": "AIHW CC BY4 subject to exceptions",
+      "cadence": "Methods tied to report release",
+      "spatial_unit": "Medicare enrolment postcode apportioned to PHN2023 and SA3-2021",
+      "limitations": "Missing postcodes remain nationally counted but unallocated locally; postcode changes and population concordances affect temporal comparability. Not measured facility catchments.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "MMM_2023",
+      "title": "Modified Monash Model2023 authoritative REST service",
+      "url": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/arcgis/rest/services/Modified_Monash_Model_2023/FeatureServer",
+      "access": "Public official service metadata and layers",
+      "license": "Department/ABS attribution; capture exact resource terms on admission",
+      "cadence": "Irregular classification revision; published10Mar2025",
+      "spatial_unit": "MMM polygons and SA1 correspondence in EPSG7844;2021 ASGS and2023ERP bases",
+      "limitations": "One bounded SA1 allocation response; not national completeness, not all classification polygons. MMM2023 is a classification version built on ASGS2021 SA1 support, not a 2023 census geography or a direct health-service availability observation. Official item full-response bytes are volatile: re-download changed lastViewed and numViews while licenseInfo remained identical. Preserve the reviewed item snapshot; do not silently replace its terms hash.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Actual bounded official ArcGIS layer 2 response admitted: fourteen Brinsmead ASGS2021 SA1s, each MMM2023 class 2, Regional centres. Exact archived item metadata establishes the retained CC BY4.0 terms.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-02"
+      ],
+      "availability_status": "bounded_public_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "PHN_BOUNDARIES",
+      "title": "Primary Health Networks official boundary concordances",
+      "url": "https://www.health.gov.au/resources/collections/primary-health-networks-phns-collection-of-concordance-files",
+      "access": "Public correspondence files and spatial-source links",
+      "license": "Per-resource metadata and terms required",
+      "cadence": "Irregular revisions;2017/2023 boundary versions and2021 geographies",
+      "spatial_unit": "PHN, SA1/SA2/SA3, LGA and other correspondence units",
+      "limitations": "No real PHN boundary or concordance asset was acquired or admitted. Need per-asset terms, exact boundary/concordance vintage and split-weight basis before provider-specific import.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Validated canonical local classification/covariate receipt interface; synthetic nonnested PHN fractions 0.4/0.6 passed.",
+      "track_ids": [
+        "TRACK-02"
+      ],
+      "availability_status": "provider_adapter_deferred",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "PHN_2023_REST",
+      "title": "Primary Health Networks2023 authoritative REST layer",
+      "url": "https://services7.arcgis.com/nMBRP09Dx4VqvXeZ/ArcGIS/rest/services/Primary_Health_Networks_2023/FeatureServer",
+      "access": "Public official ArcGIS service",
+      "license": "Department/ABS attribution; exact export terms captured on admission",
+      "cadence": "August2023 boundary version",
+      "spatial_unit": "31 PHNs built from2021 Mesh Blocks; layer1",
+      "limitations": "Do not label boundary version as2026 solely because it was downloaded in2026.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02"
+      ]
+    },
+    {
+      "id": "OSM_ROADS",
+      "title": "OpenStreetMap copyright and license",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Open data, downloadable regional snapshots",
+      "license": "ODbL1.0, OpenStreetMap attribution and database obligations",
+      "cadence": "Continuous mapping; select frozen dated extract",
+      "spatial_unit": "Road graph and optional corroborating facility points",
+      "limitations": "Missing facility does not prove absence; access tags, seasonal closures and incomplete roads affect routing. Separate source database obligations from code license.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "211,335-byte official OSM map extract; 966 nodes, 42 ways and 4 relations. Native OSRM route qualification; not a national road release.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-02",
+        "TRACK-05"
+      ],
+      "availability_status": "bounded_asset_qualified",
+      "qualification_evidence": "verification/track-00-pr-9.json"
+    },
+    {
+      "id": "OSM_AU_EXTRACT",
+      "title": "Geofabrik Australian OSM extracts",
+      "url": "https://download.geofabrik.de/australia-oceania/australia/",
+      "access": "Public regional PBF downloads",
+      "license": "OSM ODbL1.0",
+      "cadence": "Frequent/daily snapshots; freeze timestamp and content hash",
+      "spatial_unit": "National or state road graphs",
+      "limitations": "Use public extract only; do not rely on restricted internal full-history products. Source download is distinct from local routing computation.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Geofabrik national extract not acquired. A separate small official OSM map API extract qualified the bounded adapter.",
+      "track_ids": [
+        "TRACK-02"
+      ],
+      "availability_status": "unacquired_optional_source",
+      "qualification_evidence": "verification/track-00-pr-9.json"
+    },
+    {
+      "id": "OSRM_LOCAL",
+      "title": "OSRM API documentation",
+      "url": "https://project-osrm.org/docs/v5.24.0/api/",
+      "access": "Open-source backend designed for local route/table use",
+      "license": "Pin upstream software license separately from OSM data license",
+      "cadence": "Versioned software API; pin release/profile and OSM snapshot",
+      "spatial_unit": "Origin–destination route/table travel times and paths",
+      "limitations": "No native isochrone service in reviewed API. Durations in seconds; distances in metres; unreachable cells can be null. No silent fallback_speed or public demo-router dependency.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-02"
+      ],
+      "availability_status": "bounded_native_runtime_qualified",
+      "qualification_evidence": "verification/track-00-pr-9.json"
+    },
+    {
+      "id": "INFRA_MBSP_LAYER",
+      "title": "Mobile Black Spot Program funded base stations: ArcGIS layer 1",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1",
+      "access": "Public feature-service GeoJSON query acquired: five bounded Queensland funded locations",
+      "license": "Exact layer 1 iteminfo explicitly grants CC BY 4.0; scoped to this asset, without changing the broader catalogue or other programme assets",
+      "cadence": "Quarterly and programme milestones; 2015-current",
+      "spatial_unit": "National site points; EPSG:4326; stated suitable scale 1:500,000",
+      "limitations": "All five records are marked Complete with generic completion months. Commissioned_date and service_start_date stay null for all five. Funding and generic completion are not activation evidence. Preserve string MBSP_ID. Publisher suitability 1:500,000 does not establish metre accuracy. WGS84 ensemble epoch unknown and operation uncertainty at least 3 m.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Exact layer 1 point-service iteminfo establishes CC BY 4.0 for this asset; five raw Queensland records acquired, terms hashed, native CRS checked, and bounded offline import qualified. No activation evidence acquired.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-03",
+        "TRACK-06"
+      ],
+      "availability_status": "bounded_asset_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "INFRA_MBSP_PROGRAMME",
+      "title": "Mobile Black Spot Program official rollout and funded-round lists",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program",
+      "access": "Public programme and spreadsheet links; data not acquired",
+      "license": "Department copyright and per-asset terms; do not presume CC-BY 4.0",
+      "cadence": "Quarterly map and milestones; reviewed November 2026 update",
+      "spatial_unit": "Programme/project/site records",
+      "limitations": "Activated, scheduled, delayed, relocated and cancelled projects are distinct. Planned delivery dates cannot be used as observed treatment dates. No programme spreadsheet or independently evidenced operational event dataset was acquired in PR8.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Programme pages and round lists remain references; actual acquisition in this slice is confined to the separately catalogued five-record point-service sample.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-03",
+        "TRACK-06"
+      ],
+      "availability_status": "programme_reference_only",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "INFRA_MBSP_CATALOGUE",
+      "title": "Departmental catalogue: Mobile Black Spot Program",
+      "url": "https://catalogue.data.infrastructure.gov.au/dataset/rdh-mobileblackspotprogram",
+      "access": "Public catalogue metadata",
+      "license": "No Licence Provided in catalogue",
+      "cadence": "Catalogue updated August 2023; programme assets have separate dates",
+      "spatial_unit": "National programme links",
+      "limitations": "Open access classification does not specify reuse rights; resolve each chosen asset. Chosen layer 1 terms are resolved separately under INFRA_MBSP_LAYER; no blanket programme licence upgrade.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Catalogue record remains metadata-only and says No Licence Provided. The separately acquired layer 1 iteminfo grants CC BY 4.0 for the selected point-service asset; record the scoped exception without changing the catalogue licence.",
+      "track_ids": [
+        "TRACK-03"
+      ],
+      "availability_status": "metadata_only_asset_exception_recorded",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "INFRA_RRAMP",
+      "title": "Regional Roads Australia Mobile Program",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/regional-roads-australia-mobile-program",
+      "access": "Public documentation; no universal operational-site extract verified",
+      "license": "Per-project asset terms unverified",
+      "cadence": "Programme and state-pilot milestones",
+      "spatial_unit": "Regional/remote highway and major-road projects",
+      "limitations": "Funding and announcements are not proof of operational multi-carrier service.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "ACMA_RRL_LICENSE",
+      "title": "ACMA radiocommunications licence data and bespoke reuse terms",
+      "url": "https://www.acma.gov.au/radiocomms-licence-data",
+      "access": "Public CSV ZIP member ranges used for bounded technical extraction; Digital-ID API not used",
+      "license": "Bespoke ACMA RRL data licence; exact LICENCE.TXT retained; required derivative attribution retained; identifiable client information excluded",
+      "cadence": "Current complete download and daily differences; register refresh every few hours",
+      "spatial_unit": "Sites, devices/assignments, antennas and spectrum areas",
+      "limitations": "Licensed locations/parameters do not prove live mobile cells, serving footprint, commissioning, battery capacity or independence. SITE datum is publisher-documented GDA94 EPSG:4283, explicitly transformed using qualified grid-free EPSG:8048. Source position precision remains separate. Bandwidth unit unqualified in this bounded source and preserved unknown. Full archive not downloaded or hashed; CLIENT not downloaded.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "Exact ACMA terms and Spectra dictionary acquired; technical ZIP member ranges recorded with ETag and hashes. Three small technical-only CSV derivatives admitted and imported offline. One site and two transmitter records qualified.",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-03",
+        "TRACK-04",
+        "TRACK-05"
+      ],
+      "availability_status": "bounded_technical_derivatives_qualified",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "RFNSA_PORTAL",
+      "title": "Radio Frequency National Site Archive",
+      "url": "https://www.rfnsa.com.au/",
+      "access": "Public site search; bulk export/entitlement unverified",
+      "license": "RFNSA terms apply; embedded terms PDF not fully retrieved; no open bulk licence verified",
+      "cadence": "Site-maintained; bulk cadence unverified",
+      "spatial_unit": "Site/technology status and EME reports",
+      "limitations": "Proposed and active differ. Discovery/corroboration only until rights and access are established; no scraper planned.",
+      "reviewed_date": "2026-12-15",
+      "verification_scope": "No RFNSA records or reports acquired. Public discovery does not establish bulk extraction entitlement; no scraper implemented.",
+      "track_ids": [
+        "TRACK-03"
+      ],
+      "availability_status": "deferred_unverified_bulk_rights",
+      "qualification_evidence": "verification/track-00-source-availability.json"
+    },
+    {
+      "id": "INFRA_MOBILE_SITES_2022",
+      "title": "Department ACCC-derived mobile phone sites 2022 mirror",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Communications/Mobile_Phone_Sites/MapServer",
+      "access": "Public REST metadata",
+      "license": "CC-BY-2.5-AU explicitly stated",
+      "cadence": "Historical 2022 layer",
+      "spatial_unit": "National site points, EPSG:3857",
+      "limitations": "Not current operation; preserve upstream ACCC lineage and exact licence version.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "BITRE_ARDD",
+      "title": "Australian Road Deaths Database current catalogue",
+      "url": "https://catalogue.data.infrastructure.gov.au/dataset/australian-road-deaths-database",
+      "access": "Public fatalities spreadsheet and documents; dictionary read, data not acquired",
+      "license": "Creative Commons Attribution listed; precise version needs asset verification",
+      "cadence": "Monthly; heavy-vehicle flags quarterly with lag; recent records preliminary",
+      "spatial_unit": "Fatalities with 2021 RA/SA4/LGA/road type, no point coordinates",
+      "limitations": "Distinct Crash ID counts crashes. Separate crash CSV ceased May 2025; counts remain derivable. Aggregate baseline, not geocoded serious injury.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "BITRE_ARDD_DICTIONARY_2025",
+      "title": "ARDD December 2025 dictionary version 1.3",
+      "url": "https://aueprod01ckanstg.blob.core.windows.net/public-catalogue/96fa682f-995d-4d88-9d4a-17550d31f8b1/Australian%20Road%20Deaths%20Database%20Data%20Dictionary%20December%202025.pdf",
+      "access": "Public primary PDF read",
+      "license": "Linked from ARDD CC Attribution catalogue; preserve asset terms",
+      "cadence": "December 2025 versioned dictionary",
+      "spatial_unit": "Schema documentation; regional geography without lat/lon",
+      "limitations": "Crash IDs are variable-length strings; -9 is missing/unknown; death and crash grain differ.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": []
+    },
+    {
+      "id": "QTM_CRASHES",
+      "title": "Queensland casualty crash data",
+      "url": "https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads",
+      "access": "Public CSV resources documented; not acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "Non-regular; reviewed 18 November 2026 metadata and severity-specific reporting lags",
+      "spatial_unit": "Crash points/casualty counts, GDA2020",
+      "limitations": "Preserve partial time, revisions and completeness windows. Hospitalised is not automatically a standardised national serious-injury measure.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "VIC_CRASHES",
+      "title": "Victoria road crash data",
+      "url": "https://opendata.transport.vic.gov.au/dataset/victoria-road-crash-data",
+      "access": "Public CSV relational tables documented; not acquired",
+      "license": "Exact selected resource licence/version to verify",
+      "cadence": "Monthly with seven-month lag; 2012 onward",
+      "spatial_unit": "Crash/person/vehicle/node tables, node lat/lon",
+      "limitations": "Preserve local severity definitions and join cardinality; avoid unnecessary person-level fields.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "QLD_EMERGENCY_FACILITIES",
+      "title": "Queensland emergency services facilities",
+      "url": "https://www.data.qld.gov.au/dataset/built-features-queensland-series/resource/0854ba6e-c1f6-4c09-b498-b5ba3d940623",
+      "access": "Public catalogue and separately verified point-service metadata; geometry not acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "Non-regular; record currency independent of November 2026 catalogue edits",
+      "spatial_unit": "Generalised topographic facility points, GDA2020",
+      "limitations": "Location is not staffing/capability/response time; catalogue link can lead to a search page rather than final data.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "RFDS_RETRIEVAL",
+      "title": "RFDS Queensland aeromedical retrieval",
+      "url": "https://www.flyingdoctor.org.au/qld/what-we-do/aeromedical-retrieval/",
+      "access": "Public documentation; complete open dispatch/airstrip dataset unverified",
+      "license": "Operational dataset rights unresolved",
+      "cadence": "Service information; no guaranteed dataset cadence",
+      "spatial_unit": "Base/service and airstrip context",
+      "limitations": "Airport geography does not establish RFDS use, runway suitability, aircraft/weather availability or retrieval time.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "INFRA_EMERGENCY_CALLING",
+      "title": "Government Triple Zero and emergency camp-on explanation",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/triple-zero/how-call-triple-zero-000",
+      "access": "Public primary guidance",
+      "license": "Department copyright; explanatory source, not data",
+      "cadence": "Guidance updates as required",
+      "spatial_unit": "National service-function explanation",
+      "limitations": "Other-network camp-on may work; ordinary map tiers do not directly measure emergency-call success.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "ACMA_EMERGENCY_OUTAGES",
+      "title": "Emergency-call access during outages: ACMA industry FAQs",
+      "url": "https://www.acma.gov.au/access-emergency-call-service-during-network-outages-faqs-industry",
+      "access": "Public primary guidance",
+      "license": "ACMA website terms; guidance not telemetry",
+      "cadence": "As required; rules described begin 1 November 2025",
+      "spatial_unit": "National outage/camp-on rules",
+      "limitations": "Core-disconnected station wilting has multi-operator-core exceptions; not a dataset of current core state.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "DEA_WATER_LANDSAT",
+      "title": "DEA Water Observations Landsat Collection 3",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/",
+      "access": "Public metadata/download links; no raster acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "Daily processing; 16 August 1986-present",
+      "spatial_unit": "30 m raster, multiple native UTM zones",
+      "limitations": "Wet/dry/invalid differ. Cloud/no-data is not dry. Not flood depth, closure or asset failure.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "DEA_WATER_SENTINEL_NRT",
+      "title": "DEA Water Observations Sentinel-2 Near Real-Time",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/",
+      "access": "Public metadata/download links; no raster acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "Daily processing; 14 March 2023-present",
+      "spatial_unit": "10 m raster",
+      "limitations": "Provisional, unvalidated, unknown accuracy; preserve quality masks and acquisition time.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "GA_FIRE_HISTORY",
+      "title": "GA Historical Bushfire Extents 2020-25 official metadata",
+      "url": "https://www.arcgis.com/sharing/rest/content/items/8f7e2ae98cdd40feacfc06e001615243/info/metadata/metadata.xml?format=default&output=html",
+      "access": "Public GA-authored metadata through Digital Atlas; assets not acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "As needed; reviewed product covers 1 July 2020-30 June 2025",
+      "spatial_unit": "Jurisdictional polygons, GDA94; capture-method dependent accuracy",
+      "limitations": "Prescribed/unplanned fire differ; separate NT layer and cross-border duplicates; no future-risk interpretation.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "DEA_BURNT_AREA_HISTORICAL",
+      "title": "DEA provisional Sentinel-2 burnt-area characteristic layers",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-burnt-area-characteristic-layers-sentinel-2-near-real-time/",
+      "access": "Public historical product metadata; assets not acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "No further updates; 1 July 2021-29 August 2023",
+      "spatial_unit": "10 m provisional raster",
+      "limitations": "Near Real-Time product name does not mean current feed; historical corroboration only.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "QLD_BUSHFIRE_PRONE",
+      "title": "Queensland bushfire prone area series",
+      "url": "https://www.data.qld.gov.au/dataset/bushfire-prone-area-queensland-series",
+      "access": "Public catalogue; regional packs via QSpatial/contact, exact asset access to verify",
+      "license": "CC-BY-4.0 stated",
+      "cadence": "Non-regular; verify per-pack dates",
+      "spatial_unit": "Planning hazard polygons; per-pack intended scale",
+      "limitations": "Susceptibility is not observed fire or asset-failure probability.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "GA_TCHA18",
+      "title": "Geoscience Australia Tropical Cyclone Hazard Assessment",
+      "url": "https://www.ga.gov.au/scientific-topics/community-safety/data-and-products/tcha",
+      "access": "Public landing/catalogue links; assets not acquired",
+      "license": "CC-BY-4.0 verified in linked official TCHA18 metadata; freeze selected asset terms",
+      "cadence": "Versioned TCHA18; nominal periodic update does not prove a new release",
+      "spatial_unit": "Wind recurrence layers; derived extent approximately 5-35 degrees south; asset-specific grid",
+      "limitations": "Not storm surge or all severe weather; distinguish probability surface, simulated event and observation.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "QLD_STORM_TIDE",
+      "title": "Queensland storm-tide hazard series",
+      "url": "https://www.data.qld.gov.au/dataset/storm-tide-queensland-series",
+      "access": "Public vector-resource catalogue; assets not acquired",
+      "license": "CC-BY-4.0",
+      "cadence": "Non-regular; version 4 advertised; reviewed update 27 May 2025",
+      "spatial_unit": "High/medium hazard polygons",
+      "limitations": "Includes projected climate to 2100; retain horizon/scenario/AEP, not observed current inundation.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "INFRA_MNHP",
+      "title": "Mobile Network Hardening Program",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-network-hardening-program",
+      "access": "Public programme/site lists; not acquired",
+      "license": "Asset-specific terms to confirm",
+      "cadence": "Quarterly map and milestones",
+      "spatial_unit": "Battery/generator/transmission/site-hardening projects",
+      "limitations": "Target runtime is not measured performance; separate funded/completed/verified. Shared intervention owner handles admission.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "ACMA_OUTAGE_REGISTER_RULES",
+      "title": "ACMA industry rules for historical outage registers",
+      "url": "https://www.acma.gov.au/industry-rules-outage-registers",
+      "access": "Public guidance documenting CSV requirement",
+      "license": "ACMA website terms; carrier file terms separate",
+      "cadence": "Events resolved from 31 March 2026; publication from 30 June 2026; revised on awareness",
+      "spatial_unit": "Event with town/state/postcode and service counts",
+      "limitations": "Reporting thresholds omit smaller outages; unknown fields and supply-chain duplication; not topology.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "TELSTRA_OUTAGE_REGISTER",
+      "title": "Telstra historical network outage register",
+      "url": "https://www.telstra.com.au/outages/outage-register",
+      "access": "Public register; bulk bytes not acquired",
+      "license": "Carrier-specific reuse terms not verified",
+      "cadence": "Qualifying resolved events since 31 March 2026",
+      "spatial_unit": "Event geography and affected services",
+      "limitations": "Threshold-selected; not all premises in a postcode necessarily affected; raw counts lack network-exposure comparability.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "OPTUS_OUTAGE_REGISTER",
+      "title": "Optus national outage register",
+      "url": "https://www.optus.com.au/living-network/service-status/national-outage-register",
+      "access": "Public register with CSV export visible; not acquired",
+      "license": "Carrier-specific reuse terms not verified",
+      "cadence": "Qualifying resolved events and provider revisions",
+      "spatial_unit": "Event and town/state/postcode lists",
+      "limitations": "Preserve duration encoding, timezone, source chronology inconsistencies and unknown visibility.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "TPG_OUTAGE_REGISTER",
+      "title": "Vodafone/TPG historical outage register",
+      "url": "https://www.vodafone.com.au/network/status/outage-register",
+      "access": "Public register and CSV link; not acquired",
+      "license": "Carrier-specific reuse terms not verified",
+      "cadence": "Qualifying resolved events and revisions",
+      "spatial_unit": "Event, affected towns/postcodes/services",
+      "limitations": "Provider/responsible network may differ; nationwide/intermittent events are not precise footprints; duplicate physical events possible.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "AEIC_ENERGY_SOURCES",
+      "title": "Australian Energy Infrastructure Commissioner location sources",
+      "url": "https://www.aeic.gov.au/energy-infrastructure-locations",
+      "access": "Public official GA/AEMO map directory",
+      "license": "Linked asset terms must be verified",
+      "cadence": "Source-specific infrastructure releases",
+      "spatial_unit": "Generation and transmission assets",
+      "limitations": "No complete open feeder-to-tower or telecom backhaul graph verified; proximity is not dependency.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-04"
+      ]
+    },
+    {
+      "id": "GA_HEALTHDIRECT_DEPRECATED",
+      "title": "National HealthDirect Health Facilities decommissioning notice",
+      "url": "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer",
+      "access": "Primary-service indexed notice read; direct open failed; decommissioning date 30 November 2026",
+      "license": "Historical service CC-BY-4.0 plus G-NAF terms; replacement restricted",
+      "cadence": "Deprecated, not a durable current feed",
+      "spatial_unit": "Historical GP/hospital/pharmacy points",
+      "limitations": "Replacement Health Services excludes hospitals/aged care and is government-only in Digital Atlas; TRACK-02 owns alternatives.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-03"
+      ]
+    },
+    {
+      "id": "SRC-G05-ELVIS",
+      "title": "Geoscience Australia ELVIS elevation discovery",
+      "url": "https://www.ga.gov.au/scientific-topics/national-location-information/elvis-elevation-information-system",
+      "access": "Public discovery and download portal verified; no raster downloaded",
+      "license": "Most assets Creative Commons Attribution; verify each selected asset's actual licence",
+      "cadence": "Custodian/acquisition dependent; page updated 4 November 2026",
+      "spatial_unit": "Variable-resolution LiDAR, DEM and limited DSM/building-height assets",
+      "limitations": "No assumed national detailed DSM. Preserve capture dates, pixel size, vertical datum, nodata and footprint. Portal: https://elevation.fsdf.org.au/ .",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-SRTM",
+      "title": "GA SRTM 1 second DEM metadata",
+      "url": "https://knowledge.dea.ga.gov.au/data/external-data/ga-srtm-1-second-dem/",
+      "access": "Public product metadata and data-access links verified; no asset downloaded",
+      "license": "CC BY 4.0",
+      "cadence": "Static source acquisition February 2000; separately versioned processing/publication",
+      "spatial_unit": "1 arc-second raster, source EPSG:4326; DEM, DEM-S and DEM-H",
+      "limitations": "Approximately 30 m terrain does not establish building-scale line of sight. Metadata service: https://services.ga.gov.au/gis/rest/services/DEM_SRTM_1Second_2024/MapServer . Service year is not capture year.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-MS-GLOBAL",
+      "title": "Microsoft GlobalMLBuildingFootprints",
+      "url": "https://github.com/microsoft/GlobalMLBuildingFootprints",
+      "access": "Public repository and versioned download manifest linked; no data downloaded",
+      "license": "CDLA Permissive 2.0 for current global product",
+      "cadence": "Irregular releases; latest observed change 12 November 2026",
+      "spatial_unit": "Individual computer-extracted building polygons with variable height/confidence support",
+      "limitations": "Pin Australia partition, README commit, release and imagery vintage. November 2026 changes missing height/confidence from -1 to null. Footprints do not supply universal construction material or occupancy.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-MS-AU-LEGACY",
+      "title": "Microsoft legacy AustraliaBuildingFootprints",
+      "url": "https://github.com/microsoft/AustraliaBuildingFootprints",
+      "access": "Public GeoJSON download link verified; no asset downloaded",
+      "license": "ODbL",
+      "cadence": "Legacy release; pin product and imagery dates",
+      "spatial_unit": "Australian building footprint polygons",
+      "limitations": "Distinct product and licence from current Microsoft global footprints. Do not transfer current global CDLA terms to this legacy data.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-OSM-BUILDINGS",
+      "title": "OpenStreetMap data copyright and licence",
+      "url": "https://www.openstreetmap.org/copyright",
+      "access": "Open data; extract source/version admission required",
+      "license": "Open Data Commons Open Database License (ODbL)",
+      "cadence": "Continuously edited; freeze extract timestamp",
+      "spatial_unit": "Building polygons and optional volunteered attributes",
+      "limitations": "Completeness varies; missing material tags mean unknown. Attribution and relevant share-alike/database obligations apply.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-00",
+        "TRACK-02",
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-GEOSCAPE",
+      "title": "Geoscape dataset discovery and licensed download rules",
+      "url": "https://api-docs.geoscape.com.au/guides/datasets/finding-datasets",
+      "access": "Catalogue can be searched; download requires agreement covering product, region and release",
+      "license": "Agreement-specific; not assumed open data",
+      "cadence": "Product release dependent, commonly quarterly",
+      "spatial_unit": "Building footprints with optional height, roof and facade products",
+      "limitations": "Optional enhancement only; no new spend or credentials. Visible catalogue entries do not establish download or redistribution rights. Product guide: https://docs.geoscape.com.au/en/stable/buildings.html .",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-ABS-STRD",
+      "title": "ABS 2021 Census dwelling structure dictionary",
+      "url": "https://www.abs.gov.au/census/guide-census-data/census-dictionary/2021/variables-topic/housing/dwelling-structure-strd",
+      "access": "Public dictionary verified; actual Census asset is a shared foundation source",
+      "license": "Apply actual ABS Census asset licence recorded by TRACK-00",
+      "cadence": "Census cycle",
+      "spatial_unit": "Dwelling structure categories aggregated at available Census geographies",
+      "limitations": "STRD does not measure wall/roof/glazing construction materials. Separate-house storeys are not recorded. Do not infer attenuation class from dwelling form.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G05-ITU2109",
+      "title": "ITU-R P.2109-2 prediction of building entry loss",
+      "url": "https://www.itu.int/rec/R-REC-P.2109-2-202308-I/en",
+      "access": "Freely readable recommendation; current version verified",
+      "license": "ITU publication rights; model reference, not a redistributable Australian dataset",
+      "cadence": "Recommendation August 2023 in force; version explicitly pinned",
+      "spatial_unit": "Statistical RF building-entry-loss model",
+      "limitations": "Traditional/thermally-efficient material class cannot be inferred solely from age, storeys or dwelling type. RF loss is not proof of uplink/RTT performance.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-05"
+      ]
+    },
+    {
+      "id": "SRC-G06-PHIDU",
+      "title": "PHIDU Social Health Atlas workbooks",
+      "url": "https://phidu.torrens.edu.au/social-health-atlases/data",
+      "access": "Public Excel workbooks and archive links verified; no data downloaded",
+      "license": "CC BY-NC-SA 3.0 AU; non-commercial and share-alike restrictions",
+      "cadence": "Indicator-specific releases and reference windows",
+      "spatial_unit": "PHA, LGA and PHN for whole population; IARE for Indigenous products",
+      "limitations": "Source: https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content . Archives are not guaranteed annual comparable panels. Preserve window, boundary, standardisation and suppression metadata.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-PHIDU-ARCHIVE",
+      "title": "PHIDU historical Social Health Atlas releases",
+      "url": "https://phidu.torrens.edu.au/social-health-atlases/data-archive/data-archive-social-health-atlases-of-australia",
+      "access": "Official archive indexed and linked from current workbooks; individual historical assets not downloaded",
+      "license": "CC BY-NC-SA 3.0 AU subject to resource-specific notices",
+      "cadence": "Historical release snapshots, indicator dependent",
+      "spatial_unit": "Release-specific PHA/LGA/PHN and other supported geographies",
+      "limitations": "Outcome periods may overlap and boundaries or definitions may differ. Release date cannot replace observation window.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-PHIDU-INDIGENOUS",
+      "title": "PHIDU Aboriginal and Torres Strait Islander Atlas notes",
+      "url": "https://phidu.torrens.edu.au/current/data/atsi-sha/notes/phidu_atsi_data_sources_notes.pdf",
+      "access": "Public source/technical-notes PDF read",
+      "license": "CC BY-NC-SA 3.0 AU",
+      "cadence": "Indicator-specific periods; observed notes identify PPH availability gaps",
+      "spatial_unit": "IARE, PHN, inequality/remoteness groups; some Queensland IAREs combined",
+      "limitations": "Observed p73 retains PPH 2017/18–2020/21 while 2019/20–2022/23 unavailable. Recheck actual selected release. Counts and some regional products suppressed; no verified ILOC outcome series.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-AIHW-PPH",
+      "title": "AIHW PPH by small geographic areas 2017–18 to 2023–24",
+      "url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data",
+      "access": "Public report and data landing verified; exact workbook asset not exposed by textual extraction",
+      "license": "AIHW default CC BY 4.0, subject to separate resource-specific terms",
+      "cadence": "Annual outcomes 2017/18–2023/24; report released 25 February 2026",
+      "spatial_unit": "SA3, PHN, Remoteness Areas and SEIFA IRSD groups",
+      "limitations": "No fine-area relabeling. Counts 1–4 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-AIHW-DEATHS",
+      "title": "AIHW Deaths in Australia",
+      "url": "https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia/data",
+      "access": "Public report/data landing verified; actual data asset remains an implementation admission step",
+      "license": "AIHW default CC BY 4.0, subject to separate resource-specific terms",
+      "cadence": "Latest observed report June 2026; deaths through 2024, some subgroup multi-year windows",
+      "spatial_unit": "National and priority-population summaries; assess each table's actual support",
+      "limitations": "This source does not by itself establish a stable annual local-area avoidable-mortality panel. Overlapping windows must not become independent annual observations.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-MBS-COLLECTION",
+      "title": "Department of Health Medicare statistics collection",
+      "url": "https://www.health.gov.au/resources/collections/medicare-statistics-collection",
+      "access": "Public Excel links and explanatory notes verified",
+      "license": "Record each selected workbook's licence and third-party exceptions at admission",
+      "cadence": "Quarterly, financial-year, year-to-date and rolling-year tables; restructured September 2026",
+      "spatial_unit": "Varies by table; SA3/PHN totals and state/MMM service-type tables are advertised",
+      "limitations": "Complete video/phone/in-person by SA3/PHN is unverified. Preserve MBS item-set version and services versus people denominator; billing-policy changes confound trends.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-MBS-GP",
+      "title": "Medicare GP Non-Referred Attendance statistics",
+      "url": "https://www.health.gov.au/resources/publications/medicare-statistics-gp-non-referred-attendance-statistics?language=en",
+      "access": "Public workbook landing and link verified; contents not ingested",
+      "license": "Check actual selected workbook terms",
+      "cadence": "Quarterly through September 2026; financial years through 2025/26 in observed release",
+      "spatial_unit": "Advertised dimensions include PHN and SA3",
+      "limitations": "Separate dimensions do not prove every cross-tab exists. Service-type companion page advertises state and MMM: https://www.health.gov.au/resources/publications/medicare-statistics-primary-care-service-type-statistics?language=en .",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "SRC-G06-MBS-GEOGRAPHY",
+      "title": "AIHW Medicare local-area geographic allocation",
+      "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/geography",
+      "access": "Public technical notes verified",
+      "license": "AIHW default CC BY 4.0, subject to resource-specific exceptions",
+      "cadence": "Release-specific technical method",
+      "spatial_unit": "Medicare enrolment postcode allocated to PHN/SA3 using population concordance",
+      "limitations": "Patient enrolment address may not be current residence and is not provider service location. Invalid/missing locations remain in national totals, not assigned local records.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-02",
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "METHOD-G06-CS",
+      "title": "Callaway and Sant'Anna: Difference-in-Differences with Multiple Time Periods",
+      "url": "https://arxiv.org/abs/1803.09015",
+      "access": "Primary author paper available",
+      "license": "Methodological citation; no wholesale redistribution assumed",
+      "cadence": "Published method; DOI 10.1016/j.jeconom.2020.12.001",
+      "spatial_unit": "Group-time treatment-effect estimand",
+      "limitations": "Identification relies on stated assumptions, valid comparison groups and adequate support. Established local implementation should be qualified against synthetic known effects.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    },
+    {
+      "id": "METHOD-G06-SA",
+      "title": "Sun and Abraham: Event studies with heterogeneous treatment effects",
+      "url": "https://arxiv.org/abs/1804.05785",
+      "access": "Primary author paper read",
+      "license": "Methodological citation; no wholesale redistribution assumed",
+      "cadence": "Published method; DOI 10.1016/j.jeconom.2020.09.006",
+      "spatial_unit": "Staggered-treatment event-study estimand",
+      "limitations": "Naive two-way fixed-effects event-study leads/lags can be contaminated by heterogeneous treatment effects. Method choice does not remove confounding or establish parallel trends.",
+      "reviewed_date": "2026-12-14",
+      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "track_ids": [
+        "TRACK-06"
+      ]
+    }
+  ],
+  "analytical_assets_acquired_definition": "Seven ABS/MMM input files, five bounded ACCC/RRL/MBSP input files, and one bounded OSM extract; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
+  "qualified_source_families": 9,
+  "national_completeness_qualified": false,
+  "completion_evidence": "verification/track-00-completion.json"
+}

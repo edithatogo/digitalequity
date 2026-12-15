@@ -1,0 +1,10 @@
+funded_site_id,event,date,date_precision,interval_start,interval_end,evidence_url
+SYN-01,award,2020-01-02,day,,,urn:dhe:synthetic:event-evidence
+SYN-02,award,2020-01-02,day,,,urn:dhe:synthetic:event-evidence
+SYN-03,award,2020-01-02,day,,,urn:dhe:synthetic:event-evidence
+SYN-04,award,2020-01-02,day,,,urn:dhe:synthetic:event-evidence
+SYN-02,construction,2021-04-16,day,,,urn:dhe:synthetic:event-evidence
+SYN-03,commissioned,2022-10-05,day,,,urn:dhe:synthetic:event-evidence
+SYN-03,service_start,2022-11,month,,,urn:dhe:synthetic:event-evidence
+SYN-04,commissioned,2022-06-15,day,,,urn:dhe:synthetic:event-evidence
+SYN-04,service_start,2022-06-15,day,,,urn:dhe:synthetic:event-evidence

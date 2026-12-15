@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "gate_id": "GATE-ARCH-01",
+  "status": "approved",
+  "user_date": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "recorded_at_utc": "2026-12-14T14:40:28.509839+00:00",
+  "accepted_architecture_commit": "dd047acd3d9a2355d76da058bbce307ea3c48ce9",
+  "evidence": {
+    "source": "Current user message",
+    "text": "Proceed with your recommendations."
+  },
+  "accepted_decisions": {
+    "runtime": "Rust CLI orchestration with local DuckDB/GDAL and qualified local statistical adapters where justified",
+    "canonical_crs": "EPSG:7844",
+    "area_crs": "EPSG:9473",
+    "compatibility_crs": "EPSG:3577 only as explicitly transformed GDA94 derivative",
+    "first_validation_geography": "Queensland / Far North Queensland, national contracts retained",
+    "repository_destination": "local only",
+    "evidence_policy": "source-native support, explicit missingness, lawful admission and estimability checks"
+  },
+  "first_implementation_slice": "TRACK-00-PR-1",
+  "remote_publication_authorized": false
+}

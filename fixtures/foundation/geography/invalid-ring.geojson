@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::9473"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "bad",
+        "name": "Synthetic bad"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                0,
+                -3000000
+              ],
+              [
+                100,
+                -2999900
+              ],
+              [
+                100,
+                -3000000
+              ],
+              [
+                0,
+                -2999900
+              ],
+              [
+                0,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

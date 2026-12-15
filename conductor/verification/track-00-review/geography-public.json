@@ -1,0 +1,71 @@
+{
+  "status": "passed",
+  "scope": "bounded public native PR3-5 qualification, Brinsmead Queensland",
+  "binary_sha256": "06bfaa30f6789f68d5d6a1c0b46ff57534f296e08aac291d1612672c600f21b5",
+  "runtime_sha256": "c7254d14be16ff34297515f08350c361551631f91931279641193c38dd687f69",
+  "cases": [
+    {
+      "case": "public_abs_geography",
+      "status": "passed",
+      "detail": {
+        "SA2_rows": 1,
+        "SA1_rows": 14,
+        "MB_rows": 2,
+        "canonical_crs": "EPSG:7844"
+      }
+    },
+    {
+      "case": "public_mb_counts",
+      "status": "passed",
+      "detail": {
+        "30182690000": 94,
+        "30184210000": 0
+      }
+    },
+    {
+      "case": "public_gcp_native_values",
+      "status": "passed",
+      "detail": {
+        "usual_residents": 5537,
+        "age65plus": 656,
+        "assistance": 202,
+        "one_or_more_conditions": 1292,
+        "older_living_alone": 112,
+        "private_dwelling_denominator": 5265
+      }
+    },
+    {
+      "case": "public_seifa",
+      "status": "passed",
+      "detail": {
+        "irsd_score": 1059.603666,
+        "national_decile": 8,
+        "state_decile": 9
+      }
+    },
+    {
+      "case": "public_mmm",
+      "status": "passed",
+      "detail": {
+        "SA1_rows": 14,
+        "class": "2",
+        "label": "Regional centres",
+        "geography": "ASGS2021",
+        "classification": "MMM2023"
+      }
+    },
+    {
+      "case": "public_exact_crosswalk_allocation",
+      "status": "passed",
+      "detail": {
+        "allocated_population": 93.99999999999996,
+        "assumption": "uniform population within source polygons; this allocation does not add demographic resolution",
+        "rounding": "none; fractional residents remain estimates",
+        "source_population": 94,
+        "uncovered_population": 4.1744385725905886e-14,
+        "zero_population_sources": 1
+      }
+    }
+  ],
+  "limitations": "Only one SA2, fourteen SA1s and two MBs. PHN/PHA/ADII real provider assets remain unacquired; native canonical receipt interface qualified with synthetic records."
+}

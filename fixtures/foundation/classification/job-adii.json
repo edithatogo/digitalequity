@@ -1,0 +1,49 @@
+{
+  "operation": "classification",
+  "assets": [
+    {
+      "role": "classification",
+      "path": "adii-native.json",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "adii",
+        "source_id": "SYNTHETIC_FOUNDATION",
+        "publisher": "Synthetic fixture authors",
+        "landing_url": "https://example.invalid/synthetic-foundation",
+        "asset_uri": "urn:dhe:synthetic:adii",
+        "release_label": "adii",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": null,
+        "observed_start": null,
+        "observed_end": null,
+        "reference_period": "2024",
+        "period_type": "calendar_year",
+        "date_precision": "year",
+        "sha256": "a9bcacaa9cbe279ee6a2156f3758842d397245c984d5c22873c14fec6eeb740c",
+        "source_crs": null,
+        "native_geography": "SA2:ASGS2021",
+        "native_resolution": "synthetic exact support",
+        "licence_name": "Synthetic fixture permission",
+        "licence_url": "https://example.invalid/synthetic-permission",
+        "terms_sha256": "d1b948265942f2bdce6ac8562a102d8bd5db1d93640e93b2e93a67d0886ce9ae",
+        "attribution": "Synthetic fixture authors; entirely synthetic data",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Reviewed synthetic bytes and attached permission notice",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "https://example.invalid/synthetic-foundation",
+        "limitations": "Synthetic qualification only. No estimate of real populations, geography or service quality."
+      }
+    }
+  ],
+  "parameters": {
+    "dataset": "canonical",
+    "native_area_type": "SA2",
+    "geography_version": "ASGS2021",
+    "table": "covariate"
+  },
+  "dependencies": []
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "schema_version": "0.1.0",
+    "source_release_id": "fixture_source_v1",
+    "run_id": null,
+    "area_type": "MB",
+    "area_code": "00123",
+    "geography_version": "ASGS2021",
+    "area_name": "Repeated synthetic area name",
+    "valid_from": "2026-01-01",
+    "valid_to": "2026-07-01",
+    "publisher": "Synthetic fixture publisher",
+    "boundary_version": "synthetic-boundary-v1",
+    "is_spatial": true,
+    "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+  },
+  {
+    "schema_version": "0.1.0",
+    "source_release_id": "fixture_source_v1",
+    "run_id": null,
+    "area_type": "MB",
+    "area_code": "00123",
+    "geography_version": "ASGS2026",
+    "area_name": "Repeated synthetic area name",
+    "valid_from": "2026-07-01",
+    "valid_to": null,
+    "publisher": "Synthetic fixture publisher",
+    "boundary_version": "synthetic-boundary-v1",
+    "is_spatial": true,
+    "geometry": "010600000001000000010300000001000000050000000000000000c062400000000000003ec0e17a14ae47c162400000000000003ec0e17a14ae47c162403d0ad7a370fd3dc00000000000c062403d0ad7a370fd3dc00000000000c062400000000000003ec0"
+  }
+]

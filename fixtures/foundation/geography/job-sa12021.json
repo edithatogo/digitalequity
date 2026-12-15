@@ -1,0 +1,62 @@
+{
+  "operation": "abs-boundaries",
+  "assets": [
+    {
+      "role": "boundaries",
+      "path": "boundaries-2021.geojson",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "sa12021",
+        "source_id": "SYNTHETIC_FOUNDATION",
+        "publisher": "Synthetic fixture authors",
+        "landing_url": "https://example.invalid/synthetic-foundation",
+        "asset_uri": "urn:dhe:synthetic:sa12021",
+        "release_label": "sa12021",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": null,
+        "observed_start": null,
+        "observed_end": null,
+        "reference_period": "2021",
+        "period_type": "calendar_year",
+        "date_precision": "year",
+        "sha256": "64f214f50e2a2019349aa9e2bb85ef283b3ad7e097bcf4a897e176652331460b",
+        "source_crs": "EPSG:9473",
+        "native_geography": "SA1:ASGS2021",
+        "native_resolution": "synthetic exact support",
+        "licence_name": "Synthetic fixture permission",
+        "licence_url": "https://example.invalid/synthetic-permission",
+        "terms_sha256": "d1b948265942f2bdce6ac8562a102d8bd5db1d93640e93b2e93a67d0886ce9ae",
+        "attribution": "Synthetic fixture authors; entirely synthetic data",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Reviewed synthetic bytes and attached permission notice",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "https://example.invalid/synthetic-foundation",
+        "limitations": "Synthetic qualification only. No estimate of real populations, geography or service quality."
+      }
+    }
+  ],
+  "parameters": {
+    "layer": "boundaries-2021",
+    "code_column": "code",
+    "name_column": "name",
+    "valid_from": "2021-07-01",
+    "valid_to": null,
+    "area_type": "SA1",
+    "geography_version": "ASGS2021",
+    "codes": [
+      "00000000001",
+      "00000000002",
+      "00000000003",
+      "00000000004",
+      "00000000005",
+      "00000000006",
+      "00000000007"
+    ],
+    "nonspatial_codes": []
+  },
+  "dependencies": []
+}

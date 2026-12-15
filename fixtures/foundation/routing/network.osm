@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<osm version="0.6" generator="dhe-authored-synthetic-fixture">
+  <bounds minlat="-17" minlon="145" maxlat="-16.9" maxlon="145.22"/>
+  <node id="1" version="1" lat="-17" lon="145"/>
+  <node id="2" version="1" lat="-17" lon="145.01"/>
+  <node id="3" version="1" lat="-17" lon="145.02"/>
+  <node id="4" version="1" lat="-16.99" lon="145.01"/>
+  <node id="5" version="1" lat="-17" lon="145.03"/>
+  <node id="6" version="1" lat="-16.9" lon="145.10"/>
+  <node id="7" version="1" lat="-16.9" lon="145.11"/>
+  <node id="8" version="1" lat="-17" lon="145.20"/>
+  <node id="9" version="1" lat="-17" lon="145.21"/>
+  <node id="10" version="1" lat="-17" lon="145.22"/>
+  <node id="11" version="1" lat="-16.99" lon="145.21"/>
+  <way id="101" version="1">
+    <nd ref="1"/><nd ref="2"/>
+    <tag k="highway" v="residential"/><tag k="name" v="Synthetic short west"/>
+    <tag k="dhe:duration_s" v="600"/><tag k="surface" v="asphalt"/>
+  </way>
+  <way id="102" version="1">
+    <nd ref="2"/><nd ref="3"/>
+    <tag k="highway" v="residential"/><tag k="name" v="Synthetic short east"/>
+    <tag k="dhe:duration_s" v="600"/><tag k="surface" v="asphalt"/>
+  </way>
+  <way id="103" version="1">
+    <nd ref="1"/><nd ref="4"/>
+    <tag k="highway" v="residential"/><tag k="name" v="Synthetic detour west"/>
+    <tag k="dhe:duration_s" v="1200"/><tag k="surface" v="gravel"/>
+  </way>
+  <way id="104" version="1">
+    <nd ref="4"/><nd ref="3"/>
+    <tag k="highway" v="residential"/><tag k="name" v="Synthetic detour east"/>
+    <tag k="dhe:duration_s" v="1200"/><tag k="surface" v="gravel"/>
+  </way>
+  <way id="105" version="1">
+    <nd ref="3"/><nd ref="5"/>
+    <tag k="highway" v="residential"/><tag k="oneway" v="yes"/>
+    <tag k="name" v="Synthetic one-way spur"/><tag k="dhe:duration_s" v="300"/>
+  </way>
+  <way id="106" version="1">
+    <nd ref="6"/><nd ref="7"/>
+    <tag k="highway" v="residential"/><tag k="name" v="Synthetic disconnected island"/>
+    <tag k="dhe:duration_s" v="600"/>
+  </way>
+  <way id="107" version="1">
+    <nd ref="8"/><nd ref="9"/>
+    <tag k="highway" v="residential"/><tag k="oneway" v="yes"/>
+    <tag k="name" v="Synthetic restricted-turn approach"/><tag k="dhe:duration_s" v="300"/>
+  </way>
+  <way id="108" version="1">
+    <nd ref="9"/><nd ref="10"/>
+    <tag k="highway" v="residential"/><tag k="oneway" v="yes"/>
+    <tag k="name" v="Synthetic prohibited straight turn"/><tag k="dhe:duration_s" v="300"/>
+  </way>
+  <way id="109" version="1">
+    <nd ref="9"/><nd ref="11"/>
+    <tag k="highway" v="residential"/><tag k="oneway" v="yes"/>
+    <tag k="name" v="Synthetic permitted turn detour west"/><tag k="dhe:duration_s" v="600"/>
+  </way>
+  <way id="110" version="1">
+    <nd ref="11"/><nd ref="10"/>
+    <tag k="highway" v="residential"/><tag k="oneway" v="yes"/>
+    <tag k="name" v="Synthetic permitted turn detour east"/><tag k="dhe:duration_s" v="600"/>
+  </way>
+  <way id="999" version="1">
+    <nd ref="1"/><nd ref="3"/>
+    <tag k="highway" v="residential"/><tag k="access" v="no"/>
+    <tag k="name" v="Synthetic prohibited tempting shortcut"/><tag k="dhe:duration_s" v="60"/>
+  </way>
+  <relation id="201" version="1">
+    <member type="way" ref="107" role="from"/>
+    <member type="node" ref="9" role="via"/>
+    <member type="way" ref="108" role="to"/>
+    <tag k="type" v="restriction"/><tag k="restriction" v="no_straight_on"/>
+  </relation>
+</osm>

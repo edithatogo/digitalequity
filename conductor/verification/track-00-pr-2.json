@@ -1,0 +1,28 @@
+{
+  "slice_id": "TRACK-00-PR-2",
+  "title": "Local runner and provenance validation",
+  "status": "passed",
+  "completion_date_local": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "implementation_commit": "fb0c8464c9a0c82d6d67744bdd254dedfb26d4f9",
+  "executable_sha256": "0ad4f9edec8e40ed0161a0d14da13891c9d841e20d6eecd4ba4ae72db27b52e5",
+  "contract_version": "0.1.0",
+  "local_only": true,
+  "evidence": [
+    {
+      "path": "track-00/runtime.json",
+      "sha256": "91446da4db1b8314f47c5366a8322f7654229e60ee6748cc10d9693f1fe96cd5",
+      "retained_artifact_path": "pr2.json"
+    },
+    {
+      "path": "track-00/independent-review.json",
+      "sha256": "a8722ca1f88e737d15640d4c944aa04d9aa6ede83f3fba9df7a9193b2994c0c4",
+      "retained_artifact_path": "runtime-review/review-summary.json"
+    }
+  ],
+  "limits": [
+    "Qualified enforced offline runtime is Linux x86_64; macOS and Windows remain unqualified and fail closed.",
+    "Native dependencies must be provisioned and pinned before analysis."
+  ],
+  "review": "Source-family known answers plus independent runtime review; no unresolved material finding within the qualified bounded scope."
+}

@@ -1,0 +1,88 @@
+[
+  {
+    "name": "rust-format",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "fmt",
+      "--all",
+      "--",
+      "--check"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "log": "rust-format.txt"
+  },
+  {
+    "name": "clippy",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "clippy",
+      "--locked",
+      "--offline",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "log": "clippy.txt"
+  },
+  {
+    "name": "rust-units",
+    "command": [
+      "/home/agent/.cargo/bin/cargo",
+      "test",
+      "--locked",
+      "--offline",
+      "--lib"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "log": "rust-units.txt"
+  },
+  {
+    "name": "python-contracts",
+    "command": [
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_contracts.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "log": "python-contracts.txt"
+  },
+  {
+    "name": "python-spatial",
+    "command": [
+      "/usr/bin/python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_spatial_fixtures.py",
+      "-v"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "log": "python-spatial.txt"
+  },
+  {
+    "name": "rust-contract-parity",
+    "command": [
+      "python",
+      "tools/check_rust_contracts.py"
+    ],
+    "exit_code": 0,
+    "status": "passed",
+    "log": "rust-contract-parity.txt"
+  }
+]

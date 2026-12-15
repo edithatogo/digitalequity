@@ -1,0 +1,1084 @@
+# Source register
+
+**96 source, policy, specification and method references.** The architecture register was established on 14 December 2026. On 15 December, Track 00 qualified 13 admitted analytical input files across nine source families. National completeness and the six analytical tracks remain unqualified.
+
+Exact asset and archived-terms hashes, bounded results, deferred inputs and downstream PR IDs are in the [source availability receipt](./verification/track-00-source-availability.json). The [machine-readable register](./sources.json) preserves source-specific access, rights and review scope. Public access is not a common data licence. Unchanged entries retain their original metadata-only verification scope.
+
+## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
+
+Primary source: [ABS ASGS Edition 3 digital boundaries](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files)
+
+- **Access:** public_download
+- **Licence / terms:** CC BY 4.0 subject to product exceptions
+- **Cadence:** Five-year edition; annual updates to some non-ABS structures
+- **Native support:** MB, SA1-SA4, LGA, IARE, ILOC
+- **Availability:** bounded_public_asset_qualified
+- **Limits:** No national geometry-completeness claim. Only the selected codes were analysed. No real ASGS2026 asset, GDA94/datum-grid operation, LGA/IARE/ILOC/SA3/SA4 source or official correspondence file was qualified. Crosswalks use native exact area intersections with explicit residuals; they are not an independently released ABS population correspondence.
+- **Verification:** Actual national ASGS2021 GDA2020 Shapefile ZIP bytes and embedded terms metadata admitted; bounded native import of two Mesh Blocks, fourteen SA1s and one Brinsmead SA2. Canonical output EPSG:7844; exact crosswalk area EPSG:9473.
+
+## ABS_ASGS2026 — ABS ASGS Edition 4 digital boundaries
+
+Primary source: [ABS ASGS Edition 4 digital boundaries](https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-4-july-2026-june-2031/access-and-downloads/digital-boundary-files)
+
+- **Access:** public_download
+- **Licence / terms:** CC BY 4.0 subject to product exceptions
+- **Cadence:** Progressive 2026-2030 releases
+- **Native support:** Published 2026 structures
+- **Availability:** optional_real_asset_deferred
+- **Limits:** No actual ASGS2026 boundary or official 2021-to-2026 correspondence file was admitted. Public metadata availability is not qualification of real bytes.
+- **Verification:** Synthetic two-vintage geography/crosswalk fixture qualified full versioned keys and missing-vintage rejection.
+
+## ABS_COUNTS2021 — 2021 Census Mesh Block counts
+
+Primary source: [2021 Census Mesh Block counts](https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/latest-release)
+
+- **Access:** public_download
+- **Licence / terms:** CC BY 4.0 subject to product exceptions
+- **Cadence:** Census cycle
+- **Native support:** Mesh Block usual residents and dwellings
+- **Availability:** bounded_public_asset_qualified
+- **Limits:** Two-MB check only; does not represent the full SA2 population. Counts are publisher usual-resident/dwelling observations with perturbation, not household coordinates. Area allocation conserves the sampled 94 residents within floating-point tolerance, assumes uniform population within source polygons, and retains uncovered mass without rounding.
+- **Verification:** Actual 2021 Mesh Block Counts XLSX admitted. Queensland Table 3/Table 3.1 mapping qualified for MB 30182690000 (94 residents) and MB 30184210000 (observed zero).
+
+## ABS_DATAPACKS — ABS Census DataPacks
+
+Primary source: [ABS Census DataPacks](https://www.abs.gov.au/census/find-census-data/datapacks)
+
+- **Access:** public_download
+- **Licence / terms:** CC BY 4.0 subject to product exceptions
+- **Cadence:** Census cycle
+- **Native support:** SA1 and coarser released geographies
+- **Availability:** bounded_public_asset_qualified
+- **Limits:** One SA2 in one state release; no national or every-table qualification. Published total population 5537, age 65+ 656, assistance 202, one-or-more long-term conditions 1292, older living alone 112; G27 denominator 5265 persons in occupied private dwellings is kept separate from G01 population. Not-stated category counts remain observed counts; overlapping diagnosis counts are not summed; perturbed components are not forced to match totals.
+- **Verification:** Actual 2021 Queensland SA2 General Community Profile ZIP admitted. G01/G18/G20A/G20B/G27B mappings qualified for Brinsmead SA2 306011138.
+
+## ABS_SEIFA2021 — ABS SEIFA 2021 methodology
+
+Primary source: [ABS SEIFA 2021 methodology](https://www.abs.gov.au/methodologies/socio-economic-indexes-areas-seifa-australia-methodology/2021)
+
+- **Access:** public_download
+- **Licence / terms:** CC BY 4.0 subject to product exceptions
+- **Cadence:** Census cycle
+- **Native support:** SA1/SA2/LGA/SAL/POA
+- **Availability:** bounded_public_asset_qualified
+- **Limits:** IRSD/SA2 mapping only; no claim for every SEIFA index or geography. Table 6 exclusion handling and missing deciles were qualified with synthetic source-format fixtures; a genuine excluded-area case was not included in the public bounded sample. Area scores and ranks are contextual measures, not individual characteristics. National/state deciles remain separate and are not averaged or re-ranked.
+- **Verification:** Actual SEIFA2021 SA2 XLSX admitted. Brinsmead IRSD score 1059.603666, national decile 8 and state decile 9 reproduced from Table 2.
+
+## ABS_2026_RELEASE — 2026 Census release plan
+
+Primary source: [2026 Census release plan](https://www.abs.gov.au/statistics/research/2026-census-topics-and-data-release-plan)
+
+- **Access:** public_metadata
+- **Licence / terms:** ABS website terms
+- **Cadence:** Schedule updates
+- **Native support:** National schedule
+- **Limits:** First data June 2027; SEIFA from 2028.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ABS_DATA_API — ABS Data API user guide
+
+Primary source: [ABS Data API user guide](https://www.abs.gov.au/statistics/application-programming-interfaces-apis/data-api-user-guide)
+
+- **Access:** public_api
+- **Licence / terms:** ABS terms and product exceptions
+- **Cadence:** Dataflow-specific; beta
+- **Native support:** Dataflow-specific
+- **Limits:** Current base https://data.api.abs.gov.au/rest/; discover dataflow and DSD before constructing queries; no API key required since November 2024.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ABS_LICENSE — ABS copyright and exceptions
+
+Primary source: [ABS copyright and exceptions](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer)
+
+- **Access:** public_metadata
+- **Licence / terms:** CC BY 4.0 with explicit exceptions
+- **Cadence:** Policy updates
+- **Native support:** Not applicable
+- **Limits:** Microdata and third-party exceptions; per-product notices prevail.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ADII — Australian Digital Inclusion Index reports
+
+Primary source: [Australian Digital Inclusion Index reports](https://digitalinclusionindex.org.au/download-reports/)
+
+- **Access:** public_dashboard_download
+- **Licence / terms:** CC BY-NC-SA 4.0 on current dashboard; verify extract
+- **Cadence:** Survey/report waves
+- **Native support:** Actual survey cells, not assumed SA1
+- **Availability:** provider_adapter_deferred
+- **Limits:** No empirical ADII extract admitted. The synthetic SA2 example does not establish ADII publication geography. Need actual survey-cell support, wave/instrument definitions, uncertainty and per-asset CC BY-NC-SA 4.0 terms.
+- **Verification:** Native-support canonical covariate receipt interface; synthetic score 65.5 at declared SA2 support retained, unsupported SA1 output and caller support relabelling rejected.
+
+## ADII_DASHBOARD — ADII Total Index dashboard
+
+Primary source: [ADII Total Index dashboard](https://dashboard.digitalinclusionindex.org.au/Total.aspx)
+
+- **Access:** public_dashboard_download
+- **Licence / terms:** CC BY-NC-SA 4.0
+- **Cadence:** Survey waves; current display 2024
+- **Native support:** Published demographic/geographic cells
+- **Limits:** Export files for local computation; unknown sample support preserved.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## PHIDU_GEOGRAPHY — PHIDU geographical structures
+
+Primary source: [PHIDU geographical structures](https://phidu.torrens.edu.au/help-and-information/help-guides-and-faq/geographical-structures)
+
+- **Access:** public_metadata
+- **Licence / terms:** PHIDU per-asset CC BY-NC-SA 3.0 AU assessment
+- **Cadence:** Release-specific
+- **Native support:** PHA, PHN, LGA, IARE
+- **Availability:** provider_adapter_deferred
+- **Limits:** No real PHA or PHIDU data asset was acquired. Preserve source-specific CC BY-NC-SA 3.0 AU assessment, attribution, geography/concordance version and redistribution restrictions.
+- **Verification:** Validated canonical local receipt interface; synthetic nonnested PHA fractions 0.4/0.6 passed.
+
+## GEOPARQUET11 — GeoParquet 1.1.0 specification
+
+Primary source: [GeoParquet 1.1.0 specification](https://geoparquet.org/releases/v1.1.0/)
+
+- **Access:** public_specification
+- **Licence / terms:** Reference only
+- **Cadence:** Versioned
+- **Native support:** Vector geometry/metadata
+- **Limits:** Explicit PROJJSON and WKB; no missing-CRS default for GDA2020; .parquet filenames.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## DUCKDB_SPATIAL — DuckDB Spatial documentation
+
+Primary source: [DuckDB Spatial documentation](https://duckdb.org/docs/2.0/core_extensions/spatial/overview)
+
+- **Access:** public_documentation
+- **Licence / terms:** Verify dependency licences at pinning
+- **Cadence:** Versioned
+- **Native support:** Local engine
+- **Limits:** No version installed; pin compatible extension artifacts before offline runs.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## PROJ_ALBERS — PROJ Albers Equal Area
+
+Primary source: [PROJ Albers Equal Area](https://proj.org/en/stable/operations/projections/aea.html)
+
+- **Access:** public_documentation
+- **Licence / terms:** Reference only
+- **Cadence:** Versioned
+- **Native support:** Projection
+- **Limits:** Equal-area does not guarantee distance accuracy.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GDA2020_MANUAL — ICSM GDA2020 technical manual
+
+Primary source: [ICSM GDA2020 technical manual](https://www.icsm.gov.au/sites/default/files/GDA2020TechnicalManualV1.1.1.pdf)
+
+- **Access:** public_documentation
+- **Licence / terms:** Check reference notice before redistribution
+- **Cadence:** Version 1.1.1
+- **Native support:** Datum
+- **Limits:** EPSG7844 GDA2020; record transform operation and grids.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GA_ALBERS3577 — GA DEA Coastlines CRS metadata
+
+Primary source: [GA DEA Coastlines CRS metadata](https://knowledge.dea.ga.gov.au/data/product/dea-coastlines/)
+
+- **Access:** public_metadata
+- **Licence / terms:** CRS reference only; no dataset ingestion planned
+- **Cadence:** Versioned
+- **Native support:** EPSG3577
+- **Limits:** GDA94 Australian Albers, not GDA2020.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GA_ALBERS9473 — GA metadata confirming GDA2020 Australian Albers
+
+Primary source: [GA metadata confirming GDA2020 Australian Albers](https://ecat.ga.gov.au/geonetwork/srv/api/records/fbf3327c-1b47-4690-b3c8-ed81072ba639?language=eng)
+
+- **Access:** public_metadata
+- **Licence / terms:** CRS reference only; no radiometric data ingestion
+- **Cadence:** 2026 metadata
+- **Native support:** EPSG9473
+- **Limits:** Approved area CRS on 15 December 2026; actual runtime and transform qualification remain slice-specific.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## H3_REGIONS — H3 region functions
+
+Primary source: [H3 region functions](https://h3geo.org/docs/api/regions/)
+
+- **Access:** public_documentation
+- **Licence / terms:** Apache 2.0 software; reference only
+- **Cadence:** Versioned
+- **Native support:** Hexagonal index
+- **Limits:** Default centre containment is insufficient for exact polygon intersection; use conservative candidates and exact geometry.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ACMA_MAP_STANDARD — Telecommunications (Mobile Network Coverage Maps) Industry Standard 2026, F2026L00381
+
+Primary source: [Telecommunications (Mobile Network Coverage Maps) Industry Standard 2026, F2026L00381](https://www.legislation.gov.au/F2026L00381/asmade/2026-03-31/text/original/epub/OEBPS/document_1/document_1.html)
+
+- **Access:** Public legal specification; carrier geospatial extraction is conditional, not universally open
+- **Licence / terms:** Instrument is a reference; no carrier dataset reuse licence established by public map requirement
+- **Cadence:** Maps reviewed at least every three months and updated when changes are known
+- **Native support:** 100 m model grid; outdoor 4G/5G tiers
+- **Availability:** conditional_provider_asset
+- **Limits:** Formal commencement 1 April 2026; map-publication deadline 30 June 2026. Section 8(6) extraction entitlement is for specified organizations. Tier is predicted signal strength, not measured upload/RTT or indoor performance. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.
+- **Verification:** Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.
+
+## ACMA_MAP_GUIDE — ACMA mobile network coverage maps standard guidance
+
+Primary source: [ACMA mobile network coverage maps standard guidance](https://www.acma.gov.au/mobile-network-coverage-maps-standard)
+
+- **Access:** Public documentation
+- **Licence / terms:** Documentation only; dataset license must be obtained separately
+- **Cadence:** Page updated 30 July 2026; map reviews at least quarterly
+- **Native support:** Outdoor ground-level coverage categories
+- **Availability:** conditional_provider_asset
+- **Limits:** Good, Moderate, Basic and No coverage are predictions; no indoor or in-vehicle service guarantee. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.
+- **Verification:** Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.
+
+## ACCC_MIR — ACCC Mobile Infrastructure Report 2026
+
+Primary source: [ACCC Mobile Infrastructure Report 2026](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026)
+
+- **Access:** Public report and linked data release
+- **Licence / terms:** Resolve each data.gov.au asset's license; do not apply a blanket CC BY 4.0 label
+- **Cadence:** Annual snapshots referenced to 31 January; report published 22 September 2026
+- **Native support:** Carrier/RAT coverage polygons and mobile sites, 2018–2026
+- **Availability:** reference_only
+- **Limits:** January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus–TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.
+- **Verification:** Report remains a primary interpretive reference. This slice acquired a separate January 2025 mirror, not the report 2026 analytical release.
+
+## ACCC_MIR_DATA — ACCC Mobile Infrastructure Report official data release
+
+Primary source: [ACCC Mobile Infrastructure Report official data release](https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release)
+
+- **Access:** Official data.gov.au catalogue; session CKAN retrieval returned 403
+- **Licence / terms:** Per-resource verification required
+- **Cadence:** Annual
+- **Native support:** Site records and historical coverage files
+- **Availability:** deferred_access_or_terms
+- **Limits:** Do not treat this session access failure as universal unavailability. Current resource inventory, exact per-resource terms and latest 2026 asset bytes remain unverified.
+- **Verification:** Primary portal identified; direct CKAN package requests returned 403 in this environment. No data.gov.au analytical asset acquired. The separate admitted January 2025 mirror is recorded under ACCC_2025_REST.
+
+## ACCC_2025_REST — DITRDCSA Mobile Coverages and Sites ACCC January 2025 REST service
+
+Primary source: [DITRDCSA Mobile Coverages and Sites ACCC January 2025 REST service](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer)
+
+- **Access:** Public ArcGIS REST; bounded GeoJSON query acquired and qualified
+- **Licence / terms:** Layer 23 iteminfo explicitly grants CC BY 2.5 Australia; exact terms bytes retained; no blanket licence assignment to other layers
+- **Cadence:** Current mirrored reference January 2025, annual underlying source
+- **Native support:** Carrier coverage polygons and sites
+- **Availability:** bounded_asset_qualified
+- **Limits:** January 2025 carrier-legacy 5G outdoor claim, not ACMA 2026 standardized tiers. OBJECTID 337 qualified; OBJECTID 336 quarantined for native-confirmed ring self-intersection without repair. Domain is nonexhaustive and absence unknown. WGS84 ensemble epoch unknown; qualified operation uncertainty at least 3 m.
+- **Verification:** Exact layer 23 terms, raw GeoJSON bytes, native CRS and geometry, and bounded offline canonical import verified; one admitted positive polygon, no national acquisition.
+
+## CARRIER_TIER_MAPS — Official carrier coverage-map links and publication requirements
+
+Primary source: [Official carrier coverage-map links and publication requirements](https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage)
+
+- **Access:** Public web maps; usable local geospatial extracts conditional
+- **Licence / terms:** No general open download/redistribution right verified
+- **Cadence:** Review at least quarterly under standard
+- **Native support:** Retail/wholesale footprint, RAT and predicted tier
+- **Availability:** conditional_provider_asset
+- **Limits:** Do not scrape proprietary map tiles; obtain a permitted extract. Brand counts are not counts of independent networks or failure domains. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.
+- **Verification:** Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.
+
+## TELSTRA_WHOLESALE_MAP — Telstra Wholesale standardized mobile coverage map
+
+Primary source: [Telstra Wholesale standardized mobile coverage map](https://www.telstrawholesale.com.au/products/mobiles/coverage.html)
+
+- **Access:** Public map/documentation; bulk extract not verified
+- **Licence / terms:** Conditional carrier terms
+- **Cadence:** At least quarterly review under standard
+- **Native support:** Wholesale footprint, 4G/5G and tier
+- **Limits:** Wholesale footprint uses part of the parent network; cannot assume equality with full Telstra retail service or all 5G SA plan/device entitlements.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## MOBILE_AUDIT — National Audit of Mobile Coverage
+
+Primary source: [National Audit of Mobile Coverage](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage)
+
+- **Access:** Public visualization; full raw/bulk access unverified
+- **Licence / terms:** Per-dataset terms need verification; methodology PDF carries Accenture copyright
+- **Cadence:** Road/static monthly and crowdsourced quarterly; programme through June 2027
+- **Native support:** Drive-test routes, static locations, crowd-source aggregates
+- **Limits:** Road, static and crowd-source metrics differ. Corrected outdoor scenario is not a direct outdoor observation. Public visualization alone is not an ingestion API.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AUDIT_METHODOLOGY — National Audit methodology fact sheet October 2025
+
+Primary source: [National Audit methodology fact sheet October 2025](https://www.infrastructure.gov.au/sites/default/files/documents/national-audit-of-mobile-coverage-methodology-fact-sheet-october2025.pdf)
+
+- **Access:** Public methods document
+- **Licence / terms:** Copyright Accenture 2025; reference rather than redistribute full document
+- **Cadence:** Method version October 2025
+- **Native support:** Road/static tests and crowd-source aggregate methodology
+- **Limits:** In-vehicle attenuation corrections and source-specific fields require method/scenario versioning; pilot high-gain scenario was excluded from main audit.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AUDIT_NONALIGNMENT — National Audit mobile coverage non-alignments, September 2026 download
+
+Primary source: [National Audit mobile coverage non-alignments, September 2026 download](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
+
+- **Access:** Official public CSV link verified; bytes not acquired
+- **Licence / terms:** Explicit CSV reuse terms need admission-time verification
+- **Cadence:** Monthly visualization updates; linked September 2026 CSV published 18 September 2026
+- **Native support:** Non-aligned road segments and operator feedback categories
+- **Limits:** Compares with January 2025 ACCC map reference; outage/development/coverage-not-found/feedback status cannot be converted into a measured telehealth failure.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AUDIT_NONALIGNMENT_CSV — National Audit non-alignment CSV September 2026
+
+Primary source: [National Audit non-alignment CSV September 2026](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv)
+
+- **Access:** Exact official linked download URL; direct read unavailable in research tool
+- **Licence / terms:** Verification required before import/export
+- **Cadence:** September 2026 snapshot
+- **Native support:** Road-segment observations/categories; column schema unverified
+- **Limits:** Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## OOKLA_MOBILE_TILES — Speedtest by Ookla Global Fixed and Mobile Network Performance Map Tiles
+
+Primary source: [Speedtest by Ookla Global Fixed and Mobile Network Performance Map Tiles](https://github.com/teamookla/ookla-open-data)
+
+- **Access:** Public unauthenticated object downloads
+- **Licence / terms:** CC BY-NC-SA 4.0
+- **Cadence:** Quarterly from 2019; historic files may be reaggregated
+- **Native support:** z16 tile aggregates, WGS84 geometries, approximately 611 m at equator
+- **Limits:** Mean upload kbps and latency ms plus test/device counts; no carrier ID in public schema. Means cannot identify joint individual pass/fail probabilities. Use cellular mobile layer separately from fixed/Wi-Fi. The reviewed README lists Q1 2026 as the latest completed quarter and notes regional-availability changes in April 2026; verify the exact Australian quarter/footprint, especially post-standard, before admission.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## MLAB_NDT — Measurement Lab NDT dataset
+
+Primary source: [Measurement Lab NDT dataset](https://www.measurementlab.net/data/ndt/)
+
+- **Access:** Public raw downloadable archives and aggregate products; no hosted compute required
+- **Licence / terms:** CC0 1.0
+- **Cadence:** Continuous since 2009
+- **Native support:** IP-geolocated test support, usually city/region
+- **Limits:** Raw global volume roughly4TB/month; use bounded archives/products. ASN/IP do not prove mobile access or SA1 location. No BigQuery dependency.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## MLAB_LOCATION_LIMITS — Measurement Lab geographic precision FAQ
+
+Primary source: [Measurement Lab geographic precision FAQ](https://www.measurementlab.net/frequently-asked-questions/)
+
+- **Access:** Public methods guidance
+- **Licence / terms:** Dataset CC0; documentation CC BY 4.0 unless specified
+- **Cadence:** Current documentation
+- **Native support:** City or county/region precision recommendation
+- **Limits:** IP-derived latitude/longitude are not GPS coordinates or home addresses; do not manufacture SA1 observations.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## OPENCELLID — OpenCellID downloadable datasets
+
+Primary source: [OpenCellID downloadable datasets](https://docs.opencellid.org/docs/downloads/overview)
+
+- **Access:** API-token-gated country/full/daily downloads
+- **Licence / terms:** CC BY-SA 4.0
+- **Cadence:** Daily by02:00GMT; downloaded cells observed in preceding18months
+- **Native support:** Community-derived cell positions/observations
+- **Limits:** Incomplete inventory; cell-location evidence is not throughput or RTT. Credential and access limits apply.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## NHSD_FHIR — Healthdirect NHSD integration process
+
+Primary source: [Healthdirect NHSD integration process](https://about.healthdirect.gov.au/what-we-do/portfolio/nhsd/integration-hub/getting-started)
+
+- **Access:** Conditional registration, agreement, cybersecurity checklist and integration onboarding
+- **Licence / terms:** NHSD Data and API Licence Agreement with permitted-use scope
+- **Cadence:** API real-time; bulk exports plus agreed delta cadence
+- **Native support:** Service/location/practitioner resources; only permitted facility/service fields proposed
+- **Limits:** Public finder is not evidence of unrestricted bulk access. Service presence does not establish FTE, appointment availability or telehealth readiness.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GA_NHSD_LEGACY — Former Geoscience Australia National HealthDirect Health Facilities service
+
+Primary source: [Former Geoscience Australia National HealthDirect Health Facilities service](https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer)
+
+- **Access:** Deprecated/historical; notice says decommission30Nov2026, restricted successor
+- **Licence / terms:** Historical metadata states CC BY4 with G-NAF notices; does not grant current successor access
+- **Cadence:** Historical annual service; current extraction unsupported
+- **Native support:** GP/hospital/pharmacy points in GDA2020
+- **Limits:** Search indexes retain stale public metadata; do not treat the old endpoint as a current open facility baseline. Cross-confirm notice with source reviewer before final publication.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AIHW_MYHOSPITALS — AIHW MyHospitals API
+
+Primary source: [AIHW MyHospitals API](https://www.aihw.gov.au/hospitals/other-resources/myhospitals-api)
+
+- **Access:** Public free API, no authentication in current documentation
+- **Licence / terms:** Resource schema explicitly says CC BY3.0; current site default CC BY4.0 with resource-specific exceptions. Retain resource notice.
+- **Cadence:** Collection-specific releases; API cache refreshed daily and on updates
+- **Native support:** Hospital reporting-unit points and area mappings; nonspatial aggregate units also present
+- **Limits:** Not a complete GP/pharmacy inventory. Closed/private flags and nullable coordinates require validation; location is not clinical readiness.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AIHW_MYHOSPITALS_SCHEMA — MyHospitals Data API v1 OpenAPI specification
+
+Primary source: [MyHospitals Data API v1 OpenAPI specification](https://myhospitalsapi.aihw.gov.au/swagger/v1/swagger.json)
+
+- **Access:** Public schema
+- **Licence / terms:** Explicit CC BY3.0 metadata linked to AIHW copyright page
+- **Cadence:** Versioned API; pin response hash
+- **Native support:** Reporting units, reporting-unit types, measures and caveats
+- **Limits:** Verified paths include /api/v1/reporting-units and /api/v1/caveats; fields latitude/longitude can be null. Do not assume undocumented endpoint names.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## NHWDS — Department Health Workforce Data medical summary
+
+Primary source: [Department Health Workforce Data medical summary](https://hwd.health.gov.au/resources/data/summary-mdcl.html)
+
+- **Access:** Public summaries; customized Data Tool export can require registration
+- **Licence / terms:** HWD default allows specified unaltered personal/internal noncommercial use; no blanket CC-BY permission established
+- **Cadence:** Annual; indexed medical summary2025
+- **Native support:** National/state/MMM summaries; other areas depend on actual authorized export
+- **Limits:** Department of Health, Disability and Ageing custodian. Headcount, total FTE and clinical FTE differ; area aggregates cannot infer staff at an individual facility.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## NHWDS_LICENSE — Health Workforce Data copyright terms
+
+Primary source: [Health Workforce Data copyright terms](https://hwd.health.gov.au/using-our-website/copyright.html)
+
+- **Access:** Public terms
+- **Licence / terms:** Commonwealth copyright; specified unaltered personal/internal noncommercial reproduction, other rights reserved unless separately allowed
+- **Cadence:** Current terms
+- **Native support:** Not applicable
+- **Limits:** Individual exported dataset terms must be recorded; do not publish modified workforce tables under an invented CC-BY license.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## MBS_GPNRA — Medicare GP Non-Referred Attendance statistics, September2026–27
+
+Primary source: [Medicare GP Non-Referred Attendance statistics, September2026–27](https://www.health.gov.au/resources/publications/medicare-statistics-gp-non-referred-attendance-statistics?language=en)
+
+- **Access:** Public Excel download linked from publisher
+- **Licence / terms:** Resource-specific terms must be inspected; no blanket permission assumed
+- **Cadence:** Quarterly and annual; published16Nov2026
+- **Native support:** Landing lists PHN, SA3, SEIFA and primary-care service type dimensions
+- **Limits:** Joint modality × geography × time cross-tab not established by listing these dimensions; source workbook schema is a required admission gate.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## MBS_SERVICE_TYPE — Medicare Primary Care Service Type statistics, September2026–27
+
+Primary source: [Medicare Primary Care Service Type statistics, September2026–27](https://www.health.gov.au/resources/publications/medicare-statistics-primary-care-service-type-statistics?language=en)
+
+- **Access:** Public Excel download linked from publisher
+- **Licence / terms:** Resource-specific terms must be inspected
+- **Cadence:** Quarterly and annual; published16Nov2026
+- **Native support:** State/territory and MMM on official landing page
+- **Limits:** Cannot assume SA3/PHN modality data. Distinguish video/phone and version MBS item sets and policy breaks.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AIHW_MBS_LOCAL — AIHW non-hospital Medicare services across local areas
+
+Primary source: [AIHW non-hospital Medicare services across local areas](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about)
+
+- **Access:** Public report and data-download page
+- **Licence / terms:** AIHW default CC BY4 subject to source-specific exceptions
+- **Cadence:** Annual2017–18 through2024–25; report26Mar2026
+- **Native support:** National, PHN and SA3
+- **Limits:** Not verified as complete telehealth-modality cross-tab. Utilization geography based on patient Medicare enrolment postcode rather than service location.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AIHW_MBS_GEOGRAPHY — AIHW Medicare local-area geography methods
+
+Primary source: [AIHW Medicare local-area geography methods](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/geography)
+
+- **Access:** Public technical notes
+- **Licence / terms:** AIHW CC BY4 subject to exceptions
+- **Cadence:** Methods tied to report release
+- **Native support:** Medicare enrolment postcode apportioned to PHN2023 and SA3-2021
+- **Limits:** Missing postcodes remain nationally counted but unallocated locally; postcode changes and population concordances affect temporal comparability. Not measured facility catchments.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## MMM_2023 — Modified Monash Model2023 authoritative REST service
+
+Primary source: [Modified Monash Model2023 authoritative REST service](https://services5.arcgis.com/OvOcYIrJnM97ABBA/arcgis/rest/services/Modified_Monash_Model_2023/FeatureServer)
+
+- **Access:** Public official service metadata and layers
+- **Licence / terms:** Department/ABS attribution; capture exact resource terms on admission
+- **Cadence:** Irregular classification revision; published10Mar2025
+- **Native support:** MMM polygons and SA1 correspondence in EPSG7844;2021 ASGS and2023ERP bases
+- **Availability:** bounded_public_asset_qualified
+- **Limits:** One bounded SA1 allocation response; not national completeness, not all classification polygons. MMM2023 is a classification version built on ASGS2021 SA1 support, not a 2023 census geography or a direct health-service availability observation. Official item full-response bytes are volatile: re-download changed lastViewed and numViews while licenseInfo remained identical. Preserve the reviewed item snapshot; do not silently replace its terms hash.
+- **Verification:** Actual bounded official ArcGIS layer 2 response admitted: fourteen Brinsmead ASGS2021 SA1s, each MMM2023 class 2, Regional centres. Exact archived item metadata establishes the retained CC BY4.0 terms.
+
+## PHN_BOUNDARIES — Primary Health Networks official boundary concordances
+
+Primary source: [Primary Health Networks official boundary concordances](https://www.health.gov.au/resources/collections/primary-health-networks-phns-collection-of-concordance-files)
+
+- **Access:** Public correspondence files and spatial-source links
+- **Licence / terms:** Per-resource metadata and terms required
+- **Cadence:** Irregular revisions;2017/2023 boundary versions and2021 geographies
+- **Native support:** PHN, SA1/SA2/SA3, LGA and other correspondence units
+- **Availability:** provider_adapter_deferred
+- **Limits:** No real PHN boundary or concordance asset was acquired or admitted. Need per-asset terms, exact boundary/concordance vintage and split-weight basis before provider-specific import.
+- **Verification:** Validated canonical local classification/covariate receipt interface; synthetic nonnested PHN fractions 0.4/0.6 passed.
+
+## PHN_2023_REST — Primary Health Networks2023 authoritative REST layer
+
+Primary source: [Primary Health Networks2023 authoritative REST layer](https://services7.arcgis.com/nMBRP09Dx4VqvXeZ/ArcGIS/rest/services/Primary_Health_Networks_2023/FeatureServer)
+
+- **Access:** Public official ArcGIS service
+- **Licence / terms:** Department/ABS attribution; exact export terms captured on admission
+- **Cadence:** August2023 boundary version
+- **Native support:** 31 PHNs built from2021 Mesh Blocks; layer1
+- **Limits:** Do not label boundary version as2026 solely because it was downloaded in2026.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## OSM_ROADS — OpenStreetMap copyright and license
+
+Primary source: [OpenStreetMap copyright and license](https://www.openstreetmap.org/copyright)
+
+- **Access:** Open data, downloadable regional snapshots
+- **Licence / terms:** ODbL1.0, OpenStreetMap attribution and database obligations
+- **Cadence:** Continuous mapping; select frozen dated extract
+- **Native support:** Road graph and optional corroborating facility points
+- **Availability:** bounded_asset_qualified
+- **Limits:** Missing facility does not prove absence; access tags, seasonal closures and incomplete roads affect routing. Separate source database obligations from code license.
+- **Verification:** 211,335-byte official OSM map extract; 966 nodes, 42 ways and 4 relations. Native OSRM route qualification; not a national road release.
+
+## OSM_AU_EXTRACT — Geofabrik Australian OSM extracts
+
+Primary source: [Geofabrik Australian OSM extracts](https://download.geofabrik.de/australia-oceania/australia/)
+
+- **Access:** Public regional PBF downloads
+- **Licence / terms:** OSM ODbL1.0
+- **Cadence:** Frequent/daily snapshots; freeze timestamp and content hash
+- **Native support:** National or state road graphs
+- **Availability:** unacquired_optional_source
+- **Limits:** Use public extract only; do not rely on restricted internal full-history products. Source download is distinct from local routing computation.
+- **Verification:** Geofabrik national extract not acquired. A separate small official OSM map API extract qualified the bounded adapter.
+
+## OSRM_LOCAL — OSRM API documentation
+
+Primary source: [OSRM API documentation](https://project-osrm.org/docs/v5.24.0/api/)
+
+- **Access:** Open-source backend designed for local route/table use
+- **Licence / terms:** Pin upstream software license separately from OSM data license
+- **Cadence:** Versioned software API; pin release/profile and OSM snapshot
+- **Native support:** Origin–destination route/table travel times and paths
+- **Availability:** bounded_native_runtime_qualified
+- **Limits:** No native isochrone service in reviewed API. Durations in seconds; distances in metres; unreachable cells can be null. No silent fallback_speed or public demo-router dependency.
+- **Verification:** Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route.
+
+## INFRA_MBSP_LAYER — Mobile Black Spot Program funded base stations: ArcGIS layer 1
+
+Primary source: [Mobile Black Spot Program funded base stations: ArcGIS layer 1](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1)
+
+- **Access:** Public feature-service GeoJSON query acquired: five bounded Queensland funded locations
+- **Licence / terms:** Exact layer 1 iteminfo explicitly grants CC BY 4.0; scoped to this asset, without changing the broader catalogue or other programme assets
+- **Cadence:** Quarterly and programme milestones; 2015-current
+- **Native support:** National site points; EPSG:4326; stated suitable scale 1:500,000
+- **Availability:** bounded_asset_qualified
+- **Limits:** All five records are marked Complete with generic completion months. Commissioned_date and service_start_date stay null for all five. Funding and generic completion are not activation evidence. Preserve string MBSP_ID. Publisher suitability 1:500,000 does not establish metre accuracy. WGS84 ensemble epoch unknown and operation uncertainty at least 3 m.
+- **Verification:** Exact layer 1 point-service iteminfo establishes CC BY 4.0 for this asset; five raw Queensland records acquired, terms hashed, native CRS checked, and bounded offline import qualified. No activation evidence acquired.
+
+## INFRA_MBSP_PROGRAMME — Mobile Black Spot Program official rollout and funded-round lists
+
+Primary source: [Mobile Black Spot Program official rollout and funded-round lists](https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program)
+
+- **Access:** Public programme and spreadsheet links; data not acquired
+- **Licence / terms:** Department copyright and per-asset terms; do not presume CC-BY 4.0
+- **Cadence:** Quarterly map and milestones; reviewed November 2026 update
+- **Native support:** Programme/project/site records
+- **Availability:** programme_reference_only
+- **Limits:** Activated, scheduled, delayed, relocated and cancelled projects are distinct. Planned delivery dates cannot be used as observed treatment dates. No programme spreadsheet or independently evidenced operational event dataset was acquired in PR8.
+- **Verification:** Programme pages and round lists remain references; actual acquisition in this slice is confined to the separately catalogued five-record point-service sample.
+
+## INFRA_MBSP_CATALOGUE — Departmental catalogue: Mobile Black Spot Program
+
+Primary source: [Departmental catalogue: Mobile Black Spot Program](https://catalogue.data.infrastructure.gov.au/dataset/rdh-mobileblackspotprogram)
+
+- **Access:** Public catalogue metadata
+- **Licence / terms:** No Licence Provided in catalogue
+- **Cadence:** Catalogue updated August 2023; programme assets have separate dates
+- **Native support:** National programme links
+- **Availability:** metadata_only_asset_exception_recorded
+- **Limits:** Open access classification does not specify reuse rights; resolve each chosen asset. Chosen layer 1 terms are resolved separately under INFRA_MBSP_LAYER; no blanket programme licence upgrade.
+- **Verification:** Catalogue record remains metadata-only and says No Licence Provided. The separately acquired layer 1 iteminfo grants CC BY 4.0 for the selected point-service asset; record the scoped exception without changing the catalogue licence.
+
+## INFRA_RRAMP — Regional Roads Australia Mobile Program
+
+Primary source: [Regional Roads Australia Mobile Program](https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/regional-roads-australia-mobile-program)
+
+- **Access:** Public documentation; no universal operational-site extract verified
+- **Licence / terms:** Per-project asset terms unverified
+- **Cadence:** Programme and state-pilot milestones
+- **Native support:** Regional/remote highway and major-road projects
+- **Limits:** Funding and announcements are not proof of operational multi-carrier service.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ACMA_RRL_LICENSE — ACMA radiocommunications licence data and bespoke reuse terms
+
+Primary source: [ACMA radiocommunications licence data and bespoke reuse terms](https://www.acma.gov.au/radiocomms-licence-data)
+
+- **Access:** Public CSV ZIP member ranges used for bounded technical extraction; Digital-ID API not used
+- **Licence / terms:** Bespoke ACMA RRL data licence; exact LICENCE.TXT retained; required derivative attribution retained; identifiable client information excluded
+- **Cadence:** Current complete download and daily differences; register refresh every few hours
+- **Native support:** Sites, devices/assignments, antennas and spectrum areas
+- **Availability:** bounded_technical_derivatives_qualified
+- **Limits:** Licensed locations/parameters do not prove live mobile cells, serving footprint, commissioning, battery capacity or independence. SITE datum is publisher-documented GDA94 EPSG:4283, explicitly transformed using qualified grid-free EPSG:8048. Source position precision remains separate. Bandwidth unit unqualified in this bounded source and preserved unknown. Full archive not downloaded or hashed; CLIENT not downloaded.
+- **Verification:** Exact ACMA terms and Spectra dictionary acquired; technical ZIP member ranges recorded with ETag and hashes. Three small technical-only CSV derivatives admitted and imported offline. One site and two transmitter records qualified.
+
+## RFNSA_PORTAL — Radio Frequency National Site Archive
+
+Primary source: [Radio Frequency National Site Archive](https://www.rfnsa.com.au/)
+
+- **Access:** Public site search; bulk export/entitlement unverified
+- **Licence / terms:** RFNSA terms apply; embedded terms PDF not fully retrieved; no open bulk licence verified
+- **Cadence:** Site-maintained; bulk cadence unverified
+- **Native support:** Site/technology status and EME reports
+- **Availability:** deferred_unverified_bulk_rights
+- **Limits:** Proposed and active differ. Discovery/corroboration only until rights and access are established; no scraper planned.
+- **Verification:** No RFNSA records or reports acquired. Public discovery does not establish bulk extraction entitlement; no scraper implemented.
+
+## INFRA_MOBILE_SITES_2022 — Department ACCC-derived mobile phone sites 2022 mirror
+
+Primary source: [Department ACCC-derived mobile phone sites 2022 mirror](https://spatial.infrastructure.gov.au/server/rest/services/Communications/Mobile_Phone_Sites/MapServer)
+
+- **Access:** Public REST metadata
+- **Licence / terms:** CC-BY-2.5-AU explicitly stated
+- **Cadence:** Historical 2022 layer
+- **Native support:** National site points, EPSG:3857
+- **Limits:** Not current operation; preserve upstream ACCC lineage and exact licence version.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## BITRE_ARDD — Australian Road Deaths Database current catalogue
+
+Primary source: [Australian Road Deaths Database current catalogue](https://catalogue.data.infrastructure.gov.au/dataset/australian-road-deaths-database)
+
+- **Access:** Public fatalities spreadsheet and documents; dictionary read, data not acquired
+- **Licence / terms:** Creative Commons Attribution listed; precise version needs asset verification
+- **Cadence:** Monthly; heavy-vehicle flags quarterly with lag; recent records preliminary
+- **Native support:** Fatalities with 2021 RA/SA4/LGA/road type, no point coordinates
+- **Limits:** Distinct Crash ID counts crashes. Separate crash CSV ceased May 2025; counts remain derivable. Aggregate baseline, not geocoded serious injury.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## BITRE_ARDD_DICTIONARY_2025 — ARDD December 2025 dictionary version 1.3
+
+Primary source: [ARDD December 2025 dictionary version 1.3](https://aueprod01ckanstg.blob.core.windows.net/public-catalogue/96fa682f-995d-4d88-9d4a-17550d31f8b1/Australian%20Road%20Deaths%20Database%20Data%20Dictionary%20December%202025.pdf)
+
+- **Access:** Public primary PDF read
+- **Licence / terms:** Linked from ARDD CC Attribution catalogue; preserve asset terms
+- **Cadence:** December 2025 versioned dictionary
+- **Native support:** Schema documentation; regional geography without lat/lon
+- **Limits:** Crash IDs are variable-length strings; -9 is missing/unknown; death and crash grain differ.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## QTM_CRASHES — Queensland casualty crash data
+
+Primary source: [Queensland casualty crash data](https://www.data.qld.gov.au/dataset/crash-data-from-queensland-roads)
+
+- **Access:** Public CSV resources documented; not acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** Non-regular; reviewed 18 November 2026 metadata and severity-specific reporting lags
+- **Native support:** Crash points/casualty counts, GDA2020
+- **Limits:** Preserve partial time, revisions and completeness windows. Hospitalised is not automatically a standardised national serious-injury measure.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## VIC_CRASHES — Victoria road crash data
+
+Primary source: [Victoria road crash data](https://opendata.transport.vic.gov.au/dataset/victoria-road-crash-data)
+
+- **Access:** Public CSV relational tables documented; not acquired
+- **Licence / terms:** Exact selected resource licence/version to verify
+- **Cadence:** Monthly with seven-month lag; 2012 onward
+- **Native support:** Crash/person/vehicle/node tables, node lat/lon
+- **Limits:** Preserve local severity definitions and join cardinality; avoid unnecessary person-level fields.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## QLD_EMERGENCY_FACILITIES — Queensland emergency services facilities
+
+Primary source: [Queensland emergency services facilities](https://www.data.qld.gov.au/dataset/built-features-queensland-series/resource/0854ba6e-c1f6-4c09-b498-b5ba3d940623)
+
+- **Access:** Public catalogue and separately verified point-service metadata; geometry not acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** Non-regular; record currency independent of November 2026 catalogue edits
+- **Native support:** Generalised topographic facility points, GDA2020
+- **Limits:** Location is not staffing/capability/response time; catalogue link can lead to a search page rather than final data.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## RFDS_RETRIEVAL — RFDS Queensland aeromedical retrieval
+
+Primary source: [RFDS Queensland aeromedical retrieval](https://www.flyingdoctor.org.au/qld/what-we-do/aeromedical-retrieval/)
+
+- **Access:** Public documentation; complete open dispatch/airstrip dataset unverified
+- **Licence / terms:** Operational dataset rights unresolved
+- **Cadence:** Service information; no guaranteed dataset cadence
+- **Native support:** Base/service and airstrip context
+- **Limits:** Airport geography does not establish RFDS use, runway suitability, aircraft/weather availability or retrieval time.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## INFRA_EMERGENCY_CALLING — Government Triple Zero and emergency camp-on explanation
+
+Primary source: [Government Triple Zero and emergency camp-on explanation](https://www.infrastructure.gov.au/media-communications/phone/triple-zero/how-call-triple-zero-000)
+
+- **Access:** Public primary guidance
+- **Licence / terms:** Department copyright; explanatory source, not data
+- **Cadence:** Guidance updates as required
+- **Native support:** National service-function explanation
+- **Limits:** Other-network camp-on may work; ordinary map tiers do not directly measure emergency-call success.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ACMA_EMERGENCY_OUTAGES — Emergency-call access during outages: ACMA industry FAQs
+
+Primary source: [Emergency-call access during outages: ACMA industry FAQs](https://www.acma.gov.au/access-emergency-call-service-during-network-outages-faqs-industry)
+
+- **Access:** Public primary guidance
+- **Licence / terms:** ACMA website terms; guidance not telemetry
+- **Cadence:** As required; rules described begin 1 November 2025
+- **Native support:** National outage/camp-on rules
+- **Limits:** Core-disconnected station wilting has multi-operator-core exceptions; not a dataset of current core state.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## DEA_WATER_LANDSAT — DEA Water Observations Landsat Collection 3
+
+Primary source: [DEA Water Observations Landsat Collection 3](https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/)
+
+- **Access:** Public metadata/download links; no raster acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** Daily processing; 16 August 1986-present
+- **Native support:** 30 m raster, multiple native UTM zones
+- **Limits:** Wet/dry/invalid differ. Cloud/no-data is not dry. Not flood depth, closure or asset failure.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## DEA_WATER_SENTINEL_NRT — DEA Water Observations Sentinel-2 Near Real-Time
+
+Primary source: [DEA Water Observations Sentinel-2 Near Real-Time](https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-sentinel-2-nrt/)
+
+- **Access:** Public metadata/download links; no raster acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** Daily processing; 14 March 2023-present
+- **Native support:** 10 m raster
+- **Limits:** Provisional, unvalidated, unknown accuracy; preserve quality masks and acquisition time.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GA_FIRE_HISTORY — GA Historical Bushfire Extents 2020-25 official metadata
+
+Primary source: [GA Historical Bushfire Extents 2020-25 official metadata](https://www.arcgis.com/sharing/rest/content/items/8f7e2ae98cdd40feacfc06e001615243/info/metadata/metadata.xml?format=default&output=html)
+
+- **Access:** Public GA-authored metadata through Digital Atlas; assets not acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** As needed; reviewed product covers 1 July 2020-30 June 2025
+- **Native support:** Jurisdictional polygons, GDA94; capture-method dependent accuracy
+- **Limits:** Prescribed/unplanned fire differ; separate NT layer and cross-border duplicates; no future-risk interpretation.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## DEA_BURNT_AREA_HISTORICAL — DEA provisional Sentinel-2 burnt-area characteristic layers
+
+Primary source: [DEA provisional Sentinel-2 burnt-area characteristic layers](https://knowledge.dea.ga.gov.au/data/product/dea-burnt-area-characteristic-layers-sentinel-2-near-real-time/)
+
+- **Access:** Public historical product metadata; assets not acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** No further updates; 1 July 2021-29 August 2023
+- **Native support:** 10 m provisional raster
+- **Limits:** Near Real-Time product name does not mean current feed; historical corroboration only.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## QLD_BUSHFIRE_PRONE — Queensland bushfire prone area series
+
+Primary source: [Queensland bushfire prone area series](https://www.data.qld.gov.au/dataset/bushfire-prone-area-queensland-series)
+
+- **Access:** Public catalogue; regional packs via QSpatial/contact, exact asset access to verify
+- **Licence / terms:** CC-BY-4.0 stated
+- **Cadence:** Non-regular; verify per-pack dates
+- **Native support:** Planning hazard polygons; per-pack intended scale
+- **Limits:** Susceptibility is not observed fire or asset-failure probability.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GA_TCHA18 — Geoscience Australia Tropical Cyclone Hazard Assessment
+
+Primary source: [Geoscience Australia Tropical Cyclone Hazard Assessment](https://www.ga.gov.au/scientific-topics/community-safety/data-and-products/tcha)
+
+- **Access:** Public landing/catalogue links; assets not acquired
+- **Licence / terms:** CC-BY-4.0 verified in linked official TCHA18 metadata; freeze selected asset terms
+- **Cadence:** Versioned TCHA18; nominal periodic update does not prove a new release
+- **Native support:** Wind recurrence layers; derived extent approximately 5-35 degrees south; asset-specific grid
+- **Limits:** Not storm surge or all severe weather; distinguish probability surface, simulated event and observation.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## QLD_STORM_TIDE — Queensland storm-tide hazard series
+
+Primary source: [Queensland storm-tide hazard series](https://www.data.qld.gov.au/dataset/storm-tide-queensland-series)
+
+- **Access:** Public vector-resource catalogue; assets not acquired
+- **Licence / terms:** CC-BY-4.0
+- **Cadence:** Non-regular; version 4 advertised; reviewed update 27 May 2025
+- **Native support:** High/medium hazard polygons
+- **Limits:** Includes projected climate to 2100; retain horizon/scenario/AEP, not observed current inundation.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## INFRA_MNHP — Mobile Network Hardening Program
+
+Primary source: [Mobile Network Hardening Program](https://www.infrastructure.gov.au/media-communications/phone/mobile-network-hardening-program)
+
+- **Access:** Public programme/site lists; not acquired
+- **Licence / terms:** Asset-specific terms to confirm
+- **Cadence:** Quarterly map and milestones
+- **Native support:** Battery/generator/transmission/site-hardening projects
+- **Limits:** Target runtime is not measured performance; separate funded/completed/verified. Shared intervention owner handles admission.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## ACMA_OUTAGE_REGISTER_RULES — ACMA industry rules for historical outage registers
+
+Primary source: [ACMA industry rules for historical outage registers](https://www.acma.gov.au/industry-rules-outage-registers)
+
+- **Access:** Public guidance documenting CSV requirement
+- **Licence / terms:** ACMA website terms; carrier file terms separate
+- **Cadence:** Events resolved from 31 March 2026; publication from 30 June 2026; revised on awareness
+- **Native support:** Event with town/state/postcode and service counts
+- **Limits:** Reporting thresholds omit smaller outages; unknown fields and supply-chain duplication; not topology.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## TELSTRA_OUTAGE_REGISTER — Telstra historical network outage register
+
+Primary source: [Telstra historical network outage register](https://www.telstra.com.au/outages/outage-register)
+
+- **Access:** Public register; bulk bytes not acquired
+- **Licence / terms:** Carrier-specific reuse terms not verified
+- **Cadence:** Qualifying resolved events since 31 March 2026
+- **Native support:** Event geography and affected services
+- **Limits:** Threshold-selected; not all premises in a postcode necessarily affected; raw counts lack network-exposure comparability.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## OPTUS_OUTAGE_REGISTER — Optus national outage register
+
+Primary source: [Optus national outage register](https://www.optus.com.au/living-network/service-status/national-outage-register)
+
+- **Access:** Public register with CSV export visible; not acquired
+- **Licence / terms:** Carrier-specific reuse terms not verified
+- **Cadence:** Qualifying resolved events and provider revisions
+- **Native support:** Event and town/state/postcode lists
+- **Limits:** Preserve duration encoding, timezone, source chronology inconsistencies and unknown visibility.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## TPG_OUTAGE_REGISTER — Vodafone/TPG historical outage register
+
+Primary source: [Vodafone/TPG historical outage register](https://www.vodafone.com.au/network/status/outage-register)
+
+- **Access:** Public register and CSV link; not acquired
+- **Licence / terms:** Carrier-specific reuse terms not verified
+- **Cadence:** Qualifying resolved events and revisions
+- **Native support:** Event, affected towns/postcodes/services
+- **Limits:** Provider/responsible network may differ; nationwide/intermittent events are not precise footprints; duplicate physical events possible.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## AEIC_ENERGY_SOURCES — Australian Energy Infrastructure Commissioner location sources
+
+Primary source: [Australian Energy Infrastructure Commissioner location sources](https://www.aeic.gov.au/energy-infrastructure-locations)
+
+- **Access:** Public official GA/AEMO map directory
+- **Licence / terms:** Linked asset terms must be verified
+- **Cadence:** Source-specific infrastructure releases
+- **Native support:** Generation and transmission assets
+- **Limits:** No complete open feeder-to-tower or telecom backhaul graph verified; proximity is not dependency.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## GA_HEALTHDIRECT_DEPRECATED — National HealthDirect Health Facilities decommissioning notice
+
+Primary source: [National HealthDirect Health Facilities decommissioning notice](https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer)
+
+- **Access:** Primary-service indexed notice read; direct open failed; decommissioning date 30 November 2026
+- **Licence / terms:** Historical service CC-BY-4.0 plus G-NAF terms; replacement restricted
+- **Cadence:** Deprecated, not a durable current feed
+- **Native support:** Historical GP/hospital/pharmacy points
+- **Limits:** Replacement Health Services excludes hospitals/aged care and is government-only in Digital Atlas; TRACK-02 owns alternatives.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-ELVIS — Geoscience Australia ELVIS elevation discovery
+
+Primary source: [Geoscience Australia ELVIS elevation discovery](https://www.ga.gov.au/scientific-topics/national-location-information/elvis-elevation-information-system)
+
+- **Access:** Public discovery and download portal verified; no raster downloaded
+- **Licence / terms:** Most assets Creative Commons Attribution; verify each selected asset's actual licence
+- **Cadence:** Custodian/acquisition dependent; page updated 4 November 2026
+- **Native support:** Variable-resolution LiDAR, DEM and limited DSM/building-height assets
+- **Limits:** No assumed national detailed DSM. Preserve capture dates, pixel size, vertical datum, nodata and footprint. Portal: https://elevation.fsdf.org.au/ .
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-SRTM — GA SRTM 1 second DEM metadata
+
+Primary source: [GA SRTM 1 second DEM metadata](https://knowledge.dea.ga.gov.au/data/external-data/ga-srtm-1-second-dem/)
+
+- **Access:** Public product metadata and data-access links verified; no asset downloaded
+- **Licence / terms:** CC BY 4.0
+- **Cadence:** Static source acquisition February 2000; separately versioned processing/publication
+- **Native support:** 1 arc-second raster, source EPSG:4326; DEM, DEM-S and DEM-H
+- **Limits:** Approximately 30 m terrain does not establish building-scale line of sight. Metadata service: https://services.ga.gov.au/gis/rest/services/DEM_SRTM_1Second_2024/MapServer . Service year is not capture year.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-MS-GLOBAL — Microsoft GlobalMLBuildingFootprints
+
+Primary source: [Microsoft GlobalMLBuildingFootprints](https://github.com/microsoft/GlobalMLBuildingFootprints)
+
+- **Access:** Public repository and versioned download manifest linked; no data downloaded
+- **Licence / terms:** CDLA Permissive 2.0 for current global product
+- **Cadence:** Irregular releases; latest observed change 12 November 2026
+- **Native support:** Individual computer-extracted building polygons with variable height/confidence support
+- **Limits:** Pin Australia partition, README commit, release and imagery vintage. November 2026 changes missing height/confidence from -1 to null. Footprints do not supply universal construction material or occupancy.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-MS-AU-LEGACY — Microsoft legacy AustraliaBuildingFootprints
+
+Primary source: [Microsoft legacy AustraliaBuildingFootprints](https://github.com/microsoft/AustraliaBuildingFootprints)
+
+- **Access:** Public GeoJSON download link verified; no asset downloaded
+- **Licence / terms:** ODbL
+- **Cadence:** Legacy release; pin product and imagery dates
+- **Native support:** Australian building footprint polygons
+- **Limits:** Distinct product and licence from current Microsoft global footprints. Do not transfer current global CDLA terms to this legacy data.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-OSM-BUILDINGS — OpenStreetMap data copyright and licence
+
+Primary source: [OpenStreetMap data copyright and licence](https://www.openstreetmap.org/copyright)
+
+- **Access:** Open data; extract source/version admission required
+- **Licence / terms:** Open Data Commons Open Database License (ODbL)
+- **Cadence:** Continuously edited; freeze extract timestamp
+- **Native support:** Building polygons and optional volunteered attributes
+- **Limits:** Completeness varies; missing material tags mean unknown. Attribution and relevant share-alike/database obligations apply.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-GEOSCAPE — Geoscape dataset discovery and licensed download rules
+
+Primary source: [Geoscape dataset discovery and licensed download rules](https://api-docs.geoscape.com.au/guides/datasets/finding-datasets)
+
+- **Access:** Catalogue can be searched; download requires agreement covering product, region and release
+- **Licence / terms:** Agreement-specific; not assumed open data
+- **Cadence:** Product release dependent, commonly quarterly
+- **Native support:** Building footprints with optional height, roof and facade products
+- **Limits:** Optional enhancement only; no new spend or credentials. Visible catalogue entries do not establish download or redistribution rights. Product guide: https://docs.geoscape.com.au/en/stable/buildings.html .
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-ABS-STRD — ABS 2021 Census dwelling structure dictionary
+
+Primary source: [ABS 2021 Census dwelling structure dictionary](https://www.abs.gov.au/census/guide-census-data/census-dictionary/2021/variables-topic/housing/dwelling-structure-strd)
+
+- **Access:** Public dictionary verified; actual Census asset is a shared foundation source
+- **Licence / terms:** Apply actual ABS Census asset licence recorded by TRACK-00
+- **Cadence:** Census cycle
+- **Native support:** Dwelling structure categories aggregated at available Census geographies
+- **Limits:** STRD does not measure wall/roof/glazing construction materials. Separate-house storeys are not recorded. Do not infer attenuation class from dwelling form.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G05-ITU2109 — ITU-R P.2109-2 prediction of building entry loss
+
+Primary source: [ITU-R P.2109-2 prediction of building entry loss](https://www.itu.int/rec/R-REC-P.2109-2-202308-I/en)
+
+- **Access:** Freely readable recommendation; current version verified
+- **Licence / terms:** ITU publication rights; model reference, not a redistributable Australian dataset
+- **Cadence:** Recommendation August 2023 in force; version explicitly pinned
+- **Native support:** Statistical RF building-entry-loss model
+- **Limits:** Traditional/thermally-efficient material class cannot be inferred solely from age, storeys or dwelling type. RF loss is not proof of uplink/RTT performance.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-PHIDU — PHIDU Social Health Atlas workbooks
+
+Primary source: [PHIDU Social Health Atlas workbooks](https://phidu.torrens.edu.au/social-health-atlases/data)
+
+- **Access:** Public Excel workbooks and archive links verified; no data downloaded
+- **Licence / terms:** CC BY-NC-SA 3.0 AU; non-commercial and share-alike restrictions
+- **Cadence:** Indicator-specific releases and reference windows
+- **Native support:** PHA, LGA and PHN for whole population; IARE for Indigenous products
+- **Limits:** Source: https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content . Archives are not guaranteed annual comparable panels. Preserve window, boundary, standardisation and suppression metadata.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-PHIDU-ARCHIVE — PHIDU historical Social Health Atlas releases
+
+Primary source: [PHIDU historical Social Health Atlas releases](https://phidu.torrens.edu.au/social-health-atlases/data-archive/data-archive-social-health-atlases-of-australia)
+
+- **Access:** Official archive indexed and linked from current workbooks; individual historical assets not downloaded
+- **Licence / terms:** CC BY-NC-SA 3.0 AU subject to resource-specific notices
+- **Cadence:** Historical release snapshots, indicator dependent
+- **Native support:** Release-specific PHA/LGA/PHN and other supported geographies
+- **Limits:** Outcome periods may overlap and boundaries or definitions may differ. Release date cannot replace observation window.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-PHIDU-INDIGENOUS — PHIDU Aboriginal and Torres Strait Islander Atlas notes
+
+Primary source: [PHIDU Aboriginal and Torres Strait Islander Atlas notes](https://phidu.torrens.edu.au/current/data/atsi-sha/notes/phidu_atsi_data_sources_notes.pdf)
+
+- **Access:** Public source/technical-notes PDF read
+- **Licence / terms:** CC BY-NC-SA 3.0 AU
+- **Cadence:** Indicator-specific periods; observed notes identify PPH availability gaps
+- **Native support:** IARE, PHN, inequality/remoteness groups; some Queensland IAREs combined
+- **Limits:** Observed p73 retains PPH 2017/18–2020/21 while 2019/20–2022/23 unavailable. Recheck actual selected release. Counts and some regional products suppressed; no verified ILOC outcome series.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-AIHW-PPH — AIHW PPH by small geographic areas 2017–18 to 2023–24
+
+Primary source: [AIHW PPH by small geographic areas 2017–18 to 2023–24](https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data)
+
+- **Access:** Public report and data landing verified; exact workbook asset not exposed by textual extraction
+- **Licence / terms:** AIHW default CC BY 4.0, subject to separate resource-specific terms
+- **Cadence:** Annual outcomes 2017/18–2023/24; report released 25 February 2026
+- **Native support:** SA3, PHN, Remoteness Areas and SEIFA IRSD groups
+- **Limits:** No fine-area relabeling. Counts 1–4 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-AIHW-DEATHS — AIHW Deaths in Australia
+
+Primary source: [AIHW Deaths in Australia](https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia/data)
+
+- **Access:** Public report/data landing verified; actual data asset remains an implementation admission step
+- **Licence / terms:** AIHW default CC BY 4.0, subject to separate resource-specific terms
+- **Cadence:** Latest observed report June 2026; deaths through 2024, some subgroup multi-year windows
+- **Native support:** National and priority-population summaries; assess each table's actual support
+- **Limits:** This source does not by itself establish a stable annual local-area avoidable-mortality panel. Overlapping windows must not become independent annual observations.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-MBS-COLLECTION — Department of Health Medicare statistics collection
+
+Primary source: [Department of Health Medicare statistics collection](https://www.health.gov.au/resources/collections/medicare-statistics-collection)
+
+- **Access:** Public Excel links and explanatory notes verified
+- **Licence / terms:** Record each selected workbook's licence and third-party exceptions at admission
+- **Cadence:** Quarterly, financial-year, year-to-date and rolling-year tables; restructured September 2026
+- **Native support:** Varies by table; SA3/PHN totals and state/MMM service-type tables are advertised
+- **Limits:** Complete video/phone/in-person by SA3/PHN is unverified. Preserve MBS item-set version and services versus people denominator; billing-policy changes confound trends.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-MBS-GP — Medicare GP Non-Referred Attendance statistics
+
+Primary source: [Medicare GP Non-Referred Attendance statistics](https://www.health.gov.au/resources/publications/medicare-statistics-gp-non-referred-attendance-statistics?language=en)
+
+- **Access:** Public workbook landing and link verified; contents not ingested
+- **Licence / terms:** Check actual selected workbook terms
+- **Cadence:** Quarterly through September 2026; financial years through 2025/26 in observed release
+- **Native support:** Advertised dimensions include PHN and SA3
+- **Limits:** Separate dimensions do not prove every cross-tab exists. Service-type companion page advertises state and MMM: https://www.health.gov.au/resources/publications/medicare-statistics-primary-care-service-type-statistics?language=en .
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## SRC-G06-MBS-GEOGRAPHY — AIHW Medicare local-area geographic allocation
+
+Primary source: [AIHW Medicare local-area geographic allocation](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/geography)
+
+- **Access:** Public technical notes verified
+- **Licence / terms:** AIHW default CC BY 4.0, subject to resource-specific exceptions
+- **Cadence:** Release-specific technical method
+- **Native support:** Medicare enrolment postcode allocated to PHN/SA3 using population concordance
+- **Limits:** Patient enrolment address may not be current residence and is not provider service location. Invalid/missing locations remain in national totals, not assigned local records.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## METHOD-G06-CS — Callaway and Sant'Anna: Difference-in-Differences with Multiple Time Periods
+
+Primary source: [Callaway and Sant'Anna: Difference-in-Differences with Multiple Time Periods](https://arxiv.org/abs/1803.09015)
+
+- **Access:** Primary author paper available
+- **Licence / terms:** Methodological citation; no wholesale redistribution assumed
+- **Cadence:** Published method; DOI 10.1016/j.jeconom.2020.12.001
+- **Native support:** Group-time treatment-effect estimand
+- **Limits:** Identification relies on stated assumptions, valid comparison groups and adequate support. Established local implementation should be qualified against synthetic known effects.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## METHOD-G06-SA — Sun and Abraham: Event studies with heterogeneous treatment effects
+
+Primary source: [Sun and Abraham: Event studies with heterogeneous treatment effects](https://arxiv.org/abs/1804.05785)
+
+- **Access:** Primary author paper read
+- **Licence / terms:** Methodological citation; no wholesale redistribution assumed
+- **Cadence:** Published method; DOI 10.1016/j.jeconom.2020.09.006
+- **Native support:** Staggered-treatment event-study estimand
+- **Limits:** Naive two-way fixed-effects event-study leads/lags can be contaminated by heterogeneous treatment effects. Method choice does not remove confounding or establish parallel trends.
+- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired

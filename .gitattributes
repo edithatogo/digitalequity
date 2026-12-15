@@ -1,0 +1,3 @@
+# Fixture receipts hash exact source bytes, including CSV CRLF line endings.
+/fixtures/** -text
+*.csv whitespace=cr-at-eol

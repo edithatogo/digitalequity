@@ -1,0 +1,54 @@
+{
+  "features": [
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000001",
+        "MMM_CODE23": "1",
+        "MMM_NAME23": "Synthetic class 1"
+      }
+    },
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000002",
+        "MMM_CODE23": "2",
+        "MMM_NAME23": "Synthetic class 2"
+      }
+    },
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000003",
+        "MMM_CODE23": "3",
+        "MMM_NAME23": "Synthetic class 3"
+      }
+    },
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000004",
+        "MMM_CODE23": "4",
+        "MMM_NAME23": "Synthetic class 4"
+      }
+    },
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000005",
+        "MMM_CODE23": "5",
+        "MMM_NAME23": "Synthetic class 5"
+      }
+    },
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000006",
+        "MMM_CODE23": "6",
+        "MMM_NAME23": "Synthetic class 6"
+      }
+    },
+    {
+      "attributes": {
+        "SA1_CODE21": "00000000007",
+        "MMM_CODE23": "7",
+        "MMM_NAME23": "Synthetic class 7"
+      }
+    }
+  ],
+  "exceededTransferLimit": false
+}

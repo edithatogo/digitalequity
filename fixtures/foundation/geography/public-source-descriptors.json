@@ -1,0 +1,60 @@
+{
+  "acquisition_separate": true,
+  "reviewed_at_utc": "2026-12-14",
+  "status": "bounded_native_validation_passed",
+  "sources": [
+    {
+      "dataset": "SA2_2021_GDA2020",
+      "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+      "asset_sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "terms_sha256": "dd4e93d88f7a186824ce64b6a12929077b8bf619d49c07c808535df3439470ef",
+      "crs": "EPSG:7844",
+      "native_geography": "SA2:ASGS2021",
+      "bounded_validation_codes": [
+        "306011138"
+      ],
+      "adapter": "abs-boundaries",
+      "limitations": "Only mapped public data fields are admitted; logos, third-party content and microdata exceptions are not licensed by this receipt. ABS counts are perturbed. A bounded local validation is not a national release qualification."
+    },
+    {
+      "dataset": "SA1_2021_GDA2020",
+      "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+      "asset_sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "terms_sha256": "9f2f78c8ffc08064629bae6810b56098dfb1cf4e47432a59f0eac0f41ee591f0",
+      "crs": "EPSG:7844",
+      "native_geography": "SA1:ASGS2021",
+      "bounded_validation_codes": [
+        "30601113801",
+        "30601113802",
+        "30601113803",
+        "30601113804",
+        "30601113805",
+        "30601113806",
+        "30601113807",
+        "30601113808",
+        "30601113809",
+        "30601113810",
+        "30601113811",
+        "30601113812",
+        "30601113813",
+        "30601113814"
+      ],
+      "adapter": "abs-boundaries",
+      "limitations": "Only mapped public data fields are admitted; logos, third-party content and microdata exceptions are not licensed by this receipt. ABS counts are perturbed. A bounded local validation is not a national release qualification."
+    },
+    {
+      "dataset": "MB_2021_GDA2020",
+      "asset_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+      "asset_sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "terms_sha256": "a94cd7f39c6966894e276cd9a8bbc989d8dec0a9158d7ce8a6c26589117c1bde",
+      "crs": "EPSG:7844",
+      "native_geography": "MB:ASGS2021",
+      "bounded_validation_codes": [
+        "30182690000",
+        "30184210000"
+      ],
+      "adapter": "abs-boundaries",
+      "limitations": "Only mapped public data fields are admitted; logos, third-party content and microdata exceptions are not licensed by this receipt. ABS counts are perturbed. A bounded local validation is not a national release qualification."
+    }
+  ]
+}

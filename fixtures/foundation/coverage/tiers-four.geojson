@@ -1,0 +1,266 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::7844"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "record_type": "coverage_domain",
+        "coverage_domain_id": "D1",
+        "operator_id": "MNO-A",
+        "technology": "4G",
+        "footprint_id": "WHOLESALE-1",
+        "is_exhaustive": true,
+        "domain_basis": "synthetic explicit domain geometry; completeness separately declared",
+        "observed_start": null,
+        "observed_end": null
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ],
+              [
+                141.48905413199643,
+                -18.366837677546666
+              ],
+              [
+                141.48835138279418,
+                -18.35783605615723
+              ],
+              [
+                141.47890727659225,
+                -18.358505508172023
+              ],
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "record_type": "coverage_prediction",
+        "coverage_feature_id": "four-good",
+        "coverage_domain_id": "D1",
+        "operator_id": "MNO-A",
+        "host_network_id": "HOST-A",
+        "network_sharing_group": "SHARED-RAN",
+        "brand_id": "MVNO-1",
+        "footprint_id": "WHOLESALE-1",
+        "technology": "4G",
+        "service_type": "mobile",
+        "coverage_regime": "acma_2026",
+        "regime_evidence_url": "urn:dhe:synthetic:acma_2026",
+        "original_label": "Fixture good",
+        "standard_tier": "good",
+        "source_threshold": null,
+        "map_reference_date": "2026-07-01",
+        "publication_date": "2026-09-22",
+        "model_version": "synthetic-v1",
+        "indoor_outdoor": "outdoor_ground_level"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ],
+              [
+                141.4819705413358,
+                -18.36733985460542
+              ],
+              [
+                141.48126831287695,
+                -18.35833820766071
+              ],
+              [
+                141.47890727659225,
+                -18.358505508172023
+              ],
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "record_type": "coverage_prediction",
+        "coverage_feature_id": "four-moderate",
+        "coverage_domain_id": "D1",
+        "operator_id": "MNO-A",
+        "host_network_id": "HOST-A",
+        "network_sharing_group": "SHARED-RAN",
+        "brand_id": "MVNO-1",
+        "footprint_id": "WHOLESALE-1",
+        "technology": "4G",
+        "service_type": "mobile",
+        "coverage_regime": "acma_2026",
+        "regime_evidence_url": "urn:dhe:synthetic:acma_2026",
+        "original_label": "Fixture moderate",
+        "standard_tier": "moderate",
+        "source_threshold": null,
+        "map_reference_date": "2026-07-01",
+        "publication_date": "2026-09-22",
+        "model_version": "synthetic-v1",
+        "indoor_outdoor": "outdoor_ground_level"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ],
+              [
+                141.48433174471464,
+                -18.367172503915974
+              ],
+              [
+                141.4836293426732,
+                -18.358170865487686
+              ],
+              [
+                141.47890727659225,
+                -18.358505508172023
+              ],
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "record_type": "coverage_prediction",
+        "coverage_feature_id": "four-basic",
+        "coverage_domain_id": "D1",
+        "operator_id": "MNO-A",
+        "host_network_id": "HOST-A",
+        "network_sharing_group": "SHARED-RAN",
+        "brand_id": "MVNO-1",
+        "footprint_id": "WHOLESALE-1",
+        "technology": "4G",
+        "service_type": "mobile",
+        "coverage_regime": "acma_2026",
+        "regime_evidence_url": "urn:dhe:synthetic:acma_2026",
+        "original_label": "Fixture basic",
+        "standard_tier": "basic",
+        "source_threshold": null,
+        "map_reference_date": "2026-07-01",
+        "publication_date": "2026-09-22",
+        "model_version": "synthetic-v1",
+        "indoor_outdoor": "outdoor_ground_level"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ],
+              [
+                141.48669294160206,
+                -18.367005111563067
+              ],
+              [
+                141.4859903659795,
+                -18.358003481653203
+              ],
+              [
+                141.47890727659225,
+                -18.358505508172023
+              ],
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "record_type": "coverage_prediction",
+        "coverage_feature_id": "four-no_coverage",
+        "coverage_domain_id": "D1",
+        "operator_id": "MNO-A",
+        "host_network_id": "HOST-A",
+        "network_sharing_group": "SHARED-RAN",
+        "brand_id": "MVNO-1",
+        "footprint_id": "WHOLESALE-1",
+        "technology": "4G",
+        "service_type": "mobile",
+        "coverage_regime": "acma_2026",
+        "regime_evidence_url": "urn:dhe:synthetic:acma_2026",
+        "original_label": "Fixture no_coverage",
+        "standard_tier": "no_coverage",
+        "source_threshold": null,
+        "map_reference_date": "2026-07-01",
+        "publication_date": "2026-09-22",
+        "model_version": "synthetic-v1",
+        "indoor_outdoor": "outdoor_ground_level"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ],
+              [
+                141.48905413199643,
+                -18.366837677546666
+              ],
+              [
+                141.48835138279418,
+                -18.35783605615723
+              ],
+              [
+                141.47890727659225,
+                -18.358505508172023
+              ],
+              [
+                141.47960933146715,
+                -18.367507163631146
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

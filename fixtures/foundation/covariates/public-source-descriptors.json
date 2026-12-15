@@ -1,0 +1,55 @@
+{
+  "acquisition_separate": true,
+  "reviewed_at_utc": "2026-12-14",
+  "status": "bounded_native_validation_passed",
+  "sources": [
+    {
+      "dataset": "MB_COUNTS2021",
+      "asset_url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+      "asset_sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "native_geography": "MB:ASGS2021",
+      "mapping": {
+        "code": "Field1",
+        "dwellings": "Field4",
+        "persons": "Field5",
+        "sheets": [
+          "Table 3",
+          "Table 3.1"
+        ]
+      },
+      "limitations": "Only mapped public data fields are admitted; logos, third-party content and microdata exceptions are not licensed by this receipt. ABS counts are perturbed. A bounded local validation is not a national release qualification."
+    },
+    {
+      "dataset": "GCP2021_QLD_SA2",
+      "asset_url": "https://www.abs.gov.au/census/find-census-data/datapacks/download/2021_GCP_SA2_for_QLD_short-header.zip",
+      "asset_sha256": "62f6f97abe6582335573675e5185faef8f672dbad70293839dfe0b4a4e9e9a43",
+      "terms_sha256": "93f4ff81fc5c9af1c192f6fa18469bbc326f2219b3f22830055f1e09bcc1b064",
+      "native_geography": "SA2:ASGS2021",
+      "tables": [
+        "G01",
+        "G18",
+        "G20A",
+        "G20B",
+        "G27B"
+      ],
+      "limitations": "Only mapped public data fields are admitted; logos, third-party content and microdata exceptions are not licensed by this receipt. ABS counts are perturbed. A bounded local validation is not a national release qualification."
+    },
+    {
+      "dataset": "SEIFA2021_SA2",
+      "asset_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%202%2C%20Indexes%2C%20SEIFA%202021.xlsx",
+      "asset_sha256": "372124bbf1044e03216f87188f98b82d39a5a03a5138ed05e8f222abf8faf4f0",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "native_geography": "SA2:ASGS2021",
+      "mapping": {
+        "sheet": "Table 2",
+        "code": "Field1",
+        "irsd_score": "Field4",
+        "national_decile": "Field7",
+        "state_decile": "Field12",
+        "exclusions": "Table 6"
+      },
+      "limitations": "Only mapped public data fields are admitted; logos, third-party content and microdata exceptions are not licensed by this receipt. ABS counts are perturbed. A bounded local validation is not a national release qualification."
+    }
+  ]
+}

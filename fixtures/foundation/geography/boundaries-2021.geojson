@@ -1,0 +1,439 @@
+{
+  "type": "FeatureCollection",
+  "crs": {
+    "type": "name",
+    "properties": {
+      "name": "urn:ogc:def:crs:EPSG::9473"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00123",
+        "name": "Synthetic 00123"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                0,
+                -3000000
+              ],
+              [
+                100,
+                -3000000
+              ],
+              [
+                100,
+                -2999900
+              ],
+              [
+                0,
+                -2999900
+              ],
+              [
+                0,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "zero",
+        "name": "Synthetic zero"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                400,
+                -3000000
+              ],
+              [
+                410,
+                -3000000
+              ],
+              [
+                410,
+                -2999900
+              ],
+              [
+                400,
+                -2999900
+              ],
+              [
+                400,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "island",
+        "name": "Synthetic island"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                200,
+                -3000000
+              ],
+              [
+                210,
+                -3000000
+              ],
+              [
+                210,
+                -2999990
+              ],
+              [
+                200,
+                -2999990
+              ],
+              [
+                200,
+                -3000000
+              ]
+            ]
+          ],
+          [
+            [
+              [
+                300,
+                -3000000
+              ],
+              [
+                310,
+                -3000000
+              ],
+              [
+                310,
+                -2999990
+              ],
+              [
+                300,
+                -2999990
+              ],
+              [
+                300,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "unmapped",
+        "name": "Synthetic unmapped"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                500,
+                -3000000
+              ],
+              [
+                510,
+                -3000000
+              ],
+              [
+                510,
+                -2999900
+              ],
+              [
+                500,
+                -2999900
+              ],
+              [
+                500,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "nonspatial",
+        "name": "Synthetic nonspatial"
+      },
+      "geometry": null
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000001",
+        "name": "Synthetic 00000000001"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1020,
+                -3000000
+              ],
+              [
+                1030,
+                -3000000
+              ],
+              [
+                1030,
+                -2999900
+              ],
+              [
+                1020,
+                -2999900
+              ],
+              [
+                1020,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000002",
+        "name": "Synthetic 00000000002"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1040,
+                -3000000
+              ],
+              [
+                1050,
+                -3000000
+              ],
+              [
+                1050,
+                -2999900
+              ],
+              [
+                1040,
+                -2999900
+              ],
+              [
+                1040,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000003",
+        "name": "Synthetic 00000000003"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1060,
+                -3000000
+              ],
+              [
+                1070,
+                -3000000
+              ],
+              [
+                1070,
+                -2999900
+              ],
+              [
+                1060,
+                -2999900
+              ],
+              [
+                1060,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000004",
+        "name": "Synthetic 00000000004"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1080,
+                -3000000
+              ],
+              [
+                1090,
+                -3000000
+              ],
+              [
+                1090,
+                -2999900
+              ],
+              [
+                1080,
+                -2999900
+              ],
+              [
+                1080,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000005",
+        "name": "Synthetic 00000000005"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1100,
+                -3000000
+              ],
+              [
+                1110,
+                -3000000
+              ],
+              [
+                1110,
+                -2999900
+              ],
+              [
+                1100,
+                -2999900
+              ],
+              [
+                1100,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000006",
+        "name": "Synthetic 00000000006"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1120,
+                -3000000
+              ],
+              [
+                1130,
+                -3000000
+              ],
+              [
+                1130,
+                -2999900
+              ],
+              [
+                1120,
+                -2999900
+              ],
+              [
+                1120,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "code": "00000000007",
+        "name": "Synthetic 00000000007"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [
+                1140,
+                -3000000
+              ],
+              [
+                1150,
+                -3000000
+              ],
+              [
+                1150,
+                -2999900
+              ],
+              [
+                1140,
+                -2999900
+              ],
+              [
+                1140,
+                -3000000
+              ]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

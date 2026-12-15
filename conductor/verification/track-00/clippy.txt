@@ -1,0 +1,2 @@
+    Checking dhe v0.1.0 (/workspace/scratch/d26a21322449/digital-health-equity)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.25s

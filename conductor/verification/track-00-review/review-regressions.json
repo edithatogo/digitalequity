@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "tests_run": 9,
+  "failures": 0,
+  "errors": 0,
+  "work_dir": "/workspace/scratch/d26a21322449/track00-review-qualification/runtime-review",
+  "executable_sha256": "06bfaa30f6789f68d5d6a1c0b46ff57534f296e08aac291d1612672c600f21b5",
+  "scope": "actual offline Rust CLI: terms/provenance closure, original replay, output geometry type, UTC intervals"
+}

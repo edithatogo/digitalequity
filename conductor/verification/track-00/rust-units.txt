@@ -1,0 +1,42 @@
+
+running 35 tests
+test classification::tests::mmm_one_to_seven_and_eight_rejected ... ok
+test classification::tests::native_support_cannot_be_relabelled_as_sa1 ... ok
+test contracts::tests::duplicate_and_nonfinite_fail ... ok
+test classification::tests::nonnested_fractions_are_retained_and_overlap_rejected ... ok
+test covariates::tests::fraction_and_zero_denominator_have_known_answers ... ok
+test covariates::tests::national_and_state_decile_are_independent_values ... ok
+test covariates::tests::missing_components_are_not_zero_filled ... ok
+test coverage::tests::later_publication_does_not_reclassify_legacy ... ok
+test covariates::tests::zero_suppressed_unknown_and_inapplicable_are_distinct ... ok
+test covariates::tests::csv_does_not_coerce_codes ... ok
+test coverage::tests::standard_requires_outdoor_ground_level ... ok
+test coverage::tests::unknown_is_not_a_standard_tier ... ok
+test geography::tests::identifiers_remain_text_and_unique ... ok
+test geography::tests::overlapping_target_mass_fails ... ok
+test geography::tests::missing_or_changed_source_crs_fails ... ok
+test geography::tests::residual_is_not_renormalised_and_unmapped_is_explicit ... ok
+test interventions::tests::complete_month_is_not_an_activation_mapping ... ok
+test interventions::tests::award_does_not_supply_activation ... ok
+test interventions::tests::activation_keeps_its_own_year ... ok
+test interventions::tests::exact_and_interval_conflict_is_rejected ... ok
+test interventions::tests::unknown_interval_precision_survives_other_exact_event ... ok
+test radio::tests::accuracy_retains_unknown ... ok
+test radio::tests::source_identifiers_are_release_qualified ... ok
+test interventions::tests::month_remains_an_interval ... ok
+test radio::tests::watts_are_converted_and_missing_is_not_zero ... ok
+test radio::tests::technical_projection_rejects_client_column ... ok
+test route::tests::closure_must_identify_an_existing_way_once ... ok
+test route::tests::axes_and_numeric_ids_cannot_be_ambiguous ... ok
+test route::tests::synthetic_source_has_known_topology_and_native_restriction_input ... ok
+test contracts::tests::changed_provenance_fails ... ok
+test contracts::tests::existing_contract_bundle_passes ... ok
+test contracts::tests::malformed_bundle_is_error ... ok
+test contracts::tests::manifest_cannot_upgrade_rights ... ok
+test contracts::tests::production_envelope_is_distinct ... ok
+test contracts::tests::utc_spellings_and_fractional_seconds_compare_as_instants ... ok
+
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/lib.rs (target/debug/build/dhe/2378584d51de3049/out/dhe-2378584d51de3049)

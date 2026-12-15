@@ -1,0 +1,5859 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:dhe:contracts:0.1.0:synthetic-bundle",
+  "title": "Digital Health Equity shared contract synthetic bundle 0.1.0",
+  "description": "Development-only JSON qualification envelope for the 17 shared row contracts. Geometry is hexadecimal WKB only in these fixtures. This schema is not a Parquet reader, byte-integrity check, CRS transform or spatial engine.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0",
+      "type": "string"
+    },
+    "fixture_kind": {
+      "const": "synthetic",
+      "type": "string"
+    },
+    "tables": {
+      "type": "object",
+      "properties": {
+        "source_release": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/source_release"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "run_manifest": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/run_manifest"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "area": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/area"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "MultiPolygon"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "area_crosswalk": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/area_crosswalk"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "population": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/population"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "covariate": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/covariate"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "classification": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/classification"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "coverage_domain": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/coverage_domain"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "MultiPolygon"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "coverage_prediction": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/coverage_prediction"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "MultiPolygon"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "radio_site": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/radio_site"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "Point"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "radio_transmitter": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/radio_transmitter"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "intervention": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/intervention"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "Point"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "road_edge": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/road_edge"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "LineString"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "route_time": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/route_time"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "LineString"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "facility": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/facility"
+              },
+              "minItems": 0
+            },
+            "geo": {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "const": "1.1.0"
+                },
+                "primary_column": {
+                  "const": "geometry"
+                },
+                "columns": {
+                  "type": "object",
+                  "properties": {
+                    "geometry": {
+                      "type": "object",
+                      "properties": {
+                        "encoding": {
+                          "const": "WKB"
+                        },
+                        "geometry_types": {
+                          "const": [
+                            "Point"
+                          ],
+                          "type": "array"
+                        },
+                        "crs": {
+                          "$ref": "#/$defs/crs_7844"
+                        }
+                      },
+                      "required": [
+                        "encoding",
+                        "geometry_types",
+                        "crs"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "geometry"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "version",
+                "primary_column",
+                "columns"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "rows",
+            "geo"
+          ],
+          "additionalProperties": false
+        },
+        "workforce_area": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/workforce_area"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        },
+        "service_use_area": {
+          "type": "object",
+          "properties": {
+            "rows": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/service_use_area"
+              },
+              "minItems": 0
+            }
+          },
+          "required": [
+            "rows"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "minProperties": 1,
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schema_version",
+    "fixture_kind",
+    "tables"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "measure_status": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "estimated",
+        "suppressed",
+        "unknown",
+        "not_collected",
+        "not_applicable",
+        "access_unavailable"
+      ],
+      "x-sql-type": "TEXT"
+    },
+    "json_value": {
+      "anyOf": [
+        {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/json_value"
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          }
+        }
+      ]
+    },
+    "crs_7844": {
+      "type": "object",
+      "const": {
+        "$schema": "https://proj.org/schemas/v0.7/projjson.schema.json",
+        "type": "GeographicCRS",
+        "name": "GDA2020",
+        "datum": {
+          "type": "GeodeticReferenceFrame",
+          "name": "Geocentric Datum of Australia 2020",
+          "ellipsoid": {
+            "name": "GRS 1980",
+            "semi_major_axis": 6378137,
+            "inverse_flattening": 298.257222101
+          }
+        },
+        "coordinate_system": {
+          "subtype": "ellipsoidal",
+          "axis": [
+            {
+              "name": "Geodetic latitude",
+              "abbreviation": "Lat",
+              "direction": "north",
+              "unit": "degree"
+            },
+            {
+              "name": "Geodetic longitude",
+              "abbreviation": "Lon",
+              "direction": "east",
+              "unit": "degree"
+            }
+          ]
+        },
+        "scope": "Geodesy, cadastre, engineering survey, topographic mapping.",
+        "area": "Australia including Lord Howe Island, Macquarie Island, Ashmore and Cartier Islands, Christmas Island, Cocos (Keeling) Islands, Norfolk Island. All onshore and offshore.",
+        "bbox": {
+          "south_latitude": -60.55,
+          "west_longitude": 93.41,
+          "north_latitude": -8.47,
+          "east_longitude": 173.34
+        },
+        "id": {
+          "authority": "EPSG",
+          "code": 7844
+        }
+      },
+      "description": "Checked-in EPSG:7844 PROJJSON is data, not a JSON Schema reference. The object must exactly match the canonical CRS declaration."
+    },
+    "path_hash": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "tool_version": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "name",
+        "version",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "run_input": {
+      "type": "object",
+      "properties": {
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "path": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "source_release_id",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "run_output": {
+      "type": "object",
+      "properties": {
+        "table": {
+          "type": "string",
+          "enum": [
+            "source_release",
+            "run_manifest",
+            "area",
+            "area_crosswalk",
+            "population",
+            "covariate",
+            "classification",
+            "coverage_domain",
+            "coverage_prediction",
+            "radio_site",
+            "radio_transmitter",
+            "intervention",
+            "road_edge",
+            "route_time",
+            "facility",
+            "workforce_area",
+            "service_use_area"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "path": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "table",
+        "path",
+        "sha256",
+        "content_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "quality_requirement": {
+      "type": "object",
+      "properties": {
+        "threshold": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "comparison": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            ">=",
+            "<=",
+            "=",
+            null
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "evidence_status": {
+          "type": "string",
+          "enum": [
+            "measured",
+            "absent",
+            "scenario_only",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "threshold",
+        "comparison",
+        "evidence_status"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "threshold": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "comparison": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "comparison": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "environment": {
+      "type": "object",
+      "properties": {
+        "operating_system": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "architecture": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "tools": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool_version"
+          },
+          "minItems": 0
+        },
+        "duckdb_extensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/tool_version"
+          },
+          "minItems": 0
+        },
+        "proj_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "proj_database_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "proj_grid_files": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path_hash"
+          },
+          "minItems": 0
+        }
+      },
+      "required": [
+        "operating_system",
+        "architecture",
+        "tools",
+        "duckdb_extensions",
+        "proj_version",
+        "proj_database_sha256",
+        "proj_grid_files"
+      ],
+      "additionalProperties": false
+    },
+    "crs_operation": {
+      "type": "object",
+      "properties": {
+        "source_crs": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "target_crs": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "operation_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "accuracy_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "grid_files": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "x-sql-type": "TEXT",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "minItems": 0
+        },
+        "axis_order": {
+          "const": "xy",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_crs",
+        "target_crs",
+        "operation_id",
+        "accuracy_m",
+        "accuracy_m_status",
+        "grid_files",
+        "axis_order"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "accuracy_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "accuracy_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "accuracy_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "accuracy_m": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_licence_entry": {
+      "type": "object",
+      "properties": {
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "analysis_eligibility": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "eligible",
+            "conditional",
+            "ineligible"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "reuse_status": {
+          "type": "string",
+          "enum": [
+            "permitted",
+            "conditional",
+            "prohibited",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "redistribution_status": {
+          "type": "string",
+          "enum": [
+            "permitted",
+            "conditional",
+            "prohibited",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "attribution": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "source_release_id",
+        "analysis_eligibility",
+        "reuse_status",
+        "redistribution_status",
+        "attribution"
+      ],
+      "additionalProperties": false
+    },
+    "validation_result": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "passed",
+            "failed",
+            "not_run"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "detail": {
+          "type": "string",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "check_id",
+        "status",
+        "detail"
+      ],
+      "additionalProperties": false
+    },
+    "date_interval": {
+      "type": "object",
+      "properties": {
+        "event": {
+          "type": "string",
+          "enum": [
+            "award",
+            "construction",
+            "commissioned",
+            "service_start"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "start": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "end": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "day",
+            "month",
+            "year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "event",
+        "start",
+        "end",
+        "date_precision"
+      ],
+      "additionalProperties": false
+    },
+    "source_threshold": {
+      "type": "object",
+      "properties": {
+        "metric": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "unit": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "lower_bound": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "upper_bound": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "lower_inclusive": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-sql-type": "BOOLEAN"
+        },
+        "upper_inclusive": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-sql-type": "BOOLEAN"
+        },
+        "definition": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "metric",
+        "unit",
+        "lower_bound",
+        "upper_bound",
+        "lower_inclusive",
+        "upper_inclusive",
+        "definition"
+      ],
+      "additionalProperties": false,
+      "description": "Source-provided threshold parameters; null bounds mean explicitly unbounded, not an observed missing measurement.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "lower_bound": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "lower_inclusive": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "lower_inclusive": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "upper_bound": {
+                "type": "null"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "upper_inclusive": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "upper_inclusive": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "source_release": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "publisher": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "landing_url": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "uri"
+        },
+        "asset_uri": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "uri-reference"
+        },
+        "release_label": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "retrieved_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "published_at": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "observed_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "observed_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "source_crs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "native_geography": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "native_resolution": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "licence_name": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "licence_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "uri"
+        },
+        "terms_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "attribution": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "receipt_status": {
+          "type": "string",
+          "enum": [
+            "metadata_only",
+            "verified_asset"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "analysis_eligibility": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "eligible",
+            "conditional",
+            "ineligible"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "analysis_eligibility_reason": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "access_status": {
+          "type": "string",
+          "enum": [
+            "public_download",
+            "public_api",
+            "public_metadata",
+            "account_required",
+            "agreement_required",
+            "unavailable",
+            "unknown",
+            "synthetic"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "reuse_status": {
+          "type": "string",
+          "enum": [
+            "permitted",
+            "conditional",
+            "prohibited",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "redistribution_status": {
+          "type": "string",
+          "enum": [
+            "permitted",
+            "conditional",
+            "prohibited",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "evidence_url": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "uri"
+        },
+        "limitations": {
+          "type": "string",
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "source_id",
+        "publisher",
+        "landing_url",
+        "asset_uri",
+        "release_label",
+        "retrieved_at",
+        "published_at",
+        "observed_start",
+        "observed_end",
+        "reference_period",
+        "period_type",
+        "date_precision",
+        "sha256",
+        "source_crs",
+        "native_geography",
+        "native_resolution",
+        "licence_name",
+        "licence_url",
+        "terms_sha256",
+        "attribution",
+        "receipt_status",
+        "analysis_eligibility",
+        "analysis_eligibility_reason",
+        "access_status",
+        "reuse_status",
+        "redistribution_status",
+        "evidence_url",
+        "limitations"
+      ],
+      "additionalProperties": false,
+      "title": "source_release row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "receipt_status": {
+                "const": "metadata_only"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "sha256": {
+                "type": "null"
+              },
+              "retrieved_at": {
+                "type": "null"
+              },
+              "analysis_eligibility": {
+                "enum": [
+                  "pending",
+                  "conditional",
+                  "ineligible"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "receipt_status": {
+                "const": "verified_asset"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "asset_uri": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string"
+              },
+              "retrieved_at": {
+                "type": "string"
+              },
+              "terms_sha256": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "analysis_eligibility": {
+                "const": "eligible"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "receipt_status": {
+                "const": "verified_asset"
+              },
+              "reuse_status": {
+                "const": "permitted"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "run_manifest": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "run_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "code_commit": {
+          "type": "string",
+          "pattern": "^(?:[0-9a-f]{40}|[0-9a-f]{64})$",
+          "x-sql-type": "TEXT"
+        },
+        "contract_versions": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "enum": [
+              "shared",
+              "source_release",
+              "run_manifest",
+              "area",
+              "area_crosswalk",
+              "population",
+              "covariate",
+              "classification",
+              "coverage_domain",
+              "coverage_prediction",
+              "radio_site",
+              "radio_transmitter",
+              "intervention",
+              "road_edge",
+              "route_time",
+              "facility",
+              "workforce_area",
+              "service_use_area"
+            ]
+          },
+          "additionalProperties": {
+            "const": "0.1.0"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run_input"
+          },
+          "minItems": 1
+        },
+        "outputs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/run_output"
+          },
+          "minItems": 0
+        },
+        "command": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "parameters": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/json_value"
+          },
+          "description": "Intentional extensible parameter map; values are JSON data, not executable instructions."
+        },
+        "environment": {
+          "$ref": "#/$defs/environment"
+        },
+        "crs_operations": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/crs_operation"
+          },
+          "minItems": 0
+        },
+        "random_seed": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": -9223372036854775808,
+          "maximum": 9223372036854775807
+        },
+        "network_mode": {
+          "const": "offline",
+          "type": "string"
+        },
+        "thread_policy": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "quality_profile": {
+          "type": "object",
+          "properties": {
+            "service": {
+              "type": "string",
+              "x-sql-type": "TEXT",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "upload_mbps": {
+              "$ref": "#/$defs/quality_requirement"
+            },
+            "download_mbps": {
+              "$ref": "#/$defs/quality_requirement"
+            },
+            "rtt_ms": {
+              "$ref": "#/$defs/quality_requirement"
+            },
+            "jitter_ms": {
+              "$ref": "#/$defs/quality_requirement"
+            },
+            "packet_loss_fraction": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/quality_requirement"
+                },
+                {
+                  "properties": {
+                    "threshold": {
+                      "maximum": 1
+                    }
+                  }
+                }
+              ]
+            },
+            "availability_fraction": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/quality_requirement"
+                },
+                {
+                  "properties": {
+                    "threshold": {
+                      "maximum": 1
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "service",
+            "upload_mbps",
+            "download_mbps",
+            "rtt_ms",
+            "jitter_ms",
+            "packet_loss_fraction",
+            "availability_fraction"
+          ],
+          "additionalProperties": false
+        },
+        "source_licence_report": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source_licence_entry"
+          },
+          "minItems": 1
+        },
+        "validation_results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/validation_result"
+          },
+          "minItems": 1
+        },
+        "feasibility_status": {
+          "type": "string",
+          "enum": [
+            "not_assessed",
+            "qualified",
+            "descriptive_only",
+            "not_estimable",
+            "not_applicable"
+          ],
+          "x-sql-type": "TEXT"
+        }
+      },
+      "required": [
+        "schema_version",
+        "run_id",
+        "created_at",
+        "code_commit",
+        "contract_versions",
+        "inputs",
+        "outputs",
+        "command",
+        "parameters",
+        "environment",
+        "crs_operations",
+        "random_seed",
+        "network_mode",
+        "thread_policy",
+        "quality_profile",
+        "source_licence_report",
+        "validation_results",
+        "feasibility_status"
+      ],
+      "additionalProperties": false,
+      "title": "run_manifest row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness."
+    },
+    "area": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_name": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "valid_from": {
+          "type": "string",
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "publisher": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "boundary_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "is_spatial": {
+          "type": "boolean",
+          "x-sql-type": "BOOLEAN"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "area_name",
+        "valid_from",
+        "valid_to",
+        "publisher",
+        "boundary_version",
+        "is_spatial",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "area row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "is_spatial": {
+                "const": false
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "geometry": {
+                "type": "null"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "geometry": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "area_crosswalk": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "source_area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "target_area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "target_area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "target_geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "weight": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "weight_basis": {
+          "type": "string",
+          "enum": [
+            "area",
+            "population",
+            "dwelling",
+            "official_correspondence"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "method": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "uncovered_weight": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "quality_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "source_area_type",
+        "source_area_code",
+        "source_geography_version",
+        "target_area_type",
+        "target_area_code",
+        "target_geography_version",
+        "weight",
+        "weight_basis",
+        "reference_period",
+        "period_type",
+        "date_precision",
+        "method",
+        "uncovered_weight",
+        "quality_status"
+      ],
+      "additionalProperties": false,
+      "title": "area_crosswalk row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "population": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "population_concept": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "source_count": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "source_count_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "population_estimate": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "population_estimate_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "value_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "allocation_method": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "population_concept",
+        "reference_period",
+        "period_type",
+        "date_precision",
+        "source_count",
+        "source_count_status",
+        "population_estimate",
+        "population_estimate_status",
+        "value_status",
+        "allocation_method"
+      ],
+      "additionalProperties": false,
+      "title": "population row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "source_count_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "source_count_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "source_count": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "source_count": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "population_estimate_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "population_estimate_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "population_estimate": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "population_estimate": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "covariate": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "variable_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "stratum_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "unit": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "numerator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "numerator_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "denominator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "denominator_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "value_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "native_support": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "definition_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "variable_id",
+        "reference_period",
+        "period_type",
+        "date_precision",
+        "stratum_id",
+        "value",
+        "unit",
+        "numerator",
+        "numerator_status",
+        "denominator",
+        "denominator_status",
+        "value_status",
+        "native_support",
+        "definition_version"
+      ],
+      "additionalProperties": false,
+      "title": "covariate row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "value_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "value_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "value": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "value": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "numerator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "numerator_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "numerator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "numerator": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "denominator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "denominator_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "denominator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "denominator": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "classification_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "classification_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "class_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "class_label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "assignment_method": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "assigned_weight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "assigned_weight_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "value_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "classification_id",
+        "classification_version",
+        "class_code",
+        "class_label",
+        "assignment_method",
+        "assigned_weight",
+        "assigned_weight_status",
+        "value_status"
+      ],
+      "additionalProperties": false,
+      "title": "classification row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "classification_id": {
+                "const": "MMM"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "class_code": {
+                "enum": [
+                  "1",
+                  "2",
+                  "3",
+                  "4",
+                  "5",
+                  "6",
+                  "7",
+                  "__unknown__"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "class_code": {
+                "const": "__unknown__"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "value_status": {
+                "const": "unknown"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "assigned_weight_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "assigned_weight_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "assigned_weight": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "assigned_weight": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "coverage_domain": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "coverage_domain_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "operator_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "technology": {
+          "type": "string",
+          "enum": [
+            "2G",
+            "3G",
+            "4G",
+            "5G",
+            "legacy",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "footprint_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "is_exhaustive": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "x-sql-type": "BOOLEAN"
+        },
+        "domain_basis": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "observed_start": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "observed_end": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d+)?(?:Z|\\+00:00)$",
+          "x-sql-type": "TIMESTAMPTZ"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "coverage_domain_id",
+        "operator_id",
+        "technology",
+        "footprint_id",
+        "is_exhaustive",
+        "domain_basis",
+        "observed_start",
+        "observed_end",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "coverage_domain row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "coverage_prediction": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "coverage_feature_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "operator_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "host_network_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "network_sharing_group": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "brand_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "footprint_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "technology": {
+          "type": "string",
+          "enum": [
+            "2G",
+            "3G",
+            "4G",
+            "5G",
+            "legacy",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "service_type": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "coverage_regime": {
+          "type": "string",
+          "enum": [
+            "carrier_legacy",
+            "acma_2026",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "regime_evidence_url": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "uri"
+        },
+        "original_label": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "standard_tier": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "good",
+            "moderate",
+            "basic",
+            "no_coverage",
+            null
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "source_threshold": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/source_threshold"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "map_reference_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "publication_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "model_version": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "coverage_domain_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "indoor_outdoor": {
+          "type": "string",
+          "enum": [
+            "outdoor_ground_level",
+            "outdoor",
+            "indoor",
+            "in_vehicle",
+            "external_antenna",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^(?:0106000000|0000000006)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "coverage_feature_id",
+        "operator_id",
+        "host_network_id",
+        "network_sharing_group",
+        "brand_id",
+        "footprint_id",
+        "technology",
+        "service_type",
+        "coverage_regime",
+        "regime_evidence_url",
+        "original_label",
+        "standard_tier",
+        "source_threshold",
+        "map_reference_date",
+        "publication_date",
+        "model_version",
+        "coverage_domain_id",
+        "indoor_outdoor",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "coverage_prediction row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "coverage_regime": {
+                "const": "acma_2026"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "standard_tier": {
+                "type": "string"
+              },
+              "indoor_outdoor": {
+                "const": "outdoor_ground_level"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "standard_tier": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "radio_site": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "site_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_site_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "site_group_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "operator_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "position_accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "position_accuracy_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "site_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^(?:0101000000|0000000001)(?:[0-9a-f]{2})+$",
+          "minLength": 42,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "site_id",
+        "source_site_id",
+        "site_group_id",
+        "operator_id",
+        "position_accuracy_m",
+        "position_accuracy_m_status",
+        "site_status",
+        "valid_from",
+        "valid_to",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "radio_site row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "position_accuracy_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "position_accuracy_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "position_accuracy_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "position_accuracy_m": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "radio_transmitter": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "transmitter_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "site_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "licence_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "frequency_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "exclusiveMinimum": 0
+        },
+        "bandwidth_hz": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "exclusiveMinimum": 0
+        },
+        "eirp_dbm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "antenna_height_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "azimuth_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0,
+          "exclusiveMaximum": 360
+        },
+        "downtilt_deg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE"
+        },
+        "parameter_status": {
+          "type": "object",
+          "properties": {
+            "frequency_hz": {
+              "$ref": "#/$defs/measure_status"
+            },
+            "bandwidth_hz": {
+              "$ref": "#/$defs/measure_status"
+            },
+            "eirp_dbm": {
+              "$ref": "#/$defs/measure_status"
+            },
+            "antenna_height_m": {
+              "$ref": "#/$defs/measure_status"
+            },
+            "azimuth_deg": {
+              "$ref": "#/$defs/measure_status"
+            },
+            "downtilt_deg": {
+              "$ref": "#/$defs/measure_status"
+            }
+          },
+          "required": [
+            "frequency_hz",
+            "bandwidth_hz",
+            "eirp_dbm",
+            "antenna_height_m",
+            "azimuth_deg",
+            "downtilt_deg"
+          ],
+          "additionalProperties": false
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "transmitter_id",
+        "site_id",
+        "licence_id",
+        "frequency_hz",
+        "bandwidth_hz",
+        "eirp_dbm",
+        "antenna_height_m",
+        "azimuth_deg",
+        "downtilt_deg",
+        "parameter_status",
+        "valid_from",
+        "valid_to"
+      ],
+      "additionalProperties": false,
+      "title": "radio_transmitter row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "parameter_status": {
+                "properties": {
+                  "frequency_hz": {
+                    "enum": [
+                      "observed",
+                      "estimated"
+                    ]
+                  }
+                },
+                "required": [
+                  "frequency_hz"
+                ]
+              }
+            },
+            "required": [
+              "parameter_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "frequency_hz": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "frequency_hz": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameter_status": {
+                "properties": {
+                  "bandwidth_hz": {
+                    "enum": [
+                      "observed",
+                      "estimated"
+                    ]
+                  }
+                },
+                "required": [
+                  "bandwidth_hz"
+                ]
+              }
+            },
+            "required": [
+              "parameter_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "bandwidth_hz": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "bandwidth_hz": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameter_status": {
+                "properties": {
+                  "eirp_dbm": {
+                    "enum": [
+                      "observed",
+                      "estimated"
+                    ]
+                  }
+                },
+                "required": [
+                  "eirp_dbm"
+                ]
+              }
+            },
+            "required": [
+              "parameter_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "eirp_dbm": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "eirp_dbm": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameter_status": {
+                "properties": {
+                  "antenna_height_m": {
+                    "enum": [
+                      "observed",
+                      "estimated"
+                    ]
+                  }
+                },
+                "required": [
+                  "antenna_height_m"
+                ]
+              }
+            },
+            "required": [
+              "parameter_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "antenna_height_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "antenna_height_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameter_status": {
+                "properties": {
+                  "azimuth_deg": {
+                    "enum": [
+                      "observed",
+                      "estimated"
+                    ]
+                  }
+                },
+                "required": [
+                  "azimuth_deg"
+                ]
+              }
+            },
+            "required": [
+              "parameter_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "azimuth_deg": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "azimuth_deg": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "parameter_status": {
+                "properties": {
+                  "downtilt_deg": {
+                    "enum": [
+                      "observed",
+                      "estimated"
+                    ]
+                  }
+                },
+                "required": [
+                  "downtilt_deg"
+                ]
+              }
+            },
+            "required": [
+              "parameter_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "downtilt_deg": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "downtilt_deg": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "intervention": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "intervention_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "program_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "round_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "funded_site_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "operator_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "site_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "award_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "construction_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "commissioned_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "service_start_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_intervals": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/date_interval"
+          },
+          "minItems": 0
+        },
+        "status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "status_evidence_url": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S",
+          "format": "uri"
+        },
+        "position_accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "position_accuracy_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0101000000|0000000001)(?:[0-9a-f]{2})+$",
+          "minLength": 42,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "intervention_id",
+        "program_id",
+        "round_id",
+        "funded_site_id",
+        "operator_id",
+        "site_id",
+        "award_date",
+        "construction_date",
+        "commissioned_date",
+        "service_start_date",
+        "date_precision",
+        "date_intervals",
+        "status",
+        "status_evidence_url",
+        "position_accuracy_m",
+        "position_accuracy_m_status",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "intervention row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "position_accuracy_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "position_accuracy_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "position_accuracy_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "position_accuracy_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "date_intervals": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "const": "award"
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "date_intervals": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "event": {
+                      "const": "award"
+                    }
+                  },
+                  "required": [
+                    "event"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "award_date": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "date_intervals": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "const": "construction"
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "date_intervals": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "event": {
+                      "const": "construction"
+                    }
+                  },
+                  "required": [
+                    "event"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "construction_date": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "date_intervals": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "const": "commissioned"
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "date_intervals": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "event": {
+                      "const": "commissioned"
+                    }
+                  },
+                  "required": [
+                    "event"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "commissioned_date": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "date_intervals": {
+              "contains": {
+                "type": "object",
+                "properties": {
+                  "event": {
+                    "const": "service_start"
+                  }
+                },
+                "required": [
+                  "event"
+                ]
+              },
+              "minContains": 0,
+              "maxContains": 1
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "date_intervals": {
+                "contains": {
+                  "type": "object",
+                  "properties": {
+                    "event": {
+                      "const": "service_start"
+                    }
+                  },
+                  "required": [
+                    "event"
+                  ]
+                }
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "service_start_date": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "road_edge": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "graph_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "edge_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "from_node": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "to_node": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "osm_way_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "length_m": {
+          "type": "number",
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "duration_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "access_class": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "surface": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "ferry": {
+          "type": "boolean",
+          "x-sql-type": "BOOLEAN"
+        },
+        "seasonal_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "speed_source": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "profile_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^(?:0102000000|0000000002)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "graph_version",
+        "edge_id",
+        "from_node",
+        "to_node",
+        "osm_way_id",
+        "length_m",
+        "duration_s",
+        "duration_s_status",
+        "access_class",
+        "surface",
+        "ferry",
+        "seasonal_status",
+        "speed_source",
+        "profile_hash",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "road_edge row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "duration_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "duration_s_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "duration_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "duration_s": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "route_time": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "graph_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "origin_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "facility_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "facility_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "scenario_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "profile_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "duration_s": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "duration_s_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "distance_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "distance_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "origin_snap_distance_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "origin_snap_distance_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "destination_snap_distance_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "destination_snap_distance_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "route_status": {
+          "type": "string",
+          "enum": [
+            "reachable",
+            "unreachable",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "closure_set_hash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$",
+          "x-sql-type": "TEXT"
+        },
+        "geometry": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^(?:0102000000|0000000002)(?:[0-9a-f]{2})+$",
+          "minLength": 18,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "graph_version",
+        "origin_id",
+        "facility_id",
+        "facility_version",
+        "scenario_id",
+        "profile_hash",
+        "duration_s",
+        "duration_s_status",
+        "distance_m",
+        "distance_m_status",
+        "origin_snap_distance_m",
+        "origin_snap_distance_m_status",
+        "destination_snap_distance_m",
+        "destination_snap_distance_m_status",
+        "route_status",
+        "closure_set_hash",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "route_time row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "route_status": {
+                "const": "reachable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "duration_s": {
+                "type": "number"
+              },
+              "duration_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "route_status": {
+                "const": "unreachable"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "duration_s": {
+                "type": "null"
+              },
+              "distance_m": {
+                "type": "null"
+              },
+              "geometry": {
+                "type": "null"
+              },
+              "duration_s_status": {
+                "const": "not_applicable"
+              },
+              "distance_m_status": {
+                "const": "not_applicable"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "route_status": {
+                "const": "unknown"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "duration_s": {
+                "type": "null"
+              },
+              "distance_m": {
+                "type": "null"
+              },
+              "geometry": {
+                "type": "null"
+              },
+              "duration_s_status": {
+                "const": "unknown"
+              },
+              "distance_m_status": {
+                "const": "unknown"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "duration_s_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "duration_s_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "duration_s": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "duration_s": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "distance_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "distance_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "distance_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "distance_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "origin_snap_distance_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "origin_snap_distance_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "origin_snap_distance_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "origin_snap_distance_m": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "destination_snap_distance_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "destination_snap_distance_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "destination_snap_distance_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "destination_snap_distance_m": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "facility": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "facility_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "facility_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_facility_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_service_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source_location_id": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "service_type": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "capability_code": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "capability_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "telehealth_modality": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "opening_hours": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "hours_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "operational_status": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "verification_date": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "valid_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "valid_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "x-sql-type": "DATE"
+        },
+        "location_accuracy_m": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "location_accuracy_m_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "geometry": {
+          "type": "string",
+          "pattern": "^(?:0101000000|0000000001)(?:[0-9a-f]{2})+$",
+          "minLength": 42,
+          "x-sql-type": "BYTE_ARRAY",
+          "description": "Fixture-only hexadecimal 2D WKB; production GeoParquet stores binary WKB. Header checks do not establish topology or finite coordinates."
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "facility_id",
+        "facility_version",
+        "source_facility_id",
+        "source_service_id",
+        "source_location_id",
+        "service_type",
+        "capability_code",
+        "capability_status",
+        "telehealth_modality",
+        "opening_hours",
+        "hours_status",
+        "operational_status",
+        "verification_date",
+        "valid_from",
+        "valid_to",
+        "location_accuracy_m",
+        "location_accuracy_m_status",
+        "geometry"
+      ],
+      "additionalProperties": false,
+      "title": "facility row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "capability_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "capability_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "capability_code": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "capability_code": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "hours_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "hours_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "opening_hours": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "opening_hours": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "location_accuracy_m_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "location_accuracy_m_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "location_accuracy_m": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "location_accuracy_m": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "workforce_area": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "profession": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "role": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "employment_basis": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "headcount": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "headcount_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "fte": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "fte_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "fte_definition": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "value_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "native_support": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "profession",
+        "role",
+        "employment_basis",
+        "reference_period",
+        "period_type",
+        "date_precision",
+        "headcount",
+        "headcount_status",
+        "fte",
+        "fte_status",
+        "fte_definition",
+        "value_status",
+        "native_support"
+      ],
+      "additionalProperties": false,
+      "title": "workforce_area row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "headcount_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "headcount_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "headcount": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "headcount": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "fte_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "fte_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "fte": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "fte": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "service_use_area": {
+      "type": "object",
+      "properties": {
+        "schema_version": {
+          "const": "0.1.0",
+          "type": "string",
+          "x-sql-type": "TEXT"
+        },
+        "source_release_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "area_type": {
+          "type": "string",
+          "enum": [
+            "MB",
+            "SA1",
+            "SA2",
+            "SA3",
+            "SA4",
+            "LGA",
+            "IARE",
+            "ILOC",
+            "RA",
+            "PHN",
+            "PHA",
+            "HEALTH_SERVICE_CATCHMENT",
+            "ADMINISTRATIVE_CATCHMENT"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "area_code": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "geography_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "modality": {
+          "type": "string",
+          "enum": [
+            "video",
+            "telephone",
+            "in_person",
+            "mixed",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "item_group": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "reference_period": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "period_type": {
+          "type": "string",
+          "enum": [
+            "instant",
+            "day",
+            "month",
+            "quarter",
+            "calendar_year",
+            "financial_year",
+            "multi_year",
+            "interval",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "date_precision": {
+          "type": "string",
+          "enum": [
+            "second",
+            "day",
+            "month",
+            "quarter",
+            "year",
+            "multi_year",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "residence_or_provider_basis": {
+          "type": "string",
+          "enum": [
+            "residence",
+            "provider",
+            "mixed",
+            "unknown"
+          ],
+          "x-sql-type": "TEXT"
+        },
+        "item_definition_version": {
+          "type": "string",
+          "x-sql-type": "TEXT",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "services": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "services_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "patients": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "x-sql-type": "BIGINT",
+          "minimum": 0,
+          "maximum": 9223372036854775807
+        },
+        "patients_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "denominator": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "x-sql-type": "DOUBLE",
+          "minimum": 0
+        },
+        "denominator_status": {
+          "$ref": "#/$defs/measure_status"
+        },
+        "value_status": {
+          "$ref": "#/$defs/measure_status"
+        }
+      },
+      "required": [
+        "schema_version",
+        "source_release_id",
+        "run_id",
+        "area_type",
+        "area_code",
+        "geography_version",
+        "modality",
+        "item_group",
+        "reference_period",
+        "period_type",
+        "date_precision",
+        "residence_or_provider_basis",
+        "item_definition_version",
+        "services",
+        "services_status",
+        "patients",
+        "patients_status",
+        "denominator",
+        "denominator_status",
+        "value_status"
+      ],
+      "additionalProperties": false,
+      "title": "service_use_area row",
+      "description": "Shared contract 0.1.0. Identity, foreign keys and cross-row invariants are qualified separately by the local fixture harness.",
+      "allOf": [
+        {
+          "anyOf": [
+            {
+              "properties": {
+                "source_release_id": {
+                  "type": "string"
+                }
+              }
+            },
+            {
+              "properties": {
+                "run_id": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "if": {
+            "properties": {
+              "services_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "services_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "services": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "services": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "patients_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "patients_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "patients": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "patients": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "denominator_status": {
+                "enum": [
+                  "observed",
+                  "estimated"
+                ]
+              }
+            },
+            "required": [
+              "denominator_status"
+            ]
+          },
+          "then": {
+            "properties": {
+              "denominator": {
+                "not": {
+                  "type": "null"
+                }
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "denominator": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "operation": "interventions",
+  "assets": [
+    {
+      "role": "interventions",
+      "path": "mbsp.geojson",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "synthetic-interventions-interventions-v1",
+        "source_id": "synthetic-interventions-interventions-v1",
+        "publisher": "Project-authored synthetic fixtures",
+        "landing_url": "urn:dhe:synthetic:synthetic-interventions-interventions-v1",
+        "asset_uri": "mbsp.geojson",
+        "release_label": "synthetic-interventions-interventions-v1",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": "2026-12-14T00:00:00Z",
+        "observed_start": "2026-01-01T00:00:00Z",
+        "observed_end": "2026-12-14T00:00:00Z",
+        "reference_period": "2026",
+        "period_type": "interval",
+        "date_precision": "day",
+        "sha256": "654ce2878bfb965fc1c8e04a46aee934aa99bc202a258b49e9654f653cc3c8cd",
+        "source_crs": "EPSG:7844",
+        "native_geography": "Entirely synthetic test geometry",
+        "native_resolution": "Declared synthetic values only",
+        "licence_name": "Synthetic fixture local-use terms",
+        "licence_url": null,
+        "terms_sha256": "4dd65d6be1e0b84cf87ca073bdb1f66499fef12450e059066f133b8cd425d4e0",
+        "attribution": "Project-authored synthetic fixture",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Local synthetic acceptance testing only",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "unknown",
+        "evidence_url": "urn:dhe:synthetic:synthetic-interventions-interventions-v1",
+        "limitations": "Not an external source or operational/analytical claim."
+      }
+    },
+    {
+      "role": "event_evidence",
+      "path": "events.csv",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "synthetic-interventions-event_evidence-v1",
+        "source_id": "synthetic-interventions-event_evidence-v1",
+        "publisher": "Project-authored synthetic fixtures",
+        "landing_url": "urn:dhe:synthetic:synthetic-interventions-event_evidence-v1",
+        "asset_uri": "events.csv",
+        "release_label": "synthetic-interventions-event_evidence-v1",
+        "retrieved_at": "2026-12-14T00:00:00Z",
+        "published_at": "2026-12-14T00:00:00Z",
+        "observed_start": "2026-01-01T00:00:00Z",
+        "observed_end": "2026-12-14T00:00:00Z",
+        "reference_period": "2026",
+        "period_type": "interval",
+        "date_precision": "day",
+        "sha256": "f23c21fa766f5d18b6024f2e3093b7e9e8058611a266b477c484607d41d6014a",
+        "source_crs": null,
+        "native_geography": "Entirely synthetic test geometry",
+        "native_resolution": "Declared synthetic values only",
+        "licence_name": "Synthetic fixture local-use terms",
+        "licence_url": null,
+        "terms_sha256": "4dd65d6be1e0b84cf87ca073bdb1f66499fef12450e059066f133b8cd425d4e0",
+        "attribution": "Project-authored synthetic fixture",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Local synthetic acceptance testing only",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "unknown",
+        "evidence_url": "urn:dhe:synthetic:synthetic-interventions-event_evidence-v1",
+        "limitations": "Not an external source or operational/analytical claim."
+      }
+    }
+  ],
+  "parameters": {
+    "program": "mbsp",
+    "source_crs": "EPSG:7844",
+    "max_features": 10,
+    "operator_map": {
+      "Fixture Grantee": "Fixture MNO"
+    }
+  },
+  "dependencies": []
+}

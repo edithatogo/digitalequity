@@ -1,0 +1,13 @@
+{
+  "source_prediction_count": 6,
+  "prediction_count": 5,
+  "domain_count": 4,
+  "distinct_host_count": 3,
+  "shared_host_brand_count": 2,
+  "unknown_completeness_domains": 1,
+  "nonexhaustive_domains": 2,
+  "wholesale_1_good_area_m2": 250000,
+  "wholesale_1_moderate_area_m2": 750000,
+  "wholesale_1_union_area_m2": 1000000,
+  "area_absolute_tolerance_m2": 1.0
+}

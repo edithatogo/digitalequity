@@ -1,0 +1,766 @@
+{
+  "schema_version": "0.1.0",
+  "tables": {
+    "source_release": {
+      "primary_key": [
+        "source_release_id"
+      ],
+      "foreign_keys": [],
+      "measures": [],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "run_manifest": {
+      "primary_key": [
+        "run_id"
+      ],
+      "foreign_keys": [],
+      "measures": [],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "area": {
+      "primary_key": [
+        "area_type",
+        "area_code",
+        "geography_version"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": true
+    },
+    "area_crosswalk": {
+      "primary_key": [
+        "source_area_type",
+        "source_area_code",
+        "source_geography_version",
+        "target_area_type",
+        "target_area_code",
+        "target_geography_version",
+        "weight_basis",
+        "reference_period"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "source_area_type",
+            "source_area_code",
+            "source_geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "target_area_type",
+            "target_area_code",
+            "target_geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "population": {
+      "primary_key": [
+        "area_type",
+        "area_code",
+        "geography_version",
+        "population_concept",
+        "reference_period"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "source_count",
+          "status": "source_count_status"
+        },
+        {
+          "value": "population_estimate",
+          "status": "population_estimate_status"
+        }
+      ],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "covariate": {
+      "primary_key": [
+        "area_type",
+        "area_code",
+        "geography_version",
+        "variable_id",
+        "reference_period",
+        "stratum_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "value",
+          "status": "value_status"
+        },
+        {
+          "value": "numerator",
+          "status": "numerator_status"
+        },
+        {
+          "value": "denominator",
+          "status": "denominator_status"
+        }
+      ],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "classification": {
+      "primary_key": [
+        "area_type",
+        "area_code",
+        "geography_version",
+        "classification_id",
+        "classification_version",
+        "class_code"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "assigned_weight",
+          "status": "assigned_weight_status"
+        }
+      ],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "coverage_domain": {
+      "primary_key": [
+        "coverage_domain_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": false
+    },
+    "coverage_prediction": {
+      "primary_key": [
+        "coverage_feature_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "coverage_domain_id"
+          ],
+          "table": "coverage_domain",
+          "references": [
+            "coverage_domain_id"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [],
+      "geometry_type": "MultiPolygon",
+      "nullable_geometry": false
+    },
+    "radio_site": {
+      "primary_key": [
+        "site_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "position_accuracy_m",
+          "status": "position_accuracy_m_status"
+        }
+      ],
+      "geometry_type": "Point",
+      "nullable_geometry": false
+    },
+    "radio_transmitter": {
+      "primary_key": [
+        "transmitter_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "site_id"
+          ],
+          "table": "radio_site",
+          "references": [
+            "site_id"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "frequency_hz",
+          "status": "parameter_status.frequency_hz"
+        },
+        {
+          "value": "bandwidth_hz",
+          "status": "parameter_status.bandwidth_hz"
+        },
+        {
+          "value": "eirp_dbm",
+          "status": "parameter_status.eirp_dbm"
+        },
+        {
+          "value": "antenna_height_m",
+          "status": "parameter_status.antenna_height_m"
+        },
+        {
+          "value": "azimuth_deg",
+          "status": "parameter_status.azimuth_deg"
+        },
+        {
+          "value": "downtilt_deg",
+          "status": "parameter_status.downtilt_deg"
+        }
+      ],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "intervention": {
+      "primary_key": [
+        "intervention_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "site_id"
+          ],
+          "table": "radio_site",
+          "references": [
+            "site_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "position_accuracy_m",
+          "status": "position_accuracy_m_status"
+        }
+      ],
+      "geometry_type": "Point",
+      "nullable_geometry": true
+    },
+    "road_edge": {
+      "primary_key": [
+        "graph_version",
+        "edge_id"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "duration_s",
+          "status": "duration_s_status"
+        }
+      ],
+      "geometry_type": "LineString",
+      "nullable_geometry": false
+    },
+    "route_time": {
+      "primary_key": [
+        "graph_version",
+        "origin_id",
+        "facility_id",
+        "facility_version",
+        "scenario_id",
+        "profile_hash"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "facility_id",
+            "facility_version"
+          ],
+          "table": "facility",
+          "references": [
+            "facility_id",
+            "facility_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "duration_s",
+          "status": "duration_s_status"
+        },
+        {
+          "value": "distance_m",
+          "status": "distance_m_status"
+        },
+        {
+          "value": "origin_snap_distance_m",
+          "status": "origin_snap_distance_m_status"
+        },
+        {
+          "value": "destination_snap_distance_m",
+          "status": "destination_snap_distance_m_status"
+        }
+      ],
+      "geometry_type": "LineString",
+      "nullable_geometry": true
+    },
+    "facility": {
+      "primary_key": [
+        "facility_id",
+        "facility_version"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": false
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        }
+      ],
+      "measures": [
+        {
+          "value": "location_accuracy_m",
+          "status": "location_accuracy_m_status"
+        }
+      ],
+      "geometry_type": "Point",
+      "nullable_geometry": false
+    },
+    "workforce_area": {
+      "primary_key": [
+        "area_type",
+        "area_code",
+        "geography_version",
+        "profession",
+        "role",
+        "employment_basis",
+        "reference_period"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "headcount",
+          "status": "headcount_status"
+        },
+        {
+          "value": "fte",
+          "status": "fte_status"
+        }
+      ],
+      "geometry_type": null,
+      "nullable_geometry": false
+    },
+    "service_use_area": {
+      "primary_key": [
+        "area_type",
+        "area_code",
+        "geography_version",
+        "modality",
+        "item_group",
+        "reference_period",
+        "residence_or_provider_basis"
+      ],
+      "foreign_keys": [
+        {
+          "fields": [
+            "source_release_id"
+          ],
+          "table": "source_release",
+          "references": [
+            "source_release_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "run_id"
+          ],
+          "table": "run_manifest",
+          "references": [
+            "run_id"
+          ],
+          "nullable": true
+        },
+        {
+          "fields": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "table": "area",
+          "references": [
+            "area_type",
+            "area_code",
+            "geography_version"
+          ],
+          "nullable": false
+        }
+      ],
+      "measures": [
+        {
+          "value": "services",
+          "status": "services_status"
+        },
+        {
+          "value": "patients",
+          "status": "patients_status"
+        },
+        {
+          "value": "denominator",
+          "status": "denominator_status"
+        }
+      ],
+      "geometry_type": null,
+      "nullable_geometry": false
+    }
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "schema_version": "0.1.0",
+  "review_reference_date": "2026-12-14",
+  "checked_at": "2026-12-14T14:29:43.881349+00:00",
+  "status": "verified_architecture_artifacts",
+  "scope": "Local Git bootstrap, pinned Conductor submodule, design documentation and seven planned tracks only",
+  "repository": {
+    "local_path": "/workspace/scratch/d26a21322449/digital-health-equity",
+    "remote_created": false,
+    "remote_configured": false,
+    "bootstrap_commit": "eb3829ead4c1d8c7d879ec638275f0eb5dd9450c",
+    "design_commit_reference": "Commit containing this receipt; exact commit is in package delivery-receipt.json"
+  },
+  "conductor": {
+    "upstream_url": "https://github.com/gemini-cli-extensions/conductor.git",
+    "path": "skills/conductor",
+    "pinned_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "gitlink_mode": "160000",
+    "recursive_initialisation_verified": true,
+    "upstream_unmodified": true,
+    "workspace_plugin_link": ".agents/plugins/conductor",
+    "setup_and_new_track_protocols_read": true
+  },
+  "skills_applied": [
+    "Ponytail full minimality/reuse principles",
+    "Pinned Conductor setup and new-track protocols"
+  ],
+  "approval": {
+    "gate_id": "GATE-ARCH-01",
+    "status": "pending_human_review",
+    "evidence": null,
+    "implementation_authorized": false
+  },
+  "inventory": {
+    "track_count": 7,
+    "gap_count": 6,
+    "planned_pr_count": 33,
+    "opened_github_prs": 0,
+    "source_and_method_reference_count": 96,
+    "analytical_assets_acquired": 0
+  },
+  "checks": {
+    "internal_markdown_links": "passed",
+    "json_and_metadata": "passed",
+    "dependency_dag": "passed",
+    "all_plan_tasks_pending": "passed",
+    "authored_files_within_allowed_scope": "passed",
+    "submodule_idempotence": "passed",
+    "git_whitespace": "passed"
+  },
+  "verification_methods": [
+    "Inspected initial Git state and created isolated local repository",
+    "Read pinned upstream setup/new-track protocols and workflow template",
+    "Ran git submodule update --init --recursive twice; second run produced no changes",
+    "Inspected .gitmodules, exact gitlink SHA and clean upstream status",
+    "Python standard-library structural inspection of relative links, JSON, task markers and topological ordering; no analytical processing",
+    "Independent source/contract reviews; reconciled keys, regimes, facility versions, per-measure missingness, dependency logic and units"
+  ],
+  "not_run": {
+    "pipeline_execution": "No implementation written; stopped at requested review gate",
+    "spatial_or_statistical_tests": "Synthetic acceptance cases are specifications only",
+    "actual_asset_schema_tests": "Metadata research only",
+    "offline_runtime_qualification": "Planned future PRs",
+    "host_plugin_autodiscovery": "Files and workspace symlink verified; no claim about a separate IDE session"
+  },
+  "limitations": [
+    "Bulk standard-tier carrier access conditional",
+    "NHSD/Geoscape access not acquired",
+    "No calibrated indoor or causal estimates promised",
+    "EPSG9473 correction awaits approval; 3577 correctly labelled GDA94 if retained"
+  ],
+  "recovered_transient_issue": "Temporary workspace-full error left an empty draft; restored and subject to final nonempty checks.",
+  "measured_results": {
+    "relative_markdown_links_resolved": 149,
+    "pending_implementation_tasks": 209,
+    "topological_order": [
+      "TRACK-00-PR-1",
+      "TRACK-00-PR-2",
+      "TRACK-01-PR-1",
+      "TRACK-02-PR-1",
+      "TRACK-03-PR-1",
+      "TRACK-04-PR-1",
+      "TRACK-05-PR-1",
+      "TRACK-06-PR-1",
+      "TRACK-00-PR-3",
+      "TRACK-00-PR-6",
+      "TRACK-00-PR-7",
+      "TRACK-00-PR-8",
+      "TRACK-00-PR-4",
+      "TRACK-00-PR-9",
+      "TRACK-01-PR-2",
+      "TRACK-02-PR-2",
+      "TRACK-03-PR-2",
+      "TRACK-04-PR-2",
+      "TRACK-00-PR-5",
+      "TRACK-05-PR-2",
+      "TRACK-01-PR-3",
+      "TRACK-02-PR-3",
+      "TRACK-03-PR-3",
+      "TRACK-04-PR-3",
+      "TRACK-05-PR-3",
+      "TRACK-06-PR-2",
+      "TRACK-01-PR-4",
+      "TRACK-02-PR-4",
+      "TRACK-03-PR-4",
+      "TRACK-04-PR-4",
+      "TRACK-05-PR-4",
+      "TRACK-06-PR-3",
+      "TRACK-06-PR-4"
+    ],
+    "authored_pipeline_code_files": 0,
+    "empty_files": 0,
+    "invalid_json_files": 0,
+    "conductor_documents_and_metadata_files": 43
+  }
+}

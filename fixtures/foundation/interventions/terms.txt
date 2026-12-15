@@ -1,0 +1,4 @@
+Project-authored synthetic foundation fixture.
+All names, locations, counts, identifiers and dates are invented for local contract tests.
+Local testing and adaptation are permitted; no real network, facility or community claim is made.
+For the radio example, FREQUENCY and BANDWIDTH are Hz, EIRP is W, HEIGHT metres, AZIMUTH degrees true north and TILT degrees positive upward.
