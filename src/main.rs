@@ -58,7 +58,7 @@ enum Commands {
     /// Import observations, compare compatible supports, or create a local report.
     #[command(subcommand)]
     Connectivity(ConnectivityCommand),
-    /// Import qualified hospital reporting units and modelled site locations.
+    /// Generate population origins and calculate bounded care-access scenarios.
     #[command(subcommand)]
     Care(CareCommand),
     /// Verify system-call denial in this process and an inherited child.
@@ -114,6 +114,8 @@ enum ConnectivityCommand {
 #[derive(Subcommand)]
 enum CareCommand {
     Import(AnalyticalJob),
+    Origins(AnalyticalJob),
+    Access(AnalyticalJob),
 }
 
 fn dispatch(ctx: &mut Context) -> Result<Value> {
@@ -126,7 +128,9 @@ fn dispatch(ctx: &mut Context) -> Result<Value> {
         "connectivity-import" => dhe::connectivity_import::run(ctx),
         "coverage-compare" => dhe::connectivity_compare::run(ctx),
         "connectivity-report" => dhe::connectivity_report::run(ctx),
+        "care-origins" => dhe::care_origins::run(ctx),
         "care-import" => dhe::care_import::run(ctx),
+        "care-access" => dhe::care_access::run(ctx),
         "rrl" => dhe::radio::run(ctx),
         "interventions" => dhe::interventions::run(ctx),
         "route" => dhe::route::run(ctx),
@@ -329,6 +333,8 @@ fn main_result() -> Result<Value> {
             ensure!(cli.offline, "--offline is required");
             let (job, operation) = match command {
                 CareCommand::Import(job) => (job, "care-import"),
+                CareCommand::Origins(job) => (job, "care-origins"),
+                CareCommand::Access(job) => (job, "care-access"),
             };
             run(&job.job, &job.output, &cli.runtime, Some(operation))
         }

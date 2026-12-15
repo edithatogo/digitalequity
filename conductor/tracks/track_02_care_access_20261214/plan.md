@@ -40,17 +40,19 @@ Acceptance: the single bounded hospital source normalizes without invented hours
 
 Dependencies: TRACK-02-PR-2 and TRACK-00-PR-3, TRACK-00-PR-4, TRACK-00-PR-5, TRACK-00-PR-6, TRACK-00-PR-9. Inputs: `facility`, `population`, `area`, `area_crosswalk`, `classification`, `covariate`, `coverage_prediction`, `road_edge` and shared `route_time`. Optional independent context: `workforce_area`, `service_use_area`. Outputs: `care_access`, origin/routing exclusions and scenario receipt. Future CLI: `dhe care access --scenario drive30-basic-or-none --run-manifest <path> --offline`; invoke shared `dhe route table` only through the foundation's documented local interface.
 
-- [ ] Task: Write failing cases for unreachable islands, excessive origin snap, closed/unknown-hours facilities and threshold equality before implementing access aggregation.
-- [ ] Task: Select documented population representative points, eligible facility classes/versions and time setting; compute minimum one-way travel times using the pinned local graph/profile. Assert that a new `facility_version` cannot reuse a route keyed to the previous version. Do not use public router endpoints or straight-line fallback.
-- [ ] Task: Apply >30min and >60min scenarios with Basic/No coverage concern; retain Moderate-inclusive sensitivity. Name predicted concern separately from an optional TRACK-01 empirical-performance enhancement.
-- [ ] Task: Assert the 120-person fixture with its fourth route explicitly unknown: at >30min, flagged 50, evaluable 90, unknown 30, unreachable 0, conditional 50/90 and total-population 50/120; at >60min, flagged 20.
-- [ ] Task: Assert the separate 10-person unreachable fixture: null duration, unreachable population 10, unknown-route population 0, finite-route evaluable population 0 and conditional fraction null. Report the known car-access barrier separately instead of assigning zero/infinite time or merging it with unknown routes.
-- [ ] Task: Assert1800sec is not >30min,1801sec is;3600sec is not >60min,3601sec is. An unreachable case is not assigned0min.
-- [ ] Task: Aggregate across supported boundaries while preserving population mass;100persons split60%/40% yield60+40. Do not reweight age-standardized rates as if they were counts.
-- [ ] Task: Attach any separately admitted workforce/use context only at its canonical wide-table area/time grain; absent context is unknown, not zero. Assert observed headcount 8 with suppressed FTE retains separate observed/suppressed statuses; keep phone/video/in-person separate and preserve unknown patient counts alongside observed service counts.
-- [ ] Task: Phase Verification & Checkpoint — manually inspect one route, a disconnected origin, source-class completeness and all metric denominators; record scenario, routing profile and network hashes.
+- [x] Task: Write failing cases for unreachable islands, excessive origin snap, closed/unknown-hours facilities and threshold equality before implementing access aggregation.
+- [x] Task: Select documented population representative points, eligible facility classes/versions and time setting; compute minimum one-way travel times using the pinned local graph/profile. Assert that a new `facility_version` cannot reuse a route keyed to the previous version. Do not use public router endpoints or straight-line fallback.
+- [x] Task: Apply >30min and >60min scenarios with Basic/No coverage concern; retain Moderate-inclusive sensitivity. Name predicted concern separately from an optional TRACK-01 empirical-performance enhancement.
+- [x] Task: Assert the 120-person fixture with its fourth route explicitly unknown: at >30min, flagged 50, evaluable 90, unknown 30, unreachable 0, conditional 50/90 and total-population 50/120; at >60min, flagged 20.
+- [x] Task: Assert the separate 10-person unreachable fixture: null duration, unreachable population 10, unknown-route population 0, finite-route evaluable population 0 and conditional fraction null. Report the known car-access barrier separately instead of assigning zero/infinite time or merging it with unknown routes.
+- [x] Task: Assert1800sec is not >30min,1801sec is;3600sec is not >60min,3601sec is. An unreachable case is not assigned0min.
+- [x] Task: Aggregate across supported boundaries while preserving population mass;100persons split60%/40% yield60+40. Do not reweight age-standardized rates as if they were counts.
+- [x] Task: Attach any separately admitted workforce/use context only at its canonical wide-table area/time grain; absent context is unknown, not zero. Assert observed headcount 8 with suppressed FTE retains separate observed/suppressed statuses; keep phone/video/in-person separate and preserve unknown patient counts alongside observed service counts.
+- [x] Task: Phase Verification & Checkpoint — manually inspect one route, a disconnected origin, source-class completeness and all metric denominators; record scenario, routing profile and network hashes.
 
 Acceptance: numerical examples hold; lack of TRACK-01 does not block baseline; no unsafe service-completeness/readiness inference appears. Rollback: revert the access computation and invalidate only `care_access` products using its code hash; keep accepted facility/routing inputs. Checkpoint: approved synthetic and bounded access result with its actual scope.
+
+**Verified 15 December 2026:** the120-person, strict-threshold, unreachable, crosswalk and native-context cases passed. Independent review fixed exact-integer loss and a zero-weight allocation diagnostic; real native routing and all eight predeclared public-source scenarios passed. See [P3 receipt](../../verification/track-02/p3-access.json).
 
 ## Phase 4 / TRACK-02-PR-4 — Sensitivity validation and local report
 
