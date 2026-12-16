@@ -232,7 +232,11 @@
       "ordinary_manifest_verification_precondition": "passed_for_each_mutated_parent",
       "proof": "numeric_regression",
       "resolution": "numeric_resolution",
-      "final_executable_full_rerun": "pending_separate_category_qualification"
+      "final_executable_full_rerun": "passed_final_category_qualification",
+      "final_executable_rerun_receipt": {
+        "evidence_path": "continuation-evidence/category-qualification-final/qualification.json",
+        "sha256": "0c099b44631c4694c6a2ddbffde2724f5da070c20cf9890efcdc61cb146912a5"
+      }
     },
     {
       "id": "P1-R02",
@@ -359,7 +363,7 @@
       "native_cases_passed": 37,
       "reports_passed": 5,
       "status": "passed",
-      "receipt_sha256": "551578d6b1479df26c5de0f1ab574d8e0c615e3c7e99c976f8d745c6a436bf1d"
+      "receipt_sha256": "91fddc84e6db3e02d5cc8507bde66502bf77e4efd18c6214dd3394b0e72eb1c5"
     }
   }
 }

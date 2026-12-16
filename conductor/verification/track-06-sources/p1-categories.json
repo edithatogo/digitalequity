@@ -28,9 +28,10 @@
     ],
     "canonical_rows": 210,
     "published_rate_rows_per_category": 14,
-    "independent_areas": 2,
     "overlapping_categories_are_not_additive": true,
-    "nationwide_or_all_subgroup_qualification_claimed": false
+    "nationwide_or_all_subgroup_qualification_claimed": false,
+    "native_sa3_units": 2,
+    "statistical_independence_established": false
   },
   "source_build": {
     "local_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
