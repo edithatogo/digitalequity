@@ -1,0 +1,30 @@
+{
+  "schema_version": "track06-medicare-archive-checks-1",
+  "status": "passed",
+  "base_commit": "3bac343deedb7b465ac0d12e52643d68ed58c8d4",
+  "historical_files_preserved": 205,
+  "historical_changed_files": [],
+  "historical_inventory": {
+    "path": "medicare-admission-20261216/historical-files-before.json",
+    "sha256": "061812bff7be84b6d10bf078d9f6f76712d195d909e09f7559709d8361d08b75"
+  },
+  "conductor_pin": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "other_source_entries_preserved": 98,
+  "historical_counts_and_prior_extension_summaries_preserved": true,
+  "current_summary_fields_reconciled": [
+    "status",
+    "external_evidence_path_basis",
+    "track_02_deferred_source_families"
+  ],
+  "current_summary_change_scope": "Current admission status, external evidence path explanation and clarification that the Track02 utilization interfaces remain unqualified by the separate PHC19 import.",
+  "tracks_completed_or_archived": 10,
+  "slices_completed": 37,
+  "dependency_graph_acyclic": true,
+  "new_plan_has_no_incomplete_tasks": true,
+  "reviewed_production_files_unchanged": true,
+  "relative_markdown_links_checked": 256,
+  "broken_relative_links": [],
+  "raw_or_real_derived_tables_added_to_git": false,
+  "git_diff_check_exit_code": 0,
+  "checks_scope": "Local completed archive and current registry. Receiving GitHub state remains a separate gate."
+}

@@ -1,0 +1,41 @@
+{
+  "schema_version": "track06-medicare-completion-1",
+  "track_id": "TRACK-06-MEDICARE",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "lifecycle_status": "archived",
+  "completed_slices": [
+    "TRACK-06-MEDICARE-PR-1"
+  ],
+  "qualification_receipt": "qualification.json",
+  "review_receipt": "review.json",
+  "archive_checks": "archive-checks.json",
+  "verification": {
+    "rust_library_tests_passed": 254,
+    "python_extractor_tests_passed": 22,
+    "existing_outcomes_contract_tests_passed": 48,
+    "medicare_native_cases_passed": 39,
+    "pph_native_compatibility_cases_passed": 25,
+    "public_original_cells_compared": 12,
+    "public_canonical_and_physical_rows_compared": 8,
+    "historical_files_preserved": 205,
+    "conductor_pin_preserved": true,
+    "review_fixes_verified": [
+      "MED-R01"
+    ]
+  },
+  "remaining_original_follow_ons": [
+    "T06-F01",
+    "T06-F02",
+    "T06-F03",
+    "T06-F04",
+    "T06-F05"
+  ],
+  "broad_follow_ons_closed": false,
+  "human_scientific_acceptance": false,
+  "new_gp_analytical_panel": false,
+  "causal_estimates": 0,
+  "public_pph_result": "not_estimable",
+  "delivery_evidence": "The receiving PR and final delivery artifact record exact receiving head/tree, CI, comments, merge and pruning; local qualification does not predeclare them."
+}

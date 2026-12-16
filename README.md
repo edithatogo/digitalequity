@@ -28,6 +28,12 @@ qualified bounded workflows; broader empirical claims require their own evidence
 | [05 · Indoor reception](docs/track-05-completion.md) | Building/terrain import, entry-loss and allocation scenarios, native validation and reports | Scenario estimates; calibrated service scores remain unavailable without suitable indoor measurements | [Indoor scenarios](docs/indoor-runtime.md) |
 | [06 · Health outcomes](docs/track-06-completion.md) | Five published potentially preventable hospitalisation (PPH) aggregates, exposure panels, staggered-adoption estimation, sensitivity analysis and verified reports | Estimator computation is qualified; the current public pilot is `not_estimable` and produces no causal effect | [Outcomes](docs/outcomes-runtime.md) |
 
+The additional [Medicare GP source import](docs/medicare-outcomes.md) maps published
+service counts and crude rates for two Cairns SA3s in 2023–24 and 2024–25. The
+[native qualification](conductor/verification/track-06-medicare/qualification.json)
+independently compares twelve source cells and eight imported observations. This
+source addition leaves the existing PPH result and interpretation unchanged.
+
 ## How it works
 
 The `dhe` Rust CLI validates local inputs, enforces contracts and records the exact

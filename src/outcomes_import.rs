@@ -329,6 +329,9 @@ pub(crate) fn extract_source(ctx: &Context, asset: &Asset, parameters: &Value) -
 }
 
 pub fn run(ctx: &mut Context) -> Result<Value> {
+    if ctx.job.parameters["adapter"] == crate::medicare_import::ADAPTER {
+        return crate::medicare_import::run(ctx);
+    }
     let category = category_for_parameters(&ctx.job.parameters)?;
     let p: Parameters = serde_json::from_value(ctx.job.parameters.clone())
         .context("invalid outcomes-import parameters")?;

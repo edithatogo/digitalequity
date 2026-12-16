@@ -8,7 +8,7 @@ commissioning/service-start dates and a complete treatment inventory. Every
 public exposure remains **unknown**. Missing sites or coverage cannot supply
 zero exposure or valid controls.
 
-This adapter is bounded to the immutable release below. New releases, other
+The PPH adapter is bounded to the immutable release below. New releases, other
 geographies, telehealth item sets and PHIDU mortality windows need their own
 reviewed source mapping.
 
@@ -50,6 +50,28 @@ hashes. Current landing pages cannot replace the admitted immutable bytes.
 ## Category extension — 16 December 2026
 
 The versioned [category-specific adapter](outcomes-categories.md) adds four published aggregates alongside Total PPH using the same exact release. Each selection retains its own numerator, population companion, definition and suppression. The legacy adapter and historical qualification below retain their original Total PPH meaning.
+
+## Separate Medicare GP source import — 16 December 2026
+
+The additive [`aihw_phc19_sa3_gp_v1` adapter](medicare-outcomes.md) uses the
+separately acquired AIHW PHC19 ZIP for 2023–24 and 2024–25. The source helper
+streamed 742,424 original CSV records and selected twelve GP service-count,
+crude-rate and population cells for the two native Cairns ASGS2021 SA3s. The
+[native qualification](../conductor/verification/track-06-medicare/qualification.json)
+independently compared all twelve selected cells and eight canonical/physical
+output rows. All 39 cases passed, the manifest verified and inputs were unchanged.
+
+These GP observations use service-rendered financial years and Medicare
+enrolment-postcode concordance. Counts are geographically allocated and rounded
+estimates; published crude rates and the separate start-of-year ERP vintages are
+preserved. The linked guide records exact assets, source-specific rights,
+provenance and the publisher metadata discrepancies. It does not qualify the
+generic Medicare archive or the separate Health.gov workbooks.
+
+This source import does not extend the existing public PPH panel/report gate or
+provide phone/video/in-person telehealth modalities, operational exposure dates
+or independent controls. The five-category PPH results retain fourteen unknown
+exposures per category, zero causal estimates and `not_estimable`.
 
 ## Strict source mapping
 

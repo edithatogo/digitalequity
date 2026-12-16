@@ -8,7 +8,7 @@ The canonical dependency graph and the original 33 execution slices and bounded 
 
 ---
 
-All nine tracks and 36 bounded implementation slices are complete and archived. No implementation slice is active.
+Ten tracks and 37 bounded implementation slices are complete and archived. There is no active implementation slice. Remaining scientific/source follow-ons retain their separate evidence requirements.
 
 ## Completed source continuation
 
@@ -17,3 +17,7 @@ All nine tracks and 36 bounded implementation slices are complete and archived. 
 ## Completed inventory verification
 
 [Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md) is reviewed and archived after 45 focused tests, restored-source qualification and two verified review fixes. [Completion evidence](./verification/track-06-inventory-verification/completion.json) retains the separate receiving-delivery boundary.
+
+## Completed Medicare source admission
+
+- [x] **TRACK-06-MEDICARE** — [AIHW PHC19 GP outcome source admission](./archive/track_06_medicare_admission_20261216/index.md). One bounded slice; 39 native cases and 25 PPH compatibility cases pass, with eight independently verified public observations. [Completion evidence](./verification/track-06-medicare/completion.json) separates local qualification from receiving delivery.

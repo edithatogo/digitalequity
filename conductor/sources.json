@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0-draft",
   "review_reference_date": "2026-12-16",
-  "status": "bounded_source_admissions_through_track06_category_and_mbsp_inventory_extensions",
+  "status": "bounded_source_admissions_through_track06_medicare_gp_source_import",
   "analytical_assets_acquired": 14,
   "sources": [
     {
@@ -807,16 +807,207 @@
       "id": "AIHW_MBS_LOCAL",
       "title": "AIHW non-hospital Medicare services across local areas",
       "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about",
-      "access": "Public report and data-download page",
-      "license": "AIHW default CC BY4 subject to source-specific exceptions",
-      "cadence": "Annual2017\u201318 through2024\u201325; report26Mar2026",
-      "spatial_unit": "National, PHN and SA3",
-      "limitations": "Not verified as complete telehealth-modality cross-tab. Utilization geography based on patient Medicare enrolment postcode rather than service location.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "access": "Public PHC19 two-year CSV ZIP, separate copyright snapshot and report PDF acquired; bounded source extraction and native import qualified",
+      "license": "CC BY 4.0 for AIHW downloadable material, excluding logos, trademarks, third-party and separately licensed content; no contrary notice found in the selected ZIP README or metadata",
+      "cadence": "Annual report series 2017-18 to 2024-25; this admission selects only the 2023-24 and 2024-25 ZIP; report updated 2026-03-26",
+      "spatial_unit": "Publisher release includes national, PHN and SA3 support; bounded import selects native ASGS2021 SA3 30601 and 30602",
+      "limitations": "GP services are not unique patients or a complete phone/video/in-person telehealth cross-tab. Geography uses Medicare enrolment postcode recorded on the last claim processed in the reporting year, population-concorded to SA3; it is not confirmed current residence or provider location. Geographic allocation and rounding make counts estimates. The full report archive, other geographies and Health.gov workbooks are not qualified by this bounded selection. The existing PPH panel/report gate does not admit GP observations; no exposure or causal effect is added.",
+      "reviewed_date": "2026-12-16",
+      "verification_scope": "Exact PHC19 ZIP and embedded member identities, source schema, rights and methods reviewed. Offline helper streamed 742424 original records; the 12 selected source cells and eight canonical/physical output rows were independently compared for two areas and two years. Native qualification passed 39 cases, including the public import, refusal of a GP analytical panel and invalid public source/terms declarations. Inputs remained unchanged and the output manifest verified.",
       "track_ids": [
-        "TRACK-02"
-      ]
+        "TRACK-02",
+        "TRACK-06",
+        "TRACK-06-MEDICARE"
+      ],
+      "qualification_history": [
+        {
+          "reviewed_date": "2026-12-14",
+          "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+          "track_ids": [
+            "TRACK-02"
+          ]
+        }
+      ],
+      "availability_status": "bounded_public_asset_and_native_import_qualified",
+      "adapter": "aihw_phc19_sa3_gp_v1",
+      "source_id": "AIHW_PHC19_GP_2023_2025",
+      "source_release_id": "aihw_phc19_gp_2023_2025_43fc6ffc_terms_6cadeefe",
+      "data_page": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
+      "analytical_asset": {
+        "path": "medicare-admission-20261216/aihw-phc-019-csv-file-2324-2425.zip",
+        "requested_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+        "final_url": "https://www.aihw.gov.au/getcontentasset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+        "http_status": 200,
+        "retrieved_at": "2026-12-16T06:55:44.064618+00:00",
+        "bytes": 7089403,
+        "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+        "acquisition_evidence": "medicare-admission-20261216/aihw-phc-019-csv-file-2324-2425.zip.retrieval.json"
+      },
+      "embedded_members": [
+        {
+          "member": "aihw-phc-19-csv_file_2324.csv",
+          "year": "2023-24",
+          "bytes": 109190495,
+          "records": 371212,
+          "sha256": "ffc45f732725e151850ac3694439804a5de694ab8188f8a18e6c037fb3f6e0fc",
+          "header_sha256": "bacfd411156255d58eaf2d8c29e834524afdb7ec0630d03a7e56025fee277cbd"
+        },
+        {
+          "member": "aihw-phc-19-csv_file_2425.csv",
+          "year": "2024-25",
+          "bytes": 108806908,
+          "records": 371212,
+          "sha256": "27474d5e5247429b3c1f6854f0195ee08722f10e3ea923bcf710d04590225001",
+          "header_sha256": "bacfd411156255d58eaf2d8c29e834524afdb7ec0630d03a7e56025fee277cbd"
+        },
+        {
+          "member": "aihw-phc-019-csv-file-metadata.xlsx",
+          "bytes": 92689,
+          "sha256": "eefa07990cb669d8360afe83c34acfd2e5df6bdeaa58aab982698282af058125"
+        },
+        {
+          "member": "aihw-phc-019-csv-file-readme.txt",
+          "bytes": 2199,
+          "sha256": "6fdc3d74e7d6a15c1e9ab8ae610521194b3291a1181b50a251b3432ad19b95df"
+        }
+      ],
+      "rights_snapshot": {
+        "path": "medicare-admission-20261216/aihw-copyright.html",
+        "requested_url": "https://www.aihw.gov.au/copyright",
+        "final_url": "https://www.aihw.gov.au/copyright",
+        "http_status": 200,
+        "retrieved_at": "2026-12-16T06:55:50.089856+00:00",
+        "bytes": 111569,
+        "sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+        "acquisition_evidence": "medicare-admission-20261216/aihw-copyright.html.retrieval.json"
+      },
+      "method_snapshot": {
+        "path": "medicare-admission-20261216/aihw-medicare-report.pdf",
+        "requested_url": "https://www.aihw.gov.au/getcontentasset/93a8062a-fab2-45f1-917e-c94c20df5933/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/medicare-subsidised-gp-allied-health-and-specialist-health-care-across-local-areas.pdf?inline=true&v=20260326060230",
+        "final_url": "https://www.aihw.gov.au/getcontentasset/93a8062a-fab2-45f1-917e-c94c20df5933/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/medicare-subsidised-gp-allied-health-and-specialist-health-care-across-local-areas.pdf?inline=true&v=20260326060230",
+        "http_status": 200,
+        "retrieved_at": "2026-12-16T06:53:13.495800+00:00",
+        "bytes": 1845712,
+        "sha256": "79e276cc90588a2c46ea02af497e39b8cc675cd20617dd1bea5641f0165d8125",
+        "acquisition_evidence": "medicare-admission-20261216/aihw-medicare-report-retrieval.json"
+      },
+      "attribution": "Based on Australian Institute of Health and Welfare material.",
+      "published_at": null,
+      "report_updated_date": "2026-03-26",
+      "source_schema": {
+        "format": "aihw_phc19_cp1252_csv_v1",
+        "header": [
+          "Code",
+          "DataSource",
+          "Name",
+          "Worksheet",
+          "Year",
+          "StateTerritory",
+          "GeographicUnit",
+          "GeographicCode",
+          "GeographicAreaName",
+          "GeographicGroup",
+          "ServiceLevel",
+          "Service",
+          "MeasureName",
+          "DemographicGroup",
+          "MeasureValue",
+          "Flag",
+          "FlagExplanation"
+        ],
+        "encoding_contract": "Strict CP1252. Both acquired CSV members contain only ASCII bytes and also decode as UTF-8; the source encoding is not uniquely identified by these bytes."
+      },
+      "selection": {
+        "area_codes": [
+          "30601",
+          "30602"
+        ],
+        "area_names": [
+          "Cairns - North",
+          "Cairns - South"
+        ],
+        "geography": "SA3:ASGS2021",
+        "financial_years": [
+          "2023-24",
+          "2024-25"
+        ],
+        "service_level": "Level 1",
+        "service": "GP attendances (total)",
+        "subgroup": "All persons",
+        "source_measures": [
+          "No. services",
+          "Services per 100 people",
+          "Estimated resident population"
+        ],
+        "output_measure_types": [
+          "count",
+          "crude_rate"
+        ]
+      },
+      "methods": {
+        "period": "Financial year of service rendered; exclusive 1 July end, not claim-processing period",
+        "geography": "Medicare enrolment postcode on the last claim processed in the year, allocated by population concordance to ASGS2021 SA3",
+        "service_counts": "Allocated and rounded geographical totals; estimated status; not unique patients",
+        "rates": "Published crude services per 100 people retained; not recomputed from rounded counts and ERP; no SA3 age standardisation",
+        "population": {
+          "2023-24": "Revised 30 June 2023 ERP",
+          "2024-25": "Preliminary 30 June 2024 ERP"
+        },
+        "item_definition": "MBS_2025-07-01_AIHW_PHC19_GP_total",
+        "uncertainty": "Unpublished variance and confidence limits remain null and unknown",
+        "pdf_pages": [
+          11,
+          12,
+          13,
+          14,
+          25,
+          26
+        ],
+        "methods_url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/about-the-method",
+        "geography_url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/geography"
+      },
+      "publisher_metadata_discrepancies": [
+        "Download-index resultDate 2025-03-19 is retained separately from the report update 2026-03-26 and the observation years; neither establishes a first-publication timestamp.",
+        "Embedded metadata contains older 2017-18 to 2023-24 wording alongside the 2017-18 to 2024-25 heading.",
+        "README filenames differ from the actual ZIP member names, and its field list places DemographicGroup before MeasureName; the exact CSV members and actual header are pinned without rewriting the source."
+      ],
+      "verification": {
+        "source_extraction_status": "passed",
+        "source_record_count": 742424,
+        "selected_original_cells": 12,
+        "independent_source_cell_comparison": "All 12 complete row dictionaries, values and provenance matched",
+        "inputs_unchanged": true,
+        "extractor_evidence": "medicare-admission-20261216/extractor-public-qualification.json",
+        "independent_comparison_evidence": "medicare-admission-20261216/extractor-independent-comparison.json",
+        "source_review_evidence": "medicare-admission-20261216/independent-source-review.json",
+        "native_import_status": "passed",
+        "canonical_rows_observed": 8,
+        "native_import_evidence": "verification/track-06-medicare/qualification.json",
+        "physical_parquet_rows": 8,
+        "independent_output_comparison": "All eight canonical and physical Parquet rows independently compared with the 12 selected original source cells",
+        "external_native_import_evidence": "medicare-admission-20261216/native-initial/qualification.json",
+        "native_cases_passed": 39,
+        "synthetic_native_cases_passed": 31,
+        "public_native_cases_passed": 8,
+        "code_commit": "41c93d457753f7b1013b5d707a09c2b6ed90889f",
+        "build_source_dirty": false,
+        "binary_sha256": "bc4e12b13a1a9032531f6f572c148e4a4c44d8196d814f0b1d6f37258e9bd755",
+        "runtime_sha256": "41bdfaede607ef2095016a4ce778a055417791a9ea78fd6272c1ba5cff2267ee",
+        "public_manifest": {
+          "path": "medicare-admission-20261216/native-initial/outputs/public_source/manifest.json",
+          "sha256": "4fa3c6a24705727c27353687d68767ec1a70abd259eae2dfa678fb4bff517044",
+          "verified": true
+        },
+        "public_bundle": {
+          "path": "medicare-admission-20261216/native-initial/outputs/public_source/bundle.json",
+          "sha256": "02fb4c0a8b8c3405fff1049480da105af285137b39ebb51b5300f7a241d8da2a"
+        },
+        "public_gp_panel_refusal_tested": true,
+        "analytical_panel_accepted": false,
+        "causal_estimation_run": false
+      },
+      "guide": "../docs/medicare-outcomes.md",
+      "qualification_evidence": "verification/track-06-medicare/qualification.json"
     },
     {
       "id": "AIHW_MBS_GEOGRAPHY",
@@ -1942,11 +2133,11 @@
   "qualified_source_families_definition": "Ten external source families qualified through Track 01 plus AIHW MyHospitals and Queensland QSpatial. OSM is an existing family. The local curated identity mapping is a prepared derivative and is not counted as an additional external source family.",
   "qualified_curated_mapping_families": 1,
   "track_02_completion_evidence": "verification/track-02-completion.json",
-  "external_evidence_path_basis": "Source and native-evidence paths beginning track02-, track03- or track04- are relative to the separately preserved workspace/evidence collection outside Git; repository receipts identify exact hashes.",
+  "external_evidence_path_basis": "Source and native-evidence paths beginning track02-, track03- or track04- are relative to the separately preserved workspace/evidence collection outside Git; repository receipts identify exact hashes. Paths beginning medicare-admission-20261216/ likewise refer to the external PHC19 acquisition and qualification directory; downloaded files and real derived tables are not stored in Git.",
   "track_02_deferred_source_families": {
     "NHSD_GP_pharmacy": "No NHSD agreement or restricted successor access obtained; no empirical GP or pharmacy inventory admitted. Public hospital qualification does not substitute for those services.",
     "workforce": "No actual NHWDS/custom workforce export admitted; native-area headcount/FTE interfaces tested with synthetic data only.",
-    "service_utilization": "No actual MBS or other utilization export admitted; native-area service/patient interfaces tested with synthetic data only.",
+    "service_utilization": "The Track 02 native-area service/patient interfaces remain tested with synthetic data only. The separate Track 06 PHC19 GP outcome source admission does not qualify those care-utilization interfaces or the unadmitted Health.gov MBS workbooks.",
     "complete_ACMA_standard_tiers": "No complete legally reusable standardized carrier tier polygons admitted. The real joint care-plus-digital-concern measure is unavailable; legacy coverage, missing polygons and measured tile means are not silently substituted."
   },
   "qualified_source_families_scope": "Historical family count through Track02 retained; Track03/Track04 admissions are separately enumerated by source entry and receipt, not retroactively added to that historical counter.",
@@ -2061,5 +2252,42 @@
       "causal_estimates": 0
     },
     "scope": "Accepted source-extension qualification from PRs #32 and #33. This register reconciliation adds no source acquisition, native replay or causal result. Broader T06-F01\u2013F05 remain open."
+  },
+  "track_06_medicare_source_admission": {
+    "reviewed_date": "2026-12-16",
+    "track_id": "TRACK-06-MEDICARE",
+    "follow_on_id": "T06-F02",
+    "source_register_id": "AIHW_MBS_LOCAL",
+    "source_release_id": "aihw_phc19_gp_2023_2025_43fc6ffc_terms_6cadeefe",
+    "adapter": "aihw_phc19_sa3_gp_v1",
+    "source_admission_status": "qualified",
+    "source_verification_status": "acquired_schema_rights_methods_and_extraction_verified",
+    "native_import_status": "passed",
+    "original_analytical_objects": 1,
+    "counting_definition": "One original two-year CSV ZIP. Its two CSV members, metadata workbook and README are embedded members, not additional downloads. The separately acquired copyright snapshot and report PDF support rights/method review. Historical Track 00/01, Track 02 and original Track 06 counts retain their existing scopes; these are not cumulative acquisition totals.",
+    "original_csv_rows": 742424,
+    "selected_original_cells": 12,
+    "native_area_codes": [
+      "30601",
+      "30602"
+    ],
+    "geography": "SA3:ASGS2021",
+    "financial_years": [
+      "2023-24",
+      "2024-25"
+    ],
+    "service": "GP attendances (total)",
+    "subgroup": "All persons",
+    "canonical_rows_observed": 8,
+    "native_import_evidence": "verification/track-06-medicare/qualification.json",
+    "guide": "../docs/medicare-outcomes.md",
+    "public_pph_result": {
+      "status": "not_estimable",
+      "unknown_exposures_per_category": 14,
+      "causal_estimates": 0
+    },
+    "scope": "Bounded source import only. The helper streamed 742424 records; the 12 selected source cells and eight canonical/physical output rows were independently compared. Native import, physical Parquet and manifest qualification passed with unchanged inputs. No GP panel/report, new exposure or causal effect is admitted. The generic Medicare archive, other geographic selections, Health.gov MBS workbooks and complete telehealth-modality cross-tabs remain outside this admission. Broader T06-F01-F05 remain open.",
+    "physical_parquet_rows": 8,
+    "native_cases_passed": 39
   }
 }

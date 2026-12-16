@@ -1,0 +1,47 @@
+{
+  "schema_version": "track06-medicare-review-1",
+  "track_id": "TRACK-06-MEDICARE",
+  "status": "passed_with_verified_fix",
+  "independent_review": {
+    "path": "medicare-admission-20261216/independent-review-final.json",
+    "sha256": "6569cda153b5bffbd4e31326ebd2e6b1bcfc222d8051666eda56281487385e13",
+    "bytes": 9733
+  },
+  "implementation_commit": "41c93d457753f7b1013b5d707a09c2b6ed90889f",
+  "production_file_sha256": {
+    "src/medicare_import.rs": "a024e0ebcf90151d0d608ee365d858e3b0ca59f3fb237437de77f5223bf346b2",
+    "src/outcomes_import.rs": "ecf93294fbba036823702e3341d4f00b6899a71453f2c39c201402406f483a20",
+    "src/lib.rs": "d5574297cbb648debdb5234884326876be86aa15fb648f5cf38e555c12588e23",
+    "tools/medicare_source_extract.py": "02d6af67b2ac261dcb1188b907e2dc3c28c71f6c662b9ea56f6f00552577f783",
+    "tests/test_medicare_source_extract.py": "3fbf469fefd13126afcdc5fa131b81c18a4621a48f3bcb11cd6fe8d06ecd3bad",
+    ".github/workflows/contracts.yml": "d4e52049ef4479c8fc5506b60f52619417823f404e23d80298ecdd6c793e8600",
+    "docs/medicare-outcomes.md": "f9a88adcdefea4ce4ccca8ebdffd713b28fc74c07445848aa0a2214da4b58235"
+  },
+  "findings": [
+    {
+      "id": "MED-R01",
+      "severity": "medium",
+      "title": "Report last-updated date was labelled as a publication timestamp",
+      "evidence": "Report last updated 26 March 2026; download-index resultDate 19 March 2025. Neither establishes first publication or midnight UTC.",
+      "before_production_sha256": "7ffb8c25e1a3668089e0b0a696c6464ba284f09f50771d2e4f7fe651cd606fce",
+      "resolution": "Public published_at must be null. source_revision is PHC19_report_updated_2026-03-26_2023_2025; report_updated_date and publisher_index_result_date are distinct provenance and diagnostic fields.",
+      "verification": "Accepted real source has null publication timestamp and both distinct dates in canonical/physical records; invented publication instant refused by the actual native CLI.",
+      "native_case": "public_invented_publication_instant",
+      "native_error": "PHC19 receipt dates contradict service financial years or invent a publication instant",
+      "status": "resolved_and_verified"
+    }
+  ],
+  "unresolved_findings": [],
+  "native_cases_passed": 39,
+  "public_original_cells_independently_compared": 12,
+  "public_canonical_and_physical_rows_independently_compared": 8,
+  "independent_documentation_review": {
+    "path": "medicare-admission-20261216/independent-doc-register-review.json",
+    "sha256": "8e16df4ec6ef94c5b3e0cda6571b9adde3b1f7df6cd5210596bc7962ff26d9f4",
+    "bytes": 6034
+  },
+  "documentation_review_checks_passed": 32,
+  "documentation_links_checked": 39,
+  "scope": "Independent source/code/native review, plus separate documentation/register review. Native pending wording was then reconciled against the passing receipt.",
+  "receiving_boundary": "The receiving PR and final delivery artifact record exact receiving head/tree, CI, comments, merge and pruning; local qualification does not predeclare them."
+}

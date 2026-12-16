@@ -366,6 +366,36 @@
       "verification": "verification/track-06-inventory-verification/completion.json",
       "review_closeout": "verification/track-06-inventory-verification/review.json",
       "archive_review_status": "passed_with_fixes"
+    },
+    {
+      "id": "TRACK-06-MEDICARE",
+      "conductor_track_id": "track_06_medicare_admission_20261216",
+      "gap_id": "GAP-06",
+      "title": "AIHW PHC19 GP outcome source admission",
+      "status": "completed",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_06_medicare_admission_20261216/spec.md",
+      "plan_path": "archive/track_06_medicare_admission_20261216/plan.md",
+      "pr_ids": [
+        "TRACK-06-MEDICARE-PR-1"
+      ],
+      "source_ids": [
+        "AIHW_MBS_LOCAL"
+      ],
+      "follow_on_ids": [
+        "T06-F02"
+      ],
+      "active_slice": null,
+      "scope": "Exact-release native GP outcome import; no modality cross-tab or causal evidence.",
+      "lifecycle_status": "archived",
+      "archived": true,
+      "accepted_slices": [
+        "TRACK-06-MEDICARE-PR-1"
+      ],
+      "archive_index": "archive/track_06_medicare_admission_20261216/index.md",
+      "verification": "verification/track-06-medicare/completion.json",
+      "review_closeout": "verification/track-06-medicare/review.json",
+      "archive_review_status": "passed"
     }
   ],
   "pull_request_slices": [
@@ -1181,6 +1211,26 @@
         "python tools/verify_mbsp_inventory.py --input <directory> --expected-receipt-sha256 <trusted-sha256>"
       ],
       "verification": "verification/track-06-inventory-verification/qualification.json"
+    },
+    {
+      "id": "TRACK-06-MEDICARE-PR-1",
+      "track_id": "TRACK-06-MEDICARE",
+      "title": "Exact PHC19 native SA3 GP source admission",
+      "status": "completed",
+      "depends_on": [
+        "TRACK-06-PR-1",
+        "TRACK-06-PR-2",
+        "TRACK-06-INVENTORY-VERIFY-PR-1"
+      ],
+      "plan_path": "archive/track_06_medicare_admission_20261216/plan.md",
+      "spec_path": "archive/track_06_medicare_admission_20261216/spec.md",
+      "inputs_outputs_reference": "archive/track_06_medicare_admission_20261216/plan.md",
+      "proposed_cli": [
+        "dhe outcomes import --manifest <job> --output <directory>"
+      ],
+      "verification": "verification/track-06-medicare/qualification.json",
+      "review": "verification/track-06-medicare/review.json",
+      "acceptance_status": "clean_native_synthetic_and_public_import_passed"
     }
   ],
   "repository": "edithatogo/digitalequity",
