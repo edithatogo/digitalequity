@@ -1,0 +1,431 @@
+{
+  "schema_version": "track06-medicare-qualification-1",
+  "track_id": "TRACK-06-MEDICARE",
+  "slice_id": "TRACK-06-MEDICARE-PR-1",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "passed",
+  "scope": "Exact AIHW PHC19 GP source import at native SA3 support; source, canonical/physical Parquet and ordinary manifest qualification. No GP analytical panel or causal estimation.",
+  "implementation_commit": "41c93d457753f7b1013b5d707a09c2b6ed90889f",
+  "production_file_sha256": {
+    "src/medicare_import.rs": "a024e0ebcf90151d0d608ee365d858e3b0ca59f3fb237437de77f5223bf346b2",
+    "src/outcomes_import.rs": "ecf93294fbba036823702e3341d4f00b6899a71453f2c39c201402406f483a20",
+    "src/lib.rs": "d5574297cbb648debdb5234884326876be86aa15fb648f5cf38e555c12588e23",
+    "tools/medicare_source_extract.py": "02d6af67b2ac261dcb1188b907e2dc3c28c71f6c662b9ea56f6f00552577f783",
+    "tests/test_medicare_source_extract.py": "3fbf469fefd13126afcdc5fa131b81c18a4621a48f3bcb11cd6fe8d06ecd3bad",
+    ".github/workflows/contracts.yml": "d4e52049ef4479c8fc5506b60f52619417823f404e23d80298ecdd6c793e8600",
+    "docs/medicare-outcomes.md": "f9a88adcdefea4ce4ccca8ebdffd713b28fc74c07445848aa0a2214da4b58235"
+  },
+  "extractor_harness_sha256": "3fbf469fefd13126afcdc5fa131b81c18a4621a48f3bcb11cd6fe8d06ecd3bad",
+  "native_harness_sha256": "2e9a4e17b43b064a1a3aa7968efae846487ea160c648f1b2d2afecec2b582f5a",
+  "source_review": {
+    "path": "medicare-admission-20261216/independent-source-review.json",
+    "sha256": "8100b75147148d3594a0d8caa12dca4a5b64d90e57a9091dc5ff727f9d7b0f92",
+    "bytes": 16116
+  },
+  "source_extraction": {
+    "path": "medicare-admission-20261216/extractor-public-qualification.json",
+    "sha256": "89a57eb7876c988900bad3e9ea58476f552718de0814d8ba10dab2cd94497553",
+    "bytes": 2779
+  },
+  "independent_source_comparison": {
+    "path": "medicare-admission-20261216/extractor-independent-comparison.json",
+    "sha256": "759cf7c45c116523859d1fedda5f0b8b5bed199ef1de978ef5b6f27179a1cd48",
+    "bytes": 538
+  },
+  "native_qualification": {
+    "path": "native-initial/qualification.json",
+    "sha256": "ec7a457da5cee696a0ea98786b3abe6c7337b13ee21de5782baad5d0ad46c9ed",
+    "harness_path": "tests/qualify_medicare_import.py",
+    "harness_sha256": "2e9a4e17b43b064a1a3aa7968efae846487ea160c648f1b2d2afecec2b582f5a",
+    "binary_sha256": "bc4e12b13a1a9032531f6f572c148e4a4c44d8196d814f0b1d6f37258e9bd755",
+    "runtime_sha256": "41bdfaede607ef2095016a4ce778a055417791a9ea78fd6272c1ba5cff2267ee",
+    "cases_passed": 39,
+    "synthetic_cases": 31,
+    "public_cases": 8,
+    "accepted": 9,
+    "refused": 30,
+    "unexpected_failures": 0,
+    "all_accepted_manifests_verified": true,
+    "all_accepted_manifests_build_source_dirty": false,
+    "all_accepted_manifests_code_commit": "41c93d457753f7b1013b5d707a09c2b6ed90889f",
+    "all_inputs_unchanged": true,
+    "all_12_native_source_selection_records_match_independent_scan": true,
+    "deterministic_repeat_run_id_and_parquet_hash": true,
+    "evidence": {
+      "path": "medicare-admission-20261216/native-initial/qualification.json",
+      "sha256": "ec7a457da5cee696a0ea98786b3abe6c7337b13ee21de5782baad5d0ad46c9ed",
+      "bytes": 48277
+    },
+    "case_results": [
+      {
+        "case": "baseline",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "baseline_repeat",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "count_only",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "crude_rate_only",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "published_zero_is_not_suppressed",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "suppressed_count_visible_rate",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "suppressed_erp_visible_rate",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "not_applicable_rate",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "blank_without_flag",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "negative_count",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "fractional_count",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "fractional_erp",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "zero_erp_visible_rate",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "bad_comma_grouping",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "nonfinite_rate",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "wrong_year",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "wrong_release_name",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "wrong_table",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "wrong_area_name",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "wrong_service_definition",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "missing_erp",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "duplicate_measure",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "suppressed_with_visible_value",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "unknown_flag",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "percent_cap_flag",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "partial_year_flag",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "standardised_rate_unqualified",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "demographic_selector_unqualified",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "duplicate_area_selector",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "bounded_selection",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "synthetic_bytes_mislabelled_public",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "public_source",
+        "expected": "accept",
+        "status": "passed"
+      },
+      {
+        "case": "public_gp_panel_not_admitted",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "public_source_id_changed",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "public_invented_publication_instant",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "public_observation_bounds_changed",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "public_native_geography_changed",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "public_terms_bytes_changed",
+        "expected": "reject",
+        "status": "passed"
+      },
+      {
+        "case": "unreviewed_public_terms_rehashed",
+        "expected": "reject",
+        "status": "passed"
+      }
+    ]
+  },
+  "public_result": {
+    "run_id": "dhe_2cbbead18c112fe31bba60aed055baecc49215213f6de2187422336be1c10f55",
+    "source_release_id": "aihw_phc19_gp_2023_2025_43fc6ffc_terms_6cadeefe",
+    "source_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+    "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+    "source_rows": 742424,
+    "selected_original_cells": 12,
+    "canonical_rows": 8,
+    "physical_parquet_rows": 8,
+    "areas": [
+      "30601",
+      "30602"
+    ],
+    "financial_years": [
+      "2023-24",
+      "2024-25"
+    ],
+    "measures": [
+      "count",
+      "crude_rate"
+    ],
+    "artifacts": {
+      "manifest.json": {
+        "path": "native-initial/outputs/public_source/manifest.json",
+        "sha256": "4fa3c6a24705727c27353687d68767ec1a70abd259eae2dfa678fb4bff517044",
+        "bytes": 9570
+      },
+      "bundle.json": {
+        "path": "native-initial/outputs/public_source/bundle.json",
+        "sha256": "02fb4c0a8b8c3405fff1049480da105af285137b39ebb51b5300f7a241d8da2a",
+        "bytes": 170503
+      },
+      "outcome_panel.parquet": {
+        "path": "native-initial/outputs/public_source/outcome_panel.parquet",
+        "sha256": "38ab14a03697e49cc6032ca32f75897bd9118ba31ae06032ac0aa77765a91037",
+        "bytes": 12807
+      },
+      "source-selection.json": {
+        "path": "native-initial/outputs/public_source/source-selection.json",
+        "sha256": "5d8ad7efe189c6f21a979cff7ad331e87b47f9c0cd86eff6657979b74837f847",
+        "bytes": 13043
+      },
+      "source-record-links.json": {
+        "path": "native-initial/outputs/public_source/source-record-links.json",
+        "sha256": "266535cf64104391e32a640ff225c15c6e3049106252782738b760eadf42ea27",
+        "bytes": 14474
+      },
+      "input-receipts.json": {
+        "path": "native-initial/outputs/public_source/input-receipts.json",
+        "sha256": "85c4ba8df081dbdcc239b120b1eff1cdcf6b54eeba4f65743775fb828525d87a",
+        "bytes": 1282
+      },
+      "job.original.json": {
+        "path": "native-initial/outputs/public_source/job.original.json",
+        "sha256": "192cf8e31f262a6a84d97987c45b149b0554b86c58282874cbeb796950eb10c6",
+        "bytes": 3433
+      },
+      "runtime-inventory.json": {
+        "path": "native-initial/outputs/public_source/runtime-inventory.json",
+        "sha256": "8f544f0d19ef245fc01d1165ff00a605a57238520db303a95ffb8885846d1ebf",
+        "bytes": 25673
+      }
+    }
+  },
+  "local_checks": {
+    "rust_library_tests_passed": 254,
+    "extractor_tests_passed": 22,
+    "existing_outcomes_contract_tests_passed": 48,
+    "rust_format": "passed",
+    "clippy_all_targets_deny_warnings": "passed",
+    "evidence": {
+      "rust-unit-final.json": {
+        "path": "medicare-admission-20261216/rust-unit-final.json",
+        "sha256": "f827e01f9eaa0aad7504bd84e43f6e517bfe7c29e3e3a9dd5d4f3cc57c871051",
+        "bytes": 481
+      },
+      "rust-unit-final.log": {
+        "path": "medicare-admission-20261216/rust-unit-final.log",
+        "sha256": "e7d4840ad9e123a555c7198fb73b49f9166f27584b3ae1c0ad47a3d2b3d93aa0",
+        "bytes": 22315
+      },
+      "rust-clippy-final.json": {
+        "path": "medicare-admission-20261216/rust-clippy-final.json",
+        "sha256": "fd6bf922b08a1ec7153d04f209e56cba44f05de2975f9e53849637852474b9c3",
+        "bytes": 529
+      },
+      "final-format-check.json": {
+        "path": "medicare-admission-20261216/final-format-check.json",
+        "sha256": "0b480312f6551a9e217a0162eeaf5097a121c9bf1f98ee1568b38b83b1e93fe2",
+        "bytes": 312
+      },
+      "python-focused-tests.json": {
+        "path": "medicare-admission-20261216/python-focused-tests.json",
+        "sha256": "0a76e305a305b562e8b42716769c0e6b23bb4f11f3675ddb59022e60d1910a8f",
+        "bytes": 544
+      }
+    }
+  },
+  "pph_compatibility": {
+    "native_cases_passed": 25,
+    "accepted": 14,
+    "expected_refusals": 11,
+    "clean_implementation_commit": "41c93d457753f7b1013b5d707a09c2b6ed90889f",
+    "binary_sha256": "bc4e12b13a1a9032531f6f572c148e4a4c44d8196d814f0b1d6f37258e9bd755",
+    "runtime_sha256": "41bdfaede607ef2095016a4ce778a055417791a9ea78fd6272c1ba5cff2267ee",
+    "qualification": {
+      "path": "medicare-admission-20261216/pph-native-regression/qualification.json",
+      "sha256": "8ede204afd1865d7ba1c8c1d5ad83034cdf0c98a9d4f5b70b84f71993658d07e",
+      "bytes": 17640
+    },
+    "execution": {
+      "path": "medicare-admission-20261216/pph-native-regression-execution.json",
+      "sha256": "1a3ab86eb9f00b77a2e6622e7648b3b0aff4d10aa77d31e4d462635a68cc6401",
+      "bytes": 12033
+    },
+    "public_source_or_estimator_rerun": false
+  },
+  "native_runtime": {
+    "binary_sha256": "bc4e12b13a1a9032531f6f572c148e4a4c44d8196d814f0b1d6f37258e9bd755",
+    "runtime_sha256": "41bdfaede607ef2095016a4ce778a055417791a9ea78fd6272c1ba5cff2267ee",
+    "build_source_dirty": false,
+    "build_receipt": {
+      "path": "medicare-admission-20261216/native-build.json",
+      "sha256": "aec71f80b70188bc64c2cb52aa9c6dd422e31004eb84cbba4181d7d6c94c2b46",
+      "bytes": 287
+    },
+    "geography_replay": {
+      "path": "medicare-admission-20261216/public-geography-run.json",
+      "sha256": "bf0da121d2b4ae8215bb41a2b35374c9b1858074c498b5368c43a87ac665d6b4",
+      "bytes": 647
+    },
+    "provisioning_evidence_directory": "phc19-runtime-20261216",
+    "provisioning_scope": "Pinned Rust build and import/Parquet/spatial tools; no new OSRM or ModernDiD qualification."
+  },
+  "meaningful_red_evidence": {
+    "files": {
+      "extractor-tests-red.json": {
+        "path": "extractor-tests-red.json",
+        "sha256": "00cde7cd35cb0d387b8882964e6554483c101d781742f0ae0208e775bb659d38"
+      },
+      "extractor-tests-red.log": {
+        "path": "extractor-tests-red.log",
+        "sha256": "76437c45ed9f7fce5996cad81b756dc0b6206d7fa176ba548552c265ac775787"
+      },
+      "rust-admission-initial-build-failure.json": {
+        "path": "rust-admission-initial-build-failure.json",
+        "sha256": "b556f9f011e302c4e025830e3655ad47be9fa00fcae173214d91cf369bce007a"
+      },
+      "rust-admission-initial-build-failure.log": {
+        "path": "rust-admission-initial-build-failure.log",
+        "sha256": "cfe40f0b6e0bd27c80f73398711cb84f673aa3d071e31a646b6078256ee37ee3"
+      },
+      "rust-admission-red.json": {
+        "path": "rust-admission-red.json",
+        "sha256": "d293f53859c7df012ff2c7afa8f40bd81ceef62d656d9a833e8f0545838818ed"
+      },
+      "rust-admission-red.log": {
+        "path": "rust-admission-red.log",
+        "sha256": "1f102bd7c07ef69f200903a4a4e4bc0cf6a5b4fa474d32a4511916538b879662"
+      }
+    },
+    "interpretation": "The initial Rust build failure was disk exhaustion before tests and is not counted as meaningful red evidence. The subsequent recorded Rust test run reached four expected unimplemented positive failures and three rejection checks already passing. Source-extractor tests also recorded pre-implementation failure. Those runs were executed by the implementation agents; this reviewer inspected the preserved receipts/logs. The first reviewer native qualification completed all 39 expected cases without an unexpected failure."
+  },
+  "review_receipt": "review.json",
+  "raw_and_real_derived_data_location": "External evidence package, not this repository.",
+  "limitations": [
+    "Services are not unique patients or a full phone/video/in-person cross-tab.",
+    "Geographic service counts and rates are allocated/rounded estimates; published rates are not recomputed.",
+    "Unknown variance, publication timestamp and causal identification remain unknown.",
+    "The existing public PPH analytical gate refuses GP observations.",
+    "Health.gov workbooks and broader T06-F01–F05 remain separate."
+  ],
+  "receiving_boundary": "The receiving PR and final delivery artifact record exact receiving head/tree, CI, comments, merge and pruning; local qualification does not predeclare them."
+}

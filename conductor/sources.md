@@ -16,7 +16,7 @@ Terms, schemas, metadata, corroboration pages/probes, acquisition receipts, the 
 
 The [Track 00 source availability receipt](./verification/track-00-source-availability.json), [Track 01 completion evidence](./verification/track-01-completion.json), and [Track 02 completion evidence](./verification/track-02-completion.json) retain the qualification history. The [machine-readable register](./sources.json) records exact asset and archived-terms hashes, individual OSM original-object URLs/hashes, prepared-derivative lineage and source-specific rights. External evidence paths in that register are relative to the qualification workspace root, outside this Git repository. Public access is not a common data licence. Unchanged entries retain their original metadata-only verification scope.
 
-Track 02 qualification is a **bounded hospital-only local model**. NHSD access, GP/pharmacy inventory, empirical workforce and utilization exports remain deferred. No complete legally reusable standardized ACMA tier extract was admitted, so the public joint care-plus-digital-concern measure remains unavailable. Hospital-ground points do not establish entrances, opening hours, clinical capability or appointment availability. National completeness remains unqualified. Bounded Tracks 03–06 have since passed their respective engineering qualification; their completion receipts preserve each accepted source and interpretation boundary.
+Track 02 qualification is a **bounded hospital-only local model**. NHSD access, GP/pharmacy inventory, empirical workforce and the Track 02 utilization interfaces remain deferred. The separate Track 06 Medicare outcome import below does not qualify those care-utilization interfaces. No complete legally reusable standardized ACMA tier extract was admitted, so the public joint care-plus-digital-concern measure remains unavailable. Hospital-ground points do not establish entrances, opening hours, clinical capability or appointment availability. National completeness remains unqualified. Bounded Tracks 03–06 have since passed their respective engineering qualification; their completion receipts preserve each accepted source and interpretation boundary.
 
 ## Track04 acquisition and analysis status
 
@@ -78,6 +78,30 @@ geographic support or establish statistical independence. Historical counts and
 receipts above retain their original scope. The [inventory guide](../docs/mbsp-inventory.md)
 documents source handling and offline verification; the [category guide](../docs/outcomes-categories.md)
 documents explicit selection. Broader T06-F01–F05 source and design requirements
+remain open.
+
+## Track 06 Medicare source admission — 16 December 2026
+
+The new [PHC19 GP import](../docs/medicare-outcomes.md) selects the publisher's
+2023–24 and 2024–25 GP totals for Cairns–North (30601) and Cairns–South (30602) at
+native ASGS2021 SA3 support. **One original analytical ZIP** contains two CSV
+members with **742,424 records**. Its embedded metadata workbook and README are
+members of that download; the separately acquired copyright snapshot and report
+PDF support the rights and methods review. These counts are separate from the
+historical acquisition totals above.
+
+The offline source helper streamed all 742,424 records. The
+[native qualification](./verification/track-06-medicare/qualification.json)
+independently compared **twelve selected original cells** and **eight count/rate
+observations** in both the canonical bundle and physical Parquet. All 39 cases
+passed, the output manifest verified and acquired inputs remained unchanged.
+The machine-readable `track_06_medicare_source_admission` summary records this
+bounded admission separately from the prior PPH and MBSP qualifications.
+
+This is a bounded T06-F02 source import. It does not admit the generic Medicare
+archive, Health.gov MBS workbooks, a complete telehealth-modality cross-tab or a
+GP panel/report. The existing PPH result remains **`not_estimable`**, with fourteen
+unknown exposures per category and zero causal estimates. Broader T06-F01–F05
 remain open.
 
 ## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
@@ -594,12 +618,38 @@ Primary source: [Medicare Primary Care Service Type statistics, September2026–
 
 Primary source: [AIHW non-hospital Medicare services across local areas](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about)
 
-- **Access:** Public report and data-download page
-- **Licence / terms:** AIHW default CC BY4 subject to source-specific exceptions
-- **Cadence:** Annual2017–18 through2024–25; report26Mar2026
-- **Native support:** National, PHN and SA3
-- **Limits:** Not verified as complete telehealth-modality cross-tab. Utilization geography based on patient Medicare enrolment postcode rather than service location.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Access:** Exact public PHC19 two-year CSV ZIP, separate copyright snapshot and report PDF acquired on 16 December 2026. Bounded source extraction and native import are qualified.
+- **Licence / terms:** [AIHW CC BY 4.0](https://www.aihw.gov.au/copyright) for downloadable material, excluding logos, trademarks, third-party and separately licensed content. The selected ZIP README and metadata carry no contrary notice. Derived attribution: “Based on Australian Institute of Health and Welfare material.” This assessment does not change Health.gov workbook rights.
+- **Cadence:** Report series 2017–18 through 2024–25; this bounded import uses only 2023–24 and 2024–25. The report update is 26 March 2026; first publication is not established and `published_at` remains null.
+- **Native support:** The release includes national, PHN and SA3 data. This import selects Cairns–North (30601) and Cairns–South (30602), ASGS2021 SA3, `Level 1`, `GP attendances (total)`, `All persons`.
+- **Source meaning:** Service-rendered financial years; Medicare enrolment postcode on the last claim processed in the year, population-concorded to SA3. This is neither confirmed current residence nor provider location. Geographical counts are allocated and rounded estimates. Published crude services per 100 people are retained independently of rounded counts and ERP. Beginning-of-year ERP is revised 30 June 2023 for 2023–24 and preliminary 30 June 2024 for 2024–25.
+- **Limits:** Services are not unique patients. No complete phone/video/in-person cross-tab, SA3 age standardisation, finer health allocation, operational infrastructure exposure or causal effect is established. The generic report archive, other geographic selections and separate Health.gov workbooks remain unadmitted. The existing PPH panel/report gate does not admit these GP observations.
+- **Verification:** The isolated helper streamed 742,424 original records. All twelve selected cells and eight canonical/physical output rows were independently compared; input hashes were unchanged and the manifest verified. The [native qualification](./verification/track-06-medicare/qualification.json) passed 39 cases: 31 synthetic cases and eight public-source cases, including refusal of a GP analytical panel and invalid public source/terms declarations. The earlier 14 December metadata-only review remains in the machine-readable history.
+
+The [official download page](https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data)
+links the exact [two-year ZIP](https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip).
+The [machine-readable register](sources.json) preserves requested/final URLs,
+retrieval timestamps, byte counts, the actual seventeen-column header and
+external acquisition evidence paths. The [import guide](../docs/medicare-outcomes.md)
+documents methods and the additive adapter `aihw_phc19_sa3_gp_v1`.
+
+| Acquired asset or embedded member | Bytes | SHA256 |
+| --- | ---: | --- |
+| `aihw-phc-019-csv-file-2324-2425.zip` | 7,089,403 | `43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea` |
+| `aihw-phc-19-csv_file_2324.csv` — 371,212 records | 109,190,495 | `ffc45f732725e151850ac3694439804a5de694ab8188f8a18e6c037fb3f6e0fc` |
+| `aihw-phc-19-csv_file_2425.csv` — 371,212 records | 108,806,908 | `27474d5e5247429b3c1f6854f0195ee08722f10e3ea923bcf710d04590225001` |
+| `aihw-phc-019-csv-file-metadata.xlsx` | 92,689 | `eefa07990cb669d8360afe83c34acfd2e5df6bdeaa58aab982698282af058125` |
+| `aihw-phc-019-csv-file-readme.txt` | 2,199 | `6fdc3d74e7d6a15c1e9ab8ae610521194b3291a1181b50a251b3432ad19b95df` |
+| Separate AIHW copyright snapshot | 111,569 | `6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4` |
+| Separate report PDF | 1,845,712 | `79e276cc90588a2c46ea02af497e39b8cc675cd20617dd1bea5641f0165d8125` |
+
+The download index retains `resultDate=2025-03-19` alongside the distinct report
+update and observation periods. The metadata contains older report-year wording;
+the README's filenames and field order differ from the actual members and CSV
+header. The adapter pins the original bytes and actual schema without rewriting
+those discrepancies. CP1252 is the explicit decoder contract; both acquired CSVs
+contain only ASCII bytes and also decode as UTF-8. Raw snapshots and real derived
+tables remain outside Git.
 
 ## AIHW_MBS_GEOGRAPHY — AIHW Medicare local-area geography methods
 

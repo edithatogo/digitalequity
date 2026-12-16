@@ -1,0 +1,38 @@
+{
+  "track_id": "track_06_medicare_admission_20261216",
+  "display_id": "TRACK-06-MEDICARE",
+  "type": "feature",
+  "status": "archived",
+  "created_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "description": "Exact AIHW PHC19 GP totals source admission at native SA3 support",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-06",
+    "TRACK-06-INVENTORY-VERIFY"
+  ],
+  "follow_on_ids": [
+    "T06-F02"
+  ],
+  "planned_pr_count": 1,
+  "active_slices": [],
+  "implementation_authorization": "User: Continue implementing, checking PRs, addressing comments/conflicts, merging into main and pruning (16 December 2026).",
+  "execution_status": "completed",
+  "lifecycle_status": "archived",
+  "archived_at": "2026-12-16",
+  "review_status": "passed_with_verified_fix",
+  "completed_slices": [
+    "TRACK-06-MEDICARE-PR-1"
+  ],
+  "verification": {
+    "status": "passed",
+    "scope": "bounded_native_source_admission",
+    "qualification_receipt": "conductor/verification/track-06-medicare/qualification.json",
+    "review_receipt": "conductor/verification/track-06-medicare/review.json",
+    "completion_receipt": "conductor/verification/track-06-medicare/completion.json",
+    "human_scientific_acceptance": false,
+    "receiving_evidence": "Receiving PR and final external delivery artifact record exact CI, review, merge and pruning."
+  }
+}
