@@ -1,0 +1,45 @@
+{
+  "track_id": "track_06_source_extensions_20261216",
+  "display_id": "TRACK-06-SOURCES",
+  "type": "feature",
+  "status": "archived",
+  "created_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "description": "Category-specific PPH outcomes and complete Queensland MBSP programme inventory",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-00",
+    "TRACK-06"
+  ],
+  "follow_on_ids": [
+    "T06-F01",
+    "T06-F02"
+  ],
+  "planned_pr_count": 2,
+  "active_slices": [],
+  "implementation_authorization": "User: Continue implementing and using GitHub (16 December 2026).",
+  "verification": {
+    "status": "passed",
+    "human_scientific_acceptance": false,
+    "p1_status": "merged",
+    "p1_receipt": "conductor/verification/track-06-sources/p1-categories.json",
+    "p1_receiving_pr": 32,
+    "scope": "local_source_native_qualification_and_review",
+    "p1_receiving_merge": "bf83f7bcb69adb5e978900fa9f6ad34bd5e0ce7a",
+    "p2_status": "local_qualification_and_review_passed",
+    "p2_receipt": "conductor/verification/track-06-sources/p2-inventory.json",
+    "p2_receiving_pr": 33,
+    "archive_review": "conductor/verification/track-06-sources/archive-review.json",
+    "receiving_evidence": "PR #33 and final delivery receipt record the exact final receiving head, checks and merge."
+  },
+  "execution_status": "completed",
+  "lifecycle_status": "archived",
+  "archived_at": "2026-12-16",
+  "review_status": "passed_with_fixes",
+  "completed_slices": [
+    "TRACK-06-SOURCES-PR-1",
+    "TRACK-06-SOURCES-PR-2"
+  ]
+}

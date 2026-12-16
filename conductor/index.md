@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–06 reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 15 December 2026, Australia/Brisbane.
+Status: **TRACK-00–06 and the bounded source continuation reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 16 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -112,6 +112,6 @@ Track04 implementation evidence: [P1 review fixes](./verification/track-04/p1-re
 
 The [Track 06 formal review](../docs/reviews/track-06-archive-review.md), [review receipt](./verification/track-06-archive-review.json) and [archive](./archive/track_06_intervention_outcomes_20261214/index.md) retain verified corrections and the [remaining scientific/source prerequisites](./archive/track_06_intervention_outcomes_20261214/follow-ons.md).
 
-## Active source continuation — 16 December 2026
+## Completed source continuation — 16 December 2026
 
-[Track 06 source extensions](./tracks/track_06_source_extensions_20261216/index.md) qualifies published PPH categories and the complete Queensland MBSP funded-site selection. Original tracks remain archived. This work does not establish operational timing or causal identification.
+[Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md) records five qualified PPH categories and all 258 records in the captured Queensland MBSP funded-site selection. Both slices are complete and archived; all five final public reports remain non-estimable. Original archived receipts are preserved. This work does not establish operational timing, statistical independence or causal identification.

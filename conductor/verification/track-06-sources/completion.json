@@ -1,0 +1,40 @@
+{
+  "schema_version": "track06-source-completion-1",
+  "track_id": "TRACK-06-SOURCES",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "lifecycle_status": "archived",
+  "completed_slices": [
+    "TRACK-06-SOURCES-PR-1",
+    "TRACK-06-SOURCES-PR-2"
+  ],
+  "qualified_scope": [
+    "Five published PPH aggregates at two Cairns SA3s over seven annual periods",
+    "All 258 records in the captured State=QLD MBSP funded-site selection",
+    "Independent native-source, historical Total PPH, all-site spatial and final report verification"
+  ],
+  "qualification_receipts": [
+    "p1-categories.json",
+    "p2-inventory.json"
+  ],
+  "review_receipt": "archive-review.json",
+  "relocation_receipt": "archive-relocation.json",
+  "remaining_original_follow_ons": [
+    "T06-F01",
+    "T06-F02",
+    "T06-F03",
+    "T06-F04",
+    "T06-F05"
+  ],
+  "broad_follow_ons_closed": false,
+  "human_scientific_acceptance": false,
+  "public_result": "not_estimable",
+  "causal_estimates": 0,
+  "publication_performed": false,
+  "receiving_prs": [
+    32,
+    33
+  ],
+  "delivery_evidence": "P1 delivery is in p1-delivery.json. PR #33 and the final delivery artifact record P2 exact-head checks and merge separately from this local archive."
+}

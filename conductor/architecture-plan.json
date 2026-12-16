@@ -307,10 +307,10 @@
       "conductor_track_id": "track_06_source_extensions_20261216",
       "gap_id": "GAP-06",
       "title": "Category-specific PPH outcomes and complete Queensland MBSP programme inventory",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
-      "spec_path": "tracks/track_06_source_extensions_20261216/spec.md",
-      "plan_path": "tracks/track_06_source_extensions_20261216/plan.md",
+      "status": "completed",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_06_source_extensions_20261216/spec.md",
+      "plan_path": "archive/track_06_source_extensions_20261216/plan.md",
       "pr_ids": [
         "TRACK-06-SOURCES-PR-1",
         "TRACK-06-SOURCES-PR-2"
@@ -323,7 +323,18 @@
         "T06-F01",
         "T06-F02"
       ],
-      "scope": "Two bounded source extensions; broad scientific follow-ons remain open."
+      "scope": "Two bounded source extensions; broad scientific follow-ons remain open.",
+      "lifecycle_status": "archived",
+      "archived": true,
+      "active_slice": null,
+      "accepted_slices": [
+        "TRACK-06-SOURCES-PR-1",
+        "TRACK-06-SOURCES-PR-2"
+      ],
+      "archive_index": "archive/track_06_source_extensions_20261216/index.md",
+      "verification": "verification/track-06-sources/completion.json",
+      "review_closeout": "verification/track-06-sources/archive-review.json",
+      "archive_review_status": "passed"
     }
   ],
   "pull_request_slices": [
@@ -337,7 +348,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 1 \u2014 TRACK-00-PR-1: Common schemas and fixture contract",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 1 — TRACK-00-PR-1: Common schemas and fixture contract",
       "proposed_cli": [
         "dhe contracts validate --fixture minimal"
       ],
@@ -357,7 +368,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 2 \u2014 TRACK-00-PR-2: Local runner and provenance validation",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 2 — TRACK-00-PR-2: Local runner and provenance validation",
       "proposed_cli": [
         "dhe manifest verify --offline",
         "dhe contracts validate --input manifest.json"
@@ -380,7 +391,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 3 \u2014 TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 3 — TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
       "proposed_cli": [
         "dhe import abs-boundaries",
         "dhe crosswalk --basis area"
@@ -403,7 +414,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 4 \u2014 TRACK-00-PR-4: Population and Census/SEIFA covariates",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 4 — TRACK-00-PR-4: Population and Census/SEIFA covariates",
       "proposed_cli": [
         "dhe import abs-covariates --reference 2021"
       ],
@@ -424,7 +435,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 5 \u2014 TRACK-00-PR-5: Contextual classifications and lawful file receipts",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 5 — TRACK-00-PR-5: Contextual classifications and lawful file receipts",
       "proposed_cli": [
         "dhe import classification --source <id>"
       ],
@@ -445,7 +456,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 6 \u2014 TRACK-00-PR-6: Coverage predictions and regime preservation",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 6 — TRACK-00-PR-6: Coverage predictions and regime preservation",
       "proposed_cli": [
         "dhe import coverage --regime <declared>"
       ],
@@ -466,7 +477,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 7 \u2014 TRACK-00-PR-7: ACMA technical site/transmitter inventory",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 7 — TRACK-00-PR-7: ACMA technical site/transmitter inventory",
       "proposed_cli": [
         "dhe import rrl --technical-only"
       ],
@@ -487,7 +498,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 8 \u2014 TRACK-00-PR-8: Infrastructure intervention records",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 8 — TRACK-00-PR-8: Infrastructure intervention records",
       "proposed_cli": [
         "dhe import interventions --program mbsp"
       ],
@@ -509,7 +520,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 9 \u2014 TRACK-00-PR-9: Directed road network and local travel-time primitive",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 9 — TRACK-00-PR-9: Directed road network and local travel-time primitive",
       "proposed_cli": [
         "dhe route table --offline --profile car"
       ],
@@ -530,7 +541,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 1 / TRACK-01-PR-1 — Output contracts and synthetic examples",
       "proposed_cli": [
         "dhe contracts validate --contract connectivity_observation --input <fixture>"
       ],
@@ -554,7 +565,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 2 / TRACK-01-PR-2 — Bounded empirical imports",
       "proposed_cli": [
         "dhe connectivity import --source OOKLA_MOBILE_TILES --release <release-id> --input <local-file> --offline"
       ],
@@ -579,7 +590,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 3 / TRACK-01-PR-3 — Matched discrepancy and population summaries",
       "proposed_cli": [
         "dhe connectivity compare --scenario video-upload5-rtt100 --release-manifest <path> --offline"
       ],
@@ -600,7 +611,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 4 / TRACK-01-PR-4 — Uncertainty, validation and local report",
       "proposed_cli": [
         "dhe connectivity report --run <run-id> --offline"
       ],
@@ -621,7 +632,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 1 / TRACK-02-PR-1 \u2014 Facility, context and access contracts",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 1 / TRACK-02-PR-1 — Facility, context and access contracts",
       "proposed_cli": [
         "dhe contracts validate --contract facility --input <fixture>"
       ],
@@ -649,7 +660,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 2 / TRACK-02-PR-2 \u2014 Bounded facility and contextual data imports",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 2 / TRACK-02-PR-2 — Bounded facility and contextual data imports",
       "proposed_cli": [
         "dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline"
       ],
@@ -679,7 +690,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 3 / TRACK-02-PR-3 \u2014 Local travel and joint concern metric",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 3 / TRACK-02-PR-3 — Local travel and joint concern metric",
       "proposed_cli": [
         "dhe care access --scenario drive30-basic-or-none --run-manifest <path> --offline",
         "dhe route table"
@@ -707,7 +718,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 4 / TRACK-02-PR-4 \u2014 Sensitivity validation and local report",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 4 / TRACK-02-PR-4 — Sensitivity validation and local report",
       "proposed_cli": [
         "dhe care report --run <run-id> --offline"
       ],
@@ -733,7 +744,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 1 \u2014 TRACK-03-PR-1: Output contracts and synthetic fixture",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 1 — TRACK-03-PR-1: Output contracts and synthetic fixture",
       "proposed_cli": [
         "dhe corridor validate-contracts --fixture emergency-corridor-small"
       ],
@@ -754,7 +765,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 2 \u2014 TRACK-03-PR-2: Bounded, licensed crash-source imports",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 2 — TRACK-03-PR-2: Bounded, licensed crash-source imports",
       "proposed_cli": [
         "dhe corridor import-crashes --source qtm --release <receipt> --area-type <type> --area-code <code> --geography-version <version>"
       ],
@@ -781,7 +792,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 3 \u2014 TRACK-03-PR-3: Corridor intersections and ground-care access",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 3 — TRACK-03-PR-3: Corridor intersections and ground-care access",
       "proposed_cli": [
         "dhe corridor analyse --area-type <type> --area-code <code> --geography-version <version> --window <period> --threshold-minutes 30,60 --inputs <manifest>"
       ],
@@ -800,7 +811,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 4 \u2014 TRACK-03-PR-4: Uncertainty, validation and CLI report",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 4 — TRACK-03-PR-4: Uncertainty, validation and CLI report",
       "proposed_cli": [
         "dhe corridor validate --run <run-id>",
         "dhe corridor report --run <run-id> --format markdown,json"
@@ -822,7 +833,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 1 \u2014 TRACK-04-PR-1: Hazard, outage and scenario contracts",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 1 — TRACK-04-PR-1: Hazard, outage and scenario contracts",
       "verification": "verification/track-04/p1-contracts.json",
       "implemented_cli": [
         "dhe contracts validate --fixture disaster-continuity-small"
@@ -844,7 +855,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 2 \u2014 TRACK-04-PR-2: One bounded hazard import and source-admission receipts",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 2 — TRACK-04-PR-2: One bounded hazard import and source-admission receipts",
       "verification": "verification/track-04/p2-hazard-import.json",
       "implemented_cli": [
         "dhe --offline disaster import-hazard --job <job.json> --output <new-directory>"
@@ -872,7 +883,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 3 \u2014 TRACK-04-PR-3: Exposure and conditional infrastructure scenarios",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 3 — TRACK-04-PR-3: Exposure and conditional infrastructure scenarios",
       "verification": "verification/track-04/p3-disaster-analysis.json",
       "implemented_cli": [
         "dhe --runtime runtime.local.json --offline disaster analyse --job <job.json> --output <new-directory>"
@@ -891,7 +902,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 4 \u2014 TRACK-04-PR-4: Uncertainty and local CLI report; retrospective validation deferred",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 4 — TRACK-04-PR-4: Uncertainty and local CLI report; retrospective validation deferred",
       "implemented_cli": [
         "dhe --runtime runtime.local.json --offline disaster report --job <job.json> --output <new-directory>",
         "dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json"
@@ -919,7 +930,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 1 \u2014 TRACK-05-PR-1: Output contracts and fixture specification",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 1 — TRACK-05-PR-1: Output contracts and fixture specification",
       "proposed_cli": [
         "dhe indoor"
       ],
@@ -941,7 +952,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 2 \u2014 TRACK-05-PR-2: Bounded local source imports",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 2 — TRACK-05-PR-2: Bounded local source imports",
       "proposed_cli": [
         "dhe indoor import --manifest <path>"
       ],
@@ -961,7 +972,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 3 \u2014 TRACK-05-PR-3: Attenuation scenarios and area estimates",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 3 — TRACK-05-PR-3: Attenuation scenarios and area estimates",
       "proposed_cli": [
         "dhe indoor scenarios --manifest <path>"
       ],
@@ -981,7 +992,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 4 \u2014 TRACK-05-PR-4: Validation and reproducible CLI report",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 4 — TRACK-05-PR-4: Validation and reproducible CLI report",
       "proposed_cli": [
         "dhe indoor validate --manifest <path>",
         "dhe indoor report --manifest <path>"
@@ -1003,7 +1014,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 1 \u2014 TRACK-06-PR-1: Panel and estimand contracts",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 1 — TRACK-06-PR-1: Panel and estimand contracts",
       "proposed_cli": [
         "dhe outcomes"
       ],
@@ -1026,7 +1037,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 2 \u2014 TRACK-06-PR-2: Bounded imports and comparable panels",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 2 — TRACK-06-PR-2: Bounded imports and comparable panels",
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
@@ -1048,7 +1059,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 3 \u2014 TRACK-06-PR-3: Qualified exposure design and estimation",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 3 — TRACK-06-PR-3: Qualified exposure design and estimation",
       "proposed_cli": [
         "dhe outcomes estimate --design <path> --manifest <path>"
       ],
@@ -1068,7 +1079,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 4 \u2014 TRACK-06-PR-4: Sensitivity analysis and reproducible report",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 4 — TRACK-06-PR-4: Sensitivity analysis and reproducible report",
       "proposed_cli": [
         "dhe outcomes report --manifest <path>"
       ],
@@ -1082,14 +1093,14 @@
       "id": "TRACK-06-SOURCES-PR-1",
       "track_id": "TRACK-06-SOURCES",
       "title": "Category-specific PPH admission",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-06-PR-2",
         "TRACK-06-PR-4"
       ],
-      "plan_path": "tracks/track_06_source_extensions_20261216/plan.md",
-      "spec_path": "tracks/track_06_source_extensions_20261216/spec.md",
-      "inputs_outputs_reference": "tracks/track_06_source_extensions_20261216/plan.md \u2014 P1",
+      "plan_path": "archive/track_06_source_extensions_20261216/plan.md",
+      "spec_path": "archive/track_06_source_extensions_20261216/spec.md",
+      "inputs_outputs_reference": "archive/track_06_source_extensions_20261216/plan.md — P1",
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
@@ -1097,24 +1108,31 @@
       "local_verification": "verification/track-06-sources/p1-categories.json",
       "local_review": "verification/track-06-sources/p1-review.json",
       "receiving_pr": 32,
-      "receiving_status": "pending_final_head_checks_and_merge"
+      "receiving_status": "merged",
+      "receiving_head": "eb1eaa6a2896bc9dc68ffc350a88e36873ad27db",
+      "receiving_merge": "bf83f7bcb69adb5e978900fa9f6ad34bd5e0ce7a",
+      "verification": "verification/track-06-sources/p1-categories.json"
     },
     {
       "id": "TRACK-06-SOURCES-PR-2",
       "track_id": "TRACK-06-SOURCES",
       "title": "Complete Queensland MBSP programme inventory",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-00-PR-8",
         "TRACK-06-PR-2"
       ],
-      "plan_path": "tracks/track_06_source_extensions_20261216/plan.md",
-      "spec_path": "tracks/track_06_source_extensions_20261216/spec.md",
-      "inputs_outputs_reference": "tracks/track_06_source_extensions_20261216/plan.md \u2014 P2",
+      "plan_path": "archive/track_06_source_extensions_20261216/plan.md",
+      "spec_path": "archive/track_06_source_extensions_20261216/spec.md",
+      "inputs_outputs_reference": "archive/track_06_source_extensions_20261216/plan.md — P2",
       "proposed_cli": [
         "python tools/acquire_mbsp_inventory.py --output <path>",
         "dhe import interventions --job <path>"
-      ]
+      ],
+      "receiving_pr": 33,
+      "verification": "verification/track-06-sources/p2-inventory.json",
+      "review": "verification/track-06-sources/p2-acquisition-review.json",
+      "receiving_evidence": "PR #33 and final delivery receipt"
     }
   ],
   "repository": "edithatogo/digitalequity",

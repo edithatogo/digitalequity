@@ -1,0 +1,40 @@
+{
+  "schema_version": "track06-source-archive-review-1",
+  "track_id": "TRACK-06-SOURCES",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "review_passed_with_fixes",
+  "unresolved_findings": [],
+  "findings": [
+    {
+      "id": "P1-R01",
+      "severity": "high",
+      "status": "fixed",
+      "summary": "Bind canonical values and statuses to native records."
+    },
+    {
+      "id": "P1-R02",
+      "severity": "high",
+      "status": "fixed",
+      "summary": "Authenticate decoded source selections and actual source/terms paths."
+    }
+  ],
+  "p1_review": "p1-review.json",
+  "p1_qualification": "p1-categories.json",
+  "p1_delivery": "p1-delivery.json",
+  "p2_review": "p2-acquisition-review.json",
+  "p2_qualification": "p2-inventory.json",
+  "verified_completed_slices": [
+    "TRACK-06-SOURCES-PR-1",
+    "TRACK-06-SOURCES-PR-2"
+  ],
+  "skill": {
+    "name": "conductor-review",
+    "submodule_sha": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "upstream_modified": false
+  },
+  "scientific_acceptance": false,
+  "public_result": "not_estimable",
+  "publication_performed": false,
+  "receiving_evidence": "P1 is merged; P2 final receiving checks and merge are recorded by PR #33 and separate delivery evidence. No future merge SHA is asserted here."
+}

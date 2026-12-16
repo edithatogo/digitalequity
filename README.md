@@ -10,7 +10,8 @@ who need to inspect the data, assumptions and limits behind an analytical result
 Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
-**Status:** Tracks 00–06 are implemented, reviewed and archived. The
+**Status:** Tracks 00–06 and the [bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
+are implemented, reviewed and archived. The
 [archive](conductor/archive/index.md) retains their specifications, verification
 evidence and outstanding research/source requirements. Completion applies to the
 qualified bounded workflows; broader empirical claims require their own evidence.
@@ -122,6 +123,8 @@ The repository contains code, documentation, synthetic fixtures and compact
 verification evidence. Downloaded real source assets and real derived datasets
 remain outside Git. The [source register](conductor/sources.md) records acquisition
 routes, support, attribution and source-specific use/redistribution conditions.
+Source guides cover [PPH category admission](docs/outcomes-categories.md) and
+[Queensland MBSP inventory acquisition](docs/mbsp-inventory.md).
 A public download does not imply unrestricted reuse; local report generation does
 not itself grant publication rights.
 
