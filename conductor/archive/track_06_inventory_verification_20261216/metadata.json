@@ -1,0 +1,34 @@
+{
+  "track_id": "track_06_inventory_verification_20261216",
+  "display_id": "TRACK-06-INVENTORY-VERIFY",
+  "type": "feature",
+  "status": "archived",
+  "created_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "description": "Offline verification of restored MBSP inventories and current source-register reconciliation",
+  "dependencies": [
+    "TRACK-06-SOURCES"
+  ],
+  "follow_on_ids": [
+    "T06-F01"
+  ],
+  "planned_pr_count": 1,
+  "active_slices": [],
+  "implementation_authorization": "User: Continue implementing, checking PRs, addressing comments/conflicts, merging into main and pruning, using GitHub (16 December 2026).",
+  "verification": {
+    "status": "passed",
+    "scope": "local_offline_verification_and_review",
+    "human_scientific_acceptance": false,
+    "qualification_receipt": "conductor/verification/track-06-inventory-verification/qualification.json",
+    "review_receipt": "conductor/verification/track-06-inventory-verification/review.json",
+    "completion_receipt": "conductor/verification/track-06-inventory-verification/completion.json",
+    "receiving_evidence": "Exact receiving-head checks, merge and pruning are recorded separately by the PR and final delivery artifact."
+  },
+  "execution_status": "completed",
+  "lifecycle_status": "archived",
+  "archived_at": "2026-12-16",
+  "review_status": "passed_with_fixes",
+  "completed_slices": [
+    "TRACK-06-INVENTORY-VERIFY-PR-1"
+  ]
+}

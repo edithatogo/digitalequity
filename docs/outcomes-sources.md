@@ -134,12 +134,22 @@ selected outcome keys. Its bundle projects the inherited outcome table to that
 selection, with the omitted-row count recorded. Original producer bundles and
 verified manifests remain dependencies.
 
-The five previously admitted Queensland MBSP records are the first five
+The original pilot's five admitted Queensland MBSP records are the first five
 statewide funded-site records, **not a complete Cairns inventory**. All have
 generic `Complete` status and source completion months; their canonical
 commissioned and service-start dates are null. Funding, construction, generic
 completion and map-category changes do not supply operational dates. Absence
 from the selected Cairns pair does not establish untreated areas.
+
+The [16 December 2026 inventory extension](mbsp-inventory.md) supersedes that
+five-site input for the current five-category replay with all 258 sites in the
+captured Queensland programme selection. Two points lie in Cairns–South SA3;
+256 lie outside the selected pair. Every operational date remains null and no
+operator IDs are inferred. Before/after membership agreement establishes the
+captured programme selection, not historical mobile-network completeness or
+valid untreated controls. The [accepted combined replay](../conductor/verification/track-06-sources/p2-inventory.json)
+retains 14 unknown exposures per category and zero causal estimates. The
+original pilot's receipts remain unchanged.
 
 The panel retains actual operational dates in canonical intervention data,
 preferring service start to commissioning. Uncertain intervals retain bounds

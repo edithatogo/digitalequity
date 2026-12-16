@@ -18,6 +18,41 @@ The directory contains original layer metadata and item terms, before/after serv
 
 The count, object-ID set and funded-site mapping must agree before and after the geometry query. Duplicate identities, missing/extra records, transfer-limit flags, ArcGIS errors, malformed JSON, changed field types, missing terms, unknown CRS or unsupported geometry fail. Output is created only after validation, existing output is refused, and the qualification receipt is written last. Separate HTTP requests cannot provide a transactional source snapshot; the receipt preserves that limitation.
 
+## Verify a restored snapshot offline
+
+The saved acquisition can be checked without contacting the service or creating
+another acquisition. Supply the receipt hash from a separately trusted
+qualification record. For the admitted 258-record snapshot, the [P2 receipt](../conductor/verification/track-06-sources/p2-inventory.json)
+records this exact identity:
+
+```sh
+python -I -B tools/verify_mbsp_inventory.py \
+  --input /absolute/restored-mbsp-snapshot \
+  --expected-receipt-sha256 \
+  19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc
+```
+
+The command checks `qualification.json` against that external hash before
+parsing it. It then verifies the nine fixed response paths, request URLs,
+retrieval-timestamp formats, byte counts and hashes. The same bytes are strictly
+decoded and their source metadata, geometry, count, object IDs and funded-site
+membership are requalified. Every derived v1 receipt field must match, including
+its JSON type: integer zero cannot replace a false scope flag.
+
+Inputs must be regular files of at most 8 MiB each. The command uses no-follow
+directory descriptors, rejects symlinked directories or files, and checks for
+input changes during verification. It requires platform support for those
+operations and fails if they are unavailable. Only the receipt and its nine
+named responses are verified. Success is JSON on stdout; failure produces a
+diagnostic on stderr and a nonzero exit status. Verification performs no network
+requests and writes no input or output files.
+
+Obtain the expected hash independently of the copy being checked. A newly
+authored receipt and its matching hash do not establish publisher authenticity
+or a new source admission. Verification also leaves operational timing, complete
+network inventory and untreated-control claims unavailable; native spatial and
+analytical qualification remain separate.
+
 ## Admitted snapshot
 
 The 16 December 2026 acquisition (Australia/Brisbane) contains 258 Queensland points. Independent checks reproduce the source count and membership agreement and verify every saved response hash.

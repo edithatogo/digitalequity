@@ -58,3 +58,11 @@ Track04 P1, P2 and P3 have separate [contract](./verification/track-04/p1-contra
 The source contracts are independent. Combined replay uses the accepted P1 producer. Source completeness does not supply operational timing.
 
 Source P1 was received through [PR #32](https://github.com/edithatogo/digitalequity/pull/32), merge `bf83f7bcb69adb5e978900fa9f6ad34bd5e0ce7a`, after passing exact-head checks. [PR #33](https://github.com/edithatogo/digitalequity/pull/33) records receiving delivery of P2 and the bounded archive. [Completion evidence](./verification/track-06-sources/completion.json) preserves the engineering/scientific boundary.
+
+## Offline inventory verification
+
+| Slice | Review unit | Direct prerequisites | Detailed plan |
+| --- | --- | --- | --- |
+| TRACK-06-INVENTORY-VERIFY-PR-1 | Restored MBSP snapshot verification and current source-register reconciliation | TRACK-06-SOURCES-PR-1, TRACK-06-SOURCES-PR-2 | [Plan](./archive/track_06_inventory_verification_20261216/plan.md) |
+
+This bounded slice is complete and archived. [Qualification and review](./verification/track-06-inventory-verification/completion.json) preserve accepted source identities and historical scopes; receiving checks, merge and pruning are recorded separately.

@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0-draft",
-  "review_reference_date": "2026-12-15",
-  "status": "bounded_source_admissions_through_track06_native_pph_pilot",
+  "review_reference_date": "2026-12-16",
+  "status": "bounded_source_admissions_through_track06_category_and_mbsp_inventory_extensions",
   "analytical_assets_acquired": 14,
   "sources": [
     {
@@ -1123,20 +1123,31 @@
       "id": "INFRA_MBSP_LAYER",
       "title": "Mobile Black Spot Program funded base stations: ArcGIS layer 1",
       "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1",
-      "access": "Public feature-service GeoJSON query acquired: five bounded Queensland funded locations",
+      "access": "Public feature-service ESRI JSON acquired: 258 Queensland funded locations with eight supporting metadata/terms/count/ID/index responses",
       "license": "Exact layer 1 iteminfo explicitly grants CC BY 4.0; scoped to this asset, without changing the broader catalogue or other programme assets",
       "cadence": "Quarterly and programme milestones; 2015-current",
       "spatial_unit": "National site points; EPSG:4326; stated suitable scale 1:500,000",
-      "limitations": "All five records are marked Complete with generic completion months. Commissioned_date and service_start_date stay null for all five. Funding and generic completion are not activation evidence. Preserve string MBSP_ID. Publisher suitability 1:500,000 does not establish metre accuracy. WGS84 ensemble epoch unknown and operation uncertainty at least 3 m.",
-      "reviewed_date": "2026-12-15",
-      "verification_scope": "Exact layer 1 point-service iteminfo establishes CC BY 4.0 for this asset; five raw Queensland records acquired, terms hashed, native CRS checked, and bounded offline import qualified. No activation evidence acquired.",
+      "limitations": "Current MBSP programme membership is not a historical or complete mobile-network inventory. Separate requests are not transactional. Generic Complete status and Completion_Date are not activation evidence; all 258 commissioned/service-start dates remain null and no operator IDs are inferred. Two sites fall within Cairns\u2013South SA3 and 256 outside the selected pair; LGA labels do not determine SA3 assignment. Publisher suitability at 1:500,000 and coordinate-operation uncertainty of at least 3 m do not establish source positional accuracy; WGS84 ensemble epoch remains unknown.",
+      "reviewed_date": "2026-12-16",
+      "verification_scope": "Complete State=QLD membership at the recorded retrieval: before/after count, OBJECTID and MBSP_ID agreement; native import of all 258 points; independent assignment agreement for the selected Cairns SA3 pair. Original five-site qualification remains historical. No activation evidence acquired.",
       "track_ids": [
         "TRACK-00",
         "TRACK-03",
-        "TRACK-06"
+        "TRACK-06",
+        "TRACK-06-SOURCES"
       ],
-      "availability_status": "bounded_asset_qualified",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "availability_status": "qld_programme_snapshot_qualified",
+      "qualification_evidence": "verification/track-06-sources/p2-inventory.json",
+      "historical_pilot": {
+        "access": "Public feature-service GeoJSON query acquired: five bounded Queensland funded locations",
+        "reviewed_date": "2026-12-15",
+        "verification_scope": "Exact layer 1 point-service iteminfo establishes CC BY 4.0 for this asset; five raw Queensland records acquired, terms hashed, native CRS checked, and bounded offline import qualified. No activation evidence acquired.",
+        "qualification_evidence": "verification/track-00-source-availability.json"
+      },
+      "source_release_id": "mbsp_qld_all_funded_20261216_6ba99c38",
+      "asset_sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+      "terms_sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
+      "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc"
     },
     {
       "id": "INFRA_MBSP_PROGRAMME",
@@ -1760,17 +1771,20 @@
       "cadence": "Annual outcomes 2017/18\u20132023/24; report released 25 February 2026",
       "spatial_unit": "SA3, PHN, Remoteness Areas and SEIFA IRSD groups",
       "limitations": "No fine-area relabeling. Counts 1\u20134 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.",
-      "reviewed_date": "2026-12-15",
-      "verification_scope": "Source/member/metadata/terms hashes, native import and selected panel qualified. Causal exposure remains unknown.",
+      "reviewed_date": "2026-12-16",
+      "verification_scope": "The same exact source release supports five separately selected, overlapping PPH categories for two Cairns SA3s and seven years: 210 canonical rows across five imports and 14 rates per category. Original Total PPH admission remains historical. The combined 258-site inventory replay retains 14 unknown exposures per category and zero causal estimates.",
       "track_ids": [
-        "TRACK-06"
+        "TRACK-06",
+        "TRACK-06-SOURCES"
       ],
       "source_admission_evidence": "verification/track-06/p2-source-recovery.json",
-      "qualification_evidence": "verification/track-06/p2-requalification.json",
+      "qualification_evidence": "verification/track-06-sources/p1-categories.json",
       "asset_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
       "historical_qualification_evidence": "verification/track-06/p2-completion.json",
       "prior_source_admission_evidence": "verification/track-06/p2-source-admission.json",
-      "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d"
+      "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d",
+      "legacy_total_pph_requalification_evidence": "verification/track-06/p2-requalification.json",
+      "current_panel_evidence": "verification/track-06-sources/p2-inventory.json"
     },
     {
       "id": "SRC-G06-AIHW-DEATHS",
@@ -1982,12 +1996,70 @@
   ],
   "track_06_panel_historical_evidence": "verification/track-06/p2-completion.json",
   "track_06_prior_source_admission_evidence": "verification/track-06/p2-source-admission.json",
-  "track_06_current_analysis_evidence": "verification/track-06/p3-requalification.json",
-  "track_06_current_report_evidence": "verification/track-06/p4-completion.json",
+  "track_06_current_analysis_evidence": "verification/track-06-sources/p2-inventory.json",
+  "track_06_current_report_evidence": "verification/track-06-sources/p2-inventory.json",
   "track_06_source_recovery": {
     "original_assets_byte_identical": 6,
     "new_html_snapshots": 7,
     "lost_original_html_equality_not_asserted": true,
     "new_terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5"
+  },
+  "track_06_acquisition_counts_scope": "Historical original Track 06 Total PPH pilot and five-site MBSP input; category and inventory extension counts are separately recorded below. These original counts are not current cumulative totals.",
+  "track_06_legacy_analysis_evidence": "verification/track-06/p3-requalification.json",
+  "track_06_legacy_report_evidence": "verification/track-06/p4-completion.json",
+  "track_06_source_extensions": {
+    "reviewed_date": "2026-12-16",
+    "category_evidence": "verification/track-06-sources/p1-categories.json",
+    "inventory_and_combined_replay_evidence": "verification/track-06-sources/p2-inventory.json",
+    "outcomes": {
+      "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d",
+      "categories": [
+        "total_pph",
+        "acute",
+        "chronic",
+        "vaccine_preventable",
+        "acute_and_vaccine_preventable"
+      ],
+      "native_area_codes": [
+        "30601",
+        "30602"
+      ],
+      "geography": "SA3:ASGS2021",
+      "subgroup": "All persons",
+      "annual_periods": 7,
+      "canonical_rows_across_five_imports": 210,
+      "selected_outcomes_per_category": 14,
+      "overlapping_categories_are_not_additive": true,
+      "statistical_independence_established": false
+    },
+    "mbsp": {
+      "source_release_id": "mbsp_qld_all_funded_20261216_6ba99c38",
+      "selection": "State='QLD'",
+      "original_analytical_responses": 1,
+      "supporting_responses": 8,
+      "acquisition_receipts": 1,
+      "counting_definition": "One geometry-bearing response plus eight supporting metadata/terms/count/ID/index responses. The generated qualification receipt, native import and later verification outputs are derivatives, not publisher acquisitions.",
+      "funded_sites": 258,
+      "source_status_counts": {
+        "Complete": 231,
+        "In Progress": 8,
+        "On Hold": 19
+      },
+      "sites_within_selected_sa3_support": 2,
+      "sites_outside_selected_sa3_support": 256,
+      "commissioned_dates": 0,
+      "service_start_dates": 0,
+      "inferred_operator_ids": 0,
+      "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc",
+      "complete_network_inventory": false,
+      "untreated_controls_established": false,
+      "operational_timing_inferred": false
+    },
+    "public_result": {
+      "status": "not_estimable",
+      "unknown_exposures_per_category": 14,
+      "causal_estimates": 0
+    },
+    "scope": "Accepted source-extension qualification from PRs #32 and #33. This register reconciliation adds no source acquisition, native replay or causal result. Broader T06-F01\u2013F05 remain open."
   }
 }

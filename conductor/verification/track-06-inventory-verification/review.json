@@ -1,0 +1,56 @@
+{
+  "schema_version": "track06-inventory-verifier-review-1",
+  "track_id": "TRACK-06-INVENTORY-VERIFY",
+  "slice_id": "TRACK-06-INVENTORY-VERIFY-PR-1",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "passed_with_fixes",
+  "reviewer": "independent agent /root/pr_prune_audit",
+  "local_reviewed_commit": "87cd6f894b3c716e0565f7408acf6bcfe168f7f7",
+  "reviewed_file_sha256": {
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tests/test_mbsp_inventory_acquisition.py": "c644d6e309718dac2533763e3155a6002e2c062f9041c25a0e26933c56e63762",
+    "tests/test_mbsp_inventory_verification.py": "a6c5d37ebbc0b58ad1acb92b1758d95a77c8403d91bd79bf89b4d8d41a37381f",
+    ".github/workflows/contracts.yml": "04b279e65e425fd93d8f83eea96a683d25a0540489dbb82c86802f1339f0f417",
+    "docs/mbsp-inventory.md": "d1e4fb591a3d02d3319d5f78cc516fbdd79041f1e2fbf25f63e4aa634cd200f0",
+    "conductor/sources.json": "37e3b744458ce1fe4b6a5825e38f3909dd8a07db62c9b4877afd20774c585803",
+    "conductor/sources.md": "d415cf2f200b73b0de242fc0aaa7be754b23156ccbbad67a3d8ecd7818316d9e",
+    "docs/outcomes-sources.md": "206085669439b6985c487b46f43f663c882fc6b96bf1d2390648b8a63237e93e"
+  },
+  "findings": [
+    {
+      "id": "VFY-R01",
+      "severity": "medium",
+      "status": "fixed",
+      "title": "Descriptor leaked when wrapping a concurrently substituted directory failed",
+      "initial_behavior": "The verifier refused the replacement but os.fdopen raised before descriptor ownership transferred to its context manager. Open descriptor count increased from 4 to 5.",
+      "correction": "Keep explicit descriptor ownership, wrap with fdopen(closefd=False), and close the descriptor in a finally block even if wrapping raises.",
+      "final_behavior": "Directory, FIFO and symlink substitutions all refuse without descriptor growth or blocking."
+    },
+    {
+      "id": "VFY-R02",
+      "severity": "medium",
+      "status": "fixed",
+      "title": "Object-valued publisher attribution passed equality despite fixed v1 nullable-text schema",
+      "initial_behavior": "A coherent synthetic source and receipt with the same object-valued attribution passed when the caller explicitly supplied that candidate receipt's own digest.",
+      "correction": "Require publisher_attribution to be a string or null before accepting the fixed v1 receipt.",
+      "final_behavior": "The coherent object-valued candidate now refuses with a text-or-null diagnostic."
+    }
+  ],
+  "unresolved_findings": [],
+  "independent_targeted_cases_passed": 4,
+  "final_focused_tests_passed": 45,
+  "root_restored_source_and_refusal_cases_passed": 6,
+  "external_review_evidence": {
+    "evidence_path": "maintenance-20261216/verifier-independent-review.json",
+    "sha256": "48491b7aae5558eb037e834498424b5ea2ba7b5437d284e93916cc14459d7e50"
+  },
+  "skill": {
+    "name": "conductor-review",
+    "submodule_sha": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "upstream_modified": false
+  },
+  "human_scientific_acceptance": false,
+  "receiving_evidence": "Final receiving-head checks and merge are separately recorded in the PR and final delivery artifact."
+}

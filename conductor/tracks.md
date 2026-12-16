@@ -8,8 +8,12 @@ The canonical dependency graph and the original 33 execution slices and bounded 
 
 ---
 
-The original seven-track scope and both bounded source-extension slices are complete. No active implementation tracks remain.
+All nine tracks and 36 bounded implementation slices are complete and archived. No implementation slice is active.
 
 ## Completed source continuation
 
 [Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md) is reviewed and archived. Its [completion receipt](./verification/track-06-sources/completion.json) records five PPH categories, the captured complete Queensland MBSP selection and non-estimable public reports. Broader scientific/source follow-ons remain separate.
+
+## Completed inventory verification
+
+[Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md) is reviewed and archived after 45 focused tests, restored-source qualification and two verified review fixes. [Completion evidence](./verification/track-06-inventory-verification/completion.json) retains the separate receiving-delivery boundary.
