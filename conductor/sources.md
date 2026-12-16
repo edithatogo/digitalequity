@@ -25,13 +25,13 @@ Track04 adds **one original analytical response**, with 19 source fire features.
 The public pilot has 117 predetermined objects and no intersections with the 15 admitted historical features. This makes no outage or resilience claim. No real provider-outage, raster, feeder/backhaul/serving-topology or retrospective validation source has been admitted. The [P4 report receipt](./verification/track-04/p4-disaster-report.json) qualifies local reporting of that exact source closure; no new source acquisition or observed-outage evidence was added. The [completion receipt](./verification/track-04-completion.json) retains the deferred source boundary.
 
 
-## Track 06 acquisition, recovery and analytical status
+## Track 06 original acquisition and recovery
 
-Track 06 admits **two original analytical objects**: the AIHW HPF76 ZIP and a
+The original Track 06 pilot admits **two original analytical objects**: the AIHW HPF76 ZIP and a
 bounded ABS response containing the two native Cairns SA3 polygons. The **13
 acquired files** include their supporting metadata and rights records. The
 868,000-row original CSV yields 672 selected original records, 42 canonical
-observations and 14 selected annual direct standardised rates. The five reused
+Total PPH observations and 14 selected annual direct standardised rates. The five reused
 MBSP records are prior statewide source evidence, outside the selected native
 support; they do not establish a complete Cairns inventory or actual live dates.
 
@@ -46,9 +46,39 @@ these snapshot versions are separate from counts of analytical source objects.
 The [source recovery receipt](./verification/track-06/p2-source-recovery.json)
 and [native requalification](./verification/track-06/p2-requalification.json)
 record these distinctions. The [completed workflow](../docs/track-06-completion.md)
-retains 14 public outcome observations, 14 unknown exposures and zero causal
+retains the original 14 public outcome observations, 14 unknown exposures and zero causal
 estimates. Additional source families and empirical causal identification remain
 separate admission/design questions; the public result is `not_estimable`.
+
+## Track 06 current source extensions — 16 December 2026
+
+The accepted [category extension](./verification/track-06-sources/p1-categories.json)
+selects Total PPH, acute, chronic, vaccine-preventable, and combined acute and
+vaccine-preventable categories from the same immutable AIHW release. The five
+imports contain **210 canonical observations** across the same two native Cairns
+SA3s and seven years. Each category retains 14 selected annual rates and its own
+count, ERP companion and suppression. The categories overlap; they must not be
+summed or treated as independent study populations. This extension acquired no
+new AIHW analytical asset.
+
+The accepted [MBSP inventory extension](./verification/track-06-sources/p2-inventory.json)
+adds **one geometry-bearing analytical response and eight supporting responses**
+from the official layer. The generated qualification receipt is a derivative.
+The captured `State='QLD'` selection has **258 funded sites**; before/after
+counts, object IDs and funded-site identities agree. Native assignment and an
+independent geometry check place two sites in Cairns–South SA3 and 256 outside
+the selected Cairns pair. The 231 `Complete`, eight `In Progress` and 19 `On Hold`
+labels remain programme states; all commissioning/service-start dates remain
+null and no operator IDs are inferred. This is a current programme snapshot,
+not a complete historical network or treatment/control inventory.
+
+The combined five-category replay retains **14 unknown exposures per category,
+zero causal estimates and `not_estimable`**. It does not increase the two-unit
+geographic support or establish statistical independence. Historical counts and
+receipts above retain their original scope. The [inventory guide](../docs/mbsp-inventory.md)
+documents source handling and offline verification; the [category guide](../docs/outcomes-categories.md)
+documents explicit selection. Broader T06-F01–F05 source and design requirements
+remain open.
 
 ## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
 
@@ -661,13 +691,14 @@ Primary source: [OSRM API documentation](https://project-osrm.org/docs/v5.24.0/a
 
 Primary source: [Mobile Black Spot Program funded base stations: ArcGIS layer 1](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1)
 
-- **Access:** Public feature-service GeoJSON query acquired: five bounded Queensland funded locations
+- **Access:** Public feature-service ESRI JSON acquired: 258 Queensland funded locations with eight supporting metadata/terms/count/ID/index responses
 - **Licence / terms:** Exact layer 1 iteminfo explicitly grants CC BY 4.0; scoped to this asset, without changing the broader catalogue or other programme assets
 - **Cadence:** Quarterly and programme milestones; 2015-current
 - **Native support:** National site points; EPSG:4326; stated suitable scale 1:500,000
-- **Availability:** bounded_asset_qualified
-- **Limits:** All five records are marked Complete with generic completion months. Commissioned_date and service_start_date stay null for all five. Funding and generic completion are not activation evidence. Preserve string MBSP_ID. Publisher suitability 1:500,000 does not establish metre accuracy. WGS84 ensemble epoch unknown and operation uncertainty at least 3 m.
-- **Verification:** Exact layer 1 point-service iteminfo establishes CC BY 4.0 for this asset; five raw Queensland records acquired, terms hashed, native CRS checked, and bounded offline import qualified. No activation evidence acquired.
+- **Availability:** qld_programme_snapshot_qualified
+- **Limits:** Current programme membership is not a historical or complete mobile-network inventory. Separate requests are not transactional. Generic completion is not activation evidence; all 258 commissioning/service-start dates stay null and no operator IDs are inferred. Publisher suitability at 1:500,000 and coordinate-operation uncertainty of at least 3 m do not establish source positional accuracy. WGS84 ensemble epoch remains unknown; LGA labels do not determine SA3 assignment.
+- **Verification:** Before/after count, OBJECTID and MBSP_ID agreement qualifies the captured Queensland selection. Native import retains all 258 points; independent assignment agrees on two within Cairns–South SA3 and 256 outside the selected pair. Exact source, terms and qualification hashes are recorded in the [P2 inventory receipt](./verification/track-06-sources/p2-inventory.json).
+- **Historical pilot:** The original [Track 00 qualification](./verification/track-00-source-availability.json) admitted only the first five Queensland funded sites, all with generic Complete labels and no operational dates. Its scope and receipts remain unchanged.
 
 ## INFRA_MBSP_PROGRAMME — Mobile Black Spot Program official rollout and funded-round lists
 
@@ -1114,9 +1145,9 @@ Primary source: [AIHW PPH by small geographic areas 2017–18 to 2023–24](http
 - **Cadence:** Annual outcomes 2017/18–2023/24; report released 25 February 2026
 - **Native support:** SA3, PHN, Remoteness Areas and SEIFA IRSD groups
 - **Limits:** No fine-area relabeling. Counts 1–4 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.
-- **Verification:** Exact ZIP/member/metadata/terms pins and native import/panel qualified. The current recovered source preserves 14 selected rates and 14 unknown exposures; no causal effect is established.
+- **Verification:** The exact recovered release now supports five separately selected, overlapping categories: 210 canonical observations across five imports and 14 selected rates per category. The combined 258-site inventory replay retains 14 unknown exposures per category and zero causal estimates.
 
-- **Current receipts:** [Recovered source admission](./verification/track-06/p2-source-recovery.json) and [31-case native qualification](./verification/track-06/p2-requalification.json). Original historical receipts remain unchanged.
+- **Current receipts:** [Category qualification](./verification/track-06-sources/p1-categories.json) and [combined inventory replay](./verification/track-06-sources/p2-inventory.json). The [recovered source admission](./verification/track-06/p2-source-recovery.json) and [original Total PPH native qualification](./verification/track-06/p2-requalification.json) retain their historical scope and bytes.
 
 ## SRC-G06-AIHW-DEATHS — AIHW Deaths in Australia
 

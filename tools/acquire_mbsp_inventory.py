@@ -110,6 +110,11 @@ def _document(raw: bytes) -> dict:
         raise ValueError("source response exceeds byte bound or is empty")
     value = json.loads(raw, object_pairs_hook=_unique_object,
                        parse_constant=_nonfinite)
+    return _source_document(value)
+
+
+def _source_document(value: object) -> dict:
+    """Check a decoded source envelope without changing its values."""
     if not isinstance(value, dict):
         raise ValueError("source response must be a JSON object")
     if "error" in value:
@@ -240,6 +245,61 @@ def _membership(value: dict, count: int, geometry: bool = False) -> dict:
     return members
 
 
+def qualify_inventory(documents: dict) -> dict:
+    """Recompute the v1 source-derived receipt fields without I/O.
+
+    Snapshot identity/timestamp descriptors are added by acquisition or checked
+    separately by offline verification. This preserves the original source
+    qualification rules and makes no operational or analytical inference.
+    """
+    if set(documents) != {name for name, _ in REQUESTS}:
+        raise ValueError("inventory requires the nine fixed source responses")
+    for document in documents.values():
+        _source_document(document)
+    limit = _metadata(documents["layer"], documents["terms"])
+    count = _count(documents["count_before"], limit)
+    if _count(documents["count_after"], limit) != count:
+        raise ValueError("service count changed during acquisition")
+    before = _object_ids(documents["ids_before"], count)
+    after = _object_ids(documents["ids_after"], count)
+    if before != after:
+        raise ValueError("object ID inventory changed during acquisition")
+    members = _membership(documents["features"], count, geometry=True)
+    for name in ("index_before", "index_after"):
+        index = _membership(documents[name], count)
+        if set(index) != before or set(members) != before:
+            raise ValueError("query has missing or extra object IDs")
+        if index != members:
+            raise ValueError("funded site identity changed or differs")
+    return {
+        "format": "mbsp_qld_inventory_acquisition_v1",
+        "phase": "online source preparation; offline native import not run",
+        "scope": "Queensland MBSP-funded sites only", "selection": SELECTION,
+        "record_count": count, "object_ids": sorted(before),
+        "funded_site_ids": sorted(members.values()),
+        "completeness": (
+            "count, object IDs and funded-site identities agree before and "
+            "after geometry query"
+        ),
+        "source_crs": "EPSG:4326", "geometry_type": "Point",
+        "licence": "CC-BY-4.0", "terms_url": LAYER_URL + "/iteminfo?f=json",
+        "rights_admission": (
+            "exact iteminfo retained; downstream source review required"
+        ),
+        "publisher_attribution": documents["terms"].get("accessInformation"),
+        "complete_network_inventory": False,
+        "untreated_controls_established": False,
+        "operational_timing_inferred": False,
+        "limitations": [
+            "Current MBSP membership is not a historical network inventory.",
+            "Complete and Completion_Date do not establish first service.",
+            "Separate source requests are not a transactional server snapshot.",
+            "Native area assignment and WGS84 transformation are not run here.",
+            "Publisher suitability at 1:500,000 is not metre accuracy.",
+        ],
+    }
+
+
 def acquire_inventory(
     output: Path, fetch: Callable[[str], bytes] = _fetch,
 ) -> dict:
@@ -273,49 +333,8 @@ def acquire_inventory(
             "retrieved_at": retrieved.replace("+00:00", "Z"),
             "byte_count": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
         })
-    limit = _metadata(documents["layer"], documents["terms"])
-    count = _count(documents["count_before"], limit)
-    if _count(documents["count_after"], limit) != count:
-        raise ValueError("service count changed during acquisition")
-    before = _object_ids(documents["ids_before"], count)
-    after = _object_ids(documents["ids_after"], count)
-    if before != after:
-        raise ValueError("object ID inventory changed during acquisition")
-    members = _membership(documents["features"], count, geometry=True)
-    for name in ("index_before", "index_after"):
-        index = _membership(documents[name], count)
-        if set(index) != before or set(members) != before:
-            raise ValueError("query has missing or extra object IDs")
-        if index != members:
-            raise ValueError("funded site identity changed or differs")
-    receipt = {
-        "format": "mbsp_qld_inventory_acquisition_v1",
-        "phase": "online source preparation; offline native import not run",
-        "scope": "Queensland MBSP-funded sites only", "selection": SELECTION,
-        "record_count": count, "object_ids": sorted(before),
-        "funded_site_ids": sorted(members.values()),
-        "completeness": (
-            "count, object IDs and funded-site identities agree before and "
-            "after geometry query"
-        ),
-        "source_crs": "EPSG:4326", "geometry_type": "Point",
-        "licence": "CC-BY-4.0", "terms_url": LAYER_URL + "/iteminfo?f=json",
-        "rights_admission": (
-            "exact iteminfo retained; downstream source review required"
-        ),
-        "publisher_attribution": documents["terms"].get("accessInformation"),
-        "complete_network_inventory": False,
-        "untreated_controls_established": False,
-        "operational_timing_inferred": False,
-        "limitations": [
-            "Current MBSP membership is not a historical network inventory.",
-            "Complete and Completion_Date do not establish first service.",
-            "Separate source requests are not a transactional server snapshot.",
-            "Native area assignment and WGS84 transformation are not run here.",
-            "Publisher suitability at 1:500,000 is not metre accuracy.",
-        ],
-        "snapshots": snapshots,
-    }
+    receipt = qualify_inventory(documents)
+    receipt["snapshots"] = snapshots
     # Validate everything before creating output. Exclusive directory/file
     # creation prevents replacement, and the success receipt is always last.
     output.parent.mkdir(parents=True, exist_ok=True)

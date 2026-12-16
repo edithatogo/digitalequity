@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–06 and the bounded source continuation reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 16 December 2026, Australia/Brisbane.
+Status: **TRACK-00–06, source extensions and offline inventory verification reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 16 December 2026, Australia/Brisbane.
 
 ## Definition
 
@@ -89,7 +89,7 @@ P4 reporting passed 24 native checks on the exact accepted producers. The public
 ## Tracks
 
 - [Active Tracks Registry](./tracks.md)
-- [Active Tracks Directory](./tracks/)
+- [Track Registry](./tracks.md)
 - [Completed Tracks Archive](./archive/index.md)
 
 ## Capabilities
@@ -115,3 +115,7 @@ The [Track 06 formal review](../docs/reviews/track-06-archive-review.md), [revie
 ## Completed source continuation — 16 December 2026
 
 [Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md) records five qualified PPH categories and all 258 records in the captured Queensland MBSP funded-site selection. Both slices are complete and archived; all five final public reports remain non-estimable. Original archived receipts are preserved. This work does not establish operational timing, statistical independence or causal identification.
+
+## Completed inventory verification — 16 December 2026
+
+[Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md) provides trusted-snapshot verification and a reconciled current source register. All 45 focused tests and the independent review pass; the bounded continuation is archived. [Completion evidence](./verification/track-06-inventory-verification/completion.json) separates local qualification from receiving delivery. Original scientific/source follow-ons remain open.

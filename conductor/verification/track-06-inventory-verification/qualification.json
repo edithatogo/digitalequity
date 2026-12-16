@@ -1,0 +1,213 @@
+{
+  "schema_version": "track06-inventory-verification-1",
+  "track_id": "TRACK-06-INVENTORY-VERIFY",
+  "slice_id": "TRACK-06-INVENTORY-VERIFY-PR-1",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "local_qualification_and_review_passed",
+  "base_commit": "db0b81d387ce53e725826d767018344887315c68",
+  "trusted_input": {
+    "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc",
+    "admission_evidence": "../track-06-sources/p2-inventory.json",
+    "restored_archive_sha256": "b021ed2bc59af5f31326f1d6f7c73e62ec7b6fbc59d68df8a6887de908154916",
+    "source_acquired_this_slice": false,
+    "restored_files": {
+      "count_after.json": {
+        "byte_count": 13,
+        "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a"
+      },
+      "count_before.json": {
+        "byte_count": 13,
+        "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a"
+      },
+      "features.json": {
+        "byte_count": 138373,
+        "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+      },
+      "ids_after.json": {
+        "byte_count": 1139,
+        "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba"
+      },
+      "ids_before.json": {
+        "byte_count": 1139,
+        "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba"
+      },
+      "index_after.json": {
+        "byte_count": 18947,
+        "sha256": "f672a5be3c292bd5662b103d74b45aa5aa3380f4a8005a615be1a5875dd7e7c9"
+      },
+      "index_before.json": {
+        "byte_count": 18947,
+        "sha256": "f672a5be3c292bd5662b103d74b45aa5aa3380f4a8005a615be1a5875dd7e7c9"
+      },
+      "layer.json": {
+        "byte_count": 11155,
+        "sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307"
+      },
+      "qualification.json": {
+        "byte_count": 12724,
+        "sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc"
+      },
+      "terms.json": {
+        "byte_count": 3600,
+        "sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff"
+      }
+    }
+  },
+  "verification": {
+    "command": [
+      "python",
+      "-B",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-p",
+      "test_mbsp_inventory_*.py"
+    ],
+    "existing_acquisition_tests": 15,
+    "new_verifier_tests": 30,
+    "total_tests_passed": 45,
+    "red_before_implementation": "28 verifier tests failed before the verifier existed; original red log and test identity retained.",
+    "restored_source_result": {
+      "status": "verified",
+      "record_count": 258,
+      "verified_file_count": 10,
+      "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc"
+    },
+    "independent_real_source_refusals": [
+      {
+        "case": "changed_source_bytes",
+        "exit_code": 1,
+        "passed": true,
+        "diagnostic": "MBSP inventory verification failed: features.json byte count differs from receipt"
+      },
+      {
+        "case": "coherently_rehashed_replacement",
+        "exit_code": 1,
+        "passed": true,
+        "diagnostic": "MBSP inventory verification failed: qualification receipt SHA-256 differs from trusted value"
+      },
+      {
+        "case": "rehashed_count_drift",
+        "exit_code": 1,
+        "passed": true,
+        "diagnostic": "MBSP inventory verification failed: service count changed during acquisition"
+      },
+      {
+        "case": "false_scope_flag_as_integer",
+        "exit_code": 1,
+        "passed": true,
+        "diagnostic": "MBSP inventory verification failed: qualification receipt field disagrees with source: operational_timing_inferred"
+      },
+      {
+        "case": "source_symlink",
+        "exit_code": 1,
+        "passed": true,
+        "diagnostic": "MBSP inventory verification failed: features.json must be a regular file, not a symlink"
+      }
+    ],
+    "original_ten_files_preserved": true,
+    "all_case_input_bytes_and_members_preserved": true,
+    "network_requests": 0,
+    "source_register_checks_passed": 18,
+    "source_register_local_links_verified": 33,
+    "new_rust_or_native_analytical_replay": false,
+    "review_regressions": "VFY-R01 descriptor adoption failure and VFY-R02 object-valued attribution reproduced before their fixes and pass after correction."
+  },
+  "source_sha256": {
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tests/test_mbsp_inventory_acquisition.py": "c644d6e309718dac2533763e3155a6002e2c062f9041c25a0e26933c56e63762",
+    "tests/test_mbsp_inventory_verification.py": "a6c5d37ebbc0b58ad1acb92b1758d95a77c8403d91bd79bf89b4d8d41a37381f",
+    ".github/workflows/contracts.yml": "04b279e65e425fd93d8f83eea96a683d25a0540489dbb82c86802f1339f0f417",
+    "conductor/sources.json": "37e3b744458ce1fe4b6a5825e38f3909dd8a07db62c9b4877afd20774c585803",
+    "conductor/sources.md": "d415cf2f200b73b0de242fc0aaa7be754b23156ccbbad67a3d8ecd7818316d9e",
+    "docs/mbsp-inventory.md": "d1e4fb591a3d02d3319d5f78cc516fbdd79041f1e2fbf25f63e4aa634cd200f0",
+    "docs/outcomes-sources.md": "206085669439b6985c487b46f43f663c882fc6b96bf1d2390648b8a63237e93e"
+  },
+  "evidence": [
+    {
+      "evidence_path": "maintenance-20261216/verifier-red.json",
+      "sha256": "fcbc0a51ce12c808e5c06cd24f80dae780d6104d7410c84d8409bf6880b1936a"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-red.log",
+      "sha256": "97afbc0ee0e88a7b90b0521eaa7c29aee663e195016b9bc71b7d2a8a7386ae7c"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-tests.json",
+      "sha256": "32db797f558222bf7f8de29867902d3db0e83c7d0708c25c23678672ca70089b"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-tests.log",
+      "sha256": "b331dbce7f5fa028a76c9e5723ff8851cb3cecafb9d63dda03ba74a453369145"
+    },
+    {
+      "evidence_path": "maintenance-20261216/source-recovery.json",
+      "sha256": "dcb0f0859ffc01e6c8adf9348f39c44127ca1df7f9708856f51c5521aa2bf0ae"
+    },
+    {
+      "evidence_path": "maintenance-20261216/source-register-check.json",
+      "sha256": "27b2312003b5c2655623b42b54de1f5877cef8d65c29f2e08842d12b2e2402a7"
+    },
+    {
+      "evidence_path": "maintenance-20261216/source-register-review.json",
+      "sha256": "b021bfb4cfdaf53f91bf753e51959fdbb66329881cb82c2d2e5fd39b4baaa286"
+    },
+    {
+      "evidence_path": "maintenance-20261216/restored-snapshot-verification.json",
+      "sha256": "411de091a2e21e723e4574a6c95e0ccd573db915e94a976a44f4b312f5b6b808"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verify_restored_snapshot.py",
+      "sha256": "bee17f9f48bc1299dd6756cd813f9509426f9ae9758cce371038eb43419d8fc8"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-tests-reviewed.json",
+      "sha256": "47c09dffa1c1d16b7384a1c4652d5c4c78adcbed5edbf40cd9ecdeeacad62552"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-tests-reviewed.log",
+      "sha256": "dfc7af12960bf5c599524f13cbc00ade2ad56b6605f371e4858eeb591711ce5b"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-attribution-red.json",
+      "sha256": "5fe1d64642a9e76c8492c5df5a7750f0d44a457fe4f944fa4323ccb7876def2e"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-attribution-red.log",
+      "sha256": "ffbcf64109bb6817ac2ffd6fbf71c635c229c5de48900134a129c87218af32e9"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-fd-race-red.json",
+      "sha256": "df089d947783abb5a46eb36e90203b98928454d4578c9d042290da6badbaad7e"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-fd-race-red.log",
+      "sha256": "53bbc780510e02c04e9abdb74837c26c258009833c164f7eb65ac56e443935fb"
+    },
+    {
+      "evidence_path": "maintenance-20261216/verifier-independent-review.json",
+      "sha256": "48491b7aae5558eb037e834498424b5ea2ba7b5437d284e93916cc14459d7e50"
+    },
+    {
+      "evidence_path": "maintenance-20261216/historical-preservation.json",
+      "sha256": "f7bb025649b36e8fa097bacb5bf08862dc1c846628f190e90b16ab1ac18578a5"
+    }
+  ],
+  "conductor_pin": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "scope_limits": [
+    "A hash binds previously accepted bytes; an arbitrary new receipt and matching hash do not authenticate a publisher.",
+    "The nine source responses are not a transactional service snapshot.",
+    "Verification uses no-follow directory support; unsupported platforms fail closed.",
+    "Complete network inventory, operational timing and untreated-control claims remain false.",
+    "The five-category public result remains not_estimable with 14 unknown exposures per category and zero causal estimates.",
+    "Broader T06-F01\u2013F05 remain open; no human scientific acceptance or new native analytical replay is claimed."
+  ],
+  "independent_review": "review.json",
+  "receiving_delivery": "Final exact-head GitHub checks, review state, expected-head merge and main checks are recorded separately in the receiving PR and final delivery artifact.",
+  "local_initial_implementation_commit": "6d3eeb72b50b04c6c2d999789988d1732099cd0a",
+  "local_review_fix_commit": "87cd6f894b3c716e0565f7408acf6bcfe168f7f7"
+}
