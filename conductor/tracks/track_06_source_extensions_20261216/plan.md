@@ -8,10 +8,10 @@ Original main: `2c8fec83ab0274cf6ff937f1707387d64e03cf90`. Accepted prerequisite
 
 Owner: implementation agent, with independent source audit and review.
 
-- [~] Freeze native category mappings and add meaningful selector, suppression and cross-category provenance checks.
-- [ ] Implement the explicit category adapter and public panel producer binding; preserve legacy Total PPH semantics.
-- [ ] Execute independent source audit, Rust checks and native five-category import/panel/report qualification; compare Total PPH with the accepted baseline.
-- [ ] Review and resolve findings; commit evidence and deliver the focused PR with passing receiving checks.
+- [x] Freeze native category mappings and add meaningful selector, suppression and cross-category provenance checks (`4205ade`, review correction `5be2031`).
+- [x] Implement the explicit category adapter and public panel producer binding; preserve legacy Total PPH semantics (`4205ade`, numerical provenance fix `5be2031`).
+- [x] Execute independent source audit, Rust checks and native five-category import/panel/report qualification; compare Total PPH with the accepted baseline. The 247 library tests, full Clippy, 37 native category cases, exact historical 42-row comparison for both Total PPH adapters, and five report replays pass. See `conductor/verification/track-06-sources/p1-categories.json`.
+- [~] Review and resolve findings; commit evidence and deliver the focused PR with passing receiving checks. Both provenance findings are fixed and independently verified; PR #32 holds the reviewed implementation and local acceptance evidence. Final receiving-head checks and merge are pending.
 
 Inputs: exact admitted HPF76 ZIP and terms, native Cairns geography, qualified local runtime. Outputs: category-specific canonical outcomes, bound producer metadata, separate descriptive panels/reports, tests and receipt. Compatibility: legacy adapter/identifiers retained; new adapter requires explicit category. Rollback: revert this PR and use the legacy adapter with preceding immutable receipts.
 
@@ -19,9 +19,9 @@ Inputs: exact admitted HPF76 ZIP and terms, native Cairns geography, qualified l
 
 Owner: acquisition agent, with native integration and independent review.
 
-- [~] Implement and test bounded online acquisition, before/after count/object-ID checks, exact response retention and exclusive publication.
-- [ ] Acquire and independently validate the actual Queensland funded-site snapshot and exact source-specific terms.
-- [ ] Execute native intervention import, SA3 assignment and public pilot replay; preserve unknown operational status and zero causal estimates.
+- [x] Implement and test bounded online acquisition, before/after count/object-ID checks, exact response retention and exclusive publication (15 offline tests; independently reviewed).
+- [x] Acquire and independently validate the actual Queensland funded-site snapshot and exact source-specific terms (258 points; nine hashed responses).
+- [~] Execute native intervention import, SA3 assignment and public pilot replay; preserve unknown operational status and zero causal estimates. Native geography and 258-site import passed; combined panel/report replay remains in progress.
 - [ ] Review and resolve findings; commit evidence, reconcile registry/DAG, archive the bounded continuation and deliver with passing receiving checks.
 
 Inputs: official programme layer, item terms, Queensland selection, accepted native geography and outcome producers. Outputs: immutable external source snapshot/manifest, independently verified programme completeness, canonical intervention producer and public feasibility report. Compatibility: existing intervention semantics retained; source completeness is not treatment/control completeness. Rollback: revert this PR and restore the preceding immutable intervention source/receipt. P2's source contract is independent of P1; combined five-category replay follows P1's accepted merge.

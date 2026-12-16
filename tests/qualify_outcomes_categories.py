@@ -236,12 +236,14 @@ def panel_selector(job: dict, slug: str) -> dict:
 
 def rehash_public_producer(
     genuine: Path, destination: Path, field: str, binary: Path, runtime: Path,
+    alter_decoded_source: bool = False,
 ) -> dict:
     """Change a canonical value/status in both JSON and physical Parquet.
 
-    Original source records, identities and flags remain unchanged. Ordinary
-    manifest verification must pass before the panel's stricter source-semantic
-    rejection is exercised, so a stale artifact checksum cannot pass this test.
+    The optional joint mutation also changes a decoded source value while
+    retaining its claimed original-record hash. Ordinary manifest verification
+    must pass before source-semantic rejection is tested, so a stale artifact
+    checksum cannot pass this test.
     """
     assert field in ("value", "numerator", "denominator", "denominator_status")
     shutil.copytree(genuine, destination)
@@ -272,6 +274,27 @@ def rehash_public_producer(
         assert selected[field] is not None
         selected[field] += 1.0
     assert selected["source_record"] == before["source_record"]
+    decoded_mutation = None
+    if alter_decoded_source:
+        assert field == "value"
+        selection_path = destination / "source-selection.json"
+        selection = base.read(selection_path)
+        original = next(item for item in selection["rows"]
+                        if item["record_ordinal"]
+                        == selected["source_record"]["record_ordinal"])
+        original_before = copy.deepcopy(original)
+        assert float(original["values"]["MeasureValue"]) == before[field]
+        original["values"]["MeasureValue"] = format(selected[field], ".17g")
+        assert original["original_record_sha256"] == original_before[
+            "original_record_sha256"
+        ]
+        base.save(selection_path, selection)
+        decoded_mutation = {
+            "before": original_before, "after": original,
+            "claimed_original_record_sha256_unchanged": True,
+            "original_selection_sha256": base.sha(genuine / "source-selection.json"),
+            "mutated_selection_sha256": base.sha(selection_path),
+        }
 
     def literal(value):
         return "'" + str(value).replace("'", "''") + "'"
@@ -308,6 +331,10 @@ def rehash_public_producer(
     parquet_artifact = next(item for item in manifest["parameters"]["artifact_files"]
                             if item["path"] == output["path"])
     parquet_artifact["sha256"] = output["sha256"]
+    if alter_decoded_source:
+        selection_artifact = next(item for item in manifest["parameters"]["artifact_files"]
+                                  if item["path"] == "source-selection.json")
+        selection_artifact["sha256"] = base.sha(destination / "source-selection.json")
     runs = bundle["tables"]["run_manifest"]["rows"]
     index = next(i for i, item in enumerate(runs)
                  if item["run_id"] == manifest["run_id"])
@@ -316,6 +343,9 @@ def rehash_public_producer(
     base.save(destination / "manifest.json", manifest)
     unchanged_sources = {}
     for name in ("source-selection.json", "source-record-links.json"):
+        if alter_decoded_source and name == "source-selection.json":
+            assert base.sha(destination / name) != base.sha(genuine / name)
+            continue
         unchanged_sources[name] = base.sha(genuine / name)
         assert base.sha(destination / name) == unchanged_sources[name]
     verify_command = [
@@ -329,12 +359,59 @@ def rehash_public_producer(
         "mutated_producer": base.reference(destination / "bundle.json"),
         "field": field, "before": before, "after": selected,
         "unchanged_source_artifact_sha256": unchanged_sources,
+        "decoded_source_mutation": decoded_mutation,
         "parquet_mutation": {"command": command, "exit_code": process.returncode,
                              "selected_readback": readback},
         "manifest_verification": {"command": verify_command,
                                   "exit_code": verified.returncode,
                                   "stdout": verified.stdout,
                                   "stderr": verified.stderr},
+    }
+    base.save(destination.with_suffix(".mutation.json"), receipt)
+    assert verified.returncode == 0, (verified.stdout, verified.stderr)
+    assert json.loads(verified.stdout)["status"] == "passed"
+    return receipt
+
+
+def substitute_public_terms(
+    genuine: Path, destination: Path, binary: Path, runtime: Path,
+) -> dict:
+    """Rehash a producer job naming terms bytes inconsistent with its receipt."""
+    shutil.copytree(genuine, destination)
+    job_path = destination / "job.original.json"
+    job = base.read(job_path)
+    asset = next(item for item in job["assets"]
+                 if item["role"] == "outcomes_original")
+    original_terms = asset["terms_path"]
+    substitute = destination.with_suffix(".authored-terms.txt")
+    substitute.write_text("Authored adversarial fixture; not AIHW source terms.\n")
+    assert base.sha(substitute) != asset["receipt"]["terms_sha256"]
+    asset["terms_path"] = str(substitute)
+    base.save(job_path, job)
+    manifest = base.read(destination / "manifest.json")
+    artifact = next(item for item in manifest["parameters"]["artifact_files"]
+                    if item["path"] == "job.original.json")
+    artifact["sha256"] = base.sha(job_path)
+    bundle = base.read(destination / "bundle.json")
+    runs = bundle["tables"]["run_manifest"]["rows"]
+    index = next(i for i, item in enumerate(runs)
+                 if item["run_id"] == manifest["run_id"])
+    runs[index] = manifest
+    base.save(destination / "bundle.json", bundle)
+    base.save(destination / "manifest.json", manifest)
+    command = [str(binary), "--runtime", str(runtime), "--offline", "manifest",
+               "verify", "--input", str(destination / "manifest.json")]
+    verified = subprocess.run(command, cwd=ROOT, text=True,
+                              capture_output=True, timeout=300)
+    receipt = {
+        "source_producer": base.reference(genuine / "bundle.json"),
+        "mutated_producer": base.reference(destination / "bundle.json"),
+        "field": "job.original.json outcomes_original terms_path",
+        "original_terms_path": original_terms,
+        "substituted_terms": base.reference(substitute),
+        "claimed_terms_sha256": asset["receipt"]["terms_sha256"],
+        "manifest_verification": {"command": command, "exit_code": verified.returncode,
+                                  "stdout": verified.stdout, "stderr": verified.stderr},
     }
     base.save(destination.with_suffix(".mutation.json"), receipt)
     assert verified.returncode == 0, (verified.stdout, verified.stderr)
@@ -600,16 +677,28 @@ def main() -> None:
         rehashed_producers = []
         mutation_directory = args.work / "mutated-producers"
         mutation_directory.mkdir()
-        for field in ("value", "numerator", "denominator", "denominator_status"):
-            name = "public_rehashed_" + field
+        mutation_cases = [
+            (field, False, "source selection does not bind the selected native records")
+            for field in ("value", "numerator", "denominator", "denominator_status")
+        ] + [("value", True, "source selection differs from the qualified original source bytes")]
+        for field, alter_decoded_source, reason in mutation_cases:
+            name = "public_rehashed_" + ("decoded_source_value" if alter_decoded_source else field)
             changed = mutation_directory / name
             receipt = rehash_public_producer(
                 public_imports["chronic"], changed, field,
-                args.binary, args.runtime,
+                args.binary, args.runtime, alter_decoded_source=alter_decoded_source,
             )
             run(name, panel_selector(base.public_panel_job(changed), "chronic"),
-                False, "source selection does not bind the selected native records")
+                False, reason)
             rehashed_producers.append(receipt)
+        name = "public_rehashed_original_terms_path"
+        changed = mutation_directory / name
+        terms_receipt = substitute_public_terms(
+            public_imports["chronic"], changed, args.binary, args.runtime,
+        )
+        run(name, panel_selector(base.public_panel_job(changed), "chronic"),
+            False, "original source or terms bytes differ from the qualified source receipt")
+        rehashed_producers.append(terms_receipt)
         public_summary = {
             **totals, "source_reference": base.reference(args.source_reference),
             "original_job": base.reference(public_job_path),

@@ -1,0 +1,365 @@
+{
+  "schema_version": "0.1.0",
+  "record_type": "conductor_focused_review",
+  "track_id": "track_06_source_extensions_20261216",
+  "slice": "P1 published PPH categories",
+  "review_date": "2026-12-16",
+  "review_timezone": "Australia/Brisbane",
+  "summary": {
+    "status": "review_and_local_qualification_passed",
+    "reviewed_findings": 2,
+    "resolved_high_findings": 2,
+    "unresolved_findings_in_focused_review": 0,
+    "scope": [
+      "src/outcomes_import.rs",
+      "src/outcomes_panel.rs",
+      "tests/qualify_outcomes_categories.py",
+      "docs/outcomes-categories.md",
+      "docs/outcomes-sources.md"
+    ],
+    "baseline_commit": "9173f61351afc8d37f34801bd1dbc1aed4f698c4",
+    "reference_spec": "conductor/tracks/track_06_source_extensions_20261216/spec.md",
+    "reference_plan": "conductor/tracks/track_06_source_extensions_20261216/plan.md",
+    "code_styleguides": [
+      "conductor/code_styleguides/general.md"
+    ],
+    "review_method": "Iterative source review against the accepted P1 scope, independent original-source audit, and public native before/after mutation proofs."
+  },
+  "source_identity": {
+    "compiled_local_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+    "compiled_tree": "12819f4e7fc1d160dca546f6ce3915c4406d4650",
+    "build_source_dirty": false,
+    "embedded_identity_evidence": "source_replay_resolution",
+    "production_files_sha256": {
+      "src/outcomes_import.rs": "aa0060322085f64fd0813e866e4cea4869c955f124ddb47b9a88cb4eec27290c",
+      "src/outcomes_panel.rs": "27d564aba8df1b3daab83f5f9771404ef22516a75d89d21e9b5f71f42e9953fc",
+      "tools/outcomes_source_extract.py": "2c548d328b02bf53ad83d5df8cb5d285d162816d3c633d1dd5a38be4b041d93b",
+      "Cargo.lock": "114dabafc76a147d31aef7736bf8082949b363609cdd659b9924b6ea98c2ca11",
+      "rust-toolchain.toml": "7b16a1848c7f6d33fa6f19eb638f590069b46300c8e247c59802b858b4c48cf9"
+    },
+    "listed_production_files_match_compiled_commit": true,
+    "github_checkpoint": {
+      "repository": "edithatogo/digitalequity",
+      "pull_request": 32,
+      "remote_commit": "62b6e0af46fafaac5e5fa9222fe3822a6427aeea",
+      "local_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+      "tree": "12819f4e7fc1d160dca546f6ce3915c4406d4650",
+      "relationship": "Distinct commit objects with identical Git trees.",
+      "binary_embeds": "compiled_local_commit",
+      "current_remote_head_claimed": false,
+      "receiving_ci_claimed": false,
+      "merge_claimed": false,
+      "external_receipt": "github_review_checkpoint"
+    },
+    "final_harness": {
+      "path": "tests/qualify_outcomes_categories.py",
+      "commit": "033958db801f23fd58d3e6673f25f8654b580c40",
+      "sha256": "0a6e0289756dd7c1b23ee09b3da7921fc14b9277627e976bdd60227d1ef03e92",
+      "relationship_to_compiled_source": "Test-only commit adds the two source-authenticity cases after the final production build; the listed production files are unchanged.",
+      "expected_cases": 37,
+      "full_execution_claimed_by_this_review": true,
+      "executed_cases": 37
+    }
+  },
+  "executables": {
+    "initial_p1": {
+      "local_source_commit": "4205ade99a8d678a5adda23afb8cf434f1eb7ac6",
+      "path": "continuation-evidence/dhe-before-review-fix",
+      "sha256": "5c2fabb9ef9c3e0330b2c2fd62b37f84558a02096b9b95f2acb008dea8c670b9"
+    },
+    "numeric_binding_fix": {
+      "local_source_commit": "5be2031c06af45bfb1ee79d2a3b738a09da7cba2",
+      "path": "continuation-evidence/dhe-before-source-replay-fix",
+      "sha256": "3dd09efdfd3cce2b43f1c5deb3db59e455b2b1d0dd2d55bcd7395889a77a6b7d"
+    },
+    "source_replay_fix": {
+      "local_source_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+      "path": "continuation-evidence/dhe-final-categories",
+      "sha256": "9bbf54f23a97201f47e9072a5e7267565a408571e4917e095c7fa59f930d7421",
+      "immutable_copy": true
+    }
+  },
+  "runtime": {
+    "path": "build-runtime/runtime.imports.json",
+    "sha256": "c43a1bf580d535ef0a3daceabe01259960b8b19a360a7d045d7f38fd40050b2c",
+    "scope": "Pinned isolated native import and panel runtime with DuckDB/Spatial, GDAL, PROJ, Git, Python and the repository source extractor.",
+    "historical_full_runtime_equivalence_claimed": false,
+    "routing_or_estimation_execution_claimed": false,
+    "build_toolchain": "Rust 1.100.1",
+    "build_wrapper": "build-runtime/cargo-task.sh",
+    "cargo_build_jobs": 1,
+    "cargo_incremental": false
+  },
+  "source_bounds": {
+    "source_id": "AIHW_PPH_2017_2024",
+    "source_release_id": "aihw_hpf76_2017_2024_20260225_categories_20261216",
+    "asset_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+    "csv_member_sha256": "0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638",
+    "metadata_member_sha256": "a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f",
+    "terms_used_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+    "terms_scope": "Separately reviewed recovered terms snapshot; no byte equivalence to unavailable historical terms is asserted.",
+    "native_geography": "SA3:ASGS2021",
+    "observed_start": "2017-07-01T00:00:00Z",
+    "observed_end": "2024-07-01T00:00:00Z",
+    "maximum_selected_areas": 20,
+    "maximum_selected_rows": 10000,
+    "legacy_adapter": "aihw_hpf76_sa3_v1",
+    "category_adapter": "aihw_hpf76_sa3_category_v1",
+    "category_ids": [
+      "total_pph",
+      "acute",
+      "chronic",
+      "vaccine_preventable",
+      "acute_and_vaccine_preventable"
+    ],
+    "rates_recomputed": false,
+    "categories_additive": false,
+    "new_source_release_or_finer_geography_admitted": false
+  },
+  "verification_checks": [
+    {
+      "name": "native_build",
+      "status": "passed",
+      "command_display": "cargo build --locked --offline",
+      "source_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+      "exit_code": 0,
+      "external_receipt": "final_build",
+      "log_sha256": "c6a68969e241de1c274ff54d8de9c0f7fdcc65f38ffe2f91422099a1c4774cef"
+    },
+    {
+      "name": "rust_library",
+      "status": "passed",
+      "command_display": "cargo test --locked --offline --lib",
+      "source_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+      "exit_code": 0,
+      "external_receipt": "final_rust_library",
+      "log_sha256": "7500e4bb6f4c65a050cc06c350e8bf0a439dc434873519be1894b5c2ffa7fb7d",
+      "passed": 247,
+      "failed": 0
+    },
+    {
+      "name": "all_target_clippy",
+      "status": "passed",
+      "command_display": "cargo clippy --locked --offline --all-targets -- -D warnings",
+      "source_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+      "exit_code": 0,
+      "external_receipt": "final_clippy",
+      "log_sha256": "f2af4ee96480049a95c4c92d7f53b52edbcb7111845a6ef3bac256d1b42fe1b3"
+    },
+    {
+      "name": "numeric_binding_native",
+      "status": "passed",
+      "rehashed_mutations": 4,
+      "genuine_controls_accepted": 1,
+      "ordinary_manifest_verification_passed": true,
+      "before_fix_accepted_mutations": true,
+      "after_fix_rejected_mutations": true,
+      "rejected_runs_published_final_manifest": false,
+      "external_receipt": "numeric_regression"
+    },
+    {
+      "name": "source_authenticity_native",
+      "status": "passed",
+      "rehashed_mutations": 2,
+      "genuine_controls_accepted": 1,
+      "ordinary_manifest_verification_passed": true,
+      "before_fix_accepted_mutations": true,
+      "after_fix_rejected_mutations": true,
+      "rejected_runs_published_final_manifest": false,
+      "external_receipt": "source_replay_regression"
+    },
+    {
+      "name": "final_category_qualification",
+      "status": "passed",
+      "cases": 37,
+      "receipt": "p1-categories.json"
+    },
+    {
+      "name": "five_public_report_replays",
+      "status": "passed",
+      "reports": 5,
+      "native_commands": 10,
+      "all_not_estimable": true,
+      "receipt": "p1-categories.json"
+    },
+    {
+      "name": "historical_total_comparison",
+      "status": "passed",
+      "rows_per_import": 42,
+      "imports": 2,
+      "receipt": "p1-categories.json"
+    }
+  ],
+  "independent_acceptance_evidence": {
+    "method": "Separate standard-library ZIP/CSV reader, without importing or invoking the production source extractor.",
+    "external_receipts": [
+      "independent_source_audit",
+      "independent_companion_oracle",
+      "independent_audit_script"
+    ],
+    "final_harness_case_groups": {
+      "synthetic": 20,
+      "public_positive": 11,
+      "canonical_numeric_or_status_mutations": 4,
+      "joint_decoded_source_mutation": 1,
+      "original_terms_path_mutation": 1
+    },
+    "status": "passed_37_native_cases_and_historical_total_comparison"
+  },
+  "findings": [
+    {
+      "id": "P1-R01",
+      "severity": "high",
+      "status": "resolved",
+      "title": "Canonical values and statuses were not bound to original records",
+      "files": [
+        "src/outcomes_panel.rs:bound_pph_records",
+        "src/outcomes_import.rs:numeric",
+        "tests/qualify_outcomes_categories.py"
+      ],
+      "cause": "The consumer checked native record identity, category, grain and flags without comparing all three canonical numeric components and their statuses to the selected original values.",
+      "correction": "Reuse strict importer numeric interpretation at the public consumer boundary, including observed/estimated, suppression and exact null/missing handling.",
+      "fixed_in_local_commit": "5be2031c06af45bfb1ee79d2a3b738a09da7cba2",
+      "before_executable": "initial_p1",
+      "after_executable": "numeric_binding_fix",
+      "native_cases": [
+        "value",
+        "numerator",
+        "denominator",
+        "denominator_status"
+      ],
+      "expected_rejection": "source selection does not bind the selected native records",
+      "ordinary_manifest_verification_precondition": "passed_for_each_mutated_parent",
+      "proof": "numeric_regression",
+      "resolution": "numeric_resolution",
+      "final_executable_full_rerun": "pending_separate_category_qualification"
+    },
+    {
+      "id": "P1-R02",
+      "severity": "high",
+      "status": "resolved",
+      "title": "Decoded selections and actual original terms paths were not authenticated",
+      "files": [
+        "src/outcomes_import.rs:extract_source",
+        "src/outcomes_panel.rs:public producer admission",
+        "tests/qualify_outcomes_categories.py"
+      ],
+      "cause": "A coherent edit of decoded selection and canonical output could preserve claimed original hashes; extraction paths could also reference bytes different from the qualified receipt.",
+      "correction": "Verify actual original asset and terms SHA-256 against the qualified receipt, repeat pinned extraction from original source bytes, and compare the complete resulting selection.",
+      "fixed_in_local_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+      "before_executable": "numeric_binding_fix",
+      "after_executable": "source_replay_fix",
+      "native_cases": [
+        {
+          "name": "joint_decoded_source_value",
+          "expected_rejection": "source selection differs from the qualified original source bytes",
+          "before_fix_evidence": "joint_mutation_before_fix",
+          "retained_exact_mutation_reused": true
+        },
+        {
+          "name": "original_terms_path",
+          "expected_rejection": "original source or terms bytes differ from the qualified source receipt"
+        }
+      ],
+      "ordinary_manifest_verification_precondition": "passed_for_each_mutated_parent",
+      "proof": "source_replay_regression",
+      "resolution": "source_replay_resolution"
+    }
+  ],
+  "external_evidence": {
+    "initial_review": {
+      "path": "continuation-evidence/p1-independent-review.json",
+      "sha256": "6738f62b38e203431540177b94d7f503c5f06c23302ee3e5199076dcbde12a92"
+    },
+    "numeric_resolution": {
+      "path": "continuation-evidence/p1-independent-review-resolution.json",
+      "sha256": "b09653292d60eb904135b9aa45bc1060afe08e8a5e34f0cc0c6d1f28f95441c8"
+    },
+    "numeric_regression": {
+      "path": "continuation-evidence/p1-provenance-regression/qualification.json",
+      "sha256": "ed1b4bea4e1803274dd040874bcdc3ae129a1ce67092c7fe80a3d6d12ba1fd8c"
+    },
+    "joint_mutation_before_fix": {
+      "path": "continuation-evidence/p1-source-authenticity-regression/qualification.json",
+      "sha256": "079ffc285c384c32116fbc593ca21ccf448105b7f44665a7f303ee359fc03154"
+    },
+    "source_replay_regression": {
+      "path": "continuation-evidence/p1-source-replay-fix-regression/qualification.json",
+      "sha256": "9d763e872b94e6efb01a3053d5f2a2893dc48de9bc1b66b4a070f3a11f6ac36f"
+    },
+    "source_replay_resolution": {
+      "path": "continuation-evidence/p1-source-authenticity-review-resolution.json",
+      "sha256": "b8455fe52f7017b560984525efa1fe5077470b94eb5e2e646f80140b9e882f31"
+    },
+    "final_build": {
+      "path": "continuation-evidence/source-replay-build.json",
+      "sha256": "c568b3ffac1d0b52375a6b366072235aa313601ea9b14bd8a73a50dd83e08fbb"
+    },
+    "final_rust_library": {
+      "path": "continuation-evidence/source-replay-rust-library.json",
+      "sha256": "d7f0f4453a1a158bc36f879b86f9e965efedcc9969ca3e75c2f89f455a17fa42"
+    },
+    "final_clippy": {
+      "path": "continuation-evidence/source-replay-clippy.json",
+      "sha256": "a03c987cc650480a3027eadce2765948273f5e220ae72e5ffeda80c99314883d"
+    },
+    "github_review_checkpoint": {
+      "path": "continuation-evidence/github-p1-review-fixes.json",
+      "sha256": "d23a60640a6e84a57097ec8601f22e9eb0417f4ec480bd21043df8833035866a"
+    },
+    "retained_initial_build_attempt": {
+      "path": "continuation-evidence/p1-build-first-attempt.json",
+      "sha256": "1d562950693b9050e95eda5afae01427740d019c37fb7bc17032e419a658dcd9"
+    },
+    "independent_source_audit": {
+      "path": "source-audit/pph-aggregate-source-audit.json",
+      "sha256": "48fbc38bbb258c9180a7418708aa4ad23f255500cdcc925ad5ee47731f62fc99"
+    },
+    "independent_companion_oracle": {
+      "path": "source-audit/cairns-aggregate-companions.json",
+      "sha256": "4f3edf98aafdb65400c3ee8a963433d0b36402082fce979abc3d008754880f5e"
+    },
+    "independent_audit_script": {
+      "path": "source-audit/audit_pph_aggregates.py",
+      "sha256": "85eeb1cf646ac3459df5aa071c83354517e75e9d54cfdbaee010b2e707ec8dad"
+    }
+  },
+  "retained_intermediate_results": {
+    "initial_clippy_attempt": {
+      "external_receipt": "retained_initial_build_attempt",
+      "result": "rustc terminated by SIGKILL; no lint diagnostic claimed; superseded by the final passing Clippy receipt"
+    },
+    "intermediate_category_run": {
+      "path": "continuation-evidence/category-qualification",
+      "result": "Interrupted with exit 130 after 22 completed cases; not a completed qualification and not counted as passed"
+    }
+  },
+  "outcome": {
+    "focused_source_boundary_review": "complete_findings_resolved",
+    "final_production_library_and_lint_gates": "passed",
+    "p1_acceptance": "local_qualification_passed_separate_receipt",
+    "track_completion_or_archive_claimed": false,
+    "final_receiving_head_ci_or_merge_claimed": false,
+    "scientific_boundary": "No operational treatment dates, defensible comparison group or causal effect are established by these source extensions.",
+    "evidence_boundary": "This Git record contains summaries and hashes only. Original data, altered producers, native manifests and full outputs remain in the external evidence directories.",
+    "qualification_receipt": "conductor/verification/track-06-sources/p1-categories.json",
+    "checks_pending_at_code_review": [
+      {
+        "name": "final_category_qualification",
+        "expected_cases": 37,
+        "status_at_review": "pending"
+      },
+      {
+        "name": "category_report_replays",
+        "expected_cases": 5,
+        "status_at_review": "pending"
+      }
+    ],
+    "final_qualification": {
+      "native_cases_passed": 37,
+      "reports_passed": 5,
+      "status": "passed",
+      "receipt_sha256": "551578d6b1479df26c5de0f1ab574d8e0c615e3c7e99c976f8d745c6a436bf1d"
+    }
+  }
+}

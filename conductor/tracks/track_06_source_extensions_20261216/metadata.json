@@ -25,6 +25,9 @@
   "implementation_authorization": "User: Continue implementing and using GitHub (16 December 2026).",
   "verification": {
     "status": "in_progress",
-    "human_scientific_acceptance": false
+    "human_scientific_acceptance": false,
+    "p1_status": "local_qualification_and_review_passed",
+    "p1_receipt": "conductor/verification/track-06-sources/p1-categories.json",
+    "p1_receiving_pr": 32
   }
 }

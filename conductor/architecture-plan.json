@@ -1093,7 +1093,11 @@
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
-      ]
+      ],
+      "local_verification": "verification/track-06-sources/p1-categories.json",
+      "local_review": "verification/track-06-sources/p1-review.json",
+      "receiving_pr": 32,
+      "receiving_status": "pending_final_head_checks_and_merge"
     },
     {
       "id": "TRACK-06-SOURCES-PR-2",
