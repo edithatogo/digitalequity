@@ -1,0 +1,33 @@
+{
+  "track_id": "track_06_source_extensions_20261216",
+  "display_id": "TRACK-06-SOURCES",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-12-16",
+  "updated_at": "2026-12-16",
+  "description": "Category-specific PPH outcomes and complete Queensland MBSP programme inventory",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-00",
+    "TRACK-06"
+  ],
+  "follow_on_ids": [
+    "T06-F01",
+    "T06-F02"
+  ],
+  "planned_pr_count": 2,
+  "active_slices": [
+    "TRACK-06-SOURCES-PR-1",
+    "TRACK-06-SOURCES-PR-2"
+  ],
+  "implementation_authorization": "User: Continue implementing and using GitHub (16 December 2026).",
+  "verification": {
+    "status": "in_progress",
+    "human_scientific_acceptance": false,
+    "p1_status": "local_qualification_and_review_passed",
+    "p1_receipt": "conductor/verification/track-06-sources/p1-categories.json",
+    "p1_receiving_pr": 32
+  }
+}

@@ -47,6 +47,10 @@ Original data, downloaded metadata and derived public tables remain outside
 Git. Code, documentation and compact evidence receipts preserve mapping and
 hashes. Current landing pages cannot replace the admitted immutable bytes.
 
+## Category extension — 16 December 2026
+
+The versioned [category-specific adapter](outcomes-categories.md) adds four published aggregates alongside Total PPH using the same exact release. Each selection retains its own numerator, population companion, definition and suppression. The legacy adapter and historical qualification below retain their original Total PPH meaning.
+
 ## Strict source mapping
 
 `dhe outcomes import --manifest <job> --output <directory>` uses

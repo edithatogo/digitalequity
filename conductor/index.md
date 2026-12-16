@@ -111,3 +111,7 @@ Track04 implementation evidence: [P1 review fixes](./verification/track-04/p1-re
 [Track 06 completion](../docs/track-06-completion.md) records bounded source import, native panels, a qualified established estimator and verified local reports. All four phases are complete. The public Cairns pilot retains 14 outcomes and 14 unknown exposures and is not causally estimable. Its [completion receipt](./verification/track-06-completion.json) separates engineering evidence from scientific identification.
 
 The [Track 06 formal review](../docs/reviews/track-06-archive-review.md), [review receipt](./verification/track-06-archive-review.json) and [archive](./archive/track_06_intervention_outcomes_20261214/index.md) retain verified corrections and the [remaining scientific/source prerequisites](./archive/track_06_intervention_outcomes_20261214/follow-ons.md).
+
+## Active source continuation — 16 December 2026
+
+[Track 06 source extensions](./tracks/track_06_source_extensions_20261216/index.md) qualifies published PPH categories and the complete Queensland MBSP funded-site selection. Original tracks remain archived. This work does not establish operational timing or causal identification.
