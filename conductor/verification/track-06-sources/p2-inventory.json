@@ -1,0 +1,263 @@
+{
+  "schema_version": "track06-source-inventory-1",
+  "track_id": "TRACK-06-SOURCES",
+  "slice_id": "TRACK-06-SOURCES-PR-2",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "local_qualification_and_review_passed",
+  "accepted_p1_merge": "bf83f7bcb69adb5e978900fa9f6ad34bd5e0ce7a",
+  "source_snapshot": {
+    "source_release_id": "mbsp_qld_all_funded_20261216_6ba99c38",
+    "scope": "Queensland MBSP-funded sites only",
+    "selection": "State='QLD'",
+    "record_count": 258,
+    "completeness": "count, object IDs and funded-site identities agree before and after geometry query",
+    "snapshots": [
+      {
+        "path": "layer.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=json",
+        "retrieved_at": "2026-12-15T23:30:16.183911Z",
+        "byte_count": 11155,
+        "sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307"
+      },
+      {
+        "path": "terms.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+        "retrieved_at": "2026-12-15T23:30:20.274405Z",
+        "byte_count": 3600,
+        "sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff"
+      },
+      {
+        "path": "count_before.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+        "retrieved_at": "2026-12-15T23:30:24.676744Z",
+        "byte_count": 13,
+        "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a"
+      },
+      {
+        "path": "ids_before.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+        "retrieved_at": "2026-12-15T23:30:28.737096Z",
+        "byte_count": 1139,
+        "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba"
+      },
+      {
+        "path": "index_before.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CMBSP_ID%2CState&returnGeometry=false&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+        "retrieved_at": "2026-12-15T23:30:31.971043Z",
+        "byte_count": 18947,
+        "sha256": "f672a5be3c292bd5662b103d74b45aa5aa3380f4a8005a615be1a5875dd7e7c9"
+      },
+      {
+        "path": "features.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+        "retrieved_at": "2026-12-15T23:30:37.055984Z",
+        "byte_count": 138373,
+        "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+      },
+      {
+        "path": "index_after.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CMBSP_ID%2CState&returnGeometry=false&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+        "retrieved_at": "2026-12-15T23:30:41.759997Z",
+        "byte_count": 18947,
+        "sha256": "f672a5be3c292bd5662b103d74b45aa5aa3380f4a8005a615be1a5875dd7e7c9"
+      },
+      {
+        "path": "ids_after.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+        "retrieved_at": "2026-12-15T23:30:45.522041Z",
+        "byte_count": 1139,
+        "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba"
+      },
+      {
+        "path": "count_after.json",
+        "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+        "retrieved_at": "2026-12-15T23:30:48.900553Z",
+        "byte_count": 13,
+        "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a"
+      }
+    ],
+    "snapshot_qualification": {
+      "evidence_path": "mbsp-inventory/qualification.json",
+      "sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc"
+    },
+    "complete_network_inventory": false,
+    "untreated_controls_established": false,
+    "operational_timing_inferred": false,
+    "source_status_counts": {
+      "Complete": 231,
+      "In Progress": 8,
+      "On Hold": 19
+    }
+  },
+  "source_review": {
+    "status": "passed",
+    "offline_tests_passed": 15,
+    "receipt": "p2-acquisition-review.json",
+    "tool_sha256": "c2ad2ade4b3f277a477ed526839c40aae7640f260b2700c0e35400f7845cea00",
+    "test_sha256": "c644d6e309718dac2533763e3155a6002e2c062f9041c25a0e26933c56e63762"
+  },
+  "native_import": {
+    "code_commit": "4205ade99a8d678a5adda23afb8cf434f1eb7ac6",
+    "build_source_dirty": false,
+    "manifest": {
+      "evidence_path": "continuation-native/mbsp-inventory/manifest.json",
+      "sha256": "1451979aa7c251715c06349bfae4a8d9863013ac2d04f7d161dfeaee7259e72e"
+    },
+    "bundle": {
+      "evidence_path": "continuation-native/mbsp-inventory/bundle.json",
+      "sha256": "12916ea3a103f967cd9d725491dc49039d705e10d56862e4051d84110311a45d"
+    },
+    "interventions": 258,
+    "commissioned_dates": 0,
+    "service_start_dates": 0,
+    "inferred_operator_ids": 0,
+    "foundation_import_source_unchanged_since_this_build": true
+  },
+  "native_combined_replay": {
+    "compiled_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+    "binary_sha256": "9bbf54f23a97201f47e9072a5e7267565a408571e4917e095c7fa59f930d7421",
+    "runtime_sha256": "c43a1bf580d535ef0a3daceabe01259960b8b19a360a7d045d7f38fd40050b2c",
+    "commands_passed": 15,
+    "categories": 5,
+    "native_sa3_units": 2,
+    "statistical_independence_established": false,
+    "assignment_ledger_rows_per_category": 258,
+    "independent_assignment_matches": 1290,
+    "within_selected_sa3_support_per_category": 2,
+    "outside_selected_sa3_support_per_category": 256,
+    "ambiguous_assignments": 0,
+    "assigned_sites": [
+      {
+        "funded_site_id": "MBSP-QLD-034",
+        "areas": [
+          "30602"
+        ],
+        "source_lga": "Cairns",
+        "source_location": "Goldsborough Valley"
+      },
+      {
+        "funded_site_id": "MBSP5-QLD-014",
+        "areas": [
+          "30602"
+        ],
+        "source_lga": "Cairns",
+        "source_location": "Fitzroy Island"
+      }
+    ],
+    "reports": [
+      {
+        "category": "total_pph",
+        "causal_estimates": 0,
+        "manifest_sha256": "0144bd8e400c0f3921f75ac6eaad025fac79dfb9e3efaa8af27a7e6a6c4608f0",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/inventory-reports-final/outputs/total_pph-report",
+        "status": "not_estimable",
+        "summary_sha256": "dc92b338f5901788e23803185a52da05c48924071654fe93f047f2f472278b56",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "acute",
+        "causal_estimates": 0,
+        "manifest_sha256": "cd188df4ca5594ace5d3402e596b07dbca2baf917dd4671bb5dc746e06f7c753",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/inventory-reports-final/outputs/acute-report",
+        "status": "not_estimable",
+        "summary_sha256": "a6187ec6d96527ccedddd42474561dd11a74682da8c0de710a251b72610094e1",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "chronic",
+        "causal_estimates": 0,
+        "manifest_sha256": "7e3281f2694ae0519413d8cb0e96c6e504c6f4762f4e34420b1cae9e46f6d4d7",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/inventory-reports-final/outputs/chronic-report",
+        "status": "not_estimable",
+        "summary_sha256": "f4da9f47395b23c1611b5899dd190b5e9da95720a47c34e66465093097aa5745",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "vaccine_preventable",
+        "causal_estimates": 0,
+        "manifest_sha256": "5fb9ada71fa13735bcc16ec40a94959e45e1222acb92c564a23b2fcdbee0f809",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/inventory-reports-final/outputs/vaccine_preventable-report",
+        "status": "not_estimable",
+        "summary_sha256": "7cf724c59a217f4a2c177ee1365550413fd23f923f5154170a54878ef2d471bf",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "acute_and_vaccine_preventable",
+        "causal_estimates": 0,
+        "manifest_sha256": "0e1e2bef8d54da1eedae780b7f2005523382def0ad55f2ec599bf1e931b0ae7a",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/inventory-reports-final/outputs/acute_and_vaccine_preventable-report",
+        "status": "not_estimable",
+        "summary_sha256": "0fb1e34a2561fde779cf065ad9e578f54c8a6c9433ba51f9d433a1777b10282f",
+        "unknown_exposures": 14
+      }
+    ],
+    "outcome_rows_per_report": 14,
+    "unknown_exposures_per_report": 14,
+    "causal_estimates": 0,
+    "all_reports_not_estimable": true,
+    "publication_performed": false
+  },
+  "evidence": [
+    {
+      "evidence_path": "continuation-evidence/p2-independent-source-check.json",
+      "sha256": "c27f4c78f18b39c8ff910e7c30e59276ec66bf0cb41913ea0b33389032188c97"
+    },
+    {
+      "evidence_path": "continuation-evidence/p2-independent-review.json",
+      "sha256": "019904db766e2ffe5a1db0b09341a907fba89ca8205eeeea050cbb8b1a4d8f14"
+    },
+    {
+      "evidence_path": "continuation-evidence/p2-offline-tests-review.json",
+      "sha256": "394a3fa0b88347d63421e9ce6c795615febeae76fc2db039f8f954730c7907c4"
+    },
+    {
+      "evidence_path": "continuation-evidence/mbsp-spatial-oracle.json",
+      "sha256": "58ea78a05473d11d189b90035dfac335c4421a95837a44a1fc301db7682135c3"
+    },
+    {
+      "evidence_path": "continuation-evidence/mbsp_spatial_oracle.py",
+      "sha256": "e56b9eec0edb3bc3ef1a86e4aa0a988117fc360f7b7cacc256c524cb2d75ef96"
+    },
+    {
+      "evidence_path": "continuation-evidence/inventory-reports-final/qualification.json",
+      "sha256": "1107646fc0c326793d0ca9676d5d6d018548905fdb4455d4ea13f75a8edf4ce4"
+    },
+    {
+      "evidence_path": "continuation-evidence/inventory-reports-final.execution.json",
+      "sha256": "949b48a7b83a1bc87e42506c1c32eb99386fecbc67998f8f084dd181fc5bbdb7"
+    },
+    {
+      "evidence_path": "continuation-evidence/final-mbsp-ledger-compatibility.json",
+      "sha256": "0a4de07af53c06f7c8a0a5b97f984879c5a036c61bdc893419830f6127faf17c"
+    },
+    {
+      "evidence_path": "continuation-evidence/final-report-summary-check.json",
+      "sha256": "12f13300f29e730f389fd7540f51e6a4a4d2d903dd94d808b399cc5154e685dc"
+    },
+    {
+      "evidence_path": "continuation-evidence/compare_final_evidence.py",
+      "sha256": "260668889451ef37fb1352e3c0c6c8b2ca31ced1b23f1aa268c8b4de7634d354"
+    },
+    {
+      "evidence_path": "continuation-evidence/check_final_report_summaries.py",
+      "sha256": "9d323ece0acf3074543ac53010451bc89deedffe4426a2aa172debff44bb6d3f"
+    }
+  ],
+  "delivery": {
+    "pull_request": "https://github.com/edithatogo/digitalequity/pull/33",
+    "evidence_boundary": "This receipt records local qualification. Final receiving-head checks and merge are recorded separately by the PR and delivery evidence."
+  },
+  "limitations": [
+    "Completeness applies to the official State=QLD programme selection at the recorded retrieval; separate HTTP requests are not a transactional snapshot.",
+    "Generic completion is retained as completion, not commissioning or service activation.",
+    "Published locations are supplied for mapping at 1:500,000; neither the declared three-metre coordinate-operation uncertainty nor point assignment establishes source positional accuracy.",
+    "LGA/locality text does not determine native SA3 assignment.",
+    "Broader T06-F01–F05 source, design and scientific requirements remain open."
+  ]
+}

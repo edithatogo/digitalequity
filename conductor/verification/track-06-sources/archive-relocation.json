@@ -1,0 +1,44 @@
+{
+  "schema_version": "track06-source-relocation-1",
+  "track_id": "TRACK-06-SOURCES",
+  "date_local": "2026-12-16",
+  "status": "passed",
+  "original_baseline": "2c8fec83ab0274cf6ff937f1707387d64e03cf90",
+  "original_archive_and_verification_files_verified": 185,
+  "original_files_also_verified_against_git_baseline": true,
+  "original_inventory": {
+    "evidence_path": "continuation-evidence/historical-files-before.json",
+    "sha256": "32869fccdc3602fb7fea88c062e553c8f21fa22e3d4b70e6709b456d7b288e25"
+  },
+  "accepted_p1_receipts_preserved": {
+    "conductor/verification/track-06-sources/p1-review.json": "6765bd5932616452197e38ad0a5b61ccf305a54398eb7411a094cc98294b926a",
+    "conductor/verification/track-06-sources/p1-categories.json": "91fddc84e6db3e02d5cc8507bde66502bf77e4efd18c6214dd3394b0e72eb1c5"
+  },
+  "original_specification_sha256": "b90a273044d36918aadb8de0702e44a153b120d53109d1c7e1a7397211a616d1",
+  "relocations": [
+    {
+      "from": "conductor/tracks/track_06_source_extensions_20261216/spec.md",
+      "to": "conductor/archive/track_06_source_extensions_20261216/spec.md",
+      "sha256": "b90a273044d36918aadb8de0702e44a153b120d53109d1c7e1a7397211a616d1"
+    },
+    {
+      "from": "conductor/tracks/track_06_source_extensions_20261216/index.md",
+      "to": "conductor/archive/track_06_source_extensions_20261216/index.md",
+      "sha256": "980bbbbcf794e4b004fb27fe3dc0de0caac38940a0d5f005a9724d7813e1154b"
+    },
+    {
+      "from": "conductor/tracks/track_06_source_extensions_20261216/metadata.json",
+      "to": "conductor/archive/track_06_source_extensions_20261216/metadata.json",
+      "sha256": "bc01f097804a8616a2235bc68b0176a1d543f574d20d27e9d1544ded497a80b3"
+    },
+    {
+      "from": "conductor/tracks/track_06_source_extensions_20261216/plan.md",
+      "to": "conductor/archive/track_06_source_extensions_20261216/plan.md",
+      "sha256": "78a295af4b88727064a06753290f3eba9cb2d35b24d9892e00379bf227c0061b"
+    }
+  ],
+  "changed_historical_files": [],
+  "conductor_submodule_sha": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "historical_archive_index_unchanged": true,
+  "navigation": "Current registry, project index, stacked-PR register and README link the new archived continuation."
+}

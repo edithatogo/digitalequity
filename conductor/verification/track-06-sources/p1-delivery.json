@@ -1,0 +1,57 @@
+{
+  "schema_version": "track06-source-delivery-1",
+  "slice_id": "TRACK-06-SOURCES-PR-1",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "merged",
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 32,
+  "url": "https://github.com/edithatogo/digitalequity/pull/32",
+  "head": "eb1eaa6a2896bc9dc68ffc350a88e36873ad27db",
+  "base": "2c8fec83ab0274cf6ff937f1707387d64e03cf90",
+  "merge": "bf83f7bcb69adb5e978900fa9f6ad34bd5e0ce7a",
+  "tree": "b87f49e59a198d500f1d71d049a952b69f60bbfe",
+  "matching_local_tree_commit": "bc0fab9e2fd4c381449d2834c93522d65b8c4391",
+  "native_compiled_source_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+  "compiled_source_inputs_unchanged": true,
+  "checks": [
+    {
+      "id": 153035081508,
+      "name": "estimator",
+      "head_sha": "eb1eaa6a2896bc9dc68ffc350a88e36873ad27db",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49682455604/job/153035081508"
+    },
+    {
+      "id": 153035080631,
+      "name": "contracts",
+      "head_sha": "eb1eaa6a2896bc9dc68ffc350a88e36873ad27db",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49682455555/job/153035080631"
+    },
+    {
+      "id": 153035038024,
+      "name": "estimator",
+      "head_sha": "eb1eaa6a2896bc9dc68ffc350a88e36873ad27db",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49682443033/job/153035038024"
+    },
+    {
+      "id": 153035037718,
+      "name": "contracts",
+      "head_sha": "eb1eaa6a2896bc9dc68ffc350a88e36873ad27db",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/49682443044/job/153035037718"
+    }
+  ],
+  "review_check": {
+    "reviews": [],
+    "review_comments": []
+  },
+  "expected_head_lease_used": true,
+  "main_ci_status": "Recorded separately; exact-head receiving checks above passed before merge."
+}

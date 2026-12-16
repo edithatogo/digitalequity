@@ -1,0 +1,108 @@
+{
+  "review_date": "2026-12-16",
+  "reviewer": "followon_selection; independent of commissioning_followon author",
+  "scope": "P2 online MBSP acquisition tool, its offline unit tests, exact saved source qualification and prior independent-check JSON",
+  "review_status": "pass",
+  "blocking_findings": [],
+  "required_code_fixes": [],
+  "reviewed_files": {
+    "tools/acquire_mbsp_inventory.py": "c2ad2ade4b3f277a477ed526839c40aae7640f260b2700c0e35400f7845cea00",
+    "tests/test_mbsp_inventory_acquisition.py": "c644d6e309718dac2533763e3155a6002e2c062f9041c25a0e26933c56e63762",
+    "conductor/tracks/track_06_source_extensions_20261216/spec.md": "b90a273044d36918aadb8de0702e44a153b120d53109d1c7e1a7397211a616d1"
+  },
+  "repository_edits_performed": false,
+  "git_commits_performed": false,
+  "commands": [
+    {
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_mbsp_inventory_acquisition.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/bb951971d7cd/digitalequity",
+      "exit_code": 0,
+      "tests_passed": 15,
+      "log": "/workspace/scratch/bb951971d7cd/continuation-evidence/p2-offline-tests.log",
+      "log_sha256": "15ab971e68fd5f5e1192fa200aa79d147c514f82b5116e89b1cc00f9c884d2ec"
+    },
+    {
+      "command": [
+        "python",
+        "-B",
+        "/workspace/scratch/bb951971d7cd/continuation-evidence/p2_independent_check.py"
+      ],
+      "cwd": "/workspace/scratch/bb951971d7cd/digitalequity",
+      "exit_code": 0,
+      "result": "/workspace/scratch/bb951971d7cd/continuation-evidence/p2-independent-source-check.json",
+      "result_sha256": "c27f4c78f18b39c8ff910e7c30e59276ec66bf0cb41913ea0b33389032188c97",
+      "script_sha256": "9bcdd79f59b33a1d5e0c64838f1612ee7f3b33dfd0f3a53481bf2e8ebd513c22"
+    }
+  ],
+  "requirements": [
+    {
+      "area": "Completeness and identity",
+      "result": "pass",
+      "evidence": "Counts and object-ID sets are checked before and after geometry retrieval; both sorted identity indexes must agree with the full features, including unique MBSP_ID, QLD State and exact OBJECTID mapping."
+    },
+    {
+      "area": "Omission, truncation and malformed responses",
+      "result": "pass",
+      "evidence": "Response byte/record bounds, ArcGIS errors/transfer-limit flags, duplicate JSON keys, missing/extra/duplicate/changed IDs and malformed geometry/attributes fail before output publication."
+    },
+    {
+      "area": "Source terms and CRS",
+      "result": "pass",
+      "evidence": "The fixed official layer endpoint and exact iteminfo bytes are retained; native point CRS is EPSG:4326; 2D geometry is finite and bounded. Current licenceInfo explicitly links CC BY 4.0; downstream rights review is retained."
+    },
+    {
+      "area": "Immutable output and failure behaviour",
+      "result": "pass",
+      "evidence": "Existing output is refused before fetch. All responses validate before output creation, files are created exclusively, qualification is written last and a write failure removes the newly-created directory. Offline tests cover unchanged existing output and fetch/write failures."
+    },
+    {
+      "area": "No operational or operator inference",
+      "result": "pass",
+      "evidence": "Original Site_Status, Completion_Date and Grantee values remain raw source attributes. Receipt explicitly refuses complete-network, untreated-control and operational-timing conclusions and creates no operator identity mapping."
+    },
+    {
+      "area": "Real saved source qualification",
+      "result": "pass",
+      "evidence": "Independent code read all nine saved snapshots, recomputed hashes/lengths, checked exact URL scopes and chronological retrieval stamps, reconciled 258 unique OBJECTID/MBSP_ID pairs and reproduced the previous independent-check JSON."
+    }
+  ],
+  "real_snapshot": {
+    "record_count": 258,
+    "unique_object_ids": 258,
+    "unique_funded_site_ids": 258,
+    "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc",
+    "original_independent_check_sha256": "d7e9172a8a6ef9ef6b0b5249bdc516b02c89c8ec7791b8af5c10f988b19e4841",
+    "retrieval_window_utc": [
+      "2026-12-15T23:30:16.183911Z",
+      "2026-12-15T23:30:48.900553Z"
+    ],
+    "source_status_counts_without_activation_inference": {
+      "Complete": 231,
+      "In Progress": 8,
+      "On Hold": 19
+    }
+  },
+  "source_observations": [
+    {
+      "severity": "informational",
+      "observation": "The point-layer iteminfo title/summary still say polygon. Exact layer and geometry responses independently declare esriGeometryPoint; retain the original iteminfo wording and its scale limitation.",
+      "action": "Retain this original publisher metadata discrepancy in source-admission notes; it does not change the independently checked point geometry or justify correcting the archived source bytes."
+    }
+  ],
+  "limitations": [
+    "Current Queensland selection completeness is bounded to this MBSP programme layer at retrieval; it does not establish complete network or untreated-control coverage.",
+    "Separate requests are not a transactional snapshot. The tool records this limit explicitly.",
+    "This review does not certify the later native intervention importer, native geography assignment, rebuilt exposure panel or report. Those are separate P2 acceptance steps."
+  ]
+}

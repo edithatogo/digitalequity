@@ -1,0 +1,193 @@
+{
+  "schema_version": "track06-source-categories-1",
+  "track_id": "TRACK-06-SOURCES",
+  "slice_id": "TRACK-06-SOURCES-PR-1",
+  "date_local": "2026-12-16",
+  "timezone": "Australia/Brisbane",
+  "status": "local_qualification_and_review_passed",
+  "scope": {
+    "source": "AIHW HPF76 2017–18 to 2023–24, admitted exact release",
+    "categories": [
+      "total_pph",
+      "acute",
+      "chronic",
+      "vaccine_preventable",
+      "acute_and_vaccine_preventable"
+    ],
+    "area_codes": [
+      "30601",
+      "30602"
+    ],
+    "geography": "SA3:ASGS2021",
+    "subgroup": "All persons",
+    "annual_periods": 7,
+    "canonical_measures": [
+      "count",
+      "crude_rate",
+      "direct_standardised_rate"
+    ],
+    "canonical_rows": 210,
+    "published_rate_rows_per_category": 14,
+    "overlapping_categories_are_not_additive": true,
+    "nationwide_or_all_subgroup_qualification_claimed": false,
+    "native_sa3_units": 2,
+    "statistical_independence_established": false
+  },
+  "source_build": {
+    "local_commit": "17c1a06b1494f9fc4f2765ec9c05b0b88dc4b651",
+    "remote_code_mirror": "62b6e0af46fafaac5e5fa9222fe3822a6427aeea",
+    "identical_local_remote_tree_at_code_review": "12819f4e7fc1d160dca546f6ce3915c4406d4650",
+    "build_source_dirty": false,
+    "binary_sha256": "9bbf54f23a97201f47e9072a5e7267565a408571e4917e095c7fa59f930d7421",
+    "runtime_sha256": "c43a1bf580d535ef0a3daceabe01259960b8b19a360a7d045d7f38fd40050b2c",
+    "source_sha256": {
+      "src/outcomes_import.rs": "aa0060322085f64fd0813e866e4cea4869c955f124ddb47b9a88cb4eec27290c",
+      "src/outcomes_panel.rs": "27d564aba8df1b3daab83f5f9771404ef22516a75d89d21e9b5f71f42e9953fc",
+      "tools/outcomes_source_extract.py": "2c548d328b02bf53ad83d5df8cb5d285d162816d3c633d1dd5a38be4b041d93b",
+      "Cargo.lock": "114dabafc76a147d31aef7736bf8082949b363609cdd659b9924b6ea98c2ca11"
+    },
+    "subsequent_changes": "Qualification driver, documentation and evidence only; compiled source inputs compared exactly.",
+    "runtime_scope": "Pinned source/spatial/report runtime. These non-estimable public jobs do not invoke OSRM or ModernDiD."
+  },
+  "verification": {
+    "rust_library_tests_passed": 247,
+    "all_target_clippy_warnings_denied": "passed",
+    "rust_format": "passed",
+    "native_category_cases_passed": 37,
+    "independent_public_reference_rows": 210,
+    "checksum_valid_public_producer_rejections": 6,
+    "legacy_baseline_comparison": "42 legacy and 42 explicit-total rows match the authenticated historical baseline after only documented identity/provenance exclusions.",
+    "public_report_commands_passed": 10,
+    "reports": [
+      {
+        "category": "total_pph",
+        "causal_estimates": 0,
+        "manifest_sha256": "856a8cc4340e2eb7c62ea9a9d5972da425b87848344f9f61e93fef9cbd1ae7dd",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/category-reports-accepted/outputs/total_pph-report",
+        "status": "not_estimable",
+        "summary_sha256": "35bff938782272f1bd39f46296bea5b4e3966a206aa9bd9377ab76210481e6c6",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "acute",
+        "causal_estimates": 0,
+        "manifest_sha256": "cdcf744188a717a78bfd77004a4aabf60bc81a6b08b1045cf9846a7f7850f04f",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/category-reports-accepted/outputs/acute-report",
+        "status": "not_estimable",
+        "summary_sha256": "9a7f74c458a2035eabb87baa7b59f33064b0920264ac2667f52b440e85a3a87f",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "chronic",
+        "causal_estimates": 0,
+        "manifest_sha256": "e0930b04a2025cb1105e4d942442afbcbed24796fbfff13cc06d8ae143eb39b7",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/category-reports-accepted/outputs/chronic-report",
+        "status": "not_estimable",
+        "summary_sha256": "7328b3414fc06718eb163b75a20e53a6b4cfc6468a359dae0dc0417a1e9a0d73",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "vaccine_preventable",
+        "causal_estimates": 0,
+        "manifest_sha256": "96fab579d07a2ff9a2b2e22ccdc09111b0c60d1e31cfa4766359ad68d43e1d4e",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/category-reports-accepted/outputs/vaccine_preventable-report",
+        "status": "not_estimable",
+        "summary_sha256": "dde158a2694d8cec71135203870b5c87106bbe264635051785dee1216484da0f",
+        "unknown_exposures": 14
+      },
+      {
+        "category": "acute_and_vaccine_preventable",
+        "causal_estimates": 0,
+        "manifest_sha256": "5c4eb9af10fed4fb76e0d34e98cd05175a08e776a7adb4aa938a2dd9287731f8",
+        "outcome_rows": 14,
+        "report": "/workspace/scratch/bb951971d7cd/continuation-evidence/category-reports-accepted/outputs/acute_and_vaccine_preventable-report",
+        "status": "not_estimable",
+        "summary_sha256": "c74df2c55cf9e3f15465ddada684eada666bcdec52c8b4874835417f738e9f6b",
+        "unknown_exposures": 14
+      }
+    ],
+    "all_public_reports_not_estimable": true,
+    "unknown_exposure_rows_per_report": 14,
+    "causal_estimates": 0,
+    "publication_performed": false
+  },
+  "review": {
+    "status": "passed_with_fixes",
+    "receipt": "p1-review.json",
+    "report": "../../../docs/reviews/track-06-source-categories.md",
+    "unresolved_findings": []
+  },
+  "evidence": [
+    {
+      "evidence_path": "continuation-evidence/category-qualification-final/qualification.json",
+      "sha256": "0c099b44631c4694c6a2ddbffde2724f5da070c20cf9890efcdc61cb146912a5"
+    },
+    {
+      "evidence_path": "continuation-evidence/category-reports-accepted/qualification.json",
+      "sha256": "d89976a3aabc0e19365b9938c2d9eb55f0ce82a77c0fe754d8986a830653742b"
+    },
+    {
+      "evidence_path": "continuation-evidence/final-total-compatibility.json",
+      "sha256": "51b02f5319f24789bf9b8f2d2511b25b0e8205fe36e3d63d7a8177e784b37160"
+    },
+    {
+      "evidence_path": "continuation-evidence/final-historical-inputs-check.json",
+      "sha256": "97b62d9124b7bdfca6860c97f23402df7c577dac6bbec57877595f04c5613357"
+    },
+    {
+      "evidence_path": "continuation-evidence/p1-final-build.json",
+      "sha256": "4e955df92d53600febfdfdc00d3ba4353ae57f719ff17ba0abe3d9ce7fe876d3"
+    },
+    {
+      "evidence_path": "continuation-evidence/source-replay-rust-library.json",
+      "sha256": "d7f0f4453a1a158bc36f879b86f9e965efedcc9969ca3e75c2f89f455a17fa42"
+    },
+    {
+      "evidence_path": "continuation-evidence/source-replay-clippy.json",
+      "sha256": "a03c987cc650480a3027eadce2765948273f5e220ae72e5ffeda80c99314883d"
+    },
+    {
+      "evidence_path": "continuation-evidence/p1-provenance-regression/qualification.json",
+      "sha256": "ed1b4bea4e1803274dd040874bcdc3ae129a1ce67092c7fe80a3d6d12ba1fd8c"
+    },
+    {
+      "evidence_path": "continuation-evidence/p1-source-replay-fix-regression/qualification.json",
+      "sha256": "9d763e872b94e6efb01a3053d5f2a2893dc48de9bc1b66b4a070f3a11f6ac36f"
+    },
+    {
+      "evidence_path": "continuation-evidence/p1-provenance-fix-review.json",
+      "sha256": "ec1da915bfb20add50c613de9cc26d5a01dc15d4fd030da6407664dd82a74ccd"
+    },
+    {
+      "evidence_path": "continuation-evidence/category-report-driver-correction.json",
+      "sha256": "1fbede75deb30f7814b7b7d4c146adfc88b48e4ef56a639b0f6f0b7b5d18872d"
+    },
+    {
+      "evidence_path": "source-audit/pph-aggregate-source-audit.json",
+      "sha256": "48fbc38bbb258c9180a7418708aa4ad23f255500cdcc925ad5ee47731f62fc99"
+    },
+    {
+      "evidence_path": "source-audit/audit_pph_aggregates.py",
+      "sha256": "85eeb1cf646ac3459df5aa071c83354517e75e9d54cfdbaee010b2e707ec8dad"
+    },
+    {
+      "evidence_path": "source-audit/cairns-aggregate-companions.json",
+      "sha256": "4f3edf98aafdb65400c3ee8a963433d0b36402082fce979abc3d008754880f5e"
+    }
+  ],
+  "execution_history": [
+    "An earlier local Clippy process was terminated by the runner; later complete Clippy runs passed. Its original failure is retained.",
+    "The superseded 5be2031 native replay was stopped after 22 completed cases when the final authenticity fix was ready. It is not counted as final acceptance.",
+    "Both review findings have native acceptance-before/rejection-after evidence with refreshed manifest hashes and physical Parquet.",
+    "The first report driver read the summary at the wrong path after two successful native commands. Its original attempt is retained; the corrected driver reads report/summary.json and uses a fresh accepted output directory."
+  ],
+  "delivery": {
+    "pull_request": "https://github.com/edithatogo/digitalequity/pull/32",
+    "receiving_status": "Final-head receiving checks and merge are recorded separately; this receipt records executed local qualification."
+  },
+  "remaining_requirements": "Broader T06-F01–F05 source and scientific requirements remain open. No operational timing, valid controls or causal identification is established."
+}

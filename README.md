@@ -10,7 +10,8 @@ who need to inspect the data, assumptions and limits behind an analytical result
 Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
-**Status:** Tracks 00–06 are implemented, reviewed and archived. The
+**Status:** Tracks 00–06 and the [bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
+are implemented, reviewed and archived. The
 [archive](conductor/archive/index.md) retains their specifications, verification
 evidence and outstanding research/source requirements. Completion applies to the
 qualified bounded workflows; broader empirical claims require their own evidence.
@@ -25,7 +26,7 @@ qualified bounded workflows; broader empirical claims require their own evidence
 | [03 · Emergency corridors](docs/track-03-completion.md) | Crash-source import, road-corridor analysis, ground-care access and aggregate sensitivity reports | Selected sources and scenarios; outputs do not establish emergency-call reliability or operational dispatch safety | [Corridors](docs/corridor-runtime.md) |
 | [04 · Disaster continuity](docs/track-04-completion.md) | Historical-fire import, exposure analysis, conditional infrastructure scenarios and local reports | Exposure and conditional loss remain separate from observed outages and empirical resilience validation | [Disasters](docs/disaster-runtime.md) |
 | [05 · Indoor reception](docs/track-05-completion.md) | Building/terrain import, entry-loss and allocation scenarios, native validation and reports | Scenario estimates; calibrated service scores remain unavailable without suitable indoor measurements | [Indoor scenarios](docs/indoor-runtime.md) |
-| [06 · Health outcomes](docs/track-06-completion.md) | Potentially preventable hospitalisation (PPH) import, exposure panels, staggered-adoption estimation, sensitivity analysis and verified reports | Estimator computation is qualified; the current public pilot is `not_estimable` and produces no causal effect | [Outcomes](docs/outcomes-runtime.md) |
+| [06 · Health outcomes](docs/track-06-completion.md) | Five published potentially preventable hospitalisation (PPH) aggregates, exposure panels, staggered-adoption estimation, sensitivity analysis and verified reports | Estimator computation is qualified; the current public pilot is `not_estimable` and produces no causal effect | [Outcomes](docs/outcomes-runtime.md) |
 
 ## How it works
 
@@ -99,12 +100,14 @@ denominator, evidence coverage and uncertainty. Missing or suppressed values do
 not become zero, and intersecting a coarse health dataset with smaller polygons
 does not create finer health observations.
 
-The current Cairns outcome pilot contains **14 annual PPH rate observations** for
-two SA3s across 2017–18 to 2023–24. All 14 exposure records remain unknown: the
-admitted infrastructure evidence does not establish actual commissioning dates,
-complete treatment/control inventories or adequate independent comparisons. The
-pipeline therefore returns **`not_estimable`** with an empty effect table. This
-cannot be interpreted as a demonstrated null effect. See the
+The current Cairns outcome qualification covers [five published PPH aggregates](docs/outcomes-categories.md),
+each with **14 annual rate observations** for the same two SA3s across 2017–18 to
+2023–24. The categories overlap and do not increase the number of independent
+study areas. All 14 exposure records in each report remain unknown: the admitted
+infrastructure evidence does not establish actual commissioning dates, complete
+treatment/control inventories or adequate independent comparisons. The pipeline
+therefore returns **`not_estimable`** with an empty effect table. This cannot be
+interpreted as a demonstrated null effect. See the
 [design and interpretation guide](docs/outcomes-design.md) and
 [remaining empirical prerequisites](conductor/archive/track_06_intervention_outcomes_20261214/follow-ons.md).
 
@@ -120,6 +123,8 @@ The repository contains code, documentation, synthetic fixtures and compact
 verification evidence. Downloaded real source assets and real derived datasets
 remain outside Git. The [source register](conductor/sources.md) records acquisition
 routes, support, attribution and source-specific use/redistribution conditions.
+Source guides cover [PPH category admission](docs/outcomes-categories.md) and
+[Queensland MBSP inventory acquisition](docs/mbsp-inventory.md).
 A public download does not imply unrestricted reuse; local report generation does
 not itself grant publication rights.
 
