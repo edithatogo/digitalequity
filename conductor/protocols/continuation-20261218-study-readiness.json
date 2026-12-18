@@ -1,0 +1,93 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "fnq-mobile-intervention-health-economics-v1",
+  "causal": {
+    "operational_timing": {
+      "status": "insufficient",
+      "reason": "Current programme statuses and historical operational upper bounds do not identify actual onset or complete treatment history.",
+      "evidence": []
+    },
+    "comparison_support": {
+      "status": "missing",
+      "reason": "No adjudicated complete untreated/not-yet-treated inventory.",
+      "evidence": []
+    },
+    "independent_clusters": {
+      "status": "missing",
+      "reason": "Independent treatment and comparison clusters have not been established.",
+      "evidence": []
+    },
+    "pre_intervention_outcomes": {
+      "status": "insufficient",
+      "reason": "The available 2017\u20132024 panel is not yet aligned to validated onset intervals.",
+      "evidence": []
+    },
+    "outcome_comparability": {
+      "status": "insufficient",
+      "reason": "Source-conformed native outcomes are available, but protocol-specific comparability and observation costs require review.",
+      "evidence": []
+    },
+    "positivity": {
+      "status": "missing",
+      "reason": "Overlap cannot be assessed without accepted treatment/control definitions.",
+      "evidence": []
+    },
+    "spillovers_and_reversals": {
+      "status": "missing",
+      "reason": "No evidence-backed radio service boundaries, network reversals or spillover protocol.",
+      "evidence": []
+    },
+    "reviewed_estimand": {
+      "status": "missing",
+      "reason": "No scientific estimand approval is recorded.",
+      "evidence": []
+    },
+    "reviewed_design": {
+      "status": "missing",
+      "reason": "No scientifically reviewed identified design is recorded.",
+      "evidence": []
+    }
+  },
+  "economic": {
+    "identified_effects": {
+      "status": "missing",
+      "reason": "No accepted evidence for identified effects.",
+      "evidence": []
+    },
+    "resource_quantities": {
+      "status": "missing",
+      "reason": "No accepted evidence for resource quantities.",
+      "evidence": []
+    },
+    "unit_costs_and_price_year": {
+      "status": "missing",
+      "reason": "No accepted evidence for unit costs and price year.",
+      "evidence": []
+    },
+    "perspective_and_horizon": {
+      "status": "missing",
+      "reason": "No accepted evidence for perspective and horizon.",
+      "evidence": []
+    },
+    "discounting": {
+      "status": "missing",
+      "reason": "No accepted evidence for discounting.",
+      "evidence": []
+    },
+    "outcome_utility_mapping": {
+      "status": "missing",
+      "reason": "No accepted evidence for outcome utility mapping.",
+      "evidence": []
+    },
+    "joint_uncertainty": {
+      "status": "missing",
+      "reason": "No accepted evidence for joint uncertainty.",
+      "evidence": []
+    },
+    "reviewed_economic_protocol": {
+      "status": "missing",
+      "reason": "No accepted evidence for reviewed economic protocol.",
+      "evidence": []
+    }
+  }
+}

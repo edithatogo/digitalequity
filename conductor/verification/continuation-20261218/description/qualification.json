@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "date": "2026-12-18",
+  "scope": "offline source readiness and regional-first native health/SEIFA profiles; digital context separate",
+  "source_sha256": {
+    "tools/regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/acquire_descriptive_sources.py": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25",
+    "conductor/protocols/continuation-20261218-source-lock.json": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+    "conductor/protocols/continuation-20261218-study-readiness.json": "9271707b6a92d197da7e648bb95c8fc4b3f1cb2234c9201023edb80f4964ae21",
+    "requirements-description.txt": "96d643635f982568533592ca30c89be94cb5a6e0dbecb18cfb846f759e5f09c8"
+  },
+  "executions": {
+    "fnq": {
+      "receipt": "description/fnq-execution.json",
+      "sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1"
+    },
+    "national": {
+      "receipt": "description/national-execution.json",
+      "sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70"
+    }
+  },
+  "source_acquisition": {
+    "receipt": "sources/acquisition-receipt.json",
+    "result": "three exact public source files reacquired and hash-verified"
+  },
+  "national_precondition": "FNQ execution accepted before national run with separate trusted receipt hash",
+  "population_difference": {
+    "national_sa3_sum": 25369716,
+    "published_national": 25422629,
+    "difference": -52913,
+    "scored_population_sum": 25249743,
+    "published_scored_population": 25249743,
+    "sa3_unscored_population_sum": 119973,
+    "published_unscored_population": 172886,
+    "cause": "unresolved; no adjustment or reallocation performed"
+  },
+  "native_dhe_qualification": false,
+  "causal_estimation": "not_estimable",
+  "health_economics": "not_estimable",
+  "verification_limits": "No interval estimates, local FNQ digital score, causal effect or economic result; source rights remain separate."
+}

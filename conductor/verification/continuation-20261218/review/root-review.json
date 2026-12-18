@@ -1,0 +1,100 @@
+{
+  "conductor_checks": {
+    "all_source_ids_in_register": true,
+    "local_markdown_files_checked": 29,
+    "metadata_matches_architecture_dependencies": true,
+    "missing_local_links": 0,
+    "new_slices": 27,
+    "new_tracks": 9,
+    "scope": "Source structure only; does not imply planned tracks or phases are implemented.",
+    "three_slice_chains": "all predecessors resolve",
+    "track_DAG": "acyclic"
+  },
+  "date": "2026-12-18",
+  "findings": [
+    {
+      "evidence": "14 source-readiness tests pass, including malformed object and passed-evidence type cases.",
+      "finding": "Valid JSON containing malformed nested source, rights, gate or hash types could raise unhandled AttributeError or TypeError.",
+      "id": "SOURCE-TYPES",
+      "resolution": "Explicit dictionary/list/string and integer validation; malformed source/gate fixtures added.",
+      "status": "verified_fixed"
+    },
+    {
+      "evidence": "21 regional-equity tests pass, including changed validator, missing/duplicate outputs and changed health source.",
+      "finding": "A nonempty partial output list and stale source-validator identity could satisfy regional acceptance.",
+      "id": "REGIONAL-OUTPUT-BINDING",
+      "resolution": "Require the exact unique six-output set, byte lengths and hashes; bind current regional tool, source validator and health extractor identities.",
+      "status": "verified_fixed"
+    },
+    {
+      "finding": "The prior acceptance-scope label excluded all health linkage after exact native health-SEIFA joining had been added.",
+      "id": "SCOPE-LABEL",
+      "resolution": "Scope now states exact native health-SEIFA profiles and separate digital context, with no causal claim.",
+      "status": "verified_fixed"
+    }
+  ],
+  "independent_primary_source_checks": {
+    "abs": {
+      "denominator": "Share uses scored population; excluded SA1 population remains separately reported; no population-quintile claim.",
+      "first_17_bins": "IRSD less than 900; final included bin 875 to less than 900",
+      "method": "Read original Table 1 bin labels and totals using openpyxl; checked 34 scored bins and separate excluded row.",
+      "national_population_in_source": 25422629,
+      "national_scored_population": 25249743,
+      "national_unscored_population": 172886,
+      "source_sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6"
+    },
+    "adii": {
+      "components_per_geography": 4,
+      "geographies": 11,
+      "interpretation": "Published aggregates preserved; QLD is not reassigned to FNQ; no figure uncertainty intervals invented.",
+      "matching_components": 44,
+      "method": "Compared pdftotext -layout primary page 12 with separately transcribed Figure 1 expectations and bbox extractor output.",
+      "source_sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec"
+    }
+  },
+  "not_established": [
+    "causal identification",
+    "clinical readiness",
+    "national individual digital-health linkage",
+    "native dhe runtime qualification",
+    "public redistribution permission for every derivative"
+  ],
+  "remaining_integration_actions": [
+    "Replay final regional outputs before national execution with the final health extraction identity and retain new immutable receipts.",
+    "Reconcile lifecycle status and actual verification directory links with delivered work; source definitions are not completed empirical tracks.",
+    "Retain unresolved unit-cost and utility evidence as explicit health-economic dependencies.",
+    "Observe receiving CI at the final committed revision."
+  ],
+  "reviewer": "independent Track15 workstream",
+  "schema_version": "1.0.0",
+  "scope": [
+    "source readiness and malformed JSON handling",
+    "regional prerequisite integrity",
+    "ABS scored and unscored denominators",
+    "ADII Figure 1 extraction",
+    "exact native health-SEIFA join boundaries",
+    "Conductor dependency and local-link consistency"
+  ],
+  "source_sha256": {
+    "conductor/architecture-plan.json": "eeb81488f4ab964e9d421a58d583b391748517de91200ee11f40343844db858c",
+    "conductor/index.md": "1d88c109a4fa137ab8a82261efbf1b5fd62935c876b78cf4db53b4e9c2e70541",
+    "conductor/tracks.md": "1e9f2cc3aa52bbd6267316f95403ea297607f97372c2e2e389352452a13c00ee",
+    "tests/test_regional_equity.py": "1f8ca9ea51be3dc3228db55847df422848d1c3fb238480f779a6443d95ad7467",
+    "tests/test_source_readiness.py": "ef08b198770491b0daaceab932d6c9ec25c6728f78474fa1381677da0950ff8c",
+    "tools/regional_equity.py": "df68043a3ff65747d7aaa9537a06b23b76240ed909b2ee909931deef0b74d15a",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "status": "reviewed_source_fixes_verified_final_empirical_replay_pending",
+  "tests": [
+    {
+      "command": "python -I -B tests/test_source_readiness.py -v",
+      "status": "passed",
+      "tests": 14
+    },
+    {
+      "command": "python -I -B tests/test_regional_equity.py -v",
+      "status": "passed",
+      "tests": 21
+    }
+  ]
+}

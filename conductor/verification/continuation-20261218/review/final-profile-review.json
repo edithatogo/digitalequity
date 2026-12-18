@@ -1,0 +1,77 @@
+{
+  "addenda_to": [
+    "root-review.json",
+    "root-geography-name-review.json"
+  ],
+  "date": "2026-12-18",
+  "health_extractor_sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+  "limits": [
+    "No inferred cause for the population reconciliation gap.",
+    "No causal identification, clinical readiness, native dhe certification or public release permission established."
+  ],
+  "national_reconciliation": {
+    "area_minus_published": -52913,
+    "area_population": 25369716,
+    "cause": "not established by inspected source notes",
+    "national_scored_population": 25249743,
+    "national_unscored_population": 172886,
+    "observed_location": "Entire difference is in unscored/excluded population.",
+    "published_population": 25422629,
+    "source_notes": "Workbook Explanatory Notes 10 excludes no-usual-address people; 11 defines excluded SA1s; 12 warns about small confidentiality adjustments. These general notes do not attribute this particular difference.",
+    "sum_area_scored_population": 25249743,
+    "sum_area_unscored_population": 119973
+  },
+  "profiles": [
+    {
+      "aliases_by_code": {},
+      "digital_context_rows": 8,
+      "health_profiles": 24,
+      "linkage_exclusions": 0,
+      "native_areas": 6,
+      "population_in_source_areas": 286008,
+      "receipt_sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1",
+      "reviewed_alias_rows": 0,
+      "scope": "fnq",
+      "scored_population": 284295,
+      "source_missing_health_cells_preserved": 0,
+      "unscored_population": 1713,
+      "verified_outputs": 6
+    },
+    {
+      "aliases_by_code": {
+        "11702": 4,
+        "20202": 4,
+        "50101": 4
+      },
+      "digital_context_rows": 44,
+      "health_profiles": 1360,
+      "linkage_exclusions": 0,
+      "native_areas": 340,
+      "population_in_source_areas": 25369716,
+      "receipt_sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70",
+      "reviewed_alias_rows": 12,
+      "scope": "national",
+      "scored_population": 25249743,
+      "source_missing_health_cells_preserved": 43,
+      "unscored_population": 119973,
+      "verified_outputs": 6
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_change_reviewed": "Repository helper resolves explicitly from the script directory under Python -I; scientific contracts retained.",
+  "source_validator_sha256": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+  "status": "passed",
+  "test_command": "python -I -B tests/test_regional_equity.py -v",
+  "tests_passed": 22,
+  "tool_sha256": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+  "verification_method": "Independent CSV/JSON/hash checks against original ABS workbook and hash-matched health v3 observations; no producer profile or join functions used.",
+  "verified_invariants": [
+    "Trusted receipts and all six output byte lengths/hashes",
+    "Current code/validator/extractor identities and final FNQ national prerequisite",
+    "Native source identities, independently recomputed population bins and denominator shares",
+    "Four unique latest observations per area; source periods, values, statuses and record hashes unchanged",
+    "Missing source cells remain missing",
+    "Three exact reviewed aliases retain both names and classification",
+    "Digital context remains separate; no FNQ digital score or causal effect"
+  ]
+}

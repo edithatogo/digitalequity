@@ -1,0 +1,137 @@
+# Regional-first descriptive equity profiles
+
+The offline supplement joins published healthcare rates to population distributions
+of deprivation at exact ASGS2021 SA3 support. It presents digital inclusion at its
+own published geography. It does not assign Queensland digital scores to FNQ or
+infer a digital-health association from incompatible geography.
+
+The accepted execution first covers six FNQ SA3s, then all 340 published SA3s.
+The FNQ definition is Cairns - North, Cairns - South, Innisfail - Cassowary Coast,
+Port Douglas - Daintree, Tablelands (East) - Kuranda and Far North. These form a
+statistical study region, not an official HHS or community boundary. The telecom
+inventory's source-LGA selection is a separate regional context.
+
+## Inputs and rights
+
+The [source lock](../conductor/protocols/continuation-20261218-source-lock.json)
+fixes exact bytes, attribution, reference period, native support, terms and reuse
+decisions for the ABS 2021 SA3 population-distribution workbook, ABS copyright
+page and ADII 2025 report. ABS terms retain product exceptions. ADII text/data
+and derived tables retain CC BY-NC-SA 4.0; logos are excluded. Public availability
+does not imply unrestricted reuse. Original source files and real derived tables
+remain outside Git.
+
+The [health supplement](health-descriptive.md) supplies the exact admitted
+AIHW HPF76 and PHC19 observations. Each profile joins by geography type, vintage,
+code and reviewed original names. The three explicitly reviewed 32-character ABS
+name truncations retain both names and a match classification. Other name
+differences fail; no generic prefix or fuzzy matching is used.
+
+## Provision and acquire
+
+Use Python 3.12 and Poppler's `pdftotext`, separately provisioned before offline
+analysis. Install the exact workbook-reader wheels:
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
+```
+
+Explicit online preparation can reacquire the three exact ABS/ADII files:
+
+```sh
+python -I -B tools/acquire_descriptive_sources.py \
+  --source-lock conductor/protocols/continuation-20261218-source-lock.json \
+  --output ../descriptive-sources
+```
+
+Choose a new destination outside the repository. Changed publisher bytes, unsafe
+paths, unexpected hosts, size differences or hash mismatches refuse acquisition;
+they require source review. The recorded acquisition actually reacquired all
+three exact files. The AIHW input archives and terms are prepared separately as
+described in the health guide, including the retained originals when a publisher
+endpoint is unavailable. No alternate credentials or access-control bypass is
+part of acquisition.
+
+## Execute FNQ before national
+
+First run the health supplement for FNQ and nationally. Independently retain each
+successful receipt's SHA-256. The example paths below are outside the checkout;
+the hash placeholders must be replaced by the reviewed receipt identities.
+
+```sh
+python -I -B tools/regional_equity.py --offline \
+  --source-lock conductor/protocols/continuation-20261218-source-lock.json \
+  --source-root ../descriptive-sources --scope fnq \
+  --health-receipt ../health-fnq/receipt.json \
+  --expected-health-sha256 REVIEWED_FNQ_HEALTH_RECEIPT_SHA256 \
+  --output ../equity-fnq
+
+python -I -B tools/regional_equity.py --offline \
+  --source-lock conductor/protocols/continuation-20261218-source-lock.json \
+  --source-root ../descriptive-sources --scope national \
+  --health-receipt ../health-national/receipt.json \
+  --expected-health-sha256 REVIEWED_NATIONAL_HEALTH_RECEIPT_SHA256 \
+  --regional-receipt ../equity-fnq/receipt.json \
+  --expected-regional-sha256 REVIEWED_FNQ_EQUITY_RECEIPT_SHA256 \
+  --output ../equity-national
+```
+
+National execution checks a successful FNQ receipt, the separate trusted hash,
+current producer/validator/health source identities, exact six-SA3 support and
+all six output files with their hashes and byte counts. Existing output paths
+are refused. The supplement performs no network calls. This is a Python tabular
+qualification; it does not replace the native `dhe` manifest, sandbox or spatial
+runtime qualification.
+
+## Outputs and accepted result
+
+Each immutable output directory contains `seifa_profiles.csv`,
+`adii_geographic_context.csv`, `health_seifa_profiles.csv`,
+`health_linkage_exclusions.csv`, `summary.json`, `report.md` and `receipt.json`.
+The [qualification](../conductor/verification/continuation-20261218/description/qualification.json)
+binds the accepted code and executed regional/national receipts.
+
+FNQ has 24 latest all-person health profiles, six areas and 286,008 usual
+residents, including 1,713 without scored SA1 support. National execution has
+1,360 profiles across 340 areas and no join exclusions. Forty-three health cells
+remain missing with their source status; profile count is not a count of numeric
+rates. Twelve rows retain the
+three reviewed name differences, once for each of four health outcomes.
+
+The national SA3 population sum is 25,369,716 against the separately published
+25,422,629. The difference of 52,913 is unresolved and is not allocated to areas.
+The scored population agrees exactly at 25,249,743; the discrepancy is entirely
+in the excluded/unscored totals, 119,973 across SA3s versus 172,886 nationally.
+General source caveats do not establish the cause of this particular difference.
+
+IRSD below 900 is a prespecified distribution summary over scored SA1 populations,
+not a population quintile or an individual attribute. Health rates retain their
+publisher denominators; Census populations never replace Medicare ERP. PPH
+standardised rates are not averaged or reconstructed from counts. Suppression
+and source status remain explicit.
+
+ADII Figure 1 contributes 44 scores across Australia, eight states/territories,
+capital cities and the rest of Australia. The 2025 report describes 2024
+collection. Its revised affordability measure is not compared with earlier
+releases. Figure 1 has no confidence intervals; differences computed from its
+rounded displayed values may differ from unrounded publisher calculations.
+
+## Causal and economic readiness
+
+```sh
+python -I -B tools/source_readiness.py --offline \
+  --source-lock conductor/protocols/continuation-20261218-source-lock.json \
+  --source-root ../descriptive-sources \
+  --study-protocol conductor/protocols/continuation-20261218-study-readiness.json
+```
+
+The current [readiness execution](../conductor/verification/continuation-20261218/readiness/execution.json)
+returns `not_estimable` for both studies and leaves effects, ICERs and QALYs null.
+Nine causal gates and eight economic gates record specific missing or insufficient
+evidence. Even a fully passed checklist returns eligibility for independent
+scientific review, never an automatically identified effect. Unit-cost and utility
+sources have not yet been selected or admitted. These gates do not block
+descriptive output.
+
+See the [current findings and remaining work](continuation-20261218.md) for
+interpretation, the full health results and the programme's outstanding evidence.

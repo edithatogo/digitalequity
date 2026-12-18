@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "status": "acquired_exact_bytes",
+  "analysis_performed": false,
+  "sources": [
+    {
+      "source_id": "ABS_SEIFA_SA3_2021",
+      "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+      "bytes": 399498,
+      "url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx",
+      "retrieved_at_utc": "2026-12-18T07:14:57.960332+00:00"
+    },
+    {
+      "source_id": "ABS_TERMS",
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "bytes": 98540,
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "retrieved_at_utc": "2026-12-18T07:15:01.384381+00:00"
+    },
+    {
+      "source_id": "ADII_2025",
+      "sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+      "bytes": 4946520,
+      "url": "https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf",
+      "retrieved_at_utc": "2026-12-18T07:15:06.335066+00:00"
+    }
+  ]
+}
