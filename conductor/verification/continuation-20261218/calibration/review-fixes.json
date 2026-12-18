@@ -1,0 +1,79 @@
+{
+  "schema_version": "0.1.0-draft",
+  "slice": "TRACK-13-PR-1",
+  "reviewed_revision": "6c5538ea45db66ac02bb68f3b01d87e4ef2236ee",
+  "prior_receipt_sha256": "ac1618578c2e7f4f77d2dc909e354caa9ffa697cf692f27796341b40629fc5d2",
+  "checked_utc": "2026-12-18T13:33:00.099608+00:00",
+  "python": "3.15.1",
+  "sha256": {
+    "tools/calibration_protocol.py": "75c3119c4bc18273ca491082b09a3990f3c57fca4d29538d816b9790a91f400a",
+    "tests/test_calibration_protocol.py": "8eb0b98989c8b7bf91fb9007c8c549eb2ca687ff16886c62bf37162bb7d7de7b",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "docs/calibration-protocol.md": "d2d775b2d33b5129b83a36358d995e62f049164dda496fa8455929c2ef9d9866",
+    "conductor/tracks/track_13_empirical_calibration_20261218/spec.md": "f3ad74fec7d1050e46ed738db02d300479cbf381592442cfc60600e0c90829c9"
+  },
+  "findings": [
+    {
+      "severity": "high",
+      "location": "tools/calibration_protocol.py L59-81 at reviewed revision",
+      "finding": "Parsing and verification used distinct file reads. Replacing and restoring the input could introduce unverified content.",
+      "fix": "Parse a single immutable digest-checked snapshot for each JSON source."
+    },
+    {
+      "severity": "high",
+      "location": "tools/calibration_protocol.py L160-198 at reviewed revision",
+      "finding": "An instrument could change class, and repeated sites or routes could be assigned conflicting blocks or clusters within one partition.",
+      "fix": "Require stable repeated identities and separate distinct support counts from visit counts in synthetic checks."
+    },
+    {
+      "severity": "medium",
+      "location": "tools/calibration_protocol.py L202-230 at reviewed revision",
+      "finding": "A replacement plan in a rebuilt packet could be internally consistent without matching the pre-collection allocation.",
+      "fix": "Compare a separately supplied prospective plan digest. Disclose missing corroboration. A match alone cannot prove chronology."
+    }
+  ],
+  "checks": {
+    "command": ".venv/bin/python -I -B tests/test_calibration_protocol.py",
+    "base_passed": 23,
+    "first_expanded_run": "2 failures and 5 errors before fixes",
+    "passed": 28,
+    "failed": 0,
+    "skipped": 0
+  },
+  "missing": {
+    "command": ".venv/bin/python -I -B tools/calibration_protocol.py --offline",
+    "stdout_sha256": "790bce06391a46ba2857f74e068151631e0bbdac16bee511e111d0cf89ec4d44",
+    "result": {
+      "assessment_status": "scenario_only",
+      "baseline_comparison": null,
+      "calibrated_score": null,
+      "evidence_status": "missing",
+      "fit_authorised": false,
+      "heldout_accuracy": null,
+      "null_reason": "no_independent_empirical_validation",
+      "prior_plan_digest_matched": false,
+      "schema_version": "0.1.0-draft",
+      "validated_travel_seconds": null
+    }
+  },
+  "synthetic_replays": {
+    "mobile": {
+      "builder": "setUp then add_repeat()",
+      "command": ".venv/bin/python -I -B tools/calibration_protocol.py --offline --source-lock lock --source-root . --expected-sha256 LOCK_SHA --expected-plan-sha256 PLAN_SHA",
+      "lock_sha256": "bf5988dd00e7224cb4b4a7f11242398de3fb1c11e21e813154b88c4a61226d6b",
+      "plan_sha256": "019d1aaea69e4b573ebe451915b85ff1c80c7749b5bbd2d6811ff11159080f47",
+      "stdout_sha256": "a075a7f504f26f4eb846952d2566bf1dd48f04ebb7515d050bfdd5161fe5f638",
+      "exit": 0
+    },
+    "travel": {
+      "builder": "setUp then travel()",
+      "command": ".venv/bin/python -I -B tools/calibration_protocol.py --offline --source-lock lock --source-root . --expected-sha256 LOCK_SHA --expected-plan-sha256 PLAN_SHA",
+      "lock_sha256": "b7816b55395daa263938f416d88a6f8c6101304d4887ed7efad41e75ec9709b6",
+      "plan_sha256": "040a6a3e89babbade3a9fe419d8becbcba32424fd66ea0aa4b90ed64da2684ec",
+      "stdout_sha256": "2431fc361ee3197e725cd64c6540cb3cc3bd6a0f74ecc697d21d76480ce6400d",
+      "exit": 0
+    }
+  },
+  "status": "offline_review_fixes_passed",
+  "limits": "No field observations, geographical independence, minimum sample support, baseline comparison, accuracy, fitting or release established. PR-2 and PR-3 remain blocked."
+}

@@ -3,6 +3,8 @@
 """Check a prospective calibration packet offline. Never fit or release scores."""
 
 import argparse
+from dataclasses import dataclass
+import hashlib
 from datetime import datetime, timedelta
 import json
 import math
@@ -11,10 +13,10 @@ import re
 import sys
 
 if __package__:
-    from .source_readiness import sha256, strict_json, verify_sources
+    from .source_readiness import strict_json, verify_sources
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parent))
-    from source_readiness import sha256, strict_json, verify_sources
+    from source_readiness import strict_json, verify_sources
 
 
 VERSION = "0.1.0-draft"
@@ -56,11 +58,25 @@ def timestamp(value):
         raise Refusal("invalid window timestamp") from None
 
 
-def read_packet(lock_path, root, digest):
-    require(lock_path.is_file() and not lock_path.is_symlink() and sha256(lock_path) == digest,
-            "untrusted source lock")
-    lock = strict_json(lock_path)
-    require(sha256(lock_path) == digest, "changed source lock")
+@dataclass(frozen=True)
+class JsonSnapshot:
+    """Supply the shared strict reader with the exact bytes that were hashed."""
+
+    raw: bytes
+
+    def read_text(self):
+        return self.raw.decode("utf-8")
+
+
+def read_verified(path, digest, reason):
+    require(path.is_file() and not path.is_symlink(), reason)
+    snapshot = JsonSnapshot(path.read_bytes())
+    require(hashlib.sha256(snapshot.raw).hexdigest() == digest, reason)
+    return strict_json(snapshot)
+
+
+def read_packet(lock_path, root, digest, prior_plan_digest=None):
+    lock = read_verified(lock_path, digest, "untrusted source lock")
     try:
         verify_sources(lock, root)
     except (OSError, ValueError):
@@ -72,11 +88,12 @@ def read_packet(lock_path, root, digest):
     require(len({entry["sha256"] for entry in entries.values()}) == 4,
             "terms and source bytes must be distinct")
 
+    if prior_plan_digest is not None:
+        require(entries["plan"]["sha256"] == prior_plan_digest, "prior plan digest differs")
+
     def load(name):
-        path = root / entries[name]["path"]
-        record = strict_json(path)
-        require(sha256(path) == entries[name]["sha256"], "changed source bytes")
-        return record
+        entry = entries[name]
+        return read_verified(root / entry["path"], entry["sha256"], "changed source bytes")
 
     plan = load("plan")
     review = load("governance")
@@ -157,6 +174,31 @@ def check_pairs(pairs, tolerance, counts):
         counts[group] += 1
 
 
+def repeat_support(rows, windows, location):
+    """Check stable identities. A count of distinct labels never proves independence."""
+    fields = {"observed_blocks": "block", "clusters": "cluster",
+              "instruments": "instrument_token", "sites_or_routes": location}
+    distinct = {group: {name: set() for name in fields} for group in ("training", "holdout")}
+    instruments, locations = {}, {}
+    for row in rows:
+        device = row["instrument_token"].casefold()
+        instrument_class = row["instrument_class"].casefold()
+        require(instruments.setdefault(device, instrument_class) == instrument_class,
+                "inconsistent repeated instrument class")
+        block = row["block"].casefold()
+        context = (block, row["cluster"].casefold())
+        require(locations.setdefault(row[location].casefold(), context) == context,
+                "inconsistent repeated site or route assignment")
+        group = windows[block][0]
+        for name, key in fields.items():
+            distinct[group][name].add(row[key].casefold())
+    return {
+        group: {"allocated_blocks": sum(assignment[0] == group for assignment in windows.values()),
+                **{name: len(values) for name, values in sections.items()}}
+        for group, sections in distinct.items()
+    }
+
+
 def check_rows(plan, data):
     windows = partitions(plan)
     fields(data, {"study", "family", "kind", "rows"})
@@ -196,7 +238,7 @@ def check_rows(plan, data):
         for previous, current in zip(intervals, intervals[1:]):
             require(previous[1] <= current[0],
                     "overlapping mobile episodes" if mobile else "overlapping travel observations")
-    return counts
+    return counts, repeat_support(data["rows"], windows, "site" if mobile else "route")
 
 
 def main():
@@ -205,25 +247,30 @@ def main():
     parser.add_argument("--source-lock", type=Path)
     parser.add_argument("--source-root", type=Path)
     parser.add_argument("--expected-sha256")
+    parser.add_argument("--expected-plan-sha256",
+                        help="expected plan digest retained before collection")
     args = parser.parse_args()
     output = {"schema_version": VERSION, "evidence_status": "missing",
               "assessment_status": "scenario_only", "fit_authorised": False,
               "calibrated_score": None, "validated_travel_seconds": None,
+              "heldout_accuracy": None, "baseline_comparison": None,
+              "prior_plan_digest_matched": False,
               "null_reason": "no_independent_empirical_validation"}
     inputs = (args.source_lock, args.source_root, args.expected_sha256)
-    if any(item is not None for item in inputs):
+    if args.expected_plan_sha256 is not None or any(item is not None for item in inputs):
         if not all(inputs):
             parser.error("supply the lock, source root and expected digest together")
         try:
-            plan, data = read_packet(*inputs)
-            counts = check_rows(plan, data)
+            plan, data = read_packet(*inputs, prior_plan_digest=args.expected_plan_sha256)
+            counts, support = check_rows(plan, data)
         except Refusal as exc:
             parser.error(str(exc))
         except (OSError, ValueError, OverflowError, RecursionError):
             parser.error("unreadable input or invalid JSON fields")
+        output["prior_plan_digest_matched"] = args.expected_plan_sha256 is not None
         status = "requires_review"
         if data["kind"] == "synthetic":
-            output["units"] = counts
+            output.update(units=counts, support=support)
             status = "synthetic_checked"
         output.update(family=plan["family"], source_lock_sha256=args.expected_sha256,
                       evidence_status=status if all(counts.values()) else "incomplete")

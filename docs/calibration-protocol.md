@@ -9,11 +9,14 @@ From the repository root with the qualified local interpreter, run the first com
 ```sh
 .venv/bin/python -I -B tools/calibration_protocol.py --offline
 .venv/bin/python -I -B tools/calibration_protocol.py --offline \
-    --source-root "$SOURCE_ROOT" --source-lock "$LOCK" --expected-sha256 "$TRUSTED_SHA256"
+    --source-root "$SOURCE_ROOT" --source-lock "$LOCK" --expected-sha256 "$TRUSTED_SHA256" \
+    --expected-plan-sha256 "$PRECOLLECTION_PLAN_SHA256"
 .venv/bin/python -I -B tests/test_calibration_protocol.py
 ```
 
 Keep source bytes and outputs outside Git. Obtain the expected lock digest from the retained admission record independently of the candidate files. Do not regenerate it to clear a failed check. The command reads local files only and writes one JSON summary to standard output. See the [test packet builder](../tests/test_calibration_protocol.py) for the complete input shapes and known answers.
+
+A packet assembled after collection can contain a revised split. Supply the optional `--expected-plan-sha256` from a separate pre-collection record to compare the exact plan bytes with that earlier decision. A mismatch rejects the packet even if its replacement lock and governance record agree. Without that earlier digest the checker reports `prior_plan_digest_matched=false`. A match cannot establish when the earlier record was created. The checker parses each JSON object from the exact bytes it hashed.
 
 ## Source and governance checks
 
@@ -42,6 +45,10 @@ Use `method=observed_trip`. Record directed origin-destination `route`, travel `
 ## Holdouts and stopping rules
 
 Freeze the block allocation by training start. Training runs from training start until holdout start. Validation runs from holdout start until holdout end. Both windows include the start and exclude the end. Require disjoint, nonempty block lists. Both members of a pair and both ends of a journey must fall inside the assigned window. Prohibit repeated instrument-time episodes. Block, cluster, instrument and site or route identities are checked case-insensitively across partitions. Resolve aliases, adjacent sites and shared corridors into common clusters before assigning blocks. Undetected aliases or geographic overlap invalidate independence. Repeated units within a partition do not imply independent samples.
+
+Repeated visits must preserve the instrument class for each instrument token. Each site or directed route has one frozen block and repeated-sampling cluster, including across visits that use different instruments. Resolve conflicting assignments against the source before using the packet. Keep the original route identity when a journey crosses a block boundary.
+
+For synthetic packets, `units` counts pairs or trips and `support` separately counts allocated and observed blocks, distinct clusters, instruments and sites or routes in each partition. Partial block coverage stays visible. Distinct labels cannot establish sample independence. Observed packets expose neither counts nor identifiers. The outputs `heldout_accuracy` and `baseline_comparison` remain null regardless of the split and prior digest check.
 
 The command refuses malformed or ineligible packets with exit 2 and no summary. With exit 0 it reports `missing` without a packet, `incomplete` if either partition lacks units, `synthetic_checked` for complete fixtures and `requires_review` for complete observed packets. Only synthetic summaries expose counts. All states keep `fit_authorised=false`, `assessment_status=scenario_only` and both score and validated travel fields null.
 

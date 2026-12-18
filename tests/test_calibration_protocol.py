@@ -8,9 +8,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOL = ROOT / "tools/calibration_protocol.py"
+sys.path.insert(0, str(TOOL.parent))
+import calibration_protocol as protocol
 
 
 class CalibrationProtocolTests(unittest.TestCase):
@@ -94,10 +97,10 @@ class CalibrationProtocolTests(unittest.TestCase):
         (self.root / "lock").write_bytes(lock)
         return hashlib.sha256(lock).hexdigest()
 
-    def run_locked(self, digest):
+    def run_locked(self, digest, *extra):
         return subprocess.run([sys.executable, "-I", "-B", str(TOOL), "--offline",
                                "--source-lock", "lock", "--expected-sha256", digest,
-                               "--source-root", "."], cwd=self.root, capture_output=True,
+                               "--source-root", ".", *extra], cwd=self.root, capture_output=True,
                               text=True, check=False)
 
     def accepted(self, **kwargs):
@@ -286,10 +289,81 @@ class CalibrationProtocolTests(unittest.TestCase):
         self.assertNotIn("sensitive", result.stderr)
         self.assertNotIn("Traceback", result.stderr)
 
+    def test_replacing_packet_around_parse_cannot_bypass_trusted_digest(self):
+        digest = self.lock()
+        original = protocol.strict_json
+        # Replace a file only during parsing, then restore it before any later hash.
+        # The consumed JSON must be the exact bytes the trust check covered.
+        for key in ("data", "lock"):
+            path = self.root / key
+            retained = path.read_bytes()
+
+            def replace_during_read(value):
+                path.write_bytes(b'{"untrusted":true}')
+                try:
+                    return original(value)
+                finally:
+                    path.write_bytes(retained)
+
+            with self.subTest(key=key), patch.object(protocol, "strict_json", replace_during_read):
+                _, data = protocol.read_packet(self.root / "lock", self.root, digest)
+                self.assertEqual(data["rows"], self.rows)
+
+    def test_prior_plan_digest_blocks_a_relocked_split(self):
+        digest = self.lock()
+        pinned = hashlib.sha256((self.root / "plan").read_bytes()).hexdigest()
+        base = json.loads(self.run_locked(digest).stdout)
+        self.assertFalse(base["prior_plan_digest_matched"])
+        verified = self.run_locked(digest, "--expected-plan-sha256", pinned)
+        self.assertEqual(verified.returncode, 0, verified.stderr)
+        self.assertTrue(json.loads(verified.stdout)["prior_plan_digest_matched"])
+        self.plan["holdout_start"] = "2026-02-28T00:00:00Z"
+        changed = self.run_locked(self.lock(), "--expected-plan-sha256", pinned)
+        self.assertEqual(changed.returncode, 2)
+        self.assertIn("prior plan", changed.stderr)
+        self.assertEqual(changed.stdout, "")
+
+    def add_repeat(self):
+        for row in self.rows[2:4]:
+            self.rows.append(dict(row, id="repeat-" + row["id"], pair="repeat",
+                                  at=row["at"].replace("03-01", "03-02")))
+
+    def test_repeat_visits_do_not_inflate_distinct_support(self):
+        self.add_repeat()
+        self.plan["holdout_blocks"].append("unobserved")
+        check = self.accepted()
+        self.assertEqual(check["units"]["holdout"], 2)
+        self.assertEqual(check["support"]["holdout"],
+                         {"allocated_blocks": 2, "observed_blocks": 1,
+                          "clusters": 1, "instruments": 1, "sites_or_routes": 1})
+        self.assertIsNone(check["heldout_accuracy"])
+        self.assertIsNone(check["baseline_comparison"])
+        self.assertEqual(check["assessment_status"], "scenario_only")
+
+    def test_repeated_site_and_instrument_cannot_change_identity_context(self):
+        self.add_repeat()
+        for key in ("instrument_class", "cluster"):
+            previous = self.rows[-1][key]
+            for row in self.rows[-2:]:
+                row[key] = "changed"
+            self.refuses("inconsistent repeated")
+            for row in self.rows[-2:]:
+                row[key] = previous
+
+    def test_route_reassignment_under_new_token_case_is_detected(self):
+        self.travel()
+        self.plan["holdout_blocks"].append("further-east")
+        self.rows.append(dict(self.rows[-1], id="new", route="R1", block="further-east",
+                              instrument_token="new-instrument"))
+        self.refuses("inconsistent repeated")
+
     def test_observed_packet_never_discloses_counts_or_device_tokens(self):
         summary = self.accepted(source_kind="observed")
         self.assertEqual(summary["evidence_status"], "requires_review")
         self.assertNotIn("units", summary)
+        self.assertNotIn("support", summary)
+        self.assertIsNone(summary["heldout_accuracy"])
+        self.assertIsNone(summary["baseline_comparison"])
 
 
 if __name__ == "__main__":
