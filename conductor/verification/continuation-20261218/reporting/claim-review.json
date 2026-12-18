@@ -51,11 +51,14 @@
       "status": "not_estimable"
     },
     "description": {
+      "both_missing": 8,
       "digital_health_pairs": 0,
+      "fnq_health_irsd_pairs": 24,
       "health_irsd_pair_bounds": [
         1309,
         1317
       ],
+      "health_irsd_pairs": 1317,
       "limit": "Profile cells may be missing. Report digital context at published geography only.",
       "missing_health_cells": 43,
       "population_gap": 52913,
@@ -152,6 +155,10 @@
       "path": "conductor/verification/track-08-20261218/outage-execution.json",
       "sha256": "92a0e536140eab44a9b0815b60eb32cd7c3bcef73c814e12aea98fb4a2b8303d"
     },
+    "overlap": {
+      "path": "conductor/verification/continuation-20261218/description/health-irsd-overlap.json",
+      "sha256": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4"
+    },
     "package": {
       "path": "conductor/verification/continuation-20261218/reporting/evidence-package.json",
       "sha256": "083ed6dff71312c42a29cde260d526287a733d3b1320aaf3a0339e8ece220627"
@@ -205,5 +212,5 @@
       "task": "Obtain explicit approval for any upload, submission or DOI after the preceding reviews."
     }
   ],
-  "schema": "digitalequity.publication-review.v1"
+  "schema": "digitalequity.publication-review.v2"
 }

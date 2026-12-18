@@ -11,7 +11,7 @@ from source_readiness import sha256, strict_json, study_readiness
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCK = "conductor/protocols/publication-review-20261218.json"
-REVIEWED_LOCK = "32bac3b9ddcc9c586d7768f6e91ba2da1edc6641f1c3d2a0be2ecde0f02db16d"
+REVIEWED_LOCK = "5b26a51b653bc60a90f256263331f77918a71c072935554f584e8327f010c615"
 V = "conductor/verification/"
 C = V + "continuation-20261218/"
 INPUTS = {
@@ -24,6 +24,7 @@ INPUTS = {
     "national": C + "description/national-execution.json",
     "protocol": "conductor/protocols/continuation-20261218-study-readiness.json",
     "study": C + "readiness/execution.json",
+    "overlap": C + "description/health-irsd-overlap.json",
     "join": C + "description/join-audit.json",
     "package": C + "reporting/evidence-package.json",
 }
@@ -105,6 +106,31 @@ def assess(root):
     unsupported = national["sa3_without_scored_support"] * join["health_cells_per_sa3"]
     bounds = [max(0, cells - missing - unsupported), cells - max(missing, unsupported)]
     require(national["health_irsd_pair_bounds"] == bounds, "invalid pair bounds")
+    overlap = data["overlap"]
+    require_values(overlap, status="exact_observation_and_profile_hashes_matched",
+                   causal_effect=None, digital_health_association=None)
+    for role in ("join", "regional", "national", "regional_health", "health"):
+        require(overlap["receipt_sha256"][INPUTS[role].removeprefix(C)] == pins[role]["sha256"],
+                "overlap receipt mismatch")
+    for region, profile, health in (("fnq", "regional", "regional_health"),
+                                    ("national", "national", "health")):
+        scope = overlap["scopes"][region]
+        profiles = {entry["path"]: entry["sha256"] for entry in data[profile]["outputs"]}
+        require_values(scope, observations_sha256=data[health]["outputs"]["observations.csv"]["sha256"],
+                       health_seifa_sha256=profiles["health_seifa_profiles.csv"],
+                       seifa_sha256=profiles["seifa_profiles.csv"])
+    local = overlap["scopes"]["fnq"]
+    require_values(local, profile_cells=24, health_missing=0, irsd_missing=0, both_missing=0,
+                   both_available=24, native_sa3s=6)
+    exact = overlap["scopes"]["national"]
+    require_values(exact, profile_cells=cells, health_missing=missing, irsd_missing=unsupported,
+                   prior_bounds=bounds, native_sa3s=summary["native_sa3_count"])
+    shared = exact["both_missing"]
+    require(type(shared) is int and 0 <= shared <= min(missing, unsupported),
+            "invalid overlap of missing cells")
+    pairs = cells - missing - unsupported + shared
+    require(bounds[0] <= pairs <= bounds[1], "overlap outside reviewed bounds")
+    require_values(exact, both_available=pairs)
     # Candidate files and their candidate manifest cannot vouch for one another.
     require(sha256(root / LOCK) == REVIEWED_LOCK, "unreviewed inventory digest")
 
@@ -118,6 +144,8 @@ def assess(root):
                         "profile_cells": summary["health_seifa_observations"], "selected": selected,
                         "scored": scored, "unscored": unscored, "published": published,
                         "population_gap": published - selected,
+                        "health_irsd_pairs": pairs, "both_missing": shared,
+                        "fnq_health_irsd_pairs": local["both_available"],
                         "health_irsd_pair_bounds": bounds, "missing_health_cells": missing,
                         "digital_health_pairs": national["digital_health_pairs"],
                         "rejected_same_labels": national["same_label_different_support_sa3s"],
@@ -134,7 +162,7 @@ def assess(root):
         ("scientific", "Review the denominator gap, timing, comparators, unmeasured costs and identification."),
         ("release", "Obtain explicit approval for any upload, submission or DOI after the preceding reviews."),
     ]
-    return {"schema": "digitalequity.publication-review.v1", "inputs": pins, "claims": claims,
+    return {"schema": "digitalequity.publication-review.v2", "inputs": pins, "claims": claims,
             "reviews": [{"role": role, "task": task, "status": "pending"} for role, task in reviews],
             "release_authorised": False}
 

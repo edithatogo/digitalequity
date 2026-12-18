@@ -35,6 +35,9 @@ class PublicationReviewTests(unittest.TestCase):
         result = review.assess(self.root)
         self.assertFalse(result["release_authorised"])
         self.assertEqual(result["claims"]["description"]["health_irsd_pair_bounds"], [1309, 1317])
+        self.assertEqual(result["claims"]["description"]["health_irsd_pairs"], 1317)
+        self.assertEqual(result["claims"]["description"]["both_missing"], 8)
+        self.assertEqual(result["claims"]["description"]["fnq_health_irsd_pairs"], 24)
         retained = review.ROOT / review.C / "reporting/claim-review.json"
         self.assertEqual(json.loads(retained.read_bytes()), result)
         self.assertEqual(result["claims"]["description"]["status"], "review_only")
@@ -48,6 +51,21 @@ class PublicationReviewTests(unittest.TestCase):
         self.assertEqual(set(result["inputs"]), set(review.INPUTS))
         self.assertNotIn("/workspace/", json.dumps(result))
         self.assertTrue(all(item["status"] == "pending" for item in result["reviews"]))
+
+    def test_repinned_overlap_must_reconcile_with_prior_diagnostics(self):
+        for keys, value in (
+                (["scopes", "national", "both_missing"], 9),
+                (["scopes", "national", "both_available"], 1316),
+                (["scopes", "national", "irsd_missing"], True),
+                (["scopes", "fnq", "both_available"], 23),
+                (["receipt_sha256", "description/join-audit.json"], "0" * 64),
+                (["digital_health_association"], 0)):
+            with self.subTest(keys=keys):
+                self.change("overlap", keys, value)
+                with self.assertRaisesRegex(ValueError, "overlap|review required"):
+                    review.assess(self.root)
+                for rel in (review.LOCK, review.INPUTS["overlap"]):
+                    shutil.copyfile(review.ROOT / rel, self.root / rel)
 
     def test_stale_and_incomplete_input_sets(self):
         self.change("package", ["retained_files"], 0, repin=False)

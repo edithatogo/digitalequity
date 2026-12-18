@@ -42,5 +42,9 @@
   "join": {
     "path": "conductor/verification/continuation-20261218/description/join-audit.json",
     "sha256": "ffb71563c7816a732dd98a6a3314949a4ee95e783146777581509f59c009cd6e"
+  },
+  "overlap": {
+    "path": "conductor/verification/continuation-20261218/description/health-irsd-overlap.json",
+    "sha256": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4"
   }
 }
