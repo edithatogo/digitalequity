@@ -38,11 +38,12 @@ CONTRACT_TESTS = (
     "test_corridor_contracts.py", "test_disaster_contracts.py", "test_indoor_contracts.py",
     "test_indoor_report_oracles.py", "test_outcomes_contracts.py",
     "test_mbsp_inventory_acquisition.py", "test_mbsp_inventory_verification.py",
-    "test_medicare_source_extract.py",
+    "test_medicare_source_extract.py", "test_workflow_contracts.py",
 )
 CONTINUATION_TESTS = (
     "test_source_readiness.py", "test_intervention_history.py",
     "test_health_descriptive.py", "test_regional_equity.py",
+    "test_seifa_reconciliation.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.

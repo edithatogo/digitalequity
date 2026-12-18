@@ -25,7 +25,7 @@ software workflows also accept manual dispatch and merge-group checks.
 
 The producer's Rust starter uses a generic `make verify`; its reusable Rust CI
 uses different toolchain/build defaults. This consumer keeps Rust 1.100.1,
-locked/offline Cargo operations, the eleven independent Python suites, three
+locked/offline Cargo operations, the explicit Python contract suites, three
 Rust parity drivers and the qualified numerical environment. Its small local
 harness adapts those commands to the central receipt contract. The unchanged
 schema is retained under [tools/standards](../tools/standards/README.md), with
