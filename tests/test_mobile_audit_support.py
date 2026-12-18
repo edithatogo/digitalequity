@@ -42,6 +42,15 @@ class AuditSupportTests(unittest.TestCase):
             self.assertEqual(result["conflicting_or_unresolved"], 1)
             self.assertEqual(result["status"], "support_disagreement")
 
+    def test_mixed_releases_cannot_augment_the_survey_denominator(self):
+        for label in ("aligned", "unknown", "nonaligned"):
+            frame = [key() | {"category": "nonaligned"},
+                     key("r2", release="edition-2") | {"category": label}]
+            with self.subTest(label=label), self.assertRaisesRegex(ValueError, "release"):
+                compare_support([key()], frame)
+        with self.assertRaisesRegex(ValueError, "release"):
+            compare_support([key(), key("r2", release="edition-2")])
+
     def test_refuse_empty_malformed_duplicated_or_unmapped(self):
         row = key() | {"category": "nonaligned"}
         for selected, frame in [([], None), ([key()], []), ([key(), key()], None),

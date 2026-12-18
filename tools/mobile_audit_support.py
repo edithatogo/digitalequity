@@ -29,6 +29,8 @@ def _index(rows: list[dict], *, classified: bool) -> dict:
         if label not in CATEGORIES:
             raise ValueError("unmapped survey classification")
         values[key] = label
+    if len({key[0] for key in values}) != 1:
+        raise ValueError("a survey frame or case list must describe one release")
     return values
 
 
