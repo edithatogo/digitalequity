@@ -47,7 +47,7 @@ Prepare disclosure and community/scientific review worklist. External dataset up
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
 - [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
@@ -56,15 +56,25 @@ Run `.venv/bin/python -I -B tools/publication_readiness.py` and compare the resu
 [the retained worklist](../../verification/continuation-20261218/reporting/claim-review.json).
 The [reviewed manifest](../../protocols/publication-review-20261218.json) binds the regional
 and national receipts, missing support, timing and study limits. Updating the evidence
-requires reviewing the manifest digest in the tool. Five tests include repinned input,
+requires reviewing the manifest digest in the tool. Six tests include repinned input,
 geography, timing, analytical permission and null-estimate refusals. Independent review
 found that a replacement manifest could attest to itself. The tool now requires the
 reviewed digest as well as the cross-file checks.
 
-**Publication readiness remains active.** Scientific and relevant community interpretation, disclosure review and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred.
+**Disclosure preparation passed. Release remains on hold.** Scientific and relevant community interpretation, disclosure review and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred.
 
 Evidence: [current receipts](../../verification/continuation-20261218/reporting/).
 
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Bind the exact pair counts to both the raw replay and the reviewed summaries in `tools/publication_readiness.py`. The summary interval alone no longer describes the evidence. (7634f36)
+
+### Review report — 18 December 2026
+
+Version 2 of the [worklist](../../verification/continuation-20261218/reporting/claim-review.json) kept the 11 earlier input digests and added the overlap receipt. The original edition is preserved in commit 6c5538e. Independent review reconciled 12 inputs, six nested receipts and both profile sets. Six tests passed after seven initial errors. A clean replay matched byte for byte.
+
+Pass preparation only. The package is unchanged. Disclosure, rights, community, scientific and release reviews are still pending. No sharing, DOI or submission is authorised.
