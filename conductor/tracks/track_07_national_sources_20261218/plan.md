@@ -95,3 +95,15 @@ keep the following requirements explicit.
 - [!] Independently review the complete national slice after both sources pass and reconcile the archive.
 
 Keep this track open for those two sources. Independent descriptive work may use the accepted receipts.
+
+## Phase: Review Fixes
+
+- [x] Reject mixed survey releases in `tools/mobile_audit_support.py` at the release index. High risk of inflating the survey denominator. (36939c5)
+
+### Review report — 18 December 2026
+
+Four mixed-release cases reproduced the error before the fix. All five tests in `tests/test_mobile_audit_support.py` passed after the fix. Each input must cover one release and case keys must still belong to the surveyed frame.
+
+The [ACCC 2026 report](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026) describes the 31 January inventory, before the 30 June mapping change. It cannot establish coverage under the later standard. The [audit route plans](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage) and [non-alignment cases](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments) provide neither the complete observed frame nor an all-road denominator.
+
+Keep open pending the permitted full survey and compatible carrier tiers. No new source or rights admitted.
