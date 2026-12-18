@@ -104,17 +104,19 @@ Prerequisites: TRACK-15-PR-2.
 
 Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.
 
-- [ ] Define/check source, method and failure invariants with meaningful fixtures.
-- [ ] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
 - [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
 - [ ] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
 
-**Distribution qualification remains planned.** Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.
-
-Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
+**Distribution verification is active.** Project-owned code uses Apache-2.0. Use the
+[replay instructions](../../../docs/verification.md#retained-binary-verification).
+Require the original source revision and a separately stored build digest. Qualification
+for an operating system does not carry over to other platforms or to GDAL, PROJ,
+DuckDB or OSRM. Native evidence, hosted checks and community defaults remain separate.
 
 ## Compatibility and rollback
 

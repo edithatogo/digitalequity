@@ -1716,15 +1716,16 @@
       "id": "DEA_WATER_LANDSAT",
       "title": "DEA Water Observations Landsat Collection 3",
       "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/",
-      "access": "Public metadata/download links; no raster acquired",
+      "access": "Public download. One final scene for path 095 row 072 acquired locally.",
       "license": "CC-BY-4.0",
       "cadence": "Daily processing; 16 August 1986-present",
       "spatial_unit": "30 m raster, multiple native UTM zones",
       "limitations": "Wet/dry/invalid differ. Cloud/no-data is not dry. Not flood depth, closure or asset failure.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "reviewed_date": "2026-12-18",
+      "verification_scope": "One Landsat 9 scene profiled with independent pixel counts. No regional release admitted.",
       "track_ids": [
-        "TRACK-04"
+        "TRACK-04",
+        "TRACK-12"
       ]
     },
     {

@@ -116,3 +116,22 @@ Run the automation and contracts profiles and compare both managed files
 against the producer with `--check`. The [operating guide](repository-maintenance.md)
 describes evidence, permissions and commissioning. Revert the coherent
 integration commit for rollback and retain the earlier receipts.
+
+## Retained binary verification
+
+From a clean checkout, use the same revision and binary that passed the contracts
+profile. Set `CHECKS` to its fresh verification directory and `PACKAGE` to an
+unused external path. Save the printed digest separately with the review evidence.
+
+```sh
+.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir "$PACKAGE" \
+  --indoor-receipt "$CHECKS/qualified-indoor-contracts.json"
+.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir "$PACKAGE" \
+  --verify-sha256 "$RETAINED_DIGEST"
+```
+
+The second command reads the package without executing it. It checks the build
+receipt against the independently retained digest, the exact checkout, Cargo lock,
+binary, indoor parity and project licence. It rejects indirect or additional members.
+A digest from the candidate package alone cannot establish origin. Keep the platform,
+contract-run evidence and any spatial runtime evidence with the verification record.

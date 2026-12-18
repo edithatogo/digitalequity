@@ -27,6 +27,7 @@
     "Dependency/community controls requiring unavailable owner choices are recorded honestly."
   ],
   "active_slices": [
+    "TRACK-15-PR-3",
     "TRACK-15-PR-5"
   ],
   "completed_slices": [
@@ -36,8 +37,8 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.",
-    "Observe a natural scheduled run; owner code-licence choice and effective required-check/community enforcement remain open."
+    "The distribution tool binds the tested binary to the source tree, parity, Apache-2.0 text and a separate receipt digest. Platform-specific execution and spatial runtime acceptance remain separate.",
+    "Observe a natural scheduled run and verify effective required checks and community defaults."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",

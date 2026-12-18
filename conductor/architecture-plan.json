@@ -584,8 +584,8 @@
       "id": "TRACK-12",
       "conductor_track_id": "track_12_disaster_resilience_20261218",
       "title": "Observed disaster and emergency resilience extension",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "pr_ids": [
@@ -622,14 +622,15 @@
         "T04-F07",
         "T04-F08"
       ],
-      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work."
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/hazards/"
     },
     {
       "id": "TRACK-13",
       "conductor_track_id": "track_13_empirical_calibration_20261218",
       "title": "Empirical indoor, connectivity and travel calibration",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "pr_ids": [
@@ -661,7 +662,8 @@
         "T05-F04",
         "T03: denser/adaptive route sampling"
       ],
-      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work."
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/calibration/"
     },
     {
       "id": "TRACK-14",
@@ -1881,7 +1883,7 @@
       "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
-      "acceptance_note": "Exact ASGS2021 health/SEIFA joins preserve both names for three reviewed ABS truncations. No finer digital exposure, complete spatial-access denominator, linked digital-health association or composite score is available."
+      "acceptance_note": "The join audit retains 1,309 to 1,317 possible national health and IRSD pairs. All 102 matching area names fail the geography requirement. No native digital association admitted."
     },
     {
       "id": "TRACK-11-PR-1",
@@ -1955,7 +1957,7 @@
       "id": "TRACK-12-PR-1",
       "track_id": "TRACK-12",
       "title": "Hazard extension",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [],
       "track_dependencies": [
         "TRACK-03",
@@ -1978,8 +1980,8 @@
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Freely reusable flood/hazard products require exact release admission, temporal and nodata handling, spatial/native qualification and supported regional population. Defining this track does not implement those adapters."
+      "verification": "verification/continuation-20261218/hazards/",
+      "acceptance_note": "Two readers agree on one final DEA scene. Event and baseline windows, land and island support and regional exposure remain unqualified."
     },
     {
       "id": "TRACK-12-PR-2",
@@ -2037,7 +2039,7 @@
       "id": "TRACK-13-PR-1",
       "track_id": "TRACK-13",
       "title": "Evidence protocol",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [],
       "track_dependencies": [
         "TRACK-01",
@@ -2059,8 +2061,8 @@
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Specify paired indoor/outdoor measurements, verified upload/RTT, carrier/device/time metadata, reference travel observations, rights/consent and independent holdouts."
+      "verification": "verification/continuation-20261218/calibration/",
+      "acceptance_note": "Offline checks cover paired measurement timing, permissions, geography and holdout leakage. No empirical measurements or scores admitted."
     },
     {
       "id": "TRACK-13-PR-2",
@@ -2177,7 +2179,7 @@
       "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
       "verification": "verification/continuation-20261218/reporting/",
-      "acceptance_note": "Scientific and relevant community interpretation, disclosure review, code licence decision and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred."
+      "acceptance_note": "A frozen review worklist checks regional prerequisites, denominators and null estimates. Scientific, community, disclosure, publication rights and release decisions remain pending."
     },
     {
       "id": "TRACK-15-PR-1",
@@ -2221,7 +2223,7 @@
       "id": "TRACK-15-PR-3",
       "track_id": "TRACK-15",
       "title": "Distribution",
-      "status": "planned",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-15-PR-2"
       ],
@@ -2235,7 +2237,7 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "verification/continuation-20261218/maintenance/",
-      "acceptance_note": "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open."
+      "acceptance_note": "The distribution tool binds the tested binary to the source tree, parity, Apache-2.0 text and a separate receipt digest. Platform-specific execution and spatial runtime acceptance remain separate."
     },
     {
       "id": "TRACK-15-PR-4",

@@ -61,7 +61,7 @@ geography, timing, analytical permission and null-estimate refusals. Independent
 found that a replacement manifest could attest to itself. The tool now requires the
 reviewed digest as well as the cross-file checks.
 
-**Publication readiness remains active.** Scientific and relevant community interpretation, disclosure review, code licence decision and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred.
+**Publication readiness remains active.** Scientific and relevant community interpretation, disclosure review and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred.
 
 Evidence: [current receipts](../../verification/continuation-20261218/reporting/).
 
