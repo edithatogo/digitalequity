@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-18",
+  "track": "TRACK-07-PR-3",
+  "scope": "bounded workbook arithmetic reconciliation; not national spatial qualification",
+  "status": "passed_local_replay",
+  "inputs": [
+    {
+      "path": "seifa/sa3-population-distribution.xlsx",
+      "bytes": 399498,
+      "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+      "attribution": "Australian Bureau of Statistics, SEIFA 2021 SA3 population distributions",
+      "license": "CC BY 4.0; product exceptions retained; local analysis only"
+    },
+    {
+      "path": "seifa/copyright.html",
+      "bytes": 98540,
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575"
+    }
+  ],
+  "code_sha256": "e989c390729635556074602ea057a757c6e2cb58fd94d8e1e213ea3c6f4fb39d",
+  "tests_sha256": "5d3f39ba76c97a08c4d41e009aadb0d209f71df0223d7b875e4a395e00149a11",
+  "local_output_sha256": "5e7935785675ab7c202405b91f57854075e72525e86fa3c627022e76e043ec90",
+  "test_command": "python -I -B tests/test_seifa_reconciliation.py -v",
+  "replay_command": "python -I -B tools/seifa_reconciliation.py --offline --source-root <admitted-source-root>",
+  "tests_passed": 15,
+  "review": "self-review; review regression failures fixed; independent full-track review outstanding",
+  "fnq": {
+    "areas": 6,
+    "population": 286008,
+    "scored_irsd": 284295,
+    "unscored_irsd": 1713
+  },
+  "national": {
+    "areas": 340,
+    "published_total": 25422629,
+    "spatial_total": 25369716,
+    "unallocated_population": 52913,
+    "jurisdiction_residuals": [
+      11371,
+      9124,
+      14853,
+      3389,
+      8572,
+      1396,
+      3592,
+      605,
+      11
+    ],
+    "index_scored": [
+      25249743,
+      25249743,
+      25253181,
+      25256212
+    ],
+    "index_spatial_unscored": [
+      119973,
+      119973,
+      116535,
+      113504
+    ],
+    "index_published_unscored": [
+      172886,
+      172886,
+      169448,
+      166417
+    ],
+    "index_order": [
+      "IRSD",
+      "IRSAD",
+      "IER",
+      "IEO"
+    ],
+    "cause": null,
+    "allocation": false
+  },
+  "remaining": [
+    "national mesh block geometry/population allocation and crosswalk",
+    "local digital estimates",
+    "compatible carrier coverage",
+    "mobile audit asset and rights"
+  ]
+}
