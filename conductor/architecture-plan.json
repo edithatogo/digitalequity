@@ -473,8 +473,8 @@
       "id": "TRACK-09",
       "conductor_track_id": "track_09_health_atlas_20261218",
       "title": "Healthcare services, workforce and utilisation atlas",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "blocked",
+      "metadata_status": "blocked",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "pr_ids": [
@@ -1776,7 +1776,7 @@
       "id": "TRACK-09-PR-3",
       "track_id": "TRACK-09",
       "title": "Facilities and workforce",
-      "status": "planned",
+      "status": "blocked",
       "depends_on": [
         "TRACK-09-PR-2"
       ],
@@ -1795,8 +1795,8 @@
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
-      "verification": "verification/continuation-20261218/health/",
-      "acceptance_note": "Complete GP/pharmacy/urgent-care inventories, service capability, workforce denominators, modality-specific utilisation, PHIDU and further outcome releases still require source admission and native qualification."
+      "verification": "verification/track-09-20261218/",
+      "acceptance_note": "Preparation gate implemented and focused tests passed; no new source release or native admission. Complete facility inventories, workforce denominators, modality-specific utilisation, PHIDU and further outcomes remain evidence-blocked."
     },
     {
       "id": "TRACK-10-PR-1",

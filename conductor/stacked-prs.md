@@ -89,7 +89,7 @@ Authorised on 18 December 2026. Tracks 07, 08 and 09 are independent initial wor
 | TRACK-08-PR-3 | Outage validation | TRACK-08-PR-2 | blocked (qualifier reviewed; actual admission unresolved); [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
 | TRACK-09-PR-1 | Regional outcomes | TRACK-02, TRACK-06-MEDICARE | completed; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
 | TRACK-09-PR-2 | National description | TRACK-09-PR-1 | completed; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
-| TRACK-09-PR-3 | Facilities and workforce | TRACK-09-PR-2 | planned; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
+| TRACK-09-PR-3 | Facilities and workforce | TRACK-09-PR-2 | blocked; preparation gate verified; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
 | TRACK-10-PR-1 | Regional analysis | TRACK-07, TRACK-09 | completed; [bounded acceptance](./tracks/track_10_digital_health_description_20261218/plan.md) |
 | TRACK-10-PR-2 | National execution | TRACK-10-PR-1 | completed; [bounded acceptance](./tracks/track_10_digital_health_description_20261218/plan.md) |
 | TRACK-10-PR-3 | Compatible joins | TRACK-10-PR-2 | in_progress; [bounded acceptance](./tracks/track_10_digital_health_description_20261218/plan.md) |
