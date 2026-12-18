@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03, TRACK-04, TRACK-05 and TRACK-06 are in the [archive](./archive/index.md). TRACK-05 retains its qualified scenario-only outputs; TRACK-06 retains its qualified workflow and non-estimable public result in the archive; its [review](./verification/track-06-archive-review.json) and [follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md) preserve the remaining evidence requirements. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03, TRACK-04, TRACK-05 and TRACK-06, TRACK-10 are in the [archive](./archive/index.md). TRACK-05 retains its qualified scenario-only outputs; TRACK-06 retains its qualified workflow and non-estimable public result in the archive; its [review](./verification/track-06-archive-review.json) and [follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md) preserve the remaining evidence requirements. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -29,7 +29,6 @@ Tracks 07, 08 and 09 begin in parallel; Track 15 proceeds independently. Track 1
 - [!] **TRACK-07 — National source acquisition and geography support** — [specification and plan](./tracks/track_07_national_sources_20261218/index.md). [Public releases verified](../docs/track-07-digital-inclusion.md). Mobile audit and carrier inputs remain blocked.
 - [~] **TRACK-08 — Telecom intervention histories and operational evidence** — [specification and plan](./tracks/track_08_intervention_history_20261218/index.md). Inventory-bound timing contract reviewed; source and outage acceptance remain open.
 - [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** — [specification and plan](./tracks/track_09_health_atlas_20261218/index.md). Regional and national descriptions accepted; facility/workforce source admission blocked.
-- [~] **TRACK-10 — Regional and national descriptive digital health equity** — [specification and plan](./tracks/track_10_digital_health_description_20261218/index.md).
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** — [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
 - [~] **TRACK-12 — Observed disaster and emergency resilience extension** — [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
 - [~] **TRACK-13 — Empirical indoor, connectivity and travel calibration** — [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).

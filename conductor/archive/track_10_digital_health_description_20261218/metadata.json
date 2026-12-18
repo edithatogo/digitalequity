@@ -2,7 +2,7 @@
   "track_id": "track_10_digital_health_description_20261218",
   "display_id": "TRACK-10",
   "type": "feature",
-  "status": "in_progress",
+  "status": "archived",
   "created_at": "2026-12-18",
   "updated_at": "2026-12-18",
   "description": "Regional and national descriptive digital health equity",
@@ -36,16 +36,18 @@
     "No community rankings or causal narratives without scientific/community interpretation.",
     "Outputs remain available when causal_feasibility is false."
   ],
-  "active_slices": [
-    "TRACK-10-PR-3"
-  ],
+  "active_slices": [],
   "completed_slices": [
     "TRACK-10-PR-1",
-    "TRACK-10-PR-2"
+    "TRACK-10-PR-2",
+    "TRACK-10-PR-3"
   ],
   "blocked_slices": [],
-  "remaining_work": [
-    "Independently review the offline native support audit and reconcile the registry. Retain bounds until reviewed health rows establish the missing-cell overlap. The dashboard supplies no compatible native SA3 digital exposure or complete spatial-access denominator. Keep the digital panels separate."
-  ],
-  "verification_directory": "verification/continuation-20261218/description/"
+  "remaining_work": [],
+  "verification_directory": "verification/continuation-20261218/description/",
+  "archived_at": "2026-12-18",
+  "execution_status": "completed",
+  "limitations": [
+    "No local digital association, community ranking or complete population accessibility claim. Spatial requirements remain with Tracks 07 and 09 and the Track 02 follow-ons."
+  ]
 }

@@ -510,10 +510,10 @@
       "id": "TRACK-10",
       "conductor_track_id": "track_10_digital_health_description_20261218",
       "title": "Regional and national descriptive digital health equity",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
+      "status": "completed",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
       "pr_ids": [
         "TRACK-10-PR-1",
         "TRACK-10-PR-2",
@@ -539,7 +539,12 @@
         "T06-F04"
       ],
       "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
-      "continuation_evidence": "verification/continuation-20261218/description/"
+      "continuation_evidence": "verification/continuation-20261218/description/",
+      "lifecycle_status": "archived",
+      "archived": true,
+      "archive_review_status": "passed",
+      "archive_review": "archive/track_10_digital_health_description_20261218/plan.md",
+      "archive_index": "archive/track_10_digital_health_description_20261218/index.md"
     },
     {
       "id": "TRACK-11",
@@ -1820,9 +1825,9 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
       "acceptance_note": "24 profiles over six FNQ SA3s; digital context remains Queensland/Australia only. Exact source identities and clinical measure denominators are preserved.",
       "bounded_contract_dependencies": [
@@ -1850,9 +1855,9 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
       "acceptance_note": "1,360 profiles across 340 SA3s; 43 source-missing health cells remain blank. Digital context has 44 scores at eleven published aggregate geographies. All joins and source arithmetic were independently reviewed.",
       "required_receipts": [
@@ -1864,7 +1869,7 @@
       "id": "TRACK-10-PR-3",
       "track_id": "TRACK-10",
       "title": "Compatible joins",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-10-PR-2"
       ],
@@ -1879,11 +1884,11 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
-      "acceptance_note": "The join audit retains 1,309 to 1,317 possible national health and IRSD pairs. All 102 matching area names fail the geography requirement. No native digital association admitted."
+      "acceptance_note": "Verified 24 of 24 regional and 1,317 of 1,360 national health and IRSD pairs. All 102 equal area labels fail the geography test. No local digital association, community ranking or complete population accessibility claim. Spatial requirements remain with Tracks 07 and 09 and the Track 02 follow-ons."
     },
     {
       "id": "TRACK-11-PR-1",
