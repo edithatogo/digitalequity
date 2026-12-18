@@ -60,6 +60,40 @@ class JasperTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 jw.pair(bad, search(), *self.periods.values())
 
+    def test_exact_integer_counts_and_nonblank_scene_keys(self):
+        event = scene("A", "2023-12-13T00:00:00Z")
+        for key in ("numberMatched", "numberReturned"):
+            for value in (True, 1.0):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    jw.screened(search(event) | {key: value}, self.periods["event"], set())
+        for uid in (True, 1, " ", "A "):
+            with self.subTest(uid=uid), self.assertRaises(ValueError):
+                jw.screened(search(event | {"id": uid}), self.periods["event"], set())
+
+    def test_null_station_keys_cannot_create_false_pair(self):
+        for field in ("landsat:wrs_path", "landsat:wrs_row"):
+            for bad in (None, "", "95", 0, -1, 95.0, True, 1000):
+                event = scene("E", "2023-12-13T00:00:00Z")
+                prior = scene("P", "2023-11-11T00:00:00Z")
+                event["properties"][field] = prior["properties"][field] = bad
+                with self.subTest(field=field, bad=bad), self.assertRaises(ValueError):
+                    jw.pair(search(event), search(prior), *self.periods.values())
+        for key, value in (("datetime", "2023-12-13 00:00:00Z"),
+                           ("datetime", None), ("odc:region_code", "099072")):
+            bad = scene("X", "2023-12-13T00:00:00Z")
+            bad["properties"][key] = value
+            with self.subTest(field=key), self.assertRaises(ValueError):
+                jw.screened(search(bad), self.periods["event"], set())
+
+    def test_wider_catalogue_must_confirm_every_eligibility_field(self):
+        event = scene("A", "2023-12-13T00:00:00Z")
+        for key, changed in (("landsat:wrs_path", 96), ("landsat:wrs_row", 71),
+                             ("platform", "landsat-8"), ("dea:dataset_maturity", "interim"),
+                             ("landsat:collection_category", "T2")):
+            other = event | {"properties": event["properties"] | {key: changed}}
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                jw.check_subset(search(event), search(other), self.periods["event"])
+
     def test_quality_and_outside_cells_remain_separate(self):
         self.assertEqual([jw.state(i) for i in (0, 128, 129, 192, 256)], [0, 1, 2, 3, 4])
         bins = [0] * 25

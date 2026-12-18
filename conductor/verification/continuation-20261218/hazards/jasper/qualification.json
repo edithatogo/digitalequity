@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "slice": "TRACK-12-PR-1",
-  "checked_utc": "2026-12-18T12:57:30.792446+00:00",
+  "checked_utc": "2026-12-18T13:34:21.703827+00:00",
   "status": "event_unobserved_control_no_common_valid_support",
   "source_lock_sha256": "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640",
   "public_inputs": {
@@ -34,7 +34,7 @@
   },
   "same_catalogue_crosscheck": {
     "matches": 27,
-    "agreement": "All four short searches agree on item identities and timestamps after local date filtering."
+    "agreement": "All four short searches agree on item identities, timestamps, maturity, tier, platform, path and row after local date filtering."
   },
   "versions": {
     "python": "3.15.1",
@@ -47,17 +47,17 @@
     "pyproj_proj": "9.8.1"
   },
   "code_sha256": {
-    "tools/jasper_water.py": "ad438ec3a683f5c4cc0de0d6db2093b656c9cf686dd85f8617e5224d0af1bbcd",
+    "tools/jasper_water.py": "0294e4ff9a40e4573d6e72c0328d8463cf3ef828f7be0de8d0159371b8f1e849",
     "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
     "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
-    "tests/test_jasper_water.py": "1e275b9f2fef8c7a132489ff754a4784ca2025228d4efc2aa3bdcbea19ce7fa3",
+    "tests/test_jasper_water.py": "0ce1c13dc42e3a3172a19aa283bc0fa59d4a9cd58a6db9b0a3019c89afe6f111",
     "tests/native_jasper_water.py": "12d3b26270c405842d49634868f8b7788463067866842035d2fe392ddecfbf33"
   },
   "tests": [
     {
       "command": ".venv/bin/python -I -B tests/test_jasper_water.py",
-      "passed": 10,
-      "scope": "Synthetic screening, interval boundaries, missing support, ambiguous keys, terms, protocol hashes and catalogue consistency."
+      "passed": 13,
+      "scope": "Synthetic screening, interval boundaries, missing support, ambiguous keys, terms, protocol hashes and catalogue consistency. Strict integer counts, observation identities, timestamp syntax and matching eligibility across both searches."
     },
     {
       "command": ".venv/bin/python -I -B tests/native_jasper_water.py SOURCE",
@@ -67,10 +67,12 @@
   ],
   "initial_failures": [
     "Missing implementation and subsequently missing subset and terms checks before implementation.",
-    "A synthetic STAC fixture passed a tuple. Corrected it to match the publisher JSON array and retained the type guard."
+    "A synthetic STAC fixture passed a tuple. Corrected it to match the publisher JSON array and retained the type guard.",
+    "Review regressions for malformed candidate counts, absent path or row and divergent eligibility produced 31 failing subcases and one error before the fix."
   ],
   "replay_command": ".venv/bin/python -I -B tools/jasper_water.py SOURCE",
   "profile_sha256": "b8cb48fc9e60f8db3b2041b596f33662a44ab98c69d2ebd1982ae2c9b5a697d4",
   "byte_identical_repeat": true,
-  "limits": "Availability only. No empirical flood, population, road, facility or network result. Scientific review remains open."
+  "limits": "Availability only. No empirical flood, population, road, facility or network result. Scientific review remains open.",
+  "review_fix": "Require integer search counts and path/row keys, validate timestamps and region codes, and compare eligibility against the wider catalogue. Both native tests passed again. The output was byte-identical."
 }

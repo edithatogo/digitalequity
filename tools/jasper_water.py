@@ -5,6 +5,7 @@ from datetime import datetime, timedelta, timezone
 import json
 import math
 from pathlib import Path
+import re
 import sys
 from urllib.parse import urlencode
 
@@ -31,28 +32,47 @@ def search_url(window):
         "datetime": interval(window), "limit": 100})
 
 
+def observation(feature):
+    """Return validated fields that decide eligibility and exact pairing."""
+    props = feature["properties"]
+    uid, stamp = feature["id"], props["datetime"]
+    platform = props["platform"]
+    maturity, tier = props["dea:dataset_maturity"], props["landsat:collection_category"]
+    if (feature["collection"] != "ga_ls_wo_3" or
+            not all(isinstance(value, str) and value and value.strip() == value
+                    for value in (uid, platform, maturity, tier))):
+        raise ValueError("invalid Landsat identity")
+    if not isinstance(stamp, str) or not re.fullmatch(
+            r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(?:[.][0-9]{1,6})?Z", stamp):
+        raise ValueError("invalid scene timestamp")
+    day = datetime.fromisoformat(stamp).astimezone(AEST).date()
+    path, row = props["landsat:wrs_path"], props["landsat:wrs_row"]
+    if not all(type(n) is int and 1 <= n <= 999 for n in (path, row)):
+        raise ValueError("expected positive three-digit Landsat path and row identifiers")
+    if "odc:region_code" in props and props["odc:region_code"] != f"{path:03d}{row:03d}":
+        raise ValueError("region differs from Landsat path and row")
+    return uid, stamp, day, platform, path, row, maturity, tier
+
+
 def screened(collection, window, seen):
     features = collection["features"]
     if (collection["type"] != "FeatureCollection" or not isinstance(features, list)
             or any(link["rel"] == "next" for link in collection["links"])
-            or collection["numberMatched"] != len(features)
-            or collection["numberReturned"] != len(features)):
+            or any(type(collection[k]) is not int or collection[k] != len(features)
+                   for k in ("numberMatched", "numberReturned"))):
         raise ValueError("incomplete STAC search")
     eligible, excluded = {}, []
     for feature in features:
-        props, uid = feature["properties"], feature["id"]
-        if (feature["collection"] != "ga_ls_wo_3" or not uid or uid in seen
-                or not props["datetime"].endswith("Z")):
-            raise ValueError("wrong collection, duplicate identity or invalid timestamp")
+        uid, _, day, platform, path, row, maturity, tier = observation(feature)
+        if uid in seen:
+            raise ValueError("duplicate observation identity")
         seen.add(uid)
-        day = datetime.fromisoformat(props["datetime"]).astimezone(AEST).date()
         if not window[0] <= day.isoformat() <= window[1]:
             raise ValueError("scene outside local window")
-        if (props["dea:dataset_maturity"] != "final" or props["landsat:collection_category"] != "T1"
-                or props["platform"] not in ("landsat-8", "landsat-9")):
+        if maturity != "final" or tier != "T1" or platform not in ("landsat-8", "landsat-9"):
             excluded.append(uid)
             continue
-        key = (day, props["platform"], props["landsat:wrs_path"], props["landsat:wrs_row"])
+        key = (day, platform, path, row)
         if key in eligible:
             raise ValueError("ambiguous observation identity")
         eligible[key] = uid
@@ -60,16 +80,10 @@ def screened(collection, window, seen):
 
 
 def check_subset(short, extended, window):
-    """Check IDs and times against a wider query of the same catalogue."""
-    def inside(feature):
-        t = datetime.fromisoformat(feature["properties"]["datetime"])
-        return window[0] <= t.astimezone(AEST).date().isoformat() <= window[1]
-
-    def identity(feature):
-        return feature["id"], feature["properties"]["datetime"]
-
-    if ({identity(f) for f in short["features"]} !=
-            {identity(f) for f in extended["features"] if inside(f)}):
+    """Require the same candidates and eligibility under a wider catalogue query."""
+    candidates = (observation(feature) for feature in extended["features"])
+    matching = {record for record in candidates if window[0] <= record[2].isoformat() <= window[1]}
+    if {observation(feature) for feature in short["features"]} != matching:
         raise ValueError("search window disagrees with extended catalogue")
 
 
