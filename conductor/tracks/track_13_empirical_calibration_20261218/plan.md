@@ -8,15 +8,15 @@ Prerequisites: TRACK-01, TRACK-02, TRACK-03, TRACK-05, TRACK-07, TRACK-09.
 
 Specify paired indoor/outdoor upload and verified RTT, network/device/time context, reference travel observations and consent/rights without inventing measurements.
 
-- [ ] Define/check source, method and failure invariants with meaningful fixtures.
-- [ ] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
 - [ ] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
 
-**Empirical collection/validation protocol remains planned.** Specify paired indoor/outdoor measurements, verified upload/RTT, carrier/device/time metadata, reference travel observations, rights/consent and independent holdouts.
+**Draft evidence protocol under review.** The [offline checker](../../../docs/calibration-protocol.md) verifies locked public-use declarations, matched indoor/outdoor upload and round-trip timing, observed trip timing and disjoint spatial and temporal assignments. The [qualification receipt](../../verification/continuation-20261218/calibration/qualification.json) covers synthetic cases only. Independent review, dependency qualification and registry reconciliation remain open. No real observations or empirical validation are claimed.
 
 ## TRACK-13-PR-2 — Calibration
 
