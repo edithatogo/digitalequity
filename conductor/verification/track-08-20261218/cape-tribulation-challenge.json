@@ -1,0 +1,44 @@
+{
+  "scope": "public source challenge, excluded from intervention history",
+  "qualified_inventory_sha256": "48a73624af759e2c395d2946f5d9a6b453d8157f30f8569150f8c1573ebe1f5d",
+  "regional_count": 31,
+  "publisher": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+  "licence": "CC-BY-4.0",
+  "terms": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+  "layer": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=json",
+  "verified_snapshots": [
+    {
+      "path": "features_before.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+      "retrieved_at": "2026-12-18T13:37:34.344369+00:00",
+      "byte_count": 138373,
+      "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+    },
+    {
+      "path": "features_after.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+      "retrieved_at": "2026-12-18T13:37:34.692987+00:00",
+      "byte_count": 138373,
+      "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+    }
+  ],
+  "matched_attributes": {
+    "MBSP_ID": "MBSP2-QLD-019",
+    "Grantee": "Optus",
+    "Location": "Cape Tribulation",
+    "State": "QLD",
+    "LGA": "Douglas",
+    "Round": "Round 2",
+    "Site_Status": "Complete",
+    "Completion_Date": "Dec, 2020"
+  },
+  "rejected_locality_match": "MBSPPL-QLD-10 (Telstra, Round 3)",
+  "operator_site_table": "https://www.optus.com.au/living-network/mobile-black-spot-program",
+  "operator_statement": "https://www.optus.com.au/about/media-centre/media-releases/2020/12/seas-the-day-with-better-than-ever-optus-mobile-coverage-in-cape-tribulation",
+  "operator_reported_switch_on": "2020-12-15",
+  "operator_evidence": "Public pages manually inspected. One operator, two pages. No permission for redistribution inferred.",
+  "government_evidence": "Administrative completion month only. Does not independently establish first commercial service.",
+  "accepted_first_service_date": null,
+  "admit_as_exposure": false,
+  "admit_as_untreated_control": false
+}
