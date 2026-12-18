@@ -307,6 +307,8 @@ def assess_history(ledger: dict, assets: Path) -> dict:
     Operational-by is a one-sided bound with unknown lower bound; a forecast
     does not supply that lower bound and never changes the type of another row.
     """
+    if ledger.get("format") == "intervention_evidence_ledger_v2":
+        return _adjudicate_history(ledger, assets)
     if ledger.get("format") != "intervention_evidence_ledger_v1":
         raise ValueError("unsupported evidence ledger")
     sources = ledger.get("sources")
@@ -348,8 +350,8 @@ def assess_history(ledger: dict, assets: Path) -> dict:
             raise ValueError("claim interval must be nonempty and half-open")
         # Explicit IDs may only be carried with separately reviewed evidence.
         site_id = claim.get("funded_site_id")
-        if site_id and not claim.get("identity_evidence"):
-            raise ValueError("funded-site assignment requires explicit identity evidence")
+        if site_id is not None:
+            raise ValueError("funded-site assignment requires v2 inventory-bound identity evidence")
         allowed = source["use_permission"] != "unreviewed"
         actual = kind == "operational_interval" and allowed
         bound = kind == "operational_by" and allowed
@@ -382,6 +384,230 @@ def assess_history(ledger: dict, assets: Path) -> dict:
             "Not operational is a site observation, not evidence of no other mobile service.",
             "An untested site or absent record is unknown, never an untreated control.",
             "No subject-name match is silently converted to a funded-site ID or health-area treatment.",
+        ],
+    }
+
+
+def _text(value: object, label: str, maximum: int = 2000) -> str:
+    if not isinstance(value, str) or not value.strip() or value != value.strip() or len(value) > maximum:
+        raise ValueError(label + " must be bounded nonempty text")
+    return value
+
+
+def _local_asset(assets: Path, item: dict) -> bytes:
+    if not isinstance(item, dict):
+        raise ValueError("asset descriptor must be an object")
+    name = _text(item.get("path"), "asset path")
+    if Path(name).name != name or name in {".", ".."}:
+        raise ValueError("asset path must be a single relative filename")
+    url = urllib.parse.urlsplit(_text(item.get("url"), "asset URL"))
+    if url.scheme != "https" or not url.netloc or url.username or url.password:
+        raise ValueError("asset URL must identify an HTTPS source")
+    raw = checked_read(assets / name, item.get("sha256"))
+    if type(item.get("byte_count")) is not int or item["byte_count"] != len(raw):
+        raise ValueError("asset byte count differs")
+    return raw
+
+
+def _history_sources(sources: list, assets: Path) -> dict:
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("nonempty sources are required")
+    indexed = {}
+    for source in sources:
+        _local_asset(assets, source)
+        source_id = _text(source.get("id"), "source ID")
+        if source_id in indexed:
+            raise ValueError("duplicate source ID")
+        if source.get("use_permission") not in {
+            "cc_by_4", "internal_noncommercial", "internal_research", "unreviewed"
+        }:
+            raise ValueError("unrecognised source permission")
+        _text(source.get("permission_basis"), "permission review basis")
+        _text(source.get("source_revision"), "source revision")
+        if "published_on" not in source:
+            raise ValueError("publication date must be supplied or explicitly unknown")
+        if source["published_on"] is not None:
+            _date(source["published_on"])
+        timestamp = dt.datetime.fromisoformat(_text(source.get("retrieved_at"), "retrieval time"))
+        if timestamp.utcoffset() != dt.timedelta(0):
+            raise ValueError("source retrieval time must be explicit UTC")
+        terms = source.get("terms_asset")
+        _local_asset(assets, terms)
+        _text(terms.get("locator"), "terms locator")
+        indexed[source_id] = source
+    return indexed
+
+
+def _history_inventory(binding: dict | None, assets: Path) -> tuple[dict, dict | None]:
+    if binding is None:
+        return {}, None
+    if not isinstance(binding, dict):
+        raise ValueError("inventory binding must be an object")
+    name = _text(binding.get("directory"), "inventory directory")
+    if Path(name).name != name or name in {".", ".."} or (assets / name).is_symlink():
+        raise ValueError("inventory directory must be a direct regular directory")
+    directory = assets / name
+    receipt = verify_inventory(directory, binding.get("receipt_sha256"))
+    snapshot = next(s for s in receipt["snapshots"] if s["path"] == "features_before.json")
+    original = document(checked_read(directory / snapshot["path"], snapshot["sha256"]))
+    rows = [r["attributes"] for r in original["features"]]
+    if receipt["scope"] == "fnq":
+        rows = [r for r in rows if r["LGA"] in FNQ_LGAS]
+    return {r["MBSP_ID"]: r for r in rows}, {
+        "receipt_sha256": binding["receipt_sha256"], "scope": receipt["scope"],
+        "record_count": receipt["record_count"], "features_sha256": snapshot["sha256"],
+    }
+
+
+def _history_identity(claim: dict, sources: dict, sites: dict, binding: dict | None) -> str:
+    site_id, proof = claim.get("funded_site_id"), claim.get("identity_evidence")
+    if site_id is None:
+        if proof is not None:
+            raise ValueError("identity evidence without a funded-site assignment")
+        return "unresolved"
+    site_id = _text(site_id, "funded-site ID")
+    if site_id not in sites or binding is None:
+        raise ValueError("funded-site ID absent from the bound inventory")
+    if not isinstance(proof, dict):
+        raise ValueError("structured identity evidence is required")
+    source = sources.get(proof.get("source_id"))
+    if source is None:
+        raise ValueError("identity evidence source is not admitted")
+    _text(proof.get("locator"), "identity evidence locator")
+    if proof.get("inventory_receipt_sha256") != binding["receipt_sha256"]:
+        raise ValueError("identity review is not bound to this inventory")
+    row = sites[site_id]
+    if proof.get("method") != "reviewed_programme_site":
+        raise ValueError("unsupported explicit identity review method")
+    operator, locality = _text(proof.get("operator"), "identity operator"), _text(proof.get("locality"), "identity locality")
+    if operator != claim["operator"] or operator != row["Grantee"] or locality != row["Location"]:
+        raise ValueError("identity evidence disagrees with inventory operator/locality")
+    if claim.get("programme") != "MBSP" or proof.get("programme") != "MBSP":
+        raise ValueError("locality in another or unknown programme cannot identify the funded asset")
+    if claim.get("programme_round") != row["Round"] or proof.get("programme_round") != row["Round"]:
+        raise ValueError("programme round differs from the bound inventory")
+    geography = claim["geography"]
+    if (geography["kind"] != "source_locality" or geography["name"] != locality
+            or geography["state"] != row["State"]):
+        raise ValueError("native geography does not corroborate the reviewed identity")
+    candidates = [s for s in sites.values() if s["Grantee"] == operator and s["Location"] == locality
+                  and s["Round"] == row["Round"] and s["State"] == row["State"]]
+    if len(candidates) != 1:
+        raise ValueError("operator/locality does not identify a unique funded inventory record")
+    return "inventory_bound_reviewed" if source["use_permission"] != "unreviewed" else "permission_blocked"
+
+
+def _adjudicate_history(ledger: dict, assets: Path) -> dict:
+    """Adjudicate manually reviewed, source-bound claims at a verified site.
+
+    The grouping key includes provider and service/technology scope. Negative
+    observations, funding and forecasts cannot constrain first service. Source
+    interpretation remains independently reviewable; no network coverage or
+    untreated-area inference is made from a funded-site identity.
+    """
+    sources = _history_sources(ledger.get("sources"), assets)
+    sites, binding = _history_inventory(ledger.get("inventory"), assets)
+    claims = ledger.get("claims")
+    if not isinstance(claims, list) or not claims:
+        raise ValueError("nonempty claims are required")
+    kinds = {"operational_by", "operational_interval", "forecast", "funding_award",
+             "administrative_complete", "observed_not_operational", "untested",
+             "service_withdrawal", "service_restoration", "technology_reversal", "programme_cancellation"}
+    lifecycle = {"service_withdrawal", "service_restoration", "technology_reversal", "programme_cancellation"}
+    rows, seen, grouped = [], set(), {}
+    for claim in claims:
+        if not isinstance(claim, dict):
+            raise ValueError("claim must be an object")
+        identity = _text(claim.get("id"), "claim ID")
+        if identity in seen:
+            raise ValueError("duplicate claim ID")
+        seen.add(identity)
+        source = sources.get(claim.get("source_id"))
+        if source is None:
+            raise ValueError("claim source is not admitted")
+        for name in ("locator", "evidence_excerpt", "subject", "operator", "service_scope"):
+            _text(claim.get(name), "claim " + name)
+        kind = claim.get("kind")
+        if kind not in kinds:
+            raise ValueError("unsupported claim kind")
+        start, end = _date(claim.get("period_start")), _date(claim.get("period_end_exclusive"))
+        if end <= start:
+            raise ValueError("claim interval must be nonempty and half-open")
+        geography = claim.get("geography")
+        if not isinstance(geography, dict) or set(geography) != {"kind", "name", "state", "vintage"}:
+            raise ValueError("native geography and explicit unknown fields are required")
+        if geography["kind"] == "source_locality":
+            _text(geography["name"], "native locality")
+            if geography["state"] not in STATES and geography["state"] is not None:
+                raise ValueError("unknown native state code")
+            if geography["vintage"] is not None:
+                _text(geography["vintage"], "native geography vintage")
+        elif geography != {"kind": "unknown", "name": None, "state": None, "vintage": None}:
+            raise ValueError("unknown geography must remain explicitly unknown")
+        identity_status = _history_identity(claim, sources, sites, binding)
+        allowed = source["use_permission"] != "unreviewed" and identity_status == "inventory_bound_reviewed"
+        row = {
+            "claim_id": identity, "source_id": source["id"], "source_sha256": source["sha256"],
+            "source_published_on": source["published_on"], "source_revision": source["source_revision"],
+            "terms_sha256": source["terms_asset"]["sha256"], "use_permission": source["use_permission"],
+            "permission_basis": source["permission_basis"], "locator": claim["locator"],
+            "evidence_excerpt": claim["evidence_excerpt"], "subject": claim["subject"],
+            "operator": claim["operator"], "service_scope": claim["service_scope"], "geography": geography,
+            "programme": claim.get("programme"), "programme_round": claim.get("programme_round"),
+            "funded_site_id": claim.get("funded_site_id"), "identity_status": identity_status,
+            "identity_evidence": claim.get("identity_evidence"), "evidence_kind": kind,
+            "asserted_period_start": start.isoformat(), "asserted_period_end_exclusive": end.isoformat(),
+            "admitted_for_site_adjudication": allowed, "regional_treatment_status": "unknown",
+            "untreated_control_eligible": False,
+        }
+        rows.append(row)
+        if row["funded_site_id"] is not None:
+            key = (row["funded_site_id"], row["operator"], row["service_scope"])
+            grouped.setdefault(key, []).append(row)
+    adjudications = []
+    for (site_id, operator, service_scope), group in sorted(grouped.items()):
+        permitted = [r for r in group if r["admitted_for_site_adjudication"]]
+        timing = [r for r in permitted if r["evidence_kind"] in {"operational_interval", "operational_by"}]
+        starts = [r["asserted_period_start"] for r in timing if r["evidence_kind"] == "operational_interval"]
+        ends = [r["asserted_period_end_exclusive"] for r in timing]
+        lower, upper = max(starts, default=None), min(ends, default=None)
+        disjoint = lower is not None and upper is not None and lower >= upper
+        earlier_service = [r for r in permitted if lower is not None
+                           and r["evidence_kind"] in {"service_withdrawal", "service_restoration", "technology_reversal"}
+                           and r["asserted_period_end_exclusive"] <= lower]
+        conflict = disjoint or bool(earlier_service)
+        conflicting_ids = {r["claim_id"] for r in timing + earlier_service} if conflict else set()
+        status = ("permission_blocked" if not permitted else "conflicting" if conflict else
+                  "interval_evidenced" if lower else "upper_bound_only" if upper else "unknown")
+        adjudications.append({
+            "funded_site_id": site_id, "operator": operator, "service_scope": service_scope,
+            "status": status, "commissioning_lower": None if conflict else lower,
+            "commissioning_upper_exclusive": None if conflict else upper,
+            "claim_ids": sorted(r["claim_id"] for r in group),
+            "timing_claim_ids": sorted(r["claim_id"] for r in timing),
+            "conflicting_claim_ids": sorted(conflicting_ids),
+            "conflict_reasons": (["disjoint_first_service_bounds"] if disjoint else [])
+                                + (["service_evidence_precedes_first_service"] if earlier_service else []),
+            "lifecycle_claim_ids": sorted(r["claim_id"] for r in permitted if r["evidence_kind"] in lifecycle),
+            "continuous_service_established": False, "untreated_control_eligible": False,
+            "area_exposure_established": False,
+        })
+    return {
+        "format": "intervention_history_adjudication_v2", "claims": rows, "adjudications": adjudications,
+        "inventory_binding": binding, "source_count": len(sources), "claim_count": len(rows),
+        "counts_by_kind": dict(sorted(Counter(r["evidence_kind"] for r in rows).items())),
+        "adjudicated_commissioning_intervals": sum(a["status"] == "interval_evidenced" for a in adjudications),
+        "adjudicated_operational_upper_bounds": sum(a["status"] == "upper_bound_only" for a in adjudications),
+        "conflicting_sites": len({a["funded_site_id"] for a in adjudications if a["status"] == "conflicting"}),
+        "conflicting_site_service_groups": sum(a["status"] == "conflicting" for a in adjudications),
+        "unresolved_identity_claims": sum(r["identity_status"] == "unresolved" for r in rows),
+        "causal_readiness": "not_estimable", "effect": None,
+        "control_areas_established": 0, "complete_network_history": False,
+        "limitations": [
+            "Claims and identity decisions require independent review against exact source bytes and terms.",
+            "The funded inventory does not prove complete historical network membership or area exposure.",
+            "Lifecycle events retain their own service scope and do not establish uninterrupted service.",
+            "Publication dates, forecasts, administrative status and negative observations never supply first-service bounds.",
         ],
     }
 
@@ -578,7 +804,7 @@ def main() -> None:
     except (ValueError, OSError, KeyError, TypeError) as error:
         print("Intervention qualification failed: " + str(error), file=sys.stderr)
         raise SystemExit(1) from error
-    summary = {k: v for k, v in result.items() if k not in {"claims", "events", "snapshots", "limitations"}}
+    summary = {k: v for k, v in result.items() if k not in {"claims", "adjudications", "events", "snapshots", "limitations"}}
     print(json.dumps(summary, indent=2, allow_nan=False))
 
 

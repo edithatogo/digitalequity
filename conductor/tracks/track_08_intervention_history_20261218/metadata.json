@@ -29,7 +29,7 @@
     "T04-F02"
   ],
   "planned_pr_count": 3,
-  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "implementation_authorization": "User explicitly requested conductor-implement for Track08, blocker resolution, conductor-review, fixes and archive after acceptance on 18 December 2026. Existing source and scientific acceptance rules remain authoritative.",
   "acceptance_criteria": [
     "Funding and Complete labels never become actual commissioning dates.",
     "Interval timing remains an interval and uncertain controls remain unknown.",
@@ -46,8 +46,8 @@
     "TRACK-08-PR-3"
   ],
   "remaining_work": [
-    "The June 2019 survey has 30 claims and 22 one-sided operational upper bounds. No lower onset bounds, automatic funded-site matches or eligible comparison inventory are established.",
+    "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding.",
     "Five visible Optus cards are retained as a preview, out of 318 displayed register entries. Full capture, per-resource reuse rights, revisions and compatible asset/observation support remain unresolved."
   ],
-  "verification_directory": "verification/continuation-20261218/interventions/"
+  "verification_directory": "verification/track-08-20261218/"
 }

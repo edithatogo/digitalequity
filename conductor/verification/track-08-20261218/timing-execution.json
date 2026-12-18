@@ -1,0 +1,215 @@
+{
+  "format": "track08_timing_execution_v2",
+  "executed_at": "2026-12-18T11:07:36.772662+00:00",
+  "producer_sha256": "4ce7962cf2da043c062cc850b122fc4cb1c7713a988bf0882b9c66541dedaf09",
+  "producer_sha256_after": "4ce7962cf2da043c062cc850b122fc4cb1c7713a988bf0882b9c66541dedaf09",
+  "ledger_sha256": "85183fca8def9045abb9d11b62b0e3153a796e582e1ba733719abf89aead1cda",
+  "inventory_receipt_sha256": "1459b0378e63cab43d5d360eb14820a84c9ac364ad86ea517e1d0729b0cb45d8",
+  "identity_review_sha256": "165d281a354193c5c2b2be671cc63363572b0ae937db865f9d8d4bde88ca783d",
+  "copy_manifest_sha256": "d846b62c81dc8a45cf25d1b78445237233a198d2637ca8238a34ac278b354da5",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/intervention_history.py",
+        "verify-inventory",
+        "--directory",
+        "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification/mbsp-fnq-20261218",
+        "--receipt-sha256",
+        "1459b0378e63cab43d5d360eb14820a84c9ac364ad86ea517e1d0729b0cb45d8"
+      ],
+      "cwd": "/workspace/scratch/3ca90d633715/digitalequity",
+      "started_at": "2026-12-18T11:07:36.499915+00:00",
+      "finished_at": "2026-12-18T11:07:36.654450+00:00",
+      "exit_code": 0,
+      "stdout": "command-1.stdout.txt",
+      "stdout_sha256": "a360cb8961b5f929e0ccedbfd75f3b7f101913dcd261c117b04295b5e2d4ed5d",
+      "stderr": "command-1.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/intervention_history.py",
+        "assess-history",
+        "--ledger",
+        "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification/ledger-v2.json",
+        "--ledger-sha256",
+        "85183fca8def9045abb9d11b62b0e3153a796e582e1ba733719abf89aead1cda",
+        "--assets",
+        "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification",
+        "--output",
+        "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification/runs/20261218T110736.499511Z/adjudication.json"
+      ],
+      "cwd": "/workspace/scratch/3ca90d633715/digitalequity",
+      "started_at": "2026-12-18T11:07:36.654555+00:00",
+      "finished_at": "2026-12-18T11:07:36.771909+00:00",
+      "exit_code": 0,
+      "stdout": "command-2.stdout.txt",
+      "stdout_sha256": "d223cd01297f3468f8ccd0bd186d8c0a4f7ead694b8b3c6735f12b941697661c",
+      "stderr": "command-2.stderr.txt",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "counts": {
+    "source_count": 2,
+    "claim_count": 31,
+    "unique_adjudicated_sites": 17,
+    "adjudicated_operational_upper_bounds": 12,
+    "adjudicated_commissioning_intervals": 0,
+    "unresolved_identity_claims": 13,
+    "counts_by_kind": {
+      "observed_not_operational": 5,
+      "operational_by": 22,
+      "operational_interval": 1,
+      "untested": 3
+    },
+    "adjudication_status_counts": {
+      "upper_bound_only": 12,
+      "unknown": 5
+    },
+    "causal_readiness": "not_estimable",
+    "control_areas_established": 0
+  },
+  "output": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification/runs/20261218T110736.499511Z/adjudication.json",
+    "byte_count": 71706,
+    "sha256": "3b7f8ece1849f72169f7cd4dc68c58031a46752b0127c1df4b680307e1b19a2c"
+  },
+  "passed": true,
+  "limits": [
+    "This is an actual-source contract qualification, not commissioning, network completeness, causal identification or whole-track acceptance.",
+    "All source bytes, ledger, row-level outputs and review notes remain outside Git."
+  ],
+  "full_external_receipt": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification/runs/20261218T110736.499511Z/qualification-receipt.json",
+    "sha256": "0a40c40561d95c223a1e5f51665e5395a02051443606eaf5d7f479a378520c1c"
+  },
+  "verification_checks": [
+    {
+      "check": "both_cli_commands_exit_zero",
+      "passed": true
+    },
+    {
+      "check": "producer_unchanged_during_execution",
+      "passed": true
+    },
+    {
+      "check": "input_ledger_hash_retained",
+      "passed": true
+    },
+    {
+      "check": "original_claim_count_retained",
+      "passed": true
+    },
+    {
+      "check": "evidence_kinds_retained",
+      "passed": true
+    },
+    {
+      "check": "unique_adjudicated_funded_sites",
+      "passed": true
+    },
+    {
+      "check": "adjudication_groups",
+      "passed": true
+    },
+    {
+      "check": "unresolved_identity_claims",
+      "passed": true
+    },
+    {
+      "check": "admitted_fnqroc_claims",
+      "passed": true
+    },
+    {
+      "check": "actual_commissioning_intervals_not_established",
+      "passed": true
+    },
+    {
+      "check": "matched_operational_upper_bounds",
+      "passed": true
+    },
+    {
+      "check": "other_matched_sites_remain_unknown",
+      "passed": true
+    },
+    {
+      "check": "all_upper_bounds_retain_unknown_lower",
+      "passed": true
+    },
+    {
+      "check": "every_control_remains_ineligible",
+      "passed": true
+    },
+    {
+      "check": "no_regional_treatment_inferred",
+      "passed": true
+    },
+    {
+      "check": "causal_readiness_retains_nonestimability",
+      "passed": true
+    },
+    {
+      "check": "effect_remains_null",
+      "passed": true
+    },
+    {
+      "check": "complete_network_history_remains_false",
+      "passed": true
+    },
+    {
+      "check": "control_areas_remain_zero",
+      "passed": true
+    },
+    {
+      "check": "telstra_permission_is_unreviewed",
+      "passed": true
+    },
+    {
+      "check": "telstra_candidate_excluded_from_adjudication",
+      "passed": true
+    },
+    {
+      "check": "candidate_identity_comes_from_fnqroc",
+      "passed": true
+    },
+    {
+      "check": "candidate_asserted_interval_retained",
+      "passed": true
+    },
+    {
+      "check": "irvinebank_candidate_does_not_tighten_bound",
+      "passed": true
+    },
+    {
+      "check": "irvinebank_timing_claim_only_fnqroc",
+      "passed": true
+    },
+    {
+      "check": "irvinebank_candidate_still_auditable",
+      "passed": true
+    },
+    {
+      "check": "operator_conflicts_remain_unmatched",
+      "passed": true
+    }
+  ],
+  "software_verification": {
+    "command": "python3 -I -B tests/test_intervention_history.py -q",
+    "passed_tests": 40,
+    "failed_tests": 0,
+    "producer_sha256": "4ce7962cf2da043c062cc850b122fc4cb1c7713a988bf0882b9c66541dedaf09",
+    "tests_sha256": "669904ccbdb0445f5d31f48bb38e48297bf6d9391ee4bf8186c98f6be4b32e65",
+    "scope": "Timing slice plus existing inventory, v1 and Optus tests; later Vodafone additions are a separate dependent slice."
+  },
+  "red_phase": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/red-history/receipt.json",
+    "sha256": "574d4adf6eae112dd1931639481ee538675055e4ab3ef912008e73f7dddf2063"
+  },
+  "base_commit": "3989e7e07441adf4c98ae8e098d28bcf691a7389",
+  "conductor_skill_commit": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+  "track_acceptance": "in_progress; no admitted first-service interval and outage admission remains blocked"
+}
