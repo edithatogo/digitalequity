@@ -1,0 +1,132 @@
+{
+  "schema_version": "0.1.0-draft",
+  "scope": "TRACK-09-PR-3 Medicare UCC Queensland candidate",
+  "checked_utc": "2026-12-18T12:57:29+00:00",
+  "base_commit": "6c5538ea45db66ac02bb68f3b01d87e4ef2236ee",
+  "python": "3.15.1",
+  "code_sha256": {
+    "tools/medicare_ucc.py": "053c94397b1b1029a4623b10be93ce6d5169685bfbf1334b1363a175766dfb6d",
+    "tests/test_medicare_ucc.py": "e90ce5cba839ec3e5b47b9e43528e8bbbaf3be251f19d1f26383446ac0e6fa82",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "attribution": "Department of Health, Disability and Ageing, Medicare Urgent Care Clinics. Selected Queensland records, State, local ID and native points. Aggregate checks only.",
+  "item": "https://www.arcgis.com/sharing/rest/content/items/4dd0e3190b4c48e9a9c3df93d2b06525?f=json",
+  "service": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/ArcGIS/rest/services/Medicare_Urgent_Care_Clinics/FeatureServer?f=json",
+  "dataset_licence": "CC-BY-4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "query": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/ArcGIS/rest/services/Medicare_Urgent_Care_Clinics/FeatureServer/0/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CState&returnGeometry=true&outSR=7844&orderByFields=OBJECTID&f=json",
+  "national_comparator": "https://services5.arcgis.com/OvOcYIrJnM97ABBA/ArcGIS/rest/services/Medicare_Urgent_Care_Clinics/FeatureServer/0/query?where=1%3D1&outFields=OBJECTID%2CState&returnGeometry=true&outSR=7844&orderByFields=OBJECTID&f=json",
+  "commands": [
+    ".venv/bin/python -I -B tools/medicare_ucc.py acquire --directory \"$SNAPSHOT\"",
+    ".venv/bin/python -I -B tools/medicare_ucc.py verify --offline --directory \"$SNAPSHOT\" --dossier-sha256 \"$DIGEST\"",
+    ".venv/bin/python -I -B tools/health_atlas_readiness.py --offline --dossier \"$SNAPSHOT/dossier.json\" --dossier-sha256 \"$DIGEST\" --source-root \"$SNAPSHOT\"",
+    ".venv/bin/python -I -B tests/test_medicare_ucc.py"
+  ],
+  "parameters": "Use a fresh directory outside Git for acquisition. For replay supply the retained external copy and its recorded digest. A new capture creates a new dossier.",
+  "first_capture": {
+    "dossier_sha256": "6d34f32ccc79c2d50499c10a22dd06ed781d52d990297b29b5f9ca47e283f9ce",
+    "national_ids_sha256": "11b7e963831a877c576ac53b182ce9e10eff65e251d83f40c184f77f38db91bd",
+    "comparison": "Of 14 publisher responses, only the national ID response differed in raw bytes. Its parsed content and ID order were identical. All feature bytes agreed."
+  },
+  "retained_capture": {
+    "dossier_sha256": "3afbc2e41de1c96beb75a837127673f9dcd1a2fcae43af266646b45840008397",
+    "first_response_utc": "2026-12-18T12:56:18.736714+00:00",
+    "last_response_utc": "2026-12-18T12:56:25.986505+00:00",
+    "sha256": {
+      "terms": "7a241aa08876daa673a47cc892197039d311e9d120023c02a752fee3b87ad206",
+      "service": "365bd78f94132cc8138bc8cd29ad895b52efe7b8bd1ff1ddbe2faba5df16e6a5",
+      "layer": "0675e7d7c18978f4880e47eb1c956ecb2773db67af86fb3e1457386b4611ab6c",
+      "qld_count": "9154d8adb48188bd21b5bd8e9d78a64a13aa06852b7315613ac69da06aa63b33",
+      "qld_ids": "7d4ea1cbd4d8964be9b3c742e57aef6b9dd3b1593d965430082a142c73913f0b",
+      "qld": "83dc8b9dda52aab4fc8130717595df5e369dddfd900f789839c7617e79f21942",
+      "national_count": "e3f12763fc504922c35f168f0ca03f2686ee5d4d27a6ef97d4d659bb0ae9ba1c",
+      "national_ids": "e061bcc4ee4f67f87eddc98fe6236eba91fbeb010a32f0809370573e1ea9acb9",
+      "national": "b600503d526fc3186ab4bbbd00ca74c565f097614b80ae7f0210ed5816daa0f2",
+      "qld_after": "83dc8b9dda52aab4fc8130717595df5e369dddfd900f789839c7617e79f21942",
+      "qld_ids_after": "7d4ea1cbd4d8964be9b3c742e57aef6b9dd3b1593d965430082a142c73913f0b",
+      "qld_count_after": "9154d8adb48188bd21b5bd8e9d78a64a13aa06852b7315613ac69da06aa63b33",
+      "layer_after": "0675e7d7c18978f4880e47eb1c956ecb2773db67af86fb3e1457386b4611ab6c",
+      "terms_after": "7a241aa08876daa673a47cc892197039d311e9d120023c02a752fee3b87ad206",
+      "review": "d1da5ab231b2f5695d3fd0d9c1191596b0517ac0a838d0ff5a592034bb28864b"
+    },
+    "replay_stdout_sha256": "abb3d591b0023687f445aef37a329f739de269ba91903dc0fe0c4ae88ef8545d",
+    "standalone_atlas_stdout_sha256": "787e9e9f251a7960570a5d85ff9af52af00a78127c64abb9b490f4430befc827"
+  },
+  "checks": {
+    "initial_failures": "Missing adapter and then missing capture timestamp guard.",
+    "focused_tests_passed": 8,
+    "skipped": 0,
+    "real_dossier_wrong_hash_exit": 2,
+    "mutations_in_memory_refused": {
+      "terms": "unrecognised item, publisher or reuse terms",
+      "qld_count": "count and exact identifier membership disagree",
+      "qld_ids_after": "count and exact identifier membership disagree",
+      "qld": "Queensland membership or coordinates disagree",
+      "national": "incomplete service responses",
+      "layer_after": "publisher, release, schema or version changed"
+    },
+    "offline_replay_identical": true,
+    "standalone_atlas_matches": true,
+    "separate_check": {
+      "tool": "jq-1.7.1-apple",
+      "sorted_qld_id_array_sha256": "12d1cdbe8f2ee5fdd47145f7a60dcba551480516a8b5bd7244eed0aed75bc149",
+      "sorted_qld_id_state_x_y_tuples_sha256": "e282c93bb6264270d70d83efdac6ba8c7201f9a6b70c65b9ac77bc65d7ad9d0d",
+      "matched_national_state_filter": true
+    }
+  },
+  "release_checks": {
+    "distinct_qld_points": 26,
+    "item_modified_utc": "2026-09-08T23:00:10+00:00",
+    "layer_data_last_edit_utc": "2026-08-28T01:59:00.723000+00:00",
+    "national_records": 137,
+    "native_crs": "EPSG:7844",
+    "operational_status_established": false,
+    "publisher_release_month": "2026-07",
+    "qld_records": 26,
+    "stable_qld_subset_within_layer": true
+  },
+  "atlas": {
+    "blockers": [
+      {
+        "gate": "identity",
+        "status": "insufficient"
+      },
+      {
+        "gate": "currency",
+        "status": "insufficient"
+      },
+      {
+        "gate": "capability",
+        "status": "insufficient"
+      },
+      {
+        "gate": "completeness",
+        "status": "insufficient"
+      }
+    ],
+    "candidate_id": "MEDICARE_UCC_QLD_202607",
+    "existing_outcomes_independent": true,
+    "family": "urgent_care",
+    "native_qualification": false,
+    "numeric_result": null,
+    "schema_version": "1.0.0",
+    "scope": "Queensland Medicare UCC programme points for the urgent-care atlas",
+    "source_admitted": false,
+    "status": "blocked"
+  },
+  "verified_source_count": 15,
+  "software_gate_evidence": [
+    "analytical_rights",
+    "native_geography"
+  ],
+  "independent_review": "pending",
+  "limits": [
+    "The item-specific licence applies to this layer. No names, addresses or website fields were requested.",
+    "Object IDs support within-release reconciliation only. Distinct points do not prove distinct active premises.",
+    "Publication month, edit timestamp and retrieval are separate. Repeated calls may be cached.",
+    "No confirmed opening dates, closures, site-specific services, hours, non-programme coverage or inferred access."
+  ]
+}
