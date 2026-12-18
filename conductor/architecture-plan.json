@@ -1713,8 +1713,8 @@
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
-      "verification": "verification/continuation-20261218/interventions/",
-      "acceptance_note": "Five visible Optus cards are retained as a preview, out of 318 displayed register entries. Full capture, per-resource reuse rights, revisions and compatible asset/observation support remain unresolved."
+      "verification": "verification/track-08-20261218/",
+      "acceptance_note": "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
     },
     {
       "id": "TRACK-09-PR-1",

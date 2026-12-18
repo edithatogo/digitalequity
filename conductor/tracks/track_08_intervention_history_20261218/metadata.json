@@ -47,7 +47,7 @@
   ],
   "remaining_work": [
     "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding.",
-    "Five visible Optus cards are retained as a preview, out of 318 displayed register entries. Full capture, per-resource reuse rights, revisions and compatible asset/observation support remain unresolved."
+    "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
   ],
   "verification_directory": "verification/track-08-20261218/"
 }

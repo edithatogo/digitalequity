@@ -2,13 +2,14 @@
 
 **Status, 18 December 2026:** executable source preparation is delivered for
 regional and national MBSP descriptive inventories, inventory-bound operational
-history adjudication, and a bounded Optus outage preview. These products retain the evidence
+history adjudication, a bounded Optus outage preview and offline Vodafone CSV
+qualification. These products retain the evidence
 needed to continue Tracks 08, 06-F01 and 04-F01. They do not establish a causal
 treatment/control panel or finish the provider-outage admission requirements.
 
 The implementation is [intervention_history.py](../tools/intervention_history.py),
 with [focused invariant tests](../tests/test_intervention_history.py) and a
-[timing execution and review receipts](../conductor/verification/track-08-20261218/).
+[execution and review receipts](../conductor/verification/track-08-20261218/).
 Original sources, the manually reviewed claim ledger, individual events and
 derived row-level files are retained outside Git. The existing archived Track 06
 pilot, its 14 unknown exposures and its empty effect table are unchanged.
@@ -239,14 +240,95 @@ fires as causes, calculate person-hours lost, or estimate empirical resilience.
 The source reports lack of natural-event attribution for this bounded set; that
 does not validate or invalidate the existing historical-fire exposure pilot.
 
+## Vodafone captured-export qualification
+
+`qualify-vodafone` replays two saved copies of the exact official
+[Vodafone CSV](https://www.vodafone.com.au/content/dam/vha/documents/others/network-outage-register.csv).
+The manifest pins both byte hashes and HTTP receipts, the
+[provider landing page](https://www.vodafone.com.au/network/status/outage-register),
+the [online terms](https://www.vodafone.com.au/about/legal/online), and the
+[reporting standard, compilation F2026C00351](https://www.legislation.gov.au/F2024L01447/2026-03-31/2026-03-31/text/original/epub/OEBPS/document_1/document_1.html).
+All reads are offline. The original `vha-button` export link is checked against
+the captured CSV URL; no inferred download endpoint is used.
+
+The parser checks the exact 20-column schema, unique provider references,
+declared encoding, hash/length integrity, chronological capture times and
+added/removed/changed records. Header names are case-insensitive, conflicting
+duplicates are refused, and encoded transport lengths are not confused with
+decoded-body sizes. Original headers and fields remain in the output. Stable
+closed-event records must have ended by the first retained capture.
+
+Each record is diagnosed without silent repair. UTC conversion requires an
+explicit recognised source timezone. `hr`/`min` durations retain their stated
+units and are checked against elapsed time when possible. Bare clock subtraction
+is separately labelled `naive_clock_difference_seconds`; it never creates UTC
+timestamps or qualified elapsed duration. Date fields use DD/MM/YYYY and retain
+publication and rectification inconsistencies. A blank rectification field
+means no valid date supplied, not that a record was never revised.
+
+Counts retain their raw wording, with distinct unknown, not-applicable,
+suppressed, reported-zero and other-source-text states. Approximate joint
+voice/SMS/data counts are not split or summed. Reporting provider and responsible
+resolver remain separate; the source includes TPG Telecom, Vocus and Energex.
+Native postcode strings, town names and state descriptions are retained without
+assigning towers, households or affected populations.
+
+### Actual-source outcome
+
+Two complete downloaded CSV bodies contain **seven records** and have identical
+hashes. The second response has cache age 687 seconds and the earlier HTTP Date,
+so this establishes response-byte stability only. The independent provider
+total, complete-register coverage and complete outage universe remain unknown.
+
+All seven records omit timezones. Four stated durations disagree with their
+unzoned clock differences, and one first-publication date precedes its outage.
+Consequently **zero records qualify**. The unchanged-copy research permission is
+kept separate from analytical-use and redistribution statuses; the latter two
+remain unreviewed. The qualification output retains all defects and leaves
+analytical admission false.
+
+```bash
+python tools/intervention_history.py qualify-vodafone \
+  --manifest /path/outside/repository/vodafone-manifest.json \
+  --manifest-sha256 TRUSTED_MANIFEST_SHA256 \
+  --assets /path/outside/repository/vodafone-capture \
+  --output /path/outside/repository/new-vodafone-qualification.json
+```
+
+The manifest format is `vodafone_outage_capture_v1`. It contains exactly two
+`captures`, `landing_page`, `terms_asset`, `reporting_rules`, separate `rights`
+statuses with a review basis, and an explicitly null `independent_record_count`.
+Each asset supplies a direct local filename, fixed official URL, byte count,
+SHA-256, explicit UTC retrieval time and HTTP status/final URL/content type.
+Terms also require a locator; reporting rules require a version and locator.
+The synthetic tests demonstrate the full input shape without publishing real
+source rows. Arbitrary unverified numeric provider totals are refused.
+
+`source_record_qualified` means a stable record passed the source checks and
+declared research/analytical permissions. Even a future positive record is not a
+validated resilience scenario. The command deliberately keeps scenario
+validation unavailable until a separate accepted match/observation contract
+exists. Changing a manifest's permission label requires a fresh source-specific
+review; a successful parser execution supplies no new rights.
+
 ## Verification and remaining substantive dependencies
 
 The focused tests cover known timestamp arithmetic, duration format, timezone
 requirements, service-count overlap, incomplete pagination, duplicate IDs,
 source drift, source licences, immutable destinations, offline source tampering,
-regional-before-national ordering, date-bound semantics and refusal to infer
-untreated controls. The existing MBSP acquisition and verification suites are
-run separately using their normal discovery invocation.
+regional-before-national ordering, date-bound semantics, inventory-bound
+identities, conflicting lifecycle evidence and refusal to infer untreated
+controls. Fifty-six focused tests pass, and the explicit continuation and
+automation profiles pass. The actual history replay passes 27 independent
+assertions; the Vodafone replay passes 30 assertions about quarantine and
+provenance. The historical v1 and Optus outputs replay byte-for-byte. These are
+software and source-qualification results, not empirical scenario validation.
+
+The [blocker register](./track-08-blockers.md) records investigated alternatives,
+the remaining acceptance evidence and the archive decision. The independent
+review found and verified fixes for timing/lifecycle conflicts, distinct-site
+counts, capture chronology and HTTP header handling. Full native-runtime and
+causal qualification remain with their existing tracks.
 
 To complete operational histories, obtain source-backed commissioning events or
 defensible two-sided intervals, stable cross-source site identities, service

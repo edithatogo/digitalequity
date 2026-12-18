@@ -13,10 +13,12 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 from collections.abc import Callable
+import csv
 import datetime as dt
 import hashlib
 from html.parser import HTMLParser
 import importlib.util
+import io
 import json
 import math
 from pathlib import Path
@@ -674,12 +676,247 @@ class _OutageHTML(HTMLParser):
 
 
 def _outage_time(date: str, clock: str) -> dt.datetime:
-    match = re.fullmatch(r"(\d{2}:\d{2}) (AEDT|AEST|ACDT|ACST|AWST|UTC)", clock)
+    match = re.fullmatch(r"(\d{2}:\d{2}(?::\d{2})?) (AEDT|AEST|ACDT|ACST|AWST|UTC)", clock)
     if not match:
         raise ValueError("outage time requires an explicit recognised timezone")
     offsets = {"AEDT": 660, "AEST": 600, "ACDT": 630, "ACST": 570, "AWST": 480, "UTC": 0}
-    value = dt.datetime.strptime(date + " " + match[1], "%d/%m/%Y %H:%M")
+    value = dt.datetime.combine(_outage_date(date), dt.time.fromisoformat(match[1]))
     return value.replace(tzinfo=dt.timezone(dt.timedelta(minutes=offsets[match[2]])))
+
+
+def _outage_date(value: str) -> dt.date:
+    if not re.fullmatch(r"\d{2}/\d{2}/\d{4}", value):
+        raise ValueError("outage dates require DD/MM/YYYY")
+    return dt.datetime.strptime(value, "%d/%m/%Y").date()
+
+
+VODAFONE_URLS = {
+    "csv": "https://www.vodafone.com.au/content/dam/vha/documents/others/network-outage-register.csv",
+    "landing_page": "https://www.vodafone.com.au/network/status/outage-register",
+    "terms_asset": "https://www.vodafone.com.au/about/legal/online",
+    "reporting_rules": "https://www.legislation.gov.au/F2024L01447/2026-03-31/2026-03-31/text/original/epub/OEBPS/document_1/document_1.html",
+}
+VODAFONE_COLUMNS = (
+    "Outage title", "Reference", "Outage type", "Start date of outage", "Start time of outage",
+    "End date of outage", "End time of outage", "Duration of outage", "Affected suburb(s)/towns",
+    "Affected State(s)/Territories", "Affected postcode(s)", "Types of services affected",
+    "Number of each type of service affected", "Number of premises affected",
+    "Carrier or carriage service provider responsible for resolving outage", "Cause (high-level)",
+    "Cause (related to a natural event or weather)", "Additional Information",
+    "Date entry first published", "Date entry last rectified (if relevant)",
+)
+
+
+class _ExportLinks(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__()
+        self.links: set[str] = set()
+
+    def handle_starttag(self, tag: str, attrs: list) -> None:
+        if tag in {"a", "vha-button"}:
+            self.links.add(urllib.parse.urljoin(VODAFONE_URLS["landing_page"], dict(attrs).get("href", "")))
+
+
+def _vodafone_asset(item: dict, kind: str, assets: Path) -> tuple[bytes, dt.datetime]:
+    raw = _local_asset(assets, item)
+    if item["url"] != VODAFONE_URLS[kind]:
+        raise ValueError("unexpected Vodafone source URL")
+    http = item.get("http_metadata")
+    if not isinstance(http, dict) or http.get("status") != 200 or http.get("final_url") != item["url"]:
+        raise ValueError("successful original-source HTTP receipt required")
+    timestamp = dt.datetime.fromisoformat(_text(item.get("retrieved_at"), "retrieval time"))
+    if timestamp.utcoffset() != dt.timedelta(0):
+        raise ValueError("retrieval time must be explicit UTC")
+    mime = _text(http.get("content_type"), "source MIME type").lower().replace(" ", "")
+    if kind == "csv":
+        if mime not in {"text/csv;charset=utf-8", "text/csv;charset=iso-8859-1"}:
+            raise ValueError("CSV requires a reviewed explicit character encoding")
+    elif mime.split(";", 1)[0] != "text/html":
+        raise ValueError("source context must be retained HTML")
+    source_headers = http.get("headers", {})
+    if not isinstance(source_headers, dict):
+        raise ValueError("HTTP headers must be an object")
+    headers = {}
+    for key, value in source_headers.items():
+        key = _text(key, "HTTP header name").lower()
+        if value is not None and not isinstance(value, str):
+            raise ValueError("HTTP header value must be text or null")
+        if key in headers and headers[key] != value:
+            raise ValueError("conflicting duplicate HTTP header")
+        headers[key] = value
+    encoding = (headers.get("content-encoding") or "").strip().lower()
+    if headers.get("content-length") is not None and encoding in {"", "identity"}:
+        if str(len(raw)) != headers["content-length"]:
+            raise ValueError("HTTP content length differs from captured bytes")
+    return raw, timestamp
+
+
+def _vodafone_rows(raw: bytes, mime: str) -> dict:
+    encoding = "iso-8859-1" if "iso-8859-1" in mime.lower() else "utf-8-sig"
+    reader = csv.DictReader(io.StringIO(raw.decode(encoding), newline=""), strict=True)
+    if tuple(reader.fieldnames or []) != VODAFONE_COLUMNS:
+        raise ValueError("Vodafone CSV columns differ from the reviewed schema")
+    rows = {}
+    for row in reader:
+        if None in row or any(value is None for value in row.values()):
+            raise ValueError("CSV row width differs from the reviewed columns")
+        reference = row["Reference"]
+        if not re.fullmatch(r"\d{4}-\d{3,6}", reference) or reference in rows:
+            raise ValueError("missing, malformed or duplicate Vodafone reference")
+        rows[reference] = row
+        if len(rows) > 10000:
+            raise ValueError("CSV exceeds bounded record count")
+    if not rows:
+        raise ValueError("empty export cannot establish an outage-free period")
+    return rows
+
+
+def _vodafone_event(row: dict, captured_at: dt.datetime) -> dict:
+    issues, times, dates, naive_times = [], {}, {}, {}
+    for endpoint in ("Start", "End"):
+        date, clock = row[f"{endpoint} date of outage"], row[f"{endpoint} time of outage"]
+        try:
+            dates[endpoint] = _outage_date(date)
+            times[endpoint] = _outage_time(date, clock)
+        except ValueError:
+            issues.append("missing_or_unrecognised_timezone" if re.fullmatch(r"\d{2}:\d{2}(?::\d{2})?", clock)
+                          else "invalid_outage_timestamp")
+        try:
+            if re.fullmatch(r"\d{2}:\d{2}(?::\d{2})?", clock):
+                naive_times[endpoint] = dt.datetime.combine(_outage_date(date), dt.time.fromisoformat(clock))
+        except ValueError:
+            issues.append("invalid_outage_timestamp")
+    duration = re.fullmatch(r"(\d+) hr (\d{1,2}) min", row["Duration of outage"])
+    reported_seconds = None
+    if duration and int(duration[2]) < 60:
+        reported_seconds = (int(duration[1]) * 60 + int(duration[2])) * 60
+    else:
+        issues.append("invalid_reported_duration")
+    elapsed, naive_difference = None, None
+    if len(times) == 2:
+        elapsed = int((times["End"] - times["Start"]).total_seconds())
+        if elapsed <= 0:
+            issues.append("nonpositive_elapsed_duration")
+        if times["End"] > captured_at:
+            issues.append("event_after_capture")
+        if reported_seconds is not None and reported_seconds != elapsed:
+            issues.append("duration_differs_from_elapsed_time")
+    elif len(naive_times) == 2:
+        naive_difference = int((naive_times["End"] - naive_times["Start"]).total_seconds())
+        if naive_difference <= 0:
+            issues.append("nonpositive_naive_clock_difference")
+        if reported_seconds is not None and reported_seconds != naive_difference:
+            issues.append("reported_duration_differs_from_naive_clocks")
+    published, rectified = None, None
+    try:
+        published = _outage_date(row["Date entry first published"])
+        rectified_raw = row["Date entry last rectified (if relevant)"]
+        rectified = _outage_date(rectified_raw) if rectified_raw else None
+        if "Start" in dates and published < dates["Start"]:
+            issues.append("publication_precedes_outage")
+        if rectified is not None and rectified < published:
+            issues.append("rectification_precedes_publication")
+        # A date without a timezone may be one local calendar day ahead of UTC.
+        latest_local_date = captured_at.date() + dt.timedelta(days=1)
+        if published > latest_local_date or (rectified is not None and rectified > latest_local_date):
+            issues.append("publication_or_rectification_after_capture")
+    except ValueError:
+        issues.append("invalid_publication_or_rectification_date")
+    for field in ("Outage title", "Outage type", "Affected suburb(s)/towns", "Affected State(s)/Territories",
+                  "Affected postcode(s)", "Types of services affected",
+                  "Carrier or carriage service provider responsible for resolving outage"):
+        if not row[field].strip():
+            issues.append("missing_native_context:" + field)
+    return {
+        "provider": "Vodafone", "provider_reference": row["Reference"], "source_fields": row,
+        "start_utc": times["Start"].astimezone(dt.timezone.utc).isoformat() if "Start" in times else None,
+        "end_utc": times["End"].astimezone(dt.timezone.utc).isoformat() if "End" in times else None,
+        "duration_seconds": elapsed, "reported_duration_seconds": reported_seconds,
+        "naive_clock_difference_seconds": naive_difference,
+        "first_published_on": published.isoformat() if published else None,
+        "last_rectified_on": rectified.isoformat() if rectified else None,
+        "rectification_status": "date_provided" if rectified else "no_valid_date_provided",
+        "service_count_status": _outage_count_status(row["Number of each type of service affected"]),
+        "premises_count_status": _outage_count_status(row["Number of premises affected"]),
+        "unique_people_affected": None,
+        "native_spatial_support": "provider-listed towns, states and postcodes; no geometry",
+        "tower_assignment": None, "household_footprint": None,
+        "issues": sorted(set(issues)),
+    }
+
+
+def _outage_count_status(value: str) -> str:
+    value = value.strip().lower()
+    if value in {"", "unknown", "not available", "n/a"}:
+        return "unknown"
+    return {"0": "reported_zero", "not applicable": "not_applicable", "suppressed": "suppressed"}.get(value, "source_text")
+
+
+def qualify_vodafone_capture(manifest: dict, assets: Path) -> dict:
+    """Replay two fixed-source CSV captures; quarantine defects without repair."""
+    if manifest.get("format") != "vodafone_outage_capture_v1":
+        raise ValueError("unsupported Vodafone capture manifest")
+    captures = manifest.get("captures")
+    if not isinstance(captures, list) or len(captures) != 2:
+        raise ValueError("exactly two separately retained captures required")
+    if manifest.get("independent_record_count", False) is not None:
+        raise ValueError("independent count must remain unknown without a source-bound count contract")
+    rights = manifest.get("rights")
+    if not isinstance(rights, dict) or any(rights.get(k) not in {"permitted", "unreviewed", "prohibited"}
+                                          for k in ("research_copy", "analytical_use", "redistribution")):
+        raise ValueError("separate reviewed rights statuses are required")
+    _text(rights.get("basis"), "rights review basis")
+    context = {}
+    for kind in ("landing_page", "terms_asset", "reporting_rules"):
+        raw, _ = _vodafone_asset(manifest.get(kind), kind, assets)
+        context[kind] = manifest[kind]
+        if kind == "landing_page":
+            links = _ExportLinks()
+            links.feed(raw.decode("utf-8"))
+            links.close()
+            if VODAFONE_URLS["csv"] not in links.links:
+                raise ValueError("official landing page does not identify the captured CSV export")
+    _text(manifest["terms_asset"].get("locator"), "terms locator")
+    _text(manifest["reporting_rules"].get("locator"), "rules locator")
+    _text(manifest["reporting_rules"].get("version"), "rules version")
+    tables, timestamps = [], []
+    for capture in captures:
+        raw, timestamp = _vodafone_asset(capture, "csv", assets)
+        tables.append(_vodafone_rows(raw, capture["http_metadata"]["content_type"]))
+        timestamps.append(timestamp)
+    if timestamps[1] <= timestamps[0] or captures[0]["path"] == captures[1]["path"]:
+        raise ValueError("captures need distinct paths and increasing retrieval times")
+    before, after = tables
+    stable = captures[0]["sha256"] == captures[1]["sha256"]
+    # Stable bytes must be plausible at the first capture as well as the second.
+    event_capture_time = timestamps[0] if stable else timestamps[1]
+    events = [_vodafone_event(row, event_capture_time) for row in after.values()]
+    permitted = rights["research_copy"] == rights["analytical_use"] == "permitted"
+    for event in events:
+        event["source_record_qualified"] = stable and permitted and not event["issues"]
+    return {
+        "format": "vodafone_outage_qualification_v1", "captures": captures, **context,
+        "rights": rights, "parsed_events": len(events), "events": events,
+        "capture_bytes_stable": stable, "complete_http_responses_retained": True,
+        "independent_fresh_releases_established": False,
+        "added_references": sorted(after.keys() - before.keys()),
+        "removed_references": sorted(before.keys() - after.keys()),
+        "changed_references": sorted(k for k in before.keys() & after.keys() if before[k] != after[k]),
+        "independent_record_count": None, "complete_register_acquired": None,
+        "qualified_records": sum(e["source_record_qualified"] for e in events),
+        "events_with_source_defects": sum(bool(e["issues"]) for e in events),
+        "issue_counts": dict(sorted(Counter(i for e in events for i in e["issues"]).items())),
+        "analytical_admission": False, "scenario_validation": "not_estimable",
+        "limitations": [
+            "Equal response bytes may be cached; they do not establish two independent provider releases.",
+            "A full HTTP response does not establish complete register or outage-universe coverage.",
+            "Source-record qualification requires reviewed permission and consistent explicit timestamps.",
+            "Unzoned clock subtraction is diagnostic only, never elapsed time or an inferred timezone.",
+            "No records are repaired, no blank counts become zero, and overlapping service counts are not summed.",
+            "Provider towns and postcodes do not establish affected towers, households or population.",
+            "Scenario validation still requires compatible asset links and an independent observation protocol.",
+        ],
+    }
 
 
 def parse_optus_preview(raw: bytes) -> dict:
@@ -779,6 +1016,11 @@ def main() -> None:
     outage.add_argument("--html", type=Path, required=True)
     outage.add_argument("--sha256", required=True)
     outage.add_argument("--output", type=Path, required=True)
+    vodafone = sub.add_parser("qualify-vodafone")
+    vodafone.add_argument("--manifest", type=Path, required=True)
+    vodafone.add_argument("--manifest-sha256", required=True)
+    vodafone.add_argument("--assets", type=Path, required=True)
+    vodafone.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     try:
         if args.command == "acquire-inventory":
@@ -798,13 +1040,17 @@ def main() -> None:
             result = assess_history(document(checked_read(args.ledger, args.ledger_sha256)), args.assets)
             result["ledger_sha256"] = args.ledger_sha256
             _write_output(args.output, result)
+        elif args.command == "qualify-vodafone":
+            result = qualify_vodafone_capture(document(checked_read(args.manifest, args.manifest_sha256)), args.assets)
+            result["manifest_sha256"] = args.manifest_sha256
+            _write_output(args.output, result)
         else:
             result = parse_optus_preview(checked_read(args.html, args.sha256))
             _write_output(args.output, result)
-    except (ValueError, OSError, KeyError, TypeError) as error:
+    except (ValueError, OSError, KeyError, TypeError, csv.Error) as error:
         print("Intervention qualification failed: " + str(error), file=sys.stderr)
         raise SystemExit(1) from error
-    summary = {k: v for k, v in result.items() if k not in {"claims", "adjudications", "events", "snapshots", "limitations"}}
+    summary = {k: v for k, v in result.items() if k not in {"claims", "adjudications", "events", "snapshots", "captures", "limitations"}}
     print(json.dumps(summary, indent=2, allow_nan=False))
 
 
