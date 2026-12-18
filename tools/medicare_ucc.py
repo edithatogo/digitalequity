@@ -29,6 +29,18 @@ LICENCE = "<p>Creative Commons Attribution (CC BY) 4.0 International</p>"
 LAYER = "MUCC_WEBSERVICE_AUST"
 FIELDS = {"OBJECTID": "esriFieldTypeOID", "State": "esriFieldTypeString"}
 CRS = {"wkid": 7844, "latestWkid": 7844}
+# These are the query response fields, distinct from the broader layer metadata.
+QUERY_METADATA = {
+    "objectIdFieldName": "OBJECTID", "globalIdFieldName": "",
+    "uniqueIdField": {"name": "OBJECTID", "isSystemMaintained": True},
+    "geometryType": "esriGeometryPoint", "spatialReference": CRS,
+    "fields": [
+        {"name": "OBJECTID", "alias": "OBJECTID", "type": FIELDS["OBJECTID"],
+         "sqlType": "sqlTypeOther", "domain": None, "defaultValue": None},
+        {"name": "State", "alias": "State", "type": FIELDS["State"], "length": 3,
+         "sqlType": "sqlTypeOther", "domain": None, "defaultValue": None},
+    ],
+}
 
 
 class Refusal(ValueError):
@@ -62,12 +74,26 @@ def check_terms(item):
         raise Refusal("unrecognised item, publisher or reuse terms")
 
 
+def check_count(response):
+    if set(response) != {"count"} or type(response["count"]) is not int or response["count"] <= 0:
+        raise Refusal("unexpected count response")
+    return response["count"]
+
+
+def check_ids(response):
+    if (set(response) != {"objectIdFieldName", "objectIds"}
+            or response["objectIdFieldName"] != "OBJECTID"
+            or not isinstance(response["objectIds"], list)
+            or not all(type(i) is int and i > 0 for i in response["objectIds"])):
+        raise Refusal("unexpected identifier response")
+    return response["objectIds"]
+
+
 def points(response):
-    if (response["objectIdFieldName"] != "OBJECTID" or response["geometryType"] != "esriGeometryPoint"
-            or response["spatialReference"] != CRS or response.get("exceededTransferLimit")
-            or len(response["fields"]) != 2
-            or {f["name"]: f["type"] for f in response["fields"]} != FIELDS):
-        raise Refusal("unexpected fields, CRS, geometry or response limit")
+    metadata = {k: v for k, v in response.items() if k != "features"}
+    if (metadata != QUERY_METADATA or metadata["uniqueIdField"]["isSystemMaintained"] is not True
+            or not isinstance(response.get("features"), list)):
+        raise Refusal("unexpected feature envelope, fields or geometry")
     result = {}
     for site in response["features"]:
         attrs, point = site["attributes"], site["geometry"]
@@ -85,13 +111,10 @@ def points(response):
 
 
 def inventory(data, scope, maximum, suffix=""):
-    count = data[scope + "_count" + suffix]["count"]
-    ids = data[scope + "_ids" + suffix]
+    count = check_count(data[scope + "_count" + suffix])
+    ids = check_ids(data[scope + "_ids" + suffix])
     records = points(data[scope + suffix])
-    if (type(count) is not int or not 0 < count <= maximum or len(records) != count
-            or ids["objectIdFieldName"] != "OBJECTID" or len(ids["objectIds"]) != count
-            or not all(type(i) is int for i in ids["objectIds"])
-            or records.keys() != set(ids["objectIds"])):
+    if count > maximum or len(records) != count or len(ids) != count or records.keys() != set(ids):
         raise Refusal("count and exact identifier membership disagree")
     return records
 
@@ -184,7 +207,11 @@ def capture(root, read=fetch, clock=utc_now):
         obj = document(body)
         if key in ("terms", "terms_after"):
             check_terms(obj)
-        if key in ("qld", "qld_after", "national"):
+        elif key.removesuffix("_after").endswith("_count"):
+            check_count(obj)
+        elif key.removesuffix("_after").endswith("_ids"):
+            check_ids(obj)
+        elif key in ("qld", "qld_after", "national"):
             points(obj)
         captured[key] = clock()
         raw[key], data[key] = body, obj

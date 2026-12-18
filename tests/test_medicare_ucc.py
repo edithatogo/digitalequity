@@ -17,8 +17,9 @@ from tools import medicare_ucc as ucc
 
 def fixture():
     crs = {"wkid": 7844, "latestWkid": 7844}
-    fields = [{"name": "OBJECTID", "type": "esriFieldTypeOID"},
-              {"name": "State", "type": "esriFieldTypeString"}]
+    metadata = {"sqlType": "sqlTypeOther", "domain": None, "defaultValue": None}
+    fields = [{**metadata, "name": "OBJECTID", "type": "esriFieldTypeOID", "alias": "OBJECTID"},
+              {**metadata, "name": "State", "type": "esriFieldTypeString", "alias": "State", "length": 3}]
     item = {"id": ucc.ITEM, "access": "public", "url": ucc.BASE, "accessInformation": ucc.ORG,
             "title": "Medicare Urgent Care Clinics", "licenseInfo": ucc.LICENCE,
             "modified": 1788908410000}
@@ -33,7 +34,8 @@ def fixture():
 
     def features(rows):
         return {"objectIdFieldName": "OBJECTID", "geometryType": "esriGeometryPoint",
-                "spatialReference": crs, "fields": fields, "features": copy.deepcopy(rows)}
+                "globalIdFieldName": "", "uniqueIdField": {"name": "OBJECTID", "isSystemMaintained": True},
+                "spatialReference": crs, "fields": copy.deepcopy(fields), "features": copy.deepcopy(rows)}
 
     def ids(values):
         return {"objectIdFieldName": "OBJECTID", "objectIds": values}
@@ -94,6 +96,39 @@ class MedicareUCCTests(unittest.TestCase):
             with self.subTest(key=key, part=part), self.assertRaises(ValueError):
                 data = fixture()
                 data[key]["features"][0][part].update(value)
+                ucc.validate(data)
+
+    def test_unrequested_arrays_refused_before_persisting_any_query(self):
+        for key in ("qld_count", "qld_ids", "qld", "national_count", "national_ids",
+                    "national", "qld_after", "qld_ids_after", "qld_count_after"):
+            with self.subTest(key=key), tempfile.TemporaryDirectory() as directory:
+                data = fixture()
+                data[key]["contacts"] = ["fictional"]
+                root = Path(directory) / "snapshot"
+                calls = []
+
+                def read(name, url):
+                    calls.append(name)
+                    return json.dumps(data[name]).encode()
+
+                with self.assertRaises(ucc.Refusal):
+                    ucc.capture(root, read, clock=lambda: "2026-10-01T00:00:00+00:00")
+                self.assertEqual(calls[-1], key)
+                self.assertEqual(list(root.iterdir()), [])
+                with self.assertRaises(ucc.Refusal):
+                    ucc.validate(data)
+
+    def test_nested_feature_metadata_cannot_carry_unrequested_payloads(self):
+        for name in ("fields", "uniqueIdField", "globalIdFieldName"):
+            with self.subTest(field=name), self.assertRaises(ucc.Refusal):
+                data = fixture()
+                item = data["national"]
+                if name == "fields":
+                    item[name][0]["domain"] = {"contacts": ["fictional"]}
+                elif name == "uniqueIdField":
+                    item[name]["contacts"] = ["fictional"]
+                else:
+                    item[name] = "unexpected"
                 ucc.validate(data)
 
     def test_source_lock_offline_replay_and_gate_limits(self):
