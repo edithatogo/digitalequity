@@ -1,0 +1,104 @@
+# Deterministic software verification
+
+`make verify` runs the explicit software checks used by GitHub Actions and writes
+fresh evidence outside the checkout. The harness follows the
+[central conformance standard](https://github.com/edithatogo/repository-standards/blob/61cf882e19787507a5350e15228b15fe96f42808/docs/continuous-conformance-standard.md)
+and uses its unchanged
+[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/61cf882e19787507a5350e15228b15fe96f42808/schemas/verification-receipt.schema.json).
+The repository-specific driver preserves the existing scientific software test
+inventory, Rust pin and offline Cargo commands.
+
+## Provision once, verify offline
+
+Use CPython 3.12.16 on Linux x86_64 for the qualified numerical environment and
+Rust 1.100.1. Dependency acquisition is a separate, explicit step:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-contracts.txt
+.venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
+.venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
+rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
+cargo fetch --locked
+make verify PYTHON=.venv/bin/python
+```
+
+The harness never installs dependencies, fetches research data or retries failed
+checks. An unavailable or incompatible dependency produces a failure receipt.
+The contract dependency is version-pinned; the description and estimator wheel
+sets are additionally hash-locked. The estimator's own qualification checks its
+declared numerical environment.
+
+To choose a smaller scope or a specific fresh destination:
+
+```sh
+make verify PYTHON=.venv/bin/python VERIFY_PROFILES=automation
+make verify PYTHON=.venv/bin/python VERIFY_PROFILES="automation continuation"
+make verify PYTHON=.venv/bin/python VERIFY_OUTPUT=/tmp/digitalequity-verification-new
+python3 -I -B tools/verify.py --profile contracts --output-dir /tmp/digitalequity-contracts-new
+```
+
+The output directory must not already exist and must be outside the checkout.
+Symlink destinations and overwriting earlier evidence are refused. Omitting it
+creates a private temporary directory and prints the receipt location.
+
+## Profiles and CI
+
+| Profile | Checks | Existing hosted job |
+|---|---|---|
+| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build; eleven Python contract/source suites; three Rust CLI parity checks | `contracts` |
+| `estimator` | Qualified dependency versions and the existing numerical, clustered-inference and invalid-design suite | `estimator` |
+| `continuation` | Source readiness, intervention history, health descriptors and regional equity, using the existing workbook-reader lock | `continuation-contracts` |
+| `automation` | Maintenance source bindings, their refusal tests and harness failure/evidence tests | `source-contract` |
+
+The three established workflows invoke these profiles. Checks run in a fixed
+profile order, independent of the order of requested profile names. An invalid
+or empty plan cannot pass. A missing test file or a suite containing no tests
+fails. Rust CLI parity requires a successful build in this attempt. Independent
+checks continue after a failure; dependent checks retain an explicit reason for
+not running. Any failure or partial result gives a nonzero process exit.
+
+Each job retains its verification evidence even when a check fails. The tested
+binary is packaged only after the contracts profile passes, in a separate
+step. Its original source/build receipt and native-qualification boundary remain
+in force. The central Rust advisory audit remains a separate online check,
+because its result depends on the advisory database at execution time.
+
+## Evidence and identity
+
+`verification-receipt.json` uses the central schema without extra top-level
+properties. It records the repository, revision, timestamp, ordered results and
+artifact digests. `manifest.json` records exact argument lists, exit statuses,
+declared check dependencies, observed source identities and runtime context.
+Logs are bounded and concern software tests using synthetic or retained public
+fixtures. The source inventory covers tracked and nonignored untracked files;
+ignored research assets and native runtime directories are excluded.
+
+A dirty local checkout is explicitly recorded. The receipt's revision identifies
+its Git base; the manifest's working-file digest identifies the files actually
+tested. The harness compares source identity before and after verification and
+fails if source changes during the run. A local receipt is not a signed build
+attestation or evidence that GitHub executed the same source. Hosted check URLs
+and the received commit are recorded separately.
+
+## Separate native and scientific qualification
+
+The native routing and runtime-review drivers and the GDAL-dependent synthetic
+spatial fixture driver retain their existing explicit entry points. They need
+the pinned GDAL/PROJ/DuckDB/OSRM runtime described in the
+[foundation runtime guide](foundation-runtime.md). Broad test discovery would
+misclassify these drivers and is deliberately avoided.
+
+Software verification does not acquire or publish research datasets, renew
+native-platform qualification, establish causal identification or select a code
+licence. Those requirements stay with their existing tracks and receipts.
+
+## Updating the producer
+
+The producer pin and schema digest are in
+[`.github/repository-standards.json`](../.github/repository-standards.json).
+Review a new producer revision, update its workflow/collector pins together,
+and refresh the copied schema only if upstream changes it. The automation
+profile checks that binding and retains the existing read-only/data boundaries.
+Revert the coherent integration commit to roll back the adoption; retain earlier
+receipts as historical evidence.

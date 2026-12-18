@@ -27,6 +27,16 @@ Pin applicable edithatogo/repository-standards reusable workflows to an exact re
 
 Validate new adapters, track dependencies, receipts and source-contract invariants without downloading real data or invoking paid compute during routine CI.
 
+### Deterministic harness and CI observation
+
+The explicit 18 December 2026 request extends the existing work package with a
+single local/CI verification command, the central versioned receipt schema and
+the pinned central public CI failure collector. Preserve the complete current
+software check inventory, immutable external evidence, nonzero missing/failed
+checks and read-only observation. No persistent agent runner or source-writing
+controller is commissioned. The producer pin and schema digest must agree with
+the adoption manifest.
+
 ### Distribution
 
 Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.

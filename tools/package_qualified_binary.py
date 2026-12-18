@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Retain an already-tested CI binary and exact source/build identities."""
+import argparse
 import hashlib
 import json
 import os
@@ -19,15 +20,31 @@ def sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def validate_parity(parity, binary, revision):
+    receipt = json.loads(parity.read_text(encoding='utf-8'))
+    if (not isinstance(receipt, dict) or receipt.get('status') != 'passed'
+            or receipt.get('binary_sha256') != sha(binary)
+            or receipt.get('oracle_checkout_commit') != revision):
+        raise ValueError('indoor parity receipt does not qualify this binary and source commit')
+
+
 if __name__ == '__main__':
-    assert not output('git', 'status', '--porcelain', '--untracked-files=no')
-    destination = ROOT / 'qualified-binary'
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output-dir', type=Path, default=ROOT / 'qualified-binary')
+    parser.add_argument('--indoor-receipt', type=Path, default=ROOT / 'qualified-indoor-contracts.json')
+    args = parser.parse_args()
+    if output('git', 'status', '--porcelain', '--untracked-files=no'):
+        parser.error('only a clean source checkout can package a qualified binary')
+    parity = args.indoor_receipt
+    try:
+        validate_parity(parity, ROOT / 'target/debug/dhe', output('git', 'rev-parse', 'HEAD'))
+    except (OSError, ValueError) as exc:
+        parser.error(str(exc))
+    destination = args.output_dir
     destination.mkdir(exist_ok=False)
     binary = destination / 'dhe'
     shutil.copyfile(ROOT / 'target/debug/dhe', binary)
     binary.chmod(0o755)
-    parity = ROOT / 'qualified-indoor-contracts.json'
-    assert json.loads(parity.read_text())['status'] == 'passed'
     shutil.copyfile(parity, destination / parity.name)
     receipt = {
         'schema_version': '1.0.0',

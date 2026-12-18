@@ -1,9 +1,9 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "repository": "edithatogo/digitalequity",
   "upstream": {
     "repository": "edithatogo/repository-standards",
-    "revision": "eb9b548fa1f286c3c68d1962dfcd64d78dfedb75",
+    "revision": "61cf882e19787507a5350e15228b15fe96f42808",
     "component": ".github/workflows/rust-audit.yml"
   },
   "dependency_provider": "renovate",
@@ -15,5 +15,27 @@
   "native_runtime_acceptance": "separate_pinned_qualification",
   "community_gate": "pending_explicit_repository_licence",
   "licence_selection": "owner_decision_required",
-  "documentation": "docs/repository-maintenance.md"
+  "documentation": "docs/repository-maintenance.md",
+  "harness": {
+    "command": "make verify",
+    "driver": "tools/verify.py",
+    "profiles": [
+      "automation",
+      "contracts",
+      "continuation",
+      "estimator"
+    ],
+    "receipt_schema": "tools/standards/verification-receipt.schema.json",
+    "upstream_schema": "schemas/verification-receipt.schema.json",
+    "schema_sha256": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e"
+  },
+  "ci_observation": {
+    "enabled": true,
+    "mode": "read_only",
+    "source": "scripts/public_ci_failure_intake.py",
+    "workflow": ".github/workflows/repository-maintenance.yml",
+    "job": "ci-observation",
+    "checkout_path": "standards",
+    "repository": "edithatogo/digitalequity"
+  }
 }
