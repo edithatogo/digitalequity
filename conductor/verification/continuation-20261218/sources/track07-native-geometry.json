@@ -1,0 +1,422 @@
+{
+  "scope": "read_only_native_original_polygon_validity",
+  "status": "executed",
+  "gdal_version": "GDAL 3.10.3, released 2025/04/01",
+  "ogrinfo_sha256": "8d6190a8ac360e4f2ffafd49a5ae3437f275c247e5379bcfa00e3dfe33c24cc7",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "metadata": [
+    {
+      "level": "MB",
+      "stage": "metadata",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-so",
+        "-al",
+        "/vsizip/SOURCE_ROOT/abs_mb_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 0.15085673332214355,
+      "exit_code": 0,
+      "output_sha256": "b34d672b9a8dc6503c73b665785748fe16fe268d9c52629374eec966576803c9",
+      "stderr_bytes": 0,
+      "feature_count": 368286,
+      "crs": "EPSG:7844",
+      "data_axis_mapping": [
+        2,
+        1
+      ],
+      "geometry_type": "Polygon",
+      "source_extent": [
+        96.81695162923954,
+        -43.74049657185853,
+        167.99803924286024,
+        -9.142162522389928
+      ],
+      "source_sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895"
+    },
+    {
+      "level": "SA1",
+      "stage": "metadata",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-so",
+        "-al",
+        "/vsizip/SOURCE_ROOT/abs_sa1_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 0.13173770904541016,
+      "exit_code": 0,
+      "output_sha256": "1e059eda2c1e29ecd59d643af14d32a0907eb49c2f9ff5cea94c853a6de3aef6",
+      "stderr_bytes": 0,
+      "feature_count": 61845,
+      "crs": "EPSG:7844",
+      "data_axis_mapping": [
+        2,
+        1
+      ],
+      "geometry_type": "Polygon",
+      "source_extent": [
+        96.81695162923954,
+        -43.74049657185853,
+        167.99803924286024,
+        -9.142162522389928
+      ],
+      "source_sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18"
+    },
+    {
+      "level": "SA2",
+      "stage": "metadata",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-so",
+        "-al",
+        "/vsizip/SOURCE_ROOT/abs_sa2_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 0.14731287956237793,
+      "exit_code": 0,
+      "output_sha256": "def9865eb714c13a30e58871db95dfe6252c9ea7b1135a5fa24b9b47580d3ceb",
+      "stderr_bytes": 0,
+      "feature_count": 2473,
+      "crs": "EPSG:7844",
+      "data_axis_mapping": [
+        2,
+        1
+      ],
+      "geometry_type": "Polygon",
+      "source_extent": [
+        96.81695162923954,
+        -43.74049657185853,
+        167.99803924286024,
+        -9.142162522389928
+      ],
+      "source_sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148"
+    }
+  ],
+  "fnq": [
+    {
+      "level": "SA2",
+      "stage": "fnq",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-features",
+        "-geom",
+        "NO",
+        "-dialect",
+        "SQLite",
+        "-sql",
+        "SELECT CASE WHEN substr(SA3_CODE21,-4) IN ('9797','9999') THEN 'special_purpose' WHEN SA3_CODE21='ZZZZZ' THEN 'outside_australia' ELSE 'spatial' END AS support, COUNT(*) AS records, SUM(CASE WHEN geometry IS NULL THEN 1 ELSE 0 END) AS nulls, SUM(CASE WHEN ST_IsEmpty(geometry)=1 THEN 1 ELSE 0 END) AS empty, SUM(CASE WHEN ST_IsValid(geometry)=0 THEN 1 ELSE 0 END) AS invalid, MIN(MbrMinX(geometry)) AS minx, MAX(MbrMaxX(geometry)) AS maxx, MIN(MbrMinY(geometry)) AS miny, MAX(MbrMaxY(geometry)) AS maxy FROM SA2_2021_AUST_GDA2020 WHERE SA3_CODE21 IN ('30601','30602','30603','30604','30605','31501') GROUP BY support",
+        "/vsizip/SOURCE_ROOT/abs_sa2_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 6.411891937255859,
+      "exit_code": 0,
+      "output_sha256": "c41fd35d7d5fedb0827d79c2aec3852022a52dab6e5e8e03378db787497ae3a9",
+      "stderr_bytes": 0,
+      "groups": [
+        {
+          "support": "spatial",
+          "records": 42,
+          "nulls": 0,
+          "empty": 0,
+          "invalid": 0,
+          "minx": 141.13183876087973,
+          "maxx": 146.35866695581606,
+          "miny": -19.696438845702488,
+          "maxy": -9.142162522389928
+        }
+      ]
+    },
+    {
+      "level": "SA1",
+      "stage": "fnq",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-features",
+        "-geom",
+        "NO",
+        "-dialect",
+        "SQLite",
+        "-sql",
+        "SELECT CASE WHEN substr(SA3_CODE21,-4) IN ('9797','9999') THEN 'special_purpose' WHEN SA3_CODE21='ZZZZZ' THEN 'outside_australia' ELSE 'spatial' END AS support, COUNT(*) AS records, SUM(CASE WHEN geometry IS NULL THEN 1 ELSE 0 END) AS nulls, SUM(CASE WHEN ST_IsEmpty(geometry)=1 THEN 1 ELSE 0 END) AS empty, SUM(CASE WHEN ST_IsValid(geometry)=0 THEN 1 ELSE 0 END) AS invalid, MIN(MbrMinX(geometry)) AS minx, MAX(MbrMaxX(geometry)) AS maxx, MIN(MbrMinY(geometry)) AS miny, MAX(MbrMaxY(geometry)) AS maxy FROM SA1_2021_AUST_GDA2020 WHERE SA3_CODE21 IN ('30601','30602','30603','30604','30605','31501') GROUP BY support",
+        "/vsizip/SOURCE_ROOT/abs_sa1_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 17.7380313873291,
+      "exit_code": 0,
+      "output_sha256": "11347ac56bea121a8234692808c0a066e15ca1ba7b0eee1c8a3132c33b5dbfd8",
+      "stderr_bytes": 0,
+      "groups": [
+        {
+          "support": "spatial",
+          "records": 763,
+          "nulls": 0,
+          "empty": 0,
+          "invalid": 0,
+          "minx": 141.13183876087973,
+          "maxx": 146.35866695581606,
+          "miny": -19.696438845702488,
+          "maxy": -9.142162522389928
+        }
+      ]
+    },
+    {
+      "level": "MB",
+      "stage": "fnq",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-features",
+        "-geom",
+        "NO",
+        "-dialect",
+        "SQLite",
+        "-sql",
+        "SELECT CASE WHEN substr(SA3_CODE21,-4) IN ('9797','9999') THEN 'special_purpose' WHEN SA3_CODE21='ZZZZZ' THEN 'outside_australia' ELSE 'spatial' END AS support, COUNT(*) AS records, SUM(CASE WHEN geometry IS NULL THEN 1 ELSE 0 END) AS nulls, SUM(CASE WHEN ST_IsEmpty(geometry)=1 THEN 1 ELSE 0 END) AS empty, SUM(CASE WHEN ST_IsValid(geometry)=0 THEN 1 ELSE 0 END) AS invalid, MIN(MbrMinX(geometry)) AS minx, MAX(MbrMaxX(geometry)) AS maxx, MIN(MbrMinY(geometry)) AS miny, MAX(MbrMaxY(geometry)) AS maxy FROM MB_2021_AUST_GDA2020 WHERE SA3_CODE21 IN ('30601','30602','30603','30604','30605','31501') GROUP BY support",
+        "/vsizip/SOURCE_ROOT/abs_mb_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 57.51892852783203,
+      "exit_code": 0,
+      "output_sha256": "4ae0cff174b951e923e7fc40684318f5877aa45d12cd98e64ce8d876dd170a0a",
+      "stderr_bytes": 0,
+      "groups": [
+        {
+          "support": "spatial",
+          "records": 5085,
+          "nulls": 0,
+          "empty": 0,
+          "invalid": 0,
+          "minx": 141.13183876087973,
+          "maxx": 146.35866695581606,
+          "miny": -19.696438845702488,
+          "maxy": -9.142162522389928
+        }
+      ]
+    }
+  ],
+  "national": [
+    {
+      "level": "SA2",
+      "stage": "national",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-features",
+        "-geom",
+        "NO",
+        "-dialect",
+        "SQLite",
+        "-sql",
+        "SELECT CASE WHEN substr(SA3_CODE21,-4) IN ('9797','9999') THEN 'special_purpose' WHEN SA3_CODE21='ZZZZZ' THEN 'outside_australia' ELSE 'spatial' END AS support, COUNT(*) AS records, SUM(CASE WHEN geometry IS NULL THEN 1 ELSE 0 END) AS nulls, SUM(CASE WHEN ST_IsEmpty(geometry)=1 THEN 1 ELSE 0 END) AS empty, SUM(CASE WHEN ST_IsValid(geometry)=0 THEN 1 ELSE 0 END) AS invalid, MIN(MbrMinX(geometry)) AS minx, MAX(MbrMaxX(geometry)) AS maxx, MIN(MbrMinY(geometry)) AS miny, MAX(MbrMaxY(geometry)) AS maxy FROM SA2_2021_AUST_GDA2020  GROUP BY support",
+        "/vsizip/SOURCE_ROOT/abs_sa2_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 3.9332950115203857,
+      "exit_code": 0,
+      "output_sha256": "6146ac36c2e707723c84f4262ed5d8b29a810daf8043a609d5e1cab18744b923",
+      "stderr_bytes": 0,
+      "groups": [
+        {
+          "support": "outside_australia",
+          "records": 1,
+          "nulls": 1,
+          "empty": 0,
+          "invalid": 0,
+          "minx": null,
+          "maxx": null,
+          "miny": null,
+          "maxy": null
+        },
+        {
+          "support": "spatial",
+          "records": 2454,
+          "nulls": 0,
+          "empty": 0,
+          "invalid": 0,
+          "minx": "96.8169516292395",
+          "maxx": "167.99803924286",
+          "miny": "-43.7404965718585",
+          "maxy": "-9.14216252238993"
+        },
+        {
+          "support": "special_purpose",
+          "records": 18,
+          "nulls": 18,
+          "empty": 0,
+          "invalid": 0,
+          "minx": null,
+          "maxx": null,
+          "miny": null,
+          "maxy": null
+        }
+      ]
+    },
+    {
+      "level": "SA1",
+      "stage": "national",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-features",
+        "-geom",
+        "NO",
+        "-dialect",
+        "SQLite",
+        "-sql",
+        "SELECT CASE WHEN substr(SA3_CODE21,-4) IN ('9797','9999') THEN 'special_purpose' WHEN SA3_CODE21='ZZZZZ' THEN 'outside_australia' ELSE 'spatial' END AS support, COUNT(*) AS records, SUM(CASE WHEN geometry IS NULL THEN 1 ELSE 0 END) AS nulls, SUM(CASE WHEN ST_IsEmpty(geometry)=1 THEN 1 ELSE 0 END) AS empty, SUM(CASE WHEN ST_IsValid(geometry)=0 THEN 1 ELSE 0 END) AS invalid, MIN(MbrMinX(geometry)) AS minx, MAX(MbrMaxX(geometry)) AS maxx, MIN(MbrMinY(geometry)) AS miny, MAX(MbrMaxY(geometry)) AS maxy FROM SA1_2021_AUST_GDA2020  GROUP BY support",
+        "/vsizip/SOURCE_ROOT/abs_sa1_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 7.6666083335876465,
+      "exit_code": 0,
+      "output_sha256": "8eed486ccd1e8b7539925b4f8e5c243a20e3183efe14364fc45a088d8dd5b819",
+      "stderr_bytes": 0,
+      "groups": [
+        {
+          "support": "outside_australia",
+          "records": 1,
+          "nulls": 1,
+          "empty": 0,
+          "invalid": 0,
+          "minx": null,
+          "maxx": null,
+          "miny": null,
+          "maxy": null
+        },
+        {
+          "support": "spatial",
+          "records": 61811,
+          "nulls": 0,
+          "empty": 0,
+          "invalid": 0,
+          "minx": "96.8169516292395",
+          "maxx": "167.99803924286",
+          "miny": "-43.7404965718585",
+          "maxy": "-9.14216252238993"
+        },
+        {
+          "support": "special_purpose",
+          "records": 33,
+          "nulls": 33,
+          "empty": 0,
+          "invalid": 0,
+          "minx": null,
+          "maxx": null,
+          "miny": null,
+          "maxy": null
+        }
+      ]
+    },
+    {
+      "level": "MB",
+      "stage": "national",
+      "command": [
+        "/usr/bin/ogrinfo",
+        "-ro",
+        "-json",
+        "-features",
+        "-geom",
+        "NO",
+        "-dialect",
+        "SQLite",
+        "-sql",
+        "SELECT CASE WHEN substr(SA3_CODE21,-4) IN ('9797','9999') THEN 'special_purpose' WHEN SA3_CODE21='ZZZZZ' THEN 'outside_australia' ELSE 'spatial' END AS support, COUNT(*) AS records, SUM(CASE WHEN geometry IS NULL THEN 1 ELSE 0 END) AS nulls, SUM(CASE WHEN ST_IsEmpty(geometry)=1 THEN 1 ELSE 0 END) AS empty, SUM(CASE WHEN ST_IsValid(geometry)=0 THEN 1 ELSE 0 END) AS invalid, MIN(MbrMinX(geometry)) AS minx, MAX(MbrMaxX(geometry)) AS maxx, MIN(MbrMinY(geometry)) AS miny, MAX(MbrMaxY(geometry)) AS maxy FROM MB_2021_AUST_GDA2020  GROUP BY support",
+        "/vsizip/SOURCE_ROOT/abs_mb_2021_gda2020.zip"
+      ],
+      "elapsed_seconds": 21.00783085823059,
+      "exit_code": 0,
+      "output_sha256": "9a8aa0bda42316a299aae564b5f4d85dc228b342c7ea859bbe91e1a286742850",
+      "stderr_bytes": 0,
+      "groups": [
+        {
+          "support": "outside_australia",
+          "records": 1,
+          "nulls": 1,
+          "empty": 0,
+          "invalid": 0,
+          "minx": null,
+          "maxx": null,
+          "miny": null,
+          "maxy": null
+        },
+        {
+          "support": "spatial",
+          "records": 368172,
+          "nulls": 0,
+          "empty": 0,
+          "invalid": 0,
+          "minx": "96.8169516292395",
+          "maxx": "167.99803924286",
+          "miny": "-43.7404965718585",
+          "maxy": "-9.14216252238993"
+        },
+        {
+          "support": "special_purpose",
+          "records": 113,
+          "nulls": 30,
+          "empty": 0,
+          "invalid": 0,
+          "minx": "96.8875975519218",
+          "maxx": "167.973839962859",
+          "miny": "-43.1609813739556",
+          "maxy": "-10.4220300532834"
+        }
+      ]
+    }
+  ],
+  "geometry_repair_performed": false,
+  "crosswalk_overlay_qualified": false,
+  "native_dhe_runtime_qualified": false,
+  "command_path_note": "Commands show SOURCE_ROOT in place of the local attachment directories; original execution logs retained separately.",
+  "original_receipt_sha256": "3c46b0b7e0f29979dd1c62f328481280d9dec4861f5527b51a8753adb6c1f710",
+  "closeout": {
+    "status": "passed_original_polygon_validity",
+    "scope": "regional_then_national_original_native_shapes_only",
+    "receipt_sha256": "3c46b0b7e0f29979dd1c62f328481280d9dec4861f5527b51a8753adb6c1f710",
+    "audit_script_sha256": "3da378623209ac7a514fdcd0dcdcc33640cc8b94abb36afb930c66490a3ed720",
+    "gdal_version": "GDAL 3.10.3, released 2025/04/01",
+    "geos_version": "3.13.1-CAPI-1.19.2",
+    "ogrinfo_sha256": "8d6190a8ac360e4f2ffafd49a5ae3437f275c247e5379bcfa00e3dfe33c24cc7",
+    "source_bytes_reverified_after_scan": true,
+    "source_crs": "EPSG:7844",
+    "data_axis_mapping": [
+      2,
+      1
+    ],
+    "fnq_spatial_counts": {
+      "MB": 5085,
+      "SA1": 763,
+      "SA2": 42
+    },
+    "national_spatial_counts": {
+      "MB": 368172,
+      "SA1": 61811,
+      "SA2": 2454
+    },
+    "empty_nonnull_shapes": 0,
+    "invalid_nonnull_shapes": 0,
+    "finite_summary_extents": true,
+    "null_spatial_shapes": 0,
+    "null_special_purpose": {
+      "MB": 30,
+      "SA1": 33,
+      "SA2": 18
+    },
+    "null_outside_australia": {
+      "MB": 1,
+      "SA1": 1,
+      "SA2": 1
+    },
+    "nonnull_special_purpose_MB": 83,
+    "coordinate_transform_qualified": false,
+    "overlay_crosswalk_qualified": false,
+    "native_dhe_runtime_qualified": false,
+    "geometry_repair_performed": false
+  }
+}

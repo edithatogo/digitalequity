@@ -31,7 +31,7 @@
     "T01: additional measurement and licensed coverage sources"
   ],
   "planned_pr_count": 3,
-  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
   "acceptance_criteria": [
     "Hash tampering, incompatible geography vintages, duplicate keys and missing license receipts fail closed.",
     "Every admitted file has provider attribution and local-use/redistribution decisions.",
@@ -46,7 +46,7 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "340 SA3s and national digital context executed after regional acceptance. The 52,913 national residual is arithmetically reconciled across jurisdictions and all four indices; its cause is unidentified and it remains unallocated. Complete mesh-block/crosswalk support, local digital inclusion, compatible carrier coverage and audit acquisition remain outstanding."
+    "National native-code crosswalk and complete Census support implemented and independently reviewed; original polygon validity checked separately. Public dataset delivery, local digital admission, compatible carrier coverage and national audit admission remain in progress or source-gated."
   ],
   "verification_directory": "verification/continuation-20261218/sources/"
 }

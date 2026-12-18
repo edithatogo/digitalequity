@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "scope": "national",
+  "geography_vintage": "ASGS2021",
+  "population_reference_year": 2021,
+  "boundary_crs": "EPSG:7844",
+  "fnq_sa3_codes": [
+    "30601",
+    "30602",
+    "30603",
+    "30604",
+    "30605",
+    "31501"
+  ],
+  "regional_baseline": {
+    "mesh_blocks": 5085,
+    "persons": 285701,
+    "sa3_count": 6
+  },
+  "sources": [
+    {
+      "path": "abs_mb_2021_gda2020.zip",
+      "bytes": 228000896,
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895"
+    },
+    {
+      "path": "abs_mb_counts_2021.xlsx",
+      "bytes": 15147466,
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3"
+    },
+    {
+      "path": "abs_sa1_2021_gda2020.zip",
+      "bytes": 100630598,
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18"
+    },
+    {
+      "path": "abs_sa2_2021_gda2020.zip",
+      "bytes": 50678443,
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148"
+    },
+    {
+      "path": "abs_copyright.html",
+      "bytes": 98540,
+      "sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c"
+    }
+  ],
+  "tool_sha256": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f",
+  "runtime": {
+    "python_version": "3.12.16",
+    "python_implementation": "CPython",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "machine": "x86_64",
+    "packages": {
+      "pyshp": "2.3.1",
+      "openpyxl": "3.1.5"
+    },
+    "requirements_sha256": "120769144a4f4e08a91fef49f7b93083b7d694489ada78f3723925aa2eeaa079"
+  },
+  "outputs": [
+    {
+      "path": "meshblock_native_crosswalk_2021.csv",
+      "bytes": 41360760,
+      "sha256": "6015074a8046966527df5b585c002054fc38754fc7898e14a02cca81c8f14053"
+    },
+    {
+      "path": "sa3_meshblock_population_2021.csv",
+      "bytes": 7701,
+      "sha256": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5"
+    },
+    {
+      "path": "special_purpose_population_2021.csv",
+      "bytes": 842,
+      "sha256": "24ac76251a582a7ab50616ad6dc610d2c736595283777cec5f780d8ebe1a9233"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 8618,
+      "sha256": "69df3e18559cb765fb7683be0b4bed3e97d2fa2cc33ffb626c094df595371cb9"
+    }
+  ],
+  "regional_acceptance_sha256": "9a052abd406722dcbaeecb331a8f6e8c33b0ca1dc63bdd5d7dda5809219f749f",
+  "attribution": "Australian Bureau of Statistics: ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+  "rights": {
+    "license": "CC-BY-4.0",
+    "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+    "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+    "local_use": "permitted",
+    "derived_data_redistribution": "permitted_with_attribution",
+    "exceptions": "No ABS logos, branding or third-party materials included in derived CSVs."
+  },
+  "spatial_geometry_qualified": false,
+  "native_dhe_runtime_qualified": false
+}
