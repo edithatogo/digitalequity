@@ -34,7 +34,7 @@ Tracks 07, 08 and 09 begin in parallel; Track 15 proceeds independently. Track 1
 - [ ] **TRACK-12 — Observed disaster and emergency resilience extension** — [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
 - [ ] **TRACK-13 — Empirical indoor, connectivity and travel calibration** — [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).
 - [~] **TRACK-14 — Research reporting and reproducibility** — [specification and plan](./tracks/track_14_reproducible_research_20261218/index.md).
-- [~] **TRACK-15 — Repository standards and distribution automation** — [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
+- [~] **TRACK-15 — Repository standards, cumulative maintenance and distribution automation** — [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
 
 ## Verified continuation results
 

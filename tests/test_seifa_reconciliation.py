@@ -24,6 +24,19 @@ class ReconciliationTests(unittest.TestCase):
         self.assertEqual(report['national']['spatial_unscored'], 5)
         self.assertIsNone(report['residual_cause'])
 
+    def test_permutations_and_residuals_preserve_scored_counts(self):
+        from itertools import permutations
+        for excluded in (0, 1, 7, 1000):
+            rows = fixture()[:2] + [row(10000, "New South Wales", 150, 5 + excluded),
+                                    row(None, "Australia", 150, 5 + excluded)]
+            for order in permutations(rows):
+                result = r.reconcile(order, {1: 2})
+                for values in result["national_by_index"].values():
+                    self.assertEqual(values["scored"], 150)
+                    self.assertEqual(values["spatial_unscored"], 5)
+                    self.assertEqual(values["unallocated_population"], excluded)
+                self.assertIs(result["allocated_to_areas"], False)
+
     def test_missing_area_rejected(self):
         with self.assertRaises(ValueError):
             r.reconcile(fixture()[1:], {1: 2})

@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "packages": [
+    {
+      "id": "TRACK-15-PR-5",
+      "objective": "Qualify and reconcile the cumulative maintenance adoption",
+      "status": "review",
+      "milestones": [
+        "TRACK-15-PR-5"
+      ],
+      "integrator": "Track 15 integrator",
+      "branch": "feat/cumulative-maintenance-20261218",
+      "pull_request": null,
+      "acceptance": [
+        "Pinned managed files match the producer. Local tests and independent review pass. Hosted receiving checks remain separate."
+      ],
+      "context": [
+        "AGENTS.md",
+        ".github/repository-standards.json",
+        "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+        "conductor/architecture-plan.json"
+      ],
+      "writers": [
+        {
+          "owner": "Track 15 integrator",
+          "paths": [
+            "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+            "docs/repository-maintenance.md",
+            "tests/test_workflow_contracts.py",
+            "tests/test_maintenance_contract.py"
+          ]
+        }
+      ],
+      "evidence": [],
+      "exclusions": [
+        "No changes to scientific inputs, workflow authority, dependencies, provider settings or release state."
+      ]
+    }
+  ]
+}

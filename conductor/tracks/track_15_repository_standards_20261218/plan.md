@@ -2,7 +2,7 @@
 
 Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice owns one concrete contract and retains independent evidence. Mark only executed and verified work complete.
 
-## TRACK-15-PR-1 — Standards integration
+## Phase 1 — TRACK-15-PR-1 — Standards integration
 
 Prerequisites: .
 
@@ -20,7 +20,7 @@ Pin applicable edithatogo/repository-standards reusable workflows to an exact re
 
 Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
 
-## TRACK-15-PR-2 — Continuation checks
+## Phase 2 — TRACK-15-PR-2 — Continuation checks
 
 Prerequisites: TRACK-15-PR-1.
 
@@ -38,25 +38,7 @@ Validate new adapters, track dependencies, receipts and source-contract invarian
 
 Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
 
-## TRACK-15-PR-3 — Distribution
-
-Prerequisites: TRACK-15-PR-2.
-
-Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.
-
-- [ ] Define/check source, method and failure invariants with meaningful fixtures.
-- [ ] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
-
-
-### Current acceptance — 18 December 2026
-
-**Distribution qualification remains planned.** Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.
-
-Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
-
-## TRACK-15-PR-4 — Deterministic harness and CI observation
+## Phase 3 — TRACK-15-PR-4 — Deterministic harness and CI observation
 
 Prerequisites: TRACK-15-PR-2. One independently receivable work package, authorised by the explicit request to add the standards harness and CI/CD.
 
@@ -81,6 +63,46 @@ Focused local checks passed 97 continuation tests, including 15 SEIFA tests,
 and 55 automation tests with `make verify VERIFY_PROFILES="automation continuation"`.
 The two workflow tests run in the separate contracts profile. Hosted results
 and source identities are recorded on the repair PR.
+
+## Phase 4 — TRACK-15-PR-5 — Cumulative maintenance adoption
+
+Requires TRACK-15-PR-4 and the reviewed central profile. The owner requested
+cumulative self-maintenance through repository-standards on 18 December 2026.
+
+- [x] 15A and 15B. Bind health, community, coverage and verification mutation
+  checks. Preserve all five continuation suites from PR #43.
+- [x] 15C and 15D. Adopt source and lockfile assurance, PR intake, reviewed
+  issue labelling and bounded workflow completion observation.
+- [x] 15E and 15F. Bind the Conductor phase, reviewed skill dependency and
+  managed workflows to one producer and one consumer work package.
+- [~] Check the installed workflows and their receipts against the current
+  producer. Reconcile the operating guide and regression tests for observed
+  drift. Leave external activation, licensing and release gates separate.
+
+The local harness passed 491 Python test executions before adding the
+configuration checks. Rust and numerical dependencies were unavailable in
+that run. The [operating guide](../../../docs/repository-maintenance.md)
+records triggers and privileges. The independent review checked both
+generated workflows, the two workflow blob identities and the expected jobs
+for all five event classes. The hosted result is recorded separately by CI.
+
+## Phase 5 — TRACK-15-PR-3 — Distribution
+
+Prerequisites: TRACK-15-PR-2.
+
+Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.
+
+- [ ] Define/check source, method and failure invariants with meaningful fixtures.
+- [ ] Implement bounded source/analysis contract and explicit refusal states.
+- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Distribution qualification remains planned.** Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.
+
+Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
 
 ## Compatibility and rollback
 

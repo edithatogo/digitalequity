@@ -1,8 +1,8 @@
 # Repository maintenance adoption
 
 Track 15 adopts the applicable deterministic harness and automation from
-`edithatogo/repository-standards`. The current producer is pinned to
-[`61cf882e19787507a5350e15228b15fe96f42808`](https://github.com/edithatogo/repository-standards/tree/61cf882e19787507a5350e15228b15fe96f42808).
+`edithatogo/repository-standards`. The current producer from [standards PR #564](https://github.com/edithatogo/repository-standards/pull/564) is pinned to
+[`3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4`](https://github.com/edithatogo/repository-standards/tree/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
@@ -11,10 +11,10 @@ components, copied verification schema and consumer command.
 | Component | Behaviour | Evidence |
 |---|---|---|
 | `make verify` | Executes the existing Rust/contracts, estimator, continuation and automation profiles through one command | Central-schema receipt, source/command manifest, bounded logs and native check receipts |
-| Maintenance source contract | Checks immutable references, producer/schema bindings, read-only permissions, Renovate and tracked local-only material | Source hashes and explicit failure reasons |
+| Maintenance source contract | Checks immutable references, producer/schema bindings, allowed permissions, Renovate and tracked local-only material | Source hashes and explicit failure reasons |
 | Central Rust advisory audit | Runs the reusable `rust-audit.yml` against committed `Cargo.lock` with Rust 1.100.1 | Independent hosted advisory result |
 | Central public CI intake | Observes current branch and PR checks and retains failure/hold diagnosis | Bounded JSON artifact, including incomplete/unavailable states |
-| Renovate | Keeps the existing shared dependency-update provider | Reviewed dependency PRs and their receiving checks |
+| Renovate | Keeps the shared provider and requires review of Conductor and managed workflows | Reviewed dependency PRs and their receiving checks |
 
 The [verification guide](verification.md) gives provisioning, local commands,
 profile contents, failure semantics and receipt interpretation. Existing
@@ -37,8 +37,8 @@ uses the committed lock and excludes consumer audit-ignore configuration.
 `generate-library-lock: false` prevents a missing lock from being regenerated
 silently. A successful audit describes the advisory database at that run's time.
 
-All direct actions and shared workflow references are immutable commit pins.
-Every checkout disables persisted credentials. The default permission is
+In Repository maintenance all direct actions and shared workflow references are immutable commit pins.
+Every checkout disables persisted credentials. The default permission there is
 `contents: read`; CI observation adds only `actions: read` and
 `pull-requests: read`. It uses the normal ephemeral GitHub Actions token and
 requires no new account credentials, model service or paid runner.
@@ -66,10 +66,36 @@ in the captured report. The schedule provides a later observation, and a manual
 run can collect another snapshot. This caller does not persist a cross-run
 continuation cursor or promise a complete historical inventory.
 
-The producer's repair/merge controllers and consumer Conductor execution cycle
-require their own qualified persistent runner, state and authority. They are
-not installed by this work package. There is one existing integrator, and
-automatic repair or merge is not enabled.
+## Cumulative maintenance
+
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/docs/cumulative-maintenance.md)
+generates [Standards automation](../.github/workflows/standards-automation.yml)
+and [Maintenance events](../.github/workflows/standards-events.yml). Update
+the producer first. The local source contract verifies their normalized hashes
+and CI compares both files byte for byte with a fresh rendering. Independent
+contract tests reject duplicate workflow keys.
+
+| Trigger | Work and evidence |
+| --- | --- |
+| PR, merge group and all runs below | Check managed files and the Conductor gitlink, inject three faults in isolated copies of the harness, check privacy, build a lockfile CycloneDX inventory and measure locked Rust coverage. Retain LCOV and a summary of every job result including skips. |
+| Push to main | Send only the measured LCOV artifact to Codecov from a separate OIDC job without a project checkout. Verify provider processing separately. |
+| Push to main, Monday 05:47 Brisbane or manual run on main | Assess PRs, open issues, merge conflicts and inactive branches. Retain reports for review. |
+| Monday 05:47 Brisbane or manual run on main | Run full privacy, universal health, community, ALint, OpenGrep, cargo-deny, Grype, Zizmor and Scorecard checks. Report unresolved policy or licensing failures. Check Conductor readiness. |
+| Issue opened, edited or reopened | Apply matching taxonomy labels with issue write access limited to this job. Only pinned producer code runs. |
+| Contracts or estimator workflow completion | Observe startup failures using the reviewed workflow IDs and file hashes. A change to either workflow requires central review before retry eligibility. |
+
+Startup recovery requires both central qualification and
+`MAINTENANCE_CI_RETRY_ENABLED`. Both are initially off. The only eligible retry
+is a first-attempt main push at the current head that created zero jobs.
+An ordinary test failure never qualifies.
+
+[Conductor](../conductor/cycle.json) is disabled for execution. Its plan
+selects the [one maintenance package](../conductor/work-packages.json)
+after the deterministic harness. Distribution remains independently open.
+Execution requires a commissioned isolated runner, persistent checkout and
+state, reviewed configuration and the repository switch. The existing
+integrator retains responsibility for repair, merge and branch cleanup.
+No workflow here publishes research assets or releases.
 
 ## Triggers and artifacts
 
@@ -93,7 +119,7 @@ outside these uploads.
 The maintenance source checker is a narrow contract, not a complete YAML or
 security parser. GitHub checks workflow syntax and actual execution; independent
 review checks the source changes. Its refusal cases cover floating references,
-privileged triggers, write permissions, inherited secrets, stale collector pins,
+unapproved triggers or write grants, inherited secrets, stale collector pins,
 schema drift, missing harness source and tracked local-only material.
 
 Full GDAL/PROJ/DuckDB/OSRM acceptance remains with the
@@ -101,8 +127,9 @@ Full GDAL/PROJ/DuckDB/OSRM acceptance remains with the
 commands. Software checks do not renew native qualification or establish
 scientific acceptance, redistribution rights or clinical validity.
 
-The repository-wide code licence is undecided. The full central community gate
-requires that owner decision and qualification of effective account defaults.
+The repository-wide code licence is undecided. The central community check can
+report that gap. Review the [account defaults](https://github.com/edithatogo/.github)
+and their effective inheritance separately.
 No licence, CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;

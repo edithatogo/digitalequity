@@ -23,6 +23,10 @@ READ_ONLY = re.compile(r"^permissions:\s*\n[ \t]+contents:[ \t]+read[ \t]*$", re
 FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
+MANAGED_CALLERS = {
+    ".github/workflows/standards-automation.yml": "b53d028c51ac03e561a6a3c6ad07852ba98908e99d3bc4147a0fa0fa00eddfae",
+    ".github/workflows/standards-events.yml": "8afdb502f4168c4df5ce07bc3116fac306317020cc72483d417ed7d8412bd527"
+}
 OBSERVATION = {
     "enabled": True,
     "mode": "read_only",
@@ -35,7 +39,7 @@ OBSERVATION = {
 
 
 def inspect_harness(root, config, hashes, failures, revision, workflows):
-    """Check the explicit v2 harness/collector binding, without running either."""
+    """Check the explicit v3 harness/collector binding, without running either."""
     harness = config.get("harness")
     expected = {
         "command": "make verify", "driver": "tools/verify.py",
@@ -114,8 +118,12 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
         config = json.loads(text)
         if not isinstance(config, dict):
             raise ValueError("maintenance configuration must be an object")
-        if type(config.get("schema_version")) is not int or config.get("schema_version") != 2 or config.get("repository") != "edithatogo/digitalequity":
+        if type(config.get("schema_version")) is not int or config.get("schema_version") != 3 or config.get("repository") != "edithatogo/digitalequity":
             failures.append("maintenance configuration identity/version mismatch")
+        profile = {"source": "profiles/cumulative-maintenance.json",
+                   "generator": "scripts/maintenance_profile.py", "template_sha256": MANAGED_CALLERS}
+        if config.get("maintenance_profile") != profile:
+            failures.append("maintenance profile identity or template digest mismatch")
         upstream = config["upstream"]
         if not isinstance(upstream, dict):
             raise ValueError("upstream must be an object")
@@ -147,13 +155,24 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
             failures.append(str(exc))
             continue
         workflow_texts[relative] = text
+        # Scope the permission exceptions to the entire reviewed workflow, including
+        # its trigger, ref guard, fixed checkout and command. Keep the template
+        # hashes independent of the editable manifest and check live bytes in CI.
+        managed = False
+        if relative in MANAGED_CALLERS:
+            if (isinstance(expected_revision, str) and PIN.fullmatch(expected_revision)
+                    and "__PIN__" not in text and expected_revision in text):
+                normalized = text.replace(expected_revision, "__PIN__").encode()
+                managed = hashlib.sha256(normalized).hexdigest() == MANAGED_CALLERS[relative]
+            if not managed:
+                failures.append(f"{relative}: managed caller drift or stale producer pin")
         if not READ_ONLY.search(text):
             failures.append(f"{relative}: explicit contents-read default required")
         if re.search(r"^[ \t]*permissions:[ \t]*[^ \t\r\n#]", text, re.MULTILINE):
             failures.append(f"{relative}: inline permissions are outside this checker's admitted syntax")
-        if re.search(r"^\s*(?:pull_request_target:|workflow_run:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
+        if not managed and re.search(r"^\s*(?:pull_request_target:|workflow_run:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
             failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
-        if re.search(r"^[ \t]*[A-Za-z_-]+:[ \t]*['\"]?(?:write|write-all)['\"]?[ \t]*(?:#.*)?$", text, re.MULTILINE):
+        if not managed and re.search(r"^[ \t]*[A-Za-z_-]+:[ \t]*['\"]?(?:write|write-all)['\"]?[ \t]*(?:#.*)?$", text, re.MULTILINE):
             failures.append(f"{relative}: write permission is outside this adoption")
         for reference in USE.findall(text):
             action_count += 1
@@ -162,15 +181,20 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
                 failures.append(f"{relative}: action/workflow must have a full commit pin: {reference}")
             if reference.startswith("edithatogo/repository-standards/.github/workflows/rust-audit.yml@"):
                 standards_calls.append(reference.rsplit("@", 1)[1])
+            elif managed and reference.startswith("edithatogo/repository-standards/"):
+                if reference.rsplit("@", 1)[-1] != expected_revision:
+                    failures.append(f"{relative}: managed component pin mismatch")
             elif reference.startswith("edithatogo/repository-standards/"):
                 failures.append(f"{relative}: unreviewed repository-standards component")
         if "actions/checkout@" in text and "persist-credentials: false" not in text:
             failures.append(f"{relative}: checkout credentials must not persist")
+    for missing in sorted(set(MANAGED_CALLERS) - workflow_texts.keys()):
+        failures.append(f"{missing}: managed caller missing")
     if len(standards_calls) != 1:
         failures.append("exactly one reviewed Rust advisory caller is required")
     if standards_calls != [expected_revision]:
         failures.append("Rust advisory caller and recorded standards revision disagree")
-    if isinstance(config, dict) and config.get("schema_version") == 2:
+    if isinstance(config, dict) and config.get("schema_version") == 3:
         inspect_harness(root, config, hashes, failures, expected_revision, workflow_texts)
 
     try:
@@ -211,7 +235,7 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
         "failures": failures,
         "open_gates": {
             "repository_licence": "present_not_legally_assessed" if licence_paths else "owner_decision_required",
-            "full_community_gate": "not_installed_pending_licence_and_effective_defaults_qualification",
+            "full_community_gate": "pending_licence_and_effective_defaults_qualification",
             "required_check_enforcement": "not_observed_by_this_check",
             "native_spatial_runtime": "separate_qualification_required",
             "hosted_execution": "not_established_by_source_check",
