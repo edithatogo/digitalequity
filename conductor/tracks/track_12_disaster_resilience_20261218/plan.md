@@ -8,15 +8,16 @@ Prerequisites: TRACK-03, TRACK-04, TRACK-07, TRACK-08, TRACK-09.
 
 Admit additional openly reusable flood/hazard products with extent, CRS, temporal coverage, nodata and source uncertainty.
 
-- [ ] Define/check source, method and failure invariants with meaningful fixtures.
-- [ ] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [~] Extend event and baseline support beyond the single-scene check.
 - [ ] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
 
-**Additional hazard source implementation remains planned.** Freely reusable flood/hazard products require exact release admission, temporal and nodata handling, spatial/native qualification and supported regional population. Defining this track does not implement those adapters.
+**In progress.** One final DEA Landsat scene spanning the Cairns selection rectangle passed offline source and native raster checks. Two readers agreed on the complete quality partition. The [scope and replay](../../verification/continuation-20261218/hazards/README.md) and [receipt](../../verification/continuation-20261218/hazards/qualification.json) cover this scene only. A single water observation cannot establish an event, regional exposure or service disruption. Additional products, event and baseline windows, land and island support, population conservation and scientific review remain open.
 
 ## TRACK-12-PR-2 — Empirical validation
 
