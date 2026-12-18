@@ -1,0 +1,55 @@
+{
+  "track_id": "track_13_empirical_calibration_20261218",
+  "display_id": "TRACK-13",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Empirical indoor, connectivity and travel calibration",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-01",
+    "TRACK-02",
+    "TRACK-03",
+    "TRACK-05",
+    "TRACK-07",
+    "TRACK-09"
+  ],
+  "source_dependencies": [
+    "OOKLA_MOBILE_TILES",
+    "AUDIT_NONALIGNMENT_CSV",
+    "MLAB_NDT",
+    "SRC-G05-ITU2109",
+    "SRC-G05-ELVIS",
+    "SRC-G05-OSM-BUILDINGS",
+    "OSRM_LOCAL"
+  ],
+  "follow_on_ids": [
+    "T05-F01",
+    "T05-F02",
+    "T05-F03",
+    "T05-F04",
+    "T03: denser/adaptive route sampling"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "Building structure is never substituted for measured materials or entry loss.",
+    "Crowdsourced tile means are not independent devices or population prevalence.",
+    "Calibration requires holdout evidence and produces null validated scores when unavailable."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [
+    "TRACK-13-PR-2",
+    "TRACK-13-PR-3"
+  ],
+  "remaining_work": [
+    "Specify paired indoor/outdoor measurements, verified upload/RTT, carrier/device/time metadata, reference travel observations, rights/consent and independent holdouts.",
+    "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated.",
+    "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
+  ],
+  "verification_directory": null
+}

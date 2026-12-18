@@ -74,3 +74,39 @@ This bounded slice is complete and archived. [Qualification and review](./verifi
 | TRACK-06-MEDICARE-PR-1 | Native SA3 GP counts and crude rates from the exact PHC19 two-year release | TRACK-06-PR-1, TRACK-06-PR-2, TRACK-06-INVENTORY-VERIFY-PR-1 | [Plan](./archive/track_06_medicare_admission_20261216/plan.md) |
 
 This slice is complete, independently reviewed and archived. [Qualification](./verification/track-06-medicare/qualification.json) records 39 native checks, eight public output rows and 25 PPH compatibility cases. This is source import only; the public PPH panel/report gate remains unchanged. Receiving checks, merge and pruning are separately recorded.
+
+## Substantive continuation: Tracks 07–15
+
+Authorised on 18 December 2026. Tracks 07, 08 and 09 are independent initial workstreams; Track 15 proceeds in parallel. Track 10 requires accepted regional support before national execution. Track 11 is evidence-gated and cannot block descriptive work. Optional studies do not hold up Track 14 reporting.
+
+| Slice | Review contract | Prerequisites | Status and acceptance |
+| --- | --- | --- | --- |
+| TRACK-07-PR-1 | Source admission | TRACK-00, TRACK-01 | completed; [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
+| TRACK-07-PR-2 | FNQ support | TRACK-07-PR-1 | completed; [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
+| TRACK-07-PR-3 | National support | TRACK-07-PR-2 | in_progress; [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
+| TRACK-08-PR-1 | Inventory | TRACK-00, TRACK-04, TRACK-06 | completed; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
+| TRACK-08-PR-2 | Timing adjudication | TRACK-08-PR-1 | in_progress; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
+| TRACK-08-PR-3 | Outage validation | TRACK-08-PR-2 | blocked; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
+| TRACK-09-PR-1 | Regional outcomes | TRACK-02, TRACK-06-MEDICARE | completed; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
+| TRACK-09-PR-2 | National description | TRACK-09-PR-1 | completed; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
+| TRACK-09-PR-3 | Facilities and workforce | TRACK-09-PR-2 | planned; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
+| TRACK-10-PR-1 | Regional analysis | TRACK-07, TRACK-09 | completed; [bounded acceptance](./tracks/track_10_digital_health_description_20261218/plan.md) |
+| TRACK-10-PR-2 | National execution | TRACK-10-PR-1 | completed; [bounded acceptance](./tracks/track_10_digital_health_description_20261218/plan.md) |
+| TRACK-10-PR-3 | Compatible joins | TRACK-10-PR-2 | in_progress; [bounded acceptance](./tracks/track_10_digital_health_description_20261218/plan.md) |
+| TRACK-11-PR-1 | Readiness and design | TRACK-08, TRACK-09, TRACK-10 | completed; [bounded acceptance](./tracks/track_11_causal_health_economics_20261218/plan.md) |
+| TRACK-11-PR-2 | Causal study | TRACK-11-PR-1 | blocked; [bounded acceptance](./tracks/track_11_causal_health_economics_20261218/plan.md) |
+| TRACK-11-PR-3 | Health economics | TRACK-11-PR-2 | blocked; [bounded acceptance](./tracks/track_11_causal_health_economics_20261218/plan.md) |
+| TRACK-12-PR-1 | Hazard extension | TRACK-03, TRACK-04, TRACK-07, TRACK-08, TRACK-09 | planned; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
+| TRACK-12-PR-2 | Empirical validation | TRACK-12-PR-1 | blocked; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
+| TRACK-12-PR-3 | Regional resilience | TRACK-12-PR-2 | blocked; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
+| TRACK-13-PR-1 | Evidence protocol | TRACK-01, TRACK-02, TRACK-03, TRACK-05, TRACK-07, TRACK-09 | planned; [bounded acceptance](./tracks/track_13_empirical_calibration_20261218/plan.md) |
+| TRACK-13-PR-2 | Calibration | TRACK-13-PR-1 | blocked; [bounded acceptance](./tracks/track_13_empirical_calibration_20261218/plan.md) |
+| TRACK-13-PR-3 | Validation | TRACK-13-PR-2 | blocked; [bounded acceptance](./tracks/track_13_empirical_calibration_20261218/plan.md) |
+| TRACK-14-PR-1 | Reproducible package | TRACK-10 | completed; [bounded acceptance](./tracks/track_14_reproducible_research_20261218/plan.md) |
+| TRACK-14-PR-2 | Research report | TRACK-14-PR-1 | completed; [bounded acceptance](./tracks/track_14_reproducible_research_20261218/plan.md) |
+| TRACK-14-PR-3 | Publication readiness | TRACK-14-PR-2 | in_progress; [bounded acceptance](./tracks/track_14_reproducible_research_20261218/plan.md) |
+| TRACK-15-PR-1 | Standards integration | Independent | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
+| TRACK-15-PR-2 | Continuation checks | TRACK-15-PR-1 | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
+| TRACK-15-PR-3 | Distribution | TRACK-15-PR-2 | planned; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
+
+Regional and national executions of one producer share a focused receiving change; their acceptance receipts remain separate. Source/analysis producers, telecom history, Conductor/report reconciliation and maintenance are delivered as independently reviewable changes. Merge their actual prerequisites before dependent integration. Never infer full-track completion from a bounded execution.

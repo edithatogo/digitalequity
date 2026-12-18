@@ -1,0 +1,53 @@
+{
+  "track_id": "track_08_intervention_history_20261218",
+  "display_id": "TRACK-08",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Telecom intervention histories and operational evidence",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-00",
+    "TRACK-04",
+    "TRACK-06"
+  ],
+  "source_dependencies": [
+    "INFRA_MBSP_LAYER",
+    "INFRA_MBSP_PROGRAMME",
+    "OPTUS_OUTAGE_REGISTER",
+    "TELSTRA_OUTAGE_REGISTER",
+    "TPG_OUTAGE_REGISTER",
+    "ACMA_OUTAGE_REGISTER_RULES",
+    "FNQROC_MOBILE_2019"
+  ],
+  "follow_on_ids": [
+    "T06-F01",
+    "T04-F01",
+    "T04-F02"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "Funding and Complete labels never become actual commissioning dates.",
+    "Interval timing remains an interval and uncertain controls remain unknown.",
+    "National inventories include omitted/changed records and verify response completeness.",
+    "Outage-preview rights unresolved means no admitted causal or validation input."
+  ],
+  "active_slices": [
+    "TRACK-08-PR-2"
+  ],
+  "completed_slices": [
+    "TRACK-08-PR-1"
+  ],
+  "blocked_slices": [
+    "TRACK-08-PR-3"
+  ],
+  "remaining_work": [
+    "The June 2019 survey has 30 claims and 22 one-sided operational upper bounds. No lower onset bounds, automatic funded-site matches or eligible comparison inventory are established.",
+    "Five visible Optus cards are retained as a preview, out of 318 displayed register entries. Full capture, per-resource reuse rights, revisions and compatible asset/observation support remain unresolved."
+  ],
+  "verification_directory": "verification/continuation-20261218/interventions/"
+}

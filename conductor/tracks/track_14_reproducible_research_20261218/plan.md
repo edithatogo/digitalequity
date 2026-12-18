@@ -1,0 +1,61 @@
+# TRACK-14 implementation plan
+
+Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice owns one concrete contract and retains independent evidence. Mark only executed and verified work complete.
+
+## TRACK-14-PR-1 — Reproducible package
+
+Prerequisites: TRACK-10.
+
+Produce exact source/code manifest, commands, readable findings, exclusions, dataset citations, license matrix and separate scientific limitations.
+
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Reproducible local package completed and privately retained.** Exact source/code receipts, source recovery/reacquisition, isolated replay commands and final v3 regional/national outputs are available. 68 retained external files have a byte/hash manifest and verified ZIP integrity; the 42,059,680-byte package and manifest are saved in Library. Receiving GitHub references are recorded separately.
+
+Evidence: [current receipts](../../verification/continuation-20261218/reporting/).
+
+## TRACK-14-PR-2 — Research report
+
+Prerequisites: TRACK-14-PR-1.
+
+Prepare regional and national descriptive methods/results, with causal/economic sections included only if their gates pass. Preserve current source-support uncertainties.
+
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Descriptive methods/results drafted and source checked.** Current report separates source years, geography, denominators, suppression, missing local digital support, source rights and the population discrepancy. Causal/economic results remain unavailable.
+
+Evidence: [current receipts](../../verification/continuation-20261218/reporting/).
+
+## TRACK-14-PR-3 — Publication readiness
+
+Prerequisites: TRACK-14-PR-2.
+
+Prepare disclosure and community/scientific review worklist. External dataset upload, manuscript submission, DOI minting and human approval require their actual separate authority.
+
+- [~] Define/check source, method and failure invariants with meaningful fixtures.
+- [~] Implement bounded source/analysis contract and explicit refusal states.
+- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Publication readiness remains active.** Scientific and relevant community interpretation, disclosure review, code licence decision and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred.
+
+Evidence: [current receipts](../../verification/continuation-20261218/reporting/).
+
+## Compatibility and rollback
+
+Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.

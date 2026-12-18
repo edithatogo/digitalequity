@@ -1,22 +1,53 @@
 # Australian digital health equity
 
-A local research toolkit for examining how mobile connectivity relates to
-disadvantage, access to care and health outcomes in Australia. It preserves source
-provenance across spatial analysis, offline routing and reproducible reports, with
-the first real-data qualification focused on Queensland and Far North Queensland.
+A research programme examining how digital connectivity, disadvantage and access
+to care vary across Australia, beginning with Far North Queensland. The local
+toolkit preserves source provenance across descriptive analysis, spatial methods,
+offline routing and reproducible reports.
+
+**Current finding:** the published Far North SA3 PPH rate is 5,781 per 100,000 in
+2023–24, compared with 2,617 nationally. Its 2024–25 GP attendance rate is 355.36
+per 100 people, compared with 614.81 nationally. Cairns North's PPH rate is below
+the national benchmark. These are descriptive differences, with different rate
+standardisation and source years; they do not identify a causal effect of
+connectivity. [Findings, denominators and limitations](docs/continuation-20261218.md).
+
+**[See the findings](docs/continuation-20261218.md)** ·
+**[Explore the methods](docs/regional-equity.md)**
 
 The toolkit is intended for researchers, health service planners and developers
 who need to inspect the data, assumptions and limits behind an analytical result.
 Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
-**Status:** Tracks 00–06 and the [bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
-are implemented, reviewed and archived. The
+**Status, 18 December 2026:** six-area FNQ analysis has been executed before
+national descriptive analysis across 340 published SA3s. Tracks 07–15 are
+defined and retain their outstanding source and scientific requirements. The
+causal and health economic studies are `not_estimable` with explicit reasons;
+they do not block descriptive reporting. Tracks 00–06 and the
+[bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
+retain their implemented, reviewed and archived contracts. The
 [archive](conductor/archive/index.md) retains their specifications, verification
 evidence and outstanding research/source requirements. Completion applies to the
 qualified bounded workflows; broader empirical claims require their own evidence.
 
-## Capabilities
+## Current research outputs
+
+| Stream | Executed work | Remaining evidence boundary |
+| --- | --- | --- |
+| [Health description](docs/health-descriptive.md) | 5,782 FNQ and 292,922 national source cells; PPH and GP/allied-health/specialist utilisation with published comparators | Service totals do not identify telehealth modality, clinical need or a causal effect |
+| [Health and deprivation](docs/regional-equity.md) | 24 FNQ and 1,360 national native-SA3 profiles; 43 national health cells remain missing | No admitted local FNQ digital index; digital context remains at its published geography; national population difference retained |
+| [Telecom history](docs/intervention-history.md) | 31 regional and 1,338 national funded sites; 30 historical site observations | Programme completion is not commissioning; operational bounds do not establish treatment/control histories |
+| [Causal and economic readiness](conductor/verification/continuation-20261218/readiness/execution.json) | Executed checks report missing evidence and null estimates | Actual timing, comparison support, reviewed design, costs and utilities remain required |
+| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards integration, continuation checks and dependency audit workflow | Natural scheduled execution, code licence, enforcement and additional native platforms require separate evidence |
+
+The regional definition contains six ASGS2021 SA3s and is not an HHS boundary.
+The national profile retains an unreconciled 52,913-person difference between
+summed area populations and the published national comparator. Raw sources and
+real derived tables remain outside Git; compact receipts and replay instructions
+are versioned. The [track registry](conductor/tracks.md) identifies unfinished work.
+
+## Qualified modules
 
 | Module | Available workflow | Current evidence boundary | Runtime guide |
 | --- | --- | --- | --- |
@@ -153,9 +184,10 @@ cargo test --locked --offline --lib
 cargo clippy --locked --offline --all-targets -- -D warnings
 ```
 
-[Contract CI](.github/workflows/contracts.yml) and
-[estimator CI](.github/workflows/outcomes-estimator.yml) check software and numerical
-behaviour. Complete native source/spatial/report qualification has separate
+[Contract CI](.github/workflows/contracts.yml),
+[estimator CI](.github/workflows/outcomes-estimator.yml) and
+[repository maintenance](.github/workflows/repository-maintenance.yml) check
+software, numerical behaviour and the descriptive source contracts. Complete native source/spatial/report qualification has separate
 [drivers](tests/) and [receipts](conductor/verification/); hosted CI does not replace
 those checks.
 

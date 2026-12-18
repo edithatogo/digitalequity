@@ -1,0 +1,51 @@
+{
+  "track_id": "track_09_health_atlas_20261218",
+  "display_id": "TRACK-09",
+  "type": "feature",
+  "status": "in_progress",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Healthcare services, workforce and utilisation atlas",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-02",
+    "TRACK-06-MEDICARE"
+  ],
+  "source_dependencies": [
+    "AIHW_MYHOSPITALS",
+    "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+    "SRC-G06-AIHW-PPH",
+    "AIHW_MBS_LOCAL",
+    "AIHW_MBS_GEOGRAPHY",
+    "NHWDS",
+    "NHWDS_LICENSE",
+    "OSM_ROADS",
+    "NHSD_FHIR"
+  ],
+  "follow_on_ids": [
+    "T02: GP/pharmacy/urgent care and workforce",
+    "T06-F02",
+    "T06-F04",
+    "T06-F05"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "Source ZIP hashes and original table/measure identities match accepted versions.",
+    "Suppression propagates across derived values; no reconstructed small cells.",
+    "Counts, crude rates and directly standardized rates are never mixed or summed.",
+    "Residence allocation is labeled and not treated as provider location."
+  ],
+  "active_slices": [],
+  "completed_slices": [
+    "TRACK-09-PR-1",
+    "TRACK-09-PR-2"
+  ],
+  "blocked_slices": [],
+  "remaining_work": [
+    "Complete GP/pharmacy/urgent-care inventories, service capability, workforce denominators, modality-specific utilisation, PHIDU and further outcome releases still require source admission and native qualification."
+  ],
+  "verification_directory": "verification/continuation-20261218/health/"
+}

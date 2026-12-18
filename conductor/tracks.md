@@ -8,7 +8,7 @@ The canonical dependency graph and the original 33 execution slices and bounded 
 
 ---
 
-Ten tracks and 37 bounded implementation slices are complete and archived. There is no active implementation slice. Remaining scientific/source follow-ons retain their separate evidence requirements.
+Ten historical tracks and 37 bounded implementation slices remain complete and archived. The authorised continuation below carries forward outstanding substantive requirements without changing historical receipts.
 
 ## Completed source continuation
 
@@ -21,3 +21,23 @@ Ten tracks and 37 bounded implementation slices are complete and archived. There
 ## Completed Medicare source admission
 
 - [x] **TRACK-06-MEDICARE** — [AIHW PHC19 GP outcome source admission](./archive/track_06_medicare_admission_20261216/index.md). One bounded slice; 39 native cases and 25 PPH compatibility cases pass, with eight independently verified public observations. [Completion evidence](./verification/track-06-medicare/completion.json) separates local qualification from receiving delivery.
+
+## Substantive continuation — authorised 18 December 2026
+
+Tracks 07, 08 and 09 begin in parallel; Track 15 proceeds independently. Track 10 requires regional acceptance before national execution, and does not depend on causal feasibility. Track 11 may run only when its evidence gates pass.
+
+- [~] **TRACK-07 — National source acquisition and geography support** — [specification and plan](./tracks/track_07_national_sources_20261218/index.md).
+- [~] **TRACK-08 — Telecom intervention histories and operational evidence** — [specification and plan](./tracks/track_08_intervention_history_20261218/index.md).
+- [~] **TRACK-09 — Healthcare services, workforce and utilisation atlas** — [specification and plan](./tracks/track_09_health_atlas_20261218/index.md).
+- [~] **TRACK-10 — Regional and national descriptive digital health equity** — [specification and plan](./tracks/track_10_digital_health_description_20261218/index.md).
+- [!] **TRACK-11 — Evidence-gated causal and health economic studies** — [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
+- [ ] **TRACK-12 — Observed disaster and emergency resilience extension** — [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
+- [ ] **TRACK-13 — Empirical indoor, connectivity and travel calibration** — [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).
+- [~] **TRACK-14 — Research reporting and reproducibility** — [specification and plan](./tracks/track_14_reproducible_research_20261218/index.md).
+- [~] **TRACK-15 — Repository standards and distribution automation** — [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
+
+## Verified continuation results
+
+The [current findings and remaining work](../docs/continuation-20261218.md) records the executed FNQ and national descriptors. National descriptive output does not depend on Track 11. A completed bounded slice does not close its whole source family or qualify the native runtime. No new track is archived while its substantive acceptance requirements remain open.
+
+Track-level dependency edges identify source families and provenance. Execution uses the accepted bounded receipts, not an all-or-nothing requirement that every upstream track be finished. In particular, readiness reporting can expose missing causal inputs, and completed native health/SEIFA descriptors can proceed while optional coverage or facility sources remain open. The machine-readable plan records these semantics and the regional execution prerequisites.

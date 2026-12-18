@@ -1,0 +1,80 @@
+{
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "scope": "Hosted maintenance, existing contract and estimator jobs at the received implementation tree; separate CodeQL Rust job was still running in this snapshot",
+  "repository": "edithatogo/digitalequity",
+  "commit": "059643c63e38c46609d17de009108512943fd36d",
+  "tree": "63f931981262b33465189d63bfdd28e5242d3a7f",
+  "reviewed_candidate_tree": "63f931981262b33465189d63bfdd28e5242d3a7f",
+  "exact_tree_match": true,
+  "observed_jobs": [
+    {
+      "name": "continuation-contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248976012/job/154979422079",
+      "completed_at": "2026-12-18T07:32:58Z"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248976012/job/154979421836",
+      "completed_at": "2026-12-18T07:33:06Z"
+    },
+    {
+      "name": "source-contract",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248976012/job/154979421590",
+      "completed_at": "2026-12-18T07:32:51Z"
+    },
+    {
+      "name": "Analyze (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248972971/job/154979420249",
+      "completed_at": "2026-12-18T07:33:20Z"
+    },
+    {
+      "name": "Analyze (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248972971/job/154979420007",
+      "completed_at": "2026-12-18T07:33:52Z"
+    },
+    {
+      "name": "Analyze (rust)",
+      "status": "in_progress",
+      "conclusion": null,
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248972971/job/154979419935",
+      "completed_at": null
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248972971/job/154979419610",
+      "completed_at": "2026-12-18T07:33:47Z"
+    },
+    {
+      "name": "estimator",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248975048/job/154979419020",
+      "completed_at": "2026-12-18T07:33:09Z"
+    },
+    {
+      "name": "contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "details_url": "https://github.com/edithatogo/digitalequity/actions/runs/50248974964/job/154979418283",
+      "completed_at": "2026-12-18T07:35:05Z"
+    }
+  ],
+  "codeql_rust_snapshot": "in_progress; final default-branch verification retained in final delivery evidence",
+  "natural_scheduled_run": "not_yet_observed",
+  "required_check_enforcement": "not_qualified; main reported protected=false",
+  "repository_licence": "owner_decision_required",
+  "native_spatial_qualification": false
+}

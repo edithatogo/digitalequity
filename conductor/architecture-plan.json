@@ -396,6 +396,329 @@
       "verification": "verification/track-06-medicare/completion.json",
       "review_closeout": "verification/track-06-medicare/review.json",
       "archive_review_status": "passed"
+    },
+    {
+      "id": "TRACK-07",
+      "conductor_track_id": "track_07_national_sources_20261218",
+      "title": "National source acquisition and geography support",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
+      "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-07-PR-1",
+        "TRACK-07-PR-2",
+        "TRACK-07-PR-3"
+      ],
+      "source_ids": [
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_DATAPACKS",
+        "ABS_SEIFA2021",
+        "ADII_DASHBOARD",
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "CARRIER_TIER_MAPS",
+        "ABS_SEIFA_SA3_2021",
+        "ABS_TERMS",
+        "ADII_2025"
+      ],
+      "depends_on": [
+        "TRACK-00",
+        "TRACK-01"
+      ],
+      "follow_on_ids": [
+        "T00: national geography and complete population support",
+        "T01: additional measurement and licensed coverage sources"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/sources/"
+    },
+    {
+      "id": "TRACK-08",
+      "conductor_track_id": "track_08_intervention_history_20261218",
+      "title": "Telecom intervention histories and operational evidence",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
+      "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-08-PR-1",
+        "TRACK-08-PR-2",
+        "TRACK-08-PR-3"
+      ],
+      "source_ids": [
+        "INFRA_MBSP_LAYER",
+        "INFRA_MBSP_PROGRAMME",
+        "OPTUS_OUTAGE_REGISTER",
+        "TELSTRA_OUTAGE_REGISTER",
+        "TPG_OUTAGE_REGISTER",
+        "ACMA_OUTAGE_REGISTER_RULES",
+        "FNQROC_MOBILE_2019"
+      ],
+      "depends_on": [
+        "TRACK-00",
+        "TRACK-04",
+        "TRACK-06"
+      ],
+      "follow_on_ids": [
+        "T06-F01",
+        "T04-F01",
+        "T04-F02"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/interventions/"
+    },
+    {
+      "id": "TRACK-09",
+      "conductor_track_id": "track_09_health_atlas_20261218",
+      "title": "Healthcare services, workforce and utilisation atlas",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
+      "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-09-PR-1",
+        "TRACK-09-PR-2",
+        "TRACK-09-PR-3"
+      ],
+      "source_ids": [
+        "AIHW_MYHOSPITALS",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "AIHW_MBS_GEOGRAPHY",
+        "NHWDS",
+        "NHWDS_LICENSE",
+        "OSM_ROADS",
+        "NHSD_FHIR"
+      ],
+      "depends_on": [
+        "TRACK-02",
+        "TRACK-06-MEDICARE"
+      ],
+      "follow_on_ids": [
+        "T02: GP/pharmacy/urgent care and workforce",
+        "T06-F02",
+        "T06-F04",
+        "T06-F05"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/health/"
+    },
+    {
+      "id": "TRACK-10",
+      "conductor_track_id": "track_10_digital_health_description_20261218",
+      "title": "Regional and national descriptive digital health equity",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-10-PR-1",
+        "TRACK-10-PR-2",
+        "TRACK-10-PR-3"
+      ],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "ABS_COUNTS2021",
+        "OOKLA_MOBILE_TILES",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "depends_on": [
+        "TRACK-07",
+        "TRACK-09"
+      ],
+      "follow_on_ids": [
+        "T01: stratified descriptive analysis",
+        "T02: complete population-supported accessibility",
+        "T06-F04"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/description/"
+    },
+    {
+      "id": "TRACK-11",
+      "conductor_track_id": "track_11_causal_health_economics_20261218",
+      "title": "Evidence-gated causal and health economic studies",
+      "status": "blocked",
+      "metadata_status": "blocked",
+      "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-11-PR-1",
+        "TRACK-11-PR-2",
+        "TRACK-11-PR-3"
+      ],
+      "source_ids": [
+        "METHOD-G06-CS",
+        "METHOD-G06-SA",
+        "INFRA_MBSP_LAYER",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL"
+      ],
+      "depends_on": [
+        "TRACK-08",
+        "TRACK-09",
+        "TRACK-10"
+      ],
+      "follow_on_ids": [
+        "T06-F01",
+        "T06-F03",
+        "T06-F04",
+        "T06-F05"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/readiness/",
+      "unresolved_source_dependencies": [
+        "Resource quantities",
+        "Unit costs with price year",
+        "Outcome/utility mapping"
+      ]
+    },
+    {
+      "id": "TRACK-12",
+      "conductor_track_id": "track_12_disaster_resilience_20261218",
+      "title": "Observed disaster and emergency resilience extension",
+      "status": "new",
+      "metadata_status": "new",
+      "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-12-PR-1",
+        "TRACK-12-PR-2",
+        "TRACK-12-PR-3"
+      ],
+      "source_ids": [
+        "DEA_WATER_LANDSAT",
+        "DEA_WATER_SENTINEL_NRT",
+        "GA_FIRE_HISTORY",
+        "QLD_STORM_TIDE",
+        "QTM_CRASHES",
+        "BITRE_ARDD",
+        "OPTUS_OUTAGE_REGISTER",
+        "INFRA_MNHP",
+        "QLD_EMERGENCY_FACILITIES"
+      ],
+      "depends_on": [
+        "TRACK-03",
+        "TRACK-04",
+        "TRACK-07",
+        "TRACK-08",
+        "TRACK-09"
+      ],
+      "follow_on_ids": [
+        "T03: vehicle-km denominators and corridor sensitivity",
+        "T04-F01",
+        "T04-F02",
+        "T04-F03",
+        "T04-F04",
+        "T04-F05",
+        "T04-F06",
+        "T04-F07",
+        "T04-F08"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work."
+    },
+    {
+      "id": "TRACK-13",
+      "conductor_track_id": "track_13_empirical_calibration_20261218",
+      "title": "Empirical indoor, connectivity and travel calibration",
+      "status": "new",
+      "metadata_status": "new",
+      "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-13-PR-1",
+        "TRACK-13-PR-2",
+        "TRACK-13-PR-3"
+      ],
+      "source_ids": [
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "MLAB_NDT",
+        "SRC-G05-ITU2109",
+        "SRC-G05-ELVIS",
+        "SRC-G05-OSM-BUILDINGS",
+        "OSRM_LOCAL"
+      ],
+      "depends_on": [
+        "TRACK-01",
+        "TRACK-02",
+        "TRACK-03",
+        "TRACK-05",
+        "TRACK-07",
+        "TRACK-09"
+      ],
+      "follow_on_ids": [
+        "T05-F01",
+        "T05-F02",
+        "T05-F03",
+        "T05-F04",
+        "T03: denser/adaptive route sampling"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work."
+    },
+    {
+      "id": "TRACK-14",
+      "conductor_track_id": "track_14_reproducible_research_20261218",
+      "title": "Research reporting and reproducibility",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-14-PR-1",
+        "TRACK-14-PR-2",
+        "TRACK-14-PR-3"
+      ],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "depends_on": [
+        "TRACK-10"
+      ],
+      "follow_on_ids": [
+        "T04-F08",
+        "T05-F04",
+        "T06-F05"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/reporting/"
+    },
+    {
+      "id": "TRACK-15",
+      "conductor_track_id": "track_15_repository_standards_20261218",
+      "title": "Repository standards and distribution automation",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "pr_ids": [
+        "TRACK-15-PR-1",
+        "TRACK-15-PR-2",
+        "TRACK-15-PR-3"
+      ],
+      "source_ids": [
+        "DUCKDB_SPATIAL",
+        "GEOPARQUET11",
+        "REPOSITORY_STANDARDS_PINNED"
+      ],
+      "depends_on": [],
+      "follow_on_ids": [
+        "T00: maintenance and additional-platform qualification"
+      ],
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/maintenance/"
     }
   ],
   "pull_request_slices": [
@@ -409,7 +732,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 1 \u2014 TRACK-00-PR-1: Common schemas and fixture contract",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 1 — TRACK-00-PR-1: Common schemas and fixture contract",
       "proposed_cli": [
         "dhe contracts validate --fixture minimal"
       ],
@@ -429,7 +752,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 2 \u2014 TRACK-00-PR-2: Local runner and provenance validation",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 2 — TRACK-00-PR-2: Local runner and provenance validation",
       "proposed_cli": [
         "dhe manifest verify --offline",
         "dhe contracts validate --input manifest.json"
@@ -452,7 +775,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 3 \u2014 TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 3 — TRACK-00-PR-3: ABS boundaries and vintage crosswalk",
       "proposed_cli": [
         "dhe import abs-boundaries",
         "dhe crosswalk --basis area"
@@ -475,7 +798,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 4 \u2014 TRACK-00-PR-4: Population and Census/SEIFA covariates",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 4 — TRACK-00-PR-4: Population and Census/SEIFA covariates",
       "proposed_cli": [
         "dhe import abs-covariates --reference 2021"
       ],
@@ -496,7 +819,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 5 \u2014 TRACK-00-PR-5: Contextual classifications and lawful file receipts",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 5 — TRACK-00-PR-5: Contextual classifications and lawful file receipts",
       "proposed_cli": [
         "dhe import classification --source <id>"
       ],
@@ -517,7 +840,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 6 \u2014 TRACK-00-PR-6: Coverage predictions and regime preservation",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 6 — TRACK-00-PR-6: Coverage predictions and regime preservation",
       "proposed_cli": [
         "dhe import coverage --regime <declared>"
       ],
@@ -538,7 +861,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 7 \u2014 TRACK-00-PR-7: ACMA technical site/transmitter inventory",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 7 — TRACK-00-PR-7: ACMA technical site/transmitter inventory",
       "proposed_cli": [
         "dhe import rrl --technical-only"
       ],
@@ -559,7 +882,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 8 \u2014 TRACK-00-PR-8: Infrastructure intervention records",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 8 — TRACK-00-PR-8: Infrastructure intervention records",
       "proposed_cli": [
         "dhe import interventions --program mbsp"
       ],
@@ -581,7 +904,7 @@
       ],
       "plan_path": "archive/track_00_foundation_20261214/plan.md",
       "spec_path": "archive/track_00_foundation_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md \u2014 9 \u2014 TRACK-00-PR-9: Directed road network and local travel-time primitive",
+      "inputs_outputs_reference": "archive/track_00_foundation_20261214/plan.md — 9 — TRACK-00-PR-9: Directed road network and local travel-time primitive",
       "proposed_cli": [
         "dhe route table --offline --profile car"
       ],
@@ -602,7 +925,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 1 / TRACK-01-PR-1 \u2014 Output contracts and synthetic examples",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 1 / TRACK-01-PR-1 — Output contracts and synthetic examples",
       "proposed_cli": [
         "dhe contracts validate --contract connectivity_observation --input <fixture>"
       ],
@@ -626,7 +949,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 2 / TRACK-01-PR-2 \u2014 Bounded empirical imports",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 2 / TRACK-01-PR-2 — Bounded empirical imports",
       "proposed_cli": [
         "dhe connectivity import --source OOKLA_MOBILE_TILES --release <release-id> --input <local-file> --offline"
       ],
@@ -651,7 +974,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 3 / TRACK-01-PR-3 \u2014 Matched discrepancy and population summaries",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 3 / TRACK-01-PR-3 — Matched discrepancy and population summaries",
       "proposed_cli": [
         "dhe connectivity compare --scenario video-upload5-rtt100 --release-manifest <path> --offline"
       ],
@@ -672,7 +995,7 @@
       ],
       "plan_path": "archive/track_01_coverage_discrepancy_20261214/plan.md",
       "spec_path": "archive/track_01_coverage_discrepancy_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md \u2014 4 / TRACK-01-PR-4 \u2014 Uncertainty, validation and local report",
+      "inputs_outputs_reference": "archive/track_01_coverage_discrepancy_20261214/plan.md — 4 / TRACK-01-PR-4 — Uncertainty, validation and local report",
       "proposed_cli": [
         "dhe connectivity report --run <run-id> --offline"
       ],
@@ -693,7 +1016,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 1 / TRACK-02-PR-1 \u2014 Facility, context and access contracts",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 1 / TRACK-02-PR-1 — Facility, context and access contracts",
       "proposed_cli": [
         "dhe contracts validate --contract facility --input <fixture>"
       ],
@@ -721,7 +1044,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 2 / TRACK-02-PR-2 \u2014 Bounded facility and contextual data imports",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 2 / TRACK-02-PR-2 — Bounded facility and contextual data imports",
       "proposed_cli": [
         "dhe care import --source AIHW_MYHOSPITALS --release <release-id> --input <local-file> --offline"
       ],
@@ -751,7 +1074,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 3 / TRACK-02-PR-3 \u2014 Local travel and joint concern metric",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 3 / TRACK-02-PR-3 — Local travel and joint concern metric",
       "proposed_cli": [
         "dhe care access --scenario drive30-basic-or-none --run-manifest <path> --offline",
         "dhe route table"
@@ -779,7 +1102,7 @@
       ],
       "plan_path": "archive/track_02_care_access_20261214/plan.md",
       "spec_path": "archive/track_02_care_access_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md \u2014 4 / TRACK-02-PR-4 \u2014 Sensitivity validation and local report",
+      "inputs_outputs_reference": "archive/track_02_care_access_20261214/plan.md — 4 / TRACK-02-PR-4 — Sensitivity validation and local report",
       "proposed_cli": [
         "dhe care report --run <run-id> --offline"
       ],
@@ -805,7 +1128,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 1 \u2014 TRACK-03-PR-1: Output contracts and synthetic fixture",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 1 — TRACK-03-PR-1: Output contracts and synthetic fixture",
       "proposed_cli": [
         "dhe corridor validate-contracts --fixture emergency-corridor-small"
       ],
@@ -826,7 +1149,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 2 \u2014 TRACK-03-PR-2: Bounded, licensed crash-source imports",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 2 — TRACK-03-PR-2: Bounded, licensed crash-source imports",
       "proposed_cli": [
         "dhe corridor import-crashes --source qtm --release <receipt> --area-type <type> --area-code <code> --geography-version <version>"
       ],
@@ -853,7 +1176,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 3 \u2014 TRACK-03-PR-3: Corridor intersections and ground-care access",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 3 — TRACK-03-PR-3: Corridor intersections and ground-care access",
       "proposed_cli": [
         "dhe corridor analyse --area-type <type> --area-code <code> --geography-version <version> --window <period> --threshold-minutes 30,60 --inputs <manifest>"
       ],
@@ -872,7 +1195,7 @@
       ],
       "plan_path": "archive/track_03_emergency_corridors_20261214/plan.md",
       "spec_path": "archive/track_03_emergency_corridors_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md \u2014 4 \u2014 TRACK-03-PR-4: Uncertainty, validation and CLI report",
+      "inputs_outputs_reference": "archive/track_03_emergency_corridors_20261214/plan.md — 4 — TRACK-03-PR-4: Uncertainty, validation and CLI report",
       "proposed_cli": [
         "dhe corridor validate --run <run-id>",
         "dhe corridor report --run <run-id> --format markdown,json"
@@ -894,7 +1217,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 1 \u2014 TRACK-04-PR-1: Hazard, outage and scenario contracts",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 1 — TRACK-04-PR-1: Hazard, outage and scenario contracts",
       "verification": "verification/track-04/p1-contracts.json",
       "implemented_cli": [
         "dhe contracts validate --fixture disaster-continuity-small"
@@ -916,7 +1239,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 2 \u2014 TRACK-04-PR-2: One bounded hazard import and source-admission receipts",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 2 — TRACK-04-PR-2: One bounded hazard import and source-admission receipts",
       "verification": "verification/track-04/p2-hazard-import.json",
       "implemented_cli": [
         "dhe --offline disaster import-hazard --job <job.json> --output <new-directory>"
@@ -944,7 +1267,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 3 \u2014 TRACK-04-PR-3: Exposure and conditional infrastructure scenarios",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 3 — TRACK-04-PR-3: Exposure and conditional infrastructure scenarios",
       "verification": "verification/track-04/p3-disaster-analysis.json",
       "implemented_cli": [
         "dhe --runtime runtime.local.json --offline disaster analyse --job <job.json> --output <new-directory>"
@@ -963,7 +1286,7 @@
       ],
       "plan_path": "archive/track_04_disaster_continuity_20261214/plan.md",
       "spec_path": "archive/track_04_disaster_continuity_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md \u2014 4 \u2014 TRACK-04-PR-4: Uncertainty and local CLI report; retrospective validation deferred",
+      "inputs_outputs_reference": "archive/track_04_disaster_continuity_20261214/plan.md — 4 — TRACK-04-PR-4: Uncertainty and local CLI report; retrospective validation deferred",
       "implemented_cli": [
         "dhe --runtime runtime.local.json --offline disaster report --job <job.json> --output <new-directory>",
         "dhe --runtime runtime.local.json --offline manifest verify --input <output>/manifest.json"
@@ -991,7 +1314,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 1 \u2014 TRACK-05-PR-1: Output contracts and fixture specification",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 1 — TRACK-05-PR-1: Output contracts and fixture specification",
       "proposed_cli": [
         "dhe indoor"
       ],
@@ -1013,7 +1336,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 2 \u2014 TRACK-05-PR-2: Bounded local source imports",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 2 — TRACK-05-PR-2: Bounded local source imports",
       "proposed_cli": [
         "dhe indoor import --manifest <path>"
       ],
@@ -1033,7 +1356,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 3 \u2014 TRACK-05-PR-3: Attenuation scenarios and area estimates",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 3 — TRACK-05-PR-3: Attenuation scenarios and area estimates",
       "proposed_cli": [
         "dhe indoor scenarios --manifest <path>"
       ],
@@ -1053,7 +1376,7 @@
       ],
       "plan_path": "archive/track_05_indoor_reception_20261214/plan.md",
       "spec_path": "archive/track_05_indoor_reception_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md \u2014 4 \u2014 TRACK-05-PR-4: Validation and reproducible CLI report",
+      "inputs_outputs_reference": "archive/track_05_indoor_reception_20261214/plan.md — 4 — TRACK-05-PR-4: Validation and reproducible CLI report",
       "proposed_cli": [
         "dhe indoor validate --manifest <path>",
         "dhe indoor report --manifest <path>"
@@ -1075,7 +1398,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 1 \u2014 TRACK-06-PR-1: Panel and estimand contracts",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 1 — TRACK-06-PR-1: Panel and estimand contracts",
       "proposed_cli": [
         "dhe outcomes"
       ],
@@ -1098,7 +1421,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 2 \u2014 TRACK-06-PR-2: Bounded imports and comparable panels",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 2 — TRACK-06-PR-2: Bounded imports and comparable panels",
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
@@ -1120,7 +1443,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 3 \u2014 TRACK-06-PR-3: Qualified exposure design and estimation",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 3 — TRACK-06-PR-3: Qualified exposure design and estimation",
       "proposed_cli": [
         "dhe outcomes estimate --design <path> --manifest <path>"
       ],
@@ -1140,7 +1463,7 @@
       ],
       "plan_path": "archive/track_06_intervention_outcomes_20261214/plan.md",
       "spec_path": "archive/track_06_intervention_outcomes_20261214/spec.md",
-      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md \u2014 4 \u2014 TRACK-06-PR-4: Sensitivity analysis and reproducible report",
+      "inputs_outputs_reference": "archive/track_06_intervention_outcomes_20261214/plan.md — 4 — TRACK-06-PR-4: Sensitivity analysis and reproducible report",
       "proposed_cli": [
         "dhe outcomes report --manifest <path>"
       ],
@@ -1161,7 +1484,7 @@
       ],
       "plan_path": "archive/track_06_source_extensions_20261216/plan.md",
       "spec_path": "archive/track_06_source_extensions_20261216/spec.md",
-      "inputs_outputs_reference": "archive/track_06_source_extensions_20261216/plan.md \u2014 P1",
+      "inputs_outputs_reference": "archive/track_06_source_extensions_20261216/plan.md — P1",
       "proposed_cli": [
         "dhe outcomes import --manifest <path>",
         "dhe outcomes panel --manifest <path>"
@@ -1185,7 +1508,7 @@
       ],
       "plan_path": "archive/track_06_source_extensions_20261216/plan.md",
       "spec_path": "archive/track_06_source_extensions_20261216/spec.md",
-      "inputs_outputs_reference": "archive/track_06_source_extensions_20261216/plan.md \u2014 P2",
+      "inputs_outputs_reference": "archive/track_06_source_extensions_20261216/plan.md — P2",
       "proposed_cli": [
         "python tools/acquire_mbsp_inventory.py --output <path>",
         "dhe import interventions --job <path>"
@@ -1231,8 +1554,693 @@
       "verification": "verification/track-06-medicare/qualification.json",
       "review": "verification/track-06-medicare/review.json",
       "acceptance_status": "clean_native_synthetic_and_public_import_passed"
+    },
+    {
+      "id": "TRACK-07-PR-1",
+      "track_id": "TRACK-07",
+      "title": "Source admission",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-00",
+        "TRACK-01"
+      ],
+      "source_ids": [
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_DATAPACKS",
+        "ABS_SEIFA2021",
+        "ADII_DASHBOARD",
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "CARRIER_TIER_MAPS",
+        "ABS_SEIFA_SA3_2021",
+        "ABS_TERMS",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
+      "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
+      "verification": "verification/continuation-20261218/sources/",
+      "acceptance_note": "ABS SA3 workbook, ABS terms and ADII report are hash-locked; all three exact public files were independently reacquired. Hash, rights, duplicate, path, type and isolated CLI refusal cases pass. Other registered source families are not implicitly admitted."
+    },
+    {
+      "id": "TRACK-07-PR-2",
+      "track_id": "TRACK-07",
+      "title": "FNQ support",
+      "status": "completed",
+      "depends_on": [
+        "TRACK-07-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_DATAPACKS",
+        "ABS_SEIFA2021",
+        "ADII_DASHBOARD",
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "CARRIER_TIER_MAPS",
+        "ABS_SEIFA_SA3_2021",
+        "ABS_TERMS",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
+      "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
+      "verification": "verification/continuation-20261218/sources/",
+      "acceptance_note": "Six fixed ASGS2021 SA3s: 286,008 source residents, 284,295 scored and 1,713 unscored. This is a statistical region, not an HHS boundary."
+    },
+    {
+      "id": "TRACK-07-PR-3",
+      "track_id": "TRACK-07",
+      "title": "National support",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-07-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_DATAPACKS",
+        "ABS_SEIFA2021",
+        "ADII_DASHBOARD",
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "CARRIER_TIER_MAPS",
+        "ABS_SEIFA_SA3_2021",
+        "ABS_TERMS",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
+      "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
+      "verification": "verification/continuation-20261218/sources/",
+      "acceptance_note": "340 SA3s and national digital context executed after regional acceptance. The 52,913 national population discrepancy remains explicit. Complete mesh-block/crosswalk support, local digital inclusion, compatible carrier coverage and audit acquisition remain outstanding."
+    },
+    {
+      "id": "TRACK-08-PR-1",
+      "track_id": "TRACK-08",
+      "title": "Inventory",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-00",
+        "TRACK-04",
+        "TRACK-06"
+      ],
+      "source_ids": [
+        "INFRA_MBSP_LAYER",
+        "INFRA_MBSP_PROGRAMME",
+        "OPTUS_OUTAGE_REGISTER",
+        "TELSTRA_OUTAGE_REGISTER",
+        "TPG_OUTAGE_REGISTER",
+        "ACMA_OUTAGE_REGISTER_RULES",
+        "FNQROC_MOBILE_2019"
+      ],
+      "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
+      "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
+      "verification": "verification/continuation-20261218/interventions/",
+      "acceptance_note": "31 selected FNQ-context sites from 258 Queensland source records; 1,338 national funded sites. Repeated captures verify identity/count/geometry/attributes and preserve programme status."
+    },
+    {
+      "id": "TRACK-08-PR-2",
+      "track_id": "TRACK-08",
+      "title": "Timing adjudication",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-08-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "INFRA_MBSP_LAYER",
+        "INFRA_MBSP_PROGRAMME",
+        "OPTUS_OUTAGE_REGISTER",
+        "TELSTRA_OUTAGE_REGISTER",
+        "TPG_OUTAGE_REGISTER",
+        "ACMA_OUTAGE_REGISTER_RULES",
+        "FNQROC_MOBILE_2019"
+      ],
+      "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
+      "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
+      "verification": "verification/continuation-20261218/interventions/",
+      "acceptance_note": "The June 2019 survey has 30 claims and 22 one-sided operational upper bounds. No lower onset bounds, automatic funded-site matches or eligible comparison inventory are established."
+    },
+    {
+      "id": "TRACK-08-PR-3",
+      "track_id": "TRACK-08",
+      "title": "Outage validation",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-08-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "INFRA_MBSP_LAYER",
+        "INFRA_MBSP_PROGRAMME",
+        "OPTUS_OUTAGE_REGISTER",
+        "TELSTRA_OUTAGE_REGISTER",
+        "TPG_OUTAGE_REGISTER",
+        "ACMA_OUTAGE_REGISTER_RULES",
+        "FNQROC_MOBILE_2019"
+      ],
+      "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
+      "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
+      "verification": "verification/continuation-20261218/interventions/",
+      "acceptance_note": "Five visible Optus cards are retained as a preview, out of 318 displayed register entries. Full capture, per-resource reuse rights, revisions and compatible asset/observation support remain unresolved."
+    },
+    {
+      "id": "TRACK-09-PR-1",
+      "track_id": "TRACK-09",
+      "title": "Regional outcomes",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-02",
+        "TRACK-06-MEDICARE"
+      ],
+      "source_ids": [
+        "AIHW_MYHOSPITALS",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "AIHW_MBS_GEOGRAPHY",
+        "NHWDS",
+        "NHWDS_LICENSE",
+        "OSM_ROADS",
+        "NHSD_FHIR"
+      ],
+      "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
+      "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
+      "verification": "verification/continuation-20261218/health/",
+      "acceptance_note": "5,782 published source cells across six SA3s and the available national comparator; PPH 2017–18 to 2023–24 and Medicare 2023–24/2024–25. Every cell and comparison independently checked. No synthetic Queensland aggregate is constructed."
+    },
+    {
+      "id": "TRACK-09-PR-2",
+      "track_id": "TRACK-09",
+      "title": "National description",
+      "status": "completed",
+      "depends_on": [
+        "TRACK-09-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "AIHW_MYHOSPITALS",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "AIHW_MBS_GEOGRAPHY",
+        "NHWDS",
+        "NHWDS_LICENSE",
+        "OSM_ROADS",
+        "NHSD_FHIR"
+      ],
+      "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
+      "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
+      "verification": "verification/continuation-20261218/health/",
+      "acceptance_note": "292,922 cells and 138,782 comparisons from 340 true SA3s plus separately identified publisher groups. Suppression and 43 missing latest all-person join cells remain explicit. National execution is bound to final regional receipt and outputs.",
+      "required_receipts": [
+        "verification/continuation-20261218/health/fnq-execution.json"
+      ]
+    },
+    {
+      "id": "TRACK-09-PR-3",
+      "track_id": "TRACK-09",
+      "title": "Facilities and workforce",
+      "status": "planned",
+      "depends_on": [
+        "TRACK-09-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "AIHW_MYHOSPITALS",
+        "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL",
+        "AIHW_MBS_GEOGRAPHY",
+        "NHWDS",
+        "NHWDS_LICENSE",
+        "OSM_ROADS",
+        "NHSD_FHIR"
+      ],
+      "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
+      "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
+      "verification": "verification/continuation-20261218/health/",
+      "acceptance_note": "Complete GP/pharmacy/urgent-care inventories, service capability, workforce denominators, modality-specific utilisation, PHIDU and further outcome releases still require source admission and native qualification."
+    },
+    {
+      "id": "TRACK-10-PR-1",
+      "track_id": "TRACK-10",
+      "title": "Regional analysis",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-07",
+        "TRACK-09"
+      ],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "ABS_COUNTS2021",
+        "OOKLA_MOBILE_TILES",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "verification": "verification/continuation-20261218/description/",
+      "acceptance_note": "24 profiles over six FNQ SA3s; digital context remains Queensland/Australia only. Exact source identities and clinical measure denominators are preserved.",
+      "bounded_contract_dependencies": [
+        "TRACK-07-PR-1",
+        "TRACK-07-PR-2",
+        "TRACK-09-PR-1"
+      ]
+    },
+    {
+      "id": "TRACK-10-PR-2",
+      "track_id": "TRACK-10",
+      "title": "National execution",
+      "status": "completed",
+      "depends_on": [
+        "TRACK-10-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "ABS_COUNTS2021",
+        "OOKLA_MOBILE_TILES",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "verification": "verification/continuation-20261218/description/",
+      "acceptance_note": "1,360 profiles across 340 SA3s; 43 source-missing health cells remain blank. Digital context has 44 scores at eleven published aggregate geographies. All joins and source arithmetic were independently reviewed.",
+      "required_receipts": [
+        "verification/continuation-20261218/description/fnq-execution.json",
+        "verification/continuation-20261218/health/national-execution.json"
+      ]
+    },
+    {
+      "id": "TRACK-10-PR-3",
+      "track_id": "TRACK-10",
+      "title": "Compatible joins",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-10-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "ABS_COUNTS2021",
+        "OOKLA_MOBILE_TILES",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "verification": "verification/continuation-20261218/description/",
+      "acceptance_note": "Exact ASGS2021 health/SEIFA joins preserve both names for three reviewed ABS truncations. No finer digital exposure, complete spatial-access denominator, linked digital-health association or composite score is available."
+    },
+    {
+      "id": "TRACK-11-PR-1",
+      "track_id": "TRACK-11",
+      "title": "Readiness and design",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-08",
+        "TRACK-09",
+        "TRACK-10"
+      ],
+      "source_ids": [
+        "METHOD-G06-CS",
+        "METHOD-G06-SA",
+        "INFRA_MBSP_LAYER",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL"
+      ],
+      "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
+      "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "verification": "verification/continuation-20261218/readiness/",
+      "acceptance_note": "Nine causal and eight economic gates produce explicit missing/insufficient reasons; outputs remain null. Even all passed gates only permit independent scientific review. Descriptive analysis remains independent."
+    },
+    {
+      "id": "TRACK-11-PR-2",
+      "track_id": "TRACK-11",
+      "title": "Causal study",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-11-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "METHOD-G06-CS",
+        "METHOD-G06-SA",
+        "INFRA_MBSP_LAYER",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL"
+      ],
+      "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
+      "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "verification": "verification/continuation-20261218/readiness/",
+      "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study."
+    },
+    {
+      "id": "TRACK-11-PR-3",
+      "track_id": "TRACK-11",
+      "title": "Health economics",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-11-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "METHOD-G06-CS",
+        "METHOD-G06-SA",
+        "INFRA_MBSP_LAYER",
+        "SRC-G06-AIHW-PPH",
+        "AIHW_MBS_LOCAL"
+      ],
+      "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
+      "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
+      "verification": "verification/continuation-20261218/readiness/",
+      "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced."
+    },
+    {
+      "id": "TRACK-12-PR-1",
+      "track_id": "TRACK-12",
+      "title": "Hazard extension",
+      "status": "planned",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-03",
+        "TRACK-04",
+        "TRACK-07",
+        "TRACK-08",
+        "TRACK-09"
+      ],
+      "source_ids": [
+        "DEA_WATER_LANDSAT",
+        "DEA_WATER_SENTINEL_NRT",
+        "GA_FIRE_HISTORY",
+        "QLD_STORM_TIDE",
+        "QTM_CRASHES",
+        "BITRE_ARDD",
+        "OPTUS_OUTAGE_REGISTER",
+        "INFRA_MNHP",
+        "QLD_EMERGENCY_FACILITIES"
+      ],
+      "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
+      "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "verification": null,
+      "acceptance_note": "Freely reusable flood/hazard products require exact release admission, temporal and nodata handling, spatial/native qualification and supported regional population. Defining this track does not implement those adapters."
+    },
+    {
+      "id": "TRACK-12-PR-2",
+      "track_id": "TRACK-12",
+      "title": "Empirical validation",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-12-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "DEA_WATER_LANDSAT",
+        "DEA_WATER_SENTINEL_NRT",
+        "GA_FIRE_HISTORY",
+        "QLD_STORM_TIDE",
+        "QTM_CRASHES",
+        "BITRE_ARDD",
+        "OPTUS_OUTAGE_REGISTER",
+        "INFRA_MNHP",
+        "QLD_EMERGENCY_FACILITIES"
+      ],
+      "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
+      "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "verification": null,
+      "acceptance_note": "Complete permitted outage/closure histories, compatible asset identity, observation coverage, restoration and power/backhaul topology are not available. A provider webpage preview does not qualify validation."
+    },
+    {
+      "id": "TRACK-12-PR-3",
+      "track_id": "TRACK-12",
+      "title": "Regional resilience",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-12-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "DEA_WATER_LANDSAT",
+        "DEA_WATER_SENTINEL_NRT",
+        "GA_FIRE_HISTORY",
+        "QLD_STORM_TIDE",
+        "QTM_CRASHES",
+        "BITRE_ARDD",
+        "OPTUS_OUTAGE_REGISTER",
+        "INFRA_MNHP",
+        "QLD_EMERGENCY_FACILITIES"
+      ],
+      "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
+      "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
+      "verification": null,
+      "acceptance_note": "Existing exposure/scenario workflows remain accepted. Empirical reliability/person-hours and corridor denominators require the sources above and compatible facilities/population support."
+    },
+    {
+      "id": "TRACK-13-PR-1",
+      "track_id": "TRACK-13",
+      "title": "Evidence protocol",
+      "status": "planned",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-01",
+        "TRACK-02",
+        "TRACK-03",
+        "TRACK-05",
+        "TRACK-07",
+        "TRACK-09"
+      ],
+      "source_ids": [
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "MLAB_NDT",
+        "SRC-G05-ITU2109",
+        "SRC-G05-ELVIS",
+        "SRC-G05-OSM-BUILDINGS",
+        "OSRM_LOCAL"
+      ],
+      "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
+      "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "verification": null,
+      "acceptance_note": "Specify paired indoor/outdoor measurements, verified upload/RTT, carrier/device/time metadata, reference travel observations, rights/consent and independent holdouts."
+    },
+    {
+      "id": "TRACK-13-PR-2",
+      "track_id": "TRACK-13",
+      "title": "Calibration",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-13-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "MLAB_NDT",
+        "SRC-G05-ITU2109",
+        "SRC-G05-ELVIS",
+        "SRC-G05-OSM-BUILDINGS",
+        "OSRM_LOCAL"
+      ],
+      "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
+      "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "verification": null,
+      "acceptance_note": "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated."
+    },
+    {
+      "id": "TRACK-13-PR-3",
+      "track_id": "TRACK-13",
+      "title": "Validation",
+      "status": "blocked",
+      "depends_on": [
+        "TRACK-13-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "OOKLA_MOBILE_TILES",
+        "AUDIT_NONALIGNMENT_CSV",
+        "MLAB_NDT",
+        "SRC-G05-ITU2109",
+        "SRC-G05-ELVIS",
+        "SRC-G05-OSM-BUILDINGS",
+        "OSRM_LOCAL"
+      ],
+      "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
+      "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
+      "verification": null,
+      "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
+    },
+    {
+      "id": "TRACK-14-PR-1",
+      "track_id": "TRACK-14",
+      "title": "Reproducible package",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [
+        "TRACK-10"
+      ],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
+      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "verification": "verification/continuation-20261218/reporting/",
+      "acceptance_note": "68 external input/output/evidence files packaged with byte/hash manifest and verified ZIP integrity; source and final v3 analysis receipts retained. The 42,059,680-byte evidence package and manifest were saved privately in Library. No repository source snapshot or public dataset release."
+    },
+    {
+      "id": "TRACK-14-PR-2",
+      "track_id": "TRACK-14",
+      "title": "Research report",
+      "status": "completed",
+      "depends_on": [
+        "TRACK-14-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
+      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "verification": "verification/continuation-20261218/reporting/",
+      "acceptance_note": "Current report separates source years, geography, denominators, suppression, missing local digital support, source rights and the population discrepancy. Causal/economic results remain unavailable."
+    },
+    {
+      "id": "TRACK-14-PR-3",
+      "track_id": "TRACK-14",
+      "title": "Publication readiness",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-14-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "ADII_DASHBOARD",
+        "ABS_SEIFA2021",
+        "AIHW_MBS_LOCAL",
+        "SRC-G06-AIHW-PPH",
+        "ABS_SEIFA_SA3_2021",
+        "ADII_2025"
+      ],
+      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
+      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "verification": "verification/continuation-20261218/reporting/",
+      "acceptance_note": "Scientific and relevant community interpretation, disclosure review, code licence decision and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred."
+    },
+    {
+      "id": "TRACK-15-PR-1",
+      "track_id": "TRACK-15",
+      "title": "Standards integration",
+      "status": "completed",
+      "depends_on": [],
+      "track_dependencies": [],
+      "source_ids": [
+        "DUCKDB_SPATIAL",
+        "GEOPARQUET11",
+        "REPOSITORY_STANDARDS_PINNED"
+      ],
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
+      "verification": "verification/continuation-20261218/maintenance/",
+      "acceptance_note": "Hosted source-contract, continuation-contracts and pinned Rust advisory audit passed on received main commit059643c63e38c46609d17de009108512943fd36d; existing contracts and estimator also passed. Final repository-wide delivery verification is recorded separately."
+    },
+    {
+      "id": "TRACK-15-PR-2",
+      "track_id": "TRACK-15",
+      "title": "Continuation checks",
+      "status": "completed",
+      "depends_on": [
+        "TRACK-15-PR-1"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "DUCKDB_SPATIAL",
+        "GEOPARQUET11",
+        "REPOSITORY_STANDARDS_PINNED"
+      ],
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
+      "verification": "verification/continuation-20261218/maintenance/",
+      "acceptance_note": "Hosted source-contract, continuation-contracts and pinned Rust advisory audit passed on received main commit059643c63e38c46609d17de009108512943fd36d; existing contracts and estimator also passed. Final repository-wide delivery verification is recorded separately."
+    },
+    {
+      "id": "TRACK-15-PR-3",
+      "track_id": "TRACK-15",
+      "title": "Distribution",
+      "status": "planned",
+      "depends_on": [
+        "TRACK-15-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "DUCKDB_SPATIAL",
+        "GEOPARQUET11",
+        "REPOSITORY_STANDARDS_PINNED"
+      ],
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
+      "verification": "verification/continuation-20261218/maintenance/",
+      "acceptance_note": "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open."
     }
   ],
   "repository": "edithatogo/digitalequity",
-  "analysis_execution": "local_offline"
+  "analysis_execution": "local_offline",
+  "continuation_dependency_semantics": {
+    "track_dependencies": "Source-family and provenance relationships, not a requirement that every upstream full track be complete.",
+    "execution_prerequisites": "The accepted bounded source/analysis receipts named in each slice are the execution gates. National runs require successful regional output identity; unavailable optional data or causal identification do not block independent description.",
+    "scientific_gates": "Study readiness may execute to report missing inputs. Only an independently reviewed identified design can authorize estimation; complete checklists alone are insufficient."
+  }
 }

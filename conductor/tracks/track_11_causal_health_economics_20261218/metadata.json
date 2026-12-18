@@ -1,0 +1,56 @@
+{
+  "track_id": "track_11_causal_health_economics_20261218",
+  "display_id": "TRACK-11",
+  "type": "feature",
+  "status": "blocked",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Evidence-gated causal and health economic studies",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-08",
+    "TRACK-09",
+    "TRACK-10"
+  ],
+  "source_dependencies": [
+    "METHOD-G06-CS",
+    "METHOD-G06-SA",
+    "INFRA_MBSP_LAYER",
+    "SRC-G06-AIHW-PPH",
+    "AIHW_MBS_LOCAL"
+  ],
+  "follow_on_ids": [
+    "T06-F01",
+    "T06-F03",
+    "T06-F04",
+    "T06-F05"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "Inadequate timing or comparison support emits not_estimable with reasons and no effect.",
+    "A readiness checklist is not proof of identification; explicit reviewed design evidence is required.",
+    "No numerical ICER or QALY result is emitted from unobserved benefits or unsourced costs.",
+    "National description can complete while this track is blocked."
+  ],
+  "active_slices": [],
+  "completed_slices": [
+    "TRACK-11-PR-1"
+  ],
+  "blocked_slices": [
+    "TRACK-11-PR-2",
+    "TRACK-11-PR-3"
+  ],
+  "remaining_work": [
+    "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study.",
+    "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced."
+  ],
+  "verification_directory": "verification/continuation-20261218/readiness/",
+  "unresolved_source_dependencies": [
+    "Resource quantities",
+    "Unit costs with price year",
+    "Outcome/utility mapping"
+  ]
+}

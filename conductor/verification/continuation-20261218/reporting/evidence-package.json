@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "scope": "private evidence-package integrity; no public dataset release",
+  "file": "digitalequity-executed-evidence-2026-12-18.zip",
+  "bytes": 42059680,
+  "sha256": "bd55c538de11cc97e85b1bff533795b61c8762823f013497f09e385db2a8fd28",
+  "manifest_sha256": "77b3ddf8b8bcd4ae8991ca13b04b6639c7631f64e4e4ddddcdee1ce7903185a0",
+  "retained_files": 68,
+  "uncompressed_input_bytes": 145384769,
+  "zip_crc_verification": "passed",
+  "repository_source_duplicated": false,
+  "producer_identity": "five exact SHA256 entries in external manifest",
+  "library_save": "pending at this receipt; separate delivery evidence follows"
+}

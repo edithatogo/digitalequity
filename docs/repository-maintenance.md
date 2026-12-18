@@ -126,3 +126,7 @@ Remaining administrative or runtime evidence is explicit:
 
 The bounded local adoption evidence is recorded under
 [`conductor/verification/continuation-20261218/maintenance/`](../conductor/verification/continuation-20261218/maintenance/).
+
+## Observed receiving execution — 18 December 2026
+
+The [receiving receipt](../conductor/verification/continuation-20261218/maintenance/receiving-execution.json) records successful hosted source-contract, continuation-contracts and pinned Rust advisory jobs on main commit `059643c63e38c46609d17de009108512943fd36d`. Existing contracts and estimator jobs also passed. The received tree exactly matches the reviewed candidate; a concurrent merge added no content change. CodeQL Rust was still running at this snapshot and is separate from this bounded maintenance result. Final delivery checks are recorded independently. A natural scheduled run, code-licence choice and effective required-check/community enforcement remain open.
