@@ -1,0 +1,56 @@
+{
+  "addendum_to": "root-review.json",
+  "date": "2026-12-18",
+  "empirical_replay": "Integrator must execute fresh regional and national outputs at this new tool hash; previous output receipts are not relabelled.",
+  "finding": "The exact published ABS workbook stores three SA3 names as 32-character labels; literal name equality correctly refused their full AIHW names.",
+  "implementation": {
+    "all_other_name_disagreements": "refused",
+    "general_prefix_or_fuzzy_matching": false,
+    "resolution": "Exact three code/name-pair allowlist in the source-hash-qualified pipeline; preserve both original names and explicit match classification.",
+    "sha256": "cde0943cfc9d03d46522b29b2e06559f7f748091cc0c3ebc9d17c744d6d47955",
+    "source_file": "tools/regional_equity.py"
+  },
+  "independent_verification": {
+    "ABS": "Read code and name columns directly from original Data sheet.",
+    "HPF76": "Read the same fields in the original PPH CSV using strict publisher cp1252 decoding.",
+    "PHC19": "Read GeographicCode, GeographicUnit and GeographicAreaName in original 2023-24 and 2024-25 CSV members.",
+    "derived_observations": "Admitted national health observations preserve the same full names and ASGS2021 vintage."
+  },
+  "reviewed_pairs": [
+    {
+      "abs_name_characters": 32,
+      "abs_original_name": "Marrickville - Sydenham - Peters",
+      "aihw_original_name": "Marrickville - Sydenham - Petersham",
+      "code": "11702",
+      "geography_vintage": "ASGS2021"
+    },
+    {
+      "abs_name_characters": 32,
+      "abs_original_name": "Heathcote - Castlemaine - Kyneto",
+      "aihw_original_name": "Heathcote - Castlemaine - Kyneton",
+      "code": "20202",
+      "geography_vintage": "ASGS2021"
+    },
+    {
+      "abs_name_characters": 32,
+      "abs_original_name": "Augusta - Margaret River - Busse",
+      "aihw_original_name": "Augusta - Margaret River - Busselton",
+      "code": "50101",
+      "geography_vintage": "ASGS2021"
+    }
+  ],
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    "ABS_SEIFA_SA3_2021": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+    "AIHW_HPF76": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+    "AIHW_PHC19": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea"
+  },
+  "status": "reviewed_and_verified",
+  "tests": {
+    "command": "python -I -B tests/test_regional_equity.py -v",
+    "count": 22,
+    "new_case": "Exact alias preserves names; extra suffix and same name pair on an unrelated code are refused.",
+    "status": "passed",
+    "test_file_sha256": "34b8ad4104f97c579f3944280a3a81a21d0729bd9df81041fefa9f46d8626612"
+  }
+}

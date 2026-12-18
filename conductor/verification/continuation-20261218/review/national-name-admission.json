@@ -1,0 +1,22 @@
+{
+  "status": "refused_as_designed",
+  "stage": "national_native_area_join",
+  "source_scope": "SHA-locked ABS2021 SA3 population workbook and AIHW releases",
+  "reason": "Three source names differ despite identical ASGS2021 codes: ABS workbook truncates labels to32characters.",
+  "code_pairs": {
+    "11702": [
+      "Marrickville - Sydenham - Peters",
+      "Marrickville - Sydenham - Petersham"
+    ],
+    "20202": [
+      "Heathcote - Castlemaine - Kyneto",
+      "Heathcote - Castlemaine - Kyneton"
+    ],
+    "50101": [
+      "Augusta - Margaret River - Busse",
+      "Augusta - Margaret River - Busselton"
+    ]
+  },
+  "resolution": "Explicit reviewed code+name pairs; both originals and match_type retained; no general prefix/fuzzy rule.",
+  "national_output_published_before_fix": false
+}
