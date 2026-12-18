@@ -46,6 +46,7 @@ CONTINUATION_TESTS = (
     "test_seifa_reconciliation.py", "test_national_geography.py", "test_adii_lga.py",
     "test_track07_release.py", "test_equity_join_audit.py", "test_publication_readiness.py",
     "test_dea_water.py", "test_calibration_protocol.py", "test_intervention_windows.py",
+    "test_medicare_ucc.py",
     "test_mobile_audit_support.py", "test_continuation_registry.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory

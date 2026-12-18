@@ -45,8 +45,8 @@ Prerequisites: TRACK-09-PR-2.
 Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with identity, currency, capability and completeness evidence; licensed NHSD access is optional and cannot block independent public outcome work.
 
 - [x] Define/check preparation gate and failure invariants with synthetic fixtures.
-- [~] Implement bounded source/analysis contract and explicit refusal states: offline candidate gate implemented; actual source-specific adapters remain blocked.
-- [!] Execute real-source positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. Focused preparation suite passed; exact new releases and terms unavailable.
+- [~] Implement bounded source/analysis contract and explicit refusal states: Medicare urgent-care layer qualified as a candidate. Other facility and workforce sources remain open.
+- [!] Execute real-source positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. The Medicare urgent-care replay passed. The wider source set is incomplete.
 - [ ] Independently review completed source adapters, apply verified fixes and reconcile final registry/receipts. Local preparation review fixes are recorded separately; full-track review remains outstanding.
 
 
@@ -59,3 +59,13 @@ Evidence: [preparation gate and candidate review](../../verification/track-09-20
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Reject unrequested fields throughout query envelopes before saving data in `tools/medicare_ucc.py`. High priority for data minimisation. (238272e)
+
+### Review report — 18 December 2026
+
+Ten tests passed including nine altered responses. The [Queensland replay](../../verification/track-09-20261218/medicare-ucc.json) verified the retained digest, atlas decisions and source count. Both captures reconcile 26 state records to the same 137-record national release. Only the limited programme snapshot qualified.
+
+Keep open for durable premises identifiers, service dates, capability, other facilities, workforce and utilisation denominators. A layer record cannot establish operating capacity.
