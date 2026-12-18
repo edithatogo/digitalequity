@@ -1,6 +1,6 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03, TRACK-04, TRACK-05 and TRACK-06, TRACK-10 are in the [archive](./archive/index.md). TRACK-05 retains its qualified scenario-only outputs; TRACK-06 retains its qualified workflow and non-estimable public result in the archive; its [review](./verification/track-06-archive-review.json) and [follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md) preserve the remaining evidence requirements. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03, TRACK-04, TRACK-05 and TRACK-06, TRACK-10, TRACK-14 are in the [archive](./archive/index.md). TRACK-05 retains its qualified scenario-only outputs; TRACK-06 retains its qualified workflow and non-estimable public result in the archive; its [review](./verification/track-06-archive-review.json) and [follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md) preserve the remaining evidence requirements. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
 
 Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
 
@@ -32,7 +32,6 @@ Tracks 07, 08 and 09 begin in parallel; Track 15 proceeds independently. Track 1
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** — [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
 - [~] **TRACK-12 — Observed disaster and emergency resilience extension** — [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
 - [!] **TRACK-13 — Empirical indoor, connectivity and travel calibration** — [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).
-- [~] **TRACK-14 — Research reporting and reproducibility** — [specification and plan](./tracks/track_14_reproducible_research_20261218/index.md).
 - [~] **TRACK-15 — Repository standards, cumulative maintenance and distribution automation** — [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
 
 ## Verified continuation results

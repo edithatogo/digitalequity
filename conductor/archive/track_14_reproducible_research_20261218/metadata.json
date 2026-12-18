@@ -2,7 +2,7 @@
   "track_id": "track_14_reproducible_research_20261218",
   "display_id": "TRACK-14",
   "type": "feature",
-  "status": "in_progress",
+  "status": "archived",
   "created_at": "2026-12-18",
   "updated_at": "2026-12-18",
   "description": "Research reporting and reproducibility",
@@ -32,16 +32,18 @@
     "Public repository contains only code, small synthetic fixtures and compact receipts; real assets remain external.",
     "All claims trace to executed output or are explicitly labeled planned/unavailable."
   ],
-  "active_slices": [
-    "TRACK-14-PR-3"
-  ],
+  "active_slices": [],
   "completed_slices": [
     "TRACK-14-PR-1",
-    "TRACK-14-PR-2"
+    "TRACK-14-PR-2",
+    "TRACK-14-PR-3"
   ],
   "blocked_slices": [],
-  "remaining_work": [
-    "A frozen review worklist checks regional prerequisites, denominators and null estimates. Scientific, community, disclosure, publication rights and release decisions remain pending."
-  ],
-  "verification_directory": "verification/continuation-20261218/reporting/"
+  "remaining_work": [],
+  "verification_directory": "verification/continuation-20261218/reporting/",
+  "archived_at": "2026-12-18",
+  "execution_status": "completed",
+  "limitations": [
+    "Scientific, community, disclosure, rights and release decisions remain pending. No release, DOI or submission authorised."
+  ]
 }
