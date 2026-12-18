@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "track_slice": "TRACK-07-PR-3",
+  "source_id": "AUDIT_NONALIGNMENT_CSV",
+  "checked_date": "2026-12-18",
+  "prior_receipt": "track07-remaining-source-gates.json",
+  "prior_receipt_sha256": "d23eed79044be9d56cd894868ef5a103dd792a00fb7f92fa2819a18efc61f39e",
+  "release_page": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
+  "asset": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+  "terms": "https://www.infrastructure.gov.au/copyright",
+  "release_page_published": "2026-09-18",
+  "attribution": "© Commonwealth of Australia",
+  "metadata_scope": "Public page and copyright notice read. No archived page bytes or resource-specific permission established by this check.",
+  "public_branch": "conductor/track07-mobile-sources-20261218",
+  "workflow": ".github/workflows/track07-audit-source.yml",
+  "hosted_checks_read_only": [
+    {
+      "run": "https://github.com/edithatogo/digitalequity/actions/runs/50277894221",
+      "commit": "347d5084960924a7d4e53f263813b70acbf95a3c",
+      "workflow_sha256": "81889b415d4d4541800fe011b41b2397d4571ed094cd1ddd79abccbd3a4d8a3e",
+      "conclusion": "failure",
+      "observed": "HTTP/2 stream INTERNAL_ERROR",
+      "curl_exit": 92,
+      "artifact_count": 0,
+      "csv_receipt": null
+    },
+    {
+      "run": "https://github.com/edithatogo/digitalequity/actions/runs/50277956375",
+      "commit": "d588aac82cfaca4838814bc870da1cb77617ae12",
+      "workflow_sha256": "af4f416661917e6233b2a4038a2dafb9ec3dabad322b70a3fdfb37c48214c21e",
+      "conclusion": "failure",
+      "observed": "HTTP/1.1 timeout after 45002 ms, zero bytes",
+      "curl_exit": 28,
+      "artifact_count": 0,
+      "csv_receipt": null
+    }
+  ],
+  "hosted_evidence_commands": [
+    "gh run view -R edithatogo/digitalequity RUN_ID --log-failed",
+    "gh api repos/edithatogo/digitalequity/actions/runs/RUN_ID/artifacts --jq '.total_count'"
+  ],
+  "local_exact_get": {
+    "curl_version": "8.7.1",
+    "transport_requested": "HTTP/1.1",
+    "attempts": 1,
+    "max_bytes": 5000000,
+    "timeout_seconds": 40,
+    "elapsed_ms": 40006,
+    "exit": 28,
+    "http_status": null,
+    "bytes": 0,
+    "sha256": null
+  },
+  "selection_review": [
+    "The department describes selected road segments where drive testing and operator predictions disagree. The release date cannot substitute for testing dates.",
+    "The six documented explanations distinguish planned work, faults, missing coverage, pending responses, absent responses and acknowledged disagreements without an explanation. These are page concepts. No CSV field names or coding were observed.",
+    "An unexplained discrepancy can still be a disagreement. Missing from a case list cannot establish alignment, absence of testing or a zero outage count.",
+    "A case-only file cannot establish surveyed road length, a non-alignment rate, outage duration or national completeness."
+  ],
+  "offline_support_check": {
+    "inputs": "Only synthetic observations. Use common Track 01 release, record and metric support identifiers after an independently reviewed crosswalk. Keep provider, test period, mode and area comparable.",
+    "scope": "Compares selected identities with an independent frame of explicitly classified survey observations. Reports unmatched and conflicting identities as counts. Agreement alone cannot prove frame completeness.",
+    "downstream": "Track 01 remains responsible for clipped geometry unions and geodesic length conservation.",
+    "command": ".venv/bin/python -I -B tests/test_mobile_audit_support.py",
+    "python_version": "3.15.1",
+    "initial_failure": "ModuleNotFoundError before implementation",
+    "tests_passed": 4,
+    "sha256": {
+      "tools/mobile_audit_support.py": "864ac45fbce22b58e9a5caae4eebd49c08aba5693131d5519b0158babfcf1484",
+      "tests/test_mobile_audit_support.py": "8743ed1dfd006ccda374a8b03f0ff2abbaccbc275bdeb432dde10c13ebc9eed3",
+      "src/connectivity_compare.rs": "01698abf01df9681689954afa4b1ea99289595940f8da1170c8f477692f0a2ba"
+    }
+  },
+  "next_admission": [
+    "Preserve the exact CSV and its resource-specific terms outside Git. Review local use and redistribution separately.",
+    "Verify actual columns, observation dates, category coding and road geometry. Compare harmonised cases with independently surveyed support before any denominator claim."
+  ],
+  "analytical_admission": false,
+  "analysis_rows": null,
+  "redistribution": "not_verified_for_resource"
+}
