@@ -35,6 +35,11 @@ def receipts():
     return tuple(document(checked_read(EVIDENCE / name, PINS[name])) for name in (HISTORY, TIMING))
 
 
+def check_counts(*values):
+    if any(type(value) is not int or value < 0 for value in values):
+        raise ValueError("expected nonnegative integer counts")
+
+
 def check_support(previous, reviewed):
     """The archive and review describe different denominators. Never add them."""
     past = previous["history_qualification"]
@@ -42,23 +47,54 @@ def check_support(previous, reviewed):
     sites = counts["unique_adjudicated_sites"]
     statuses = counts["adjudication_status_counts"]
     inventory = previous["inventory_qualification"]["fnq"]
+    kinds = past["counts_by_kind"]
+    reviewed_kinds = counts["counts_by_kind"]
+    upper = past["operational_upper_bounds"]
+    bounded = counts["adjudicated_operational_upper_bounds"]
+    unresolved = counts["unresolved_identity_claims"]
+    check_counts(sites, bounded, unresolved, upper, past["claim_count"], counts["claim_count"],
+                 past["commissioning_intervals"], past["control_areas_established"],
+                 past["funded_site_identity_assignments"], counts["source_count"],
+                 counts["adjudicated_commissioning_intervals"], counts["control_areas_established"],
+                 inventory["record_count"], *statuses.values(), *kinds.values(), *reviewed_kinds.values())
+    # The only new claim is the permission-blocked interval at an existing
+    # site. It must not add a site or enter the historical set of bounds.
+    if (set(kinds) != {"operational_by", "observed_not_operational", "untested"}
+            or sum(kinds.values()) != past["claim_count"]
+            or reviewed_kinds != {**kinds, "operational_interval": 1}
+            or sum(reviewed_kinds.values()) != counts["claim_count"] or counts["source_count"] != 2
+            or past["complete_network_history"] is not False or past["control_areas_established"]
+            or past["commissioning_intervals"] or past["funded_site_identity_assignments"]
+            or inventory["offline_verified"] is not True or inventory["scope"] != "fnq"
+            or sites > inventory["record_count"] or not 0 <= upper - bounded <= unresolved):
+        raise ValueError("inconsistent historical or adjudicated counts")
     checks = {item["check"] for item in reviewed["verification_checks"] if item["passed"] is True}
     required = {"all_upper_bounds_retain_unknown_lower", "every_control_remains_ineligible",
                 "admitted_fnqroc_claims", "telstra_candidate_excluded_from_adjudication",
                 "complete_network_history_remains_false", "effect_remains_null"}
-    if (not reviewed["passed"] or not required <= checks
+    if (reviewed["passed"] is not True or not required <= checks
             or len(checks) != len(reviewed["verification_checks"])
             or reviewed["inventory_receipt_sha256"] != inventory["receipt_sha256"]
-            or past["claim_count"] != sites + counts["unresolved_identity_claims"]
-            or past["operational_upper_bounds"] != past["counts_by_kind"]["operational_by"]
-            or past["operational_upper_bounds"] != counts["counts_by_kind"]["operational_by"]
-            or counts["adjudicated_operational_upper_bounds"] > past["operational_upper_bounds"]
+            or past["claim_count"] != sites + unresolved or upper != kinds["operational_by"]
             or set(statuses) != {"upper_bound_only", "unknown"} or sum(statuses.values()) != sites
             or statuses["upper_bound_only"] != counts["adjudicated_operational_upper_bounds"]
             or past["all_operational_lower_bounds"] is not None
             or counts["adjudicated_commissioning_intervals"] != 0
             or counts["control_areas_established"] != 0 or counts["causal_readiness"] != "not_estimable"):
         raise ValueError("conflicting support or changed adjudication scope")
+
+
+def group_key(row):
+    key = tuple(row.get(field) for field in ("funded_site_id", "operator", "service_scope"))
+    if not all(isinstance(value, str) and value.strip() for value in key):
+        raise ValueError("incomplete adjudication identity")
+    return key
+
+
+def same_ids(actual, expected):
+    return (isinstance(actual, list) and len(actual) == len(expected)
+            and all(isinstance(value, str) and value.strip() for value in actual)
+            and set(actual) == expected)
 
 
 def check_group(group, claims, source_digest, upper):
@@ -69,7 +105,24 @@ def check_group(group, claims, source_digest, upper):
             or group["area_exposure_established"] is not False
             or group["untreated_control_eligible"] is not False):
         raise ValueError("conflicting evidence or unsupported inference")
+    # Match the producer's complete site/operator/service partition, including
+    # claims retained for audit but excluded from the timing decision.
+    identity = group_key(group)
+    members = {key for key, claim in claims.items()
+               if claim["funded_site_id"] is not None and group_key(claim) == identity}
+    if not members or not same_ids(group["claim_ids"], members):
+        raise ValueError("group does not contain exactly its source claims")
+    expected = set()
+    for key in members:
+        claim = claims[key]
+        admitted = claim["admitted_for_site_adjudication"]
+        if claim["claim_id"] != key or type(admitted) is not bool:
+            raise ValueError("invalid claim identity or admission")
+        if admitted and claim["evidence_kind"] in {"operational_by", "operational_interval"}:
+            expected.add(key)
     ids = group["timing_claim_ids"]
+    if not same_ids(ids, expected):
+        raise ValueError("eligible timing claims differ from adjudication")
     if group["status"] == "unknown" and not ids and group["commissioning_upper_exclusive"] is None:
         return
     if (group["status"] != "upper_bound_only"
@@ -92,10 +145,15 @@ def crosscheck(path, previous, reviewed):
     groups = record["adjudications"]
     claims = {c["claim_id"]: c for c in record["claims"]}
     counts = reviewed["counts"]
+    assigned = {group_key(c) for c in claims.values() if c["funded_site_id"] is not None}
+    unresolved = sum(c["funded_site_id"] is None for c in claims.values())
     if (len(raw) != output["byte_count"] or record["format"] != "intervention_history_adjudication_v2"
             or record["inventory_binding"]["receipt_sha256"] != reviewed["inventory_receipt_sha256"]
             or len(claims) != len(record["claims"]) or len(claims) != counts["claim_count"]
-            or record["conflicting_sites"] or record["complete_network_history"]
+            or {group_key(g) for g in groups} != assigned or len(groups) != len(assigned)
+            or unresolved != counts["unresolved_identity_claims"]
+            or Counter(c["evidence_kind"] for c in claims.values()) != counts["counts_by_kind"]
+            or record["conflicting_sites"] or record["complete_network_history"] is not False
             or record["effect"] is not None or record["control_areas_established"] != 0
             or len({g["funded_site_id"] for g in groups}) != counts["unique_adjudicated_sites"]
             or Counter(g["status"] for g in groups) != counts["adjudication_status_counts"]):
@@ -112,6 +170,7 @@ def period_states(start, end, upper, bounded, unknown):
     Every matched site could already have started. Without a lower bound
     none can be placed within one year, even the year ending at u.
     """
+    check_counts(bounded, unknown)
     if end <= start:
         raise ValueError("invalid financial year")
     total = bounded + unknown
