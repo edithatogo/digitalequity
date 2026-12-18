@@ -75,7 +75,7 @@
     {
       "family": "modality",
       "id": "AIHW_MBS_MODALITY_CANDIDATE",
-      "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist-services",
+      "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about",
       "scope": "Native published Medicare service utilisation",
       "finding": "Existing accepted PHC19 extraction is not a jointly stratified modality table. Additional published releases require exact item and dimension support.",
       "next": "Obtain exact table with modality, geography and period jointly supported, item rules, denominator, allocation basis, suppression and licence.",
