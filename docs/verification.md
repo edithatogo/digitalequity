@@ -25,8 +25,8 @@ make verify PYTHON=.venv/bin/python
 
 The harness never installs dependencies, fetches research data or retries failed
 checks. An unavailable or incompatible dependency produces a failure receipt.
-The contract dependency is version-pinned; the description and estimator wheel
-sets are additionally hash-locked. The estimator's own qualification checks its
+The contract dependencies are version-pinned. The description and estimator wheel
+sets are also hash-locked. The estimator's own qualification checks its
 declared numerical environment.
 
 To choose a smaller scope or a specific fresh destination:
@@ -46,10 +46,15 @@ creates a private temporary directory and prints the receipt location.
 
 | Profile | Checks | Existing hosted job |
 |---|---|---|
-| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build; eleven Python contract/source suites; three Rust CLI parity checks | `contracts` |
+| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build, twelve Python suites including the maintenance workflow check, three Rust CLI parity checks | `contracts` |
 | `estimator` | Qualified dependency versions and the existing numerical, clustered-inference and invalid-design suite | `estimator` |
-| `continuation` | Source readiness, intervention history, health descriptors and regional equity, using the existing workbook-reader lock | `continuation-contracts` |
+| `continuation` | Source readiness, intervention history, health descriptors, regional equity and SEIFA reconciliation, using the existing workbook-reader lock | `continuation-contracts` |
 | `automation` | Maintenance source bindings, their refusal tests and harness failure/evidence tests | `source-contract` |
+
+Add new continuation suites to `CONTINUATION_TESTS` in `tools/verify.py`.
+The independent contracts workflow checks for duplicate YAML keys in the
+maintenance workflow and verifies that each required suite runs through the
+continuation profile once.
 
 The three established workflows invoke these profiles. Checks run in a fixed
 profile order, independent of the order of requested profile names. An invalid
