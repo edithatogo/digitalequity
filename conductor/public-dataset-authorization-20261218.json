@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-18",
+  "repository": "edithatogo/digitalequity",
+  "authority": "User instructions in this conversation",
+  "instruction": "Ensure that if there are datasets, they are saved in my public spaces in Hugging Face. Implement Track 07, review, apply fixes and archive after verified acceptance.",
+  "supersedes": "The public-source-data upload prohibition in continuation-authorization-20261218.json, for source assets and derivatives whose redistribution rights are verified. Historical receipts retain their original execution boundary.",
+  "destination_owner": "edithatogo",
+  "publication_conditions": [
+    "Exact source-specific redistribution rights and provider attribution",
+    "Separate CC BY 4.0 and CC BY-NC-SA 4.0 datasets; preserve source exceptions",
+    "No restricted data, patient-level data, credentials or session cookies",
+    "Verify public file bytes at an immutable Hub revision before claiming publication",
+    "No new spend or credentials; no licence or evidence-gate bypass"
+  ],
+  "does_not_authorize": [
+    "Manuscript submission",
+    "Sending access requests or other external messages",
+    "Rewriting source rights",
+    "Marking unmet scientific or source requirements passed"
+  ]
+}

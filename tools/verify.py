@@ -43,7 +43,7 @@ CONTRACT_TESTS = (
 CONTINUATION_TESTS = (
     "test_source_readiness.py", "test_intervention_history.py",
     "test_health_descriptive.py", "test_regional_equity.py",
-    "test_seifa_reconciliation.py",
+    "test_seifa_reconciliation.py", "test_national_geography.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
@@ -236,7 +236,8 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
     if "continuation" in profiles:
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in
-                        ("test_health_descriptive.py", "test_regional_equity.py") else ()) for name in CONTINUATION_TESTS]
+                        ("test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
+                         "test_national_geography.py") else ()) for name in CONTINUATION_TESTS]
     if "automation" in profiles:
         checks += [Check("automation/source-contract", (*python, str(root / "tools/check_maintenance_contract.py"),
                          "--output", str(output / "maintenance-source-contract.json")),

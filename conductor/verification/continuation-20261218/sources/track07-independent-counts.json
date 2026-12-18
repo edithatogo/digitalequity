@@ -1,0 +1,78 @@
+{
+  "source_sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+  "count_rows": 368285,
+  "boundary_without_counts": [
+    "ZZZZZZZZZZZ"
+  ],
+  "persons_total": 25418422,
+  "persons_spatial": 25365506,
+  "persons_special": 52916,
+  "fnq_persons": 285701,
+  "null_dwellings_codes": [
+    "10000009499",
+    "20000009499",
+    "30000009499",
+    "40000009499",
+    "50000009499",
+    "60000009499",
+    "70000009499",
+    "80000009499",
+    "90000009499"
+  ],
+  "spatial_sa3_count": 340,
+  "person_totals_by_category": {
+    "Residential": 23498800,
+    "Commercial": 197492,
+    "Parkland": 37013,
+    "Other": 328036,
+    "Primary Production": 1158054,
+    "Education": 60378,
+    "Water": 225,
+    "Industrial": 24392,
+    "Transport": 2308,
+    "Hospital/Medical": 58808,
+    "SHIPPING": 453,
+    "MIGRATORY": 0,
+    "OFFSHORE": 408,
+    "NOUSUALRESIDENCE": 52055,
+    "ANTARCTICA": 0
+  },
+  "jurisdiction_totals": {
+    "1": {
+      "spatial": 8058541,
+      "special": 11371
+    },
+    "2": {
+      "spatial": 6493831,
+      "special": 9124
+    },
+    "3": {
+      "spatial": 5141003,
+      "special": 14854
+    },
+    "4": {
+      "spatial": 1777698,
+      "special": 3389
+    },
+    "5": {
+      "spatial": 2650992,
+      "special": 8577
+    },
+    "6": {
+      "spatial": 555974,
+      "special": 1394
+    },
+    "7": {
+      "spatial": 228918,
+      "special": 3591
+    },
+    "8": {
+      "spatial": 453764,
+      "special": 605
+    },
+    "9": {
+      "spatial": 4785,
+      "special": 11
+    }
+  }
+}
