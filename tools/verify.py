@@ -38,7 +38,7 @@ CONTRACT_TESTS = (
     "test_corridor_contracts.py", "test_disaster_contracts.py", "test_indoor_contracts.py",
     "test_indoor_report_oracles.py", "test_outcomes_contracts.py",
     "test_mbsp_inventory_acquisition.py", "test_mbsp_inventory_verification.py",
-    "test_medicare_source_extract.py", "test_workflow_contracts.py",
+    "test_medicare_source_extract.py", "test_workflow_contracts.py", "test_distribution.py",
 )
 CONTINUATION_TESTS = (
     "test_source_readiness.py", "test_intervention_history.py",
