@@ -16,9 +16,18 @@ could supply two clean annual observations before that financial year.
 | Medicare | 2023–24 to 2024–25 | None | None | None |
 
 Allowing one year of anticipation removes the remaining candidate baseline.
-The latest possible start of a consecutive panel for one earlier comparison
-is 2016–17 with zero anticipation or 2015–16 with one year. Earlier onset
-requires earlier observations. These dates describe necessary coverage.
+Neither panel meets the [production period requirements](../../../src/outcomes_analysis.rs).
+For the latest possible onset in 2018–19, a consecutive panel must cover
+at least the following years.
+
+| Calendar requirement | Latest start with zero anticipation | Latest start with one year of anticipation |
+| --- | --- | --- |
+| Baseline and one earlier comparison | 2016–17 | 2015–16 |
+| Production minimum of three clean pre periods and two post periods | 2015–16 | 2014–15 |
+
+For production the panel must also extend through at least 2019–20, because
+the onset year counts as the first post period. Earlier onset requires
+earlier observations. These dates describe necessary coverage.
 They do not establish the availability or comparability of historical data.
 
 ## Method and limits
@@ -28,6 +37,9 @@ containing onset as a candidate cohort even if service began partway through it.
 Under the [estimator's universal baseline](../../../tools/outcomes_estimator.py),
 cohort year `g` and anticipation `a` require a base at `g-a-1`. One earlier
 non-reference contrast needs `g-a-2`. Zero and one year are sensitivity cases.
+For each candidate at zero-based position `i` in an `n`-year panel, the production
+checks require `i-a >= 3` and `n-i >= 2`. The receipt lists candidates passing
+each check and their intersection. A specific design can require more periods.
 The calculation examines calendar positions only. It neither treats a partial
 year as full exposure nor tests parallel trends.
 
@@ -49,7 +61,8 @@ Run from the repository root using the verified Python 3.15.1 environment.
 ```
 
 The initial import failed before implementation. A second check exposed
-inconsistent profile totals. All eight tests passed after correction, including
-enumeration of reference periods and refusal of changed timing evidence. Two
+inconsistent profile totals. Review identified an omitted production check.
+All ten tests passed after correction, including the exact three-pre and
+two-post boundary, anticipation, and refusal of changed timing evidence. Two
 offline executions produced identical bytes. The retained JSON binds input
 and tool hashes. Scientific review remains outstanding.

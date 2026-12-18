@@ -29,6 +29,26 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(report["with_base"], ["2019-20", "2020-21"])
         self.assertEqual(report["with_earlier_precontrast"], ["2020-21"])
 
+    def test_production_counts_cohort_in_two_post_periods_and_needs_three_clean_pre(self):
+        years = self.years + ["2021-22"]
+        result = study.calendar(years, date(2023, 7, 1), 0)
+        self.assertEqual(result["with_production_pre_periods"], years[3:])
+        self.assertEqual(result["with_production_post_periods"], years[:-1])
+        self.assertEqual(result["with_production_period_support"], ["2020-21"])
+        self.assertEqual(result["latest_panel_start_for_production"], "2017-18")
+        self.assertIn("2019-20", result["with_earlier_precontrast"])
+        self.assertNotIn("2019-20", result["with_production_period_support"])
+        self.assertEqual(study.calendar(self.years, date(2023, 7, 1), 0)
+                         ["with_production_period_support"], [])
+
+    def test_production_anticipation_and_exclusive_cutoff(self):
+        years = self.years + ["2021-22", "2022-23"]
+        cutoff = date(2021, 7, 1)
+        self.assertEqual(study.calendar(years, cutoff, 1)["with_production_period_support"], [])
+        report = study.calendar(years, date(2021, 7, 2), 1)
+        self.assertEqual(report["with_production_period_support"], ["2021-22"])
+        self.assertEqual(report["latest_panel_start_for_production"], "2017-18")
+
     def test_post_bound_calendar_cannot_supply_a_new_cohort(self):
         report = study.calendar(self.years, date(2017, 7, 1), 0)
         self.assertEqual(report["possible_onset_years"], [])
@@ -68,6 +88,12 @@ class CalendarTests(unittest.TestCase):
         self.assertEqual(report["panels"]["pph"]["anticipation_0"]["with_base"], ["2018-19"])
         self.assertEqual(report["panels"]["pph"]["anticipation_1"]["with_base"], [])
         self.assertEqual(report["panels"]["medicare"]["anticipation_0"]["possible_onset_years"], [])
+        self.assertFalse(report["production_calendar_possible"])
+        for panel in report["panels"].values():
+            for a, latest in ((0, "2015-16"), (1, "2014-15")):
+                screen = panel[f"anticipation_{a}"]
+                self.assertEqual(screen["with_production_period_support"], [])
+                self.assertEqual(screen["latest_panel_start_for_production"], latest)
         self.assertEqual(report["descriptive_pairs_only"], {"fnq": 24, "national": 1317})
         self.assertEqual(report["decision"], "not_estimable")
         self.assertFalse(report["fit_authorised"])

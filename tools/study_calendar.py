@@ -23,6 +23,8 @@ from tools.source_readiness import CAUSAL_GATES, ECONOMIC_GATES, sha256, study_r
 
 V = "conductor/verification/"
 C = V + "continuation-20261218/"
+# Minimum production windows in src/outcomes_analysis.rs. These are floors.
+MIN_PRE, MIN_POST = 3, 2
 PINS = {
     V + "track-08-20261218/intervention-windows.json":
         "c9971983ca746e053dc21410448da1cc5bebbbdaba62b6ad226412307ec422b4",
@@ -75,12 +77,21 @@ def calendar(years, upper, anticipation):
     # may require still earlier observations, including before this panel.
     latest_day = upper - timedelta(days=1)
     last_cohort = min(first + len(years) - 1, latest_day.year - int(latest_day.month < 7))
+    # With zero-based i, clean pre periods exclude anticipation. Post periods
+    # include i itself, so the last year alone cannot satisfy the second gate.
+    pre = [year for i, year in enumerate(possible) if i - anticipation >= MIN_PRE]
+    post = [year for i, year in enumerate(possible) if len(years) - i >= MIN_POST]
+    last_with_post = min(last_cohort, first + len(years) - MIN_POST)
     return {
         "possible_onset_years": possible,
         "with_base": possible[anticipation + 1:],
         "with_earlier_precontrast": possible[anticipation + 2:],
         "candidate_base_by_onset": dict(zip(possible[anticipation + 1:], years)),
         "latest_panel_start_for_precontrast": financial_year(last_cohort - anticipation - 2),
+        "with_production_pre_periods": pre,
+        "with_production_post_periods": post,
+        "with_production_period_support": [year for year in pre if year in post],
+        "latest_panel_start_for_production": financial_year(last_with_post - anticipation - MIN_PRE),
         "assigned_cohort": None,
     }
 
@@ -130,6 +141,11 @@ def decide(windows, overlap, readiness):
                                "Base g-a-1, earlier contrast g-a-2. Anticipation a in annual periods.",
         "precontrast_calendar_possible": any(
             panel[f"anticipation_{a}"]["with_earlier_precontrast"]
+            for panel in panels.values() for a in (0, 1)),
+        "production_minimum_clean_pre": MIN_PRE,
+        "production_minimum_post_including_cohort": MIN_POST,
+        "production_calendar_possible": any(
+            panel[f"anticipation_{a}"]["with_production_period_support"]
             for panel in panels.values() for a in (0, 1)),
         "descriptive_pairs_only": {k: v["both_available"] for k, v in overlap["scopes"].items()},
         "eligible_control_areas": windows["eligible_control_areas"],

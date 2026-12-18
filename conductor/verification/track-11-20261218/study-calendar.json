@@ -52,17 +52,25 @@
         "assigned_cohort": null,
         "candidate_base_by_onset": {},
         "latest_panel_start_for_precontrast": "2016-17",
+        "latest_panel_start_for_production": "2015-16",
         "possible_onset_years": [],
         "with_base": [],
-        "with_earlier_precontrast": []
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [],
+        "with_production_pre_periods": []
       },
       "anticipation_1": {
         "assigned_cohort": null,
         "candidate_base_by_onset": {},
         "latest_panel_start_for_precontrast": "2015-16",
+        "latest_panel_start_for_production": "2014-15",
         "possible_onset_years": [],
         "with_base": [],
-        "with_earlier_precontrast": []
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [],
+        "with_production_pre_periods": []
       },
       "years": [
         "2023-24",
@@ -76,6 +84,7 @@
           "2018-19": "2017-18"
         },
         "latest_panel_start_for_precontrast": "2016-17",
+        "latest_panel_start_for_production": "2015-16",
         "possible_onset_years": [
           "2017-18",
           "2018-19"
@@ -83,18 +92,31 @@
         "with_base": [
           "2018-19"
         ],
-        "with_earlier_precontrast": []
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [
+          "2017-18",
+          "2018-19"
+        ],
+        "with_production_pre_periods": []
       },
       "anticipation_1": {
         "assigned_cohort": null,
         "candidate_base_by_onset": {},
         "latest_panel_start_for_precontrast": "2015-16",
+        "latest_panel_start_for_production": "2014-15",
         "possible_onset_years": [
           "2017-18",
           "2018-19"
         ],
         "with_base": [],
-        "with_earlier_precontrast": []
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [
+          "2017-18",
+          "2018-19"
+        ],
+        "with_production_pre_periods": []
       },
       "years": [
         "2017-18",
@@ -108,11 +130,14 @@
     }
   },
   "precontrast_calendar_possible": false,
+  "production_calendar_possible": false,
+  "production_minimum_clean_pre": 3,
+  "production_minimum_post_including_cohort": 2,
   "python": "3.15.1",
   "qaly_gain": null,
   "schema_version": "0.1.0-draft",
   "study_id": "fnq-mobile-intervention-health-economics-v1",
-  "tool_sha256": "a07813c488708ec9517195f1bfc3bfaf2a077d7266bd53353da9feabcc1d7166",
+  "tool_sha256": "8b009da1292d8610780ec98411e303afa3c8d5ec5c7c80630e8c01850949802c",
   "upper_bound_only": 12,
   "upper_exclusive": "2019-07-01"
 }
