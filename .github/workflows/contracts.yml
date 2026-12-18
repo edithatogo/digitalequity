@@ -3,9 +3,15 @@ name: Foundation and gap analysis contracts
 on:
   push:
   pull_request:
+  merge_group:
+  workflow_dispatch:
 
 permissions:
   contents: read
+
+concurrency:
+  group: contracts-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
 
 jobs:
   contracts:
@@ -22,41 +28,32 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - name: Provision pinned build dependencies
         run: |
           rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
-          python -m pip install jsonschema==4.26.0
+          python -m pip install -r requirements-contracts.txt
           cargo fetch --locked
-      - name: Rust formatting, unit checks and lints
-        run: |
-          cargo fmt --all -- --check
-          cargo test --locked --offline --lib
-          cargo clippy --locked --offline --all-targets -- -D warnings
-          cargo build --locked --offline
-      - name: Independent contract oracle and CLI parity
-        run: |
-          python -m unittest discover -s tests -p test_contracts.py
-          python -m unittest discover -s tests -p test_connectivity_contracts.py
-          python -m unittest discover -s tests -p test_care_contracts.py
-          python -m unittest discover -s tests -p test_corridor_contracts.py
-          python -m unittest discover -s tests -p test_disaster_contracts.py
-          python -m unittest discover -s tests -p test_indoor_contracts.py
-          python -m unittest discover -s tests -p test_indoor_report_oracles.py
-          python -m unittest discover -s tests -p test_outcomes_contracts.py
-          python -m unittest discover -s tests -p test_mbsp_inventory_acquisition.py
-          python -m unittest discover -s tests -p test_mbsp_inventory_verification.py
-          python -m unittest discover -s tests -p test_medicare_source_extract.py
-          DHE_BINARY=target/debug/dhe python tools/check_rust_contracts.py
-          DHE_BINARY=target/debug/dhe python tools/check_indoor_contracts.py
-          DHE_BINARY=target/debug/dhe python tools/check_outcomes_contracts.py --output /tmp/qualified-outcomes-contracts.json
+      - name: Verify Rust and independent contract oracles
+        run: python -I -B tools/verify.py --profile contracts --output-dir "$RUNNER_TEMP/verify-contracts"
+      - name: Retain deterministic verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-contracts-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verify-contracts/
+          if-no-files-found: error
+          retention-days: 14
       - name: Record tested binary and source identity
-        run: python tools/package_qualified_binary.py
+        run: >-
+          python -I -B tools/package_qualified_binary.py
+          --output-dir "$RUNNER_TEMP/qualified-binary"
+          --indoor-receipt "$RUNNER_TEMP/verify-contracts/qualified-indoor-contracts.json"
       - name: Retain tested binary for offline qualification
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: qualified-dhe-${{ github.run_id }}-${{ github.run_attempt }}
-          path: qualified-binary/
+          path: ${{ runner.temp }}/qualified-binary/
           if-no-files-found: error
           retention-days: 3
 

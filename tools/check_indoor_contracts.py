@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Cross-check Indoor mutation decisions using the independent oracle and Rust CLI."""
+import argparse
 import hashlib
 import json
 import os
@@ -41,6 +42,12 @@ class RustIndoorParity(oracle.IndoorContracts):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, default=ROOT / "qualified-indoor-contracts.json",
+                        help="Fresh qualification receipt destination")
+    args = parser.parse_args()
+    if args.output.exists() or args.output.is_symlink():
+        parser.error("receipt already exists; refusing to overwrite evidence")
     suite = unittest.defaultTestLoader.loadTestsFromTestCase(RustIndoorParity)
     result = unittest.TextTestRunner(verbosity=2).run(suite)
     lexical = []
@@ -65,7 +72,9 @@ if __name__ == "__main__":
                "native_decision_count": len(DECISIONS), "decisions": DECISIONS,
                "lexical_checks": lexical,
                "fixture_alias": {"returncode": smoke.returncode, "stdout": smoke.stdout, "stderr": smoke.stderr}}
-    (ROOT / "qualified-indoor-contracts.json").write_text(json.dumps(receipt, indent=2) + "\n")
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    with args.output.open("x", encoding="utf-8") as target:
+        target.write(json.dumps(receipt, indent=2) + "\n")
     print(json.dumps({key: receipt[key] for key in ["status", "oracle_checkout_commit", "binary_sha256",
                                                   "python_test_count", "native_decision_count"]}))
     sys.exit(not success)

@@ -179,10 +179,14 @@ preserve historical receipts. Conductor is pinned as a development submodule;
 analytical execution does not depend on an AI agent.
 
 ```sh
-cargo fmt --all -- --check
-cargo test --locked --offline --lib
-cargo clippy --locked --offline --all-targets -- -D warnings
+make verify
 ```
+
+See [verification](docs/verification.md) for dependency provisioning, focused
+profiles and the immutable receipts produced by this command. Local and hosted
+checks share the same explicit command inventory. The
+[maintenance automation](docs/repository-maintenance.md) also uses the pinned
+central collector to observe current CI failures with read-only permissions.
 
 [Contract CI](.github/workflows/contracts.yml),
 [estimator CI](.github/workflows/outcomes-estimator.yml) and

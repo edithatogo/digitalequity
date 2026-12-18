@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "date": "2026-12-18",
+  "base_commit": "bebb8ebd727111ad8aaf33d1fcd7dabda3c923bf",
+  "producer_commit": "61cf882e19787507a5350e15228b15fe96f42808",
+  "scope": "local software candidate; hosted execution and receiving evidence separate",
+  "command": "make verify VERIFY_OUTPUT=<fresh external directory>",
+  "result": "fail",
+  "verification_receipt_sha256": "ea679c27ab6cfebb2582768ceecd39dfb2f3fb3171632f57592841989a6ae571",
+  "manifest_sha256": "a7efce802ac72d0bd8d4a9ec5c09275339d309c2eec8e4b613c8b3700c6d945c",
+  "checks": {
+    "pass": 22,
+    "fail": 2,
+    "skip": 8
+  },
+  "passed_test_count": 466,
+  "passed_suites": [
+    {
+      "log": "06-contracts-test_contracts.log",
+      "tests": 40
+    },
+    {
+      "log": "07-contracts-test_connectivity_contracts.log",
+      "tests": 35
+    },
+    {
+      "log": "08-contracts-test_care_contracts.log",
+      "tests": 17
+    },
+    {
+      "log": "09-contracts-test_corridor_contracts.log",
+      "tests": 31
+    },
+    {
+      "log": "10-contracts-test_disaster_contracts.log",
+      "tests": 45
+    },
+    {
+      "log": "11-contracts-test_indoor_contracts.log",
+      "tests": 34
+    },
+    {
+      "log": "12-contracts-test_indoor_report_oracles.log",
+      "tests": 12
+    },
+    {
+      "log": "13-contracts-test_outcomes_contracts.log",
+      "tests": 48
+    },
+    {
+      "log": "14-contracts-test_mbsp_inventory_acquisition.log",
+      "tests": 15
+    },
+    {
+      "log": "15-contracts-test_mbsp_inventory_verification.log",
+      "tests": 30
+    },
+    {
+      "log": "16-contracts-test_medicare_source_extract.log",
+      "tests": 22
+    },
+    {
+      "log": "23-continuation-test_source_readiness.log",
+      "tests": 17
+    },
+    {
+      "log": "24-continuation-test_intervention_history.log",
+      "tests": 23
+    },
+    {
+      "log": "25-continuation-test_health_descriptive.log",
+      "tests": 20
+    },
+    {
+      "log": "26-continuation-test_regional_equity.log",
+      "tests": 22
+    },
+    {
+      "log": "28-automation-test_maintenance_contract.log",
+      "tests": 33
+    },
+    {
+      "log": "29-automation-test_verification_harness.log",
+      "tests": 22
+    }
+  ],
+  "unavailable_prerequisites": [
+    "Rust 1.100.1 toolchain is absent from this executor",
+    "Complete requirements-outcomes.txt environment is absent (first missing package: formulaic)"
+  ],
+  "dependency_skips": "Eight downstream checks did not run after failed prerequisites; none counted as passed.",
+  "independent_producer_tests": {
+    "command": "PYTHONPATH=scripts python3 -m unittest discover -s tests -p test_public_ci_failure_intake.py -v",
+    "count": 38,
+    "result": "pass",
+    "python": "3.12.16",
+    "source_modified": false
+  },
+  "additional_checks": {
+    "workflow_yaml_parse": "pass",
+    "whitespace": "pass",
+    "review_status": "no remaining blocking code findings; final candidate-tree review follows"
+  },
+  "historical_receipts_changed": false,
+  "open_gates": [
+    "Hosted Rust/contracts and estimator execution",
+    "Receiving-main observation",
+    "Natural scheduled run",
+    "Repository licence and full community gate",
+    "Effective required-check enforcement",
+    "Native spatial qualification remains separate"
+  ]
+}

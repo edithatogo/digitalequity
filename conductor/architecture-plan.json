@@ -706,7 +706,8 @@
       "pr_ids": [
         "TRACK-15-PR-1",
         "TRACK-15-PR-2",
-        "TRACK-15-PR-3"
+        "TRACK-15-PR-3",
+        "TRACK-15-PR-4"
       ],
       "source_ids": [
         "DUCKDB_SPATIAL",
@@ -2234,6 +2235,24 @@
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "verification/continuation-20261218/maintenance/",
       "acceptance_note": "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open."
+    },
+    {
+      "id": "TRACK-15-PR-4",
+      "track_id": "TRACK-15",
+      "title": "Deterministic verification harness and CI observation",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-15-PR-2"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "REPOSITORY_STANDARDS_PINNED"
+      ],
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
+      "verification": "verification/repository-harness-20261218/",
+      "acceptance_note": "One-command local/CI verification and pinned read-only CI diagnosis; receiving checks remain required."
     }
   ],
   "repository": "edithatogo/digitalequity",

@@ -56,6 +56,17 @@ Document reproducible artifact/replay routes and Linux qualification; other oper
 
 Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
 
+## TRACK-15-PR-4 — Deterministic harness and CI observation
+
+Prerequisites: TRACK-15-PR-2. One independently receivable work package, authorised by the explicit request to add the standards harness and CI/CD.
+
+- [x] Reuse the central verification receipt contract and expose one deterministic local/CI command.
+- [x] Preserve every existing contract, estimator and continuation check with immutable evidence and explicit failures.
+- [x] Reuse the pinned central public CI failure collector with read-only permissions and preserve incomplete observations.
+- [~] Verify failure cases, review independently and observe hosted checks for the published head before reception.
+
+Local verification passed 466 tests in 17 suites, plus the producer collector's 38 tests. The full local attempt retains failures for absent Rust and estimator dependencies; eight dependent checks remain unexecuted. Independent code review has no remaining blocking finding. [Local evidence](../../verification/repository-harness-20261218/local-verification.json) records these bounds; final-tree hosted qualification and reception remain pending.
+
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.

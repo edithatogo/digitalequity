@@ -1,8 +1,10 @@
 """Maintenance adoption must fail closed on unsafe or ambiguous source changes."""
 
 import copy
+import hashlib
 import json
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
@@ -10,6 +12,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from check_maintenance_contract import inspect, read_regular
+from package_qualified_binary import validate_parity
 
 
 class MaintenanceContractTests(unittest.TestCase):
@@ -19,8 +22,9 @@ class MaintenanceContractTests(unittest.TestCase):
         self.root = Path(self.work.name) / "repository"
         (self.root / ".github/workflows").mkdir(parents=True)
         self.pin = "b" * 40
+        source = Path(__file__).resolve().parents[1]
         self.config = {
-            "schema_version": 1,
+            "schema_version": 2,
             "repository": "edithatogo/digitalequity",
             "upstream": {"repository": "edithatogo/repository-standards",
                          "revision": self.pin,
@@ -31,6 +35,18 @@ class MaintenanceContractTests(unittest.TestCase):
             "paid_compute": False,
             "new_credentials": False,
         }
+        current = json.loads((source / ".github/repository-standards.json").read_text())
+        self.config.update({key: current[key] for key in ("harness", "ci_observation")})
+        for relative in ("Makefile", "tools/verify.py", "tools/standards/verification-receipt.schema.json"):
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((source / relative).read_bytes())
+        source_workflow = (source / ".github/workflows/repository-maintenance.yml").read_text()
+        observer = re.search(r"^  ci-observation:\n.*?(?=^  [A-Za-z0-9_-]+:|\Z)", source_workflow,
+                             re.MULTILINE | re.DOTALL).group(0)
+        observer = observer.replace(current["upstream"]["revision"], self.pin)
+        (self.root / ".github/workflows/repository-maintenance.yml").write_text(
+            "name: Observation fixture\non:\n  workflow_dispatch:\npermissions:\n  contents: read\njobs:\n" + observer)
         self.workflow = (
             "name: Minimal fixture\non:\n  pull_request:\n"
             "permissions:\n  contents: read\njobs:\n  advisory:\n"
@@ -183,6 +199,110 @@ class MaintenanceContractTests(unittest.TestCase):
                                  "--output", str(output)], capture_output=True, text=True, check=False)
         self.assertEqual(result.returncode, 2)
         self.assertEqual(output.read_text(encoding="utf-8"), "previous evidence")
+
+
+class HarnessAdoptionTests(unittest.TestCase):
+    """Exercise the new consumer binding against independently altered inputs."""
+
+    def setUp(self):
+        self.work = tempfile.TemporaryDirectory()
+        self.addCleanup(self.work.cleanup)
+        self.root = Path(self.work.name)
+        source = Path(__file__).resolve().parents[1]
+        paths = [".github/repository-standards.json", "renovate.json", "Makefile",
+                 "tools/verify.py", "tools/standards/verification-receipt.schema.json"]
+        paths.extend(p.relative_to(source).as_posix()
+                     for p in (source / ".github/workflows").glob("*.yml"))
+        for relative in paths:
+            target = self.root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((source / relative).read_bytes())
+        self.config_path = self.root / ".github/repository-standards.json"
+        self.workflow_path = self.root / ".github/workflows/repository-maintenance.yml"
+
+    def change_config(self, edit):
+        config = json.loads(self.config_path.read_text())
+        edit(config)
+        self.config_path.write_text(json.dumps(config))
+
+    def assert_rejected(self, phrase):
+        result = inspect(self.root, [])
+        self.assertEqual(result["status"], "fail", result)
+        self.assertTrue(any(phrase in item for item in result["failures"]), result)
+
+    def test_current_harness_and_observer_binding_passes(self):
+        result = inspect(self.root, [])
+        self.assertEqual(result["status"], "pass", result)
+        self.assertIn("tools/standards/verification-receipt.schema.json", result["source_sha256"])
+
+    def test_changed_schema_bytes_rejected(self):
+        path = self.root / "tools/standards/verification-receipt.schema.json"
+        path.write_text(path.read_text() + "\n")
+        self.assert_rejected("schema bytes disagree")
+
+    def test_missing_harness_profile_rejected(self):
+        self.change_config(lambda config: config["harness"]["profiles"].remove("estimator"))
+        self.assert_rejected("harness declaration")
+
+    def test_missing_driver_rejected(self):
+        (self.root / "tools/verify.py").unlink()
+        self.assert_rejected("harness unavailable")
+
+    def test_collector_pin_drift_rejected(self):
+        text = self.workflow_path.read_text()
+        pin = json.loads(self.config_path.read_text())["upstream"]["revision"]
+        self.workflow_path.write_text(text.replace("ref: " + pin, "ref: " + "a" * 40))
+        self.assert_rejected("binding incomplete")
+
+    def test_observer_cannot_enable_repair(self):
+        self.change_config(lambda config: config["ci_observation"].update(mode="repair"))
+        self.assert_rejected("read-only collector")
+
+    def test_removed_default_branch_guard_rejected(self):
+        self.workflow_path.write_text(self.workflow_path.read_text().replace(
+            "github.ref == 'refs/heads/main'", "true"))
+        self.assert_rejected("binding incomplete")
+
+    def test_observer_cannot_request_actions_write(self):
+        self.workflow_path.write_text(self.workflow_path.read_text().replace("actions: read", "actions: write"))
+        self.assert_rejected("write permission")
+
+    def test_observer_cannot_execute_consumer_checkout(self):
+        self.workflow_path.write_text(self.workflow_path.read_text() +
+                                     "      - uses: actions/checkout@" + "a" * 40 + "\n")
+        self.assert_rejected("only the pinned producer")
+
+    def test_unreviewed_central_workflow_rejected(self):
+        text = self.workflow_path.read_text()
+        self.workflow_path.write_text(text + "  extra:\n    uses: "
+                                     "edithatogo/repository-standards/.github/workflows/rust-ci.yml@"
+                                     + "a" * 40 + "\n")
+        self.assert_rejected("unreviewed repository-standards component")
+
+
+    def test_downgrading_manifest_cannot_remove_harness_checks(self):
+        self.change_config(lambda config: config.update(schema_version=1))
+        self.assert_rejected("identity/version mismatch")
+
+
+class BinaryPackagingTests(unittest.TestCase):
+    def test_external_parity_receipt_must_bind_binary_and_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            binary = root / "dhe"
+            binary.write_bytes(b"synthetic executable identity")
+            path = root / "parity.json"
+            revision = "b" * 40
+            valid = {"status": "passed", "binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
+                     "oracle_checkout_commit": revision}
+            path.write_text(json.dumps(valid))
+            validate_parity(path, binary, revision)
+            for change in ({"status": "failed"}, {"binary_sha256": "a" * 64},
+                           {"oracle_checkout_commit": "c" * 40}):
+                with self.subTest(change=change):
+                    path.write_text(json.dumps({**valid, **change}))
+                    with self.assertRaises(ValueError):
+                        validate_parity(path, binary, revision)
 
 
 if __name__ == "__main__":
