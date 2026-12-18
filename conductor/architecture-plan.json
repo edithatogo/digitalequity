@@ -2240,7 +2240,7 @@
       "id": "TRACK-15-PR-4",
       "track_id": "TRACK-15",
       "title": "Deterministic verification harness and CI observation",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-15-PR-2"
       ],
@@ -2252,7 +2252,7 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "verification/repository-harness-20261218/",
-      "acceptance_note": "One-command local/CI verification and pinned read-only CI diagnosis; receiving checks remain required."
+      "acceptance_note": "Implementation candidate be3c249bcb7757fe777d49a315e4b69a22a74f62 passed 852 hosted tests, the shared advisory gate and four CodeQL analyses; source/artifact bindings independently checked. PR #41 and receiving-main checks establish delivery separately. Natural schedule and broader Track 15 gates remain open."
     }
   ],
   "repository": "edithatogo/digitalequity",

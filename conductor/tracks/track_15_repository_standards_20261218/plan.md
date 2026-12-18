@@ -63,9 +63,9 @@ Prerequisites: TRACK-15-PR-2. One independently receivable work package, authori
 - [x] Reuse the central verification receipt contract and expose one deterministic local/CI command.
 - [x] Preserve every existing contract, estimator and continuation check with immutable evidence and explicit failures.
 - [x] Reuse the pinned central public CI failure collector with read-only permissions and preserve incomplete observations.
-- [~] Verify failure cases, review independently and observe hosted checks for the published head before reception.
+- [x] Verify failure cases, review independently and qualify the implementation candidate in hosted CI. Receiving-head observation is recorded separately.
 
-Local verification passed 466 tests in 17 suites, plus the producer collector's 38 tests. The full local attempt retains failures for absent Rust and estimator dependencies; eight dependent checks remain unexecuted. Independent code review has no remaining blocking finding. [Local evidence](../../verification/repository-harness-20261218/local-verification.json) records these bounds; final-tree hosted qualification and reception remain pending.
+Local verification passed 466 tests in 17 suites, plus the producer collector's 38 tests. The full local attempt retains failures for absent Rust and estimator dependencies; eight dependent checks remain unexecuted. Independent code review has no remaining blocking finding. [Local evidence](../../verification/repository-harness-20261218/local-verification.json) preserves that attempt. The [hosted qualification](../../verification/repository-harness-20261218/hosted-qualification.json) then verified 852 tests, the shared advisory gate, all four CodeQL analyses and the exact artifact/source bindings at implementation commit `be3c249bcb7757fe777d49a315e4b69a22a74f62`. The receipt is a dated candidate snapshot; [PR #41](https://github.com/edithatogo/digitalequity/pull/41) and its receiving-main checks establish delivery. Natural schedule recurrence and broader Track 15 requirements remain open.
 
 ## Compatibility and rollback
 

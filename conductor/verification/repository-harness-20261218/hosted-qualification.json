@@ -1,0 +1,369 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "date": "2026-12-18",
+  "scope": "hosted qualification of the reviewed implementation candidate; later source and receiving heads require their own checks",
+  "pull_request": "https://github.com/edithatogo/digitalequity/pull/41",
+  "candidate_commit": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+  "candidate_tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+  "github_pull_request_test_commit": "feb9ef2daf5a52333af80b5c77546fa19eed0f92",
+  "producer_commit": "61cf882e19787507a5350e15228b15fe96f42808",
+  "result": "pass",
+  "test_counts": {
+    "total_tests": 852,
+    "profiles": [
+      {
+        "profile": "estimator",
+        "test_count": 14,
+        "suites": [
+          {
+            "check_log": "01-estimator-numerical-qualification.log",
+            "tests": 14
+          }
+        ]
+      },
+      {
+        "profile": "contracts",
+        "test_count": 701,
+        "suites": [
+          {
+            "check_log": "03-contracts-rust-tests.log",
+            "tests": 254
+          },
+          {
+            "check_log": "06-contracts-test_contracts.log",
+            "tests": 40
+          },
+          {
+            "check_log": "07-contracts-test_connectivity_contracts.log",
+            "tests": 35
+          },
+          {
+            "check_log": "08-contracts-test_care_contracts.log",
+            "tests": 17
+          },
+          {
+            "check_log": "09-contracts-test_corridor_contracts.log",
+            "tests": 31
+          },
+          {
+            "check_log": "10-contracts-test_disaster_contracts.log",
+            "tests": 45
+          },
+          {
+            "check_log": "11-contracts-test_indoor_contracts.log",
+            "tests": 34
+          },
+          {
+            "check_log": "12-contracts-test_indoor_report_oracles.log",
+            "tests": 12
+          },
+          {
+            "check_log": "13-contracts-test_outcomes_contracts.log",
+            "tests": 48
+          },
+          {
+            "check_log": "14-contracts-test_mbsp_inventory_acquisition.log",
+            "tests": 15
+          },
+          {
+            "check_log": "16-contracts-test_medicare_source_extract.log",
+            "tests": 22
+          },
+          {
+            "check_log": "15-contracts-test_mbsp_inventory_verification.log",
+            "tests": 30
+          },
+          {
+            "check_log": "17-contracts-rust-parity.log",
+            "tests": 36
+          },
+          {
+            "check_log": "18-contracts-indoor-parity.log",
+            "tests": 34
+          },
+          {
+            "check_log": "19-contracts-outcomes-parity.log",
+            "tests": 48
+          }
+        ]
+      },
+      {
+        "profile": "continuation",
+        "test_count": 82,
+        "suites": [
+          {
+            "check_log": "02-continuation-test_intervention_history.log",
+            "tests": 23
+          },
+          {
+            "check_log": "03-continuation-test_health_descriptive.log",
+            "tests": 20
+          },
+          {
+            "check_log": "01-continuation-test_source_readiness.log",
+            "tests": 17
+          },
+          {
+            "check_log": "04-continuation-test_regional_equity.log",
+            "tests": 22
+          }
+        ]
+      },
+      {
+        "profile": "automation",
+        "test_count": 55,
+        "suites": [
+          {
+            "check_log": "01-automation-test_maintenance_contract.log",
+            "tests": 33
+          },
+          {
+            "check_log": "02-automation-test_verification_harness.log",
+            "tests": 22
+          }
+        ]
+      }
+    ]
+  },
+  "checks": [
+    {
+      "name": "CodeQL",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/runs/154989616016",
+      "completed_at": "2026-12-18T07:54:58Z"
+    },
+    {
+      "name": "ci-observation",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251996493/job/154989362726",
+      "completed_at": "2026-12-18T07:54:22Z"
+    },
+    {
+      "name": "continuation-contracts",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251996493/job/154989361288",
+      "completed_at": "2026-12-18T07:54:42Z"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251996493/job/154989361232",
+      "completed_at": "2026-12-18T07:54:43Z"
+    },
+    {
+      "name": "source-contract",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251996493/job/154989360759",
+      "completed_at": "2026-12-18T07:54:33Z"
+    },
+    {
+      "name": "contracts",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251996130/job/154989360378",
+      "completed_at": "2026-12-18T07:56:24Z"
+    },
+    {
+      "name": "estimator",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251996219/job/154989360156",
+      "completed_at": "2026-12-18T07:54:56Z"
+    },
+    {
+      "name": "Analyze (python)",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251990540/job/154989347468",
+      "completed_at": "2026-12-18T07:55:05Z"
+    },
+    {
+      "name": "Analyze (actions)",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251990540/job/154989347398",
+      "completed_at": "2026-12-18T07:55:07Z"
+    },
+    {
+      "name": "Analyze (javascript-typescript)",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251990540/job/154989347376",
+      "completed_at": "2026-12-18T07:55:17Z"
+    },
+    {
+      "name": "Analyze (rust)",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251990540/job/154989347040",
+      "completed_at": "2026-12-18T07:59:20Z"
+    },
+    {
+      "name": "estimator",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251954192/job/154989221424",
+      "completed_at": "2026-12-18T07:54:40Z"
+    },
+    {
+      "name": "contracts",
+      "head_sha": "be3c249bcb7757fe777d49a315e4b69a22a74f62",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50251954085/job/154989221033",
+      "completed_at": "2026-12-18T07:56:12Z"
+    }
+  ],
+  "artifacts": [
+    {
+      "artifact_id": 17205833992,
+      "archive_sha256": "ccda049d778092340be4819d9aba9f09d69effd05a5c964fe76c756c25854bb8",
+      "profiles": [
+        "estimator"
+      ],
+      "result": "pass",
+      "checks": 4,
+      "revision": "feb9ef2daf5a52333af80b5c77546fa19eed0f92",
+      "tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+      "clean_source": true,
+      "schema_and_artifact_hashes": "pass"
+    },
+    {
+      "artifact_id": 17206837617,
+      "archive_sha256": "8352cc39bda4f2b134d3aeb3d91e180a2284dfa9b42e8632296f63761e0da1af",
+      "profiles": [
+        "continuation"
+      ],
+      "result": "pass",
+      "checks": 7,
+      "revision": "feb9ef2daf5a52333af80b5c77546fa19eed0f92",
+      "tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+      "clean_source": true,
+      "schema_and_artifact_hashes": "pass"
+    },
+    {
+      "artifact_id": 17206842441,
+      "archive_sha256": "6f4513c7b76d1f88817bb136ec58d667170548a81f3c5220aa7fa14e87f92249",
+      "profiles": [
+        "automation"
+      ],
+      "result": "pass",
+      "checks": 5,
+      "revision": "feb9ef2daf5a52333af80b5c77546fa19eed0f92",
+      "tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+      "clean_source": true,
+      "schema_and_artifact_hashes": "pass"
+    },
+    {
+      "artifact_id": 17206788131,
+      "archive_sha256": "cf8ab29aeec231218d97a7235a1184f6e747292c4026a6bc24482252acc7b15a",
+      "profiles": [
+        "contracts"
+      ],
+      "result": "pass",
+      "checks": 22,
+      "revision": "feb9ef2daf5a52333af80b5c77546fa19eed0f92",
+      "tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+      "clean_source": true,
+      "schema_and_artifact_hashes": "pass",
+      "suite_counts": {
+        "03-contracts-rust-tests.log": [
+          "254"
+        ],
+        "06-contracts-test_contracts.log": [
+          "40"
+        ],
+        "07-contracts-test_connectivity_contracts.log": [
+          "35"
+        ],
+        "08-contracts-test_care_contracts.log": [
+          "17"
+        ],
+        "09-contracts-test_corridor_contracts.log": [
+          "31"
+        ],
+        "10-contracts-test_disaster_contracts.log": [
+          "45"
+        ],
+        "11-contracts-test_indoor_contracts.log": [
+          "34"
+        ],
+        "12-contracts-test_indoor_report_oracles.log": [
+          "12"
+        ],
+        "13-contracts-test_outcomes_contracts.log": [
+          "48"
+        ],
+        "14-contracts-test_mbsp_inventory_acquisition.log": [
+          "15"
+        ],
+        "16-contracts-test_medicare_source_extract.log": [
+          "22"
+        ],
+        "15-contracts-test_mbsp_inventory_verification.log": [
+          "30"
+        ],
+        "17-contracts-rust-parity.log": [
+          "36"
+        ],
+        "18-contracts-indoor-parity.log": [
+          "34"
+        ],
+        "19-contracts-outcomes-parity.log": [
+          "48"
+        ]
+      }
+    },
+    {
+      "artifact_id": 17206823143,
+      "archive_sha256": "2fbcc8f60d0df5f32f8a8ea1999601de84c1d94e048a6396902da14696ecb5dc",
+      "kind": "qualified_binary",
+      "result": "pass",
+      "binary_sha256": "e15ea9974dd6b94204338744d823d1d3dec5b15e0578814477106d38fce14f48",
+      "revision": "feb9ef2daf5a52333af80b5c77546fa19eed0f92",
+      "tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+      "binary_and_parity_binding": "pass",
+      "native_runtime_qualified": false
+    }
+  ],
+  "independent_review": {
+    "reviewed_tree": "086e8ed59d50c9c0389678fa34f628c28bad1b37",
+    "result": "no_remaining_blocking_findings",
+    "scope": [
+      "implementation",
+      "failure cases",
+      "original check inventory",
+      "pinned central schema",
+      "workflow boundaries",
+      "documentation and Conductor"
+    ]
+  },
+  "observer_pr_status": "intentionally inapplicable on PRs; first receiving-main observation is a separate gate",
+  "receiving_status_at_capture": "not_yet_merged",
+  "remaining_gates": [
+    "Observe final published head before merge and receiving main afterward",
+    "Observe new read-only CI collector on main",
+    "Natural schedule recurrence",
+    "Owner code licence and full community qualification",
+    "Effective required-check enforcement",
+    "Native spatial qualification remains separate"
+  ]
+}

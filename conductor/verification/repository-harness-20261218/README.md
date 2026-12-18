@@ -13,3 +13,11 @@ central-schema receipts, current source identity, command/exit records and bound
 logs. This integration preserves all original software checks. Native runtime
 qualification, natural schedule recurrence, code-licence selection, community
 qualification and required-check enforcement remain separately evidenced.
+
+[Hosted qualification](hosted-qualification.json) records the first reviewed
+implementation candidate: 852 tests passed, the central advisory audit passed
+and CodeQL completed for Rust, Python, Actions and JavaScript/TypeScript. All
+four verification receipts and the tested binary were independently checked
+against their artifact digests and exact source tree. The PR test commit is
+recorded separately from the branch head. Later documentation/receipt commits
+require fresh hosted checks; this snapshot does not assert future reception.
