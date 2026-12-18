@@ -39,7 +39,7 @@ qualified bounded workflows; broader empirical claims require their own evidence
 | [Health and deprivation](docs/regional-equity.md) | 24 FNQ and 1,360 national native-SA3 profiles; 43 national health cells remain missing | No admitted local FNQ digital index; digital context remains at its published geography; national population difference retained |
 | [Telecom history](docs/intervention-history.md) | 31 regional and 1,338 national funded sites; 30 historical site observations | Programme completion is not commissioning; operational bounds do not establish treatment/control histories |
 | [Causal and economic readiness](conductor/verification/continuation-20261218/readiness/execution.json) | Executed checks report missing evidence and null estimates | Actual timing, comparison support, reviewed design, costs and utilities remain required |
-| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards integration, continuation checks and dependency audit workflow | Natural scheduled execution, code licence, enforcement and additional native platforms require separate evidence |
+| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and scheduled maintenance | Natural scheduled execution, code licence, enforcement and additional native platforms require separate evidence |
 
 The regional definition contains six ASGS2021 SA3s and is not an HHS boundary.
 The national profile retains an unreconciled 52,913-person difference between
@@ -185,8 +185,9 @@ make verify
 See [verification](docs/verification.md) for dependency provisioning, focused
 profiles and the immutable receipts produced by this command. Local and hosted
 checks share the same explicit command inventory. The
-[maintenance automation](docs/repository-maintenance.md) also uses the pinned
-central collector to observe current CI failures with read-only permissions.
+[maintenance automation](docs/repository-maintenance.md) checks for drift against the pinned
+producer and reports coverage, workflow failures and repository health.
+See the shared [accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md).
 
 [Contract CI](.github/workflows/contracts.yml),
 [estimator CI](.github/workflows/outcomes-estimator.yml) and

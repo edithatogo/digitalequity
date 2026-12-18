@@ -1,8 +1,8 @@
 # Verification receipt contract
 
 `verification-receipt.schema.json` is copied byte for byte from
-[`edithatogo/repository-standards`](https://github.com/edithatogo/repository-standards/blob/61cf882e19787507a5350e15228b15fe96f42808/schemas/verification-receipt.schema.json)
-at commit `61cf882e19787507a5350e15228b15fe96f42808`.
+[`edithatogo/repository-standards`](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/schemas/verification-receipt.schema.json)
+at commit `3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4`.
 Its SHA-256 is
 `ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e`.
 The shared Rust starter's `make verify` convention is adapted for this

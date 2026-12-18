@@ -2,9 +2,9 @@
 
 `make verify` runs the explicit software checks used by GitHub Actions and writes
 fresh evidence outside the checkout. The harness follows the
-[central conformance standard](https://github.com/edithatogo/repository-standards/blob/61cf882e19787507a5350e15228b15fe96f42808/docs/continuous-conformance-standard.md)
+[central conformance standard](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/docs/continuous-conformance-standard.md)
 and uses its unchanged
-[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/61cf882e19787507a5350e15228b15fe96f42808/schemas/verification-receipt.schema.json).
+[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/schemas/verification-receipt.schema.json).
 The repository-specific driver preserves the existing scientific software test
 inventory, Rust pin and offline Cargo commands.
 
@@ -102,8 +102,16 @@ licence. Those requirements stay with their existing tracks and receipts.
 
 The producer pin and schema digest are in
 [`.github/repository-standards.json`](../.github/repository-standards.json).
-Review a new producer revision, update its workflow/collector pins together,
-and refresh the copied schema only if upstream changes it. The automation
-profile checks that binding and retains the existing read-only/data boundaries.
-Revert the coherent integration commit to roll back the adoption; retain earlier
-receipts as historical evidence.
+Review the received producer revision and use its
+[profile generator](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/docs/cumulative-maintenance.md)
+to render both managed callers. Update the Rust audit and collector pins,
+manifest, documentation and reviewed hashes in `tools/check_maintenance_contract.py`
+together. Hash each generated file with SHA-256 after replacing the exact
+40-character producer revision with `__PIN__`. Review any changed trigger,
+permission, dependency or executable step before accepting a new digest.
+Refresh the copied schema only when the reviewed upstream version changes.
+
+Run the automation and contracts profiles and compare both managed files
+against the producer with `--check`. The [operating guide](repository-maintenance.md)
+describes evidence, permissions and commissioning. Revert the coherent
+integration commit for rollback and retain the earlier receipts.

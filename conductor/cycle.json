@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "enabled": false,
+  "repository": "edithatogo/digitalequity",
+  "track_id": "track_15_repository_standards_20261218",
+  "unit": "phase",
+  "phase": "Phase 4 — TRACK-15-PR-5 — Cumulative maintenance adoption",
+  "package_manifest": "conductor/work-packages.json",
+  "dependency_graph": "conductor/dependencies.json",
+  "package_id": "TRACK-15-PR-5",
+  "checks": [
+    {
+      "id": "maintenance",
+      "argv": [
+        "make",
+        "verify",
+        "VERIFY_PROFILES=automation continuation"
+      ],
+      "timeout_seconds": 540
+    }
+  ],
+  "limits": {
+    "max_repair_rounds": 2,
+    "max_seconds": 2700
+  },
+  "skills": {
+    "mode": "pinned_conductor"
+  },
+  "runtime": {
+    "command": [
+      "codex"
+    ]
+  }
+}

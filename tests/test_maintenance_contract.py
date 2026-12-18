@@ -24,7 +24,7 @@ class MaintenanceContractTests(unittest.TestCase):
         self.pin = "b" * 40
         source = Path(__file__).resolve().parents[1]
         self.config = {
-            "schema_version": 2,
+            "schema_version": 3,
             "repository": "edithatogo/digitalequity",
             "upstream": {"repository": "edithatogo/repository-standards",
                          "revision": self.pin,
@@ -36,11 +36,14 @@ class MaintenanceContractTests(unittest.TestCase):
             "new_credentials": False,
         }
         current = json.loads((source / ".github/repository-standards.json").read_text())
-        self.config.update({key: current[key] for key in ("harness", "ci_observation")})
+        self.config.update({key: current[key] for key in ("harness", "ci_observation", "maintenance_profile")})
         for relative in ("Makefile", "tools/verify.py", "tools/standards/verification-receipt.schema.json"):
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((source / relative).read_bytes())
+        for relative in current["maintenance_profile"]["template_sha256"]:
+            data = (source / relative).read_text()
+            (self.root / relative).write_text(data.replace(current["upstream"]["revision"], self.pin))
         source_workflow = (source / ".github/workflows/repository-maintenance.yml").read_text()
         observer = re.search(r"^  ci-observation:\n.*?(?=^  [A-Za-z0-9_-]+:|\Z)", source_workflow,
                              re.MULTILINE | re.DOTALL).group(0)
@@ -234,6 +237,37 @@ class HarnessAdoptionTests(unittest.TestCase):
         result = inspect(self.root, [])
         self.assertEqual(result["status"], "pass", result)
         self.assertIn("tools/standards/verification-receipt.schema.json", result["source_sha256"])
+
+    def test_missing_or_rewritten_authority_is_refused(self):
+        path = self.root / ".github/workflows/standards-events.yml"
+        content = path.read_text()
+        path.write_text(content.replace("actions: read", "actions: write"))
+        self.assert_rejected("managed caller drift")
+        path.unlink()
+        self.assert_rejected("managed caller missing")
+
+    def test_manifest_cannot_self_authorize_privilege_changes(self):
+        path = self.root / ".github/workflows/standards-automation.yml"
+        content = path.read_text().replace("contents: read", "contents: write")
+        path.write_text(content)
+        pin = json.loads(self.config_path.read_text())["upstream"]["revision"]
+        digest = hashlib.sha256(content.replace(pin, "__PIN__").encode()).hexdigest()
+        self.change_config(lambda c: c["maintenance_profile"]["template_sha256"].update(
+            {".github/workflows/standards-automation.yml": digest}))
+        self.assert_rejected("maintenance profile identity")
+        self.assert_rejected("write permission")
+
+    def test_removing_profile_or_downgrading_v2_cannot_disable_checks(self):
+        self.change_config(lambda c: c.pop("maintenance_profile"))
+        self.assert_rejected("maintenance profile identity")
+        self.change_config(lambda c: c.update(schema_version=2))
+        self.assert_rejected("identity/version mismatch")
+
+    def test_managed_pin_drift_is_refused_even_on_an_internal_checkout(self):
+        path = self.root / ".github/workflows/standards-events.yml"
+        pin = json.loads(self.config_path.read_text())["upstream"]["revision"]
+        path.write_text(path.read_text().replace("ref: " + pin, "ref: " + "9"*40, 1))
+        self.assert_rejected("managed caller drift")
 
     def test_changed_schema_bytes_rejected(self):
         path = self.root / "tools/standards/verification-receipt.schema.json"

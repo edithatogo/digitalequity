@@ -25,7 +25,9 @@ Inspect the actual PR head, hosted checks and review state before reception.
 [Track 15](conductor/tracks/track_15_repository_standards_20261218/index.md) owns
 the harness and CI adoption. The reviewed producer revision, receipt schema and
 collector are recorded in [the adoption manifest](.github/repository-standards.json).
-Update their pins coherently and run the automation refusal tests. Renovate
+Regenerate both managed callers from that producer as described in
+[verification](docs/verification.md#updating-the-producer). Review changes
+to permissions and run automation and workflow refusal tests. Renovate
 remains the dependency update provider. The CI observer only reads current
 public checks and retains diagnostics; it grants no repair or merge authority.
 

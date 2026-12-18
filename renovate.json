@@ -2,5 +2,34 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "local>edithatogo/renovate-config"
+  ],
+  "packageRules": [
+    {
+      "description": "Coordinate the reviewed Conductor gitlink with central health and scope checks",
+      "matchManagers": [
+        "git-submodules"
+      ],
+      "matchDepNames": [
+        "skills/conductor"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "Refresh the central reviewed gitlink, then regenerate both callers and verify Track 15."
+      ]
+    },
+    {
+      "description": "Regenerate managed workflow pins from the same reviewed producer commit",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchFileNames": [
+        ".github/workflows/standards-*.yml",
+        ".github/workflows/repository-maintenance.yml"
+      ],
+      "automerge": false,
+      "prBodyNotes": [
+        "Update the central profile first. Individual pin drift is rejected."
+      ]
+    }
   ]
 }

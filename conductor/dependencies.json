@@ -1,0 +1,16 @@
+{
+  "milestones": [
+    {
+      "id": "TRACK-15-PR-4",
+      "status": "complete",
+      "requires": []
+    },
+    {
+      "id": "TRACK-15-PR-5",
+      "status": "in_progress",
+      "requires": [
+        "TRACK-15-PR-4"
+      ]
+    }
+  ]
+}
