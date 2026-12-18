@@ -59,3 +59,13 @@ Evidence: [current receipts](../../verification/continuation-20261218/readiness/
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Apply the actual estimator minimum of three clean pre-periods and two post-periods to `tools/study_calendar.py`. High risk of mistaking one contrast for study readiness. (f39295e)
+
+### Review report — 18 December 2026
+
+Ten tests passed, including period boundaries. An independent check covered 4,536 calendar cases for reference and contrast arithmetic. The [calendar replay](../../verification/track-11-20261218/README.md) against the corrected timing evidence changed only input and tool hashes (78bf547). Even the latest possible onset for the 12 bounded sites would require observations starting by 2015–16, or 2014–15 with a year of anticipation.
+
+Keep both studies blocked. Neither observed calendar meets the production requirement. Earlier series alone would still leave assignment, controls and identification unresolved. No estimates or economic extrapolation.
