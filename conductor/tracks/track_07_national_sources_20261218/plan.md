@@ -56,6 +56,14 @@ After regional checks pass, validate national source coverage and exclusions. Ne
 
 Evidence: [current receipts](../../verification/continuation-20261218/sources/).
 
+### Bounded reconciliation increment — 18 December 2026
+
+- [x] Implement hash-locked, offline jurisdiction and four-index SEIFA reconciliation; retain unallocated residual separately.
+- [x] Replay the admitted workbook after rechecking the frozen FNQ denominator; verify national scored-bin and comparator identities.
+- [x] Self-review and apply fixes; 15 focused regression tests passed locally. Hosted checks and independent full-track review remain separate.
+
+See [review and reproduction](../../../docs/reviews/track-07-reconciliation.md) and [compact receipt](../../verification/continuation-20261218/sources/track-07-reconciliation.json). The 52,913 residual is arithmetically reconciled, but its cause remains unidentified. All outstanding spatial and digital-source gates remain open; no track archive.
+
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.

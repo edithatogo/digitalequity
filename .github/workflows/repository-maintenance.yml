@@ -59,6 +59,7 @@ jobs:
           python -I -B tests/test_intervention_history.py -v
           python -I -B tests/test_health_descriptive.py -v
           python -I -B tests/test_regional_equity.py -v
+          python -I -B tests/test_seifa_reconciliation.py -v
 
   rust-advisory:
     uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@eb9b548fa1f286c3c68d1962dfcd64d78dfedb75
