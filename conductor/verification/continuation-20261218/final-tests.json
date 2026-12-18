@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-18T07:26:58.161969+00:00",
+  "status": "passed",
+  "suites": [
+    {
+      "suite": "source_readiness",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/test_source_readiness.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed_test_count": 17,
+      "test_sha256": "274b967c15d666f2c5bb1391cb66434184e9ce6b6149eaef222878c0571d7580",
+      "log_sha256": "9fb1be21f248dc7433b6e6f1eba30784c2a5817577414b4a4aea7048dfee030d"
+    },
+    {
+      "suite": "intervention_history",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/test_intervention_history.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed_test_count": 23,
+      "test_sha256": "8f2b65bd23ae24f9823e78016697a3ab9814d5f22687eaecbd3affd795394b8d",
+      "log_sha256": "8987ee77df54986d387525bbad6e15869017a5edbcb94a88b1dea0566943a836"
+    },
+    {
+      "suite": "health_descriptive",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/test_health_descriptive.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed_test_count": 20,
+      "test_sha256": "5d9b1d1391096bdf06c89ab782fd8e17dfa5770d57a430901276f8d584fbe2bf",
+      "log_sha256": "44c2d61bfb687ad060c431c0560353e9dbbfcc9df3e08e4c7c627363de1ffed1"
+    },
+    {
+      "suite": "regional_equity",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/test_regional_equity.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed_test_count": 22,
+      "test_sha256": "34b8ad4104f97c579f3944280a3a81a21d0729bd9df81041fefa9f46d8626612",
+      "log_sha256": "7ac1d24e13b94cc68540edc10e0e4ed0acd998b8e36b7405b99a8e44c42315e8"
+    },
+    {
+      "suite": "maintenance_contract",
+      "command": [
+        "python",
+        "-I",
+        "-B",
+        "tests/test_maintenance_contract.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "passed_test_count": 21,
+      "test_sha256": "77fe48d3bc9715709c63030256f879634a1a07350381c551b07b65cf89b9162e",
+      "log_sha256": "c13fa7ec44dfbe24fdae67e44931ff29be879898b7ee7dacb9969b77ccbec8ba"
+    }
+  ],
+  "total_passed": 103,
+  "production_sha256": {
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/acquire_descriptive_sources.py": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25",
+    "tools/intervention_history.py": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4",
+    "tools/health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+    "tools/regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+    "tools/check_maintenance_contract.py": "c264a01e72577a4621c939295400ea19a15b09793625216089056720aa5dc023"
+  },
+  "scope": "Focused supplemental source/analysis/maintenance contracts; not a native Rust runtime test or receiving GitHub CI receipt"
+}

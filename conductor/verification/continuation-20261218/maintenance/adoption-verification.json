@@ -1,0 +1,111 @@
+{
+  "artifacts": {
+    "new_upload": "maintenance-source-contract.json only",
+    "real_source_or_analytical_upload": false,
+    "retention_days": 14
+  },
+  "base_commit": "f77e725ae0511f369282e6427771610b54a4ec67",
+  "checks": [
+    {
+      "command": "python -I -B tests/test_maintenance_contract.py -v",
+      "coverage": [
+        "immutable references",
+        "read-only declarations",
+        "no inherited secrets",
+        "Renovate retained",
+        "tracked source/runtime refusal",
+        "JSON input types",
+        "symlink refusal",
+        "missing licence remains open",
+        "no receipt overwrite",
+        "outside-repository receipt destination"
+      ],
+      "status": "passed",
+      "tests": 21
+    },
+    {
+      "command": "python -I -B tools/check_maintenance_contract.py",
+      "immutable_references": 12,
+      "status": "passed",
+      "workflows": 3
+    },
+    {
+      "check": "All three workflow files parsed as YAML mappings with triggers and jobs using installed PyYAML BaseLoader",
+      "scope": "local syntax only; GitHub Actions execution not established",
+      "status": "passed"
+    },
+    {
+      "command": "git diff --check",
+      "status": "passed"
+    },
+    {
+      "check": "Python ast.parse for new checker and its tests",
+      "status": "passed"
+    },
+    {
+      "check": "Existing contracts.yml, outcomes-estimator.yml and renovate.json content unchanged",
+      "status": "passed"
+    }
+  ],
+  "continuation_suite_execution": "integration verification recorded separately after concurrent implementation",
+  "continuation_suites": [
+    "tests/test_source_readiness.py",
+    "tests/test_intervention_history.py",
+    "tests/test_health_descriptive.py",
+    "tests/test_regional_equity.py"
+  ],
+  "date": "2026-12-18",
+  "excluded_capabilities": [
+    "automatic merge",
+    "new credentials",
+    "paid compute",
+    "real research data upload",
+    "central self-hosted executor commissioning",
+    "repository protection mutation",
+    "Qodo"
+  ],
+  "native_packaging": {
+    "disposition": "retained; contract-tested binary identity is separate from native spatial qualification",
+    "existing_tool": "tools/package_qualified_binary.py"
+  },
+  "open_gates": {
+    "full_community_gate": "not_installed_pending_licence_and_effective_defaults_qualification",
+    "hosted_execution": "not_established_by_source_check",
+    "native_spatial_runtime": "separate_qualification_required",
+    "natural_schedule_recurrence": "not_established_by_source_check",
+    "repository_licence": "owner_decision_required",
+    "required_check_enforcement": "not_observed_by_this_check"
+  },
+  "repository": "edithatogo/digitalequity",
+  "scheduled_time": {
+    "australia_brisbane": "Monday 05:23",
+    "cron_utc": "23 19 * * 0"
+  },
+  "schema_version": "1.0.0",
+  "source_sha256": {
+    ".github/copilot-instructions.md": "74ba145d56c79f75f3da4d9a52dc94a9f768569e854aadb9cec94fd2bf8080ea",
+    ".github/repository-standards.json": "7c99263e1d4c5f24d688b4360e8ff1a3aa0b78b8f9369ae399fc630f77ebcac1",
+    ".github/workflows/repository-maintenance.yml": "c9d884c69b3a658cce953798e0d2ea3c06f044da45147db5b2968db4af52370a",
+    "docs/repository-maintenance.md": "0f16afcf4854905d7ce0eeafea1a8b65b9eb5ccbedaaaac184da9ae8d5f1af9b",
+    "tests/test_maintenance_contract.py": "77fe48d3bc9715709c63030256f879634a1a07350381c551b07b65cf89b9162e",
+    "tools/check_maintenance_contract.py": "c264a01e72577a4621c939295400ea19a15b09793625216089056720aa5dc023"
+  },
+  "status": "local_source_adoption_verified_receiving_execution_pending",
+  "test_first_evidence": {
+    "disposition": "Implementation corrected; all21 cases then passed",
+    "initial_errors": 5,
+    "initial_failing_assertions": 5,
+    "tests": 21
+  },
+  "track": "15",
+  "upstream": {
+    "cargo_audit_release_sha256": "210d47f963a3570bd47645c983893bdbcb562a0cbc440d8b0aafc250bfefe118",
+    "cargo_audit_version": "0.22.0",
+    "component": ".github/workflows/rust-audit.yml",
+    "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+    "inspection": "GitHub connector; exact source and workflow_call interface reviewed",
+    "receiving_consumer_audit": "not_run_by_local_source_verification",
+    "repository": "edithatogo/repository-standards",
+    "revision": "eb9b548fa1f286c3c68d1962dfcd64d78dfedb75"
+  }
+}

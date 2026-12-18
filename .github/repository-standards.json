@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "upstream": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "eb9b548fa1f286c3c68d1962dfcd64d78dfedb75",
+    "component": ".github/workflows/rust-audit.yml"
+  },
+  "dependency_provider": "renovate",
+  "automatic_merge": false,
+  "research_data_upload": false,
+  "paid_compute": false,
+  "new_credentials": false,
+  "scientific_acceptance": "separate_from_software_maintenance",
+  "native_runtime_acceptance": "separate_pinned_qualification",
+  "community_gate": "pending_explicit_repository_licence",
+  "licence_selection": "owner_decision_required",
+  "documentation": "docs/repository-maintenance.md"
+}
