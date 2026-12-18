@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "track_slice": "TRACK-12-PR-1",
-  "checked_utc": "2026-12-18T12:30:04.380718+00:00",
+  "checked_utc": "2026-12-18T12:34:10.821307+00:00",
   "status": "single_scene_checks_passed",
   "source_id": "DEA_WATER_LANDSAT",
   "item_id": "c53e82bb-768d-5ad8-93ed-fcfb46a9a2c2",
@@ -10,9 +10,9 @@
   "public_access": "anonymous HTTPS GET, accessed 2026-12-18",
   "selection": "Purposive low-cloud final T1 observation spanning a Cairns selection box, July 2024.",
   "code_sha256": {
-    "tools/dea_water.py": "a264230cbb9045febbeb247731eb80da86d6d19122781c53a42cbaf630a015cd",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
     "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
-    "tests/test_dea_water.py": "59809778e4c8bdb6353a44713d394214858a2c29576bf2e7b5caa0a0e826a057",
+    "tests/test_dea_water.py": "708f43d5df5709e0f2e5df464f8db20fbc4d95f8930d1f21eeca71c6e1968c48",
     "tests/native_dea_water.py": "2557f97f33c79443a9fc2eeb8c28a0924bf7282214d3c785bea87c4ebfa91517"
   },
   "reader_versions": {
@@ -26,11 +26,12 @@
   "checks": [
     {
       "command": ".venv/bin/python -I -B tests/test_dea_water.py",
-      "passed": 9,
+      "passed": 10,
       "coverage": [
         "all 256 quality codes",
         "unavailable denominator and all-wet support",
-        "metadata, time, rights, grid and digest refusals"
+        "metadata, time, rights, grid and digest refusals",
+        "mid-check replacement of the source lock and STAC metadata"
       ]
     },
     {
@@ -43,7 +44,7 @@
       ]
     },
     {
-      "command": ".venv/bin/python -I -B tools/dea_water.py data/track12 > data/track12/replay/profile.json",
+      "command": ".venv/bin/python -I -B tools/dea_water.py data/track12 > data/track12/review/profile.json",
       "exit_code": 0,
       "output_sha256": "ad2e6909868186c7a09e52740cc64eb370d7d5e3118ac71423246de0a0078213",
       "matches_original_profile": true
@@ -51,7 +52,8 @@
   ],
   "initial_test_failures": [
     "ModuleNotFoundError before adapter implementation",
-    "AttributeError before terms policy implementation"
+    "AttributeError before terms policy implementation",
+    "A replaced source lock changed the reported digest and replaced STAC bytes escaped detection before immutable snapshot checks."
   ],
   "native_scope": "Full-resolution 7731 by 7621 pixel GeoTIFF, EPSG:32655, native 30 m grid. Every pixel accounted for exactly once.",
   "review": "Two decoders checked the same source. Independent scientific review remains open.",
@@ -62,5 +64,6 @@
     "outage, restoration or reliability",
     "production runtime qualification",
     "redistribution"
-  ]
+  ],
+  "review_fix": "Both digests now identify the immutable bytes read by the strict JSON parser. Changed STAC bytes fail before decoding."
 }

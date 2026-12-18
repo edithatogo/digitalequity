@@ -6,12 +6,13 @@ import argparse
 import hashlib
 import json
 import math
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from source_readiness import sha256, strict_json, verify_sources
+from source_readiness import strict_json, verify_sources
 
 
 LOCK = (Path(__file__).resolve().parents[1] /
@@ -21,6 +22,20 @@ ASSET = ("s3://dea-public-data/derivative/ga_ls_wo_3/1-6-0/095/072/2024/07/17/"
          "ga_ls_wo_3_095072_2024-07-17_final_water.tif")
 GRID_KEYS = ("proj:code", "proj:shape", "proj:transform")
 TIMES = ("start_datetime", "datetime", "end_datetime", "created")
+
+
+@dataclass(frozen=True)
+class JsonSnapshot:
+    """One immutable read for both SHA-256 and the shared strict JSON reader."""
+
+    raw: bytes
+
+    @property
+    def digest(self) -> str:
+        return hashlib.sha256(self.raw).hexdigest()
+
+    def read_text(self) -> str:
+        return self.raw.decode("utf-8")
 
 
 def partition(bins: list[int], total: int) -> dict:
@@ -126,11 +141,15 @@ def validate_lock(lock: dict) -> dict:
 
 
 def inspect(root: Path) -> dict:
-    lock = strict_json(LOCK)
+    snapshot = JsonSnapshot(LOCK.read_bytes())
+    lock = strict_json(snapshot)
     entries = validate_lock(lock)
     verified = verify_sources(lock, root)
     scene, metadata = entries["DEA_WATER_LANDSAT"], entries["DEA_WATER_ITEM"]
-    item = strict_json(root / metadata["path"])
+    item_snapshot = JsonSnapshot((root / metadata["path"]).read_bytes())
+    if item_snapshot.digest != metadata["sha256"]:
+        raise ValueError("metadata bytes changed after admission")
+    item = strict_json(item_snapshot)
     validate_item(item)
     if (scene["url"] != ASSET.replace("s3://dea-public-data/",
                                       "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/")
@@ -142,7 +161,7 @@ def inspect(root: Path) -> dict:
     if hashlib.sha256(data).hexdigest() != scene["sha256"]:
         raise ValueError("water bytes changed after admission")
     return {"schema_version": "1.0.0", "scope": "single_scene_water_quality_only",
-            "source_lock_sha256": sha256(LOCK), "sources": verified,
+            "source_lock_sha256": snapshot.digest, "sources": verified,
             "item": ITEM, "times": {k: item["properties"][k] for k in TIMES},
             "footprint_bounds_wgs84": item["bbox"], **read_band(data, item)}
 

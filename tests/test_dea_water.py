@@ -1,6 +1,8 @@
 """TRACK-12 spatial admission and pixel classification on synthetic support."""
 
 import copy
+import hashlib
+import json
 from pathlib import Path
 import sys
 import tempfile
@@ -108,6 +110,42 @@ class WaterTests(unittest.TestCase):
         lock["sources"].pop()
         with self.assertRaises(ValueError):
             dea.validate_lock(lock)
+
+    def test_identity_binds_the_bytes_parsed_after_source_checks(self):
+        for replace in ("lock.json", "item.json"):
+            with self.subTest(replace=replace), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                lock = dea.strict_json(dea.LOCK)
+                for source in lock["sources"]:
+                    data = (json.dumps(self.item).encode() if source["path"] == "item.json"
+                            else b"synthetic evidence")
+                    source.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest())
+                    if source["id"] in ("DEA_WATER_ITEM", "DEA_WATER_LANDSAT"):
+                        source["reference_period"] = self.item["properties"]["datetime"]
+                    (root / source["path"]).write_bytes(data)
+                raw = json.dumps(lock).encode()
+                lock_path = root / "lock.json"
+                lock_path.write_bytes(raw)
+                verify = dea.verify_sources
+
+                def change_after_verification(evidence, folder):
+                    verified = verify(evidence, folder)
+                    # Even valid JSON with altered whitespace is a different edition.
+                    path = root / replace
+                    path.write_bytes(path.read_bytes() + b" ")
+                    return verified
+
+                with (patch.object(dea, "LOCK", lock_path),
+                      patch.object(dea, "verify_sources", side_effect=change_after_verification),
+                      patch.object(dea, "read_band", return_value={}) as decode):
+                    if replace == "item.json":
+                        with self.assertRaisesRegex(ValueError, "metadata bytes changed"):
+                            dea.inspect(root)
+                        decode.assert_not_called()
+                    else:
+                        result = dea.inspect(root)
+                        self.assertEqual(result["source_lock_sha256"], hashlib.sha256(raw).hexdigest())
+                        decode.assert_called_once()
 
     def test_missing_or_substituted_bytes_fail_before_native_read(self):
         with tempfile.TemporaryDirectory() as directory:
