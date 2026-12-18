@@ -177,8 +177,7 @@ unscored/excluded population without an invented explanation.
 
 ADII2025 supplies **11 published geographic groups by four scores** from Figure 1:
 eight states/territories, Australia, capital cities and rest of Australia. It
-provides separate geographic context. **No FNQ, SA3, SA1 or LGA ADII estimate is
-admitted or allocated.** The collection period is 2024 and publication is 2025.
+provides separate geographic context. Figure 1 supplies no FNQ, SA3, SA1 or LGA estimates. The separate [LGA release](../docs/track-07-digital-inclusion.md) uses dashboard data. The collection period is 2024 and publication is 2025.
 The ADII non-commercial/share-alike conditions remain separate from ABS terms.
 
 The descriptive supplements are not new native `dhe` admissions or causal/economic
@@ -369,7 +368,8 @@ Primary source: [ADII Total Index dashboard](https://dashboard.digitalinclusioni
 - **Cadence:** Survey waves; current display 2024
 - **Native support:** Published demographic/geographic cells
 - **Limits:** Export files for local computation; unknown sample support preserved.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Verification:** [32 captured responses and four supporting files](protocols/track07-adii-2024-lock.json). The 2024 survey wave supplies 545 provider areas. Four conflicting low-sample values are withheld.
+- **Public tables:** [Separate ABS and ADII inventories](verification/continuation-20261218/sources/track07-public-releases.json). The ADII release preserves CC BY-NC-SA 4.0 restrictions. The [audit and carrier sources](verification/continuation-20261218/sources/track07-remaining-source-gates.json) remain excluded.
 
 ## PHIDU_GEOGRAPHY — PHIDU geographical structures
 
