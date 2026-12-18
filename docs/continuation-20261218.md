@@ -155,15 +155,15 @@ acceptance dependencies:
 
 | Track | Next substantive requirement |
 | --- | --- |
-| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. The national mobile audit and licensed carrier tiers still need admission. |
-| **08 – Intervention history** | Obtain actual onset or defensible two-sided intervals, stable identities, complete network histories and reversals; qualify full provider-outage releases and rights. |
+| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. The [mobile audit](../conductor/verification/continuation-20261218/sources/track07-mobile-audit-support.json) still needs the exact CSV, its survey denominator and carrier rights. |
+| **08 – Intervention history** | [Timing across 136 site-years](../conductor/verification/track-08-20261218/intervention-windows.json) yielded 72 with first service established before the year, 12 only by year-end and 52 unresolved. Seek actual onsets, controls, histories and permitted outage records. |
 | **09 – Health atlas** | Add independently qualified GP, pharmacy, urgent-care and workforce inventories with currency, capability and completeness; admit further outcomes and genuine modality cross-tabs where available. |
-| **10 – Descriptive equity** | Extend compatible local digital-health joins when geographic/temporal support exists; retain missingness, denominators and source uncertainty. The present SA3 health/SEIFA profiles already stand independently of causal feasibility. |
+| **10 – Descriptive equity** | The [join audit](../conductor/verification/continuation-20261218/description/join-audit.json) identifies 1,309–1,317 possible health and deprivation pairs. Establish where the 43 missing health cells overlap eight unsupported deprivation cells. No digital-health link qualifies on area name alone. |
 | **11 – Causal/economics** | Establish timing, controls, independent clusters, pre-periods, overlap, spillovers and reviewed design. Economic execution additionally needs identified effects, resource quantities, unit costs/price year, perspective, horizon, discounting, utilities and joint uncertainty. |
-| **12 – Disaster resilience** | Admit flood/hazard observations, actual outages/closures, serving/backhaul/power/backup dependencies and restoration evidence; define validation denominators before reliability or person-hour estimates. |
-| **13 – Empirical calibration** | Obtain paired indoor/outdoor and verified latency measurements, device/network/time context and travel observations; qualify independent spatial/temporal holdouts before replacing scenario-only results. |
-| **14 – Research reporting** | Retain the completed private replay package; complete source-specific disclosure and publication review, scientific interpretation and First Nations/community governance. Descriptive reporting can proceed while causal work remains unavailable. |
-| **15 – Standards automation** | Hosted maintenance, existing contract and estimator checks have passed; observe a natural scheduled run and final repository-wide delivery checks, decide the code licence, qualify inherited community defaults and required-check enforcement, and commission any separate native-runtime renewal. |
+| **12 – Disaster resilience** | Two readers agreed on [one Landsat scene](../conductor/verification/continuation-20261218/hazards/README.md). Regional exposure needs baseline and event windows, land and population support. Resilience needs actual outages, closures, topology and restoration. |
+| **13 – Empirical calibration** | The [draft protocol](calibration-protocol.md) checks paired measurements, timing, permissions and holdouts. Obtain independent observations before estimating accuracy or replacing scenarios. |
+| **14 – Research reporting** | Apply the [disclosure worklist](../conductor/verification/continuation-20261218/reporting/claim-review.json) and obtain scientific and relevant First Nations and community review before publication. Descriptive reporting can proceed while causal work remains unavailable. |
+| **15 – Standards automation** | Hosted maintenance, existing contract and estimator checks have passed; observe a natural scheduled run and final repository-wide delivery checks, qualify inherited community defaults and required-check enforcement, and commission any separate native-runtime renewal. |
 
 These requirements carry forward the unfinished ambitions of Tracks **00–06**:
 foundation source/runtime renewal; representative connectivity validation;
@@ -181,7 +181,6 @@ captured MBSP layer specifies CC BY 4.0. ADII-derived material retains
 **CC BY-NC-SA 4.0**, with attribution to Thomas et al. (2025), RMIT, Swinburne
 and Telstra, DOI 10.60836/mtsq-at22. FNQROC material has internal
 educational/noncommercial permission; provider-outage reuse remains unresolved.
-No blanket dataset licence is assigned. Code licensing is a separate owner
-decision. Suppression, overlapping PPH categories, area-versus-individual
+No blanket dataset licence is assigned. The [Apache-2.0 licence](../LICENSE) covers project-owned code only. Suppression, overlapping PPH categories, area-versus-individual
 interpretation and First Nations data governance remain material constraints
 before policy-grade conclusions or broader publication.

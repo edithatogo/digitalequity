@@ -40,7 +40,11 @@ qualified bounded workflows; broader empirical claims require their own evidence
 | [Geography and digital inclusion](docs/track-07-digital-inclusion.md) | [368,286 Census boundary records](https://huggingface.co/datasets/edithatogo/digitalequity-public-data) and [545 dashboard areas](https://huggingface.co/datasets/edithatogo/digitalequity-adii-2024) | Four digital scores withheld. Provider LGA identifiers cannot support a direct SA3 health join. |
 | [Telecom history](docs/intervention-history.md) | 31 regional and 1,338 national funded sites; 30 historical site observations | Programme completion is not commissioning; operational bounds do not establish treatment/control histories |
 | [Causal and economic readiness](conductor/verification/continuation-20261218/readiness/execution.json) | Executed checks report missing evidence and null estimates | Actual timing, comparison support, reviewed design, costs and utilities remain required |
-| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and scheduled maintenance | Natural scheduled execution, code licence, enforcement and additional native platforms require separate evidence |
+| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and scheduled maintenance | Natural scheduled execution, enforcement and additional native platforms require separate evidence |
+
+The [remaining work](conductor/tracks.md) includes six active tracks and three
+blocked by evidence. See the [review worklist](conductor/verification/continuation-20261218/reporting/claim-review.json)
+for claim limits and the [implementation queue](conductor/stacked-prs.md) for dependencies.
 
 The regional definition contains six ASGS2021 SA3s and is not an HHS boundary.
 The national profile retains an unreconciled 52,913-person difference between
