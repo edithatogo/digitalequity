@@ -467,7 +467,7 @@
         "T04-F02"
       ],
       "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
-      "continuation_evidence": "verification/continuation-20261218/interventions/"
+      "continuation_evidence": "verification/track-08-20261218/"
     },
     {
       "id": "TRACK-09",
@@ -1689,8 +1689,8 @@
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
-      "verification": "verification/continuation-20261218/interventions/",
-      "acceptance_note": "The June 2019 survey has 30 claims and 22 one-sided operational upper bounds. No lower onset bounds, automatic funded-site matches or eligible comparison inventory are established."
+      "verification": "verification/track-08-20261218/",
+      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding."
     },
     {
       "id": "TRACK-08-PR-3",

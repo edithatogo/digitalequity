@@ -26,17 +26,19 @@ Prerequisites: TRACK-08-PR-1.
 
 Classify actual start, bounded operational interval, forecast, funding and current status separately. Record source excerpts, geography, conflicting evidence, closure and reversal possibilities.
 
-- [~] Define/check source, method and failure invariants with meaningful fixtures.
-- [~] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [~] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. Software and conservative actual-source adjudication pass; qualified first-service intervals remain unavailable.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts for the delivered contract; retain substantive acceptance gaps below.
 
 
 ### Current acceptance — 18 December 2026
 
-**Historical timing classification implemented; commissioning remains unavailable.** The June 2019 survey has 30 claims and 22 one-sided operational upper bounds. No lower onset bounds, automatic funded-site matches or eligible comparison inventory are established.
+**Inventory-bound, conflict-aware timing adjudication implemented and reviewed; commissioning remains unavailable.** The new ledger retains 30 FNQROC claims and one permission-blocked Telstra candidate. Seventeen historical records have reviewed exact inventory identities, yielding 12 site-level operational upper bounds and five unknown onsets. Thirteen historical identities remain unresolved. The other ten operational observations keep unmatched upper-bound evidence. No first-service intervals or eligible comparison areas are admitted.
 
-Evidence: [current receipts](../../verification/continuation-20261218/interventions/).
+Evidence: [timing execution and independent review](../../verification/track-08-20261218/). The prior [inventory/history receipts](../../verification/continuation-20261218/interventions/) remain immutable.
+
+Remaining source acceptance: resolve the 13 historical identity differences using original corroboration; obtain permitted source-backed first-service intervals; qualify withdrawals, reversals and the relevant network-history support. An administrative completion month cannot resolve these requirements.
 
 ## TRACK-08-PR-3 — Outage validation
 

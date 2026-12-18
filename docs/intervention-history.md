@@ -1,14 +1,14 @@
 # Intervention history and provider outage preparation
 
 **Status, 18 December 2026:** executable source preparation is delivered for
-regional and national MBSP descriptive inventories, reviewed operational-history
-claims, and a bounded Optus outage preview. These products retain the evidence
+regional and national MBSP descriptive inventories, inventory-bound operational
+history adjudication, and a bounded Optus outage preview. These products retain the evidence
 needed to continue Tracks 08, 06-F01 and 04-F01. They do not establish a causal
 treatment/control panel or finish the provider-outage admission requirements.
 
 The implementation is [intervention_history.py](../tools/intervention_history.py),
 with [focused invariant tests](../tests/test_intervention_history.py) and a
-[compact execution receipt](../conductor/verification/continuation-20261218/interventions/execution.json).
+[timing execution and review receipts](../conductor/verification/track-08-20261218/).
 Original sources, the manually reviewed claim ledger, individual events and
 derived row-level files are retained outside Git. The existing archived Track 06
 pilot, its 14 unknown exposures and its empty effect table are unchanged.
@@ -130,10 +130,14 @@ define new service footprints or population coverage gains.
 
 ## Reviewed history contract
 
-`assess-history` consumes `intervention_evidence_ledger_v1`: named sources with
-original byte hashes, byte counts, URLs, terms locators, declared use permissions,
-and manually reviewed claims with page/table locators. A claim identifies its
-subject, operator, evidence kind and a half-open asserted date interval.
+`assess-history` accepts `intervention_evidence_ledger_v2`: named sources with
+original byte hashes, byte counts, URLs, separately hashed terms, declared use
+permissions, revision, publication date (or explicit unknown), and UTC retrieval
+time. Manually reviewed claims carry page/table locators, an evidence excerpt,
+native geography and vintage, operator, programme/round, service scope and a
+half-open asserted date interval. The v1 replay remains available for historical
+unmatched ledgers. A v1 claim that asserts a funded-site identity is now refused;
+it must migrate to the inventory-bound v2 identity contract.
 
 | Evidence kind | Permitted timing conclusion |
 | --- | --- |
@@ -141,16 +145,50 @@ subject, operator, evidence kind and a half-open asserted date interval.
 | `operational_interval` | A first-service interval only when the reviewed source actually establishes that event |
 | `forecast` | No actual operational date |
 | `administrative_complete` | No actual operational date |
+| `funding_award` | No actual operational date |
 | `observed_not_operational` | Site status at that observation; no area-level untreated control |
 | `untested` | Unknown operation and exposure |
+| `service_withdrawal`, `service_restoration`, `technology_reversal` | Separate lifecycle evidence; never an automatic first-service date |
+| `programme_cancellation` | Administrative lifecycle evidence; not proof of a service withdrawal |
 
 Unreviewed resource permissions block admission of operational bounds. A
-funded-site ID may be carried only with explicit identity evidence; no fuzzy
-matching is performed. The present ledger leaves every identity unresolved.
-Forecasts never fill the unknown lower bound of an operational-by observation.
-All current area treatment statuses remain unknown, with zero eligible controls
-and a `not_estimable` causal assessment. This is a manually reviewed evidence
-layer with validation, not automatic proof that the labelled claim is correct.
+funded-site ID requires a structured, reviewed identity proof bound to an exact
+inventory receipt. Programme, programme round, operator, native locality and
+state must agree with a unique inventory record. The identity proof may cite a
+separate corroborating source; that does not grant permission for the timing
+source. Fuzzy locality matches, guessed operators and truthy boolean IDs are
+refused. Unmatched claims remain auditable without an assigned asset ID.
+
+Within one funded site, operator and service scope, compatible actual intervals
+are intersected. Disjoint intervals produce an explicit conflict with null
+adjudicated bounds. A same-scope withdrawal, restoration or technology reversal
+wholly before an asserted first-service lower bound also produces a conflict.
+Different service scopes are kept separate. Forecasts, funding, administrative
+completion, nonoperational observations and unreviewed sources never supply a
+lower onset bound. Publication dates never supply observation dates.
+
+The new actual-source ledger retains the 30 FNQROC claims and one Telstra timing
+candidate. Independent review matched **17 FNQROC records** to the verified
+31-record regional inventory: **12 establish operational upper bounds**, while
+five still have unknown onset. **13 historical identities remain unresolved.**
+The review preserves exact source spellings and the Pawngilly/Whyanbeel operator
+conflicts. The 30-row historical cohort and present inventory still have
+different supports; the other ten operational observations retain their
+unmatched upper-bound evidence without becoming funded-site adjudications.
+
+The [Telstra Irvinebank article](https://www.telstra.com.au/exchange/350-sites-on-air--and-more-to-come)
+provides a candidate interval from 1 February through 13 March 2018. Its
+source-specific analytical permission is unreviewed, so it is retained but
+excluded from accepted bounds. Irvinebank therefore remains lower bound unknown,
+upper bound before 1 July 2019. There are **zero admitted first-service intervals**,
+zero controls and no estimated causal effect. FNQROC's 15 August 2019 date is
+retained as its revision date; its independently verified publication date is
+unknown. Capture timestamps lacking HTTP receipts are explicitly described as
+file metadata rather than presented as original retrieval evidence.
+
+This remains a manually reviewed evidence layer. Software validates provenance
+and consistency but cannot prove that a source excerpt has been interpreted
+correctly or that uninterrupted service followed an observation.
 
 ```bash
 python tools/intervention_history.py assess-history \
