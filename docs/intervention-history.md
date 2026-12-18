@@ -1,0 +1,232 @@
+# Intervention history and provider outage preparation
+
+**Status, 18 December 2026:** executable source preparation is delivered for
+regional and national MBSP descriptive inventories, reviewed operational-history
+claims, and a bounded Optus outage preview. These products retain the evidence
+needed to continue Tracks 08, 06-F01 and 04-F01. They do not establish a causal
+treatment/control panel or finish the provider-outage admission requirements.
+
+The implementation is [intervention_history.py](../tools/intervention_history.py),
+with [focused invariant tests](../tests/test_intervention_history.py) and a
+[compact execution receipt](../conductor/verification/continuation-20261218/interventions/execution.json).
+Original sources, the manually reviewed claim ledger, individual events and
+derived row-level files are retained outside Git. The existing archived Track 06
+pilot, its 14 unknown exposures and its empty effect table are unchanged.
+
+## Executed regional evidence
+
+The regional funded-site analysis first acquired and qualified the complete
+**258-record Queensland source selection**, then applied an explicit local
+source-LGA filter. This yielded **31 funded sites: 29 administratively complete
+and two in progress**. All 31 had a nonempty `Completion_Date`; none was promoted
+to an actual commissioning date. The live source is the Department's
+[MBSP layer](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1),
+and its exact [item information](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json)
+identifies CC BY 4.0. The captured terms and original query bytes are hashed in
+the acquisition receipt.
+
+| Source LGA | Funded sites |
+| --- | ---: |
+| Cairns | 3 |
+| Cassowary Coast | 2 |
+| Cook | 8 |
+| Douglas | 4 |
+| Mareeba | 6 |
+| Napranum | 1 |
+| Northern Peninsula Area | 1 |
+| Tablelands | 3 |
+| Torres | 1 |
+| Torres Strait Island | 1 |
+| Yarrabah | 1 |
+
+The declared filter also includes Hope Vale, Weipa and Wujal Wujal, which have no
+matching rows in this snapshot. Absence from a funded-site inventory is not
+absence of mobile service. These LGA names are source attributes, without an
+independently admitted boundary vintage. The selection is regional context; it
+does not purport to equal the six-SA3 health-analysis scope, an official FNQ
+boundary, or the Cairns and Hinterland Hospital and Health Service boundary.
+The 227 remaining Queensland records are counted explicitly as excluded from
+this regional selection.
+
+A separate historical source adds useful timing information. Table 1 of the
+[FNQROC Mobile Coverage Report, revision V2.1](https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf)
+contains **30 site observations as at June 2019**: 22 operational, five not
+operational and three untested. The document history on PDF page 2 identifies
+15 August 2019 as this revision's date. Its copyright statement permits internal
+educational/noncommercial use; it is not an unrestricted open-data licence.
+The PDF and row-level derivatives remain local.
+
+The 22 operational observations support **one-sided upper bounds before
+1 July 2019**, with unknown lower bounds. They establish neither first service
+in June nor uninterrupted service thereafter. Goldsborough is among those
+observations. Original spellings are retained, and no location name is silently
+converted to a current funded-site ID. The table has 30 rows while the report's
+executive summary refers to 31; the assessment explicitly declines to call this
+a complete inventory. The historical table and today's 31-site regional
+selection have different supports and must not be treated as matched cohorts.
+
+## National descriptive inventory
+
+After regional qualification and offline replay, the national acquisition
+captured and offline-verified **1,338 funded programme records**. Of
+these, 1,206 have source status `Complete`, 92 `In Progress` and 40 `On Hold`.
+Every record has a nonempty administrative `Completion_Date`, and **zero actual
+operational dates are inferred**. These are descriptions of the captured funded
+inventory, not counts of all Australian towers or active interventions.
+
+| State/territory | Funded sites |
+| --- | ---: |
+| ACT | 3 |
+| NSW | 341 |
+| NT | 48 |
+| QLD | 258 |
+| SA | 92 |
+| TAS | 61 |
+| VIC | 205 |
+| WA | 330 |
+
+The Queensland membership captured during the national run is checked separately
+against the preceding regional source capture. There is no release reconciliation
+to programme-page headline totals, which may use another scope or update time.
+
+## Acquisition and replay contract
+
+`acquire-inventory` uses the fixed official MBSP layer, an eight-response capture
+and a maximum of 2,000 records. Source metadata and exact resource terms are
+captured, followed by counts, IDs and two full sorted feature snapshots. It
+rejects count or ID disagreement, duplicate programme IDs, transfer-limit flags,
+invalid coordinates, missing fields and attribute/geometry changes. The
+original response bytes, UTC retrieval times, lengths and SHA-256 hashes are
+saved only after all checks pass. Separate HTTP calls are not a transactional
+server snapshot, even when these checks agree.
+
+National acquisition requires a verified regional receipt. `verify-inventory`
+is offline: it verifies the trusted receipt hash, every fixed snapshot URL/name,
+source byte hashes and sizes, and recomputes all inventory summaries. The first
+acquisition's compound LGA query returned HTTP 403; the delivered workflow uses
+the established Queensland query and a local filter. This changes neither
+authentication nor permissions, and leaves the original successful source
+responses intact.
+
+```bash
+python tools/intervention_history.py acquire-inventory \
+  --scope fnq --output /path/outside/repository/new-fnq-inventory
+
+python tools/intervention_history.py verify-inventory \
+  --directory /path/outside/repository/new-fnq-inventory \
+  --receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256
+
+python tools/intervention_history.py acquire-inventory \
+  --scope national --output /path/outside/repository/new-national-inventory \
+  --regional-directory /path/outside/repository/new-fnq-inventory \
+  --regional-receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256
+```
+
+Every output destination must be new and outside this repository. The exact
+executed paths and trusted receipt hashes are in the compact execution receipt.
+This prepares descriptive programme data. Native spatial transformation and
+assignment to health areas remain separate admissions; point locations do not
+define new service footprints or population coverage gains.
+
+## Reviewed history contract
+
+`assess-history` consumes `intervention_evidence_ledger_v1`: named sources with
+original byte hashes, byte counts, URLs, terms locators, declared use permissions,
+and manually reviewed claims with page/table locators. A claim identifies its
+subject, operator, evidence kind and a half-open asserted date interval.
+
+| Evidence kind | Permitted timing conclusion |
+| --- | --- |
+| `operational_by` | Unknown lower bound; exclusive upper bound from the observed period |
+| `operational_interval` | A first-service interval only when the reviewed source actually establishes that event |
+| `forecast` | No actual operational date |
+| `administrative_complete` | No actual operational date |
+| `observed_not_operational` | Site status at that observation; no area-level untreated control |
+| `untested` | Unknown operation and exposure |
+
+Unreviewed resource permissions block admission of operational bounds. A
+funded-site ID may be carried only with explicit identity evidence; no fuzzy
+matching is performed. The present ledger leaves every identity unresolved.
+Forecasts never fill the unknown lower bound of an operational-by observation.
+All current area treatment statuses remain unknown, with zero eligible controls
+and a `not_estimable` causal assessment. This is a manually reviewed evidence
+layer with validation, not automatic proof that the labelled claim is correct.
+
+```bash
+python tools/intervention_history.py assess-history \
+  --ledger /path/outside/repository/reviewed-ledger.json \
+  --ledger-sha256 TRUSTED_LEDGER_SHA256 \
+  --assets /path/outside/repository/source-assets \
+  --output /path/outside/repository/new-history-assessment.json
+```
+
+## Real provider-outage preview
+
+The captured [Optus National Outage Register](https://www.optus.com.au/living-network/service-status/national-outage-register)
+contains **five rendered event cards out of a displayed total of 318**. The
+parser executed on those five cards and retained original fields, provider
+references, revision dates, native town/postcode support, source timezone labels
+and separate service counts. No unpublished endpoint or credential is used.
+
+One displayed event concerns Mount Sheridan. Its reported start and end times
+span **29 hours 38 minutes**. The source displays duration `29.38`; the importer
+checks that representation against timestamp arithmetic and never reads it as
+29.38 decimal hours. The source uses AEDT even for this Queensland event, so the
+explicit source offset controls UTC conversion. Its 2,523 mobile-data services
+and 2,523 mobile-voice services are retained separately; their overlap is unknown
+and they are not summed as people. Premises remain unknown where the source
+reports no technical visibility.
+
+This is a local qualification preview, with **analytical admission false**.
+Only the first displayed page was captured, CSV/full pagination was not acquired,
+and resource reuse terms still require resolution. The
+[ACMA's rules](https://www.acma.gov.au/industry-rules-outage-registers) explain that
+these registers concern selected major and significant local outages, and that
+multiple carrier records may refer to one underlying event. They do not supply
+a denominator of all failures or all subscriber service-time. The
+[published standard](https://www.legislation.gov.au/F2024L01447/latest/text)
+is the authoritative source for reporting criteria and revisions. These rules
+do not themselves grant an open redistribution licence to carrier records.
+
+```bash
+python tools/intervention_history.py preview-optus \
+  --html /path/outside/repository/optus-outage-register.html \
+  --sha256 TRUSTED_SOURCE_SHA256 \
+  --output /path/outside/repository/new-outage-preview.json
+```
+
+The tool does not turn postcode lists into tower, household or population
+footprints. It does not merge different providers' accounts of an event, assign
+fires as causes, calculate person-hours lost, or estimate empirical resilience.
+The source reports lack of natural-event attribution for this bounded set; that
+does not validate or invalidate the existing historical-fire exposure pilot.
+
+## Verification and remaining substantive dependencies
+
+The focused tests cover known timestamp arithmetic, duration format, timezone
+requirements, service-count overlap, incomplete pagination, duplicate IDs,
+source drift, source licences, immutable destinations, offline source tampering,
+regional-before-national ordering, date-bound semantics and refusal to infer
+untreated controls. The existing MBSP acquisition and verification suites are
+run separately using their normal discovery invocation.
+
+To complete operational histories, obtain source-backed commissioning events or
+defensible two-sided intervals, stable cross-source site identities, service
+withdrawals and technology reversals, and a complete relevant network history.
+The Goldsborough council minute discovered during research forecasts 26 May
+2018; its original PDF was HTTP 403 in this environment and it was not admitted.
+Even an acquired forecast would not establish commissioning. Current programme
+completion fields likewise remain unsuitable for this purpose.
+
+To admit provider outages, qualify resource-specific permitted use, acquire the
+complete intended event release with reproducible revisions, and pin the
+reporting-rule version and native spatial support. Empirical continuity work
+then needs a preregistered event/temporal match, appropriate observation
+denominator, duplicate/shared-event rules and compatible independent validation
+data. Engineering restoration models still need serving, power, backhaul and
+backup evidence. A provider's name, a nearby tower, or a postcode is insufficient.
+
+The two bounded Hugging Face dataset-name searches (`mobile black spot` and
+`Optus`, limit five each) returned no items. This is retained as a search receipt,
+not a claim that no reusable dataset exists anywhere on the Hub. No cloud jobs,
+paid computation, source publication or external contact were performed.

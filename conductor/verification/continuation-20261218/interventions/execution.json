@@ -1,0 +1,397 @@
+{
+  "format": "continuation_track08_execution_v1",
+  "date": "2026-12-18",
+  "timezone": "Australia/Brisbane",
+  "prepared_at_utc": "2026-12-18T07:15:57.392183+00:00",
+  "base_commit": "f77e725ae0511f369282e6427771610b54a4ec67",
+  "bounded_implementation_status": "implemented_and_executed",
+  "full_track08_status": "in_progress_remaining_source_and_identification_requirements",
+  "causal_readiness": "not_estimable",
+  "effect": null,
+  "code_files": [
+    {
+      "path": "tools/intervention_history.py",
+      "byte_count": 29966,
+      "sha256": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4"
+    },
+    {
+      "path": "tests/test_intervention_history.py",
+      "byte_count": 14324,
+      "sha256": "8f2b65bd23ae24f9823e78016697a3ab9814d5f22687eaecbd3affd795394b8d"
+    },
+    {
+      "path": "docs/intervention-history.md",
+      "byte_count": 12719,
+      "sha256": "cbf53a9e5fa7f476d8bca52faa00c959cebdd3eccd17de5c7023b54e18708fbe"
+    }
+  ],
+  "inventory_qualification": {
+    "fnq": {
+      "directory": "/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-fnq-20261218",
+      "receipt_sha256": "1459b0378e63cab43d5d360eb14820a84c9ac364ad86ea517e1d0729b0cb45d8",
+      "offline_verified": true,
+      "format": "mbsp_descriptive_inventory_v1",
+      "scope": "fnq",
+      "selection": "State='QLD'",
+      "source_record_count": 258,
+      "regional_source_lga_selection": [
+        "Cairns",
+        "Cassowary Coast",
+        "Cook",
+        "Douglas",
+        "Hope Vale",
+        "Mareeba",
+        "Napranum",
+        "Northern Peninsula Area",
+        "Tablelands",
+        "Torres",
+        "Torres Strait Island",
+        "Weipa",
+        "Wujal Wujal",
+        "Yarrabah"
+      ],
+      "record_count": 31,
+      "excluded_from_region_count": 227,
+      "source_crs": "EPSG:4326",
+      "geometry_type": "Point",
+      "by_state": {
+        "QLD": 31
+      },
+      "by_administrative_status": {
+        "Complete": 29,
+        "In Progress": 2
+      },
+      "completion_date_nonempty_count": 31,
+      "actual_operational_dates_established": 0,
+      "untreated_controls_established": false,
+      "complete_network_inventory": false,
+      "source_licence": "CC-BY-4.0",
+      "terms_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+      "publisher_attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "use": "descriptive funded-programme inventory; no treatment assignment",
+      "regional_execution_evidence": null,
+      "by_source_lga": {
+        "Cairns": 3,
+        "Cassowary Coast": 2,
+        "Cook": 8,
+        "Douglas": 4,
+        "Mareeba": 6,
+        "Napranum": 1,
+        "Northern Peninsula Area": 1,
+        "Tablelands": 3,
+        "Torres": 1,
+        "Torres Strait Island": 1,
+        "Yarrabah": 1
+      },
+      "source_snapshots": [
+        {
+          "path": "layer.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=json",
+          "retrieved_at": "2026-12-18T07:12:16.929278+00:00",
+          "byte_count": 11155,
+          "sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307"
+        },
+        {
+          "path": "terms.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+          "retrieved_at": "2026-12-18T07:12:20.334308+00:00",
+          "byte_count": 3600,
+          "sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff"
+        },
+        {
+          "path": "count_before.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:12:24.983684+00:00",
+          "byte_count": 13,
+          "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a"
+        },
+        {
+          "path": "ids_before.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:12:29.358864+00:00",
+          "byte_count": 1139,
+          "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba"
+        },
+        {
+          "path": "features_before.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+          "retrieved_at": "2026-12-18T07:12:33.647282+00:00",
+          "byte_count": 138373,
+          "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+        },
+        {
+          "path": "features_after.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+          "retrieved_at": "2026-12-18T07:12:37.468416+00:00",
+          "byte_count": 138373,
+          "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+        },
+        {
+          "path": "ids_after.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:12:41.713083+00:00",
+          "byte_count": 1139,
+          "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba"
+        },
+        {
+          "path": "count_after.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:12:46.652240+00:00",
+          "byte_count": 13,
+          "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a"
+        }
+      ]
+    },
+    "national": {
+      "directory": "/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-national-20261218",
+      "receipt_sha256": "623d308150c36992e2f0f2579d6f95a4414677c6805237b651bd21c7e67bb856",
+      "offline_verified": true,
+      "format": "mbsp_descriptive_inventory_v1",
+      "scope": "national",
+      "selection": "1=1",
+      "source_record_count": 1338,
+      "regional_source_lga_selection": null,
+      "record_count": 1338,
+      "excluded_from_region_count": 0,
+      "source_crs": "EPSG:4326",
+      "geometry_type": "Point",
+      "by_state": {
+        "ACT": 3,
+        "NSW": 341,
+        "NT": 48,
+        "QLD": 258,
+        "SA": 92,
+        "TAS": 61,
+        "VIC": 205,
+        "WA": 330
+      },
+      "by_administrative_status": {
+        "Complete": 1206,
+        "In Progress": 92,
+        "On Hold": 40
+      },
+      "completion_date_nonempty_count": 1338,
+      "actual_operational_dates_established": 0,
+      "untreated_controls_established": false,
+      "complete_network_inventory": false,
+      "source_licence": "CC-BY-4.0",
+      "terms_url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+      "publisher_attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "use": "descriptive funded-programme inventory; no treatment assignment",
+      "regional_execution_evidence": {
+        "scope": "fnq",
+        "record_count": 31,
+        "receipt_sha256": "1459b0378e63cab43d5d360eb14820a84c9ac364ad86ea517e1d0729b0cb45d8"
+      },
+      "by_source_lga": "retained in local receipt",
+      "source_snapshots": [
+        {
+          "path": "layer.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=json",
+          "retrieved_at": "2026-12-18T07:13:01.860680+00:00",
+          "byte_count": 11155,
+          "sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307"
+        },
+        {
+          "path": "terms.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+          "retrieved_at": "2026-12-18T07:13:07.243318+00:00",
+          "byte_count": 3600,
+          "sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff"
+        },
+        {
+          "path": "count_before.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:13:10.997930+00:00",
+          "byte_count": 14,
+          "sha256": "a9909074fae1422d7a6e227a73c7ff04b888e7a0b8954eeb3367ede81437c794"
+        },
+        {
+          "path": "ids_before.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnIdsOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:13:15.368528+00:00",
+          "byte_count": 5629,
+          "sha256": "6b34d2dfc22a2ed4ef55f1decc2ae9f7c3c45467a5cd29f5dc58d40ea46ca538"
+        },
+        {
+          "path": "features_before.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+          "retrieved_at": "2026-12-18T07:13:23.294317+00:00",
+          "byte_count": 721703,
+          "sha256": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3"
+        },
+        {
+          "path": "features_after.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+          "retrieved_at": "2026-12-18T07:13:29.123081+00:00",
+          "byte_count": 721703,
+          "sha256": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3"
+        },
+        {
+          "path": "ids_after.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnIdsOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:13:33.122163+00:00",
+          "byte_count": 5629,
+          "sha256": "6b34d2dfc22a2ed4ef55f1decc2ae9f7c3c45467a5cd29f5dc58d40ea46ca538"
+        },
+        {
+          "path": "count_after.json",
+          "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+          "retrieved_at": "2026-12-18T07:13:37.325361+00:00",
+          "byte_count": 14,
+          "sha256": "a9909074fae1422d7a6e227a73c7ff04b888e7a0b8954eeb3367ede81437c794"
+        }
+      ]
+    }
+  },
+  "regional_national_consistency": {
+    "regional_first": true,
+    "qld_source_rows_each": 258,
+    "all_qld_attributes_and_geometry_equal": true,
+    "method": "Direct equality of sorted full Queensland feature arrays from independently captured regional and national source snapshots."
+  },
+  "history_qualification": {
+    "original_asset": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-mobile-coverage-2019.pdf",
+      "byte_count": 2941065,
+      "sha256": "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5"
+    },
+    "acquisition": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-acquisition.json",
+      "byte_count": 275,
+      "sha256": "229523da6587290bdf05272595d3814d462aca6db05af293d6dd795054357b0a"
+    },
+    "reviewed_ledger": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-history-ledger.json",
+      "byte_count": 15189,
+      "sha256": "3f1e2a9634dcc85760a8d749209c97b1d047ad4e97eaf8776f7e919d2422419f"
+    },
+    "assessment": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-history-assessment-v2.json",
+      "byte_count": 28984,
+      "sha256": "e670d47a1089d912c7d9716959723cbd1ffd2025b5032a41bd992b1eb60d4bfc"
+    },
+    "source_url": "https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf",
+    "terms_locator": "PDF page 2, copyright paragraph; same original asset SHA-256",
+    "permitted_use": "internal educational/noncommercial use; no unrestricted licence assigned",
+    "source_revision": "V2.1, 15 August 2019",
+    "claim_locator": "PDF pages 13-14, Table1 (printed pages11-12)",
+    "manual_review": "Original PDF text and document history inspected; exact source labels retained, no automatic identity matching.",
+    "claim_count": 30,
+    "counts_by_kind": {
+      "observed_not_operational": 5,
+      "operational_by": 22,
+      "untested": 3
+    },
+    "commissioning_intervals": 0,
+    "operational_upper_bounds": 22,
+    "control_areas_established": 0,
+    "complete_network_history": false,
+    "operational_upper_bound_exclusive": "2019-07-01",
+    "all_operational_lower_bounds": null,
+    "funded_site_identity_assignments": 0,
+    "scope_warning": "Historical Table1 cohort and current source-LGA inventory are distinct. Executive summary31sites versus Table1 30rows is retained as source inconsistency."
+  },
+  "outage_qualification": {
+    "original_asset": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/optus-outage-register.html",
+      "byte_count": 541386,
+      "sha256": "9c962b25c290ae4b2a25f621e7f52f19e1301a406715424163b05b3ae73edf30"
+    },
+    "acquisition": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/optus-acquisition.json",
+      "byte_count": 248,
+      "sha256": "f657669ebf77fe361d334e859b4092c5a9c5483347a805cd01ccaf72ceb06236"
+    },
+    "preview": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/optus-local-preview.json",
+      "byte_count": 10315,
+      "sha256": "6c4f5480e980b0173d2e2a906c4d81e09243a3453aa2fdd850e569b00e1417d6"
+    },
+    "source_url": "https://www.optus.com.au/living-network/service-status/national-outage-register",
+    "parsed_events": 5,
+    "register_total_displayed": 318,
+    "complete_register_acquired": false,
+    "rights_status": "resource reuse terms unresolved; local qualification preview only",
+    "analytical_admission": false,
+    "source_timezones_preserved": true,
+    "all_five_source_duration_fields_match_timestamp_arithmetic": true,
+    "mt_sheridan_duration_seconds": 106680,
+    "service_counts_not_summed_as_people": true,
+    "native_spatial_support": "provider-listed town/postcodes, no tower or household geometry",
+    "empirical_resilience_estimated": false
+  },
+  "hugging_face_discovery": {
+    "receipt": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/interventions/hugging-face-discovery.json",
+      "byte_count": 689,
+      "sha256": "5d0eb00fd8ee9702f973969f82593bd87cf6a469375c0778d8bdb9106ca34d56"
+    },
+    "queries": [
+      {
+        "query": "mobile black spot",
+        "limit": 5,
+        "returned_count": 0
+      },
+      {
+        "query": "Optus",
+        "limit": 5,
+        "returned_count": 0
+      }
+    ],
+    "limitation": "Bounded dataset-name searches, not an exhaustive availability proof."
+  },
+  "validation": [
+    {
+      "command": "python -I -B tests/test_intervention_history.py -v",
+      "passed": 23,
+      "failed": 0
+    },
+    {
+      "command": "python -m unittest discover -s tests -p 'test_mbsp_inventory_*.py' -q",
+      "passed": 45,
+      "failed": 0
+    },
+    {
+      "command": "verify_inventory for both captured directories with independently retained receipt hashes",
+      "result": "pass"
+    },
+    {
+      "command": "assess-history with pinned FNQROC ledger and source hashes",
+      "result": "30claims;22operational upper bounds;0commissioning intervals;0controls"
+    },
+    {
+      "command": "preview-optus with pinned original HTML SHA-256",
+      "result": "5of318 cards; no analytical admission"
+    }
+  ],
+  "resolved_integration_findings": [
+    "Isolated maintenance invocation originally could not import tools; tests now resolve repository root explicitly and all23pass with -I -B.",
+    "Existing MBSP verifier tests require unittest discovery; the direct module invocation imports a test helper differently. Normal discovery passes45tests without changing existing files."
+  ],
+  "source_access_findings": [
+    {
+      "source": "MBSP compound LGA IN query",
+      "result": "HTTP403",
+      "resolution": "Existing public State=QLD query succeeds; qualify full258record selection then filter local sourceLGA names. No authentication/permissions changed."
+    },
+    {
+      "source": "Cairns Council March2018 Goldsborough forecast minute PDF",
+      "url": "https://www.cairns.qld.gov.au/__data/assets/pdf_file/0010/239590/Clause-No-2_-Governance-Committee-21-March-2018.pdf",
+      "result": "HTTP403 for original PDF; web indexed text inspected only",
+      "admitted": false,
+      "meaning": "Forecast26May2018, never actual operational evidence."
+    }
+  ],
+  "remaining": [
+    "Source-backed commissioning events or two-sided service-start intervals; stable funded-site identities and complete network history, including reversals and withdrawals.",
+    "Exact native SA3 geography assignment and exposure support; the regional source-LGA inventory is not the six-SA3 health study boundary.",
+    "Provider-outage resource-specific permitted reuse, full intended release/CSV capture, source-rule version, revisions and reporting threshold qualification.",
+    "Predeclared outage/hazard matching, independent validation denominator and engineering dependencies before empirical continuity/resilience inference.",
+    "Defensible treatment/control assignment, parallel trends, spillovers, cluster support, population exposure and outcome windows before causal estimation."
+  ],
+  "independent_review": "Maintenance agent identified and verified isolated-run integration fix; substantive source/method review remains separate.",
+  "raw_data_published": false,
+  "row_level_derivatives_committed": false,
+  "credentials_or_paid_compute_used": false
+}

@@ -1,0 +1,92 @@
+{
+  "blocking_findings": [],
+  "date": "2026-12-18",
+  "format": "digitalequity.independent-interventions-review.v1",
+  "method_boundaries": {
+    "administrative_status_and_completion": "Never promoted to commissioning; actual operational dates remain zero in both current funded inventories.",
+    "claim_semantics": "Manual ledger is an explicit reviewed interpretation layer. Operational-interval label is not automatic proof; current real source has no such interval.",
+    "identity": "Unique source OBJECTID/MBSP_ID and stable ordered full features checked. Historical names are not automatically matched to funded-site IDs or health areas.",
+    "inventory_pagination": "1338 national records are below the fixed2000 limit. Independent count/ID inventories and two full feature responses agree; transfer-limit or larger-count responses fail rather than masquerading as complete pagination.",
+    "one_sided_bounds": "Operational-by provides only an upper bound; forecasts cannot create the unknown lower bound. Not operational, absent and untested sites never establish untreated geographic controls.",
+    "outage_denominators": "Five visible cards are not318acquired events or all failures; service counts remain separate, no uniquepeople or personhours inferred.",
+    "provider_outage_rights": "Resource-specific reuse unresolved; preview retains analytical_admission false and stays outsideGit. Reporting regulation is not treated as a redistribution licence.",
+    "regional_scope": "Source-LGA filter differs from six-SA3 health support; no polygon allocation or coverage footprint claimed.",
+    "timezones": "Explicit publisher offsets govern UTC conversion;29.38source duration checked as29h38m, not decimal hours."
+  },
+  "no_causal_effect_accepted": true,
+  "no_production_code_changed_by_reviewer": true,
+  "no_public_raw_data_release_approved": true,
+  "residual_dependencies": [
+    "Commissioning or valid two-sided service-start evidence, stable cross-source identity, reversals/withdrawals and complete relevant network history.",
+    "Native health-area exposure and defensible independent treated/control design.",
+    "Provider-outage resource-specific permissions, complete intended source release, revision/rule qualification and adequate event/observation denominator."
+  ],
+  "reviewed_files": [
+    {
+      "bytes": 29966,
+      "path": "tools/intervention_history.py",
+      "sha256": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4"
+    },
+    {
+      "bytes": 15761,
+      "path": "tools/acquire_mbsp_inventory.py",
+      "sha256": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+    },
+    {
+      "bytes": 14324,
+      "path": "tests/test_intervention_history.py",
+      "sha256": "8f2b65bd23ae24f9823e78016697a3ab9814d5f22687eaecbd3affd795394b8d"
+    },
+    {
+      "bytes": 12719,
+      "path": "docs/intervention-history.md",
+      "sha256": "cbf53a9e5fa7f476d8bca52faa00c959cebdd3eccd17de5c7023b54e18708fbe"
+    },
+    {
+      "bytes": 18795,
+      "path": "conductor/verification/continuation-20261218/interventions/execution.json",
+      "sha256": "e179b0d9619a5393f2d86ffaef569c5deda62583bddb8ee7cef1a339e686d013"
+    }
+  ],
+  "reviewer": "track09_health independent of Track08 implementation",
+  "status": "passed_bounded_scope",
+  "verification": [
+    {
+      "command": "python -B -m unittest discover -s tests -p test_intervention_history.py -v",
+      "failed": 0,
+      "passed": 23
+    },
+    {
+      "fnq_selected_count": 31,
+      "fnq_source_count": 258,
+      "method": "Offline verify_inventory against separately retained execution-receipt hashes and full raw response bytes",
+      "national_source_count": 1338,
+      "status": "passed"
+    },
+    {
+      "all_attributes_and_geometries_equal": true,
+      "method": "Direct comparison of national Queensland source-feature array with earlier complete Queensland regional source-feature array",
+      "rows_each": 258
+    },
+    {
+      "claims": 30,
+      "commissioning_intervals": 0,
+      "funded_site_id_assignments": 0,
+      "lower_bounds_all_unknown": true,
+      "method": "Pinned FNQROC ledger replay and independent inspection of PDF page2 copyright/revision and pages13-14 Table1, including layout-preserving operator columns",
+      "observed_not_operational": 5,
+      "operational_by": 22,
+      "status": "passed",
+      "untested": 3,
+      "upper_bound_exclusive": "2019-07-01"
+    },
+    {
+      "analytical_admission": false,
+      "complete_register_acquired": false,
+      "displayed_register_total": 318,
+      "method": "Pinned Optus HTML parser replay against retained preview; known timestamp/duration arithmetic tested independently",
+      "status": "passed",
+      "visible_cards": 5
+    }
+  ]
+}
