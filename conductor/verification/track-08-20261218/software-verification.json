@@ -1,0 +1,129 @@
+{
+  "format": "track08_software_verification_v1",
+  "command": "make verify PYTHON=/workspace/scratch/3ca90d633715/track08-runtime/bin/python VERIFY_PROFILES=\"automation continuation\" VERIFY_OUTPUT=/workspace/scratch/3ca90d633715/track08-evidence/verify-full-source-initial",
+  "receipt_path": "/dev/shm/digitalequity-track08-20261218/track08-evidence/verify-full-source-initial/verification-receipt.json",
+  "receipt_sha256": "1647d592bcbfbac8e7e1216dc4c77f4149bcc691b7031dee4a908e13497fdc73",
+  "manifest_sha256": "c918894a4d54e75e97aaa70c4b108c03b219e4c1995d181c6493caa8784e2dcb",
+  "result": "pass",
+  "checks": [
+    {
+      "evidence": "manifest.json",
+      "name": "source/identity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1579809960021521,
+      "evidence": "00-continuation-python-dependencies.log",
+      "name": "continuation/python-dependencies",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6159228180003993,
+      "evidence": "01-continuation-test_source_readiness.log",
+      "name": "continuation/test_source_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.27115150800091214,
+      "evidence": "02-continuation-test_intervention_history.log",
+      "name": "continuation/test_intervention_history",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.16658391899909475,
+      "evidence": "03-continuation-test_health_descriptive.log",
+      "name": "continuation/test_health_descriptive",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.08464912400086178,
+      "evidence": "04-continuation-test_regional_equity.log",
+      "name": "continuation/test_regional_equity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.07740406599987182,
+      "evidence": "05-continuation-test_seifa_reconciliation.log",
+      "name": "continuation/test_seifa_reconciliation",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.4620869800019136,
+      "evidence": "06-continuation-test_national_geography.log",
+      "name": "continuation/test_national_geography",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.518575547997898,
+      "evidence": "07-continuation-test_adii_lga.log",
+      "name": "continuation/test_adii_lga",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.06918115400185343,
+      "evidence": "08-continuation-test_track07_release.log",
+      "name": "continuation/test_track07_release",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.05795195699829492,
+      "evidence": "09-automation-source-contract.log",
+      "name": "automation/source-contract",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3512001910021354,
+      "evidence": "10-automation-test_maintenance_contract.log",
+      "name": "automation/test_maintenance_contract",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.1957481299978099,
+      "evidence": "11-automation-test_verification_harness.log",
+      "name": "automation/test_verification_harness",
+      "result": "pass"
+    },
+    {
+      "name": "source/unchanged",
+      "reason": "source identity is unchanged",
+      "result": "pass"
+    }
+  ],
+  "suite_test_counts": {
+    "01-continuation-test_source_readiness.log": 17,
+    "02-continuation-test_intervention_history.log": 56,
+    "03-continuation-test_health_descriptive.log": 20,
+    "04-continuation-test_regional_equity.log": 22,
+    "05-continuation-test_seifa_reconciliation.log": 16,
+    "06-continuation-test_national_geography.log": 21,
+    "07-continuation-test_adii_lga.log": 31,
+    "08-continuation-test_track07_release.log": 8,
+    "10-automation-test_maintenance_contract.log": 37,
+    "11-automation-test_verification_harness.log": 22
+  },
+  "total_tests": 250,
+  "reviewed_producer_sha256": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+  "reviewed_tests_sha256": "4016269406a1fcc4e92a4c873a726f5e14efb87a33e23c5cde40794c84a882a4",
+  "source_identity_note": "This precommit run verified the final producer/tests and then-current timing documentation. Final documentation/registry reconciliation is independently reviewed; exact receiving commits and hosted checks are inspected separately. The original manifest retains dirty working-tree identity.",
+  "legacy_replay": {
+    "date": "2026-12-18T11:16:17.223545+00:00",
+    "producer_sha256": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "legacy_history_byte_identical": true,
+    "history_output_sha256": "e670d47a1089d912c7d9716959723cbd1ffd2025b5032a41bd992b1eb60d4bfc",
+    "legacy_optus_byte_identical": true,
+    "optus_output_sha256": "6c4f5480e980b0173d2e2a906c4d81e09243a3453aa2fdd850e569b00e1417d6",
+    "legacy_claims": 30,
+    "legacy_optus_events": 5
+  },
+  "runtime_limits": [
+    "Local runtime has no Rust toolchain or estimator dependency; contracts/estimator run on hosted CI.",
+    "No native geospatial/runtime or causal qualification is asserted."
+  ],
+  "final_producer_history_replay": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/history-qualification/runs/20261218T111609.603588Z/qualification-receipt.json",
+    "sha256": "0d064f6b78c9cb0a76ad7e12ee3a0b35e7b7e86a8e8c9e930fb0110e5c514189",
+    "assertions": 27,
+    "passed": 27,
+    "output_sha256": "3b7f8ece1849f72169f7cd4dc68c58031a46752b0127c1df4b680307e1b19a2c"
+  }
+}

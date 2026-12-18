@@ -46,17 +46,21 @@ Prerequisites: TRACK-08-PR-2.
 
 Admit permitted provider outage records with native start/end, timezone, area and network scope; only validate scenarios against outages with compatible asset links and observation coverage.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded offline CSV qualification and explicit refusal states. Scenario validation remains gated by its required external evidence.
+- [!] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. Software and real-source quarantine checks pass; actual analytical admission remains blocked.
+- [x] Independently review the delivered qualifier, apply verified fixes and reconcile registry/receipts; retain source/scientific blockers below.
 
 
 ### Current acceptance — 18 December 2026
 
-**Outage analytical admission blocked.** Five visible Optus cards are retained as a preview, out of 318 displayed register entries. Full capture, per-resource reuse rights, revisions and compatible asset/observation support remain unresolved.
+**Outage analytical admission blocked after expanded source qualification.** Two identical complete Vodafone CSV responses contain seven records, all missing timezone labels. Four durations disagree with unzoned clocks; one publication date precedes its outage. The second response is cached. Research-copy permission is separate from unreviewed analytical-use/redistribution permission. Independent register completeness and compatible asset/observation support remain unresolved. The original Optus result remains a five-of-318 preview.
 
-Evidence: [current receipts](../../verification/continuation-20261218/interventions/).
+Evidence: [current execution and review](../../verification/track-08-20261218/), [blocker register](../../../docs/track-08-blockers.md), and immutable [original preview receipts](../../verification/continuation-20261218/interventions/).
+
+## Review and archive decision — 18 December 2026
+
+The user authorised implementation, blocker resolution, review, fixes and then archival. The bounded timing and outage qualification implementations pass independent review after fixes, with explicit verification receipts. The source and scientific gates above are still unmet, so the original track remains `in_progress` and PR-3 remains `blocked`. No acceptance requirement is deleted, deferred to a new track or re-labelled complete to make archival possible. Archive only after actual-source timing and permitted outage/scenario acceptance are verified.
 
 ## Compatibility and rollback
 

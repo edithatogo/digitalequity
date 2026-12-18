@@ -1,0 +1,267 @@
+{
+  "started_at": "2026-12-18T11:16:09.618069+00:00",
+  "finished_at": "2026-12-18T11:16:09.833758+00:00",
+  "cwd": "/workspace/scratch/3ca90d633715/digitalequity",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/3ca90d633715/digitalequity/tools/intervention_history.py",
+    "qualify-vodafone",
+    "--manifest",
+    "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/manifest.json",
+    "--manifest-sha256",
+    "aac1cc29c9ef32fce7f895be898b3be0ba2c6e4aeb99fdd06fb18202b3e24b15",
+    "--assets",
+    "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification",
+    "--output",
+    "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/run-20261218T111609.613815Z/qualification.json"
+  ],
+  "producer_before": {
+    "path": "/workspace/scratch/3ca90d633715/digitalequity/tools/intervention_history.py",
+    "byte_count": 58244,
+    "sha256": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "git_head": "3989e7e07441adf4c98ae8e098d28bcf691a7389",
+    "git_head_exit_code": 0
+  },
+  "producer_after": {
+    "path": "/workspace/scratch/3ca90d633715/digitalequity/tools/intervention_history.py",
+    "byte_count": 58244,
+    "sha256": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "git_head": "3989e7e07441adf4c98ae8e098d28bcf691a7389",
+    "git_head_exit_code": 0
+  },
+  "manifest_before": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/manifest.json",
+    "byte_count": 4277,
+    "sha256": "aac1cc29c9ef32fce7f895be898b3be0ba2c6e4aeb99fdd06fb18202b3e24b15"
+  },
+  "source_assets_before": [
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/vodafone_capture_1.csv",
+      "byte_count": 3114,
+      "sha256": "20ac9eb64ae331100a1522e7bd342889d385a7da578258cc752ac3da9d513aa9"
+    },
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/vodafone_capture_2.csv",
+      "byte_count": 3114,
+      "sha256": "20ac9eb64ae331100a1522e7bd342889d385a7da578258cc752ac3da9d513aa9"
+    },
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/vodafone_landing.html",
+      "byte_count": 82951,
+      "sha256": "799b0eb105dd93cbb5c0811d1326db06a2cea370ce5e41a467d09716f0d4ba8a"
+    },
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/vodafone_terms.html",
+      "byte_count": 107723,
+      "sha256": "a1706340b370086f99fafc7d8e3856e6edbab17cd050e063cd94759485d8f7a1"
+    },
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/reporting_standard.html",
+      "byte_count": 242492,
+      "sha256": "ead5593a0f9055928571dcfff79ddfcd1fe7ef6ae7eddf401ab5f2538cd6294a"
+    }
+  ],
+  "initial_failure_evidence_before": [
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/initial-failure/receipt.json",
+      "byte_count": 794,
+      "sha256": "90d4c96786fc7139320fce14a430f230f8398961f96e4a3497b0965eb2414310"
+    },
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/initial-failure/stderr.txt",
+      "byte_count": 99,
+      "sha256": "71dd5573d972c8d723956605198d6ebdd7eb86015d56501ab80af1831289bdec"
+    },
+    {
+      "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/initial-failure/stdout.txt",
+      "byte_count": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "exit_code": 0,
+  "stdout": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/run-20261218T111609.613815Z/stdout.txt",
+    "byte_count": 3377,
+    "sha256": "c4f30d1a98cfe5b15450bcb687fe3d181388b38d0e038e1e6cba3aebc9a35525"
+  },
+  "stderr": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/run-20261218T111609.613815Z/stderr.txt",
+    "byte_count": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "output": {
+    "path": "/workspace/scratch/3ca90d633715/track08-evidence/vodafone-qualification/run-20261218T111609.613815Z/qualification.json",
+    "byte_count": 19867,
+    "sha256": "bbc83bb688ef240e9903a8d7b9d6d1c83467ec3f621b5a05472564522adb18d2"
+  },
+  "assertion_count": 30,
+  "assertions_passed": 30,
+  "assertions_failed": 0,
+  "status": "passed",
+  "format": "track08_vodafone_execution_v1",
+  "full_external_receipt": {
+    "path": "/dev/shm/digitalequity-track08-20261218/track08-evidence/vodafone-qualification/run-20261218T111609.613815Z/receipt.json",
+    "sha256": "2987cd158df3dc55dbce960e04e72b4c2fabbfa5dacc0614e78c3f5999fe74cb"
+  },
+  "qualification": {
+    "parsed_events": 7,
+    "capture_bytes_stable": true,
+    "complete_http_responses_retained": true,
+    "independent_fresh_releases_established": false,
+    "independent_record_count": null,
+    "complete_register_acquired": null,
+    "qualified_records": 0,
+    "events_with_source_defects": 7,
+    "issue_counts": {
+      "missing_or_unrecognised_timezone": 7,
+      "publication_precedes_outage": 1,
+      "reported_duration_differs_from_naive_clocks": 4
+    },
+    "analytical_admission": false,
+    "scenario_validation": "not_estimable",
+    "rights": {
+      "research_copy": "permitted",
+      "analytical_use": "unreviewed",
+      "redistribution": "unreviewed",
+      "basis": "The retained Vodafone online terms, Trade Marks and Copyright, permit saving or printing a copy for own information and research, provided the reproduction is unmodified and carries the notice © 2020 TPG Telecom Ltd. on or near it. The original asset bytes are unchanged. This input does not establish permission for analytical transformation, broader reuse, or redistribution."
+    },
+    "limitations": [
+      "Equal response bytes may be cached; they do not establish two independent provider releases.",
+      "A full HTTP response does not establish complete register or outage-universe coverage.",
+      "Source-record qualification requires reviewed permission and consistent explicit timestamps.",
+      "Unzoned clock subtraction is diagnostic only, never elapsed time or an inferred timezone.",
+      "No records are repaired, no blank counts become zero, and overlapping service counts are not summed.",
+      "Provider towns and postcodes do not establish affected towers, households or population.",
+      "Scenario validation still requires compatible asset links and an independent observation protocol."
+    ]
+  },
+  "assertions": [
+    {
+      "name": "producer_exit_zero",
+      "passed": true
+    },
+    {
+      "name": "output_json_exists",
+      "passed": true
+    },
+    {
+      "name": "producer_unchanged_during_run",
+      "passed": true
+    },
+    {
+      "name": "manifest_unchanged_and_output_hash_bound",
+      "passed": true
+    },
+    {
+      "name": "source_files_match_declared_hashes_and_sizes",
+      "passed": true
+    },
+    {
+      "name": "source_files_unchanged_during_run",
+      "passed": true
+    },
+    {
+      "name": "initial_failure_evidence_preserved",
+      "passed": true
+    },
+    {
+      "name": "seven_expected_events",
+      "passed": true
+    },
+    {
+      "name": "all_seven_missing_timezone",
+      "passed": true
+    },
+    {
+      "name": "four_expected_duration_disagreements",
+      "passed": true
+    },
+    {
+      "name": "one_expected_publication_before_outage",
+      "passed": true
+    },
+    {
+      "name": "exact_issue_counts",
+      "passed": true
+    },
+    {
+      "name": "known_naive_clock_diagnostics",
+      "passed": true
+    },
+    {
+      "name": "reported_durations_preserved_separately",
+      "passed": true
+    },
+    {
+      "name": "no_inferred_utc_or_elapsed_duration",
+      "passed": true
+    },
+    {
+      "name": "zero_qualified_records",
+      "passed": true
+    },
+    {
+      "name": "no_analytical_admission",
+      "passed": true
+    },
+    {
+      "name": "scenario_not_estimable",
+      "passed": true
+    },
+    {
+      "name": "independent_count_and_register_completeness_unknown",
+      "passed": true
+    },
+    {
+      "name": "rights_dimensions_remain_separate_and_unreviewed",
+      "passed": true
+    },
+    {
+      "name": "cache_age_and_dates_retained",
+      "passed": true
+    },
+    {
+      "name": "retained_capture_and_context_descriptors",
+      "passed": true
+    },
+    {
+      "name": "identical_bytes_recorded_without_fresh_release_claim",
+      "passed": true
+    },
+    {
+      "name": "no_added_removed_or_changed_references",
+      "passed": true
+    },
+    {
+      "name": "all_native_source_fields_preserved",
+      "passed": true
+    },
+    {
+      "name": "vocus_energex_and_tpg_resolvers_preserved_exactly",
+      "passed": true
+    },
+    {
+      "name": "approximate_service_counts_remain_source_text",
+      "passed": true
+    },
+    {
+      "name": "premises_unavailability_not_converted_to_zero",
+      "passed": true
+    },
+    {
+      "name": "no_inferred_towers_households_or_people",
+      "passed": true
+    },
+    {
+      "name": "source_publication_and_rectification_dates_preserved",
+      "passed": true
+    }
+  ],
+  "reviewed_tests_sha256": "4016269406a1fcc4e92a4c873a726f5e14efb87a33e23c5cde40794c84a882a4",
+  "red_phase": {
+    "path": "/dev/shm/digitalequity-track08-20261218/track08-evidence/red-vodafone/receipt.json",
+    "sha256": "cbd6fe47c37be73123716d8300bc195636368c97b541b163e1510910b7ec2074"
+  },
+  "track_acceptance": "blocked for actual outage analytical admission; whole track remains in_progress"
+}

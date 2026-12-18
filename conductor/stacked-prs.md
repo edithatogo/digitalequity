@@ -85,8 +85,8 @@ Authorised on 18 December 2026. Tracks 07, 08 and 09 are independent initial wor
 | TRACK-07-PR-2 | FNQ support | TRACK-07-PR-1 | completed; [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
 | TRACK-07-PR-3 | National support | TRACK-07-PR-2 | blocked on audit and carrier inputs after public release verification, [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
 | TRACK-08-PR-1 | Inventory | TRACK-00, TRACK-04, TRACK-06 | completed; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
-| TRACK-08-PR-2 | Timing adjudication | TRACK-08-PR-1 | in_progress; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
-| TRACK-08-PR-3 | Outage validation | TRACK-08-PR-2 | blocked; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
+| TRACK-08-PR-2 | Timing adjudication | TRACK-08-PR-1 | in_progress (contract reviewed in #48; source timing incomplete); [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
+| TRACK-08-PR-3 | Outage validation | TRACK-08-PR-2 | blocked (qualifier reviewed; actual admission unresolved); [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
 | TRACK-09-PR-1 | Regional outcomes | TRACK-02, TRACK-06-MEDICARE | completed; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
 | TRACK-09-PR-2 | National description | TRACK-09-PR-1 | completed; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
 | TRACK-09-PR-3 | Facilities and workforce | TRACK-09-PR-2 | planned; [bounded acceptance](./tracks/track_09_health_atlas_20261218/plan.md) |
