@@ -27,7 +27,7 @@ C = V + "continuation-20261218/"
 MIN_PRE, MIN_POST = 3, 2
 PINS = {
     V + "track-08-20261218/intervention-windows.json":
-        "c9971983ca746e053dc21410448da1cc5bebbbdaba62b6ad226412307ec422b4",
+        "4b5288c90aa8c85f7009edde42f8727af3023c568d237241668adfe1da703a11",
     C + "description/health-irsd-overlap.json":
         "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4",
     "conductor/protocols/continuation-20261218-study-readiness.json":

@@ -36,7 +36,7 @@
     "conductor/protocols/continuation-20261218-study-readiness.json": "9271707b6a92d197da7e648bb95c8fc4b3f1cb2234c9201023edb80f4964ae21",
     "conductor/verification/continuation-20261218/description/health-irsd-overlap.json": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4",
     "conductor/verification/continuation-20261218/readiness/execution.json": "932bc028df189d958e440c0a688ea8c9463136aaf93b3b9c2f724e156969d40d",
-    "conductor/verification/track-08-20261218/intervention-windows.json": "c9971983ca746e053dc21410448da1cc5bebbbdaba62b6ad226412307ec422b4"
+    "conductor/verification/track-08-20261218/intervention-windows.json": "4b5288c90aa8c85f7009edde42f8727af3023c568d237241668adfe1da703a11"
   },
   "limits": [
     "An upper bound alone cannot locate first service within a financial year.",
@@ -137,7 +137,7 @@
   "qaly_gain": null,
   "schema_version": "0.1.0-draft",
   "study_id": "fnq-mobile-intervention-health-economics-v1",
-  "tool_sha256": "8b009da1292d8610780ec98411e303afa3c8d5ec5c7c80630e8c01850949802c",
+  "tool_sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4",
   "upper_bound_only": 12,
   "upper_exclusive": "2019-07-01"
 }
