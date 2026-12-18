@@ -49,6 +49,7 @@ CONTINUATION_TESTS = (
     "test_medicare_ucc.py",
     "test_health_irsd_overlap.py",
     "test_study_calendar.py",
+    "test_jasper_water.py",
     "test_mobile_audit_support.py", "test_continuation_registry.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory

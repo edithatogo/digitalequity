@@ -54,3 +54,13 @@ Run regional exposure and sensitivity analyses with complete supported populatio
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Reject Boolean catalogue counts, incomplete scene identifiers and disagreement on eligibility between search windows in `tools/jasper_water.py`. Medium risk of accepting invalid observations. (6b244f6)
+
+### Review report — 18 December 2026
+
+The [Jasper check](../../verification/continuation-20261218/hazards/jasper/qualification.json) passed 13 unit and two native tests after 31 failing subcases and one error. No matching Landsat water scenes covered the selected rainfall dates. Two readers agreed across six later rasters. Each of three control pairs had zero shared usable cells out of 654,718 centres.
+
+Keep open for observable event and baseline support and remaining hazard products. Missing imagery cannot establish a dry site, an outage or a resilience effect. The Bureau chronology was readable online but direct retrieval returned 403.
