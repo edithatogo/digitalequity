@@ -1,0 +1,175 @@
+#!/usr/bin/env python3
+"""Check the bounded maintenance adoption; never acquire or export research data.
+
+This is a narrow source-policy checker, not a YAML parser or security scanner.
+GitHub remains the authority for workflow syntax and actual hosted execution.
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+
+CONFIG_PATH = ".github/repository-standards.json"
+PIN = re.compile(r"[0-9a-f]{40}\Z")
+USE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", re.MULTILINE)
+READ_ONLY = re.compile(r"^permissions:\s*\n[ \t]+contents:[ \t]+read[ \t]*$", re.MULTILINE)
+FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
+
+
+def read_regular(root: Path, relative: str) -> tuple[str, str]:
+    """Read a regular project file without following a path component symlink."""
+    current = root
+    parts = Path(relative).parts
+    if not parts or Path(relative).is_absolute() or ".." in parts:
+        raise ValueError("invalid relative project path")
+    for part in parts:
+        current = current / part
+        if current.is_symlink():
+            raise ValueError(f"symlink not admitted: {relative}")
+    if not current.is_file():
+        raise ValueError(f"missing regular file: {relative}")
+    if current.stat().st_size > 1024 * 1024:
+        raise ValueError(f"oversized policy input: {relative}")
+    raw = current.read_bytes()
+    return raw.decode("utf-8"), hashlib.sha256(raw).hexdigest()
+
+
+def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
+    root = root.resolve()
+    failures: list[str] = []
+    hashes: dict[str, str] = {}
+    expected_revision = None
+    try:
+        text, hashes[CONFIG_PATH] = read_regular(root, CONFIG_PATH)
+        config = json.loads(text)
+        if not isinstance(config, dict):
+            raise ValueError("maintenance configuration must be an object")
+        if type(config.get("schema_version")) is not int or config.get("schema_version") != 1 or config.get("repository") != "edithatogo/digitalequity":
+            failures.append("maintenance configuration identity/version mismatch")
+        upstream = config["upstream"]
+        if not isinstance(upstream, dict):
+            raise ValueError("upstream must be an object")
+        expected_revision = upstream.get("revision")
+        if upstream["repository"] != "edithatogo/repository-standards" or not isinstance(expected_revision, str) or not PIN.fullmatch(expected_revision):
+            failures.append("standards revision must identify one immutable reviewed commit")
+        if upstream.get("component") != ".github/workflows/rust-audit.yml":
+            failures.append("unreviewed repository-standards component")
+        if config.get("dependency_provider") != "renovate":
+            failures.append("existing Renovate provider must be retained")
+        for key in ("automatic_merge", "research_data_upload", "paid_compute", "new_credentials"):
+            if config.get(key) is not False:
+                failures.append(f"unadmitted maintenance capability: {key}")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"maintenance configuration invalid: {exc}")
+
+    workflow_dir = root / ".github/workflows"
+    workflows = sorted(set(workflow_dir.glob("*.yml")) | set(workflow_dir.glob("*.yaml")))
+    if not workflows:
+        failures.append("no workflow source found")
+    standards_calls = []
+    action_count = 0
+    for path in workflows:
+        relative = path.relative_to(root).as_posix()
+        try:
+            text, hashes[relative] = read_regular(root, relative)
+        except (OSError, ValueError) as exc:
+            failures.append(str(exc))
+            continue
+        if not READ_ONLY.search(text):
+            failures.append(f"{relative}: explicit contents-read default required")
+        if re.search(r"^[ \t]*permissions:[ \t]*[^ \t\r\n#]", text, re.MULTILINE):
+            failures.append(f"{relative}: inline permissions are outside this checker's admitted syntax")
+        if re.search(r"^\s*(?:pull_request_target:|workflow_run:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
+            failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
+        if re.search(r"^[ \t]*[A-Za-z_-]+:[ \t]*['\"]?(?:write|write-all)['\"]?[ \t]*(?:#.*)?$", text, re.MULTILINE):
+            failures.append(f"{relative}: write permission is outside this adoption")
+        for reference in USE.findall(text):
+            action_count += 1
+            # No dynamic/local/Docker action admission is claimed by this checker.
+            if "@" not in reference or not PIN.fullmatch(reference.rsplit("@", 1)[1]):
+                failures.append(f"{relative}: action/workflow must have a full commit pin: {reference}")
+            if reference.startswith("edithatogo/repository-standards/.github/workflows/rust-audit.yml@"):
+                standards_calls.append(reference.rsplit("@", 1)[1])
+        if "actions/checkout@" in text and "persist-credentials: false" not in text:
+            failures.append(f"{relative}: checkout credentials must not persist")
+    if len(standards_calls) != 1:
+        failures.append("exactly one reviewed Rust advisory caller is required")
+    if standards_calls != [expected_revision]:
+        failures.append("Rust advisory caller and recorded standards revision disagree")
+
+    try:
+        renovate, hashes["renovate.json"] = read_regular(root, "renovate.json")
+        parsed = json.loads(renovate)
+        if not isinstance(parsed, dict) or not isinstance(parsed.get("extends"), list):
+            raise ValueError("Renovate configuration requires an extends list")
+        if not any(ref in {"github>edithatogo/renovate-config", "local>edithatogo/renovate-config"}
+                   for ref in parsed.get("extends", [])):
+            failures.append("existing central Renovate preset absent")
+    except (OSError, ValueError, TypeError) as exc:
+        failures.append(f"Renovate configuration unreadable: {exc}")
+
+    if tracked_paths is None:
+        result = subprocess.run(["git", "ls-files", "-z"], cwd=root, capture_output=True, check=False)
+        if result.returncode:
+            failures.append("tracked-file inventory unavailable")
+            tracked_paths = []
+        else:
+            tracked_paths = [p for p in result.stdout.decode("utf-8").split("\0") if p]
+    for relative in tracked_paths:
+        parts = Path(relative).parts
+        if not parts:
+            continue
+        if parts[0] in FORBIDDEN_TRACKED_ROOTS or parts[-1] in {"runtime.local.json", ".env"}:
+            failures.append(f"local-only source/runtime material is tracked: {relative}")
+
+    licence_paths = [p for p in ("LICENSE", "LICENCE", "COPYING", "LICENSE.md", "LICENSE.txt")
+                     if (root / p).is_file() and not (root / p).is_symlink()]
+    return {
+        "schema_version": 1,
+        "repository": "edithatogo/digitalequity",
+        "status": "pass" if not failures else "fail",
+        "scope": "maintenance source contracts only",
+        "workflow_count": len(workflows),
+        "action_or_workflow_references": action_count,
+        "source_sha256": hashes,
+        "failures": failures,
+        "open_gates": {
+            "repository_licence": "present_not_legally_assessed" if licence_paths else "owner_decision_required",
+            "full_community_gate": "not_installed_pending_licence_and_effective_defaults_qualification",
+            "required_check_enforcement": "not_observed_by_this_check",
+            "native_spatial_runtime": "separate_qualification_required",
+            "hosted_execution": "not_established_by_source_check",
+            "natural_schedule_recurrence": "not_established_by_source_check",
+        },
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--repository", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    receipt = inspect(args.repository)
+    encoded = json.dumps(receipt, indent=2, sort_keys=True) + "\n"
+    if args.output:
+        if args.output.resolve().is_relative_to(args.repository.resolve()):
+            parser.error("write receipts outside the source repository")
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            with args.output.open("x", encoding="utf-8") as target:
+                target.write(encoded)
+        except FileExistsError:
+            parser.error("receipt already exists; refusing to overwrite evidence")
+    print(encoded, end="")
+    return 0 if receipt["status"] == "pass" else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,47 @@
+{
+  "checks": [
+    {
+      "command": "python -I -B tests/test_source_readiness.py -v",
+      "status": "passed",
+      "tests": 14
+    },
+    {
+      "command": "python -I -B tests/test_intervention_history.py -v",
+      "status": "passed",
+      "tests": 23
+    },
+    {
+      "command": "python -I -B tests/test_health_descriptive.py -v",
+      "status": "passed",
+      "tests": 18
+    },
+    {
+      "command": "python -I -B tests/test_regional_equity.py -v",
+      "status": "passed",
+      "tests": 21
+    }
+  ],
+  "date": "2026-12-18",
+  "limitations": [
+    "Does not execute online dependency installation or Rust advisory audit.",
+    "Does not establish a hosted GitHub run, native runtime or source-data empirical acceptance.",
+    "Concurrent later changes require verification at their final committed source identity."
+  ],
+  "resolved_integration_issue": "Intervention test suite now imports repository modules through an explicit path and passes with Python -I.",
+  "schema_version": "1.0.0",
+  "scope": "exact local isolated-Python test invocations used by continuation CI",
+  "source_sha256": {
+    ".github/workflows/repository-maintenance.yml": "c9d884c69b3a658cce953798e0d2ea3c06f044da45147db5b2968db4af52370a",
+    "requirements-description.txt": "96d643635f982568533592ca30c89be94cb5a6e0dbecb18cfb846f759e5f09c8",
+    "tests/test_health_descriptive.py": "a38febe25a5b01908e175e43126bd08a80fada858c64aeb0027a4aac53b26776",
+    "tests/test_intervention_history.py": "8f2b65bd23ae24f9823e78016697a3ab9814d5f22687eaecbd3affd795394b8d",
+    "tests/test_regional_equity.py": "1f8ca9ea51be3dc3228db55847df422848d1c3fb238480f779a6443d95ad7467",
+    "tests/test_source_readiness.py": "ef08b198770491b0daaceab932d6c9ec25c6728f78474fa1381677da0950ff8c",
+    "tools/health_descriptive.py": "a783500ac9b43a467941cf37e3409ba86354201b641a97fc5216bc20ac7a46f8",
+    "tools/intervention_history.py": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4",
+    "tools/regional_equity.py": "df68043a3ff65747d7aaa9537a06b23b76240ed909b2ee909931deef0b74d15a",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "status": "passed",
+  "tests": 76
+}

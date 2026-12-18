@@ -1,0 +1,24 @@
+{
+  "action_or_workflow_references": 12,
+  "failures": [],
+  "open_gates": {
+    "full_community_gate": "not_installed_pending_licence_and_effective_defaults_qualification",
+    "hosted_execution": "not_established_by_source_check",
+    "native_spatial_runtime": "separate_qualification_required",
+    "natural_schedule_recurrence": "not_established_by_source_check",
+    "repository_licence": "owner_decision_required",
+    "required_check_enforcement": "not_observed_by_this_check"
+  },
+  "repository": "edithatogo/digitalequity",
+  "schema_version": 1,
+  "scope": "maintenance source contracts only",
+  "source_sha256": {
+    ".github/repository-standards.json": "7c99263e1d4c5f24d688b4360e8ff1a3aa0b78b8f9369ae399fc630f77ebcac1",
+    ".github/workflows/contracts.yml": "d4e52049ef4479c8fc5506b60f52619417823f404e23d80298ecdd6c793e8600",
+    ".github/workflows/outcomes-estimator.yml": "f547c457b442837d44b5681b7c12d835758113bd5afc43c32a29457d9bc7e47d",
+    ".github/workflows/repository-maintenance.yml": "c9d884c69b3a658cce953798e0d2ea3c06f044da45147db5b2968db4af52370a",
+    "renovate.json": "6925848b716498967c9b567dab6249270ec8c084edac7223836ae37b691df01d"
+  },
+  "status": "pass",
+  "workflow_count": 3
+}
