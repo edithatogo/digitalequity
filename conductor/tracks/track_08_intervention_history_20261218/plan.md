@@ -65,3 +65,13 @@ The user authorised implementation, blocker resolution, review, fixes and then a
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Require reconciled claim counts, literal pass status and unique, complete timing membership by site, operator and service in `tools/intervention_windows.py`. High risk of incorrect attribution. (c7a3818)
+
+### Review report — 18 December 2026
+
+Nine tests passed after rejecting impossible counts and cross-service matches. Two offline replays preserved 12 upper bounds and 17 unknown groups. The [Cape Tribulation challenge](../../verification/track-08-20261218/cape-tribulation-challenge.json) matched the Optus ID in both government captures, excluded the nearby Telstra record and preserved the difference between an operator report and an administrative month (efc6b9f).
+
+Keep open. The announcement and programme table come from one operator. Neither independent first-service evidence, a control population nor a permitted outage scenario follows from this match.
