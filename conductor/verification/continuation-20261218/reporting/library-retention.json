@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "status": "saved",
+  "date": "2026-12-18",
+  "scope": "Private Library retention verified by successful create receipts; no public dataset release",
+  "files": [
+    {
+      "name": "digitalequity-executed-evidence-2026-12-18.zip",
+      "bytes": 42059680,
+      "sha256": "bd55c538de11cc97e85b1bff533795b61c8762823f013497f09e385db2a8fd28"
+    },
+    {
+      "name": "digitalequity-evidence-manifest-2026-12-18.json",
+      "sha256": "77b3ddf8b8bcd4ae8991ca13b04b6639c7631f64e4e4ddddcdee1ce7903185a0"
+    }
+  ],
+  "identity_metadata": "Applied and verified on original local files",
+  "private_library_ids": "Retained in owner workspace; not published in repository"
+}

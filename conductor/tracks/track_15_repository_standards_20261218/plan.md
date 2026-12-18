@@ -1,0 +1,61 @@
+# TRACK-15 implementation plan
+
+Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice owns one concrete contract and retains independent evidence. Mark only executed and verified work complete.
+
+## TRACK-15-PR-1 — Standards integration
+
+Prerequisites: .
+
+Pin applicable edithatogo/repository-standards reusable workflows to an exact reviewed SHA, least permissions, and retain the existing numerical/contract CI.
+
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Pinned maintenance integration implemented and hosted checks passed.** Least-permission workflow uses reviewed immutable central Rust-audit SHA, retains current CI/Renovate and introduces no automatic merge service. Source contract and 21 refusal tests pass. Hosted source-contract, continuation-contracts and Rust advisory jobs, plus existing contracts and estimator, passed at main commit059643c63e38c46609d17de009108512943fd36d.
+
+Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
+
+## TRACK-15-PR-2 — Continuation checks
+
+Prerequisites: TRACK-15-PR-1.
+
+Validate new adapters, track dependencies, receipts and source-contract invariants without downloading real data or invoking paid compute during routine CI.
+
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Continuation CI implementation verified locally and in GitHub.** The workflow explicitly runs source, intervention, health and profile tests with isolated Python and hashed workbook dependencies. The actual hosted continuation-contracts job passed. Repository-wide final delivery checks are recorded separately.
+
+Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
+
+## TRACK-15-PR-3 — Distribution
+
+Prerequisites: TRACK-15-PR-2.
+
+Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.
+
+- [ ] Define/check source, method and failure invariants with meaningful fixtures.
+- [ ] Implement bounded source/analysis contract and explicit refusal states.
+- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+
+
+### Current acceptance — 18 December 2026
+
+**Distribution qualification remains planned.** Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.
+
+Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
+
+## Compatibility and rollback
+
+Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.

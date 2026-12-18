@@ -1,0 +1,40 @@
+{
+  "track_id": "track_15_repository_standards_20261218",
+  "display_id": "TRACK-15",
+  "type": "chore",
+  "status": "in_progress",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Repository standards and distribution automation",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [],
+  "source_dependencies": [
+    "DUCKDB_SPATIAL",
+    "GEOPARQUET11",
+    "REPOSITORY_STANDARDS_PINNED"
+  ],
+  "follow_on_ids": [
+    "T00: maintenance and additional-platform qualification"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "No mutable third-party action references, Qodo, duplicate integrator or automated merge/security bypass.",
+    "Existing contract and estimator CI continue to pass.",
+    "Required checks and exact PR head are observed before merge.",
+    "Dependency/community controls requiring unavailable owner choices are recorded honestly."
+  ],
+  "active_slices": [],
+  "completed_slices": [
+    "TRACK-15-PR-1",
+    "TRACK-15-PR-2"
+  ],
+  "blocked_slices": [],
+  "remaining_work": [
+    "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.",
+    "Observe a natural scheduled run; owner code-licence choice and effective required-check/community enforcement remain open."
+  ],
+  "verification_directory": "verification/continuation-20261218/maintenance/"
+}

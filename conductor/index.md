@@ -1,6 +1,6 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–06, source extensions, offline inventory verification and bounded Medicare source admission reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 16 December 2026, Australia/Brisbane.
+Status: **TRACK-00–06, source extensions, offline inventory verification and bounded Medicare source admission reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 18 December 2026, Australia/Brisbane. Tracks 07–15 are defined under the [continuation authority](./continuation-authorization-20261218.json); 07–10, 14 and 15 are active, 11 is evidence-blocked, and 12–13 retain planned empirical work.
 
 ## Definition
 
@@ -124,3 +124,9 @@ The [Track 06 formal review](../docs/reviews/track-06-archive-review.md), [revie
 ## Completed Medicare source admission
 
 [AIHW PHC19 GP outcome admission](./archive/track_06_medicare_admission_20261216/index.md) is complete, independently reviewed and archived. All 39 native checks pass, including eight public checks; the accepted import contains eight observations matched to twelve original cells. [Completion evidence](./verification/track-06-medicare/completion.json) retains the separate receiving boundary. Telehealth modalities, later analytical designs and causal identification remain separate follow-ons.
+
+## Regional-first substantive continuation
+
+The [current registry](./tracks.md) and [machine-readable dependency plan](./architecture-plan.json) define Tracks 07–15 with explicit sources, acceptance criteria and inherited follow-ons. National descriptive work is independent of causal identification; empirical effect and economic estimates remain evidence-gated.
+
+The [current findings](../docs/continuation-20261218.md), [health methods](../docs/health-descriptive.md), [regional profile replay](../docs/regional-equity.md) and [telecom history](../docs/intervention-history.md) document executed regional and national work. [Study readiness](./verification/continuation-20261218/readiness/execution.json) retains null causal/economic estimates. Final source, output and independent-review receipts are under [continuation verification](./verification/continuation-20261218/).

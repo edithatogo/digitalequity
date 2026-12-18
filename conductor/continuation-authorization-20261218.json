@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-18",
+  "repository": "edithatogo/digitalequity",
+  "authority": "User instructions in the active conversation",
+  "requested_work": [
+    "Complete outstanding substantive work inherited from Tracks00–06",
+    "Define Tracks07–15 with explicit source dependencies and acceptance criteria",
+    "Parallelize07/08/09 and prefer freely accessible legally reusable data",
+    "Extend FNQ analysis before national execution",
+    "Produce national descriptive work independently of causal feasibility",
+    "Implement causal/economic studies only when evidence supports them",
+    "Roll out repository-standards automation in parallel"
+  ],
+  "delivery": "Focused code and documentation changes to the supplied repository; verified branches/PRs use existing repository delivery authority. Research-source assets and row outputs remain outside Git.",
+  "constraints": [
+    "No new spend or credentials",
+    "No security bypass or force push",
+    "No public source-data upload or manuscript submission",
+    "No invented scientific approvals or data licences"
+  ]
+}

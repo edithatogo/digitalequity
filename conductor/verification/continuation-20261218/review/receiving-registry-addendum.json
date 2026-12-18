@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "reviewer": "root integrator",
+  "scope": "Narrow registry reconciliation after observed hosted maintenance and private evidence retention; not a new independent scientific review",
+  "checks": [
+    "nine track metadata/DAG status pairs agree",
+    "completed slice arrays agree with actual phase states",
+    "all source IDs resolve",
+    "all source/spec/plan/verification paths exist",
+    "historical10tracks/37slices unchanged",
+    "27 continuation phases retained"
+  ],
+  "phase15_completed": [
+    "TRACK-15-PR-1",
+    "TRACK-15-PR-2"
+  ],
+  "phase14_completed": [
+    "TRACK-14-PR-1",
+    "TRACK-14-PR-2"
+  ],
+  "full_tracks_remain_open": true,
+  "evidence": [
+    "../maintenance/receiving-execution.json",
+    "../reporting/library-retention.json",
+    "final-registry-review.json",
+    "final-registry-delivery-addendum.json"
+  ],
+  "files_sha256": {
+    "conductor/architecture-plan.json": "285a4cebbbcb6be66e96579255ce2a65a067f370b1274c7f71cc75d4bf275f41",
+    "conductor/stacked-prs.md": "bdcd2554d9a9bcb64dc9e3b45ed98f2c7b1674774efca043562671e7bfc24755",
+    "conductor/tracks/track_15_repository_standards_20261218/metadata.json": "1780df714b4f410a9e10e872dc7fbff92b5c27eb87c11c9fe081f32c79e22002",
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md": "94dbd0fd0f4b80b3a0b49c0a567cb3ad4e68877e64af830cb86078fb5eb4050b",
+    "docs/repository-maintenance.md": "806e5417196257285cf30a86ab5dd21461481abf283ba60790b5b3390fc7c37a",
+    "docs/continuation-20261218.md": "4af8499a8c753e4aeb2910c8d625d48f17c039ff8283f44da8cb18ec2d7093bb"
+  }
+}

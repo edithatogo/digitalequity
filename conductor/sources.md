@@ -1,6 +1,10 @@
 # Source register
 
-**98 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+**104 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+
+Historical source-entry qualifications and receipts remain unchanged. The dated
+18 December continuation below records the later descriptive work separately;
+it does not turn an earlier bounded native import into a national native admission.
 
 Track 02 adds **20 acquired original data objects** and **two prepared analytical derivatives**, counted separately:
 
@@ -103,6 +107,153 @@ archive, Health.gov MBS workbooks, a complete telehealth-modality cross-tab or a
 GP panel/report. The existing PPH result remains **`not_estimable`**, with fourteen
 unknown exposures per category and zero causal estimates. Broader T06-F01–F05
 remain open.
+
+## Continuation source evidence — 18 December 2026
+
+The [frozen source lock](./protocols/continuation-20261218-source-lock.json)
+remains unchanged at SHA256
+`5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd`.
+It adds exact IDs **ABS_SEIFA_SA3_2021**, **ABS_TERMS** and **ADII_2025**.
+The register also adds **FNQROC_MOBILE_2019** for restricted local historical
+evidence and **REPOSITORY_STANDARDS_PINNED** for the reviewed immutable automation
+source. These IDs do not imply that every original track acceptance requirement
+is complete.
+
+### Scoped input accounting
+
+The machine-readable `continuation_20261218.selected_input_artifacts` lists
+**nine exact input artifacts** with paths, sizes, hashes, roles and provenance:
+
+| Explicit input artifact | Role in this continuation |
+|---|---|
+| ABS SEIFA2021 SA3 population-distribution workbook | Frozen descriptive source |
+| ABS copyright HTML | Supporting terms snapshot |
+| ADII2025 remediated report PDF | Frozen descriptive source, published geographic context only |
+| Existing HPF76 original ZIP | Recovered, previously admitted source reused for wider descriptions |
+| Existing PHC19 original ZIP | Recovered, previously admitted source reused for wider descriptions |
+| MBSP regional `features_before.json` | Full current Queensland selection before the declared LGA filter |
+| MBSP national `features_before.json` | Full bounded current funded-programme selection |
+| FNQROC2019 report PDF | Restricted local historical evidence |
+| Optus rendered-register HTML | Unadmitted local preview |
+
+This is **six descriptive inputs, one supporting terms snapshot, one restricted
+history input and one unadmitted preview**. It is neither a cumulative analytical
+asset count nor a count of newly acquired source families. Repeated MBSP
+verification responses, other metadata/terms, discovery-only downloads,
+derivatives and Hub candidates are excluded from this explicitly scoped list.
+The historical `analytical_assets_acquired=14` and all previous counting bases
+are preserved. Full acquisition receipts retain every supporting response.
+
+### Expanded health and socioeconomic descriptions
+
+The exact HPF76 and PHC19 bytes now support a six-SA3 FNQ description followed by
+national execution across **340 actual ASGS2021 SA3s in each release**. There are
+**5,782 selected source cells regionally** and **292,922 nationally**. PPH retains
+five overlapping categories, seven years, five demographic strata and four
+measures. Medicare retains GP, allied-health and specialist Level 1 totals,
+two years, seven demographic strata and three measures. The separately published
+national and inequality-group cells retain their own support. All original
+values, suppression flags, source-record identities and periods remain traceable.
+
+HPF76's six `004-01`–`004-06` groups are tagged `SA3` by the publisher but are
+explicitly kept as aggregate groups. They do not become native SA3s or independent
+regions. Standardised rates are not averaged into regional rates, categories are
+not summed, and missing values are not reconstructed. There is no admitted
+complete video/phone/in-person series. See the [health source
+qualification](./verification/continuation-20261218/health/qualification.json),
+[FNQ execution](./verification/continuation-20261218/health/fnq-execution.json),
+[national execution](./verification/continuation-20261218/health/national-execution.json)
+and [independent national source check](./verification/continuation-20261218/health/national-independent-check.json).
+
+The locked ABS workbook supplies native population distributions of SA1 IRSD
+scores within SA3s, retaining unscored population. The integrated descriptions
+contain 24 latest health-SEIFA profiles in FNQ and 1,360 nationally. The
+[independent final profile review](./verification/continuation-20261218/review/final-profile-review.json)
+confirms that **43 source-missing national health cells remain missing**. Three
+exact reviewed truncated-name pairs retain both source names; no general fuzzy
+match is allowed. The national source-area population differs from the separately
+published Australia total by 52,913 people. This difference is reported in
+unscored/excluded population without an invented explanation.
+
+ADII2025 supplies **11 published geographic groups by four scores** from Figure 1:
+eight states/territories, Australia, capital cities and rest of Australia. It
+provides separate geographic context. **No FNQ, SA3, SA1 or LGA ADII estimate is
+admitted or allocated.** The collection period is 2024 and publication is 2025.
+The ADII non-commercial/share-alike conditions remain separate from ABS terms.
+
+The descriptive supplements are not new native `dhe` admissions or causal/economic
+studies. Full national Mesh Block/geographic completeness, population allocation,
+standardised carrier coverage and local digital-inclusion data remain separate
+requirements. The earlier Track 00–06 source qualifications above and below
+retain their accepted scope.
+
+### Programme history and outage boundaries
+
+The [intervention execution receipt](./verification/continuation-20261218/interventions/execution.json)
+records regional acquisition before national acquisition. The complete
+258-record Queensland source yields **31 records under the declared source-LGA
+filter**; national capture yields **1,338 funded-programme records**. Counts,
+identities and two complete feature snapshots agree, and all Queensland source
+features match across the two captures. Current funded-programme membership is
+not a full mobile-network history. Administrative status and completion fields
+never establish operational onset or untreated controls. The LGA filter is not
+the six-SA3 health boundary.
+
+The FNQROC report contributes 30 historical observations: 22 operational-by,
+five not operational and three untested. The 22 positive observations support
+only an upper bound before 1 July 2019, with unknown lower bounds. No commissioning
+interval or automatic funded-site identity is established. Its copyright permits
+specified internal/educational/non-commercial use; no unrestricted licence is
+assigned. The [independent review](./verification/continuation-20261218/review/interventions-review.json)
+checks the original report, operator columns and timing interpretations.
+
+The Optus preview retains **five rendered cards out of 318 displayed entries**.
+Full pagination/CSV and resource-specific reuse are unqualified, so analytical
+admission remains false. Provider service counts are not unique people; the
+preview supplies no household/tower footprint, outage universe or resilience
+estimate. The existing `OPTUS_OUTAGE_REGISTER` entry has a dated continuation
+note without changing its historical metadata-only assessment.
+
+### Discovery, blocked source and automation
+
+Hugging Face candidate discovery inspected immutable revisions
+`05342df7dd2f92fe6e85e28e8add9bf3f43d0389` of
+[edithatogo/australian-mbs-utilisation-archive](https://huggingface.co/datasets/edithatogo/australian-mbs-utilisation-archive/tree/05342df7dd2f92fe6e85e28e8add9bf3f43d0389)
+and `b925a8a80b0f90db09513e7ce1378045461b05c0` of
+[edithatogo/australian-mbs-source-archive](https://huggingface.co/datasets/edithatogo/australian-mbs-source-archive/tree/b925a8a80b0f90db09513e7ce1378045461b05c0).
+These remain candidates and rights/definition context, not admitted replacements
+for the exact AIHW releases or a complete modality-specific utilisation source.
+Public availability does not establish a new reuse grant. See the
+[source-discovery record](./verification/continuation-20261218/health/source-discovery.json).
+
+Normal retrieval of the existing `AUDIT_NONALIGNMENT_CSV` resource returned
+**HTTP403** in this session. No CSV bytes or source-response receipt were retained.
+The dated status is `retrieval_blocked_http403`; the resource-specific terms remain
+unverified. This observation creates no licence conclusion and no assumed mirror
+was substituted.
+
+Repository automation references reviewed central revision
+`eb9b548fa1f286c3c68d1962dfcd64d78dfedb75`. The
+[local adoption receipt](./verification/continuation-20261218/maintenance/adoption-verification.json)
+and [source contract](./verification/continuation-20261218/maintenance/source-contract.json)
+qualify only their stated local checks. Hosted execution, natural recurrence and
+required-check enforcement are separate evidence. **No repository licence is
+chosen by this register**, and source-data licences do not supply one.
+
+### Exact retained receipt locations
+
+Paths below are within the shared evidence workspace outside Git. Compact
+repository receipts above bind hashes and summarize their scope.
+
+| Product | Actual receipt location |
+|---|---|
+| Frozen ABS/ADII retrieval | `/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/acquisition-receipt.json` |
+| FNQ health source analysis | `/workspace/scratch/dc3ecb52528e/data/health/fnq-descriptive-v3/receipt.json` |
+| National health source analysis | `/workspace/scratch/dc3ecb52528e/data/health/national-descriptive-v3/receipt.json` |
+| FNQ integrated description | `/workspace/scratch/dc3ecb52528e/analysis/fnq-equity-v3/receipt.json` |
+| National integrated description | `/workspace/scratch/dc3ecb52528e/analysis/national-equity-v3/receipt.json` |
+| Regional MBSP capture | `/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-fnq-20261218/qualification.json` |
+| National MBSP capture | `/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-national-20261218/qualification.json` |
 
 ## ABS_ASGS2021 — ABS ASGS Edition 3 digital boundaries
 
@@ -1264,3 +1415,79 @@ Primary source: [Sun and Abraham: Event studies with heterogeneous treatment eff
 - **Native support:** Staggered-treatment event-study estimand
 - **Limits:** Naive two-way fixed-effects event-study leads/lags can be contaminated by heterogeneous treatment effects. Method choice does not remove confounding or establish parallel trends.
 - **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+## CURATED_CAIRNS_EMERGENCY_CAPABILITY — Reviewed Cairns emergency-capability mapping bound to official Queensland Health evidence
+
+Primary source: [Reviewed Cairns emergency-capability mapping bound to official Queensland Health evidence](https://www.cairns-hinterland.health.qld.gov.au/hospitals-and-health-centres/cairns-hospital)
+
+- **Access:** Prepared local nonspatial factual mapping; underlying official page bytes preserved unchanged
+- **Licence / terms:** Prepared local factual capability mapping; underlying Queensland Health CC BY-ND4.0 and exceptions retained
+- **Cadence:** Requalify on source, facility-version or operational scenario change
+- **Native support:** One exact hospital-version capability receipt; no new location
+- **Limits:** Documented service presence and published hours are not real-time operational verification, staffing, trauma designation, triage capability, ambulance dispatch or response time. Document modification/retrieval dates are not facility verification dates or a guarantee that the service existed throughout a past crash window. The inherited QSpatial location is a modelled hospital-ground point, not an emergency entrance. Queensland Health applies CC BY-ND4.0 with exceptions, distinct from the CC BY4.0 crash dataset; downstream redistribution remains conditional. The service-specific page returned403; no restricted access was attempted and it is not an admitted evidence source. This JSON is a prepared reviewed derivative, not an original publisher data object.
+- **Historical receipt:** [Track 03 capability review](./verification/track-03/p3-capability-review-fix.json). This previously registered source is listed here for Markdown/JSON register consistency; no new acquisition or qualification is claimed.
+
+## ABS_SEIFA_SA3_2021 — ABS SEIFA 2021 SA3 population distributions of SA1 scores
+
+Primary source: [ABS SEIFA 2021 SA3 population distributions of SA1 scores](https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx)
+
+- **Access:** public_download_exact_asset_acquired
+- **Licence / terms:** CC BY 4.0; product exceptions preserved
+- **Cadence:** 2021 Census product
+- **Native support:** ASGS2021 SA3, state and Australia; source population distributions of SA1 SEIFA2021 scores
+- **Limits:** No national Mesh Block/geometric completeness or new boundary/correspondence qualification. Native health-SEIFA joins require matching ASGS2021 codes and names; three exact reviewed truncated-name pairs are documented separately. No finer health or ADII observations are generated.
+- **Verification:** Exact source-lock workbook acquired and replayed offline for six FNQ ASGS2021 SA3 profiles before national execution across 340 source SA3s. Population without scored SA1 support and national reconciliation difference remain explicit. These are population distributions of area scores, not average SA3 scores or individual disadvantage.
+- **Frozen identity:** `c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6`, 399498 bytes; [source lock](./protocols/continuation-20261218-source-lock.json).
+- **Execution evidence:** [Final profile review](./verification/continuation-20261218/review/final-profile-review.json); exact external receipt locations are listed in the dated continuation section.
+
+## ABS_TERMS — ABS copyright snapshot for the 18 December 2026 source lock
+
+Primary source: [ABS copyright snapshot for the 18 December 2026 source lock](https://www.abs.gov.au/website-privacy-copyright-and-disclaimer)
+
+- **Access:** public_metadata_snapshot
+- **Licence / terms:** ABS website reuse terms; restricted marks/logos excluded
+- **Cadence:** Policy snapshot
+- **Native support:** Rights metadata only
+- **Limits:** Product-specific and third-party exceptions prevail. This snapshot does not select a repository software licence or replace ADII non-commercial/share-alike obligations.
+- **Verification:** Exact 98540-byte terms snapshot acquired and hash-checked with the frozen source lock. This is supporting rights evidence, not an analytical population asset. Existing ABS_LICENSE reference and earlier terms qualifications remain historical.
+- **Frozen identity:** `c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575`, 98540 bytes; [source lock](./protocols/continuation-20261218-source-lock.json).
+- **Execution evidence:** [Final profile review](./verification/continuation-20261218/review/final-profile-review.json); exact external receipt locations are listed in the dated continuation section.
+
+## ADII_2025 — Australian Digital Inclusion Index 2025 report, pinned remediated PDF
+
+Primary source: [Australian Digital Inclusion Index 2025 report, pinned remediated PDF](https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf)
+
+- **Access:** public_download_exact_asset_acquired
+- **Licence / terms:** CC BY-NC-SA 4.0; text/data only; logos excluded
+- **Cadence:** 2024 collection, published 2025
+- **Native support:** Figure 1: eight states/territories, Australia, capital cities and rest of Australia; four scores
+- **Limits:** No admitted FNQ, SA3, SA1 or LGA digital-inclusion estimate or extract; Figure 1 does not authorise finer geographic allocation. Source collection is 2024 and publication is 2025. No causal digital-health linkage, native dhe admission or external data release is claimed.
+- **Verification:** Exact source-lock PDF acquired and Figure 1 on PDF page 12 decoded: 11 published geographic groups by four scores. FNQ execution retains Queensland as separate context; national execution uses state, Australia, capital-city and rest-of-Australia published supports.
+- **Frozen identity:** `1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec`, 4946520 bytes; [source lock](./protocols/continuation-20261218-source-lock.json).
+- **Execution evidence:** [Final profile review](./verification/continuation-20261218/review/final-profile-review.json); exact external receipt locations are listed in the dated continuation section.
+
+## FNQROC_MOBILE_2019 — FNQROC Mobile Coverage Report V2.1, 15 August 2019
+
+Primary source: [FNQROC Mobile Coverage Report V2.1, 15 August 2019](https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf)
+
+- **Access:** public_original_pdf_acquired_for_restricted_local_review
+- **Licence / terms:** Source copyright permits specified personal/internal compliance, educational or non-commercial use; commercial publication requires prior written consent. No unrestricted licence assigned.
+- **Cadence:** Single report revision V2.1 dated 15 August 2019; operational observations as at June 2019
+- **Native support:** Thirty named historical programme-site observations in Table 1; no qualified geometry or current funded-site identity mapping
+- **Limits:** Twenty-two operational-by observations provide only an upper bound before 1 July 2019, with unknown lower bounds. Five not-operational and three untested rows establish no area-level untreated controls. Thirty table rows differ from the executive summary count of 31. No first-service date, continuous-service history, network completeness, automatic identity match or causal estimate is inferred.
+- **Verification:** Original PDF, source terms and revision inspected; manually reviewed ledger replayed from pinned bytes. Twenty-two one-sided operational bounds, zero commissioning intervals, zero funded-site identity assignments and zero eligible controls.
+- **Frozen identity:** `50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5`, 2941065 bytes.
+- **Evidence:** [Intervention execution](./verification/continuation-20261218/interventions/execution.json) and [independent review](./verification/continuation-20261218/review/interventions-review.json).
+
+## REPOSITORY_STANDARDS_PINNED — Reviewed repository-standards Rust audit workflow at immutable central revision
+
+Primary source: [Reviewed repository-standards Rust audit workflow at immutable central revision](https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml)
+
+- **Access:** github_connector_source_review_at_pinned_revision
+- **Licence / terms:** Existing upstream terms apply; no licence selected for digitalequity code or documentation
+- **Cadence:** Immutable reviewed revision; future changes require a new reviewed pin
+- **Native support:** Not applicable: repository automation source
+- **Limits:** Local source/adoption checks do not establish receiving hosted execution, natural schedule recurrence or required-check enforcement. Full community gate remains pending repository licence and effective-defaults qualification. No data rights or native spatial runtime qualification is conferred.
+- **Verification:** Exact rust-audit.yml source and workflow_call interface inspected through GitHub; local adoption contract and immutable references verified.
+- **Pinned revision:** `eb9b548fa1f286c3c68d1962dfcd64d78dfedb75`; reviewed `.github/workflows/rust-audit.yml` Git blob `060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459`.
+- **Evidence:** [Local adoption](./verification/continuation-20261218/maintenance/adoption-verification.json) and [source contract](./verification/continuation-20261218/maintenance/source-contract.json).

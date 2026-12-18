@@ -1,0 +1,192 @@
+{
+  "completion_boundary": "No Track07\u201315 is marked completed or archived. Bounded completed slices retain their specific acceptance notes and broader remaining requirements.",
+  "date": "2026-12-18",
+  "dependency_graph": "acyclic; all identifiers resolve",
+  "dependency_semantics": "Track-level edges identify source families/provenance; accepted bounded receipts are the execution prerequisites. Regional-first national execution and independent descriptive scope remain explicit.",
+  "edits_performed": "No production, registry, source-register or documentation edits; root made dependency-semantics clarification during review.",
+  "historical_preservation": {
+    "archive_paths_changed": 0,
+    "phase_records_unchanged": 37,
+    "track_records_unchanged": 10
+  },
+  "integrator_delivery_gates": [
+    "Track14 evidence-package/receiving reconciliation",
+    "Track15 receiving CI and enforcement observation; natural schedule and licence/community decisions remain separate"
+  ],
+  "local_link_check": {
+    "changed_or_new_markdown_files": 38,
+    "links_checked": 419,
+    "missing_targets_or_checked_heading_anchors": 0,
+    "scope": "Local links and Markdown heading anchors; remote URL availability not rechecked."
+  },
+  "new_phase_count": 27,
+  "new_track_count": 9,
+  "phase_status_counts": {
+    "blocked": 7,
+    "completed": 10,
+    "in_progress": 6,
+    "planned": 4
+  },
+  "schema_version": "1.0.0",
+  "scope": "Final continuation registry, source dependencies, statuses, local links and preservation of historical records; no production code changes.",
+  "source_sha256": {
+    "README.md": "4497bc55fd0eeae6ffe60b24de32153773f45807b6c63167ceda7f0e261e1f59",
+    "conductor/architecture-plan.json": "06dba3e0b9df88240b0d75438d1fe602de94167b42fb2ffdfe8292c94cd591b2",
+    "conductor/continuation-authorization-20261218.json": "636f409e5d99e281a709e5b5e29b4fd7339420d1618b00f457893c0fc7d677b0",
+    "conductor/index.md": "3cbfdcd00ae3b5e8a8dee03b8aef26633d934c2433b602f5b6df01ef1a76f032",
+    "conductor/sources.json": "ab1794698b111f144e4169ba7a2e4409a23bdb3bab19090d23c8c0d6258c29b0",
+    "conductor/sources.md": "aec2393e165ce76894df7eaf9486b5ca756de16fb2615600afe69b00ac2e5459",
+    "conductor/stacked-prs.md": "e9a92cf4b7d4726cd5523815d8ab8e8c181302d49d712eff13b680ca9fd5f587",
+    "conductor/tracks.md": "29395bfd3d749f0eb6cfd436bf20a92ef4ce4a039e1d5dab0657521acf6572f4",
+    "conductor/tracks/track_07_national_sources_20261218/index.md": "6ef6c03bd5c0ab4e26968252cfa42b345f5ebf7aa8507e99bbc92fdffaa03a5e",
+    "conductor/tracks/track_07_national_sources_20261218/metadata.json": "7ee03f60184cdbfcf52532b4737f323cbedcac35819c90ba75000aa8044543b1",
+    "conductor/tracks/track_07_national_sources_20261218/plan.md": "4b2557f26785595296417c19c7914cc4fcee6654ea2e86437442cf0df7cd1342",
+    "conductor/tracks/track_07_national_sources_20261218/spec.md": "b97ebc4abf8057bebb3b05c75640cb04fb82748303e1ffaec5966c9ef1cae8f6",
+    "conductor/tracks/track_08_intervention_history_20261218/index.md": "67fb5f813d6590f89bd0059ae46d8e75c6e41516afb9991b1716e4251357579c",
+    "conductor/tracks/track_08_intervention_history_20261218/metadata.json": "1f89d1948fb93fb34c51ad150b51207f46b7861ae90a1b5cbcefbb7d457109e3",
+    "conductor/tracks/track_08_intervention_history_20261218/plan.md": "d47d9f88a03d457598f83eb1a3475b1f92774ab13504d0a613320d043a5a0d2a",
+    "conductor/tracks/track_08_intervention_history_20261218/spec.md": "37d74a0ab0212c1868a455f523aac0dd3c7a80c4a85adac72a0768e24aa518ff",
+    "conductor/tracks/track_09_health_atlas_20261218/index.md": "98da4e7cd71f99823e512a301c642321aca96f7963a51b0f1026854dc88a5abd",
+    "conductor/tracks/track_09_health_atlas_20261218/metadata.json": "064c5414614592f5f1967e31ec67a94a8f21db3b653395aa3c4454d1e3a3909a",
+    "conductor/tracks/track_09_health_atlas_20261218/plan.md": "2aa951f1d0aa016b65d5299779d41de6ff749ee27cfd5ac8f969fe229ed4defe",
+    "conductor/tracks/track_09_health_atlas_20261218/spec.md": "c723186b12ec77aab77d008db2f4174bf05b7a4c3982701fbc8915b4715edf60",
+    "conductor/tracks/track_10_digital_health_description_20261218/index.md": "ba10d10549e68270612e97fbaccea7da37e4f2e1e13195dbcf6f1f0487ce075c",
+    "conductor/tracks/track_10_digital_health_description_20261218/metadata.json": "2716170636bee9c0618ad44e12f76c4c5576aafa40c6f1b1d23722ca4e41c976",
+    "conductor/tracks/track_10_digital_health_description_20261218/plan.md": "6aa0d8ae1574e0b17437c24e8192f66aa7f3a45081242b4df0ae9b1f3ce81bba",
+    "conductor/tracks/track_10_digital_health_description_20261218/spec.md": "8fea2740e5d92c32b6d23563c5a75a17ddc93e3c512ee903c455567ebfc12917",
+    "conductor/tracks/track_11_causal_health_economics_20261218/index.md": "0c6beb59c6b6bfa0a660288b211d394d7d88a67a118e3725ce36bbd266a27c47",
+    "conductor/tracks/track_11_causal_health_economics_20261218/metadata.json": "e217a9582dd30ebd59128f1254c3751db24142dabd27b3accf44d42de4e7ce2a",
+    "conductor/tracks/track_11_causal_health_economics_20261218/plan.md": "92408143e9de028f7ebfc0e9c4fe8c9dac325aef93ebeebbfefab9b39ce267b2",
+    "conductor/tracks/track_11_causal_health_economics_20261218/spec.md": "720f8fbe03068fa5031b71b25f79693413f2e7b977fbd8a67eab363addfd91d4",
+    "conductor/tracks/track_12_disaster_resilience_20261218/index.md": "bc6796f3227abd8b6600a4d334944d118109312a0860f37156a031834746e914",
+    "conductor/tracks/track_12_disaster_resilience_20261218/metadata.json": "70748c21980c953332765a266bae0648a84604601937bb3e032fb6f4a7a2e521",
+    "conductor/tracks/track_12_disaster_resilience_20261218/plan.md": "f270c8072cae2f7a77d0f80cc449c60f8829d6eb6d551cb24f652033ba06764e",
+    "conductor/tracks/track_12_disaster_resilience_20261218/spec.md": "b619797889674802ee0c91e19f2cf33431f9ca14a2c49928437e820b8dfef757",
+    "conductor/tracks/track_13_empirical_calibration_20261218/index.md": "3ac7d4915aeb828e9e2c7f59699757bcab44d9fe01c93d94df1b20016fd7d6ff",
+    "conductor/tracks/track_13_empirical_calibration_20261218/metadata.json": "806aa517505f1cd72cb5ef03d939ff775de20a16b1e709f01213c03834d17fd2",
+    "conductor/tracks/track_13_empirical_calibration_20261218/plan.md": "2854d8e68c431e085e8502258d4297ca9d0f5f2eb6902f81b213cfc31491574b",
+    "conductor/tracks/track_13_empirical_calibration_20261218/spec.md": "f3ad74fec7d1050e46ed738db02d300479cbf381592442cfc60600e0c90829c9",
+    "conductor/tracks/track_14_reproducible_research_20261218/index.md": "a07f021bd004ec1138803650be37cda0a87e57dcdcbd2b464a09750e210814f5",
+    "conductor/tracks/track_14_reproducible_research_20261218/metadata.json": "18d7f065f0abe963a421555044f7942804c3cd568d259a56aeb4780f6ceb2153",
+    "conductor/tracks/track_14_reproducible_research_20261218/plan.md": "455e0b20d638a74bdc1c90a701072af5295849820ac8562ef17b80bb92ebf4d3",
+    "conductor/tracks/track_14_reproducible_research_20261218/spec.md": "5cd8e13440c7710da611e3b7d8f13631c6ea7da47d61c58ebfd07299895cf9b1",
+    "conductor/tracks/track_15_repository_standards_20261218/index.md": "cdd7261805d6626f8571bbe6c89052e9b72808b89e9f6937d07aa67c057ec269",
+    "conductor/tracks/track_15_repository_standards_20261218/metadata.json": "b1e109974bf297495ca73cd3e5e5521cc6d7d2f5ebf91a203926e2e5be1b815e",
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md": "7f8af2568c2057febcb8369132c30511b802fff9fe13a41fe920ed7e5d0ebce8",
+    "conductor/tracks/track_15_repository_standards_20261218/spec.md": "3cd1b570363cfc14e12296039107fde77387cac0697d3eeb56a1584e8228964d",
+    "docs/continuation-20261218.md": "d6f17566170dd82a660deb5ac3989cc1812f341d23b7f3ab9302f1bc4402dcb0",
+    "docs/health-descriptive.md": "262a4373d7b3f0d955994d557e27843a91fef17742b5bf7a74ab1c57768152f3",
+    "docs/intervention-history.md": "cbf53a9e5fa7f476d8bca52faa00c959cebdd3eccd17de5c7023b54e18708fbe",
+    "docs/regional-equity.md": "912f2b12dfad7c13014004b604bdd509368c9b99d97de5efd5426144f205e41c",
+    "docs/repository-maintenance.md": "0f16afcf4854905d7ce0eeafea1a8b65b9eb5ccbedaaaac184da9ae8d5f1af9b"
+  },
+  "sources": {
+    "all_track_source_dependencies_resolve": true,
+    "cost_utility_resource_sources": "explicitly unresolved and not selected/admitted",
+    "current_unique_ids": 104,
+    "historical_analytical_assets_acquired": 14,
+    "historical_entries_preserved": 99,
+    "historical_existing_fields_changed": 0,
+    "new_ids": [
+      "ABS_SEIFA_SA3_2021",
+      "ABS_TERMS",
+      "ADII_2025",
+      "FNQROC_MOBILE_2019",
+      "REPOSITORY_STANDARDS_PINNED"
+    ]
+  },
+  "status": "passed_at_recorded_source_hashes",
+  "tracks": [
+    {
+      "id": "TRACK-07",
+      "phase_statuses": {
+        "TRACK-07-PR-1": "completed",
+        "TRACK-07-PR-2": "completed",
+        "TRACK-07-PR-3": "in_progress"
+      },
+      "status": "in_progress",
+      "verification_directory": "verification/continuation-20261218/sources/"
+    },
+    {
+      "id": "TRACK-08",
+      "phase_statuses": {
+        "TRACK-08-PR-1": "completed",
+        "TRACK-08-PR-2": "in_progress",
+        "TRACK-08-PR-3": "blocked"
+      },
+      "status": "in_progress",
+      "verification_directory": "verification/continuation-20261218/interventions/"
+    },
+    {
+      "id": "TRACK-09",
+      "phase_statuses": {
+        "TRACK-09-PR-1": "completed",
+        "TRACK-09-PR-2": "completed",
+        "TRACK-09-PR-3": "planned"
+      },
+      "status": "in_progress",
+      "verification_directory": "verification/continuation-20261218/health/"
+    },
+    {
+      "id": "TRACK-10",
+      "phase_statuses": {
+        "TRACK-10-PR-1": "completed",
+        "TRACK-10-PR-2": "completed",
+        "TRACK-10-PR-3": "in_progress"
+      },
+      "status": "in_progress",
+      "verification_directory": "verification/continuation-20261218/description/"
+    },
+    {
+      "id": "TRACK-11",
+      "phase_statuses": {
+        "TRACK-11-PR-1": "completed",
+        "TRACK-11-PR-2": "blocked",
+        "TRACK-11-PR-3": "blocked"
+      },
+      "status": "blocked",
+      "verification_directory": "verification/continuation-20261218/readiness/"
+    },
+    {
+      "id": "TRACK-12",
+      "phase_statuses": {
+        "TRACK-12-PR-1": "planned",
+        "TRACK-12-PR-2": "blocked",
+        "TRACK-12-PR-3": "blocked"
+      },
+      "status": "new",
+      "verification_directory": null
+    },
+    {
+      "id": "TRACK-13",
+      "phase_statuses": {
+        "TRACK-13-PR-1": "planned",
+        "TRACK-13-PR-2": "blocked",
+        "TRACK-13-PR-3": "blocked"
+      },
+      "status": "new",
+      "verification_directory": null
+    },
+    {
+      "id": "TRACK-14",
+      "phase_statuses": {
+        "TRACK-14-PR-1": "completed",
+        "TRACK-14-PR-2": "completed",
+        "TRACK-14-PR-3": "in_progress"
+      },
+      "status": "in_progress",
+      "verification_directory": "verification/continuation-20261218/reporting/"
+    },
+    {
+      "id": "TRACK-15",
+      "phase_statuses": {
+        "TRACK-15-PR-1": "in_progress",
+        "TRACK-15-PR-2": "in_progress",
+        "TRACK-15-PR-3": "planned"
+      },
+      "status": "in_progress",
+      "verification_directory": "verification/continuation-20261218/maintenance/"
+    }
+  ],
+  "verification_references": "Every new track/phase verification path exists or is null; no placeholder directory is represented as completed evidence."
+}

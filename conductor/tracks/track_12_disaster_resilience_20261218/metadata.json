@@ -1,0 +1,60 @@
+{
+  "track_id": "track_12_disaster_resilience_20261218",
+  "display_id": "TRACK-12",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Observed disaster and emergency resilience extension",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-03",
+    "TRACK-04",
+    "TRACK-07",
+    "TRACK-08",
+    "TRACK-09"
+  ],
+  "source_dependencies": [
+    "DEA_WATER_LANDSAT",
+    "DEA_WATER_SENTINEL_NRT",
+    "GA_FIRE_HISTORY",
+    "QLD_STORM_TIDE",
+    "QTM_CRASHES",
+    "BITRE_ARDD",
+    "OPTUS_OUTAGE_REGISTER",
+    "INFRA_MNHP",
+    "QLD_EMERGENCY_FACILITIES"
+  ],
+  "follow_on_ids": [
+    "T03: vehicle-km denominators and corridor sensitivity",
+    "T04-F01",
+    "T04-F02",
+    "T04-F03",
+    "T04-F04",
+    "T04-F05",
+    "T04-F06",
+    "T04-F07",
+    "T04-F08"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "Missing topology or closure evidence stays unknown and does not become a reliability estimate.",
+    "Raster nodata, all-water areas, islands and zero population have explicit handling.",
+    "Emergency capability is source-backed; no operational dispatch or emergency-call guarantees."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [
+    "TRACK-12-PR-2",
+    "TRACK-12-PR-3"
+  ],
+  "remaining_work": [
+    "Freely reusable flood/hazard products require exact release admission, temporal and nodata handling, spatial/native qualification and supported regional population. Defining this track does not implement those adapters.",
+    "Complete permitted outage/closure histories, compatible asset identity, observation coverage, restoration and power/backhaul topology are not available. A provider webpage preview does not qualify validation.",
+    "Existing exposure/scenario workflows remain accepted. Empirical reliability/person-hours and corridor denominators require the sources above and compatible facilities/population support."
+  ],
+  "verification_directory": null
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1.0-draft",
-  "review_reference_date": "2026-12-16",
-  "status": "bounded_source_admissions_through_track06_medicare_gp_source_import",
+  "review_reference_date": "2026-12-18",
+  "status": "historical_admissions_preserved_with_20261218_bounded_descriptive_continuation",
   "analytical_assets_acquired": 14,
   "sources": [
     {
@@ -143,7 +143,21 @@
         "TRACK-00"
       ],
       "availability_status": "provider_adapter_deferred",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "separate_exact_report_admission_added",
+          "source_register_id": "ADII_2025",
+          "scope": "The dated ADII2025 PDF admission adds Figure1 published geographic context only; the historical dashboard/provider-adapter qualification is preserved. No FNQ/SA3/SA1/LGA digital-inclusion value admitted.",
+          "source_lock": "protocols/continuation-20261218-source-lock.json",
+          "external_execution_receipts": {
+            "fnq": "/workspace/scratch/dc3ecb52528e/analysis/fnq-equity-v3/receipt.json",
+            "national": "/workspace/scratch/dc3ecb52528e/analysis/national-equity-v3/receipt.json"
+          }
+        }
+      ]
     },
     {
       "id": "ADII_DASHBOARD",
@@ -156,7 +170,16 @@
       "limitations": "Export files for local computation; unknown sample support preserved.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
-      "track_ids": []
+      "track_ids": [],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "dashboard_extract_still_unadmitted",
+          "source_register_id": "ADII_2025",
+          "scope": "The separate exact PDF is used for state/national/capital/rest context; no dashboard local-area export is admitted by this continuation."
+        }
+      ]
     },
     {
       "id": "PHIDU_GEOGRAPHY",
@@ -435,6 +458,15 @@
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
         "TRACK-01"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "linked_csv_remains_unadmitted",
+          "source_register_id": "AUDIT_NONALIGNMENT_CSV",
+          "scope": "Linked resource retrieval was HTTP403; no bytes or new rights admission. Prior metadata-only qualification remains historical."
+        }
       ]
     },
     {
@@ -450,6 +482,17 @@
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
         "TRACK-01"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "retrieval_blocked_http403",
+          "scope": "Normal retrieval of the existing registered resource URL returned HTTP403 in this session. No source response receipt was retained and no CSV bytes were admitted.",
+          "response_receipt_retained": false,
+          "analytical_admission": false,
+          "limits": "Existing resource-specific reuse terms remain unverified. The HTTP observation establishes no new licence conclusion, and no assumed mirror was substituted."
+        }
       ]
     },
     {
@@ -1007,7 +1050,28 @@
         "causal_estimation_run": false
       },
       "guide": "../docs/medicare-outcomes.md",
-      "qualification_evidence": "verification/track-06-medicare/qualification.json"
+      "qualification_evidence": "verification/track-06-medicare/qualification.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "expanded_offline_descriptive_selection_executed",
+          "scope": "Same immutable PHC19 ZIP reused; GP, allied-health and specialist Level 1 totals for two years, seven native subgroups and count/ERP/crude-rate measures across six FNQ SA3s followed by 340 national SA3s; published national and six publisher SA3 groups retained separately.",
+          "source_record_count": 742424,
+          "source_asset_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+          "qualification_evidence": [
+            "verification/continuation-20261218/health/fnq-execution.json",
+            "verification/continuation-20261218/health/national-execution.json",
+            "verification/continuation-20261218/health/fnq-independent-check.json",
+            "verification/continuation-20261218/health/national-independent-check.json"
+          ],
+          "external_execution_receipts": {
+            "fnq": "/workspace/scratch/dc3ecb52528e/data/health/fnq-descriptive-v3/receipt.json",
+            "national": "/workspace/scratch/dc3ecb52528e/data/health/national-descriptive-v3/receipt.json"
+          },
+          "limits": "No complete video/phone/in-person modality cross-tab. GP patient-end telehealth support is not total telehealth. Published rates retained rather than recomputed from rounded counts; enrolment postcode is not provider location. This does not extend native dhe or Track 02 utilisation-interface admission."
+        }
+      ]
     },
     {
       "id": "AIHW_MBS_GEOGRAPHY",
@@ -1338,7 +1402,23 @@
       "source_release_id": "mbsp_qld_all_funded_20261216_6ba99c38",
       "asset_sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
       "terms_sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
-      "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc"
+      "qualification_sha256": "19784352f4263fa33d0a488cb214342771ceef825cb387095b2bb7d7660a29bc",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "regional_then_national_funded_snapshot_descriptively_qualified",
+          "scope": "New eight-response regional capture qualifies complete Queensland membership of 258 records before a declared source-LGA filter selects 31. National capture then qualifies 1338 funded programme records using count, identity and two complete feature responses; exact Queensland source attributes/geometries agree across captures.",
+          "regional_selected_records": 31,
+          "regional_source_records": 258,
+          "national_source_records": 1338,
+          "regional_receipt_directory": "/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-fnq-20261218",
+          "national_receipt_directory": "/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-national-20261218",
+          "qualification_evidence": "verification/continuation-20261218/interventions/execution.json",
+          "independent_review": "verification/continuation-20261218/review/interventions-review.json",
+          "limits": "Complete captured funded-programme selection does not establish complete mobile-network history. Administrative completion is not operational onset. Source-LGA support is not the six-SA3 health boundary; no new native dhe spatial assignment or treatment/control admission."
+        }
+      ]
     },
     {
       "id": "INFRA_MBSP_PROGRAMME",
@@ -1738,6 +1818,21 @@
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
         "TRACK-04"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "local_preview_only_not_analytically_admitted",
+          "scope": "Pinned original public HTML parsed for five rendered closed-event cards out of 318 displayed register entries; timestamps, publisher timezone labels, revision fields and separate service counts retained.",
+          "asset_sha256": "9c962b25c290ae4b2a25f621e7f52f19e1301a406715424163b05b3ae73edf30",
+          "asset_bytes": 541386,
+          "preview_path": "/workspace/scratch/dc3ecb52528e/data/interventions/optus-local-preview.json",
+          "qualification_evidence": "verification/continuation-20261218/interventions/execution.json",
+          "analytical_admission": false,
+          "complete_register_acquired": false,
+          "limits": "CSV/full pagination not acquired, resource reuse terms unresolved, no outage-to-fire match or resilience estimate. Voice/data counts are not unique people; no tower/household geometry or service-time denominator inferred."
+        }
       ]
     },
     {
@@ -1975,7 +2070,28 @@
       "prior_source_admission_evidence": "verification/track-06/p2-source-admission.json",
       "source_release_id": "aihw_hpf76_2017_2024_20260225_terms_recovery_24a3ec6d",
       "legacy_total_pph_requalification_evidence": "verification/track-06/p2-requalification.json",
-      "current_panel_evidence": "verification/track-06-sources/p2-inventory.json"
+      "current_panel_evidence": "verification/track-06-sources/p2-inventory.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "expanded_offline_descriptive_selection_executed",
+          "scope": "Same immutable HPF76 ZIP reused; five overlapping categories, seven financial years, five native subgroups and four measures across six FNQ SA3s followed by 340 national SA3s. Published national, four remoteness, five SEIFA and six publisher SA3-group cells retained separately.",
+          "source_record_count": 868000,
+          "source_asset_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+          "qualification_evidence": [
+            "verification/continuation-20261218/health/fnq-execution.json",
+            "verification/continuation-20261218/health/national-execution.json",
+            "verification/continuation-20261218/health/fnq-independent-check.json",
+            "verification/continuation-20261218/health/national-independent-check.json"
+          ],
+          "external_execution_receipts": {
+            "fnq": "/workspace/scratch/dc3ecb52528e/data/health/fnq-descriptive-v3/receipt.json",
+            "national": "/workspace/scratch/dc3ecb52528e/data/health/national-descriptive-v3/receipt.json"
+          },
+          "limits": "Publisher 004-01..004-06 aggregates never count as SA3s. Standardised rates and overlapping categories are not summed; suppression not reconstructed. New Python supplement is not native dhe admission or a causal study. Historical two-area native qualification remains unchanged."
+        }
+      ]
     },
     {
       "id": "SRC-G06-AIHW-DEATHS",
@@ -2087,6 +2203,219 @@
       "asset_sha256": "5c70d094e07a9a78fd3e5005160bc6c8f2f7595679608be06c60bd946f78deb5",
       "terms_sha256": "48ea1f5d192ddbca34c58e6aa9f384ecaff1128b56d9199bc1adacae51cafb96",
       "source_receipt": "track03-sources/cairns-emergency-capability/capability-source-receipt.json"
+    },
+    {
+      "id": "ABS_SEIFA_SA3_2021",
+      "title": "ABS SEIFA 2021 SA3 population distributions of SA1 scores",
+      "url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx",
+      "access": "public_download_exact_asset_acquired",
+      "license": "CC BY 4.0; product exceptions preserved",
+      "cadence": "2021 Census product",
+      "spatial_unit": "ASGS2021 SA3, state and Australia; source population distributions of SA1 SEIFA2021 scores",
+      "limitations": "No national Mesh Block/geometric completeness or new boundary/correspondence qualification. Native health-SEIFA joins require matching ASGS2021 codes and names; three exact reviewed truncated-name pairs are documented separately. No finer health or ADII observations are generated.",
+      "reviewed_date": "2026-12-18",
+      "verification_scope": "Exact source-lock workbook acquired and replayed offline for six FNQ ASGS2021 SA3 profiles before national execution across 340 source SA3s. Population without scored SA1 support and national reconciliation difference remain explicit. These are population distributions of area scores, not average SA3 scores or individual disadvantage.",
+      "track_ids": [
+        "TRACK-07",
+        "TRACK-10"
+      ],
+      "availability_status": "offline_descriptive_source_qualified",
+      "asset_sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+      "asset_bytes": 399498,
+      "source_lock_id": "ABS_SEIFA_SA3_2021",
+      "source_lock_path": "protocols/continuation-20261218-source-lock.json",
+      "source_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "source_lock_entry": {
+        "id": "ABS_SEIFA_SA3_2021",
+        "path": "seifa/sa3-population-distribution.xlsx",
+        "bytes": 399498,
+        "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+        "url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx",
+        "attribution": "Australian Bureau of Statistics, SEIFA 2021 SA3 population distributions",
+        "reference_period": "2021 Census usual residents",
+        "native_support": "ASGS2021 SA3/state/Australia; population distributions of SA1 scores",
+        "rights": {
+          "license": "CC BY 4.0; product exceptions preserved",
+          "local_research_use": "permitted",
+          "redistribution": "permitted_with_conditions",
+          "terms_source_id": "ABS_TERMS",
+          "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+        }
+      },
+      "local_asset_path": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/seifa/sa3-population-distribution.xlsx",
+      "acquisition_receipt": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/acquisition-receipt.json",
+      "descriptive_execution_receipts": {
+        "fnq": "/workspace/scratch/dc3ecb52528e/analysis/fnq-equity-v3/receipt.json",
+        "national": "/workspace/scratch/dc3ecb52528e/analysis/national-equity-v3/receipt.json"
+      },
+      "native_dhe_runtime_qualification": false,
+      "rights": {
+        "license": "CC BY 4.0; product exceptions preserved",
+        "local_research_use": "permitted",
+        "redistribution": "permitted_with_conditions",
+        "terms_source_id": "ABS_TERMS",
+        "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+      },
+      "name_admission_review": "verification/continuation-20261218/review/root-geography-name-review.json"
+    },
+    {
+      "id": "ABS_TERMS",
+      "title": "ABS copyright snapshot for the 18 December 2026 source lock",
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "access": "public_metadata_snapshot",
+      "license": "ABS website reuse terms; restricted marks/logos excluded",
+      "cadence": "Policy snapshot",
+      "spatial_unit": "Rights metadata only",
+      "limitations": "Product-specific and third-party exceptions prevail. This snapshot does not select a repository software licence or replace ADII non-commercial/share-alike obligations.",
+      "reviewed_date": "2026-12-18",
+      "verification_scope": "Exact 98540-byte terms snapshot acquired and hash-checked with the frozen source lock. This is supporting rights evidence, not an analytical population asset. Existing ABS_LICENSE reference and earlier terms qualifications remain historical.",
+      "track_ids": [
+        "TRACK-07",
+        "TRACK-10"
+      ],
+      "availability_status": "supporting_terms_verified",
+      "asset_sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "asset_bytes": 98540,
+      "source_lock_id": "ABS_TERMS",
+      "source_lock_path": "protocols/continuation-20261218-source-lock.json",
+      "source_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "source_lock_entry": {
+        "id": "ABS_TERMS",
+        "path": "seifa/copyright.html",
+        "bytes": 98540,
+        "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+        "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+        "attribution": "Australian Bureau of Statistics",
+        "reference_period": "retrieved 18 December 2026",
+        "native_support": "terms metadata; not a statistical measure",
+        "rights": {
+          "license": "ABS website reuse terms; restricted marks/logos excluded",
+          "local_research_use": "permitted",
+          "redistribution": "permitted_with_conditions",
+          "terms_source_id": "ABS_TERMS",
+          "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+        }
+      },
+      "local_asset_path": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/seifa/copyright.html",
+      "acquisition_receipt": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/acquisition-receipt.json",
+      "descriptive_execution_receipts": {
+        "fnq": "/workspace/scratch/dc3ecb52528e/analysis/fnq-equity-v3/receipt.json",
+        "national": "/workspace/scratch/dc3ecb52528e/analysis/national-equity-v3/receipt.json"
+      },
+      "native_dhe_runtime_qualification": false,
+      "rights": {
+        "license": "ABS website reuse terms; restricted marks/logos excluded",
+        "local_research_use": "permitted",
+        "redistribution": "permitted_with_conditions",
+        "terms_source_id": "ABS_TERMS",
+        "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+      }
+    },
+    {
+      "id": "ADII_2025",
+      "title": "Australian Digital Inclusion Index 2025 report, pinned remediated PDF",
+      "url": "https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf",
+      "access": "public_download_exact_asset_acquired",
+      "license": "CC BY-NC-SA 4.0; text/data only; logos excluded",
+      "cadence": "2024 collection, published 2025",
+      "spatial_unit": "Figure 1: eight states/territories, Australia, capital cities and rest of Australia; four scores",
+      "limitations": "No admitted FNQ, SA3, SA1 or LGA digital-inclusion estimate or extract; Figure 1 does not authorise finer geographic allocation. Source collection is 2024 and publication is 2025. No causal digital-health linkage, native dhe admission or external data release is claimed.",
+      "reviewed_date": "2026-12-18",
+      "verification_scope": "Exact source-lock PDF acquired and Figure 1 on PDF page 12 decoded: 11 published geographic groups by four scores. FNQ execution retains Queensland as separate context; national execution uses state, Australia, capital-city and rest-of-Australia published supports.",
+      "track_ids": [
+        "TRACK-07",
+        "TRACK-10"
+      ],
+      "availability_status": "offline_descriptive_source_qualified",
+      "asset_sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+      "asset_bytes": 4946520,
+      "source_lock_id": "ADII_2025",
+      "source_lock_path": "protocols/continuation-20261218-source-lock.json",
+      "source_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "source_lock_entry": {
+        "id": "ADII_2025",
+        "path": "digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+        "bytes": 4946520,
+        "sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+        "url": "https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf",
+        "attribution": "Thomas et al. (2025), Measuring Australia\u2019s Digital Divide: 2025 Australian Digital Inclusion Index. RMIT, Swinburne and Telstra. DOI 10.60836/mtsq-at22",
+        "reference_period": "2024 collection, published2025",
+        "native_support": "Figure1 p12, small-area estimates at state/national/capital/rest support",
+        "rights": {
+          "license": "CC BY-NC-SA 4.0; text/data only; logos excluded",
+          "local_research_use": "permitted",
+          "redistribution": "permitted_with_conditions",
+          "terms_source_id": "ADII_2025",
+          "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+        }
+      },
+      "local_asset_path": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+      "acquisition_receipt": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/acquisition-receipt.json",
+      "descriptive_execution_receipts": {
+        "fnq": "/workspace/scratch/dc3ecb52528e/analysis/fnq-equity-v3/receipt.json",
+        "national": "/workspace/scratch/dc3ecb52528e/analysis/national-equity-v3/receipt.json"
+      },
+      "native_dhe_runtime_qualification": false,
+      "rights": {
+        "license": "CC BY-NC-SA 4.0; text/data only; logos excluded",
+        "local_research_use": "permitted",
+        "redistribution": "permitted_with_conditions",
+        "terms_source_id": "ADII_2025",
+        "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
+      }
+    },
+    {
+      "id": "FNQROC_MOBILE_2019",
+      "title": "FNQROC Mobile Coverage Report V2.1, 15 August 2019",
+      "url": "https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf",
+      "access": "public_original_pdf_acquired_for_restricted_local_review",
+      "license": "Source copyright permits specified personal/internal compliance, educational or non-commercial use; commercial publication requires prior written consent. No unrestricted licence assigned.",
+      "cadence": "Single report revision V2.1 dated 15 August 2019; operational observations as at June 2019",
+      "spatial_unit": "Thirty named historical programme-site observations in Table 1; no qualified geometry or current funded-site identity mapping",
+      "limitations": "Twenty-two operational-by observations provide only an upper bound before 1 July 2019, with unknown lower bounds. Five not-operational and three untested rows establish no area-level untreated controls. Thirty table rows differ from the executive summary count of 31. No first-service date, continuous-service history, network completeness, automatic identity match or causal estimate is inferred.",
+      "reviewed_date": "2026-12-18",
+      "verification_scope": "Original PDF, source terms and revision inspected; manually reviewed ledger replayed from pinned bytes. Twenty-two one-sided operational bounds, zero commissioning intervals, zero funded-site identity assignments and zero eligible controls.",
+      "track_ids": [
+        "TRACK-08",
+        "TRACK-11"
+      ],
+      "availability_status": "restricted_local_operational_evidence_qualified",
+      "asset_sha256": "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5",
+      "asset_bytes": 2941065,
+      "local_asset_path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-mobile-coverage-2019.pdf",
+      "terms_locator": "PDF page 2 copyright paragraph; same source-asset hash",
+      "claim_locator": "PDF pages 13-14, Table 1 (printed pages 11-12)",
+      "qualification_evidence": "verification/continuation-20261218/interventions/execution.json",
+      "independent_review": "verification/continuation-20261218/review/interventions-review.json",
+      "local_assessment_path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-history-assessment-v2.json",
+      "rights": {
+        "local_use": "restricted_to_source-permitted_personal_internal_educational_or_noncommercial_purposes",
+        "public_raw_or_row_level_release": "not_performed_or_authorised_by_this_continuation",
+        "new_licence_assigned": false
+      }
+    },
+    {
+      "id": "REPOSITORY_STANDARDS_PINNED",
+      "title": "Reviewed repository-standards Rust audit workflow at immutable central revision",
+      "url": "https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml",
+      "access": "github_connector_source_review_at_pinned_revision",
+      "license": "Existing upstream terms apply; no licence selected for digitalequity code or documentation",
+      "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
+      "spatial_unit": "Not applicable: repository automation source",
+      "limitations": "Local source/adoption checks do not establish receiving hosted execution, natural schedule recurrence or required-check enforcement. Full community gate remains pending repository licence and effective-defaults qualification. No data rights or native spatial runtime qualification is conferred.",
+      "reviewed_date": "2026-12-18",
+      "verification_scope": "Exact rust-audit.yml source and workflow_call interface inspected through GitHub; local adoption contract and immutable references verified.",
+      "track_ids": [
+        "TRACK-15"
+      ],
+      "availability_status": "immutable_upstream_source_reviewed_local_adoption_verified",
+      "repository_revision": "eb9b548fa1f286c3c68d1962dfcd64d78dfedb75",
+      "component": ".github/workflows/rust-audit.yml",
+      "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+      "qualification_evidence": "verification/continuation-20261218/maintenance/adoption-verification.json",
+      "source_contract_evidence": "verification/continuation-20261218/maintenance/source-contract.json",
+      "repository_licence_decision": "owner_decision_required",
+      "new_licence_assigned": false
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -2289,5 +2618,189 @@
     "scope": "Bounded source import only. The helper streamed 742424 records; the 12 selected source cells and eight canonical/physical output rows were independently compared. Native import, physical Parquet and manifest qualification passed with unchanged inputs. No GP panel/report, new exposure or causal effect is admitted. The generic Medicare archive, other geographic selections, Health.gov MBS workbooks and complete telehealth-modality cross-tabs remain outside this admission. Broader T06-F01-F05 remain open.",
     "physical_parquet_rows": 8,
     "native_cases_passed": 39
+  },
+  "continuation_20261218": {
+    "reviewed_date": "2026-12-18",
+    "status": "bounded_regional_and_national_descriptive_source_continuation_executed",
+    "historical_register_checkpoint": {
+      "review_reference_date": "2026-12-16",
+      "status": "bounded_source_admissions_through_track06_medicare_gp_source_import",
+      "analytical_assets_acquired": 14,
+      "scope": "Historical baseline through TRACK-01; Track 02 original acquisitions and prepared derivatives are counted separately below."
+    },
+    "historical_entry_values_preserved": true,
+    "new_source_ids": [
+      "ABS_SEIFA_SA3_2021",
+      "ABS_TERMS",
+      "ADII_2025",
+      "FNQROC_MOBILE_2019",
+      "REPOSITORY_STANDARDS_PINNED"
+    ],
+    "source_lock": {
+      "path": "protocols/continuation-20261218-source-lock.json",
+      "sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+      "unchanged": true
+    },
+    "external_evidence_root": "/workspace/scratch/dc3ecb52528e",
+    "selected_input_artifacts_count": 9,
+    "selected_input_artifacts": [
+      {
+        "asset_id": "ABS_SEIFA_SA3_2021:locked",
+        "source_register_id": "ABS_SEIFA_SA3_2021",
+        "path": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/seifa/sa3-population-distribution.xlsx",
+        "bytes": 399498,
+        "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+        "role": "descriptive_source",
+        "provenance": "Exact frozen-source-lock retrieval"
+      },
+      {
+        "asset_id": "ABS_TERMS:locked",
+        "source_register_id": "ABS_TERMS",
+        "path": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/seifa/copyright.html",
+        "bytes": 98540,
+        "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+        "role": "supporting_terms",
+        "provenance": "Exact frozen-source-lock retrieval"
+      },
+      {
+        "asset_id": "ADII_2025:locked",
+        "source_register_id": "ADII_2025",
+        "path": "/workspace/scratch/dc3ecb52528e/data/descriptive-replay-v1/digital-inclusion/ADII-Report-2025_V6-Remediated.pdf",
+        "bytes": 4946520,
+        "sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+        "role": "descriptive_source",
+        "provenance": "Exact frozen-source-lock retrieval"
+      },
+      {
+        "asset_id": "HPF76:recovered",
+        "source_register_id": "SRC-G06-AIHW-PPH",
+        "path": "/workspace/scratch/dc3ecb52528e/data/health/pph-2017-2024-csv.zip",
+        "bytes": 6906798,
+        "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+        "role": "descriptive_source",
+        "provenance": "Existing admitted source recovered byte-for-byte from retained evidence; not a newly admitted source release"
+      },
+      {
+        "asset_id": "PHC19:recovered",
+        "source_register_id": "AIHW_MBS_LOCAL",
+        "path": "/workspace/scratch/dc3ecb52528e/data/health/aihw-phc-019-csv-file-2324-2425.zip",
+        "bytes": 7089403,
+        "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+        "role": "descriptive_source",
+        "provenance": "Existing admitted source recovered byte-for-byte from retained evidence; not a newly admitted source release"
+      },
+      {
+        "asset_id": "MBSP:fnq-primary-features",
+        "source_register_id": "INFRA_MBSP_LAYER",
+        "path": "/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-fnq-20261218/features_before.json",
+        "bytes": 138373,
+        "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+        "role": "descriptive_source",
+        "provenance": "Complete current Queensland source selection used before regional filter; duplicate verification snapshot counted separately in acquisition receipt, not here"
+      },
+      {
+        "asset_id": "MBSP:national-primary-features",
+        "source_register_id": "INFRA_MBSP_LAYER",
+        "path": "/workspace/scratch/dc3ecb52528e/data/interventions/mbsp-national-20261218/features_before.json",
+        "bytes": 721703,
+        "sha256": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3",
+        "role": "descriptive_source",
+        "provenance": "Complete bounded current funded-programme selection; duplicate verification snapshot excluded from this list"
+      },
+      {
+        "asset_id": "FNQROC_MOBILE_2019:original",
+        "source_register_id": "FNQROC_MOBILE_2019",
+        "path": "/workspace/scratch/dc3ecb52528e/data/interventions/fnqroc-mobile-coverage-2019.pdf",
+        "bytes": 2941065,
+        "sha256": "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5",
+        "role": "restricted_local_history_evidence",
+        "provenance": "Original report; internal permitted use only, no new commissioning interval or controls"
+      },
+      {
+        "asset_id": "OPTUS:html-preview",
+        "source_register_id": "OPTUS_OUTAGE_REGISTER",
+        "path": "/workspace/scratch/dc3ecb52528e/data/interventions/optus-outage-register.html",
+        "bytes": 541386,
+        "sha256": "9c962b25c290ae4b2a25f621e7f52f19e1301a406715424163b05b3ae73edf30",
+        "role": "unadmitted_local_preview",
+        "provenance": "Five rendered cards; unresolved resource reuse and incomplete register, not analytical admission"
+      }
+    ],
+    "counting_definition": "Nine explicitly enumerated continuation input artifacts: six descriptive source inputs, one supporting terms snapshot, one restricted local historical report and one unadmitted outage preview. This is a scoped manifest, not a cumulative analytical-asset, new-download or source-family total. Recovered/reacquired objects remain identified; repeated MBSP verification responses, other supporting metadata/terms, discovery-only downloads, derivative outputs and Hub candidates are excluded.",
+    "role_counts": {
+      "descriptive_source": 6,
+      "supporting_terms": 1,
+      "restricted_local_history_evidence": 1,
+      "unadmitted_local_preview": 1
+    },
+    "historical_analytical_assets_acquired_unchanged": 14,
+    "descriptive_execution": {
+      "native_sa3_support": "ASGS2021",
+      "fnq_sa3_codes": [
+        "30601",
+        "30602",
+        "30603",
+        "30604",
+        "30605",
+        "31501"
+      ],
+      "national_sa3_count": 340,
+      "health_receipts": [
+        "verification/continuation-20261218/health/fnq-execution.json",
+        "verification/continuation-20261218/health/national-execution.json",
+        "verification/continuation-20261218/health/fnq-independent-check.json",
+        "verification/continuation-20261218/health/national-independent-check.json"
+      ],
+      "health_external_receipts": {
+        "fnq": "/workspace/scratch/dc3ecb52528e/data/health/fnq-descriptive-v3/receipt.json",
+        "national": "/workspace/scratch/dc3ecb52528e/data/health/national-descriptive-v3/receipt.json"
+      },
+      "integrated_external_receipts": {
+        "fnq": "/workspace/scratch/dc3ecb52528e/analysis/fnq-equity-v3/receipt.json",
+        "national": "/workspace/scratch/dc3ecb52528e/analysis/national-equity-v3/receipt.json"
+      },
+      "fnq_health_cells": 5782,
+      "national_health_cells": 292922,
+      "national_health_seifa_profile_rows": 1360,
+      "national_health_profile_missing_cells": 43,
+      "fnq_digital_inclusion_estimate": null,
+      "digital_context_support": "11 published ADII geographic groups by four scores; no local ADII allocation",
+      "native_dhe_qualification": false,
+      "causal_or_economic_estimate": null,
+      "independent_profile_review": "verification/continuation-20261218/review/final-profile-review.json"
+    },
+    "discovery": {
+      "hugging_face_candidates": [
+        {
+          "dataset": "edithatogo/australian-mbs-utilisation-archive",
+          "revision": "05342df7dd2f92fe6e85e28e8add9bf3f43d0389",
+          "uri": "hf://datasets/edithatogo/australian-mbs-utilisation-archive@05342df7dd2f92fe6e85e28e8add9bf3f43d0389",
+          "role": "candidate archive/rights discovery only",
+          "analytical_admission": false,
+          "limits": "Partial archive; licence other requires exact-object review. No exact HPF76/PHC19 replacement admitted."
+        },
+        {
+          "dataset": "edithatogo/australian-mbs-source-archive",
+          "revision": "b925a8a80b0f90db09513e7ce1378045461b05c0",
+          "uri": "hf://datasets/edithatogo/australian-mbs-source-archive@b925a8a80b0f90db09513e7ce1378045461b05c0",
+          "role": "candidate item-definition/source archive only",
+          "analytical_admission": false,
+          "limits": "Not a source of admitted FNQ modality-specific service utilisation."
+        }
+      ],
+      "evidence": "verification/continuation-20261218/health/source-discovery.json",
+      "audit_csv": "retrieval_blocked_http403; no bytes, retained source response receipt, new licence conclusion or assumed mirror"
+    },
+    "scope_exclusions": [
+      "Full national Mesh Block/geography/population completeness",
+      "Legally reusable national standardised carrier coverage",
+      "FNQ/SA3/SA1/LGA ADII estimates or dashboard extract",
+      "Complete telehealth modality-specific utilisation",
+      "New native dhe admission for these descriptive supplements",
+      "Complete operational network history or untreated controls",
+      "Causal and health-economic identification",
+      "Unrestricted provider-outage reuse",
+      "A new repository software/documentation licence"
+    ]
   }
 }
