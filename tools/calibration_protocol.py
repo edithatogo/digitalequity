@@ -130,8 +130,9 @@ def mobile_episode(row):
             and 0 < duration <= seconds * 1_000_000 and upload == 8 * size / duration,
             "inconsistent mobile transfer counters")
     start, end, rtt = (row[k] for k in ("probe_start_us", "probe_end_us", "rtt_us"))
-    require(all(type(n) is int for n in (start, end, rtt)) and 0 <= start < end
-            and end - start == rtt <= seconds * 1_000_000, "unverified mobile round trip")
+    require(all(type(n) is int for n in (start, end, rtt))
+            and 0 <= start < end <= seconds * 1_000_000 and end - start == rtt,
+            "unverified mobile round trip")
     at = timestamp(row["at"])
     return at, at + timedelta(seconds=seconds)
 

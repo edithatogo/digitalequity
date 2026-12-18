@@ -162,6 +162,15 @@ class CalibrationProtocolTests(unittest.TestCase):
                 self.refuses("mobile")
                 self.rows[0][key] = old
 
+    def test_probe_offsets_are_relative_to_episode_start(self):
+        row = self.rows[0]
+        row.update(probe_start_us=1900000, probe_end_us=2000000)
+        self.assertEqual(self.accepted()["units"]["training"], 1)
+        for start in (1900001, 3000000):
+            with self.subTest(start=start):
+                row.update(probe_start_us=start, probe_end_us=start + 100000)
+                self.refuses("mobile round trip")
+
     def test_upload_counter_mismatch_and_episode_duration(self):
         for key, value in (("upload_bytes", 624999), ("upload_duration_us", 0),
                            ("episode_seconds", 0), ("upload_bytes", True)):
