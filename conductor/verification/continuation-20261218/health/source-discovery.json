@@ -1,0 +1,61 @@
+{
+  "acquisition": {
+    "direct_aihw_zip_attempt": "HTTP403 in this workspace",
+    "direct_huggingface_attempt": "Network policy blocked direct huggingface.co access; connector remains usable",
+    "retained_evidence_archives": [
+      "digitalequity-medicare-admission-20261216.zip",
+      "digitalequity-source-extensions-20261216.zip"
+    ],
+    "successful_alternative": "Exact original ZIPs and terms materialized from previously retained user Library evidence archives and verified byte-for-byte."
+  },
+  "connectors_used": [
+    "GitHub",
+    "Hugging Face"
+  ],
+  "date": "2026-12-18",
+  "format": "digitalequity.health-source-discovery.v1",
+  "github_repository": "https://github.com/edithatogo/digitalequity",
+  "hugging_face_reviews": [
+    {
+      "dataset": "edithatogo/australian-mbs-utilisation-archive",
+      "finding": "Contains original historical MBS utilisation and public backfill resources, no exact HPF76 or PHC19 release. Dataset-wide licence other requires per-object review; 14-object historical rights cohort does not establish rights for every other object. Not substituted for admitted sources.",
+      "objects_reviewed": [
+        "README.md",
+        "metadata/rights/mbs-utilisation/03b024e6954bb3204abfd83de037031e2908b26fdc83a30cfa950daf4c3b6054.json",
+        "bronze/mbs/public-backfill/aihw_mbs_environment_aggregate/4d385038f360df770d8904ec09ce0696971c071018364d465bfa5765ae98e0dc/aihw-phe-338-mbs-services-data.zip.receipt.json"
+      ],
+      "revision": "05342df7dd2f92fe6e85e28e8add9bf3f43d0389",
+      "tree_complete": true,
+      "tree_entries_inspected": 899
+    },
+    {
+      "dataset": "edithatogo/australian-mbs-source-archive",
+      "finding": "MBS source/item definitions; not service utilisation by FNQ SA3.",
+      "revision": "b925a8a80b0f90db09513e7ce1378045461b05c0"
+    },
+    {
+      "dataset": "National-Digital/au-myhospitals-reported-measures",
+      "finding": "Discovery candidate: measure dictionary, not actual PHC19/HPF76 utilisation/outcome observations; not admitted."
+    },
+    {
+      "dataset": "National-Digital/au-myhospitals-reporting-units",
+      "finding": "Discovery candidate: facility/network dictionary; not substituted for native residential health observations."
+    }
+  ],
+  "new_publication": false,
+  "paid_compute": false,
+  "repository_base_revision": "f77e725ae0511f369282e6427771610b54a4ec67",
+  "source_urls": [
+    "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data",
+    "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/data",
+    "https://www.aihw.gov.au/copyright",
+    "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/contents/technical-notes/geography",
+    "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/technical-notes/geography"
+  ],
+  "unadmitted_candidates": [
+    "PHIDU",
+    "avoidable mortality",
+    "modality-specific MBS utilisation",
+    "provider supply"
+  ]
+}

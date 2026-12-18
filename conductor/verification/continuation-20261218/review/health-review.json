@@ -1,0 +1,89 @@
+{
+  "format": "digitalequity.independent-health-fixes-review.v1",
+  "reviewed_at_utc": "2026-12-18T07:21:38.677798+00:00",
+  "reviewer": "independent track08 agent; no health implementation changes",
+  "scope": "Final Track09 output-boundary and trusted-regional-prerequisite fixes; v3 receipt and artifact verification.",
+  "status": "passed",
+  "blocking_findings": [],
+  "script": {
+    "path": "tools/health_descriptive.py",
+    "sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+  },
+  "tests": {
+    "command": "python -I -B tests/test_health_descriptive.py -v",
+    "passed": 20,
+    "failed": 0,
+    "test_file_sha256": "5d9b1d1391096bdf06c89ab782fd8e17dfa5770d57a430901276f8d584fbe2bf"
+  },
+  "boundary_review": {
+    "fresh_output_checked_before_source_reads_or_writes": true,
+    "resolved_destination_outside_repository_required": true,
+    "direct_repository_output_refused": true,
+    "repository_destination_through_parent_symlink_refused": true,
+    "dangling_output_symlink_refused_independently": true,
+    "receipt_leaf_symlink_refused_independently": true,
+    "artifact_leaf_symlink_refused_independently": true,
+    "trusted_receipt_sha256_required": true,
+    "current_producer_sha256_required": true,
+    "offline_passed_exact_native_support_required": true,
+    "exact_source_release_sizes_hashes_terms_required": true,
+    "exact_six_artifact_name_set_required": true,
+    "all_six_positive_integer_byte_counts_and_hashes_checked": true,
+    "rehashed_stale_producer_partial_extra_missing_output_and_wrong_bytes_refusal_tests_passed": true
+  },
+  "real_v3_receipts": {
+    "fnq": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/health/fnq-descriptive-v3/receipt.json",
+      "sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288",
+      "six_artifact_sizes_and_hashes_verified": true,
+      "csv_observation_count": 5782,
+      "csv_comparison_count": 2352,
+      "csv_change_count": 497,
+      "csv_distribution_count": 392,
+      "csv_status_counts_match_receipt": true,
+      "native_sa3_count": 6
+    },
+    "national": {
+      "path": "/workspace/scratch/dc3ecb52528e/data/health/national-descriptive-v3/receipt.json",
+      "sha256": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9",
+      "six_artifact_sizes_and_hashes_verified": true,
+      "csv_observation_count": 292922,
+      "csv_comparison_count": 138782,
+      "csv_change_count": 25087,
+      "csv_distribution_count": 392,
+      "csv_status_counts_match_receipt": true,
+      "native_sa3_count": 340,
+      "regional_prerequisite_matches_verified_fnq_v3": true
+    }
+  },
+  "independent_fnq_source_oracle": {
+    "command": "python -I -B conductor/verification/continuation-20261218/health/verify_public_results.py <fnq-descriptive-v3> <pph-2017-2024-csv.zip> <aihw-phc-019-csv-file-2324-2425.zip>",
+    "oracle_sha256": "c0968d67d8357b5f7009b6fee518a5e3689f41ee6572846f58e749e938bd0016",
+    "production_selector_imported": false,
+    "source_cells_checked": 5782,
+    "comparisons_checked": 2352,
+    "sa3_sets_equal": true,
+    "status": "passed"
+  },
+  "v2_v3_data_artifact_comparison": {
+    "scopes": [
+      "fnq",
+      "national"
+    ],
+    "artifacts_per_scope": 6,
+    "every_artifact_byte_hash_identical": true
+  },
+  "claims_confirmed": [
+    "Final v3 producer hash matches the requested review target.",
+    "FNQ and national receipts bind all retained artifacts and report actual CSV row/status counts.",
+    "National prerequisite points to the verified final FNQ receipt.",
+    "Six publisher aggregate groups remain distinct from340 native SA3s in the national receipt.",
+    "Both receipts retain causal_estimation=not_attempted_not_identified and native_dhe_qualification=false."
+  ],
+  "limits": [
+    "Review does not replace scientific or community interpretation.",
+    "National source-cell arithmetic was not rerun by this reviewer: final fix review independently checked its artifact hashes, counts, statuses, geography set and byte-equivalence to v2. FNQ source-cell and comparison oracle was rerun."
+  ],
+  "code_modified": false,
+  "source_assets_modified": false
+}

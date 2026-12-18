@@ -1,0 +1,16 @@
+{
+  "comparisons_independently_checked": 2352,
+  "oracle_sha256": "c0968d67d8357b5f7009b6fee518a5e3689f41ee6572846f58e749e938bd0016",
+  "production_selector_imported": false,
+  "receipt_sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288",
+  "sa3_count_per_dataset": 6,
+  "sa3_sets_equal": true,
+  "scope": "fnq",
+  "source_cells_independently_checked": 5782,
+  "source_record_counts": {
+    "aihw-hpf-76-csv-file-2017-18-to-2023-24.csv": 868000,
+    "aihw-phc-19-csv_file_2324.csv": 371212,
+    "aihw-phc-19-csv_file_2425.csv": 371212
+  },
+  "status": "passed"
+}

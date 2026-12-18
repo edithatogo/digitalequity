@@ -1,0 +1,78 @@
+{
+  "causal_estimation": false,
+  "command": "python -B -m unittest discover -s tests -p test_health_descriptive.py -v",
+  "date": "2026-12-18",
+  "final_execution_version": "v3",
+  "format": "digitalequity.health-descriptive-qualification.v1",
+  "native_dhe_qualification": false,
+  "post_review_data_artifacts_unchanged_from_v2": {
+    "fnq": {
+      "changes.csv": true,
+      "comparisons.csv": true,
+      "distributions.csv": true,
+      "observations.csv": true,
+      "report.md": true,
+      "source-inventory.json": true
+    },
+    "national": {
+      "changes.csv": true,
+      "comparisons.csv": true,
+      "distributions.csv": true,
+      "observations.csv": true,
+      "report.md": true,
+      "source-inventory.json": true
+    }
+  },
+  "prior_outputs_preserved_outside_git": [
+    "fnq-descriptive-v1",
+    "fnq-descriptive-v2",
+    "national-descriptive-v2"
+  ],
+  "real_source_discovery": {
+    "actual_sa3_support_per_release": 340,
+    "cause": "PPH source labels six 004-01..004-06 aggregate groups GeographicUnit=SA3",
+    "false_346_sa3_interpretation_retracted": true,
+    "initial_national_attempt": "refused invalid native SA3 code; no output directory created",
+    "resolution": "separate Publisher_SA3_group type, retained source_geographic_unit, fixed support count and regression test"
+  },
+  "refusal_boundaries": [
+    "changed source or terms",
+    "missing explicit offline",
+    "existing output directory",
+    "national execution without regional receipt",
+    "modified regional outputs",
+    "malformed numbers and flags",
+    "numeric suppressed cells",
+    "missing companions",
+    "duplicate native cells",
+    "missing national benchmark",
+    "incorrect FNQ names",
+    "unexpected native geography",
+    "publisher aggregate treated as native SA3",
+    "repository-internal or symlink-resolved internal output destinations",
+    "missing or incorrect independent regional-receipt SHA256 trust anchor",
+    "rehashed receipt from a stale producer script",
+    "rehashed partial or non-offline regional qualification",
+    "missing or extra expected output descriptors",
+    "byte count mismatch in any regional artifact"
+  ],
+  "resolved_independent_review_findings": [
+    {
+      "finding": "Fresh output directory alone did not enforce real-data-outside-Git boundary.",
+      "resolution": "Resolved destination must be outside repository; existing destinations and symlinks refused. Direct and parent-symlink regression tests passed."
+    },
+    {
+      "finding": "Regional prerequisite accepted unanchored receipt and checked only two artifacts, allowing stale/partial qualification.",
+      "resolution": "National CLI requires separately retained receipt SHA256, same current script, offline/passed, exact native/source/terms support and all six artifact paths, lengths and hashes. Refusal tests include rehashed stale and partial receipts."
+    }
+  ],
+  "scope_limits": [
+    "Descriptive supplement only",
+    "Synthetic tests do not establish scientific identification",
+    "No modality-specific video/phone series admitted"
+  ],
+  "script_sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+  "status": "passed",
+  "test_file_sha256": "5d9b1d1391096bdf06c89ab782fd8e17dfa5770d57a430901276f8d584fbe2bf",
+  "tests_passed": 20
+}
