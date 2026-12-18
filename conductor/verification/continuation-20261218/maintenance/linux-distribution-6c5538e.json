@@ -1,0 +1,28 @@
+{
+  "repository": "edithatogo/digitalequity",
+  "head": "6c5538ea45db66ac02bb68f3b01d87e4ef2236ee",
+  "environment": "ubuntu-24.04 x86_64",
+  "profiles": {
+    "contracts": {
+      "checks_passed": 25,
+      "artifacts_verified": 26,
+      "verification_sha256": "baff6bff03ca6166a95ca677a398f222b3e2a3a760bc25e8a20805790d59fc06",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50297188799"
+    },
+    "estimator": {
+      "checks_passed": 4,
+      "artifacts_verified": 4,
+      "verification_sha256": "0e8613048eead913e44a8906f736f5cb18345d2e3af25b77fb60d5fe00e8d30e",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50297188714"
+    }
+  },
+  "artifact": "qualified-dhe-50297188799-1",
+  "build_receipt_sha256": "a7555118b0a2d6fc6aa4f0d2436c74bf0dcb3f1b7f45210d20d86331070dd94c",
+  "source_tree": "b5c125f50423db4bef5127f7d8c22f9f00904e8d",
+  "binary_sha256": "780e65ebe120b03978a1495fd80ac117b226fe91a67ccb25720bd2341daf8352",
+  "indoor_parity_sha256": "2856e8171472296da9f76a8911541b81076617aa5ff4f4c069e080e4c91ab7ca",
+  "python_test_count": 34,
+  "native_decision_count": 60,
+  "digest_source": "GitHub Actions build log, checked separately against the downloaded bundle",
+  "scope": "Offline Linux distribution replay. No certification of other platforms, spatial stack, scientific inference, receiving branch or release."
+}

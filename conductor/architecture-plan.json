@@ -2233,7 +2233,7 @@
       "id": "TRACK-15-PR-3",
       "track_id": "TRACK-15",
       "title": "Distribution",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-15-PR-2"
       ],
@@ -2247,7 +2247,7 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "verification/continuation-20261218/maintenance/",
-      "acceptance_note": "The distribution tool binds the tested binary to the source tree, parity, Apache-2.0 text and a separate receipt digest. Platform-specific execution and spatial runtime acceptance remain separate."
+      "acceptance_note": "Linux x86_64 build 6c5538e matched the separately logged receipt hash and passed independent parity and artifact checks. Other platforms and full spatial runtime remain unqualified."
     },
     {
       "id": "TRACK-15-PR-4",

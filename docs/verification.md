@@ -47,9 +47,9 @@ creates a private temporary directory and prints the receipt location.
 
 | Profile | Checks | Existing hosted job |
 |---|---|---|
-| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build, twelve Python suites including the maintenance workflow check, three Rust CLI parity checks | `contracts` |
+| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build, thirteen Python suites including the maintenance workflow check, three Rust CLI parity checks | `contracts` |
 | `estimator` | Qualified dependency versions and the existing numerical, clustered-inference and invalid-design suite | `estimator` |
-| `continuation` | Source readiness, intervention history, health descriptors, regional equity, SEIFA reconciliation, native geography support, native ADII extracts and public release checks, using the workbook and native-DBF reader lock | `continuation-contracts` |
+| `continuation` | Source readiness, intervention history, health descriptors, regional equity, SEIFA reconciliation, native geography support, native ADII, public release checks, Medicare urgent-care records, exact overlap, cohort calendars, Jasper scene coverage, calibration and review worklists | `continuation-contracts` |
 | `automation` | Maintenance source bindings, their refusal tests and harness failure/evidence tests | `source-contract` |
 
 Add new continuation suites to `CONTINUATION_TESTS` in `tools/verify.py`.

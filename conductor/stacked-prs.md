@@ -107,7 +107,7 @@ Authorised on 18 December 2026. Tracks 07, 08 and 09 are independent initial wor
 | TRACK-14-PR-3 | Publication readiness | TRACK-14-PR-2 | completed; [bounded acceptance](./archive/track_14_reproducible_research_20261218/plan.md) |
 | TRACK-15-PR-1 | Standards integration | Independent | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
 | TRACK-15-PR-2 | Continuation checks | TRACK-15-PR-1 | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
-| TRACK-15-PR-3 | Distribution | TRACK-15-PR-2 | in_progress; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
+| TRACK-15-PR-3 | Distribution | TRACK-15-PR-2 | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
 | TRACK-15-PR-4 | Verification harness and CI observation | TRACK-15-PR-2 | completed; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
 | TRACK-15-PR-5 | Cumulative maintenance adoption | TRACK-15-PR-4 | in_progress; [bounded acceptance](./tracks/track_15_repository_standards_20261218/plan.md) |
 

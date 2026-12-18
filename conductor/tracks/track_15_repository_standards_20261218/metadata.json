@@ -27,17 +27,17 @@
     "Dependency/community controls requiring unavailable owner choices are recorded honestly."
   ],
   "active_slices": [
-    "TRACK-15-PR-3",
     "TRACK-15-PR-5"
   ],
   "completed_slices": [
     "TRACK-15-PR-1",
     "TRACK-15-PR-2",
+    "TRACK-15-PR-3",
     "TRACK-15-PR-4"
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "The distribution tool binds the tested binary to the source tree, parity, Apache-2.0 text and a separate receipt digest. Platform-specific execution and spatial runtime acceptance remain separate.",
+    "Check receiving coverage and hosted maintenance, including the shared runtime exceptions recorded in docs/repository-maintenance.md. Native spatial qualification and non-Linux platforms remain separate.",
     "Observe a natural scheduled run and verify effective required checks and community defaults."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
@@ -60,5 +60,6 @@
     "native_measurement_workflows_thresholds_and_other_tracks_changed": false,
     "hosted_receiving_acceptance": "pending",
     "estate_acceptance_count_change": 0
-  }
+  },
+  "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json"
 }

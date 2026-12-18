@@ -1,6 +1,6 @@
 # Completed track archive
 
-Archival removes completed work from the active registry while retaining its plans, accepted contracts, qualification and dependency history. Tracks 00–06 are archived; see the [active registry](../tracks.md) for later work.
+Archival removes completed work from the active registry while retaining its plans, accepted contracts, qualification and dependency history. Tracks 00–06, 10 and 14 are archived. See the [active registry](../tracks.md) for later work.
 
 | Track | Original completion | Final review | Archived records |
 |---|---|---|---|

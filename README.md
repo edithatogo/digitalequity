@@ -21,8 +21,8 @@ Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
 **Status, 18 December 2026:** six-area FNQ analysis has been executed before
-national descriptive analysis across 340 published SA3s. Tracks 07–15 are
-defined and retain their outstanding source and scientific requirements. The
+national descriptive analysis across 340 published SA3s. Tracks 10 and 14 are archived for the native
+comparison and the disclosure worklist. Seven tracks remain open. The
 causal and health economic studies are `not_estimable` with explicit reasons;
 they do not block descriptive reporting. Tracks 00–06 and the
 [bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
