@@ -44,13 +44,22 @@ Prerequisites: TRACK-14-PR-2.
 
 Prepare disclosure and community/scientific review worklist. External dataset upload, manuscript submission, DOI minting and human approval require their actual separate authority.
 
-- [~] Define/check source, method and failure invariants with meaningful fixtures.
-- [~] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
 - [ ] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
+
+Run `.venv/bin/python -I -B tools/publication_readiness.py` and compare the result with
+[the retained worklist](../../verification/continuation-20261218/reporting/claim-review.json).
+The [reviewed manifest](../../protocols/publication-review-20261218.json) binds the regional
+and national receipts, missing support, timing and study limits. Updating the evidence
+requires reviewing the manifest digest in the tool. Five tests include repinned input,
+geography, timing, analytical permission and null-estimate refusals. Independent review
+found that a replacement manifest could attest to itself. The tool now requires the
+reviewed digest as well as the cross-file checks.
 
 **Publication readiness remains active.** Scientific and relevant community interpretation, disclosure review, code licence decision and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred.
 
