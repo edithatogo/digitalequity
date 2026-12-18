@@ -72,6 +72,6 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 
 ### Review report — 18 December 2026
 
-Nine tests passed after rejecting impossible counts and cross-service matches. Two offline replays preserved 12 upper bounds and 17 unknown groups. The [Cape Tribulation challenge](../../verification/track-08-20261218/cape-tribulation-challenge.json) matched the Optus ID in both government captures, excluded the nearby Telstra record and preserved the difference between an operator report and an administrative month (efc6b9f).
+Nine tests passed after rejecting impossible counts and cross-service matches. Two offline replays preserved 12 upper bounds and five unbounded sites among 17 matches. The [Cape Tribulation challenge](../../verification/track-08-20261218/cape-tribulation-challenge.json) matched the Optus ID in both government captures, excluded the nearby Telstra record and preserved the difference between an operator report and an administrative month (efc6b9f).
 
 Keep open. The announcement and programme table come from one operator. Neither independent first-service evidence, a control population nor a permitted outage scenario follows from this match.
