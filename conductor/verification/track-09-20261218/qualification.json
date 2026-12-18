@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "TRACK-09-PR-3 preparation gate only",
+  "base_commit": "b53a166a7f87ace856fc58f3bc590e93aec5e8b4",
+  "execution": {
+    "command": "python -B -m unittest discover -s tests -p test_health_atlas_readiness.py -v",
+    "runtime": "Python 3.13.5",
+    "tests_passed": 12,
+    "tests_failed": 0,
+    "full_repository_suite": "not executed locally; network checkout unavailable",
+    "working_copy": "focused local copy of new tool/tests and unchanged source_readiness helper; helper Git blob verified against base"
+  },
+  "git_blobs": {
+    "tools/source_readiness.py": "0bf239f8d8fcaef51aa169b2b671bbce32f1d8cf",
+    "tools/health_atlas_readiness.py": "1cc935bb7d7c2847c681a8d7fb9ee410af3ca1c7",
+    "tests/test_health_atlas_readiness.py": "1f98951de672a450eeb4c2a2806f9ad6947e3d14"
+  },
+  "sha256": {
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tests/test_health_atlas_readiness.py": "22e0d56a7d64274130263306fb36805918c5a0e8f5be7f2629000fc0ce0a2fe1"
+  },
+  "tdd": {
+    "initial_red": "missing new module",
+    "initial_green": 9,
+    "review_regression_red": "duplicate evidence ID accepted; dossier hash absent from output",
+    "review_regression_green": 12
+  },
+  "review": {
+    "kind": "local implementation review; hosted independent review not yet attested",
+    "fixes": [
+      "Reject duplicate evidence identifiers.",
+      "Bind CLI output to independently retained dossier digest."
+    ],
+    "limits": [
+      "Gate validates provenance and checklist structure, not semantic truth or row-level data.",
+      "No source-specific facility/workforce adapters or native qualification claimed."
+    ]
+  }
+}

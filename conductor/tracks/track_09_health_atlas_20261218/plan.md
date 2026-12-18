@@ -44,17 +44,17 @@ Prerequisites: TRACK-09-PR-2.
 
 Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with identity, currency, capability and completeness evidence; licensed NHSD access is optional and cannot block independent public outcome work.
 
-- [ ] Define/check source, method and failure invariants with meaningful fixtures.
-- [ ] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Define/check preparation gate and failure invariants with synthetic fixtures.
+- [~] Implement bounded source/analysis contract and explicit refusal states: offline candidate gate implemented; actual source-specific adapters remain blocked.
+- [!] Execute real-source positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. Focused preparation suite passed; exact new releases and terms unavailable.
+- [ ] Independently review completed source adapters, apply verified fixes and reconcile final registry/receipts. Local preparation review fixes are recorded separately; full-track review remains outstanding.
 
 
 ### Current acceptance — 18 December 2026
 
-**Facilities and workforce adapters remain planned.** Complete GP/pharmacy/urgent-care inventories, service capability, workforce denominators, modality-specific utilisation, PHIDU and further outcome releases still require source admission and native qualification.
+**Preparation gate verified; actual facilities and workforce acceptance blocked.** Complete GP/pharmacy/urgent-care inventories, service capability, workforce denominators, modality-specific utilisation, PHIDU and further outcome releases still require source admission and native qualification. No numeric result, admission, completeness or publication claim is made. Previously accepted outcome slices remain usable independently.
 
-Evidence: [current receipts](../../verification/continuation-20261218/health/).
+Evidence: [preparation gate and candidate review](../../verification/track-09-20261218/README.md), [focused test receipt](../../verification/track-09-20261218/qualification.json), [prior accepted outcomes](../../verification/continuation-20261218/health/).
 
 ## Compatibility and rollback
 
