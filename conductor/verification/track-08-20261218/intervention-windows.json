@@ -1,0 +1,246 @@
+{
+  "schema_version": "0.1.0-draft",
+  "scope": "Track 08 timing compatibility with Track 11 calendars",
+  "checked_at": "2026-12-18T12:34:30+00:00",
+  "base": "e3a9825afcb38dc1ab5997a7c545bd92db2e8d29",
+  "python": "3.15.1",
+  "sha256": {
+    "tools/intervention_windows.py": "45fe9acdac04d2d563f7876410ec31fa2850c8d30807be736c3b2994d4a10418",
+    "tests/test_intervention_windows.py": "ffac61b6c5cd906734cdbe3927f71247dd8e9a9ae7200c869ed83b92372d40f0",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+    "docs/intervention-history.md": "4743b6b6a1b82afab9ad70566b1c49237c9db441f6ba36cc7e799abe063639d3"
+  },
+  "commands": [
+    ".venv/bin/python -I -B tests/test_intervention_windows.py",
+    ".venv/bin/python -I -B tools/intervention_windows.py --offline"
+  ],
+  "checks": {
+    "focused_tests_passed": 7,
+    "failed": 0,
+    "skipped": 0,
+    "identical_replays": 2,
+    "stdout_sha256": "fc5d8e8df4fd1de4deab839ced1690490cad4781dff163dcf6414d87bec60842",
+    "initial_failure": "Missing diagnostic, followed by absent conflict checks and optional evidence input."
+  },
+  "basis": "The reviewed historical Table 1 observations share one exclusive bound. The later inventory review retains 12 of them among 17 matched sites. Only the reviewed aggregate receipts were available. Financial years are drawn from the two existing descriptive source calendars.",
+  "limitations": [
+    "No raw ledger or site adjudication replay. Optional readback exercised with synthetic records and an invalid digest only.",
+    "No row-level outputs or outcome joins. Bounds concern first service only. The same site can appear in multiple years.",
+    "No treatment or control classification, model fit, publication or change of track status."
+  ],
+  "independent_review": "pending",
+  "result": {
+    "adjudication_sha256_in_receipt": "3b7f8ece1849f72169f7cd4dc68c58031a46752b0127c1df4b680307e1b19a2c",
+    "causal_readiness": "not_estimable",
+    "comparison_status": "unknown",
+    "effect": null,
+    "eligible_control_areas": 0,
+    "first_service_assigned_site_periods": 0,
+    "format": "fnqroc_intervention_windows_v1",
+    "interval_semantics": "Marginal minimum and maximum site counts. Periods share sites and cannot be added as independent events.",
+    "limits": [
+      "Only cumulative first service is bounded. No continuity, reversal history or exact onset.",
+      "The financial-year calendars confer no SA3 linkage, area exposure or comparison eligibility.",
+      "Excluded candidates and unresolved identities cannot supply missing lower bounds."
+    ],
+    "no_usable_bound": 5,
+    "periods": {
+      "2017-18": {
+        "before_end_only_established": 0,
+        "before_start_established": 0,
+        "end_exclusive": "2018-07-01",
+        "first_service_before_end": [
+          0,
+          17
+        ],
+        "first_service_before_start": [
+          0,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          17
+        ],
+        "not_resolved_by_end": 17,
+        "panels": [
+          "pph"
+        ],
+        "start": "2017-07-01"
+      },
+      "2018-19": {
+        "before_end_only_established": 12,
+        "before_start_established": 0,
+        "end_exclusive": "2019-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          0,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          17
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "pph"
+        ],
+        "start": "2018-07-01"
+      },
+      "2019-20": {
+        "before_end_only_established": 0,
+        "before_start_established": 12,
+        "end_exclusive": "2020-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          12,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          5
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "pph"
+        ],
+        "start": "2019-07-01"
+      },
+      "2020-21": {
+        "before_end_only_established": 0,
+        "before_start_established": 12,
+        "end_exclusive": "2021-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          12,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          5
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "pph"
+        ],
+        "start": "2020-07-01"
+      },
+      "2021-22": {
+        "before_end_only_established": 0,
+        "before_start_established": 12,
+        "end_exclusive": "2022-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          12,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          5
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "pph"
+        ],
+        "start": "2021-07-01"
+      },
+      "2022-23": {
+        "before_end_only_established": 0,
+        "before_start_established": 12,
+        "end_exclusive": "2023-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          12,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          5
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "pph"
+        ],
+        "start": "2022-07-01"
+      },
+      "2023-24": {
+        "before_end_only_established": 0,
+        "before_start_established": 12,
+        "end_exclusive": "2024-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          12,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          5
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "medicare",
+          "pph"
+        ],
+        "start": "2023-07-01"
+      },
+      "2024-25": {
+        "before_end_only_established": 0,
+        "before_start_established": 12,
+        "end_exclusive": "2025-07-01",
+        "first_service_before_end": [
+          12,
+          17
+        ],
+        "first_service_before_start": [
+          12,
+          17
+        ],
+        "first_service_during_period": [
+          0,
+          5
+        ],
+        "not_resolved_by_end": 5,
+        "panels": [
+          "medicare"
+        ],
+        "start": "2024-07-01"
+      }
+    },
+    "receipts_sha256": {
+      "continuation-20261218/interventions/execution.json": "e179b0d9619a5393f2d86ffaef569c5deda62583bddb8ee7cef1a339e686d013",
+      "track-08-20261218/timing-execution.json": "d225f7079adc71ba946d8c6265b6d37cf844ae8cb16e9848266ff22a6b4419e6"
+    },
+    "site_period_states": {
+      "before_end_only_established": 12,
+      "before_start_established": 72,
+      "not_resolved_by_end": 52
+    },
+    "sites": 17,
+    "support": "aggregate_receipts",
+    "unique_site_periods": 136,
+    "unknown_exposure_site_periods": 136,
+    "unmatched_historical_claims": 13,
+    "unmatched_upper_bounds": 10,
+    "upper_bound_only": 12,
+    "upper_exclusive": "2019-07-01"
+  }
+}
