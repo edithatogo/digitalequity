@@ -2,7 +2,7 @@
   "track_id": "track_13_empirical_calibration_20261218",
   "display_id": "TRACK-13",
   "type": "feature",
-  "status": "in_progress",
+  "status": "blocked",
   "created_at": "2026-12-18",
   "updated_at": "2026-12-18",
   "description": "Empirical indoor, connectivity and travel calibration",
@@ -40,16 +40,16 @@
     "Crowdsourced tile means are not independent devices or population prevalence.",
     "Calibration requires holdout evidence and produces null validated scores when unavailable."
   ],
-  "active_slices": [
+  "active_slices": [],
+  "completed_slices": [
     "TRACK-13-PR-1"
   ],
-  "completed_slices": [],
   "blocked_slices": [
     "TRACK-13-PR-2",
     "TRACK-13-PR-3"
   ],
   "remaining_work": [
-    "Independently review the draft evidence protocol, reconcile prerequisites and verify source-specific eligibility before admitting any public measurement packet.",
+    "Verify permission and source-specific eligibility before admitting any public measurement packet.",
     "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated.",
     "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
   ],

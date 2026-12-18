@@ -11,12 +11,12 @@ Specify paired indoor/outdoor upload and verified RTT, network/device/time conte
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
 - [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
 
-**Draft evidence protocol under review.** The [offline checker](../../../docs/calibration-protocol.md) verifies locked public-use declarations, matched indoor/outdoor upload and round-trip timing, observed trip timing and disjoint spatial and temporal assignments. The [qualification receipt](../../verification/continuation-20261218/calibration/qualification.json) covers synthetic cases only. Independent review, dependency qualification and registry reconciliation remain open. No real observations or empirical validation are claimed.
+**Evidence protocol verified on controlled fixtures.** The [offline checker](../../../docs/calibration-protocol.md) verifies locked public-use declarations, matched indoor/outdoor upload and round-trip timing, observed trip timing and disjoint spatial and temporal assignments. The [qualification receipt](../../verification/continuation-20261218/calibration/qualification.json) covers synthetic cases only. The protocol uses no field data from upstream tracks. Their source-specific approvals remain prerequisites for empirical fitting. No real observations or empirical validation are claimed.
 
 ## TRACK-13-PR-2 — Calibration
 
@@ -53,3 +53,13 @@ Report residuals, uncertainty, sample/independence coverage and leakage checks. 
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Parse the same verified bytes in `tools/calibration_protocol.py`, bind the original collection plan separately and reject inconsistent instrument, site and route identities. High priority for evidence integrity and holdout separation. (fb38829)
+
+### Review report — 18 December 2026
+
+All 28 tests passed. The [review and two CLI replays](../../verification/continuation-20261218/calibration/review-fixes.json) cover synthetic mobile and travel examples. [Victoria’s Bluetooth travel-time data](https://discover.data.vic.gov.au/dataset/bluetooth-travel-time) cannot validate a Far North Queensland route or supply paired network measurements.
+
+Close the protocol slice only. Keep calibration and validation blocked for relevant independent paired observations, permissions and holdout support. No validated score.

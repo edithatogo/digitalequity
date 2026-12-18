@@ -634,8 +634,8 @@
       "id": "TRACK-13",
       "conductor_track_id": "track_13_empirical_calibration_20261218",
       "title": "Empirical indoor, connectivity and travel calibration",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "blocked",
+      "metadata_status": "blocked",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "pr_ids": [
@@ -2044,7 +2044,7 @@
       "id": "TRACK-13-PR-1",
       "track_id": "TRACK-13",
       "title": "Evidence protocol",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [],
       "track_dependencies": [
         "TRACK-01",
@@ -2067,7 +2067,7 @@
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "verification": "verification/continuation-20261218/calibration/",
-      "acceptance_note": "Offline checks cover paired measurement timing, permissions, geography and holdout leakage. No empirical measurements or scores admitted."
+      "acceptance_note": "Evidence protocol independently reviewed. Synthetic data exercise protocol integrity only. Field evidence and validation remain blocked."
     },
     {
       "id": "TRACK-13-PR-2",
