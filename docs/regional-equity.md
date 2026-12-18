@@ -141,14 +141,23 @@ Australia and compares the result with the [retained audit](../conductor/verific
   cmp - conductor/verification/continuation-20261218/description/join-audit.json
 ```
 
-All 24 FNQ profiles have both a health value and a defined IRSD share. Across
-Australia, two SA3s have no scored residents, leaving eight of 1,360 cells
-without a defined share. The [prior health review](../conductor/verification/continuation-20261218/review/final-profile-review.json)
-records 43 missing health values. It does not locate those cells. If the two
-sets are disjoint, 1,309 cells have both values. If all eight fall among the
-43, the count reaches 1,317. These bounds count outcome and area pairs.
-Four outcomes can belong to one area. The audit reuses the health receipts
-and does not replay the original AIHW rows or replace their denominators.
+The [profile replay](../conductor/verification/continuation-20261218/description/health-irsd-overlap.json)
+reproduced the original observation and profile hashes. All 24 FNQ pairs had
+both values. Nationally, all eight cells without an IRSD share fell among
+the 43 missing health cells. Another 35 lacked health data alone. Both values
+were available for **1,317 of 1,360** outcome and area pairs. Each area
+contributes four outcomes. The earlier summary-only bounds remain in the
+[join audit](../conductor/verification/continuation-20261218/description/join-audit.json).
+
+Run the producer and an independent raw-cell reader against the same frozen
+inputs. The AIHW copyright page captured for replay differs from earlier
+snapshots. The underlying archives matched and no new rights are inferred.
+
+```sh
+.venv/bin/python -I -B tools/health_irsd_overlap.py --offline --abs "$ABS" --aihw "$AIHW" | \
+  cmp - conductor/verification/continuation-20261218/description/health-irsd-overlap.json
+.venv/bin/python -I -B tests/verify_health_irsd_overlap.py --offline --abs "$ABS" --aihw "$AIHW"
+```
 
 Nationally, 102 SA3 labels also appear verbatim among dashboard LGA labels.
 The provider units have no confirmed ABS vintage or SA3 population support.

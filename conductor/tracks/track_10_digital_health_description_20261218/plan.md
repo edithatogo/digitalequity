@@ -47,7 +47,7 @@ Permit linked associations only at exact native geography/vintage with adequate 
 - [x] Define and check native support, coverage and missingness with synthetic fixtures.
 - [x] Implement the bounded offline join diagnostic and explicit refusal states.
 - [x] Execute positive and negative acceptance checks and retain commands, hashes and evidence limits.
-- [~] Obtain independent review of the diagnostic and reconcile the registry after review.
+- [x] Obtain independent review of the diagnostic and reconcile the registry after review.
 
 
 ### Current acceptance — 18 December 2026
@@ -59,8 +59,7 @@ replayed four public CSVs under Python 3.15.1. It matched the reviewed health
 receipts and verified FNQ membership in both national tables. The 102 equal
 area labels across SA3 and LGA panels yield zero eligible digital joins.
 The [replay instructions and bounds](../../../docs/regional-equity.md#which-observations-can-be-compared)
-explain the 24 FNQ and 1,309–1,317 national health and IRSD pairs. The precise
-national overlap needs the original health rows. No clinical denominators
+explain the 24 FNQ and 1,309–1,317 national health and IRSD pairs. The later raw-row check below resolves this range. No clinical denominators
 were recalculated.
 
 Run `.venv/bin/python -I -B tests/test_equity_join_audit.py -v` and the
@@ -77,8 +76,18 @@ The existing continuation profile passed 191 tests with
 fresh external `VERIFY_OUTPUT`. The first run refused a symlink in the system
 temporary path. Pointing both `TMPDIR` and the output to physical paths
 preserved the check. The ten new tests ran separately.
-Independent review and any new source admission remain open.
+The independent review below concerns this edition only.
 
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Phase: Review Fixes
+
+- [x] Resolve the missing-cell overlap from public profiles in `tools/health_irsd_overlap.py`. The prior summary bounds in `docs/regional-equity.md` left 8 cells unresolved. (dc89ead)
+
+### Review report — 18 December 2026
+
+The [replay](../../verification/continuation-20261218/description/health-irsd-overlap.json) reproduced the reviewed health and regional outputs. An independent raw-cell parser and a separate reviewer verified 24/24 FNQ and 1,317/1,360 national pairs. Eight cells lacked both measures and another 35 lacked health alone. Eight replay tests and ten join tests passed. The copyright page changed. Original archive identities held, without a new rights determination.
+
+Pass the compatible-joins slice. Zero of the 102 matching names qualified for a digital association. Keep native panels separate. Population-based service access still depends on Tracks 07 and 09 and the [Track 02 requirements](../../archive/track_02_care_access_20261214/follow-ons.md).
