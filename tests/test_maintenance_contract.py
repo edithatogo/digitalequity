@@ -10,9 +10,11 @@ import sys
 import tempfile
 import unittest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+ROOT = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
 from check_maintenance_contract import inspect, read_regular
 from package_qualified_binary import validate_parity
+from tests.test_distribution import parity_fixture
 
 
 class MaintenanceContractTests(unittest.TestCase):
@@ -327,8 +329,7 @@ class BinaryPackagingTests(unittest.TestCase):
             binary.write_bytes(b"synthetic executable identity")
             path = root / "parity.json"
             revision = "b" * 40
-            valid = {"status": "passed", "binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(),
-                     "oracle_checkout_commit": revision}
+            valid = parity_fixture(binary, revision)
             path.write_text(json.dumps(valid))
             validate_parity(path, binary, revision)
             for change in ({"status": "failed"}, {"binary_sha256": "a" * 64},

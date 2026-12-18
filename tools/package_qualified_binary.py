@@ -5,6 +5,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
@@ -13,6 +14,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from source_readiness import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
+
+# Independently pin the numeric cases exercised by check_indoor_contracts.py.
+LEXICAL_CASES = {'-0': False, '0': True, '-0.0': True, '18446744073709551616': False,
+                 '-9223372036854775809': False, '1e20': True}
 
 
 def output(*command):
@@ -24,12 +29,59 @@ def sha(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
+def require_cli_status(raw, expected):
+    message = json.loads(raw) if isinstance(raw, str) else None
+    if not isinstance(message, dict) or message.get('status') != expected:
+        raise ValueError('indoor CLI status disagrees with the reported result')
+
+
+def validate_outcome(accepted, code, stderr):
+    # The CLI returns 1 with a structured failure for an expected rejection.
+    # A crash or usage error is not a successful negative test.
+    if (type(accepted) is not bool or type(code) is not int or code != (0 if accepted else 1)):
+        raise ValueError('indoor CLI outcome disagrees with the expected decision')
+    if not accepted:
+        require_cli_status(stderr, 'failed')
+
+
 def validate_parity(parity, binary, revision):
     receipt = strict_json(parity)
     if (not isinstance(receipt, dict) or receipt.get('status') != 'passed'
             or receipt.get('binary_sha256') != sha(binary)
             or receipt.get('oracle_checkout_commit') != revision):
         raise ValueError('indoor parity receipt does not qualify this binary and source commit')
+    for field in ('python_test_count', 'native_decision_count'):
+        if type(receipt.get(field)) is not int or receipt[field] <= 0:
+            raise ValueError(f'missing or invalid indoor parity {field}')
+    decisions = receipt.get('decisions')
+    if not isinstance(decisions, list) or len(decisions) != receipt['native_decision_count']:
+        raise ValueError('indoor parity decision count mismatch')
+    for row in decisions:
+        if (not isinstance(row, dict) or not isinstance(row.get('test'), str)
+                or not row['test'].strip() or not isinstance(row.get('input_sha256'), str)
+                or not re.fullmatch('[a-f0-9]{64}', row['input_sha256'])):
+            raise ValueError('missing indoor decision identity')
+        validate_outcome(row.get('python_accept'), row.get('rust_returncode'), row.get('rust_stderr'))
+    if {row['python_accept'] for row in decisions} != {True, False}:
+        raise ValueError('indoor parity requires acceptance and rejection cases')
+
+    remaining = LEXICAL_CASES.copy()
+    checks = receipt.get('lexical_checks')
+    if not isinstance(checks, list) or len(checks) != len(remaining):
+        raise ValueError('incomplete indoor numeric probes')
+    for row in checks:
+        if (not isinstance(row, dict) or row.get('passed') is not True
+                or not isinstance(row.get('token'), str) or row['token'] not in remaining):
+            raise ValueError('failed, unknown or repeated indoor numeric probe')
+        accepted = remaining.pop(row['token'])
+        if row.get('accepted_expected') is not accepted:
+            raise ValueError('incorrect expected indoor numeric result')
+        validate_outcome(accepted, row.get('returncode'), row.get('stderr'))
+
+    smoke = receipt.get('fixture_alias')
+    if not isinstance(smoke, dict) or type(smoke.get('returncode')) is not int or smoke['returncode'] != 0:
+        raise ValueError('indoor fixture smoke check did not pass')
+    require_cli_status(smoke.get('stdout'), 'passed')
 
 
 PARITY = 'qualified-indoor-contracts.json'
