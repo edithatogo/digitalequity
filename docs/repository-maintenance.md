@@ -127,10 +127,10 @@ Full GDAL/PROJ/DuckDB/OSRM acceptance remains with the
 commands. Software checks do not renew native qualification or establish
 scientific acceptance, redistribution rights or clinical validity.
 
-The repository-wide code licence is undecided. The central community check can
-report that gap. Review the [account defaults](https://github.com/edithatogo/.github)
+Project-owned code is [Apache-2.0](../LICENSE). Data, reports and third-party
+components retain separate terms. Review the [account defaults](https://github.com/edithatogo/.github)
 and their effective inheritance separately.
-No licence, CODEOWNERS approval requirement or second dependency bot is added.
+No CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
 this work does not change repository protections.

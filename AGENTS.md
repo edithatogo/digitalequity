@@ -34,5 +34,6 @@ public checks and retains diagnostics; it grants no repair or merge authority.
 Real source snapshots, derived research tables and local runtime inventories
 stay outside Git and routine CI artifacts. Hosted software checks do not confer
 native-platform qualification, scientific identification or publication rights.
-The repository-wide code licence remains an owner decision; the copied upstream
-receipt schema retains only its own documented licence.
+Apply Apache-2.0 to project-owned code. Preserve third-party notices, the copied
+receipt schema's original licence and separate research and publication rights.
+Use the repo-local Python 3.15.1 interpreter and verify its version before execution.

@@ -13,8 +13,8 @@
   "new_credentials": false,
   "scientific_acceptance": "separate_from_software_maintenance",
   "native_runtime_acceptance": "separate_pinned_qualification",
-  "community_gate": "pending_explicit_repository_licence",
-  "licence_selection": "owner_decision_required",
+  "community_gate": "pending_effective_defaults_qualification",
+  "licence_selection": "Apache-2.0_project_code_only",
   "documentation": "docs/repository-maintenance.md",
   "harness": {
     "command": "make verify",

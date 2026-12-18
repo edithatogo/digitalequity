@@ -166,10 +166,10 @@ Source guides cover [PPH category admission](docs/outcomes-categories.md) and
 A public download does not imply unrestricted reuse; local report generation does
 not itself grant publication rights.
 
-The repository currently does not declare a code/documentation licence.
-Dependencies and source datasets retain their own terms; the
-[documented licensing policy](conductor/workflow.md#licences-and-attribution)
-keeps these permissions separate.
+Project-owned code uses the [Apache License 2.0](LICENSE). This choice does
+not cover external code or schemas, manuscripts, research data, derived tables,
+documents or operational evidence. Preserve upstream notices and the
+[documented licensing policy](conductor/workflow.md#licences-and-attribution).
 
 ## Development and evidence
 
