@@ -44,17 +44,40 @@ Prerequisites: TRACK-10-PR-2.
 
 Permit linked associations only at exact native geography/vintage with adequate denominator support. Retain distinct panels when only approximate crosswalks or incompatible support exist; no composite score.
 
-- [~] Define/check source, method and failure invariants with meaningful fixtures.
-- [~] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Define and check native support, coverage and missingness with synthetic fixtures.
+- [x] Implement the bounded offline join diagnostic and explicit refusal states.
+- [x] Execute positive and negative acceptance checks and retain commands, hashes and evidence limits.
+- [~] Obtain independent review of the diagnostic and reconcile the registry after review.
 
 
 ### Current acceptance — 18 December 2026
 
 **Compatible native joins implemented; local digital association unavailable.** Exact ASGS2021 health/SEIFA joins preserve both names for three reviewed ABS truncations. No finer digital exposure, complete spatial-access denominator, linked digital-health association or composite score is available.
 
-Evidence: [current receipts](../../verification/continuation-20261218/description/).
+The [join audit](../../verification/continuation-20261218/description/join-audit.json)
+replayed four public CSVs under Python 3.15.1. It matched the reviewed health
+receipts and verified FNQ membership in both national tables. The 102 equal
+area labels across SA3 and LGA panels yield zero eligible digital joins.
+The [replay instructions and bounds](../../../docs/regional-equity.md#which-observations-can-be-compared)
+explain the 24 FNQ and 1,309–1,317 national health and IRSD pairs. The precise
+national overlap needs the original health rows. No clinical denominators
+were recalculated.
+
+Run `.venv/bin/python -I -B tests/test_equity_join_audit.py -v` and the
+linked replay command. The initial run failed before implementation. A later
+fixture exposed unchecked coverage fractions. All ten tests passed after repair, including
+exhaustive missingness patterns, identifier collisions, altered source bytes,
+fraction errors, zero support and refusal of a changed regional prerequisite.
+Two public replays matched byte for byte. Substitution of an invalid FNQ
+dashboard CSV exited 2 without emitting a result. A separate Ruby CSV
+calculation counted blank shares, missing scores and common labels and
+reproduced both bounds. This was a cross-check by the implementing agent.
+The existing continuation profile passed 191 tests with
+`make verify PYTHON=.venv/bin/python VERIFY_PROFILES=continuation` and a
+fresh external `VERIFY_OUTPUT`. The first run refused a symlink in the system
+temporary path. Pointing both `TMPDIR` and the output to physical paths
+preserved the check. The ten new tests ran separately.
+Independent review and any new source admission remain open.
 
 ## Compatibility and rollback
 

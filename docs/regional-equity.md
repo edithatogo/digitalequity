@@ -29,17 +29,19 @@ differences fail; no generic prefix or fuzzy matching is used.
 
 ## Provision and acquire
 
-Use Python 3.12 and Poppler's `pdftotext`, separately provisioned before offline
-analysis. Install the exact workbook-reader wheels:
+Use the repository's Python 3.15.1 environment. The original PDF extraction
+also requires Poppler's `pdftotext`. Check the interpreter and install the
+locked workbook reader before offline analysis.
 
 ```sh
-python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
+.venv/bin/python -I -B --version
+uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes -r requirements-description.txt
 ```
 
 Explicit online preparation can reacquire the three exact ABS/ADII files:
 
 ```sh
-python -I -B tools/acquire_descriptive_sources.py \
+.venv/bin/python -I -B tools/acquire_descriptive_sources.py \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --output ../descriptive-sources
 ```
@@ -59,14 +61,14 @@ successful receipt's SHA-256. The example paths below are outside the checkout;
 the hash placeholders must be replaced by the reviewed receipt identities.
 
 ```sh
-python -I -B tools/regional_equity.py --offline \
+.venv/bin/python -I -B tools/regional_equity.py --offline \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --source-root ../descriptive-sources --scope fnq \
   --health-receipt ../health-fnq/receipt.json \
   --expected-health-sha256 REVIEWED_FNQ_HEALTH_RECEIPT_SHA256 \
   --output ../equity-fnq
 
-python -I -B tools/regional_equity.py --offline \
+.venv/bin/python -I -B tools/regional_equity.py --offline \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --source-root ../descriptive-sources --scope national \
   --health-receipt ../health-national/receipt.json \
@@ -118,10 +120,46 @@ rounded displayed values may differ from unrounded publisher calculations.
 
 The [separate dashboard extract](track-07-digital-inclusion.md) provides native LGA estimates. Its map IDs lack a verified ABS vintage, so the SA3 profiles remain unchanged.
 
+## Which observations can be compared?
+
+The [offline audit](../tools/equity_join_audit.py) checks four tables from the
+[two public releases](track-07-digital-inclusion.md#public-data) against their
+published file identities. Keep the snapshots outside Git and separate by
+licence. Only the following files are read from those snapshots.
+
+| Root | Relative paths for each of `fnq` and `national` |
+| --- | --- |
+| ABS | `seifa/<scope>/seifa_profiles.csv` |
+| ADII | `<scope>/adii_lga.csv` |
+
+Use physical directories without symlinks. The command checks FNQ before
+Australia and compares the result with the [retained audit](../conductor/verification/continuation-20261218/description/join-audit.json).
+
+```sh
+.venv/bin/python -I -B tools/equity_join_audit.py --offline \
+  --abs ../abs-snapshot --adii ../adii-snapshot | \
+  cmp - conductor/verification/continuation-20261218/description/join-audit.json
+```
+
+All 24 FNQ profiles have both a health value and a defined IRSD share. Across
+Australia, two SA3s have no scored residents, leaving eight of 1,360 cells
+without a defined share. The [prior health review](../conductor/verification/continuation-20261218/review/final-profile-review.json)
+records 43 missing health values. It does not locate those cells. If the two
+sets are disjoint, 1,309 cells have both values. If all eight fall among the
+43, the count reaches 1,317. These bounds count outcome and area pairs.
+Four outcomes can belong to one area. The audit reuses the health receipts
+and does not replay the original AIHW rows or replace their denominators.
+
+Nationally, 102 SA3 labels also appear verbatim among dashboard LGA labels.
+The provider units have no confirmed ABS vintage or SA3 population support.
+None qualifies as a geographic match. The dashboard's four disputed cells
+remain blank. Keep its estimates and the report's aggregate scores in
+separate panels. The audit estimates no digital association or effect.
+
 ## Causal and economic readiness
 
 ```sh
-python -I -B tools/source_readiness.py --offline \
+.venv/bin/python -I -B tools/source_readiness.py --offline \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --source-root ../descriptive-sources \
   --study-protocol conductor/protocols/continuation-20261218-study-readiness.json
