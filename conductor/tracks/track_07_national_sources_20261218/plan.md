@@ -52,7 +52,7 @@ After regional checks pass, validate national source coverage and exclusions. Ne
 
 ### Current acceptance — 18 December 2026
 
-**National tabular support executed; full spatial support remains.** 340 SA3s and national digital context executed after regional acceptance. The 52,913 national population discrepancy remains explicit. Complete mesh-block/crosswalk support, local digital inclusion, compatible carrier coverage and audit acquisition remain outstanding.
+**National tabular support executed; full spatial support remains.** 340 SA3s and national digital context executed after regional acceptance. The 52,913 national population discrepancy remains explicit. Complete native Mesh Block parent/count support is now implemented and reviewed in the increment below. Public delivery and local ADII admission are in progress; compatible carrier coverage and audit acquisition remain outstanding.
 
 Evidence: [current receipts](../../verification/continuation-20261218/sources/).
 
@@ -67,3 +67,14 @@ See [review and reproduction](../../../docs/reviews/track-07-reconciliation.md) 
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## National geography increment — 18 December 2026
+
+- [x] Implement exact ABS source/terms locks and native MB→SA1→SA2→SA3/state reconciliation.
+- [x] Preserve special-purpose support, missing dwellings, Outside Australia and perturbed count differences.
+- [x] Execute final-code FNQ then national runs with receipt/code/runtime/output binding.
+- [x] Independently verify original source relationships/counts and source-polygon validity.
+- [x] Apply review fixes for output containment, runtime provenance and all-missing dwelling summaries; 21 focused checks pass.
+- [~] Publish verified derived tables in public Hugging Face storage and retain immutable receiving identities.
+
+See [native geography guide](../../../docs/track-07-geography.md), [independent review](../../../docs/reviews/track-07-geography.md), and the exact [national receipt](../../verification/continuation-20261218/sources/track07-geography-national.json). This closes native-code geography/population support; it does not close local digital, carrier-standard or audit source admission by implication. Full-track review and archive follow the actual remaining source gates.

@@ -1,0 +1,41 @@
+{
+  "mb": {
+    "records": 368286,
+    "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+    "dbf_record_width": 676,
+    "dbf_header_bytes": 641
+  },
+  "sa1": {
+    "records": 61845,
+    "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+    "dbf_record_width": 635,
+    "dbf_header_bytes": 577
+  },
+  "sa2": {
+    "records": 2473,
+    "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+    "dbf_record_width": 624,
+    "dbf_header_bytes": 545
+  },
+  "parent_mismatches": 0,
+  "native_sa3_codes": 359,
+  "categories": {
+    "ANTARCTICA": 1,
+    "Commercial": 15124,
+    "Education": 8484,
+    "Hospital/Medical": 1244,
+    "Industrial": 7701,
+    "MIGRATORY": 11,
+    "NOUSUALRESIDENCE": 9,
+    "OFFSHORE": 9,
+    "Other": 5254,
+    "Outside Australia": 1,
+    "Parkland": 61926,
+    "Primary Production": 19429,
+    "Residential": 242943,
+    "SHIPPING": 83,
+    "Transport": 1655,
+    "Water": 4412
+  },
+  "fnq_mesh_blocks": 5085
+}

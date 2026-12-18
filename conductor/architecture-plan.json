@@ -1639,7 +1639,7 @@
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
       "verification": "verification/continuation-20261218/sources/",
-      "acceptance_note": "340 SA3s and national digital context executed after regional acceptance. The 52,913 national population discrepancy remains explicit. Complete mesh-block/crosswalk support, local digital inclusion, compatible carrier coverage and audit acquisition remain outstanding."
+      "acceptance_note": "National native MB/SA1/SA2 parents and Census support passed after FNQ; independent original-polygon validity passed. SEIFA residual remains separate. Public delivery, local ADII, carrier-standard and audit admission require their own current receipts."
     },
     {
       "id": "TRACK-08-PR-1",

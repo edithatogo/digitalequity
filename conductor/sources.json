@@ -19,7 +19,17 @@
         "TRACK-00"
       ],
       "availability_status": "bounded_public_asset_qualified",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "national_native_parent_and_count_support_verified",
+          "scope": "368286 MB boundaries,368285 Census records,61845 SA1,2473 SA2,340 ordinary spatial SA3. All native parent relations agree; special-purpose and Outside Australia support retained separately. Original ordinary polygons pass independent regional-first GDAL validity inspection. No cross-vintage/overlay or full native runtime qualification renewed.",
+          "verification": "verification/continuation-20261218/sources/track07-geography-national.json",
+          "independent_geometry": "verification/continuation-20261218/sources/track07-native-geometry.json"
+        }
+      ]
     },
     {
       "id": "ABS_ASGS2026",
@@ -53,7 +63,17 @@
         "TRACK-00"
       ],
       "availability_status": "bounded_public_asset_qualified",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "national_native_parent_and_count_support_verified",
+          "scope": "368286 MB boundaries,368285 Census records,61845 SA1,2473 SA2,340 ordinary spatial SA3. All native parent relations agree; special-purpose and Outside Australia support retained separately. Original ordinary polygons pass independent regional-first GDAL validity inspection. No cross-vintage/overlay or full native runtime qualification renewed.",
+          "verification": "verification/continuation-20261218/sources/track07-geography-national.json",
+          "independent_geometry": "verification/continuation-20261218/sources/track07-native-geometry.json"
+        }
+      ]
     },
     {
       "id": "ABS_DATAPACKS",
