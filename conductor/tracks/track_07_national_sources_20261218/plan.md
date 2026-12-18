@@ -44,15 +44,15 @@ Prerequisites: TRACK-07-PR-2.
 
 After regional checks pass, validate national source coverage and exclusions. Never infer missing population or transform a modeled LGA index into an observed SA3 measure.
 
-- [~] Define/check source, method and failure invariants with meaningful fixtures.
-- [~] Implement bounded source/analysis contract and explicit refusal states.
-- [ ] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Implement bounded source/analysis contract and explicit refusal states.
+- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Review the admitted outputs against independent source checks, apply fixes and reconcile registry and receipts.
 
 
 ### Current acceptance — 18 December 2026
 
-**National tabular support executed; full spatial support remains.** 340 SA3s and national digital context executed after regional acceptance. The 52,913 national population discrepancy remains explicit. Complete native Mesh Block parent/count support is now implemented and reviewed in the increment below. Public delivery and local ADII admission are in progress; compatible carrier coverage and audit acquisition remain outstanding.
+**National support verified for the admitted releases.** Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. Audit CSV and standard-compatible licensed carrier extract remain unavailable. The 52,913-person SEIFA residual stays unallocated. See the [release review](../../../docs/reviews/track-07-national-sources.md).
 
 Evidence: [current receipts](../../verification/continuation-20261218/sources/).
 
@@ -62,7 +62,7 @@ Evidence: [current receipts](../../verification/continuation-20261218/sources/).
 - [x] Replay the admitted workbook after rechecking the frozen FNQ denominator; verify national scored-bin and comparator identities.
 - [x] Self-review and apply fixes; 15 focused regression tests passed locally. Hosted checks and independent full-track review remain separate.
 
-See [review and reproduction](../../../docs/reviews/track-07-reconciliation.md) and [compact receipt](../../verification/continuation-20261218/sources/track-07-reconciliation.json). The 52,913 residual is arithmetically reconciled, but its cause remains unidentified. All outstanding spatial and digital-source gates remain open; no track archive.
+See [review and reproduction](../../../docs/reviews/track-07-reconciliation.md) and [compact receipt](../../verification/continuation-20261218/sources/track-07-reconciliation.json). The 52,913 residual is arithmetically reconciled, but its cause remains unidentified. The later increments below cover native geography and the provider dashboard.
 
 ## Compatibility and rollback
 
@@ -75,6 +75,23 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 - [x] Execute final-code FNQ then national runs with receipt/code/runtime/output binding.
 - [x] Independently verify original source relationships/counts and source-polygon validity.
 - [x] Apply review fixes for output containment, runtime provenance and all-missing dwelling summaries; 21 focused checks pass.
-- [~] Publish verified derived tables in public Hugging Face storage and retain immutable receiving identities.
+- [x] Publish verified derived tables in public Hugging Face storage and retain immutable receiving identities.
 
-See [native geography guide](../../../docs/track-07-geography.md), [independent review](../../../docs/reviews/track-07-geography.md), and the exact [national receipt](../../verification/continuation-20261218/sources/track07-geography-national.json). This closes native-code geography/population support; it does not close local digital, carrier-standard or audit source admission by implication. Full-track review and archive follow the actual remaining source gates.
+See [native geography guide](../../../docs/track-07-geography.md), [independent review](../../../docs/reviews/track-07-geography.md), and the exact [national receipt](../../verification/continuation-20261218/sources/track07-geography-national.json). This closes native-code geography/population support; it leaves carrier and audit source admission open. Full-track review and archive follow the actual remaining source gates.
+
+## Final national source checks
+
+- [x] Replay the 2024 dashboard in provider geography for FNQ before Australia.
+- [x] Verify separate public releases and retain file identities.
+- [x] Verify the treatment of missing audit and standard-compatible carrier data.
+
+Verified [release identities](../../verification/continuation-20261218/sources/track07-public-releases.json)
+and [methods](../../../docs/track-07-digital-inclusion.md) document both tables.
+The [source decisions](../../verification/continuation-20261218/sources/track07-remaining-source-gates.json)
+keep the following requirements explicit.
+
+- [!] Admit the original national audit CSV with source-specific terms and verified road categories.
+- [!] Admit permitted carrier tiers with explicit model and standard evidence.
+- [!] Independently review the complete national slice after both sources pass and reconcile the archive.
+
+Keep this track open for those two sources. Independent descriptive work may use the accepted receipts.

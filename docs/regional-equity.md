@@ -116,6 +116,8 @@ collection. Its revised affordability measure is not compared with earlier
 releases. Figure 1 has no confidence intervals; differences computed from its
 rounded displayed values may differ from unrounded publisher calculations.
 
+The [separate dashboard extract](track-07-digital-inclusion.md) provides native LGA estimates. Its map IDs lack a verified ABS vintage, so the SA3 profiles remain unchanged.
+
 ## Causal and economic readiness
 
 ```sh

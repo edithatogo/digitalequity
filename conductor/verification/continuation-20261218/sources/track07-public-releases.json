@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0.0",
+  "verified_date": "2026-12-18",
+  "verification": "Public, ungated Hub path metadata at the recorded immutable revision. Matched file sizes and Git object IDs from locally hashed payloads or Git LFS v1 pointers containing the exact payload SHA-256 and length. No raw input snapshots.",
+  "releases": {
+    "abs": {
+      "repository": "edithatogo/digitalequity-public-data",
+      "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+      "visibility": "public",
+      "license": "cc-by-4.0",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 637,
+          "sha256": "3d9c9d20f9b6ce3811ee2c7d4ebe0ce892ece667079fd6c53e68a41838eb0d5b",
+          "oid": "527d304f650379ee82acc79d216e8b31bf419336",
+          "storage": "git"
+        },
+        {
+          "path": "README.md",
+          "bytes": 10588,
+          "sha256": "45be0284a5abcd603ef939fe191491b1736a473b9bc093ea52e55ea31b1320be",
+          "oid": "cea1de07bac75b344735798434e12929b590dcc6",
+          "storage": "git"
+        },
+        {
+          "path": "data/jurisdiction_reconciliation_2021.csv",
+          "bytes": 626,
+          "sha256": "ffc1ce4d3385e248813f8a8cb0650823d6058400c8cb62f45a9b5461393b7de5",
+          "oid": "10f0eca02d068d66f2143d4d3a09324d4fcb4cfc",
+          "storage": "git"
+        },
+        {
+          "path": "data/sa3_meshblock_population_2021.csv",
+          "bytes": 7701,
+          "sha256": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5",
+          "oid": "6a6e781aadbdb895725eb83fe620185fbf13a457",
+          "storage": "git"
+        },
+        {
+          "path": "geography/fnq/meshblock_native_crosswalk_2021.csv.gz",
+          "bytes": 58511,
+          "sha256": "9eff0a8a85e70e630b609e9e3dece19754990718031e077af302c06cd32cee7d",
+          "oid": "3708e64881f0641baf9554eabf044a17ce0a8c10",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/fnq/receipt.json",
+          "bytes": 2936,
+          "sha256": "9a052abd406722dcbaeecb331a8f6e8c33b0ca1dc63bdd5d7dda5809219f749f",
+          "oid": "d3289f0bb55db6f84280897e30e5a9d0d991ece3",
+          "storage": "git"
+        },
+        {
+          "path": "geography/fnq/sa3_meshblock_population_2021.csv",
+          "bytes": 192,
+          "sha256": "5c13909369ddf63d9481c5cfd1d60261d67653d95f6e40ca72128dc50783762d",
+          "oid": "bbd8e93383b484f6847de8cee27986d6acf4fb5f",
+          "storage": "git"
+        },
+        {
+          "path": "geography/fnq/special_purpose_population_2021.csv",
+          "bytes": 88,
+          "sha256": "5e5eabbcbf3950057832cbed8fd82b3b89580362b30467c9a5a7c92d8437b0e5",
+          "oid": "ec80c2b6e6d4721017c656e7a0e9ff8f543b2aea",
+          "storage": "git"
+        },
+        {
+          "path": "geography/fnq/summary.json",
+          "bytes": 1170,
+          "sha256": "e4442ec21348b4ea38130957a674bc6912a601da3496c0e24d88757ef1e2ee70",
+          "oid": "25297b9c6e3209b98c9dd16c7af3f3b72badd7c4",
+          "storage": "git"
+        },
+        {
+          "path": "geography/national/crosswalk/part-01.csv.gz",
+          "bytes": 439471,
+          "sha256": "f594c6b75cc3c22cb62d9d158f4b224ebdee178b59aecdaf76a3e37f10f587f6",
+          "oid": "7ccee402fb9bb95fdd420c2ce11e891dd131e5c4",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-02.csv.gz",
+          "bytes": 436927,
+          "sha256": "6e164a2bac5600fc806b224660ea793594a7406673d09343c02244fc880defd7",
+          "oid": "46ce1bbb954bf4a11d0f48274af13af4e1eaf81a",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-03.csv.gz",
+          "bytes": 488746,
+          "sha256": "e81efe61c24606bbf83c02bf4842c1ff04d086c9babaa0d96c3609c3e2c18f58",
+          "oid": "95ac5e6b876a99b6ce631deb60660878221af853",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-04.csv.gz",
+          "bytes": 441639,
+          "sha256": "5671df56030ac665fbb79f53b240d2c888b5b83b8fbc6d3704733c9aa5eebe02",
+          "oid": "944d08472d55cae86d551cb88635fdc78dc55772",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-05.csv.gz",
+          "bytes": 469399,
+          "sha256": "de2f8182eae0875dca3ba8e13edb11310845c6ff69cc8e2c9723fb864388b102",
+          "oid": "2e4ba12d2b249e533e0cab677979c083b4715b3f",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-06.csv.gz",
+          "bytes": 440928,
+          "sha256": "597ac14da33aa5a28abae5adae60f4be089446e0c4ba5a3d9beb514aa1a74f57",
+          "oid": "2b8bc364fb99df30d536d7a49e0a50b1bdc138f9",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-07.csv.gz",
+          "bytes": 514301,
+          "sha256": "807e2c373f5072e1df5ff0b9f360f0e77c6f6918391ace32ccb6d6ec2b0abdb2",
+          "oid": "7f6e01996700aace234dcd4cdef9c41ef1d2493f",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-08.csv.gz",
+          "bytes": 436105,
+          "sha256": "b2589d49e65a581feea66667e4e35d63feffc5380eac0b1527e60a897d2534b0",
+          "oid": "73ad266ab4a72fdcb4030f2dcb65df90ebaaa795",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-09.csv.gz",
+          "bytes": 434613,
+          "sha256": "c7f92990a998e004eb20e92f192078b12ad39dd11a1a8ab18d1fa2568dfa108d",
+          "oid": "4fbfc3c8b25377933c4e78d092afdd9b44c0255c",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/crosswalk/part-10.csv.gz",
+          "bytes": 89560,
+          "sha256": "c143850802277b67b28ebb54145824758ca2ee9f772e758ed5ee353bbecf7ac3",
+          "oid": "3a458700e5c2477275712aa0fb5d89a57b78692c",
+          "storage": "lfs"
+        },
+        {
+          "path": "geography/national/receipt.json",
+          "bytes": 3007,
+          "sha256": "1d489b60d8255c5c64aca650d55c80f19979c0d5f8dbcaf55d3a089c75983055",
+          "oid": "691633ccacd599d2245cc6d87aa6b972bc5f7eba",
+          "storage": "git"
+        },
+        {
+          "path": "geography/national/sa3_meshblock_population_2021.csv",
+          "bytes": 7701,
+          "sha256": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5",
+          "oid": "6a6e781aadbdb895725eb83fe620185fbf13a457",
+          "storage": "git"
+        },
+        {
+          "path": "geography/national/special_purpose_population_2021.csv",
+          "bytes": 842,
+          "sha256": "24ac76251a582a7ab50616ad6dc610d2c736595283777cec5f780d8ebe1a9233",
+          "oid": "4846d77d2974ef00487ccfb33803dfa125277b19",
+          "storage": "git"
+        },
+        {
+          "path": "geography/national/summary.json",
+          "bytes": 8618,
+          "sha256": "69df3e18559cb765fb7683be0b4bed3e97d2fa2cc33ffb626c094df595371cb9",
+          "oid": "a4e6782620e8e0167277d4a685e1537905162a1b",
+          "storage": "git"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 31051,
+          "sha256": "3e31b5ca1247c59a96a3fca477132c2d106c9b50308783885eb71f1d3b085b1e",
+          "oid": "ee39bdaa45e6729ee41fdd1ce342f4a9a7eeb5b5",
+          "storage": "git"
+        },
+        {
+          "path": "provenance/native_geometry_audit.json",
+          "bytes": 2420,
+          "sha256": "f18538a7cfcc25cc2b1b5c890654bbd0bf52a5d7a47fef8f80ef0827b3ed98ec",
+          "oid": "e96353434a200d7fce0a6e27fc4e1b5afdeb9440",
+          "storage": "git"
+        },
+        {
+          "path": "seifa/fnq/receipt.json",
+          "bytes": 1187,
+          "sha256": "4a243a3b6b1481fb0d1023aec5715a2868d1544a8b3693b61d75b2c99c7d64e8",
+          "oid": "408b91e020e61d75dcbcac0529ca2d996a1b8c56",
+          "storage": "git"
+        },
+        {
+          "path": "seifa/fnq/seifa_profiles.csv",
+          "bytes": 1297,
+          "sha256": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+          "oid": "7b9c826831c8250833a47c4db3c9e1ba9db7cd3c",
+          "storage": "git"
+        },
+        {
+          "path": "seifa/national/receipt.json",
+          "bytes": 1193,
+          "sha256": "15d49fa75e79b31a1a973a04b48f84d97fdc5142c13d754c918016acfa78fc71",
+          "oid": "7ebdb68bc2adf0f612c964387898538cf4d50794",
+          "storage": "git"
+        },
+        {
+          "path": "seifa/national/seifa_profiles.csv",
+          "bytes": 54684,
+          "sha256": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+          "oid": "cb06c926fd446c1f93879dafd35c73237f63342a",
+          "storage": "git"
+        }
+      ]
+    },
+    "adii": {
+      "repository": "edithatogo/digitalequity-adii-2024",
+      "revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5",
+      "visibility": "public",
+      "license": "cc-by-nc-sa-4.0",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3703,
+          "sha256": "f50cb279fe4b272faf9b5dd91c2d1f6929d48a5b33f2035fa461e34ba65ce650",
+          "oid": "f2a99470ac13998b451bbe1383d88d8aa5c82dc9",
+          "storage": "git"
+        },
+        {
+          "path": "fnq/adii_lga.csv",
+          "bytes": 7351,
+          "sha256": "4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a",
+          "oid": "ecb35d43fb810a76c85754e479045b66f139e680",
+          "storage": "git"
+        },
+        {
+          "path": "fnq/receipt.json",
+          "bytes": 1976,
+          "sha256": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+          "oid": "55a743613d35f4e2c9cb718bdb5df5402b9b83dd",
+          "storage": "git"
+        },
+        {
+          "path": "fnq/summary.json",
+          "bytes": 1122,
+          "sha256": "67f96c6255283c019b26d7735993d82389e702d7f9a19df3a57e22bc6f8c4a80",
+          "oid": "734e9761849cf3e2e6e545a64b9fe3364f4c155f",
+          "storage": "git"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 2450,
+          "sha256": "94f39c8914bf753008d83517df3858d98e2c40594e9976e64467bb1a96f91ca6",
+          "oid": "8d7ed0d1d497c19b9063c24999620834f4d53fdc",
+          "storage": "git"
+        },
+        {
+          "path": "national/adii_lga.csv",
+          "bytes": 277126,
+          "sha256": "7b0f7f59c3a87759b1c48066cf31af89c332e1d47b753a993d06d459a1dd6281",
+          "oid": "ad07cde7c1111637b087ef5298525c6e98007931",
+          "storage": "git"
+        },
+        {
+          "path": "national/receipt.json",
+          "bytes": 4859,
+          "sha256": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da",
+          "oid": "ddf61e5e486f3747a828fe5dae5a82d326d5524e",
+          "storage": "git"
+        },
+        {
+          "path": "national/summary.json",
+          "bytes": 1268,
+          "sha256": "e8fed6f833017354cef3c88fde738e129e7031b87b78747cc3d8d02f594f6e93",
+          "oid": "e862a39be7aac77b56413eda935e1ef88555ae8f",
+          "storage": "git"
+        }
+      ]
+    }
+  }
+}

@@ -401,8 +401,8 @@
       "id": "TRACK-07",
       "conductor_track_id": "track_07_national_sources_20261218",
       "title": "National source acquisition and geography support",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "blocked",
+      "metadata_status": "blocked",
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
       "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
       "pr_ids": [
@@ -1618,7 +1618,7 @@
       "id": "TRACK-07-PR-3",
       "track_id": "TRACK-07",
       "title": "National support",
-      "status": "in_progress",
+      "status": "blocked",
       "depends_on": [
         "TRACK-07-PR-2"
       ],
@@ -1640,7 +1640,7 @@
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
       "verification": "verification/continuation-20261218/sources/",
-      "acceptance_note": "National native MB/SA1/SA2 parents and Census support passed after FNQ; independent original-polygon validity passed. SEIFA residual remains separate. Public delivery, local ADII, carrier-standard and audit admission require their own current receipts."
+      "acceptance_note": "Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. Audit CSV and standard-compatible licensed carrier extract remain unavailable."
     },
     {
       "id": "TRACK-08-PR-1",

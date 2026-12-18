@@ -91,8 +91,10 @@ The 2025 Australian Digital Inclusion Index, based on 2024 collection, supplies
 separate geographic context. Its published index is **73.6 nationally, 75.5 in
 capital cities and 69.6 elsewhere**: a 5.9-point displayed-score gap. Digital
 ability differs by 7.9 points between those latter aggregates. Queensland is
-**72.9**, 0.7 below the national score. **There is no admitted FNQ-specific ADII
-estimate.** Queensland or rest-of-Australia scores are not assigned to FNQ SA3s.
+**72.9**, 0.7 below the national score. The separate [dashboard release](track-07-digital-inclusion.md)
+provides 56 modelled estimates for 14 Queensland LGAs in the FNQ selection.
+Nationally, 2,176 of 2,180 cells have usable values. The four low-sample
+conflicts remain blank. No single FNQ estimate or SA3 allocation is inferred.
 Figure 1 supplies no uncertainty intervals, values are rounded, and the revised
 affordability measure is not directly comparable with earlier releases.
 The [source lock](../conductor/protocols/continuation-20261218-source-lock.json)
@@ -153,7 +155,7 @@ acceptance dependencies:
 
 | Track | Next substantive requirement |
 | --- | --- |
-| **07 – Sources/geography** | Reconcile the 52,913-person discrepancy; admit local digital estimates, comparable measured coverage and any required boundary/crosswalk assets. The national mobile-audit CSV and local ADII export remain unadmitted. |
+| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. The national mobile audit and licensed carrier tiers still need admission. |
 | **08 – Intervention history** | Obtain actual onset or defensible two-sided intervals, stable identities, complete network histories and reversals; qualify full provider-outage releases and rights. |
 | **09 – Health atlas** | Add independently qualified GP, pharmacy, urgent-care and workforce inventories with currency, capability and completeness; admit further outcomes and genuine modality cross-tabs where available. |
 | **10 – Descriptive equity** | Extend compatible local digital-health joins when geographic/temporal support exists; retain missingness, denominators and source uncertainty. The present SA3 health/SEIFA profiles already stand independently of causal feasibility. |

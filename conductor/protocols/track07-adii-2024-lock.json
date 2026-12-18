@@ -1,0 +1,1228 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "ADII_2024_NATIVE_LGA",
+  "wave": 2024,
+  "geography_vintage": "not_supplied",
+  "model_kind": "small_area_estimates",
+  "fnq_lga_selection": [
+    "Cairns",
+    "Cassowary Coast",
+    "Cook",
+    "Douglas",
+    "Hope Vale",
+    "Mareeba",
+    "Napranum",
+    "Northern Peninsula Area",
+    "Tablelands",
+    "Torres",
+    "Torres Strait Island",
+    "Weipa",
+    "Wujal Wujal",
+    "Yarrabah"
+  ],
+  "provider_area_counts": {
+    "ACT": 1,
+    "NSW": 129,
+    "NT": 20,
+    "QLD": 78,
+    "SA": 71,
+    "TAS": 29,
+    "VIC": 80,
+    "WA": 137
+  },
+  "support_source_ids": [
+    "ADII_2024_TERMS",
+    "ADII_2024_METHODS",
+    "ADII_2024_HELP",
+    "ADII_2024_UI_SCRIPT"
+  ],
+  "responses": [
+    {
+      "state": "ACT",
+      "metric": "diindex",
+      "source_id": "ADII_2024_ACT_DIINDEX"
+    },
+    {
+      "state": "ACT",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_ACT_SUBINX_ACC"
+    },
+    {
+      "state": "ACT",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_ACT_SUBINX_AFFD"
+    },
+    {
+      "state": "ACT",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_ACT_SUBINX_ABIL"
+    },
+    {
+      "state": "NSW",
+      "metric": "diindex",
+      "source_id": "ADII_2024_NSW_DIINDEX"
+    },
+    {
+      "state": "NSW",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_NSW_SUBINX_ACC"
+    },
+    {
+      "state": "NSW",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_NSW_SUBINX_AFFD"
+    },
+    {
+      "state": "NSW",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_NSW_SUBINX_ABIL"
+    },
+    {
+      "state": "NT",
+      "metric": "diindex",
+      "source_id": "ADII_2024_NT_DIINDEX"
+    },
+    {
+      "state": "NT",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_NT_SUBINX_ACC"
+    },
+    {
+      "state": "NT",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_NT_SUBINX_AFFD"
+    },
+    {
+      "state": "NT",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_NT_SUBINX_ABIL"
+    },
+    {
+      "state": "QLD",
+      "metric": "diindex",
+      "source_id": "ADII_2024_QLD_DIINDEX"
+    },
+    {
+      "state": "QLD",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_QLD_SUBINX_ACC"
+    },
+    {
+      "state": "QLD",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_QLD_SUBINX_AFFD"
+    },
+    {
+      "state": "QLD",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_QLD_SUBINX_ABIL"
+    },
+    {
+      "state": "SA",
+      "metric": "diindex",
+      "source_id": "ADII_2024_SA_DIINDEX"
+    },
+    {
+      "state": "SA",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_SA_SUBINX_ACC"
+    },
+    {
+      "state": "SA",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_SA_SUBINX_AFFD"
+    },
+    {
+      "state": "SA",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_SA_SUBINX_ABIL"
+    },
+    {
+      "state": "TAS",
+      "metric": "diindex",
+      "source_id": "ADII_2024_TAS_DIINDEX"
+    },
+    {
+      "state": "TAS",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_TAS_SUBINX_ACC"
+    },
+    {
+      "state": "TAS",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_TAS_SUBINX_AFFD"
+    },
+    {
+      "state": "TAS",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_TAS_SUBINX_ABIL"
+    },
+    {
+      "state": "VIC",
+      "metric": "diindex",
+      "source_id": "ADII_2024_VIC_DIINDEX"
+    },
+    {
+      "state": "VIC",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_VIC_SUBINX_ACC"
+    },
+    {
+      "state": "VIC",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_VIC_SUBINX_AFFD"
+    },
+    {
+      "state": "VIC",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_VIC_SUBINX_ABIL"
+    },
+    {
+      "state": "WA",
+      "metric": "diindex",
+      "source_id": "ADII_2024_WA_DIINDEX"
+    },
+    {
+      "state": "WA",
+      "metric": "subinx_acc",
+      "source_id": "ADII_2024_WA_SUBINX_ACC"
+    },
+    {
+      "state": "WA",
+      "metric": "subinx_affd",
+      "source_id": "ADII_2024_WA_SUBINX_AFFD"
+    },
+    {
+      "state": "WA",
+      "metric": "subinx_abil",
+      "source_id": "ADII_2024_WA_SUBINX_ABIL"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ADII_2024_TERMS",
+      "path": "adii-2024/QLD/National.aspx.html",
+      "url": "https://dashboard.digitalinclusionindex.org.au/National.aspx",
+      "bytes": 54680,
+      "sha256": "04c09da1fbe264f40da843445a08efc95d90b749be85bf4c3920e0886c19ec0d",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Publisher text/data licence and disclosure page",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ADII_2024_METHODS",
+      "path": "adii-methods.html",
+      "url": "https://digitalinclusionindex.org.au/how-we-collect-the-data/",
+      "bytes": 134663,
+      "sha256": "9ab82ee4757b2719de0a061caee697ea99f2a54acf55077a41a4954c1b28ddc8",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Publisher small area estimation and 2024 survey method description",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ADII_2024_HELP",
+      "path": "adii-dashboard-help.html",
+      "url": "https://digitalinclusionindex.org.au/how-to-use-the-dashboards/",
+      "bytes": 141078,
+      "sha256": "1d38c765634c56bb40b9d8a36f81aeccfe8c9dde9f7038f95c80f68f07029f1e",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Publisher export and sample-size warning documentation",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ADII_2024_UI_SCRIPT",
+      "path": "National.js",
+      "url": "https://dashboard.digitalinclusionindex.org.au/Scripts/National.js?111125-1-1181224-1",
+      "bytes": 48053,
+      "sha256": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Published UI mapping: missing chart cells carry Low sample size warning",
+      "rights": {
+        "license": "Public website script inspected for displayed warning semantics; redistribution licence not asserted",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ADII_2024_ACT_DIINDEX",
+      "path": "adii-2024/ACT/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 1086,
+      "sha256": "810bc804a68942fefe2068845e81fc91c3fb7e5971f20a8aed6d769edcfbc550",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "1",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_ACT_SUBINX_ACC",
+      "path": "adii-2024/ACT/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 1089,
+      "sha256": "4363a8f5d1df9523a1b48c51e5ad32b0eb0dd95ee8c1d82ae736dd57c557b85c",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "1",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_ACT_SUBINX_AFFD",
+      "path": "adii-2024/ACT/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 1103,
+      "sha256": "066c805d3cffb93aa1f99f2414dfd6afd049109bc50e924934e196a5a03c95a1",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "1",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_ACT_SUBINX_ABIL",
+      "path": "adii-2024/ACT/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 1109,
+      "sha256": "cba49f643ee513317792eaeccb5b09b0aeb45479ad19697b6e97165db4232794",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "1",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NSW_DIINDEX",
+      "path": "adii-2024/NSW/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 19272,
+      "sha256": "d6fca6132523fa0c150d673d06aacd3ae40280cc6fc7105cc565b008acda52c8",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "8",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NSW_SUBINX_ACC",
+      "path": "adii-2024/NSW/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 19467,
+      "sha256": "2cc8afd5bce58d937ba776f365685fc6f5287905a974912ceceeb21258198460",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "8",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NSW_SUBINX_AFFD",
+      "path": "adii-2024/NSW/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 19475,
+      "sha256": "d40542432111ef3c957d9d560cd069e73f583e14dbc58bbc711faaf680777a48",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "8",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NSW_SUBINX_ABIL",
+      "path": "adii-2024/NSW/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 19423,
+      "sha256": "f3c21ae46145ae87aad22b62fc05d86ce2711f61a1aa2af0f70eab70d8914d59",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "8",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NT_DIINDEX",
+      "path": "adii-2024/NT/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 3773,
+      "sha256": "b5bf65273d3bc6d267c1a7de87c63f794f930c3e578050f4c8252c527fef38f1",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "4",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NT_SUBINX_ACC",
+      "path": "adii-2024/NT/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 3823,
+      "sha256": "e4f984f4a0007780ff6a81d04803005738f2ab494d7ce0cdfe2f9facc08ae637",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "4",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NT_SUBINX_AFFD",
+      "path": "adii-2024/NT/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 3821,
+      "sha256": "88f86e72762a1c44d7ced3017b5b82c15edc0278e379eb40a1a5b43a9ec985ae",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "4",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_NT_SUBINX_ABIL",
+      "path": "adii-2024/NT/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 3823,
+      "sha256": "40c0341ac9cc818a9f7f493ec9242ec9ddf07fd726773001ae06bf0e1a641afa",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "4",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_QLD_DIINDEX",
+      "path": "adii-2024/QLD/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 11896,
+      "sha256": "0a9e316ba6d5c0b14bf9b4a064bbff4afe3157b8896beb14026fc5266dbbf504",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "3",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_QLD_SUBINX_ACC",
+      "path": "adii-2024/QLD/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 12007,
+      "sha256": "55cd4a74f644d4ede312c9677bf9ac8e86b008251dd71a02ce2ea13a5324bb08",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "3",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_QLD_SUBINX_AFFD",
+      "path": "adii-2024/QLD/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 11993,
+      "sha256": "ff762adf674ed72b76c194f9cd08ada3673d9f7dc00cdd799b784f399569d92e",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "3",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_QLD_SUBINX_ABIL",
+      "path": "adii-2024/QLD/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 12018,
+      "sha256": "920343469f5cad6dd9c2e57d67999edc49e37190fbee9581dab4951596280b2d",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "3",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_SA_DIINDEX",
+      "path": "adii-2024/SA/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 11256,
+      "sha256": "cc04cae99ee81a78ad16cabad39dc1d815b40a54768b8a26f94f8e545d7bdc33",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "2",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_SA_SUBINX_ACC",
+      "path": "adii-2024/SA/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 11338,
+      "sha256": "35ca1518bd707a28094f00aa25f8e067de26c3ba95090fe00119a62a148f9d4c",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "2",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_SA_SUBINX_AFFD",
+      "path": "adii-2024/SA/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 11356,
+      "sha256": "3f255efc54e2181dbd7fac000c2ba1499dd60939c3c7caa105ea2cad7f512284",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "2",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_SA_SUBINX_ABIL",
+      "path": "adii-2024/SA/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 11342,
+      "sha256": "8294b2662b1dc4a799d30ea7041aca70697b98db874e16f594c77aa6ecf0996d",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "2",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_TAS_DIINDEX",
+      "path": "adii-2024/TAS/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 5099,
+      "sha256": "04811ce434f91e3ee88258c266924cdd5899999fa25089a1491d2fa528e6df45",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "5",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_TAS_SUBINX_ACC",
+      "path": "adii-2024/TAS/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 5142,
+      "sha256": "3c60dd146574f2c26bbc4b9d1512d1b53b72ed8380f60c48a73b31f4f8da385a",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "5",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_TAS_SUBINX_AFFD",
+      "path": "adii-2024/TAS/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 5148,
+      "sha256": "f2194a3249b28a9934b2c3ce184f2b2e19f6e92a1822a8ab8102bddd7acf2c2c",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "5",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_TAS_SUBINX_ABIL",
+      "path": "adii-2024/TAS/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 5124,
+      "sha256": "be70220158a66971bd3cca391cdd8f8b84dd640d00fd03573e413b1965d72121",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "5",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_VIC_DIINDEX",
+      "path": "adii-2024/VIC/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 12198,
+      "sha256": "3d1e605d896e1a7af04eb27f1c3187048389df5d65c6124e218fb086d199b737",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "6",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_VIC_SUBINX_ACC",
+      "path": "adii-2024/VIC/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 12341,
+      "sha256": "37a449c12a8f3aa5bb2ca26237a2b12228532433b1364dc04f85151b8ff77218",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "6",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_VIC_SUBINX_AFFD",
+      "path": "adii-2024/VIC/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 12314,
+      "sha256": "0291f52e76520dce668259f3f7cc471628cd6de7baef3effec723b033fdaf778",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "6",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_VIC_SUBINX_ABIL",
+      "path": "adii-2024/VIC/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 12297,
+      "sha256": "8041c6c5632bb7afbac29c7b2b0759fb680c2b12ab25bf93dea9e198e7d24716",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "6",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_WA_DIINDEX",
+      "path": "adii-2024/WA/diindex.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 20077,
+      "sha256": "4894cf8234fc396f722333d49b081400745749880697b4d3be85b4d45a5d5d31",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "diindex",
+          "options_metric_text": "ADII score",
+          "options_state": "7",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_WA_SUBINX_ACC",
+      "path": "adii-2024/WA/subinx_acc.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 20286,
+      "sha256": "e6803a860dbc8b0644991b95c4792e5616c96fcb6b0d12db94f34263a6379c08",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_acc",
+          "options_metric_text": "Access score",
+          "options_state": "7",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_WA_SUBINX_AFFD",
+      "path": "adii-2024/WA/subinx_affd.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 20303,
+      "sha256": "40ec6e682a0af4ac32592986db97a7b9214b5491f68aa3792b045a5ce82a872b",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_affd",
+          "options_metric_text": "Affordability score",
+          "options_state": "7",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    },
+    {
+      "id": "ADII_2024_WA_SUBINX_ABIL",
+      "path": "adii-2024/WA/subinx_abil.response.txt",
+      "url": "https://dashboard.digitalinclusionindex.org.au/LGA_3.aspx",
+      "bytes": 20240,
+      "sha256": "37c87ee402d691741e500214e675f987f5a2acddc34dd0894c0a7aa743a82406",
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index; RMIT University, Swinburne University of Technology and Telstra.",
+      "reference_period": "2024 AIUS wave; 2025 publication; accessed 18 December 2026",
+      "native_support": "Provider LGA labels/map identifiers; geographic vintage not supplied; modelled small area estimates",
+      "rights": {
+        "license": "CC-BY-NC-SA-4.0; text/data only, excluding logos",
+        "terms_source_id": "ADII_2024_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      },
+      "request": {
+        "method": "POST",
+        "form": {
+          "mode": "options",
+          "options_year": "2024",
+          "options_year_text": "2024",
+          "options_metric": "subinx_abil",
+          "options_metric_text": "Digital Ability score",
+          "options_state": "7",
+          "options_labels": "0",
+          "options_benchmark": "national",
+          "options_benchmark_text": "National average"
+        }
+      }
+    }
+  ],
+  "redistribution_policy": "Publish reviewed derived data under CC-BY-NC-SA-4.0 with attribution. Do not publish original JS/HTML responses or conflicting export numeric cells. No ABS-code or SA3 join is admitted."
+}

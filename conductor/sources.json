@@ -16,7 +16,8 @@
       "reviewed_date": "2026-12-15",
       "verification_scope": "Actual national ASGS2021 GDA2020 Shapefile ZIP bytes and embedded terms metadata admitted; bounded native import of two Mesh Blocks, fourteen SA1s and one Brinsmead SA2. Canonical output EPSG:7844; exact crosswalk area EPSG:9473.",
       "track_ids": [
-        "TRACK-00"
+        "TRACK-00",
+        "TRACK-07"
       ],
       "availability_status": "bounded_public_asset_qualified",
       "qualification_evidence": "verification/track-00-source-availability.json",
@@ -28,6 +29,13 @@
           "scope": "368286 MB boundaries,368285 Census records,61845 SA1,2473 SA2,340 ordinary spatial SA3. All native parent relations agree; special-purpose and Outside Australia support retained separately. Original ordinary polygons pass independent regional-first GDAL validity inspection. No cross-vintage/overlay or full native runtime qualification renewed.",
           "verification": "verification/continuation-20261218/sources/track07-geography-national.json",
           "independent_geometry": "verification/continuation-20261218/sources/track07-native-geometry.json"
+        },
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "derived_tables_published",
+          "verification": "verification/continuation-20261218/sources/track07-public-releases.json",
+          "release": "abs"
         }
       ]
     },
@@ -60,7 +68,8 @@
       "reviewed_date": "2026-12-15",
       "verification_scope": "Actual 2021 Mesh Block Counts XLSX admitted. Queensland Table 3/Table 3.1 mapping qualified for MB 30182690000 (94 residents) and MB 30184210000 (observed zero).",
       "track_ids": [
-        "TRACK-00"
+        "TRACK-00",
+        "TRACK-07"
       ],
       "availability_status": "bounded_public_asset_qualified",
       "qualification_evidence": "verification/track-00-source-availability.json",
@@ -72,6 +81,13 @@
           "scope": "368286 MB boundaries,368285 Census records,61845 SA1,2473 SA2,340 ordinary spatial SA3. All native parent relations agree; special-purpose and Outside Australia support retained separately. Original ordinary polygons pass independent regional-first GDAL validity inspection. No cross-vintage/overlay or full native runtime qualification renewed.",
           "verification": "verification/continuation-20261218/sources/track07-geography-national.json",
           "independent_geometry": "verification/continuation-20261218/sources/track07-native-geometry.json"
+        },
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "derived_tables_published",
+          "verification": "verification/continuation-20261218/sources/track07-public-releases.json",
+          "release": "abs"
         }
       ]
     },
@@ -189,8 +205,10 @@
       "spatial_unit": "Published demographic/geographic cells",
       "limitations": "Export files for local computation; unknown sample support preserved.",
       "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
-      "track_ids": [],
+      "verification_scope": "See the 2024 wave continuation for LGA results. Original national report and dashboard checks retain their original scopes.",
+      "track_ids": [
+        "TRACK-07"
+      ],
       "continuation_updates": [
         {
           "reviewed_date": "2026-12-18",
@@ -198,6 +216,17 @@
           "status": "dashboard_extract_still_unadmitted",
           "source_register_id": "ADII_2025",
           "scope": "The separate exact PDF is used for state/national/capital/rest context; no dashboard local-area export is admitted by this continuation."
+        },
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "native_modelled_2024_lga_tables_published",
+          "source_lock": "protocols/track07-adii-2024-lock.json",
+          "scope": "32 responses and four supporting assets. Verified 14 Queensland provider areas first, then 545 nationally. Native map identifiers have no supplied ABS vintage. Four source conflicts withheld. No SA3 assignment.",
+          "verification": "verification/continuation-20261218/sources/track07-public-releases.json",
+          "release": "adii",
+          "regional_receipt": "verification/continuation-20261218/sources/track07-adii-fnq.json",
+          "national_receipt": "verification/continuation-20261218/sources/track07-adii-national.json"
         }
       ]
     },
@@ -415,10 +444,20 @@
         "TRACK-00",
         "TRACK-01",
         "TRACK-03",
-        "TRACK-06"
+        "TRACK-06",
+        "TRACK-07"
       ],
       "availability_status": "conditional_provider_asset",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "source_unavailable",
+          "verification": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+          "analysis_rows": null
+        }
+      ]
     },
     {
       "id": "TELSTRA_WHOLESALE_MAP",
@@ -501,7 +540,8 @@
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
-        "TRACK-01"
+        "TRACK-01",
+        "TRACK-07"
       ],
       "continuation_updates": [
         {
@@ -512,6 +552,13 @@
           "response_receipt_retained": false,
           "analytical_admission": false,
           "limits": "Existing resource-specific reuse terms remain unverified. The HTTP observation establishes no new licence conclusion, and no assumed mirror was substituted."
+        },
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "source_unavailable",
+          "verification": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+          "analysis_rows": null
         }
       ]
     },
@@ -2276,7 +2323,16 @@
         "terms_source_id": "ABS_TERMS",
         "conditions": "Attribute each source; preserve restrictions; ADII-derived tables CC BY-NC-SA4, no endorsement, logos excluded. Public release not performed."
       },
-      "name_admission_review": "verification/continuation-20261218/review/root-geography-name-review.json"
+      "name_admission_review": "verification/continuation-20261218/review/root-geography-name-review.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-18",
+          "historical_qualification_preserved": true,
+          "status": "derived_tables_published",
+          "verification": "verification/continuation-20261218/sources/track07-public-releases.json",
+          "release": "abs"
+        }
+      ]
     },
     {
       "id": "ABS_TERMS",

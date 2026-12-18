@@ -40,7 +40,8 @@ class ContinuationContractTests(unittest.TestCase):
         checks = verify.plan(verify.ROOT, Path("evidence"), ("continuation",))
         inputs = [path for check in checks for path in check.inputs]
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
-                      "regional_equity", "seifa_reconciliation", "national_geography"):
+                      "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
+                      "track07_release"):
             with self.subTest(suite=suite):
                 self.assertEqual(inputs.count(f"tests/test_{suite}.py"), 1)
 

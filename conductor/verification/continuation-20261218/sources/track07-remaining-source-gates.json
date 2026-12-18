@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-18",
+  "source_ids": [
+    "AUDIT_NONALIGNMENT_CSV",
+    "CARRIER_TIER_MAPS"
+  ],
+  "audit": {
+    "asset_url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+    "official_page": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
+    "normal_get": {
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+      "error": "TimeoutError",
+      "reason": "The read operation timed out",
+      "analytical_admission": false
+    },
+    "web_link_follow": "official link confirmed; resource inaccessible through research web tool",
+    "bytes_admitted": false,
+    "redistribution": "not_verified_for_resource",
+    "terms_url": "https://www.infrastructure.gov.au/copyright",
+    "terms_assessment": "The site grants CC BY 4.0 where identified. A resource-specific CC grant was not established for this CSV; no blanket open licence is inferred.",
+    "required_evidence": [
+      "Exact release bytes and archived resource terms allowing use",
+      "Verified columns, road or other observation support, dates and native category mapping"
+    ],
+    "analysis_rows": null
+  },
+  "carrier": {
+    "standard_compatible_asset_admitted": false,
+    "historical_2026_maps_compatible": false,
+    "official_explanation_url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026",
+    "reason": "ACCC says the 2026 historical coverage maps reflect 31 January and do not reflect the standardized approach effective 30 June 2026.",
+    "permitted_access_route_url": "https://www.vodafone.com.au/network/coverage-checker",
+    "route": "Access by request for specified organisations or case-by-case review. Entitlement and reuse permission are unverified.",
+    "contact_sent": false,
+    "required_evidence": [
+      "Permitted local polygon or grid and exact terms",
+      "Explicit standard, reference date, model, footprint, mode and tier evidence"
+    ],
+    "analysis_rows": null,
+    "request_eligibility_url": "https://www.vodafone.com.au/network/coverage-checker"
+  },
+  "acceptance_status": "source_gates_open",
+  "no_substitute_admitted": true
+}

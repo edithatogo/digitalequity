@@ -1,0 +1,148 @@
+"""Check local snapshots against the two reviewed Track 07 public releases offline."""
+from __future__ import annotations
+
+import argparse
+import gzip
+import hashlib
+import json
+from pathlib import Path
+import re
+import sys
+
+if not __package__:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from source_readiness import SHA256, sha256, strict_json
+else:
+    from .source_readiness import SHA256, sha256, strict_json
+
+EVIDENCE = Path(__file__).resolve().parents[1] / "conductor/verification/continuation-20261218/sources"
+POLICY = {
+    "abs": ("edithatogo/digitalequity-public-data", "cc-by-4.0"),
+    "adii": ("edithatogo/digitalequity-adii-2024", "cc-by-nc-sa-4.0"),
+}
+CROSSWALK = "meshblock_native_crosswalk_2021.csv"
+PARTS = [f"geography/national/crosswalk/part-{i:02d}.csv.gz" for i in range(1, 11)]
+GIT_OID = re.compile("[0-9a-f]{40}")
+
+
+def git_blob(data: bytes) -> str:
+    # The existing Hub repositories identify Git blobs by SHA-1. Also check SHA-256.
+    return hashlib.sha1(b"blob %d\0" % len(data) + data, usedforsecurity=False).hexdigest()
+
+
+def producer(kind, scope):
+    prefix = "geography" if kind == "abs" else "adii"
+    return EVIDENCE / f"track07-{prefix}-{scope}.json"
+
+
+def inventory(kind, release):
+    if ((release["repository"], release["license"]) != POLICY[kind]
+            or release["visibility"] != "public" or not GIT_OID.fullmatch(release["revision"])):
+        raise ValueError("unexpected dataset identity, visibility or licence")
+    items = {}
+    for row in release["files"]:
+        path = row["path"]
+        if (path in items or type(row["bytes"]) is not int or row["bytes"] <= 0
+                or not SHA256.fullmatch(row["sha256"]) or not GIT_OID.fullmatch(row["oid"])):
+            raise ValueError("duplicate file or invalid identity")
+        if path.endswith(".gz"):
+            pointer = ("version https://git-lfs.github.com/spec/v1\n"
+                       f"oid sha256:{row['sha256']}\nsize {row['bytes']}\n").encode()
+            if row["storage"] != "lfs" or git_blob(pointer) != row["oid"]:
+                raise ValueError("LFS pointer mismatch")
+        elif row["storage"] != "git":
+            raise ValueError("unexpected Git storage")
+        items[path] = row
+
+    expected = {"README.md", "manifest.json"}
+    if kind == "abs":
+        expected.update({"LICENSE", "data/jurisdiction_reconciliation_2021.csv",
+                         "data/sa3_meshblock_population_2021.csv", "provenance/native_geometry_audit.json"})
+    for scope in ("fnq", "national"):
+        folder = f"geography/{scope}" if kind == "abs" else scope
+        path = producer(kind, scope)
+        receipt = strict_json(path)
+        if receipt["status"] != "passed" or receipt["scope"] != scope:
+            raise ValueError("source execution failed or has wrong scope")
+        if scope == "national":
+            link = "regional_acceptance_sha256" if kind == "abs" else "regional_receipt_sha256"
+            if receipt[link] != sha256(producer(kind, "fnq")):
+                raise ValueError("national receipt does not match FNQ")
+        outputs = {f"{folder}/receipt.json": sha256(path)}
+        if kind == "abs":
+            expected.update({f"seifa/{scope}/receipt.json", f"seifa/{scope}/seifa_profiles.csv"})
+            outputs.update({f"{folder}/{r['path']}": r["sha256"] for r in receipt["outputs"]
+                            if r["path"] != CROSSWALK})
+            expected.update(PARTS if scope == "national" else [f"{folder}/{CROSSWALK}.gz"])
+        else:
+            outputs.update({f"{folder}/{name}": digest for name, digest in receipt["outputs"].items()})
+        for name, digest in outputs.items():
+            if items.get(name, {}).get("sha256") != digest:
+                raise ValueError("output differs from producer receipt: " + name)
+        expected.update(outputs)
+    if set(items) != expected:
+        raise ValueError("unrecognised or missing release path")
+    return items
+
+
+def check_file(root, path, row):
+    relative = Path(path)
+    if relative.is_absolute() or ".." in relative.parts or relative.as_posix() != path:
+        raise ValueError("invalid release path")
+    file = root
+    for part in relative.parts:
+        file = file / part
+        if file.is_symlink():
+            raise ValueError("symlink in snapshot")
+    if not file.is_file() or file.stat().st_size != row["bytes"] or sha256(file) != row["sha256"]:
+        raise ValueError("snapshot content differs: " + path)
+    if row["storage"] == "git" and git_blob(file.read_bytes()) != row["oid"]:
+        raise ValueError("Git blob mismatch: " + path)
+
+
+def check_crosswalk(parts, expected):
+    digest = hashlib.sha256()
+    header = None
+    for part in parts:
+        with gzip.open(part, "rb") as stream:
+            current = stream.readline()
+            if header is None:
+                header = current
+                digest.update(header)
+            if not current or current != header:
+                raise ValueError("inconsistent crosswalk headers")
+            for block in iter(lambda: stream.read(1 << 20), b""):
+                digest.update(block)
+    if not header or digest.hexdigest() != expected:
+        raise ValueError("combined crosswalk differs from uncompressed producer output")
+
+
+def verify(kind, root, release):
+    files = inventory(kind, release)
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("expected materialized dataset directory")
+    for path, row in files.items():
+        check_file(root, path, row)
+    if kind == "abs":
+        for scope, paths in (("fnq", [f"geography/fnq/{CROSSWALK}.gz"]), ("national", PARTS)):
+            receipt = strict_json(producer(kind, scope))
+            crosswalk, = [r for r in receipt["outputs"] if r["path"] == CROSSWALK]
+            check_crosswalk([root / name for name in paths], crosswalk["sha256"])
+    return {"repository": release["repository"], "revision": release["revision"],
+            "files_verified": len(files)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--abs", type=Path, required=True)
+    parser.add_argument("--adii", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        releases = strict_json(EVIDENCE / "track07-public-releases.json")["releases"]
+        print(json.dumps([verify(k, getattr(args, k), releases[k]) for k in POLICY], indent=2))
+    except (ValueError, OSError, KeyError, TypeError, EOFError) as error:
+        parser.error(str(error))
+
+
+if __name__ == "__main__":
+    main()

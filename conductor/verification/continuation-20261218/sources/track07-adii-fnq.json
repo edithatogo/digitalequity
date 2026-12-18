@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "ADII_2024_NATIVE_LGA",
+  "scope": "fnq",
+  "status": "passed",
+  "identity": {
+    "lock_sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+    "code_sha256": {
+      "adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+      "source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+      "intervention_history.py": "a58c01513146edd37ce227000b03976c214dbb2f1bc7b464b61fca4c2104eda4",
+      "acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+    }
+  },
+  "input_sha256": {
+    "ADII_2024_TERMS": "04c09da1fbe264f40da843445a08efc95d90b749be85bf4c3920e0886c19ec0d",
+    "ADII_2024_METHODS": "9ab82ee4757b2719de0a061caee697ea99f2a54acf55077a41a4954c1b28ddc8",
+    "ADII_2024_HELP": "1d38c765634c56bb40b9d8a36f81aeccfe8c9dde9f7038f95c80f68f07029f1e",
+    "ADII_2024_UI_SCRIPT": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8",
+    "ADII_2024_QLD_DIINDEX": "0a9e316ba6d5c0b14bf9b4a064bbff4afe3157b8896beb14026fc5266dbbf504",
+    "ADII_2024_QLD_SUBINX_ACC": "55cd4a74f644d4ede312c9677bf9ac8e86b008251dd71a02ce2ea13a5324bb08",
+    "ADII_2024_QLD_SUBINX_AFFD": "ff762adf674ed72b76c194f9cd08ada3673d9f7dc00cdd799b784f399569d92e",
+    "ADII_2024_QLD_SUBINX_ABIL": "920343469f5cad6dd9c2e57d67999edc49e37190fbee9581dab4951596280b2d"
+  },
+  "regional_selection": [
+    "Cairns",
+    "Cassowary Coast",
+    "Cook",
+    "Douglas",
+    "Hope Vale",
+    "Mareeba",
+    "Napranum",
+    "Northern Peninsula Area",
+    "Tablelands",
+    "Torres",
+    "Torres Strait Island",
+    "Weipa",
+    "Wujal Wujal",
+    "Yarrabah"
+  ],
+  "outputs": {
+    "adii_lga.csv": "4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a",
+    "summary.json": "67f96c6255283c019b26d7735993d82389e702d7f9a19df3a57e22bc6f8c4a80"
+  },
+  "source_arrays_executed": false,
+  "native_runtime_qualified": false
+}
