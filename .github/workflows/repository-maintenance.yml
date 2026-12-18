@@ -26,17 +26,17 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6; existing qualified caller pin
         with:
-          python-version: '3.12'
-      - name: Check maintenance source and data boundaries
-        run: python -I -B tools/check_maintenance_contract.py --output "$RUNNER_TEMP/maintenance-source-contract.json"
-      - name: Verify maintenance refusal cases
-        run: python -I -B tests/test_maintenance_contract.py -v
-      - name: Retain bounded maintenance receipt
+          python-version: '3.12.16'
+      - name: Install the existing receipt-schema validator
+        run: python -m pip install -r requirements-contracts.txt
+      - name: Verify automation source and failure contracts
+        run: python -I -B tools/verify.py --profile automation --output-dir "$RUNNER_TEMP/verify-automation"
+      - name: Retain bounded maintenance and harness evidence
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2; existing qualified caller pin
         if: always()
         with:
           name: maintenance-source-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/maintenance-source-contract.json
+          path: ${{ runner.temp }}/verify-automation/
           if-no-files-found: error
           retention-days: 14
 
@@ -49,7 +49,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6; existing qualified caller pin
         with:
-          python-version: '3.12'
+          python-version: '3.12.16'
       - name: Install locked workbook reader
         run: |
           python -m pip install --disable-pip-version-check --only-binary=:all: --require-hashes -r requirements-description.txt
@@ -60,13 +60,62 @@ jobs:
           python -I -B tests/test_health_descriptive.py -v
           python -I -B tests/test_regional_equity.py -v
           python -I -B tests/test_seifa_reconciliation.py -v
+        run: python -I -B tools/verify.py --profile continuation --output-dir "$RUNNER_TEMP/verify-continuation"
+      - name: Retain continuation verification evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: verification-continuation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/verify-continuation/
+          if-no-files-found: error
+          retention-days: 14
 
   rust-advisory:
-    uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@eb9b548fa1f286c3c68d1962dfcd64d78dfedb75
+    uses: edithatogo/repository-standards/.github/workflows/rust-audit.yml@61cf882e19787507a5350e15228b15fe96f42808
     with:
       workspace-directory: .
       rust-version: '1.100.1'
       generate-library-lock: false
+
+  ci-observation:
+    if: >-
+      github.repository == 'edithatogo/digitalequity' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'schedule' ||
+       github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Check out the reviewed standards collector
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          repository: edithatogo/repository-standards
+          ref: 61cf882e19787507a5350e15228b15fe96f42808
+          path: standards
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12.16'
+      - name: Observe current branch and pull-request checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLIC_CI_REPOSITORY: digitalequity
+        run: |
+          set -euo pipefail
+          umask 077
+          python -B standards/scripts/public_ci_failure_intake.py > "$RUNNER_TEMP/ci-observation.json"
+      - name: Retain the bounded CI observation
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: ci-observation-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ci-observation.json
+          if-no-files-found: error
+          retention-days: 14
 
 # This does not run online research acquisition, publish real datasets, change
 # protections or merge PRs. Full native spatial qualification remains separate.

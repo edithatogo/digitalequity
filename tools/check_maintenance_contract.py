@@ -21,6 +21,68 @@ PIN = re.compile(r"[0-9a-f]{40}\Z")
 USE = re.compile(r"^\s*(?:-\s*)?uses:\s*([^\s#]+)", re.MULTILINE)
 READ_ONLY = re.compile(r"^permissions:\s*\n[ \t]+contents:[ \t]+read[ \t]*$", re.MULTILINE)
 FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
+HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
+HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
+OBSERVATION = {
+    "enabled": True,
+    "mode": "read_only",
+    "source": "scripts/public_ci_failure_intake.py",
+    "workflow": ".github/workflows/repository-maintenance.yml",
+    "job": "ci-observation",
+    "checkout_path": "standards",
+    "repository": "edithatogo/digitalequity",
+}
+
+
+def inspect_harness(root, config, hashes, failures, revision, workflows):
+    """Check the explicit v2 harness/collector binding, without running either."""
+    harness = config.get("harness")
+    expected = {
+        "command": "make verify", "driver": "tools/verify.py",
+        "profiles": HARNESS_PROFILES, "receipt_schema": HARNESS_SCHEMA,
+        "upstream_schema": "schemas/verification-receipt.schema.json",
+    }
+    if not isinstance(harness, dict) or any(harness.get(k) != v for k, v in expected.items()):
+        failures.append("verification harness declaration invalid")
+    else:
+        try:
+            _, hashes[HARNESS_SCHEMA] = read_regular(root, HARNESS_SCHEMA)
+            if hashes[HARNESS_SCHEMA] != harness.get("schema_sha256"):
+                failures.append("verification schema bytes disagree with recorded upstream digest")
+            for path in ("tools/verify.py", "Makefile"):
+                _, hashes[path] = read_regular(root, path)
+        except (OSError, ValueError) as exc:
+            failures.append(f"verification harness unavailable: {exc}")
+    observation = config.get("ci_observation")
+    if observation != OBSERVATION or type(observation.get("enabled")) is not bool:
+        failures.append("CI observation must use the reviewed read-only collector")
+        return
+    source = workflows.get(OBSERVATION["workflow"], "")
+    match = re.search(r"^  ci-observation:\n(.*?)(?=^  [A-Za-z0-9_-]+:|\Z)", source,
+                      re.MULTILINE | re.DOTALL)
+    if not match:
+        failures.append("reviewed CI observation job missing")
+        return
+    job = match.group(1)
+    required = (
+        "github.repository == 'edithatogo/digitalequity'",
+        "github.ref == 'refs/heads/main'",
+        "github.event_name == 'push'", "github.event_name == 'schedule'",
+        "github.event_name == 'workflow_dispatch'",
+        "actions: read", "pull-requests: read", "contents: read",
+        "repository: edithatogo/repository-standards", f"ref: {revision}",
+        "path: standards", "persist-credentials: false",
+        "GH_TOKEN: ${{ github.token }}", "PUBLIC_CI_REPOSITORY: digitalequity",
+        "python -B standards/scripts/public_ci_failure_intake.py",
+    )
+    if any(fragment not in job for fragment in required):
+        failures.append("CI observation source/pin/permissions/default-branch binding incomplete")
+    if job.count("uses: actions/checkout@") != 1:
+        failures.append("CI observation must check out only the pinned producer")
+    for fragment in ("refs/pull/", "github.event.pull_request", "secrets.",
+                     "workflow_run", "maintenance_ci_recovery.py"):
+        if fragment in job:
+            failures.append("CI observation includes an unadmitted trigger, credential or repair path")
 
 
 def read_regular(root: Path, relative: str) -> tuple[str, str]:
@@ -46,12 +108,13 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
     failures: list[str] = []
     hashes: dict[str, str] = {}
     expected_revision = None
+    config = {}
     try:
         text, hashes[CONFIG_PATH] = read_regular(root, CONFIG_PATH)
         config = json.loads(text)
         if not isinstance(config, dict):
             raise ValueError("maintenance configuration must be an object")
-        if type(config.get("schema_version")) is not int or config.get("schema_version") != 1 or config.get("repository") != "edithatogo/digitalequity":
+        if type(config.get("schema_version")) is not int or config.get("schema_version") != 2 or config.get("repository") != "edithatogo/digitalequity":
             failures.append("maintenance configuration identity/version mismatch")
         upstream = config["upstream"]
         if not isinstance(upstream, dict):
@@ -74,6 +137,7 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
     if not workflows:
         failures.append("no workflow source found")
     standards_calls = []
+    workflow_texts = {}
     action_count = 0
     for path in workflows:
         relative = path.relative_to(root).as_posix()
@@ -82,6 +146,7 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
         except (OSError, ValueError) as exc:
             failures.append(str(exc))
             continue
+        workflow_texts[relative] = text
         if not READ_ONLY.search(text):
             failures.append(f"{relative}: explicit contents-read default required")
         if re.search(r"^[ \t]*permissions:[ \t]*[^ \t\r\n#]", text, re.MULTILINE):
@@ -97,12 +162,16 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
                 failures.append(f"{relative}: action/workflow must have a full commit pin: {reference}")
             if reference.startswith("edithatogo/repository-standards/.github/workflows/rust-audit.yml@"):
                 standards_calls.append(reference.rsplit("@", 1)[1])
+            elif reference.startswith("edithatogo/repository-standards/"):
+                failures.append(f"{relative}: unreviewed repository-standards component")
         if "actions/checkout@" in text and "persist-credentials: false" not in text:
             failures.append(f"{relative}: checkout credentials must not persist")
     if len(standards_calls) != 1:
         failures.append("exactly one reviewed Rust advisory caller is required")
     if standards_calls != [expected_revision]:
         failures.append("Rust advisory caller and recorded standards revision disagree")
+    if isinstance(config, dict) and config.get("schema_version") == 2:
+        inspect_harness(root, config, hashes, failures, expected_revision, workflow_texts)
 
     try:
         renovate, hashes["renovate.json"] = read_regular(root, "renovate.json")
