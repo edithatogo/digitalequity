@@ -86,6 +86,18 @@ records triggers and privileges. The independent review checked both
 generated workflows, the two workflow blob identities and the expected jobs
 for all five event classes. The hosted result is recorded separately by CI.
 
+### Coverage path correction within Phase 4
+
+- [x] Implement the anchored Codecov prefix mapping, verify all 38 observed
+  source/line mappings and unchanged-path controls, validate the exact provider
+  configuration and pass the automation source contract and 59 tests.
+- [ ] Obtain independent review, pass the existing hosted gates and verify the
+  actual corrected receiving-main report before coverage acceptance. See the
+  [bounded correction record](./codecov-paths-20261218.md).
+
+This remains part of TRACK-15-PR-5 and repository-standards issue #3. It does not
+complete distribution, scientific qualification or the other open Phase 4 gates.
+
 ## Phase 5 — TRACK-15-PR-3 — Distribution
 
 Prerequisites: TRACK-15-PR-2.
