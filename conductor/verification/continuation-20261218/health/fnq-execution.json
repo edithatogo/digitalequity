@@ -1,0 +1,111 @@
+{
+  "causal_estimation": "not_attempted_not_identified",
+  "change_count": 497,
+  "comparison_count": 2352,
+  "created_utc": "2026-12-18T07:17:56.055066+00:00",
+  "distribution_count": 392,
+  "fnq_sa3_codes": [
+    "30601",
+    "30602",
+    "30603",
+    "30604",
+    "30605",
+    "31501"
+  ],
+  "format": "digitalequity.health-descriptive.v1",
+  "geography_codes": [
+    "30601",
+    "30602",
+    "30603",
+    "30604",
+    "30605",
+    "31501"
+  ],
+  "limitations": [
+    "Descriptive ecological comparisons; no causal effects or confidence intervals are estimated.",
+    "The six selected FNQ SA3s define a statistical study region, not an HHS or community boundary.",
+    "PPH records are hospital separations by usual residence, not unique patients or provider location.",
+    "PPH native SA3s use ASGS2021; earlier-year source geographies were conformed by AIHW.",
+    "Medicare records use enrolment postcode population concordance to ASGS2021, not confirmed current residence.",
+    "Medicare rates are crude, counts are allocated/rounded, and ERP is the financial-year-start estimate.",
+    "PPH directly standardised rates retain the Australian 2001 reference population; rates are never summed or recomputed from counts.",
+    "PPH categories overlap. Suppressed, not-applicable and nil-or-rounded-to-zero values are never reconstructed.",
+    "Different datasets have different geographic support. National rates come from publisher national cells, not local sums.",
+    "PPH remoteness and socioeconomic aggregates retain their publisher definitions; six Medicare geographic groups are not pure national SEIFA quintiles.",
+    "Service totals do not identify telephone/video/in-person modality. GP patient-end telehealth support is not total telehealth.",
+    "No operational infrastructure exposure, untreated-control completeness or individual digital-access measure is inferred.",
+    "Service supply, population composition, migration, pandemic and billing changes can affect observed differences.",
+    "First Nations community interpretation, clinical benefit and policy-grade conclusions need appropriate separate review.",
+    "This Python tabular supplement is not a qualified dhe native import, manifest or causal-study execution."
+  ],
+  "native_dhe_qualification": false,
+  "native_geographies": {
+    "medicare": {
+      "National": 1,
+      "SA3": 6
+    },
+    "pph": {
+      "National": 1,
+      "SA3": 6
+    }
+  },
+  "observation_count": 5782,
+  "offline": true,
+  "outputs": {
+    "changes.csv": {
+      "bytes": 91564,
+      "sha256": "2d30767344e08f81dec017d527bad3d0466c9cb793fcf9dcfe35e73da2fce5f9"
+    },
+    "comparisons.csv": {
+      "bytes": 453620,
+      "sha256": "d4b2ac030d9da5c4a0078b578a5472f6953d64b7b768e94e17ce00ac3e2dca16"
+    },
+    "distributions.csv": {
+      "bytes": 64699,
+      "sha256": "5b31573fc8689adb5e9c2763610d5f7c0498afbf7e6356a21a4736675f090377"
+    },
+    "observations.csv": {
+      "bytes": 1623908,
+      "sha256": "72e9cfb730fdaba871ccee4067c0d1cd5dee430417cad61ed9eef7055a9b9883"
+    },
+    "report.md": {
+      "bytes": 6052,
+      "sha256": "4b020d7418e85e66ea20255d4c2e250c75868dc322ff56f7ddbade26612909a1"
+    },
+    "source-inventory.json": {
+      "bytes": 6057,
+      "sha256": "4da7209f95c368321a4bdfb974ba4ab1956f91081a33a7621716d8ef8a1e228e"
+    }
+  },
+  "python_version": "3.12.16",
+  "regional_prerequisite": null,
+  "sa3_geography_vintage": "ASGS2021",
+  "scope": "fnq",
+  "script_sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+  "sources": {
+    "medicare": {
+      "bytes": 7089403,
+      "license": "CC-BY-4.0 with AIHW exclusions",
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "terms_url": "https://www.aihw.gov.au/copyright"
+    },
+    "pph": {
+      "bytes": 6906798,
+      "license": "CC-BY-4.0 with AIHW exclusions",
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "terms_url": "https://www.aihw.gov.au/copyright"
+    }
+  },
+  "status": "executed",
+  "status_counts": {
+    "estimated": 2095,
+    "not_applicable": 490,
+    "observed": 3103,
+    "suppressed": 94
+  },
+  "validation_status": "passed"
+}
