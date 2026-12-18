@@ -41,7 +41,9 @@ class ContinuationContractTests(unittest.TestCase):
         inputs = [path for check in checks for path in check.inputs]
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
-                      "track07_release"):
+                      "track07_release", "medicare_ucc", "health_irsd_overlap", "study_calendar",
+                      "jasper_water", "calibration_protocol", "intervention_windows", "mobile_audit_support",
+                      "publication_readiness", "equity_join_audit", "continuation_registry"):
             with self.subTest(suite=suite):
                 self.assertEqual(inputs.count(f"tests/test_{suite}.py"), 1)
 
@@ -52,6 +54,40 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.subTest(workflow=path.name):
                 self.assertIn("jobs", yaml.load(path.read_text(), Loader=WorkflowLoader))
 
+    def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
+        required = {
+            "contracts": {"contracts"},
+            "outcomes-estimator": {"estimator"},
+            "standards-automation": {"policy", "intake", "mutation", "evidence"},
+            "standards-events": {"label", "observe-startup", "startup"},
+            "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
+        }
+        observed = {}
+        for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
+            jobs = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]
+            for name, job in jobs.items():
+                steps = job.get("steps", [])
+                uses = [i for i, step in enumerate(steps)
+                        if step.get("uses", "").startswith("actions/setup-python@")]
+                runs = [i for i, step in enumerate(steps) if "python" in step.get("run", "")]
+                if not uses and not runs:
+                    continue
+                with self.subTest(workflow=path.name, job=name):
+                    observed.setdefault(path.stem, set()).add(name)
+                    self.assertEqual(len(uses), 1)
+                    setup = steps[uses[0]]
+                    self.assertRegex(setup["uses"], r"^actions/setup-python@[a-f0-9]{40}$")
+                    self.assertEqual(setup["with"]["python-version"], "3.15.1")
+                    self.assertTrue(runs)
+                    self.assertEqual(runs[0], uses[0] + 1)
+                    probe = steps[runs[0]]
+                    for step in (setup, probe):
+                        self.assertNotIn("if", step)
+                        self.assertNotIn("continue-on-error", step)
+                    self.assertEqual(probe["run"],
+                                     "python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'")
+        self.assertEqual(observed, required)
+
     def test_issue_and_retry_jobs_only_run_pinned_standards(self):
         path = verify.ROOT / ".github/workflows/standards-events.yml"
         jobs = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]
@@ -61,8 +97,12 @@ class MaintenanceProfileTests(unittest.TestCase):
             self.assertIn("edithatogo/digitalequity", job["if"])
             self.assertEqual(job["permissions"]["contents"], "read")
             steps = [step for step in job["steps"] if "uses" in step]
-            self.assertEqual(len(steps), 1)
-            self.assertTrue(steps[0]["uses"].startswith("actions/checkout@"))
+            self.assertEqual([step["uses"] for step in steps], [
+                "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            ])
+            config = json.loads((verify.ROOT / ".github/repository-standards.json").read_text())
+            self.assertEqual(steps[0]["with"]["ref"], config["upstream"]["revision"])
             self.assertEqual(steps[0]["with"]["repository"], "edithatogo/repository-standards")
             self.assertEqual(steps[0]["with"]["persist-credentials"], "false")
         self.assertEqual(jobs["label"]["permissions"], {"issues": "write", "contents": "read"})
