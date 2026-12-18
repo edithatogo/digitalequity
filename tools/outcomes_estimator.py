@@ -28,8 +28,8 @@ OPTION_FIELDS = {"control_group", "anticipation", "base_period", "bootstrap_iter
 DEPENDENCIES = (
     "moderndid", "numpy", "scipy", "pandas", "polars", "polars-runtime-32",
     "pyarrow", "narwhals", "statsmodels", "prettytable", "formulaic",
-    "interface-meta", "patsy", "packaging", "python-dateutil", "pytz",
-    "six", "typing-extensions", "tzdata", "wcwidth", "wrapt",
+    "interface-meta", "patsy", "packaging", "python-dateutil",
+    "typing-extensions", "tzdata", "wcwidth", "wrapt",
 )
 
 
@@ -191,8 +191,8 @@ def runtime_metadata():
     versions = {package: importlib.metadata.version(package) for package in DEPENDENCIES}
     if versions["moderndid"] != PACKAGE_VERSION:
         raise EstimatorError(f"This bridge is qualified only for moderndid=={PACKAGE_VERSION}")
-    if sys.version_info[:2] != (3, 12):
-        raise EstimatorError("This bridge requires the qualified Python 3.12 runtime")
+    if sys.version_info[:3] != (3, 15, 1):
+        raise EstimatorError("This bridge requires the qualified Python 3.15.1 runtime")
     return {"package": "moderndid", "version": PACKAGE_VERSION, "python": sys.version,
             "dependencies": versions, "method": "att_gt_dr_intercept_and_aggte_dynamic",
             "backend": "numpy", "covariates": [], "n_jobs": 1}

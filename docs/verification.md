@@ -10,11 +10,12 @@ inventory, Rust pin and offline Cargo commands.
 
 ## Provision once, verify offline
 
-Use CPython 3.12.16 on Linux x86_64 for the qualified numerical environment and
+Use repo-local CPython 3.15.1 and
 Rust 1.100.1. Dependency acquisition is a separate, explicit step:
 
 ```sh
-python3 -m venv .venv
+python3.15 -m venv --copies .venv
+.venv/bin/python --version  # Must print Python 3.15.1
 .venv/bin/python -m pip install -r requirements-contracts.txt
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
@@ -35,7 +36,7 @@ To choose a smaller scope or a specific fresh destination:
 make verify PYTHON=.venv/bin/python VERIFY_PROFILES=automation
 make verify PYTHON=.venv/bin/python VERIFY_PROFILES="automation continuation"
 make verify PYTHON=.venv/bin/python VERIFY_OUTPUT=/tmp/digitalequity-verification-new
-python3 -I -B tools/verify.py --profile contracts --output-dir /tmp/digitalequity-contracts-new
+.venv/bin/python -I -B tools/verify.py --profile contracts --output-dir /tmp/digitalequity-contracts-new
 ```
 
 The output directory must not already exist and must be outside the checkout.

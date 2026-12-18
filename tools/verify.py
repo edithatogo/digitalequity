@@ -179,6 +179,8 @@ def plan(root: Path, output: Path, profiles: tuple[str, ...]) -> list[Check]:
 
     def locked_python(profile: str, requirements: str) -> Check:
         code = """import importlib.metadata, pathlib, re, sys
+if sys.version_info[:3] != (3, 15, 1):
+    raise SystemExit('Python 3.15.1 is required')
 count = 0
 for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
     match = re.match(r'^([A-Za-z0-9_.-]+)==([^ \\\\]+)', line)
@@ -214,6 +216,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
         for name, args in (
             ("rust-format", ("fmt", "--all", "--", "--check")),
             ("rust-tests", ("test", "--locked", "--offline", "--lib")),
+            ("rust-publication", ("test", "--locked", "--offline", "--bin", "dhe", "publication_tests")),
             ("rust-clippy", ("clippy", "--locked", "--offline", "--all-targets", "--", "-D", "warnings")),
             ("rust-build", ("build", "--locked", "--offline")),
         ):

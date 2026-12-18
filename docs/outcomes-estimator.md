@@ -177,11 +177,11 @@ observations as untreated controls.
 ## Runtime pinning and offline replay
 
 [requirements-outcomes.txt](../requirements-outcomes.txt) pins the complete
-21-package dependency closure to exact CPython 3.12 / Linux x86_64 wheel hashes.
-Qualification used CPython **3.12.16**, ModernDiD **0.4.1**, NumPy **2.3.5**,
-SciPy **1.17.0** and pandas **2.2.3**. Other platforms or changed runtimes require
-a new qualification and compatible wheel lock; package versions alone are not
-an integrity check.
+19-package dependency closure for CPython **3.15.1**, ModernDiD **0.4.1**,
+NumPy **2.5.5**, SciPy **1.18.1** and pandas **3.1.2**. Require binary wheels
+and exact hashes. The macOS arm64 replay passed all 14 numerical checks.
+Linux x86_64 has the same resolved versions and requires its own execution.
+Resolve both targets again and run the qualification suite after any change.
 
 Provisioning is a separate bounded acquisition step. Create an isolated venv
 without system site packages and with a physical interpreter copy: the shared
@@ -190,11 +190,11 @@ interpreter and lose the venv. Acquire the declared wheels, then install with
 hash verification. Once the wheels exist locally, the install is offline:
 
 ```sh
-python3.12 -m venv --copies /path/to/estimator-venv
-uv pip install --python /path/to/estimator-venv/bin/python \
+python3.15 -m venv --copies .venv
+uv pip install --python .venv/bin/python \
   --no-index --find-links /path/to/qualified/wheels \
-  --require-hashes -r requirements-outcomes.txt
-/path/to/estimator-venv/bin/python -I -B tests/qualify_outcomes_estimator.py \
+  --only-binary=:all: --require-hashes -r requirements-outcomes.txt
+.venv/bin/python -I -B tests/qualify_outcomes_estimator.py \
   --receipt /path/to/qualification.json \
   --write-fixtures /path/to/synthetic-fixtures
 ```

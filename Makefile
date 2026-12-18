@@ -1,4 +1,4 @@
-PYTHON ?= python3
+PYTHON ?= .venv/bin/python
 VERIFY_PROFILES ?= all
 
 .PHONY: verify
