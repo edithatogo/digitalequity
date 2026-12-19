@@ -1,0 +1,32 @@
+{
+  "id": "track12-jasper-fnq-support-01",
+  "frozen_utc": "2026-12-19T03:53:07Z",
+  "baseline_commit": "81c746ee1af7b7de7f5fb55c250e6522f457643c",
+  "question": "In which 2021 FNQ Mesh Blocks does the earlier Cairns radar rectangle supply paired eligible sample centres, and how sensitive is that technical coverage to screening and boundary exclusions?",
+  "stage": "Supplemental observation support audit before any Mesh Block by eligibility result. Track 12 PR-2 and PR-3 remain blocked. No change to earlier estimands or acceptance.",
+  "prior_knowledge": "The December and November GFM comparison was already seen. Among 1,488,041 centres, 189,980 were eligible at both times and 6,614 changed to detected under the primary rule. Earlier screening sensitivities and disagreements were known. Track 07 totals, release hashes, file schemas, native SA2 island labels and CRS operations were inspected. No block-specific coverage outcomes were viewed.",
+  "sources": {
+    "track07_geography_fnq_sha256": "9a052abd406722dcbaeecb331a8f6e8c33b0ca1dc63bdd5d7dda5809219f749f",
+    "track07_public_releases_sha256": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2",
+    "hub_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+    "gfm_protocol_sha256": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
+    "gfm_receipt_sha256": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
+    "gfm_lock_sha256": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021"
+  },
+  "population": {
+    "sa3": ["30601", "30602", "30603", "30604", "30605", "31501"],
+    "mesh_blocks": 5085,
+    "published_persons": 285701,
+    "basis": "Use only the byte-matched regional native crosswalk and ABS 2021 GDA2020 Mesh Block shapefile. Verify compressed and decoded fingerprints, DBF identities, categories, parents and published area. Missing counts or silent substitutions stop the analysis. Preserve perturbed 2021 usual resident counts at whole-block support. No people are assigned to centres or to the observation rectangle.",
+    "strata": "Reconcile all blocks and residents by SA3. Retain Water and zero-person blocks, including their intersection. Show the Torres Strait Islands SA2 (315011402) as a named island check. Keep all disconnected polygon parts. Multipart geometry and Water land-use codes do not identify islands or prove all-water land cover. All other blocks have unknown island status. Do not extrapolate the island check."
+  },
+  "geometry": {
+    "source": "EPSG:7844 longitude, latitude. Check all selected polygon identities, closure, ring validity, nesting and bounds. Do not repair or discard an invalid polygon. Withhold it and mask its full possible envelope, or stop if bounds are not trustworthy.",
+    "target": "Use the original half-open rectangle, native 20 m EPSG:27706 centres and row order. No resampling. Transform polygons with explicit EPSG:8450 then EPSG:17776, and separately inverse EPSG:9690 then EPSG:17776. Verify available operation identities, axis order and controls. Both are nominal 3 m operations. Agreement is a sensitivity check, not a bound on positional error.",
+    "ownership": "Require one identical Mesh Block under both operations. Keep outside, overlapping, discordant, invalid and edge-affected centres unavailable. Exclude every square touched by a polygon edge in either representation and repeat with an additional one-cell guard in every direction. Densify long source segments before projection. Verify valid classifications independently and retain discrepancies. Stop on unexplained differences.",
+    "extent": "Keep geographically disjoint blocks separate from possible intersection without usable centres. Use conservative bounds with a guard of at least one pixel. Distinguish safely internal footprints from potential clipping. No eligible centre or even eligibility at every assigned centre establishes coverage of an entire polygon."
+  },
+  "screen": "Recompute both sequences using the frozen GFM protocol. Match all three ordered joint-state hashes and counts before joining. Use only eligibility at both times, never the detection class. Compare primary, allow_advisory and strong screening exactly as frozen, crossed with the two spatial guards. Zero paired centres means unsupported, never a negative hazard observation.",
+  "summaries": "Partition all 1,488,041 centres and paired centres by spatial decision. Partition all 5,085 blocks into invalid, outside, possible overlap but no stable centre, none paired, some paired and all assigned centres paired. For each class count blocks and sum their published whole-block persons once. Reconcile all totals and show changes across all six rules. Keep outside and missing blocks in the regional denominator. Do not allocate people, compute exposures, assign flood values, or report a site, service, outage, reliability or causal estimate.",
+  "stopping_rule": "A release, rights, datum, ordering, geometry, control or denominator failure withholds the affected result. Keep negative findings and every screening mode. No raw assets or block tables in Git. No independent scientific acceptance is implied."
+}
