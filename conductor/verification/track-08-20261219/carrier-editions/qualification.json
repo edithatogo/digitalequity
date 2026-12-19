@@ -1,0 +1,36 @@
+{
+  "schema": "digitalequity.annual-carrier-review.v1",
+  "checked_utc": "2026-12-19T05:04:39.297411+00:00",
+  "code_sha256": {
+    "conductor/verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+    "tests/test_carrier_site_editions.py": "633f85ff7435150848b25dc5b5a660df5df59759949a7624717e8abd390899ea",
+    "tools/carrier_site_editions.py": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "result": "conductor/verification/track-08-20261219/carrier-editions/result.json",
+  "reviewed_source": "8a50c6b56bd37772f31f66e698056cfb5f7c73c7",
+  "date_basis": "January inventories. The June funding date in the 2020 rules prevents treating the funding field as contemporaneous evidence of January service.",
+  "source_edition": {
+    "verified_files": 23,
+    "projection_parent": "9d03867fce51725df6732fa4d3b9addd7fb82e02cfd7be7afed5f94cc0172f36",
+    "regional_unique": 17,
+    "earlier_access_result": "403 at previous review",
+    "access_now": "Public catalogue, guide and 18 annual site files acquired"
+  },
+  "computation": {
+    "python": "3.15.1",
+    "independent_reconciliation": "Earlier SQLite 3.53.1 check on the same editions. The integrator rebuilt the 17-ID projection from the locked operating observations.",
+    "suites": {
+      "per_platform_fixture": 9,
+      "per_platform_retained": 2
+    }
+  },
+  "cohort_denominator": 17,
+  "cases_within_cohort": 2,
+  "use_limits": "Identifier and numeric position consistency only. Missing matches and earlier coordinate-only candidates do not establish presence or absence. No validated datum equivalence or operational timing.",
+  "causal_support": false,
+  "scientific_acceptance": false,
+  "release_authorised": false
+}

@@ -131,7 +131,10 @@
     "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
     "conductor/verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
     "conductor/verification/track-12-20261219/service-windows/verification.json": "eaaa21b8b496fa86947d0a657b5c9f6d2840d8bdbfa48fc24e59453f4b561852",
-    "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb"
+    "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb",
+    "conductor/verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
+    "conductor/verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
   },
   "separate_checks": {
     "schools": {
@@ -305,8 +308,46 @@
         }
       },
       "decision": "The report series describes temporary repair and subsequent service. Its operator co-funder and cited press account do not establish independent restoration times or asset-level continuity."
+    },
+    "carrier_editions": {
+      "receipt": "conductor/verification/track-08-20261219/carrier-editions/qualification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+      "linux_sha256": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+      "sources_matched": 23,
+      "fixtures_passed_per_platform": 9,
+      "native_passed_per_platform": 2,
+      "reviewed_utc": "2026-12-19T05:04:39.308764+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "76c9a235231463398fa34d92edd443d436b03f09",
+          "integrated_revision": "9fd2b2be09d2590a60cbb1ae520b4451ff3a1d12",
+          "identical_changed_files": 1
+        },
+        {
+          "reviewed_source_revision": "7794e0494385b975bd2a647d42c29c6fc421d6f2",
+          "integrated_revision": "42f808e1fba6e016933924cd37b6968053c8025c",
+          "identical_changed_files": 1
+        },
+        {
+          "reviewed_source_revision": "571d653a993ef0668327aca78c8381b242fbb1f4",
+          "integrated_revision": "a48a1bbb77d1a8a9bad82c1cfa24c58afb80c961",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "4904cd4e0a1ab2cc3c95a336c49203d98b3e4208",
+          "integrated_revision": "3fcba2d608ef85b2142267add72d1fd919a7ac57",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "d17b3fdd39ea58890069349abbc9fe1fb7b233ca",
+          "integrated_revision": "8a50c6b56bd37772f31f66e698056cfb5f7c73c7",
+          "identical_changed_files": 1
+        }
+      ],
+      "decision": "No earlier qualifying dated inventory for these 17 sites. The first retail service dates remain unknown."
     }
   },
-  "additional_review_utc": "2026-12-19T04:56:31.182612+00:00",
-  "additional_tree_revision": "0295d72536581163269b64822b505b7e04b88d83"
+  "additional_review_utc": "2026-12-19T05:04:39.308896+00:00",
+  "additional_tree_revision": "8a50c6b56bd37772f31f66e698056cfb5f7c73c7"
 }

@@ -32,6 +32,7 @@ receipt. A catalogue entry alone is insufficient.
 - `TCICA_CONNECTIVITY`
 - `QLD_LOCALITY_NAMES`
 - `MTDG_WUJAL_SERIES`
+- `ACCC_MIR_DATA`
 
 ## Functional requirements
 

@@ -186,3 +186,18 @@ scenario follows from this match.
 - [!] PR-3 still needs matched asset identities and independently
   supported outage and recovery intervals. A temporary fibre repair
   cannot date the return of mobile service.
+
+### Annual deployment records on 19 December 2026
+
+- [x] Rebuild the 17-site selection and check 175,380 records from
+  18 [annual inventories](../../verification/track-08-20261219/carrier-editions/README.md).
+  Exclude 20 rows from the wrong year. Review contested identities and
+  incompatible funding rounds. Nine fixture and two retained tests passed
+  on each platform. The results agreed byte for byte.
+- [x] Keep the two Optus cases within the 17. Nine sites match at five
+  decimal places and 13 in a separate four-place comparison. The same
+  Cape Tribulation identifier disagrees in 2021 and agrees in 2022.
+  No qualifying match predates its programme completion month.
+- [!] A January deployment snapshot cannot establish first retail service.
+  Retain the five timing conflicts. Thirteen of the 30 report observations
+  lack an exact regional match. Keep outage checks separate.

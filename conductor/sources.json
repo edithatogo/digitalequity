@@ -463,10 +463,33 @@
       "verification_scope": "Primary portal identified; direct CKAN package requests returned 403 in this environment. No data.gov.au analytical asset acquired. The separate admitted January 2025 mirror is recorded under ACCC_2025_REST.",
       "track_ids": [
         "TRACK-01",
-        "TRACK-06"
+        "TRACK-06",
+        "TRACK-08"
       ],
       "availability_status": "deferred_access_or_terms",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-08-PR-2"
+          ],
+          "use": "Reconcile tracked Queensland programme sites to 18 annual Optus and Telstra site inventories from 2018 to 2026 including revised editions. Verify identity and timing challenges only.",
+          "limitations": "January deployment and funding attributes cannot date the first retail service. No common datum is verified. No carrier map admission.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+            "verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
+            "verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a"
+          },
+          "authorises_release": false,
+          "access": "Public catalogue, guide and 18 verified CSV files",
+          "license": "ACCC site inventory catalogue CC BY 2.5 AU. Government point metadata CC BY 4.0. Keep attribution and third-party limits.",
+          "availability_status": "technical_inventory_review"
+        }
+      ]
     },
     {
       "id": "ACCC_2025_REST",
@@ -3910,7 +3933,8 @@
         "INFRA_MBSP_R4",
         "TCICA_CONNECTIVITY",
         "QLD_LOCALITY_NAMES",
-        "MTDG_WUJAL_SERIES"
+        "MTDG_WUJAL_SERIES",
+        "ACCC_MIR_DATA"
       ],
       "TRACK-09": [
         "SRC-G06-PHIDU",

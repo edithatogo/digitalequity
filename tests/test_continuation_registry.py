@@ -143,7 +143,8 @@ class PublicReceiptTests(unittest.TestCase):
         ledger = json.loads((root / "continuation-20261219/native-replays.json").read_bytes())
         entries = ledger["additional_reviews"]
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
-                                        "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows"})
+                                        "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
+                                        "carrier_editions"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -155,6 +156,24 @@ class PublicReceiptTests(unittest.TestCase):
                 self.assertEqual(set(revisions), expected)
                 self.check_files(BASE.parent, bindings | revisions)
                 documents[key] = source
+        inventory = documents["carrier_editions"]
+        record = entries["carrier_editions"]
+        for platform in ("macos_sha256", "linux_sha256"):
+            self.assertEqual(record[platform], inventory["code_sha256"][inventory["result"]])
+        data = json.loads((BASE.parent / inventory["result"]).read_bytes())
+        self.assertEqual((data["inventory_count"], data["inventory_rows"]), (18, 175380))
+        self.assertEqual(data["wrong_year_excluded"], {"Telstra-2021": 20})
+        for screen, count in (("five_places", 9), ("four_places_sensitivity_only", 13)):
+            actual = data[screen]
+            self.assertEqual((actual["sites"], actual["anchored"], actual["earlier"]), (17, count, 0))
+            self.assertEqual(actual["without_anchor"] + count, actual["sites"])
+        optus = data["two_optus_cases_five_places"]
+        self.assertEqual(optus["first_inventory_year"], {"2020": 1, "2022": 1})
+        self.assertEqual(optus["discordant_before_first_match"], 1)
+        self.assertFalse(data["geodetic_equivalence_established"])
+        self.assertIsNone(data["first_retail_service"])
+        self.assertEqual(data["absence"], "unknown")
+        self.assertIs(data["treatment_admitted"], False)
         study = documents["service_windows"]
         window = entries["service_windows"]
         for platform in ("macos_sha256", "linux_sha256"):

@@ -462,7 +462,8 @@
         "INFRA_MBSP_R4",
         "TCICA_CONNECTIVITY",
         "QLD_LOCALITY_NAMES",
-        "MTDG_WUJAL_SERIES"
+        "MTDG_WUJAL_SERIES",
+        "ACCC_MIR_DATA"
       ],
       "depends_on": [
         "TRACK-00",
@@ -1731,7 +1732,8 @@
         "INFRA_FOI_24_258",
         "INFRA_MBSP_R4",
         "TCICA_CONNECTIVITY",
-        "QLD_LOCALITY_NAMES"
+        "QLD_LOCALITY_NAMES",
+        "ACCC_MIR_DATA"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",

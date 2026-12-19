@@ -669,7 +669,9 @@ Primary source: [ACCC Mobile Infrastructure Report 2026](https://www.accc.gov.au
 
 Primary source: [ACCC Mobile Infrastructure Report official data release](https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release)
 
-- **Access:** Official data.gov.au catalogue; session CKAN retrieval returned 403
+The earlier review recorded the following access result.
+
+- **Access:** Official data.gov.au catalogue. The initial request returned 403.
 - **Licence / terms:** Per-resource verification required
 - **Cadence:** Annual
 - **Native support:** Site records and historical coverage files
@@ -680,6 +682,12 @@ Primary source: [ACCC Mobile Infrastructure Report official data release](https:
 - **Verification:** Primary portal identified; direct CKAN package requests
   returned 403 in this environment. No data.gov.au analytical asset acquired.
   The separate admitted January 2025 mirror is recorded under ACCC_2025_REST.
+
+On 19 December the [edition check](./verification/track-08-20261219/carrier-editions/README.md)
+verified the public catalogue, guide and 18 annual site inventories.
+The ACCC catalogue specifies CC BY 2.5 AU. Programme metadata specifies
+CC BY 4.0. This review covers site attributes. It provides no evidence
+of subscriber access and does not qualify a standardised coverage map.
 
 ## ACCC_2025_REST — DITRDCSA Mobile Coverages and Sites ACCC January 2025 REST service
 
