@@ -19,6 +19,7 @@ LOCK = ROOT / "conductor/verification/track-09-20261219/schools/source-lock.json
 LOCK_SHA = "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c"
 # Independently extracted programme, region, school, annotation and candidate centre tuples.
 REVIEWED_SHA = "c7227ab48347e0699b197a300dfdf5881968ece911fe05b924a9114330b7a594"
+CAMPUS_SHA = "f6bf82b9574d763705a410c4926d455f0f3aae0285d5142f773544fccae9f3bc"
 LAYERS = {"primary": 1033, "junior": 276, "senior": 229, "miscellaneous": 8, "special": 47}
 PROGRAMMES = {"GPs in State Schools Program": "secondary",
               "Health Practitioners in Primary Schools Program": "primary"}
@@ -116,7 +117,7 @@ def parse_sites(layer, raw):
         name = item.findtext(ns + "name")
         details = item.findtext(ns + "description", "")
         cells = re.findall(r"<tr><td>([^<>]+)</td><td>([^<>]+)</td></tr>", details)
-        if len(cells) != 2 or dict(cells).get("Centre_name") != name:
+        if not name or not name.strip() or len(cells) != 2 or dict(cells).get("Centre_name") != name:
             raise ValueError("conflicting KML school labels")
         code = dict(cells).get("Centre_code", "")
         # Centre codes include leading zeros and letters. The state system also
@@ -187,6 +188,12 @@ def reconcile(schools, sites):
     }
 
 
+def verify_matches(result):
+    # A clean name match can still have a second campus with its own centre code.
+    if result["name_only_sha256"] != REVIEWED_SHA or result["assignments_sha256"] != CAMPUS_SHA:
+        raise ValueError("published memberships, candidate identities or campus decisions differ")
+
+
 def check_release(raw, entries):
     # Funding descriptions corroborate the denominators. Their later update
     # dates cannot refresh the earlier list of participating schools.
@@ -208,8 +215,7 @@ def check_release(raw, entries):
     if Counter(site.layer for site in sites) != LAYERS:
         raise ValueError("school geography layer count differs")
     result = reconcile(schools, sites)
-    if result["name_only_sha256"] != REVIEWED_SHA:
-        raise ValueError("published memberships or candidate identities differ")
+    verify_matches(result)
     return result
 
 
@@ -224,6 +230,8 @@ def inspect(root):
         "scope": "School programme membership only. GP availability remains unverified.",
         "gates": gates, "source_lock": lock, "data_source_id": "roster",
     }, root)
+    if decision["status"] != "blocked" or decision["source_admitted"]:
+        raise ValueError("programme membership cannot admit GP facilities")
     # The dossier checks paths, lengths, rights and hashes. Verify the bytes
     # passed into each parser as well, to reject a changed file after that check.
     raw = {k: checked_read(root / v["path"], v["sha256"]) for k, v in entries.items()}

@@ -89,6 +89,38 @@ class Programme(unittest.TestCase):
         other = replace(first, name="Island SS")
         self.assertEqual(care.reconcile([school], [other])["all"]["unmatched"], 1)
 
+    def test_exact_centre_with_a_different_campus_is_held_after_name_review(self):
+        school = care.School("secondary", care.FNQ, "Example State College", False)
+        high = care.Site("senior", "A001", school.name, (145, -17))
+        junior = care.Site("primary", "A002", school.name + " - Junior School", (145, -18))
+        reviewed = care.reconcile([school], [high, junior])
+        mistaken = care.reconcile([school], [high])
+        self.assertEqual(reviewed["unique_name_candidates"], 1)
+        self.assertEqual(reviewed["all"]["multiple_candidates"], 1)
+        self.assertEqual(reviewed["all"]["matched_centres"], 0)
+        self.assertEqual(reviewed["name_only_sha256"], mistaken["name_only_sha256"])
+        self.assertNotEqual(reviewed["assignments_sha256"], mistaken["assignments_sha256"])
+        with patch.object(care, "REVIEWED_SHA", reviewed["name_only_sha256"]), \
+                patch.object(care, "CAMPUS_SHA", reviewed["assignments_sha256"]):
+            care.verify_matches(reviewed)
+            with self.assertRaises(ValueError):
+                care.verify_matches(mistaken)
+
+    def test_absent_label_and_unknown_field_cannot_pass_together(self):
+        missing = KML.replace("<name>Example SS</name>", "").replace("Centre_name", "Other")
+        with self.assertRaises(ValueError):
+            care.parse_sites("primary", missing.encode())
+
+    def test_distinct_campuses_across_layers_are_not_pooled(self):
+        school = care.School("secondary", care.FNQ, "Example P–12 State School", False)
+        sites = [care.Site("primary", "0001", "Example SS - Junior Campus", (145, -17)),
+                 care.Site("senior", "0002", "Example SS - Senior Campus", (145, -18))]
+        report = care.reconcile([school], sites)
+        self.assertEqual(report["all"]["multiple_candidates"], 1)
+        self.assertEqual(report["all"]["matched_centres"], 0)
+        self.assertEqual(report["all"]["unmatched"], 0)
+        self.assertEqual(report["far_north_queensland_education_region"], report["all"])
+
     def test_provider_swap_changes_fingerprint_without_changing_totals(self):
         schools = care.parse_roster(ROSTER.encode())
         site, = care.parse_sites("primary", KML.encode())
