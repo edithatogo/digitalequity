@@ -10,3 +10,4 @@
 - [Additional support checks](../../verification/track-12-20261219/support/qualification.json)
 - [Jasper service milestones](../../verification/track-12-20261219/service-windows/verification.json)
 - [Radar measurement sensitivity](../../verification/track-12-20261219/sensitivity/README.md)
+- [Named road reopening](../../verification/track-12-20261219/road-window/verification.json)

@@ -2087,8 +2087,8 @@
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": "verification/track-12-20261219/restoration/",
-      "acceptance_note": "A named highway closure and aggregate electricity supply milestone are documented. Precise road segments, service incidents, topology and mobile recovery intervals remain unknown."
+      "verification": "verification/track-12-20261219/",
+      "acceptance_note": "Two reports support a closure on the same named corridor. The controlled reopening on 20 January is verified by date. Aggregate electricity and reported communications milestones remain separate. No continuous incident history, precise segments, asset topology or provider recovery series."
     },
     {
       "id": "TRACK-12-PR-3",

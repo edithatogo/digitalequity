@@ -2447,8 +2447,11 @@ CC BY 4.0 with listed exclusions.
 [Publisher](https://statements.qld.gov.au/statements/99398)
 · [Verification](./verification/track-12-20261219/fnq_traffic.json)
 
-Separate closure reports, forecasts and confirmed reopening. Named endpoints
-do not support precise chainage or travel loss.
+The [3 January report](https://statements.qld.gov.au/statements/99437)
+confirmed the same named closure. The
+[reopening review](./verification/track-12-20261219/road-window/verification.json)
+matches the controlled reopening by date. Named endpoints leave chainage
+and travel loss unknown. The recovery draft belongs to the same event.
 
 CC BY 4.0 State text only with listed exceptions.
 

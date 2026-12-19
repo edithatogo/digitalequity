@@ -58,11 +58,17 @@ Link actual event/outage/closure observations to supported
 sites/roads/facilities; do not infer power/backhaul dependencies from
 geographic proximity.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands,
-  input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Separate status, forecast and restoration. Check missing inputs,
+  repeated reports, dates and named limits with positive and negative cases.
+- [x] Match the closed stretch to the controlled reopening at corridor scale.
+  Keep service observations and electricity counts at their published units.
+- [x] Replay the locked inputs on macOS and Linux. Retain methods and
+  source fingerprints in the [road check](../../verification/track-12-20261219/road-window/verification.json).
+- [x] Review the clock claims against the source dates and the two PDF
+  readers. Preserve the earlier failed checks and limits below.
+- [!] Verify geolocated segments and incident coverage, first access,
+  unrestricted restoration and matched service or provider histories.
+  Road access gives no evidence of backhaul or power topology.
 
 ### PR 2 acceptance on 18 December 2026
 

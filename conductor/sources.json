@@ -3114,9 +3114,12 @@
           "limitations": "Network or generation supply is distinct from permanent repair. Mobile recovery time unknown.",
           "evidence_sha256": {
             "verification/track-12-20261219/restoration/restoration-lock.json": "63dcc013f7f37208c27ff035f265fe6d8a27d2d3f8cd4ff31a0797b03e231461",
-            "verification/track-12-20261219/restoration/qualification.json": "f75d52f02452d98ddea00a9a5f810882c8508b6f5ea4ebc625af5cffecdd816f"
+            "verification/track-12-20261219/restoration/qualification.json": "f75d52f02452d98ddea00a9a5f810882c8508b6f5ea4ebc625af5cffecdd816f",
+            "verification/track-12-20261219/road-window/source-lock.json": "1cc563945c4045a729f0bfff1b6e116178db484f6751fb095a00cf1ee465affb",
+            "verification/track-12-20261219/road-window/verification.json": "b142bc68b68e5078cf9f63088cbc3608b77dc263f71214425fd2428131abeb07"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "supplement": "Two dated closure reports and one controlled reopening for the named corridor. One official evidence group, no observed duration or segment linkage."
         }
       ]
     },
@@ -3256,9 +3259,12 @@
           "limitations": "Named endpoints do not support precise chainage or travel loss.",
           "evidence_sha256": {
             "verification/track-12-20261219/notice-lock.json": "8397dcc09a8aa7100eee6db590585f7448e1b2d2836de51cee434a762f48170f",
-            "verification/track-12-20261219/fnq_traffic.json": "1941a7aaf6639f233d54da1bef20f28c2332ac54eee787f1198c1064d509512c"
+            "verification/track-12-20261219/fnq_traffic.json": "1941a7aaf6639f233d54da1bef20f28c2332ac54eee787f1198c1064d509512c",
+            "verification/track-12-20261219/road-window/source-lock.json": "1cc563945c4045a729f0bfff1b6e116178db484f6751fb095a00cf1ee465affb",
+            "verification/track-12-20261219/road-window/verification.json": "b142bc68b68e5078cf9f63088cbc3608b77dc263f71214425fd2428131abeb07"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "supplement": "Two dated closure reports and one controlled reopening for the named corridor. One official evidence group, no observed duration or segment linkage."
         }
       ]
     },

@@ -122,6 +122,24 @@ leave exact times, chainages, annual-segment assignments and traffic lost
 unknown. [Road receipt](fnq_traffic.json), [census inventory](census-lock.json)
 and [notice inventory](notice-lock.json).
 
+The [3 January update](https://statements.qld.gov.au/statements/99437)
+reported that stretch closed. The
+[reconstruction account](https://www.qra.qld.gov.au/news-case-studies/case-studies/no-stone-or-boulder-left-unturned-clear-highway)
+names the same endpoints for the 20 January reopening. The State's
+08:23 AEST timestamp records publication. A
+[local report](https://archive.newsport.com.au/2024/january/widespread-praise-douglas-shire-motorists-rejoice-as-captain-cook-highway-reopens-drivers-experience-decent-drive-times)
+describes a slightly later start than the forecast. Neither fixes the exact
+minute for that stretch. The two closure reports precede the reopening
+by 29 and 17 calendar days. Neither gap measures downtime. Controls
+continued, and the draft on page 14 repeats the same event.
+
+The [road check](road-window/verification.json) uses State of Queensland
+ministerial and reconstruction material under CC BY 4.0 with the recorded
+exclusions. Place the nine [originals](road-window/source-lock.json) in
+the external input directory using the recorded names. Run
+`.venv/bin/python -IB tools/jasper_road_window.py --offline --source-root "$INPUTS"`.
+Local media accounts are context only.
+
 ## Offline checks and attribution
 
 Follow the [reader setup](../../../docs/verification.md#optional-hazard-and-travel-replay)

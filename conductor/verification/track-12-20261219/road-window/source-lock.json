@@ -1,0 +1,150 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "copyright",
+      "path": "qld-terms.html",
+      "url": "https://www.qld.gov.au/legal/copyright/",
+      "bytes": 183865,
+      "sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73",
+      "attribution": "© The State of Queensland",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Terms referenced directly by all three statements. Only State text used, excluding third-party content, protected marks and imagery.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99398",
+      "path": "99398.html",
+      "url": "https://statements.qld.gov.au/statements/99398",
+      "bytes": 37247,
+      "sha256": "313d8a4bb32a6024dfe6e9898376f22e57cddd5bf1378e5422d32348b7d9162a",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "Published AEST 2023-12-22",
+      "native_support": "Historical closure status and kilometre statement, with inconsistent Buchan/Buchans spelling in the source.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99463",
+      "path": "99463.html",
+      "url": "https://statements.qld.gov.au/statements/99463",
+      "bytes": 42540,
+      "sha256": "bc70bc44dfd86006c626620f05e4a3e8fb2a3516febb4bc10d3618736fd592ca",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "Published AEST 2024-01-10",
+      "native_support": "Planned reopening. Different endpoints from the later status update.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99525",
+      "path": "99525.html",
+      "url": "https://statements.qld.gov.au/statements/99525",
+      "bytes": 47182,
+      "sha256": "c69e14315d7cb3af1535e870c9ebb297d1b59043ef9e46263eb93d741ea2bc74",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "Published AEST 2024-01-20",
+      "native_support": "Reported reopening with single-lane controls.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99437",
+      "path": "99437.html",
+      "url": "https://statements.qld.gov.au/statements/99437",
+      "bytes": 43987,
+      "sha256": "bbbd1bb3ecab7e8e3386b2ff1e4cc0589fb7f905e26e1ead295b27fbcea161a3",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "2024-01-03 AEST",
+      "native_support": "Closed status between Buchans Point and Oak Beach.",
+      "rights": {
+        "license": "CC BY 4.0 State text only, subject to listed exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "qrights",
+      "path": "qrights.html",
+      "url": "https://www.qra.qld.gov.au/access-information/copyright",
+      "bytes": 43604,
+      "sha256": "36d5a89794b68f82c6b48dff704b07fa80f2d292db29dc450b09b97454c40782",
+      "attribution": "© The State of Queensland, Queensland Reconstruction Authority",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "State text copyright and exclusions.",
+      "rights": {
+        "license": "CC BY 4.0 State text only, subject to listed exceptions",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "case",
+      "path": "qra.html",
+      "url": "https://www.qra.qld.gov.au/news-case-studies/case-studies/no-stone-or-boulder-left-unturned-clear-highway",
+      "bytes": 53871,
+      "sha256": "0898e429cdb5f729d90a4e4f098480f1e02c51436631659dd3343332f9bb9b29",
+      "attribution": "© The State of Queensland, Queensland Reconstruction Authority",
+      "reference_period": "2024-03-19",
+      "native_support": "Retrospective. Match named limits, length and reopening date. Retain traffic controls.",
+      "rights": {
+        "license": "CC BY 4.0 State text only, subject to listed exceptions",
+        "terms_source_id": "qrights",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "plan",
+      "path": "recovery.pdf",
+      "url": "https://www.qra.qld.gov.au/sites/default/files/2024-08/PUBLISHED_2023-2024_State_Recovery_and_Resilience_Plan_10_July_2024.PDF",
+      "bytes": 8636896,
+      "sha256": "800aab46f5826f01d8f425cad8013cbee0257d045d458d71b28c6127b0df89c5",
+      "attribution": "© The State of Queensland, Queensland Reconstruction Authority",
+      "reference_period": "Jasper and associated flooding, December 2023. Document DOC/24/33617 version 1.0, June 2024. Page 2 marks it as a consultation draft.",
+      "native_support": "State recovery plan PDF page 14, left column. Same event and limits with traffic control. Imprint on page 2.",
+      "rights": {
+        "license": "CC BY 4.0 State text only, subject to listed exceptions",
+        "terms_source_id": "qrights",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

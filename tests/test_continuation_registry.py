@@ -539,3 +539,91 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(record["selected_results"]["clinic_locations_assigned"])
         self.assertFalse(record["selected_results"]["release_authorised"])
         self.assertRegex(record["selected_results"]["dispositions_sha256"], "^[a-f0-9]{64}$")
+
+    def test_public_road_replay_withholds_operational_claims(self):
+        path = BASE / "verification/track-12-20261219/road-window/verification.json"
+        record = json.loads(path.read_bytes())
+        self.check_files(BASE.parent, record["input_sha256"])
+        results = record["results"]
+        checks = record["checks"]
+        digest = hashlib.sha256((json.dumps(results, indent=2, sort_keys=True) + "\n").encode()).hexdigest()
+        self.assertEqual(digest, checks["macos_sha256"])
+        self.assertEqual(digest, checks["linux_sha256"])
+        self.assertEqual(checks["refusals_per_platform"], 19)
+        self.assertEqual(results["official_evidence_groups"], 1)
+        self.assertEqual(results["reopened_under_controls_aest"], "2024-01-20")
+        self.assertTrue(all(v is None for v in results["unknown"].values()))
+        self.assertFalse(any(s["analysis_admitted"] for s in record["excluded_context"]))
+        self.assertIs(record["empirical_validation"], False)
+        self.assertIs(record["authorises_release"], False)
+
+
+class JasperRoadWindowTests(unittest.TestCase):
+    """Only the named corridor and reported calendar day transfer."""
+
+    def setUp(self):
+        from tools import jasper_road_window as road
+        self.road = road
+        self.named = "Buchan Point and Oak Beach"
+        self.reports = {
+            "99398": "27 kms of road remain closed between " + self.named,
+            "99437": "Buchans Point and Oak Beach remains closed",
+            "99463": "Will reopen between Ellis Beach and Port Douglas on 20 January 2024 at 8 am",
+            "99525": self.named + " has reopened. Single-lane travel under traffic control.",
+            "case": ("19 March 2024. Closed 27-kilometre section between "
+                     + self.named + ". Between " + self.named
+                     + " reopened on 20 January 2024. Single-lane traffic control."),
+        }
+
+    def test_report_day_is_not_an_operational_timestamp(self):
+        result = self.road.screen(self.reports)
+        self.assertEqual(result["closed_reports_aest"], ["2023-12-22", "2024-01-03"])
+        self.assertEqual(result["reopened_under_controls_aest"], "2024-01-20")
+        self.assertEqual(result["report_date_gaps_days"], [29, 17])
+        self.assertEqual(result["official_evidence_groups"], 1)
+        self.assertEqual(result["forecast_not_observation"], "99463")
+        self.assertEqual(result["unknown"], dict.fromkeys((
+            "onset", "continuous_closure", "reopening_minute", "full_restoration",
+            "duration_hours", "event_id", "road_chainage", "traffic_segment_ids",
+            "lost_vehicle_km", "site_outages", "people_affected",
+        )))
+
+    def test_no_promotion_from_nearby_place_forecast_or_later_publication(self):
+        for key, before, after in (
+            ("99398", "27 kms", "127 kms"),
+            ("99437", "Buchans", "Buchanan"),
+            ("99437", "remains closed", "reopened"),
+            ("99463", "Will reopen", "Reopened"),
+            ("99525", "has reopened", "will reopen"),
+            ("99525", "traffic control", "unrestricted"),
+            ("case", "19 March", "18 March"),
+            ("case", "27-kilometre", "127-kilometre"),
+            ("case", "20 January", "21 January"),
+            ("case", "Oak Beach", "Ellis Beach"),
+            ("case", "Single-lane", "Normal"),
+        ):
+            with self.subTest(change=before), self.assertRaises(ValueError):
+                self.road.screen(self.reports | {key: self.reports[key].replace(before, after)})
+        with self.assertRaises(ValueError):
+            self.road.screen(self.reports | {"other_copy": self.reports["case"]})
+        del self.reports["99525"]
+        with self.assertRaises(ValueError):
+            self.road.screen(self.reports)
+
+    def test_named_chain_is_distinct_from_road_traffic_and_recovery(self):
+        here = BASE / "verification/track-12-20261219"
+        lock = here / "road-window/source-lock.json"
+        self.assertEqual(self.road.LOCK, hashlib.sha256(lock.read_bytes()).hexdigest())
+        sources = json.loads(lock.read_bytes())["sources"]
+        self.assertEqual(sources[:5], json.loads((here / "notice-lock.json").read_bytes())["sources"])
+        previous = json.loads((here / "restoration/restoration-lock.json").read_bytes())
+        self.assertEqual(sources[-1]["sha256"], previous["sources"][0]["sha256"])
+        self.assertEqual(sources[-1]["url"], previous["duplicate_url"]["url"])
+        traffic = json.loads((here / "fnq_traffic.json").read_bytes())["evidence"]["named_road_reports"]
+        self.assertIsNone(traffic["affected_segment_ids"])
+        self.assertIsNone(traffic["duration_hours"])
+        self.assertIsNone(traffic["actual_reopening_time"])
+        self.assertEqual([row["published_aest"] for row in traffic["reports"]],
+                         [self.road.PUBLISHED[k] for k in ("99398", "99463", "99525")])
+        self.assertEqual(traffic["reports"][1]["status"], "forecast_only")
+        self.assertEqual(self.road.Text(b"<script>open</script><p>closed</p>").body(), "closed")
