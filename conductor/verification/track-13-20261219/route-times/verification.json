@@ -1,0 +1,48 @@
+{
+  "basis": "frozen external public releases only",
+  "code_sha256": {
+    "tests/test_route_time_support.py": "8209a18250e836d7755b8b62fc32d1e37346edd28685ce406222227b78e7a1af",
+    "tools/route_time_support.py": "8debc1f070c8f554fb0df9098d1f6897d3141c04929abbcf04f6498d300e0f9b",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+  },
+  "implementation_runtime": "CPython 3.15.1",
+  "technical_summary": {
+    "current_rows": 1710,
+    "disjoint_full_unit_counts_per_affected_site": [
+      1,
+      1,
+      1,
+      122,
+      122
+    ],
+    "edition_manifest_sha256": "8a718ce2d5336d86fe66e7146afeab866ddb807a596cbfeefc33d53ef2b114e8",
+    "fit_authorised": false,
+    "fnq_reference_support": false,
+    "independent_trip_count": null,
+    "legacy_rows": 900,
+    "numeric_keys_union": 2502,
+    "overlap": {
+      "common_keys": 108,
+      "equal_both_peaks": 108,
+      "equal_peak_seconds": 216
+    },
+    "physical_route_continuity": null,
+    "scope": "Brisbane numeric site-month peak summaries only",
+    "sites": 18,
+    "speed_time_length_check": {
+      "after_cells": 1224,
+      "after_disjoint_full_unit": 0,
+      "before_cells": 2160,
+      "before_disjoint_full_unit": 243,
+      "disjoint_full_unit": 247,
+      "disjoint_half_unit": 247,
+      "january_cells": 36,
+      "january_disjoint_full_unit": 4,
+      "within_route_metadata_disjoint_full_unit": 183,
+      "within_route_metadata_months": 2088
+    },
+    "timing_dictionary_boundary": "January 2024 isolated",
+    "volume_dictionary_disagreement": "PM peak excluded"
+  },
+  "track": "TRACK-13"
+}
