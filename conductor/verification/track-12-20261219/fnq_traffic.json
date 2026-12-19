@@ -1,0 +1,221 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19T02:57:39.780992+00:00",
+  "track_scope": "TRACK-12 inherited T03 traffic support and partial TRACK-12-PR-2 named-road evidence",
+  "acquisition": "Anonymous public HTTPS GET, separate from offline replay. No raw inputs in Git.",
+  "command": ".venv/bin/python -IB tools/fnq_traffic.py --offline --source-root \"$INPUTS\"",
+  "output_sha256": "9003ae1c612bae90f26fbec367fbf26fd124acf2154f00f21ee51e0f340816f5",
+  "versions": {
+    "python": "3.15.1",
+    "openpyxl": "3.1.5"
+  },
+  "code_sha256": {
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/qld_snapshots.py": "fda6c915ad9a5c81e27e9ac87824d074a855de53c5cd410c5cc80ea8600413e6",
+    "tools/fnq_traffic.py": "d0bc490a16ef92f984eeff58d980ea45e3e492c838df94183c26e31318ac5cdb",
+    "tests/test_fnq_traffic.py": "c3255c5049cadbecd155d340593591f59f865d250e2f62aec1ed3bc8fc9d5fd4",
+    "tests/native_fnq_traffic.py": "3245ca1c4d183f0e60e2b96f618358821a4946cc6e4b85dd53a8f2fa5743d6f5"
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/python -IB tests/test_fnq_traffic.py",
+      "passed": 10
+    },
+    {
+      "command": ".venv/bin/python -IB tests/native_fnq_traffic.py --source-root \"$INPUTS\"",
+      "passed": 1
+    }
+  ],
+  "review_and_fixes": [
+    "A failed edition equivalence check exposed repeated rows and changed estimates in the 2025 annual workbook. Keep the fixed multi-year product separate, compare 13 fields and provide unique-agreement sensitivity.",
+    "Require the named road and publisher, publication days in AEST, and explicit separation of a forecast from observed status. The synthetic missing-function and inconsistent-name cases failed before the fixes.",
+    "The independent OOXML reader exposed trailing representation digits. Require the exact same binary64 value at metre resolution. The separate directional subtotals reproduce aggregate lengths and vehicle-metres for all three years, the same-year subsets and 20A."
+  ],
+  "evidence": {
+    "annual_2025_cross_check": {
+      "agreed_unique_segments": {
+        "estimated_vehicle_metres_in_year": 1980065487845,
+        "estimated_vehicle_metres_per_day": 5424836953,
+        "represented_metres": 2817654,
+        "segments": 158
+      },
+      "changed_fields": {
+        "AADT": 27,
+        "COLLECTION_YEAR": 15,
+        "SITE_TYPE": 3
+      },
+      "conflicting_direction_rows": 30,
+      "extra_secondary_direction_rows": 6,
+      "primary_only_direction_rows": 6,
+      "secondary_direction_rows": 516,
+      "secondary_only_direction_rows": 6
+    },
+    "complete_closure_history": null,
+    "estimates": [
+      {
+        "all_published": {
+          "estimated_vehicle_metres_in_year": 2222897610600,
+          "estimated_vehicle_metres_per_day": 6090130440,
+          "represented_metres": 3158959,
+          "segments": 170
+        },
+        "crash_rate": null,
+        "direction_rows": 510,
+        "distinct_sites": 169,
+        "internal_gap_metres": 33330,
+        "nonzero_section_starts": 4,
+        "observed_event_vehicle_km": null,
+        "older_collection": 42,
+        "outside_segment": 5,
+        "publication_caution": 6,
+        "reported_zero": 1,
+        "same_year": {
+          "estimated_vehicle_metres_in_year": 1674139291715,
+          "estimated_vehicle_metres_per_day": 4586682991,
+          "represented_metres": 2657558,
+          "segments": 128
+        },
+        "same_year_screened": {
+          "estimated_vehicle_metres_in_year": 1619535038770,
+          "estimated_vehicle_metres_per_day": 4437082298,
+          "represented_metres": 2593492,
+          "segments": 121
+        },
+        "section_20A": {
+          "estimated_vehicle_metres_in_year": 366168293095,
+          "estimated_vehicle_metres_per_day": 1003200803,
+          "represented_metres": 75088,
+          "segments": 13
+        },
+        "section_20A_name": "CAPTAIN COOK HIGHWAY (CAIRNS - MOSSMAN)",
+        "sections": 64,
+        "service_disruption": null,
+        "traffic_year": 2023
+      },
+      {
+        "all_published": {
+          "estimated_vehicle_metres_in_year": 2207359122930,
+          "estimated_vehicle_metres_per_day": 6031035855,
+          "represented_metres": 3158959,
+          "segments": 170
+        },
+        "crash_rate": null,
+        "direction_rows": 510,
+        "distinct_sites": 169,
+        "internal_gap_metres": 33330,
+        "nonzero_section_starts": 4,
+        "observed_event_vehicle_km": null,
+        "older_collection": 79,
+        "outside_segment": 5,
+        "publication_caution": 3,
+        "reported_zero": 1,
+        "same_year": {
+          "estimated_vehicle_metres_in_year": 1441282056456,
+          "estimated_vehicle_metres_per_day": 3937929116,
+          "represented_metres": 1594564,
+          "segments": 91
+        },
+        "same_year_screened": {
+          "estimated_vehicle_metres_in_year": 1366873533972,
+          "estimated_vehicle_metres_per_day": 3734627142,
+          "represented_metres": 1538969,
+          "segments": 85
+        },
+        "section_20A": {
+          "estimated_vehicle_metres_in_year": 345119399148,
+          "estimated_vehicle_metres_per_day": 942949178,
+          "represented_metres": 75088,
+          "segments": 13
+        },
+        "section_20A_name": "CAPTAIN COOK HIGHWAY (CAIRNS - MOSSMAN)",
+        "sections": 64,
+        "service_disruption": null,
+        "traffic_year": 2024
+      },
+      {
+        "all_published": {
+          "estimated_vehicle_metres_in_year": 2197591596310,
+          "estimated_vehicle_metres_per_day": 6020798894,
+          "represented_metres": 3158959,
+          "segments": 170
+        },
+        "crash_rate": null,
+        "direction_rows": 510,
+        "distinct_sites": 169,
+        "internal_gap_metres": 33330,
+        "nonzero_section_starts": 4,
+        "observed_event_vehicle_km": null,
+        "older_collection": 137,
+        "outside_segment": 5,
+        "publication_caution": 0,
+        "reported_zero": 1,
+        "same_year": {
+          "estimated_vehicle_metres_in_year": 689985681085,
+          "estimated_vehicle_metres_per_day": 1890371729,
+          "represented_metres": 714638,
+          "segments": 33
+        },
+        "same_year_screened": {
+          "estimated_vehicle_metres_in_year": 682961321785,
+          "estimated_vehicle_metres_per_day": 1871126909,
+          "represented_metres": 688308,
+          "segments": 31
+        },
+        "section_20A": {
+          "estimated_vehicle_metres_in_year": 344504851055,
+          "estimated_vehicle_metres_per_day": 943848907,
+          "represented_metres": 75088,
+          "segments": 13
+        },
+        "section_20A_name": "CAPTAIN COOK HIGHWAY (CAIRNS - MOSSMAN)",
+        "sections": 64,
+        "service_disruption": null,
+        "traffic_year": 2025
+      }
+    ],
+    "named_road_reports": {
+      "actual_reopening_time": null,
+      "affected_segment_ids": null,
+      "duration_hours": null,
+      "lost_vehicle_km": null,
+      "network_outage": null,
+      "onset": null,
+      "reports": [
+        {
+          "id": "99398",
+          "named_limits": "Buchan(s) Point to Oak Beach",
+          "published_aest": "2023-12-22",
+          "reported_closed_km": 27,
+          "status": "reported_closed"
+        },
+        {
+          "id": "99463",
+          "named_limits": "Ellis Beach to Port Douglas",
+          "published_aest": "2024-01-10",
+          "reported_closed_km": null,
+          "status": "forecast_only"
+        },
+        {
+          "id": "99525",
+          "named_limits": "Buchans Point to Oak Beach",
+          "published_aest": "2024-01-20",
+          "reported_closed_km": null,
+          "status": "reported_reopened_with_controls"
+        }
+      ],
+      "road_section": "20A",
+      "support": "historical named road only"
+    },
+    "notice_lock_sha256": "8397dcc09a8aa7100eee6db590585f7448e1b2d2836de51cee434a762f48170f",
+    "observed_trips": null,
+    "regional_denominator_complete": false,
+    "scope": "TMR district 403, published segments only",
+    "source_lock_sha256": "eb01776146ab6de11d6bd624e41010f5c2bb1686882a02825a7773eb321588c6"
+  },
+  "limits": [
+    "Estimated annual exposure for published state road segments in district 403 only. Three same-publisher notices concern locations within the named road. No transfer to an individual segment, exact closure interval, restoration, service, crash rate, actual event traffic or region-wide vehicle distance.",
+    "The primary annual estimates retain the source-reported zero, old collections and publication cautions. A separately screened subset uses same-year positive estimates with on-segment site and no audit note. Neither is proof of accuracy."
+  ],
+  "independent_review": "pending"
+}
