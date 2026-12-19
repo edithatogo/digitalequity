@@ -9,6 +9,8 @@ extend-ignore-identifiers-re = [
     '^(ba3dcd4|cace2a6|e232ded)$',
 ]
 extend-ignore-re = [
+    # Published MNHP field alias, including the provider's spelling.
+    '"Backup Power Capcity after upgrade \(Hours\)"',
     # Creative Commons NoDerivatives, Conductor slice and OSM node references.
     '\bBY-ND(?:4\.0)?\b',
     '\b00-Pn\b',
@@ -30,6 +32,9 @@ extend-ignore-re = [
 ]
 
 [default.extend-identifiers]
+# Exact field names of the combined and Stage 1 MNHP layers.
+Backup_Power_Capcity_after_upgrade = "Backup_Power_Capcity_after_upgrade"
+Backup_Power_Capcity_after_upgrade__Hours_ = "Backup_Power_Capcity_after_upgrade__Hours_"
 # Australian Energy Regulator, Australian Height Datum, Other Territories
 # and State High School. Identifiers are case sensitive.
 AER = "AER"
