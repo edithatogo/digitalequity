@@ -223,3 +223,8 @@ operational settings changed.
   passed. The repository reported no scheduled runs, branch rules or
   required contexts. Neither of the two push workflows exercised the
   installed maintenance schedule.
+
+- [x] Verify the cadastral field spellings against the layer and 21
+  historical records. The fix in 11b45b8 cleared all six diagnostics.
+  Three unrelated misspellings still failed the Linux check. See the
+  [runtime record](../../verification/continuation-20261219/shared-runtime.json).
