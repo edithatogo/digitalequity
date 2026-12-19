@@ -2,6 +2,7 @@
 """Synthetic aggregate fixtures for the bounded Medicare item replay."""
 import csv
 from io import StringIO
+import json
 from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
@@ -131,6 +132,40 @@ class ModalityTests(unittest.TestCase):
         assets["xml-" + key] = fixture_xml(key).replace(b"Video synthetic", b"Video changed")
         with self.assertRaisesRegex(ValueError, "description"):
             mbs.extract(assets.__getitem__)
+
+    def test_release_row_must_pair_selected_xml_with_its_effective_date(self):
+        url = "https://www.mbsonline.gov.au/files/MBS-XML-20260301-version%202.XML"
+        page = (b'<tr><td><a href="/files/MBS-XML-20260301-version%202.XML">Version 2</a></td>'
+                b'<td>effective <b>1 March 2026</b></td></tr>'
+                b'<tr><td>Other file</td><td>effective 1 March 2026</td></tr>')
+        mbs.check_release(page, url, "2026-03")
+        for wrong in [page.replace(b"March", b"April", 1), page + page, page.replace(b"%202", b"%201")]:
+            with self.assertRaises(ValueError):
+                mbs.check_release(wrong, url, "2026-03")
+
+    def test_reject_restricted_or_misidentified_catalogue_even_with_an_unchanged_url(self):
+        entries = {e["id"]: e for e in mbs.load_lock()["sources"]}
+        data = {"organization": {"name": "servicesaustralia"}, "id": "c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b",
+                "license_url": "http://creativecommons.org/licenses/by/3.0/au/",
+                "license_title": "Creative Commons Attribution 3.0 Australia", "private": False,
+                "unpublished": False, "archived": False, "state": "active", "isopen": False,
+                "notes": "Exclusions 61506 to 61649", "resources": []}
+        for period in (*mbs.MONTHS, "2026-H1"):
+            e = entries[period]
+            label = "Jan to Jun 2026" if period == "2026-H1" else mbs.month_name(period) + " " + period[:4]
+            data["resources"].append(dict(id=e["resource_id"], name=label + " - MBS Item Data",
+                                          url=e["url"], size=e["bytes"], format="CSV", state="active",
+                                          package_id=data["id"], last_modified=e["last_modified"]))
+
+        def check():
+            mbs.check_catalogue(json.dumps({"success": True, "result": data}).encode(), entries)
+
+        check()
+        for target, k, v in ((data, "private", True), (data, "unpublished", True), (data, "archived", True),
+                             (data, "license_title", "Other"), (data["resources"][0], "state", "deleted"),
+                             (data["resources"][0], "package_id", "other")):
+            with self.subTest(field=k), patch.dict(target, {k: v}), self.assertRaises(ValueError):
+                check()
 
     def test_source_lock_review_permissions_and_holds(self):
         lock = mbs.load_lock()

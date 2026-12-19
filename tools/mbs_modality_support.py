@@ -2,6 +2,7 @@
 """Replay two public MBS items by processing month and State, never summing cells."""
 import argparse
 import csv
+from html import unescape
 from io import BytesIO, StringIO
 import json
 from pathlib import Path
@@ -15,7 +16,7 @@ from tools.health_atlas_readiness import evaluate
 from tools.intervention_history import _write_output, checked_read, digest, document, json_bytes
 
 EVIDENCE = ROOT / "conductor/verification/track-09-20261219/mbs-modality"
-LOCK_SHA = "c3923b7b0106ff544bc4d686300787358a9bbbfc72b8316958b07653a95bbd1c"
+LOCK_SHA = "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627"
 MONTHS = ("2025-11", "2025-12", *(f"2026-{i:02}" for i in range(1, 11)))
 HALF = MONTHS[2:8]
 EDITIONS = ("2025-11", "2026-01", "2026-03", "2026-07", "2026-08")
@@ -141,6 +142,10 @@ def load_lock():
 def check_catalogue(raw, entries):
     package = document(raw)
     data = package["result"]
+    # The explicit licence and the site's generic isopen flag differ. Retain both for review.
+    require(data["state"] == "active" and all(data[k] is False for k in ("archived", "private", "unpublished"))
+            and data["isopen"] is False and data["license_title"] == "Creative Commons Attribution 3.0 Australia",
+            "catalogue status or rights changed, review again")
     require(package["success"] is True and data["organization"]["name"] == "servicesaustralia"
             and data["id"] == "c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b"
             and data["license_url"] == "http://creativecommons.org/licenses/by/3.0/au/"
@@ -150,14 +155,26 @@ def check_catalogue(raw, entries):
         title = "Jan to Jun 2026" if period == "2026-H1" else f"{month_name(period)} {period[:4]}"
         matches = [r for r in data["resources"] if r["id"] == entry["resource_id"]]
         require(len(matches) == 1 and matches[0]["name"] == title + " - MBS Item Data"
+                and matches[0]["state"] == "active" and matches[0]["package_id"] == data["id"]
                 and matches[0]["url"] == entry["url"] and matches[0]["format"] == "CSV"
                 and matches[0]["last_modified"] == entry["last_modified"]
                 and matches[0]["size"] == entry["bytes"], "catalogue identity changed")
 
 
+def check_release(raw, url, effective):
+    """Match the exact XML link and effective date inside the same publisher row."""
+    require(url.startswith("https://www.mbsonline.gov.au/"), "unexpected schedule publisher")
+    href = 'href="' + url.removeprefix("https://www.mbsonline.gov.au") + '"'
+    rows = re.findall(r"<tr\b[^>]*>(.*?)</tr>", raw.decode("iso-8859-1"), re.I | re.S)
+    matches = [row for row in rows if href in row]
+    require(len(matches) == 1, "missing or ambiguous schedule link")
+    text = " ".join(unescape(re.sub(r"<[^>]+>", " ", matches[0])).split())
+    require(f"effective 1 {month_name(effective)} {effective[:4]}" in text, "wrong effective date")
+
+
 def dossier(lock):
     evidence = {
-        "analytical_rights": ["sa_scope", "cc_au", "mbs_terms", "sa_terms"],
+        "analytical_rights": ["sa_scope", "landing", "data_terms", "cc_au", "mbs_terms", "sa_terms"],
         "item_definition": ["xml-" + e for e in EDITIONS],
         "modality_definition": ["mbs_index", "xml-2025-11", "xml-2026-08"],
         "reference_period": ["mbs_index", *("release-" + e for e in EDITIONS)],
@@ -194,6 +211,12 @@ def run(root, output):
     review = document(read("review"))
     require(review["holds"] == list(HOLDS), "review disagrees with hold")
     check_catalogue(read("catalogue"), entries)
+    require(review["ckan_isopen"] is False and
+            b'href="http://creativecommons.org/licenses/by/3.0/au/" rel="dc:rights">'
+            b'Creative Commons Attribution 3.0 Australia</a>' in read("landing"),
+            "dataset rights need review")
+    for edition in EDITIONS:
+        check_release(read("release-" + edition), entries["xml-" + edition]["url"], edition)
     rows = extract(read)
     report = {"schema": "digitalequity.mbs-modality-support.v1", "source_lock_sha256": LOCK_SHA,
               "review": review, "decision": decision, "services_by_published_cell": rows,

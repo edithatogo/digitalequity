@@ -10,14 +10,14 @@
       "url": "https://data.gov.au/data/api/3/action/package_show?id=medicare-statistics",
       "bytes": 345406,
       "sha256": "9947bc411026294d8e3ada06e6d49c8e22a76662be00ba96a23aa72b5391cbaf",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-12-08T06:01:11.497782",
       "native_support": "Services Australia CKAN resources, licence and exclusions",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "cc_au",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       }
     },
     {
@@ -33,6 +33,38 @@
         "local_research_use": "permitted",
         "license": "Licence notice, reference only",
         "terms_source_id": "cc_au",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "landing",
+      "path": "catalogue.html",
+      "url": "https://data.gov.au/data/dataset/medicare-statistics",
+      "bytes": 970418,
+      "sha256": "9ab24c4ed4db023855d1c981f2f46b7766f115c701b54d1ab196f44e33fd5e59",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Dataset-specific dc:rights attribution",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
+        "terms_source_id": "catalogue",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "data_terms",
+      "path": "data-terms.html",
+      "url": "https://data.gov.au/about",
+      "bytes": 26570,
+      "sha256": "fdb6de4a4b0c1c94c06eaa40d55ef473be0460bb313ef719a6988a13e62b206c",
+      "attribution": "Commonwealth of Australia, Data.gov.au",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Data.gov.au copyright and form of attribution",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 AU with exclusions",
+        "terms_source_id": "data_terms",
         "redistribution": "not_assessed"
       }
     },
@@ -106,14 +138,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0117588c-2703-4fa8-a871-3aa57f660564/download/november-2025-mbs-item-data.csv",
       "bytes": 2391306,
       "sha256": "775bb0faca144e824548a77a370a0a13184fa5142b3ecec2f186052d16b85164",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2025-11",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "0117588c-2703-4fa8-a871-3aa57f660564",
       "last_modified": "2026-09-23T05:23:50.192372"
@@ -124,14 +156,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e9c0aed0-2ccf-4236-b839-cc3bc30e3d25/download/december-2025-mbs-item-data.csv",
       "bytes": 2368021,
       "sha256": "33daba799b05fd29145e07379a78a33a55500428654f8cde1d0ac3f6de877f2a",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2025-12",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "e9c0aed0-2ccf-4236-b839-cc3bc30e3d25",
       "last_modified": "2026-09-23T05:50:34.180420"
@@ -142,14 +174,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/3e3ec76a-aa6b-4d1f-81e1-0e0fe26a3a0e/download/january-2026-mbs-item-data.csv",
       "bytes": 2240620,
       "sha256": "d83c9e47a3c232aaa3c56d553231b56b561aa667d6c4323f506b8a9ac505ace6",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-01",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "3e3ec76a-aa6b-4d1f-81e1-0e0fe26a3a0e",
       "last_modified": "2026-09-23T05:48:48.269605"
@@ -160,14 +192,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7f28e02e-8593-4505-b8e4-b31169bfcf47/download/february-2026-mbs-item-data.csv",
       "bytes": 2356965,
       "sha256": "8f4e98a95377ba6879f54ef45da69498be30ba4d0f8d5c7de800053a9deb1d07",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-02",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "7f28e02e-8593-4505-b8e4-b31169bfcf47",
       "last_modified": "2026-09-23T05:47:09.212303"
@@ -178,14 +210,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/4c38e8cd-4ac1-4a5f-b131-c6e6228168fd/download/march-2026-mbs-item-data.csv",
       "bytes": 2308947,
       "sha256": "688940676f257431764714fe3378ecb3d201830c840f0829b6f06c0302abdf34",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-03",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "4c38e8cd-4ac1-4a5f-b131-c6e6228168fd",
       "last_modified": "2026-09-23T05:45:17.847812"
@@ -196,14 +228,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/faf42e98-30c6-4160-9757-1b60ccb69054/download/april-2026-mbs-item-data.csv",
       "bytes": 2295604,
       "sha256": "f12c72e68554e2b3adc2b6e22c2aa0a063df979ac160dcd74d86856681a21a7e",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-04",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "faf42e98-30c6-4160-9757-1b60ccb69054",
       "last_modified": "2026-09-23T05:43:32.912143"
@@ -214,14 +246,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/de6290df-d75e-410c-aed0-a8b986a4a88e/download/may-2026-mbs-item-data.csv",
       "bytes": 2250404,
       "sha256": "21ef02a9fdff1a267584eed81e6b360b0013ddd67e5a45eb380f82167347535a",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-05",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "de6290df-d75e-410c-aed0-a8b986a4a88e",
       "last_modified": "2026-09-23T05:41:50.543699"
@@ -232,14 +264,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/8067a571-715b-416b-b7b3-4db1d4d87083/download/june-2026-mbs-item-data.csv",
       "bytes": 2287348,
       "sha256": "3fba47442a3c581e5e80af0aadf3468d0ed39420c1d02db2180b8e48acef569c",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-06",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "8067a571-715b-416b-b7b3-4db1d4d87083",
       "last_modified": "2026-09-23T05:40:01.972124"
@@ -250,14 +282,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7d4136e6-ae36-479c-aa47-f097442f3a7f/download/july-2026-mbs-item-data.csv",
       "bytes": 2283229,
       "sha256": "54efddffc04113de06a023eb081c25440dd9b5342fff5be7cbcba470f042ae4c",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-07",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "7d4136e6-ae36-479c-aa47-f097442f3a7f",
       "last_modified": "2026-09-23T05:37:59.759622"
@@ -268,14 +300,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/dbdde899-76ab-4d8d-a05a-46b51088b49e/download/august-2026-mbs-item-data.csv",
       "bytes": 2330585,
       "sha256": "ab558d5e24a8e0bcadaa76b6e80d967ad2b71667f3955241aca407c74e44b237",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-08",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "dbdde899-76ab-4d8d-a05a-46b51088b49e",
       "last_modified": "2026-09-23T05:34:35.330243"
@@ -286,14 +318,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7cc6378a-6656-45b4-a5a8-c0df5b4fdc9e/download/september-2026-mbs-item-data.csv",
       "bytes": 2410399,
       "sha256": "3d23ce7d3825e30ab0f77d3aad8679b2cbea4aa7139c79a827c76edeb477da79",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-09",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "7cc6378a-6656-45b4-a5a8-c0df5b4fdc9e",
       "last_modified": "2026-10-28T00:11:20.779711"
@@ -304,14 +336,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/527f7c16-afd5-4e8a-8aa9-ea7520f08aba/download/october-2026-mbs-item-data.csv",
       "bytes": 2357346,
       "sha256": "5e6f46bd9937e7018b5400ed6c673eebfcc7fa2f12fd18bc892191aafcbba195",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-10",
       "native_support": "Item, subgroup, processing month, State, Services",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "527f7c16-afd5-4e8a-8aa9-ea7520f08aba",
       "last_modified": "2026-11-19T06:46:19.608821"
@@ -322,14 +354,14 @@
       "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/1e1b269e-1ad6-4df7-81f4-86a1fd23c260/download/jan-to-jun-2026-mbs-item-data.csv",
       "bytes": 13748660,
       "sha256": "73a7c2e05fd9c418042428fa9366463d4269a6f6711147d1bd9b25ff95c0d656",
-      "attribution": "Services Australia, © Commonwealth of Australia",
+      "attribution": "Services Australia, Commonwealth of Australia, Medicare Statistics, sourced on 19 December 2026, https://data.gov.au/data/dataset/medicare-statistics",
       "reference_period": "2026-H1",
       "native_support": "Comparison only, same supplier",
       "rights": {
         "local_research_use": "permitted",
-        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "license": "CC BY 3.0 Australia, see dataset rights and review",
         "terms_source_id": "catalogue",
-        "redistribution": "permitted_with_conditions"
+        "redistribution": "not_assessed"
       },
       "resource_id": "1e1b269e-1ad6-4df7-81f4-86a1fd23c260",
       "last_modified": "2026-10-07T06:51:04.500743"
@@ -496,10 +528,10 @@
     },
     {
       "id": "review",
-      "path": "review.json",
+      "path": "review-v2.json",
       "url": "local:conductor/verification/track-09-20261219/mbs-modality/review.json",
-      "bytes": 4139,
-      "sha256": "e943ce6c7c0f1114ed5cae169f6507af1d7a907b978f3f095cc97fea0a56dae1",
+      "bytes": 4700,
+      "sha256": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
       "attribution": "Digital Equity technical review",
       "reference_period": "2026-12-19",
       "native_support": "Scope, terms, native dimensions and holds",
