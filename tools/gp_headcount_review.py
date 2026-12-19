@@ -51,7 +51,7 @@ def verified_sources(root, entries):
     for name, item in entries.items():
         path = root / item["path"]
         require(path.resolve() == path and path.is_relative_to(root) and path.is_file(),
-                "missing source, path escape or symlink")
+                f"{name} missing, path escape or symlink. Restore the locked original")
         # The report exceeds checked_read's 8 MiB ceiling. Bound each read by its pinned size.
         size = item["bytes"]
         with path.open("rb") as stream:
@@ -70,14 +70,16 @@ def csv_index(raw):
         if table not in TABLES:
             continue
         whole = table == "10A.8"
-        if (row["Description2"] != "Total" if whole else row["Description1"] != "Number of GPs"):
+        selector, expected = ("Description2", "Total") if whole else ("Description1", "Number of GPs")
+        if row[selector] != expected:
             continue
         require(None not in row and row["Unit"] == "no." and row["Measure"] == "Availability of GPs"
                 and row["Age"] == "All ages" and row["Sex"] == TABLES[table][1]
                 and row["Indigenous_Status"] == "All people" and row["Remoteness"] == "All areas"
                 and (row["Description1"], row["Description2"], row["Description6"]) == (
                     ("General practitioners", "Total", "") if whole else ("Number of GPs", "", "Sex"))
-                and row["Data_Source"].endswith("Medicare Benefits Schedule (MBS) statistics"),
+                and row["Data_Source"] == ("Australian Government Department of Health Disability and Ageing "
+                                           "(unpublished) Medicare Benefits Schedule (MBS) statistics"),
                 "CSV measure or source changed")
         # These blank columns carry no evidence for allocating the discrepancy.
         require(all(row[key] == "" for key in ("Uncertainty", "Other", "Total", "Aus Gov", "SEIFA_IRSD",
@@ -129,7 +131,10 @@ def table_rows(book, table, end, start):
 
 def check_calendar(book, rogs_national):
     """Compare the national value only. Assess HWD state conventions within HWD."""
-    notes_at(rows(book, "Notes", 82, 3), HWD_NOTES)
+    notes = rows(book, "Notes", 82, 3)
+    notes_at(notes, HWD_NOTES)
+    require((notes[74][1] or "").strip() == "Geography" and (notes[80][1] or "").strip() == "Population",
+            "HWD geographical and population notes must remain separate")
     national = rows(book, "National - Providers", 11, 7)
     regions = [rows(book, name.upper(), 12, 7) for name in PLACES[:-1]]
     for data in [national, *regions]:
@@ -137,9 +142,11 @@ def check_calendar(book, rogs_national):
                 and " ".join((data[10][0] or "").split()) == "NUMBER OF PRIMARY CARE GPs",
                 "wrong HWD period or measure")
         literal_counts(data[11][1:])
-    require((national[11][0] or "").strip() == "Total" and national[11][5] == rogs_national,
+    require(national[7][0] == "National summary of Primary Care GP workforce"
+            and (national[11][0] or "").strip() == "Total" and national[11][5] == rogs_national,
             "national calendar headcounts disagree")
     for data in regions:
+        require((data[7][0] or "").endswith("(based on service location)"), "HWD geographical basis changed")
         require((data[11][0] or "").strip() == "Multi-state"
                 and (data[12][0] or "").strip() == "Single-state", "HWD counting rule changed")
         literal_counts(data[12][1:])

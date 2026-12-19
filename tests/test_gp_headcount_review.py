@@ -16,7 +16,7 @@ from tools import gp_headcount_review as gp
 
 def tables(end):
     book = Workbook()
-    for number, age, heading, label, offset in (
+    for number, length, heading, label, offset in (
         ("10A.8", 11, "Availability of GPs (number and rate)", "General practitioners", 5),
         ("10A.20", 10, "Availability of female GPs", "Number of GPs", 4),
         ("10A.21", 10, "Availability of male GPs", "Number of GPs", 4),
@@ -29,7 +29,7 @@ def tables(end):
         for col, name in enumerate("NSW Vic Qld WA SA Tas ACT NT Aust".split(), 13):
             suffix = (" (h)" if offset == 5 else " (i)") if name in ("NSW", "WA") else ""
             sheet.cell(2, col, name + suffix.replace(" ", "\u00a0" if end == 2024 else " "))
-        for i in range(age):
+        for i in range(length):
             year = end - i
             sheet.cell(offset + i, 3, str(year))
             sheet.cell(offset + i, 12, "no.")
@@ -52,7 +52,8 @@ def records(book):
                        Sex=sex, Measure="Availability of GPs", Indigenous_Status="All people",
                        Remoteness="All areas", Description1=sheet["A3"].value,
                        Description2="Total" if start == 5 else "", Description6="" if start == 5 else "Sex",
-                       Data_Source="Medicare Benefits Schedule (MBS) statistics")
+                       Data_Source=("Australian Government Department of Health Disability and Ageing "
+                                    "(unpublished) Medicare Benefits Schedule (MBS) statistics"))
             row.update({name: str(sheet.cell(i, c).value) for c, name in enumerate(gp.PLACES, 13)})
             rows.append(row)
     return rows
@@ -61,11 +62,14 @@ def records(book):
 def calendar():
     book = Workbook()
     notes = book.create_sheet("Notes")
+    notes["B74"], notes["B80"] = "Geography", "Population"
     for i, phrase in gp.HWD_NOTES.items():
         notes.cell(i, 3, phrase)
     for label in ("National - Providers", "NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"):
         sheet = book.create_sheet(label)
         national = label == "National - Providers"
+        sheet["A7"] = ("National summary of Primary Care GP workforce" if national else
+                       f"Primary Care GP statistics for {label} (based on service location)")
         sheet["A10"] = "NUMBER OF PRIMARY CARE GPs"
         sheet["A11"] = "Total" if national else "Multi-state"
         if not national:
@@ -113,6 +117,11 @@ class HeadcountTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             self.run_review()
 
+    def test_refuse_source_substitution_even_with_same_csv_measure_suffix(self):
+        self.data[0]["Data_Source"] = "Other data, Medicare Benefits Schedule (MBS) statistics"
+        with self.assertRaisesRegex(ValueError, "source"):
+            self.run_review()
+
     def test_reject_changed_literal_cells_prior_edition_units_and_notes(self):
         for book, sheet, key, value in (
             (self.current, "Table 10A.8", "M5", True), (self.current, "Table 10A.21", "U4", "=SUM(M4:T4)"),
@@ -122,6 +131,8 @@ class HeadcountTest(unittest.TestCase):
             (self.current, "Table 10A.8", "B4", "Full-time equivalent"),
             (self.hwd, "National - Providers", "F11", 82), (self.hwd, "NSW", "F9", 2025),
             (self.hwd, "QLD", "A12", "Multi-state"), (self.hwd, "TAS", "A10", "FTE"),
+            (self.hwd, "QLD", "A7", "Primary Care GP statistics for QLD (based on residence)"),
+            (self.hwd, "Notes", "B74", "Population"), (self.hwd, "Notes", "B80", "Geography"),
             (self.hwd, "WA", "F12", None), (self.hwd, "Notes", "C78", "No exclusions"),
         ):
             with self.subTest(sheet=sheet, key=key):
@@ -147,6 +158,14 @@ class HeadcountTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "single-state"):
             self.run_review()
 
+    def test_no_subgroup_backfill_when_margins_change(self):
+        # A synthetically exhaustive split must invalidate the reviewed pattern.
+        total = self.current["Table 10A.8"]
+        total["M5"], total["U5"] = 90, 161
+        self.data = records(self.current)
+        with self.assertRaisesRegex(ValueError, "national subgroup"):
+            self.run_review()
+
     def test_terms_and_all_inputs_verified_before_reading_workbooks(self):
         with TemporaryDirectory() as directory:
             root = Path(directory)
@@ -157,8 +176,12 @@ class HeadcountTest(unittest.TestCase):
             (root / "inputs/workbook").write_bytes(raw)
             terms = root / "inputs/terms"
             terms.write_bytes(b"changed")
-            with self.assertRaisesRegex(ValueError, "SHA-256"):
-                gp.verified_sources(root, spec)
+            with patch.object(gp, "load_lock", return_value={"sources": spec}), \
+                    patch.object(gp.openpyxl, "load_workbook") as parser:
+                with self.assertRaisesRegex(ValueError, "terms.*SHA-256"):
+                    gp.run(root, root / "out.json")
+                parser.assert_not_called()
+                self.assertFalse((root / "out.json").exists())
             terms.unlink()
             terms.symlink_to(root / "inputs/workbook")
             with self.assertRaisesRegex(ValueError, "symlink"):
