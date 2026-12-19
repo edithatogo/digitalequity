@@ -104,7 +104,13 @@ def rainfall_calendar(protocol, landfall, by):
     base = protocol["comparison_local_inclusive"]
     start, stop = map(date.fromisoformat, event)
     earlier, end = map(date.fromisoformat, base)
-    if protocol["timezone"] != "Australia/Brisbane" or not earlier <= end < start <= landfall <= stop:
+    if (
+        protocol["timezone"] != "Australia/Brisbane"
+        or not earlier <= end < start <= landfall <= stop
+        or type(protocol["offset_days"]) is not int
+        or (start - earlier).days != protocol["offset_days"]
+        or stop - start != end - earlier
+    ):
         raise ValueError("unexpected calendar or landfall outside the frozen event")
     return {
         "timezone": protocol["timezone"],
@@ -151,6 +157,7 @@ def summarise(parts, protocol):
             "reported_by": by.isoformat(),
             "method": "network_or_generation",
             "cohort": "all affected electricity customers as reported",
+            "reported_interval_start": None,
             "duration_hours": None,
             "grid_restored_at": None,
         },
@@ -161,6 +168,11 @@ def summarise(parts, protocol):
         "telecom_restored_at": None,
         "power_or_backhaul_dependency": None,
         "scenario_validation_eligible": False,
+        "validation_gaps": [
+            "Provider interval, time zone and network scope",
+            "Verified asset identity and observation coverage",
+            "Supported population and restoration history",
+        ],
         "person_hours": None,
         "reliability": None,
         "causal_effect": None,
@@ -179,6 +191,7 @@ def replay(root):
         "calendar_sha256": lock["calendar"]["sha256"],
         "attribution": qra["attribution"],
         "licence": "CC BY 4.0 International. Selected and summarised by this project.",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
         "evidence": facts,
     }
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Fictional controls for Jasper event evidence, without public files or a PDF runtime."""
+"""Fictional Jasper controls and an opt-in replay of a frozen public PDF."""
 
 import hashlib
 import json
@@ -15,6 +15,7 @@ import jasper_restoration as jr
 
 CALENDAR = {
     "timezone": "Australia/Brisbane",
+    "offset_days": 32,
     "comparison_local_inclusive": ["2023-11-11", "2023-11-16"],
     "event_local_inclusive": ["2023-12-13", "2023-12-18"],
 }
@@ -61,6 +62,7 @@ class RestorationTests(unittest.TestCase):
         self.assertEqual(milestone["reported_within_days"], 8)
         self.assertEqual(milestone["method"], "network_or_generation")
         self.assertIsNone(milestone["duration_hours"])
+        self.assertIsNone(milestone["reported_interval_start"])
         self.assertIsNone(milestone["grid_restored_at"])
         self.assertIsNone(report["provider_outage"])
         self.assertIsNone(report["site_link"])
@@ -82,6 +84,9 @@ class RestorationTests(unittest.TestCase):
             ("comparison_local_inclusive", ["2023-11-10", "2023-12-13"]),
             ("event_local_inclusive", ["2023-12-18", "2023-12-13"]),
             ("timezone", "UTC"),
+            ("offset_days", 31),
+            ("offset_days", 32.0),
+            ("comparison_local_inclusive", ["2023-11-11", "2023-11-15"]),
         ):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 jr.summarise(EXAMPLE, CALENDAR | {field: value})
@@ -196,8 +201,29 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--source-root"]:
             self.assertIn(f"{facts['electricity_customers_at_peak']:,}customers", pages[11])
             self.assertIn(f"upto{facts['mobile_users_offline_upper_bound']:,}mobileusers", pages[20])
             self.assertIn(f"Approximately{facts['approx_households_without_power']:,}households", pages[20])
-            self.assertIn(f"{facts['infographic']['people_losing_mobile_access']:,}people", pages[23])
-            self.assertIn(f"{facts['infographic']['homes_without_power']:,}homes", pages[23])
+            # Several events share p.24. A whole-page search would accept the other events'
+            # numbers or even 30,000 as a suffix of 130,000. Clip the whole Jasper panel
+            # independently of the production reader and compare complete leading counts.
+            crop = ["-x", "300", "-y", "72", "-W", "270", "-H", "350"]
+            panel = subprocess.run(
+                ["pdftotext", "-raw", "-f", "24", "-l", "24", "-r", "72", *crop, "-", "-"],
+                input=raw,
+                capture_output=True,
+                timeout=40,
+                check=True,
+            )
+            lines = ["".join(s.split()) for s in panel.stdout.decode().splitlines()]
+            self.assertIn("TropicalCycloneJasper", lines)
+            for key, unit in (("homes_without_power", "homes"), ("people_losing_mobile_access", "people")):
+                # "homes" also occurs after a mass of waste. Require it to be the count's unit.
+                measured = [
+                    line.partition(unit)[0]
+                    for line in lines
+                    if unit in line and line.partition(unit)[0].replace(",", "").isdecimal()
+                ]
+                self.assertEqual(measured, [f"{facts['infographic'][key]:,}"])
+                if unit == "homes":
+                    self.assertFalse(set(measured) & {"30,000", "66,000", "130,000"})
             self.assertIn("20May2024", pages[23])
             self.assertEqual(facts["infographic"]["as_of"], "2024-05-20")
             case = pages[61].split("TropicalCycloneJasper")[-1].split("SouthQueensland")[0]
