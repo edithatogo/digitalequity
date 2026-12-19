@@ -1,0 +1,94 @@
+{
+  "schema_version": "1.0.0",
+  "retrieved_utc": "2026-12-19",
+  "access": "public_download",
+  "adaptation": "Extract date precision and compare financial years for local technical review.",
+  "sources": [
+    {
+      "id": "by3",
+      "path": "by3-au.html",
+      "url": "https://creativecommons.org/licenses/by/3.0/au/legalcode.en",
+      "bytes": 41138,
+      "sha256": "edd0350e4d75a798dbd9db947421e47d6f1911bd20d8ad3c9383ca6ee34f97d1",
+      "reference_period": "2026-12-19 capture",
+      "native_support": "Licence only",
+      "attribution": "Creative Commons",
+      "rights": {
+        "terms_source_id": "by3",
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 AU legal code",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "by4",
+      "path": "by4.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "reference_period": "2026-12-19 capture",
+      "native_support": "Licence only",
+      "attribution": "Creative Commons",
+      "rights": {
+        "terms_source_id": "by4",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International legal code",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "budget",
+      "path": "budget.pdf",
+      "url": "https://archive.budget.gov.au/2018-19/ministerial-statements/2018-19-regional-ministerial-budget-statement.pdf",
+      "bytes": 1977943,
+      "sha256": "1179c20d60cf626feb895a1d3c019c435fe97cb0f407bcfed0385c73fe6b6770",
+      "reference_period": "Regional Australia 2018–19 ministerial budget statement, issued 8 May 2018",
+      "native_support": "Mobile Black Spot Program, p.38 (PDF 42). First Australian activation in each of rounds 1 and 2.",
+      "attribution": "Based on The Australian Government Department of Infrastructure, Regional Development and Cities data. © Commonwealth of Australia 2018.",
+      "rights": {
+        "terms_source_id": "by3",
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 AU, PDF 2. Exclude arms, images, signatures and separately marked material.",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "annual",
+      "path": "annual.pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/doca_annual_report_17-18.pdf",
+      "bytes": 3619108,
+      "sha256": "ce3b1d9c6d0b3e9953e0e8f22e4af68f8f61786adebbe399e1fa220a361d6922",
+      "reference_period": "Department of Communications and the Arts Annual Report 2017–18, reporting year ended 30 June 2018",
+      "native_support": "Mobile Black Spot Program, p.25 (PDF 39). First Australian Priority Locations activation.",
+      "attribution": "Source: Licensed from the Commonwealth of Australia under a Creative Commons Attribution 4.0 Australia Licence. The Commonwealth of Australia does not necessarily endorse the content of this publication.",
+      "rights": {
+        "terms_source_id": "by4",
+        "local_research_use": "permitted",
+        "license": "PDF 4 uses the Australian label and links CC BY 4.0 International. Exclude arms, logo, images, photographs and marks.",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "physical_pages": {
+    "budget": 42,
+    "annual": 39
+  },
+  "prior_receipts": {
+    "track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "track-11-20261219/feasibility.json": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6"
+  },
+  "reviewed_activation_sha256": "a5def34be4e3174a9561422825e92abfb4b1436b45329b50128bc02ef785fa2d",
+  "round_name_basis": {
+    "Round 3": "Priority Locations. FNQROC Table 1, PDF 14 and Commonwealth MBSP resources heading.",
+    "reference": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program",
+    "use": "Alias check only. No announcement or completion dates used."
+  },
+  "prior_scope": {
+    "timing": "Digital Economy Group Consulting Pty Ltd and FNQROC, 2019 Table 1. Restricted local review. Commonwealth MBSP inventory under captured CC BY 4.0 terms.",
+    "counts": "Based on Australian Institute of Health and Welfare HPF 50 and 51 material under recorded exclusions. Local calendar diagnostics only.",
+    "catalogues": {
+      "track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
+      "track-11-20261219/catalogue.json": "9792f797a60982a34ad2e4d2ab804b703b83a1ce0addff5e6b0664ffecc03297"
+    }
+  }
+}
