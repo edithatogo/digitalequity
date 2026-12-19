@@ -1,0 +1,96 @@
+{
+  "format": "mbsp-funding-audit-v1",
+  "catalogued_utc": "2026-12-19",
+  "use": "Offline public research checks on reported funding scope and arithmetic. No source rows, documents or site estimates distributed.",
+  "rights": {
+    "ANAO": "Australian National Audit Office, CC BY-NC-ND 3.0 AU with exclusions for marks, third-party content and Commonwealth symbols. Original reports consulted only.",
+    "department": "Commonwealth and third-party reports under the departmental notice. Local review only, with separate attribution. No general open licence inferred."
+  },
+  "sources": [
+    {
+      "path": "mbsp-eval.pdf",
+      "label": "Mobile Black Spot Program Evaluation, Grosvenor for DITRDCA",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/mobile-black-spot-program-evaluation-report.pdf",
+      "edition_date": "2025-01-07",
+      "date_basis": "Final report cover. Physical pages 20 and 28. October 2024 counts, Table 1 and note 19.",
+      "captured_utc": "2026-12-19T07:44:41Z",
+      "bytes": 3837957,
+      "sha256": "67255201621f2b1367ec1636479690373fe3aa72977f58052ab0fcbdad0fc8dd",
+      "rights": "department"
+    },
+    {
+      "path": "anao24.pdf",
+      "label": "Australian National Audit Office Report 28 of 2023–24",
+      "kind": "pdf",
+      "url": "https://www.anao.gov.au/sites/default/files/2024-05/Auditor-General_Report_2023-24_28.pdf",
+      "edition_date": "2024-05-22",
+      "date_basis": "Transmittal date, p. 3. Physical pp. 14–15, Table 1.1 and note a. Terms p. 2.",
+      "captured_utc": "2026-12-19T07:45:28Z",
+      "bytes": 909669,
+      "sha256": "72d3e506a9e08695c8f09460bb2c43c5ebcb04a2d65464133e108e7e446f7c0b",
+      "rights": "ANAO"
+    },
+    {
+      "path": "anao.pdf",
+      "label": "Australian National Audit Office Report 10 of 2016–17",
+      "kind": "pdf",
+      "url": "https://www.anao.gov.au/sites/default/files/ANAO_Report_2016-2017_10.pdf",
+      "edition_date": "2016-09-01",
+      "date_basis": "Transmittal date, p. 3. Physical pp. 37 and 60, paragraphs 3.18 and 4.33–34. Terms p. 2.",
+      "captured_utc": "2026-12-19T07:44:43Z",
+      "bytes": 1635509,
+      "sha256": "ef501b056abefc064e7609dffa668ffd7add9029b904653705b9e40850ebe47d",
+      "rights": "ANAO"
+    },
+    {
+      "path": "r1-guide.pdf",
+      "label": "Department of Communications, Round 1 Guidelines, version 1.1",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile-black-spot-programme-round-1-guidelines.pdf",
+      "edition_date": "2014-12-22",
+      "date_basis": "Version history p. 2. Physical pp. 9, 12, 17 and 20, sections 3.1, 4.3 and 6.1, adjustment provision.",
+      "captured_utc": "2026-12-19T07:59:33Z",
+      "bytes": 747770,
+      "sha256": "cfa30f80b9d807f359855418a77fb2531b5dea4b1eeff62661fd9907b788f9b5",
+      "rights": "department"
+    },
+    {
+      "path": "r2-guide.pdf",
+      "label": "Department of Communications and the Arts, Round 2 Guidelines, version 1.1",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile-black-spot-programme-round-2-guidelines-v1-1.pdf",
+      "edition_date": "2016-05-06",
+      "date_basis": "Version history p. 2. Physical pp. 9, 13, 17 and 21, sections 3.2, 5.3.6 and 9.5.9, application fields.",
+      "captured_utc": "2026-12-19T08:00:06Z",
+      "bytes": 903543,
+      "sha256": "56b4f86b139c2b9cae533ca30c06c1dbaa93163a9603e165b82ea2b55175a40a",
+      "rights": "department"
+    },
+    {
+      "path": "r3-guide.pdf",
+      "label": "Department of Communications and the Arts, Priority Locations Guidelines, version 1",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/mobile-black-spot-programme-priority-locations-grant-guidelines.pdf",
+      "edition_date": "2017-11-22",
+      "date_basis": "Version history p. 2. Physical pp. 9, 13, 16 and 20, sections 3.2, 5.3.8 and 9.5.2, application fields.",
+      "captured_utc": "2026-12-19T08:00:08Z",
+      "bytes": 972961,
+      "sha256": "66becc30a60f5abea23a1cad8b831facf7e3db52338a4e49a9bc36f5736fb8ed",
+      "rights": "department"
+    }
+  ],
+  "terms": {
+    "path": "infra-terms.html",
+    "label": "Commonwealth departmental copyright statement",
+    "kind": "html",
+    "url": "https://www.infrastructure.gov.au/copyright",
+    "edition_date": null,
+    "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+    "bytes": 657002,
+    "sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
+    "use": "input"
+  },
+  "award_lock_sha256": "1501355d408224cabfbd199540030a1961322eddb434569c957a8fa79ea31ab3",
+  "previous_feasibility_sha256": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6"
+}
