@@ -63,3 +63,16 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 All 28 tests passed. The [review and two CLI replays](../../verification/continuation-20261218/calibration/review-fixes.json) cover synthetic mobile and travel examples. [Victoria’s Bluetooth travel-time data](https://discover.data.vic.gov.au/dataset/bluetooth-travel-time) cannot validate a Far North Queensland route or supply paired network measurements.
 
 Close the protocol slice only. Keep calibration and validation blocked for relevant independent paired observations, permissions and holdout support. No validated score.
+
+### Travel evidence review, 19 December 2026
+
+- [x] Verify 14,819 [heavy-vehicle rows](../../verification/track-13-20261219/bitre/README.md)
+  across 608 road identifiers. The hourly and monthly views share roads
+  and year. Only 39 identifiers have complete profiles in both.
+- [x] Reacquire both [Cairns surveys](../../verification/track-13-20261219/cairns-surveys.json).
+  Verify the database fingerprints, 51 required field types and eight
+  unweighted table sizes. Apply the acccaff review fixes to keep local
+  paths out of errors and label the size metadata. Seven tests passed.
+- [!] Neither source provides an eligible trip packet. No qualifying
+  mobile pair, trained model or independent validation was obtained.
+  PR-2 and PR-3 retain scenario-only results and null validated scores.

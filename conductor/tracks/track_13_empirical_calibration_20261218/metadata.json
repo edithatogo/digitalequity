@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Empirical indoor, connectivity and travel calibration",
   "repositories": [
     "."
@@ -50,8 +50,9 @@
   ],
   "remaining_work": [
     "Verify permission and source-specific eligibility before admitting any public measurement packet.",
-    "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated.",
+    "Obtain eligible same-episode indoor/outdoor pairs or instrumented reference trips. Neither heavy-vehicle speed aggregates nor household diaries qualify.",
     "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
   ],
-  "verification_directory": "verification/continuation-20261218/calibration/"
+  "verification_directory": "verification/continuation-20261218/calibration/",
+  "supplementary_evidence": "verification/track-13-20261219/"
 }

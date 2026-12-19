@@ -4,3 +4,5 @@
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
 - [Master registry](../../tracks.md)
+- [Road speeds](../../verification/track-13-20261219/bitre/README.md)
+- [Travel survey verification](../../verification/track-13-20261219/cairns-surveys.json)

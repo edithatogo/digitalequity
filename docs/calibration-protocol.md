@@ -53,3 +53,35 @@ For synthetic packets, `units` counts pairs or trips and `support` separately co
 The command refuses malformed or ineligible packets with exit 2 and no summary. With exit 0 it reports `missing` without a packet, `incomplete` if either partition lacks units, `synthetic_checked` for complete fixtures and `requires_review` for complete observed packets. Only synthetic summaries expose counts. All states keep `fit_authorised=false`, `assessment_status=scenario_only` and both score and validated travel fields null.
 
 Before PR-2, independently review eligibility, exclusions and the frozen split. Specify sampling strata including remoteness, network or mode, time and site class, minimum independent support, baseline, residual metrics, cluster-aware uncertainty and pass criteria before examining holdouts. Fit on training data alone. PR-3 must retain holdout residuals by stratum, uncertainty, coverage and unresolved failures. Reusing validation results for tuning requires a new independent holdout. No empirical acceptance follows from this software check.
+
+## Public source checks on 19 December 2026
+
+The [Cairns survey checks](../conductor/verification/track-13-20261219/cairns-surveys.json)
+cover two Queensland Department of Transport and Main Roads releases.
+The [2014 diary](https://www.data.qld.gov.au/dataset/2014-cairns-region-household-travel-survey)
+uses [CC BY 3.0 Australia](https://creativecommons.org/licenses/by/3.0/au/).
+The [2022–23 diary](https://www.data.qld.gov.au/dataset/queensland-household-travel-survey-series/resource/ce9952b1-6eb2-46c1-94a5-dda2d144ebbe)
+uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The years of collection and geography differ. The 2014 edition was
+reweighted to 2014 and later gained 2016 SA1 codes. The newer edition uses
+2021 SA1 codes. It weights complete households at LGA level and directs
+users to person weights for stops and trips. Do not infer the correct
+weight from a column name. No weights or individual records are used here.
+
+Set FIRST and SECOND to the two retained ACCDB files in that order. The
+command uses MDB Tools 1.0.1 on Linux x86_64. It checks schema and table
+sizes on private copies of the verified bytes. Neither the row totals nor
+the number of geographic codes measure independent support.
+
+```sh
+.venv/bin/python -I -B tools/cairns_travel_sources.py --offline \
+  --survey-2014 "$FIRST" --survey-2022-23 "$SECOND"
+```
+
+A diary lacks verified paths, operating conditions, instrument timing
+and a prospectively frozen split. The
+[BITRE speed checks](../conductor/verification/track-13-20261219/bitre/README.md)
+also describe aggregates. Hourly and monthly profiles reuse the same
+roads and year. They cannot form independent training and validation sets.
+Both evidence families retain scenario status and null validation scores.

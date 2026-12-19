@@ -3,6 +3,7 @@
 from dataclasses import replace
 from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+import json
 from io import StringIO
 from pathlib import Path
 import sys
@@ -25,6 +26,18 @@ def schema(edition):
 
 
 class CairnsTests(unittest.TestCase):
+    def test_frozen_metadata_matches_both_replays(self):
+        root = Path(__file__).resolve().parents[1]
+        file = root / "conductor/verification/track-13-20261219/cairns-surveys.json"
+        receipt = json.loads(file.read_bytes())
+        for item, edition in zip(receipt["source_releases"], survey.EDITIONS, strict=True):
+            self.assertEqual(item["source_sha256"], edition.sha256)
+            self.assertEqual(item["source_bytes"], edition.size)
+            for key in ("unweighted_table_sizes", "sa1_vintage", "schema_sha256"):
+                self.assertEqual(item[key], survey.summary(edition)[key])
+        self.assertIs(receipt["decision"]["fit_authorised"], False)
+        self.assertIsNone(receipt["decision"]["validated_score"])
+
     def test_keep_diaries_as_candidates_only(self):
         for edition in survey.EDITIONS:
             with self.subTest(period=edition.period):
