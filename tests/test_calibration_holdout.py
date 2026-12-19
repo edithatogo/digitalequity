@@ -1,20 +1,22 @@
 # SPDX-License-Identifier: Apache-2.0
 """Fictional PR-1 packets and independent arithmetic checks of the travel exercise."""
-from copy import deepcopy
-from datetime import datetime, timedelta, timezone
-from hashlib import sha256
 import json
-from pathlib import Path
 import statistics
 import subprocess
 import sys
-from tempfile import TemporaryDirectory
 import unittest
+from copy import deepcopy
+from datetime import UTC, datetime, timedelta
+from fractions import Fraction
+from hashlib import sha256
+from pathlib import Path
+from tempfile import TemporaryDirectory
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools import calibration_holdout as trial
+from tools.intervention_history import _outside_repo
 
 COMMAND = [sys.executable, "-I", "-B", str(ROOT / "tools/calibration_holdout.py"), "--offline"]
 PLAN = {
@@ -36,7 +38,7 @@ def trips(training):
     result = []
     for block, durations in values.items():
         for j, seconds in enumerate(durations):
-            start = datetime(2026, 2 if training else 3, j + 2, 8, tzinfo=timezone.utc)
+            start = datetime(2026, 2 if training else 3, j + 2, 8, tzinfo=UTC)
             end = start + timedelta(seconds=seconds)
             result.append({
                 "id": f"trip-{block}-{j}", "block": block, "cluster": "cluster-" + block,
@@ -92,6 +94,7 @@ def phase_args(train, frozen, prior):
 
 def exercise(root):
     """Write the validation packet only after retaining the training commitment."""
+    root = _outside_repo(root)
     root.mkdir()
     prior = sha256(encode(PLAN)).hexdigest()
     train = packet(root / "training", trips(True))
@@ -134,6 +137,7 @@ class FixtureTest(unittest.TestCase):
         frozen = json.loads((directory / "frozen.json").read_bytes())
         self.assertEqual(frozen["scale"], [6, 5])
         self.assertEqual(frozen["training_support"]["clusters"], 4)
+        self.assertEqual(frozen["training_coverage"], {"urban": [3, 3], "remote": [2, 2]})
         self.assertEqual(report["exercise"]["holdout_units"], 5)
         self.assertEqual(report["exercise"]["support"]["holdout"]["instruments"], 4)
         # Independent known answers. Equal cluster weight differs from a trip-weighted median.
@@ -166,6 +170,32 @@ class FixtureTest(unittest.TestCase):
         self.assertEqual(report["evidence_status"], "incomplete")
         self.assertEqual(report["support"]["holdout"]["observed_blocks"], 3)
         self.assertIsNone(report["exercise"])
+
+    def test_partial_repeat_reports_unknown_causes_even_with_every_block(self):
+        shortened = packet(self.root / "partial-training", trips(True)[1:])
+        incomplete = trial.train(shortened, self.prior, self.frozen)
+        self.assertFalse(self.frozen.exists())
+        digest = trial.train(self.train, self.prior, self.frozen)["precommit_sha256"]
+        missing = packet(self.root / "partial-holdout", trips(False)[1:])
+        validation = trial.validate(self.train, self.prior, self.frozen, digest, missing)
+        for name, report in (("training", incomplete), ("holdout", validation)):
+            with self.subTest(name=name):
+                self.check_null(report)
+                self.assertEqual(report["evidence_status"], "incomplete")
+                self.assertIsNone(report["exercise"])
+                self.assertEqual(report["support"][name]["observed_blocks"], 4)
+                self.assertEqual(report["incomplete_partition"], name)
+                self.assertEqual(report["coverage"], {"urban": [2, 3], "remote": [2, 2]})
+                self.assertEqual(report["shortfall"], 1)
+                self.assertEqual(report["failure_counts"],
+                                 {"cancelled": None, "interrupted": None, "unreachable": None})
+
+    def test_no_checkout_fixture_creation(self):
+        with (
+            patch.object(Path, "mkdir", side_effect=AssertionError("must reject before writing")),
+            self.assertRaisesRegex(ValueError, "outside Git"),
+        ):
+            exercise(ROOT / "never-create-fixture")
 
     def test_reject_mixed_training_and_invalid_temporal_or_spatial_splits(self):
         bad_plan = deepcopy(PLAN)
@@ -217,6 +247,17 @@ class FixtureTest(unittest.TestCase):
                 with self.assertRaisesRegex(trial.Refusal, "precommit"):
                     trial.validate(self.train, self.prior, self.frozen, identity, unseen)
                 self.assertLessEqual(reader.call_count, 1)
+
+    def test_changed_training_requires_new_precommit_even_if_scale_is_unchanged(self):
+        digest = trial.train(self.train, self.prior, self.frozen)["precommit_sha256"]
+        rows = trips(True)
+        rows[0].update(observed_seconds=140, arrive="2026-02-02T08:02:20Z")
+        alternative = packet(self.root / "new-training", rows)
+        self.assertEqual(trial.fit({"kind": "synthetic", "rows": rows}), Fraction(6, 5))
+        with patch.object(trial, "read_packet", wraps=trial.read_packet) as reader:
+            with self.assertRaisesRegex(trial.Refusal, "precommit"):
+                trial.validate(alternative, self.prior, self.frozen, digest, (self.root / "unseen", "b" * 64))
+            self.assertEqual(reader.call_count, 1)
 
     def test_holdout_outcomes_change_residuals_only(self):
         digest = trial.train(self.train, self.prior, self.frozen)["precommit_sha256"]

@@ -1,17 +1,22 @@
 # SPDX-License-Identifier: Apache-2.0
 """Exercise frozen, training-only travel calibration. No empirical fit or score."""
 import argparse
+import json
+import sys
 from collections import Counter, defaultdict
 from fractions import Fraction
-import json
 from pathlib import Path
 from statistics import mean, median
-import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tools.calibration_protocol import (
-    Refusal, check_rows, read_packet, read_verified, require, timestamp,
+    Refusal,
+    check_rows,
+    read_packet,
+    read_verified,
+    require,
+    timestamp,
 )
 from tools.intervention_history import _write_output, digest, json_bytes
 
@@ -33,6 +38,7 @@ POLICY = {
     "context": "scenario-1 directed origin to clinic, car, dry, departure hour 08 UTC",
     "timing": "whole elapsed journey seconds, no extra access or service delay",
     "minimum_fixture_support": "all scheduled trips and two distinct clusters per stratum per partition",
+    "coverage": "observed and planned trips by stratum, any missing visit stops analysis",
     "scale": "median of within-cluster median observed to baseline ratios",
     "residual": "observed minus prediction in seconds",
     "error": "mean of cluster mean absolute residuals, equal weight per cluster",
@@ -95,6 +101,22 @@ def check_design(plan, data, partition):
     return all(observed[block] == n for block, (group, _, _, n) in ROUTES.items() if group == partition)
 
 
+def coverage(data, partition):
+    observed = Counter(ROUTES[row["block"]][1] for row in data["rows"])
+    scheduled = Counter()
+    for group, stratum, _, n in ROUTES.values():
+        if group == partition:
+            scheduled[stratum] += n
+    return {key: [observed[key], count] for key, count in scheduled.items()}
+
+
+def incomplete(data, support, partition):
+    visits = coverage(data, partition)
+    return dict(status("incomplete"), support=support, incomplete_partition=partition,
+                coverage=visits, shortfall=sum(n - seen for seen, n in visits.values()),
+                failure_counts={"cancelled": None, "interrupted": None, "unreachable": None})
+
+
 def baseline(row):
     return Fraction(ROUTES[row["block"]][2], POLICY["baseline_metres_per_second"])
 
@@ -115,12 +137,13 @@ def candidate(training, prior):
     if data["kind"] != "synthetic":
         return None, status("requires_review")
     if not check_design(plan, data, "training"):
-        return None, dict(status("incomplete"), support=support)
+        return None, incomplete(data, support, "training")
     scale = fit(data)
     frozen = {"policy": POLICY, "code_sha256": digest(Path(__file__).read_bytes()),
               "protocol_sha256": digest((ROOT / "tools/calibration_protocol.py").read_bytes()),
               "plan_sha256": prior, "training_sha256": training[1], "terms_sha256": terms,
               "training_units": counts["training"], "training_support": support["training"],
+              "training_coverage": coverage(data, "training"),
               "scale": [scale.numerator, scale.denominator], "fit_authorised": False}
     return (data, frozen), None
 
@@ -173,18 +196,16 @@ def validate(training, prior, frozen_path, expected, holdout):
         return status("requires_review")
     counts, support = check_rows(plan, dict(data, rows=data["rows"] + held["rows"]))
     if not check_design(plan, held, "holdout"):
-        return dict(status("incomplete"), support=support)
+        return incomplete(held, support, "holdout")
     scale = Fraction(*frozen["scale"])
     groups = {"all": held["rows"]}
-    coverage = {}
-    for name in ("urban", "remote"):
+    visits = coverage(held, "holdout")
+    for name in visits:
         groups[name] = [r for r in held["rows"] if ROUTES[r["block"]][1] == name]
-        planned = sum(n for group, place, _, n in ROUTES.values() if group == "holdout" and place == name)
-        coverage[name] = [len(groups[name]), planned]
     strata = {key: compare(rows, scale) for key, rows in groups.items()}
-    exercise = {"holdout_units": counts["holdout"], "holdout_coverage": coverage, "support": support,
+    exercise = {"holdout_units": counts["holdout"], "holdout_coverage": visits, "support": support,
                 "strata": strata, "independence": "unverified",
-                "lower_error_in_every_stratum": all(strata[k]["lower_error"] for k in coverage)}
+                "lower_error_in_every_stratum": all(strata[k]["lower_error"] for k in visits)}
     return dict(status("synthetic_checked"), precommit_sha256=expected,
                 holdout_sha256=holdout[1], exercise=exercise)
 
@@ -202,9 +223,10 @@ def main():
         mode.add_argument("--expected-training-sha256", required=True)
         mode.add_argument("--expected-plan-sha256", required=True)
         mode.add_argument("--precommit", required=True, type=Path)
-    mode.add_argument("--expected-precommit-sha256", required=True)
-    mode.add_argument("--holdout-lock", required=True, type=Path)
-    mode.add_argument("--expected-holdout-sha256", required=True)
+        if phase == "validate":
+            mode.add_argument("--expected-precommit-sha256", required=True)
+            mode.add_argument("--holdout-lock", required=True, type=Path)
+            mode.add_argument("--expected-holdout-sha256", required=True)
     args = parser.parse_args()
     try:
         if args.phase == "screen":
