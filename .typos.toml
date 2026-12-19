@@ -6,7 +6,7 @@ extend-ignore-identifiers-re = [
     '^OSM_CAIRNS_RAW_[0-9a-f]{16}$',
     '^mbsp_qld_all_funded_20261216_6ba99c38$',
     '^ba40d86545a48191850f4e6119fbe441_605af75a60648191a02355f2b028b722$',
-    '^(ba3dcd4|cace2a6)$',
+    '^(ba3dcd4|cace2a6|e232ded)$',
 ]
 extend-ignore-re = [
     # Creative Commons NoDerivatives, Conductor slice and OSM node references.
