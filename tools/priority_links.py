@@ -3,7 +3,6 @@
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import re
@@ -114,8 +113,10 @@ def month(data, label, edges, seen):
         used.add(t)
         values = [centiseconds(s) for s in row[1:]]
         # Include out-of-month rows in the overlap check, never in that month's support.
-        vector = tuple(values[i] for i in order)
-        seen.setdefault(t, []).append((label, hashlib.sha256(str(vector).encode("ascii")).digest()))
+        # Hold each ordered vector in memory to count disagreements without
+        # choosing a version. Only aggregate counts leave this process.
+        vector = ",".join(str(values[i]) for i in order).encode("ascii")
+        seen.setdefault(t, []).append((label, vector))
         if start < t <= stop:
             for i, value in enumerate(values):
                 counts[i] += value > 0
@@ -136,7 +137,7 @@ def month(data, label, edges, seen):
 
 def reuse(seen):
     repeated = [group for group in seen.values() if len(group) > 1]
-    same = sum(len({digest for _, digest in group}) == 1 for group in repeated)
+    same = sum(len({vector for _, vector in group}) == 1 for group in repeated)
     return {"repeated_ends": len(repeated), "matching_ends": same, "conflicting_ends": len(repeated) - same}
 
 
@@ -156,6 +157,37 @@ def calendar_support(labels, seen):
             "conflicting_ends": reuse(buckets[label])["conflicting_ends"],
         }
     return result
+
+
+def balance(calendar, seen):
+    """Reconcile distinct ends. Quarantine each disputed vector in full."""
+    inside = sum(m["observed_ends"] for m in calendar.values())
+    unseen = sum(m["unseen_ends"] for m in calendar.values())
+    conflicts = sum(m["conflicting_ends"] for m in calendar.values())
+    compared = changed = zero_changes = 0
+    for t, group in seen.items():
+        if len(group) < 2 or (t - timedelta(minutes=15)).strftime("%Y-%m") not in calendar:
+            continue
+        versions = {vector for _, vector in group}
+        if len(versions) < 2:
+            continue
+        for values in zip(*(vector.split(b",") for vector in versions), strict=True):
+            compared += 1
+            if len(set(values)) > 1:
+                changed += 1
+                zero_changes += b"0" in values
+    return {
+        "expected_calendar_ends": inside + unseen,
+        "inside_calendar_ends": inside,
+        "outside_calendar_ends": len(seen) - inside,
+        "unseen_calendar_ends": unseen,
+        "conflicting_calendar_ends": conflicts,
+        "uncontested_calendar_ends": inside - conflicts,
+        "compared_cells_at_conflicts": compared,
+        "differing_cells": changed,
+        "zero_positive_disagreements": zero_changes,
+        "conflict_pooling_permitted": False,
+    }
 
 
 def components(edges):
@@ -226,6 +258,7 @@ def audit(root):
     seen, reports, support = {}, {}, {}
     for label in sorted(files.keys() - {"fields", "links"}):
         reports[label], support[label] = month(snapshot(root, files[label]), label, edges, seen)
+    calendar = calendar_support(reports, seen)
     pairs = defaultdict(dict)
     for t, group in seen.items():
         if len(group) > 1:
@@ -235,7 +268,8 @@ def audit(root):
         "protocol_sha256": PLAN,
         "months": reports,
         "unique_ends_all_files": len(seen),
-        "calendar_union": calendar_support(reports, seen),
+        "calendar_union": calendar,
+        "calendar_balance": balance(calendar, seen),
         "overlap": reuse(seen),
         "by_file_overlap": {k: reuse(v) for k, v in pairs.items()},
         "split": compare(edges, support[protocol["first_month"]], support[protocol["last_month"]]),

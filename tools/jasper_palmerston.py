@@ -70,7 +70,8 @@ def screen(text):
                   ROAD + r" between " + LIMITS],
         "99681": [ROAD + r".{0,115}will reopen tomorrow Saturday 10 February", r"temporary track single lane between " + LIMITS,
                   r"Construction of the single lane section began on 8 January 2024"],
-        "qra-case": [r"16-kilometre section.{0,26}was buried", r"Jasper, the section of " + ROAD + r" between " + LIMITS
+        "qra-case": [r"inside five weeks after a 16-kilometre section.{0,26}was buried",
+                     r"Jasper, the section of " + ROAD + r" between " + LIMITS
                      + r" became impassable", r"single lane section on the " + ROAD
                      + r" reopened Saturday 10 February 2024", r"single lane is open to all traffic, including "
                      + r"heavy vehicles, it remains a temporary fix"],
@@ -83,6 +84,7 @@ def screen(text):
         if not all(re.search(pattern, text[key]) for pattern in checks):
             raise ValueError("reviewed report scope changed at " + key)
     closure = [PUBLISHED[k] for k in ("99398", "99437")]
+    works = date(2024, 1, 8)
     opening = date(2024, 2, 10)
     return {
         "incident": "ex-Tropical Cyclone Jasper",
@@ -90,7 +92,8 @@ def screen(text):
         "closed_publications": closure,
         "sections_km": {"reported_closed": 19, "described_as_buried": 16},
         "temporary_limits": "Crawford’s Lookout to Junction Road",
-        "construction_start": "2024-01-08",
+        "construction_start": works.isoformat(),
+        "construction_to_open_days": (opening - works).days,
         "forecast_publications": [PUBLISHED[k] for k in ("99463", "99525", "99681")],
         "temporary_open": opening.isoformat(),
         "temporary_status": "Single lane open to all traffic including heavy vehicles",
@@ -100,6 +103,7 @@ def screen(text):
         "evidence_groups": 1,
         "unresolved": dict.fromkeys((
             "stable_event_id", "common_chainages", "closure_onset", "uninterrupted_closure",
+            "qra_five_week_clock_start",
             "first_access", "full_restoration_date", "duration_hours", "lost_person_hours",
             "lost_vehicle_km", "network_reliability",
         )),

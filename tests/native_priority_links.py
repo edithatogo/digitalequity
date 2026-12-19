@@ -45,6 +45,25 @@ class Replay(unittest.TestCase):
         differing = [t for t, strings in vectors.items() if len(strings) > 1]
         self.assertEqual(differing, [datetime(2023, 3, 1)])
         self.assertEqual(len(differing), result["overlap"]["conflicting_ends"])
+        begin, end = datetime(2022, 1, 1), datetime(2023, 8, 1)
+        self.assertEqual([t for t in counts if not begin < t <= end], [begin])
+        first_version, second_version = vectors[differing[0]]
+        cells = list(zip(first_version.split(","), second_version.split(","), strict=True))
+        changes = [(float(a), float(b)) for a, b in cells if float(a) != float(b)]
+        zero_changes = sum(min(a, b) == 0 for a, b in changes)
+        self.assertEqual((len(cells), len(changes), zero_changes), (218, 6, 2))
+        self.assertEqual(result["calendar_balance"], {
+            "expected_calendar_ends": (end - begin) // timedelta(minutes=15),
+            "inside_calendar_ends": len(counts) - 1,
+            "outside_calendar_ends": 1,
+            "unseen_calendar_ends": 3550,
+            "conflicting_calendar_ends": len(differing),
+            "uncontested_calendar_ends": 51841,
+            "compared_cells_at_conflicts": len(cells),
+            "differing_cells": len(changes),
+            "zero_positive_disagreements": zero_changes,
+            "conflict_pooling_permitted": False,
+        })
         first, last = positives["2023-05"], positives["2023-07"]
         self.assertEqual((len(first), len(last)), (143, 140))
         groups = [{node} for node in {point for link in links for point in link}]

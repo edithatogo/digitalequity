@@ -23,7 +23,8 @@ def release():
         "99681": "Palmerston Highway will reopen tomorrow Saturday 10 February. "
                  "temporary track single lane between Crawford’s Lookout and Junction Road. "
                  "Construction of the single lane section began on 8 January 2024",
-        "qra-case": "16-kilometre section was buried. Jasper, the section of Palmerston Highway between "
+        "qra-case": "reopening a road inside five weeks after a 16-kilometre section was buried. "
+                    "Jasper, the section of Palmerston Highway between "
                     "Crawford’s Lookout and Junction Road became impassable. A single lane section "
                     "on the Palmerston Highway reopened Saturday 10 February 2024. "
                     "single lane is open to all traffic, including heavy vehicles, it remains a temporary fix",
@@ -54,6 +55,16 @@ class PalmerstonTests(unittest.TestCase):
         self.assertEqual(summary["route_function_report"], "2026-05-27")
         self.assertEqual(summary["sections_km"], {"reported_closed": 19, "described_as_buried": 16})
         self.assertTrue(all(v is None for v in summary["unresolved"].values()))
+
+    def test_missing_clock_does_not_turn_the_works_interval_into_a_closure_duration(self):
+        statements = release()
+        result = road.screen(statements)
+        self.assertEqual(result["construction_to_open_days"], 33)
+        self.assertIsNone(result["unresolved"]["qra_five_week_clock_start"])
+        self.assertIsNone(result["unresolved"]["duration_hours"])
+        statements["qra-case"] = statements["qra-case"].replace("five weeks", "ten days")
+        with self.assertRaises(ValueError):
+            road.screen(statements)
 
     def test_missing_scope_forecast_and_incomplete_restoration(self):
         for key in release():

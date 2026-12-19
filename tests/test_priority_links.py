@@ -69,6 +69,26 @@ class Checks(unittest.TestCase):
                                             "conflicting_ends": 1})
         self.assertEqual(result["2023-06"]["observed_ends"], 0)
 
+    def test_calendar_keeps_open_start_and_conflicting_end_out_of_usable_counts(self):
+        seen = {}
+        check.month(HEADER + b"1/01/2023 0:00,0,2\n1/01/2023 0:15,0,3\n1/02/2023 0:00,0,2\n",
+                    "2023-01", PAIR, seen)
+        swapped = b"interval_end,'2->1','1->2'\n1/02/2023 0:00,3,2\n"
+        check.month(swapped, "2023-02", PAIR, seen)
+        check.month(swapped, "2023-03", PAIR, seen)
+        calendar = check.calendar_support(["2023-01"], seen)
+        result = check.balance(calendar, seen)
+        self.assertEqual(result["expected_calendar_ends"], 31 * 96)
+        self.assertEqual(result["inside_calendar_ends"], 2)
+        self.assertEqual(result["outside_calendar_ends"], 1)
+        self.assertEqual(result["unseen_calendar_ends"], 31 * 96 - 2)
+        self.assertEqual(result["uncontested_calendar_ends"], 1)
+        self.assertEqual(result["conflicting_calendar_ends"], 1)
+        self.assertEqual(result["differing_cells"], 2)
+        self.assertEqual(result["compared_cells_at_conflicts"], 2)
+        self.assertEqual(result["zero_positive_disagreements"], 1)
+        self.assertFalse(result["conflict_pooling_permitted"])
+
     def test_components_are_transitive_and_keep_both_directions(self):
         edges = PAIR | {(3, 2), (3, 5), (7, 8), (8, 7)}
         result = check.compare(edges, edges, edges - {(8, 7)})
