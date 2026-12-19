@@ -1,0 +1,23 @@
+{
+  "scope": "Track 09 PR 3. Are selected Medicare item, consultation mode, state and processing month jointly present in Services Australia public aggregates?",
+  "review_date": "2026-12-19",
+  "source": "Medicare Statistics, Services Australia on data.gov.au, catalogue c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b. Freeze the 12 monthly item files from November 2025 through October 2026. January to June 2026 is separately republished by the same supplier. Check those cells once against the monthly originals. Never append, sum or treat them as independent evidence.",
+  "analytical_rights": "For local technical checks, apply the catalogue's CC BY 3.0 Australia to the Services Australia CSVs. The agency website's CC BY 4.0 with exceptions applies to its guidance only. Keep original MBS schedule files, notices and terms unaltered for personal non-commercial research. No reproduction, retransmission, commercial use or general reuse permission inferred for those files. Do not include MBS text, payment data or numeric service observations in Git.",
+  "attribution": "Adapted selection of Medicare Statistics, Services Australia, © Commonwealth of Australia. Processing-month selection and validation by Digital Equity. Commonwealth Department of Health, Disability and Ageing, MBS Online, consulted separately for item identity.",
+  "item_definition": "Selected published GP telehealth services only. Group A40, item 91800, subgroup 1, video. Group A40, item 91891, subgroup 2, phone. Durations and eligibility differ. No common denominator, exchangeability, substitution, rate, market share or clinical conclusion. Excludes other items and group totals. Catalogue excludes items 61506 to 61649 from monthly item files.",
+  "modality_definition": "Use item and the explicit Sub-Group label on the same CSV record. Corroborate against each official XML schedule in the period. No extrapolation to patient-end assistance, all virtual care, in-person contacts or other practice types.",
+  "reference_period": "Processing months only. Cross-check the November 2025 and March 2026 version 2 schedules and January, July and August 2026 schedules. The item starts are 13 March 2020 and 1 July 2021 respectively. Both reviewed descriptors begin 1 November 2025. Check the same descriptors through the 31 October 2026 study cutoff. An empty item end date is not authority to extend the window. Payment updates do not define a change of modality. No date of service is available for a processed cell.",
+  "native_geography": "Use only the eight separately published State values ACT, NSW, NT, QLD, SA, TAS, VIC and WA in the selected items. Other items can have pooled labels such as NSW/ACT. Do not split pooled values or reconstruct national, regional, FNQ, local or disadvantage estimates.",
+  "allocation_basis": "The CSV gives State. The former item-report guide describes patient address when claiming. Its endpoint returned HTTP 503 during acquisition. The retained release does not directly confirm the same allocation convention. No patient residence, provider location or physical site assignment.",
+  "denominator": "The unit is published Services for a specified item, processing month and State. These are not unique patients or claims. The agency excludes public patients in public hospitals and qualifying Veterans' Affairs National Treatment Account services. No population or enrolment denominator is joined.",
+  "suppression": "Only literal nonnegative service integers qualify. Treat a published zero distinctly. Refuse missing, negative, pooled, nonnumeric or duplicate selected cells. No suppression or pooling rule for the broader series has been verified. Do not difference, reallocate or impute.",
+  "joint_dimension_support": "The selected rows themselves supply item, labelled subgroup, processing month, State and Services. No join of separate survey margins or PHC19 categories. The half-year comparison checks an overlapping publication only.",
+  "holds": [
+    "allocation_basis",
+    "denominator",
+    "suppression"
+  ],
+  "source_admitted": false,
+  "native_qualification": false,
+  "release_authorised": false
+}

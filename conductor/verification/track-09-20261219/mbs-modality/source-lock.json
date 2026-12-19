@@ -1,0 +1,514 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Aggregate MBS item support, November 2025 to October 2026 processing months. No rate or geographic attribution.",
+  "access": "public_download_or_local_review",
+  "accessed_utc": "2026-12-19",
+  "sources": [
+    {
+      "id": "catalogue",
+      "path": "catalogue.json",
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=medicare-statistics",
+      "bytes": 345406,
+      "sha256": "9947bc411026294d8e3ada06e6d49c8e22a76662be00ba96a23aa72b5391cbaf",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-12-08T06:01:11.497782",
+      "native_support": "Services Australia CKAN resources, licence and exclusions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "cc_au",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "cc_au",
+      "path": "cc-by-3au.html",
+      "url": "https://creativecommons.org/licenses/by/3.0/au/",
+      "bytes": 34634,
+      "sha256": "2df59e33eb5d414b2fbe2c5d1d8df963372535fc32a1faf6fddd9dc69eaa3185",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 3.0 Australia deed",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Licence notice, reference only",
+        "terms_source_id": "cc_au",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "sa_terms",
+      "path": "sa-terms.html",
+      "url": "https://www.servicesaustralia.gov.au/copyright?context=22",
+      "bytes": 180045,
+      "sha256": "20111ec6d623fff38957f3ee18640d18154b43e7bf7067f72b70480d45b8ec55",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Web content terms only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 guidance, subject to exclusions",
+        "terms_source_id": "sa_terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "sa_scope",
+      "path": "sa-statistics.html",
+      "url": "https://www.servicesaustralia.gov.au/medicare-statistics?context=22",
+      "bytes": 188118,
+      "sha256": "025c1648ae08df5fda230b88eda76e523312f5bddc2c7c03dd27194bab2d7287",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Publisher referral and programme exclusions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 guidance, subject to exclusions",
+        "terms_source_id": "sa_terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "mbs_terms",
+      "path": "mbs-copyright.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/copyright",
+      "bytes": 24805,
+      "sha256": "8ec86586b4eb73d4b2a86ac9799a4f0c5765d16e2797a7fe03f4b24778c8ad6a",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-08-06",
+      "native_support": "Copyright, research and copying limits",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "mbs_index",
+      "path": "mbs-downloads.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/downloads",
+      "bytes": 38985,
+      "sha256": "6766e029523c6ce94ca314e201a5b2f7e2293d2b3137e33612c1212ee28130d5",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Historical schedule release sequence",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "2025-11",
+      "path": "mbs-2025-11.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0117588c-2703-4fa8-a871-3aa57f660564/download/november-2025-mbs-item-data.csv",
+      "bytes": 2391306,
+      "sha256": "775bb0faca144e824548a77a370a0a13184fa5142b3ecec2f186052d16b85164",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2025-11",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "0117588c-2703-4fa8-a871-3aa57f660564",
+      "last_modified": "2026-09-23T05:23:50.192372"
+    },
+    {
+      "id": "2025-12",
+      "path": "mbs-2025-12.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/e9c0aed0-2ccf-4236-b839-cc3bc30e3d25/download/december-2025-mbs-item-data.csv",
+      "bytes": 2368021,
+      "sha256": "33daba799b05fd29145e07379a78a33a55500428654f8cde1d0ac3f6de877f2a",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2025-12",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "e9c0aed0-2ccf-4236-b839-cc3bc30e3d25",
+      "last_modified": "2026-09-23T05:50:34.180420"
+    },
+    {
+      "id": "2026-01",
+      "path": "mbs-2026-01.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/3e3ec76a-aa6b-4d1f-81e1-0e0fe26a3a0e/download/january-2026-mbs-item-data.csv",
+      "bytes": 2240620,
+      "sha256": "d83c9e47a3c232aaa3c56d553231b56b561aa667d6c4323f506b8a9ac505ace6",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-01",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "3e3ec76a-aa6b-4d1f-81e1-0e0fe26a3a0e",
+      "last_modified": "2026-09-23T05:48:48.269605"
+    },
+    {
+      "id": "2026-02",
+      "path": "mbs-2026-02.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7f28e02e-8593-4505-b8e4-b31169bfcf47/download/february-2026-mbs-item-data.csv",
+      "bytes": 2356965,
+      "sha256": "8f4e98a95377ba6879f54ef45da69498be30ba4d0f8d5c7de800053a9deb1d07",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-02",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "7f28e02e-8593-4505-b8e4-b31169bfcf47",
+      "last_modified": "2026-09-23T05:47:09.212303"
+    },
+    {
+      "id": "2026-03",
+      "path": "mbs-2026-03.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/4c38e8cd-4ac1-4a5f-b131-c6e6228168fd/download/march-2026-mbs-item-data.csv",
+      "bytes": 2308947,
+      "sha256": "688940676f257431764714fe3378ecb3d201830c840f0829b6f06c0302abdf34",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-03",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "4c38e8cd-4ac1-4a5f-b131-c6e6228168fd",
+      "last_modified": "2026-09-23T05:45:17.847812"
+    },
+    {
+      "id": "2026-04",
+      "path": "mbs-2026-04.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/faf42e98-30c6-4160-9757-1b60ccb69054/download/april-2026-mbs-item-data.csv",
+      "bytes": 2295604,
+      "sha256": "f12c72e68554e2b3adc2b6e22c2aa0a063df979ac160dcd74d86856681a21a7e",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-04",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "faf42e98-30c6-4160-9757-1b60ccb69054",
+      "last_modified": "2026-09-23T05:43:32.912143"
+    },
+    {
+      "id": "2026-05",
+      "path": "mbs-2026-05.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/de6290df-d75e-410c-aed0-a8b986a4a88e/download/may-2026-mbs-item-data.csv",
+      "bytes": 2250404,
+      "sha256": "21ef02a9fdff1a267584eed81e6b360b0013ddd67e5a45eb380f82167347535a",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-05",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "de6290df-d75e-410c-aed0-a8b986a4a88e",
+      "last_modified": "2026-09-23T05:41:50.543699"
+    },
+    {
+      "id": "2026-06",
+      "path": "mbs-2026-06.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/8067a571-715b-416b-b7b3-4db1d4d87083/download/june-2026-mbs-item-data.csv",
+      "bytes": 2287348,
+      "sha256": "3fba47442a3c581e5e80af0aadf3468d0ed39420c1d02db2180b8e48acef569c",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-06",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "8067a571-715b-416b-b7b3-4db1d4d87083",
+      "last_modified": "2026-09-23T05:40:01.972124"
+    },
+    {
+      "id": "2026-07",
+      "path": "mbs-2026-07.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7d4136e6-ae36-479c-aa47-f097442f3a7f/download/july-2026-mbs-item-data.csv",
+      "bytes": 2283229,
+      "sha256": "54efddffc04113de06a023eb081c25440dd9b5342fff5be7cbcba470f042ae4c",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-07",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "7d4136e6-ae36-479c-aa47-f097442f3a7f",
+      "last_modified": "2026-09-23T05:37:59.759622"
+    },
+    {
+      "id": "2026-08",
+      "path": "mbs-2026-08.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/dbdde899-76ab-4d8d-a05a-46b51088b49e/download/august-2026-mbs-item-data.csv",
+      "bytes": 2330585,
+      "sha256": "ab558d5e24a8e0bcadaa76b6e80d967ad2b71667f3955241aca407c74e44b237",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-08",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "dbdde899-76ab-4d8d-a05a-46b51088b49e",
+      "last_modified": "2026-09-23T05:34:35.330243"
+    },
+    {
+      "id": "2026-09",
+      "path": "mbs-2026-09.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/7cc6378a-6656-45b4-a5a8-c0df5b4fdc9e/download/september-2026-mbs-item-data.csv",
+      "bytes": 2410399,
+      "sha256": "3d23ce7d3825e30ab0f77d3aad8679b2cbea4aa7139c79a827c76edeb477da79",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-09",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "7cc6378a-6656-45b4-a5a8-c0df5b4fdc9e",
+      "last_modified": "2026-10-28T00:11:20.779711"
+    },
+    {
+      "id": "2026-10",
+      "path": "mbs-2026-10.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/527f7c16-afd5-4e8a-8aa9-ea7520f08aba/download/october-2026-mbs-item-data.csv",
+      "bytes": 2357346,
+      "sha256": "5e6f46bd9937e7018b5400ed6c673eebfcc7fa2f12fd18bc892191aafcbba195",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-10",
+      "native_support": "Item, subgroup, processing month, State, Services",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "527f7c16-afd5-4e8a-8aa9-ea7520f08aba",
+      "last_modified": "2026-11-19T06:46:19.608821"
+    },
+    {
+      "id": "2026-H1",
+      "path": "mbs-2026-h1.csv",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/1e1b269e-1ad6-4df7-81f4-86a1fd23c260/download/jan-to-jun-2026-mbs-item-data.csv",
+      "bytes": 13748660,
+      "sha256": "73a7c2e05fd9c418042428fa9366463d4269a6f6711147d1bd9b25ff95c0d656",
+      "attribution": "Services Australia, © Commonwealth of Australia",
+      "reference_period": "2026-H1",
+      "native_support": "Comparison only, same supplier",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Medicare Statistics",
+        "terms_source_id": "catalogue",
+        "redistribution": "permitted_with_conditions"
+      },
+      "resource_id": "1e1b269e-1ad6-4df7-81f4-86a1fd23c260",
+      "last_modified": "2026-10-07T06:51:04.500743"
+    },
+    {
+      "id": "release-2025-11",
+      "path": "mbs-nov25.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/Downloads-251101",
+      "bytes": 41548,
+      "sha256": "e4a983c77e63617d9ea18215caa30d32266162f9fc58cf41d992b1598d5276f3",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2025-11-01",
+      "native_support": "Publisher release notes and effective date",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "xml-2025-11",
+      "path": "mbs-nov25.xml",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/928fae91a23256aaca258d0d0007eede/$FILE/MBS-XML-20251101%20Version%202.XML",
+      "bytes": 8215371,
+      "sha256": "875a45e690d86925c5531e6d2d1bd692e8235935bd01423b623ba5801fa1c441",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2025-11-01",
+      "native_support": "Original MBS XML, technical reference only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "release-2026-01",
+      "path": "mbs-jan26.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/Downloads-20260101",
+      "bytes": 33025,
+      "sha256": "0c54114d35398bed45e0b4f2e6ef41317c43def1e87b1bbadcfa5cea97a0c026",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-01-01",
+      "native_support": "Publisher release notes and effective date",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "xml-2026-01",
+      "path": "mbs-jan26.xml",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/ba88a4b5d1c80bbaca258d490018207c/$FILE/MBS-XML-20260101.XML",
+      "bytes": 8215319,
+      "sha256": "352448dc912b3e2125f2acd56b6094da13de7f229022a498c21848a0fcdc2299",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-01-01",
+      "native_support": "Original MBS XML, technical reference only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "release-2026-03",
+      "path": "mbs-mar26.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/Downloads-20260301",
+      "bytes": 40374,
+      "sha256": "1500c75413f08e46506bd2f86a2bde6afad1cfbbfa26fddeeb5947207e2cb5d5",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-03-01",
+      "native_support": "Publisher release notes and effective date",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "xml-2026-03",
+      "path": "mbs-mar26.xml",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/dd6984c45a944962ca258d8600139d55/$FILE/MBS-XML-20260301-version%202.XML",
+      "bytes": 8271294,
+      "sha256": "e6ed9cf794a73e0a9d10c6ffca931f29cce899d720fb7377fe4f5d64dc2b9561",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-03-01",
+      "native_support": "Original MBS XML, technical reference only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "release-2026-07",
+      "path": "mbs-jul26.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/Downloads-20260701",
+      "bytes": 41289,
+      "sha256": "a36f1b377e8d18451859570808982fbbb3c04ca63623f291ab83571ef96238a2",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-07-01",
+      "native_support": "Publisher release notes and effective date",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "xml-2026-07",
+      "path": "mbs-jul26.xml",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/d4bd04ca56657072ca258df70023b066/$FILE/MBS-XML-20260701.XML",
+      "bytes": 8291891,
+      "sha256": "5834d849743a3eab2b8c03e826a5ed6a488a6f65cf4c4148da3ec227e5007805",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-07-01",
+      "native_support": "Original MBS XML, technical reference only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "release-2026-08",
+      "path": "mbs-aug26.html",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/Content/Downloads-20260801",
+      "bytes": 33165,
+      "sha256": "652e871fd3d248c413fb937c0bd070fba8f325ca425f0e339be8d0450ae61431",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-08-01",
+      "native_support": "Publisher release notes and effective date",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "xml-2026-08",
+      "path": "mbs-aug26.xml",
+      "url": "https://www.mbsonline.gov.au/internet/mbsonline/publishing.nsf/650f3eec0dfb990fca25692100069854/81efb2067580a870ca258e28007f588c/$FILE/MBS-XML-20260801.XML",
+      "bytes": 8293331,
+      "sha256": "c5c04792cbdc7017589b4453aa4506f26b6cfcbfeaee3b0d6c866a8050b06565",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing, MBS Online",
+      "reference_period": "2026-08-01",
+      "native_support": "Original MBS XML, technical reference only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial research, unaltered original only",
+        "terms_source_id": "mbs_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "review",
+      "path": "review.json",
+      "url": "local:conductor/verification/track-09-20261219/mbs-modality/review.json",
+      "bytes": 4139,
+      "sha256": "e943ce6c7c0f1114ed5cae169f6507af1d7a907b978f3f095cc97fea0a56dae1",
+      "attribution": "Digital Equity technical review",
+      "reference_period": "2026-12-19",
+      "native_support": "Scope, terms, native dimensions and holds",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Local evidence review only",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}
