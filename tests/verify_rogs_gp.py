@@ -50,6 +50,8 @@ def verify(root, report):
         "99c6ff08e0a48026b780370aa4d02a8edb36b1b11049dd6ce92087005481a36c", [9, 20, 63])
     pops, ra_pops = sheets(root / "rogs-erp.xlsx",
         "d3c61479c646d7510a6dcfe2aa36ad17e3bf0771967fd3d5a8acc4be85fe4b36", [2, 4])
+    check(report["estimates_exported"] is False and report["release_authorised"] is False
+          and report["decision"]["status"] == "blocked", "unsupported GP release")
     years = report["years"]
     check(set(years) == {"2020", "2021", "2022", "2023", "2024"}, "years")
     counts = Counter()
@@ -57,6 +59,8 @@ def verify(root, report):
             (5, 5, 12, 67, 11), (19, 23, 26, 136, 56), (33, 41, 40, 203, 101),
             (47, 59, 54, 270, 146), (61, 77, 68, 337, 191)]):
         year = years[str(2024-i)]
+        check(set(year["fte_rate_checks"]) == {state[c+"2"].split()[0] for c in "MNOPQRSTU"},
+              "unexpected GP jurisdiction")
         delta = sum(state[c+str(i+5)] for c in "MNOPQRST") - state["U"+str(i+5)]
         check(delta == (-1 if i == 0 else 0), "headcount residual changed")
         check(year["headcount"] == ("hold_unreconciled" if delta else "reconciled"), "headcount decision")

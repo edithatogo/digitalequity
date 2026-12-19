@@ -117,6 +117,14 @@ def verify(root, scope, path, inventory):
     profile = result["profiles"]
     name = f"phidu-{scope}.xlsx"
     check(result["scope"] == scope and result["workbook_sha256"] == SOURCE[name], "scope or hash")
+    # The qualified Queensland output must be both present and the exact
+    # regional input bound by the national replay.
+    regional = "5a18ac895cc09cae7c28642d3627577a70e58836419358535c75c207fcf2444b"
+    if scope == "aust":
+        check(result["regional_sha256"] == regional, "national regional receipt differs")
+    else:
+        check(hashlib.sha256(raw).hexdigest() == regional, "regional replay differs")
+    check(result["gates"]["workforce"]["status"] == "blocked", "unsupported workforce admission")
     check(result["release_authorised"] is False and result["facility_capacity"] is None
           and result["fte"] is None, "unsupported claim")
     check(tuple(profile[c]["name"] for c in result["fnq_codes"]) == FNQ, "FNQ membership")
