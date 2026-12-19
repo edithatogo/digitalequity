@@ -2296,32 +2296,25 @@ Primary source: [FNQROC Mobile Coverage Report V2.1, 15 August 2019](https://www
 
 ## REPOSITORY_STANDARDS_PINNED
 
-Reviewed repository-standards Rust audit workflow at immutable central revision
+The [reviewed producer](https://github.com/edithatogo/repository-standards/commit/d2c7f70c26f13110f89aa67030642f3c70c82a6f)
+binds the generated callers and five shared components to
+`d2c7f70c26f13110f89aa67030642f3c70c82a6f`.
+The [shared runtime review](./verification/continuation-20261219/shared-runtime.json)
+records the consumer comparison, source hashes, tests and remaining
+limits. The Rust advisory workflow retained its earlier Git blob
+`060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459`.
 
-Primary source:
-[Reviewed repository-standards Rust audit workflow at immutable central revision](https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml)
+The licence for project-owned code is [Apache-2.0](../LICENSE).
+Other material retains its own terms. The public feature revision
+passed eight community checks with its own licence and six inherited
+defaults. The receiving snapshot lacked a local licence. A new producer
+revision requires a fresh comparison.
 
-- **Access:** github_connector_source_review_at_pinned_revision
-- **Licence / terms:** Existing upstream terms apply; no licence selected for
-  digitalequity code or documentation
-- **Cadence:** Immutable reviewed revision; future changes require a new
-  reviewed pin
-- **Native support:** Not applicable: repository automation source
-- **Limits:** Local source/adoption checks do not establish receiving hosted
-  execution, natural schedule recurrence or required-check enforcement. Full
-  community gate remains pending repository licence and effective-defaults
-  qualification. No data rights or native spatial runtime qualification is
-  conferred.
-- **Verification:** Exact rust-audit.yml source and workflow_call interface
-  inspected through GitHub; local adoption contract and immutable references
-  verified.
-- **Pinned revision:** `eb9b548fa1f286c3c68d1962dfcd64d78dfedb75`; reviewed
-  `.github/workflows/rust-audit.yml` Git blob
-  `060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459`.
-- **Evidence:**
-  [Local adoption](./verification/continuation-20261218/maintenance/adoption-verification.json)
-  and
-  [source contract](./verification/continuation-20261218/maintenance/source-contract.json).
+The 18 December [Rust audit review](https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml)
+and [local adoption](./verification/continuation-20261218/maintenance/adoption-verification.json)
+remain historical evidence for the earlier revision. Read its
+[source contract](./verification/continuation-20261218/maintenance/source-contract.json)
+within that scope.
 
 ## Public source checks on 19 December 2026
 

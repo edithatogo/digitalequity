@@ -2371,7 +2371,8 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "docs/repository-maintenance.md",
-      "acceptance_note": "Review generated callers, native results and receiving checks separately. Configuration cannot authorize protected writes or scientific acceptance."
+      "acceptance_note": "Two generated callers, 12 jobs and five shared components verified on the feature revision. The Codecov mapping passed on main. Recheck adoption, community defaults and effective rules on the receiving revision and observe scheduled execution.",
+      "runtime_review": "verification/continuation-20261219/shared-runtime.json"
     }
   ],
   "repository": "edithatogo/digitalequity",

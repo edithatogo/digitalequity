@@ -118,7 +118,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(updates["public_inputs_only"])
         self.assertFalse(updates["authorises_release"])
         self.assertEqual(set(updates["source_ids_by_track"]),
-                         {"TRACK-07", "TRACK-08", "TRACK-09", "TRACK-11", "TRACK-12", "TRACK-13"})
+                         {"TRACK-07", "TRACK-08", "TRACK-09", "TRACK-11", "TRACK-12", "TRACK-13", "TRACK-15"})
         for name, source_ids in updates["source_ids_by_track"].items():
             track = tracks[name]
             owner = json.loads((BASE / track["plan_path"]).with_name("metadata.json").read_bytes())
@@ -367,6 +367,70 @@ class PublicReceiptTests(unittest.TestCase):
             "causal_effect", "icer", "qaly_gain", "observed_runtime", "incremental_backup_hours",
             "battery_units", "local_grant",
         )))
+
+    def test_shared_runtime_is_pinned_to_the_qualified_files_and_scope(self):
+        path = BASE / "verification/continuation-20261219/shared-runtime.json"
+        result = json.loads(path.read_bytes())
+        product, client = result["producer"], result["consumer"]
+        self.check_files(BASE.parent, client["tracked_inputs_sha256"])
+        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+        self.assertEqual(product["revision"], setup["upstream"]["revision"])
+        source, = [r for r in json.loads((BASE / "sources.json").read_bytes())["sources"]
+                   if r["id"] == "REPOSITORY_STANDARDS_PINNED"]
+        self.assertEqual(source["repository_revision"], product["revision"])
+        self.assertEqual(source["component_git_blob"], client["rust_audit_git_blob"])
+        self.assertEqual(set(product["components"]), {
+            "universal-health", "community-standards", "privacy-secrets",
+            "reusable-merge-conflict-reconcile", "reusable-conductor-cycle",
+        })
+        self.assertEqual(product["python"], "3.15.1")
+        self.assertFalse(product["deployed"] or result["controller_activated"])
+        totals = Counter()
+        for file, stats in client["direct_jobs_and_uploads"].items():
+            raw = (BASE.parent / file).read_text()
+            self.assertEqual(raw.count("!= (3, 15, 1)"), stats["jobs_with_verified_python"])
+            self.assertEqual(raw.count("uses: actions/upload-artifact@" + client["uploader_revision"]),
+                             stats["pinned_node24_uploads"])
+            totals.update(stats)
+        self.assertEqual(totals, {"jobs_with_verified_python": 12, "pinned_node24_uploads": 12})
+        bindings = client["generated_callers"]["normalised_sha256"]
+        self.assertEqual(bindings, setup["maintenance_profile"]["template_sha256"])
+        for name, digest in bindings.items():
+            raw = (BASE.parent / name).read_bytes()
+            self.assertIn(product["revision"].encode(), raw)
+            normalised = raw.replace(product["revision"].encode(), b"__PIN__")
+            self.assertEqual(hashlib.sha256(normalised).hexdigest(), digest)
+        self.assertFalse(client["startup_retry_qualified"])
+        runs = product["software_suites"]
+        suite = runs["macOS_arm64"]
+        self.assertEqual(suite["passed"] + suite["skipped"], suite["total"])
+        self.assertEqual(suite["failures"] + suite["errors"], 0)
+        self.assertEqual(runs["linux_x86_64"]["unique_mac_skips_passed_in_separate_suites"]
+                         + len(runs["not_exercised"]) + 1, suite["skipped"])
+        self.assertEqual(len(runs["not_exercised"]), 3)
+
+    def test_receiving_evidence_cannot_be_inferred_from_software_qualification(self):
+        folder = BASE / "verification/continuation-20261219"
+        result = json.loads((folder / "shared-runtime.json").read_bytes())
+        published, main = result["public_candidate"], result["receiving"]
+        self.assertNotEqual(published["revision"], main["main"])
+        self.assertEqual(len(published["community"]["checks"]), 8)
+        self.assertTrue(all(x["result"] == "pass" for x in published["community"]["checks"].values()))
+        self.assertEqual(main["community"]["failed"], ["license"])
+        self.assertEqual(main["community"]["passed"], 7)
+        self.assertFalse(main["qualified_main_runtime"] or main["required_checks_enforced"])
+        self.assertFalse(main["natural_schedule_verified"] or result["authorises_release"])
+        self.assertEqual(main["natural_schedule_count"], 0)
+        self.assertEqual(main["effective_rules"], [])
+        self.assertEqual(main["required_status_checks"]["contexts"], [])
+        coverage = folder / "receiving-codecov.json"
+        self.check_files(folder, {coverage.name: main["coverage_receipt_sha256"]})
+        self.assertEqual(json.loads(coverage.read_bytes())["matched"]["revision"], main["main"])
+        jobs = published["hosted_linux"]["profiles"]
+        self.assertEqual({k: v["checks_passed"] for k, v in jobs.items()}, {"contracts": 25, "estimator": 4})
+        self.assertEqual(sum(item["artifacts_verified"] for item in jobs.values()),
+                         published["digest_replay"]["verified_artifacts"])
+        self.assertIs(published["digest_replay"]["package_verified"], True)
 
     def test_disputed_attribution_never_promotes_a_calendar_match_to_treatment(self):
         entry, evidence = self.reviewed_pair("commissioning")

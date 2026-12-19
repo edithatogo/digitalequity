@@ -195,6 +195,23 @@ Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
 this work does not change repository protections.
 
+## Qualification on 19 December 2026
+
+The [runtime record](../conductor/verification/continuation-20261219/shared-runtime.json)
+connects the exact producer files to the generated consumer workflows.
+The Linux health replay and both community checks used the feature
+revision at bdca4ce. Public defaults supplied six controls. The licence
+and README were local. The two automatic push workflows verified the
+software package and numerical checks. Their results do not cover the
+scheduled jobs.
+
+At the receiving revision de285f6 the licence was missing, Markdown
+failed and the [coverage mapping](../conductor/verification/continuation-20261219/receiving-codecov.json)
+passed. The branch reported no effective rules or required contexts.
+The next receiving review must compare the exact installed files,
+defaults and read-only checks with that head. Record natural schedule
+results separately. The two schedules use Sunday 19:23 and 19:47 UTC.
+
 ## Historical receiving evidence
 
 The earlier [receiving receipt](../conductor/verification/continuation-20261218/maintenance/receiving-execution.json)

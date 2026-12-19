@@ -37,8 +37,8 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Verify the newly pinned shared components on a receiving head and resolve outstanding health diagnostics independently of the verified Codecov mapping. Retain separate native qualification.",
-    "Observe a natural scheduled run and verify effective required checks and community defaults."
+    "On the receiving revision, verify the installed caller pair, runtime, health and community defaults. The checked feature head passed all eight community checks. The observed main head lacked its own licence and failed Markdown checks.",
+    "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",
@@ -65,5 +65,6 @@
     "receiving_paths_matching_git": 38,
     "receiving_evidence": "verification/continuation-20261219/receiving-codecov.json"
   },
-  "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json"
+  "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json",
+  "runtime_review": "verification/continuation-20261219/shared-runtime.json"
 }

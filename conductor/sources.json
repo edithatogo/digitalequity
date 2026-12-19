@@ -2801,26 +2801,70 @@
     },
     {
       "id": "REPOSITORY_STANDARDS_PINNED",
-      "title": "Reviewed repository-standards Rust audit workflow at immutable central revision",
-      "url": "https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml",
-      "access": "github_connector_source_review_at_pinned_revision",
-      "license": "Existing upstream terms apply; no licence selected for digitalequity code or documentation",
+      "title": "Digital Equity maintenance producer and shared runtime",
+      "url": "https://github.com/edithatogo/repository-standards/commit/d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+      "access": "Public Git commit and exact tree verified via CLI",
+      "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
       "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
       "spatial_unit": "Not applicable: repository automation source",
-      "limitations": "Local source/adoption checks do not establish receiving hosted execution, natural schedule recurrence or required-check enforcement. Full community gate remains pending repository licence and effective-defaults qualification. No data rights or native spatial runtime qualification is conferred.",
-      "reviewed_date": "2026-12-18",
-      "verification_scope": "Exact rust-audit.yml source and workflow_call interface inspected through GitHub; local adoption contract and immutable references verified.",
+      "limitations": "No schedule observation or required-check enforcement on main. Community and health passed on a feature revision. No operational approval or central deployment.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Rebuild both generated workflows, qualify five shared components on project Python 3.15.1 and check two ordinary hosted workflows separately.",
       "track_ids": [
         "TRACK-15"
       ],
-      "availability_status": "immutable_upstream_source_reviewed_local_adoption_verified",
-      "repository_revision": "eb9b548fa1f286c3c68d1962dfcd64d78dfedb75",
+      "availability_status": "consumer_candidate_qualified_receiving_open",
+      "repository_revision": "d2c7f70c26f13110f89aa67030642f3c70c82a6f",
       "component": ".github/workflows/rust-audit.yml",
       "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
-      "qualification_evidence": "verification/continuation-20261218/maintenance/adoption-verification.json",
-      "source_contract_evidence": "verification/continuation-20261218/maintenance/source-contract.json",
-      "repository_licence_decision": "owner_decision_required",
-      "new_licence_assigned": false
+      "qualification_evidence": "verification/continuation-20261219/shared-runtime.json",
+      "source_contract_evidence": "verification/continuation-20261219/shared-runtime.json",
+      "repository_licence_decision": "Apache-2.0 for project-owned code",
+      "new_licence_assigned": false,
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "slices": [
+            "TRACK-15-PR-5"
+          ],
+          "use": "Rebuild both generated workflows, qualify five shared components on project Python 3.15.1 and check two ordinary hosted workflows separately.",
+          "limitations": "No schedule observation or required-check enforcement on main. Community and health passed on a feature revision. No operational approval or central deployment.",
+          "evidence_sha256": {
+            "verification/continuation-20261219/shared-runtime.json": "9495a88766253b7be2f5371cd02adc82ae559b74234e42fe615b81e4f6c5be04",
+            "verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+            "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122"
+          },
+          "authorises_release": false
+        }
+      ],
+      "prior_reviews": [
+        {
+          "id": "REPOSITORY_STANDARDS_PINNED",
+          "title": "Reviewed repository-standards Rust audit workflow at immutable central revision",
+          "url": "https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml",
+          "access": "github_connector_source_review_at_pinned_revision",
+          "license": "Existing upstream terms apply; no licence selected for digitalequity code or documentation",
+          "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
+          "spatial_unit": "Not applicable: repository automation source",
+          "limitations": "Local source/adoption checks do not establish receiving hosted execution, natural schedule recurrence or required-check enforcement. Full community gate remains pending repository licence and effective-defaults qualification. No data rights or native spatial runtime qualification is conferred.",
+          "reviewed_date": "2026-12-18",
+          "verification_scope": "Exact rust-audit.yml source and workflow_call interface inspected through GitHub; local adoption contract and immutable references verified.",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "availability_status": "immutable_upstream_source_reviewed_local_adoption_verified",
+          "repository_revision": "eb9b548fa1f286c3c68d1962dfcd64d78dfedb75",
+          "component": ".github/workflows/rust-audit.yml",
+          "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+          "qualification_evidence": "verification/continuation-20261218/maintenance/adoption-verification.json",
+          "source_contract_evidence": "verification/continuation-20261218/maintenance/source-contract.json",
+          "repository_licence_decision": "owner_decision_required",
+          "new_licence_assigned": false
+        }
+      ]
     },
     {
       "id": "INFRA_FOI_24_436",
@@ -4198,6 +4242,9 @@
         "AUDIT_PLANNED_ROADS",
         "ACCC_MIR_DATA",
         "ACCC_MIR"
+      ],
+      "TRACK-15": [
+        "REPOSITORY_STANDARDS_PINNED"
       ]
     },
     "new_source_ids": [
