@@ -40,6 +40,7 @@ receipt. A catalogue entry alone is insufficient.
 - `ABS_ASGS2021`
 - `ABS_COUNTS2021`
 - `ABS_LICENSE`
+- `MTDG_WUJAL_SERIES`
 
 ## Functional requirements
 

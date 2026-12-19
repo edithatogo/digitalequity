@@ -176,3 +176,13 @@ scenario follows from this match.
 - [!] PR-2 retains 17 regional matches, including 12 one-sided bounds and
   five conflicts. No additional first public-service date or eligible
   untreated comparison emerged.
+
+### Jasper source comparison on 19 December 2026
+
+- [x] Check the [Wujal Wujal update](../../verification/track-12-20261219/service-windows/verification.json)
+  against the prior edition and the report's press source. The ABC account
+  shares the update's evidence. A later account of a working tower lacks
+  a matched site and radio generation. Telstra co-funded the field study.
+- [!] PR-3 still needs matched asset identities and independently
+  supported outage and recovery intervals. A temporary fibre repair
+  cannot date the return of mobile service.

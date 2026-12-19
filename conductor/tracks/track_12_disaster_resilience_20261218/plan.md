@@ -149,3 +149,19 @@ retrieval returned 403.
 - [!] The 67,885 residents counted in whole blocks with a paired centre
   do not establish where residents were inside each block. PR-3 still
   lacks individual exposure and linked service disruption observations.
+
+### Fixed and mobile service observations on 19 December 2026
+
+- [x] Match the [technical passages](../../verification/track-12-20261219/service-windows/verification.json)
+  in both updates. Separate the December 2023 event, temporary fibre
+  repair in March 2024, service reported during May 2024 fieldwork and
+  publication in May 2025.
+  Mobile service remained intermittent. No precise switch time is assigned.
+- [x] Replay the nine tests and the offline extraction on macOS and Linux.
+  Poppler produced identical results. MuPDF on macOS and PDFium on Linux
+  independently located all 29 passages. The strict Linux MuPDF check
+  failed on colour support and a damaged structure tree in the older
+  report. The [record](../../verification/continuation-20261219/native-replays.json)
+  retains that failure separately.
+- [!] PR-2 still lacks matched provider logs and the first and permanent
+  restoration times. PR-3 cannot infer continuity, exposure or reliability.

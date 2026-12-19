@@ -31,6 +31,7 @@ receipt. A catalogue entry alone is insufficient.
 - `INFRA_MBSP_R4`
 - `TCICA_CONNECTIVITY`
 - `QLD_LOCALITY_NAMES`
+- `MTDG_WUJAL_SERIES`
 
 ## Functional requirements
 

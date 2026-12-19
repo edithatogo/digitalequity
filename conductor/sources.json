@@ -3464,6 +3464,44 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "MTDG_WUJAL_SERIES",
+      "title": "Mapping the Digital Gap, Wujal Wujal community updates, fieldwork editions 2023 and 2024",
+      "url": "https://doi.org/10.60836/9rx0-y540",
+      "access": "Public research reports and terms reviewed offline",
+      "license": "CC BY 4.0 for the reports as credited. Exclude third-party material, accounts, photographs and maps from redistribution.",
+      "cadence": "Fieldwork editions. The May 2024 visit was reported in May 2025.",
+      "spatial_unit": "Published community service descriptions, without asset or subscriber identifiers",
+      "limitations": "The operator co-funded the study. The press citation and earlier update cannot corroborate first return, independent asset identity, outage coverage or sustained restoration.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check technical fixed and mobile milestones after Jasper, source lineage, funding and reported time precision.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-12",
+        "TRACK-08"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12",
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-12-PR-2",
+            "TRACK-12-PR-3",
+            "TRACK-08-PR-3"
+          ],
+          "use": "Check technical fixed and mobile milestones after Jasper, source lineage, funding and reported time precision.",
+          "limitations": "The operator co-funded the study. The press citation and earlier update cannot corroborate first return, independent asset identity, outage coverage or sustained restoration.",
+          "evidence_sha256": {
+            "verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb",
+            "verification/track-12-20261219/service-windows/verification.json": "eaaa21b8b496fa86947d0a657b5c9f6d2840d8bdbfa48fc24e59453f4b561852"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -3871,7 +3909,8 @@
         "QLD_JASPER_RECOVERY",
         "INFRA_MBSP_R4",
         "TCICA_CONNECTIVITY",
-        "QLD_LOCALITY_NAMES"
+        "QLD_LOCALITY_NAMES",
+        "MTDG_WUJAL_SERIES"
       ],
       "TRACK-09": [
         "SRC-G06-PHIDU",
@@ -3895,7 +3934,8 @@
         "QLD_JASPER_HIGHWAY",
         "ABS_ASGS2021",
         "ABS_COUNTS2021",
-        "ABS_LICENSE"
+        "ABS_LICENSE",
+        "MTDG_WUJAL_SERIES"
       ],
       "TRACK-13": [
         "BITRE_HEAVY_SPEEDS",
@@ -3929,7 +3969,8 @@
       "PBS_APPROVALS_2025",
       "RTR_MOBILE_AGGREGATES",
       "AUDIT_PLANNED_ROADS",
-      "HWD_GP_CALENDAR"
+      "HWD_GP_CALENDAR",
+      "MTDG_WUJAL_SERIES"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

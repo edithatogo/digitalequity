@@ -143,14 +143,32 @@ class PublicReceiptTests(unittest.TestCase):
         ledger = json.loads((root / "continuation-20261219/native-replays.json").read_bytes())
         entries = ledger["additional_reviews"]
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
-                                        "mobile_aggregates", "audit_roads", "gp_headcounts"})
+                                        "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
                 self.assertIn(entry["receipt"], ledger["reviewed_inputs"])
                 source = json.loads((BASE.parent / entry["receipt"]).read_bytes())
-                self.check_files(BASE.parent, source["code_sha256"] | entry["integrated_dependencies"])
+                bindings = source["sha256"] if key == "service_windows" else source["code_sha256"]
+                revisions = entry["integrated_dependencies"]
+                expected = {"tests/verify_rogs_gp.py", "tools/edition_bytes.py"} if key == "pharmacies" else set()
+                self.assertEqual(set(revisions), expected)
+                self.check_files(BASE.parent, bindings | revisions)
                 documents[key] = source
+        study = documents["service_windows"]
+        window = entries["service_windows"]
+        for platform in ("macos_sha256", "linux_sha256"):
+            self.assertEqual(window[platform], study["checks"]["identical_cli_output"]["sha256"])
+        self.assertEqual(window["readers"]["linux_pdfium"]["unique_spans"], {"prior": 3, "update": 26})
+        self.assertEqual(window["readers"]["linux_mupdf"]["result"], "failed")
+        limits = study["scope_limits"]
+        self.assertEqual(limits["matching"], "report_labels_only")
+        self.assertEqual(limits["empirical_validation"], "blocked")
+        self.assertTrue({"asset_id", "independent_operator_log", "first_return", "permanent_repair",
+                         "continuous_service", "interruption_duration", "reliability",
+                         "exposure"}.issubset(limits["unverified"]))
+        for key in ("scientific_acceptance", "release_authorised"):
+            self.assertIs(limits[key], False)
         gp = documents["gp_headcounts"]
         for platform in ("macos_sha256", "linux_sha256"):
             self.assertEqual(entries["gp_headcounts"][platform], gp["fresh_outputs_sha256"])

@@ -33,7 +33,8 @@
     "QLD_JASPER_HIGHWAY",
     "ABS_ASGS2021",
     "ABS_COUNTS2021",
-    "ABS_LICENSE"
+    "ABS_LICENSE",
+    "MTDG_WUJAL_SERIES"
   ],
   "follow_on_ids": [
     "T03: vehicle-km denominators and corridor sensitivity",
@@ -62,7 +63,7 @@
     "TRACK-12-PR-3"
   ],
   "remaining_work": [
-    "PR-2 needs dated closure segments, compatible asset or incident identities, observation coverage, provider recovery intervals and power or backhaul evidence.",
+    "PR-2 needs dated closure segments, compatible asset or incident identities, observation coverage, provider recovery intervals and power or backhaul evidence. The Jasper field report gives service milestones only. Seek dated provider logs and asset identities before inferring first return or continuity.",
     "PR-3 now has complete whole-block accounting. Service continuity still requires time-resolved population and travel support, unknown island status and linked PR-2 observations."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",

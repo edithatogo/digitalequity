@@ -129,7 +129,9 @@
     "conductor/verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f",
     "conductor/verification/track-07-20261219/routes/sources.json": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57",
     "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
-    "conductor/verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419"
+    "conductor/verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
+    "conductor/verification/track-12-20261219/service-windows/verification.json": "eaaa21b8b496fa86947d0a657b5c9f6d2840d8bdbfa48fc24e59453f4b561852",
+    "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb"
   },
   "separate_checks": {
     "schools": {
@@ -254,8 +256,57 @@
       ],
       "independent_reader": "Checked workbook XML and relationships without Excel or openpyxl. Reconciled Table 10A.8 M5:U5 to CSV line 1172 including blank Other, National - Providers F11 and eight HWD F12 single-state cells. No formula or cached substitution at these positions.",
       "decision": "The 2024 national count agrees across releases. The two state conventions and discrepancies differ. Neither spreadsheet provides an independent correction or verifies clinical capacity."
+    },
+    "service_windows": {
+      "receipt": "conductor/verification/track-12-20261219/service-windows/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "8ddc74bbf1de17773283c202422309e7e6b2edb559fbfe95bded0cb24bf4cd5b",
+      "linux_sha256": "8ddc74bbf1de17773283c202422309e7e6b2edb559fbfe95bded0cb24bf4cd5b",
+      "sources_matched": 3,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T04:56:31.085163+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "b9d479ff93bfb5555fe9447c5e232a6484c8c0ad",
+          "integrated_revision": "02ca12c0c99a4d652f7d48a9832b767f1ed407c0",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "b59c6d2ff3e9a9c46d95d8d89589a141ad3e75a5",
+          "integrated_revision": "0295d72536581163269b64822b505b7e04b88d83",
+          "identical_changed_files": 1
+        }
+      ],
+      "readers": {
+        "macos_mupdf": {
+          "result": "pass",
+          "version": "1.24.9",
+          "unique_spans": 29
+        },
+        "linux_mupdf": {
+          "result": "failed",
+          "version": "1.27.0",
+          "diagnosis": "The package lacks ICC support. A separate text-only diagnostic still reports structure tree errors on the 2023 update. The strict check rejects stderr."
+        },
+        "linux_pdfium": {
+          "result": "pass",
+          "unique_spans": {
+            "prior": 3,
+            "update": 26
+          },
+          "version": "159.0.8149.0@sourcebuild-toolchained",
+          "pypdfium2": "5.15.2",
+          "replay": "Check each source digest, then use PdfDocument on the original bytes. Read each specified page with get_text_bounded(), normalise NFKC and remove whitespace. Count each Poppler excerpt exactly once without using token offsets in PDFium.",
+          "driver_sha256": "f151c2fbab268b065de3aec535be2e1c1fa58c1f3186961b48b5a3932cfdd64b"
+        },
+        "poppler": {
+          "Darwin-arm64": "26.12.0",
+          "Linux-x86_64": "26.01.0"
+        }
+      },
+      "decision": "The report series describes temporary repair and subsequent service. Its operator co-funder and cited press account do not establish independent restoration times or asset-level continuity."
     }
   },
-  "additional_review_utc": "2026-12-19T04:16:33.433497+00:00",
-  "additional_tree_revision": "a0a1647dce386be5cf8f44f43304e7c20505c2d6"
+  "additional_review_utc": "2026-12-19T04:56:31.182612+00:00",
+  "additional_tree_revision": "0295d72536581163269b64822b505b7e04b88d83"
 }

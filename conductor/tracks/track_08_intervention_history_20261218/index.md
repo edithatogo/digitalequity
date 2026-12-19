@@ -9,3 +9,4 @@
 - [Integration and review checks](../../verification/continuation-20261219/evidence-review.json)
 - [Jasper recovery evidence](../../verification/track-12-20261219/restoration/README.md)
 - [Additional locality checks](../../verification/track-08-20261219/identity/qualification.json)
+- [Jasper service milestones](../../verification/track-12-20261219/service-windows/verification.json)

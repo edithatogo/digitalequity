@@ -461,7 +461,8 @@
         "QLD_JASPER_RECOVERY",
         "INFRA_MBSP_R4",
         "TCICA_CONNECTIVITY",
-        "QLD_LOCALITY_NAMES"
+        "QLD_LOCALITY_NAMES",
+        "MTDG_WUJAL_SERIES"
       ],
       "depends_on": [
         "TRACK-00",
@@ -630,7 +631,8 @@
         "QLD_JASPER_HIGHWAY",
         "ABS_ASGS2021",
         "ABS_COUNTS2021",
-        "ABS_LICENSE"
+        "ABS_LICENSE",
+        "MTDG_WUJAL_SERIES"
       ],
       "depends_on": [
         "TRACK-03",
@@ -1755,7 +1757,8 @@
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
         "FNQROC_MOBILE_2019",
-        "QLD_JASPER_RECOVERY"
+        "QLD_JASPER_RECOVERY",
+        "MTDG_WUJAL_SERIES"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
@@ -2061,7 +2064,8 @@
         "QLD_EMERGENCY_FACILITIES",
         "QLD_JASPER_RECOVERY",
         "QLD_TRAFFIC_CENSUS",
-        "QLD_JASPER_HIGHWAY"
+        "QLD_JASPER_HIGHWAY",
+        "MTDG_WUJAL_SERIES"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
@@ -2091,7 +2095,8 @@
         "ABS_ASGS2021",
         "ABS_COUNTS2021",
         "ABS_LICENSE",
-        "CEMS_GFM_3_1"
+        "CEMS_GFM_3_1",
+        "MTDG_WUJAL_SERIES"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",

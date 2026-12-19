@@ -27,7 +27,8 @@
     "QLD_JASPER_RECOVERY",
     "INFRA_MBSP_R4",
     "TCICA_CONNECTIVITY",
-    "QLD_LOCALITY_NAMES"
+    "QLD_LOCALITY_NAMES",
+    "MTDG_WUJAL_SERIES"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -53,7 +54,7 @@
   ],
   "remaining_work": [
     "Confirm 13 regional identities and validate first-service intervals. Keep five timing conflicts explicit. The 19 documented on-air dates are outside the regional selection. A programme withdrawal does not demonstrate service reversal.",
-    "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
+    "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview. The Jasper field report gives service milestones only. Seek dated provider logs and asset identities before inferring first return or continuity."
   ],
   "verification_directory": "verification/track-08-20261218/",
   "source_review": "verification/track-08-20261219/",

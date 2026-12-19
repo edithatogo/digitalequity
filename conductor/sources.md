@@ -1,6 +1,6 @@
 # Source register
 
-**126 source, policy, specification and method references.** The architecture
+**127 source, policy, specification and method references.** The architecture
 register was established on 14 December 2026. The Track 00/01 historical
 baseline is **14 direct input files across ten source families**: 13 inputs
 from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That
@@ -2536,3 +2536,16 @@ The national 2024 value agrees with the Report on Government Services.
 The sources share Medicare data and differ in the treatment of territory
 and multiple-state records. The one-person difference remains unresolved.
 Only the check results are retained. No workforce estimates are released.
+
+## MTDG_WUJAL_SERIES — Wujal Wujal service observations
+
+[Report series](https://doi.org/10.60836/9rx0-y540)
+· [Page and source references](./verification/track-12-20261219/service-windows/source-lock.json)
+· [Reader checks](./verification/continuation-20261219/native-replays.json)
+
+The May 2025 publication describes a May 2024 visit. The earlier update
+provides radio context. The programme received support from Telstra and
+the Australian Research Council. The press account cited by the
+report cannot corroborate it independently. The technical observations
+identify neither a unique asset nor a continuous operating interval.
+The reports carry CC BY 4.0. Preserve the credits and third-party rights.
