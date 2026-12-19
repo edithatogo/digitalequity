@@ -4,6 +4,8 @@
 from copy import deepcopy
 import hashlib
 import io
+from pathlib import Path
+import tempfile
 import unittest
 import zipfile
 
@@ -40,6 +42,27 @@ class ReconciliationTests(unittest.TestCase):
                 row["line_coverage"] = cases
                 self.rust["files"] = deepcopy(self.report["files"])
                 self.check()
+
+    def test_impossible_native_summary_bounds_are_rejected(self):
+        for fragment in (b"LF:0\nLH:0", b"LF:10000\nLH:1", b"LF:3\nLH:4"):
+            raw = self.raw.replace(b"LF:3\nLH:2", fragment)
+            with self.subTest(fragment=fragment), self.assertRaises(ValueError):
+                coverage.compare(self.sha, raw, self.public, self.rust, self.source)
+
+    def test_same_states_do_not_establish_the_requested_flag(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "provider.json"
+            filtered = b'{"lines":2,"diff":0}'
+            expected = hashlib.sha256(filtered).hexdigest()
+            path.write_bytes(filtered)
+            self.assertEqual(coverage.report(path, expected)["lines"], 2)
+            path.write_bytes(b'{"lines":2,"diff":[]}')
+            with self.assertRaises(ValueError):
+                coverage.report(path, expected)
+            duplicate = b'{"lines":2,"lines":2}'
+            path.write_bytes(duplicate)
+            with self.assertRaises(ValueError):
+                coverage.report(path, hashlib.sha256(duplicate).hexdigest())
 
     def test_original_provider_prefix_is_evidence_of_failure(self):
         self.report["files"][0]["name"] = "digitalequity/src/example.rs"

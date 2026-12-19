@@ -18,6 +18,7 @@ import zipfile
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.edition_bytes import read_edition
 from tools.source_readiness import strict_json
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +33,17 @@ def require(valid, reason):
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
+
+
+def report(path, digest):
+    """Bind bytes to a separately retained query receipt before decoding."""
+    raw = read_edition(path, path.stat().st_size, digest)
+
+    class Snapshot:
+        def read_text(self):
+            return raw.decode("utf-8")
+
+    return strict_json(Snapshot())
 
 
 def read_artifact(blob, digest):
@@ -73,6 +85,7 @@ def native_states(raw, sources):
             states[name], counts = {}, {}
         elif line == "end_of_record":
             require(name is not None and states[name] and set(counts) == {"LF", "LH"}
+                    and 0 < counts["LF"] <= sources[name][1]
                     and 0 <= counts["LH"] <= counts["LF"], "incomplete native record")
             for field in summary:
                 summary[field] += counts[field]
@@ -142,6 +155,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--revision", required=True)
     parser.add_argument("--artifact-sha256", required=True)
+    parser.add_argument("--commit-sha256", required=True, help="digest of the exact commit response")
+    parser.add_argument("--rust-sha256", required=True, help="digest from the sha=…&flag=rust request")
     parser.add_argument("--artifact", required=True, type=Path)
     parser.add_argument("--commit-report", required=True, type=Path)
     parser.add_argument("--rust-report", required=True, type=Path)
@@ -151,8 +166,10 @@ def main():
             require(not path.is_symlink() and path.is_file() and path.stat().st_size <= 32_000_000,
                     "expected regular evidence files under 32 MB")
         raw = read_artifact(args.artifact.read_bytes(), args.artifact_sha256)
-        result = compare(args.revision, raw, strict_json(args.commit_report),
-                         strict_json(args.rust_report), source_bounds(args.revision))
+        result = compare(args.revision, raw, report(args.commit_report, args.commit_sha256),
+                         report(args.rust_report, args.rust_sha256), source_bounds(args.revision))
+        result.update(commit_report_sha256=args.commit_sha256, rust_report_sha256=args.rust_sha256,
+                      artifact_sha256=args.artifact_sha256)
     except (OSError, ValueError, KeyError, TypeError, AttributeError, RuntimeError,
             subprocess.SubprocessError, zipfile.BadZipFile) as exc:
         parser.error(f"coverage comparison failed ({type(exc).__name__})")
