@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """Synthetic school labels, education points and deliberately ambiguous programme lists."""
+from copy import deepcopy
 from dataclasses import replace
 from pathlib import Path
 import sys
@@ -101,7 +102,8 @@ class Programme(unittest.TestCase):
         self.assertEqual(reviewed["name_only_sha256"], mistaken["name_only_sha256"])
         self.assertNotEqual(reviewed["assignments_sha256"], mistaken["assignments_sha256"])
         with patch.object(care, "REVIEWED_SHA", reviewed["name_only_sha256"]), \
-                patch.object(care, "CAMPUS_SHA", reviewed["assignments_sha256"]):
+                patch.object(care, "CAMPUS_SHA", reviewed["assignments_sha256"]), \
+                patch.object(care, "DISPOSITIONS_SHA", reviewed["dispositions_sha256"]):
             care.verify_matches(reviewed)
             with self.assertRaises(ValueError):
                 care.verify_matches(mistaken)
@@ -120,6 +122,56 @@ class Programme(unittest.TestCase):
         self.assertEqual(report["all"]["matched_centres"], 0)
         self.assertEqual(report["all"]["unmatched"], 0)
         self.assertEqual(report["far_north_queensland_education_region"], report["all"])
+
+    def test_no_exact_label_cannot_conflate_disputed_and_absent_candidates(self):
+        school = care.School("secondary", care.FNQ, "Example P–12 State School", False)
+        east = care.Site("primary", "0008", "Example SS - Junior Campus", (145, -17))
+        west = care.Site("senior", "A009", "Example SS - Senior Campus", (145, -18))
+        reviewed = care.reconcile([school], [east, west])
+        with patch.object(care, "campus_family", side_effect=lambda key: key.split(" - ")[0]):
+            missing = care.reconcile([school], [east, west])
+        self.assertEqual(missing["all"]["unmatched"], 1)
+        swapped = care.reconcile([school], [east, replace(west, code="B020")])
+        reordered = care.reconcile([school], [west, east, replace(west, layer="junior")])
+        self.assertEqual(reviewed["dispositions_sha256"], reordered["dispositions_sha256"])
+        with patch.object(care, "REVIEWED_SHA", reviewed["name_only_sha256"]), \
+                patch.object(care, "CAMPUS_SHA", reviewed["assignments_sha256"]), \
+                patch.object(care, "DISPOSITIONS_SHA", reviewed["dispositions_sha256"]):
+            care.verify_matches(reviewed)
+            for altered in (missing, swapped):
+                self.assertEqual(altered["assignments_sha256"], reviewed["assignments_sha256"])
+                self.assertEqual(altered["name_only_sha256"], reviewed["name_only_sha256"])
+                with self.assertRaises(ValueError):
+                    care.verify_matches(altered)
+
+    def test_rights_need_separate_review_bound_to_every_original(self):
+        lock = care.document(care.checked_read(care.LOCK, care.LOCK_SHA))
+        review = care.checked_read(care.REVIEW, care.REVIEW_SHA)
+        dossier = care.dossier(lock, review)
+        self.assertEqual(dossier["gates"]["analytical_rights"],
+                         {"status": "passed", "evidence_ids": ["review"]})
+        sources = dossier["source_lock"]["sources"]
+        self.assertEqual(len(sources), 11)
+        self.assertEqual(len(lock["sources"]), 10)
+        self.assertEqual(sources[-1]["sha256"], care.digest(review))
+        self.assertEqual(sources[-1]["id"], "review")
+        note = care.document(review)
+        self.assertEqual(note["source_sha256"], {i["id"]: i["sha256"] for i in lock["sources"]})
+        self.assertEqual(note["exclusions"], lock["exclusions"])
+        self.assertFalse(note["release_authorised"])
+        for group, source in (("department_pages", "terms"), ("geography", "geography")):
+            original_ids = {i["id"] for i in lock["sources"]
+                            if i["rights"]["terms_source_id"] == source}
+            self.assertEqual(note[group]["terms_source"], source)
+            self.assertEqual(set(note[group]["sources"]), original_ids - {source})
+        for entry in lock["sources"]:
+            changed = deepcopy(lock)
+            next(i for i in changed["sources"] if i["id"] == entry["id"])["sha256"] = "0" * 64
+            with self.subTest(source=entry["id"]), self.assertRaises(ValueError):
+                care.dossier(changed, review)
+        for altered in (b"{}", review + b" ", care.json_bytes(lock)):
+            with self.assertRaises(ValueError):
+                care.dossier(lock, altered)
 
     def test_provider_swap_changes_fingerprint_without_changing_totals(self):
         schools = care.parse_roster(ROSTER.encode())

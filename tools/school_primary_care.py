@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import re
 import sys
+import tempfile
 from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,9 +18,12 @@ from tools.intervention_history import _write_output, checked_read, digest, docu
 
 LOCK = ROOT / "conductor/verification/track-09-20261219/schools/source-lock.json"
 LOCK_SHA = "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c"
+REVIEW = LOCK.with_name("rights-review.json")
+REVIEW_SHA = "7a88c2ae57d5af9158e32f1aeafdd6d4892181d160682011833e7fff9d3a05b5"
 # Independently extracted programme, region, school, annotation and candidate centre tuples.
 REVIEWED_SHA = "c7227ab48347e0699b197a300dfdf5881968ece911fe05b924a9114330b7a594"
 CAMPUS_SHA = "f6bf82b9574d763705a410c4926d455f0f3aae0285d5142f773544fccae9f3bc"
+DISPOSITIONS_SHA = "f4b12ecb37b1824c8be3180ec5312278d70091ff1ad579e100cdcadffbb845b4"
 LAYERS = {"primary": 1033, "junior": 276, "senior": 229, "miscellaneous": 8, "special": 47}
 PROGRAMMES = {"GPs in State Schools Program": "secondary",
               "Health Practitioners in Primary Schools Program": "primary"}
@@ -160,13 +164,20 @@ def reconcile(schools, sites):
         label = key(site.name)
         exact[label].add(site.code)
         families[campus_family(label)].add(site.code)
-    rows, name_only = [], []
+    rows, name_only, dispositions = [], [], []
     for school in schools:
         label = key(school.name)
-        multiple = len(families[campus_family(label)]) > 1
+        candidates = sorted(families[campus_family(label)])
+        multiple = len(candidates) > 1
         candidate = next(iter(exact[label])) if len(exact[label]) == 1 else None
-        name_only.append([school.programme, school.region, school.name, school.nurse_note, candidate])
+        identity = [school.programme, school.region, school.name, school.nurse_note]
+        name_only.append([*identity, candidate])
         code = None if multiple else candidate
+        # Both a disputed campus and an absent match used to hash as null.
+        status = "single_centre" if code is not None else "unmatched"
+        if multiple:
+            status = "multiple_candidates"
+        dispositions.append([*identity, status, candidates])
         if code is not None:
             # For repeated candidates, require agreement at the reviewed
             # precision. Never select a point, average sites or infer a clinic.
@@ -179,6 +190,7 @@ def reconcile(schools, sites):
         "unique_name_candidates": sum(row[-1] is not None for row in name_only),
         "name_only_sha256": digest(json_bytes(sorted(name_only))),
         "assignments_sha256": digest(json_bytes(facts)),
+        "dispositions_sha256": digest(json_bytes(sorted(dispositions))),
         "site_points": sum(map(len, by_code.values())), "reference_centres": len(by_code),
         "all": counts(rows),
         "by_programme": {k: counts([v for v in rows if v[0].programme == k])
@@ -190,7 +202,8 @@ def reconcile(schools, sites):
 
 def verify_matches(result):
     # A clean name match can still have a second campus with its own centre code.
-    if result["name_only_sha256"] != REVIEWED_SHA or result["assignments_sha256"] != CAMPUS_SHA:
+    if (result["name_only_sha256"] != REVIEWED_SHA or result["assignments_sha256"] != CAMPUS_SHA
+            or result["dispositions_sha256"] != DISPOSITIONS_SHA):
         raise ValueError("published memberships, candidate identities or campus decisions differ")
 
 
@@ -203,6 +216,9 @@ def check_release(raw, entries):
             or b"Creative Commons Attribution 4.0 International licence" not in raw["terms"]):
         raise ValueError("unexpected programme date, funding scope or terms")
     data = document(raw["geography"])["result"]
+    if any(b"https://qed.qld.gov.au/copyright-statement" not in raw[k]
+           for k in ("roster", "primary_grant", "secondary_grant")):
+        raise ValueError("programme page lacks the reviewed terms reference")
     urls = [item["url"] for item in data["resources"] if "sites" in item["name"].lower()]
     if (data["license_title"] != "Creative Commons Attribution 4.0"
             or sorted(urls) != sorted(entries[k]["url"] for k in LAYERS)):
@@ -219,24 +235,55 @@ def check_release(raw, entries):
     return result
 
 
-def inspect(root):
-    lock = document(checked_read(LOCK, LOCK_SHA))
-    entries = {item["id"]: item for item in lock["sources"]}
+def dossier(lock, review):
+    """Require a separate assessment of all ten original editions and their terms."""
+    if digest(review) != REVIEW_SHA or digest(json_bytes(lock)) != LOCK_SHA:
+        raise ValueError("expected the reviewed rights note and source lock")
+    note = document(review)
+    sources = lock["sources"]
+    if (note["source_lock_sha256"] != LOCK_SHA
+            or note["source_sha256"] != {item["id"]: item["sha256"] for item in sources}
+            or note["analytical_rights"] != "permitted_for_specified_local_checks"):
+        raise ValueError("rights assessment does not cover these sources")
+    assessment = {
+        "id": "review", "path": REVIEW.name, "url": "local:" + REVIEW.name,
+        "bytes": len(review), "sha256": REVIEW_SHA, "reference_period": note["reviewed_utc"],
+        "native_support": note["scope"], "attribution": "Local school programme review",
+        "rights": {"license": "internal assessment", "local_research_use": "permitted",
+                   "terms_source_id": "review", "redistribution": "not_assessed"},
+    }
     gates = {k: {"status": "insufficient"} for k in (
         "identity", "currency", "capability", "completeness", "native_geography")}
-    gates["analytical_rights"] = {"status": "passed", "evidence_ids": ["geography"]}
-    decision = evaluate({
+    gates["analytical_rights"] = {"status": "passed", "evidence_ids": ["review"]}
+    return {
         "schema_version": "1.0.0", "candidate_id": "QLD_SCHOOL_PROGRAMMES_2026", "family": "gp",
         "scope": "School programme membership only. GP availability remains unverified.",
-        "gates": gates, "source_lock": lock, "data_source_id": "roster",
-    }, root)
+        "gates": gates, "source_lock": dict(lock, sources=[*sources, assessment]),
+        "data_source_id": "roster",
+    }
+
+
+def inspect(root):
+    lock = document(checked_read(LOCK, LOCK_SHA))
+    review = checked_read(REVIEW, REVIEW_SHA)
+    packet = dossier(lock, review)
+    entries = {item["id"]: item for item in lock["sources"]}
+    # The atlas verifier requires one root. Stage only the checked bytes and
+    # local review in private temporary storage. Keep publisher files untouched.
+    with tempfile.TemporaryDirectory() as folder:
+        snapshot = Path(folder)
+        for source in entries.values():
+            original = checked_read(root / source["path"], source["sha256"])
+            (snapshot / source["path"]).write_bytes(original)
+        (snapshot / REVIEW.name).write_bytes(review)
+        decision = evaluate(packet, snapshot)
     if decision["status"] != "blocked" or decision["source_admitted"]:
         raise ValueError("programme membership cannot admit GP facilities")
-    # The dossier checks paths, lengths, rights and hashes. Verify the bytes
-    # passed into each parser as well, to reject a changed file after that check.
+    # Refuse a source replaced during the dossier check. Parse only these bytes.
     raw = {k: checked_read(root / v["path"], v["sha256"]) for k, v in entries.items()}
     return {
-        "schema": "digitalequity.school-programmes.v1", "source_lock_sha256": LOCK_SHA,
+        "schema": "digitalequity.school-programmes.v2", "source_lock_sha256": LOCK_SHA,
+        "rights_review_sha256": REVIEW_SHA, "dossier_sha256": digest(json_bytes(packet)),
         "attribution": entries["roster"]["attribution"], "decision": decision,
         "roster_updated": "2026-04-01", "education_site_vintage": 2026,
         "eligible_population": "students at participating schools",

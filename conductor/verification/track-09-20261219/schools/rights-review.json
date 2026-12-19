@@ -1,0 +1,46 @@
+{
+  "schema": "digitalequity.school-rights-review.v1",
+  "reviewed_utc": "2026-12-19",
+  "scope": "Local programme membership and school centre metadata only. No GP facility admission or redistribution authority.",
+  "source_lock_sha256": "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c",
+  "source_sha256": {
+    "roster": "5bef047f11631e64e3e01de5fcca577ca1596f7f27a946f3f5d32d41fb9f49a5",
+    "secondary_grant": "978dcfc8e33ba89e0e0f0bebdcea7ba5704423fa696b28fdcf13e4c8e81dd89c",
+    "primary_grant": "9eda21d74a0f1bed01df2cd2b9a5701593444c73725845d9681620defae3d5bf",
+    "terms": "ff492875c379282744a8d5f0774c66d8ed00325acd079e5e054153afac25c501",
+    "geography": "47163396dba2a1b7b74eba687ddae98bed2ee4670463df3922a6bc091e9b9bf3",
+    "primary": "f5984d69ef4233f8f984cb9a082a24a4abebe14566abf3bb600aa2fa76326313",
+    "junior": "df8ad8dbcee8e466822d4020b642eca1baefca66cc0ea63aabb6943f696e0f7f",
+    "senior": "6d807f79993629c257f76419c47a0d7751ea74519ee156b08a7509828f92d3a9",
+    "miscellaneous": "f539fb6306ffe43ad10ce928a79247260c59b177a564feddb77532e7db8bee69",
+    "special": "5f776c1e372bcb6dff88dbe989d022025ef9aa8f7029d3e1772a2c29ddaa4076"
+  },
+  "department_pages": {
+    "sources": [
+      "roster",
+      "primary_grant",
+      "secondary_grant"
+    ],
+    "terms_source": "terms",
+    "terms_url": "https://qed.qld.gov.au/copyright-statement",
+    "finding": "All three pages link to the Department of Education copyright statement. The 1 April roster and both 11 November funding descriptions use department-authored text for programme scope and counts. The 23 July 2025 statement applies CC BY 4.0 unless otherwise noted."
+  },
+  "geography": {
+    "sources": [
+      "primary",
+      "junior",
+      "senior",
+      "miscellaneous",
+      "special"
+    ],
+    "terms_source": "geography",
+    "catalogue_url": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+    "finding": "The Queensland open data catalogue explicitly licenses this release under CC BY 4.0. Only its five 2026 school site KML resources are checked for centre identity and coordinate consistency. No catchments or maps are reproduced."
+  },
+  "exclusions": "Logos, branding, trademarks, personal information, third-party material and separately licensed content. Keep the original copyright notice and attribution, link the licence and identify changes. No clearance to release conferred.",
+  "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+  "changes": "Normalise school labels, compare distinct centre codes across year levels and count group memberships. Keep campus uncertainty and provider annotations separate. No practitioner data used.",
+  "analytical_rights": "permitted_for_specified_local_checks",
+  "release_authorised": false
+}
