@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-19T03:56:42.320706+00:00",
+  "tree_revision": "bd738bcd125898747c68617e468b8b4dec7e76e6",
+  "scope": "Offline software and source checks only. The five replay reports cover observation support, not a regional impact or a calibrated model.",
+  "platforms": {
+    "Darwin-arm64": {
+      "python": "3.15.1",
+      "matched_wheel_versions": 12,
+      "GDAL": "3.12.2",
+      "PROJ": "9.8.1",
+      "sqlite": "3.53.1"
+    },
+    "Linux-x86_64": {
+      "python": "3.15.1",
+      "matched_wheel_versions": 12,
+      "GDAL": "3.12.2",
+      "PROJ": "9.8.1",
+      "sqlite": "3.53.1"
+    }
+  },
+  "linux_execution": "Ubuntu 26.04 x86_64 on Apple Container with Rosetta. This is distinct from a GitHub-hosted Linux build.",
+  "inputs": {
+    "locked_records": 103,
+    "distinct_paths": 98,
+    "distinct_sha256": 91,
+    "all_bytes_verified_in_both_input_directories": true
+  },
+  "shared_fixture_checks": 4,
+  "total_fixture_checks": 47,
+  "reports": {
+    "jasper_stage": {
+      "receipt": "conductor/verification/track-12-20261219/jasper_stage.json",
+      "replay_sha256": {
+        "Darwin-arm64": "4803f3eff0c527802c68cb827f3d673043276b0553a780cf30b3c5484a16f474",
+        "Linux-x86_64": "4803f3eff0c527802c68cb827f3d673043276b0553a780cf30b3c5484a16f474"
+      },
+      "native_passed": {
+        "Darwin-arm64": 2,
+        "Linux-x86_64": 2
+      },
+      "fixtures_passed": 7
+    },
+    "jasper_gfm": {
+      "receipt": "conductor/verification/track-12-20261219/jasper_gfm.json",
+      "replay_sha256": {
+        "Darwin-arm64": "2c6893111985343e06ef77d23881803f5cfb7fa8202848277d5081aa72e838c2",
+        "Linux-x86_64": "2c6893111985343e06ef77d23881803f5cfb7fa8202848277d5081aa72e838c2"
+      },
+      "native_passed": {
+        "Darwin-arm64": 1,
+        "Linux-x86_64": 1
+      },
+      "fixtures_passed": 6
+    },
+    "fnq_traffic": {
+      "receipt": "conductor/verification/track-12-20261219/fnq_traffic.json",
+      "replay_sha256": {
+        "Darwin-arm64": "9003ae1c612bae90f26fbec367fbf26fd124acf2154f00f21ee51e0f340816f5",
+        "Linux-x86_64": "9003ae1c612bae90f26fbec367fbf26fd124acf2154f00f21ee51e0f340816f5"
+      },
+      "native_passed": {
+        "Darwin-arm64": 1,
+        "Linux-x86_64": 1
+      },
+      "fixtures_passed": 10
+    },
+    "coastal_support": {
+      "receipt": "conductor/verification/track-12-20261219/coastal_support.json",
+      "replay_sha256": {
+        "Darwin-arm64": "78a3b31fba075d18b0d27c35952ba07dfa2dda7521a3fa4d51c4b3d314bb8013",
+        "Linux-x86_64": "78a3b31fba075d18b0d27c35952ba07dfa2dda7521a3fa4d51c4b3d314bb8013"
+      },
+      "native_passed": {
+        "Darwin-arm64": 2,
+        "Linux-x86_64": 2
+      },
+      "fixtures_passed": 13
+    },
+    "bitre_support": {
+      "receipt": "conductor/verification/track-13-20261219/bitre/bitre_support.json",
+      "replay_sha256": {
+        "Darwin-arm64": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316",
+        "Linux-x86_64": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316"
+      },
+      "native_passed": {
+        "Darwin-arm64": 1,
+        "Linux-x86_64": 1
+      },
+      "fixtures_passed": 7
+    }
+  },
+  "reviewed_inputs": {
+    "requirements-description.txt": "120769144a4f4e08a91fef49f7b93083b7d694489ada78f3723925aa2eeaa079",
+    "requirements-hazards.txt": "32bb2eb0f0dfd8b7e588b9a496f737c5136f9bceab7ff694ec1a66f382ea0589",
+    "conductor/verification/track-12-20261219/census-lock.json": "eb01776146ab6de11d6bd624e41010f5c2bb1686882a02825a7773eb321588c6",
+    "conductor/verification/track-12-20261219/coast-lock.json": "d47bb8b53e5f9467d67f5392d6d61b90fcd4e5f85e56deb6121bf7463573760f",
+    "conductor/verification/track-12-20261219/gfm-lock.json": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021",
+    "conductor/verification/track-12-20261219/hydro-lock.json": "988f160ab2e4b041ca4a6d53c5cf9044ffc630291fa8785823b951f033b491e9",
+    "conductor/verification/track-12-20261219/notice-lock.json": "8397dcc09a8aa7100eee6db590585f7448e1b2d2836de51cee434a762f48170f",
+    "conductor/verification/track-13-20261219/bitre/bitre-lock.json": "83b242a549ae539c3276856cac50fe0b7e159da937414b568b780fa9df30c574",
+    "conductor/verification/track-12-20261219/jasper_stage.json": "eceec100f330513ab5c4f348847a62646fb0c3225d59764bde7c9845fc8b1250",
+    "conductor/verification/track-12-20261219/jasper_gfm.json": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
+    "conductor/verification/track-12-20261219/fnq_traffic.json": "1941a7aaf6639f233d54da1bef20f28c2332ac54eee787f1198c1064d509512c",
+    "conductor/verification/track-12-20261219/coastal_support.json": "098f0fb0d1f7d097a3df787b4e0d2180b10b91452d5403f2eb7edd6727f61a19",
+    "conductor/verification/track-13-20261219/bitre/bitre_support.json": "c04ac0d5d91f9cba469b668544159f6f627c9b9c4a9d90d6a2c82b057cd2b0a4",
+    "conductor/verification/track-09-20261219/schools/execution.json": "a4ac136a7ab0bb2d31040d358b8d67220fccda99a7ea443219ae55d141d87d4e",
+    "conductor/verification/track-09-20261219/schools/execution-v1.json": "1e0331dc9b51959e848f286e17857207c6d7d93df821cd708b777513f714e3cb",
+    "conductor/verification/track-09-20261219/schools/rights-review.json": "7a88c2ae57d5af9158e32f1aeafdd6d4892181d160682011833e7fff9d3a05b5",
+    "conductor/verification/track-09-20261219/schools/source-lock.json": "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c",
+    "conductor/verification/track-12-20261219/restoration/qualification.json": "f75d52f02452d98ddea00a9a5f810882c8508b6f5ea4ebc625af5cffecdd816f",
+    "conductor/verification/track-12-20261219/restoration/restoration-lock.json": "63dcc013f7f37208c27ff035f265fe6d8a27d2d3f8cd4ff31a0797b03e231461",
+    "conductor/verification/track-12-20261219/restoration/excluded.json": "8218f073cdc620b1d370f27b973860a8799897462ec91462ec3fd6c4b96dd451",
+    "conductor/verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6",
+    "conductor/verification/track-13-20261219/bitre/weekday-exclusion.json": "a784ceb807ee71b91f744377bf4b7765666f27779a04b99aa2fd9d6d955dd911",
+    "tests/test_public_area_snapshots.py": "5fd6abdadaf389dbe0a700488e6bb2610616570530dc069533e33aed4499d91c",
+    "conductor/verification/track-12-20261219/coast-protocol.json": "cfed63138e6e36e0ef3a995c047add42386c020afe4e698e7d7a271903d476ef",
+    "conductor/verification/track-12-20261219/gfm-protocol.json": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
+    "conductor/verification/track-12-20261219/protocol.json": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7"
+  },
+  "separate_checks": {
+    "schools": {
+      "report_sha256": "84dc68d8b00daeb72265c2d53fc45fbfa318ae99050b7eec19f7cef0d5d04ce8",
+      "source_files": 10,
+      "passed": 13,
+      "provider_capacity_admitted": false
+    },
+    "disruption": {
+      "report_sha256": "1ac65e001768e5b91912019c020d33964a3b5547eff4d4b92e1a4f7531f72570",
+      "passed": 12,
+      "native": 2,
+      "negative_cli": 3,
+      "conditions": "Retained QRA draft, Poppler on macOS. No mobile recovery interval or site counts."
+    },
+    "cairns_surveys": {
+      "report_sha256": "b602d42927e70fd9e9d88b7ef23ef3cc4a1e2bd047b905eb62e329c08a9313d2",
+      "conditions": "Linux structural checks only. No observed reference journeys admitted."
+    }
+  },
+  "scientific_acceptance": false,
+  "release_authorised": false
+}

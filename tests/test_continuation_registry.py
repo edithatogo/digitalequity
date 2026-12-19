@@ -106,3 +106,51 @@ class PublicReceiptTests(unittest.TestCase):
                     inputs = original["source_and_tests_sha256"]
                     self.check_files(path.parent, original["artifact_sha256"])
                 self.check_files(BASE.parent, inputs)
+
+    def test_native_replays_bind_the_code_and_preserve_missing_evidence(self):
+        folder = BASE / "verification"
+        ledger = json.loads((folder / "continuation-20261219/native-replays.json").read_bytes())
+        self.check_files(BASE.parent, ledger["reviewed_inputs"])
+        platforms = {"Darwin-arm64", "Linux-x86_64"}
+        self.assertEqual(set(ledger["platforms"]), platforms)
+        self.assertEqual(set(ledger["reports"]), {
+            "jasper_gfm", "jasper_stage", "coastal_support", "fnq_traffic", "bitre_support"
+        })
+        for name, result in ledger["reports"].items():
+            with self.subTest(dataset=name):
+                target = BASE.parent / result["receipt"]
+                self.assertIn(result["receipt"], ledger["reviewed_inputs"])
+                snapshot = json.loads(target.read_bytes())
+                self.check_files(BASE.parent, snapshot["code_sha256"])
+                self.assertEqual(result["replay_sha256"], dict.fromkeys(platforms, snapshot["output_sha256"]))
+                self.assertEqual(result["native_passed"], dict.fromkeys(platforms, snapshot["tests"][1]["passed"]))
+        qra = json.loads((folder / "track-12-20261219/restoration/qualification.json").read_bytes())
+        self.check_files(BASE.parent, qra["code_sha256"])
+        facts = qra["evidence"]
+        self.assertIsNone(facts["landsat_comparison_window"]["comparison_outages"])
+        self.assertFalse(facts["scenario_validation_eligible"])
+        for key in ("telecom_restored_at", "person_hours", "population_denominator", "reliability"):
+            self.assertIsNone(facts[key])
+        survey = json.loads((folder / "track-13-20261219/cairns-surveys.json").read_bytes())
+        self.check_files(BASE.parent, survey["inputs_sha256"])
+        self.assertFalse(survey["decision"]["reference_trip_admitted"])
+        self.assertFalse(survey["decision"]["fit_authorised"])
+        self.assertIsNone(survey["decision"]["validated_score"])
+        excluded = json.loads((folder / "track-13-20261219/bitre/weekday-exclusion.json").read_bytes())
+        self.assertEqual(excluded["weekday_rows_admitted"], 0)
+
+    def test_roster_review_binds_rights_and_retains_campus_holds(self):
+        folder = BASE / "verification/track-09-20261219/schools"
+        record = json.loads((folder / "execution.json").read_bytes())
+        self.check_files(BASE.parent, record["producer_sha256"])
+        self.check_files(folder, {"rights-review.json": record["rights_review_sha256"],
+                                  "source-lock.json": record["source_lock_sha256"],
+                                  "execution-v1.json": record["previous"]["sha256"]})
+        previous = json.loads((folder / "execution-v1.json").read_bytes())
+        self.assertEqual(record["selected_results"]["assignments_sha256"],
+                         previous["selected_results"]["assignments_sha256"])
+        for key in ("gp_count", "appointments"):
+            self.assertIsNone(record["selected_results"][key])
+        self.assertFalse(record["selected_results"]["clinic_locations_assigned"])
+        self.assertFalse(record["selected_results"]["release_authorised"])
+        self.assertRegex(record["selected_results"]["dispositions_sha256"], "^[a-f0-9]{64}$")

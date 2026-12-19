@@ -36,14 +36,23 @@ The [TMR census](https://www.data.qld.gov.au/dataset/traffic-census-for-the-quee
 Section 20A identifies the Captain Cook Highway between Cairns and Mossman. On [22 December 2023](https://statements.qld.gov.au/statements/99398) the State reported a 27 km closure between Buchan Point and Oak Beach. The notice also uses the spelling Buchans. The [10 January announcement](https://statements.qld.gov.au/statements/99463) was a forecast for different named limits. The [20 January update](https://statements.qld.gov.au/statements/99525) confirmed reopening with traffic controls. The records support named-road status. They leave exact times, chainages, annual-segment assignments and traffic lost unknown. [Road receipt](fnq_traffic.json), [census inventory](census-lock.json) and [notice inventory](notice-lock.json).
 
 ## Offline checks and attribution
-Run from the repository root with the qualified local Python 3.15.1 environment and `requirements-description.txt`. Set `INPUTS` to the directory holding the exact locked bytes. The gauge archive uses Deflate64. The local replay used `/usr/bin/unzip` with Deflate64 support and `/dev/fd`. Native compatibility elsewhere is unverified. The receipts contain the full commands, output digests and code fingerprints.
+Follow the [reader setup](../../../docs/verification.md#optional-hazard-and-travel-replay)
+with both hash-locked requirements files. Set `INPUTS` to the directory
+holding the exact locked bytes. The gauge archive needs Deflate64 support in
+`/usr/bin/unzip` and `/dev/fd`. The [integration checks](../continuation-20261219/native-replays.json)
+verified 103 entries at 98 distinct paths, covering 91 distinct byte
+sequences. The four readers below and the BITRE speed reader reproduced
+their expected output digests on macOS arm64 and Linux x86_64 under Rosetta.
+Each platform passed seven native checks. These runs use the same inputs.
+They provide a portability check and no independent scientific sample.
 
 ```sh
+test "$("$READER" --version)" = "Python 3.15.1" || exit 1
 for name in jasper_stage jasper_gfm coastal_support fnq_traffic
 do
-  .venv/bin/python -IB "tests/test_${name}.py" || exit 1
-  .venv/bin/python -IB "tools/${name}.py" --offline --source-root "$INPUTS" || exit 1
-  .venv/bin/python -IB "tests/native_${name}.py" --source-root "$INPUTS" || exit 1
+  "$READER" -IB "tests/test_${name}.py" || exit 1
+  "$READER" -IB "tools/${name}.py" --offline --source-root "$INPUTS" || exit 1
+  "$READER" -IB "tests/native_${name}.py" --source-root "$INPUTS" || exit 1
 done
 ```
 
