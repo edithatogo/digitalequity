@@ -9,10 +9,20 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+import sys
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
 
 import openpyxl
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.edition_bytes import read_edition
+
+# Frozen full outputs from the 19 December 2026 qualification, including refusal decisions.
+REPORTS = {
+    "qld": (268737, "5a18ac895cc09cae7c28642d3627577a70e58836419358535c75c207fcf2444b"),
+    "aust": (1845840, "2623c61ae3d5e57509c3e1dd9fb2f304199abac57f82f51ae29484c54e653daa"),
+}
 
 SOURCE = {
     "phidu-qld.xlsx": "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731",
@@ -112,18 +122,15 @@ def compare(book, profile, field, sheet, columns):
 
 
 def verify(root, scope, path, inventory):
-    raw = path.read_bytes()
+    raw = read_edition(path, *REPORTS[scope])
     result = json.loads(raw)
     profile = result["profiles"]
     name = f"phidu-{scope}.xlsx"
     check(result["scope"] == scope and result["workbook_sha256"] == SOURCE[name], "scope or hash")
     # The qualified Queensland output must be both present and the exact
     # regional input bound by the national replay.
-    regional = "5a18ac895cc09cae7c28642d3627577a70e58836419358535c75c207fcf2444b"
     if scope == "aust":
-        check(result["regional_sha256"] == regional, "national regional receipt differs")
-    else:
-        check(hashlib.sha256(raw).hexdigest() == regional, "regional replay differs")
+        check(result["regional_sha256"] == REPORTS["qld"][1], "national regional receipt differs")
     check(result["gates"]["workforce"]["status"] == "blocked", "unsupported workforce admission")
     check(result["release_authorised"] is False and result["facility_capacity"] is None
           and result["fte"] is None, "unsupported claim")

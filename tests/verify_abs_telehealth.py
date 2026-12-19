@@ -6,8 +6,15 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+import sys
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.edition_bytes import read_edition
+
+# Frozen full outputs from the 19 December 2026 qualification, including refusal decisions.
+REPORT = (30311, "c2109b8f5d0a98368da35f511bc74adf5956b92969d0500a88628478c71f463c")
 
 
 def check(condition, message):
@@ -15,7 +22,8 @@ def check(condition, message):
         raise ValueError(message)
 
 
-def verify(source, report):
+def verify(source, path):
+    report = json.loads(read_edition(path, *REPORT))
     data = source.read_bytes()
     check(hashlib.sha256(data).hexdigest() == "dbaa60be82a6961b47691a5eb079369bb89103e051bb21bfe84feca59306f5d4",
           "survey release changed")
@@ -35,6 +43,8 @@ def verify(source, report):
               and margin["stratum"] == " ".join(count[col+"6"].split()), "survey margin differs")
         check(col == margin["column"] and margin["total_persons_thousands"] == count[col+"16"]
               and margin["total_rse_percent"] == count[col+"45"], "denominator or uncertainty")
+        check(margin["rounded_zero_population_error"] is (count[col+"45"] == 0),
+              "population rounding flag differs")
         total["population_cells"] += 2
         for n, obs in enumerate(margin["observations"], 9):
             value, error = col + str(n), col + str(n+29)
@@ -45,6 +55,8 @@ def verify(source, report):
             check([obs[k] for k in ("persons_thousands", "estimate_rse_percent", "proportion_percent",
                                      "margin_95_percentage_points")] ==
                   [count[value], count[error], percent[value], percent[error]], "source cell differs")
+            check(obs["rounded_zero_error"] is (count[error] == 0 or percent[error] == 0),
+                  "estimate rounding flag differs")
             check(obs["estimate_quality"] in {"published", "use_with_caution"}, "unknown quality")
             if obs["estimate_quality"] == "use_with_caution":
                 flagged.add(value)
@@ -60,4 +72,4 @@ if __name__ == "__main__":
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    print(json.dumps(verify(args.source, json.loads(args.report.read_text())), indent=2))
+    print(json.dumps(verify(args.source, args.report), indent=2))

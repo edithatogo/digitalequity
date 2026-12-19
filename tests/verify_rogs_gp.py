@@ -7,8 +7,15 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+import sys
 import xml.etree.ElementTree as ET
 from zipfile import ZipFile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tools.edition_bytes import read_edition
+
+# Frozen full outputs from the 19 December 2026 qualification, including refusal decisions.
+REPORT = (17290, "aa72ca346b7ead4f9d7647cabfda2e2b841740b84768fed85e235e112467c449")
 
 
 def check(condition, message):
@@ -45,7 +52,8 @@ def compatible(fte, rate, erp, tenth=None):
               "incompatible rate")
 
 
-def verify(root, report):
+def verify(root, path):
+    report = json.loads(read_edition(path, *REPORT))
     state, ra, precise = sheets(root / "rogs.xlsx",
         "99c6ff08e0a48026b780370aa4d02a8edb36b1b11049dd6ce92087005481a36c", [9, 20, 63])
     pops, ra_pops = sheets(root / "rogs-erp.xlsx",
@@ -88,4 +96,4 @@ if __name__ == "__main__":
     parser.add_argument("--source-root", required=True, type=Path)
     parser.add_argument("--report", required=True, type=Path)
     args = parser.parse_args()
-    print(json.dumps(verify(args.source_root, json.loads(args.report.read_text())), indent=2))
+    print(json.dumps(verify(args.source_root, args.report), indent=2))
