@@ -159,3 +159,24 @@ class HistoricalEvidence(unittest.TestCase):
         for gate in ("resource_quantities", "unit_costs_and_price_year"):
             self.assertEqual(evidence[gate], "insufficient")
         self.assertEqual(evidence["identified_effects"], "missing")
+
+
+class ConcurrentServices(unittest.TestCase):
+    def test_publication_dates_cannot_time_local_services(self):
+        releases = {
+            "pharmacy-statement.html": b'{"datePublished": "2024-04-24T08:00:00.0000000Z"}',
+            "vecs-statement.html": b'{"datePublished": "2024-07-04T03:51:00.0000000Z"}',
+        }
+        context = study.service_context(releases)
+        for invalid in (b"{}", releases["pharmacy-statement.html"] * 2,
+                        b'{"datePublished": "2024-04-24T08:00:00"}'):
+            with self.assertRaises(ValueError):
+                study.service_context(dict(releases, **{"pharmacy-statement.html": invalid}))
+        self.assertEqual(context["pharmacy_pilot"]["publication_fy"], "2023-24")
+        self.assertTrue(context["pharmacy_pilot"]["publication_in_HPF76"])
+        self.assertEqual(context["virtual_emergency_care"]["publication_fy"], "2024-25")
+        self.assertFalse(context["virtual_emergency_care"]["publication_in_HPF76"])
+        for item in context.values():
+            self.assertIsNone(item["local_start"])
+            self.assertEqual(item["overlap_with_local_service_use"], "unknown")
+            self.assertFalse(item["exposure_assigned"])

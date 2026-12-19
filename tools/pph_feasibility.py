@@ -8,8 +8,9 @@ hospital series, assignment, causal effect, utility or programme valuation.
 
 import argparse
 from copy import deepcopy
-from datetime import date
+from datetime import datetime, timedelta, timezone, date
 from pathlib import Path
+import re
 import sys
 
 if __package__:
@@ -39,8 +40,32 @@ PINS = {
     "copyright.html": (111_559, "292fe28bec8158c1ab11d0056cb982f83b3a409a6f507f18bb5d726ffcbefff8"),
     "correspondence.csv": (21_955, "70b1df58c038531dea07996ddd2fc16e91596e0ffe988b44ad6bf23956118a70"),
     "abs2016.html": (145_131, "21394ed2d5c75490789294aa2b671a831fa90c90447ab8d66805c6f0e428bf9c"),
+    "pharmacy-statement.html": (46_580, "1b05d6d69ea29b26e871a6c3915ec34bbb1cdef416d4a1d2f2fff7c2c93774b9"),
+    "vecs-statement.html": (43_222, "561de6d59c535c0388ef06b04fdb4e82d185c319650381f03ea1039fdc999167"),
+    "qld-copyright.html": (183_865, "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73"),
     "abs-terms.html": (98_540, "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575"),
 }
+
+
+def service_context(originals):
+    """Screen publication dates only. No assumption of local commencement or absence."""
+    result = {}
+    for service, source in (
+        ("pharmacy_pilot", "pharmacy-statement.html"),
+        ("virtual_emergency_care", "vecs-statement.html"),
+    ):
+        times = re.findall(r'"datePublished"\s*:\s*"([^"]+)"', originals[source].decode("utf-8"))
+        if len(times) != 1 or not times[0].endswith("Z"):
+            raise ValueError("expected one UTC publication time in " + source)
+        published = datetime.fromisoformat(times[0]).astimezone(timezone(timedelta(hours=10))).date()
+        fy = study_calendar.financial_year(published.year - int(published.month < 7))
+        result[service] = {
+            "source": source, "publication_date": published.isoformat(), "publication_fy": fy,
+            "publication_in_HPF76": fy in pph_history.YEARS["HPF76"],
+            "local_start": None, "exposure_assigned": False,
+            "overlap_with_local_service_use": "unknown",
+        }
+    return result
 
 
 def prior_protocol():
@@ -92,6 +117,7 @@ def replay(root, current_archive):
         "count_calendar_by_release": support, "geography_2016_to_2021": correspondence,
         "same_code_year_comparisons": {f"{a}_{b}": pph_history.overlap(panels[a], panels[b])
                                        for a, b in (("HPF37", "HPF50"), ("HPF50", "HPF76"))},
+        "concurrent_service_review": service_context(originals),
         "historical_series_pooled": False, "exposure_assigned": False,
         "cost_evidence": pph_costs.describe_costs(costs, national),
         "study": readiness(prior_protocol()),
