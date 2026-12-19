@@ -156,3 +156,25 @@ class SiteOnAirReview(unittest.TestCase):
                                               (path, 5, "a"*64), (path, -1, sha)):
                 with self.assertRaises(ValueError):
                     obs.read_edition(source, size, fingerprint)
+
+
+class ExtractionDrift(unittest.TestCase):
+    def test_reassigned_row_names_preserve_counts_but_invalidate_review(self):
+        source = table()
+        swapped = source.replace("Fictional 0 ", "Fictional A ").replace("Fictional 1 ", "Fictional 0 ")
+        swapped = swapped.replace("Fictional A ", "Fictional 1 ")
+        self.assertEqual(len(obs.parse_table(swapped)), 30)
+        with patch.object(obs, "read_report", return_value=swapped), \
+                patch.object(obs.history, "verify_inventory") as inventory:
+            with self.assertRaisesRegex(ValueError, "reviewed observations"):
+                obs.replay(Path("synthetic"), "a" * 64, "b" * 64, False)
+            inventory.assert_not_called()
+
+    def test_changed_on_air_day_is_not_a_verified_review(self):
+        rendered = site_on_air_table().replace("1/6/2023", "2/6/2023", 1)
+        self.assertEqual(len(obs.parse_on_air(rendered)), 19)
+        with patch.object(obs.history, "checked_read"), patch.object(obs, "read_edition"), \
+                patch.object(obs.subprocess, "run") as command:
+            command.return_value.stdout = rendered.encode()
+            with self.assertRaisesRegex(ValueError, "reviewed observations"):
+                obs.on_air_review(Path("synthetic"), [])

@@ -25,6 +25,10 @@ else:
 
 REPORT_SHA = "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5"
 TERMS_SHA = "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff"
+# Pin the checked row identities as well as the source PDFs. An extractor
+# can move marks between columns or dates between rows without changing counts.
+REVIEWED_FNQ = "6755b3286841529861bffc47ee8891bc876cb73e7a5fab9812876a47cf4fffad"
+REVIEWED_ON_AIR = "3d0f25c3051a2a44dcdb01debccbf66967e5ab57af94bc8bb53515aeb64f30ae"
 FEATURES = {
     "fnq": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
     "national": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3",
@@ -42,6 +46,11 @@ class Observation:
     location: str
     carrier: str
     status: str
+
+
+def _check_observations(rows, expected):
+    if history.digest(history.json_bytes(rows)) != expected:
+        raise ValueError("PDF extraction differs from reviewed observations")
 
 
 def read_report(path: Path) -> str:
@@ -179,7 +188,7 @@ def parse_on_air(text: str) -> dict[tuple, dt.date]:
 
 def compare_on_air(claims: dict, inventory: list[dict]) -> dict:
     comparisons = Counter()
-    regional_matches = 0
+    regional_matches = qld_matches = 0
     for key, day in claims.items():
         candidates = [r for r in inventory
                       if (r["Round"], r["Location"], r["Grantee"], r["State"],
@@ -188,7 +197,9 @@ def compare_on_air(claims: dict, inventory: list[dict]) -> dict:
             comparisons["no_unique_identity"] += 1
             continue
         site = candidates[0]
-        regional_matches += int(site["State"] == "QLD" and site["LGA"] in history.FNQ_LGAS)
+        if site["State"] == "QLD":
+            qld_matches += 1
+            regional_matches += int(site["LGA"] in history.FNQ_LGAS)
         month = site["Completion_Date"]
         if _completion_relation(month) == "unknown":
             comparisons["unknown"] += 1
@@ -197,7 +208,8 @@ def compare_on_air(claims: dict, inventory: list[dict]) -> dict:
         else:
             comparisons["disagrees"] += 1
     return {"scope": "national_completed_block_only", "reported_on_air_days": len(claims),
-            "comparison": dict(comparisons), "regional_matches": regional_matches,
+            "comparison": dict(comparisons), "queensland_matches": qld_matches,
+            "regional_matches": regional_matches,
             "admitted_for_study": 0, "status": "review_only",
             "limitations": ["on_air_may_precede_testing_completion", "analytical_permission_unresolved",
                             "first_service_unverified", "incomplete_historical_window"]}
@@ -210,12 +222,16 @@ def on_air_review(root: Path, national_rows: list[dict]) -> dict:
                                "-l", "26", "-", "-"], input=raw, stdout=subprocess.PIPE,
                               timeout=30, check=True)
     claims = parse_on_air(rendered.stdout.decode("utf-8"))
+    _check_observations([list(key) + [day.isoformat()] for key, day in sorted(claims.items())],
+                        REVIEWED_ON_AIR)
     return {"report_sha256": FOI_SHA, "terms_sha256": FOI_TERMS_SHA,
+            "reviewed_days_sha256": REVIEWED_ON_AIR,
             **compare_on_air(claims, national_rows)}
 
 
 def replay(root: Path, regional_sha: str, national_sha: str, review_on_air: bool) -> tuple[dict, dict]:
     source = parse_table(read_report(root / "fnqroc.pdf"))
+    _check_observations([asdict(row) for row in source], REVIEWED_FNQ)
     regional = history.verify_inventory(root / "fnq", regional_sha)
     national = history.verify_inventory(root / "national", national_sha)
     expected = {"scope": "fnq", "record_count": regional["record_count"], "receipt_sha256": regional_sha}
@@ -238,6 +254,7 @@ def replay(root: Path, regional_sha: str, national_sha: str, review_on_air: bool
                           "fnq_receipt": regional_sha, "national_receipt": national_sha},
         "inventory_sizes": {"national": national["record_count"], "queensland": len(state_rows),
                             "regional": regional["record_count"]},
+        "reviewed_table_sha256": REVIEWED_FNQ,
         "observations_sha256": history.digest(history.json_bytes(payload)),
         **summary,
     }, payload
