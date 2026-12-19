@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "TRACK-09 PR 3. Offline consistency review only. Public retained editions. No admission, linking of geographic cells across publishers, or numeric export.",
+  "access": "public_download",
+  "verified_date": "2026-12-19",
+  "rights": {
+    "pc": {
+      "terms_source_id": "pc_terms",
+      "attribution": "Based on Steering Committee for the Review of Government Service Provision, Report on Government Services 2025 and 2026, Productivity Commission, Canberra. Commonwealth of Australia. Underlying Medicare statistics supplied by the Australian Government health department.",
+      "basis": "Local technical checks. CC BY 4.0 covers the report compilation subject to exclusions for third-party material and emblems. No rights assumed over unpublished Medicare inputs or separately supplied content.",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+      "redistribution": "not_assessed"
+    },
+    "hwd": {
+      "terms_source_id": "hwd_terms",
+      "attribution": "Australian Government Department of Health, Disability and Ageing, Health Workforce Data, General Practice Workforce providing Primary Care services in Australia.",
+      "basis": "Retain unaltered with notices for personal or internal use. Local reference checks in memory only. No general reuse licence assumed.",
+      "catalogue_url": "https://hwd.health.gov.au/resources/data/gp-primarycare.html",
+      "redistribution": "not_authorised"
+    }
+  },
+  "sources": {
+    "rogs_2026": {
+      "url": "https://assets.pc.gov.au/2026-01/rogs-2026-parte-section10-primary-and-community-health-data-tables_0.xlsx?VersionId=dhbsbDjTKGQMTdhUt6hXYhyRTwePk28I",
+      "path": "workforce/rogs.xlsx",
+      "sha256": "99c6ff08e0a48026b780370aa4d02a8edb36b1b11049dd6ce92087005481a36c",
+      "bytes": 1024226,
+      "rights_id": "pc",
+      "scope": "RoGS 2026 Part E section 10. Tables 10A.8, 10A.20 and 10A.21, 5 February 2026."
+    },
+    "pc_terms": {
+      "url": "https://www.pc.gov.au/copyright/",
+      "path": "workforce/rogs-terms.html",
+      "sha256": "4c870b960da87ceb842f22904ed87941077cf5313065a25a8ad21a69a29afd5a",
+      "bytes": 101734,
+      "rights_id": "pc",
+      "scope": "Productivity Commission copyright statement."
+    },
+    "pc_notes": {
+      "url": "https://assets.pc.gov.au/2026-02/rogs-2026-parte-overview-and-sections.pdf?VersionId=n1cjNpCZReupbaACsAvMC0.z6kNbwSlU",
+      "path": "workforce/rogs-health.pdf",
+      "sha256": "6160a310f7866362927b16515a9e653042661a902da87e34f4e2850d5edaaf5f",
+      "bytes": 9789409,
+      "rights_id": "pc",
+      "scope": "RoGS 2026 Part E, imprint and section 10 key terms."
+    },
+    "hwd_catalogue": {
+      "url": "https://hwd.health.gov.au/assets/js/hwd/pagecontent-flat.json",
+      "path": "workforce/catalogue.json",
+      "sha256": "6e73caa3b4f6d15f6c71354ef3dbd785b3082f70377f2f749d45d15d9c4ee37c",
+      "bytes": 211474,
+      "rights_id": "hwd",
+      "scope": "GP primary care catalogue entry, calendar workbook doc2, 18 December 2026."
+    },
+    "hwd_terms": {
+      "url": "https://hwd.health.gov.au/using-our-website/copyright.html",
+      "path": "workforce/copyright.html",
+      "sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d",
+      "bytes": 22182,
+      "rights_id": "hwd",
+      "scope": "HWD copyright statement."
+    },
+    "rogs_csv": {
+      "url": "https://assets.pc.gov.au/2026-01/rogs-2026-parte-section10-primary-and-community-health-dataset_0.csv?VersionId=skSVcIjTxjuNWGWtKhp75L9zKdEohB9W",
+      "path": "gp-reconcile/rogs-data.csv",
+      "sha256": "f15e3d7b8b0c1df7870b1d390f062823c20a1ea98e43fa1117c6d2529902f957",
+      "bytes": 3422482,
+      "rights_id": "pc",
+      "scope": "RoGS 2026 Part E section 10 CSV. Second rendering of the same publication."
+    },
+    "pc_page": {
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/health/primary-and-community-health/",
+      "path": "gp-reconcile/pc-now.html",
+      "sha256": "9f30fcdf6b2a72ca49753267f92725ec53010e59bda2cb9c2bdf0238ee02ae69",
+      "bytes": 401380,
+      "rights_id": "pc",
+      "scope": "RoGS primary and community health, 2026 release."
+    },
+    "pc_2025_archive": {
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/2025/data-downloads/",
+      "path": "gp-reconcile/pc25-archive.html",
+      "sha256": "8d932a744d8c42fe75382efd3dd28653fd3288a2e8202933954da436f4215d84",
+      "bytes": 174213,
+      "rights_id": "pc",
+      "scope": "RoGS 2025 historical data downloads."
+    },
+    "rogs_2025": {
+      "url": "https://assets.pc.gov.au/ongoing/report-on-government-services/2025/health/primary-and-community-health/rogs-2025-parte-section10-primary-and-community-health-data-tables.xlsx",
+      "path": "gp-reconcile/pc25-original.xlsx",
+      "sha256": "65ee26f7a28a558e5f0fbe418e2455d7fd4a95816a4c0a1e5c14d8bd0ed5f2f1",
+      "bytes": 927306,
+      "rights_id": "pc",
+      "scope": "RoGS 2025 Part E section 10. Selected overlap only, 2019 to 2023."
+    },
+    "pc_update": {
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/",
+      "path": "gp-reconcile/pc25-guide.html",
+      "sha256": "3bbb36467e8b4c25f0a0f87f22ab36cfc7910c29e6395a847b455382906b3b35",
+      "bytes": 323070,
+      "rights_id": "pc",
+      "scope": "RoGS release and update page as retained, no correction inferred from silence."
+    },
+    "hwd_calendar": {
+      "url": "https://hwd.health.gov.au/resources/data/dataset-gp-calendar-years-2020-to-2025.xlsx",
+      "path": "gp-reconcile/dataset-gp-calendar-years-2020-to-2025.xlsx",
+      "sha256": "f5d23830f72ee5a8abe66e8a2153321026052614cdb615d8fe82d831ba636c0a",
+      "bytes": 505710,
+      "rights_id": "hwd",
+      "scope": "GP workforce calendar 2020 to 2025. Reference check only, separate service geography."
+    },
+    "hwd_method": {
+      "url": "https://hwd.health.gov.au/resources/information/methods-number-of-gps.pdf",
+      "path": "gp-reconcile/methods-number-of-gps.pdf",
+      "sha256": "9b73f157f3f47e884219a974bef8aae7c86cd5f52a8f42cb39c5969d5e356011",
+      "bytes": 262489,
+      "rights_id": "hwd",
+      "scope": "HWD number of GPs, page 3. Workforce method and practitioner identifiers."
+    },
+    "hwd_background": {
+      "url": "https://hwd.health.gov.au/resources/information/methods-gp-headcount-and-workload.pdf",
+      "path": "gp-reconcile/methods-gp-headcount-and-workload.pdf",
+      "sha256": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d",
+      "bytes": 1274605,
+      "rights_id": "hwd",
+      "scope": "HWD GP headcount and workload background. Method context only."
+    }
+  }
+}
