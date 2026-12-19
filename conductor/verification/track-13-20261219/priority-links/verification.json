@@ -1,0 +1,172 @@
+{
+  "track": "TRACK-13-PR-2 and PR-3 screening only",
+  "checked_utc": "2026-12-19T08:18:04.492111+00:00",
+  "input_sha256": {
+    "tools/priority_links.py": "3874b24b106ba63d203066d35355002b74fee2c36927294d28b200bb1aaeff83",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tests/test_priority_links.py": "b921e2e7ef9dee0312f6cedcf3eb048e701d793eddc3bb3cd3a3f91a7b6597e7",
+    "tests/native_priority_links.py": "40808d4681724a824346682259fe682d9d1f638a49e3b091e94e4de0322c8e1f",
+    "conductor/verification/track-13-20261219/priority-links/protocol.json": "899e1f4fd2bd18edcf6424a74490e10753e37709e84a45487f9af2bbd1a13388",
+    "conductor/verification/track-13-20261219/priority-links/priority-lock.json": "60d652fa5a21bffd268a193c4ed83fabf3f26ab4dc5c8e4692e6fe9dfc860529"
+  },
+  "chronology": [
+    "The final screen in local commit d2196db preceded download of the 19 timing files in this lane. Public catalogue, field names and link dictionary were already seen. The filename says April 2023, the dictionary metadata records August modification. No precollection claim.",
+    "Windows use the (month start, following month start] convention for quarter-hour interval ends. This interpretation was specified in detail after inspecting the two timestamp syntaxes. It differs from comparing literal month strings. No UTC offset was assumed.",
+    "The calendar union and complete-vector comparison are follow-up diagnostics after seeing the label errors. They do not change the frozen split or fill missing cells."
+  ],
+  "rights": "© State of Queensland (Department of Transport and Main Roads), Travel Times for key priority routes 2022-2023. CC BY 4.0. Local derived checks only. Times and locations remain outside Git.",
+  "scope": "23 locked inputs under SRC. Zero seconds has no established interpretation and contributes no positive support. Field definitions cover aggregate seconds by link and interval. An average is insufficient to recover individual trips, risks, cancellations, path overlap, clock offsets, instrument or sampling clusters.",
+  "checks": {
+    "platform": "macOS, repo-local CPython 3.15.1",
+    "offline_command": ".venv/bin/python -IB tools/priority_links.py --offline --source-root \"$SRC\"",
+    "stdout_sha256": "b5dcbe8b998e20a99826818dbd7ec00349a5d19b8221ff375458efa26804340b",
+    "unit_command": ".venv/bin/python -IB tests/test_priority_links.py",
+    "unit_cases": 10,
+    "native_command": ".venv/bin/python -IB tests/native_priority_links.py --source-root \"$SRC\"",
+    "native_cases": 1,
+    "native_oracle": "The separate reader compares raw CSV vectors with identical column order, parses clocks with strptime and joins sets by node. It repeats the full overlap count and both supported partitions without calling the analysis routines for those calculations. The independent reader also counts all quarter hours between the fixed boundaries, identifies the sole out-of-window timestamp and contrasts the two conflicting versions by link.",
+    "negative_cases": 69,
+    "refusals": "Omit, flip the first byte, and substitute a symlink to each of the 23 inputs independently in a disposable directory. All returned exit 2 with the intended reason and empty stdout.",
+    "refusal_inventory_sha256": "2b51c321c7744bb21caa24f7ad9478b36ea429e6dc198a638b03e1bc562d4af6",
+    "lint": "ruff 0.17.4 check --no-cache tools/priority_links.py tests/test_priority_links.py tests/native_priority_links.py passed",
+    "prior_platforms": {
+      "checked_utc": "2026-12-19T07:54:51.067073+00:00",
+      "reviewed_commit": "47a5aec3bb7b2140d0fc26ef76111be1ee707e89",
+      "platform": "Ubuntu 26.04 Linux x86_64 via Apple Container and Rosetta. CPython 3.15.1. Integrator replay.",
+      "unit_cases": 9,
+      "native_cases": 1,
+      "stdout_sha256": "756c4f8e920a8aca27881037e0298e8ef261db9313b9b059e418aff5cce4ae07"
+    },
+    "prior_evidence": "The earlier Linux result covers the prior commit only. Input refusals are reused from that release because the source locks and the pre-parse validation code are unchanged. This cross-review replay covers the updated macOS selector and output."
+  },
+  "review": [
+    "The first fixture failed on missing implementation. Added checks for alias coordinates, direction reversal, widths, malformed clocks, zeros, reordered headers, conflicting duplicates, and disconnected components. Fixed the Ruff list-literal diagnostic.",
+    "A labelled file gap need not imply an unobserved interval across the full release. Added a failing cross-file test and separated the calendar union from within-file checks. A conflicting vector is still an observed timestamp and cannot be resolved by arbitrary order.",
+    "The November 2022 file labels October times through 1 November at midnight. The October file repeats September. Within the combined calendar, May 2022 lacks 671 ends and November 2022 lacks 2879. The sole conflict is 1 March 2023 at midnight. Neither file version is preferred.",
+    "The expected calendar contains 55,392 quarter-hour ends after 1 January 2022 midnight through 1 August 2023 midnight inclusive. Of 51,843 distinct timestamps, 51,842 are inside and one is the excluded opening midnight on 1 January 2022. Another 3,550 expected ends are unseen. No UTC offset is inferred.",
+    "At midnight on 1 March 2023, six of 218 link means differ between the February and March files. Two of those six change between zero and positive. The interval belongs to February. Keep the entire disputed timestamp separate until resolved. Neither selection nor pooling is allowed. There are 51,841 uncontested ends inside the calendar. These counts describe timestamp agreement only.",
+    "Cross-review added an open-start and closed-end regression with repeated and reordered conflicting versions. No earlier support, split or release field changed. The conflict lies outside both May and July comparison windows.",
+    "Whole weak components avoid repeated node IDs. Physical road overlap between different components is unknown. The 116 published node coordinates lie outside Far North Queensland. Observed link aggregates do not qualify as a reference journey or an independent holdout.",
+    "Engineering review in this lane only. Empirical PR-2 and PR-3, independent scientific acceptance and an archive decision remain separate."
+  ],
+  "additional_lead": {
+    "source": "https://translink.com.au/about-translink/open-data",
+    "terms": "https://translink.com.au/about-translink/open-data/terms-and-conditions",
+    "specification": "https://gtfs.org/documentation/realtime/reference/#message-tripupdate",
+    "result": "Public documentation only. Cairns realtime updates require the schedule and may include forecasts or unverified historical predictions. A live vehicle position is insufficient to validate both trip endpoints. The terms include contact and indemnity conditions. No acceptance, feed retrieval or vehicle identifiers."
+  },
+  "summary": {
+    "timing_releases": 19,
+    "timed_rows": 55013,
+    "all_empty_padding_rows": 382,
+    "calendar_union_unseen_ends": 3550,
+    "unique_ends_all_files": 51843,
+    "overlap": {
+      "conflicting_ends": 1,
+      "matching_ends": 3169,
+      "repeated_ends": 3170
+    },
+    "by_file_overlap": {
+      "2022-09/2022-10": {
+        "conflicting_ends": 0,
+        "matching_ends": 2880,
+        "repeated_ends": 2880
+      },
+      "2023-01/2023-02": {
+        "conflicting_ends": 0,
+        "matching_ends": 287,
+        "repeated_ends": 287
+      },
+      "2023-02/2023-03": {
+        "conflicting_ends": 1,
+        "matching_ends": 0,
+        "repeated_ends": 1
+      },
+      "2023-05/2023-06": {
+        "conflicting_ends": 0,
+        "matching_ends": 1,
+        "repeated_ends": 1
+      },
+      "2023-06/2023-07": {
+        "conflicting_ends": 0,
+        "matching_ends": 1,
+        "repeated_ends": 1
+      }
+    },
+    "split": {
+      "alternating": {
+        "allocated": {
+          "edges": [
+            109,
+            109
+          ],
+          "nodes": [
+            112,
+            110
+          ],
+          "reversed_pairs": 60,
+          "shared_nodes": 106
+        },
+        "positive": {
+          "edges": [
+            75,
+            68
+          ],
+          "nodes": [
+            83,
+            76
+          ],
+          "reversed_pairs": 36,
+          "shared_nodes": 69
+        }
+      },
+      "component_count": 7,
+      "components": {
+        "allocated": {
+          "edges": [
+            96,
+            122
+          ],
+          "nodes": [
+            53,
+            63
+          ],
+          "reversed_pairs": 0,
+          "shared_nodes": 0
+        },
+        "positive": {
+          "edges": [
+            67,
+            74
+          ],
+          "nodes": [
+            42,
+            44
+          ],
+          "reversed_pairs": 0,
+          "shared_nodes": 0
+        }
+      }
+    },
+    "fit_authorised": false,
+    "assessment_status": "scenario_only",
+    "reference_journeys": null,
+    "heldout_accuracy": null,
+    "baseline_comparison": null,
+    "calendar_balance": {
+      "compared_cells_at_conflicts": 218,
+      "conflict_pooling_permitted": false,
+      "conflicting_calendar_ends": 1,
+      "differing_cells": 6,
+      "expected_calendar_ends": 55392,
+      "inside_calendar_ends": 51842,
+      "outside_calendar_ends": 1,
+      "uncontested_calendar_ends": 51841,
+      "unseen_calendar_ends": 3550,
+      "zero_positive_disagreements": 2
+    }
+  },
+  "reviewed_commit": "13f422113353c8ba7dfccddfe1051ba5a73badd4"
+}

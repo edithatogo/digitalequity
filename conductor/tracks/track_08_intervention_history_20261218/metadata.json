@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Telecom intervention histories and operational evidence",
   "repositories": [
     "."
@@ -21,7 +21,18 @@
     "TELSTRA_OUTAGE_REGISTER",
     "TPG_OUTAGE_REGISTER",
     "ACMA_OUTAGE_REGISTER_RULES",
-    "FNQROC_MOBILE_2019"
+    "FNQROC_MOBILE_2019",
+    "INFRA_FOI_24_436",
+    "INFRA_FOI_24_258",
+    "QLD_JASPER_RECOVERY",
+    "INFRA_MBSP_R4",
+    "TCICA_CONNECTIVITY",
+    "QLD_LOCALITY_NAMES",
+    "MTDG_WUJAL_SERIES",
+    "ACCC_MIR_DATA",
+    "QLD_CADASTRE_HISTORY",
+    "QLD_MBSP_2016_ESTIMATES",
+    "QLD_MBSP_2017_DELIVERY"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -46,8 +57,19 @@
     "TRACK-08-PR-3"
   ],
   "remaining_work": [
-    "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding.",
-    "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
+    "Confirm 13 regional identities and validate first-service intervals. Keep five timing conflicts explicit. The 19 documented on-air dates are outside the regional selection. A programme withdrawal does not demonstrate service reversal. Nine of the 17 matched sites agree with a carrier inventory at five decimal places. This adds no earlier operational bound. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open. For Injinoo and Wonga Beach, obtain dated evidence linking a first public service to a specific asset. The site numbers refer to later inventories.",
+    "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview. The Jasper field report gives service milestones only. Seek dated provider logs and asset identities before inferring first return or continuity.",
+    "Reconcile the 124 award-only and 56 inventory-only IDs before selecting comparison sites. Require dated service evidence even for the shared Cape Tribulation site."
   ],
-  "verification_directory": "verification/track-08-20261218/"
+  "verification_directory": "verification/track-08-20261218/",
+  "source_review": "verification/track-08-20261219/",
+  "integration_review": "verification/continuation-20261219/evidence-review.json",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "jasper_review": "verification/track-12-20261219/restoration/qualification.json",
+  "locality_review": "verification/track-08-20261219/identity/qualification.json",
+  "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+  "parcel_review": "verification/track-08-20261219/parcels/verification.json",
+  "followup_public_checks": [
+    "verification/track-08-20261219/award-history/verification.json"
+  ]
 }

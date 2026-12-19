@@ -1,0 +1,151 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Separate Queensland private facility listing on 20 October 2026 and Commonwealth hospital declarations published 18 December 2026. Local register coverage and identity checks only.",
+  "accessed_utc": "2026-12-19",
+  "sources": [
+    {
+      "id": "licensed",
+      "path": "facilities.pdf",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0033/443994/private-facilities-addresses.pdf",
+      "bytes": 219367,
+      "sha256": "cbfd29ee0dec7b126f90ee736d8b32769c111f98ab40bee6173eda9482f4ba3d",
+      "attribution": "State of Queensland (Queensland Health)",
+      "reference_period": "2026-10-20",
+      "native_support": "Six-page Queensland licence list. Organisation and office columns only.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY-ND 4.0 with publisher exceptions, no modified material for sharing",
+        "terms_source_id": "qld_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "licensed_notice",
+      "path": "qld-landing-view.txt",
+      "url": "https://www.health.qld.gov.au/system-governance/licences/private-health/facilities",
+      "bytes": 470,
+      "sha256": "993dde409d47c6e56888bde9f8d66858a054ff67a4fc48fa4e4d1a2add425aba",
+      "attribution": "State of Queensland (Queensland Health)",
+      "reference_period": "2026-10-26 update",
+      "native_support": "Public text view, lines 124–129 and 135. Edition and version only.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY-ND 4.0 with publisher exceptions, no modified material for sharing",
+        "terms_source_id": "qld_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "qld_terms",
+      "path": "qld-rights-view.txt",
+      "url": "https://www.health.qld.gov.au/global/copyright-statement",
+      "bytes": 3029,
+      "sha256": "5bd92d44356b9e1c7d564ea54c69f1affed21dfce445486eda822d8efa28c85c",
+      "attribution": "State of Queensland (Queensland Health)",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Public text view, lines 118–151. Attribution, scope and restrictions.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY-ND 4.0 with publisher exceptions, no modified material for sharing",
+        "terms_source_id": "qld_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "by_nd",
+      "path": "bynd.html",
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.en",
+      "bytes": 49514,
+      "sha256": "d59229f667a32b513194eb3d131957dd46a5929ff199568c5d0be4a72b248470",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Section 2(a)(1), scope of the licence",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Licence reference",
+        "terms_source_id": "by_nd",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "declared",
+      "path": "decl.xlsx",
+      "url": "https://www.health.gov.au/sites/default/files/2026-12/list-of-declared-hospitals.xlsx",
+      "bytes": 152433,
+      "sha256": "217f3e909a56c2d0f4dbcdc14a1cc832b90cf34f2632cb75802f481f596ee5ed",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing",
+      "reference_period": "Publication 2026-12-18",
+      "native_support": "Declared Hospitals, QLD and PRIVATE only for comparison",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial local reference only. Retain unchanged originals, copyright and disclaimer.",
+        "terms_source_id": "federal_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "declared_notice",
+      "path": "federal-landing-view.txt",
+      "url": "https://www.health.gov.au/resources/publications/list-of-declared-hospitals",
+      "bytes": 738,
+      "sha256": "d53c682937d05a26c90b0a6a115254ca2c08d008c6c911ad088258f66a09e331",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing",
+      "reference_period": "Published 2026-12-18",
+      "native_support": "Public text view, lines 19–44. Publication date and Excel listing.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial local reference only. Retain unchanged originals, copyright and disclaimer.",
+        "terms_source_id": "federal_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "federal_terms",
+      "path": "health-rights.html",
+      "url": "https://www.health.gov.au/using-our-websites/copyright",
+      "bytes": 36146,
+      "sha256": "951811e8d0180e5efa103e6878e2aceead919c0571bcf11f5aafbfef393adc39",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Personal internal use and restrictions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial local reference only. Retain unchanged originals, copyright and disclaimer.",
+        "terms_source_id": "federal_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "disclaimer",
+      "path": "federal-disclaimer.html",
+      "url": "https://www.health.gov.au/using-our-websites/disclaimer",
+      "bytes": 40777,
+      "sha256": "bb5f3163eae507f924dbd881d4021f2acf6e58cf6679f5bac8e8bd0ced696c09",
+      "attribution": "Commonwealth of Australia, Department of Health, Disability and Ageing",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Government disclaimer retained with the original",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Personal non-commercial local reference only. Retain unchanged originals, copyright and disclaimer.",
+        "terms_source_id": "federal_terms",
+        "redistribution": "not_permitted"
+      }
+    },
+    {
+      "id": "review",
+      "path": "facility-review.json",
+      "url": "local:conductor/verification/track-09-20261219/licensed-facilities/review.json",
+      "bytes": 3518,
+      "sha256": "5a6a10d11c0e3143431183a38a2a3d4cd04ed962e27d31d43b56f8a46df50fac",
+      "attribution": "Digital Equity technical review",
+      "reference_period": "2026-12-19",
+      "native_support": "Source-specific scope and restrictions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Local scope review only",
+        "terms_source_id": "review",
+        "redistribution": "not_permitted"
+      }
+    }
+  ]
+}

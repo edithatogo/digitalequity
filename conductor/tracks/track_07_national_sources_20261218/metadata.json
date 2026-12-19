@@ -25,7 +25,11 @@
     "CARRIER_TIER_MAPS",
     "ABS_SEIFA_SA3_2021",
     "ABS_TERMS",
-    "ADII_2025"
+    "ADII_2025",
+    "AUDIT_PLANNED_ROADS",
+    "ACCC_MIR_DATA",
+    "ACCC_MIR",
+    "AUDIT_PUBLIC_VIEWER"
   ],
   "follow_on_ids": [
     "T00: national geography and complete population support",
@@ -47,10 +51,15 @@
     "TRACK-07-PR-3"
   ],
   "remaining_work": [
-    "Verify the downloaded September audit file and obtain specific use terms. Validate the comparison release, native observations and category semantics before admission.",
-    "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts."
+    "Confirm file-specific use terms, road frame, date and category definitions, and the row-level prediction edition. Resolve contradictory prediction and feedback fields.",
+    "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts. Neither January 2025 nor January 2026 qualifies. Do not infer a footprint crosswalk from the number of map labels.",
+    "Resolve the three feedback contradictions and verify the road frame and prediction edition independently of the December viewer change."
   ],
   "verification_directory": "verification/continuation-20261218/sources/",
   "public_receipt": "verification/continuation-20261218/sources/track07-public-releases.json",
-  "remaining_source_gates": "verification/continuation-20261218/sources/track07-remaining-source-gates.json"
+  "remaining_source_gates": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+  "structural_review": "verification/continuation-20261218/sources/track07-september-structure.json",
+  "followup_public_checks": [
+    "verification/track-07-20261219/vintages/verification.json"
+  ]
 }

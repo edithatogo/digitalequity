@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "DEA_WATER_LANDSAT",
+      "path": "water.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/095/072/2024/07/17/ga_ls_wo_3_095072_2024-07-17_final_water.tif",
+      "bytes": 1858969,
+      "sha256": "ca57b6d27a2d2610df7805286f32c0bfbc9e3f5c1554eaf5a1075eeeba33ed61",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "reference_period": "2024-07-17T00:15:51.672246Z",
+      "native_support": "Landsat 9 path/row 095072, Collection 3 v1.6.0, full 30 m water band",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "DEA_WATER_ITEM",
+      "path": "item.json",
+      "url": "https://explorer.dea.ga.gov.au/stac/collections/ga_ls_wo_3/items/c53e82bb-768d-5ad8-93ed-fcfb46a9a2c2",
+      "bytes": 5271,
+      "sha256": "b49f1063628a2c224202d91e8576e5e32a6d0d217cdc65cd264a2639812bef35",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "reference_period": "2024-07-17T00:15:51.672246Z",
+      "native_support": "STAC item for exact observation and native grid",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "DEA_WATER_PRODUCT",
+      "path": "product.html",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/",
+      "bytes": 83450,
+      "sha256": "fb9d6d6814faaa0df1a5ffe8c1ff491692501dc0eda9216e659f0f150a0cc081",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "reference_period": "accessed 2026-12-18",
+      "native_support": "Product licence, classification bits and known limitations",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "CC_BY_4_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "CC_BY_4_TERMS",
+      "path": "terms.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "accessed 2026-12-18",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons legal code, reference only",
+        "terms_source_id": "CC_BY_4_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

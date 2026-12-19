@@ -4,7 +4,7 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Repository standards and distribution automation",
   "repositories": [
     "."
@@ -32,19 +32,20 @@
   "completed_slices": [
     "TRACK-15-PR-1",
     "TRACK-15-PR-2",
+    "TRACK-15-PR-3",
     "TRACK-15-PR-4"
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open.",
-    "Observe a natural scheduled run; owner code-licence choice and effective required-check/community enforcement remain open."
+    "Verify installation of the reviewed producer on main. Check the actual managed files, interpreter, local licence, health results and inherited defaults there. At 10f3ef6 the earlier producer was still installed and the licence and Markdown checks failed.",
+    "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",
   "harness_delivery": "https://github.com/edithatogo/digitalequity/pull/41",
   "maintenance_profile": "conductor/cycle.json",
   "codecov_path_correction": {
-    "status": "in_progress",
+    "status": "completed",
     "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
     "work_package": "TRACK-15-PR-5",
     "record": "./codecov-paths-20261218.md",
@@ -57,7 +58,15 @@
     "configuration_validation": "Codecov stateless validator HTTP200 Valid",
     "focused_automation_tests_passed": 59,
     "native_measurement_workflows_thresholds_and_other_tracks_changed": false,
-    "hosted_receiving_acceptance": "pending",
-    "estate_acceptance_count_change": 0
-  }
+    "hosted_receiving_acceptance": "verified_for_measured_rust_paths_and_line_states",
+    "estate_acceptance_count_change": 0,
+    "receiving_main": "de285f668205f41033173e531672ba2e865532c0",
+    "receiving_run": 50421821915,
+    "receiving_paths_matching_git": 38,
+    "receiving_evidence": "verification/continuation-20261219/receiving-codecov.json"
+  },
+  "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json",
+  "runtime_review": "verification/followup-20261219/runtime.json",
+  "initial_runtime_review": "verification/continuation-20261219/shared-runtime.json",
+  "receiving_review": "verification/followup-20261219/receiving.json"
 }

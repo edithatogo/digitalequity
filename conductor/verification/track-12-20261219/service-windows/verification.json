@@ -1,0 +1,172 @@
+{
+  "schema": "digitalequity.jasper-service-check.v1",
+  "checked_utc": "2026-12-19",
+  "tracks": [
+    "TRACK-12-PR-2",
+    "TRACK-08-PR-3"
+  ],
+  "scope": "single_study_series_retrospective_technical_check",
+  "tested_commit": "b9d479ff93bfb5555fe9447c5e232a6484c8c0ad",
+  "sha256": {
+    "tools/jasper_service_windows.py": "7365f3ec3ece880da817187bc45e4a0f0e5c2e1760a962016c7ac5a0e46fe5fb",
+    "tests/test_jasper_service_windows.py": "77b2fad97cff73e8d836722ea1a4eead871760b0a2f4573968cdf057718d8d9f",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb"
+  },
+  "runtime": {
+    "python": "3.15.1",
+    "pdftotext": "26.12.0",
+    "mutool": "1.24.9",
+    "ruff": "0.17.4"
+  },
+  "source_root": "J contains the three original files named in source-lock.json",
+  "commands": [
+    ".venv/bin/python -IBS tests/test_jasper_service_windows.py",
+    ".venv/bin/python -IBS tests/test_jasper_service_windows.py --source-root \"$J\"",
+    ".venv/bin/python -IBS tools/jasper_service_windows.py --offline --source-root \"$J\"",
+    ".venv/bin/python -IB tools/jasper_service_windows.py --offline --source-root \"$J\"",
+    "ruff check --target-version py315 --no-cache tools/jasper_service_windows.py tests/test_jasper_service_windows.py",
+    "ruff format --check --target-version py315 --no-cache --line-length 108 tools/jasper_service_windows.py tests/test_jasper_service_windows.py"
+  ],
+  "checks": {
+    "focused_unittest_passed": 9,
+    "poppler_role_matches": 29,
+    "mupdf_unique_page_matches_without_token_offsets": 29,
+    "reader_agreement_only": true,
+    "identical_cli_output": {
+      "bytes": 2569,
+      "sha256": "8ddc74bbf1de17773283c202422309e7e6b2edb559fbfe95bded0cb24bf4cd5b"
+    },
+    "ruff_check_and_format": "pass",
+    "isolated_copy_challenges": {
+      "both_entrypoints": [
+        "each_file_single_byte_change",
+        "each_file_missing",
+        "each_file_symlink",
+        "root_symlink",
+        "wrong_edition"
+      ],
+      "application_only": [
+        "offline_flag_missing"
+      ],
+      "exit_2_no_stdout_no_traceback_no_source_path": 23,
+      "original_hashes_rechecked": 3,
+      "local_check_sha256": "179c3b5c4bc9cc7671fedb332d2b969a8815a0a634693570b91370ed426b3e6f",
+      "local_result_sha256": "ca47c6b12211a494c79f4772cce1163f53cd14a0192434e1557c287c2b74571a"
+    }
+  },
+  "conductor_review": {
+    "role": "implementer_self_review",
+    "initial_red": "module_absent",
+    "first_review_red": {
+      "failed_subcases": 10,
+      "errors": 1
+    },
+    "rechecked": [
+      "licence",
+      "claim_basis",
+      "radio_generation",
+      "press_attribution",
+      "clock_validity",
+      "unverified_dates"
+    ],
+    "second_review_red": {
+      "failed_subcases": 1,
+      "errors": 1
+    },
+    "rechecked_additional": [
+      "cofunding",
+      "reported_mobile_lag",
+      "alternative_equipment_roles"
+    ],
+    "mupdf_stdin_unavailable": "temporary_seekable_copy_after_hash_check",
+    "focused_technical_result": "pass_after_fixes"
+  },
+  "scope_limits": {
+    "prior": "same_programme_radio_context_only",
+    "funding_locator": "update p.2",
+    "operator_is_funder": "Telstra",
+    "arc_centre_grant": "CE200100005",
+    "fixed": [
+      "approximate_break_lag",
+      "temporary_repair_month",
+      "later_cable_inspection",
+      "phone_and_adsl_report"
+    ],
+    "mobile": [
+      "press_attributed_4g_change",
+      "3g_fallback",
+      "approximate_battery_lag",
+      "later_3g_4g_report",
+      "intermittent_loss"
+    ],
+    "excluded_recovery_proxies": [
+      "generator_refuelling",
+      "satellite_wifi",
+      "temporary_cell_withdrawal",
+      "relay_repair",
+      "separate_small_cell"
+    ],
+    "matching": "report_labels_only",
+    "unverified": [
+      "asset_id",
+      "independent_operator_log",
+      "switch_timestamp",
+      "network_topology",
+      "first_return",
+      "permanent_repair",
+      "continuous_service",
+      "interruption_duration",
+      "coverage_denominator",
+      "exposure",
+      "reliability",
+      "outcomes"
+    ],
+    "empirical_validation": "blocked",
+    "scientific_acceptance": false,
+    "release_authorised": false
+  },
+  "metadata_only": {
+    "url": "https://api.datacite.org/dois/10.60836/9rx0-y540",
+    "retrieved_utc": "2026-12-19",
+    "bytes": 4018,
+    "sha256": "8c0135c0a78c8b47877e5629ba87ecb5f0be7c4607c8011c59d3178d95f9ed68"
+  },
+  "external_references_not_ingested": [
+    {
+      "url": "https://www.abc.net.au/news/2023-12-18/ex-tropical-cyclone-jasper-severe-flooding-far-north-queensland/103239638#live-blog-post-64255",
+      "retrieved_utc": "2026-12-19",
+      "bytes": 2105213,
+      "sha256": "224d702d0e4e6fe0dda45958c4f93f0499b9a2278cd6dafc3836baa1ae437f37",
+      "issue": "2023-12-18",
+      "shared_lineage": "update p.19 n.8",
+      "limits": [
+        "post_clock_discrepancy",
+        "no_site_key",
+        "operator_unspecified",
+        "switch_timezone_unknown"
+      ]
+    },
+    {
+      "url": "https://capeyorkweekly.com.au/wujal-wujal-vows-to-rebuild-after-flooding-forces-town-to-evacuate/7388/",
+      "retrieved_utc": "2026-12-19",
+      "bytes": 78341,
+      "sha256": "50ec83799a3b0e0802840c1d787d59cd5a3be8c12c9a6260e1e65d2c55e04920",
+      "issue": "2023-12-22",
+      "limits": [
+        "no_tower_identifier",
+        "no_radio_generation",
+        "no_first_return_time"
+      ]
+    },
+    {
+      "url": "https://capeyorkweekly.com.au/terms-and-conditions/",
+      "retrieved_utc": "2026-12-19",
+      "bytes": 74407,
+      "sha256": "ba4d930a7d09af037baadf4f60958835a06d70ea0786c637380fe69b128a23d7",
+      "locator": "2.2-2.4",
+      "reuse": "excluded"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "accessed_utc": "2026-12-19",
+  "access": "Public HTTPS download. No credentials. Use only state-authored programme text and education centre metadata.",
+  "terms_url": "https://qed.qld.gov.au/copyright-statement",
+  "geography_url": "https://www.data.qld.gov.au/dataset/queensland-state-schools-geographic-information",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "exclusions": "Logos, branding, trademarks, personal information, third-party material and separately licensed content. Keep the original copyright notice and attribution, link the licence and identify changes. No clearance to release conferred.",
+  "sources": [
+    {
+      "id": "roster",
+      "path": "schools.html",
+      "url": "https://education.qld.gov.au/students/student-health-safety-wellbeing/primary-healthcare-services-in-schools",
+      "title": "Primary healthcare services in schools",
+      "bytes": 214923,
+      "sha256": "5bef047f11631e64e3e01de5fcca577ca1596f7f27a946f3f5d32d41fb9f49a5",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Last updated 01 April 2026",
+      "native_support": "published programme roster",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "secondary_grant",
+      "path": "grants.html",
+      "url": "https://education.qld.gov.au/about-us/budgets-funding-grants/grants/state-schools/specific-purpose/gps-in-state-schools-program",
+      "title": "GPs in State Schools Program",
+      "bytes": 192529,
+      "sha256": "978dcfc8e33ba89e0e0f0bebdcea7ba5704423fa696b28fdcf13e4c8e81dd89c",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Last updated 11 November 2026",
+      "native_support": "secondary programme funding scope",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "primary_grant",
+      "path": "primary-grants.html",
+      "url": "https://education.qld.gov.au/about-us/budgets-funding-grants/grants/state-schools/specific-purpose/health-practitioners-in-primary-schools-program",
+      "title": "Health Practitioners in Primary Schools Program",
+      "bytes": 193382,
+      "sha256": "9eda21d74a0f1bed01df2cd2b9a5701593444c73725845d9681620defae3d5bf",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Last updated 11 November 2026",
+      "native_support": "primary programme funding scope",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "terms",
+      "path": "terms.html",
+      "url": "https://qed.qld.gov.au/copyright-statement",
+      "title": "Copyright statement",
+      "bytes": 183066,
+      "sha256": "ff492875c379282744a8d5f0774c66d8ed00325acd079e5e054153afac25c501",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2025.",
+      "reference_period": "Last updated 23 July 2025",
+      "native_support": "reuse conditions for school programme pages",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "geography",
+      "path": "school-geo-index.json",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=queensland-state-schools-geographic-information",
+      "title": "Queensland state schools—geographic information",
+      "bytes": 27359,
+      "sha256": "47163396dba2a1b7b74eba687ddae98bed2ee4670463df3922a6bc091e9b9bf3",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Metadata last modified 2026-04-01T23:46:19.027666",
+      "native_support": "identity and terms for five school site releases",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "geography",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "primary",
+      "path": "primary_sites_2026.kml",
+      "url": "https://www.data.qld.gov.au/dataset/b01b50fc-b8ab-4c88-bc4a-34d42930fea8/resource/145b0e94-dfce-42b3-872b-8866b29b20ee/download/primary_sites_2026.kml",
+      "title": "Primary sites - 2026",
+      "bytes": 470464,
+      "sha256": "f5984d69ef4233f8f984cb9a082a24a4abebe14566abf3bb600aa2fa76326313",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Resource last modified 2026-04-01T23:32:07.076959",
+      "native_support": "Primary school site locations, Prep Year to 6.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "geography",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "junior",
+      "path": "junior_secondary_sites_2026.kml",
+      "url": "https://www.data.qld.gov.au/dataset/b01b50fc-b8ab-4c88-bc4a-34d42930fea8/resource/827b0eae-12f3-4604-831d-97cde7d021dc/download/junior_secondary_sites_2026.kml",
+      "title": "Junior secondary sites - 2026",
+      "bytes": 127503,
+      "sha256": "df8ad8dbcee8e466822d4020b642eca1baefca66cc0ea63aabb6943f696e0f7f",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Resource last modified 2026-04-01T23:33:39.389334",
+      "native_support": "Junior secondary school site locations, years 7 to 10.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "geography",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "senior",
+      "path": "senior_secondary_sites_2026.kml",
+      "url": "https://www.data.qld.gov.au/dataset/b01b50fc-b8ab-4c88-bc4a-34d42930fea8/resource/9ca39d88-29ca-43ab-a928-3372024163b9/download/senior_secondary_sites_2026.kml",
+      "title": "Senior Secondary sites - 2026",
+      "bytes": 105925,
+      "sha256": "6d807f79993629c257f76419c47a0d7751ea74519ee156b08a7509828f92d3a9",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Resource last modified 2026-04-01T23:34:52.991043",
+      "native_support": "Senior secondary school site locations, Years 11 to 12.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "geography",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "miscellaneous",
+      "path": "miscellaneous_sites_2026.kml",
+      "url": "https://www.data.qld.gov.au/dataset/b01b50fc-b8ab-4c88-bc4a-34d42930fea8/resource/0326e768-c990-4450-83e8-17949245e08b/download/miscellaneous_sites_2026.kml",
+      "title": "Miscellaneous secondary sites - 2026",
+      "bytes": 4183,
+      "sha256": "f539fb6306ffe43ad10ce928a79247260c59b177a564feddb77532e7db8bee69",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Resource last modified 2026-04-01T23:45:42.447835",
+      "native_support": "Miscellaneous secondary site locations, Years 7 to 12.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "geography",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "special",
+      "path": "special_school_sites_2026.kml",
+      "url": "https://www.data.qld.gov.au/dataset/b01b50fc-b8ab-4c88-bc4a-34d42930fea8/resource/39610a9a-dc1d-4d24-a51c-b55b81685c9c/download/special_school_sites_2026.kml",
+      "title": "Special school sites - 2026",
+      "bytes": 22833,
+      "sha256": "5f776c1e372bcb6dff88dbe989d022025ef9aa8f7029d3e1772a2c29ddaa4076",
+      "attribution": "© The State of Queensland (Department of Education). State of Queensland (Department of Education) 2026.",
+      "reference_period": "Resource last modified 2026-04-01T23:46:18.959161",
+      "native_support": "Special school site locations.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, subject to the exclusions and attribution conditions in this lock.",
+        "terms_source_id": "geography",
+        "redistribution": "permitted_with_conditions"
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "status": "programme_metadata_checked_gp_admission_blocked",
+  "verified_utc": "2026-12-19",
+  "python": "3.15.1",
+  "reviewed_revision": "ebbd238a512020fabf7bb247bf4233e3f76ba92b",
+  "producer_sha256": {
+    "tools/school_primary_care.py": "fbec1ba597a68ab9443c81d8c3b6a69098edee3606939a2eb9c156d31fdf0c30",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tests/test_school_primary_care.py": "58a21a73ab0cd2ab3284d43d5d78e7ac30b97a36b11f64512b23d738fa99011c",
+    "tests/test_health_atlas_readiness.py": "22e0d56a7d64274130263306fb36805918c5a0e8f5be7f2629000fc0ce0a2fe1"
+  },
+  "source_lock_sha256": "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c",
+  "commands": [
+    ".venv/bin/python --version",
+    ".venv/bin/python -I -B tests/test_school_primary_care.py -v",
+    ".venv/bin/python -I -B tests/test_health_atlas_readiness.py",
+    ".venv/bin/python -I -B tools/school_primary_care.py --offline --source-root \"$SRC\" --output \"$OUT\""
+  ],
+  "aggregate_report_sha256": "08251cd829225378c966c646ea08fdf3d3601f547b21e3a808d8174c877770bf",
+  "checks": {
+    "school_tests": 11,
+    "atlas_readiness_tests": 12,
+    "all_originals_matched": 10,
+    "same_count_provider_swap_detected": true,
+    "two_parsers_agree_on_all_memberships": true,
+    "first_and_corrected_replay_identical": true,
+    "negative_checks": {
+      "after_dossier_change": "refused_before_roster_parser",
+      "existing_output": "exit_2_no_stdout",
+      "modified_geography": "exit_2_no_stdout",
+      "modified_junior": "exit_2_no_stdout",
+      "modified_miscellaneous": "exit_2_no_stdout",
+      "modified_primary": "exit_2_no_stdout",
+      "modified_primary_grant": "exit_2_no_stdout",
+      "modified_roster": "exit_2_no_stdout",
+      "modified_secondary_grant": "exit_2_no_stdout",
+      "modified_senior": "exit_2_no_stdout",
+      "modified_special": "exit_2_no_stdout",
+      "modified_terms": "exit_2_no_stdout",
+      "symlink": "exit_2_no_stdout"
+    }
+  },
+  "selected_results": {
+    "site_points": 1593,
+    "reference_centres": 1288,
+    "unique_name_candidates": 67,
+    "name_only_sha256": "c7227ab48347e0699b197a300dfdf5881968ece911fe05b924a9114330b7a594",
+    "assignments_sha256": "f6bf82b9574d763705a410c4926d455f0f3aae0285d5142f773544fccae9f3bc",
+    "all": {
+      "memberships": 70,
+      "matched_memberships": 66,
+      "matched_centres": 66,
+      "multiple_candidates": 4,
+      "unmatched": 0,
+      "explicit_nurse_practitioner": 9,
+      "provider_unspecified": 61
+    },
+    "far_north_queensland_education_region": {
+      "memberships": 7,
+      "matched_memberships": 5,
+      "matched_centres": 5,
+      "multiple_candidates": 2,
+      "unmatched": 0,
+      "explicit_nurse_practitioner": 1,
+      "provider_unspecified": 6
+    },
+    "gp_count": null,
+    "appointments": null,
+    "clinic_locations_assigned": false,
+    "release_authorised": false
+  },
+  "remaining_gp_gates": [
+    "identity",
+    "currency",
+    "capability",
+    "completeness",
+    "native_geography"
+  ],
+  "local_evidence_sha256": {
+    "schools-final-tests.log": "e6914f27cba7772d514c448b0de36d4020df43e9f6627a637e02a350797638d1",
+    "atlas-readiness-tests.log": "fe28fe8e83a3e97c1dd9ca047468e19cd97e711d1c84581e1b40b8a6750e8e48",
+    "school-negatives.json": "87c27920775bae918a3681bb2c8153e79a30d210de4f3d9b95d40807d7c21155",
+    "schools-review-red.log": "1f9646e729a0de7b640f86604d1245f2288c8c2dff664829717623aecc21d2b6"
+  },
+  "qualification": "Reconciliation of public programme membership and education metadata only. Separate parsers used the same releases. No independent scientific acceptance, operational qualification, current facility inventory or release authority."
+}

@@ -1,0 +1,185 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19T03:41:37.459370+00:00",
+  "access_date": "2026-12-19",
+  "scope": "TRACK-13-PR-2 BITRE weekday query exclusion only",
+  "status": "excluded",
+  "weekday_rows_admitted": 0,
+  "weekday_bin_count": null,
+  "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+  "license": "CC BY 4.0 for Commonwealth material. Retain OpenStreetMap attribution and database rights. No redistribution assessed.",
+  "related_inventory": {
+    "path": "bitre-lock.json",
+    "sha256": "83b242a549ae539c3276856cac50fe0b7e159da937414b568b780fa9df30c574",
+    "shared_source_ids": [
+      "service",
+      "terms",
+      "osm",
+      "odbl"
+    ]
+  },
+  "acquisition": "Public HTTPS GET. No new requests during offline verification. Source JSON and request text remain outside Git.",
+  "fingerprints": "SHA-256 of exact retained files, including the final LF on request text files. URL hashes use the ASCII URLs alone. Response hashes cover saved JSON bytes before parsing.",
+  "map_item_id": "843075bc51c54d57961a64072e683bd8",
+  "title": "BITRE Congestion Median Speed Day of the Week",
+  "item_modified_epoch_ms": 1751955119283,
+  "period": "Calendar 2022",
+  "service_item_id": "4b5c5452ce2c4ff692874a2db65ad27e",
+  "layer_id": 1,
+  "layer_name": "Days",
+  "layer_crs": "EPSG:3857",
+  "max_record_count": 2000,
+  "advertised_field": {
+    "name": "weekday",
+    "type": "esriFieldTypeString"
+  },
+  "selection_bbox_wgs84": [
+    145.65,
+    -17.05,
+    145.85,
+    -16.8
+  ],
+  "metadata": [
+    {
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/843075bc51c54d57961a64072e683bd8?f=json",
+      "url_sha256": "bd907f50a5f7569d4c5590cf9b4727b4de55e58cffd281b7dc16e79f7edd88d2",
+      "response": {
+        "path": "travel-item.json",
+        "bytes": 6364,
+        "sha256": "9b31b6ed34b000550355f4abf62611d9a4a0c3abb780de1b9575473ca5e4f245"
+      }
+    },
+    {
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/843075bc51c54d57961a64072e683bd8/data?f=json",
+      "url_sha256": "5277ca227e054aee59f659e2976d2b58e3f68b43a368d5a8797485859b04fccf",
+      "response": {
+        "path": "travel-operational.json",
+        "bytes": 3808,
+        "sha256": "12f60b83bfea044db72d0417dc90a7220939b1f054fc33c4d66784d8d1faac80"
+      }
+    },
+    {
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1?f=json",
+      "url_sha256": "b789a0478a86e71cd0a46df4ba7641e5cc863ce2cbb02ca1b6c242f59205cf85",
+      "response": {
+        "path": "travel-layer.json",
+        "bytes": 10860,
+        "sha256": "475e5c8815d296b0d205fc6d04969f76223fd9e317ce3104ab5d662d085e08de"
+      }
+    }
+  ],
+  "query_prefix": {
+    "path": "travel-baseurl.txt",
+    "bytes": 286,
+    "sha256": "180f4b3060cbb0b0ec2a3ef0bb84202d59c7437d35afa82370aad4cc07161b25"
+  },
+  "id_query": {
+    "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnIdsOnly=true",
+    "url_sha256": "002b9207754e37b778c82a27fb47852c7c372be5e37c110f8f52b0b5b4024f00",
+    "response": {
+      "path": "travel-ids.json",
+      "bytes": 27728,
+      "sha256": "c9a0fd6670fe53fc0dea7c79b33dd87c1cf6d04d6e603a670a963a2ddcc2022e"
+    },
+    "provenance": "Retained query prefix with the returnIdsOnly=true suffix.",
+    "objectIdFieldName": "objectid",
+    "exceededTransferLimit": false,
+    "count": 3949,
+    "distinct_positive_integer_ids": 3949,
+    "ordered_id_sha256": "dab542ca48d6c8afc16919391d27cbef9b21c2a5f72780980adb051ea7363a2b",
+    "encoding": "Ascending integer IDs as a compact JSON array, ASCII without spaces or newline."
+  },
+  "page_requests": [
+    {
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=objectid%2Cosm_id%2Ctype%2Cname%2Cstate_name_2021%2Clga_name_2022%2Cstreet_name%2Cdescription%2Ccategory%2Ccorridor_city%2Cweekday%2Cmed_speed%2Csegment_length&orderByFields=objectid&resultOffset=0&resultRecordCount=2000",
+      "url_sha256": "1af7afb2c4c0e65d18cbfbe489a68d62c30e4f08a1aedcba56289da1526a3770",
+      "response": {
+        "path": "travel-0.json",
+        "bytes": 71,
+        "sha256": "7258d5343139e46e728caf449f93e3b61411d11e81d13ce5865ee201de6dd300"
+      },
+      "request": {
+        "path": "travel-0.txt",
+        "bytes": 517,
+        "sha256": "3a994bd17b87f76a88b9a4a94bf9c7a5634ed0208891016e61e1ed4ccff3e52a"
+      },
+      "arcgis_error": {
+        "code": 500,
+        "message": "Syntax error 'weekday'.",
+        "details": []
+      }
+    },
+    {
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=objectid%2Cosm_id%2Ctype%2Cname%2Cstate_name_2021%2Clga_name_2022%2Cstreet_name%2Cdescription%2Ccategory%2Ccorridor_city%2Cweekday%2Cmed_speed%2Csegment_length&orderByFields=objectid&resultOffset=2000&resultRecordCount=2000",
+      "url_sha256": "93666757570bf3d050008979fd2e82c75b899a21a37e1cf96447652e3672502e",
+      "response": {
+        "path": "travel-2000.json",
+        "bytes": 71,
+        "sha256": "7258d5343139e46e728caf449f93e3b61411d11e81d13ce5865ee201de6dd300"
+      },
+      "request": {
+        "path": "travel-2000.txt",
+        "bytes": 520,
+        "sha256": "62edaf012e63885d6515ef428ca7608090bd4ed6cbb75cd602279ffcc0b604a2"
+      },
+      "arcgis_error": {
+        "code": 500,
+        "message": "Syntax error 'weekday'.",
+        "details": []
+      }
+    },
+    {
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=0&resultRecordCount=2000",
+      "url_sha256": "4687242acc61768a0943ec1c5185fb2bb068af407798ebac25e1e2771f0ebb89",
+      "response": {
+        "path": "travel-all-0.json",
+        "bytes": 71,
+        "sha256": "7258d5343139e46e728caf449f93e3b61411d11e81d13ce5865ee201de6dd300"
+      },
+      "request": {
+        "path": "travel-all-0.txt",
+        "bytes": 359,
+        "sha256": "d2a9b6659cf9a9d8171868e6658a13b807f702712fc888acd561a688b402bb55"
+      },
+      "arcgis_error": {
+        "code": 500,
+        "message": "Syntax error 'weekday'.",
+        "details": []
+      }
+    },
+    {
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=2000&resultRecordCount=2000",
+      "url_sha256": "8db5f2c6c48c4bcfa5d54b543feb151c91f4c9f4749d747bcf06e3686f8b4001",
+      "response": {
+        "path": "travel-all-2000.json",
+        "bytes": 71,
+        "sha256": "7258d5343139e46e728caf449f93e3b61411d11e81d13ce5865ee201de6dd300"
+      },
+      "request": {
+        "path": "travel-all-2000.txt",
+        "bytes": 362,
+        "sha256": "1bf507716060280adadeba1b8b8a9f1f6fb94308c7db005545e33ea7324bb2bf"
+      },
+      "arcgis_error": {
+        "code": 500,
+        "message": "Syntax error 'weekday'.",
+        "details": []
+      }
+    }
+  ],
+  "limited_control": {
+    "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=objectid%2Cosm_id%2Ctype%2Cname%2Cstate_name_2021%2Clga_name_2022%2Ccategory%2Cmed_speed%2Csegment_length&orderByFields=objectid&resultOffset=0&resultRecordCount=3",
+    "url_sha256": "f1c521ff1e8d6f24a3d7ad8489cb03b462c40ab4cefaeaed98a589c3cc38ea22",
+    "response": {
+      "path": "travel-3.json",
+      "bytes": 1854,
+      "sha256": "5307e9aae6476d5297777de50950d1af7e8a26598a19300be2d8551575de0210"
+    },
+    "provenance": "URL reconstructed from the retained prefix and the request parameters. No full request text file survives for this control.",
+    "rows": 3,
+    "first_three_ascending_ids_match": true,
+    "exceededTransferLimit": true,
+    "interpretation": "The smaller query omitted weekday and other fields. Its size and field list both changed, so it cannot identify the cause of the failures."
+  },
+  "decision": "All four attribute pages returned ArcGIS error code 500. HTTP status was not retained. The ID response identifies feature records only. The small control is incomplete and contains no weekday data. No weekday values, trip counts, independent observations or validation scores are inferred."
+}

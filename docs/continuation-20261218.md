@@ -24,7 +24,10 @@ cells**, including 94 suppressed cells, and 2,352 descriptive comparisons.
 [Execution evidence](../conductor/verification/continuation-20261218/health/fnq-execution.json)
 and the [health methods guide](health-descriptive.md) preserve the source definitions.
 
-| Native SA3 | Total PPH, 2023–24 | GP, 2024–25 | Specialist, 2024–25 | Allied health, 2024–25 |
+Total PPH covers 2023–24. GP, specialist and allied health columns cover
+2024–25.
+
+| Native SA3 | Total PPH | GP | Specialist | Allied health |
 | --- | ---: | ---: | ---: | ---: |
 | Cairns – North | 2,196 | 575.69 | 64.09 | 91.15 |
 | Cairns – South | 3,391 | 554.44 | 57.51 | 85.91 |
@@ -148,22 +151,22 @@ remain intact. [Maintenance documentation](repository-maintenance.md) describes
 pinned workflow references, dependency locks and automated checks. Configuration
 and local verification do not establish hosted execution or branch enforcement.
 
-## Concrete remaining work
+## Verified results and remaining work
 
 The [track specifications](../conductor/tracks.md) retain these source and
 acceptance dependencies:
 
-| Track | Next substantive requirement |
+| Track | Evidence and remaining requirements |
 | --- | --- |
 | **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. [Mobile source review](reviews/track-07-mobile.md) records the downloaded audit and pending carrier extract. Both still need admission. |
-| **08 – Intervention history** | Obtain actual onset or defensible two-sided intervals, stable identities, complete network histories and reversals; qualify full provider-outage releases and rights. |
-| **09 – Health atlas** | Add independently qualified GP, pharmacy, urgent-care and workforce inventories with currency, capability and completeness; admit further outcomes and genuine modality cross-tabs where available. |
-| **10 – Descriptive equity** | Extend compatible local digital-health joins when geographic/temporal support exists; retain missingness, denominators and source uncertainty. The present SA3 health/SEIFA profiles already stand independently of causal feasibility. |
-| **11 – Causal/economics** | Establish timing, controls, independent clusters, pre-periods, overlap, spillovers and reviewed design. Economic execution additionally needs identified effects, resource quantities, unit costs/price year, perspective, horizon, discounting, utilities and joint uncertainty. |
-| **12 – Disaster resilience** | Admit flood/hazard observations, actual outages/closures, serving/backhaul/power/backup dependencies and restoration evidence; define validation denominators before reliability or person-hour estimates. |
-| **13 – Empirical calibration** | Obtain paired indoor/outdoor and verified latency measurements, device/network/time context and travel observations; qualify independent spatial/temporal holdouts before replacing scenario-only results. |
-| **14 – Research reporting** | Retain the completed private replay package; complete source-specific disclosure and publication review, scientific interpretation and First Nations/community governance. Descriptive reporting can proceed while causal work remains unavailable. |
-| **15 – Standards automation** | Hosted maintenance, existing contract and estimator checks have passed; observe a natural scheduled run and final repository-wide delivery checks, decide the code licence, qualify inherited community defaults and required-check enforcement, and commission any separate native-runtime renewal. |
+| **08 – Intervention history** | [The Cape Tribulation lead](../conductor/verification/track-08-20261218/cape-tribulation-challenge.json) resolves operator identity only. [Timing across 136 site-years](../conductor/verification/track-08-20261218/intervention-windows.json) yielded 72 with first service established before the year, 12 only by year-end and 52 unresolved. Seek actual onsets, controls, histories and permitted outage records. |
+| **09 – Health atlas** | [26 Queensland Medicare urgent-care records](../conductor/verification/track-09-20261218/medicare-ucc.json) matched the national layer. Service capacity remains unknown. Add independently qualified GP, pharmacy, urgent-care and workforce inventories with currency, capability and completeness; admit further outcomes and genuine modality cross-tabs where available. |
+| **10 – Descriptive equity** | [Verified 1,317 of 1,360 pairs](../conductor/verification/continuation-20261218/description/health-irsd-overlap.json). All eight unsupported IRSD cells lacked health values. No compatible SA3 digital exposure was available. |
+| **11 – Causal/economics** | [Neither outcome calendar](../conductor/verification/track-11-20261218/README.md) supports the required pre-periods. Establish timing, controls, independent clusters, pre-periods, overlap, spillovers and reviewed design. Economic execution additionally needs identified effects, resource quantities, unit costs/price year, perspective, horizon, discounting, utilities and joint uncertainty. |
+| **12 – Disaster resilience** | [Jasper checks](../conductor/verification/continuation-20261218/hazards/jasper/README.md) found no event scenes and no common usable controls. Two readers agreed on [one Landsat scene](../conductor/verification/continuation-20261218/hazards/README.md). Regional exposure needs baseline and event windows, land and population support. Resilience needs actual outages, closures, topology and restoration. |
+| **13 – Empirical calibration** | The [reviewed protocol](calibration-protocol.md) passed synthetic tests. Obtain independent observations before estimating accuracy or replacing scenarios. |
+| **14 – Research reporting** | Apply the [disclosure worklist](../conductor/verification/continuation-20261218/reporting/claim-review.json) and obtain scientific and relevant First Nations and community review before publication. Descriptive reporting can proceed while causal work remains unavailable. |
+| **15 – Standards automation** | [Linux distribution replay](../conductor/verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json) passed for the recorded build. Hosted maintenance, existing contract and estimator checks have passed; observe a natural scheduled run and final repository-wide delivery checks, qualify inherited community defaults and required-check enforcement, and commission any separate native-runtime renewal. |
 
 These requirements carry forward the unfinished ambitions of Tracks **00–06**:
 foundation source/runtime renewal; representative connectivity validation;
@@ -181,7 +184,8 @@ captured MBSP layer specifies CC BY 4.0. ADII-derived material retains
 **CC BY-NC-SA 4.0**, with attribution to Thomas et al. (2025), RMIT, Swinburne
 and Telstra, DOI 10.60836/mtsq-at22. FNQROC material has internal
 educational/noncommercial permission; provider-outage reuse remains unresolved.
-No blanket dataset licence is assigned. Code licensing is a separate owner
-decision. Suppression, overlapping PPH categories, area-versus-individual
+No blanket dataset licence is assigned. The [Apache-2.0 licence](../LICENSE)
+covers project-owned code only. Suppression, overlapping PPH categories,
+area-versus-individual
 interpretation and First Nations data governance remain material constraints
 before policy-grade conclusions or broader publication.

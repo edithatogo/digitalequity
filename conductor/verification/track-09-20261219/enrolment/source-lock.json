@@ -1,0 +1,109 @@
+{
+  "schema": "digitalequity.mbs-enrolment-lock.v1",
+  "publisher": "Services Australia, Commonwealth of Australia",
+  "accessed_utc": "2026-12-19",
+  "catalogue": "https://data.gov.au/data/api/3/action/package_show?id=medicare-statistics",
+  "catalogue_sha256": "9947bc411026294d8e3ada06e6d49c8e22a76662be00ba96a23aa72b5391cbaf",
+  "items_lock_sha256": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+  "item_report_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342",
+  "attribution": "Medicare Statistics. © Commonwealth of Australia. Services Australia. Twelve monthly enrolment tables from November 2025 to October 2026. Digital Equity checks of the published labels and totals. No endorsement implied.",
+  "rights": "CC BY 3.0 Australia is stated on the catalogue and landing page. The generic CKAN isopen flag is false. Retain the earlier rights review. No authority to redistribute original or derived tables is inferred.",
+  "resources": {
+    "2025-11": {
+      "id": "b790e291-9075-4024-bad8-d7b3bda82fcb",
+      "name": "November 2025 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/b790e291-9075-4024-bad8-d7b3bda82fcb/download/november-2025-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-29T06:32:36.772886",
+      "size": 1587,
+      "sha256": "bd4b3e80c061a17e82863dd24c0f0e60ec6a00b1b7aee9a3f02c1212a7f912a9"
+    },
+    "2025-12": {
+      "id": "c04c47a9-a735-4756-a871-5bb4c0c30061",
+      "name": "December 2025 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/c04c47a9-a735-4756-a871-5bb4c0c30061/download/december-2025-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-29T06:34:37.966379",
+      "size": 1588,
+      "sha256": "99dcfefd90ff4b183df745a1713f02a619f8e25ec21df3730d9ee726e5410200"
+    },
+    "2026-01": {
+      "id": "5dd06c60-6492-4c66-b346-32e477fb189b",
+      "name": "January 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/5dd06c60-6492-4c66-b346-32e477fb189b/download/january-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:50:23.823643",
+      "size": 1587,
+      "sha256": "7515f07fc141b9c148948063ba8c84ada06041d163bfcf53fa7d15024e871859"
+    },
+    "2026-02": {
+      "id": "2541f857-2f50-43b0-a837-e4be6ae13e07",
+      "name": "February 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/2541f857-2f50-43b0-a837-e4be6ae13e07/download/february-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:50:36.141659",
+      "size": 1587,
+      "sha256": "a9ce724e9c4bbe235f7305d236e82b14a164ab882e5442711ea3f9691370cf81"
+    },
+    "2026-03": {
+      "id": "876795c1-8305-4cea-bd66-8f079af6d11c",
+      "name": "March 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/876795c1-8305-4cea-bd66-8f079af6d11c/download/march-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:49:49.010384",
+      "size": 1584,
+      "sha256": "324925d4559451e32e5869a0dc3d5859ad4f7d04baf79a9a0589620467b7b0fe"
+    },
+    "2026-04": {
+      "id": "bd55831b-3b0e-4f7b-ab0a-3179fb0fc5cb",
+      "name": "April 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/bd55831b-3b0e-4f7b-ab0a-3179fb0fc5cb/download/april-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:50:59.520029",
+      "size": 1584,
+      "sha256": "d3421db7f87e7f2d6508aeb844f70f718d3ed2c149f03aca1b7546df88f942aa"
+    },
+    "2026-05": {
+      "id": "bf5ecabe-2c69-45bb-8232-9258aa25507a",
+      "name": "May 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/bf5ecabe-2c69-45bb-8232-9258aa25507a/download/may-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:49:36.556972",
+      "size": 1583,
+      "sha256": "5134ac24af616ee1c427f0e87518451c63d696707d6a4113ffc7f510e1d0630e"
+    },
+    "2026-06": {
+      "id": "680b50a2-9e5a-45d9-8e4c-198463f5bb6b",
+      "name": "June 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/680b50a2-9e5a-45d9-8e4c-198463f5bb6b/download/june-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:50:00.254966",
+      "size": 1584,
+      "sha256": "26f5f68e07c489208ce0112b23e3b2337783063275ccdcc8f13257b95d1d1e21"
+    },
+    "2026-07": {
+      "id": "82788a0f-21b2-4e28-bb23-85300e21bad5",
+      "name": "July 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/82788a0f-21b2-4e28-bb23-85300e21bad5/download/july-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:50:12.843238",
+      "size": 1583,
+      "sha256": "45366e07dd0c56a174f4080cc2b2b2e9f74eb646206d7952bd60b542b7e19a93"
+    },
+    "2026-08": {
+      "id": "63216fdf-5c21-48f3-a85c-0d23bbf5585e",
+      "name": "August 2026 – Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/63216fdf-5c21-48f3-a85c-0d23bbf5585e/download/august-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:50:47.552710",
+      "size": 1585,
+      "sha256": "6bb937e0e896c3155c25fd21e5d80996c42e3a294ad9b6b7c2596da169acc51c"
+    },
+    "2026-09": {
+      "id": "3407ac32-5330-469e-9de9-921b065920e8",
+      "name": "September 2026 - Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/3407ac32-5330-469e-9de9-921b065920e8/download/september-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-28T05:49:22.713025",
+      "size": 1588,
+      "sha256": "48ba5f0e9790e5e752f0eec4d3efa541e829ca0fded559c895a259fe9162d44f"
+    },
+    "2026-10": {
+      "id": "92a9dc71-b40e-432f-a9ee-9332a6cba80f",
+      "name": "October 2026 - Medicare Enrolment Data",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/92a9dc71-b40e-432f-a9ee-9332a6cba80f/download/october-2026-medicare-enrolment-data.csv",
+      "last_modified": "2026-11-19T06:48:09.607165",
+      "size": 1231,
+      "sha256": "6ea9fd1c96128d59c2c4ba12e81a4bf05e7a9a8cd0f4da8c1221e4b83e7c700d"
+    }
+  }
+}

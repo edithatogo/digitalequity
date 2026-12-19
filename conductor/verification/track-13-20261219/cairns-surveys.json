@@ -1,0 +1,101 @@
+{
+  "track": "TRACK-13-PR-2",
+  "checked_utc": "2026-12-19",
+  "scope": "Schema and unweighted table size checks only",
+  "publisher": "State of Queensland (Department of Transport and Main Roads)",
+  "implementation_revision": "dd58b3df0f1cc042f7b9f71592a294b316cf95d7",
+  "review_fix_revision": "acccaffb9cae9a22c9010583349e57d9067165ec",
+  "inputs_sha256": {
+    "tools/cairns_travel_sources.py": "589f86a896830649998a83f06c7e8ec8d181db8a198bd274f9570a90738e3c26",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tests/test_cairns_travel_sources.py": "a58caa2f06e5349a3b5e63ba36d07dc3e1b27a642c352843dae4d297df91134e"
+  },
+  "command": ".venv/bin/python -I -B tools/cairns_travel_sources.py --offline --survey-2014 \"$FIRST\" --survey-2022-23 \"$SECOND\"",
+  "environment": {
+    "python": "3.15.1",
+    "system": "Linux x86_64",
+    "mdbtools": "1.0.1"
+  },
+  "file_receipt_sha256": "b602d42927e70fd9e9d88b7ef23ef3cc4a1e2bd047b905eb62e329c08a9313d2",
+  "source_releases": [
+    {
+      "name": "Household Travel Survey—Cairns Region 2014",
+      "edition": "V1.4",
+      "survey_period": "2014",
+      "release_url": "https://www.data.qld.gov.au/dataset/2014-cairns-region-household-travel-survey/resource/024265f2-669d-460b-9372-21c6b35bd52b",
+      "publisher_resource": "https://www.data.qld.gov.au/dataset/9031a8b1-ec89-4bae-b5c2-6191d20734f5/resource/024265f2-669d-460b-9372-21c6b35bd52b/download/2014cnshtsv14.accdb",
+      "source_bytes": 17301504,
+      "source_sha256": "30c04ae1062395fe86030ffd12e95d4b447f92c13ac184728449875f735ea796",
+      "independent_retrieval_matched": true,
+      "source_modified": "2021-10-05T03:36:07.568853",
+      "catalogue_snapshot_sha256": "d06f705dcfb508faeab3fd933628b2185007eb8df41de8b3659514b1af26d803",
+      "catalogue_package": "9031a8b1-ec89-4bae-b5c2-6191d20734f5",
+      "rights": {
+        "license": "https://creativecommons.org/licenses/by/3.0/au/",
+        "legal_code": "https://creativecommons.org/licenses/by/3.0/au/legalcode",
+        "terms_sha256": "edd0350e4d75a798dbd9db947421e47d6f1911bd20d8ad3c9383ca6ee34f97d1",
+        "use": "Local public source verification with attribution",
+        "redistribution": "No source records or derivatives distributed"
+      },
+      "schema_sha256": "77d0fd91a4f84a683cc726ce59fedc1706e3b4ea6ab2086f34d6b7f2d3ec22e6",
+      "sa1_vintage": 2016,
+      "unweighted_table_sizes": {
+        "1_CNS_HOUSEHOLDS_14": 2371,
+        "2_CNS_PERSONS_14": 5888,
+        "4_CNS_STOPS_14": 18992,
+        "5_CNS_TRIPS_14": 18259
+      },
+      "notes_sha256": "abcb8d07bbaa0931554a2d776c3d6d8658ec8e4fc431d3ef99815ce82ae50feb",
+      "limitations": "May and June 2014 collection. The 12 January 2017 update reweighted to 2014 and added ASGS 2016. The catalogue's untyped hash is not relied upon for verification."
+    },
+    {
+      "name": "Cairns Household Travel Survey - 2022-23",
+      "edition": "ER V1.0",
+      "survey_period": "2022-23",
+      "release_url": "https://www.data.qld.gov.au/dataset/queensland-household-travel-survey-series/resource/ce9952b1-6eb2-46c1-94a5-dda2d144ebbe",
+      "publisher_resource": "https://www.data.qld.gov.au/dataset/bcea96be-9ebd-405d-b6f9-f2f55d552104/resource/ce9952b1-6eb2-46c1-94a5-dda2d144ebbe/download/2022-23-cns-qts-erv1.0.accdb",
+      "source_bytes": 13815808,
+      "source_sha256": "41750fb5322b451857848a40b66bc8c36e4ba0dc9425e3a9ce482cc12288c3ca",
+      "independent_retrieval_matched": true,
+      "source_modified": "2026-09-03T05:36:03.219509",
+      "catalogue_snapshot_sha256": "5bb4795fe4572879ffe689090c762e7d361221e2bf9fc586bc9ce50329382367",
+      "catalogue_package": "bcea96be-9ebd-405d-b6f9-f2f55d552104",
+      "rights": {
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "legal_code": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+        "terms_sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+        "use": "Local public source verification with attribution",
+        "redistribution": "No source records or derivatives distributed"
+      },
+      "schema_sha256": "6d10a1a5c4dfe36f8b1a29cd004e24ceaaa456a44193295d478fcee85bf079d0",
+      "sa1_vintage": 2021,
+      "unweighted_table_sizes": {
+        "1_QTS_HOUSEHOLDS": 2220,
+        "2_QTS_PERSONS": 4513,
+        "4_QTS_STOPS": 10975,
+        "5_QTS_TRIPS": 10665
+      },
+      "notes_sha256": "2a65bce313e25757640c21fa8fe2198b2a2a4a6606434318b9a0ce80b2b55c49",
+      "limitations": "Weighted to 2022 at LGA level for complete households. Notes direct users to person weights for trips and stops. The trip weight field alone is insufficient. Some fields are withheld."
+    }
+  ],
+  "review": {
+    "tests_passed": 7,
+    "independent_schema_checks": 51,
+    "private_diagnostics": "Second-edition swap rejected with exit 2, no stdout and no filename in stderr.",
+    "finding": "The initial output omitted the weighting label and an invalid input printed its path. Both defects were reproduced before repair.",
+    "boundary": "Sizes describe schema metadata. No record export, record linkage, population weighting, fit or validation."
+  },
+  "decision": {
+    "fit_authorised": false,
+    "reference_trip_admitted": false,
+    "validated_score": null,
+    "missing": [
+      "verified path and operating conditions",
+      "instrument and timestamp support",
+      "independently frozen holdouts"
+    ],
+    "other_sources": "Translink live information does not establish retrospectively observed door-to-door trips. No feed or institutional access used.",
+    "other_terms": "https://translink.com.au/about-translink/open-data/terms-and-conditions"
+  }
+}

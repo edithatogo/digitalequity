@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Queensland ED quarterly attendance counts for 11 named reporting hospitals and the published Queensland row, July 2025 through June 2026. Local checks only.",
+  "accessed_utc": "2026-12-19",
+  "sources": [
+    {
+      "id": "dictionary",
+      "path": "ed_website_descriptions.xlsx",
+      "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/492bb29f-bc29-4cda-ad2e-a7ea747de079/download/ed_website_descriptions.xlsx",
+      "bytes": 13361,
+      "sha256": "b2ed005825516754a8a3337ea56c6346922add0be34cd1fc1dcf9c88951bcbbe",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Emergency department—summary description",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0",
+        "terms_source_id": "catalogue",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "Jun-26",
+      "path": "ed_hosp_jun26.csv",
+      "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/ccffa9b4-0458-4642-abc0-6982c614799b/download/ed_hosp_jun26.csv",
+      "bytes": 41805,
+      "sha256": "561bea22694df4f5287d1c8056882961dcd31f5cdada974e0bc129180f395a6c",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "Jun-26",
+      "native_support": "June 2026 - Emergency Department Open data",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0",
+        "terms_source_id": "catalogue",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "Mar-26",
+      "path": "ed_hosp_mar26.csv",
+      "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/a0a98a66-145d-49ce-a9cc-2b69cceee364/download/ed_hosp_mar26.csv",
+      "bytes": 41422,
+      "sha256": "29d46bd66845e73a7654137e81d2c9def5d1ba1069d5ac0f66179e7a9f4e26ed",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "Mar-26",
+      "native_support": "March 2026 - Emergency Department Open data",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0",
+        "terms_source_id": "catalogue",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "Dec-25",
+      "path": "ed_hosp_dec25.csv",
+      "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/2fb4b0d7-56e3-498e-8219-5334e0a898f3/download/ed_hosp_dec25.csv",
+      "bytes": 41434,
+      "sha256": "7ca4bdb593a5ea156bb4ee4afbdb80e5f11273fe390e1eab2a1459f50352f285",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "Dec-25",
+      "native_support": "December 2025 - Emergency Department Open data",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0",
+        "terms_source_id": "catalogue",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "Sep-25",
+      "path": "ed_hosp_sep25.csv",
+      "url": "https://www.data.qld.gov.au/dataset/aa3844e0-1b00-4f7b-be91-ef9fb7592c65/resource/a9634f60-dd88-4d40-8e80-efaf9b6135c5/download/ed_hosp_sep25.csv",
+      "bytes": 41393,
+      "sha256": "10544ca80aa7be71967d34f1f4535cb70fc08e201059b73e1a0bf78029ef62c1",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "Sep-25",
+      "native_support": "September 2025 - Emergency Department Open data",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0",
+        "terms_source_id": "catalogue",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue",
+      "path": "emergency-meta.json",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=emergency-departments-quarterly-data",
+      "bytes": 62191,
+      "sha256": "9423b587a6aa9a06ddfab32b8c97cdc0f06596262ccc52200e9fe926c7942ff5",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "2026-11-01T23:43:20.880357",
+      "native_support": "CKAN resource identities, licence and quarterly basis",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Licence deed",
+        "terms_source_id": "cc4",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "appendix",
+      "path": "2526-append-a-v1.0.pdf",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0037/1455967/2526-append-a-v1.0.pdf",
+      "bytes": 1611609,
+      "sha256": "ebb0cbca4b0a1e270ebb9c64fc09a7486bd64d8b8aa2666bc6c0fee9b4362630",
+      "attribution": "Based on State of Queensland (Queensland Health) material",
+      "reference_period": "2025–26, July 2025 V1.0",
+      "native_support": "QHAPDC Appendix A, pages 2, 12, 86 and 103",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 3.0 Australia, Appendix A page 2",
+        "terms_source_id": "cc3",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "cc3",
+      "path": "cc3-au.html",
+      "url": "https://creativecommons.org/licenses/by/3.0/au/",
+      "bytes": 34634,
+      "sha256": "2df59e33eb5d414b2fbe2c5d1d8df963372535fc32a1faf6fddd9dc69eaa3185",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Appendix licence deed",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Terms reference only",
+        "terms_source_id": "cc3",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "cc4",
+      "path": "cc-by-4.0.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "bytes": 32750,
+      "sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Queensland open data licence deed",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Terms reference only",
+        "terms_source_id": "cc4",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "review",
+      "path": "ed-review.json",
+      "url": "local:conductor/verification/track-09-20261219/ed-activity/review.json",
+      "bytes": 2615,
+      "sha256": "7e7c3c84d1aa9b198952bbda2c8e52e59a0d78179df328c19aebdbe7e73f0890",
+      "attribution": "Digital Equity technical review",
+      "reference_period": "2026-12-19",
+      "native_support": "Source terms, selection and limits",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Technical scope only",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

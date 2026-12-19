@@ -1,43 +1,106 @@
 # Conductor tracks
 
-Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01, TRACK-02, TRACK-03, TRACK-04, TRACK-05 and TRACK-06 are in the [archive](./archive/index.md). TRACK-05 retains its qualified scenario-only outputs; TRACK-06 retains its qualified workflow and non-estimable public result in the archive; its [review](./verification/track-06-archive-review.json) and [follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md) preserve the remaining evidence requirements. The [Track 02 completion receipt](./verification/track-02-completion.json) separates completed implementation from delivery recorded by receiving PR #8. Drafting specifications does not complete implementation tasks.
+Architecture approved on 15 December 2026. Completed TRACK-00, TRACK-01,
+TRACK-02, TRACK-03, TRACK-04, TRACK-05, TRACK-06, TRACK-10 and TRACK-14 are in
+the [archive](./archive/index.md). TRACK-05 retains its qualified scenario-only
+outputs; TRACK-06 retains its qualified workflow and non-estimable public
+result in the archive; its
+[review](./verification/track-06-archive-review.json) and
+[follow-ons](./archive/track_06_intervention_outcomes_20261214/follow-ons.md)
+preserve the remaining evidence requirements. The
+[Track 02 completion receipt](./verification/track-02-completion.json)
+separates completed implementation from delivery recorded by receiving PR #8.
+Drafting specifications does not complete implementation tasks.
 
-Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked, `[-]` omitted with rationale.
+Legend: `[ ]` planned, `[~]` active, `[x]` verified complete, `[!]` blocked,
+`[-]` omitted with rationale.
 
-The canonical dependency graph and the original 33 execution slices and bounded source continuation are in [stacked PRs](./stacked-prs.md) and [architecture plan](./architecture-plan.json). Archived prerequisite slices retain their completed execution status; later slices wait on their actual receipts.
+The canonical dependency graph and the original 33 execution slices and bounded
+source continuation are in [stacked PRs](./stacked-prs.md) and
+[architecture plan](./architecture-plan.json). Archived prerequisite slices
+retain their completed execution status; later slices wait on their actual
+receipts.
 
 ---
 
-Ten historical tracks and 37 bounded implementation slices remain complete and archived. The authorised continuation below carries forward outstanding substantive requirements without changing historical receipts.
+Before the 18 December continuation, ten historical work packages and
+37 implementation slices were already archived. Tracks 10 and 14 have since
+joined them. Earlier receipts remain unchanged.
 
 ## Completed source continuation
 
-[Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md) is reviewed and archived. Its [completion receipt](./verification/track-06-sources/completion.json) records five PPH categories, the captured complete Queensland MBSP selection and non-estimable public reports. Broader scientific/source follow-ons remain separate.
+[Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md)
+is reviewed and archived. Its
+[completion receipt](./verification/track-06-sources/completion.json) records
+five PPH categories, the captured complete Queensland MBSP selection and
+non-estimable public reports. Broader scientific/source follow-ons remain
+separate.
 
 ## Completed inventory verification
 
-[Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md) is reviewed and archived after 45 focused tests, restored-source qualification and two verified review fixes. [Completion evidence](./verification/track-06-inventory-verification/completion.json) retains the separate receiving-delivery boundary.
+[Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md)
+is reviewed and archived after 45 focused tests, restored-source qualification
+and two verified review fixes.
+[Completion evidence](./verification/track-06-inventory-verification/completion.json)
+retains the separate receiving-delivery boundary.
 
 ## Completed Medicare source admission
 
-- [x] **TRACK-06-MEDICARE** — [AIHW PHC19 GP outcome source admission](./archive/track_06_medicare_admission_20261216/index.md). One bounded slice; 39 native cases and 25 PPH compatibility cases pass, with eight independently verified public observations. [Completion evidence](./verification/track-06-medicare/completion.json) separates local qualification from receiving delivery.
+- [x] **TRACK-06-MEDICARE** —
+  [AIHW PHC19 GP outcome source admission](./archive/track_06_medicare_admission_20261216/index.md).
+  One bounded slice; 39 native cases and 25 PPH compatibility cases pass, with
+  eight independently verified public observations.
+  [Completion evidence](./verification/track-06-medicare/completion.json)
+  separates local qualification from receiving delivery.
 
 ## Substantive continuation — authorised 18 December 2026
 
-Tracks 07, 08 and 09 begin in parallel; Track 15 proceeds independently. Track 10 requires regional acceptance before national execution, and does not depend on causal feasibility. Track 11 may run only when its evidence gates pass.
+Tracks 10 and 14 completed descriptive analysis and disclosure preparation.
+Seven tracks retain unmet evidence or operating requirements. Track 11 may
+estimate effects only when its evidence gates pass.
 
-- [!] **TRACK-07 — National source acquisition and geography support** — [specification and plan](./tracks/track_07_national_sources_20261218/index.md). [Public releases verified](../docs/track-07-digital-inclusion.md). [Mobile review](../docs/reviews/track-07-mobile.md) documents the pending audit checks and requested carrier extract.
-- [~] **TRACK-08 — Telecom intervention histories and operational evidence** — [specification and plan](./tracks/track_08_intervention_history_20261218/index.md). Inventory-bound timing contract reviewed; source and outage acceptance remain open.
-- [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** — [specification and plan](./tracks/track_09_health_atlas_20261218/index.md). Regional and national descriptions accepted; facility/workforce source admission blocked.
-- [~] **TRACK-10 — Regional and national descriptive digital health equity** — [specification and plan](./tracks/track_10_digital_health_description_20261218/index.md).
-- [!] **TRACK-11 — Evidence-gated causal and health economic studies** — [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
-- [ ] **TRACK-12 — Observed disaster and emergency resilience extension** — [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
-- [ ] **TRACK-13 — Empirical indoor, connectivity and travel calibration** — [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).
-- [~] **TRACK-14 — Research reporting and reproducibility** — [specification and plan](./tracks/track_14_reproducible_research_20261218/index.md).
-- [~] **TRACK-15 — Repository standards, cumulative maintenance and distribution automation** — [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
+- [!] **TRACK-07 — National source acquisition and geography support** —
+  [specification and plan](./tracks/track_07_national_sources_20261218/index.md).
+  [Public releases verified](../docs/track-07-digital-inclusion.md).
+  [Mobile review](../docs/reviews/track-07-mobile.md) documents the pending
+  audit checks and requested carrier extract.
+- [~] **TRACK-08 — Telecom intervention histories and operational evidence** —
+  [specification and plan](./tracks/track_08_intervention_history_20261218/index.md).
+  Inventory-bound timing contract reviewed; source and outage acceptance remain
+  open.
+- [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** —
+  [specification and plan](./tracks/track_09_health_atlas_20261218/index.md).
+  Regional and national descriptions accepted; facility/workforce source
+  admission blocked.
+- [!] **TRACK-11 — Evidence-gated causal and health economic studies** —
+  [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
+- [!] **TRACK-12 — Observed disaster and emergency resilience extension** —
+  [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
+  Hazard checks complete. Matched outage histories and empirical resilience
+  remain blocked.
+- [!] **TRACK-13 — Empirical indoor, connectivity and travel calibration** —
+  [specification and plan](./tracks/track_13_empirical_calibration_20261218/index.md).
+- [~] **TRACK-15 — Repository standards, cumulative maintenance and
+  distribution automation** —
+  [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
 
 ## Verified continuation results
 
-The [current findings and remaining work](../docs/continuation-20261218.md) records the executed FNQ and national descriptors. National descriptive output does not depend on Track 11. A completed bounded slice does not close its whole source family or qualify the native runtime. No new track is archived while its substantive acceptance requirements remain open.
+The [19 December review](./verification/continuation-20261219/review.md)
+covers the seven open tracks. The
+[per-slice decisions](./verification/continuation-20261219/dispositions.json)
+link the accepted checks and the evidence still needed for each open item.
 
-Track-level dependency edges identify source families and provenance. Execution uses the accepted bounded receipts, not an all-or-nothing requirement that every upstream track be finished. In particular, readiness reporting can expose missing causal inputs, and completed native health/SEIFA descriptors can proceed while optional coverage or facility sources remain open. The machine-readable plan records these semantics and the regional execution prerequisites.
+The [18 December summary](../docs/continuation-20261218.md)
+records the executed FNQ and national descriptors. National descriptive output
+does not depend on Track 11. A completed bounded slice does not close its whole
+source family or qualify the native runtime. No new track is archived while its
+substantive acceptance requirements remain open.
+
+Track-level dependency edges identify source families and provenance. Execution
+uses the accepted bounded receipts, not an all-or-nothing requirement that
+every upstream track be finished. In particular, readiness reporting can expose
+missing causal inputs, and completed native health/SEIFA descriptors can
+proceed while optional coverage or facility sources remain open. The
+machine-readable plan records these semantics and the regional execution
+prerequisites.

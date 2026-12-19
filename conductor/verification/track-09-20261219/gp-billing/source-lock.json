@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Fraction of Medicare GP attendances bulk billed by service month from November 2025 through October 2026. Use each published geography and demographic margin separately.",
+  "accessed_utc": "2026-12-19",
+  "sources": [
+    {
+      "id": "book",
+      "path": "bulk.xlsx",
+      "url": "https://www.aihw.gov.au/getContentAsset/a63c8c8c-705e-4ca4-91dd-1d675ca44851/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-97-MBS-bulk-billing-monthly-data.xlsx",
+      "bytes": 61118173,
+      "sha256": "912f18d7ec00630b2220ed99a5051d514d3353acfc49e4e1650d624fb0fd71ae",
+      "attribution": "AIHW, Medicare bulk billing of GP attendances, monthly data, HWE 97. Based on Australian Institute of Health and Welfare material.",
+      "reference_period": "Service months 2025-11 through 2026-10",
+      "native_support": "Tables 1, 2 and 3, monthly bulk-billing rates",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "notes",
+      "path": "notes.html",
+      "url": "https://www.aihw.gov.au/reports/medicare/medicare-bulk-billing-gp-attendances-monthly-data/contents/technical-notes",
+      "bytes": 169412,
+      "sha256": "9ef94b0cf8fe18408ac3acf88fdbd4c411e55cc4d6ccd3b0efe82746b5acf0ba",
+      "attribution": "AIHW, Medicare bulk billing of GP attendances, monthly data, HWE 97. Based on Australian Institute of Health and Welfare material.",
+      "reference_period": "Report updated 2026-11-26",
+      "native_support": "Indicator, age, IRSD, patient geography, suppression and time",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "landing",
+      "path": "data.html",
+      "url": "https://www.aihw.gov.au/reports/medicare/medicare-bulk-billing-gp-attendances-monthly-data/data",
+      "bytes": 141504,
+      "sha256": "c515ae9ca41f8a968eb930a218a5e5e40fdf804417d5514af7dbceeb8b21a0e4",
+      "attribution": "AIHW, Medicare bulk billing of GP attendances, monthly data, HWE 97. Based on Australian Institute of Health and Welfare material.",
+      "reference_period": "Report updated 2026-11-26",
+      "native_support": "HWE 97 report header and resources component",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "resources",
+      "path": "resources.json",
+      "url": "https://www.aihw.gov.au/api/search/all-downloadable-resources",
+      "bytes": 2603,
+      "sha256": "2d5dd186f2b7b25247df2f25bbf3dde42164c2e8cbb05c2283459f01317eb3e2",
+      "attribution": "AIHW, Medicare bulk billing of GP attendances, monthly data, HWE 97. Based on Australian Institute of Health and Welfare material.",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Result URL for the public workbook. Public catalogue request in verification.json.",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "about",
+      "path": "about.html",
+      "url": "https://www.aihw.gov.au/reports/medicare/medicare-bulk-billing-gp-attendances-monthly-data/contents/about",
+      "bytes": 143244,
+      "sha256": "3b32bcbf01cc642beba9e924610048d52603212f4ed76f9723a56b227016dbbc",
+      "attribution": "AIHW, Medicare bulk billing of GP attendances, monthly data, HWE 97. Based on Australian Institute of Health and Welfare material.",
+      "reference_period": "Report updated 2026-11-26",
+      "native_support": "Published June 2026 national rate, rounded to whole percent",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "terms",
+      "path": "rights.html",
+      "url": "https://www.aihw.gov.au/copyright",
+      "bytes": 111564,
+      "sha256": "3add08d57f5d0c64b33779d3271f8277108530f82b22d537a0c27d7b0e46d476",
+      "attribution": "Australian Institute of Health and Welfare",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Licence, exclusions, attribution policy",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "abs_lga",
+      "path": "lga-2021.xlsx",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/allocation-files/LGA_2021_AUST.xlsx",
+      "bytes": 20000485,
+      "sha256": "a6da592da9ec042fb50c3246b3f9e20d49af1b82846a31b2e60f52808d23b37a",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3, © Commonwealth of Australia.",
+      "reference_period": "ASGS 2021",
+      "native_support": "ABS LGA identity and state comparison",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "abs_terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "abs_terms",
+      "path": "abs-rights.html",
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "bytes": 98540,
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3, © Commonwealth of Australia.",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "ABS attribution and exceptions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 with publisher exclusions",
+        "terms_source_id": "abs_terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "cc",
+      "path": "cc-by-4.0.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/",
+      "bytes": 32750,
+      "sha256": "51184d12e66fee459bd7bab458a469200b1a6ebac1f4aba85c1e1a7e8bfb3da0",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Licence deed for publisher releases",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Terms reference only",
+        "terms_source_id": "cc",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "review",
+      "path": "hwe97-review-final.json",
+      "url": "local:conductor/verification/track-09-20261219/gp-billing/review.json",
+      "bytes": 4633,
+      "sha256": "bdd8356abe9de1f5b91c43b56bb87d8dd8374a98b732a8a157dbe5865544f60e",
+      "attribution": "Digital Equity technical review",
+      "reference_period": "2026-12-19",
+      "native_support": "Definition, provenance, support, rights and exclusions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Project evidence review only",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

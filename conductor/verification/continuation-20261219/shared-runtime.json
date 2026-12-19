@@ -1,0 +1,474 @@
+{
+  "format": "de_shared_runtime_qualification_v1",
+  "track": "TRACK-15-PR-5",
+  "checked_utc": "2026-12-19T06:20:32.673340+00:00",
+  "verdict": "Five shared components qualified for this bounded software exercise. The receiving branch has different files. No effective enforcement or scheduled execution claimed.",
+  "producer": {
+    "verified_utc": "2026-12-19T06:18:27.508782+00:00",
+    "revision": "d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+    "branch": "codex/de-runtime-3151-01a27eaa",
+    "url": "https://github.com/edithatogo/repository-standards/commit/d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+    "git_tree": "0880749a16e9d8087e58babf1036addd908deac7",
+    "review_base": "a08203278f0dc82dd7d1c4ccab71dff56b45c97b",
+    "python": "3.15.1",
+    "python_implementation": "CPython",
+    "scope": "An isolated Digital Equity consumer pin. No promotion of a central interpreter or other repositories.",
+    "components": {
+      "universal-health": {
+        "entry": ".github/actions/universal-health/action.yml",
+        "sha256": {
+          ".github/actions/universal-health/action.yml": "b459e0c94781a811daaa751656aa6385473826648f751c43bf7363c002d50897",
+          ".github/actions/universal-health/install.sh": "c82590e7f27426ce38d92833302841097f58ab897d0bf29eef6b976dca84c749",
+          ".github/actions/universal-health/check.sh": "0c3b8cad0e0c8dbe4eeb68034efd8b9e7800d1e922996c9b57302d34e50565c1",
+          ".github/actions/universal-health/yamllint.lock": "e7b8defddc98fee84674be043b4fb023d0f61a71b629994adafddbd22b5111b8",
+          "scripts/health_spelling_inventory.py": "00e6da1301c07638eab96f3f49376777d6bfed40b5140188de960eb11db568e8",
+          "scripts/health_immutable_markdown.py": "5275fe1a9fba6378936aa86e2cf786f97e783909cadfc5e7427d0caf8799df7b"
+        },
+        "native_scope": "The native Linux health action passed on a fresh public clone. An altered immutable digest was refused. Five misspellings near the two published label forms remained detectable."
+      },
+      "community-standards": {
+        "entry": ".github/actions/community-standards/action.yml",
+        "sha256": {
+          ".github/actions/community-standards/action.yml": "e02ab7cd2d430bbe7a92210e619563c10665a3e2f6e61fe8ee43f74fb8f18756",
+          "scripts/check_community_standards.py": "73d111159beefe4ff9276d8617fd474c6972c462d1e7cc984c95c7b01fe5e04e"
+        },
+        "native_scope": "Eight controls passed on the captured branch revision under both platforms with the same public defaults."
+      },
+      "privacy-secrets": {
+        "entry": ".github/actions/privacy-secrets/action.yml",
+        "sha256": {
+          ".github/actions/privacy-secrets/action.yml": "e5b004e75c29426fedd39056eea942200665d9834342b689f5a1a6e34f0f5dd2",
+          "privacy/install.sh": "267e84c0eab043b786b4ad9b3bb1ab14196890cc7b10b9e2e7b4f878ffab1532",
+          "privacy/requirements.in": "6ea2f6d01c8d6db58de21bc696a417da333a6718fab129a1c74dbbc8ba11b7fd",
+          "privacy/requirements.lock": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
+          "privacy/build-requirements.lock": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
+          "scripts/build_privacy_guard_wheels.py": "79cbe78689391f3b6569dd973d5816a0d907b102d8505dc2dd8a40f1a74c025e",
+          "scripts/privacy_guard.py": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
+          "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+        },
+        "native_scope": "Built both project-adapted Presidio wheels and PyYAML under the pinned interpreter. Ran the privacy and secrets fixture suites on Linux. This does not establish a receiving history scan."
+      },
+      "reusable-merge-conflict-reconcile": {
+        "entry": ".github/workflows/reusable-merge-conflict-reconcile.yml",
+        "sha256": {
+          ".github/workflows/reusable-merge-conflict-reconcile.yml": "742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653",
+          "scripts/merge_conflict_github.py": "118c20246cbeb681338a05a8f9a7cff73c523fd622426e2634d49b6ff739bc86",
+          "scripts/merge_conflict_controller.py": "8678216aa43f630232aebe611ad3c916df0d7d161bd6eac32d95fdab0682218a"
+        },
+        "native_scope": "Read only the public consumer with prepare limit zero. The Linux entry point refused missing credentials before initialising a client. No queue, repair or merge authority."
+      },
+      "reusable-conductor-cycle": {
+        "entry": ".github/workflows/reusable-conductor-cycle.yml",
+        "sha256": {
+          ".github/workflows/reusable-conductor-cycle.yml": "e4f8802f0f09118e31efc859b23b65a48fca7d72c86348fd30208113ef9e2059",
+          "scripts/conductor_cycle_workflow.py": "7e7ed5dba6cfee7959fe3d3faba2acf4456f53efab3ddac5cda0bbeac010c520",
+          "scripts/conductor_cycle_runtime.py": "f1fd1e9e7e3d88fded3409d21b481051e87a83c5fd6881ccce7b5ccd2978adf5",
+          "scripts/conductor_cycle.py": "62c727ed3844459ddfcd7c7127b8dfe5195e99b27a0eb9b5f9432bd7954b6864"
+        },
+        "native_scope": "Settings-only mode rejected the untrusted event. Native fixture tests covered both allowed and refusal paths. No model, private runner or controller was started."
+      }
+    },
+    "policy_sha256": {
+      "profiles/cumulative-maintenance.json": "2be7d729be641f87009bddeb2cb6e044c742ff7f1afc7adbee737ad178bdebad",
+      "scripts/maintenance_profile.py": "b07b44a3a6167a8b268b086b2e1c8c0fc5c7c8ff3e9995b0c5041ebeeba61387",
+      "scripts/maintenance_mutation.py": "1027f86cd8d3347869df88d96b7c53d18f240c35ddd0962047453456ec755311",
+      "managed-files/maintenance/standards-events.yml.in": "6ec3fd72bdb7cb91c272b6b9d3ee6809991f34422e7403ceecf3580e941ea88c",
+      "managed-files/maintenance/standards-automation.yml.in": "ce934b36cd1dbd1229b8c39bc8576e8ccd1c6ad7b0f7cb0dcdb19c67969d3804",
+      "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
+      "security/offline-ai/provision/sources.json": "d945d49f3e763d56d88c1b749227e1417aba6febfad41cb57b413af299833385"
+    },
+    "upstream_observation_bindings": [
+      {
+        "name": "Foundation and gap analysis contracts",
+        "workflow_id": 454472051,
+        "workflow_path": ".github/workflows/contracts.yml",
+        "workflow_sha": "0c37919d904d95f18faf4350a75d2e1dfb4c99d3"
+      },
+      {
+        "name": "Outcome estimator numerical qualification",
+        "workflow_id": 455072326,
+        "workflow_path": ".github/workflows/outcomes-estimator.yml",
+        "workflow_sha": "eb895446da2fc8f46440bbcd73f816a78056073a"
+      }
+    ],
+    "offline_policy": {
+      "verified_input_hashes": 15,
+      "preserved_lock_comments": "Two inherited lock headers mention 3.15.2. These bytes remain pinned for vendor integrity. Installation selected and checked 3.15.1.",
+      "runtime_wheels": [
+        "presidio_analyzer-2.2.366+python315.1-py3-none-any.whl",
+        "presidio_anonymizer-2.2.366+python315.1-py3-none-any.whl",
+        "pyyaml-6.0.4-cp315-cp315-linux_x86_64.whl"
+      ]
+    },
+    "producer_preflight": {
+      "python": "3.15.1",
+      "tests_in_affected_modules": 271,
+      "groups": {
+        "clean_stdlib_tests": 14,
+        "blob_pin_integrity": 17,
+        "workflow_hygiene": 21,
+        "conductor_coherence": 4,
+        "compileall_and_diff": 4
+      },
+      "outcome": "pass",
+      "first_attempt": {
+        "module": "test_conductor_cycle",
+        "failure": "timed out after 120.0s"
+      },
+      "retry_limit_seconds": 480,
+      "module_seconds": 153.7266,
+      "module_run_count": 115
+    },
+    "software_suites": {
+      "macOS_arm64": {
+        "total": 3568,
+        "passed": 3507,
+        "skipped": 61,
+        "failures": 0,
+        "errors": 0,
+        "prerequisites": "GNU utilities and qualified project dependencies. Original user Git configuration retained."
+      },
+      "linux_x86_64": {
+        "runtime": "Apple Container, Ubuntu 26.04, CPython 3.15.1",
+        "separate_test_executions": {
+          "five_component_focus": 148,
+          "conflict_workflow": 56,
+          "privacy": 87,
+          "secrets": 49,
+          "health_spelling": 5,
+          "signing": 6
+        },
+        "unique_mac_skips_passed_in_separate_suites": 57
+      },
+      "other_mac_skip_passed": "Starter selection with repo-local pytest 9.2.0 under 3.15.1.",
+      "not_exercised": [
+        "test_actual_pinned_engine_result_uses_the_same_disposition",
+        "test_configured_severities_detect_inert_markers_with_actual_engine",
+        "test_installed_authentext_accepts_identity_and_blocks_numeric_drift"
+      ],
+      "accounting": "Match test IDs without adding overlapping runs to the suite total. Two hosted engine cases and one installed APM pilot remain capability-specific.",
+      "earlier_failure": "An unqualified earlier ambient run returned 138 failures and 20 errors. Provided GNU utilities and disabled the Git file monitor only in disposable test repositories. Retested with the user Git configuration. Explicit bare repository paths and fixture Git formats retained."
+    },
+    "tooling": {
+      "actionlint": "1.7.11",
+      "typos": "1.36.2",
+      "yamllint": "1.37.1",
+      "shellcheck": "0.11.0",
+      "lychee": "0.21.0",
+      "producer_workflows": 11,
+      "diagnostics_before": 24,
+      "diagnostics_after": 22,
+      "unresolved": {
+        "job_context_properties": 20,
+        "custom_runner_label": 1,
+        "disabled_benchmark": 1
+      },
+      "scope": "The producer checker still reports 22 diagnostics. GitHub documents all four flagged job workflow properties. The project retained the explicit disabled benchmark and custom runner label. No warning was suppressed. Consumer lint ran separately.",
+      "job_context_reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context"
+    },
+    "metadata_only": {
+      "api_requests": 2,
+      "coverage_complete": true,
+      "open_prs_observed": 1,
+      "write_authorized": false,
+      "merge_authorized": false,
+      "model_execution": false,
+      "queue_commit": null,
+      "prepare_limit": 0,
+      "deferred": 1
+    },
+    "linux_entrypoints": {
+      "conflict_no_credential": "credential_unavailable",
+      "conflict_api_count_before_client": null,
+      "settings_only": {
+        "consumer_runner_verified": false,
+        "model_executed": false,
+        "reason": "untrusted_event",
+        "receiving_verified": false,
+        "stage": "settings",
+        "status": "blocked"
+      },
+      "exit_codes": [
+        2,
+        2
+      ]
+    },
+    "hosted_runs_for_producer_revision_observed": 0,
+    "hosted_execution_claimed": false,
+    "deployed": false,
+    "runtime_logs_sha256": {
+      "p-full-fs.log": "53761824b5253f145c6cba28255ecaf739af76c45bcea996f3874cc0a940926b",
+      "pytest-starter2.log": "50c59c053f5d5861b661c8bcc3fc0a693826c8e817cc8a777339c05778453027",
+      "p-preflight-fs-bounded.json": "18824d03709f72d02d9b2a597dc96c7117f4a23a795fa84088ebc9c9806e372b",
+      "p-preflight-fs.json": "23d294abe7463d4edc8ee999c81cf993109926ccca960711a5f50c0cdd33a7c6",
+      "producer-remote-upload.json": "1b7dfba4bbe113dd909ad8e9ef3560880a541f36bd3718a08bfdaf6f6128c6f6",
+      "p-full-upload.log": "5820d28bfb94f1e63192ab063558964093fede20f6ad2c448002b8782fadf010",
+      "conflicts19/summary.json": "31b2a538e2b2c21207103658df479f3943fa197ee06bc2ae40c3e6232459557b",
+      "conflicts19-summary.log": "2edc293a8e8c07e0b0a8fd1d3abefdfc61b64b278c62bea3a0c4722db7e690e5",
+      "logs/p-8f8393b.cmp": "e7d31765e0654a4bf42e8fb2211ed67962036c7f3e76a19d980a420294222499",
+      "logs/p-01ad297.cmp": "ef8d5273f193ebd0d7ab982546fe25edc2baf4781c28cabf7494ada8604084e5",
+      "logs/de-runtime-guard/refused.json": "863520af8797a57d19122a1c58d70d7ed058b4773880662b656406d24571ea55",
+      "logs/de-runtime-guard/no-credentials/summary.json": "2105b70d6d568e2f27266c662fb9c53aa683cc67a6fa94a76ad3ad240315afd5",
+      "logs/de-runtime-guard/versions.log": "7e27581bb1dca1f5cbf9af4a05bac8631796abf74234f7a0680b8ffc7170cb3e",
+      "work/health2/immutable-wrong-hash.log": "0e90f66672d219d30315331806d8ab40fcb3e52ffc3e5da9c1a5d92b26de9eb8",
+      "mnhp-typos/prose.result": "62925475fe1149e68afc481fccbc5e8e209bd132307996397242aabdba76dba7",
+      "logs/p-linux-fs.log": "184cce158cdaa83760519d45ef89c98f8cb861e213390b9a8c17dbef7f121626",
+      "logs/merge-frozen.log": "ef176c659857203324941ca98da578f26f801a8bce689db4189ad77c32569b46",
+      "logs/privacy-final.log": "4ee7048936b7c32a8a0f16061a06acec762d844848cca56deebe5e69fb9c109c",
+      "logs/secrets_-final.log": "a3d5f50074df8b600d213c67f7742f46da08c3cbbb19abf305ad5b22a831bac4",
+      "logs/native-health.log": "a2196c62b6451044a2c29fb1007dcb6e52f4f6599b46b0628aca423870877620",
+      "logs/native-signing.log": "37eae7613fc5f766d1157f2e458fb7ebd863163d5c43ce394127fc78a4613b65"
+    }
+  },
+  "consumer": {
+    "review_revision": "e9d5744ea3c84e9372aa80725de4f40c7f67eb10",
+    "tracked_inputs_sha256": {
+      ".github/workflows/contracts.yml": "4117fe3b0abcffe3f4e7fdc6033316c53f108a901e6c59fd152ae222a0f459d5",
+      ".github/workflows/outcomes-estimator.yml": "567cd3538151f360246cc573fad8bca19921003d13d167318d1c90a412b2cf68",
+      ".github/workflows/repository-maintenance.yml": "63ebd63855a2ec493bf54c4fed1bbaccfe01bfa1fd784672d2f6001808953062",
+      ".github/workflows/standards-automation.yml": "dd474d84045fe001c99f862f967a638fe7767fd27f1052733d742ced6c5c33a0",
+      ".github/workflows/standards-events.yml": "3987892908bca2844480c054f4fd24abad7e92fff530519b992c8fb82e4d122d",
+      ".github/repository-standards.json": "0673eb6233ba7f1212850bbc96ad870478f48fead8c4623a321cbcab169d2c81",
+      "tools/standards/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
+      ".github/health-immutable-markdown.json": "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654",
+      ".typos.toml": "5d9141549385da6fa8125839a70f576124559a88742bfed525a0bc01b1f7086f",
+      "tools/check_maintenance_contract.py": "c4629049566aa6a8212e3b4a144dc377b2ebad3e458b4b7d00dddd2ed2565fb4",
+      "tools/verify.py": "7fdb50a3fa20936af6e125bdccaf185650b93e4855c5c96b5fdcaf8a3f866f0e",
+      "tests/test_workflow_contracts.py": "97a016ebd5994fc467c2a4853b0deb487d0a2e490263e7a70dd889a20324147e",
+      "tests/test_maintenance_contract.py": "14c7abf355aa9b0b5636d8b51819460bc6389e8765368303e8ffacd0b60311e2",
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "rust_audit_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+    "generated_callers": {
+      "normalised_sha256": {
+        ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
+        ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
+      },
+      "producer_output_equals_installed_bytes": true,
+      "placeholder": "__PIN__",
+      "method": "Render each workflow with its repository profile and immutable producer revision. Compare the complete result. Independently restore the pin placeholder for the consumer guard."
+    },
+    "direct_jobs_and_uploads": {
+      ".github/workflows/contracts.yml": {
+        "jobs_with_verified_python": 1,
+        "pinned_node24_uploads": 2
+      },
+      ".github/workflows/outcomes-estimator.yml": {
+        "jobs_with_verified_python": 1,
+        "pinned_node24_uploads": 1
+      },
+      ".github/workflows/repository-maintenance.yml": {
+        "jobs_with_verified_python": 3,
+        "pinned_node24_uploads": 3
+      },
+      ".github/workflows/standards-automation.yml": {
+        "jobs_with_verified_python": 4,
+        "pinned_node24_uploads": 6
+      },
+      ".github/workflows/standards-events.yml": {
+        "jobs_with_verified_python": 3,
+        "pinned_node24_uploads": 0
+      }
+    },
+    "uploader_revision": "cf430e030ddbb5b0abf93d22962f4752f3646cd9",
+    "startup_retry_qualified": false,
+    "consumer_fixture_passes": {
+      "workflow_contracts": 10,
+      "maintenance_contract": 39
+    },
+    "harness_mutations": {
+      "empty_and_ambiguous_plans_are_rejected": "killed",
+      "failed_prerequisite_blocks_dependents_and_independent_checks_continue": "killed",
+      "zero_exit_without_required_receipt_fails": "killed"
+    },
+    "harness": {
+      "profiles": [
+        "estimator",
+        "continuation",
+        "automation"
+      ],
+      "version": "3.15.1",
+      "checks_passed": 62,
+      "evidence_sha256": "cfd53ce034b16c78bd83bf45212f3979a1fdbcf80a8a1f9c6f55cc15f60722e7",
+      "scope": "Native macOS. The Linux-only parity gate remains in contracts."
+    },
+    "verified_harness_revision": {
+      "original_sha256": "0a6b71cb76aa669e13f69ea6e6f908069911d12f1968286ed63ed0db4637baa0",
+      "implementation_utc": "2026-12-19T06:59:18.529310+00:00",
+      "original_revision": "e9d5744ea3c84e9372aa80725de4f40c7f67eb10",
+      "current_test_list_sha256": "7fdb50a3fa20936af6e125bdccaf185650b93e4855c5c96b5fdcaf8a3f866f0e",
+      "change": "Include the parcel history suite in the continuation checks. The original 62 checks refer to the earlier review revision. The runner, gating and the five shared components are unchanged.",
+      "added_test_sha256": {
+        "tests/test_mbsp_parcel_review.py": "c3fedd29d67f1b49544ac1bc845db5f98bd6675836d2ec00544250be57d826e7"
+      }
+    },
+    "cadastre_spelling_check": {
+      "utc": "2026-12-19T07:14:41Z",
+      "initial_revision": "ed7806feee07461099d3d60c2da8c3ba41fe1f43",
+      "typos": "1.36.2",
+      "before_sha256": "02fb6a79aa90198d17fa02ffa74867c8d22302043018825e1047462b4d7ed768",
+      "before_diagnostics": 6,
+      "provider_identifiers": [
+        "cover_typ",
+        "parcel_typ"
+      ],
+      "provider_metadata_sha256": "5382a448ecdaf19533dc81b8ea6bd45e5518a96b369e8e2490a9eab3caca5e9a",
+      "checked_historical_rows": 21,
+      "after_diagnostics": 0,
+      "remaining_negative_controls": [
+        "ordinary prose",
+        "unrelated compound identifier",
+        "extended field name"
+      ],
+      "negative_control_diagnostics": 3,
+      "negative_sha256": "75a58c52e3f6dda7a4e0649c6248c53fef262bf18b55cb24f0c34b39ce629dbe"
+    }
+  },
+  "public_candidate": {
+    "revision": "bdca4ced3902a1c2646e0718307de1d2e5f8997e",
+    "tree": "6dadd3bd1b65e2a5d1d9044fd27716083602be55",
+    "source_scope": "Both published workflow files and the other three callers match the review revision. Later science inputs are covered separately.",
+    "hosted_linux": {
+      "profiles": {
+        "contracts": {
+          "checks_passed": 25,
+          "artifacts_verified": 26,
+          "verification_sha256": "2493b05b1616d0a29dd56d49f71c9fcf01868c6e09f6e67ee2da32f36ecbd0b5",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50452216557"
+        },
+        "estimator": {
+          "checks_passed": 4,
+          "artifacts_verified": 4,
+          "verification_sha256": "f782d99a6cf8c9f75d7c1b2298e97ee3c3d6c97899ecaf101af7da914d344821",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50452216618"
+        }
+      },
+      "environment": "ubuntu-24.04 x86_64",
+      "python_test_count": 34,
+      "native_decision_count": 60,
+      "artifact": "qualified-dhe-50452216557-1",
+      "binary_sha256": "c9cc514ad78114fc0322418447ff89df06ef60b0384e8eab1aa4727ac98d3f54",
+      "build_receipt_sha256": "70ee75f8614ef79ba8b5d590da2b408bf23cfe5e651563054cfd12f3d9b86682",
+      "indoor_parity_sha256": "0e93266f755783e897419099017c8afa9deef19753ac49c7614c6f920dc0f6c3"
+    },
+    "digest_replay": {
+      "local_checkout": "bdca4ced3902a1c2646e0718307de1d2e5f8997e",
+      "verified_artifacts": 30,
+      "package_verified": true,
+      "execution_scope": "Two ordinary push workflows. No assertion about all maintenance jobs running on GitHub."
+    },
+    "health_replay": {
+      "host": "Local Apple Container on a fresh GitHub clone, Linux x86_64",
+      "result": "pass",
+      "log_sha256": "3a3a926d55847c66a9b5afcae8d75d3deacb20290a9af68d00307531b4fd25ef",
+      "markdown_files": 123,
+      "immutable_markdown": 68,
+      "links_checked": 1253,
+      "links_excluded": 612,
+      "link_errors": 0,
+      "spelling_paths_examined": 893,
+      "binary_bodies_omitted": 6,
+      "config_bodies_omitted": 2,
+      "adverse_checks": "Immutable hash mismatch refused. Each of five near-miss prose controls flagged."
+    },
+    "community": {
+      "defaults_repository": "edithatogo/.github",
+      "defaults_revision": "4579a69277c9c76776e5da02c49951d873a8ac5b",
+      "checks": {
+        "accessibility": {
+          "source": "inherited",
+          "result": "pass"
+        },
+        "code_of_conduct": {
+          "source": "inherited",
+          "result": "pass"
+        },
+        "contributing": {
+          "source": "inherited",
+          "result": "pass"
+        },
+        "issue_templates": {
+          "source": "inherited",
+          "result": "pass"
+        },
+        "license": {
+          "source": "local",
+          "result": "pass"
+        },
+        "pull_request_template": {
+          "source": "inherited",
+          "result": "pass"
+        },
+        "readme": {
+          "source": "local",
+          "result": "pass"
+        },
+        "security": {
+          "source": "inherited",
+          "result": "pass"
+        }
+      },
+      "local_platforms": [
+        "macOS arm64",
+        "Linux x86_64"
+      ],
+      "report_sha256": "9d78fc8e22e88ea1f6eb3db8fb744b7cfde8af2e892220b8e33eb4ca323b47f3"
+    }
+  },
+  "receiving": {
+    "observed_utc": "2026-12-19T06:12:34Z",
+    "main": "de285f668205f41033173e531672ba2e865532c0",
+    "protected": false,
+    "required_status_checks": {
+      "checks": [],
+      "contexts": [],
+      "enforcement_level": "off"
+    },
+    "effective_rules": [],
+    "natural_schedule_count": 0,
+    "workflows_at_repository": {
+      ".github/workflows/contracts.yml": "active",
+      ".github/workflows/outcomes-estimator.yml": "active",
+      ".github/workflows/repository-maintenance.yml": "active",
+      ".github/workflows/standards-automation.yml": "active",
+      ".github/workflows/standards-events.yml": "active"
+    },
+    "observed_pr": {
+      "base": "main",
+      "head": "b1a0d50687ab5e8ec2f6b00c3f51ae0f78aeb5d2",
+      "number": 50
+    },
+    "review_inherited": "The open PR head is an ancestor of the reviewed feature revision. The PR was neither updated nor merged.",
+    "community": {
+      "passed": 7,
+      "failed": [
+        "license"
+      ],
+      "defaults_revision": "4579a69277c9c76776e5da02c49951d873a8ac5b",
+      "health_limit": "The main snapshot failed Markdown checks. The corrected feature revision passed independently."
+    },
+    "coverage_receipt_sha256": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+    "qualified_main_runtime": false,
+    "required_checks_enforced": false,
+    "natural_schedule_verified": false
+  },
+  "review": {
+    "reviewer": "Codex, engineering checks only",
+    "findings_fixed": [
+      "Producer and consumer patch drift",
+      "Unchecked isolated interpreters and post-failure intake paths",
+      "Git format and monitor dependence in disposable fixtures",
+      "Review workflow blob bindings and the Node runtime of artifact uploads",
+      "Immutable formatting scope and exact upstream field spellings"
+    ],
+    "remaining": [
+      "Observe the pinned caller pair on the receiving branch.",
+      "Recheck effective required checks and public defaults for that head.",
+      "Observe a natural scheduled run. No manual dispatch can substitute."
+    ]
+  },
+  "scientific_acceptance": false,
+  "controller_activated": false,
+  "change_to_repository_settings": false,
+  "authorises_release": false
+}

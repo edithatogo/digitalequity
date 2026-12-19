@@ -303,6 +303,11 @@ fn publish_no_replace(source: &Path, target: &Path) -> Result<()> {
     use std::{ffi::CString, os::unix::ffi::OsStrExt};
     let a = CString::new(source.as_os_str().as_bytes())?;
     let b = CString::new(target.as_os_str().as_bytes())?;
+    // Neither platform permits an existing empty directory to be replaced.
+    // SAFETY: both strings remain valid for the duration of the atomic rename.
+    #[cfg(target_os = "macos")]
+    let rc = unsafe { libc::renamex_np(a.as_ptr(), b.as_ptr(), libc::RENAME_EXCL) };
+    #[cfg(target_os = "linux")]
     let rc = unsafe {
         libc::renameat2(
             libc::AT_FDCWD,
@@ -521,5 +526,27 @@ fn main() {
             eprintln!("{}", json!({"status":"failed","error":format!("{e:#}")}));
             std::process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+mod publication_tests {
+    use super::*;
+
+    #[test]
+    fn publication_preserves_existing_empty_directory_and_staged_file() {
+        let parent = tempfile::tempdir().unwrap();
+        let source = parent.path().join("stage");
+        let target = parent.path().join("existing");
+        fs::create_dir(&source).unwrap();
+        fs::write(source.join("result"), b"first").unwrap();
+        fs::create_dir(&target).unwrap();
+        assert!(publish_no_replace(&source, &target).is_err());
+        assert_eq!(fs::read_dir(&target).unwrap().count(), 0);
+        assert!(source.join("result").is_file());
+        let output = parent.path().join("new");
+        publish_no_replace(&source, &output).unwrap();
+        assert_eq!(fs::read(output.join("result")).unwrap(), b"first");
+        assert!(!source.exists());
     }
 }

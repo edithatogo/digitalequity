@@ -1,0 +1,41 @@
+{
+  "protocol_id": "track12-jasper-gfm-01",
+  "frozen_utc": "2026-12-19T02:51:53.392652+00:00",
+  "scope": "Secondary retrospective native-grid support check after reading STAC metadata, version notes and a single asset HEAD response. All COG contents were unseen. The gauge and Bureau evidence and the earlier Landsat gap were already known. No scientific acceptance is implied.",
+  "upstream": {
+    "protocol": "conductor/verification/continuation-20261218/hazards/jasper/protocol.json",
+    "sha256": "18bd90fc69eeea9c568fb6ff674e16d883bf3e4db5a1c9fba70afe30f55dbf5e"
+  },
+  "source": "https://stac.eodc.eu/api/v1/collections/GFM",
+  "selection_bbox_wgs84": [
+    145.65,
+    -17.05,
+    145.85,
+    -16.8
+  ],
+  "selection": "Cairns area rectangle including sea and inland terrain. Not an administrative boundary. Select native pixel centres inside half-open west and south inclusive bounds.",
+  "timezone": "Australia/Brisbane",
+  "event_local_inclusive": [
+    "2023-12-13",
+    "2023-12-18"
+  ],
+  "comparison_local_inclusive": [
+    "2023-11-11",
+    "2023-11-16"
+  ],
+  "inventory": {
+    "base": "15570046e89fa5b21acdef3e9aafc669f715f2a689a896e8528752514fd5b233",
+    "event": "1ac10466944ff646e477067cea3f24cab705bc590578913c7bcbfd8fac09e546"
+  },
+  "layers": [
+    "ensemble_flood_extent",
+    "exclusion_mask",
+    "advisory_flags",
+    "ensemble_likelihood"
+  ],
+  "inclusion": "All Sentinel-1 VV GFM V3.1.0 L3 items returned for the two fixed local windows. Expect three slices per window from one acquisition sequence on the shared native 20 m tile OC020M_E084N078T3. Keep native centres, record exact times, never resample. The two observed sequences are 36 days apart, unlike the nominal 32-day offset between window starts. This comparison is specific to SAR.",
+  "classification": "Count each centre once per sequence. Ignore slices with a complete absence of mapped observations. Treat partial quality support as unknown, exclude positive exclusion mask and nonzero advisory flags, and flag class and likelihood disagreement. Require consistent eligible classifications across overlapping observations. Class 0 is no detected flood and may include reference water. Retain NO DATA 255. Do not equate missing support with a negative observation.",
+  "sensitivity": "Repeat allowing advisory flags with complete data. Also repeat with the primary screen and the descriptive additional restriction of likelihood at most 25 for class 0 or at least 75 for class 1. These cut-offs are a robustness check, not locally calibrated probabilities.",
+  "comparison": "Tabulate all cells by eligibility and class at each time and compare only shared eligible cells. Use exact counts and no rate at zero support. Retain tile-level anomaly indicators as metadata, never as evidence of flooding at a cell.",
+  "limits": "Technical comparison of a product classification in a rectangle including ocean. No interpretation as land area, validation of an independent gauge, population exposure, causal flood impact, road closure or reliability."
+}

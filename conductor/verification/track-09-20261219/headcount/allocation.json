@@ -1,0 +1,50 @@
+{
+  "checked_utc": "2026-12-19T06:40:37.346607+00:00",
+  "track": "TRACK-09-PR-3",
+  "scope": "Consistency of published aggregates only. No suppressed values recovered.",
+  "source": "Report on Government Services 2026 Table 10A.8, 2024 row M5:U5 and allocation notes C41:C48. Independent arithmetic read of the same nine cells.",
+  "input_sha256": {
+    "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+    "conductor/verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
+    "tools/gp_headcount_review.py": "fcb7e8b4210623f2a80c474bbedb2389b21856585f5a0e241b32ff94d027b67c"
+  },
+  "unchanged_public_bytes": {
+    "pc_update": "3bbb36467e8b4c25f0a0f87f22ab36cfc7910c29e6395a847b455382906b3b35",
+    "pc_page": "9f30fcdf6b2a72ca49753267f92725ec53010e59bda2cb9c2bdf0238ee02ae69",
+    "hwd_background": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d"
+  },
+  "lookup": "Workbench proposed multiple-state counting and the Other Territories convention. Re-read both official PC pages, the background paper and the actual tables. No edition-specific correction was identified on these pages.",
+  "national_minus_sum": 1,
+  "conditional_argument": [
+    "Assume a common national universe with mutually comparable headcounts. Each individual contributes one to the national count. If each contributes to at least one jurisdiction, summing jurisdictions cannot give a smaller result.",
+    "With incomplete allocation, national minus jurisdiction sum equals the number of people with zero assignments minus assignments beyond the first. A net gap does not identify either quantity. The assumptions are diagnostic only.",
+    "The background paper discusses multiple geography for service locations on PDF page 29 and confirms the 2024 processing lag on page 13. The RoGS table uses a main-state rule. Repeated geography alone would have the opposite sign or no effect. Neither publication explains the net gap."
+  ],
+  "duplicated_assignments_alone_sufficient": false,
+  "identified_omissions": null,
+  "assigned_territory": null,
+  "excluded_comparison": {
+    "source": "Department of Health, Disability and Ageing",
+    "locator": "2026–27 year to September. Contents A22 and titles of Tables 1.10 and 1.11.",
+    "url": "https://www.health.gov.au/sites/default/files/2026-11/1-medicare-statistics-year-to-date-summary-tables-july-to-september-2026-27.xlsx",
+    "bytes": 420021,
+    "sha256": "767f60b16782efa41709c3ba68c8e1fd6e4421a1aaa895cc15c7d6d5c1ace7b6",
+    "accessed": "2026-12-19",
+    "review": "The caveat concerns SA3-based service statistics and their state totals. No transfer to a 2024 RoGS headcount.",
+    "analysis_admitted": false,
+    "note_utf8_sha256": "8f2aa6fd8c971915382617e12ad92523088be28341154b5eea8c95fa78e8665f"
+  },
+  "checks": {
+    "readers": [
+      "CPython 3.15.1 with openpyxl 3.1.5, no formula substitution",
+      "Poppler 26.12.0, pdftotext -layout"
+    ],
+    "synthetic": "Four fictional people, zero to two assignments each. Compare all 81 patterns in test_gp_shortfall_cannot_be_explained_by_duplicate_assignments_alone.",
+    "prior": "The edition lock retains the CSV, prior-year and workforce comparisons. No 2024 correction via the earlier 2023 endpoint."
+  },
+  "methodological_independence": false,
+  "population_rate_permitted": false,
+  "authorises_release": false,
+  "scientific_acceptance": false,
+  "status": "hold_unreconciled"
+}

@@ -1,0 +1,203 @@
+{
+  "checked_utc": "2026-12-19T08:49:02Z",
+  "reviewed_commit": "da1da2914844da7bb71d559178fd4a8ee470cebe",
+  "public_inputs_only": true,
+  "scope": "Post-review cross-platform checks only. No raw or derived research files, permission grants or experimental approvals. Equal output digests establish reproducibility on these exact files, not independent cohorts.",
+  "hosts": [
+    "macOS arm64",
+    "Linux Ubuntu 26.04 x86_64 on Apple Container with Rosetta"
+  ],
+  "runtime": "Repo-local CPython 3.15.1. DesRail metadata only uses jq 1.7.1 (macOS) and 1.8.1 (Linux). The primary readers and their commands are in each receipt.",
+  "sources": "Use the exact sizes, publisher links and hashes in the individual source catalogues. Native runs require separately held public inputs and fresh outputs outside Git. Python fixture execution uses neither.",
+  "corrections": [
+    "The first GP cross-read did not cover the full support summary. The revised XML and ABS reproduction checks all 27 fields. The ordinary output guard correctly rejected an in-repository path. The Linux reproduction used external paths and the additional verification module.",
+    "Review required exact carrier year coverage, complete funding intervals, distinct closure and construction dates and reconciliation across conflicting monthly boundaries. The last two Linux results here follow those changes.",
+    "Each fixture count was read from the integrated profile. One initial check would have accepted errors that preserved the overall count. After correction, all 72 ordered one-case offsets failed."
+  ],
+  "integrations": {
+    "continuity": {
+      "commits": 8,
+      "paths": 12,
+      "verified_integrated_commit": "feb3200aee1a5031f7e007f10261192f6601b9e0",
+      "checked_utc": "2026-12-19T08:30:41.798Z"
+    },
+    "health": {
+      "commits": 4,
+      "paths": 18,
+      "verified_integrated_commit": "2036961b844afef36032f2c740921e5e1b7f7a1c",
+      "checked_utc": "2026-12-19T08:30:42.616Z"
+    },
+    "awards_and_funding": {
+      "commits": 7,
+      "paths": 10,
+      "verified_integrated_commit": "304a3d331ade4d1f0b9b010c78dc581b39c20263",
+      "checked_utc": "2026-12-19T08:30:43.498Z"
+    }
+  },
+  "host_outputs": {
+    "07/vintages": {
+      "receipt": "conductor/verification/track-07-20261219/vintages/verification.json",
+      "module": "audit_vintages",
+      "analytical_admission": false,
+      "mac_sha256": "9f5a43dc9cd86aa7690f15fce74f53b3f3656aaf5768d64c234d71bb4299c010",
+      "linux_sha256": "9f5a43dc9cd86aa7690f15fce74f53b3f3656aaf5768d64c234d71bb4299c010",
+      "synthetic_cases": 10
+    },
+    "08/award-history": {
+      "receipt": "conductor/verification/track-08-20261219/award-history/verification.json",
+      "module": "mbsp_award_history",
+      "analytical_admission": false,
+      "mac_sha256": "4a096f9283a890ebc8f18a8214bf9f716704fbb87672e6f5ad0944813a32b72e",
+      "linux_sha256": "4a096f9283a890ebc8f18a8214bf9f716704fbb87672e6f5ad0944813a32b72e",
+      "synthetic_cases": 20
+    },
+    "09/gp-billing": {
+      "receipt": "conductor/verification/track-09-20261219/gp-billing/verification.json",
+      "module": "gp_billing",
+      "analytical_admission": false,
+      "mac_sha256": "bfbf4d6445d2f9190584ad9dc78bccad1e4e4b95a2860b6cda8329e92e475469",
+      "linux_sha256": "bfbf4d6445d2f9190584ad9dc78bccad1e4e4b95a2860b6cda8329e92e475469",
+      "independent_reader_sha256": "9ad5362d6ba03b8dc5727d75e5e31ce68642a540d975716e2fd729425455f26b",
+      "synthetic_cases": 15
+    },
+    "09/ed-activity": {
+      "receipt": "conductor/verification/track-09-20261219/ed-activity/verification.json",
+      "module": "ed_activity",
+      "analytical_admission": false,
+      "mac_sha256": "f39a1af7ff34d205f8ed63740c67b673c955acb1a8392e372f34b2596897498e",
+      "linux_sha256": "f39a1af7ff34d205f8ed63740c67b673c955acb1a8392e372f34b2596897498e",
+      "synthetic_cases": 8
+    },
+    "09/licensed-facilities": {
+      "receipt": "conductor/verification/track-09-20261219/licensed-facilities/verification.json",
+      "module": "licensed_facilities",
+      "analytical_admission": false,
+      "mac_sha256": "5f43840e894f17dc2fcb175dffcbcab970a8bdfb19dede66205186821e82b3bb",
+      "linux_sha256": "5f43840e894f17dc2fcb175dffcbcab970a8bdfb19dede66205186821e82b3bb",
+      "synthetic_cases": 10
+    },
+    "11/funding-audit": {
+      "receipt": "conductor/verification/track-11-20261219/funding-audit/verification.json",
+      "module": "mbsp_funding_audit",
+      "analytical_admission": false,
+      "mac_sha256": "eefc738554549425df36e008469a4be94abe907aa589e8ccb7bb5e6a543fce76",
+      "linux_sha256": "eefc738554549425df36e008469a4be94abe907aa589e8ccb7bb5e6a543fce76",
+      "synthetic_cases": 12
+    },
+    "12/palmerston": {
+      "receipt": "conductor/verification/track-12-20261219/palmerston/verification.json",
+      "module": "jasper_palmerston",
+      "analytical_admission": false,
+      "mac_sha256": "beb445319613060dd350a5fccfe0d874bd7ab485b3f378d97d7941cb36497dfa",
+      "linux_sha256": "beb445319613060dd350a5fccfe0d874bd7ab485b3f378d97d7941cb36497dfa",
+      "synthetic_cases": 6
+    },
+    "12/power": {
+      "receipt": "conductor/verification/track-12-20261219/power/verification.json",
+      "module": "jasper_power",
+      "analytical_admission": false,
+      "mac_sha256": "1d7818254db259014602fe71b6f9f59a38c1bd4b49b493d97bbf75f37d0300a1",
+      "linux_sha256": "1d7818254db259014602fe71b6f9f59a38c1bd4b49b493d97bbf75f37d0300a1",
+      "synthetic_cases": 10
+    },
+    "13/priority-links": {
+      "receipt": "conductor/verification/track-13-20261219/priority-links/verification.json",
+      "module": "priority_links",
+      "analytical_admission": false,
+      "mac_sha256": "b5dcbe8b998e20a99826818dbd7ec00349a5d19b8221ff375458efa26804340b",
+      "linux_sha256": "b5dcbe8b998e20a99826818dbd7ec00349a5d19b8221ff375458efa26804340b",
+      "synthetic_cases": 10
+    },
+    "13/desrail": {
+      "receipt": "conductor/verification/track-13-20261219/desrail/verification.json",
+      "module": null,
+      "analytical_admission": false,
+      "mac_sha256": "c68a33199b4a3bce1b6ab90d6350b997dc04e9260e348bb3e5ada91ce052b3cf",
+      "linux_sha256": "c68a33199b4a3bce1b6ab90d6350b997dc04e9260e348bb3e5ada91ce052b3cf"
+    },
+    "13/journeys": {
+      "receipt": "conductor/verification/track-13-20261219/journeys/verification.json",
+      "module": null,
+      "analytical_admission": false,
+      "check_only_cases_per_platform": 6
+    }
+  },
+  "files_sha256": {
+    "conductor/verification/track-07-20261219/vintages/sources.json": "688136e61b9fe5ed936423f3f389ae9d847c4be8011eea6f5e7993f596a575c1",
+    "conductor/verification/track-07-20261219/vintages/verification.json": "a88c0e4d0d0d43fb95942eff43686ba391261af7f4c8c0692afb13047f155baa",
+    "conductor/verification/track-08-20261219/award-history/README.md": "b34da10d153525a38e8873143632f2527902e8b3bef1406925821bf317ca59ec",
+    "conductor/verification/track-08-20261219/award-history/source-lock.json": "1501355d408224cabfbd199540030a1961322eddb434569c957a8fa79ea31ab3",
+    "conductor/verification/track-08-20261219/award-history/verification.json": "2934f6dc6223700ae06d45e5d53eb04eff51cbb84db4054a89eeb1fb47d74d82",
+    "conductor/verification/track-09-20261219/ed-activity/review.json": "7e7c3c84d1aa9b198952bbda2c8e52e59a0d78179df328c19aebdbe7e73f0890",
+    "conductor/verification/track-09-20261219/ed-activity/source-lock.json": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+    "conductor/verification/track-09-20261219/ed-activity/verification.json": "de504acebfdce62405dbf1d417797974ba259989a6451353e7f6a83847d17a19",
+    "conductor/verification/track-09-20261219/gp-billing/review.json": "bdd8356abe9de1f5b91c43b56bb87d8dd8374a98b732a8a157dbe5865544f60e",
+    "conductor/verification/track-09-20261219/gp-billing/source-lock.json": "7373599725d0a333f39007c43c95ab54fa14ec50fd82c3d96648165f1c352c59",
+    "conductor/verification/track-09-20261219/gp-billing/verification.json": "cd0df4b605e4727befbc0be0219ff1b35d45dcf0f877aea2e06d7dff4e3b32a1",
+    "conductor/verification/track-09-20261219/licensed-facilities/review.json": "5a6a10d11c0e3143431183a38a2a3d4cd04ed962e27d31d43b56f8a46df50fac",
+    "conductor/verification/track-09-20261219/licensed-facilities/source-lock.json": "e67c1e54c3572de596a6901d67a775011e5e9d60487c96343ea4d3bf4cf1247a",
+    "conductor/verification/track-09-20261219/licensed-facilities/verification.json": "cf072a62d419fdb4bf3287fef6bf967a4f3332059477d8dbe65e03f6f214d639",
+    "conductor/verification/track-11-20261219/funding-audit/README.md": "d94a8061fc612c3d930560d0ca948d4ce4c64cd539031a78151a125922eee46f",
+    "conductor/verification/track-11-20261219/funding-audit/source-lock.json": "658f79079fa4c2ce2863badfcc1b18eb47f62a5bbe5c1ba27fbbfed95d800694",
+    "conductor/verification/track-11-20261219/funding-audit/verification.json": "9a6aeb7db1c88448eae99fbe00e704b0d74167050b3683d8b1126921fb50c1eb",
+    "conductor/verification/track-12-20261219/palmerston/palmerston-lock.json": "ce7d3f8b31df39dff57f7c950b928c10818e7f70635a91f1fc308b437ed51f2a",
+    "conductor/verification/track-12-20261219/palmerston/verification.json": "0865c534e6b6b23c96e6180aa6623dbc1134866c0cd32cca59f8727b8ccdceca",
+    "conductor/verification/track-12-20261219/power/protocol.json": "0d97b09b7a424a7d7a524633929b03ac79f7b337979db367d95958ff85954e83",
+    "conductor/verification/track-12-20261219/power/sources.json": "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383",
+    "conductor/verification/track-12-20261219/power/verification.json": "b5bc5c6aeb79db9e52d9c9211f587b84aa8eda1985573df70ae8a04b88d2e875",
+    "conductor/verification/track-13-20261219/desrail/check-lineage.jq": "2734838abfb2018750e80f5e714f102d118b20ae3e8de81819e427f7fe7e51a6",
+    "conductor/verification/track-13-20261219/desrail/verification.json": "8e60bcf8a2a9bc5f256e7c982f22ff62b48385138fcb2819c99af2fb0040c552",
+    "conductor/verification/track-13-20261219/journeys/source-lock.json": "58d0dd5ed2bf34896a939473e0d56cb2d13bc87200f02bb711c2d91cbee2fb44",
+    "conductor/verification/track-13-20261219/journeys/verification.json": "792a856b6f90557ff495b0e4e6aa661645611b90e67ec884096e7318f52fc738",
+    "conductor/verification/track-13-20261219/priority-links/priority-lock.json": "60d652fa5a21bffd268a193c4ed83fabf3f26ab4dc5c8e4692e6fe9dfc860529",
+    "conductor/verification/track-13-20261219/priority-links/protocol.json": "899e1f4fd2bd18edcf6424a74490e10753e37709e84a45487f9af2bbd1a13388",
+    "conductor/verification/track-13-20261219/priority-links/verification.json": "734d7dd8d557de0b8e2c646432fea818844c1ffbc007219e298db00246a0a034",
+    "tests/native_audit_vintages.py": "3de6f53b99520b852f957b0feb89afd55785ea130ba23722b712cc1ba79b44d5",
+    "tests/native_jasper_power.py": "50b9934fb9bbb23dea3d676fa83bbaa1844289838b97b90fbc1b80917734db51",
+    "tests/native_journey_publications.py": "337238ad3d9cb51ddc96ea6d14c004b0342ec7b79019628da99ee99fc43aefcc",
+    "tests/native_priority_links.py": "40808d4681724a824346682259fe682d9d1f638a49e3b091e94e4de0322c8e1f",
+    "tests/test_audit_vintages.py": "dc476d6904452012962ab0eb1bfe64bd0b5ede78a09951e3d84fcb822a004502",
+    "tests/test_ed_activity.py": "40b556c8b7bc705e06d853e003f5451f894579423b01904cfd2df7ba46c922a8",
+    "tests/test_gp_billing.py": "7fdb3dafecc96fb345739e7721aa6a4e66f803e4d4658f80f1f24cf494c9ca7d",
+    "tests/test_jasper_palmerston.py": "8c88966c940efb6aec391962162080cfc3aeceedf745cc787008f51293a30c60",
+    "tests/test_jasper_power.py": "37c6f06ce51c04fc1b679a5fa293bc047369db0d24224b0b6776bb7614b592d1",
+    "tests/test_licensed_facilities.py": "b41fedb6705e75ced3e48d859740ee92926fe425d9ebdc3a870c43219b39cb86",
+    "tests/test_mbsp_award_history.py": "4932ad0963e99ba2076b6814d208aa7575c36fc2b95322e2d46509747a404246",
+    "tests/test_mbsp_funding_audit.py": "a23bded0eba7a4b3d41c4772915d34698b021e333ddc10540d2d11cb4de5dbfe",
+    "tests/test_priority_links.py": "b921e2e7ef9dee0312f6cedcf3eb048e701d793eddc3bb3cd3a3f91a7b6597e7",
+    "tests/verify_ed_activity.py": "d7a2626183e027d3994a5a3ef17b1ec4d53b19ed868b7523fd556428ef288a60",
+    "tests/verify_gp_billing.py": "40509c4a91539e94fc38f3c523619468bf60f3383e9f17c244cee6d01e51b84c",
+    "tests/verify_licensed_facilities.py": "49bbd3dc4c3a16c2bef4132664192d8d218c23239407f077ebcb266fcb9812d3",
+    "tests/verify_phidu_atlas.py": "98f112639b84138d61244c177e564c3551c31b41dc506c94351fada26f87d6c4",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/audit_vintages.py": "ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4d8e573bd171d593a8976070",
+    "tools/carrier_site_editions.py": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc",
+    "tools/coastal_support.py": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/ed_activity.py": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/fnq_traffic.py": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377",
+    "tools/gp_billing.py": "6206c8cbb730af706236d00959c70783425cde055fe3d910b4b79d39b9ea79ed",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/jasper_palmerston.py": "ba00a403b45ed2950edd35e6358dae15246b80e88f79dc3d85cd37aae161c7df",
+    "tools/jasper_power.py": "83295cf3aa64b9075b6208d9d56fadd17b373b04eb341712a6f6ef17327ff9fd",
+    "tools/jasper_road_window.py": "e49a747bca7725e523ac0d2fac326295fce5804e867717ca0875e2a062223624",
+    "tools/licensed_facilities.py": "79aa68375b13ce370bd53409e4691e800d16034b712aaf29f5bee7e395556a76",
+    "tools/mbsp_award_history.py": "00f53d8484819d429595e036c2cccb72c7fce640bc8afe1baf7a03e94bd45fe6",
+    "tools/mbsp_funding_audit.py": "d65a0d84f39a16f7cad90bad229adb87a2124d790435470fbb558860c4e28876",
+    "tools/mbsp_identity_review.py": "041d0a19d197b85ebe8b496beb157d109fe7f433534df6baecb1fbe4bf11051c",
+    "tools/mobile_audit.py": "48319dfbff45670faf993e7b541112b02868cc3fd2e4cec7056a12bc7362c34b",
+    "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
+    "tools/phidu_atlas.py": "dc72dffcbf1af4cee4f1939ba685fa18bdd9be757528835299c0637ac1c0ca5e",
+    "tools/priority_links.py": "3874b24b106ba63d203066d35355002b74fee2c36927294d28b200bb1aaeff83",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+  },
+  "earlier_standalone_qualification": {
+    "conductor/verification/followup-20261219/harness.json": "07298ab39c5bb67635252613102a5e9854e26c8c2b283c522cfaea595d6f0d42"
+  },
+  "scientific_acceptance": false,
+  "authorises_release": false
+}

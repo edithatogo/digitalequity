@@ -1,0 +1,60 @@
+{
+  "schema_version": "1.0.0",
+  "checked": "2026-12-19",
+  "scope": "Queensland ED quarterly attendance counts for 11 named reporting hospitals and the published Queensland row, July 2025 through June 2026. Local checks only.",
+  "implementation": {
+    "tools/ed_activity.py": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+    "tests/test_ed_activity.py": "40b556c8b7bc705e06d853e003f5451f894579423b01904cfd2df7ba46c922a8",
+    "tests/verify_ed_activity.py": "d7a2626183e027d3994a5a3ef17b1ec4d53b19ed868b7523fd556428ef288a60",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "source_lock_sha256": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+  "review_sha256": "7e7c3c84d1aa9b198952bbda2c8e52e59a0d78179df328c19aebdbe7e73f0890",
+  "runtime": "Local macOS, CPython 3.15.1, openpyxl 3.1.5, Poppler pdftotext 26.12.0, MuPDF mutool 1.24.9, Ruff 0.17.4",
+  "replay": "SRC contains the retained public files in source-lock.json. The independent PDF check uses a temporary copy within SRC. OUT and REPEAT are unused paths outside Git.",
+  "commands": [
+    "test \"$(.venv/bin/python -I -B --version)\" = \"Python 3.15.1\" || exit 1",
+    "cp -n conductor/verification/track-09-20261219/ed-activity/review.json \"$SRC/ed-review.json\"",
+    ".venv/bin/python -I -B tests/test_ed_activity.py",
+    ".venv/bin/python -I -B tools/ed_activity.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+    ".venv/bin/python -I -B tools/ed_activity.py --offline --source-root \"$SRC\" --output \"$REPEAT\"",
+    "cmp \"$OUT\" \"$REPEAT\"",
+    ".venv/bin/python -I -B tests/verify_ed_activity.py --offline --source-root \"$SRC\" --report \"$OUT\"",
+    "ruff check --no-cache tools/ed_activity.py tests/test_ed_activity.py tests/verify_ed_activity.py"
+  ],
+  "locators": "Quarterly Queensland Health CSVs, A:E by facility code and label, quarter, ALL and attendance count. The Cairns total moves from line 535 to 541 in June. The number of published reporting codes, including the state, changes from 105 to 106. Match by code and label rather than row number.",
+  "verified_sources": 10,
+  "review": "The first import failed. Seven synthetic tests initially passed. Review found that a different label could mask zero-padded alternate codes. Two regression cases reproduced the issue. Now require canonical decimal labels in every CSV record and reject any newly present excluded hospital. Replayed output unchanged.",
+  "focused_tests_passed": 8,
+  "replay_output": {
+    "bytes": 9498,
+    "sha256": "f39a1af7ff34d205f8ed63740c67b673c955acb1a8392e372f34b2596897498e",
+    "byte_identical_runs": 3,
+    "final_revision_runs": 2
+  },
+  "separate_reader": {
+    "public_hospital_identities": 13,
+    "positive_hospital_quarters": 44,
+    "checked_total_cells": 48
+  },
+  "independence": "MuPDF read the alphabetical lists on pages 4–8, 64–65 and 81 separately from the Poppler numerical checks. Physical comma-delimited records agreed with the CSV reader for every locator and selected total. These readings verify one source edition. They do not supply an independent measure of utilisation.",
+  "negatives": {
+    "equal_length_report_refusals": 8,
+    "edits": [
+      "current operation",
+      "release",
+      "admission",
+      "resident rate",
+      "regional aggregate",
+      "line locator",
+      "absent hospital",
+      "quarter"
+    ]
+  },
+  "disposition": "All 11 named reporting hospitals have positive attendance totals in four quarters. Four statewide rows remain separate. Two reference hospitals are absent from the files. Neither absence nor past activity establishes current operating status, capacity, complete coverage or patient residence.",
+  "source_admitted": false,
+  "release_authorised": false
+}

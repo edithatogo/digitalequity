@@ -1,0 +1,56 @@
+{
+  "baseline": "222f8d9cdddb0ac3e6ebf14540b2cb06717e723c",
+  "code_sha256": {
+    "tests/native_jasper_gfm.py": "6e1cd3b9d19836c176d09cdff8314888fa14b9036421be18713cf2acf02e3d52",
+    "tests/test_jasper_sensitivity.py": "ff494be31597afbe107dba56bd77e627fc8889993b174c42b237c8a2cb2ffa1e",
+    "tools/jasper_sensitivity.py": "6da50356096f7a4c266267a355f9c922a13bef787232168ff3976a2d60eb0751"
+  },
+  "commands": [
+    ".venv/bin/python -IBS tests/test_jasper_sensitivity.py",
+    ".venv/bin/python -IB tools/jasper_sensitivity.py --offline --geography-root \"$GEO\" --radar-root \"$RADAR\" > \"$OUT\"",
+    ".venv/bin/python -IB tests/test_jasper_sensitivity.py --result \"$OUT\" --geography-root \"$GEO\" --radar-root \"$RADAR\""
+  ],
+  "evidence_sha256": {
+    "class-red.log": "60c4fe37839eb064eac935a43899dfb4158c32b0536743cad5418863e7a96b0c",
+    "final-native.log": "aeb14beb486afa7a802b28404aad3bc69b29821a07a7016a144dece20063f3da",
+    "final-synthetic.log": "48362aa7a7a003acb743d7bb61c1c6002287913e3656efdd36bcc2241a579362",
+    "first-success.json": "fbe1cdbd3340b350d3da5796f78dfbb5bfe4a100e360d904702f5bcc40399e69",
+    "red.log": "7f0ee1070232073d41deb0a582bc3bc388f39d2c29324630b1f282722cbc385d",
+    "review-grid-red.log": "f04e7d5be4ffcc4061bd0c636150e8588dab7d74cce0cd0e62a2fb04a21208d1",
+    "review-red.log": "523221812646e7c790446c46c03e2956c69da3a5d08cfe26b26f52036cacf540"
+  },
+  "limits": {
+    "asset_dependency_evidence": false,
+    "person_hours": null,
+    "population_exposure": null,
+    "public_research_only": true,
+    "publication_authorised": false,
+    "scientific_acceptance": null,
+    "service_reliability": null
+  },
+  "native_ordinal_sha256": "d0e39c728c4cfdb7df6c19c2d74ac81aa3952c760bc27a2111cf721a0e7f8c68",
+  "protocol_commit": "c64475a",
+  "protocol_sha256": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43",
+  "result_sha256": "8e13ba555c0f2c6e57234a631f89fa02b01040ab3533b612fe1dc7b0608a604c",
+  "runtime": {
+    "machine": "arm64",
+    "packages": {
+      "affine": "3.0.1",
+      "numpy": "2.5.5",
+      "pyproj": "3.8.0",
+      "pyshp": "2.3.1",
+      "rasterio": "1.5.2",
+      "tifffile": "2026.12.12"
+    },
+    "python": "3.15.1",
+    "python_executable_sha256": "3717db37edbc1b46d46a979f0cdacb9d328c009e603ffa73a3261f2fe153e229",
+    "system": "Darwin"
+  },
+  "source_lock_sha256": {
+    "geography": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+    "radar": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021"
+  },
+  "status": "technical_check_only",
+  "support_qualification_sha256": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53",
+  "verified_utc": "2026-12-19T05:44:28.830634+00:00"
+}

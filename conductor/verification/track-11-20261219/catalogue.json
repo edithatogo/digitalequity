@@ -1,0 +1,171 @@
+{
+  "catalogued_utc": "2026-12-19",
+  "scope": "Public sources only. External originals retained separately. Dates distinguish publication, update and capture. File names are relative to the offline replay root.",
+  "assets": [
+    {
+      "path": "p1516.xlsx",
+      "label": "AIHW HPF 37. 2013–14 to 2015–16, SA3 worksheet",
+      "kind": "xlsx",
+      "url": "https://www.aihw.gov.au/getContentAsset/75a8bdb6-0538-4aa2-8671-45c09a8e56f0/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-mhc-hpf-37-datasheet-report-hc35.xlsx",
+      "edition_date": "2017-07-14",
+      "date_basis": "AIHW downloadable resource catalogue",
+      "bytes": 2369459,
+      "sha256": "cc565a137b2cd7c9ac01c9e0ad33f0b8e4fe36fb82fe17d47ae6bbf2d0f020e6",
+      "use": "input"
+    },
+    {
+      "path": "m1516.pdf",
+      "label": "AIHW HPF 37 technical note, physical page 2",
+      "kind": "pdf",
+      "url": "https://www.aihw.gov.au/getmedia/14ba43a3-9ae9-4b19-beb9-e9c714e2fb3f/aihw-mhc-hpf-37-technical-note.pdf",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 206125,
+      "sha256": "25eeba54c97571eb2b634f490f7ae2658f785711c91bfd565d1c2a78d701c1fb",
+      "use": "input"
+    },
+    {
+      "path": "p2018.xlsx",
+      "label": "AIHW HPF 50 and 51. 2012–13 to 2017–18, SA3 and Notes worksheets",
+      "kind": "xlsx",
+      "url": "https://www.aihw.gov.au/getContentAsset/cf3b0223-4198-475f-b134-c5d30908dcdc/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-hpf-50-51-data-tables.xlsx",
+      "edition_date": "2020-02-06",
+      "date_basis": "AIHW downloadable resource catalogue",
+      "bytes": 6908660,
+      "sha256": "ccbaca330349807aa15f5de50a26548d2b27734a79b634d7c3a92a32c33fb95f",
+      "use": "input"
+    },
+    {
+      "path": "m2018.pdf",
+      "label": "AIHW HPF 50. Comparability over time",
+      "kind": "pdf",
+      "url": "https://www.aihw.gov.au/getmedia/20bc5bf9-d46c-40a7-96c1-d632a1d448bc/aihw-hpf-50.pdf.aspx?inline=true",
+      "edition_date": "2019",
+      "date_basis": "Copyright year, not a workbook issue date. Report-specific CC BY 3.0 AU exclusions apply",
+      "bytes": 1991870,
+      "sha256": "874660483dec93d082012327551b35d04715a7c781a677ea876ec3b1503500c4",
+      "use": "input"
+    },
+    {
+      "path": "pph.zip",
+      "label": "AIHW HPF 76. Table 4, 2017–18 to 2023–24",
+      "kind": "zip",
+      "url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "edition_date": "2026-02-25",
+      "date_basis": "AIHW companion update. Reused prior archive, hash reverified with this run",
+      "bytes": 6906798,
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "use": "input"
+    },
+    {
+      "path": "m2024.pdf",
+      "label": "AIHW HPF 76 methods, physical page 11",
+      "kind": "pdf",
+      "url": "https://www.aihw.gov.au/getcontentasset/47b1179f-c6fa-4747-a179-8fc72120ec0a/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/potentially-preventable-hospitalisations-in-australia-by-small-geographic-areas-2017-18-to-2023-24.pdf?inline=true&language=en-AU",
+      "edition_date": "2026-02-25",
+      "date_basis": "report update",
+      "bytes": 1503194,
+      "sha256": "da31d930a19dc8e5ec38cdb31015b1b86f564a6760cb97bedf7b8d16c49c3886",
+      "use": "input"
+    },
+    {
+      "path": "cost.xlsx",
+      "label": "AIHW HWE 108 hospital expenditure, Contents and Tables 1–3",
+      "kind": "xlsx",
+      "url": "https://www.aihw.gov.au/getContentAsset/cbb14877-45bf-431e-8ed9-de527cbb0b56/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-108-Data-tables-Cost-of-potentially-preventable-hospitalisations-in-Australia-2014-15-to-2023-24.xlsx",
+      "edition_date": "2025-11-26",
+      "date_basis": "AIHW downloadable resource catalogue",
+      "bytes": 35759187,
+      "sha256": "e7830b22be1b88877e4f23fc24a8c039a89099443cfd6b2566a4224831fbc6d4",
+      "use": "input"
+    },
+    {
+      "path": "cost.pdf",
+      "label": "AIHW HWE 108, physical pages 17–18",
+      "kind": "pdf",
+      "url": "https://www.aihw.gov.au/getcontentasset/ef0b4a7b-200b-400a-9f16-8f45ac02b6d4/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/cost-of-potentially-preventable-hospitalisations-in-australia-2014-15-to-2023-24.pdf?inline=true&language=en-AU",
+      "edition_date": "2025-11-26",
+      "date_basis": "report update",
+      "bytes": 1888456,
+      "sha256": "14642feb1b21ff2537832822f9912b26b7a983beb9307c0736e33294594bf2fd",
+      "use": "input"
+    },
+    {
+      "path": "copyright.html",
+      "label": "AIHW copyright and exclusions",
+      "kind": "html",
+      "url": "https://www.aihw.gov.au/copyright",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 111559,
+      "sha256": "292fe28bec8158c1ab11d0056cb982f83b3a409a6f507f18bb5d726ffcbefff8",
+      "use": "input"
+    },
+    {
+      "path": "correspondence.csv",
+      "label": "ABS SA3 2016 to SA3 2021 correspondence",
+      "kind": "csv",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/correspondences/CG_SA3_2016_SA3_2021.csv",
+      "edition_date": null,
+      "date_basis": "ASGS Edition 3. No separate issue date assumed",
+      "bytes": 21955,
+      "sha256": "70b1df58c038531dea07996ddd2fc16e91596e0ffe988b44ad6bf23956118a70",
+      "use": "input"
+    },
+    {
+      "path": "abs2016.html",
+      "label": "ABS correspondence weights and BMOS_NULL_FLAG guidance",
+      "kind": "html",
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/correspondences",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 145131,
+      "sha256": "21394ed2d5c75490789294aa2b671a831fa90c90447ab8d66805c6f0e428bf9c",
+      "use": "input"
+    },
+    {
+      "path": "abs-terms.html",
+      "label": "ABS copyright and exclusions",
+      "kind": "html",
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 98540,
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "use": "input"
+    },
+    {
+      "path": "pharmacy-statement.html",
+      "label": "Queensland community pharmacy pilot announcement",
+      "kind": "html",
+      "url": "https://statements.qld.gov.au/statements/100185",
+      "edition_date": "2024-04-24",
+      "date_basis": "datePublished in Queensland local time",
+      "bytes": 46580,
+      "sha256": "1b05d6d69ea29b26e871a6c3915ec34bbb1cdef416d4a1d2f2fff7c2c93774b9",
+      "use": "input"
+    },
+    {
+      "path": "vecs-statement.html",
+      "label": "Queensland Virtual Emergency Care announcement",
+      "kind": "html",
+      "url": "https://statements.qld.gov.au/statements/100758",
+      "edition_date": "2024-07-04",
+      "date_basis": "datePublished in Queensland local time",
+      "bytes": 43222,
+      "sha256": "561de6d59c535c0388ef06b04fdb4e82d185c319650381f03ea1039fdc999167",
+      "use": "input"
+    },
+    {
+      "path": "qld-copyright.html",
+      "label": "State of Queensland copyright and exclusions",
+      "kind": "html",
+      "url": "https://www.qld.gov.au/legal/copyright",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 183865,
+      "sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73",
+      "use": "input"
+    }
+  ]
+}

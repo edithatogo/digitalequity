@@ -1,0 +1,108 @@
+{
+  "checked_utc": "2026-12-19T08:50:50Z",
+  "scope": "Public-only independent challenges. A search summary is a lead. Cite the inspected edition and use its own denominators. No transcript, identity, protected text or provider files stored here.",
+  "method": "Completed five follow-ups in Google Co-Scientist Workbench. Checked primary documents and files separately. Identical sources count once. No correction inferred from an unverified lead.",
+  "checks": {
+    "TRACK-07": {
+      "question": "Does a later viewer rule date the September predictions or supply a reusable export?",
+      "web_only": {
+        "url": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/telecommunications-industry-record-keeping-and-reporting-rules/audit-of-telecommunications-infrastructure-assets-record-keeping-rules/2026-amendments-to-record-keeping-rules",
+        "status": "403",
+        "requested_utc": "2026-12-19T08:42:41Z",
+        "locator": "ACCC 2026 amendments, effective date paragraph. Direct CLI returned 403. Public web reader inspected the text."
+      },
+      "finding": "The revised collection begins with the 31 January 2027 reference date, reporting from 1 March. This does not set a public release date or provide a current polygon grant. The viewer change log records a 2 December change. A missing search hit cannot invalidate that display. No evidence of retrospective reprocessing.",
+      "review": {
+        "conductor/verification/track-07-20261219/vintages/verification.json": "a88c0e4d0d0d43fb95942eff43686ba391261af7f4c8c0692afb13047f155baa",
+        "conductor/verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f"
+      }
+    },
+    "TRACK-08": {
+      "question": "Do either approval or a locality report identify a first service date for the funded award?",
+      "web_only": {
+        "url": "https://douglas.qld.gov.au/news-bites-september-ordinary-council-meeting/",
+        "status": "403",
+        "requested_utc": "2026-12-19T08:42:42Z",
+        "locator": "Douglas Shire Council, September 2018 ordinary meeting news, Lower Daintree phone tower section. CLI returned 403. Public web reader inspected the item."
+      },
+      "finding": "The news item describes a proposed Prins Road site. The 2018 Injinoo minutes address approval and a 2020 resolution addresses a possible foundation change. A service observation in a community cannot identify its transmitting award. No inferred construction, treatment or switch-on bounds.",
+      "review": {
+        "conductor/verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+        "conductor/verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6",
+        "conductor/verification/track-08-20261219/award-history/verification.json": "2934f6dc6223700ae06d45e5d53eb04eff51cbb84db4054a89eeb1fb47d74d82"
+      }
+    },
+    "TRACK-09": {
+      "question": "Does multiple geographic assignment explain the sign of the headcount gap?",
+      "publisher": {
+        "url": "https://www.pc.gov.au/ongoing/report-on-government-services/health/primary-and-community-health/",
+        "status": "200",
+        "requested_utc": "2026-12-19T08:42:42Z",
+        "locator": "Productivity Commission, Report on Government Services 2026, section 10, GPs, national 2024 paragraph immediately before the table 10A.8 reference.",
+        "kind": "HTML",
+        "bytes": 401380,
+        "sha256": "9f30fcdf6b2a72ca49753267f92725ec53010e59bda2cb9c2bdf0238ee02ae69"
+      },
+      "finding": "The national text confirms 40,375 GPs. The eight-state and territory sum is lower by one. The underlying table already specifies main-state billing tie-breaking. Duplication alone would increase a fully assigned partition. No inspected correction reconciles the gap. Do not impute a jurisdiction or infer workforce capacity.",
+      "review": {
+        "conductor/verification/track-09-20261219/headcount/allocation.json": "dbd164a16eac48b5ad431541832ba09ec6a6c8d64d5b9f48bb9d77d2d38f438a",
+        "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+        "conductor/verification/track-09-20261219/gp-billing/verification.json": "cd0df4b605e4727befbc0be0219ff1b35d45dcf0f877aea2e06d7dff4e3b32a1"
+      }
+    },
+    "TRACK-12": {
+      "question": "Do incident-wide counts identify local mobile service or the intersection with outages of mains electricity?",
+      "publisher": {
+        "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rtirc-2024-telstra-submission.pdf",
+        "bytes": 3326421,
+        "sha256": "c005a42f6c487451d2f820da8ca9b5f0a405a11b9f60b51c755aee02f9b50dea",
+        "edition": "31 July 2024",
+        "accessed_utc": "2026-12-19T03:32:50.891478+00:00",
+        "locator": "PDF p.71, Box 5, Jasper",
+        "attribution": "Telstra, public submission to the 2024 Regional Telecommunications Review"
+      },
+      "compared": "Public PDF page 71 in the web reader and local reading with pdftotext 26.12.0 -layout -f 71 -l 71. Separate consecutive headings in Box 5. Review only.",
+      "incidents": [
+        {
+          "date": "2023-12-13",
+          "label": "Jasper",
+          "mobile_sites_impacted": 72,
+          "network_sites_with_power_loss": 90
+        },
+        {
+          "date": "2023-12-24",
+          "label": "South East and South West Queensland",
+          "mobile_sites_impacted": 358,
+          "network_sites_with_power_loss": 373
+        }
+      ],
+      "intersection": null,
+      "baseline": null,
+      "restored": null,
+      "site_rate": null,
+      "finding": "Rejected a search snippet assigning 358 and 373 to Jasper. Those numbers come from the following storm. Each event has two different site classes. Overlap and time out of service are unknown. No mobile restoration history follows from those totals or a power report.",
+      "web_only": {
+        "url": "https://www.igem.qld.gov.au/sites/default/files/2025-02/2023-24SevereWeatherSeasonReviewReport_v1.0_FINAL_OFFICIAL.pdf",
+        "status": "200",
+        "requested_utc": "2026-12-19T08:42:41Z",
+        "locator": "Queensland IGEM, 2023–24 Severe Weather Season Review, public text pp. 100 and 130. CLI returned a 212-byte HTML interstitial, rejected as a PDF. A service overview and water-supply repair narrative supply no linked records here."
+      },
+      "review": {
+        "conductor/verification/track-12-20261219/restoration/excluded.json": "8218f073cdc620b1d370f27b973860a8799897462ec91462ec3fd6c4b96dd451",
+        "conductor/verification/track-12-20261219/palmerston/verification.json": "0865c534e6b6b23c96e6180aa6623dbc1134866c0cd32cca59f8727b8ccdceca",
+        "conductor/verification/track-12-20261219/power/verification.json": "b5bc5c6aeb79db9e52d9c9211f587b84aa8eda1985573df70ae8a04b88d2e875"
+      }
+    },
+    "TRACK-13": {
+      "question": "Do a labelled real-time service, a supplementary table or alternate deposits provide independent test trips?",
+      "finding": "No eligible reference identified in these materials. Six thresholds reuse one study, two archive versions share three raw captures, and the transport directory describes live products without verifying historical trips. The separate UNSW recruitment geography excludes Queensland in its design.",
+      "review": {
+        "conductor/verification/track-13-20261219/priority-links/verification.json": "734d7dd8d557de0b8e2c646432fea818844c1ffbc007219e298db00246a0a034",
+        "conductor/verification/track-13-20261219/desrail/verification.json": "8e60bcf8a2a9bc5f256e7c982f22ff62b48385138fcb2819c99af2fb0040c552",
+        "conductor/verification/track-13-20261219/journeys/verification.json": "792a856b6f90557ff495b0e4e6aa661645611b90e67ec884096e7318f52fc738"
+      }
+    }
+  },
+  "analytical_admission": false,
+  "authorises_release": false
+}

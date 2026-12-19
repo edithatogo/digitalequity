@@ -1,0 +1,83 @@
+{
+  "format": "fnqroc_observation_reconciliation_v1",
+  "source_sha256": {
+    "report": "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5",
+    "terms": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
+    "features": {
+      "fnq": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+      "national": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3"
+    },
+    "fnq_receipt": "d59a74d2e8e8528c0ee57850c365f2fe42f001124fc9fb9b9429628f87c79d47",
+    "national_receipt": "dce191c22ac0e279cf1c821f047bd9406eb3069278b0af83c8f9c2f94bfb5d9b"
+  },
+  "inventory_sizes": {
+    "national": 1338,
+    "queensland": 258,
+    "regional": 31
+  },
+  "reviewed_table_sha256": "6755b3286841529861bffc47ee8891bc876cb73e7a5fab9812876a47cf4fffad",
+  "observations_sha256": "9d03867fce51725df6732fa4d3b9addd7fb82e02cfd7be7afed5f94cc0172f36",
+  "observations": 30,
+  "by_status": {
+    "operational": 22,
+    "not tested": 3,
+    "not operational": 5
+  },
+  "identities": {
+    "no_same_round_location": 10,
+    "outside_region": 1,
+    "regional": 17,
+    "carrier_conflict": 2
+  },
+  "regional_upper_bounds": 12,
+  "regional_unknown_onset_without_upper_bound": 5,
+  "regional_completion_after_positive": 4,
+  "regional_completion_before_negative": 1,
+  "first_service_intervals": 0,
+  "eligible_controls": 0,
+  "on_air_review": {
+    "report_sha256": "198c3d48690643cbdcf461dfdd4db6d6e6f6b8b030e5c4f9fc7f98234c2af22a",
+    "terms_sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
+    "reviewed_days_sha256": "3d0f25c3051a2a44dcdb01debccbf66967e5ab57af94bc8bb53515aeb64f30ae",
+    "reported_media_readiness_lag_weeks": 2,
+    "date_adjustments_applied": 0,
+    "scope": "national_completed_block_only",
+    "sites_with_reported_on_air_date": 19,
+    "distinct_reported_dates": 8,
+    "comparison": {
+      "agrees": 18,
+      "disagrees": 1
+    },
+    "queensland_matches": 5,
+    "regional_matches": 0,
+    "admitted_for_study": 0,
+    "status": "review_only",
+    "limitations": [
+      "on_air_may_precede_testing_completion",
+      "analytical_permission_unresolved",
+      "first_service_unverified",
+      "incomplete_historical_window"
+    ]
+  },
+  "programme_changes": {
+    "report_sha256": "107eed4230d506b6509f4e651a2d4efe2b721225c2ffa35a499aeedf01987fad",
+    "terms_sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
+    "physical_pages": [
+      40,
+      41,
+      59,
+      96,
+      273
+    ],
+    "documented_removal_absent_from_inventory": 1,
+    "documented_variation_still_listed": 1,
+    "eligible_controls": 0,
+    "status": "review_only",
+    "admitted_for_study": 0,
+    "limits": [
+      "analytical_permission_unresolved",
+      "no_continuous_service_history",
+      "removal_does_not_establish_an_untreated_area"
+    ]
+  }
+}

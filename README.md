@@ -21,8 +21,9 @@ Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
 **Status, 18 December 2026:** six-area FNQ analysis has been executed before
-national descriptive analysis across 340 published SA3s. Tracks 07–15 are
-defined and retain their outstanding source and scientific requirements. The
+national descriptive analysis across 340 published SA3s. Tracks 10 and 14 are
+archived for the native
+comparison and the disclosure worklist. Seven tracks remain open. The
 causal and health economic studies are `not_estimable` with explicit reasons;
 they do not block descriptive reporting. Tracks 00–06 and the
 [bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
@@ -40,7 +41,11 @@ qualified bounded workflows; broader empirical claims require their own evidence
 | [Geography and digital inclusion](docs/track-07-digital-inclusion.md) | [368,286 Census boundary records](https://huggingface.co/datasets/edithatogo/digitalequity-public-data) and [545 dashboard areas](https://huggingface.co/datasets/edithatogo/digitalequity-adii-2024) | Four digital scores withheld. Provider LGA identifiers cannot support a direct SA3 health join. |
 | [Telecom history](docs/intervention-history.md) | 31 regional and 1,338 national funded sites; 30 historical site observations | Programme completion is not commissioning; operational bounds do not establish treatment/control histories |
 | [Causal and economic readiness](conductor/verification/continuation-20261218/readiness/execution.json) | Executed checks report missing evidence and null estimates | Actual timing, comparison support, reviewed design, costs and utilities remain required |
-| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and scheduled maintenance | Natural scheduled execution, code licence, enforcement and additional native platforms require separate evidence |
+| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and scheduled maintenance | Natural scheduled execution, enforcement and additional native platforms require separate evidence |
+
+The [remaining work](conductor/tracks.md) includes six active tracks and three
+blocked by evidence. See the [review worklist](conductor/verification/continuation-20261218/reporting/claim-review.json)
+for claim limits and the [implementation queue](conductor/stacked-prs.md) for dependencies.
 
 The regional definition contains six ASGS2021 SA3s and is not an HHS boundary.
 The national profile retains an unreconciled 52,913-person difference between
@@ -86,8 +91,10 @@ preserved when sources, methods or runtime versions change.
 
 ## Get started
 
-The qualified execution platform is **Linux x86_64 with seccomp support**. Rust is
-pinned in [rust-toolchain.toml](rust-toolchain.toml); native component versions and
+The qualified execution platform is **Linux x86_64 with seccomp support**. Rust
+is
+pinned in [rust-toolchain.toml](rust-toolchain.toml); native component versions
+and
 installation requirements are in the [foundation runtime guide](docs/foundation-runtime.md).
 macOS and Windows execution have not been qualified.
 
@@ -166,10 +173,10 @@ Source guides cover [PPH category admission](docs/outcomes-categories.md) and
 A public download does not imply unrestricted reuse; local report generation does
 not itself grant publication rights.
 
-The repository currently does not declare a code/documentation licence.
-Dependencies and source datasets retain their own terms; the
-[documented licensing policy](conductor/workflow.md#licences-and-attribution)
-keeps these permissions separate.
+Project-owned code uses the [Apache License 2.0](LICENSE). This choice does
+not cover external code or schemas, manuscripts, research data, derived tables,
+documents or operational evidence. Preserve upstream notices and the
+[documented licensing policy](conductor/workflow.md#licences-and-attribution).
 
 ## Development and evidence
 
@@ -186,14 +193,16 @@ make verify
 See [verification](docs/verification.md) for dependency provisioning, focused
 profiles and the immutable receipts produced by this command. Local and hosted
 checks share the same explicit command inventory. The
-[maintenance automation](docs/repository-maintenance.md) checks for drift against the pinned
+[maintenance automation](docs/repository-maintenance.md) checks for drift
+against the pinned
 producer and reports coverage, workflow failures and repository health.
 See the shared [accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md).
 
 [Contract CI](.github/workflows/contracts.yml),
 [estimator CI](.github/workflows/outcomes-estimator.yml) and
 [repository maintenance](.github/workflows/repository-maintenance.yml) check
-software, numerical behaviour and the descriptive source contracts. Complete native source/spatial/report qualification has separate
+software, numerical behaviour and the descriptive source contracts. Complete
+native source/spatial/report qualification has separate
 [drivers](tests/) and [receipts](conductor/verification/); hosted CI does not replace
 those checks.
 

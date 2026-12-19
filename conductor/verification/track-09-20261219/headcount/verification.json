@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "TRACK-09 PR 3. Can a second rendering, earlier edition or calendar workforce publication resolve the 2024 GP headcount discrepancy? Technical consistency review only.",
+  "reviewed_utc": "2026-12-19",
+  "reviewed_commit": "01b464737a33fd3e7c698f279f42ea266b590862",
+  "code_sha256": {
+    "tools/gp_headcount_review.py": "fcb7e8b4210623f2a80c474bbedb2389b21856585f5a0e241b32ff94d027b67c",
+    "tests/test_gp_headcount_review.py": "c6f88748d79c0c4337a861ae388f3f38369273c07bf6252f0e0809481e1406b3",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "source_lock_sha256": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
+  "runtime": {
+    "CPython": "3.15.1",
+    "openpyxl": "3.1.5"
+  },
+  "inputs": "SRC is an external directory containing all unaltered public originals and notices at the paths in source-lock.json. OUT and REPEAT are fresh external filenames. Use the retained editions. Stop if rights, inputs or methodology change.",
+  "commands": [
+    "test \"$(.venv/bin/python -I -B --version)\" = \"Python 3.15.1\" || exit 1",
+    ".venv/bin/python -I -B tests/test_gp_headcount_review.py",
+    ".venv/bin/python -I -B tools/gp_headcount_review.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+    ".venv/bin/python -I -B tools/gp_headcount_review.py --offline --source-root \"$SRC\" --output \"$REPEAT\"",
+    "cmp \"$OUT\" \"$REPEAT\""
+  ],
+  "review": {
+    "implementation": "Initial synthetic run failed on absent adapter. The first source replay rejected nonbreaking spaces in jurisdiction headers. Normalize that whitespace only, preserving the edition-specific footnote markers.",
+    "review_fix": "Four synthetic challenges failed at 4e316cc. The parser accepted a changed data-source prefix, residence instead of service geography, and mislabelled methodology headings. The fix validates the exact source label, the service-location basis and both note sections.",
+    "focused_tests_passed": 9,
+    "producer_review": "Conductor implementation and local self-review. Independent scientific and receiving review remain separate."
+  },
+  "fresh_outputs_sha256": "3e873de0b1ebde3879050b52dccf4d09ade9d7bc2440db84c8b01c4e0ce97895",
+  "checks": {
+    "cross_format_cells": 279,
+    "matching_cells_2019_2023": 135,
+    "national_2024_agrees": true,
+    "independent_evidence": false,
+    "geographic_partition_explained": false,
+    "reconciliation": "hold_unreconciled",
+    "source_admitted": false,
+    "numeric_export": false,
+    "release_authorised": false
+  },
+  "negative_checks": {
+    "cli_exit_2": "All four commands refused. Existing output retained byte for byte. No refused output created. REFUSED must be an unused external filename and LOCAL an unused filename under this checkout.",
+    "commands": [
+      ".venv/bin/python -I -B tools/gp_headcount_review.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+      ".venv/bin/python -I -B tools/gp_headcount_review.py --source-root \"$SRC\" --output \"$REFUSED\"",
+      ".venv/bin/python -I -B tools/gp_headcount_review.py --offline --source-root \"$SRC/workforce\" --output \"$REFUSED\"",
+      ".venv/bin/python -I -B tools/gp_headcount_review.py --offline --source-root \"$SRC\" --output \"$LOCAL\""
+    ],
+    "originals": "13 of 13 same-length substitutions rejected. For each locked path separately, substitute BytesIO(bytes(entry['bytes'])) for that Path.open read in memory and call run(SRC, REFUSED). Require the matching source ID and SHA-256 failure before any openpyxl.load_workbook call. No file created or original altered."
+  },
+  "interpretation": {
+    "rogs_2026": "Table 10A.8 M5:U5 and CSV line 1172 preserve the same discrepancy. Check all 2014 to 2024 headcount rows. Blank Other, Total and Aus Gov fields cannot fill the gap. Notes C41:C48 distinguish FTE rounding from headcounts, main state by service activity with billing tie-break and a three-month claims lag. Christmas and Cocos Islands count under WA, Norfolk Island and Jervis Bay under NSW.",
+    "subgroups": "Tables 10A.20 and 10A.21 M4:U4, CSV lines 2337 and 2377. The former is nonadditive in 2024. The two published national series do not form an exhaustive partition in any overlapping year from 2015 to 2024. No attribution to a person, subgroup or jurisdiction.",
+    "rogs_2025": "Same three tables, 2019 to 2023 overlap only. The prior series ends in 2023. No inference on earlier revisions or on a corrected 2024 release.",
+    "hwd": "Calendar workbook, National - Providers F11 against 10A.8 U5 only. Shared Medicare lineage. State service-location sheets B11:G12 distinguish multi-state and single-state conventions. Their sums bracket the published national series. Neither accounts for the RoGS discrepancy. Notes C14 and C31 retain the calendar 2024 lag. C29:C30 define allocation. Geography C78 excludes other territories from the state breakdown. Population C82 has a separate scope. The ERP and MMM updates in C9 and C18 concern denominators and regional classifications. Neither documents a corrected headcount.",
+    "hold": "A publisher correction or explicit reconciliation of this edition could reopen the hold. No imputation, state-level join between publications, inferred employment census, practice inventory, FTE conversion, service capacity, clinical use or publication."
+  },
+  "native_qualification": false,
+  "scientific_acceptance": false
+}

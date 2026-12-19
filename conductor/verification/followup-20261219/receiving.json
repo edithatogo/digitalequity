@@ -1,0 +1,76 @@
+{
+  "checked_utc": "2026-12-19T09:18:37Z",
+  "scope": "Read-only public main at the observed commit. The candidate producer checked the receiving files offline. The deployed producer and naturally occurring hosted results have distinct identities.",
+  "revision": "10f3ef60c17d29121ef3a1ff04900a8edbd071ec",
+  "installed_producer": "3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4",
+  "tested_producer": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+  "community": {
+    "defaults": "4579a69277c9c76776e5da02c49951d873a8ac5b",
+    "passed": 7,
+    "failed": [
+      "license"
+    ],
+    "audit_sha256": "c355071ea632d82a90b8b8a984f6fa66a0f52da44a44c92d8d995bbeea6f0904",
+    "limitation": "The first local clone had a filesystem origin and the auditor rejected it. A separate clean clone from the public repository matched the exact tree and its metadata."
+  },
+  "health": {
+    "result": "fail",
+    "reviewed_gitlink": "skills/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633",
+    "scanned_markdown": 167,
+    "issues": 3025,
+    "affected_files": 143,
+    "log_sha256": "af6d3320c416e0741ca0acc93c6e9e9b31d6c2d09cd601cdacb6e59ce0559636",
+    "note": "Applied the candidate Linux health check to main with the configured Git link and alias. No exclusion declaration on main. Subsequent checks in that action were not reached."
+  },
+  "coverage": {
+    "checked_utc": "2026-12-19T09:09:09Z",
+    "workflow": "https://github.com/edithatogo/digitalequity/actions/runs/50459265010",
+    "attempt": 1,
+    "jobs": {
+      "coverage": 155694811576,
+      "codecov": 155695282706
+    },
+    "upload_client": "Codecov CLI v11.3.2 on GitHub Actions",
+    "artifact": {
+      "digest": "sha256:23790f7087950119bb4dcab08c346d3b30577d44fdaf2b63bcffb604c6cb36d9",
+      "expired": false,
+      "id": 17298142534,
+      "name": "rust-lcov-50459265010-1",
+      "size_in_bytes": 99887
+    },
+    "provider": {
+      "commit": "https://api.codecov.io/api/v2/github/edithatogo/repos/digitalequity/commits/10f3ef60c17d29121ef3a1ff04900a8edbd071ec/",
+      "rust": "https://api.codecov.io/api/v2/github/edithatogo/repos/digitalequity/report/?sha=10f3ef60c17d29121ef3a1ff04900a8edbd071ec&flag=rust"
+    },
+    "matched": {
+      "artifact_sha256": "23790f7087950119bb4dcab08c346d3b30577d44fdaf2b63bcffb604c6cb36d9",
+      "commit_report_sha256": "97cc545e55e5d2edb95929325705b1eb3334a98f8014240eee60940009557edd",
+      "files": 38,
+      "hits": 9062,
+      "lcov_sha256": "34ec7dba31f371263517326b19a26024afcfcf7d541b34aca042a45fef0826d7",
+      "lines": 28227,
+      "measured_sources_sha256": "688f4cda7284b092ce6e8e155c696d0c2bc1e8854990f42e01a9ec6308d01b56",
+      "misses": 19165,
+      "native_lf": 28759,
+      "native_lh": 9176,
+      "partials": 0,
+      "revision": "10f3ef60c17d29121ef3a1ff04900a8edbd071ec",
+      "rust_report_sha256": "018b5041d7074edd4e230891632451c740f238810fa6c35eddd394386c993944",
+      "scope": "measured Rust paths and line states only",
+      "sessions": 1
+    },
+    "status": {
+      "context": "codecov/patch",
+      "state": "success"
+    },
+    "project_status_inferred": false,
+    "prior_receipt_sha256": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+    "scope": "Same measured Rust files and line states as the preceding verified push. This does not add unmeasured paths or qualify any Python runtime."
+  },
+  "required_contexts": [],
+  "protected": false,
+  "effective_rules": [],
+  "natural_schedule_count": 0,
+  "qualified_main_runtime": false,
+  "authorises_release": false
+}

@@ -1,0 +1,119 @@
+{
+  "format": "track11-economic-support-verification-v1",
+  "checked_utc": "2026-12-19",
+  "scope": "TRACK-11-PR-3. Bounded resource audit and fictional uncertainty arithmetic. Empirical study remains blocked.",
+  "tested_commit": "06d239e52aee81f763efedbf63b7a8235ff7a329",
+  "scope_start_exclusive": "c6b20ea11a060551913da57a1925c39ed1eb7ef4",
+  "prior_evidence_revision": "db4fb8547dce83e033433ede532fad63f35903f0",
+  "code_sha256": {
+    "tools/economic_support.py": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c",
+    "tests/test_economic_support.py": "505b37774784f85ed1e0ee801f1c056b35b4bce595e6c521f35f3a326beb9e8a",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "source_lock_sha256": "f18f4b0c76cc03260356890563cb377a5d9c890081f066b83a2440249eefed80",
+  "timing_sha256": {
+    "fnq/qualification.json": "d59a74d2e8e8528c0ee57850c365f2fe42f001124fc9fb9b9429628f87c79d47",
+    "fnq/features_before.json": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+    "panels-final.json": "4c53b9140ccb8a00ad52d37135f7ced7d30c6b2ca64f86035598129601b53ef4",
+    "national/features_after.json": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3",
+    "cost.xlsx": "e7830b22be1b88877e4f23fc24a8c039a89099443cfd6b2566a4224831fbc6d4",
+    "copyright.html": "292fe28bec8158c1ab11d0056cb982f83b3a409a6f507f18bb5d726ffcbefff8"
+  },
+  "prior_method_sha256": {
+    "tools/pph_costs.py": "53144b3d648036a6955ba3d0176f5f8b324f8f6e158f2927158a4005daaeb03a",
+    "conductor/verification/track-11-20261219/catalogue.json": "9792f797a60982a34ad2e4d2ab804b703b83a1ce0addff5e6b0664ffecc03297"
+  },
+  "runtime": {
+    "python": "3.15.1",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "dependencies": "standard library only",
+    "ruff": "ruff 0.17.4"
+  },
+  "paths": {
+    "T": "Frozen timing directory including admitted MBSP and AIHW inputs",
+    "J": "Offline economic support directory containing the 17 locked files and local independent computations",
+    "V": "conductor/verification at prior_evidence_revision, two exact receipt paths pinned by source lock"
+  },
+  "commands": [
+    ".venv/bin/python -IBS tests/test_economic_support.py -v",
+    ".venv/bin/python -IBS tools/economic_support.py --offline --fictional",
+    ".venv/bin/python -IBS tools/economic_support.py --offline --public --timing \"$T\" --sources \"$J\" --verification \"$V\"",
+    ".venv/bin/python -IB tools/economic_support.py --offline --fictional",
+    ".venv/bin/python -IB tools/economic_support.py --offline --public --timing \"$T\" --sources \"$J\" --verification \"$V\"",
+    "ruff check --target-version py315 --no-cache tests/test_economic_support.py tools/economic_support.py",
+    "ruff format --check --target-version py315 --line-length 108 --no-cache tests/test_economic_support.py tools/economic_support.py"
+  ],
+  "external_artifacts": {
+    "example-input.json": {
+      "bytes": 2771,
+      "sha256": "6059343f97c0e27fe8189862e8838f643ce97564925e4b6f91af98a6c41b7867"
+    },
+    "fictional-final.json": {
+      "bytes": 1047,
+      "sha256": "f1f2f0bcfc3fee71eb538e8d7bc9882c597298c340945596ac04e2f4c4d31191"
+    },
+    "public-final.json": {
+      "bytes": 2994,
+      "sha256": "39a6e82d6d1eff28b2ba07f68a02d7ace911ac261907d1a46dc775f6770f33cd"
+    }
+  },
+  "local_check_sha256": {
+    "red.log": "e9a9fd0b48dc361187189b7132de03c9bd2159c272b19b272ee9f87f1c747dfa",
+    "green.log": "ebcb53000e4927b9d0a3c7a4b36cabec63cb5e2c3f0b24fb78a2a0e893a480b0",
+    "public-red.log": "2531d5d4e0de4cb502ed619cd312a4e4491c29d4e1297d24457608b9acf04e31",
+    "public-green.log": "0f46f6a8e0a759badcc0a30af65d3389ba0fbb47ba2b0fcce26d6b7ce1deaaa2",
+    "review-red.log": "28539592f86cc28b2483f3c219488ae19fc89b8196fe0e08de3989bd5748694a",
+    "review-green.log": "c383acb59f3ab1e5af547b577754f2c16cd7c495ced422c4af37050ee3109d07",
+    "cents-red.log": "4f88659fa98c55abc4fe2ccdc6426bb00fe0c75771bbf7e15dba89005578a09d",
+    "final-green.log": "6f12fb34eea04c8a2abf0f5165353332fb44486e30e635364b0fc0d3eab253cb",
+    "alternate.py": "7de7d7943199c1b2c82df2434e75162c0e059fe07c9ce05ae1b0860ff99596fc",
+    "alternate.json": "5336f44ab85433604f2b48eebf075d9ab3a7108c894135273b8d3f6fc5d163cf",
+    "challenge.py": "8c77659ae9569dee68c2c93da8930417f07f40182a9ba408a54e3522e46d26e2",
+    "challenge.json": "704e4d85ec82d20e63153dd09a6758a086e28fd9843396e04a2982bc556e3755"
+  },
+  "fictional": {
+    "inputs": "fixture() serialized with intervention_history.json_bytes. No external inputs accepted.",
+    "method": "Two weighted joint states. Paired incremental costs use the same within-state real prices and period discounts for both arms. The output is an undiscounted fictional service count. Exact fractions, population moments.",
+    "checks": "Closed-form pairwise identities agreed for both means, both variances and covariance. With equal weights, swapping outputs alone preserved both means and reversed covariance. Re-pairing prices changed the cost mean.",
+    "limits": "No empirical inputs, utility mapping, clinical interpretation, threshold or policy discount rate."
+  },
+  "public": {
+    "selection": "Track 08 source-LGA definition. Verify two repeat frames for Queensland before filtering. Match the Stage 1 MBSP flag, dedicated MBSP_ID and combined MNHP_ID in Round 1 Stage 1 by exact ID, grantee, location, LGA and state.",
+    "source_support": "258 Queensland MBSP IDs, 77 flagged. Both MNHP layers reconciled all 77. The combined layer has 240 records across stages and rounds. Both are Commonwealth views of the same program.",
+    "regional": "31 funded IDs including 29 administratively complete and 2 in progress. Of 19 in MBSP rounds 1 and 2, 9 link to hardening Stage 1. Other sites have no such flag and their comparison eligibility is unknown.",
+    "ratings": "The dedicated label field has five lower bounds and four numeric post-upgrade ratings. The combined field has nine 12+ labels. The layers cannot date the upgrades, establish baseline capacity, battery quantities, measured runtime or a change.",
+    "funding": "stage-terms description identifies national MNHP funding over two stages. No grant allocation, unit price or incremental cost assigned.",
+    "spending": "Based on Australian Institute of Health and Welfare material. HWE 108, Table 1, Queensland. Across 2014-15 to 2023-24, 40 distinct published rows include separate totals and three categories. All episode counts np. The adapter derives spending per bed day at 2023-24 prices. No reconstruction, summation across categories or local price transfer.",
+    "rights": "MNHP iteminfo and linked CC BY 4.0 in source-lock.json. MBSP terms in fnq/qualification.json. AIHW terms at https://www.aihw.gov.au/copyright with original exclusions, workbook and method locators in prior catalogue. Local verification only. No raw rows or images redistributed.",
+    "limits": "All eight original economic blockers retained. Intervention resource quantities and unit costs insufficient. Identified effects, perspective and horizon, discounting, outcome or utility mapping, joint uncertainty and reviewed protocol missing. No real estimate."
+  },
+  "conductor_review": {
+    "role": "Implementer self-review against PR-3 and separate computations on retained inputs. No independent scientific acceptance.",
+    "red": "Missing module, then public contract unavailable. Review controls reproduced missing selection metadata and an incorrect half-cent comparison.",
+    "fixes": [
+      "Validate LGA, round, cell type and administrative status before regional selection. Separate feature and site units, grant and cost.",
+      "Label per-day values as derived. Check overlap of separate cent-rounding intervals instead of dividing rounded displayed spend.",
+      "Include fictional quantity units and present-value basis. Refuse incomplete periods, unsupported prices, conversion and empirical input mixing."
+    ],
+    "verification": "12 focused tests passed. Ruff checks and format passed. Fictional and public runs each byte-identical under -IBS and -IB.",
+    "alternate_method": "From national repeat MBSP and both repeated MNHP attribute frames, match the regional multisets. Stream original XLSX Table 1 XML independently of the prior adapter. Check source rows, bed days, suppression, spending and project-derived averages using unrounded source values. Evaluate five joint moments independently in decimal arithmetic.",
+    "alternate_results": {
+      "verified_original_xml_aggregates": 40,
+      "suppression_preserved": 40,
+      "national_subselection": 31,
+      "repeat_stage_one": 9,
+      "independent_joint_identities": 5,
+      "economic_status": "not_estimable"
+    },
+    "cli_controls": {
+      "known_good_replays": 2,
+      "same_length_changes_rejected": 11,
+      "symlink_rejected": true,
+      "stdout_empty_on_errors": true
+    },
+    "status": "Bounded software checks passed. No change to PR-2 or empirical PR-3 acceptance."
+  }
+}

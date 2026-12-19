@@ -1,0 +1,82 @@
+{
+  "scope": "Retrospective public metadata and shape diagnostic only. Both releases were seen before the diagnostic was written. No site linkage or calibration.",
+  "sources": {
+    "rkr.json": {
+      "bytes": 152203,
+      "requested_utc": "2026-12-19T04:42:14Z",
+      "sha256": "e926e99f3b21cbab4ecfbc2722141d6e2991c37f208e4e7449516bb179447eb6",
+      "url": "https://data.gov.au/data/api/3/action/package_show?id=accc-mobile-infrastructure-report-data-release"
+    },
+    "guide.pdf": {
+      "bytes": 514850,
+      "requested_utc": "2026-12-19T04:42:21Z",
+      "resource": "ACCC Mobile Infrastructure Report – data release – data interpretation guide v6",
+      "sha256": "7708f36322abb963b81620187212b207e4835f358b22f43e4587af63d95050eb",
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/769c78a5-14c4-4742-9844-78a38aad7825/download/accc-mobile-infrastructure-report-data-release-data-interpretation-guide-v6.pdf"
+    },
+    "Optus-2025.csv": {
+      "bytes": 634567,
+      "data_rows": 9391,
+      "requested_utc": "2026-12-19T04:42:45Z",
+      "resource": "Mobile sites - Optus - 2025",
+      "sha256": "f99b186d0cc7b7a38429313be35503e762ea700ec20447c9794d711bb846255d",
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/b8d11f5e-7b74-4280-9cf8-4a32e6a34f18/download/mobile-sites-optus-2025.csv"
+    },
+    "Optus-2026.csv": {
+      "bytes": 647657,
+      "data_rows": 9499,
+      "requested_utc": "2026-12-19T04:42:45Z",
+      "resource": "Mobile sites - Optus - 2026",
+      "sha256": "57bd260d60d6d3d228ba6786e5aa3b62c1a193ad84fb8da04280d214c974f301",
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/4eb2ff1e-0065-430f-9154-1f05daf993be/download/mobile-sites-optus-2026.csv"
+    },
+    "outdoor25.kml": {
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/52147286-9492-4044-bbf9-a74159d9568c/download/coverage-map-optus-3g-outdoor-2025.kml",
+      "requested_utc": "2026-12-19T05:07:16.608993+00:00",
+      "bytes": 20262143,
+      "sha256": "355ff7410532855eb62f39521c8949da93159c7f875143f51361396d776b395d",
+      "resource": "Coverage map - Optus - 3G - Outdoor - 2025",
+      "resource_id": "52147286-9492-4044-bbf9-a74159d9568c",
+      "last_modified": "2025-11-10T06:19:57.434245"
+    },
+    "external25.kml": {
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/92b82778-c318-4d79-8f71-9bd48d1568dc/download/coverage-map-optus-3g-ext-ant-2025.kml",
+      "requested_utc": "2026-12-19T05:07:17.414127+00:00",
+      "bytes": 29046432,
+      "sha256": "1c25f0da8da8d2444133da89b90ca6bc1458b9a29ba643867003431b2340207c",
+      "resource": "Coverage map - Optus - 3G - Ext Ant - 2025",
+      "resource_id": "92b82778-c318-4d79-8f71-9bd48d1568dc",
+      "last_modified": "2025-11-10T06:20:40.098244"
+    },
+    "outdoor.kml": {
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/9519f3d1-eaa8-4854-84de-f256ac2e8c43/download/coverage-map-optus-3g-outdoor-2026.kml",
+      "requested_utc": "2026-12-19T05:06:13.098506+00:00",
+      "bytes": 1017397,
+      "sha256": "88f05c23277aa7cbd9d2e55b6e269e6997ecc1c5dad480edcfae605d0e4caa12",
+      "resource": "Coverage map - Optus - 3G - Outdoor - 2026",
+      "resource_id": "9519f3d1-eaa8-4854-84de-f256ac2e8c43",
+      "last_modified": "2026-09-21T00:03:22.485864"
+    },
+    "external.kml": {
+      "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/e2e2e41b-e6da-45db-b19c-75eb945e0ce3/download/coverage-map-optus-3g-ext-ant-2026.kml",
+      "requested_utc": "2026-12-19T05:06:13.552419+00:00",
+      "bytes": 1016233,
+      "sha256": "c9eced81f9560fee3818f8764664258a45730a09217b677ca5824a8cad198c55",
+      "resource": "Coverage map - Optus - 3G - Ext Ant - 2026",
+      "resource_id": "e2e2e41b-e6da-45db-b19c-75eb945e0ce3",
+      "last_modified": "2026-09-21T00:06:33.338857"
+    },
+    "ogckml22.xsd": {
+      "url": "https://schemas.opengis.net/kml/2.2.0/ogckml22.xsd",
+      "requested_utc": "2026-12-19T05:08:27Z",
+      "bytes": 66132,
+      "sha256": "67bb8fd82e7098245360f2aeb2afb561a8eb868ec3660dc06542475f67a4b665"
+    }
+  },
+  "coverage_attribution": "Adapted from ACCC Mobile Infrastructure Report data release, 2025 and 2026 Optus site and coverage tables. Data.gov.au identifies Creative Commons Attribution 2.5 Australia.",
+  "coverage_terms": "https://creativecommons.org/licenses/by/2.5/au/",
+  "schema_attribution": "Open Geospatial Consortium KML 2.2.0, ogckml22.xsd lines 957 and 973–976. Reference only, retrieved for schema comparison.",
+  "local_use": "Offline source checks and descriptive structure only",
+  "redistribute_inputs": false,
+  "geometry_admission": false
+}

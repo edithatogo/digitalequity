@@ -51,17 +51,44 @@ transform provenance.
 
 ## Metric cases
 
-| Case | Source-native evidence | Expected result |
-|---|---|---|
-| Four individual tests | Upload/verified RTT pairs `(5,100)`, `(4.9,90)`, `(6,101)`, `(null,80)` | One pass, two failures, one unknown; `2/3` among three evaluable tests; unknown share `1/4` among all four |
-| Latency boundary | Upload `5 Mbps`, verified RTT `100.1 ms` | Failure under the declared `<=100 ms` scenario |
-| Repeated sampling | First two tests share `repeat-cluster-1` | Two tests, one independent cluster; no summing row independence counts |
-| Tile marginal means | Source upload `5000 kbps`, source-default average latency `100 ms`, ten tests | Canonical upload `5 Mbps`; passing mean flag `0`; individual joint success count and verified RTT remain unknown |
-| Separate loaded latency | Source-default latency `100 ms`, loaded-download `150 ms`, loaded-upload `200 ms` | Three separate values; no substitution into verified RTT |
-| Population screening | Failing support `100` people, passing `300`, unknown `100` | Numerator `100`, evaluated `400`, unknown `100`, total `500`; exposure `0.25` among evaluated; known flagged share `0.20` among all |
-| Audit length | Declared synthetic nonalignment `120 m`, surveyed `200 m` | Length metric `120 m`; no throughput failure fraction |
-| Cell position | Source point without performance fields | Location corroboration only |
-| City aggregate | Regional support without a fine boundary | No SA1 observation or invented point assignment |
+- **Case** Four individual tests
+  - **Source-native evidence** Upload/verified RTT pairs `(5,100)`, `(4.9,90)`,
+    `(6,101)`, `(null,80)`
+  - **Expected result** One pass, two failures, one unknown; `2/3` among three
+    evaluable tests; unknown share `1/4` among all four
+- **Case** Latency boundary
+  - **Source-native evidence** Upload `5 Mbps`, verified RTT `100.1 ms`
+  - **Expected result** Failure under the declared `<=100 ms` scenario
+- **Case** Repeated sampling
+  - **Source-native evidence** First two tests share `repeat-cluster-1`
+  - **Expected result** Two tests, one independent cluster; no summing row
+    independence counts
+- **Case** Tile marginal means
+  - **Source-native evidence** Source upload `5000 kbps`, source-default
+    average latency `100 ms`, ten tests
+  - **Expected result** Canonical upload `5 Mbps`; passing mean flag `0`;
+    individual joint success count and verified RTT remain unknown
+- **Case** Separate loaded latency
+  - **Source-native evidence** Source-default latency `100 ms`, loaded-download
+    `150 ms`, loaded-upload `200 ms`
+  - **Expected result** Three separate values; no substitution into verified
+    RTT
+- **Case** Population screening
+  - **Source-native evidence** Failing support `100` people, passing `300`,
+    unknown `100`
+  - **Expected result** Numerator `100`, evaluated `400`, unknown `100`, total
+    `500`; exposure `0.25` among evaluated; known flagged share `0.20` among
+    all
+- **Case** Audit length
+  - **Source-native evidence** Declared synthetic nonalignment `120 m`,
+    surveyed `200 m`
+  - **Expected result** Length metric `120 m`; no throughput failure fraction
+- **Case** Cell position
+  - **Source-native evidence** Source point without performance fields
+  - **Expected result** Location corroboration only
+- **Case** City aggregate
+  - **Source-native evidence** Regional support without a fine boundary
+  - **Expected result** No SA1 observation or invented point assignment
 
 For `mean_tile_threshold_flag`, `1` means the published means fail the scenario,
 `0` means they pass, and null means the required means are not evaluable. Its
@@ -128,7 +155,8 @@ confidence intervals merely because a test count is present.
 Run from the repository root:
 
 ```sh
-python -m unittest discover -s tests -p test_connectivity_contracts.py -v
+.venv/bin/python -m unittest discover -s tests \
+  -p test_connectivity_contracts.py -v
 ```
 
 The test file was created and run before the extension: the initial run failed

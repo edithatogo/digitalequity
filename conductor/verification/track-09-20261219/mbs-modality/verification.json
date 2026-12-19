@@ -1,0 +1,82 @@
+{
+  "scope": "TRACK-09 PR 3, SA-MBS-A40-202511-202610. Services Australia public item by mode and State. Offline technical review only.",
+  "reviewed_utc": "2026-12-19",
+  "reviewed_commit": "b506adca41948f26a62b9713f0b41d139220388c",
+  "code_sha256": {
+    "tools/mbs_modality_support.py": "1c3f95c5e4da62913ca08b470c3356fddffa44fc6dae81e0a10acb17ca852ad5",
+    "tests/test_mbs_modality_support.py": "d953430f103af55854ae42dcf6eb9920ff3c368b9142158b82314777b516f1fe",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "source_lock_sha256": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+  "review_sha256": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
+  "runtime": "CPython 3.15.1, standard library",
+  "inputs": "SRC contains the retained unmodified files named in source-lock.json. Preserve original MBS downloads and terms for personal non-commercial research. OUT and REPEAT are unused external filenames.",
+  "commands": [
+    "test \"$(.venv/bin/python -I -B --version)\" = \"Python 3.15.1\" || exit 1",
+    "cp -n conductor/verification/track-09-20261219/mbs-modality/review.json \"$SRC/review-v2.json\"",
+    ".venv/bin/python -I -B tests/test_mbs_modality_support.py",
+    ".venv/bin/python -I -B tools/mbs_modality_support.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+    ".venv/bin/python -I -B tools/mbs_modality_support.py --offline --source-root \"$SRC\" --output \"$REPEAT\"",
+    "cmp \"$OUT\" \"$REPEAT\""
+  ],
+  "red_green": "Absent adapter failed first. The initial public replay correctly refused reuse of its terms as separate evidence. Retained the separate source review and replaced the duplicate terms reference with distinct supporting evidence. The self-review then found six accepted catalogue substitutions and a missing XML link and date check at e232ded. The fix binds publisher identity, status, rights, effective date and link within each release row.",
+  "focused_tests_passed": 10,
+  "verified_sources": 32,
+  "positive": {
+    "distinct_cells": 192,
+    "states_and_territories": 8,
+    "processing_months": 12,
+    "items": {
+      "91800": "video",
+      "91891": "phone"
+    },
+    "selected_xml_entries": 10,
+    "same_supplier_cells_checked_once_against_half_year": 96,
+    "independent_publication": false,
+    "locators": "Services Australia monthly MBS Item Data columns A:G. Sample Queensland locators in October 2026 are lines 25238 and 25611. Use column G, Services. MBS_XML/Data keyed by ItemNum, subgroup, start, end and description dates. Retain the publisher revisions in the lock.",
+    "fresh_replays": 2,
+    "report_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342"
+  },
+  "separate_local_checks": {
+    "inputs": "Two optional local check scripts remain outside Git in the retained replay directory. A separate parser checked raw CSV labels, exact line references and each published value against the external output, then each XML item and its edition. The first check script used a generator as a key. The corrected tuple lookup passed.",
+    "scripts_sha256": {
+      "replay/independent-v2.py": "7b140a8bf25b8dd78414278f5309fdf92c74f68393d500f1806a7dd0fd1398a0",
+      "replay/refuse.py": "89746ca2b8ce19990cf61fd098da8a89b213e850006d75064544c2248cf0a6d2"
+    },
+    "commands": [
+      ".venv/bin/python -I -B \"$SRC/replay/independent-v2.py\" conductor/verification/track-09-20261219/mbs-modality/source-lock.json \"$SRC\" \"$OUT\"",
+      ".venv/bin/python -I -B \"$SRC/replay/refuse.py\" \"$SRC\" \"$FRESH\""
+    ],
+    "mutations": "32 same-size substitutions, one per locked input, refused before parsing. No originals altered."
+  },
+  "negative_cli": "Each command returned 2. Reusing OUT preserved exact bytes. FRESH and LOCAL are unused paths outside and inside this checkout respectively. Both remained absent.",
+  "negative_commands": [
+    ".venv/bin/python -I -B tools/mbs_modality_support.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+    ".venv/bin/python -I -B tools/mbs_modality_support.py --source-root \"$SRC\" --output \"$FRESH\"",
+    ".venv/bin/python -I -B tools/mbs_modality_support.py --offline --source-root \"$SRC/replay\" --output \"$FRESH\"",
+    ".venv/bin/python -I -B tools/mbs_modality_support.py --offline --source-root \"$SRC\" --output \"$LOCAL\""
+  ],
+  "publication_limits": "Official HTML rights and licence fields show CC BY 3.0 Australia. The API isopen flag is false. See review.json for limited research use and separate MBS terms. The old item-report endpoint returned HTTP 503. A timed-out July schedule download was excluded and the complete original verified.",
+  "holds": [
+    {
+      "gate": "denominator",
+      "status": "insufficient"
+    },
+    {
+      "gate": "allocation_basis",
+      "status": "insufficient"
+    },
+    {
+      "gate": "suppression",
+      "status": "insufficient"
+    }
+  ],
+  "status": "blocked",
+  "source_admitted": false,
+  "native_qualification": false,
+  "scientific_acceptance": false,
+  "release_authorised": false
+}

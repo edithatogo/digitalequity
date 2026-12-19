@@ -1,0 +1,18 @@
+{
+  "candidate_id": "QLD_PRIVATE_LICENCE_AND_DECLARATION",
+  "assessed": "2026-12-19",
+  "scope": "Separate Queensland private facility listing on 20 October 2026 and Commonwealth hospital declarations published 18 December 2026. Local register coverage and identity checks only.",
+  "method": "Retrospective checks after inspecting both releases. Compare listed organisation with declared facility and listed office with declared street, suburb, state and postcode. Apply NFC text, case folding and whitespace normalisation. Require one unique name and address per list and one valid, unique Commonwealth hospital provider identifier per selected declaration. Never infer identity from a partial match.",
+  "dates": "The Queensland landing view and six PDF footers give 20 October. The page update is 26 October. The Commonwealth page gives a publication date, without a common effective date for every declaration. A previous public web capture returned July and August dates. The two selected originals are bound independently.",
+  "interpretation": "The federal second-tier classes describe reimbursement categories. Classes A and B reflect specialty mix. C to F refer to different licensed bed bands and service conditions. F allows multiple alternatives and cannot identify a particular service. G concerns the duration of treatment. Neither the labels nor their presence establish an operational bed, a service available today or an appointment. Exclude the incomplete circular and neonatal columns. Never infer eligibility from class alone.",
+  "boundaries": "These are different administrative populations with overlapping institutional records. A Queensland office can differ from the treatment site. Report reciprocal discrepancies separately. The address-only check overlaps the name check and is never additive. A licence, declaration or name and address match cannot substitute for a dated operational observation. No provider, clinical, geocoded, coverage, catchment, denominator, appointment or capacity estimates.",
+  "rights": "State of Queensland (Queensland Health). CC BY-ND 4.0 applies to covered material. Keep the unmodified original and attribution locally. No modified material may be shared. Exclude third-party rights and marks. Commonwealth of Australia, Department of Health, Disability and Ageing. Retain the unchanged original, copyright and disclaimer together for personal, non-commercial local use. No reproduced rows, identifiers, class text or extracts in the output. No redistribution, derivative release or implied endorsement. Only the technical comparison is in scope.",
+  "facility_checks": {
+    "identity": "Partial. One register has institutional provider identifiers. The state PDF lacks a shared identifier. Cross-date textual agreement is a candidate only.",
+    "currency": "Partial. The two editions carry different dates. No current operating times or individual licence validity intervals.",
+    "native_geography": "Partial. Queensland office and declared address labels only. No verified clinical coordinates.",
+    "capability": "Insufficient. Private insurance classes have several qualifying routes and no independently dated service availability.",
+    "completeness": "Insufficient. Full row inventories for these documents do not establish coverage of all operating facilities, general practices, pharmacies or urgent care.",
+    "analytical_rights": "Bounded local comparison only. Freely reusable national and state premises data remain unresolved."
+  }
+}

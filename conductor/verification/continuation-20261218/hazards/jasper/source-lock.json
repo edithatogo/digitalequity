@@ -1,0 +1,216 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-18",
+  "protocol_sha256": "18bd90fc69eeea9c568fb6ff674e16d883bf3e4db5a1c9fba70afe30f55dbf5e",
+  "control_sha256": "c00f01ad3f5b155a238531b47f21f763d778e5847a836b28db035f4089be524b",
+  "sources": [
+    {
+      "id": "DEA_WATER_PRODUCT",
+      "path": "product.html",
+      "url": "https://knowledge.dea.ga.gov.au/data/product/dea-water-observations-landsat/",
+      "bytes": 83450,
+      "sha256": "fb9d6d6814faaa0df1a5ffe8c1ff491692501dc0eda9216e659f0f150a0cc081",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "reference_period": "accessed 2026-12-18",
+      "native_support": "Product licence, classification bits and known limitations",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "CC_BY_4_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "CC_BY_4_TERMS",
+      "path": "terms.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "accessed 2026-12-18",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons legal code, reference only",
+        "terms_source_id": "CC_BY_4_TERMS",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "event",
+      "path": "event.json",
+      "url": "https://explorer.dea.ga.gov.au/stac/search?collections=ga_ls_wo_3&bbox=145.65%2C-17.05%2C145.85%2C-16.8&datetime=2023-12-12T14%3A00%3A00Z%2F2023-12-18T13%3A59%3A59Z&limit=100",
+      "bytes": 388,
+      "sha256": "d06e970c1cf896a1ff80b87beaa31261cb0bf5edf559c801c4d5bffcee0fa1d8",
+      "reference_period": "2023-12-12T14:00:00Z/2023-12-18T13:59:59Z",
+      "native_support": "DEA Landsat WO STAC search over Cairns rectangle",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "comparison",
+      "path": "comparison.json",
+      "url": "https://explorer.dea.ga.gov.au/stac/search?collections=ga_ls_wo_3&bbox=145.65%2C-17.05%2C145.85%2C-16.8&datetime=2023-11-10T14%3A00%3A00Z%2F2023-11-16T13%3A59%3A59Z&limit=100",
+      "bytes": 21863,
+      "sha256": "c5ee2b1adb87cc8cb481e179f665db151d1a0620a6924c0f1e3ba53c58400fa1",
+      "reference_period": "2023-11-10T14:00:00Z/2023-11-16T13:59:59Z",
+      "native_support": "DEA Landsat WO STAC search over Cairns rectangle",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "post",
+      "path": "post.json",
+      "url": "https://explorer.dea.ga.gov.au/stac/search?collections=ga_ls_wo_3&bbox=145.65%2C-17.05%2C145.85%2C-16.8&datetime=2023-12-18T14%3A00%3A00Z%2F2023-12-26T13%3A59%3A59Z&limit=100",
+      "bytes": 21632,
+      "sha256": "87fcc94424ade8efe17b818302170bdf7739e0b1a867fd43e941f16bcd7f5800",
+      "reference_period": "2023-12-18T14:00:00Z/2023-12-26T13:59:59Z",
+      "native_support": "DEA Landsat WO STAC search over Cairns rectangle",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "f387877e-b326-5979-bfe7-68ffe0ef9131",
+      "path": "f387877e-b326-5979-bfe7-68ffe0ef9131.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/096/071/2023/12/21/ga_ls_wo_3_096071_2023-12-21_final_water.tif",
+      "bytes": 3224396,
+      "sha256": "f7359b59e2f137b2a1e439011341cf5012f4c2ff6a94af1701b8a4b27e340de0",
+      "reference_period": "2023-12-21T00:22:24.736226Z",
+      "native_support": "Landsat Collection 3 v1.6.0, native 30 m grid, 096071",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "a33ce28c-d196-5eb2-bc12-1921de7ca301",
+      "path": "a33ce28c-d196-5eb2-bc12-1921de7ca301.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/096/072/2023/12/21/ga_ls_wo_3_096072_2023-12-21_final_water.tif",
+      "bytes": 2659866,
+      "sha256": "78df735b8a4fa4066a2b57c0d67ac2a742730007a459bd62f51a0c2e01d57808",
+      "reference_period": "2023-12-21T00:22:48.673862Z",
+      "native_support": "Landsat Collection 3 v1.6.0, native 30 m grid, 096072",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ff3829e1-1c5c-5f9e-8a92-34eda0a39a9e",
+      "path": "ff3829e1-1c5c-5f9e-8a92-34eda0a39a9e.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/095/072/2023/12/22/ga_ls_wo_3_095072_2023-12-22_final_water.tif",
+      "bytes": 2662697,
+      "sha256": "9a6fc064958e4e9e93af4d82804fa2ee3434bea11ee266a250987809fbdb4f58",
+      "reference_period": "2023-12-22T00:16:45.305449Z",
+      "native_support": "Landsat Collection 3 v1.6.0, native 30 m grid, 095072",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "prior",
+      "path": "prior.json",
+      "url": "https://explorer.dea.ga.gov.au/stac/search?collections=ga_ls_wo_3&bbox=145.65%2C-17.05%2C145.85%2C-16.8&datetime=2023-11-16T14%3A00%3A00Z%2F2023-11-24T13%3A59%3A59Z&limit=100",
+      "bytes": 21567,
+      "sha256": "b74a9799452af736702e25223546e211ab3a224cae7a0fee26db6d9bae118adb",
+      "reference_period": "2023-11-16T14:00:00Z/2023-11-24T13:59:59Z",
+      "native_support": "DEA Landsat WO STAC search over Cairns rectangle",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "0383416e-c2a5-531d-a96c-493550ebdcf2",
+      "path": "0383416e-c2a5-531d-a96c-493550ebdcf2.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/096/071/2023/11/19/ga_ls_wo_3_096071_2023-11-19_final_water.tif",
+      "bytes": 3344252,
+      "sha256": "9490c3bec4ba9c2e8a775bf213699a4239c2814408ae15b25386e4ce1af10338",
+      "reference_period": "2023-11-19T00:22:25.223794Z",
+      "native_support": "Landsat Collection 3 v1.6.0, native 30 m grid, 096071",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "b2a25750-0f14-5a19-9bc4-a97fe5a73d04",
+      "path": "b2a25750-0f14-5a19-9bc4-a97fe5a73d04.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/096/072/2023/11/19/ga_ls_wo_3_096072_2023-11-19_final_water.tif",
+      "bytes": 2206291,
+      "sha256": "7f80b20157047ffc7e5acebc89619e36bbd03d0de43d9546b0364b729875553a",
+      "reference_period": "2023-11-19T00:22:49.161430Z",
+      "native_support": "Landsat Collection 3 v1.6.0, native 30 m grid, 096072",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "6a39fc2e-46e2-59da-b13c-65d07286356d",
+      "path": "6a39fc2e-46e2-59da-b13c-65d07286356d.tif",
+      "url": "https://dea-public-data.s3.ap-southeast-2.amazonaws.com/derivative/ga_ls_wo_3/1-6-0/095/072/2023/11/20/ga_ls_wo_3_095072_2023-11-20_final_water.tif",
+      "bytes": 3428611,
+      "sha256": "00f2b8b71c87f57a199dc98dc7d78bde3fc7ded6d3a5ba4b5bb7ab0098229385",
+      "reference_period": "2023-11-20T00:16:39.131374Z",
+      "native_support": "Landsat Collection 3 v1.6.0, native 30 m grid, 095072",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "extended",
+      "path": "extended.json",
+      "url": "https://explorer.dea.ga.gov.au/stac/search?collections=ga_ls_wo_3&bbox=145.65%2C-17.05%2C145.85%2C-16.8&datetime=2023-10-31T14%3A00%3A00Z%2F2023-12-31T13%3A59%3A59Z&limit=100",
+      "bytes": 144025,
+      "sha256": "370cbabd0bbec37d0a32426e3565f4a7ab39edbcff015f99e1cdb9df5b2288e3",
+      "reference_period": "2023-10-31T14:00:00Z/2023-12-31T13:59:59Z",
+      "native_support": "DEA Landsat WO STAC search over Cairns rectangle",
+      "attribution": "Geoscience Australia (2022), DEA Water Observations, https://doi.org/10.26186/146257",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "DEA_WATER_PRODUCT",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

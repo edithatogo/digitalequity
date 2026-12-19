@@ -1,0 +1,374 @@
+{
+  "schema_version": "1.0.0",
+  "dataset": "travel-times-for-key-priority-routes-2022",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue",
+      "path": "catalogue.json",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=travel-times-for-key-priority-routes-2022",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Release catalogue and licence",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "88f15c484409a0620e1253c8ec232b5a5af0546e1bc1708f8553e196c455a7b9",
+      "bytes": 62433,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "fields",
+      "path": "0.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/ccec0141-8a3a-4aaa-8703-1efef8791aa7/download/priority-route-bluetooth-field-descriptions.csv",
+      "reference_period": "Catalogue modification August 2023",
+      "native_support": "Field definitions for interval ends and seconds",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "6f718b06f7f1e9f9a389041bc17d2acf2c034708ebc568ac27417ee77461d888",
+      "bytes": 336,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "links",
+      "path": "1.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/ef95ffd6-83a8-41ee-aa9d-3f55d5f2b910/download/priority-route-link-details-april-2023.csv",
+      "reference_period": "April 2023 filename vintage",
+      "native_support": "Directed links and endpoint coordinates",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "966799301d7900c7b844765b17faf9f3db1855a12b09f7726de8f468a73eccd1",
+      "bytes": 34742,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-07",
+      "path": "2.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/01c9bfdd-6f03-4c64-8631-9af9d9a74bad/download/priority-route-bluetooth-travel-times-july-2023.csv",
+      "reference_period": "2023-07",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "32231c720dc6dcade31ba82cf7d52f09377254c4d89f3980baed9082b9d87f6d",
+      "bytes": 2700579,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-06",
+      "path": "3.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/9c712e8e-9fc2-479b-bf4f-261865639994/download/priority-route-bluetooth-travel-times-june-2023.csv",
+      "reference_period": "2023-06",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "d5c0ac4d2162088e9e7215d7f6327c17d823c27237b6ff1d79acf53fd7134b92",
+      "bytes": 2675858,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-05",
+      "path": "4.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/c53f812c-388e-41dc-a455-998c0b6d3e44/download/priority-route-bluetooth-travel-times-may-2023.csv",
+      "reference_period": "2023-05",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "c83fe43b2fed71cb77eda59c7fc2211d5941d52e44d02dafb56f50e823a4def7",
+      "bytes": 2768185,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-04",
+      "path": "5.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/1b68aa0a-2e47-4a4f-8082-9f2cf631e175/download/priority-route-bluetooth-travel-times-april-2023.csv",
+      "reference_period": "2023-04",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "e635fe4485f4892f5d05f8f675664e2349d5efacb8b17d0a2c7d332d46d88538",
+      "bytes": 2594193,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-03",
+      "path": "6.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/fe33c31d-2ab3-416e-874e-4f80878b7ffe/download/priority-route-bluetooth-travel-times-march-2023.csv",
+      "reference_period": "2023-03",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "f64951ba0ed1a0126fdcd0af81269a4fadfbd7ecec8b96b10043cff16a48896d",
+      "bytes": 2818809,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-02",
+      "path": "7.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/140efed7-e937-4a46-9d85-aba9047753a8/download/priority-route-bluetooth-travel-times-february-2023.csv",
+      "reference_period": "2023-02",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "e44068fee27e24d568c81a7837572afb8e764de2d405c59dd8cd9037fb7be42f",
+      "bytes": 2948668,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2023-01",
+      "path": "8.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/23ec9d28-de83-471b-98ab-7ac202a01ce6/download/priority-route-bluetooth-travel-times-january-2023.csv",
+      "reference_period": "2023-01",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "06187f902df1c83e7724f7c3cff9fa3d9b376f71766bec7bba89d21f7a5b8f91",
+      "bytes": 2953297,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-12",
+      "path": "9.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/788a2a74-b161-4e6f-b005-4619bfbbe1d7/download/priority-route-bluetooth-travel-times-december-2022.csv",
+      "reference_period": "2022-12",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "887588f03db839d2ee094207208fe04e1158263b3c449a189c4c9a322dba93ab",
+      "bytes": 2978878,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-11",
+      "path": "10.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/90352b00-7949-4bfa-af9d-ec9537eb733f/download/priority-route-bluetooth-travel-times-november-2022.csv",
+      "reference_period": "2022-11",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "82a1bd1ff678eb5a987b0b4c49800688e74116d4b76a320d774e29de80a6492c",
+      "bytes": 3004933,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-10",
+      "path": "11.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/09c05c34-69d0-463f-a452-a5b673fbd373/download/priority-route-bluetooth-travel-times-october-2022.csv",
+      "reference_period": "2022-10",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "0dfc93c3ea7771110206a898874b849f33a6ee822f6f19ce1b3fb655f242ad0b",
+      "bytes": 2928459,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-09",
+      "path": "12.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/621c2063-2e05-4347-b18e-bf638865c4b2/download/priority-route-bluetooth-travel-times-september-2022.csv",
+      "reference_period": "2022-09",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "6b81f2fbbe6e74153428fce6cc8048153fc403985578cb120c4af180039aa22d",
+      "bytes": 2949359,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-08",
+      "path": "13.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/6373f815-513e-49cd-958f-aefcc3e7cd71/download/priority-route-bluetooth-travel-times-august-2022.csv",
+      "reference_period": "2022-08",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "8f11899aa69e100b59500ad99807fee01715987b5bc783c051587c330ea311a1",
+      "bytes": 2982214,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-07",
+      "path": "14.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/efc6b51d-df89-4c79-b50e-bf809ff5afaa/download/priority-route-bluetooth-travel-times-july-2022.csv",
+      "reference_period": "2022-07",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "54f7297526d5780304ec969bddc3f1d9fd5067f853add2cb7a288fd085cdcc44",
+      "bytes": 3047641,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-06",
+      "path": "15.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/9e826369-19fc-4341-ad41-9488e1c4cde3/download/priority-route-bluetooth-travel-times-june-2022.csv",
+      "reference_period": "2022-06",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "8c2e58efe91824b384aef5e7789855a9292c24a9caeacc8e3f5b52a6b62cc351",
+      "bytes": 2904838,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-05",
+      "path": "16.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/727e65fa-45cf-450d-9569-9cac76eba546/download/priority-route-bluetooth-travel-times-may-2022.csv",
+      "reference_period": "2022-05",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "96c12ed8e65b529f25c3515f795e0b9e219521905e9183a9b6b0f13cf119c55a",
+      "bytes": 2260937,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-04",
+      "path": "17.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/1135e582-c4eb-46c2-947c-3e59dad60d8a/download/priority-route-bluetooth-travel-times-april-2022_updated.csv",
+      "reference_period": "2022-04",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "32fcf7413897f04f81e5ce7cf24aeef5024483fec623a670fc6cb9865eb7b972",
+      "bytes": 2859416,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-03",
+      "path": "18.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/e9a1f7bf-5ab2-4b99-8def-72ec0fe08d17/download/priority-route-bluetooth-travel-times-march-2022.csv",
+      "reference_period": "2022-03",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "c35996a792f464543aa2e55d594aa497ebc2a6f3aea03e8055a9f1c01e58f1ff",
+      "bytes": 2827020,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-02",
+      "path": "19.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/4ff19e05-b954-4f7b-96ab-e6c5351ebc9f/download/priority-route-bluetooth-travel-times-february-2022_updated.csv",
+      "reference_period": "2022-02",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "fd6c41d15fff66491181262f73c433ca5b416e676c29277ff541e6c129b2a749",
+      "bytes": 2736686,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "2022-01",
+      "path": "20.csv",
+      "url": "https://www.data.qld.gov.au/dataset/29733d50-663d-472d-b9ab-7869510aaf21/resource/f95350d2-074d-4d58-b217-25b5cf0727c5/download/priority-route-bluetooth-travel-times-january-2022.csv",
+      "reference_period": "2022-01",
+      "native_support": "Labelled month of published 15-minute link means, timing checked separately",
+      "attribution": "© State of Queensland (Department of Transport and Main Roads)",
+      "sha256": "f5a1564b7fef7977772ecfc03ee3cd476fadef0875488fcfdcdf640cd9ff63e8",
+      "bytes": 2968901,
+      "rights": {
+        "license": "CC BY 4.0",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    }
+  ]
+}

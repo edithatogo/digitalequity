@@ -1,0 +1,50 @@
+{
+  "mobile": {
+    "path": "conductor/verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+    "sha256": "d23eed79044be9d56cd894868ef5a103dd792a00fb7f92fa2819a18efc61f39e"
+  },
+  "timing": {
+    "path": "conductor/verification/track-08-20261218/timing-execution.json",
+    "sha256": "d225f7079adc71ba946d8c6265b6d37cf844ae8cb16e9848266ff22a6b4419e6"
+  },
+  "outage": {
+    "path": "conductor/verification/track-08-20261218/outage-execution.json",
+    "sha256": "92a0e536140eab44a9b0815b60eb32cd7c3bcef73c814e12aea98fb4a2b8303d"
+  },
+  "regional_health": {
+    "path": "conductor/verification/continuation-20261218/health/fnq-execution.json",
+    "sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288"
+  },
+  "health": {
+    "path": "conductor/verification/continuation-20261218/health/national-execution.json",
+    "sha256": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9"
+  },
+  "regional": {
+    "path": "conductor/verification/continuation-20261218/description/fnq-execution.json",
+    "sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1"
+  },
+  "national": {
+    "path": "conductor/verification/continuation-20261218/description/national-execution.json",
+    "sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70"
+  },
+  "protocol": {
+    "path": "conductor/protocols/continuation-20261218-study-readiness.json",
+    "sha256": "9271707b6a92d197da7e648bb95c8fc4b3f1cb2234c9201023edb80f4964ae21"
+  },
+  "study": {
+    "path": "conductor/verification/continuation-20261218/readiness/execution.json",
+    "sha256": "932bc028df189d958e440c0a688ea8c9463136aaf93b3b9c2f724e156969d40d"
+  },
+  "package": {
+    "path": "conductor/verification/continuation-20261218/reporting/evidence-package.json",
+    "sha256": "083ed6dff71312c42a29cde260d526287a733d3b1320aaf3a0339e8ece220627"
+  },
+  "join": {
+    "path": "conductor/verification/continuation-20261218/description/join-audit.json",
+    "sha256": "ffb71563c7816a732dd98a6a3314949a4ee95e783146777581509f59c009cd6e"
+  },
+  "overlap": {
+    "path": "conductor/verification/continuation-20261218/description/health-irsd-overlap.json",
+    "sha256": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4"
+  }
+}

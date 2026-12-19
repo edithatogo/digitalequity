@@ -2,7 +2,8 @@
 
 ## Purpose and inherited scope
 
-This track implements the outstanding substantive requirements below; it does not rewrite the acceptance boundaries of archived Tracks 00–06.
+This track implements the outstanding substantive requirements below; it does
+not rewrite the acceptance boundaries of archived Tracks 00–06.
 
 - T02: GP/pharmacy/urgent care and workforce
 - T06-F02
@@ -13,7 +14,9 @@ This track implements the outstanding substantive requirements below; it does no
 
 Track dependencies: TRACK-02, TRACK-06-MEDICARE.
 
-Source IDs refer to the [source register](../../sources.json). Each acquired release additionally needs exact bytes, source-specific terms and an admission receipt. A catalogue entry alone is insufficient.
+Source IDs refer to the [source register](../../sources.json). Each acquired
+release additionally needs exact bytes, source-specific terms and an admission
+receipt. A catalogue entry alone is insufficient.
 
 - `AIHW_MYHOSPITALS`
 - `QLD_QSPATIAL_INFRASTRUCTURE_AREAS`
@@ -24,20 +27,41 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `NHWDS_LICENSE`
 - `OSM_ROADS`
 - `NHSD_FHIR`
+- `SRC-G06-PHIDU`
+- `PC_ROGS_GP_2026`
+- `ABS_PATIENT_EXPERIENCES_2024_25`
+- `QLD_SCHOOL_PRIMARY_CARE`
+- `PC_ROGS_PHARMACY`
+- `PBS_APPROVALS_2025`
+- `HWD_GP_CALENDAR`
+- `SA_MBS_ITEM_STATE`
+
+Additional public sources checked on 19 December 2026
+
+- `AIHW_HWE_97`
+- `QLD_PRIVATE_FACILITIES`
+- `AU_DECLARED_HOSPITALS`
+- `QLD_ED_QUARTERS`
 
 ## Functional requirements
 
 ### Regional outcomes
 
-Extend exact admitted AIHW archives from two Cairns SA3s to explicitly named FNQ native areas and available published comparators; no synthetic Queensland aggregate is constructed. Preserve overlapping PPH groups and count/rate denominator distinctions.
+Extend exact admitted AIHW archives from two Cairns SA3s to explicitly named
+FNQ native areas and available published comparators; no synthetic Queensland
+aggregate is constructed. Preserve overlapping PPH groups and count/rate
+denominator distinctions.
 
 ### National description
 
-Extract national published observations and stratified health-service measures independently of causal design. Include missingness and uncertainty limits.
+Extract national published observations and stratified health-service measures
+independently of causal design. Include missingness and uncertainty limits.
 
 ### Facilities and workforce
 
-Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with identity, currency, capability and completeness evidence; licensed NHSD access is optional and cannot block independent public outcome work.
+Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with
+identity, currency, capability and completeness evidence; licensed NHSD access
+is optional and cannot block independent public outcome work.
 
 ## Acceptance criteria
 
@@ -48,5 +72,10 @@ Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with 
 
 ## Execution and limits
 
-Acquisition is separate from offline analysis. Prefer freely accessible, legally reusable primary sources; controlled-access options remain optional where independent work can proceed. Raw public snapshots and derived data stay outside Git; only compact qualification receipts enter version control. Use fresh output directories, source hashes, native geography and explicit unknown/suppressed states. No new spend, credentials, publication or operational clinical claims.
-
+Acquisition is separate from offline analysis. Prefer freely accessible,
+legally reusable primary sources; controlled-access options remain optional
+where independent work can proceed. Raw public snapshots and derived data stay
+outside Git; only compact qualification receipts enter version control. Use
+fresh output directories, source hashes, native geography and explicit
+unknown/suppressed states. No new spend, credentials, publication or
+operational clinical claims.

@@ -23,9 +23,11 @@ READ_ONLY = re.compile(r"^permissions:\s*\n[ \t]+contents:[ \t]+read[ \t]*$", re
 FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
+IMMUTABLE_MARKDOWN = ".github/health-immutable-markdown.json"
+IMMUTABLE_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
 MANAGED_CALLERS = {
-    ".github/workflows/standards-automation.yml": "b53d028c51ac03e561a6a3c6ad07852ba98908e99d3bc4147a0fa0fa00eddfae",
-    ".github/workflows/standards-events.yml": "8afdb502f4168c4df5ce07bc3116fac306317020cc72483d417ed7d8412bd527"
+    ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
+    ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
 }
 OBSERVATION = {
     "enabled": True,
@@ -140,6 +142,22 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f"maintenance configuration invalid: {exc}")
 
+    # Only the independently reviewed inventory can select historical bytes.
+    # The producer also checks the Git index before the formatting step.
+    try:
+        contents, digest = read_regular(root, IMMUTABLE_MARKDOWN)
+        hashes[IMMUTABLE_MARKDOWN] = digest
+        if digest != IMMUTABLE_MARKDOWN_SHA256:
+            failures.append("unreviewed immutable Markdown declaration")
+        else:
+            for entry in json.loads(contents)["files"]:
+                name = entry["path"]
+                _, hashes[name] = read_regular(root, name)
+                if hashes[name] != entry["sha256"]:
+                    failures.append(f"reviewed Markdown changed: {name}")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"immutable Markdown declaration invalid: {exc}")
+
     workflow_dir = root / ".github/workflows"
     workflows = sorted(set(workflow_dir.glob("*.yml")) | set(workflow_dir.glob("*.yaml")))
     if not workflows:
@@ -235,7 +253,8 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
         "failures": failures,
         "open_gates": {
             "repository_licence": "present_not_legally_assessed" if licence_paths else "owner_decision_required",
-            "full_community_gate": "pending_licence_and_effective_defaults_qualification",
+            "full_community_gate": ("effective_defaults_not_observed_by_this_check" if licence_paths
+                                    else "pending_licence_and_effective_defaults_qualification"),
             "required_check_enforcement": "not_observed_by_this_check",
             "native_spatial_runtime": "separate_qualification_required",
             "hosted_execution": "not_established_by_source_check",

@@ -1,6 +1,7 @@
 """Independent saved-snapshot and trust-boundary checks; no live HTTP."""
 
 import copy
+import errno
 import hashlib
 import importlib
 import json
@@ -476,8 +477,6 @@ class InventoryVerificationTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "changed"):
                 self.verify()
 
-    @unittest.skipUnless(Path("/proc/self/fd").is_dir(),
-                         "requires Linux descriptor inspection")
     def test_file_to_directory_race_closes_unadopted_descriptor(self):
         verifier = self.verifier()
         original_open = os.open
@@ -493,14 +492,19 @@ class InventoryVerificationTests(unittest.TestCase):
                 return descriptor
             return original_open(path, flags, *args, **kwargs)
 
-        before = len(os.listdir("/proc/self/fd"))
+        descriptors = "/proc/self/fd" if Path("/proc/self/fd").is_dir() else "/dev/fd"
+        before = len(os.listdir(descriptors))
         try:
             with mock.patch.object(verifier.os, "open",
                                    side_effect=replaced_before_open):
                 with self.assertRaises((ValueError, OSError)):
                     self.verify()
             self.assertTrue(opened, "the post-stat replacement must be opened")
-            self.assertEqual(len(os.listdir("/proc/self/fd")), before,
+            for descriptor in opened:
+                with self.assertRaises(OSError) as closed:
+                    os.fstat(descriptor)
+                self.assertEqual(closed.exception.errno, errno.EBADF)
+            self.assertEqual(len(os.listdir(descriptors)), before,
                              "refused input leaked an unadopted descriptor")
         finally:
             # Keep the failing regression from leaking into another test.

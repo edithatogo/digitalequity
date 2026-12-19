@@ -1,0 +1,46 @@
+{
+  "tracks": [
+    "TRACK-13-PR-2",
+    "TRACK-13-PR-3"
+  ],
+  "checked_utc": "2026-12-19T08:47:36Z",
+  "reviewed_inputs_sha256": {
+    "tests/native_journey_publications.py": "337238ad3d9cb51ddc96ea6d14c004b0342ec7b79019628da99ee99fc43aefcc",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "conductor/verification/track-13-20261219/journeys/source-lock.json": "58d0dd5ed2bf34896a939473e0d56cb2d13bc87200f02bb711c2d91cbee2fb44"
+  },
+  "scope": "Retrospective publication checks. No live feeds, individuals, vehicles or journeys collected. No model fit.",
+  "command": "$PY -IBS tests/native_journey_publications.py --sources \"$SRC\"",
+  "source_directory": "Use each key in source-lock.json as the exact file name. Keep public inputs outside Git.",
+  "runtime": "CPython 3.15.1. Standard library, HTML and archived Open XML only. No desktop application.",
+  "checks": {
+    "macos_arm64": 6,
+    "ubuntu_26_04_amd64_rosetta": 6,
+    "equal_size_substitutions_rejected_macos": 6,
+    "enumerated": "All positive ordered group sizes with 1 to 6 records and all feasible deletion counts matched the analytic interval."
+  },
+  "eligibility": {
+    "pre_exclusion_segment_observations": 92259,
+    "pre_exclusion_unique_vehicles": 46811,
+    "adopted_exclusions": 34,
+    "retained_observations": 92225,
+    "possible_retained_vehicle_counts": [
+      46777,
+      46811
+    ],
+    "minimum_records_beyond_one_per_vehicle": 45414,
+    "linked_threshold_scenarios": 6,
+    "independent_reference_journeys_admitted": 0,
+    "empirical_fit": null,
+    "validation_score": null
+  },
+  "review": [
+    "Anderson et al. report matched segment observations and unique vehicles. Table S1 uses six alternative filters on the same study. The cited threshold, excluded counts, percentage precision and range agree with the main text.",
+    "Removing 34 records removes at most 34 unique vehicles. All 46,811 could also remain. The surplus is a bound on records beyond one per vehicle. It does not count distinct repeat vehicles, establish the number of independent journeys or identify a holdout.",
+    "The study reports site clustering. A published aggregate cannot verify the identities, routes, times or train and test separation needed for this study. No record-level release was found in the article and linked supplement. Its article licence alone cannot clear another dataset.",
+    "UNSW describes recruitment in New South Wales and Victoria. The design cannot establish a Far North Queensland sample. Translink lists Cairns updates, positions and alerts. These listings cannot verify historical stop times, mode equivalence, isolated instruments or a retrospective validation set.",
+    "Automated review confirmed the arithmetic and the scope of the exclusion. No scientific sign-off."
+  ],
+  "redistribution": false,
+  "authorises_release": false
+}

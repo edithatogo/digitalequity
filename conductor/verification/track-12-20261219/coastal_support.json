@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19T03:40:09.287064+00:00",
+  "track_scope": "TRACK-12-PR-1 QLD_STORM_TIDE, exact CoastalManagement service variant",
+  "acquisition": "Anonymous public HTTPS GET, separate from offline replay. No raw inputs in Git.",
+  "command": ".venv/bin/python -IB tools/coastal_support.py --offline --source-root \"$INPUTS\"",
+  "output_sha256": "78a3b31fba075d18b0d27c35952ba07dfa2dda7521a3fa4d51c4b3d314bb8013",
+  "versions": {
+    "python": "3.15.1",
+    "rasterio": "1.5.2",
+    "numpy": "2.5.5",
+    "gdal": "3.12.2"
+  },
+  "code_sha256": {
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/coastal_support.py": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954",
+    "tests/test_coastal_support.py": "ee7d728baa0b4a526164a2cfc9657d6bbdff159a8a501544bf5639be18594e96",
+    "tests/native_coastal_support.py": "a3e6647475636981735b14cd4bfaff9ed56423feca9ca079b6a3fb31ab6c7fe1"
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/python -IBS tests/test_coastal_support.py",
+      "passed": 13,
+      "elapsed_seconds": 0.144
+    },
+    {
+      "command": ".venv/bin/python -IB tests/native_coastal_support.py --source-root \"$INPUTS\"",
+      "passed": 2,
+      "elapsed_seconds": 3.525
+    }
+  ],
+  "review_and_fixes": [
+    "The initial synthetic run failed before implementation. The controls now cover holes, multipart features, exact boundaries, overlapping classes, unmatched support, wrong datum and incomplete pages.",
+    "Spatial query count and ID inventory agree on both inputs and the empty coverage-exclusion selection. Native point queries agree at all four fixed locations for each layer. Separate GDAL rasterisation reproduces both grids at every probe.",
+    "One medium polygon crosses the edge in the native query and is absent when supplying the same numeric coordinates as WGS84. Use native GDA94, preserve the sensitivity result and avoid silently merging the two selections.",
+    "Ruff 0.17.4 and targeted checks passed on the initial edition. That edition matched the original replay fingerprint.",
+    "Independent implementation review found a self-crossing ring with nonzero signed area. Both directions now fail even when all probes are distant. A separate rational trace checked all 3,024 ordered quadrilaterals with four distinct vertices on a 3 by 3 lattice.",
+    "Check intersections, exact nesting and Esri winding before sampling. Reject shared edges, orphan holes and contact cycles that disconnect an interior. Allow isolated touches and correctly nested islands. No geometries were repaired, skipped or removed.",
+    "All 3,511 features passed. Separate decimal orientation sums and shared vertex counts confirmed 3,621 shells, 692 holes and 482 contact points across 97 features. GDAL reproduced both probe grids after the change."
+  ],
+  "evidence": {
+    "event_inundation": null,
+    "exact_one_metre_class": null,
+    "feature_annual_exceedance_probability": null,
+    "horizon": 2100,
+    "land_area": null,
+    "layers": {
+      "11": {
+        "alternate_wgs84_features": 68,
+        "disagreements": [],
+        "features": 68,
+        "gda94_only": [],
+        "holes": 463,
+        "point_checks": 4,
+        "point_contacts": 312,
+        "rings": 641,
+        "shells": 178,
+        "vertices": 108988,
+        "wgs84_only": []
+      },
+      "12": {
+        "alternate_wgs84_features": 3442,
+        "disagreements": [],
+        "features": 3443,
+        "gda94_only": [
+          428016
+        ],
+        "holes": 229,
+        "point_checks": 4,
+        "point_contacts": 170,
+        "rings": 3672,
+        "shells": 3443,
+        "vertices": 201523,
+        "wgs84_only": []
+      }
+    },
+    "outage": null,
+    "population_exposed": null,
+    "protocol_sha256": "cfed63138e6e36e0ef3a995c047add42386c020afe4e698e7d7a271903d476ef",
+    "source_crs": "EPSG:4283",
+    "source_lock_sha256": "d47bb8b53e5f9467d67f5392d6d61b90fcd4e5f85e56deb6121bf7463573760f",
+    "status": "native_probe_support_only",
+    "support": {
+      "40": {
+        "both": 0,
+        "boundary": 0,
+        "high_only": 346,
+        "medium_only": 67,
+        "neither": 1587,
+        "probes": 2000,
+        "south_to_north_sha256": "efd47c17c76600511f2f7cde03add13c3e1f8b6c86372529a405dd66905cd1cd"
+      },
+      "80": {
+        "both": 0,
+        "boundary": 0,
+        "high_only": 1346,
+        "medium_only": 325,
+        "neither": 6329,
+        "probes": 8000,
+        "south_to_north_sha256": "f24f660b23213d06f7c6cd084769c7221c6da5a30528e8a6809b816bdf785698"
+      }
+    },
+    "unavailable_mask_intersections": 0,
+    "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022. © Queensland Government (Department of Environment and Science), 2018. CC BY 4.0. Native selection and probe summaries by this project.",
+    "context": "The Queensland mapping guidance describes at least 1% annual risk and a 0.8 m rise by 2100. The service supplies polygon class and identifier, without a feature-level probability or precise linkage to the current planning edition. The map request page and layer metadata say greater than 1 m for high hazard, while the hazard explanation includes exactly 1 m. Preserve source labels without recoding."
+  },
+  "limits": [
+    "Equal-angle probe counts have no land, area or population denominator. Neither class at a probe leaves local hazard unknown. No individual hazard likelihood, current inundation, storm surge, observed road effect, cross-product join or reliability estimate."
+  ],
+  "independent_review": "pending",
+  "previous_binding": {
+    "lane_revision": "4c431109364851652fb50ebcf286ed83ac6e1a49",
+    "integrated_revision": "0b77a874c1bad9677480e80a4e5fe0367c1ba416",
+    "receipt_sha256": "5d4906aa332beaab788947bffc2bd4e09f1f60f5f11ef723a56828c84ef8d14a",
+    "checked_utc": "2026-12-19T03:21:33.369130+00:00",
+    "source_lock_sha256": "b19d3a8ca8ff3c3386ee4a26724318b8a38a4ca82474d3b783387401f964a1f6",
+    "output_sha256": "7a7e4d21e08e5fd571b6ecc4973bc3d956c9478c4b80bd71a4625c6e838fc05a",
+    "code_sha256": {
+      "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+      "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+      "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+      "tools/coastal_support.py": "50a41581caae7abe49a58291165617de6d2a7ce12fc4b5d80e7ba3aa7e8590d0",
+      "tests/test_coastal_support.py": "dd2b1e1b46ca49a31630ccbb7bc25e447d8184cb25dfc19ada502b11d1b2298f",
+      "tests/native_coastal_support.py": "f56d27d25e546a24ae13f68b25600222ab471a036b0c10acb76fb03c343466cd"
+    },
+    "change": "Corrected the copyright source description to identify the two coastal guidance pages. Only that description changed in the inventory. All 35 source files and the frozen protocol are unchanged. The new output adds ring roles and point contacts and binds the corrected inventory. All previous probe measurements and exclusions match."
+  },
+  "replay_elapsed_seconds": 2.156,
+  "source_binding_check": {
+    "command": ".venv/bin/python -IBS tests/test_public_area_snapshots.py",
+    "passed": 4,
+    "elapsed_seconds": 0.1,
+    "test_sha256": "5fd6abdadaf389dbe0a700488e6bb2610616570530dc069533e33aed4499d91c"
+  }
+}

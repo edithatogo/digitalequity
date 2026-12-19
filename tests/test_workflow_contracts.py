@@ -41,16 +41,103 @@ class ContinuationContractTests(unittest.TestCase):
         inputs = [path for check in checks for path in check.inputs]
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
-                      "track07_release", "mobile_audit"):
+                      "track07_release", "mobile_audit", "medicare_ucc", "health_irsd_overlap", "study_calendar",
+                      "jasper_water", "public_area_snapshots", "jasper_gfm", "jasper_stage",
+                      "jasper_restoration", "jasper_support", "pharmacy_approvals", "mbsp_identity_review",
+                      "coastal_support", "fnq_traffic", "bitre_support", "mobile_pair_support",
+                      "cairns_travel_sources", "calibration_protocol", "intervention_windows", "mobile_audit_support",
+                      "audit_route_inventory", "gp_headcount_review", "jasper_service_windows", "carrier_site_editions",
+                      "carrier_map_support", "mbs_modality_support", "round_calendar_support", "route_time_support",
+                      "phidu_atlas", "school_primary_care", "rogs_gp", "abs_telehealth", "workforce_verification",
+                      "operating_observations", "pph_feasibility",
+                      "publication_readiness", "equity_join_audit", "continuation_registry"):
             with self.subTest(suite=suite):
                 self.assertEqual(inputs.count(f"tests/test_{suite}.py"), 1)
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_retained_evidence_uses_the_qualified_node24_uploader(self):
+        expected = {
+            "contracts": {"verification-contracts", "qualified-dhe"},
+            "outcomes-estimator": {"qualified-outcomes-estimator"},
+            "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
+            "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
+                                     "maintenance-results"},
+        }
+        found = {}
+        for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
+            for job in yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"].values():
+                for step in job.get("steps", []):
+                    uses = step.get("uses", "")
+                    if not uses.startswith("actions/upload-artifact@"):
+                        continue
+                    options = step["with"]
+                    suffix = "-${{ github.run_id }}-${{ github.run_attempt }}"
+                    name = options["name"].removesuffix(suffix)
+                    with self.subTest(workflow=path.stem, name=name):
+                        self.assertEqual(uses, "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9")
+                        self.assertTrue(options["name"].endswith(suffix))
+                        self.assertNotIn(name, found.setdefault(path.stem, set()))
+                        found[path.stem].add(name)
+                        self.assertEqual(options["if-no-files-found"], "error")
+                        self.assertEqual(options["retention-days"], "3" if name == "qualified-dhe" else "14")
+                        self.assertEqual(options.get("archive", "true"), "true")
+                        self.assertEqual(options.get("include-hidden-files", "false"), "false")
+                        self.assertEqual(options.get("overwrite", "false"), "false")
+        self.assertEqual(found, expected)
+
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
             with self.subTest(workflow=path.name):
                 self.assertIn("jobs", yaml.load(path.read_text(), Loader=WorkflowLoader))
+
+    def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
+        required = {
+            "contracts": {"contracts"},
+            "outcomes-estimator": {"estimator"},
+            "standards-automation": {"policy", "intake", "mutation", "evidence"},
+            "standards-events": {"label", "observe-startup", "startup"},
+            "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
+        }
+        observed = {}
+        for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
+            jobs = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]
+            for name, job in jobs.items():
+                steps = job.get("steps", [])
+                uses = [i for i, step in enumerate(steps)
+                        if step.get("uses", "").startswith("actions/setup-python@")]
+                runs = [i for i, step in enumerate(steps) if "python" in step.get("run", "")]
+                if not uses and not runs:
+                    continue
+                with self.subTest(workflow=path.name, job=name):
+                    observed.setdefault(path.stem, set()).add(name)
+                    self.assertEqual(len(uses), 1)
+                    setup = steps[uses[0]]
+                    self.assertRegex(setup["uses"], r"^actions/setup-python@[a-f0-9]{40}$")
+                    self.assertEqual(setup["with"]["python-version"], "3.15.1")
+                    self.assertTrue(runs)
+                    self.assertEqual(runs[0], uses[0] + 1)
+                    probe = steps[runs[0]]
+                    for step in (setup, probe):
+                        self.assertNotIn("if", step)
+                        self.assertNotIn("continue-on-error", step)
+                    self.assertEqual(probe["run"],
+                                     "python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'")
+        self.assertEqual(observed, required)
+
+    def test_intake_collects_artifacts_but_never_runs_python_after_a_failed_probe(self):
+        path = verify.ROOT / ".github/workflows/standards-automation.yml"
+        steps = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["intake"]["steps"]
+        probe = next(step for step in steps if "sys.version_info" in step.get("run", ""))
+        self.assertEqual(probe.get("id"), "runtime")
+        guards = {step["name"]: step["if"] for step in steps
+                  if "if" in step and "python" in step.get("run", "")}
+        self.assertEqual(guards, {
+            name: "always() && steps.runtime.outcome == 'success'"
+            for name in ("Assess open issues", "Audit inactive branches without pruning")
+        })
+        uploads = [step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual([s.get("if") for s in uploads], ["always()"])
 
     def test_issue_and_retry_jobs_only_run_pinned_standards(self):
         path = verify.ROOT / ".github/workflows/standards-events.yml"
@@ -61,8 +148,12 @@ class MaintenanceProfileTests(unittest.TestCase):
             self.assertIn("edithatogo/digitalequity", job["if"])
             self.assertEqual(job["permissions"]["contents"], "read")
             steps = [step for step in job["steps"] if "uses" in step]
-            self.assertEqual(len(steps), 1)
-            self.assertTrue(steps[0]["uses"].startswith("actions/checkout@"))
+            self.assertEqual([step["uses"] for step in steps], [
+                "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0",
+            ])
+            config = json.loads((verify.ROOT / ".github/repository-standards.json").read_text())
+            self.assertEqual(steps[0]["with"]["ref"], config["upstream"]["revision"])
             self.assertEqual(steps[0]["with"]["repository"], "edithatogo/repository-standards")
             self.assertEqual(steps[0]["with"]["persist-credentials"], "false")
         self.assertEqual(jobs["label"]["permissions"], {"issues": "write", "contents": "read"})

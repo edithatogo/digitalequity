@@ -1,0 +1,213 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Verify event-scale Jasper observations in one QRA draft, entirely offline."""
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import subprocess
+import sys
+from datetime import date
+from pathlib import Path
+from xml.etree import ElementTree as ET
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from dea_water import JsonSnapshot
+from edition_bytes import read_edition
+from source_readiness import strict_json, verify_sources
+
+ROOT = Path(__file__).resolve().parents[1]
+LOCK_PATH = ROOT / "conductor/verification/track-12-20261219/restoration/restoration-lock.json"
+LOCK_SHA = "63dcc013f7f37208c27ff035f265fe6d8a27d2d3f8cd4ff31a0797b03e231461"
+NUMBER = r"(?<![\d.,+-])([1-9][0-9]{0,2},[0-9]{3}) "
+DAY = r"\b([1-9]|[12][0-9]|3[01]) (May|December) ([0-9]{4})\b"
+
+
+def plan():
+    """Only the reviewed PDF, legal code and earlier Landsat comparison window are inputs."""
+    lock = strict_json(JsonSnapshot(read_edition(LOCK_PATH, 3609, LOCK_SHA)))
+    entry = lock["calendar"]
+    prior = read_edition(ROOT / entry["path"], entry["bytes"], entry["sha256"])
+    return lock, strict_json(JsonSnapshot(prior))
+
+
+def block(page, bounds):
+    """Sort one reviewed box by printed lines. Origins use points from the top left."""
+    if (float(page.get("width")), float(page.get("height"))) != (595.276, 841.89):
+        raise ValueError("unreviewed QRA page dimensions")
+    left, top, right, bottom = bounds
+    words = {}
+    for word in page.findall(".//{*}word"):
+        x, y = float(word.get("xMin")), float(word.get("yMin"))
+        if not math.isfinite(x) or not math.isfinite(y):
+            raise ValueError("nonfinite text origin")
+        if left <= x < right and top <= y < bottom:
+            if not word.text or (y, x) in words:
+                raise ValueError("ambiguous text in QRA box")
+            words[y, x] = word.text
+    if not words:
+        raise ValueError("missing QRA box")
+    # Mixed bold and regular type can shift a word by a fraction of a point.
+    # The selected lines are at least nine points apart.
+    lines = []
+    for y, x in sorted(words):
+        if not lines or y - lines[-1][0] > 3:
+            lines.append((y, []))
+        lines[-1][1].append((x, words[y, x]))
+    text = " ".join(t for _, row in lines for _, t in sorted(row))
+    return " ".join(text.split())
+
+
+def check_passages(parts, expected):
+    if hashlib.sha256(json.dumps(parts, sort_keys=True).encode()).hexdigest() != expected:
+        raise ValueError("text, column or qualifier differs from the reviewed passages")
+
+
+def decode(pdf, *options):
+    # The same checked bytes go to the decoder. No filenames or external URLs are passed to it.
+    result = subprocess.run(
+        ["pdftotext", *options, "-", "-"],
+        input=pdf,
+        capture_output=True,
+        timeout=40,
+        check=True,
+    )
+    if set(result.stderr.splitlines()) - {b"Syntax Warning: Invalid Font Weight"}:
+        raise ValueError("unexpected diagnostic from the PDF reader")
+    return result.stdout
+
+
+def extract(pdf, lock):
+    contents = decode(pdf, "-bbox", "-f", "2", "-l", "62")
+    pages = ET.fromstring(contents).findall(".//{*}page")
+    if len(pages) != 61:
+        raise ValueError("incomplete QRA page range")
+    parts = {k: block(pages[p - 2], box) for k, (p, *box) in lock["boxes"].items()}
+    check_passages(parts, lock["passages_sha256"])
+    return parts
+
+
+def one(pattern, text):
+    hits = re.findall(pattern, text)
+    if len(hits) != 1:
+        raise ValueError("missing or ambiguous observation or scope")
+    return hits[0]
+
+
+def day(text, prefix=""):
+    d, month, y = one(prefix + DAY, text)
+    return date(int(y), {"May": 5, "December": 12}[month], int(d))
+
+
+def count(text, unit, prefix=""):
+    return int(one(prefix + NUMBER + unit + r"\b", text).replace(",", ""))
+
+
+def landsat_comparison_window(protocol, landfall, by):
+    event = protocol["event_local_inclusive"]
+    base = protocol["comparison_local_inclusive"]
+    start, stop = map(date.fromisoformat, event)
+    earlier, end = map(date.fromisoformat, base)
+    if (
+        protocol["source_id"] != "DEA_WATER_LANDSAT"
+        or protocol["timezone"] != "Australia/Brisbane"
+        or not earlier <= end < start <= landfall <= stop
+        or type(protocol["offset_days"]) is not int
+        or (start - earlier).days != protocol["offset_days"]
+        or stop - start != end - earlier
+    ):
+        raise ValueError("unexpected calendar or landfall outside the frozen event")
+    return {
+        "timezone": protocol["timezone"],
+        "comparison_local_inclusive": base,
+        "event_local_inclusive": event,
+        "landfall_date": landfall.isoformat(),
+        "supply_bound_after_event_window": by > stop,
+        "comparison_outages": None,
+    }
+
+
+def summarise(parts, protocol):
+    """Keep distinct cohorts, units and cumulative milestones without creating a site history."""
+    one(r"\bDraft\b", parts["edition"])
+    one(r"CC BY\)? 4\.0 International", parts["rights"])
+    one(r"\bpeak outage\b", parts["impact"])
+    one(r"\bJasper\b", parts["panel_heading"])
+    one(r"\bJasper\b", parts["stages"])
+    one(r"\bfollowing week\b", parts["stages"])
+    one(r"\ball customers via network or generation\b", parts["restoration"])
+    landfall = day(parts["landfall"])
+    by = day(parts["restoration"], r"\bby ")
+    panel_date = day(parts["panel_date"])
+    if not landfall <= by <= panel_date:
+        raise ValueError("inconsistent impact and report dates")
+    mobile = count(parts["mobile"], "mobile users", r"\bup to ")
+    if mobile != count(parts["impact"], "mobile users"):
+        raise ValueError("mobile user reports disagree")
+    return {
+        "scope": "Jasper event summary in a QRA consultation draft, no local allocation",
+        "landsat_comparison_window": landsat_comparison_window(protocol, landfall, by),
+        "mobile_users_offline_upper_bound": mobile,
+        "electricity_customers_at_peak": count(parts["impact"], "customers"),
+        "electricity_customers_during_cyclone": count(parts["stages"], "customers"),
+        "additional_flood_customers_following_week": count(parts["stages"], "impacted", r"\bfurther "),
+        "approx_households_without_power": count(parts["households"], "households", r"\bApproximately "),
+        "infographic": {
+            "as_of": panel_date.isoformat(),
+            "homes_without_power": count(parts["homes"], "homes"),
+            "people_losing_mobile_access": count(parts["people"], "people"),
+        },
+        "power_supply": {
+            "reported_within_days": int(one(r"\bwithin ([1-9][0-9]*) days\b", parts["restoration"])),
+            "reported_by": by.isoformat(),
+            "method": "network_or_generation",
+            "cohort": "all affected electricity customers as reported",
+            "reported_interval_start": None,
+            "duration_hours": None,
+            "grid_restored_at": None,
+        },
+        "unique_electricity_customers": None,
+        "population_denominator": None,
+        "site_link": None,
+        "provider_outage": None,
+        "telecom_restored_at": None,
+        "power_or_backhaul_dependency": None,
+        "scenario_validation_eligible": False,
+        "validation_gaps": [
+            "Provider interval, time zone and network scope",
+            "Verified asset identity and observation coverage",
+            "Supported population and restoration history",
+        ],
+        "person_hours": None,
+        "reliability": None,
+        "causal_effect": None,
+    }
+
+
+def replay(root):
+    lock, protocol = plan()
+    verify_sources(lock, root)
+    qra = next(s for s in lock["sources"] if s["id"] == "qra")
+    pdf = read_edition(root / qra["path"], qra["bytes"], qra["sha256"])
+    facts = summarise(extract(pdf, lock), protocol)
+    return {
+        "lock_sha256": LOCK_SHA,
+        "pdf_sha256": qra["sha256"],
+        "calendar_sha256": lock["calendar"]["sha256"],
+        "attribution": qra["attribution"],
+        "licence": "CC BY 4.0 International. Selected and summarised by this project.",
+        "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+        "evidence": facts,
+    }
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--offline", action="store_true", required=True)
+    parser.add_argument("--source-root", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(replay(args.source_root), indent=2, sort_keys=True, allow_nan=False))
+    except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.SubprocessError) as exc:
+        parser.error(str(exc))

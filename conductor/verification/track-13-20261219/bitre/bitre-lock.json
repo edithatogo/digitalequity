@@ -1,0 +1,383 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "source_name": "BITRE Congestion Median Speed",
+  "period": "Calendar 2022",
+  "selection_bbox_wgs84": [
+    145.65,
+    -17.05,
+    145.85,
+    -16.8
+  ],
+  "owners": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "odbl",
+      "path": "odbl.html",
+      "url": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "bytes": 51176,
+      "sha256": "b8d8aebb21bf405f93f6e21bbf0d8f0a749844f9812ec58692f189add6402b47",
+      "attribution": "Open Data Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "ODbL 1.0",
+      "rights": {
+        "license": "Public legal code, reference only",
+        "terms_source_id": "odbl",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "osm",
+      "path": "osm-terms.html",
+      "url": "https://www.openstreetmap.org/copyright",
+      "bytes": 21375,
+      "sha256": "07aec8b6e42912dc13d7bd3dcdb5335019533d3c6116d49f8669eace53c4eb7e",
+      "attribution": "© OpenStreetMap contributors",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "OpenStreetMap attribution and database rights",
+      "rights": {
+        "license": "ODbL 1.0",
+        "terms_source_id": "odbl",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "service",
+      "path": "travel-service.json",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/4b5c5452ce2c4ff692874a2db65ad27e?f=json",
+      "bytes": 7215,
+      "sha256": "82671083a853729afb81335bc99da5bc73a834015d37c1ce70fc1fbca07b4d47",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Official scope, limitations and licence",
+      "rights": {
+        "license": "CC BY 4.0 with exceptions for third-party material",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_map",
+      "path": "travel-map-0.json",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/5bb45df217f648d9bbf73fc4806e2204?f=json",
+      "bytes": 6363,
+      "sha256": "ed9b4af429199ae0263818104b5932714ca40b498159565bb89dd45484ac1893",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "2022 summary by hour",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_config",
+      "path": "travel-ops-0.json",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/5bb45df217f648d9bbf73fc4806e2204/data?f=json",
+      "bytes": 3805,
+      "sha256": "d8ae0c489b46ed419e1c7f69f57417b59622990873667e8db5ec2dd5759a1f48",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Field units and layer endpoint",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_layer",
+      "path": "travel-layer-0.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0?f=json",
+      "bytes": 10853,
+      "sha256": "277ae400f73c449e8db83498cd084a718c0ddbdd0e124c514aa09f65178e59f9",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Native type, geometry, service item and field contract",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_ids",
+      "path": "travel-ids-0.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnIdsOnly=true",
+      "bytes": 67759,
+      "sha256": "84f63c027f6515bad479f8e91eea8247bfa2df192ebf461b87d07659cfcb6425",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "AOI object ID manifest",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_counts",
+      "path": "travel-count-0.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&groupByFieldsForStatistics=hour&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22objectid%22%2C%22outStatisticFieldName%22%3A%22record_count%22%7D%5D",
+      "bytes": 1445,
+      "sha256": "1424db4e54975d4013b63c3c467ac171fd3445ddbee2c751909fa6c270f41deb",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Server count by hour for independent technical reconciliation",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_0",
+      "path": "travel-bitre-0-0.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=0&resultRecordCount=2000",
+      "bytes": 873066,
+      "sha256": "1313d080a777edbfa39bf98e0184f14c5e5e1e3b417edcdee6ec9934ea04006e",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by hour",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_2000",
+      "path": "travel-bitre-0-2000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=2000&resultRecordCount=2000",
+      "bytes": 804787,
+      "sha256": "dd56281cb958a7d6abe898eb81e42298cef8a945baf26f6252779dd510a16cca",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by hour",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_4000",
+      "path": "travel-bitre-0-4000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=4000&resultRecordCount=2000",
+      "bytes": 827195,
+      "sha256": "eea85dd1ea9be4340442f5bd545f211715f470e8eb911cd11ad66b12fdb9df96",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by hour",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_6000",
+      "path": "travel-bitre-0-6000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=6000&resultRecordCount=2000",
+      "bytes": 939002,
+      "sha256": "06c9447027f6bf33e361f321274572c356d0481aff6a6b673a44ad261da26e02",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by hour",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hour_8000",
+      "path": "travel-bitre-0-8000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/0/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=8000&resultRecordCount=2000",
+      "bytes": 400928,
+      "sha256": "377a8ddb457cfdb5c580c20051a56b79c7430402a4cfc67f7f4b1fef141a811c",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by hour",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_map",
+      "path": "travel-map-2.json",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/3492542e99b74337bf06c41acca4a6bd?f=json",
+      "bytes": 6370,
+      "sha256": "fd6bffa723684089575552718cb89888c87f7249174479d6b62de322315d5a59",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "2022 summary by month",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_config",
+      "path": "travel-ops-2.json",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/3492542e99b74337bf06c41acca4a6bd/data?f=json",
+      "bytes": 8044,
+      "sha256": "f35137a8409c3c2701a3bb520ba0dd56e8f065fb1384b1d90eded0eb70c1a1f3",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Field units and layer endpoint",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_layer",
+      "path": "travel-layer-2.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2?f=json",
+      "bytes": 10860,
+      "sha256": "b7f982b9d251a31fcc0fcec7f5588b514066effb0122a865ff9c331092fab73b",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Native type, geometry, service item and field contract",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_ids",
+      "path": "travel-ids-2.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&returnIdsOnly=true",
+      "bytes": 46310,
+      "sha256": "3d60422ed0d1988455dad266e8ef843ca426373cc1c4f0efc60d528f414c061e",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "AOI object ID manifest",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_counts",
+      "path": "travel-count-2.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&groupByFieldsForStatistics=month&outStatistics=%5B%7B%22statisticType%22%3A%22count%22%2C%22onStatisticField%22%3A%22objectid%22%2C%22outStatisticFieldName%22%3A%22record_count%22%7D%5D",
+      "bytes": 935,
+      "sha256": "d18a67c16b5a651711ce0382b5ce5397c099c7352c7d9a2639cad2e972f4d6c2",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Server count by month for independent technical reconciliation",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_0",
+      "path": "travel-bitre-2-0.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=0&resultRecordCount=2000",
+      "bytes": 864814,
+      "sha256": "a65e3169f027c905357bd905717c8df5eae339a0daa0552b99729c39906ae01d",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by month",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_2000",
+      "path": "travel-bitre-2-2000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=2000&resultRecordCount=2000",
+      "bytes": 754288,
+      "sha256": "bb0d06023414723b81054b87ef64e993e0d8b2faf5534b29ab16ba4aada81cdd",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by month",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_4000",
+      "path": "travel-bitre-2-4000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=4000&resultRecordCount=2000",
+      "bytes": 868085,
+      "sha256": "3c7e130ca04c5658a3fb64e8a089e1fe57c100204a2fd00c68ca9539bad57512",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by month",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "month_6000",
+      "path": "travel-bitre-2-6000.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/2/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.80&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnGeometry=false&outFields=*&orderByFields=objectid&resultOffset=6000&resultRecordCount=2000",
+      "bytes": 60458,
+      "sha256": "cd24044775ca5de13596f8d0b31ba2866bf13439ed687b32e37cfbfe0bba83c3",
+      "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+      "reference_period": "2022 heavy vehicle speeds. OSM road vintage unspecified.",
+      "native_support": "Intersections only, ordered by object ID. Attributes without geometry by month",
+      "rights": {
+        "license": "BITRE CC BY 4.0 with OpenStreetMap ODbL 1.0 attribution retained separately",
+        "terms_source_id": "service",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

@@ -3,7 +3,8 @@
 Run the complete synthetic native chain with:
 
 ```sh
-python tests/qualify_pr3_5.py --through-pr 5 --output /absolute/new/qualification-directory
+.venv/bin/python tests/qualify_pr3_5.py --through-pr 5 \
+  --output /absolute/new/qualification-directory
 ```
 
 `dhe --offline import classification --job <job.json> --output <new-directory>`

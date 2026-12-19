@@ -1,0 +1,80 @@
+{
+  "schema_version": "0.1.0-draft",
+  "slice": "TRACK-13-PR-2/3",
+  "scope": "Offline fictional reference travel only. Empirical calibration and independent validation remain blocked.",
+  "checked_at": "2026-12-19T05:47:04+00:00",
+  "python": "3.15.1",
+  "base_revision": "e3a9707819b5cebc373cfcf221f5c44013356998",
+  "reviewed_revision": "2da6c69e987dce3b4587fa728051a132d2726a04",
+  "code_sha256": {
+    "tools/calibration_holdout.py": "a917212195c0e68b6858154c42a11804f019505aa8bd312d03ca5d3d993eac7e",
+    "tests/test_calibration_holdout.py": "08aa56ddb5285015059807eb732020d97754d9cd772061e6d0a5140b00b398a9",
+    "tools/calibration_protocol.py": "75c3119c4bc18273ca491082b09a3990f3c57fca4d29538d816b9790a91f400a",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python -I -B tests/test_calibration_holdout.py",
+      "passed": 12,
+      "failed": 0,
+      "skipped": 0,
+      "red": "Absent module. Review regressions then exposed missing repeat coverage in both partitions and an unchecked fixture directory.",
+      "review": "Stop at any visit shortfall, keep cancelled, interrupted and unreachable counts unknown, and check the destination before writing.",
+      "negative_cases": "Mixed partitions, identity, geography and time leakage, context, permission and plan mismatch, changed training with identical coefficient, altered precommit, observed inputs, partial support and changed public bytes."
+    },
+    {
+      "command": "ruff check --no-cache tools/calibration_holdout.py tests/test_calibration_holdout.py",
+      "version": "0.17.4",
+      "exit": 0
+    },
+    {
+      "command": ".venv/bin/python -I -B tests/test_calibration_holdout.py --fixture-run \"$NEW_EXTERNAL_DIR\"",
+      "inputs": "Use a new directory name outside the checkout under an existing parent. The fixture driver freezes the training candidate and retains the digest before writing the validation packet.",
+      "synthetic_sha256": {
+        "training/plan": "80a375301ce2b1b3c627e6f58baec32310a950bd1864ea3d5f4c768168590511",
+        "training/lock": "cdec632d9cf04ad3562ce1fb2b4363080a0f74549043e8d199578ed21a3a22b5",
+        "frozen.json": "c9b8c307cf321bac31767f4e058e6776c996e289424dd8a32c766b707a9ebff3",
+        "training-receipt.json": "0161033c44cecbe7445e40edc181cca0a8839326021e97b7fb8a574e9fd76a3e",
+        "validation/lock": "20c73ddec530e76463dd3f269fcf08d24ff85e13c330c231045f52bede2c8231",
+        "validation-receipt.json": "2556719a7f72d6bf24ca7666129354f2d6ed322c8ba9bd2453eeab7f49c25216"
+      },
+      "stdout_sha256": "f447b38da91c473dab188912a2c921d9f258fd3dc982176d4581aeea625890c2",
+      "identical_precommit_and_stdout_on_fresh_replay": true,
+      "diagnostic": "The equal-cluster mean absolute error improved overall but worsened on remote fictional routes. The prespecified all-strata check failed.",
+      "verification": "Known-answer tests check the fitted ratio, paired residuals and cluster deletion sensitivity. A separate recalculation from the fictional clock intervals reproduced all strata."
+    },
+    {
+      "command": ".venv/bin/python -I -B tools/calibration_holdout.py --offline screen --bitre \"$BITRE\" --cairns \"$CAIRNS\"",
+      "receipt_revision": "13f3500a0cf77a295e7381cdb261720a2d1ef58d",
+      "input_summaries": {
+        "BITRE": {
+          "receipt": "conductor/verification/track-13-20261219/bitre/bitre_support.json",
+          "field": "output_sha256",
+          "sha256": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316"
+        },
+        "CAIRNS": {
+          "receipt": "conductor/verification/track-13-20261219/cairns-surveys.json",
+          "field": "file_receipt_sha256",
+          "sha256": "b602d42927e70fd9e9d88b7ef23ef3cc4a1e2bd047b905eb62e329c08a9313d2"
+        }
+      },
+      "stdout_sha256": "407bd5f6f93b2eb3c6db3c25dedbe96fa2d58d091c4e23d472a2d27becdb649f",
+      "disposition": "Shared-year aggregate speeds and schema-only diaries provide no independent reference journeys. Only the qualification summaries were read.",
+      "negative": "Supplying the Cairns summary as BITRE exited 2 with empty stdout."
+    }
+  ],
+  "limits": [
+    "The constant-speed benchmark exercises a fictional candidate. It cannot qualify the actual routing baseline or the mobile measurements.",
+    "Digests bind exact bytes. They cannot authenticate consent, prove a freeze date or resolve geographic aliases or shared corridors.",
+    "One-cluster deletions bound sensitivity within the fixture only. Independence and sampling uncertainty are unresolved. Reusing outcomes for tuning would require a fresh holdout."
+  ],
+  "assessment_status": "scenario_only",
+  "fit_authorised": false,
+  "release_authorised": false,
+  "validated_travel_seconds": null,
+  "heldout_accuracy": null,
+  "baseline_comparison": null,
+  "calibrated_score": null
+}

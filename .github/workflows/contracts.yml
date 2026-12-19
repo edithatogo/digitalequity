@@ -23,12 +23,14 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
-          python-version: '3.12.16'
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Provision pinned build dependencies
         run: |
           rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
@@ -38,7 +40,7 @@ jobs:
         run: python -I -B tools/verify.py --profile contracts --output-dir "$RUNNER_TEMP/verify-contracts"
       - name: Retain deterministic verification evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: verification-contracts-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/verify-contracts/
@@ -50,7 +52,7 @@ jobs:
           --output-dir "$RUNNER_TEMP/qualified-binary"
           --indoor-receipt "$RUNNER_TEMP/verify-contracts/qualified-indoor-contracts.json"
       - name: Retain tested binary for offline qualification
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: qualified-dhe-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/qualified-binary/

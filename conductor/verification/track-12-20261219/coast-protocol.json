@@ -1,0 +1,36 @@
+{
+  "protocol_id": "track12-coast-01",
+  "frozen_utc": "2026-12-19T03:11:05.197873+00:00",
+  "scope": "Historical implementation check of a projected scenario. The public service metadata, full intersection ID counts and first feature from each hazard layer had been inspected before freezing this plan. No point comparisons or full polygon analysis had been run.",
+  "source": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer",
+  "source_crs": "EPSG:4283",
+  "display_crs": "EPSG:3857",
+  "selection_bbox_gda94": [
+    145.65,
+    -17.05,
+    145.85,
+    -16.8
+  ],
+  "selection": "All high and medium polygons returned by the service for this GDA94 envelope. Compare with the previously checked WGS84 queries at identical numeric coordinates. A coordinate sensitivity check only. Keep object IDs within a layer and this capture only.",
+  "support": "Count probe centres on a regular 80-column by 100-row grid in GDA94, 0.0025 degree step and half-step inset on all sides. Repeat at a 40 by 50 grid. Count polygon interiors by even-odd ring parity, retaining overlaps, unsupported probes, and exact boundary hits separately. Require the unavailable-coverage mask query to reconcile as empty before this limited comparison.",
+  "cross_check": "Independently compare the polygon reader with layer queries at four fixed GDA94 point locations. Reconcile all ID and row counts before reporting. Retain differences.",
+  "probes": [
+    [
+      145.675,
+      -17.025
+    ],
+    [
+      145.775,
+      -16.975
+    ],
+    [
+      145.725,
+      -16.875
+    ],
+    [
+      145.825,
+      -16.825
+    ]
+  ],
+  "limits": "The service includes projected climate impacts to 2100. Scenario probabilities, treatment of exactly 1 m and release correspondence are unresolved. Equal-angle probe counts are not land area. No land or island classification, exposure, safety, observed flood, Jasper link, current conditions, damage or reliability estimate."
+}

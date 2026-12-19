@@ -1,0 +1,196 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_sha256": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+  "access": "Anonymous public HTTPS GET. Acquired separately from the offline replay. No authenticated resources.",
+  "scope": "Technical support audit of aggregate Mesh Block statistics and statistical polygons only. Excludes logos, branding, marks and third-party content. No raw material redistributed.",
+  "historical_abs_terms": "The supplied Track 07 receipt cites an older terms HTML digest. The current page differs in bytes. It still names CC BY 4.0 subject to exceptions. The actual ABS boundary archive and Census workbook match Track 07 exactly. The Hub terms are preserved separately.",
+  "sources": [
+    {
+      "id": "abs_terms",
+      "path": "abs_copyright.html",
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "bytes": 98540,
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "checked_utc": "2026-12-19T03:51:39.474384+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "Retrieved 19 December 2026",
+      "native_support": "Current reuse conditions for ABS material",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "boundaries",
+      "path": "digital-boundaries.html",
+      "sha256": "b46cc56d11be3ffda242237557962194516051e50bd4c82cfacfbf0318a973ed",
+      "bytes": 277464,
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files",
+      "checked_utc": "2026-12-19T03:51:39.897692+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "ASGS Edition 3",
+      "native_support": "GDA2020 digital boundary download and usage guidance",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "definitions",
+      "path": "meshblocks.html",
+      "sha256": "14dbf18cceec91c89623f0db7390bc958626684f0d8c88a4ab1bbc52c5ee4da0",
+      "bytes": 115760,
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/main-structure-and-greater-capital-city-statistical-areas/mesh-blocks",
+      "checked_utc": "2026-12-19T03:51:39.667868+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "ASGS Edition 3",
+      "native_support": "Water and land-use definitions",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "counts_basis",
+      "path": "abs-census-counts.html",
+      "sha256": "5dc00b579b788ac7f9ac9ea0693f437de07f6e16bb646e6ef9f1af99b50db3dd",
+      "bytes": 90629,
+      "url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021",
+      "checked_utc": "2026-12-19T03:54:42.475788+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "2021 Census",
+      "native_support": "Usual resident and dwelling count basis",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "island_label",
+      "path": "abs-islands.html",
+      "sha256": "9efae81f9d6ee6ac64296d7d72bb431d713fb2e9dbe9ee9652626943c83dc4ec",
+      "bytes": 190365,
+      "url": "https://www.abs.gov.au/census/find-census-data/quickstats/2021/315011402",
+      "checked_utc": "2026-12-19T03:54:42.803220+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "2021 Census",
+      "native_support": "Torres Strait Islands SA2 name and identifier only. No QuickStats numbers used.",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "geometry",
+      "path": "abs_mb_2021_gda2020.zip",
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "bytes": 228000896,
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+      "checked_utc": "2026-12-19T03:51:47.785535+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "ASGS Edition 3",
+      "native_support": "2021 GDA2020 country release. Select six FNQ SA3 codes by native Mesh Block record.",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "counts_check",
+      "path": "abs_mb_counts_2021.xlsx",
+      "bytes": 15147466,
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+      "checked_utc": "2026-12-19T03:55:10.637592+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts.",
+      "reference_period": "2021 Census",
+      "native_support": "Independent arithmetic verification of the crosswalk against the original counts only",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "abs_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hub_terms",
+      "path": "hub-licence.txt",
+      "sha256": "3d9c9d20f9b6ce3811ee2c7d4ebe0ce892ece667079fd6c53e68a41838eb0d5b",
+      "bytes": 637,
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/resolve/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/LICENSE",
+      "checked_utc": "2026-12-19T03:54:43.436582+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts. Reorganised by DigitalEquity.",
+      "reference_period": "Immutable Hub revision",
+      "native_support": "Licence and attribution for the derived tables",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "hub_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "hub_card",
+      "path": "hub-card.md",
+      "sha256": "45be0284a5abcd603ef939fe191491b1736a473b9bc093ea52e55ea31b1320be",
+      "bytes": 10588,
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/resolve/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/README.md",
+      "checked_utc": "2026-12-19T03:54:44.028247+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts. Reorganised by DigitalEquity.",
+      "reference_period": "Immutable Hub revision",
+      "native_support": "Scope, native IDs, Census perturbation and release limits",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "hub_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "crosswalk",
+      "path": "meshblock_native_crosswalk_2021.csv.gz",
+      "sha256": "9eff0a8a85e70e630b609e9e3dece19754990718031e077af302c06cd32cee7d",
+      "bytes": 58511,
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/resolve/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/geography/fnq/meshblock_native_crosswalk_2021.csv.gz",
+      "checked_utc": "2026-12-19T03:51:39.231141+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts. Reorganised by DigitalEquity.",
+      "reference_period": "2021 Census",
+      "native_support": "FNQ native parents and usual resident counts, preserved as published",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "hub_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "totals",
+      "path": "sa3_meshblock_population_2021.csv",
+      "sha256": "5c13909369ddf63d9481c5cfd1d60261d67653d95f6e40ca72128dc50783762d",
+      "bytes": 192,
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/resolve/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/geography/fnq/sa3_meshblock_population_2021.csv",
+      "checked_utc": "2026-12-19T03:54:44.712686+00:00",
+      "attribution": "Australian Bureau of Statistics, ASGS Edition 3 (2021) and 2021 Census Mesh Block Counts. Reorganised by DigitalEquity.",
+      "reference_period": "2021 Census",
+      "native_support": "Aggregation check against the six published crosswalk totals",
+      "rights": {
+        "license": "CC BY 4.0 subject to source exceptions",
+        "terms_source_id": "hub_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

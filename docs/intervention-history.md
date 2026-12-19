@@ -110,14 +110,14 @@ authentication nor permissions, and leaves the original successful source
 responses intact.
 
 ```bash
-python tools/intervention_history.py acquire-inventory \
+.venv/bin/python tools/intervention_history.py acquire-inventory \
   --scope fnq --output /path/outside/repository/new-fnq-inventory
 
-python tools/intervention_history.py verify-inventory \
+.venv/bin/python tools/intervention_history.py verify-inventory \
   --directory /path/outside/repository/new-fnq-inventory \
   --receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256
 
-python tools/intervention_history.py acquire-inventory \
+.venv/bin/python tools/intervention_history.py acquire-inventory \
   --scope national --output /path/outside/repository/new-national-inventory \
   --regional-directory /path/outside/repository/new-fnq-inventory \
   --regional-receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256
@@ -140,17 +140,22 @@ half-open asserted date interval. The v1 replay remains available for historical
 unmatched ledgers. A v1 claim that asserts a funded-site identity is now refused;
 it must migrate to the inventory-bound v2 identity contract.
 
-| Evidence kind | Permitted timing conclusion |
-| --- | --- |
-| `operational_by` | Unknown lower bound; exclusive upper bound from the observed period |
-| `operational_interval` | A first-service interval only when the reviewed source actually establishes that event |
-| `forecast` | No actual operational date |
-| `administrative_complete` | No actual operational date |
-| `funding_award` | No actual operational date |
-| `observed_not_operational` | Site status at that observation; no area-level untreated control |
-| `untested` | Unknown operation and exposure |
-| `service_withdrawal`, `service_restoration`, `technology_reversal` | Separate lifecycle evidence; never an automatic first-service date |
-| `programme_cancellation` | Administrative lifecycle evidence; not proof of a service withdrawal |
+Evidence kind — Permitted timing conclusion
+
+- `operational_by` — Unknown lower bound; exclusive upper bound from the
+  observed period
+- `operational_interval` — A first-service interval only when the reviewed
+  source actually establishes that event
+- `forecast` — No actual operational date
+- `administrative_complete` — No actual operational date
+- `funding_award` — No actual operational date
+- `observed_not_operational` — Site status at that observation; no area-level
+  untreated control
+- `untested` — Unknown operation and exposure
+- `service_withdrawal`, `service_restoration`, `technology_reversal` — Separate
+  lifecycle evidence; never an automatic first-service date
+- `programme_cancellation` — Administrative lifecycle evidence; not proof of a
+  service withdrawal
 
 Unreviewed resource permissions block admission of operational bounds. A
 funded-site ID requires a structured, reviewed identity proof bound to an exact
@@ -192,7 +197,7 @@ and consistency but cannot prove that a source excerpt has been interpreted
 correctly or that uninterrupted service followed an observation.
 
 ```bash
-python tools/intervention_history.py assess-history \
+.venv/bin/python tools/intervention_history.py assess-history \
   --ledger /path/outside/repository/reviewed-ledger.json \
   --ledger-sha256 TRUSTED_LEDGER_SHA256 \
   --assets /path/outside/repository/source-assets \
@@ -219,7 +224,8 @@ reports no technical visibility.
 This is a local qualification preview, with **analytical admission false**.
 Only the first displayed page was captured, CSV/full pagination was not acquired,
 and resource reuse terms still require resolution. The
-[ACMA's rules](https://www.acma.gov.au/industry-rules-outage-registers) explain that
+[ACMA's rules](https://www.acma.gov.au/industry-rules-outage-registers) explain
+that
 these registers concern selected major and significant local outages, and that
 multiple carrier records may refer to one underlying event. They do not supply
 a denominator of all failures or all subscriber service-time. The
@@ -228,7 +234,7 @@ is the authoritative source for reporting criteria and revisions. These rules
 do not themselves grant an open redistribution licence to carrier records.
 
 ```bash
-python tools/intervention_history.py preview-optus \
+.venv/bin/python tools/intervention_history.py preview-optus \
   --html /path/outside/repository/optus-outage-register.html \
   --sha256 TRUSTED_SOURCE_SHA256 \
   --output /path/outside/repository/new-outage-preview.json
@@ -288,7 +294,7 @@ remain unreviewed. The qualification output retains all defects and leaves
 analytical admission false.
 
 ```bash
-python tools/intervention_history.py qualify-vodafone \
+.venv/bin/python tools/intervention_history.py qualify-vodafone \
   --manifest /path/outside/repository/vodafone-manifest.json \
   --manifest-sha256 TRUSTED_MANIFEST_SHA256 \
   --assets /path/outside/repository/vodafone-capture \

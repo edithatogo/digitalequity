@@ -1,0 +1,127 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-12-PR-2",
+  "checked_utc": "2026-12-19T06:36:35.851570+00:00",
+  "review": "Codex source and engineering review, public research only. One named Jasper corridor, no independent validation group.",
+  "input_sha256": {
+    "tools/jasper_road_window.py": "e49a747bca7725e523ac0d2fac326295fce5804e867717ca0875e2a062223624",
+    "tools/fnq_traffic.py": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "conductor/verification/track-12-20261219/road-window/source-lock.json": "1cc563945c4045a729f0bfff1b6e116178db484f6751fb095a00cf1ee465affb",
+    "conductor/verification/track-12-20261219/notice-lock.json": "8397dcc09a8aa7100eee6db590585f7448e1b2d2836de51cee434a762f48170f",
+    "conductor/verification/track-12-20261219/fnq_traffic.json": "1941a7aaf6639f233d54da1bef20f28c2332ac54eee787f1198c1064d509512c",
+    "conductor/verification/track-12-20261219/restoration/restoration-lock.json": "63dcc013f7f37208c27ff035f265fe6d8a27d2d3f8cd4ff31a0797b03e231461"
+  },
+  "offline_command": ".venv/bin/python -IB tools/jasper_road_window.py --offline --source-root \"$INPUTS\"",
+  "checks": {
+    "python": "3.15.1",
+    "macos_sha256": "30caab933f4a654a8f7c01959a755a0a5f2f235e241d69b146dc4b4a6cb1f340",
+    "linux_sha256": "30caab933f4a654a8f7c01959a755a0a5f2f235e241d69b146dc4b4a6cb1f340",
+    "test_selector": ".venv/bin/python -B -m unittest discover -s tests -p test_continuation_registry.py -k JasperRoadWindowTests",
+    "tested_cases_per_platform": 3,
+    "refusals_per_platform": 19,
+    "negative_controls": "Individually flip the first byte of each of nine locked files, omit each in turn and substitute a symlink for the case. All exited 2 with no result. The fixture separately rejects mismatched limits, dates, lengths, forecasts, conditions and duplicate or absent reports.",
+    "refusal_inventory_sha256": "f4861718c4b9dd0fa0579ee5d7ec0cb910ef7225f240c91dbdcbded355686be4",
+    "page14": {
+      "scope": "Recovery consultation draft DOC/24/33617 v1.0. Same bytes as the prior restoration review. One passage from the length to the restrictions in the left column.",
+      "readers": [
+        "Poppler 26.12.0 pdftotext -raw -f 14 -l 14",
+        "MuPDF 1.27.0 mutool draw -F txt, page 14"
+      ],
+      "reader_notes": "Layout extraction interleaved adjacent columns. Raw reading order and MuPDF agree after whitespace normalisation despite Poppler font-weight and MuPDF ICC warnings.",
+      "normalised_passage_sha256": "e29711eb70ba9af451ca49481c962e555de0bf97a3a09af952222f3044ee63ef"
+    }
+  },
+  "results": {
+    "closed_reports_aest": [
+      "2023-12-22",
+      "2024-01-03"
+    ],
+    "forecast_not_observation": "99463",
+    "named_limits": "Captain Cook Highway, Buchan Point to Oak Beach",
+    "official_evidence_groups": 1,
+    "reopened_under_controls_aest": "2024-01-20",
+    "report_date_gaps_days": [
+      29,
+      17
+    ],
+    "reported_closed_km": 27,
+    "unknown": {
+      "continuous_closure": null,
+      "duration_hours": null,
+      "event_id": null,
+      "full_restoration": null,
+      "lost_vehicle_km": null,
+      "onset": null,
+      "people_affected": null,
+      "reopening_minute": null,
+      "road_chainage": null,
+      "site_outages": null,
+      "traffic_segment_ids": null
+    }
+  },
+  "interpretation": [
+    "The 22 December and 3 January reports concern the same named stretch, with two official spellings of Buchan Point. The 10 January announcement covers a differently named stretch and is a forecast.",
+    "The State reported reopening at 08:23 AEST on 20 January. This is a publication time. QRA dates the event to that day and retains single-lane controls. The gap between each status date and the reopening date measures neither downtime nor a minimum closure.",
+    "The retrospective five-week description does not specify an onset. Neither it nor the media chronology below is a continuous incident record. No allocation to the annual traffic segments or to emergency, power or communications service."
+  ],
+  "secondary_scope": "Page reads and edition fingerprints only. No assumption of independent observation or reuse rights. No source content distributed.",
+  "excluded_context": [
+    {
+      "source": "Newsport",
+      "locator": "14 December 2023, 10.33 am item",
+      "url": "https://archive.newsport.com.au/2023/december/live-coverage-absolutely-ferocious-jaspers-midnight-surge-wreaks-havoc-around-douglas-shire",
+      "bytes": 33510,
+      "sha256": "181d7e538296166b41fa3fcdebc78260a413e4ffbae07cd217221d6191ebcb15",
+      "accessed": "2026-12-19",
+      "review": "Emergency-only advice concerns broader travel. The named segment and continuous closure are unverified.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Newsport",
+      "locator": "17 December 2023 live coverage",
+      "url": "https://archive.newsport.com.au/2023/december/flood-watch-douglas-under-water-sewage-concerns-and-captain-cook-highway-closed/",
+      "bytes": 50029,
+      "sha256": "124070658365047c381d65fd616042e9219b201376d7c026489e96121ff5744e",
+      "accessed": "2026-12-19",
+      "review": "Road closure during flooding. No matching event identifier or named segment onset.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Tourism Tropical North Queensland",
+      "locator": "20 January 2024, PDF page 1 and file metadata",
+      "url": "https://tourism.tropicalnorthqueensland.org.au/wp-content/uploads/2024/01/1901-Great-Barrier-Reef-Drive.pdf",
+      "bytes": 85503,
+      "sha256": "582de68975015e7dd678f627dcf44ffc64a4bb0bb997cba827aa0d23fb1bf98f",
+      "accessed": "2026-12-19",
+      "review": "The stated 08:00 opening is later than both PDF timestamps of 07:17:45 AEST. File metadata alone cannot establish publication time or actual passage.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Newsport",
+      "locator": "20 January 2024, opening report",
+      "url": "https://archive.newsport.com.au/2024/january/widespread-praise-douglas-shire-motorists-rejoice-as-captain-cook-highway-reopens-drivers-experience-decent-drive-times",
+      "bytes": 17970,
+      "sha256": "e693c556961f07018fca1e95e73dd22e8e537c9cc418d9844e972aab6454af88",
+      "accessed": "2026-12-19",
+      "review": "A report of through traffic shortly after 08:00 concerns a broader route. No official clock observation at the segment.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Cairns Local News",
+      "locator": "27 January 2024, opening account",
+      "url": "https://www.cairnslocalnews.com.au/highway-to-paradise-2024-01-27",
+      "bytes": 59428,
+      "sha256": "ea1971220f6027157b52aeff22cd9d9c2d7291f2baea8f2e938bda47a55c867c",
+      "accessed": "2026-12-19",
+      "review": "Reports 08:00 retrospectively. Minute precision and independent sourcing are unverified.",
+      "analysis_admitted": false
+    }
+  ],
+  "scoped_out": "The Shire timeline text lacks unambiguous date-column pairing. Direct PDF retrieval returned HTTP 403. No clock or onset is taken from indexed text.",
+  "timeline_url": "https://douglas.qld.gov.au/wp-content/uploads/2024/03/Tropical-Cyclone-Jasper-Timeline.pdf",
+  "empirical_validation": false,
+  "authorises_release": false
+}

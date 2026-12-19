@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1.0-draft",
+  "slice": "TRACK-13-PR-1",
+  "mode": "synthetic_offline_preparation",
+  "python": "3.15.1",
+  "qualified_at": "2026-12-18T12:35:03+00:00",
+  "base_revision": "422e6c0834c1b3639d4c3f2d8c3857cde11de602",
+  "sha256": {
+    "tools/calibration_protocol.py": "a30f4d7beef9ada8029ce3db4f083e72aecb5cf970359ef43ce7446486056b21",
+    "tests/test_calibration_protocol.py": "5199b08405ecdec50be06e8c85ef5399c24611d22734da24649aff5f3151ef48",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "docs/calibration-protocol.md": "626c10b17f5132ed565c94b52ab5636ee01a08b55516617774b7778a090f4d64",
+    "conductor/tracks/track_13_empirical_calibration_20261218/spec.md": "f3ad74fec7d1050e46ed738db02d300479cbf381592442cfc60600e0c90829c9"
+  },
+  "checks": [
+    {
+      "command": ".venv/bin/python -I -B tests/test_calibration_protocol.py",
+      "passed": 23,
+      "failed": 0,
+      "skipped": 0,
+      "initial_failure": "Missing CLI, then unsupported source lock arguments and missing upload-counter checks before implementation."
+    },
+    {
+      "command": ".venv/bin/python -I -B tools/calibration_protocol.py --offline",
+      "summary": {
+        "assessment_status": "scenario_only",
+        "calibrated_score": null,
+        "evidence_status": "missing",
+        "fit_authorised": false,
+        "null_reason": "no_independent_empirical_validation",
+        "schema_version": "0.1.0-draft",
+        "validated_travel_seconds": null
+      },
+      "stdout_sha256": "8ea05302e0fa3819a008360d9d0c25168dc67ba9d7b1c621b920e52f58c6b466"
+    },
+    {
+      "command": ".venv/bin/python -I -B tools/calibration_protocol.py --offline --source-lock lock --expected-sha256 <lock_sha256> --source-root .",
+      "fixtures": "CalibrationProtocolTests.setUp and lock. Travel uses travel() and documented_waiver. Leakage copies training cluster to holdout. Timing changes first travel duration to 55 seconds. Rights uses unknown. Offset sets a 3,000,000 to 3,100,000 microsecond probe in a two-second episode.",
+      "synthetic_packets": {
+        "mobile": {
+          "lock_sha256": "1172e380ed721e5f108929b8d459b5dd460e5b209750343cfb57489036a273d3",
+          "exit": 0,
+          "summary_sha256": "38903e4186eb6eb4dc59c607e1389ea61a70e7204674bc1597e2120df713ac79",
+          "refusal": null
+        },
+        "travel": {
+          "lock_sha256": "3eca0fbb153aed56a115d90590d8073a2b75848ca2df77736f06b71f4760ee12",
+          "exit": 0,
+          "summary_sha256": "16664eb49587d89dc1a42ac4f2b346d45a23c9bbac269fb127a6a86cabe7ed02",
+          "refusal": null
+        },
+        "leakage": {
+          "lock_sha256": "f22b6d5695274c527a59a57f1c9cf14652353b7456f3e9540e845a821cd6065a",
+          "exit": 2,
+          "summary_sha256": null,
+          "refusal": "holdout leakage"
+        },
+        "timing": {
+          "lock_sha256": "816df820c8039f82a3d9547e08d96876a1eea733d821bbde2f9c73538f6a81d2",
+          "exit": 2,
+          "summary_sha256": null,
+          "refusal": "invalid travel reference"
+        },
+        "rights": {
+          "lock_sha256": "ef8101143b1a0cbdb35b0512be48c3933b4e5bd61aac758f7cab8918e95ed5a8",
+          "exit": 2,
+          "summary_sha256": null,
+          "refusal": "invalid source bytes or rights"
+        },
+        "offset": {
+          "lock_sha256": "7c0743721d41d50032575bd46b384f7b65af925e840886816777cf74b4fa3379",
+          "exit": 2,
+          "summary_sha256": null,
+          "refusal": "unverified mobile round trip"
+        }
+      }
+    }
+  ],
+  "previous_receipt_sha256": "abe3a3d1236999e506e466d7dd51048aa87fe9ecd9ea2d63b4ae1a22cd0a4de3",
+  "review_finding": "A positive RTT duration alone allowed a probe outside its episode. Both one microsecond overrun and wholly late probes passed before correction and now fail. Ending exactly at the boundary passes.",
+  "independent_review": "pending",
+  "empirical_measurements_admitted": false,
+  "fit_authorised": false,
+  "limits": [
+    "No observed data, fitted model, effectiveness claim or validation score.",
+    "Arithmetic and declared identifiers do not verify instrumentation, geography, consent, independence or representative support.",
+    "Prerequisite qualification and shared registry reconciliation are pending."
+  ]
+}

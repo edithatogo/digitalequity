@@ -2,7 +2,8 @@
 
 `tools/health_descriptive.py` extends the two-area source pilot into an executed
 six-SA3 FNQ analysis, followed by national descriptive analysis. The supplement
-uses the **unchanged, previously reviewed HPF76 and PHC19 original ZIPs**. It is a
+uses the **unchanged, previously reviewed HPF76 and PHC19 original ZIPs**. It
+is a
 separate standard-library Python analysis: it does not claim qualification as a
 `dhe` native import, alter the Rust outcome contract, or execute a causal study.
 
@@ -10,7 +11,8 @@ The CLI requires explicit offline mode, exact source/member/terms hashes, and a
 fresh output directory outside the repository, including after symlink resolution.
 National execution requires the earlier successful FNQ receipt and its separately
 retained trusted SHA256, the same current producer script, passed offline status,
-and the exact six output descriptors with matching byte counts and hashes. No acquisition, network
+and the exact six output descriptors with matching byte counts and hashes. No
+acquisition, network
 access, paid computation or Hugging Face publication occurs in the analysis.
 
 ## Native study support
@@ -19,7 +21,7 @@ The regional study uses this explicit statistical grouping, extending the two
 Cairns areas. It is not an HHS boundary, service catchment or community boundary.
 
 | ASGS2021 SA3 | Publisher name |
-|---|---|
+| --- | --- |
 | 30601 | Cairns - North |
 | 30602 | Cairns - South |
 | 30603 | Innisfail - Cassowary Coast |
@@ -56,12 +58,16 @@ admission](outcomes-categories.md) and [Medicare admission](medicare-outcomes.md
 retain the original source/rights reviews. This analysis uses the same immutable
 releases and reviewed snapshots:
 
-| Input | SHA256 |
-|---|---|
-| HPF76 original CSV ZIP | `7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332` |
-| HPF76 reviewed copyright snapshot | `24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5` |
-| PHC19 original two-year CSV ZIP | `43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea` |
-| PHC19 reviewed copyright snapshot | `6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4` |
+Input — SHA256
+
+- **HPF76 original CSV ZIP** —
+  `7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332`
+- **HPF76 reviewed copyright snapshot** —
+  `24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5`
+- **PHC19 original two-year CSV ZIP** —
+  `43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea`
+- **PHC19 reviewed copyright snapshot** —
+  `6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4`
 
 All embedded CSV, README and metadata hashes are separately fixed in the code.
 The reader streams 868,000 PPH records and 742,424 Medicare records, verifies
@@ -162,14 +168,14 @@ Use a current Python 3 standard-library interpreter. No new Python package is
 required. Put original sources and terms outside the repository. For example:
 
 ```sh
-python -B tools/health_descriptive.py --offline --scope fnq \
+.venv/bin/python -B tools/health_descriptive.py --offline --scope fnq \
   --pph-archive /absolute/data/health/pph-2017-2024-csv.zip \
   --medicare-archive /absolute/data/health/aihw-phc-019-csv-file-2324-2425.zip \
   --pph-terms /absolute/data/health/copyright-hpf76.html \
   --medicare-terms /absolute/data/health/copyright-phc19.html \
   --output /absolute/results/fnq
 
-python -B tools/health_descriptive.py --offline --scope national \
+.venv/bin/python -B tools/health_descriptive.py --offline --scope national \
   --regional-receipt /absolute/results/fnq/receipt.json \
   --regional-receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256 \
   --pph-archive /absolute/data/health/pph-2017-2024-csv.zip \
@@ -187,15 +193,20 @@ source terms, missing/extra output paths, altered output bytes or changed sizes.
 Integrity/completeness
 validation finishes before it is created. Each contains:
 
-| Artifact | Meaning |
-|---|---|
-| `observations.csv` | Native published cells, preserved statuses, geography/period, raw source labels and record provenance |
-| `comparisons.csv` | Rate differences and ratios against the matching published national rate |
-| `changes.csv` | First/last source-period rate differences and percentage changes |
-| `distributions.csv` | Unweighted area-rate distributions and missingness |
-| `source-inventory.json` | Full-source record counts/dimensions, member hashes, selected count |
-| `report.md` | Readable regional and national findings with limits |
-| `receipt.json` | Scope, source/terms/tool/output hashes, support/status counts and explicit non-causal/non-native qualification |
+Artifact — Meaning
+
+- `observations.csv` — Native published cells, preserved statuses,
+  geography/period, raw source labels and record provenance
+- `comparisons.csv` — Rate differences and ratios against the matching
+  published national rate
+- `changes.csv` — First/last source-period rate differences and percentage
+  changes
+- `distributions.csv` — Unweighted area-rate distributions and missingness
+- `source-inventory.json` — Full-source record counts/dimensions, member
+  hashes, selected count
+- `report.md` — Readable regional and national findings with limits
+- `receipt.json` — Scope, source/terms/tool/output hashes, support/status
+  counts and explicit non-causal/non-native qualification
 
 The receipt's `status=executed` and `validation_status=passed` refer to the
 bounded descriptive run. `native_dhe_qualification=false` and
@@ -210,7 +221,8 @@ misrepresented as polygons eligible for local joining.
 Run the 20 focused tests with:
 
 ```sh
-python -B -m unittest discover -s tests -p test_health_descriptive.py -v
+.venv/bin/python -B -m unittest discover -s tests \
+  -p test_health_descriptive.py -v
 ```
 
 `conductor/verification/continuation-20261218/health/verify_public_results.py`

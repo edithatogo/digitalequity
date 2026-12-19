@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "abs-terms.html",
+      "url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "bytes": 98540,
+      "sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "attribution": "Adapted from Australian Bureau of Statistics, Patient Experiences 2024–25, Tables 26.1 and 26.2. Commonwealth of Australia. Selected published estimates, error measures and quality flags. Accessed 19 December 2026. https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25",
+      "reference_period": "accessed 19 December 2026",
+      "native_support": "ABS terms and exclusions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 aggregate ABS material",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "notes",
+      "path": "abs-method.html",
+      "url": "https://www.abs.gov.au/methodologies/patient-experiences-methodology/2024-25",
+      "bytes": 149861,
+      "sha256": "6c7e0a7ea592a7751771e2730c13bd8d92b18f0faf46165b923f4b2fb8f168a7",
+      "attribution": "Adapted from Australian Bureau of Statistics, Patient Experiences 2024–25, Tables 26.1 and 26.2. Commonwealth of Australia. Selected published estimates, error measures and quality flags. Accessed 19 December 2026. https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25",
+      "reference_period": "2024–25",
+      "native_support": "Sampling, exclusions, weighting, geography and definitions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 aggregate ABS material",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "review",
+      "path": "telehealth-review.json",
+      "url": "local:conductor/verification/track-09-20261219/telehealth-review.json",
+      "bytes": 2948,
+      "sha256": "d85fc7d470d59c3cf9ee80a011c11805af263a6fe356a4797870aa1f8297d67c",
+      "attribution": "Digital Equity review of ABS Patient Experiences 2024–25",
+      "reference_period": "19 December 2026",
+      "native_support": "Technical selection review",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Project technical review for internal research use",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "tele",
+      "path": "abs-tele.xlsx",
+      "url": "https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25/DC9_PEX_2425_THS_T25_to_26.xlsx",
+      "bytes": 98460,
+      "sha256": "dbaa60be82a6961b47691a5eb079369bb89103e051bb21bfe84feca59306f5d4",
+      "attribution": "Adapted from Australian Bureau of Statistics, Patient Experiences 2024–25, Tables 26.1 and 26.2. Commonwealth of Australia. Selected published estimates, error measures and quality flags. Accessed 19 December 2026. https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25",
+      "reference_period": "2024–25",
+      "native_support": "Telehealth Tables 26.1 and 26.2, IRSD and remoteness margins",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 aggregate ABS material",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "items",
+      "path": "abs-items.xlsx",
+      "url": "https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25/PEX_2425_DIL.xlsx",
+      "bytes": 1449385,
+      "sha256": "2b8c07b3dd40865eb2590a8a8ab31605a6fa1c6c2460a282a6f7ffbab096cae3",
+      "attribution": "Adapted from Australian Bureau of Statistics, Patient Experiences 2024–25, Tables 26.1 and 26.2. Commonwealth of Australia. Selected published estimates, error measures and quality flags. Accessed 19 December 2026. https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25",
+      "reference_period": "2024–25",
+      "native_support": "Data item definitions for Telehealth and Geography",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 aggregate ABS material",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    }
+  ]
+}

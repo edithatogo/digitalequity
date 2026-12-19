@@ -1,0 +1,154 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19",
+  "python": "3.15.1",
+  "scope": "Independent software and source review within this implementation. Alternate readers reuse the same public releases. No scientific or publication sign-off.",
+  "verified_transfers": [
+    {
+      "reviewed_source_revision": "8900cc5afb527cd930d9b6a2cfb243c7c301dc38",
+      "integrated_revision": "c615366c5c5144b0c7adbcf65c67db1b340ae853",
+      "identical_changed_files": 2
+    },
+    {
+      "reviewed_source_revision": "9667ca1506a540fdd4bfa0f7532b76adfdd1b919",
+      "integrated_revision": "eaa115daab9442c2c53e52d4c107fe1e80b136a2",
+      "identical_changed_files": 2
+    },
+    {
+      "reviewed_source_revision": "91c9caeb58d2c5cee47a6ae5770de6e247072f22",
+      "integrated_revision": "eb65908d1857bac329b54c66a2707aee5cd51e1f",
+      "identical_changed_files": 3
+    },
+    {
+      "reviewed_source_revision": "cace2a6d688e9f204771cbc4cd01bce66aa4f185",
+      "integrated_revision": "370f8225df7e283014888c6ad51e184bbe2ef12b",
+      "identical_changed_files": 2
+    },
+    {
+      "reviewed_source_revision": "bb4b770b7e3cf599b85ab4b6ed97a0076c03116c",
+      "integrated_revision": "bb0e4fac544f00907e04874f90dd5e8594571987",
+      "identical_changed_files": 3
+    }
+  ],
+  "tracks": {
+    "TRACK-08": {
+      "input_hashes_matched": 7,
+      "artifacts_matched": 2,
+      "local_checks_matched": 6,
+      "focused_tests_passed": 78,
+      "independent_review": "Reproduced the public reconciliation. Confirmed inventory counts and refusal of changed or duplicate inputs. The five timing conflicts remain visible.",
+      "remaining": "The historical programme withdrawal is not a network-service reversal. No approved first-service or untreated history. Outage support remains insufficient.",
+      "evidence": "conductor/verification/track-08-20261219/execution.json",
+      "evidence_sha256": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
+      "full_track_passed": false
+    },
+    "TRACK-09": {
+      "historical_inputs_matched": 17,
+      "supporting_reports_matched": 7,
+      "earlier_focused_tests_passed": 65,
+      "review_fix_revision": "7017b248ff6a3521c600b87c66a26acde1d7d4e9",
+      "current_verification_inputs": {
+        "tests/verify_abs_telehealth.py": "f960ce37e8b00a617bf5ecaaec6e7c2ede6ad44252b0eed56e8ac3cc4fd40f57",
+        "tests/verify_phidu_atlas.py": "98f112639b84138d61244c177e564c3551c31b41dc506c94351fada26f87d6c4",
+        "tests/verify_rogs_gp.py": "dde249bf7180f8bf3050186ac1a844cede4cf1a9b38df8fdec8c30c106f28e52",
+        "tests/test_workforce_verification.py": "2d60f3402e3f6347c4045ea458415edd85fd9490513667ed77b084939b76d031",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
+      },
+      "original_output_pairs_matched": 4,
+      "independent_workbook_outputs_unchanged": 3,
+      "finding": "Three verifiers could accept altered admission decisions or uncertainty metadata. The complete four report editions now pass exact size and SHA-256 checks before parsing. ABS zero flags are checked against original cells.",
+      "focused_regressions_passed": 3,
+      "negative_checks": {
+        "mutated_public_reports_rejected": [
+          [
+            "abs",
+            "source_lock"
+          ],
+          [
+            "abs",
+            "admission"
+          ],
+          [
+            "abs",
+            "numeric_result"
+          ],
+          [
+            "abs",
+            "native_qualification"
+          ],
+          [
+            "abs",
+            "measure_rounding"
+          ],
+          [
+            "abs",
+            "population_rounding"
+          ],
+          [
+            "gp",
+            "source_lock"
+          ],
+          [
+            "gp",
+            "admission"
+          ],
+          [
+            "gp",
+            "numeric_result"
+          ],
+          [
+            "gp",
+            "native_qualification"
+          ],
+          [
+            "qld",
+            "source_lock"
+          ],
+          [
+            "qld",
+            "admission"
+          ],
+          [
+            "qld",
+            "numeric_result"
+          ],
+          [
+            "qld",
+            "native_qualification"
+          ],
+          [
+            "aust",
+            "source_lock"
+          ],
+          [
+            "aust",
+            "admission"
+          ],
+          [
+            "aust",
+            "numeric_result"
+          ],
+          [
+            "aust",
+            "native_qualification"
+          ]
+        ]
+      },
+      "remaining": "The 2024 GP headcount residual is unresolved. Marginal estimates cannot identify joint utilisation. Practitioner registration is distinct from operational capacity.",
+      "evidence": "conductor/verification/track-09-20261219/qualification.json",
+      "evidence_sha256": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111",
+      "full_track_passed": false
+    },
+    "TRACK-11": {
+      "input_hashes_matched": 15,
+      "artifacts_matched": 2,
+      "local_checks_matched": 6,
+      "focused_tests_passed": 59,
+      "independent_review": "400 missing-year and anticipation combinations, three geography vintages and 480 expenditure rows reviewed. A substituted HPF 76 workbook failed before parsing.",
+      "remaining": "No intervention dates assigned. Retain all nine causal and eight economic holds. No effect, ICER or QALY estimate.",
+      "evidence": "conductor/verification/track-11-20261219/execution.json",
+      "evidence_sha256": "27890a3d516147178bd541fb47373c6734626cfbd8fc6847a83882ca7960c21c",
+      "full_track_passed": false
+    }
+  }
+}

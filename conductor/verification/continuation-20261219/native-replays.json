@@ -1,0 +1,664 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-19T03:56:42.320706+00:00",
+  "tree_revision": "bd738bcd125898747c68617e468b8b4dec7e76e6",
+  "scope": "Offline software and source checks only. The five replay reports cover observation support, not a regional impact or a calibrated model.",
+  "platforms": {
+    "Darwin-arm64": {
+      "python": "3.15.1",
+      "matched_wheel_versions": 12,
+      "GDAL": "3.12.2",
+      "PROJ": "9.8.1",
+      "sqlite": "3.53.1"
+    },
+    "Linux-x86_64": {
+      "python": "3.15.1",
+      "matched_wheel_versions": 12,
+      "GDAL": "3.12.2",
+      "PROJ": "9.8.1",
+      "sqlite": "3.53.1"
+    }
+  },
+  "linux_execution": "Ubuntu 26.04 x86_64 on Apple Container with Rosetta. This is distinct from a GitHub-hosted Linux build.",
+  "inputs": {
+    "locked_records": 103,
+    "distinct_paths": 98,
+    "distinct_sha256": 91,
+    "all_bytes_verified_in_both_input_directories": true
+  },
+  "shared_fixture_checks": 4,
+  "total_fixture_checks": 47,
+  "reports": {
+    "jasper_stage": {
+      "receipt": "conductor/verification/track-12-20261219/jasper_stage.json",
+      "replay_sha256": {
+        "Darwin-arm64": "4803f3eff0c527802c68cb827f3d673043276b0553a780cf30b3c5484a16f474",
+        "Linux-x86_64": "4803f3eff0c527802c68cb827f3d673043276b0553a780cf30b3c5484a16f474"
+      },
+      "native_passed": {
+        "Darwin-arm64": 2,
+        "Linux-x86_64": 2
+      },
+      "fixtures_passed": 7
+    },
+    "jasper_gfm": {
+      "receipt": "conductor/verification/track-12-20261219/jasper_gfm.json",
+      "replay_sha256": {
+        "Darwin-arm64": "2c6893111985343e06ef77d23881803f5cfb7fa8202848277d5081aa72e838c2",
+        "Linux-x86_64": "2c6893111985343e06ef77d23881803f5cfb7fa8202848277d5081aa72e838c2"
+      },
+      "native_passed": {
+        "Darwin-arm64": 1,
+        "Linux-x86_64": 1
+      },
+      "fixtures_passed": 6
+    },
+    "fnq_traffic": {
+      "receipt": "conductor/verification/track-12-20261219/fnq_traffic.json",
+      "replay_sha256": {
+        "Darwin-arm64": "9003ae1c612bae90f26fbec367fbf26fd124acf2154f00f21ee51e0f340816f5",
+        "Linux-x86_64": "9003ae1c612bae90f26fbec367fbf26fd124acf2154f00f21ee51e0f340816f5"
+      },
+      "native_passed": {
+        "Darwin-arm64": 1,
+        "Linux-x86_64": 1
+      },
+      "fixtures_passed": 10
+    },
+    "coastal_support": {
+      "receipt": "conductor/verification/track-12-20261219/coastal_support.json",
+      "replay_sha256": {
+        "Darwin-arm64": "78a3b31fba075d18b0d27c35952ba07dfa2dda7521a3fa4d51c4b3d314bb8013",
+        "Linux-x86_64": "78a3b31fba075d18b0d27c35952ba07dfa2dda7521a3fa4d51c4b3d314bb8013"
+      },
+      "native_passed": {
+        "Darwin-arm64": 2,
+        "Linux-x86_64": 2
+      },
+      "fixtures_passed": 13
+    },
+    "bitre_support": {
+      "receipt": "conductor/verification/track-13-20261219/bitre/bitre_support.json",
+      "replay_sha256": {
+        "Darwin-arm64": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316",
+        "Linux-x86_64": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316"
+      },
+      "native_passed": {
+        "Darwin-arm64": 1,
+        "Linux-x86_64": 1
+      },
+      "fixtures_passed": 7
+    }
+  },
+  "reviewed_inputs": {
+    "requirements-description.txt": "120769144a4f4e08a91fef49f7b93083b7d694489ada78f3723925aa2eeaa079",
+    "requirements-hazards.txt": "32bb2eb0f0dfd8b7e588b9a496f737c5136f9bceab7ff694ec1a66f382ea0589",
+    "conductor/verification/track-12-20261219/census-lock.json": "eb01776146ab6de11d6bd624e41010f5c2bb1686882a02825a7773eb321588c6",
+    "conductor/verification/track-12-20261219/coast-lock.json": "d47bb8b53e5f9467d67f5392d6d61b90fcd4e5f85e56deb6121bf7463573760f",
+    "conductor/verification/track-12-20261219/gfm-lock.json": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021",
+    "conductor/verification/track-12-20261219/hydro-lock.json": "988f160ab2e4b041ca4a6d53c5cf9044ffc630291fa8785823b951f033b491e9",
+    "conductor/verification/track-12-20261219/notice-lock.json": "8397dcc09a8aa7100eee6db590585f7448e1b2d2836de51cee434a762f48170f",
+    "conductor/verification/track-13-20261219/bitre/bitre-lock.json": "83b242a549ae539c3276856cac50fe0b7e159da937414b568b780fa9df30c574",
+    "conductor/verification/track-12-20261219/jasper_stage.json": "eceec100f330513ab5c4f348847a62646fb0c3225d59764bde7c9845fc8b1250",
+    "conductor/verification/track-12-20261219/jasper_gfm.json": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
+    "conductor/verification/track-12-20261219/fnq_traffic.json": "1941a7aaf6639f233d54da1bef20f28c2332ac54eee787f1198c1064d509512c",
+    "conductor/verification/track-12-20261219/coastal_support.json": "098f0fb0d1f7d097a3df787b4e0d2180b10b91452d5403f2eb7edd6727f61a19",
+    "conductor/verification/track-13-20261219/bitre/bitre_support.json": "c04ac0d5d91f9cba469b668544159f6f627c9b9c4a9d90d6a2c82b057cd2b0a4",
+    "conductor/verification/track-09-20261219/schools/execution.json": "a4ac136a7ab0bb2d31040d358b8d67220fccda99a7ea443219ae55d141d87d4e",
+    "conductor/verification/track-09-20261219/schools/execution-v1.json": "1e0331dc9b51959e848f286e17857207c6d7d93df821cd708b777513f714e3cb",
+    "conductor/verification/track-09-20261219/schools/rights-review.json": "7a88c2ae57d5af9158e32f1aeafdd6d4892181d160682011833e7fff9d3a05b5",
+    "conductor/verification/track-09-20261219/schools/source-lock.json": "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c",
+    "conductor/verification/track-12-20261219/restoration/qualification.json": "f75d52f02452d98ddea00a9a5f810882c8508b6f5ea4ebc625af5cffecdd816f",
+    "conductor/verification/track-12-20261219/restoration/restoration-lock.json": "63dcc013f7f37208c27ff035f265fe6d8a27d2d3f8cd4ff31a0797b03e231461",
+    "conductor/verification/track-12-20261219/restoration/excluded.json": "8218f073cdc620b1d370f27b973860a8799897462ec91462ec3fd6c4b96dd451",
+    "conductor/verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6",
+    "conductor/verification/track-13-20261219/bitre/weekday-exclusion.json": "a784ceb807ee71b91f744377bf4b7765666f27779a04b99aa2fd9d6d955dd911",
+    "tests/test_public_area_snapshots.py": "5fd6abdadaf389dbe0a700488e6bb2610616570530dc069533e33aed4499d91c",
+    "conductor/verification/track-12-20261219/coast-protocol.json": "cfed63138e6e36e0ef3a995c047add42386c020afe4e698e7d7a271903d476ef",
+    "conductor/verification/track-12-20261219/gfm-protocol.json": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
+    "conductor/verification/track-12-20261219/protocol.json": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7",
+    "conductor/verification/track-08-20261219/identity/qualification.json": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a",
+    "conductor/verification/track-09-20261219/pharmacy/verification.json": "4bf753c6baa55b3a23691a38c71c10c8f4a4e8bcfac0a0bcb586929280fba109",
+    "conductor/verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53",
+    "conductor/verification/track-08-20261219/identity/sources.json": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+    "conductor/verification/track-09-20261219/pharmacy/source-lock.json": "a036a2814276ac40246fb067bd27d2080ddaf05a7d10fbbd9291ad3750690b70",
+    "conductor/verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+    "conductor/verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+    "conductor/verification/track-13-20261219/mobile-pair/source-lock.json": "186d91c5b15ae854e31d057b0fd54a63495d118d8ea5bd02f007df63846e2787",
+    "conductor/verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6",
+    "conductor/verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f",
+    "conductor/verification/track-07-20261219/routes/sources.json": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57",
+    "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+    "conductor/verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
+    "conductor/verification/track-12-20261219/service-windows/verification.json": "eaaa21b8b496fa86947d0a657b5c9f6d2840d8bdbfa48fc24e59453f4b561852",
+    "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb",
+    "conductor/verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
+    "conductor/verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+    "conductor/verification/track-07-20261219/carrier-maps/qualification.json": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785",
+    "conductor/verification/track-07-20261219/carrier-maps/sources.json": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a",
+    "conductor/verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c",
+    "conductor/verification/track-11-20261219/round-calendar/source-lock.json": "39033c52e0e953dc2f0d5a284d15251f519e80311cf7e8cda3546768a00672d6",
+    "conductor/verification/track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "conductor/verification/track-11-20261219/feasibility.json": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6",
+    "conductor/verification/track-13-20261219/route-times/verification.json": "b484e8e5c8cdd06c67f055741a6f1cc85c1d6663d36ca643f9f4df42c489e42a",
+    "conductor/verification/track-13-20261219/route-times/sources.json": "8a718ce2d5336d86fe66e7146afeab866ddb807a596cbfeefc33d53ef2b114e8",
+    "conductor/verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526",
+    "conductor/verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+    "conductor/verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
+    "conductor/verification/track-09-20261219/enrolment/comparison-lock.json": "c4fd27acbdf444f1ab91ab1a0954acf9a811e384144c766737ee5a3599ebde25",
+    "conductor/verification/track-09-20261219/enrolment/source-lock.json": "2610163aca9ac4370cd77551c5b2ef3b55ef4e73e221762860d682a8645e0e4b",
+    "conductor/verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7",
+    "conductor/verification/track-12-20261219/sensitivity/qualification.json": "9ce8f54dfa697e03b20040c61b1039c6cc16998b57ace73ab44e1600a5fb0552",
+    "conductor/verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337",
+    "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43",
+    "conductor/verification/track-11-20261219/economic-support/verification.json": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d",
+    "conductor/verification/track-11-20261219/economic-support/source-lock.json": "f18f4b0c76cc03260356890563cb377a5d9c890081f066b83a2440249eefed80",
+    "conductor/verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+    "conductor/verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef"
+  },
+  "separate_checks": {
+    "schools": {
+      "report_sha256": "84dc68d8b00daeb72265c2d53fc45fbfa318ae99050b7eec19f7cef0d5d04ce8",
+      "source_files": 10,
+      "passed": 13,
+      "provider_capacity_admitted": false
+    },
+    "disruption": {
+      "report_sha256": "1ac65e001768e5b91912019c020d33964a3b5547eff4d4b92e1a4f7531f72570",
+      "passed": 12,
+      "native": 2,
+      "negative_cli": 3,
+      "conditions": "Retained QRA draft, Poppler on macOS. No mobile recovery interval or site counts."
+    },
+    "cairns_surveys": {
+      "report_sha256": "b602d42927e70fd9e9d88b7ef23ef3cc4a1e2bd047b905eb62e329c08a9313d2",
+      "conditions": "Linux structural checks only. No observed reference journeys admitted."
+    }
+  },
+  "scientific_acceptance": false,
+  "release_authorised": false,
+  "additional_reviews": {
+    "localities": {
+      "receipt": "conductor/verification/track-08-20261219/identity/qualification.json",
+      "integrated_dependencies": {},
+      "decision": "Six locality geometries and 1,548 point decisions checked. Thirteen unresolved claims remain separate from analytical assignments."
+    },
+    "pharmacies": {
+      "receipt": "conductor/verification/track-09-20261219/pharmacy/verification.json",
+      "integrated_dependencies": {
+        "tests/verify_rogs_gp.py": "dde249bf7180f8bf3050186ac1a844cede4cf1a9b38df8fdec8c30c106f28e52",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
+      },
+      "decision": "The earlier GP verifier changed after source review. Its check and sheets functions match the reviewed syntax trees. The integrated XML comparison passed and rejected a same-length release change. Common upstream approvals cannot verify licensed premises."
+    },
+    "observation_support": {
+      "receipt": "conductor/verification/track-12-20261219/support/qualification.json",
+      "integrated_dependencies": {},
+      "protocol_integration_commit": "9a1bd9749c8048967a07c5a1826f9477e60f6301",
+      "linux_sha256": "b6c4b33c125fef200b0f9d00f89087c8bb35701dc698f930147507abafeaf564",
+      "linux_fixtures": 10,
+      "linux_native": 5,
+      "population_exposure_admitted": false,
+      "decision": "The same six whole-block partitions reproduce on the second platform. These are not individual observations or separate cohorts."
+    },
+    "mobile_aggregates": {
+      "receipt": "conductor/verification/track-13-20261219/mobile-pair/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "c3a6340d035ed2f374c191da05a06ae64c47e06d0d9c9813571401ed9acb9fc4",
+      "linux_sha256": "c3a6340d035ed2f374c191da05a06ae64c47e06d0d9c9813571401ed9acb9fc4",
+      "views": 8,
+      "distinct_histograms": 5,
+      "fixtures_passed_per_platform": 11,
+      "reviewed_utc": "2026-12-19T04:29:19.462062+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "f592ed9c0f3324c6a4c2434bc463ffd5ef134cec",
+          "integrated_revision": "f567c07a4d0783e11d3fe067d523ffae1082e2a2",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "965aef1bb0c4e72d56ba6b59abfb22713715b228",
+          "integrated_revision": "eb6d3baa205dac574cc0ab56ee74af8311b5596d",
+          "identical_changed_files": 1
+        }
+      ],
+      "decision": "The two resolutions and four nested upload selections per technology cannot be counted as independent tests. No fitted score or matched positions."
+    },
+    "audit_roads": {
+      "receipt": "conductor/verification/track-07-20261219/routes/qualification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "ac00b40860012c1d590b73b9aff08eb9a0a6e17b67b1d57d44e110aeffd9ec47",
+      "linux_sha256": "ac00b40860012c1d590b73b9aff08eb9a0a6e17b67b1d57d44e110aeffd9ec47",
+      "sources_matched": 20,
+      "fixtures_passed_per_platform": 6,
+      "retained_source_tests_passed_per_platform": 3,
+      "reviewed_utc": "2026-12-19T04:35:58.854982+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "0aafddac7bb7c891ef7ea5f2ea005dde659e65ce",
+          "integrated_revision": "2296c0563be0eb8508beda73e39ddad8c7da4283",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "bb31d44043aae74e2d91177a5d3e1322dfda550f",
+          "integrated_revision": "1fe0342305a41d6c3e4a4bee25ab81edaf400587",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "af513a8acc519152f2bdbc0d338d2790ecb71d1f",
+          "integrated_revision": "07848bdb15a3bac4ff7348eaaeaa6f971d91336c",
+          "identical_changed_files": 2
+        }
+      ],
+      "decision": "The viewer describes the plan. The layer IDs, historical coverage date and ACCC reporting timetable do not identify survey visits or adjudicate individual cases."
+    },
+    "gp_headcounts": {
+      "receipt": "conductor/verification/track-09-20261219/headcount/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "3e873de0b1ebde3879050b52dccf4d09ade9d7bc2440db84c8b01c4e0ce97895",
+      "linux_sha256": "3e873de0b1ebde3879050b52dccf4d09ade9d7bc2440db84c8b01c4e0ce97895",
+      "sources_matched": 13,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T04:37:36.480048+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "4e316cc2452a0ae8a31e1e2b83c82eb860b59148",
+          "integrated_revision": "a12cee5986ac9bd386d748c01b749c3f125e36a7",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "01b464737a33fd3e7c698f279f42ea266b590862",
+          "integrated_revision": "23624f106ac7f583b8f963b3439edf86e2a048ed",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "33d2bb6bf68f1050a63045cb1e9bebd6d1896fd9",
+          "integrated_revision": "4c39749d8cf610c99f6522b681939b499af56717",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_reader": "Checked workbook XML and relationships without Excel or openpyxl. Reconciled Table 10A.8 M5:U5 to CSV line 1172 including blank Other, National - Providers F11 and eight HWD F12 single-state cells. No formula or cached substitution at these positions.",
+      "decision": "The 2024 national count agrees across releases. The two state conventions and discrepancies differ. Neither spreadsheet provides an independent correction or verifies clinical capacity."
+    },
+    "service_windows": {
+      "receipt": "conductor/verification/track-12-20261219/service-windows/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "8ddc74bbf1de17773283c202422309e7e6b2edb559fbfe95bded0cb24bf4cd5b",
+      "linux_sha256": "8ddc74bbf1de17773283c202422309e7e6b2edb559fbfe95bded0cb24bf4cd5b",
+      "sources_matched": 3,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T04:56:31.085163+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "b9d479ff93bfb5555fe9447c5e232a6484c8c0ad",
+          "integrated_revision": "02ca12c0c99a4d652f7d48a9832b767f1ed407c0",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "b59c6d2ff3e9a9c46d95d8d89589a141ad3e75a5",
+          "integrated_revision": "0295d72536581163269b64822b505b7e04b88d83",
+          "identical_changed_files": 1
+        }
+      ],
+      "readers": {
+        "macos_mupdf": {
+          "result": "pass",
+          "version": "1.24.9",
+          "unique_spans": 29
+        },
+        "linux_mupdf": {
+          "result": "failed",
+          "version": "1.27.0",
+          "diagnosis": "The package lacks ICC support. A separate text-only diagnostic still reports structure tree errors on the 2023 update. The strict check rejects stderr."
+        },
+        "linux_pdfium": {
+          "result": "pass",
+          "unique_spans": {
+            "prior": 3,
+            "update": 26
+          },
+          "version": "159.0.8149.0@sourcebuild-toolchained",
+          "pypdfium2": "5.15.2",
+          "replay": "Check each source digest, then use PdfDocument on the original bytes. Read each specified page with get_text_bounded(), normalise NFKC and remove whitespace. Count each Poppler excerpt exactly once without using token offsets in PDFium.",
+          "driver_sha256": "f151c2fbab268b065de3aec535be2e1c1fa58c1f3186961b48b5a3932cfdd64b"
+        },
+        "poppler": {
+          "Darwin-arm64": "26.12.0",
+          "Linux-x86_64": "26.01.0"
+        }
+      },
+      "decision": "The report series describes temporary repair and subsequent service. Its operator co-funder and cited press account do not establish independent restoration times or asset-level continuity."
+    },
+    "carrier_editions": {
+      "receipt": "conductor/verification/track-08-20261219/carrier-editions/qualification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+      "linux_sha256": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+      "sources_matched": 23,
+      "fixtures_passed_per_platform": 9,
+      "native_passed_per_platform": 2,
+      "reviewed_utc": "2026-12-19T05:04:39.308764+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "76c9a235231463398fa34d92edd443d436b03f09",
+          "integrated_revision": "9fd2b2be09d2590a60cbb1ae520b4451ff3a1d12",
+          "identical_changed_files": 1
+        },
+        {
+          "reviewed_source_revision": "7794e0494385b975bd2a647d42c29c6fc421d6f2",
+          "integrated_revision": "42f808e1fba6e016933924cd37b6968053c8025c",
+          "identical_changed_files": 1
+        },
+        {
+          "reviewed_source_revision": "571d653a993ef0668327aca78c8381b242fbb1f4",
+          "integrated_revision": "a48a1bbb77d1a8a9bad82c1cfa24c58afb80c961",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "4904cd4e0a1ab2cc3c95a336c49203d98b3e4208",
+          "integrated_revision": "3fcba2d608ef85b2142267add72d1fd919a7ac57",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "d17b3fdd39ea58890069349abbc9fe1fb7b233ca",
+          "integrated_revision": "8a50c6b56bd37772f31f66e698056cfb5f7c73c7",
+          "identical_changed_files": 1
+        }
+      ],
+      "decision": "No earlier qualifying dated inventory for these 17 sites. The first retail service dates remain unknown."
+    },
+    "carrier_maps": {
+      "receipt": "conductor/verification/track-07-20261219/carrier-maps/qualification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "9847c71760eebe36930b5bf6b8352bbfc0b6d76dcb7fc3560ba33a79746e8b76",
+      "linux_sha256": "9847c71760eebe36930b5bf6b8352bbfc0b6d76dcb7fc3560ba33a79746e8b76",
+      "sources_matched": 9,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T05:13:07.409565+00:00",
+      "decision": "The historical site frame cannot identify coverage classes or matched driving records.",
+      "tested_revision": "c6829e8745c3174baebc498ec99643b01f238815"
+    },
+    "round_calendar": {
+      "receipt": "conductor/verification/track-11-20261219/round-calendar/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "fcf1f04eb510c977b9f24ede45e99cc6a42d6089c85e3ce2c88c3edd9444b16e",
+      "linux_sha256": "fcf1f04eb510c977b9f24ede45e99cc6a42d6089c85e3ce2c88c3edd9444b16e",
+      "sources_matched": 9,
+      "matched_scope": "Four chronology and licence originals, two earlier receipts and three prior inputs.",
+      "fixtures_passed_per_platform": 10,
+      "additional_native_tests_per_platform": 0,
+      "reviewed_utc": "2026-12-19T05:19:07.613536+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "9bdab99ced929b11e57ba8ac708d548fe8b91668",
+          "integrated_revision": "a27313398bd50307d2fad35c884c9bec723e40fa",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "c6b20ea11a060551913da57a1925c39ed1eb7ef4",
+          "integrated_revision": "a3d076284a0b060e34a950b3780e68766728bae8",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "Read the national first activations on PDF pages 42 and 39. Compared five Round 1, five Round 2 and two Round 3 positive matches with the June ends of the two HPF50 financial years.",
+      "decision": "Conditional funded activation screen. First local service, controls, geographical linkage and causal effects remain unresolved."
+    },
+    "route_times": {
+      "receipt": "conductor/verification/track-13-20261219/route-times/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "5869c733e7e93096d23787b140bc65deea11f56dea6d98faacb04b66a47cca05",
+      "linux_sha256": "5869c733e7e93096d23787b140bc65deea11f56dea6d98faacb04b66a47cca05",
+      "sources_matched": 7,
+      "matched_scope": "Two published series, the linked reference and their support files.",
+      "fixtures_passed_per_platform": 9,
+      "additional_native_tests_per_platform": 3,
+      "reviewed_utc": "2026-12-19T05:19:07.615028+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "c2fdebe95d276c31314e6b293e8fd6fd252e365a",
+          "integrated_revision": "05446881d6f21d75ba542c265853eed585d91a3f",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "7b525f23b1fea4fcb5f9dcca76dd4cab6da7f1a6",
+          "integrated_revision": "98e7d4d59fd0eb9736ca67c256c7b1eec47698e1",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "222f8d9cdddb0ac3e6ebf14540b2cb06717e723c",
+          "integrated_revision": "dfd39a243b45988e737523ea3700861a3874ecf7",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "Rekeyed numeric IDs and dates. Compared both reported peaks on every common key. Recomputed the two distance intervals in decimal units and reproduced each affected route count without identifying the routes.",
+      "decision": "No independent instrumented journeys. The length check is a sensitivity to a constant distance assumption. The two releases cannot be used as independent folds."
+    },
+    "claims": {
+      "receipt": "conductor/verification/track-09-20261219/mbs-modality/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342",
+      "linux_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342",
+      "sources_matched": 32,
+      "matched_scope": "31 public files plus a frozen local review. No private source.",
+      "fixtures_passed_per_platform": 10,
+      "additional_native_tests_per_platform": 0,
+      "reviewed_utc": "2026-12-19T05:19:07.616110+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "e232dedcadc18fbfe91fc111c0348ae14de1fbd1",
+          "integrated_revision": "92cc70146b19be57a2c194a62601103bfe6bd230",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "b506adca41948f26a62b9713f0b41d139220388c",
+          "integrated_revision": "9ee3bd5c59b0de054f85841e77f42501bd4f57cd",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "e3a9707819b5cebc373cfcf221f5c44013356998",
+          "integrated_revision": "f545f6ab52e67195627413a5f6b7bd71400abccb",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "SQLite 3.54.0 checked all 192 published cells and the 96 half-year repeats against the local report. A separate non-network XPath read with libxml 2.9.13 confirmed both item and subgroup definitions across five XML schedules.",
+      "decision": "Two published items by processing month and State only. Neither the allocation mechanism nor the suppression rules or compatible population base have been established."
+    },
+    "enrolment": {
+      "receipt": "conductor/verification/track-09-20261219/enrolment/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "aafa61f00a7f22855e7eafc5f1ab427257b599ce3488fb428a050cb9237ef30e",
+      "linux_sha256": "aafa61f00a7f22855e7eafc5f1ab427257b599ce3488fb428a050cb9237ef30e",
+      "sources_matched": 17,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T05:39:25.613620+00:00",
+      "revisions": [
+        {
+          "integrated_revision": "b40c5e40e0f6c45c47281cdbbe8087379f38b102"
+        }
+      ],
+      "independent_calculation": "SQLite read the eligible row for all 96 State-months. A separate verifier matched six rounded figures across three annual controls.",
+      "decision": "Potential denominator identified. The allocation join, population definition and disclosure rules for the current items remain open."
+    },
+    "jasper_sensitivity": {
+      "receipt": "conductor/verification/track-12-20261219/sensitivity/qualification.json",
+      "integrated_dependencies": {
+        "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43",
+        "conductor/verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+      },
+      "macos_sha256": "8e13ba555c0f2c6e57234a631f89fa02b01040ab3533b612fe1dc7b0608a604c",
+      "linux_sha256": "8e13ba555c0f2c6e57234a631f89fa02b01040ab3533b612fe1dc7b0608a604c",
+      "reviewed_utc": "2026-12-19T05:50:15.342586+00:00",
+      "fixtures_passed_per_platform": 8,
+      "additional_native_tests_per_platform": 5,
+      "revisions": [
+        {
+          "reviewed_source_revision": "c64475a57c27f034e6fee80a9c6e3d68713ccf49",
+          "integrated_revision": "1f082f3c0ac10d5d80d2df0bb31ecfa5a736af01",
+          "identical_changed_files": 1
+        },
+        {
+          "reviewed_source_revision": "bedb35a9cfc33fcd723297c9dc50fccc64fc25e9",
+          "integrated_revision": "799c3246d6549aeb925052d9d49663e7cbfaa1b9",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "ce35efdd03fc4add4a123c681749d06e8b89822d",
+          "integrated_revision": "a64727371ae878a0bd3bf186a0fd04200f197e67",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "03db2c1601ff69e55a0164b6f8bb356d2a1bf970",
+          "integrated_revision": "aa6b0eb16d276e2cab7d7bbced22e616b5d93011",
+          "identical_changed_files": 1
+        }
+      ],
+      "initial_linux_refusal": "Missing prior geographical support receipt. Supplied its exact locked bytes in the isolated Linux replay and verified all eight prior readers.",
+      "checks": {
+        "blocks": 5085,
+        "persons_in_whole_blocks": 285701,
+        "primary_opportunity": {
+          "joint_square": 427,
+          "single": 865
+        },
+        "primary_change": {
+          "joint_square": 8,
+          "single": 10
+        },
+        "stricter_buffer_and_quality": {
+          "joint_square": 8,
+          "single": 8
+        },
+        "advisory_allowed": {
+          "joint_square": 10,
+          "single": 12
+        },
+        "unassigned_changes": 34,
+        "paired_square_only_without_target": 2
+      },
+      "decision": "Blocks indicate measurement support. A transition does not identify the population exposed or any service interruption."
+    },
+    "travel_holdout": {
+      "receipt": "conductor/verification/track-13-20261219/holdout/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "f447b38da91c473dab188912a2c921d9f258fd3dc982176d4581aeea625890c2",
+      "linux_sha256": "f447b38da91c473dab188912a2c921d9f258fd3dc982176d4581aeea625890c2",
+      "public_screen_sha256": "407bd5f6f93b2eb3c6db3c25dedbe96fa2d58d091c4e23d472a2d27becdb649f",
+      "public_screen": "not_admitted",
+      "reviewed_utc": "2026-12-19T05:50:15.342586+00:00",
+      "fixtures_passed_per_platform": 12,
+      "revisions": [
+        {
+          "reviewed_source_revision": "935e007b5b49a71e19e9732d5d9073ee8d814c54",
+          "integrated_revision": "bea24f87a7753cee9cb1c6e5c6993c6d395e812f",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "2da6c69e987dce3b4587fa728051a132d2726a04",
+          "integrated_revision": "21d6b0833f5ef111731cec348fb73d05d414a812",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "8a7d71701fa0a3c508d64d0be31ddf46e9dd61bc",
+          "integrated_revision": "14e19bdd31163d1e7a3c65bf96b7747d0c01124a",
+          "identical_changed_files": 1
+        }
+      ],
+      "fictional_only": {
+        "all_strata_pass": false,
+        "mean_absolute_error_seconds": {
+          "all": [
+            50.0,
+            45.0
+          ],
+          "remote": [
+            47.5,
+            77.5
+          ],
+          "urban": [
+            52.5,
+            12.5
+          ]
+        }
+      },
+      "decision": "Fictional travel only. No empirical score, fit or independent journey evidence."
+    },
+    "economic_support": {
+      "receipt": "conductor/verification/track-11-20261219/economic-support/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "39a6e82d6d1eff28b2ba07f68a02d7ace911ac261907d1a46dc775f6770f33cd",
+      "linux_sha256": "39a6e82d6d1eff28b2ba07f68a02d7ace911ac261907d1a46dc775f6770f33cd",
+      "fictional_both_sha256": "f1f2f0bcfc3fee71eb538e8d7bc9882c597298c340945596ac04e2f4c4d31191",
+      "reviewed_utc": "2026-12-19T05:57:33.053211+00:00",
+      "fixtures_passed_per_platform": 12,
+      "revisions": [
+        {
+          "reviewed_source_revision": "dcfeb7b3be77ac650d665d64371153fea0b9589e",
+          "integrated_revision": "7332b0b30f78ea4c512a9907e1c69ab619bbf004",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "9e7555a51f239b5ba1a90cf766c51c0aec02771c",
+          "integrated_revision": "0bfd365c418209ad321c75a445b0895464a3676e",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "06d239e52aee81f763efedbf63b7a8235ff7a329",
+          "integrated_revision": "d5320bfa3d2c0d109a950fd267aed93a1cbccee7",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "16ab20eda7841a102c1a9484ea0355237bf010fc",
+          "integrated_revision": "14e083eaf19ac08dcbd1b24969ae9c13a3849b6d",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "SQLite full state and regional joins on the second capture by site ID, location, grantee, state and LGA. Match each flagged ID in both Stage 1 views. Retain all funded sites in the denominator.",
+      "state_funded_sites": 258,
+      "state_three_way_matches": 77,
+      "regional_funded_sites": 31,
+      "regional_early_rounds": 19,
+      "regional_three_way_matches": 9,
+      "regional_upgrade_types": {
+        "Lead-acid Battery Upgrade": 6,
+        "Zinc-Bromine Power Upgrade": 3
+      },
+      "independent_sources": false,
+      "economic_status": "not_estimable",
+      "requirements": {
+        "identified_effects": "missing",
+        "resource_quantities": "insufficient",
+        "unit_costs_and_price_year": "insufficient",
+        "perspective_and_horizon": "missing",
+        "discounting": "missing",
+        "outcome_utility_mapping": "missing",
+        "joint_uncertainty": "missing",
+        "reviewed_economic_protocol": "missing"
+      },
+      "withheld": {
+        "incremental_resource_quantities": null,
+        "intervention_unit_cost": null,
+        "incremental_cost": null,
+        "causal_effect": null,
+        "icer": null,
+        "qaly_gain": null,
+        "observed_runtime": null,
+        "incremental_backup_hours": null,
+        "battery_units": null,
+        "local_grant": null
+      },
+      "decision": "Descriptive only. Post-upgrade ratings cannot quantify added power or prices. Keep the fictional joint calculation separate."
+    },
+    "commissioning": {
+      "receipt": "conductor/verification/track-08-20261219/commissioning/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "61fe50a7bfe202fab50c231283a7b78aa3226b8d56c66c3b244a6ac01f25f512",
+      "linux_sha256": "61fe50a7bfe202fab50c231283a7b78aa3226b8d56c66c3b244a6ac01f25f512",
+      "fixtures_passed_per_platform": 11,
+      "reviewed_utc": "2026-12-19T06:10:46.034875+00:00",
+      "decision": "The reported observation and the identity of its transmitter remain separate. No activation date or service area was added."
+    }
+  },
+  "additional_review_utc": "2026-12-19T06:10:46.034875+00:00",
+  "additional_tree_revision": "b75a1f0c908b78144505b37568c4b93cf3ac9154"
+}

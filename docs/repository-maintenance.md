@@ -1,20 +1,50 @@
 # Repository maintenance adoption
 
 Track 15 adopts the applicable deterministic harness and automation from
-`edithatogo/repository-standards`. The current producer from [standards PR #564](https://github.com/edithatogo/repository-standards/pull/564) is pinned to
-[`3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4`](https://github.com/edithatogo/repository-standards/tree/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4).
+`edithatogo/repository-standards`. The reviewed producer candidate is pinned to
+[`fa0459bdd4882524b30e5510ecb757f4cece66cd`](https://github.com/edithatogo/repository-standards/tree/fa0459bdd4882524b30e5510ecb757f4cece66cd).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
+All 12 direct jobs across the five workflows select and verify CPython 3.15.1
+before running scripts. Seven of these jobs come from the managed pair.
+The isolated Digital Equity producer selects CPython 3.15.1 for universal
+health, community standards, privacy, conflict reconciliation and Conductor.
+Inventory and analysis steps also check their private interpreters. Both
+intake tasks that continue after a failed inspection require a successful
+runtime check. An unconditional upload preserves any diagnostics.
+All 12 upload steps, including the six in the generated callers, use the
+reviewed Node 24 action.
+The profile binds the two observed workflow IDs to their updated Git blobs.
+The retry setting and permissions are unchanged.
+
+This pin is specific to the receiving repository. Keep the central runtime
+proposal separate. A successful interpreter check does not certify repository
+health, an active controller, an eligible scan or a scheduled run.
+
 ## Installed components
 
-| Component | Behaviour | Evidence |
-|---|---|---|
-| `make verify` | Executes the existing Rust/contracts, estimator, continuation and automation profiles through one command | Central-schema receipt, source/command manifest, bounded logs and native check receipts |
-| Maintenance source contract | Checks immutable references, producer/schema bindings, allowed permissions, Renovate and tracked local-only material | Source hashes and explicit failure reasons |
-| Central Rust advisory audit | Runs the reusable `rust-audit.yml` against committed `Cargo.lock` with Rust 1.100.1 | Independent hosted advisory result |
-| Central public CI intake | Observes current branch and PR checks and retains failure/hold diagnosis | Bounded JSON artifact, including incomplete/unavailable states |
-| Renovate | Keeps the shared provider and requires review of Conductor and managed workflows | Reviewed dependency PRs and their receiving checks |
+- **Component** `make verify`
+  - **Behaviour** Executes the existing Rust/contracts, estimator, continuation
+    and automation profiles through one command
+  - **Evidence** Central-schema receipt, source/command manifest, bounded logs
+    and native check receipts
+- **Component** Maintenance source contract
+  - **Behaviour** Checks immutable references, producer/schema bindings,
+    allowed permissions, Renovate and tracked local-only material
+  - **Evidence** Source hashes and explicit failure reasons
+- **Component** Central Rust advisory audit
+  - **Behaviour** Runs the reusable `rust-audit.yml` against committed
+    `Cargo.lock` with Rust 1.100.1
+  - **Evidence** Independent hosted advisory result
+- **Component** Central public CI intake
+  - **Behaviour** Observes current branch and PR checks and retains
+    failure/hold diagnosis
+  - **Evidence** Bounded JSON artifact, including incomplete/unavailable states
+- **Component** Renovate
+  - **Behaviour** Keeps the shared provider and requires review of Conductor
+    and managed workflows
+  - **Evidence** Reviewed dependency PRs and their receiving checks
 
 The [verification guide](verification.md) gives provisioning, local commands,
 profile contents, failure semantics and receipt interpretation. Existing
@@ -37,7 +67,8 @@ uses the committed lock and excludes consumer audit-ignore configuration.
 `generate-library-lock: false` prevents a missing lock from being regenerated
 silently. A successful audit describes the advisory database at that run's time.
 
-In Repository maintenance all direct actions and shared workflow references are immutable commit pins.
+In Repository maintenance all direct actions and shared workflow references are
+immutable commit pins.
 Every checkout disables persisted credentials. The default permission there is
 `contents: read`; CI observation adds only `actions: read` and
 `pull-requests: read`. It uses the normal ephemeral GitHub Actions token and
@@ -68,21 +99,34 @@ continuation cursor or promise a complete historical inventory.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/fa0459bdd4882524b30e5510ecb757f4cece66cd/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
 and CI compares both files byte for byte with a fresh rendering. Independent
 contract tests reject duplicate workflow keys.
 
-| Trigger | Work and evidence |
-| --- | --- |
-| PR, merge group and all runs below | Check managed files and the Conductor gitlink, inject three faults in isolated copies of the harness, check privacy, build a lockfile CycloneDX inventory and measure locked Rust coverage. Retain LCOV and a summary of every job result including skips. |
-| Push to main | Send only the measured LCOV artifact to Codecov from a separate OIDC job without a project checkout. Verify provider processing separately. |
-| Push to main, Monday 05:47 Brisbane or manual run on main | Assess PRs, open issues, merge conflicts and inactive branches. Retain reports for review. |
-| Monday 05:47 Brisbane or manual run on main | Run full privacy, universal health, community, ALint, OpenGrep, cargo-deny, Grype, Zizmor and Scorecard checks. Report unresolved policy or licensing failures. Check Conductor readiness. |
-| Issue opened, edited or reopened | Apply matching taxonomy labels with issue write access limited to this job. Only pinned producer code runs. |
-| Contracts or estimator workflow completion | Observe startup failures using the reviewed workflow IDs and file hashes. A change to either workflow requires central review before retry eligibility. |
+Trigger — Work and evidence
+
+- **PR, merge group and all runs below** — Check managed files and the
+  Conductor gitlink, inject three faults in isolated copies of the harness,
+  check privacy, build a lockfile CycloneDX inventory and measure locked Rust
+  coverage. Retain LCOV and a summary of every job result including skips.
+- **Push to main** — Send only the measured LCOV artifact to Codecov from a
+  separate OIDC job without a project checkout. Verify provider processing
+  separately.
+- **Push to main, Monday 05:47 Brisbane or manual run on main** — Assess PRs,
+  open issues, merge conflicts and inactive branches. Retain reports for
+  review.
+- **Monday 05:47 Brisbane or manual run on main** — Run full privacy, universal
+  health, community, ALint, OpenGrep, cargo-deny, Grype, Zizmor and Scorecard
+  checks. Report unresolved policy or licensing failures. Check Conductor
+  readiness.
+- **Issue opened, edited or reopened** — Apply matching taxonomy labels with
+  issue write access limited to this job. Only pinned producer code runs.
+- **Contracts or estimator workflow completion** — Observe startup failures
+  using the reviewed workflow IDs and file hashes. A change to either workflow
+  requires central review before retry eligibility.
 
 Startup recovery requires both central qualification and
 `MAINTENANCE_CI_RETRY_ENABLED`. Both are initially off. The only eligible retry
@@ -91,7 +135,9 @@ An ordinary test failure never qualifies.
 
 [Conductor](../conductor/cycle.json) is disabled for execution. Its plan
 selects the [one maintenance package](../conductor/work-packages.json)
-after the deterministic harness. Distribution remains independently open.
+after the deterministic harness. The recorded Linux x86_64 package passed
+its [distribution checks](../conductor/verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json).
+That evidence only covers the named binary and operating system.
 Execution requires a commissioned isolated runner, persistent checkout and
 state, reviewed configuration and the repository switch. The existing
 integrator retains responsibility for repair, merge and branch cleanup.
@@ -114,6 +160,20 @@ receipt bound to that binary digest and exact checkout commit. Research source
 assets, derived analytical tables and local native runtime inventories are
 outside these uploads.
 
+## Historical Markdown
+
+The [scope review](../conductor/verification/continuation-20261219/markdown-review.json)
+identified 78 historical files to preserve. Ten already passed formatting.
+For the other 68, the [inventory](../.github/health-immutable-markdown.json)
+binds each path to the SHA-256 of its reviewed bytes. The consumer checks
+the declaration and each file. The shared action also checks the Git index.
+A change fails the check and requires a fresh review.
+
+Only Markdown formatting uses this inventory. Spelling and offline links
+still include the retained files. All active guides and plans stay in scope.
+The three links into Conductor use its pinned source because the health
+checkout leaves submodules uninitialised.
+
 ## Boundaries and remaining gates
 
 The maintenance source checker is a narrow contract, not a complete YAML or
@@ -127,13 +187,54 @@ Full GDAL/PROJ/DuckDB/OSRM acceptance remains with the
 commands. Software checks do not renew native qualification or establish
 scientific acceptance, redistribution rights or clinical validity.
 
-The repository-wide code licence is undecided. The central community check can
-report that gap. Review the [account defaults](https://github.com/edithatogo/.github)
+Project-owned code is [Apache-2.0](../LICENSE). Data, reports and third-party
+components retain separate terms. Review the [account defaults](https://github.com/edithatogo/.github)
 and their effective inheritance separately.
-No licence, CODEOWNERS approval requirement or second dependency bot is added.
+No CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
 this work does not change repository protections.
+
+## Producer follow-up on 19 December 2026
+
+The [runtime comparison](../conductor/verification/followup-20261219/runtime.json)
+checks 23 files across the five shared components. Only the Linux health
+installer changed in that set. It installs checksum-pinned actionlint
+1.17.1. The 22 diagnostics in the earlier review are resolved. Both
+platforms rejected changes to four caller identity properties and one
+runner label. The only active benchmark job validates fixtures.
+
+The Cargo inventory and Grype composite actions each create and invoke
+a private interpreter inside one step. The
+[hosted decision](https://github.com/edithatogo/repository-standards/runs/155727919164)
+cleared both earlier path findings. The generator reproduced both
+managed callers exactly. Replacing the producer revision with the
+previous pin reproduces all four earlier consumer files byte for byte.
+
+At [main 10f3ef6](https://github.com/edithatogo/digitalequity/commit/10f3ef60c17d29121ef3a1ff04900a8edbd071ec),
+the [receiving check](../conductor/verification/followup-20261219/receiving.json)
+still found the older producer, a missing local licence, no required
+contexts and no scheduled runs. The candidate health check reported
+3,025 Markdown issues on that checkout. The separately verified Rust
+report matched 38 measured files and 28,227 line states. The successful
+patch status does not establish a project status.
+
+## Earlier qualification on 19 December 2026
+
+The [runtime record](../conductor/verification/continuation-20261219/shared-runtime.json)
+connects the exact producer files to the generated consumer workflows.
+The Linux health replay and both community checks used the feature
+revision at bdca4ce. Public defaults supplied six controls. The licence
+and README were local. The two automatic push workflows verified the
+software package and numerical checks. Their results do not cover the
+scheduled jobs.
+
+At the receiving revision de285f6 the licence was missing, Markdown
+failed and the [coverage mapping](../conductor/verification/continuation-20261219/receiving-codecov.json)
+passed. The branch reported no effective rules or required contexts.
+The next receiving review must compare the exact installed files,
+defaults and read-only checks with that head. Record natural schedule
+results separately. The two schedules use Sunday 19:23 and 19:47 UTC.
 
 ## Historical receiving evidence
 
