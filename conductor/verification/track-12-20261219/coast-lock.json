@@ -1,0 +1,567 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "protocol_sha256": "cfed63138e6e36e0ef3a995c047add42386c020afe4e698e7d7a271903d476ef",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "copyright",
+      "path": "qld-terms.html",
+      "url": "https://www.qld.gov.au/legal/copyright/",
+      "bytes": 183865,
+      "sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73",
+      "attribution": "© The State of Queensland",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Terms referenced directly by all three statements. Only State text used, excluding third-party content, protected marks and imagery.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "service_terms",
+      "path": "coast-info.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/info/iteminfo?f=json",
+      "bytes": 2900,
+      "sha256": "c4d6d7f67add15ee8ef1325a2c9b2179e2c28322940dd3ed609fde9c1ee8fbd4",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Explicit service licence and attribution",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "service",
+      "path": "coast-service.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer?f=json",
+      "bytes": 10450,
+      "sha256": "343dc4e3cf0117996052f5864d334c2cb7126a0b409b64c878cb330b36448021",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Exact layer names and service identifiers",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue",
+      "path": "storm-tide-queensland-series.json",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=storm-tide-queensland-series",
+      "bytes": 8393,
+      "sha256": "6832a34f945a34e27ae62687477daab35bb8640871570a0b6bd92b059f62ae49",
+      "attribution": "© State of Queensland, Environment, Tourism, Science and Innovation",
+      "reference_period": "Catalogue metadata modified 2025-05-27",
+      "native_support": "Queensland CKAN series, metadata only",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue_detail",
+      "path": "coast-catalogue.xml",
+      "url": "https://qldspatial.information.qld.gov.au/catalogueadmin/rest/document?id=%7B268A8896-465C-429F-8936-FBB7EE8DCB1F%7D",
+      "bytes": 25141,
+      "sha256": "a3dddd9a81ba8b97ece59ecc625d78108f7bc8c13621e623ec009d44238af567",
+      "attribution": "© State of Queensland 2025",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Resolution and terrain modelling caveats from catalogue resource",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "about",
+      "path": "coast-about.html",
+      "url": "https://www.qld.gov.au/environment/coasts-waterways/plans/hazards/about",
+      "bytes": 189233,
+      "sha256": "ba11d9619d88ea9b8eabc1eb9219012acfed570f94c7572e7e5528b2396a49d4",
+      "attribution": "© The State of Queensland",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Current map guidance including depth threshold language. No inference of exact service edition.",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "request",
+      "path": "coast-request.html",
+      "url": "https://www.qld.gov.au/environment/coasts-waterways/plans/hazards/request",
+      "bytes": 189477,
+      "sha256": "22f3f577b4642edb3c648f251bd3396842215b57c237aa9eede98be552c63912",
+      "attribution": "© The State of Queensland",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Current map guidance including depth threshold language. No inference of exact service edition.",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "layer_11",
+      "path": "coast-11.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11?f=json",
+      "bytes": 4232,
+      "sha256": "562bb8d54090593cf3ce71dc44af5052dcf4c364bed973b05f6ce428c3ce5ae6",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Map layer metadata with GDA94 source CRS",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ids_11",
+      "path": "coast-gda-ids-11.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 367,
+      "sha256": "0036bc14c9fdfc4078894a693b1e3f9df0a1273cfe0ada0022ca106d20ace5f2",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "GDA94 spatial query object IDs",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "count_11",
+      "path": "coast-count-11.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnCountOnly=true",
+      "bytes": 12,
+      "sha256": "b927e904adc07ad6f0b8a5c7e7d68922f65ed1841a9fd5a64e019b32c90401c9",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent spatial count query",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "wgs84_11",
+      "path": "coast-ids-11.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 367,
+      "sha256": "0036bc14c9fdfc4078894a693b1e3f9df0a1273cfe0ada0022ca106d20ace5f2",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Same numeric bounds supplied in WGS84, object ID comparison only",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_11_0",
+      "path": "coast-probe-11-0.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.675%2C-17.025&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_11_1",
+      "path": "coast-probe-11-1.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.775%2C-16.975&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 51,
+      "sha256": "758f6c14a81ef82662f4b6d705b8cc051c130edcbc1fb5aac4800fef81c570c3",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_11_2",
+      "path": "coast-probe-11-2.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.725%2C-16.875&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 51,
+      "sha256": "ca2f3871fd05c37bc594271af9328aeae1a1da677df0440d1b8948ef9bfa9d42",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_11_3",
+      "path": "coast-probe-11-3.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.825%2C-16.825&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_11_0",
+      "path": "coast-page-11-0.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/11/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=0&resultRecordCount=500",
+      "bytes": 4404983,
+      "sha256": "f619668a676f432a41e40ce8e1599af27cef9ff3510de2ac7d673069a81e1066",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "layer_12",
+      "path": "coast-12.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12?f=json",
+      "bytes": 4235,
+      "sha256": "3d33352ffbacae7f3f397870b907e6b3d9b78e61a24f4ef5408f7de739f5fb05",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Map layer metadata with GDA94 source CRS",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ids_12",
+      "path": "coast-gda-ids-12.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 24147,
+      "sha256": "fc7d027ec609c1a7c2861f1850cf30381b00898394a5b983b4c44987b19dade1",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "GDA94 spatial query object IDs",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "count_12",
+      "path": "coast-count-12.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnCountOnly=true",
+      "bytes": 14,
+      "sha256": "f697f14b2260705750db52381f08fe62a7209f908c4ba8d2e5b206d3a49d17e1",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent spatial count query",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "wgs84_12",
+      "path": "coast-ids-12.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4326&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 24140,
+      "sha256": "be1415c0d11e20ff59ddf901e2b42271b2fbdf81e01f5065c0c2c96be591455e",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Same numeric bounds supplied in WGS84, object ID comparison only",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_12_0",
+      "path": "coast-probe-12-0.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.675%2C-17.025&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_12_1",
+      "path": "coast-probe-12-1.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.775%2C-16.975&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_12_2",
+      "path": "coast-probe-12-2.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.725%2C-16.875&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "probe_12_3",
+      "path": "coast-probe-12-3.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.825%2C-16.825&geometryType=esriGeometryPoint&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent native point query, GDA94",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_0",
+      "path": "coast-page-12-0.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=0&resultRecordCount=500",
+      "bytes": 1073279,
+      "sha256": "1ac003495ec3f18c97d0bed34404ae139b50cb0c949ffb78880e7fddc480db42",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_500",
+      "path": "coast-page-12-500.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=500&resultRecordCount=500",
+      "bytes": 1067420,
+      "sha256": "b588e654a57cbd08f42c9a747e7746055bfea399c920f2bb6dd3e2f92099bfd2",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_1000",
+      "path": "coast-page-12-1000.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=1000&resultRecordCount=500",
+      "bytes": 1706161,
+      "sha256": "7b9fd0efe1259f2c1fd45286386f984cf1e05586cb5d8e897ce19c070690ca6b",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_1500",
+      "path": "coast-page-12-1500.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=1500&resultRecordCount=500",
+      "bytes": 917501,
+      "sha256": "4124cdf47c19804e776d3352497cc822304a7b8cf9cad5121ed1721b1bf63e4a",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_2000",
+      "path": "coast-page-12-2000.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=2000&resultRecordCount=500",
+      "bytes": 1727966,
+      "sha256": "191df0855b30faf99a0ea1083bff1d8240a3b6913e1ba876f3cf51aa80c800e1",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_2500",
+      "path": "coast-page-12-2500.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=2500&resultRecordCount=500",
+      "bytes": 854375,
+      "sha256": "f50175c6749cd94cf98e81b6ad74773b6b7140a11c52e38339aa3e5eb438de49",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "page_12_3000",
+      "path": "coast-page-12-3000.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/12/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnGeometry=true&outFields=objectid&outSR=4283&orderByFields=objectid&resultOffset=3000&resultRecordCount=500",
+      "bytes": 997764,
+      "sha256": "b262d24c63a6d5d3b25f31a78dbcc59ed7a6f54634a3f7d4b3b4dfa1edf890e3",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022 and © Queensland Government (Department of Environment and Science), 2018",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "ArcGIS polygon rings and identifiers, GDA94, full intersecting features",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "layer_13",
+      "path": "coast-13.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/13?f=json",
+      "bytes": 3929,
+      "sha256": "a7f0334b6aefe27de44236333e06541dcd3de82d4ea8180a86941f27a934a458",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Map layer metadata with GDA94 source CRS",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ids_13",
+      "path": "coast-gda-ids-13.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/13/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnIdsOnly=true",
+      "bytes": 49,
+      "sha256": "8b3c6001f3eaae9ca5a2e7a13513ce33c6e9d51bf7fd1346c4da2c821f924d41",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "GDA94 spatial query object IDs",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "count_13",
+      "path": "coast-count-13.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/CoastalManagement/MapServer/13/query?f=json&where=1%3D1&geometry=145.65%2C-17.05%2C145.85%2C-16.8&geometryType=esriGeometryEnvelope&inSR=4283&spatialRel=esriSpatialRelIntersects&returnCountOnly=true",
+      "bytes": 11,
+      "sha256": "618de7d9f46f3f697d827a1b6d84974760d5deda62e4e592adaa3c646602a94c",
+      "attribution": "© State of Queensland (State Development, Infrastructure, Local Government and Planning) 2022",
+      "reference_period": "Accessed 2026-12-19. Exact scenario edition unresolved.",
+      "native_support": "Independent spatial count query",
+      "rights": {
+        "license": "CC-BY-4.0 for State material, excluding third-party content and marks",
+        "terms_source_id": "service_terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}
