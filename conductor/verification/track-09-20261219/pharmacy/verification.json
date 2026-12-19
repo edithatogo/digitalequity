@@ -1,0 +1,82 @@
+{
+  "scope": "TRACK-09 PR 3, public aggregate pharmacy approvals, local consistency only",
+  "reviewed_utc": "2026-12-19",
+  "reviewed_commit": "4b23a70592a56646688ab6f10c2e070f1dc21706",
+  "source_lock_sha256": "a036a2814276ac40246fb067bd27d2080ddaf05a7d10fbbd9291ad3750690b70",
+  "code_sha256": {
+    "tools/pharmacy_approvals.py": "2b4bc8b9571cca912442a7b8d775a6469a1a721af94127578bac7a03c0e8c742",
+    "tests/test_pharmacy_approvals.py": "22ac0d831415dc12ae282b4aa9082f4ce5adeebed924a258411289f54e65fb88",
+    "tests/verify_pharmacy_approvals.py": "ac67cd2e1fdd74eb18f6bd3f21d0630ade39623785deaa996b203b94dfac905c",
+    "tools/rogs_gp.py": "42a1259f1eab4542ebedc043e2a5590d806278aa38a3e3b86159e59d574ec0ea",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tests/verify_rogs_gp.py": "a6cbb2aefb4c642ca5e7f3f6aa18d31592ec96defb876e81876a235b37814a69"
+  },
+  "runtime": {
+    "CPython": "3.15.1",
+    "openpyxl": "3.1.5"
+  },
+  "inputs": "SRC contains the eight retained public originals at paths in source-lock.json. Preserve the unaltered personal PBS reference and its notices. OUT must be a fresh external filename.",
+  "commands": [
+    "test \"$(.venv/bin/python --version)\" = \"Python 3.15.1\" || exit 1",
+    ".venv/bin/python -I -B tests/test_pharmacy_approvals.py",
+    ".venv/bin/python -I -B tests/test_health_atlas_readiness.py",
+    ".venv/bin/python -I -B tests/test_rogs_gp.py",
+    ".venv/bin/python -I -B tools/pharmacy_approvals.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+    ".venv/bin/python -I -B tests/verify_pharmacy_approvals.py --offline --source-root \"$SRC\" --report \"$OUT\""
+  ],
+  "focused_tests_passed": {
+    "pharmacy": 10,
+    "atlas": 12,
+    "rogs_gp": 6
+  },
+  "report": {
+    "fresh_runs": 2,
+    "identical_sha256": "551d57678777043efdddd02ae2c44976eaaa25343ba5b31f140a68ea4597b369",
+    "independent_xml_replays": 2
+  },
+  "refusals": {
+    "both_readers": {
+      "same_length_synthetic_replacements": 8,
+      "workbook_symlinks": 2
+    },
+    "adapter": {
+      "existing_output_unchanged": 1
+    },
+    "verifier": {
+      "report_symlink": 1,
+      "same_length_edits": [
+        "independence",
+        "unresolved jurisdiction",
+        "MMM edition",
+        "admission"
+      ]
+    },
+    "original_digests_unchanged": true
+  },
+  "bounded_review": {
+    "basis": "Pharmacy cells only at 30 June. The personal PBS reference stays separate from the candidate. No count, rate, location record or provider list is exported.",
+    "cross_checks": "2026 RoGS 10A.17 and 10A.18 matched at all 162 broad cells including structural markers for 2017–25. All 36 MM 2–7 subtotal checks passed for 2022–25. Use disjoint components or their subtotal once. Preserve ACT numeric zeros and structural absence separately.",
+    "2025": "All eight jurisdictions including Queensland and the published national total agreed with the PBS Table 13 community pharmacy column. Both publications concern the same approvals system. Separate readers and publications do not establish an independent inventory.",
+    "2017": "Jurisdiction totals from the original 2018 RoGS 10A.17 and the 2026 retrospective tables agree for Queensland. NSW and Victoria disagree despite equal national totals. Retain both editions. Original PhARIA groupings cannot be translated to MMM. Review external territory treatment separately.",
+    "geography": "Hold 2017 stratification. Tasmania has a positive MM 1 entry at 10A.17 R359 and 10A.18 R55 despite footnote (b). The 2026 edition specifies MMM 2019 to 2024 and MMM 2023 for 2025. No regional trend or FNQ inference.",
+    "independent_state_check": "No eligible independent Queensland approval series identified. A historical Queensland Health disclosure warns against using its state field for PBS status. Current business licensing has transitional deadlines. Neither validates the federal approval count.",
+    "discovery_links": [
+      "https://www.health.qld.gov.au/__data/assets/pdf_file/0038/999911/dohdl2021002.pdf#page=1",
+      "https://www.pboc.qld.gov.au/licences/when-to-apply-for-a-licence",
+      "https://www.health.gov.au/resources/foi-disclosure-log/foi-26-2832-section-90-approved-pharmacies-2014-2025"
+    ],
+    "fixes": "The first replay exceeded the bounded workbook reader limit on a report imprint. The existing streaming verifier now checks both imprints. All parsed workbook buffers are checked again. Review also added explicit tests for the 2017 contradiction, mislabelled summary years, supplier class, reordering and historical subtotal drift."
+  },
+  "decision": {
+    "status": "blocked",
+    "all_six_facility_gates": "insufficient",
+    "independent_inventory": false,
+    "licensed_premises": null,
+    "service_capacity": null,
+    "source_admitted": false,
+    "native_qualification": false,
+    "release_authorised": false
+  }
+}
