@@ -34,6 +34,8 @@ receipt. A catalogue entry alone is insufficient.
 - `MTDG_WUJAL_SERIES`
 - `ACCC_MIR_DATA`
 - `QLD_CADASTRE_HISTORY`
+- `QLD_MBSP_2016_ESTIMATES`
+- `QLD_MBSP_2017_DELIVERY`
 
 ## Functional requirements
 

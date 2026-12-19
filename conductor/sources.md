@@ -2748,3 +2748,22 @@ no verified Far North Queensland cohort here.
 
 Product names do not establish actual past departure and arrival times or a
 held-out journey history.
+
+## QLD_MBSP_2016_ESTIMATES — Mobile coverage and site selection
+
+[Estimates, answers 8 and 20](https://documents.parliament.qld.gov.au/com/ETISBC-EC83/RN1655P201-E1FC/04-qton-26July2016E.pdf)
+[Evidence](./verification/followup-20261219/queensland-selection.json)
+
+Costs, anticipated coverage and contributions influenced the shortlist.
+The 1,793 registered places in Queensland cannot define the untreated
+population. The Round 1 count of sites on air lacks a site-level key.
+
+## QLD_MBSP_2017_DELIVERY — Mobile rollout status by project type
+
+[Answer 1192, part b](https://documents.parliament.qld.gov.au/tableoffice/questionsanswers/2017/1192-2017.pdf)
+[Evidence](./verification/followup-20261219/queensland-selection.json)
+
+The August 2017 list separates tower delivery from small cells.
+Neither answer links the named locations to individual service starts.
+The indexed text was readable. Both direct file requests returned HTTP
+504, so neither PDF enters the analysis.

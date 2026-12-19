@@ -136,6 +136,29 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(packet["host_outputs"]["09/gp-billing"]["independent_reader_sha256"],
                          docs["09/gp-billing"]["support_review"]["reader_stdout_sha256"])
 
+    def test_state_delivery_counts_identify_neither_switch_on_nor_comparison_sites(self):
+        path = BASE / "verification/followup-20261219/queensland-selection.json"
+        evidence = json.loads(path.read_bytes())
+        early, later = evidence["answers"]
+        self.assertEqual([a["id"] for a in evidence["answers"]],
+                         ["QLD_MBSP_2016_ESTIMATES", "QLD_MBSP_2017_DELIVERY"])
+        self.assertEqual((early["nominations"], early["june_2016_round_one_on_air"]), (1793, 15))
+        self.assertEqual(later["reported_deliveries"], {
+            "round_one_towers": 35, "round_one_4g_small_cells": 32, "round_two_towers": 3,
+        })
+        self.assertEqual(later["as_at"], "2017-08-25")
+        for item in evidence["answers"]:
+            self.assertIsNone(item["file_sha256"])
+            self.assertEqual(item["direct_download_status"], 504)
+            self.assertFalse(item["analysis_input"])
+            self.assertEqual(item["verification"], "indexed_public_text_only")
+        self.assertEqual(evidence["excluded"], dict.fromkeys((
+            "first_service_date", "new_starts_between_reports", "nominations_as_controls",
+            "local_cost", "regional_site_assignment",
+        )))
+        self.assertFalse(evidence["authorises_release"])
+        self.check_files(BASE.parent, evidence["prior_checks"])
+
     def test_independent_challenges_do_not_promote_reported_counts(self):
         folder = BASE / "verification/followup-20261219"
         packet = json.loads((folder / "public-checks.json").read_bytes())

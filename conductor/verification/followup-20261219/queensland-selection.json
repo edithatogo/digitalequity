@@ -1,0 +1,53 @@
+{
+  "checked_utc": "2026-12-19T09:13:18Z",
+  "scope": "Reference check of two public answers following the award and cost reviews. The dates refer to the reported snapshots, not publication. No PDF bytes verified. No copy or right of reuse inferred.",
+  "answers": [
+    {
+      "id": "QLD_MBSP_2016_ESTIMATES",
+      "publisher": "Queensland Parliament",
+      "url": "https://documents.parliament.qld.gov.au/com/ETISBC-EC83/RN1655P201-E1FC/04-qton-26July2016E.pdf",
+      "locator": "2016 pre-hearing answers 8 and 20",
+      "verification": "indexed_public_text_only",
+      "direct_download_status": 504,
+      "requested_utc": "2026-12-19T09:11:35Z",
+      "file_sha256": null,
+      "analysis_input": false,
+      "nominations": 1793,
+      "june_2016_round_one_on_air": 15,
+      "as_at": "2016-06-30",
+      "selection": "Question 8 considers anticipated coverage, cost and co-funding. Councils and operators helped select the shortlist from nominated locations. The number of locations does not measure viable projects or establish overlap.",
+      "unit": "Question 20 describes 68 funded towers across 45 councils and reports 15 sites on air by the end of June. It provides no identity key for that subtotal."
+    },
+    {
+      "id": "QLD_MBSP_2017_DELIVERY",
+      "publisher": "Queensland Parliament",
+      "url": "https://documents.parliament.qld.gov.au/tableoffice/questionsanswers/2017/1192-2017.pdf",
+      "locator": "Question on Notice 1192, answer (b), as at 25 August 2017",
+      "verification": "indexed_public_text_only",
+      "direct_download_status": 504,
+      "requested_utc": "2026-12-19T09:07:33Z",
+      "file_sha256": null,
+      "analysis_input": false,
+      "as_at": "2017-08-25",
+      "reported_deliveries": {
+        "round_one_towers": 35,
+        "round_one_4g_small_cells": 32,
+        "round_two_towers": 3
+      },
+      "comparison": "The Round 1 list includes Forsayth, Speewah and Long Pocket. The first two do not establish an alias for the historical survey spellings. The last is outside the regional selection. No survey response is reassigned."
+    }
+  ],
+  "review": "Different units, different status definitions and no longitudinal identity key. Subtracting the earlier on-air subtotal from the later delivered-tower count would not measure new starts. Nominations can share a tower and selection factors may also predict outcomes. Never code an unmatched location as untreated.",
+  "prior_checks": {
+    "conductor/verification/track-08-20261219/award-history/verification.json": "2934f6dc6223700ae06d45e5d53eb04eff51cbb84db4054a89eeb1fb47d74d82",
+    "conductor/verification/track-11-20261219/funding-audit/verification.json": "9a6aeb7db1c88448eae99fbe00e704b0d74167050b3683d8b1126921fb50c1eb"
+  },
+  "excluded": {
+    "first_service_date": null,
+    "new_starts_between_reports": null,
+    "nominations_as_controls": null,
+    "local_cost": null,
+    "regional_site_assignment": null
+  },
+  "authorises_release": false
+}

@@ -467,7 +467,9 @@
         "QLD_LOCALITY_NAMES",
         "MTDG_WUJAL_SERIES",
         "ACCC_MIR_DATA",
-        "QLD_CADASTRE_HISTORY"
+        "QLD_CADASTRE_HISTORY",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "depends_on": [
         "TRACK-00",
@@ -594,7 +596,9 @@
         "MBSP_ACTIVATION_RECORDS",
         "INFRA_MNHP",
         "MBSP_EVALUATION",
-        "INFRA_MBSP_PROGRAMME"
+        "INFRA_MBSP_PROGRAMME",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "depends_on": [
         "TRACK-08",
@@ -1763,7 +1767,9 @@
         "TCICA_CONNECTIVITY",
         "QLD_LOCALITY_NAMES",
         "ACCC_MIR_DATA",
-        "QLD_CADASTRE_HISTORY"
+        "QLD_CADASTRE_HISTORY",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
@@ -2030,7 +2036,9 @@
         "AIHW_MBS_LOCAL",
         "MBSP_ACTIVATION_RECORDS",
         "MBSP_EVALUATION",
-        "INFRA_MBSP_PROGRAMME"
+        "INFRA_MBSP_PROGRAMME",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",

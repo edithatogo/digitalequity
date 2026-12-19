@@ -4397,6 +4397,78 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "QLD_MBSP_2016_ESTIMATES",
+      "title": "Queensland estimates on mobile coverage and site selection",
+      "url": "https://documents.parliament.qld.gov.au/com/ETISBC-EC83/RN1655P201-E1FC/04-qton-26July2016E.pdf",
+      "access": "Indexed public text only. Direct file read returned HTTP 504.",
+      "license": "Reference check only. No file reuse or redistribution decision.",
+      "cadence": "2016 pre-hearing answers 8 and 20",
+      "spatial_unit": "Queensland administrative reporting",
+      "limitations": "Nominated locations are not a register of untreated towers. The statewide count does not identify on-air stations, local awards or resource costs.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check programme selection and the denominator of the Round 1 status report.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-08",
+        "TRACK-11"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08",
+            "TRACK-11"
+          ],
+          "slices": [
+            "TRACK-08-PR-2",
+            "TRACK-11-PR-2"
+          ],
+          "use": "Check programme selection and the denominator of the Round 1 status report.",
+          "limitations": "Nominated locations are not a register of untreated towers. The statewide count does not identify on-air stations, local awards or resource costs.",
+          "evidence_sha256": {
+            "verification/followup-20261219/queensland-selection.json": "f20fbc32e56c2fc566f0ab80234b87cfc07716194d394348929cafa74bcf76e8"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_MBSP_2017_DELIVERY",
+      "title": "Queensland mobile rollout status by project type",
+      "url": "https://documents.parliament.qld.gov.au/tableoffice/questionsanswers/2017/1192-2017.pdf",
+      "access": "Indexed public text only. Direct file read returned HTTP 504.",
+      "license": "Reference check only. No file reuse or redistribution decision.",
+      "cadence": "Question on Notice 1192, answer (b), as at 25 August 2017",
+      "spatial_unit": "Queensland administrative reporting",
+      "limitations": "Delivery is attributed to operator advice. The answer supplies no first public service dates, asset links or coverage for the survey observations.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check the reported mix of delivered projects and compare location spellings with the survey.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-08",
+        "TRACK-11"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08",
+            "TRACK-11"
+          ],
+          "slices": [
+            "TRACK-08-PR-2",
+            "TRACK-11-PR-2"
+          ],
+          "use": "Check the reported mix of delivered projects and compare location spellings with the survey.",
+          "limitations": "Delivery is attributed to operator advice. The answer supplies no first public service dates, asset links or coverage for the survey observations.",
+          "evidence_sha256": {
+            "verification/followup-20261219/queensland-selection.json": "f20fbc32e56c2fc566f0ab80234b87cfc07716194d394348929cafa74bcf76e8"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -4808,7 +4880,9 @@
         "MTDG_WUJAL_SERIES",
         "ACCC_MIR_DATA",
         "INFRA_MBSP_PROGRAMME",
-        "QLD_CADASTRE_HISTORY"
+        "QLD_CADASTRE_HISTORY",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "TRACK-09": [
         "SRC-G06-PHIDU",
@@ -4830,7 +4904,9 @@
         "MBSP_ACTIVATION_RECORDS",
         "INFRA_MNHP",
         "MBSP_EVALUATION",
-        "INFRA_MBSP_PROGRAMME"
+        "INFRA_MBSP_PROGRAMME",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "TRACK-12": [
         "QLD_JASPER_RECOVERY",
@@ -4911,7 +4987,9 @@
       "DESRAIL_DEPOSITS",
       "QLD_SEGMENT_STUDY",
       "UNSW_NATURALISTIC_DRIVING",
-      "TRANSLINK_CNS_PRODUCTS"
+      "TRANSLINK_CNS_PRODUCTS",
+      "QLD_MBSP_2016_ESTIMATES",
+      "QLD_MBSP_2017_DELIVERY"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }
