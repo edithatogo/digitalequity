@@ -19,7 +19,8 @@
     "METHOD-G06-SA",
     "INFRA_MBSP_LAYER",
     "SRC-G06-AIHW-PPH",
-    "AIHW_MBS_LOCAL"
+    "AIHW_MBS_LOCAL",
+    "AIHW_HWE_108"
   ],
   "follow_on_ids": [
     "T06-F01",

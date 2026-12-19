@@ -454,7 +454,10 @@
         "TELSTRA_OUTAGE_REGISTER",
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
-        "FNQROC_MOBILE_2019"
+        "FNQROC_MOBILE_2019",
+        "INFRA_FOI_24_436",
+        "INFRA_FOI_24_258",
+        "QLD_JASPER_RECOVERY"
       ],
       "depends_on": [
         "TRACK-00",
@@ -491,7 +494,11 @@
         "NHWDS",
         "NHWDS_LICENSE",
         "OSM_ROADS",
-        "NHSD_FHIR"
+        "NHSD_FHIR",
+        "SRC-G06-PHIDU",
+        "PC_ROGS_GP_2026",
+        "ABS_PATIENT_EXPERIENCES_2024_25",
+        "QLD_SCHOOL_PRIMARY_CARE"
       ],
       "depends_on": [
         "TRACK-02",
@@ -564,7 +571,8 @@
         "METHOD-G06-SA",
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
-        "AIHW_MBS_LOCAL"
+        "AIHW_MBS_LOCAL",
+        "AIHW_HWE_108"
       ],
       "depends_on": [
         "TRACK-08",
@@ -607,7 +615,12 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "QLD_JASPER_RECOVERY",
+        "QLD_HYDRO_ARCHIVE",
+        "CEMS_GFM_3_1",
+        "QLD_TRAFFIC_CENSUS",
+        "QLD_JASPER_HIGHWAY"
       ],
       "depends_on": [
         "TRACK-03",
@@ -650,7 +663,10 @@
         "SRC-G05-ITU2109",
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
-        "OSRM_LOCAL"
+        "OSRM_LOCAL",
+        "BITRE_HEAVY_SPEEDS",
+        "TMR_CAIRNS_2014",
+        "TMR_CAIRNS_2022"
       ],
       "depends_on": [
         "TRACK-01",
@@ -1696,7 +1712,9 @@
         "TELSTRA_OUTAGE_REGISTER",
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
-        "FNQROC_MOBILE_2019"
+        "FNQROC_MOBILE_2019",
+        "INFRA_FOI_24_436",
+        "INFRA_FOI_24_258"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
@@ -1720,7 +1738,8 @@
         "TELSTRA_OUTAGE_REGISTER",
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
-        "FNQROC_MOBILE_2019"
+        "FNQROC_MOBILE_2019",
+        "QLD_JASPER_RECOVERY"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
@@ -1802,7 +1821,11 @@
         "NHWDS",
         "NHWDS_LICENSE",
         "OSM_ROADS",
-        "NHSD_FHIR"
+        "NHSD_FHIR",
+        "SRC-G06-PHIDU",
+        "PC_ROGS_GP_2026",
+        "ABS_PATIENT_EXPERIENCES_2024_25",
+        "QLD_SCHOOL_PRIMARY_CARE"
       ],
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
@@ -1955,7 +1978,8 @@
         "METHOD-G06-SA",
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
-        "AIHW_MBS_LOCAL"
+        "AIHW_MBS_LOCAL",
+        "AIHW_HWE_108"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
@@ -1985,7 +2009,9 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "QLD_HYDRO_ARCHIVE",
+        "CEMS_GFM_3_1"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
@@ -2011,7 +2037,10 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "QLD_JASPER_RECOVERY",
+        "QLD_TRAFFIC_CENSUS",
+        "QLD_JASPER_HIGHWAY"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
@@ -2090,7 +2119,10 @@
         "SRC-G05-ITU2109",
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
-        "OSRM_LOCAL"
+        "OSRM_LOCAL",
+        "BITRE_HEAVY_SPEEDS",
+        "TMR_CAIRNS_2014",
+        "TMR_CAIRNS_2022"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
@@ -2114,7 +2146,8 @@
         "SRC-G05-ITU2109",
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
-        "OSRM_LOCAL"
+        "OSRM_LOCAL",
+        "BITRE_HEAVY_SPEEDS"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",

@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Observed disaster and emergency resilience extension",
   "repositories": [
     "."
@@ -25,7 +25,12 @@
     "BITRE_ARDD",
     "OPTUS_OUTAGE_REGISTER",
     "INFRA_MNHP",
-    "QLD_EMERGENCY_FACILITIES"
+    "QLD_EMERGENCY_FACILITIES",
+    "QLD_JASPER_RECOVERY",
+    "QLD_HYDRO_ARCHIVE",
+    "CEMS_GFM_3_1",
+    "QLD_TRAFFIC_CENSUS",
+    "QLD_JASPER_HIGHWAY"
   ],
   "follow_on_ids": [
     "T03: vehicle-km denominators and corridor sensitivity",

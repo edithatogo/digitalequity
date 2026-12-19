@@ -107,6 +107,37 @@ class PublicReceiptTests(unittest.TestCase):
                     self.check_files(path.parent, original["artifact_sha256"])
                 self.check_files(BASE.parent, inputs)
 
+    def test_continuation_source_entries_reach_the_right_work_package(self):
+        all_sources = json.loads((BASE / "sources.json").read_bytes())
+        rows = {s["id"]: s for s in all_sources["sources"]}
+        self.assertEqual(len(rows), len(all_sources["sources"]))
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        tracks = {item["id"]: item for item in plan["tracks"]}
+        slices = {item["id"]: item for item in plan["pull_request_slices"]}
+        updates = all_sources["continuation_20261219"]
+        self.assertTrue(updates["public_inputs_only"])
+        self.assertFalse(updates["authorises_release"])
+        self.assertEqual(set(updates["source_ids_by_track"]),
+                         {"TRACK-08", "TRACK-09", "TRACK-11", "TRACK-12", "TRACK-13"})
+        for name, source_ids in updates["source_ids_by_track"].items():
+            track = tracks[name]
+            owner = json.loads((BASE / track["plan_path"]).with_name("metadata.json").read_bytes())
+            self.assertEqual(owner["source_dependencies"], track["source_ids"])
+            spec = (BASE / track["spec_path"]).read_text()
+            for code in source_ids:
+                with self.subTest(track=name, source=code):
+                    self.assertIn(code, track["source_ids"])
+                    self.assertIn(f"`{code}`", spec)
+                    self.assertIn(name, rows[code]["track_ids"])
+                    entry, = [item for item in rows[code]["continuation_updates"]
+                              if item.get("reviewed_date") == "2026-12-19" and name in item["track_ids"]]
+                    self.check_files(BASE, entry["evidence_sha256"])
+                    self.assertFalse(entry["authorises_release"])
+                    applicable = [part for part in entry["slices"] if slices[part]["track_id"] == name]
+                    self.assertTrue(applicable)
+                    for part in applicable:
+                        self.assertIn(code, slices[part]["source_ids"])
+
     def test_native_replays_bind_the_code_and_preserve_missing_evidence(self):
         folder = BASE / "verification"
         ledger = json.loads((folder / "continuation-20261219/native-replays.json").read_bytes())

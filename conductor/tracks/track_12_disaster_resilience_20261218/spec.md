@@ -29,6 +29,11 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `OPTUS_OUTAGE_REGISTER`
 - `INFRA_MNHP`
 - `QLD_EMERGENCY_FACILITIES`
+- `QLD_JASPER_RECOVERY`
+- `QLD_HYDRO_ARCHIVE`
+- `CEMS_GFM_3_1`
+- `QLD_TRAFFIC_CENSUS`
+- `QLD_JASPER_HIGHWAY`
 
 ## Functional requirements
 

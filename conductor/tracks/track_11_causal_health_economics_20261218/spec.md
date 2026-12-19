@@ -20,6 +20,7 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `INFRA_MBSP_LAYER`
 - `SRC-G06-AIHW-PPH`
 - `AIHW_MBS_LOCAL`
+- `AIHW_HWE_108`
 
 [HWE 108](../../verification/track-11-20261219/README.md) provides
 descriptive inpatient spending in 2023–24 Australian dollars. A local

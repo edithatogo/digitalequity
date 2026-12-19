@@ -24,6 +24,10 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `NHWDS_LICENSE`
 - `OSM_ROADS`
 - `NHSD_FHIR`
+- `SRC-G06-PHIDU`
+- `PC_ROGS_GP_2026`
+- `ABS_PATIENT_EXPERIENCES_2024_25`
+- `QLD_SCHOOL_PRIMARY_CARE`
 
 ## Functional requirements
 

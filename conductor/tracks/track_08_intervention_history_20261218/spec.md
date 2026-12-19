@@ -22,6 +22,9 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `ACMA_OUTAGE_REGISTER_RULES`
 
 - `FNQROC_MOBILE_2019`
+- `INFRA_FOI_24_436`
+- `INFRA_FOI_24_258`
+- `QLD_JASPER_RECOVERY`
 
 ## Functional requirements
 

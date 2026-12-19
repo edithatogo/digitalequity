@@ -1,10 +1,12 @@
 # Source register
 
-**104 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+**118 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
 
-Historical source-entry qualifications and receipts remain unchanged. The dated
-18 December continuation below records the later descriptive work separately;
-it does not turn an earlier bounded native import into a national native admission.
+Historical qualifications and acquisition totals keep their original scope.
+The [19 December review](#public-source-checks-on-19-december-2026)
+adds public references and revisits earlier entries. The
+[machine-readable register](./sources.json) binds each review to the
+applicable work package and the exact evidence files.
 
 Track 02 adds **20 acquired original data objects** and **two prepared analytical derivatives**, counted separately:
 
@@ -1498,3 +1500,167 @@ Primary source: [Reviewed repository-standards Rust audit workflow at immutable 
 - **Verification:** Exact rust-audit.yml source and workflow_call interface inspected through GitHub; local adoption contract and immutable references verified.
 - **Pinned revision:** `eb9b548fa1f286c3c68d1962dfcd64d78dfedb75`; reviewed `.github/workflows/rust-audit.yml` Git blob `060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459`.
 - **Evidence:** [Local adoption](./verification/continuation-20261218/maintenance/adoption-verification.json) and [source contract](./verification/continuation-20261218/maintenance/source-contract.json).
+
+## Public source checks on 19 December 2026
+
+The register distinguishes working references from original input files.
+An additional reference does not establish a new sample, a licence for
+redistribution or an effect estimate. Read the scoped decisions alongside
+the [contracts and code checks](./verification/continuation-20261219/evidence-review.json)
+and [native replays](./verification/continuation-20261219/native-replays.json).
+
+The [programme review](./verification/track-08-20261219/README.md)
+revisits the funded inventory, FNQROC account and carrier search terms.
+The [health atlas review](./verification/track-09-20261219/README.md)
+compares professional registrations and activity. The
+[hospital study](./verification/track-11-20261219/README.md)
+keeps inconsistent series separate. The
+[storm-tide check](./verification/track-12-20261219/README.md)
+uses the projected classes solely for sensitivity checks.
+
+The earlier automation entry records the first Rust audit pin. The
+[maintenance manifest](../.github/repository-standards.json)
+gives the current producer. Project-owned code now uses Apache-2.0.
+Each external source retains its own terms.
+
+## INFRA_FOI_24_436 — Commonwealth disclosure 24-436
+
+[Publisher](https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf)
+· [Verification](./verification/track-08-20261219/execution.json)
+
+Check schedules and changes against historical claims. A variation or
+scheduled date cannot establish operation.
+
+Local document review only. Third-party material excluded.
+
+## INFRA_FOI_24_258 — Commonwealth disclosure 24-258
+
+[Publisher](https://www.infrastructure.gov.au/sites/default/files/documents/foi24-258-documents-for-publication-on-disclosure-log.pdf)
+· [Verification](./verification/track-08-20261219/execution.json)
+
+Check schedules and changes against historical claims. A variation or
+scheduled date cannot establish operation.
+
+Local document review only. Third-party material excluded.
+
+## PC_ROGS_GP_2026 — Report on Government Services, sections 10 and 2
+
+[Publisher](https://assets.pc.gov.au/2026-01/rogs-2026-parte-section10-primary-and-community-health-data-tables_0.xlsx?VersionId=dhbsbDjTKGQMTdhUt6hXYhyRTwePk28I)
+· [Verification](./verification/track-09-20261219/qualification.json)
+
+Check GP rate intervals against their matching population edition. Retain the
+regional and state denominators separately. FTE does not measure appointments.
+
+CC BY 4.0 compilation, subject to third-party exclusions.
+
+## ABS_PATIENT_EXPERIENCES_2024_25 — ABS Patient Experiences, tables 26.1 and 26.2
+
+[Publisher](https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25/DC9_PEX_2425_THS_T25_to_26.xlsx)
+· [Verification](./verification/track-09-20261219/qualification.json)
+
+Check telehealth estimates, precision and group population bases. Self-report
+and uncertainty flags cannot establish facility capacity.
+
+CC BY 4.0 for the identified ABS aggregates.
+
+## QLD_SCHOOL_PRIMARY_CARE — Queensland school primary care programmes and school sites
+
+[Publisher](https://education.qld.gov.au/students/student-health-safety-wellbeing/primary-healthcare-services-in-schools)
+· [Verification](./verification/track-09-20261219/schools/execution.json)
+
+Test programme membership and candidate campus identity. Four campus
+identities remain disputed. No GP count, point assignment or verified
+capacity.
+
+CC BY 4.0 subject to the exclusions in the separate review.
+
+## AIHW_HWE_108 — AIHW cost of potentially preventable hospitalisations
+
+[Publisher](https://www.aihw.gov.au/getContentAsset/cbb14877-45bf-431e-8ed9-de527cbb0b56/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-108-Data-tables-Cost-of-potentially-preventable-hospitalisations-in-Australia-2014-15-to-2023-24.xlsx)
+· [Verification](./verification/track-11-20261219/execution.json)
+
+Check scopes and observed inpatient expenditure cells. Suppressed counts
+remain unknown. No marginal local cost, intervention quantity or utility.
+
+AIHW terms and third-party exclusions as catalogued. Local audit only.
+
+## QLD_JASPER_RECOVERY — Queensland Reconstruction Authority recovery plan
+
+[Publisher](https://www.qra.qld.gov.au/sites/default/files/2025-02/2023-24_State_Recovery_and_Resilience_Plan.pdf)
+· [Verification](./verification/track-12-20261219/restoration/qualification.json)
+
+Distinguish customers, households, homes and mobile users. Count the same
+draft once. Network or generation supply is distinct from permanent repair.
+Mobile recovery time unknown.
+
+CC BY 4.0 State text only, with listed exclusions.
+
+## QLD_HYDRO_ARCHIVE — Queensland hydrology archive
+
+[Publisher](https://www.data.qld.gov.au/api/3/action/package_show?id=hydrology-archive-data)
+· [Verification](./verification/track-12-20261219/jasper_stage.json)
+
+Check paired gauge-height windows and quality sensitivity. Station maxima and
+published event accounts cannot be exchanged.
+
+CC BY 4.0 with listed exclusions.
+
+## CEMS_GFM_3_1 — Copernicus Emergency Management Service Global Flood Monitoring
+
+[Publisher](https://stac.eodc.eu/api/v1/collections/GFM)
+· [Verification](./verification/track-12-20261219/jasper_gfm.json)
+
+Pair 20 metre classifications after exclusions and likelihood checks.
+Discordant pixels remain unknown. The rectangular selection includes water.
+
+Copernicus GFM open access with CEMS acknowledgement.
+
+## QLD_TRAFFIC_CENSUS — Queensland state-declared road traffic census
+
+[Publisher](https://www.data.qld.gov.au/api/3/action/package_show?id=traffic-census-for-the-queensland-state-declared-road-network)
+· [Verification](./verification/track-12-20261219/fnq_traffic.json)
+
+Verify road identities, section support and annual denominators. Annual
+traffic does not identify vehicles affected by the closure.
+
+CC BY 4.0 with listed exclusions.
+
+## QLD_JASPER_HIGHWAY — Queensland Captain Cook Highway notices
+
+[Publisher](https://statements.qld.gov.au/statements/99398)
+· [Verification](./verification/track-12-20261219/fnq_traffic.json)
+
+Separate closure reports, forecasts and confirmed reopening. Named endpoints
+do not support precise chainage or travel loss.
+
+CC BY 4.0 State text only with listed exceptions.
+
+## BITRE_HEAVY_SPEEDS — BITRE heavy-vehicle speed profiles
+
+[Publisher](https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/4b5c5452ce2c4ff692874a2db65ad27e?f=json)
+· [Verification](./verification/track-13-20261219/bitre/weekday-exclusion.json)
+
+Reconcile hourly and monthly support and the excluded weekday request.
+Repeated aggregates cannot supply independent observed trips.
+
+BITRE CC BY 4.0 and OpenStreetMap ODbL 1.0 separately.
+
+## TMR_CAIRNS_2014 — Household Travel Survey—Cairns Region 2014
+
+[Publisher](https://www.data.qld.gov.au/dataset/2014-cairns-region-household-travel-survey/resource/024265f2-669d-460b-9372-21c6b35bd52b)
+· [Verification](./verification/track-13-20261219/cairns-surveys.json)
+
+Check schema, counts and survey support only. No individual records extracted
+for calibration. Diaries lack independent instrumented reference journeys.
+
+[Source terms](https://creativecommons.org/licenses/by/3.0/au/)
+
+## TMR_CAIRNS_2022 — Cairns Household Travel Survey - 2022-23
+
+[Publisher](https://www.data.qld.gov.au/dataset/queensland-household-travel-survey-series/resource/ce9952b1-6eb2-46c1-94a5-dda2d144ebbe)
+· [Verification](./verification/track-13-20261219/cairns-surveys.json)
+
+Check schema, counts and survey support only. No individual records extracted
+for calibration. Diaries lack independent instrumented reference journeys.
+
+[Source terms](https://creativecommons.org/licenses/by/4.0/)

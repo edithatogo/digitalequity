@@ -23,6 +23,9 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `SRC-G05-ELVIS`
 - `SRC-G05-OSM-BUILDINGS`
 - `OSRM_LOCAL`
+- `BITRE_HEAVY_SPEEDS`
+- `TMR_CAIRNS_2014`
+- `TMR_CAIRNS_2022`
 
 ## Functional requirements
 
