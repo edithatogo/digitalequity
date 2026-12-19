@@ -7,3 +7,4 @@
 - [Prior timing and outage review](../../verification/track-08-20261218/README.md)
 - [19 December source checks](../../verification/track-08-20261219/README.md)
 - [Integration and review checks](../../verification/continuation-20261219/evidence-review.json)
+- [Jasper recovery evidence](../../verification/track-12-20261219/restoration/README.md)

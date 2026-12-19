@@ -597,8 +597,8 @@
       "id": "TRACK-12",
       "conductor_track_id": "track_12_disaster_resilience_20261218",
       "title": "Observed disaster and emergency resilience extension",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "blocked",
+      "metadata_status": "blocked",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "pr_ids": [
@@ -1745,7 +1745,8 @@
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
       "verification": "verification/track-08-20261218/",
-      "acceptance_note": "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
+      "acceptance_note": "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview.",
+      "supplementary_verification": "verification/track-12-20261219/restoration/qualification.json"
     },
     {
       "id": "TRACK-09-PR-1",
@@ -1831,7 +1832,8 @@
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
       "verification": "verification/track-09-20261218/",
-      "acceptance_note": "Preparation gate implemented and focused tests passed; no new source release or native admission. Complete facility inventories, workforce denominators, modality-specific utilisation, PHIDU and further outcomes remain evidence-blocked."
+      "acceptance_note": "Confirmed candidate releases for urgent care, GP workload, registrations, telehealth and school programmes. Capacity, premises and full workforce and service coverage remain incomplete.",
+      "supplementary_verification": "verification/track-09-20261219/"
     },
     {
       "id": "TRACK-10-PR-1",
@@ -1991,7 +1993,7 @@
       "id": "TRACK-12-PR-1",
       "track_id": "TRACK-12",
       "title": "Hazard extension",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [],
       "track_dependencies": [
         "TRACK-03",
@@ -2016,8 +2018,8 @@
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": "verification/continuation-20261218/hazards/",
-      "acceptance_note": "Two readers agree on one final DEA scene. Event and baseline windows, land and island support and regional exposure remain unqualified."
+      "verification": "verification/track-12-20261219/",
+      "acceptance_note": "The paired river and radar windows and a separate projected coastal scenario passed native checks on both replay platforms. This slice covers hazard observations and scenario support only."
     },
     {
       "id": "TRACK-12-PR-2",
@@ -2045,8 +2047,8 @@
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Complete permitted outage/closure histories, compatible asset identity, observation coverage, restoration and power/backhaul topology are not available. A provider webpage preview does not qualify validation."
+      "verification": "verification/track-12-20261219/restoration/",
+      "acceptance_note": "A named highway closure and aggregate electricity supply milestone are documented. Precise road segments, service incidents, topology and mobile recovery intervals remain unknown."
     },
     {
       "id": "TRACK-12-PR-3",
@@ -2127,8 +2129,8 @@
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated."
+      "verification": "verification/track-13-20261219/",
+      "acceptance_note": "BITRE profiles use overlapping road identifiers. Cairns survey diaries lack eligible instrumented journeys. No mobile pair, fit or validated score admitted."
     },
     {
       "id": "TRACK-13-PR-3",

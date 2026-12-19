@@ -57,5 +57,7 @@
   "verification_directory": "verification/continuation-20261218/health/",
   "preparation_evidence": "verification/track-09-20261218/",
   "source_review": "verification/track-09-20261219/",
-  "integration_review": "verification/continuation-20261219/evidence-review.json"
+  "integration_review": "verification/continuation-20261219/evidence-review.json",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "school_review": "verification/track-09-20261219/schools/execution.json"
 }

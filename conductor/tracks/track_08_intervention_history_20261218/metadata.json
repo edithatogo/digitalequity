@@ -54,5 +54,7 @@
   ],
   "verification_directory": "verification/track-08-20261218/",
   "source_review": "verification/track-08-20261219/",
-  "integration_review": "verification/continuation-20261219/evidence-review.json"
+  "integration_review": "verification/continuation-20261219/evidence-review.json",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "jasper_review": "verification/track-12-20261219/restoration/qualification.json"
 }

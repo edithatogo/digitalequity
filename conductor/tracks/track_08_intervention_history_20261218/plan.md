@@ -93,3 +93,12 @@ Keep open. The announcement and programme table come from one operator. Neither 
   network identity and asset observation support before validation.
 
 [Independent review and revision mapping](../../verification/continuation-20261219/evidence-review.json)
+
+### Jasper restoration review on 19 December 2026
+
+- [x] Verify the [recovery draft and both reader modes](../../verification/track-12-20261219/restoration/review.md).
+  The [receipt](../../verification/track-12-20261219/restoration/qualification.json)
+  keeps peak users, households and electricity customers separate.
+- [!] Up to 30,000 mobile users offline is an aggregate bound. PR-3
+  needs linked providers, assets, event intervals and observation coverage.
+  An electricity supply milestone cannot date mobile recovery.

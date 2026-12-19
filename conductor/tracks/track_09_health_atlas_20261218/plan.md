@@ -87,3 +87,19 @@ Keep open for durable premises identifiers, service dates, capability, other fac
   and permitted use remain prerequisites for service estimates.
 
 [Independent review and revision mapping](../../verification/continuation-20261219/evidence-review.json)
+
+### School programmes on 19 December 2026
+
+- [x] Reproduce both lists and compare the roster with the five site layers.
+  The [programme review](../../verification/track-09-20261219/schools/README.md)
+  retains 66 candidate centres and four campus holds. Five of seven
+  Far North Queensland education region listings have one candidate.
+- [x] Correct two independent review findings at `c181082`. Bind every
+  campus disposition and its candidate codes. Verify the separate
+  programme and site rights review before passing the local reuse check.
+  The [receipt](../../verification/track-09-20261219/schools/execution.json)
+  retains the previous edition. Thirteen school tests and 17 refusal
+  checks passed. The integrated output digest matches the reviewed report.
+- [!] Nine entries specify a nurse practitioner. Provider type for 61
+  remains unknown. No site point is a verified clinic location. Full
+  GP and pharmacy coverage, staffing and appointments remain unverified.

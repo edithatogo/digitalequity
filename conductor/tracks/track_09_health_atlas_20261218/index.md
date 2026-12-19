@@ -6,3 +6,4 @@
 - [Master registry](../../tracks.md)
 - [19 December source checks](../../verification/track-09-20261219/README.md)
 - [Integration and review checks](../../verification/continuation-20261219/evidence-review.json)
+- [School programmes](../../verification/track-09-20261219/schools/README.md)

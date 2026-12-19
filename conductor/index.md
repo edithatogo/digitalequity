@@ -132,3 +132,12 @@ The [Track 06 formal review](../docs/reviews/track-06-archive-review.md), [revie
 The [current registry](./tracks.md) and [machine-readable dependency plan](./architecture-plan.json) define Tracks 07–15 with explicit sources, acceptance criteria and inherited follow-ons. National descriptive work is independent of causal identification; empirical effect and economic estimates remain evidence-gated.
 
 The [current findings](../docs/continuation-20261218.md), [health methods](../docs/health-descriptive.md), [regional profile replay](../docs/regional-equity.md) and [telecom history](../docs/intervention-history.md) document executed regional and national work. [Study readiness](./verification/continuation-20261218/readiness/execution.json) retains null causal/economic estimates. Final source, output and independent-review receipts are under [continuation verification](./verification/continuation-20261218/).
+
+## Public evidence continuation, 19 December 2026
+
+The [source register](./sources.md#public-source-checks-on-19-december-2026)
+links the editions to their uses. See the
+[integration review](./verification/continuation-20261219/evidence-review.json)
+and [native replays](./verification/continuation-20261219/native-replays.json)
+for the current software evidence. The [queue](./stacked-prs.md)
+keeps completed work separate from unavailable observations and live runs.

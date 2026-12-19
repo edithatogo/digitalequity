@@ -4,3 +4,6 @@
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
 - [Master registry](../../tracks.md)
+- [Paired hazard and road checks](../../verification/track-12-20261219/README.md)
+- [Jasper recovery draft](../../verification/track-12-20261219/restoration/README.md)
+- [Integration checks](../../verification/continuation-20261219/native-replays.json)

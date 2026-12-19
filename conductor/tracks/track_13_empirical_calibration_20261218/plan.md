@@ -76,3 +76,12 @@ Close the protocol slice only. Keep calibration and validation blocked for relev
 - [!] Neither source provides an eligible trip packet. No qualifying
   mobile pair, trained model or independent validation was obtained.
   PR-2 and PR-3 retain scenario-only results and null validated scores.
+
+### Integration review on 19 December 2026
+
+- [x] Verify the [excluded weekday queries](../../verification/track-13-20261219/bitre/weekday-exclusion.json)
+  separately from the released profiles. No weekday observations entered
+  the comparison. Both platforms reproduced the source and output hashes.
+- [!] The two travel surveys and the speed profiles do not meet the
+  [calibration protocol](../../../docs/calibration-protocol.md). Leave the
+  validation score unknown until a separate holdout is eligible.

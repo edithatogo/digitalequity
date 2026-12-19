@@ -2,7 +2,7 @@
   "track_id": "track_12_disaster_resilience_20261218",
   "display_id": "TRACK-12",
   "type": "feature",
-  "status": "in_progress",
+  "status": "blocked",
   "created_at": "2026-12-18",
   "updated_at": "2026-12-19",
   "description": "Observed disaster and emergency resilience extension",
@@ -50,19 +50,20 @@
     "Raster nodata, all-water areas, islands and zero population have explicit handling.",
     "Emergency capability is source-backed; no operational dispatch or emergency-call guarantees."
   ],
-  "active_slices": [
+  "active_slices": [],
+  "completed_slices": [
     "TRACK-12-PR-1"
   ],
-  "completed_slices": [],
   "blocked_slices": [
     "TRACK-12-PR-2",
     "TRACK-12-PR-3"
   ],
   "remaining_work": [
-    "Extend the single-scene DEA water check to reviewed event and baseline windows, additional hazards, land and island overlays and conserved population support. Regional exposure remains unqualified.",
-    "Complete permitted outage/closure histories, compatible asset identity, observation coverage, restoration and power/backhaul topology are not available. A provider webpage preview does not qualify validation.",
-    "Existing exposure/scenario workflows remain accepted. Empirical reliability/person-hours and corridor denominators require the sources above and compatible facilities/population support."
+    "PR-2 needs dated closure segments, compatible asset or incident identities, observation coverage, provider recovery intervals and power or backhaul evidence.",
+    "PR-3 needs supported land, island, population and travel denominators. Empirical service continuity requires the PR-2 observations."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",
-  "public_receipt": "verification/continuation-20261218/hazards/qualification.json"
+  "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "supplementary_evidence": "verification/track-12-20261219/"
 }

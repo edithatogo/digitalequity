@@ -96,7 +96,7 @@ Authorised on 18 December 2026. Tracks 07, 08 and 09 are independent initial wor
 | TRACK-11-PR-1 | Readiness and design | TRACK-08, TRACK-09, TRACK-10 | completed; [bounded acceptance](./tracks/track_11_causal_health_economics_20261218/plan.md) |
 | TRACK-11-PR-2 | Causal study | TRACK-11-PR-1 | blocked; [bounded acceptance](./tracks/track_11_causal_health_economics_20261218/plan.md) |
 | TRACK-11-PR-3 | Health economics | TRACK-11-PR-2 | blocked; [bounded acceptance](./tracks/track_11_causal_health_economics_20261218/plan.md) |
-| TRACK-12-PR-1 | Hazard extension | TRACK-03, TRACK-04, TRACK-07, TRACK-08, TRACK-09 | in_progress; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
+| TRACK-12-PR-1 | Hazard extension | TRACK-03, TRACK-04, TRACK-07, TRACK-08, TRACK-09 | completed; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
 | TRACK-12-PR-2 | Empirical validation | TRACK-12-PR-1 | blocked; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
 | TRACK-12-PR-3 | Regional resilience | TRACK-12-PR-2 | blocked; [bounded acceptance](./tracks/track_12_disaster_resilience_20261218/plan.md) |
 | TRACK-13-PR-1 | Evidence protocol | TRACK-01, TRACK-02, TRACK-03, TRACK-05, TRACK-07, TRACK-09 | completed; [bounded acceptance](./tracks/track_13_empirical_calibration_20261218/plan.md) |

@@ -11,13 +11,32 @@ Admit additional openly reusable flood/hazard products with extent, CRS, tempora
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
 - [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
-- [~] Extend event and baseline support beyond the single-scene check.
-- [ ] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Extend event and baseline support beyond the single-scene check.
+- [x] Independently review, apply verified fixes and reconcile registry/receipts.
 
 
 ### Current acceptance — 18 December 2026
 
 **In progress.** One final DEA Landsat scene spanning the Cairns selection rectangle passed offline source and native raster checks. Two readers agreed on the complete quality partition. The [scope and replay](../../verification/continuation-20261218/hazards/README.md) and [receipt](../../verification/continuation-20261218/hazards/qualification.json) cover this scene only. A single water observation cannot establish an event, regional exposure or service disruption. Additional products, event and baseline windows, land and island support, population conservation and scientific review remain open.
+
+### Hazard slice accepted on 19 December 2026
+
+**PR-1 is complete for hazard support.** The
+[paired checks](../../verification/track-12-20261219/README.md)
+use gauging stations and a separate radar product in fixed event and
+comparison windows. Twelve of 21 stations met the primary screen. Allowing
+fair quality raised this to 16. Retain the disagreements with published
+gauge accounts. Radar classifications at 189,980 centres supported both
+windows. Of these, 6,614 changed from no detection to detection.
+The selection includes sea. Its counts measure product classifications.
+
+The projected storm-tide scenario is separate from the event observations.
+Review exposed a self-crossing ring that a signed-area check could miss.
+The topology fix at `4eb8e05` refused the constructed cases and accepted
+all 3,511 real features without repair. The
+[native replays](../../verification/continuation-20261219/native-replays.json)
+agree on both platforms. Land, island and population support belong to
+PR-3. The earlier Landsat and control limitations still apply.
 
 ## TRACK-12-PR-2 — Empirical validation
 
@@ -64,3 +83,17 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 The [Jasper check](../../verification/continuation-20261218/hazards/jasper/qualification.json) passed 13 unit and two native tests after 31 failing subcases and one error. No matching Landsat water scenes covered the selected rainfall dates. Two readers agreed across six later rasters. Each of three control pairs had zero shared usable cells out of 654,718 centres.
 
 Keep open for observable event and baseline support and remaining hazard products. Missing imagery cannot establish a dry site, an outage or a resilience effect. The Bureau chronology was readable online but direct retrieval returned 403.
+
+### Integration review on 19 December 2026
+
+- [x] Preserve the 27 km named closure, the reopening forecast and the
+  confirmed reopening as distinct records. The [source review](../../verification/track-12-20261219/review.md)
+  prevents annual road volumes from becoming traffic lost.
+- [x] Check the [QRA draft](../../verification/track-12-20261219/restoration/README.md)
+  once across its two addresses. Correct the comparison window label
+  and enforce alternate reader diagnostics at `357adad`.
+- [!] PR-2 lacks a continuous, matched incident and restoration series.
+  Aggregate electricity supply by 24 December may include generation.
+  Mobile service restoration and permanent repairs remain unknown.
+- [!] PR-3 cannot assign lost person-hours or reliability from the
+  observed milestones, gauge maxima or radar classifications.

@@ -57,5 +57,6 @@
     "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
   ],
   "verification_directory": "verification/continuation-20261218/calibration/",
-  "supplementary_evidence": "verification/track-13-20261219/"
+  "supplementary_evidence": "verification/track-13-20261219/",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json"
 }
