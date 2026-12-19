@@ -23,8 +23,9 @@ class CostEvidence(unittest.TestCase):
         self.assertEqual(row["per_bed_day_aud"], "4.00")
         self.assertEqual(row["source_row"], 3)
         self.assertEqual(row["expenditure_aud"], "32.01")
-        self.assertEqual(costs.select_cost("Table 1", 3, cost(spending=32.009))["per_episode_aud"],
-                         "16.00")
+        rounded = costs.select_cost("Table 1", 3, cost(spending=32.009))
+        self.assertEqual(rounded["expenditure_aud"], "32.01")
+        self.assertEqual(rounded["per_episode_aud"], "16.00")
 
     def test_suppression_and_zero_remain_distinct(self):
         row = costs.select_cost("Table 1", 3, cost("np"))
@@ -139,7 +140,9 @@ class HistoricalEvidence(unittest.TestCase):
         self.assertEqual(result["small_links"], 1)
         self.assertEqual(result["multiple_inbound"], 1)
         self.assertEqual(result["multiple_outbound"], 1)
-        for bad in (links[1:], links + links[:1], [pair("30601", "30601", "NaN", "0")] + links[1:]):
+        for bad in (links[1:], links + links[:1], links[:-2],
+                    [pair("30601", "30601", "NaN", "0")] + links[1:],
+                    [pair("30601", "30601", "wrong", "0")] + links[1:]):
             with self.assertRaises(ValueError):
                 pph.correspondence(bad)
 

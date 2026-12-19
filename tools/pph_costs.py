@@ -57,9 +57,12 @@ def select_cost(table, ordinal, row):
         raise ValueError("fewer bed days than episodes despite the same-day counting rule")
     # No reverse-engineering an omitted count from a rounded length of stay,
     # other jurisdictions, categories, deprivation or remoteness bands.
+    # Report all currency to cents. Divide the original value independently
+    # for each ratio rather than dividing the rounded display total.
+    display = "np" if spending == "np" else _average(spending, 1)
     return {"source_table": table, "source_row": ordinal, "year": year, "scope": scope,
             "category": category, "episodes": episodes, "bed_days": days,
-            "expenditure_aud": spending, "per_episode_aud": _average(spending, episodes),
+            "expenditure_aud": display, "per_episode_aud": _average(spending, episodes),
             "per_bed_day_aud": _average(spending, days)}
 
 

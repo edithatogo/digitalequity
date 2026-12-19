@@ -3,7 +3,7 @@
 
 from collections import Counter
 import csv
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
 import io
 from itertools import product
 import re
@@ -164,7 +164,10 @@ def correspondence(rows):
         src, old_label, dst, new_label, ratio, quality, overall, flag = row
         if src not in FNQ and dst not in FNQ:
             continue
-        weight = Decimal(ratio)
+        try:
+            weight = Decimal(ratio)
+        except InvalidOperation as error:
+            raise ValueError("invalid area correspondence weight") from error
         if ((src, dst) in links or not weight.is_finite() or not 0 < weight <= 1
                 or old_label != FNQ.get(src, old_label) or new_label != FNQ.get(dst, new_label)
                 or flag not in {"0", "1"} or quality != "Good" or overall != "Good"):
@@ -174,6 +177,10 @@ def correspondence(rows):
     incoming = Counter(dst for _, dst in links)
     if any((c, c) not in links for c in FNQ):
         raise ValueError("missing same-code source or destination")
+    # For these six source codes the published decimal weights sum exactly
+    # to one. Dropping even the below-minimum-size split breaks this invariant.
+    if any(sum(w for (src, _), (w, _) in links.items() if src == c) != 1 for c in FNQ):
+        raise ValueError("incomplete FNQ correspondence weights")
     return {"one_to_one_unit_weight": sum(outgoing[c] == incoming[c] == 1 and
                                          links[c, c] == (Decimal(1), "0") for c in FNQ),
             "multiple_outbound": sum(outgoing[c] > 1 for c in FNQ),
