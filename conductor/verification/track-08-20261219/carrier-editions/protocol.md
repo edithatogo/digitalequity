@@ -37,3 +37,13 @@ edition with the same identifier disagrees spatially with a later match.
   co-location nor an announcement identifies first retail service. Do not
   change treatment, controls, outcomes, coverage or inference. Withhold
   maps, coordinates, row extracts and original assets from version control.
+
+## Secondary rounding diagnostic
+
+After inspecting the Optus series and the 2021 Telstra linkage, the latter
+file showed 8,707 of 10,766 rows with four latitude and three longitude
+decimal places. For same-carrier, same-round identifiers already anchored
+by a strict match elsewhere, count discrepant 2021 Telstra records also
+consistent with this coarser representation. Use decimal half-even on the
+programme values and require exact equality with the published numbers.
+Do not extend matches, assert a rounding process or move timing bounds.
