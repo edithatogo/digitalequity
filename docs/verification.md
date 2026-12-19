@@ -103,6 +103,34 @@ Software verification does not acquire or publish research datasets, renew
 native-platform qualification, establish causal identification or select a code
 licence. Those requirements stay with their existing tracks and receipts.
 
+### Optional hazard and travel replay
+
+The regional [hazard checks](../conductor/verification/track-12-20261219/README.md)
+and [speed checks](../conductor/verification/track-13-20261219/bitre/README.md)
+replay retained public sources separately from routine CI. Use a fresh
+repo-local CPython 3.15.1 environment with wheel-only installs. The
+examples use a new directory beneath the ignored .venv directory and
+uv without automatic Python downloads. Leave any existing environment
+and active jobs unchanged.
+
+```sh
+uv venv --no-python-downloads --python .venv/bin/python .venv/hazards-3151
+export READER="$PWD/.venv/hazards-3151/bin/python"
+test "$("$READER" --version)" = "Python 3.15.1" || exit 1
+uv pip install --python "$READER" --only-binary :all: --require-hashes \
+  -r requirements-description.txt -r requirements-hazards.txt
+uv pip check --python "$READER"
+export PROJ_NETWORK=OFF OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+```
+
+Set INPUTS to an external directory of the exact public releases in the
+source locks. Use "$READER" for the native tests and offline tools. The
+gauge check also needs /dev/fd and Deflate64 in /usr/bin/unzip. A zero
+exit establishes only the selected replay. Compare each saved standard
+output with the corresponding output SHA-256 before relying on it. The
+database schema audit for the [Cairns diaries](calibration-protocol.md)
+has a separate MDB Tools dependency and does not require a GIS library.
+
 ## Updating the producer
 
 The producer pin and schema digest are in
