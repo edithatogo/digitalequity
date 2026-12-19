@@ -94,6 +94,7 @@ def compare(row, exclusive):
         "completed": None if row.completed is None else admits(options, row.completed),
         "any_integer": options is not None,
         "wider_funded": admits(wider, row.funded),
+        "wider_integer_range": list(wider) if wider is not None else None,
         "conditional_tax_factor": overlap(total, tuple(v * Fraction(11, 10) for v in millions(exclusive))),
     }
 

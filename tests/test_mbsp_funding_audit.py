@@ -54,6 +54,14 @@ class DisplayPrecisionTests(unittest.TestCase):
         pending = audit.Funding("Round 7", 4, None, "1.0", 250000, "0.30", "0.10")
         self.assertIsNone(audit.compare(pending, "0.9")["completed"])
 
+    def test_wider_interval_can_admit_a_different_count_or_none(self):
+        row = audit.Funding("Round 2", 5, 3, "1.0", 270000, "0.30", "0.10")
+        result = audit.compare(row, "0.9")
+        self.assertEqual(result["wider_integer_range"], [4, 4])
+        self.assertFalse(result["wider_funded"])
+        self.assertIsNone(audit.compare(row._replace(average=600000), "0.9")["wider_integer_range"])
+        self.assertEqual(audit.compare(row._replace(average=50000), "0.9")["wider_integer_range"], [18, 22])
+
     def test_weighted_solutions_require_complete_matching_count(self):
         row = audit.Funding("Round 3", 4, None, "1.0", 250000, "0.30", "0.10")
         sequence = ["Macrocell", "Macrocell (4G upgrade)", "Macro cell", "Small cell"]
@@ -177,6 +185,16 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--sources"]:
             self.assertTrue(all(v["conditional_tax_factor"] for v in rounds.values()))
             self.assertEqual(sum(x["completed"] is False for x in rounds.values()), 6)
             self.assertEqual(sum(x["completed"] is None for x in rounds.values()), 2)
+
+        def test_wider_alternatives_exclude_the_observed_denominators(self):
+            for group, published, alternative in (("Round 3", 102, 103), ("Round 5", 182, 181)):
+                with self.subTest(group=group):
+                    result = self.result["round_checks"][group]
+                    self.assertFalse(result["any_integer"])
+                    self.assertFalse(result["wider_funded"])
+                    low, high = result["wider_integer_range"]
+                    self.assertEqual((low, high), (alternative, alternative))
+                    self.assertFalse(low <= published <= high)
 
         def test_no_icer_from_awards(self):
             study = self.result["study"]

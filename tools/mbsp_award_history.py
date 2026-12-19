@@ -349,9 +349,20 @@ def anchor(rows, point):
     return candidates[0].number
 
 
+CAPE_YEARS = range(2021, 2027)
+
+
 def pair_summary(pairs, optus, priority):
+    """Each carrier pair represents one distinct, reviewed inventory year."""
+    pairs = tuple(pairs)
     numbers = set()
-    for a, b in pairs:
+    years = set()
+    for year, a, b in pairs:
+        require(
+            type(year) is int and year in CAPE_YEARS and year not in years,
+            "invalid or repeated carrier year",
+        )
+        years.add(year)
         require(
             a
             and b
@@ -365,10 +376,10 @@ def pair_summary(pairs, optus, priority):
         numbers.add(a.number)
     require(len(numbers) == 1, "identifier changed")
     return {
-        "years_with_both_carriers": len(pairs),
-        "different_positions": sum(a.position != b.position for a, b in pairs),
-        "both_at_optus_programme_position": sum(a.position == b.position == optus for a, b in pairs),
-        "telstra_at_priority_programme_position": sum(b.position == priority for a, b in pairs),
+        "years_with_both_carriers": len(years),
+        "different_positions": sum(a.position != b.position for _, a, b in pairs),
+        "both_at_optus_programme_position": sum(a.position == b.position == optus for _, a, b in pairs),
+        "telstra_at_priority_programme_position": sum(b.position == priority for _, a, b in pairs),
         "first_public_service": None,
         "independence_established": False,
     }
@@ -413,13 +424,18 @@ def cape_check(directory, before, after, state):
         all(number not in edition(c, 2020).ids for c in carrier.CARRIERS), "earlier identifier needs review"
     )
     pairs = []
-    for year in range(2021, 2027):
+    for year in CAPE_YEARS:
         optus = reference if year == 2022 else edition("Optus", year)
         telstra = edition("Telstra", year)
-        pairs.append((optus.ids.get(number), telstra.ids.get(number)))
+        require(optus.year == telstra.year == year, "mismatched carrier years")
+        pairs.append((year, optus.ids.get(number), telstra.ids.get(number)))
     output = pair_summary(pairs, *positions)
+    require(output["years_with_both_carriers"] == len(CAPE_YEARS), "incomplete inventory years")
     return dict(
-        output, inventory_years=[2021, 2026], absence_in_2020="unknown", can_allocate_site_cost=False
+        output,
+        inventory_years=[CAPE_YEARS[0], CAPE_YEARS[-1]],
+        absence_in_2020="unknown",
+        can_allocate_site_cost=False,
     )
 
 

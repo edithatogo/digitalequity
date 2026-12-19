@@ -109,7 +109,7 @@ class PairedHistoryTests(unittest.TestCase):
     def test_first_cross_operator_inventory_has_conflicting_positions(self):
         first = carriers.Site((1, 2), "0000001", "2", True)
         second = carriers.Site((3, 4), "0000001", "PL", True)
-        peers = [(first, second), (first, second._replace(position=(1, 2)))]
+        peers = [(2021, first, second), (2022, first, second._replace(position=(1, 2)))]
         out = awards.pair_summary(peers, (1, 2), (1, 3))
         self.assertEqual(out["years_with_both_carriers"], 2)
         self.assertEqual(out["different_positions"], 1)
@@ -118,7 +118,24 @@ class PairedHistoryTests(unittest.TestCase):
         self.assertIsNone(out["first_public_service"])
         self.assertFalse(out["independence_established"])
 
-    def test_reject_duplicate_or_wrong_year_operator_round_and_id(self):
+    def test_same_year_cannot_supply_two_annual_observations(self):
+        a = carriers.Site((1, 2), "0000001", "2", True)
+        b = a._replace(funding_round="PL")
+        for other in (b, b._replace(position=(3, 4))):
+            with self.assertRaisesRegex(ValueError, "year"):
+                awards.pair_summary([(2021, a, b), (2021, a, other)], (1, 2), (1, 3))
+        out = awards.pair_summary(iter([(2022, a, b), (2021, a, b)]), (1, 2), (1, 3))
+        self.assertEqual(out["years_with_both_carriers"], 2)
+        self.assertEqual(out["both_at_optus_programme_position"], 2)
+
+    def test_year_is_an_explicit_reviewed_integer(self):
+        a = carriers.Site((1, 2), "0000001", "2", True)
+        b = a._replace(funding_round="PL")
+        for invalid in (True, "2021", 2022.0, None, 2020, 2027):
+            with self.subTest(year=invalid), self.assertRaisesRegex(ValueError, "year"):
+                awards.pair_summary([(invalid, a, b)], (1, 2), (1, 3))
+
+    def test_reject_wrong_operator_round_and_id(self):
         a = carriers.Site((1, 2), "0000001", "2", True)
         b = a._replace(funding_round="PL")
         for wrong in (
@@ -128,10 +145,12 @@ class PairedHistoryTests(unittest.TestCase):
             b._replace(funding_round="3"),
         ):
             with self.assertRaises(ValueError):
-                awards.pair_summary([(a, wrong)], (1, 2), (1, 3))
+                awards.pair_summary([(2021, a, wrong)], (1, 2), (1, 3))
         with self.assertRaises(ValueError):
             awards.pair_summary(
-                [(a, b), (a._replace(number="0000003"), b._replace(number="0000003"))], (1, 2), (1, 3)
+                [(2021, a, b), (2022, a._replace(number="0000003"), b._replace(number="0000003"))],
+                (1, 2),
+                (1, 3),
             )
 
     def test_numeric_deployment_flag_is_not_a_confirmation(self):
@@ -139,7 +158,7 @@ class PairedHistoryTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             awards.anchor([record], (1, 2))
         with self.assertRaises(ValueError):
-            awards.pair_summary([(record, record._replace(funding_round="PL"))], (1, 2), (1, 3))
+            awards.pair_summary([(2021, record, record._replace(funding_round="PL"))], (1, 2), (1, 3))
 
     def test_no_unique_anchor_from_collocated_numeric_matches(self):
         row = carriers.Site((1, 2), "0000001", "2", True)
