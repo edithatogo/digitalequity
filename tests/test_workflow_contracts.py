@@ -92,6 +92,20 @@ class MaintenanceProfileTests(unittest.TestCase):
                                      "python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'")
         self.assertEqual(observed, required)
 
+    def test_intake_collects_artifacts_but_never_runs_python_after_a_failed_probe(self):
+        path = verify.ROOT / ".github/workflows/standards-automation.yml"
+        steps = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]["intake"]["steps"]
+        probe = next(step for step in steps if "sys.version_info" in step.get("run", ""))
+        self.assertEqual(probe.get("id"), "runtime")
+        guards = {step["name"]: step["if"] for step in steps
+                  if "if" in step and "python" in step.get("run", "")}
+        self.assertEqual(guards, {
+            name: "always() && steps.runtime.outcome == 'success'"
+            for name in ("Assess open issues", "Audit inactive branches without pruning")
+        })
+        uploads = [step for step in steps if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual([s.get("if") for s in uploads], ["always()"])
+
     def test_issue_and_retry_jobs_only_run_pinned_standards(self):
         path = verify.ROOT / ".github/workflows/standards-events.yml"
         jobs = yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"]

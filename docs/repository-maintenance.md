@@ -2,16 +2,21 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 `edithatogo/repository-standards`. The reviewed producer candidate is pinned to
-[`c133e8f93b8646d3edcd6448073e3125154913ee`](https://github.com/edithatogo/repository-standards/tree/c133e8f93b8646d3edcd6448073e3125154913ee).
+[`8f8393bf8698680b9c4e30b8bbde81e670fdc201`](https://github.com/edithatogo/repository-standards/tree/8f8393bf8698680b9c4e30b8bbde81e670fdc201).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
 All 12 direct jobs across the five workflows select and verify CPython 3.15.1
 before running scripts. Seven of these jobs come from the managed pair.
-The pinned producer also supplies separate composite actions and reusable
-workflows. Universal health selects 3.13.5, privacy requires 3.15.2, and
-community, conflict reconciliation and Conductor select 3.15.3. Those
-environments require separate upstream qualification. No service was activated.
+The isolated Digital Equity producer selects CPython 3.15.1 for universal
+health, community standards, privacy, conflict reconciliation and Conductor.
+Inventory and analysis steps also check their private interpreters. Both
+intake tasks that continue after a failed inspection require a successful
+runtime check. An unconditional upload preserves any diagnostics.
+
+This pin is specific to the receiving repository. Keep the central runtime
+proposal separate. A successful interpreter check does not certify repository
+health, an active controller, an eligible scan or a scheduled run.
 
 ## Installed components
 
@@ -75,7 +80,7 @@ continuation cursor or promise a complete historical inventory.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/c133e8f93b8646d3edcd6448073e3125154913ee/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/8f8393bf8698680b9c4e30b8bbde81e670fdc201/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes

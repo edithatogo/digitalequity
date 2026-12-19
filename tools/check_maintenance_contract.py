@@ -24,7 +24,7 @@ FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
 MANAGED_CALLERS = {
-    ".github/workflows/standards-automation.yml": "f8e8fc17db56d9d016d76792c8cfe02bb3b03906d182608934299198adc3a709",
+    ".github/workflows/standards-automation.yml": "78ec980d0a761f69454c8b4ab81c474e0e4a44e56e30fb335d0d5e5a1340cd0e",
     ".github/workflows/standards-events.yml": "24fe065673c42e798552614ffe7027ca526d28d41132ea406ef1057bacb72821"
 }
 OBSERVATION = {
