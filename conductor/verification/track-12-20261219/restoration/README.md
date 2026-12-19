@@ -10,7 +10,7 @@ The [Queensland Reconstruction Authority plan](https://www.qra.qld.gov.au/sites/
 - Page 12 describes peak electricity disruption in customers. Page 62 separates 40,000 customers affected during the cyclone from a further 10,000 affected by flooding the following week. Page 21 uses an approximate household count. Page 24 uses homes, with figures current to 20 May 2024. Keep each unit and time basis separate. No combined count or rate is calculated.
 - [Page 62](https://www.qra.qld.gov.au/sites/default/files/2025-02/2023-24_State_Recovery_and_Resilience_Plan.pdf#page=62) includes generation as a way of supplying electricity. It reports a ten-day bound and a deadline of 24 December. The interval origin is unspecified. Landfall on 13 December cannot supply that origin. The record gives no permanent grid repair time or mobile restoration time.
 
-The [frozen rainfall calendar](../../continuation-20261218/hazards/jasper/protocol.json) places landfall within 13–18 December. The supply deadline is later. No outage observations for the 11–16 November comparison window enter this check. The earlier Cairns selection rectangle and radar acquisition times have no role in assigning outages.
+The [frozen Landsat comparison window](../../continuation-20261218/hazards/jasper/protocol.json) places landfall within 13–18 December. The supply deadline is later. No outage observations for the 11–16 November comparison window enter this check. The earlier Cairns selection rectangle and radar acquisition times have no role in assigning outages.
 
 ## Reference and discovery limits
 

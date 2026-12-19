@@ -24,3 +24,9 @@ The bounded source check passed after fixes. The authoring lane reviewed 4f5affa
 ### Earlier failures and limits
 
 The initial test run failed before implementation. Three later fixture errors came from an omitted flood-impact label, and Ruff identified import spacing. Both were corrected. Poppler's font-weight warnings remained visible in the receipt. The scope excludes estimates of outage duration, equipment dependencies, reliability, population impact and causal effects.
+
+## Integration review, 19 December 2026
+
+The independent read of pages 2, 12, 21, 24 and 62 reproduced the draft's reported quantities. The previous output used a rainfall label for dates from a Landsat water observation protocol. The corrected reader checks the protocol source and labels those dates as a comparison window. Neither rainfall measurements nor comparison outages enter this analysis.
+
+Both alternate Poppler reads now enforce the same diagnostic rule as the main read. The regression checks an unexpected warning alongside the known warning. Twelve fixtures, both retained-source checks and three command refusals passed. The two interpreter modes produced identical reports. Renaming the window leaves every observation unchanged. Neither provider-specific intervals nor permanent repairs can be inferred.
