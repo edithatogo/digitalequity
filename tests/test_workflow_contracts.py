@@ -44,7 +44,7 @@ class ContinuationContractTests(unittest.TestCase):
                       "track07_release", "mobile_audit", "medicare_ucc", "health_irsd_overlap", "study_calendar",
                       "jasper_water", "public_area_snapshots", "jasper_gfm", "jasper_stage",
                       "coastal_support", "fnq_traffic", "bitre_support", "cairns_travel_sources", "calibration_protocol", "intervention_windows", "mobile_audit_support",
-                      "phidu_atlas", "rogs_gp", "abs_telehealth", "workforce_verification",
+                      "phidu_atlas", "school_primary_care", "rogs_gp", "abs_telehealth", "workforce_verification",
                       "operating_observations", "pph_feasibility",
                       "publication_readiness", "equity_join_audit", "continuation_registry"):
             with self.subTest(suite=suite):
