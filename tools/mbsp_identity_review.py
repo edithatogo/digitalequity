@@ -18,6 +18,7 @@ if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import intervention_history as history
 from tools import operating_observations as prior
+from tools.coastal_support import validate_rings
 from tools.edition_bytes import read_edition
 
 PROOF = history.ROOT / "conductor/verification/track-08-20261219"
@@ -54,7 +55,11 @@ def complete(data, ids, count):
 
 def inside(point, ring):
     """Ray crossing for this edition's single rings. Decline points on an edge."""
-    require(len(ring) >= 4 and ring[0] == ring[-1], "open boundary")
+    validate_rings([ring], esri=False)
+    return _inside_validated(point, ring)
+
+
+def _inside_validated(point, ring):
     x, y = point
     result = False
     for (u, v), (a, b) in pairwise(ring):
@@ -112,10 +117,12 @@ def geographic_check(inputs, inventory):
         name = polygon["attributes"]["locality"]
         rings = polygon["geometry"]["rings"]
         require(len(rings) == 1 and name not in matched, "ambiguous polygon or multipart boundary")
+        # Check topology once per locality before testing every candidate point.
+        validate_rings(rings, esri=False)
         matched[name] = [
             f["attributes"]["MBSP_ID"]
             for f in inventory["features"]
-            if inside((f["geometry"]["x"], f["geometry"]["y"]), rings[0])
+            if _inside_validated((f["geometry"]["x"], f["geometry"]["y"]), rings[0])
         ]
     require(
         matched

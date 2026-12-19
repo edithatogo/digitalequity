@@ -30,6 +30,12 @@ def site(name="Village", group="Round 2", provider="Telstra"):
 
 
 class GeographyTests(unittest.TestCase):
+    def test_nonzero_area_self_crossing_fails(self):
+        ring = [[0, 0], [5, 5], [0, 5], [4, 0], [0, 0]]
+        for points in (ring, ring[::-1]):
+            with self.subTest(points=points), self.assertRaisesRegex(ValueError, "crossing polygon edges"):
+                review.inside((1.5, 4.7), points)
+
     def test_concavity_orientation_and_near_boundary(self):
         ring = [[0, 0], [5, 0], [5, 5], [2, 2], [0, 5], [0, 0]]
         for points in (ring, ring[::-1]):
