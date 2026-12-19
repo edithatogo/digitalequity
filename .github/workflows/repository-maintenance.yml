@@ -7,7 +7,7 @@ on:
   merge_group:
   workflow_dispatch:
   schedule:
-    - cron: '23 19 * * 0' # Monday 05:23 Australia/Brisbane
+    - cron: '23 19 * * 0'  # Monday 05:23 Australia/Brisbane
 
 permissions:
   contents: read
@@ -21,10 +21,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6; existing qualified caller pin
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6; existing qualified caller pin
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6; existing qualified caller pin
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6; existing qualified caller pin
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -34,7 +34,7 @@ jobs:
       - name: Verify automation source and failure contracts
         run: python -I -B tools/verify.py --profile automation --output-dir "$RUNNER_TEMP/verify-automation"
       - name: Retain bounded maintenance and harness evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2; existing qualified caller pin
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2; existing qualified caller pin
         if: always()
         with:
           name: maintenance-source-${{ github.run_id }}-${{ github.run_attempt }}
@@ -46,10 +46,10 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6; existing qualified caller pin
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6; existing qualified caller pin
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6; existing qualified caller pin
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6; existing qualified caller pin
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -61,7 +61,7 @@ jobs:
         run: python -I -B tools/verify.py --profile continuation --output-dir "$RUNNER_TEMP/verify-continuation"
       - name: Retain continuation verification evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: verification-continuation-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/verify-continuation/
@@ -89,13 +89,13 @@ jobs:
       pull-requests: read
     steps:
       - name: Check out the reviewed standards collector
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           repository: edithatogo/repository-standards
           ref: 4e7c6902ea77f276100630d0e9c446dea6fe396a
           path: standards
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -110,7 +110,7 @@ jobs:
           python -B standards/scripts/public_ci_failure_intake.py > "$RUNNER_TEMP/ci-observation.json"
       - name: Retain the bounded CI observation
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
         with:
           name: ci-observation-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-observation.json
