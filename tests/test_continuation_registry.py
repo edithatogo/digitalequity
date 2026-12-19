@@ -540,6 +540,32 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(record["selected_results"]["release_authorised"])
         self.assertRegex(record["selected_results"]["dispositions_sha256"], "^[a-f0-9]{64}$")
 
+    def test_candidate_parcels_never_become_service_history(self):
+        root = BASE / "verification/track-08-20261219/parcels"
+        record = json.loads((root / "verification.json").read_bytes())
+        self.check_files(BASE.parent, record["input_sha256"])
+        self.assertEqual(record["checks"]["macos_sha256"], record["checks"]["linux_sha256"])
+        self.assertEqual(record["checks"]["state_projects"], 258)
+        self.assertEqual(record["checks"]["refusals_per_platform"], 49)
+        sites = record["results"]
+        self.assertEqual(set(sites), {"Injinoo", "Wonga Beach"})
+        self.assertEqual(sites["Injinoo"]["proposed_site_compatible"], {"1150": True, "9688": False})
+        self.assertEqual(sites["Injinoo"]["positive_corners_of_four"], {"1150": 3, "9688": 0})
+        self.assertEqual(sites["Wonga Beach"]["positive_corners_of_four"], {"1150": 4, "9688": 4})
+        self.assertEqual(sites["Wonga Beach"]["selected_revisions"], [2, 1])
+        for name, first, years in [("Injinoo", 2021, []), ("Wonga Beach", 2020, [2020, 2022, 2024, 2025, 2026])]:
+            self.assertEqual(sites[name]["alternative_positive_points"], 0)
+            annual = sites[name]["inventory"]
+            self.assertEqual(annual["inventory_years"], list(range(first, 2027)))
+            self.assertEqual(annual["four_decimal_places"], annual["inventory_years"])
+            self.assertEqual(annual["five_decimal_places"], years)
+            self.assertFalse(annual["observation_attributed"])
+            self.assertIsNone(annual["first_service"])
+        self.assertEqual(record["observations_changed"], 0)
+        self.assertEqual(record["new_controls"], 0)
+        self.assertIsNone(record["first_service"])
+        self.assertFalse(record["authorises_release"])
+
     def test_gp_shortfall_cannot_be_explained_by_duplicate_assignments_alone(self):
         from itertools import product
 

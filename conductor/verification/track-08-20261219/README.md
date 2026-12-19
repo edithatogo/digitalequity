@@ -94,6 +94,55 @@ returned HTTP 403. These results cannot establish provider completeness,
 comparable asset links or dates for the earlier unzoned Vodafone records. No
 new outage was admitted.
 
+## Checking two proposed sites
+
+The [Injinoo resolution](https://www.nparc.qld.gov.au/files/assets/public/v/1/our-council/documents/council-meetings/2020/npa_regional_council_meeting__minutes_of_concil_orindary_meeting_tuesday_21st_january_2020__injinoo_injinoo.pdf#page=3)
+of 21 January 2020 records a proposed change to the foundations on
+Lot 114. The [2018 proposal](https://www.nparc.qld.gov.au/files/assets/public/v/1/our-council/documents/council-meetings/2018/318_nparc_council_meeting___27_march_2018.pdf#page=5)
+also gives the plan number. Neither dates initial service. A
+[September 2019 account](https://pbq.qld.gov.au/visiting-with-community-justice-groups/)
+mentions reception at the lookout. The annual report repeats that visit.
+There is no basis to identify the serving site. The
+[Round 2 directory](https://oztowers.com.au/BlackSpot/Round2)
+uses nearby locations. Treat its identifier as a hypothesis.
+
+The [Wonga Beach application](https://douglas.qld.gov.au/download/planning-services/development_applications/Application_108.pdf#page=56)
+includes a proposed site identifier. Indexed text was available.
+The direct request for the original returned HTTP 403. Across both
+sites, the [checks](parcels/verification.json) keep proposed locations,
+later inventories and actual first service separate.
+
+- **Injinoo.** The programme point changes sides of the lot boundary
+  between the two transformations. Moving the point by half a unit in
+  the fifth decimal place can also change the result. The candidate
+  identifier appears in six inventories from 2021. All six match at
+  four decimal places and none at five.
+- **Wonga Beach.** The programme point and all four tested corners fall
+  inside the proposed parcel under both operations, including before
+  and after the May 2019 edit. The identifier appears in seven
+  inventories from 2020. Seven match at four places and five at five.
+- **Both.** The two inverse operations each list 3 m accuracy. This
+  does not bound all errors. A point inside the parcel cannot establish
+  use of a particular installation. The two comparison parcels test
+  mistaken lot or plan matches. They supply no untreated observations.
+
+For the [historical lot queries](parcels/source-lock.json), keep the
+14 State files and the original `fnq` directory under `INPUTS`. Set
+`CARRIER` to the 23 [carrier inputs](carrier-editions/sources.json) and
+`PY` to the [qualified reader](../../../docs/verification.md#optional-hazard-and-travel-replay).
+The report goes to standard output. Keep it outside Git.
+
+```sh
+PROJ_NETWORK=OFF "$PY" -IB tools/mbsp_parcel_review.py --offline \
+  --source-root "$INPUTS" --carrier-root "$CARRIER"
+```
+
+The [State attribution and terms](../../sources.md#qld_cadastre_history--queensland-historical-cadastral-parcels)
+apply to the historical geometry. The programme data come from the
+Australian Government. The annual inventories come from the ACCC under
+the existing release checks. The public planning and narrative records
+are contextual only.
+
 ## Reproduction
 
 The [catalogue](catalogue.json) records external originals and hashes. Use the

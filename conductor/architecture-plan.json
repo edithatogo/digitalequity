@@ -465,7 +465,8 @@
         "TCICA_CONNECTIVITY",
         "QLD_LOCALITY_NAMES",
         "MTDG_WUJAL_SERIES",
-        "ACCC_MIR_DATA"
+        "ACCC_MIR_DATA",
+        "QLD_CADASTRE_HISTORY"
       ],
       "depends_on": [
         "TRACK-00",
@@ -1741,13 +1742,14 @@
         "INFRA_MBSP_R4",
         "TCICA_CONNECTIVITY",
         "QLD_LOCALITY_NAMES",
-        "ACCC_MIR_DATA"
+        "ACCC_MIR_DATA",
+        "QLD_CADASTRE_HISTORY"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
-      "verification": "verification/track-08-20261218/",
-      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
+      "verification": "verification/track-08-20261219/",
+      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open. Later annual records match the two proposed IDs at different precisions. The Injinoo parcel result changes by coordinate operation.",
       "supplementary_verification": "verification/track-08-20261219/identity/qualification.json",
       "commissioning_review": "verification/track-08-20261219/commissioning/verification.json"
     },

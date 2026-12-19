@@ -506,13 +506,15 @@
             "verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
             "verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
             "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
-            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6"
           },
           "authorises_release": false,
           "access": "Public catalogue, guide and 18 verified CSV files",
           "license": "ACCC site inventory catalogue CC BY 2.5 AU. Government point metadata CC BY 4.0. Keep attribution and third-party limits.",
           "availability_status": "technical_inventory_review",
-          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
+          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution."
         },
         {
           "reviewed_date": "2026-12-19",
@@ -1663,10 +1665,12 @@
             "verification/track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
             "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
             "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
-            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6"
           },
           "authorises_release": false,
-          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
+          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution."
         }
       ]
     },
@@ -1702,10 +1706,12 @@
           "limitations": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
           "evidence_sha256": {
             "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
-            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6"
           },
           "authorises_release": false,
-          "records_reviewed": 13
+          "records_reviewed": 13,
+          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution."
         }
       ]
     },
@@ -2792,10 +2798,12 @@
             "verification/track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
             "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
             "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
-            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6"
           },
           "authorises_release": false,
-          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
+          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution."
         }
       ]
     },
@@ -2833,7 +2841,7 @@
           "use": "Rebuild both generated workflows, qualify five shared components on project Python 3.15.1 and check two ordinary hosted workflows separately.",
           "limitations": "No schedule observation or required-check enforcement on main. Community and health passed on a feature revision. No operational approval or central deployment.",
           "evidence_sha256": {
-            "verification/continuation-20261219/shared-runtime.json": "9495a88766253b7be2f5371cd02adc82ae559b74234e42fe615b81e4f6c5be04",
+            "verification/continuation-20261219/shared-runtime.json": "00b15b581d7637b91c145e62b1fefe2826bf6b1a6fd857f4d60982523675714d",
             "verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
             "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122"
           },
@@ -3801,6 +3809,40 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "QLD_CADASTRE_HISTORY",
+      "title": "Queensland historical cadastral parcels",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30",
+      "access": "Anonymous time-aware public layer and terms checked locally",
+      "license": "CC BY 4.0 for the State material. Attribution and edition in the lock.",
+      "cadence": "Edit history from 1997, captured 19 December 2026",
+      "spatial_unit": "Base parcels selected by lot and plan",
+      "limitations": "An edit is not a registration or service date. A compatible point cannot prove transmitter identity.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Two proposals and two comparison lots. No landholder fields.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-08"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-08-PR-2"
+          ],
+          "use": "Compare two proposed locations across the reviewed edit windows and both inverse coordinate operations.",
+          "limitations": "No operating date or as-built identity. Precision probes cannot establish a service footprint.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6",
+            "verification/track-08-20261219/parcels/source-lock.json": "4d621a939c22ec9de22f504a9f09541e0a0b18883de581a009a4a77083482fde"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -4211,7 +4253,8 @@
         "QLD_LOCALITY_NAMES",
         "MTDG_WUJAL_SERIES",
         "ACCC_MIR_DATA",
-        "INFRA_MBSP_PROGRAMME"
+        "INFRA_MBSP_PROGRAMME",
+        "QLD_CADASTRE_HISTORY"
       ],
       "TRACK-09": [
         "SRC-G06-PHIDU",
@@ -4283,7 +4326,8 @@
       "MTDG_WUJAL_SERIES",
       "MBSP_ACTIVATION_RECORDS",
       "BCC_CORRIDOR_TIMES",
-      "SA_MBS_ITEM_STATE"
+      "SA_MBS_ITEM_STATE",
+      "QLD_CADASTRE_HISTORY"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

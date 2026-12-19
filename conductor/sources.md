@@ -2623,3 +2623,16 @@ refer to the patient address when claiming and enrolments at month end.
 The [current field check](./verification/track-09-20261219/enrolment/verification.json)
 does not establish that those rules transfer to the flat files. State
 allocation and suppression remain unresolved.
+
+## QLD_CADASTRE_HISTORY — Queensland historical cadastral parcels
+
+[All parcels](https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30)
+· [Terms and scope](https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/info/iteminfo?f=json)
+· [Source lock](./verification/track-08-20261219/parcels/source-lock.json)
+· [Checks](./verification/track-08-20261219/parcels/verification.json)
+
+© State of Queensland (Department of Natural Resources and Mines,
+Manufacturing and Regional and Rural Development) 2026, CC BY 4.0.
+The archive dates are edit times. The check uses only lot geometry and
+technical attributes. It tests consistency with proposed sites, leaving
+as-built identity and service timing open.

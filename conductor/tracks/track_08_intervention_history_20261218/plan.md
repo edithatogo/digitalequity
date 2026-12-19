@@ -218,3 +218,20 @@ scenario follows from this match.
 - [!] PR-2 still lacks verified service intervals. Failure to receive a
   signal cannot distinguish the footprint, a temporary outage or a
   withdrawal. No comparison site was added.
+
+### Review of two early reception reports on 19 December 2026
+
+- [x] Check all 258 programme points against the two
+  [proposed parcels](../../verification/track-08-20261219/parcels/verification.json)
+  and two comparison lots. Check 21 historical records before selecting
+  the planning, observation and completion windows. The Injinoo result
+  depends on the coordinate operation and precision. Wonga Beach is
+  consistent with its proposed parcel across the tested cases.
+- [x] Recheck the location identifiers in the carrier inventories. Count
+  the account of limited local reception once. Exclude the Killcare
+  disclosure as evidence of the Far North installation.
+- [x] Nine tests, the complete replay and 49 refusal checks passed
+  on each platform. A second calculation agreed on every comparison.
+- [!] The later records cannot establish first use. Neither the
+  reported signal nor a missing annual match identifies the asset
+  carrying service in June 2019.

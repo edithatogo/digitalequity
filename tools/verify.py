@@ -49,7 +49,7 @@ CONTINUATION_TESTS = (
     "test_operating_observations.py", "test_pph_feasibility.py",
     "test_mobile_audit.py", "test_medicare_ucc.py",
     "test_pharmacy_approvals.py", "test_gp_headcount_review.py", "test_mbsp_identity_review.py",
-    "test_carrier_site_editions.py", "test_carrier_map_support.py",
+    "test_carrier_site_editions.py", "test_carrier_map_support.py", "test_mbsp_parcel_review.py",
     "test_mbs_modality_support.py", "test_mbs_enrolment_support.py",
     "test_round_calendar_support.py", "test_commissioning_sensitivity.py",
     "test_economic_support.py", "test_route_time_support.py",

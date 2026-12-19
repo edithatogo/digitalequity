@@ -33,6 +33,7 @@ receipt. A catalogue entry alone is insufficient.
 - `QLD_LOCALITY_NAMES`
 - `MTDG_WUJAL_SERIES`
 - `ACCC_MIR_DATA`
+- `QLD_CADASTRE_HISTORY`
 
 ## Functional requirements
 

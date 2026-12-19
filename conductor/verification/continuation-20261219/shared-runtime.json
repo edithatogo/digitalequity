@@ -233,7 +233,7 @@
       ".github/health-immutable-markdown.json": "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654",
       ".typos.toml": "02fb6a79aa90198d17fa02ffa74867c8d22302043018825e1047462b4d7ed768",
       "tools/check_maintenance_contract.py": "c4629049566aa6a8212e3b4a144dc377b2ebad3e458b4b7d00dddd2ed2565fb4",
-      "tools/verify.py": "0a6b71cb76aa669e13f69ea6e6f908069911d12f1968286ed63ed0db4637baa0",
+      "tools/verify.py": "7fdb50a3fa20936af6e125bdccaf185650b93e4855c5c96b5fdcaf8a3f866f0e",
       "tests/test_workflow_contracts.py": "97a016ebd5994fc467c2a4853b0deb487d0a2e490263e7a70dd889a20324147e",
       "tests/test_maintenance_contract.py": "14c7abf355aa9b0b5636d8b51819460bc6389e8765368303e8ffacd0b60311e2",
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
@@ -291,6 +291,16 @@
       "checks_passed": 62,
       "evidence_sha256": "cfd53ce034b16c78bd83bf45212f3979a1fdbcf80a8a1f9c6f55cc15f60722e7",
       "scope": "Native macOS. The Linux-only parity gate remains in contracts."
+    },
+    "verified_harness_revision": {
+      "original_sha256": "0a6b71cb76aa669e13f69ea6e6f908069911d12f1968286ed63ed0db4637baa0",
+      "implementation_utc": "2026-12-19T06:59:18.529310+00:00",
+      "original_revision": "e9d5744ea3c84e9372aa80725de4f40c7f67eb10",
+      "current_test_list_sha256": "7fdb50a3fa20936af6e125bdccaf185650b93e4855c5c96b5fdcaf8a3f866f0e",
+      "change": "Include the parcel history suite in the continuation checks. The original 62 checks refer to the earlier review revision. The runner, gating and the five shared components are unchanged.",
+      "added_test_sha256": {
+        "tests/test_mbsp_parcel_review.py": "c3fedd29d67f1b49544ac1bc845db5f98bd6675836d2ec00544250be57d826e7"
+      }
     }
   },
   "public_candidate": {
