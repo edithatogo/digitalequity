@@ -3,7 +3,7 @@
   "repository": "edithatogo/digitalequity",
   "upstream": {
     "repository": "edithatogo/repository-standards",
-    "revision": "4e7c6902ea77f276100630d0e9c446dea6fe396a",
+    "revision": "3721c1809d832e05bf3eef9d36bcc07aed810a6f",
     "component": ".github/workflows/rust-audit.yml"
   },
   "dependency_provider": "renovate",
@@ -42,8 +42,8 @@
     "source": "profiles/cumulative-maintenance.json",
     "generator": "scripts/maintenance_profile.py",
     "template_sha256": {
-      ".github/workflows/standards-automation.yml": "78ec980d0a761f69454c8b4ab81c474e0e4a44e56e30fb335d0d5e5a1340cd0e",
-      ".github/workflows/standards-events.yml": "24fe065673c42e798552614ffe7027ca526d28d41132ea406ef1057bacb72821"
+      ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
+      ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
     }
   }
 }

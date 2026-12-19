@@ -95,9 +95,9 @@ P4 reporting passed 24 native checks on the exact accepted producers. The public
 
 ## Capabilities
 
-- [Pinned Conductor plugin](../skills/conductor/README.md)
-- [Conductor setup protocol](../skills/conductor/skills/conductor-setup/SKILL.md)
-- [Conductor track protocol](../skills/conductor/skills/conductor-new-track/SKILL.md)
+- [Pinned Conductor plugin](https://github.com/gemini-cli-extensions/conductor/blob/6e8f9a860bcdd6a2c423473c12e745200688c633/README.md)
+- [Conductor setup protocol](https://github.com/gemini-cli-extensions/conductor/blob/6e8f9a860bcdd6a2c423473c12e745200688c633/skills/conductor-setup/SKILL.md)
+- [Conductor track protocol](https://github.com/gemini-cli-extensions/conductor/blob/6e8f9a860bcdd6a2c423473c12e745200688c633/skills/conductor-new-track/SKILL.md)
 
 The supplied brief authorises automatic preparation of all seven draft tracks and one final architectural review. It supersedes the upstream skill's repeated setup interviews. The architecture was subsequently approved; see the dated approval record. The installed upstream files are unmodified.
 

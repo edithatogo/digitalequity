@@ -23,9 +23,11 @@ READ_ONLY = re.compile(r"^permissions:\s*\n[ \t]+contents:[ \t]+read[ \t]*$", re
 FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
+IMMUTABLE_MARKDOWN = ".github/health-immutable-markdown.json"
+IMMUTABLE_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
 MANAGED_CALLERS = {
-    ".github/workflows/standards-automation.yml": "78ec980d0a761f69454c8b4ab81c474e0e4a44e56e30fb335d0d5e5a1340cd0e",
-    ".github/workflows/standards-events.yml": "24fe065673c42e798552614ffe7027ca526d28d41132ea406ef1057bacb72821"
+    ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
+    ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
 }
 OBSERVATION = {
     "enabled": True,
@@ -139,6 +141,22 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
                 failures.append(f"unadmitted maintenance capability: {key}")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f"maintenance configuration invalid: {exc}")
+
+    # Only the independently reviewed inventory can select historical bytes.
+    # The producer also checks the Git index before the formatting step.
+    try:
+        contents, digest = read_regular(root, IMMUTABLE_MARKDOWN)
+        hashes[IMMUTABLE_MARKDOWN] = digest
+        if digest != IMMUTABLE_MARKDOWN_SHA256:
+            failures.append("unreviewed immutable Markdown declaration")
+        else:
+            for entry in json.loads(contents)["files"]:
+                name = entry["path"]
+                _, hashes[name] = read_regular(root, name)
+                if hashes[name] != entry["sha256"]:
+                    failures.append(f"reviewed Markdown changed: {name}")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"immutable Markdown declaration invalid: {exc}")
 
     workflow_dir = root / ".github/workflows"
     workflows = sorted(set(workflow_dir.glob("*.yml")) | set(workflow_dir.glob("*.yaml")))

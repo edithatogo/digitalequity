@@ -17,6 +17,16 @@ from package_qualified_binary import validate_parity
 from tests.test_distribution import parity_fixture
 
 
+def copy_formatting_evidence(root):
+    path = ".github/health-immutable-markdown.json"
+    (root / path).parent.mkdir(parents=True, exist_ok=True)
+    (root / path).write_bytes((ROOT / path).read_bytes())
+    for entry in json.loads((ROOT / path).read_bytes())["files"]:
+        target = root / entry["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / entry["path"]).read_bytes())
+
+
 class MaintenanceContractTests(unittest.TestCase):
     def setUp(self):
         self.work = tempfile.TemporaryDirectory()
@@ -25,6 +35,7 @@ class MaintenanceContractTests(unittest.TestCase):
         (self.root / ".github/workflows").mkdir(parents=True)
         self.pin = "b" * 40
         source = Path(__file__).resolve().parents[1]
+        copy_formatting_evidence(self.root)
         self.config = {
             "schema_version": 3,
             "repository": "edithatogo/digitalequity",
@@ -214,6 +225,7 @@ class HarnessAdoptionTests(unittest.TestCase):
         self.addCleanup(self.work.cleanup)
         self.root = Path(self.work.name)
         source = Path(__file__).resolve().parents[1]
+        copy_formatting_evidence(self.root)
         paths = [".github/repository-standards.json", "renovate.json", "Makefile",
                  "tools/verify.py", "tools/standards/verification-receipt.schema.json"]
         paths.extend(p.relative_to(source).as_posix()
@@ -239,6 +251,25 @@ class HarnessAdoptionTests(unittest.TestCase):
         result = inspect(self.root, [])
         self.assertEqual(result["status"], "pass", result)
         self.assertIn("tools/standards/verification-receipt.schema.json", result["source_sha256"])
+
+    def test_formatting_scope_cannot_expand_to_active_files(self):
+        path = self.root / ".github/health-immutable-markdown.json"
+        data = json.loads(path.read_bytes())
+        self.assertEqual(len(data["files"]), 68)
+        active = "conductor/workflow.md"
+        data["files"].append({"path": active, "sha256": hashlib.sha256((ROOT / active).read_bytes()).hexdigest()})
+        path.write_text(json.dumps(data))
+        self.assert_rejected("immutable Markdown declaration")
+        path.unlink()
+        self.assert_rejected("health-immutable-markdown.json")
+
+    def test_archived_copy_changes_require_review(self):
+        entry = json.loads((self.root / ".github/health-immutable-markdown.json").read_bytes())["files"][0]
+        path = self.root / entry["path"]
+        path.write_bytes(path.read_bytes() + b"\n")
+        self.assert_rejected("reviewed Markdown changed")
+        path.unlink()
+        self.assert_rejected(entry["path"])
 
     def test_missing_or_rewritten_authority_is_refused(self):
         path = self.root / ".github/workflows/standards-events.yml"

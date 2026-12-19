@@ -2,7 +2,7 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 `edithatogo/repository-standards`. The reviewed producer candidate is pinned to
-[`4e7c6902ea77f276100630d0e9c446dea6fe396a`](https://github.com/edithatogo/repository-standards/tree/4e7c6902ea77f276100630d0e9c446dea6fe396a).
+[`3721c1809d832e05bf3eef9d36bcc07aed810a6f`](https://github.com/edithatogo/repository-standards/tree/3721c1809d832e05bf3eef9d36bcc07aed810a6f).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
@@ -80,7 +80,7 @@ continuation cursor or promise a complete historical inventory.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/4e7c6902ea77f276100630d0e9c446dea6fe396a/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/3721c1809d832e05bf3eef9d36bcc07aed810a6f/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
@@ -125,6 +125,20 @@ with its own build/source receipt. Packaging requires a passing indoor parity
 receipt bound to that binary digest and exact checkout commit. Research source
 assets, derived analytical tables and local native runtime inventories are
 outside these uploads.
+
+## Historical Markdown
+
+The [scope review](../conductor/verification/continuation-20261219/markdown-review.json)
+identified 78 historical files to preserve. Ten already passed formatting.
+For the other 68, the [inventory](../.github/health-immutable-markdown.json)
+binds each path to the SHA-256 of its reviewed bytes. The consumer checks
+the declaration and each file. The shared action also checks the Git index.
+A change fails the check and requires a fresh review.
+
+Only Markdown formatting uses this inventory. Spelling and offline links
+still include the retained files. All active guides and plans stay in scope.
+The three links into Conductor use its pinned source because the health
+checkout leaves submodules uninitialised.
 
 ## Boundaries and remaining gates
 
