@@ -207,7 +207,8 @@ def compare_on_air(claims: dict, inventory: list[dict]) -> dict:
             comparisons["agrees"] += 1
         else:
             comparisons["disagrees"] += 1
-    return {"scope": "national_completed_block_only", "reported_on_air_days": len(claims),
+    return {"scope": "national_completed_block_only", "sites_with_reported_on_air_date": len(claims),
+            "distinct_reported_dates": len(set(claims.values())),
             "comparison": dict(comparisons), "queensland_matches": qld_matches,
             "regional_matches": regional_matches,
             "admitted_for_study": 0, "status": "review_only",
@@ -221,15 +222,62 @@ def on_air_review(root: Path, national_rows: list[dict]) -> dict:
     rendered = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", "-f", "20",
                                "-l", "26", "-", "-"], input=raw, stdout=subprocess.PIPE,
                               timeout=30, check=True)
-    claims = parse_on_air(rendered.stdout.decode("utf-8"))
+    text = rendered.stdout.decode("utf-8")
+    if "media ready two weeks after" not in text:
+        raise ValueError("media-readiness statement changed")
+    claims = parse_on_air(text)
     _check_observations([list(key) + [day.isoformat()] for key, day in sorted(claims.items())],
                         REVIEWED_ON_AIR)
     return {"report_sha256": FOI_SHA, "terms_sha256": FOI_TERMS_SHA,
             "reviewed_days_sha256": REVIEWED_ON_AIR,
+            "reported_media_readiness_lag_weeks": 2, "date_adjustments_applied": 0,
             **compare_on_air(claims, national_rows)}
 
 
-def replay(root: Path, regional_sha: str, national_sha: str, review_on_air: bool) -> tuple[dict, dict]:
+VARIATION_SHA = "107eed4230d506b6509f4e651a2d4efe2b721225c2ffa35a499aeedf01987fad"
+
+
+def compare_changes(removed, varied, national_rows):
+    """A current inventory can be complete for its date but omit previous programme decisions."""
+    if (removed["MBSP_ID"] == varied["MBSP_ID"]
+            or any(r["MBSP_ID"] == removed["MBSP_ID"] for r in national_rows)):
+        raise ValueError("previously removed ID present or conflated with a variation")
+    matches = [r for r in national_rows if r["MBSP_ID"] == varied["MBSP_ID"]]
+    if len(matches) != 1 or any(matches[0][k] != v for k, v in {
+            "State": "QLD", "Round": "Round 2", "Grantee": "Telstra", "Location": varied["Location"]
+    }.items()):
+        raise ValueError("varied identity is absent or inconsistent")
+    return {"documented_removal_absent_from_inventory": 1, "documented_variation_still_listed": 1,
+            "eligible_controls": 0, "status": "review_only", "admitted_for_study": 0,
+            "limits": ["analytical_permission_unresolved", "no_continuous_service_history",
+                       "removal_does_not_establish_an_untreated_area"]}
+
+
+def variation_review(root, national_rows):
+    history.checked_read(root / "infra-terms.html", FOI_TERMS_SHA)
+    raw = read_edition(root / "foi-258.pdf", 57_836_912, VARIATION_SHA)
+    rendered = subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", "-f", "40",
+                               "-l", "273", "-", "-"], input=raw, stdout=subprocess.PIPE,
+                              timeout=45, check=True)
+    pages = rendered.stdout.decode("utf-8").split("\f")
+    text = {n: " ".join(pages[n - 40].split()) for n in (40, 41, 59, 96, 273)}
+    pattern = r"(?P<MBSP_ID>MBSP2-QLD-\d{3}) – (?P<Location>[A-Za-z ]+)\."
+    removal = re.search(r"approval to the Site Frustration Notice " + pattern, text[59])
+    change = re.search(r"Commonwealth approval for " + pattern, text[40])
+    if not removal or not change:
+        raise ValueError("programme change identifier or approval absent")
+    # Screen the proposed variation, two approvals and later withdrawal explanation separately.
+    if (f"at or near {removal['MBSP_ID']} {removal['Location']}" not in text[41]
+            or f"{change['MBSP_ID']} {change['Location']} Scenario B is approved" not in text[96]
+            or f"{removal['Location']} was originally funded" not in text[273]
+            or "was removed from the Program" not in text[273] or "7 October 2020" not in text[273]):
+        raise ValueError("historical removal and variation cross-check failed")
+    return {"report_sha256": VARIATION_SHA, "terms_sha256": FOI_TERMS_SHA, "physical_pages": list(text),
+            **compare_changes(removal.groupdict(), change.groupdict(), national_rows)}
+
+
+def replay(root: Path, regional_sha: str, national_sha: str, review_on_air: bool,
+           review_variation: bool = False) -> tuple[dict, dict]:
     source = parse_table(read_report(root / "fnqroc.pdf"))
     _check_observations([asdict(row) for row in source], REVIEWED_FNQ)
     regional = history.verify_inventory(root / "fnq", regional_sha)
@@ -247,6 +295,8 @@ def replay(root: Path, regional_sha: str, national_sha: str, review_on_air: bool
     summary, rows = reconcile(source, state_rows)
     if review_on_air:
         summary["on_air_review"] = on_air_review(root, [r["attributes"] for r in inventories[1]])
+    if review_variation:
+        summary["programme_changes"] = variation_review(root, [r["attributes"] for r in inventories[1]])
     payload = {"observation_month": "2019-06", "first_service_unknown": True, "rows": rows}
     return {
         "format": "fnqroc_observation_reconciliation_v1",
@@ -264,12 +314,14 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--review-on-air", action="store_true")
+    parser.add_argument("--review-variation", action="store_true")
     parser.add_argument("--sources", required=True, type=Path)
     parser.add_argument("--fnq-sha256", required=True)
     parser.add_argument("--national-sha256", required=True)
     parser.add_argument("--rows", type=Path, help="optional new external JSON path")
     args = parser.parse_args()
-    summary, payload = replay(args.sources, args.fnq_sha256, args.national_sha256, args.review_on_air)
+    summary, payload = replay(args.sources, args.fnq_sha256, args.national_sha256,
+                              args.review_on_air, args.review_variation)
     if args.rows:
         history._write_output(args.rows, payload)
     sys.stdout.buffer.write(history.json_bytes(summary))

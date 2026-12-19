@@ -106,7 +106,7 @@ class Reconciliation(unittest.TestCase):
 
 
 def site_on_air_table():
-    fields = ["test not repeated", "site on air date due to testing phase.", "Round",
+    fields = ["media ready two weeks after", "site on air date due to testing phase.", "Round",
               "Site Name", "Grantee", "State", "Electorate 2022", "Base Station Type",
               "Site Status (carrier indicative)", "SOA ACTUAL (Completion Date)"]
     for index in range(19):
@@ -141,6 +141,8 @@ class SiteOnAirReview(unittest.TestCase):
         result = obs.compare_on_air(claims, fixture)
         self.assertEqual(result["comparison"], {"disagrees": 1, "unknown": 1, "no_unique_identity": 5,
                                                  "agrees": 12})
+        self.assertEqual(result["sites_with_reported_on_air_date"], 19)
+        self.assertEqual(result["distinct_reported_dates"], 1)
         self.assertEqual(result["admitted_for_study"], 0)
         self.assertNotIn("Test ", str(result))
 
@@ -178,3 +180,19 @@ class ExtractionDrift(unittest.TestCase):
             command.return_value.stdout = rendered.encode()
             with self.assertRaisesRegex(ValueError, "reviewed observations"):
                 obs.on_air_review(Path("synthetic"), [])
+
+
+class ProgrammeChanges(unittest.TestCase):
+    def test_removed_and_varied_sites_are_distinct_without_a_control(self):
+        station = {"State": "QLD", "Round": "Round 2", "Grantee": "Telstra",
+                   "MBSP_ID": "MBSP2-QLD-999", "Location": "Fictional A"}
+        change = [{"MBSP_ID": "MBSP2-QLD-998", "Location": "Fictional B"}, dict(station)]
+        result = obs.compare_changes(*change, [station])
+        self.assertEqual(result["documented_removal_absent_from_inventory"], 1)
+        self.assertEqual(result["documented_variation_still_listed"], 1)
+        self.assertEqual(result["eligible_controls"], 0)
+        for left, right, current in ((change[0], station, [station, change[0]]),
+                                     (change[0], station, [dict(station, Grantee="Other")]),
+                                     (change[0], station, []), (station, station, [station])):
+            with self.subTest(current=current), self.assertRaises(ValueError):
+                obs.compare_changes(left, right, current)
