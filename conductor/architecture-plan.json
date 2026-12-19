@@ -421,7 +421,8 @@
         "CARRIER_TIER_MAPS",
         "ABS_SEIFA_SA3_2021",
         "ABS_TERMS",
-        "ADII_2025"
+        "ADII_2025",
+        "AUDIT_PLANNED_ROADS"
       ],
       "depends_on": [
         "TRACK-00",
@@ -1671,7 +1672,8 @@
         "CARRIER_TIER_MAPS",
         "ABS_SEIFA_SA3_2021",
         "ABS_TERMS",
-        "ADII_2025"
+        "ADII_2025",
+        "AUDIT_PLANNED_ROADS"
       ],
       "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",

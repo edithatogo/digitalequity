@@ -55,7 +55,7 @@ CONTINUATION_TESTS = (
     "test_jasper_restoration.py", "test_jasper_support.py",
     "test_jasper_gfm.py", "test_jasper_stage.py", "test_coastal_support.py", "test_fnq_traffic.py",
     "test_bitre_support.py", "test_mobile_pair_support.py",
-    "test_mobile_audit_support.py", "test_continuation_registry.py",
+    "test_mobile_audit_support.py", "test_audit_route_inventory.py", "test_continuation_registry.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.

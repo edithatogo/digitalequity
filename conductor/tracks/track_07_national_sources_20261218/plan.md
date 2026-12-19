@@ -134,3 +134,15 @@ No mobile observations or model geometries were admitted. Both row counts remain
 - [!] Track 07 PR-3 remains blocked on use terms, a verified road frame,
   comparator definitions and permission for a compatible carrier model.
   The 7,180 source records supply no analysis denominator.
+
+### Route and carrier comparison on 19 December 2026
+
+- [x] Verify 20 [public metadata and inventory responses](../../verification/track-07-20261219/routes/qualification.json).
+  All four layer counts match their distinct object IDs. Six fixtures
+  and three source tests passed on each platform with identical outputs.
+- [x] Separate the planning viewer's January 2025 coverage from the
+  September cases. The [ACCC changes](https://www.accc.gov.au/by-industry/telecommunications-and-internet/telecommunications-industry-record-keeping-and-reporting-rules/audit-of-telecommunications-infrastructure-assets-record-keeping-rules/2026-amendments-to-record-keeping-rules)
+  first apply to the 31 January 2027 reference date. They require Good,
+  Moderate and Basic maps. They do not establish an observed fourth class.
+- [!] PR-3 still needs permission and matched observation, road and
+  prediction records. No absent tier or unsurveyed length is imputed.

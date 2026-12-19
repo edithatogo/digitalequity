@@ -1,6 +1,6 @@
 # Source register
 
-**124 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+**125 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
 
 Historical qualifications and acquisition totals keep their original scope.
 The [19 December review](#public-source-checks-on-19-december-2026)
@@ -1726,3 +1726,14 @@ RTR-GmbH publishes measurement results under CC BY 4.0. The local check
 compares filtered aggregates from a rectangle overlapping Far North
 Queensland. No individual tests were downloaded. The eight views do
 not identify matched indoor and outdoor positions or independent devices.
+
+## AUDIT_PLANNED_ROADS — Annual plans and pilot
+
+[Department viewer item](https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/2c2a2ffb0a9d47e7b0e50590da86ee66?f=json)
+· [Source and terms register](./verification/track-07-20261219/routes/sources.json)
+· [Review](./verification/track-07-20261219/routes/README.md)
+
+The four planned layers lack a completed-visit field. Their object IDs
+cannot identify the September test frame. The publisher identifies
+CC BY 4.0 and separate third-party caveats. The check uses metadata
+and counts. It excludes geometry.

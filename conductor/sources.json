@@ -3394,6 +3394,40 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "AUDIT_PLANNED_ROADS",
+      "title": "National Audit pilot and annual road plans",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/2c2a2ffb0a9d47e7b0e50590da86ee66?f=json",
+      "access": "Official public release reviewed locally",
+      "license": "Portal metadata identifies CC BY 4.0 with separate third-party caveats. No geometry reused.",
+      "cadence": "Separate public service queries on 19 December 2026",
+      "spatial_unit": "Road features within each planning layer",
+      "limitations": "No verified linkage to survey visits, measured road length or the case-specific prediction model.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Reconcile metadata, field roles, feature counts, unique identifiers and the dated planning viewer.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-07"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-07"
+          ],
+          "slices": [
+            "TRACK-07-PR-3"
+          ],
+          "use": "Reconcile metadata, field roles, feature counts, unique identifiers and the dated planning viewer.",
+          "limitations": "No verified linkage to survey visits, measured road length or the case-specific prediction model.",
+          "evidence_sha256": {
+            "verification/track-07-20261219/routes/sources.json": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57",
+            "verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -3831,6 +3865,9 @@
         "TMR_CAIRNS_2014",
         "TMR_CAIRNS_2022",
         "RTR_MOBILE_AGGREGATES"
+      ],
+      "TRACK-07": [
+        "AUDIT_PLANNED_ROADS"
       ]
     },
     "new_source_ids": [
@@ -3853,7 +3890,8 @@
       "QLD_LOCALITY_NAMES",
       "PC_ROGS_PHARMACY",
       "PBS_APPROVALS_2025",
-      "RTR_MOBILE_AGGREGATES"
+      "RTR_MOBILE_AGGREGATES",
+      "AUDIT_PLANNED_ROADS"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

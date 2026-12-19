@@ -28,6 +28,8 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 
 - `ADII_2025`
 
+- `AUDIT_PLANNED_ROADS`
+
 ## Functional requirements
 
 ### Source admission

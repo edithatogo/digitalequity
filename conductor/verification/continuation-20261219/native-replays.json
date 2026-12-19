@@ -125,7 +125,9 @@
     "conductor/verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
     "conductor/verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
     "conductor/verification/track-13-20261219/mobile-pair/source-lock.json": "186d91c5b15ae854e31d057b0fd54a63495d118d8ea5bd02f007df63846e2787",
-    "conductor/verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6"
+    "conductor/verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6",
+    "conductor/verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f",
+    "conductor/verification/track-07-20261219/routes/sources.json": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57"
   },
   "separate_checks": {
     "schools": {
@@ -194,6 +196,34 @@
         }
       ],
       "decision": "The two resolutions and four nested upload selections per technology cannot be counted as independent tests. No fitted score or matched positions."
+    },
+    "audit_roads": {
+      "receipt": "conductor/verification/track-07-20261219/routes/qualification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "ac00b40860012c1d590b73b9aff08eb9a0a6e17b67b1d57d44e110aeffd9ec47",
+      "linux_sha256": "ac00b40860012c1d590b73b9aff08eb9a0a6e17b67b1d57d44e110aeffd9ec47",
+      "sources_matched": 20,
+      "fixtures_passed_per_platform": 6,
+      "retained_source_tests_passed_per_platform": 3,
+      "reviewed_utc": "2026-12-19T04:35:58.854982+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "0aafddac7bb7c891ef7ea5f2ea005dde659e65ce",
+          "integrated_revision": "2296c0563be0eb8508beda73e39ddad8c7da4283",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "bb31d44043aae74e2d91177a5d3e1322dfda550f",
+          "integrated_revision": "1fe0342305a41d6c3e4a4bee25ab81edaf400587",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "af513a8acc519152f2bdbc0d338d2790ecb71d1f",
+          "integrated_revision": "07848bdb15a3bac4ff7348eaaeaa6f971d91336c",
+          "identical_changed_files": 2
+        }
+      ],
+      "decision": "The viewer describes the plan. The layer IDs, historical coverage date and ACCC reporting timetable do not identify survey visits or adjudicate individual cases."
     }
   },
   "additional_review_utc": "2026-12-19T04:16:33.433497+00:00",

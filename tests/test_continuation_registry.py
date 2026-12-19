@@ -118,7 +118,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(updates["public_inputs_only"])
         self.assertFalse(updates["authorises_release"])
         self.assertEqual(set(updates["source_ids_by_track"]),
-                         {"TRACK-08", "TRACK-09", "TRACK-11", "TRACK-12", "TRACK-13"})
+                         {"TRACK-07", "TRACK-08", "TRACK-09", "TRACK-11", "TRACK-12", "TRACK-13"})
         for name, source_ids in updates["source_ids_by_track"].items():
             track = tracks[name]
             owner = json.loads((BASE / track["plan_path"]).with_name("metadata.json").read_bytes())
@@ -142,7 +142,8 @@ class PublicReceiptTests(unittest.TestCase):
         root = BASE / "verification"
         ledger = json.loads((root / "continuation-20261219/native-replays.json").read_bytes())
         entries = ledger["additional_reviews"]
-        self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support", "mobile_aggregates"})
+        self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
+                                        "mobile_aggregates", "audit_roads"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -150,6 +151,18 @@ class PublicReceiptTests(unittest.TestCase):
                 source = json.loads((BASE.parent / entry["receipt"]).read_bytes())
                 self.check_files(BASE.parent, source["code_sha256"] | entry["integrated_dependencies"])
                 documents[key] = source
+        audit = documents["audit_roads"]
+        self.assertEqual(entries["audit_roads"]["linux_sha256"], audit["output_sha256"])
+        self.assertEqual(entries["audit_roads"]["macos_sha256"], audit["output_sha256"])
+        self.assertEqual(audit["evidence"]["scope"], "planned_route_inventory_only")
+        self.assertEqual(len(audit["evidence"]["layer_feature_counts"]), 4)
+        self.assertEqual(audit["evidence"]["absent_tier"], "unknown")
+        for key in ("surveyed_metres", "survey_denominator", "september_case_comparator"):
+            self.assertIsNone(audit["evidence"][key])
+        for key in ("analytical_admission", "carrier_tiers_admitted"):
+            self.assertIs(audit["evidence"][key], False)
+        september = audit["reference_only"]["september_receipt"]
+        self.check_files(BASE.parent, {september["path"]: september["sha256"]})
         mobile = documents["mobile_aggregates"]
         series = entries["mobile_aggregates"]
         self.assertEqual(series["linux_sha256"], mobile["checks"]["stdout_sha256"])
