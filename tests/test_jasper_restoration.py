@@ -14,6 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import jasper_restoration as jr
 
 CALENDAR = {
+    "source_id": "DEA_WATER_LANDSAT",
     "timezone": "Australia/Brisbane",
     "offset_days": 32,
     "comparison_local_inclusive": ["2023-11-11", "2023-11-16"],
@@ -72,7 +73,7 @@ class RestorationTests(unittest.TestCase):
         self.assertFalse(report["scenario_validation_eligible"])
 
     def test_calendar_is_context_only(self):
-        calendar = jr.summarise(EXAMPLE, CALENDAR)["rainfall_calendar"]
+        calendar = jr.summarise(EXAMPLE, CALENDAR)["landsat_comparison_window"]
         self.assertEqual(calendar["comparison_local_inclusive"], CALENDAR["comparison_local_inclusive"])
         self.assertEqual(calendar["event_local_inclusive"], CALENDAR["event_local_inclusive"])
         self.assertEqual(calendar["landfall_date"], "2023-12-15")
@@ -84,6 +85,7 @@ class RestorationTests(unittest.TestCase):
             ("comparison_local_inclusive", ["2023-11-10", "2023-12-13"]),
             ("event_local_inclusive", ["2023-12-18", "2023-12-13"]),
             ("timezone", "UTC"),
+            ("source_id", "OTHER"),
             ("offset_days", 31),
             ("offset_days", 32.0),
             ("comparison_local_inclusive", ["2023-11-11", "2023-11-15"]),
@@ -165,6 +167,17 @@ class RestorationTests(unittest.TestCase):
             with patch.object(jr, "LOCK_PATH", revised), self.assertRaisesRegex(ValueError, "edition"):
                 jr.plan()
 
+    def test_all_pdf_modes_reject_unrecognised_warnings(self):
+        known = b"Syntax Warning: Invalid Font Weight\n"
+        for flags in (("-bbox",), ("-raw",), ("-raw", "-f", "24", "-l", "24")):
+            with self.subTest(flags=flags), patch.object(jr.subprocess, "run") as reader:
+                reader.return_value.stdout = b"test"
+                reader.return_value.stderr = known * 2
+                self.assertEqual(jr.decode(b"fictional", *flags), b"test")
+                reader.return_value.stderr += b"unexpected\n"
+                with self.assertRaisesRegex(ValueError, "diagnostic"):
+                    jr.decode(b"fictional", *flags)
+
     def test_bad_decoder_cannot_yield_a_partial_result(self):
         for data, errors in ((b"<doc/>", b""), (b"<doc/>", b"other reader warning")):
             with self.subTest(errors=errors), patch.object(jr.subprocess, "run") as reader:
@@ -176,7 +189,6 @@ class RestorationTests(unittest.TestCase):
 
 if __name__ == "__main__" and sys.argv[1:2] == ["--source-root"]:
     import argparse
-    import subprocess
 
     parser = argparse.ArgumentParser(description="Check the retained QRA edition using PDF content order")
     parser.add_argument("--source-root", required=True, type=Path)
@@ -188,16 +200,14 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--source-root"]:
             raw = (source / "qra.pdf").read_bytes()
             self.assertEqual(hashlib.sha256(raw).hexdigest(), result["pdf_sha256"])
             facts = result["evidence"]
-            proc = subprocess.run(
-                ["pdftotext", "-raw", "-", "-"], input=raw, capture_output=True, timeout=40, check=True
-            )
-            pages = ["".join(s.split()) for s in proc.stdout.decode().split("\f")]
+            content = jr.decode(raw, "-raw")
+            pages = ["".join(s.split()) for s in content.decode().split("\f")]
             self.assertEqual(len(pages), 73)
             self.assertIn("Draft", pages[1])
             self.assertIn("DOC/24/33617", pages[1])
             self.assertIn("(CCBY)4.0International", pages[1])
             self.assertIn("13December2023", pages[11])
-            self.assertEqual(facts["rainfall_calendar"]["landfall_date"], "2023-12-13")
+            self.assertEqual(facts["landsat_comparison_window"]["landfall_date"], "2023-12-13")
             self.assertIn(f"{facts['electricity_customers_at_peak']:,}customers", pages[11])
             self.assertIn(f"upto{facts['mobile_users_offline_upper_bound']:,}mobileusers", pages[20])
             self.assertIn(f"Approximately{facts['approx_households_without_power']:,}households", pages[20])
@@ -205,14 +215,8 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--source-root"]:
             # numbers or even 30,000 as a suffix of 130,000. Clip the whole Jasper panel
             # independently of the production reader and compare complete leading counts.
             crop = ["-x", "300", "-y", "72", "-W", "270", "-H", "350"]
-            panel = subprocess.run(
-                ["pdftotext", "-raw", "-f", "24", "-l", "24", "-r", "72", *crop, "-", "-"],
-                input=raw,
-                capture_output=True,
-                timeout=40,
-                check=True,
-            )
-            lines = ["".join(s.split()) for s in panel.stdout.decode().splitlines()]
+            panel = jr.decode(raw, "-raw", "-f", "24", "-l", "24", "-r", "72", *crop)
+            lines = ["".join(s.split()) for s in panel.decode().splitlines()]
             self.assertIn("TropicalCycloneJasper", lines)
             for key, unit in (("homes_without_power", "homes"), ("people_losing_mobile_access", "people")):
                 # "homes" also occurs after a mass of waste. Require it to be the count's unit.

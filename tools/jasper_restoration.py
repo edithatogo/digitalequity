@@ -25,7 +25,7 @@ DAY = r"\b([1-9]|[12][0-9]|3[01]) (May|December) ([0-9]{4})\b"
 
 
 def plan():
-    """Only the reviewed PDF, legal code and earlier rainfall calendar are inputs."""
+    """Only the reviewed PDF, legal code and earlier Landsat comparison window are inputs."""
     lock = strict_json(JsonSnapshot(read_edition(LOCK_PATH, 3609, LOCK_SHA)))
     entry = lock["calendar"]
     prior = read_edition(ROOT / entry["path"], entry["bytes"], entry["sha256"])
@@ -64,10 +64,10 @@ def check_passages(parts, expected):
         raise ValueError("text, column or qualifier differs from the reviewed passages")
 
 
-def extract(pdf, lock):
+def decode(pdf, *options):
     # The same checked bytes go to the decoder. No filenames or external URLs are passed to it.
     result = subprocess.run(
-        ["pdftotext", "-bbox", "-f", "2", "-l", "62", "-", "-"],
+        ["pdftotext", *options, "-", "-"],
         input=pdf,
         capture_output=True,
         timeout=40,
@@ -75,7 +75,12 @@ def extract(pdf, lock):
     )
     if set(result.stderr.splitlines()) - {b"Syntax Warning: Invalid Font Weight"}:
         raise ValueError("unexpected diagnostic from the PDF reader")
-    pages = ET.fromstring(result.stdout).findall(".//{*}page")
+    return result.stdout
+
+
+def extract(pdf, lock):
+    contents = decode(pdf, "-bbox", "-f", "2", "-l", "62")
+    pages = ET.fromstring(contents).findall(".//{*}page")
     if len(pages) != 61:
         raise ValueError("incomplete QRA page range")
     parts = {k: block(pages[p - 2], box) for k, (p, *box) in lock["boxes"].items()}
@@ -99,13 +104,14 @@ def count(text, unit, prefix=""):
     return int(one(prefix + NUMBER + unit + r"\b", text).replace(",", ""))
 
 
-def rainfall_calendar(protocol, landfall, by):
+def landsat_comparison_window(protocol, landfall, by):
     event = protocol["event_local_inclusive"]
     base = protocol["comparison_local_inclusive"]
     start, stop = map(date.fromisoformat, event)
     earlier, end = map(date.fromisoformat, base)
     if (
-        protocol["timezone"] != "Australia/Brisbane"
+        protocol["source_id"] != "DEA_WATER_LANDSAT"
+        or protocol["timezone"] != "Australia/Brisbane"
         or not earlier <= end < start <= landfall <= stop
         or type(protocol["offset_days"]) is not int
         or (start - earlier).days != protocol["offset_days"]
@@ -141,7 +147,7 @@ def summarise(parts, protocol):
         raise ValueError("mobile user reports disagree")
     return {
         "scope": "Jasper event summary in a QRA consultation draft, no local allocation",
-        "rainfall_calendar": rainfall_calendar(protocol, landfall, by),
+        "landsat_comparison_window": landsat_comparison_window(protocol, landfall, by),
         "mobile_users_offline_upper_bound": mobile,
         "electricity_customers_at_peak": count(parts["impact"], "customers"),
         "electricity_customers_during_cyclone": count(parts["stages"], "customers"),
