@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "checked": "2026-12-19",
+  "candidate": "AIHW HWE 97 at 26 November 2026",
+  "scope": "Fraction of Medicare GP attendances bulk billed by service month from November 2025 through October 2026. Use each published geography and demographic margin separately.",
+  "implementation": {
+    "tools/gp_billing.py": "6206c8cbb730af706236d00959c70783425cde055fe3d910b4b79d39b9ea79ed",
+    "tests/test_gp_billing.py": "0c0b39840a93c4a667504e2a5f87e8739cf0d0019ab8470aad5f538c8c60274d",
+    "tests/verify_gp_billing.py": "24cd498cd4f648a07574eab4d261236efa417cc8a9f933ec36cc58c90c8c0ce3",
+    "tests/verify_phidu_atlas.py": "98f112639b84138d61244c177e564c3551c31b41dc506c94351fada26f87d6c4",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/phidu_atlas.py": "dc72dffcbf1af4cee4f1939ba685fa18bdd9be757528835299c0637ac1c0ca5e",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "source_lock_sha256": "7373599725d0a333f39007c43c95ab54fa14ec50fd82c3d96648165f1c352c59",
+  "review_sha256": "bdd8356abe9de1f5b91c43b56bb87d8dd8374a98b732a8a157dbe5865544f60e",
+  "catalogue": {
+    "method": "POST",
+    "purpose": "Public catalogue lookup only. Request report identity comes from data.html. Use resources.json resultUrl at www.aihw.gov.au for the workbook.",
+    "content_type": "application/json; charset=utf-8",
+    "request": {
+      "enableTagFilter": false,
+      "keywords": [],
+      "itemsPerPage": 10,
+      "filterByCurrentReport": false,
+      "filterByCurrentTopic": false,
+      "filterByContentType": false,
+      "contentType": "",
+      "filterByChildrenOfCurrentNode": true,
+      "filterByChildrenOfSelectedNode": "",
+      "orderByColumn": "NodeOrder",
+      "includeArchived": null,
+      "dateFrom": null,
+      "dateTo": null,
+      "reportNodeGuid": "f0f22f39-3e5f-4af0-bce5-4964e5adb51c",
+      "currentNodeId": 16622,
+      "showDescription": true,
+      "showReportLink": false,
+      "showTopicsAndTags": false,
+      "showDate": false,
+      "showNumResults": false,
+      "isTopicLevel": false,
+      "ignoredResourceGuids": "",
+      "includeDataReports": false,
+      "page": 1,
+      "showRelatedtopics": false
+    }
+  },
+  "runtime": "CPython 3.15.1, openpyxl 3.1.5, local macOS",
+  "replay": "SRC holds the exact retained public files in source-lock.json. OUT and REPEAT must be fresh filenames outside Git. If a mutable release changes, review a new edition separately.",
+  "commands": [
+    "test \"$(.venv/bin/python -I -B --version)\" = \"Python 3.15.1\" || exit 1",
+    "cp -n conductor/verification/track-09-20261219/gp-billing/review.json \"$SRC/hwe97-review-final.json\"",
+    ".venv/bin/python -I -B tests/test_gp_billing.py",
+    ".venv/bin/python -I -B tools/gp_billing.py --offline --source-root \"$SRC\" --output \"$OUT\"",
+    ".venv/bin/python -I -B tools/gp_billing.py --offline --source-root \"$SRC\" --output \"$REPEAT\"",
+    "cmp \"$OUT\" \"$REPEAT\"",
+    ".venv/bin/python -I -B tests/verify_gp_billing.py --offline --source-root \"$SRC\" --report \"$OUT\"",
+    "ruff check --no-cache tools/gp_billing.py tests/test_gp_billing.py tests/verify_gp_billing.py"
+  ],
+  "tdd": "The initial import failed. The first live replay refused a duplicate use of terms as a distinct review. The gate now cites the separate technical review and licence deed. A self-review fixture exposed StopIteration on a missing header. The fix rejects missing and truncated input with ValueError.",
+  "focused_tests_passed": 11,
+  "verified_sources": 10,
+  "replay_output": {
+    "bytes": 3497818,
+    "sha256": "bfbf4d6445d2f9190584ad9dc78bccad1e4e4b95a2860b6cda8329e92e475469",
+    "byte_identical_runs": 3,
+    "includes_final_header_fix": true
+  },
+  "separate_reader": {
+    "abs_labels": {
+      "exact": 529,
+      "space": 2,
+      "suffix": 14,
+      "truncated": 1
+    },
+    "matched": {
+      "Table 1": {
+        "published": 108
+      },
+      "Table 2": {
+        "published": 840
+      },
+      "Table 3": {
+        "n.p.": 3556,
+        "published": 22652
+      }
+    },
+    "rounded_headline": "same_release_match"
+  },
+  "locators": "Rate rows start at 3, step 5. Read SK:SV in Table 1, SL:SW in Table 2, SN:SY in Table 3. Do not export benefits or services. Original XML checked against all 27,156 selected rate or withholding cells.",
+  "independence": "Separate physical XML reader of the same workbook. ABS 2021 allocation file supplies a separate geography check. The headline and tables share one AIHW edition. No independent replication of rates.",
+  "support": {
+    "australia_groups": 9,
+    "jurisdiction_groups": 70,
+    "jurisdictions": 8,
+    "local_groups": 2184,
+    "abs_lgas": 547,
+    "workbook_lgas": 546,
+    "qld_lgas": 78,
+    "fnq_selection_lgas": 14,
+    "qld_unavailable_month_cells": 1050,
+    "fnq_unavailable_month_cells": 264,
+    "fnq_complete_series_of_56": 34,
+    "fnq_complete_total_series_of_14": 11,
+    "fnq_fully_withheld_total_series_of_14": 3,
+    "fnq_scope": "Existing 14-LGA selection only. No FNQ aggregate, equivalence to six SA3s or official regional boundary."
+  },
+  "negatives": {
+    "equal_length_public_output_refusals": 10,
+    "edits": [
+      "release flag",
+      "admission flag",
+      "preliminary flag",
+      "denominator",
+      "suppression marker",
+      "modality rate",
+      "withheld fraction",
+      "jurisdiction exception",
+      "month",
+      "published fraction"
+    ]
+  },
+  "disposition": "The further_outcomes checks support local review of published shares. ACT has no SEIFA rows for quintiles 2 and 3, and LGA 99399 has no workbook rows. Keep the report-specific missingness and attribution limits. The processing-month modality denominator remains open.",
+  "source_admitted": false,
+  "release_authorised": false
+}
