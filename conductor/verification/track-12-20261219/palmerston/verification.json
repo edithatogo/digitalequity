@@ -1,15 +1,15 @@
 {
   "track": "TRACK-12-PR-2. Paired corridor-level reports only.",
-  "reviewed_commit": "0f1122eaa42317da7956b85137e3243a2c6e29b1",
-  "checked_utc": "2026-12-19T08:02:46.488762+00:00",
+  "reviewed_commit": "13f422113353c8ba7dfccddfe1051ba5a73badd4",
+  "checked_utc": "2026-12-19T08:18:04.488766+00:00",
   "input_sha256": {
-    "tools/jasper_palmerston.py": "715ce5206299465712344976d3c485a34972bab1e8a1d6dff438f4908456a996",
+    "tools/jasper_palmerston.py": "ba00a403b45ed2950edd35e6358dae15246b80e88f79dc3d85cd37aae161c7df",
     "tools/jasper_road_window.py": "e49a747bca7725e523ac0d2fac326295fce5804e867717ca0875e2a062223624",
     "tools/fnq_traffic.py": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377",
     "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
     "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
     "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
-    "tests/test_jasper_palmerston.py": "b0ae8530ea9b08c9b6772db274da5c54aba1ea1158d0d5cbf571b93985d973a5",
+    "tests/test_jasper_palmerston.py": "8c88966c940efb6aec391962162080cfc3aeceedf745cc787008f51293a30c60",
     "conductor/verification/track-12-20261219/palmerston/palmerston-lock.json": "ce7d3f8b31df39dff57f7c950b928c10818e7f70635a91f1fc308b437ed51f2a"
   },
   "inputs": "Use only the eleven exact files named in palmerston-lock.json under SRC, outside Git. Reported dates use Queensland civil time.",
@@ -17,22 +17,30 @@
   "checks": {
     "offline_command": ".venv/bin/python -IB tools/jasper_palmerston.py --offline --source-root \"$SRC\"",
     "unit_command": ".venv/bin/python -IB tests/test_jasper_palmerston.py",
-    "unit_cases_each": 5,
     "python": "3.15.1",
-    "macos_stdout_sha256": "6c8380851eade675dc7df45e6e6af0bfea68d4dd5d154521a8bd95ed45c27f35",
-    "linux_x86_64_stdout_sha256": "6c8380851eade675dc7df45e6e6af0bfea68d4dd5d154521a8bd95ed45c27f35",
-    "linux_replay": "Integrator replay via Apple Container and Rosetta, Ubuntu 26.04.",
     "negative_cases_macos": 33,
     "negative_controls": "Omit, flip the first byte and substitute a symlink in turn for each of eleven inputs in a disposable directory. All returned exit 2 with the intended error and no stdout.",
     "negative_receipt_sha256": "e1b6eec7713b068b468deea32eeb8e4887b77a62489a258a6fffa198380a97a6",
-    "lint": "ruff 0.17.4 check --no-cache tools/jasper_palmerston.py tests/test_jasper_palmerston.py passed"
+    "lint": "ruff 0.17.4 check --no-cache tools/jasper_palmerston.py tests/test_jasper_palmerston.py passed",
+    "prior_platforms": {
+      "reviewed_commit": "0f1122eaa42317da7956b85137e3243a2c6e29b1",
+      "checked_utc": "2026-12-19T08:02:46.488762+00:00",
+      "macos_stdout_sha256": "6c8380851eade675dc7df45e6e6af0bfea68d4dd5d154521a8bd95ed45c27f35",
+      "linux_x86_64_stdout_sha256": "6c8380851eade675dc7df45e6e6af0bfea68d4dd5d154521a8bd95ed45c27f35",
+      "linux_replay": "Integrator replay via Apple Container and Rosetta, Ubuntu 26.04.",
+      "unit_cases_each": 5
+    },
+    "macos_stdout_sha256": "beb445319613060dd350a5fccfe0d874bd7ab485b3f378d97d7941cb36497dfa",
+    "unit_cases_macos": 6,
+    "prior_evidence": "The earlier Linux result covers the prior commit only. Input refusals are reused from that release because the source locks and the pre-parse validation code are unchanged. This cross-review replay covers the updated macOS selector and output."
   },
   "review": [
     "Added failing cases first. The first full replay found unrelated QRA footer body fields. A new fixture reproduced this. Restrict the reader to the unique main element and reject duplicate fields there.",
     "Follow-up negative checks exposed two insufficient phrase guards. Require the buried extent in context and the Palmerston subject for the February forecast. Expanded both regular expression flag aliases reported by Ruff.",
     "The 9 February headline sounds retrospective. Its dated body forecasts reopening the following day. The 12 February QRA case confirms the event on 10 February, permits all traffic on one lane and identifies the solution as temporary.",
     "Plan page 14 corroborates the 19 km closure, a permit-dependent alternative for some heavy traffic and the single-lane opening date. The case describes 16 km buried. The scopes need not coincide. Do not subtract or equate them.",
-    "The 50 and 38 calendar-day differences start from report publication. Neither is measured outage duration or a bound on uninterrupted closure. Works started 33 calendar days before the temporary reopening. The May 2026 announcement supplies a reported function by date, without the date of first full service.",
+    "QRA opens with a claim of less than five weeks after burial. Its starting date and relationship to the earlier closures are unresolved. The 8 January works start and 10 February temporary opening are 33 calendar days apart. That interval cannot be assigned to the burial clock. The two closure reports precede that opening by 50 and 38 calendar days. None measures or bounds uninterrupted closure. The May 2026 announcement supplies a reported function by date without dating first full service.",
+    "Cross-review added a regression for the ambiguous QRA clock and a modified timing phrase. The replay preserves every previous field while adding the construction gap and an explicitly unknown clock start.",
     "Public accounts of this recovery come from the same program. They cannot be treated as independent provider logs. No chainage-to-population match, interruption duration, all-route failure, continuous travel recovery or exposure estimate follows.",
     "Engineering review only. PR-2 and PR-3 remain open pending matched observations and time-specific population support."
   ],
@@ -42,6 +50,7 @@
       "2024-01-03"
     ],
     "construction_start": "2024-01-08",
+    "construction_to_open_days": 33,
     "corridor": "Palmerston Highway",
     "evidence_groups": 1,
     "forecast_publications": [
@@ -73,6 +82,7 @@
       "lost_person_hours": null,
       "lost_vehicle_km": null,
       "network_reliability": null,
+      "qra_five_week_clock_start": null,
       "stable_event_id": null,
       "uninterrupted_closure": null
     }
