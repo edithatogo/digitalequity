@@ -52,7 +52,7 @@ def read(fd, name, entry):
 
 
 def reconcile(count, response):
-    """Each count and ID query covers one complete service layer, not a set of journeys."""
+    """Reconcile the two all-feature queries within a single planned road layer."""
     require(
         count.keys() == {"count"} and response.keys() == {"objectIdFieldName", "objectIds"},
         "unexpected count or ID response",
@@ -86,9 +86,21 @@ def check_items(docs):
     )
     note = app["widgets"]["widget_6"]["config"]["text"]
     require(
-        all(word in note for word in ("de-scoped", "replacements", "12 November 2025", "31 January 2025")),
+        all(
+            note.count(word) == 1
+            for word in (
+                "de-scoped",
+                "replacements",
+                "last published 12 November 2025",
+                "as at 31 January 2025",
+            )
+        ),
         "planning map context changed",
     )
+
+
+def wgs84(crs):
+    return crs["wkid"] == crs["latestWkid"] == 4326
 
 
 def service_counts(docs, prefix, names):
@@ -100,13 +112,14 @@ def service_counts(docs, prefix, names):
         and matched[0]["url"] == item["url"]
         and service["serviceItemId"] == item["id"]
         and service["units"] == "esriDecimalDegrees"
-        and service["spatialReference"]["wkid"] == 4326
-        and not service["tables"],
+        and wgs84(service["spatialReference"])
+        and service["tables"] == [],
         f"ambiguous {prefix} service or units",
     )
     expected = list(enumerate(names))
     require(
-        sorted((v["id"], v["name"]) for v in service["layers"]) == expected,
+        all(type(v["id"]) is int and v["geometryType"] == "esriGeometryPolyline" for v in service["layers"])
+        and sorted((v["id"], v["name"]) for v in service["layers"]) == expected,
         f"changed {prefix} layer catalogue",
     )
     result = {}
@@ -115,12 +128,15 @@ def service_counts(docs, prefix, names):
         layer = docs[key + ".json"]
         require(
             layer["serviceItemId"] == item["id"]
+            and type(layer["id"]) is int
             and layer["id"] == number
             and layer["name"] == name
             and layer["type"] == "Feature Layer"
             and layer["geometryType"] == "esriGeometryPolyline"
-            and not layer["relationships"]
-            and all(layer[k]["wkid"] == 4326 for k in ("sourceSpatialReference", "spatialReference"))
+            and layer["relationships"] == []
+            and wgs84(layer["extent"]["spatialReference"])
+            and wgs84(layer["sourceSpatialReference"])
+            and wgs84(layer["spatialReference"])
             and tuple(field["name"] for field in layer["fields"]) == SCHEMAS[name]
             and layer["fields"][0]["type"] == "esriFieldTypeOID",
             f"unreviewed {name} structure",
@@ -145,6 +161,7 @@ def replay(root):
         "survey_denominator": None,
         "surveyed_metres": None,
         "carrier_tiers_admitted": False,
+        "absent_tier": "unknown",
         "analytical_admission": False,
     }
 
