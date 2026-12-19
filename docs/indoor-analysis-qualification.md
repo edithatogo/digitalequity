@@ -109,7 +109,7 @@ new output directory and never builds the application or acquires sources.
 For example:
 
 ```bash
-python3 tools/qualify_indoor_analysis.py \
+.venv/bin/python tools/qualify_indoor_analysis.py \
   --work-dir /tmp/digitalequity-qualification/p3/UNIQUE_RUN \
   --binary /absolute/path/to/immutable/dhe \
   --runtime /absolute/path/to/runtime-indoor.local.json \

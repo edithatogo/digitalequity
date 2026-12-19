@@ -8,7 +8,8 @@ acquired ABS releases and their hashes after bounded native validation.
 Run the actual CLI and native acceptance cases from the repository root:
 
 ```sh
-python tests/qualify_pr3_5.py --through-pr 3 --output /absolute/new/qualification-directory
+.venv/bin/python tests/qualify_pr3_5.py --through-pr 3 \
+  --output /absolute/new/qualification-directory
 ```
 
 The driver uses the pinned `runtime.local.json`, freezes the supplied Rust binary

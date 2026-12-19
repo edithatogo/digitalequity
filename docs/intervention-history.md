@@ -110,14 +110,14 @@ authentication nor permissions, and leaves the original successful source
 responses intact.
 
 ```bash
-python tools/intervention_history.py acquire-inventory \
+.venv/bin/python tools/intervention_history.py acquire-inventory \
   --scope fnq --output /path/outside/repository/new-fnq-inventory
 
-python tools/intervention_history.py verify-inventory \
+.venv/bin/python tools/intervention_history.py verify-inventory \
   --directory /path/outside/repository/new-fnq-inventory \
   --receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256
 
-python tools/intervention_history.py acquire-inventory \
+.venv/bin/python tools/intervention_history.py acquire-inventory \
   --scope national --output /path/outside/repository/new-national-inventory \
   --regional-directory /path/outside/repository/new-fnq-inventory \
   --regional-receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256
@@ -197,7 +197,7 @@ and consistency but cannot prove that a source excerpt has been interpreted
 correctly or that uninterrupted service followed an observation.
 
 ```bash
-python tools/intervention_history.py assess-history \
+.venv/bin/python tools/intervention_history.py assess-history \
   --ledger /path/outside/repository/reviewed-ledger.json \
   --ledger-sha256 TRUSTED_LEDGER_SHA256 \
   --assets /path/outside/repository/source-assets \
@@ -234,7 +234,7 @@ is the authoritative source for reporting criteria and revisions. These rules
 do not themselves grant an open redistribution licence to carrier records.
 
 ```bash
-python tools/intervention_history.py preview-optus \
+.venv/bin/python tools/intervention_history.py preview-optus \
   --html /path/outside/repository/optus-outage-register.html \
   --sha256 TRUSTED_SOURCE_SHA256 \
   --output /path/outside/repository/new-outage-preview.json
@@ -294,7 +294,7 @@ remain unreviewed. The qualification output retains all defects and leaves
 analytical admission false.
 
 ```bash
-python tools/intervention_history.py qualify-vodafone \
+.venv/bin/python tools/intervention_history.py qualify-vodafone \
   --manifest /path/outside/repository/vodafone-manifest.json \
   --manifest-sha256 TRUSTED_MANIFEST_SHA256 \
   --assets /path/outside/repository/vodafone-capture \

@@ -168,14 +168,14 @@ Use a current Python 3 standard-library interpreter. No new Python package is
 required. Put original sources and terms outside the repository. For example:
 
 ```sh
-python -B tools/health_descriptive.py --offline --scope fnq \
+.venv/bin/python -B tools/health_descriptive.py --offline --scope fnq \
   --pph-archive /absolute/data/health/pph-2017-2024-csv.zip \
   --medicare-archive /absolute/data/health/aihw-phc-019-csv-file-2324-2425.zip \
   --pph-terms /absolute/data/health/copyright-hpf76.html \
   --medicare-terms /absolute/data/health/copyright-phc19.html \
   --output /absolute/results/fnq
 
-python -B tools/health_descriptive.py --offline --scope national \
+.venv/bin/python -B tools/health_descriptive.py --offline --scope national \
   --regional-receipt /absolute/results/fnq/receipt.json \
   --regional-receipt-sha256 TRUSTED_FNQ_RECEIPT_SHA256 \
   --pph-archive /absolute/data/health/pph-2017-2024-csv.zip \
@@ -221,7 +221,8 @@ misrepresented as polygons eligible for local joining.
 Run the 20 focused tests with:
 
 ```sh
-python -B -m unittest discover -s tests -p test_health_descriptive.py -v
+.venv/bin/python -B -m unittest discover -s tests \
+  -p test_health_descriptive.py -v
 ```
 
 `conductor/verification/continuation-20261218/health/verify_public_results.py`

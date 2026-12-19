@@ -14,12 +14,12 @@ external input directory. Source acquisition and offline analysis are separate
 operations.
 
 ```sh
-python -I -B tools/national_geography.py --offline \
+.venv/bin/python -I -B tools/national_geography.py --offline \
   --source-root /absolute/path/to/abs-inputs \
   --scope fnq --output-dir /absolute/path/to/new-fnq-output
 
 # Review the FNQ receipt, then pass its independently retained SHA-256.
-python -I -B tools/national_geography.py --offline \
+.venv/bin/python -I -B tools/national_geography.py --offline \
   --source-root /absolute/path/to/abs-inputs \
   --scope national --output-dir /absolute/path/to/new-national-output \
   --regional-receipt /absolute/path/to/new-fnq-output/receipt.json \

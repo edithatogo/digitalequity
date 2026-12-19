@@ -155,7 +155,8 @@ confidence intervals merely because a test count is present.
 Run from the repository root:
 
 ```sh
-python -m unittest discover -s tests -p test_connectivity_contracts.py -v
+.venv/bin/python -m unittest discover -s tests \
+  -p test_connectivity_contracts.py -v
 ```
 
 The test file was created and run before the extension: the initial run failed

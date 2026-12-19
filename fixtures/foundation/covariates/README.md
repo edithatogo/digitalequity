@@ -6,7 +6,8 @@ runtime-produced dependency paths; the qualification driver fills them with
 actual canonical area bundle paths and hashes.
 
 ```sh
-python tests/qualify_pr3_5.py --through-pr 4 --output /absolute/new/qualification-directory
+.venv/bin/python tests/qualify_pr3_5.py --through-pr 4 \
+  --output /absolute/new/qualification-directory
 ```
 
 Production entry: `dhe --offline import abs-covariates --job <job.json>

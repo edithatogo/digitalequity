@@ -43,7 +43,7 @@ local runtime inventory. Then run:
 
 ```sh
 cargo build --locked --offline
-python tests/test_native_routing.py --binary target/debug/dhe \
+.venv/bin/python tests/test_native_routing.py --binary target/debug/dhe \
   --runtime runtime.local.json --work-dir /absolute/path/to/new/routing-acceptance
 ```
 

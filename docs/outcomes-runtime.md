@@ -61,11 +61,14 @@ children inherit the offline guard; Python additionally uses `-I -B`.
 Native drivers require the qualified binary/runtime and fresh work folders:
 
 ```sh
-python tests/qualify_outcomes_import.py --binary /absolute/dhe --runtime \
+.venv/bin/python tests/qualify_outcomes_import.py \
+  --binary /absolute/dhe --runtime \
   /absolute/runtime.json --work /absolute/import-checks
-python tests/qualify_outcomes_analysis.py --binary /absolute/dhe --runtime \
+.venv/bin/python tests/qualify_outcomes_analysis.py \
+  --binary /absolute/dhe --runtime \
   /absolute/runtime.json --work /absolute/analysis-checks
-python tests/qualify_outcomes_report.py --binary /absolute/dhe --runtime \
+.venv/bin/python tests/qualify_outcomes_report.py \
+  --binary /absolute/dhe --runtime \
   /absolute/runtime.json --analysis-work /absolute/analysis-checks --work \
   /absolute/report-checks
 ```

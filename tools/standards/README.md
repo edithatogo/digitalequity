@@ -18,7 +18,8 @@ runtimes, acquiring research sources or packaging a binary.
 The direct entry point is:
 
 ```sh
-python3 -I -B tools/verify.py --profile contracts estimator continuation automation
+.venv/bin/python -I -B tools/verify.py \
+  --profile contracts estimator continuation automation
 ```
 
 `--profile` accepts one or more of `contracts`, `estimator`, `continuation`,

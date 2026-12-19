@@ -62,7 +62,13 @@ is a sample restriction under the spillover sensitivity, not a new geography.
 
 ## JSON input and output
 
-Invoke `python -I -B tools/outcomes_estimator.py --input input.json --output output.json`.
+Run the estimator from the repository root.
+
+```sh
+.venv/bin/python -I -B tools/outcomes_estimator.py \
+  --input input.json --output output.json
+```
+
 Without the corresponding argument, the bridge reads stdin or writes stdout.
 `--version` returns the bridge schema and pinned estimator version. Exit zero
 means a complete JSON result was written; exit two reports a validation or

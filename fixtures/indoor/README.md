@@ -50,8 +50,9 @@ minus 30 dB = -120 dBm. The test is algebra only: the owned result table does
 not turn an ordinal outdoor tier into a received-power measurement or a
 clinical-performance probability.
 
-Run the independent oracle with `python tests/test_indoor_contracts.py`. After
-the parent’s Rust/native gate, use
+Run the independent oracle with
+`.venv/bin/python tests/test_indoor_contracts.py`. After the parent’s
+Rust/native gate, use
 `dhe --offline contracts validate --fixture indoor-small`. Contract checks are
 separate from model execution, geometry-engine qualification and public data
 admission.

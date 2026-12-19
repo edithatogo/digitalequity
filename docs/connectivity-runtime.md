@@ -235,13 +235,17 @@ and owned contract oracles. It does not requalify a native GIS runtime. The nati
 drivers exercise the pinned executable and actual DuckDB/GDAL/PROJ boundaries:
 
 ```sh
-python3 tests/qualify_connectivity_geometry.py --binary target/release/dhe \
+.venv/bin/python tests/qualify_connectivity_geometry.py \
+  --binary target/release/dhe \
   --runtime runtime.local.json --output /absolute/new/geometry-checks
-python3 tests/qualify_connectivity_import.py --binary target/release/dhe \
+.venv/bin/python tests/qualify_connectivity_import.py \
+  --binary target/release/dhe \
   --runtime runtime.local.json --output /absolute/new/import-checks
-python3 tests/qualify_connectivity_compare.py --binary target/release/dhe \
+.venv/bin/python tests/qualify_connectivity_compare.py \
+  --binary target/release/dhe \
   --runtime runtime.local.json --work-dir /absolute/new/comparison-checks
-python3 tests/qualify_connectivity_report.py --binary target/release/dhe \
+.venv/bin/python tests/qualify_connectivity_report.py \
+  --binary target/release/dhe \
   --runtime runtime.local.json --output /absolute/new/report-checks
 ```
 

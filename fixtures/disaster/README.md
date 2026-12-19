@@ -40,7 +40,7 @@ people actually intersect a real hazard polygon.
 Run the structural and independent arithmetic oracle with:
 
 ```sh
-python3 tests/test_disaster_contracts.py
+.venv/bin/python tests/test_disaster_contracts.py
 ```
 
 Production schema composition, native GeoParquet validation and the Rust

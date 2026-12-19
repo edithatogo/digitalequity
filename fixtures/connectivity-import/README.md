@@ -68,7 +68,7 @@ empirical-support interpretation. It never becomes a no-coverage observation.
 Run from the repository root after the local native runtime is qualified:
 
 ```sh
-python tests/qualify_connectivity_import.py \
+.venv/bin/python tests/qualify_connectivity_import.py \
   --binary target/debug/dhe \
   --runtime runtime.local.json \
   --output /absolute/new/qualification-directory
