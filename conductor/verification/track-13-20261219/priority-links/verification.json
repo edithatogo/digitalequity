@@ -30,7 +30,14 @@
     "negative_cases": 69,
     "refusals": "Omit, flip the first byte, and substitute a symlink to each of the 23 inputs independently in a disposable directory. All returned exit 2 with the intended reason and empty stdout.",
     "refusal_inventory_sha256": "2b51c321c7744bb21caa24f7ad9478b36ea429e6dc198a638b03e1bc562d4af6",
-    "lint": "ruff 0.17.4 check --no-cache tools/priority_links.py tests/test_priority_links.py tests/native_priority_links.py passed"
+    "lint": "ruff 0.17.4 check --no-cache tools/priority_links.py tests/test_priority_links.py tests/native_priority_links.py passed",
+    "secondary_platform": {
+      "reviewed_commit": "47a5aec3bb7b2140d0fc26ef76111be1ee707e89",
+      "platform": "Ubuntu 26.04 Linux x86_64 via Apple Container and Rosetta. CPython 3.15.1. Integrator replay.",
+      "unit_cases": 9,
+      "native_cases": 1,
+      "stdout_sha256": "756c4f8e920a8aca27881037e0298e8ef261db9313b9b059e418aff5cce4ae07"
+    }
   },
   "review": [
     "The first fixture failed on missing implementation. Added checks for alias coordinates, direction reversal, widths, malformed clocks, zeros, reordered headers, conflicting duplicates, and disconnected components. Fixed the Ruff list-literal diagnostic.",
