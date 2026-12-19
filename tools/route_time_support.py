@@ -25,6 +25,31 @@ ROUTES = NEW + "-routes"
 PUBLISHER = "Brisbane City Council"
 DOMAIN = "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/"
 BOUNDARY = 2024 * 12 + 1
+COLUMNS = {
+    "older": [
+        "id",
+        "date",
+        "corridor_name",
+        "origin_to_destination",
+        "corridor_length_km",
+        "am_peak_7_9am_seconds",
+        "pm_peak_4_7pm_seconds",
+    ],
+    "newer": [
+        "index",
+        "site_id",
+        "year",
+        "month",
+        "avg_weekday_daily_traffic_veh_day",
+        "avg_veh_hr_am_peak_7_9am",
+        "avg_veh_hr_pm_peak_4_7pm",
+        "travel_time_am_peak_7_9am_seconds",
+        "travel_time_pm_peak_4_7pm_seconds",
+        "speed_am_peak_7_9am_km_hr",
+        "speed_pm_peak_4_7pm_km_hr",
+    ],
+    "crosswalk": ["site_id", "site", "distance", "region", "start_intersection", "end_intersection"],
+}
 
 
 def require(condition, reason):
@@ -79,13 +104,18 @@ def bounds(meta, whole=False):
     a = first.day != 1
     b = last.day != calendar.monthrange(last.year, last.month)[1]
     require(first <= last and (whole or not (a or b)), "ambiguous temporal coverage")
-    return first.year * 12 + first.month + a, last.year * 12 + last.month - b
+    start = first.year * 12 + first.month + a
+    end = last.year * 12 + last.month - b
+    require(start <= end, "no complete calendar months")
+    return start, end
 
 
 def table(raw, columns, count):
     header, *rows = csv.reader(io.StringIO(raw.decode("utf-8"), newline=""), strict=True)
     require(
-        header == columns
+        type(count) is int
+        and count > 0
+        and header == columns
         and len(set(header)) == len(columns)
         and len(rows) == count
         and all(len(r) == len(header) for r in rows),
@@ -122,7 +152,8 @@ def release(data):
             and d["geographic_reference"] == ["au_60_31000"],
             "unverified dataset, provenance or terms",
         )
-        rows[key] = table(data[csv_name], [x["name"] for x in meta["fields"]], d["records_count"])
+        require([x["name"] for x in meta["fields"]] == COLUMNS[key], "changed column semantics")
+        rows[key] = table(data[csv_name], COLUMNS[key], d["records_count"])
     current = docs["newer"]
     require(
         NEW in docs["older"]["metas"]["default"]["description"]
@@ -225,7 +256,7 @@ def diagnostics(rows, reference, window):
             stage = "before" if stamp < BOUNDARY else "after" if stamp > BOUNDARY else "january"
             within = window[0] <= stamp <= window[1]
             counts[stage + "_cells"] += 1
-            counts["within_route_metadata_months"] += within
+            counts["within_route_metadata_cells"] += within
             counts["disjoint_half_unit"] += disjoint(reference[site], seconds, speed, 1)
             bad = disjoint(reference[site], seconds, speed, 2)
             counts["disjoint_full_unit"] += bad
@@ -254,7 +285,7 @@ def assess(data):
         "speed_time_length_check": checks,
         "disjoint_full_unit_counts_per_affected_site": affected,
         "timing_dictionary_boundary": "January 2024 isolated",
-        "volume_dictionary_disagreement": "PM peak excluded",
+        "volume_dictionary_disagreement": "PM volume conflict, all volume fields unused",
         "physical_route_continuity": None,
         "independent_trip_count": None,
         "fnq_reference_support": False,

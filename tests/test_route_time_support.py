@@ -61,6 +61,47 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.grid(bad, {1, 2}, 1, 2)
 
+    def test_calendar_support_counts_peak_cells(self):
+        def meta(start, end):
+            return {
+                "metas": {
+                    "custom": {
+                        "data-temporal-coverage-from-custom": start,
+                        "data-temporal-coverage-to-custom": end,
+                    }
+                }
+            }
+
+        value = meta("2023-12-30", "2024-03-01")
+        with self.assertRaises(ValueError):
+            audit.bounds(value)
+        window = audit.bounds(value, whole=True)
+        self.assertEqual(window, (audit.month("2024-01"), audit.month("2024-02")))
+        rows = [
+            [str(i), "1", year, month, "", "", "", "360", "360", "30", "30"]
+            for i, (year, month) in enumerate(
+                [("2023", "12"), ("2024", "1"), ("2024", "2"), ("2024", "3")], 1
+            )
+        ]
+        _, counts, _ = audit.diagnostics(rows, {1: 300}, window)
+        self.assertEqual(counts["within_route_metadata_cells"], 4)
+        self.assertEqual([counts[x + "_cells"] for x in ("before", "january", "after")], [2, 2, 4])
+
+    def test_no_complete_month_or_impossible_count(self):
+        meta = {
+            "metas": {
+                "custom": {
+                    "data-temporal-coverage-from-custom": "2024-01-02",
+                    "data-temporal-coverage-to-custom": "2024-02-01",
+                }
+            }
+        }
+        with self.assertRaises(ValueError):
+            audit.bounds(meta, whole=True)
+        for count in (True, 1.0):
+            with self.assertRaises(ValueError):
+                audit.table(b"x,y\n1,2", ["x", "y"], count)
+
     def test_integrity(self):
         with tempfile.TemporaryDirectory() as temp:
             directory = Path(temp).resolve()
@@ -95,6 +136,18 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--sources"]:
             for name, digest in check["code_sha256"].items():
                 self.assertEqual(
                     hashlib.sha256((audit.BASE.parents[3] / name).read_bytes()).hexdigest(), digest
+                )
+
+        def test_swapped_peak_columns_and_matching_schema_do_not_pass(self):
+            data = audit.inputs(root)
+            doc = json.loads(data["older.json"])
+            fields = doc["fields"]
+            fields[-1], fields[-2] = fields[-2], fields[-1]
+            rows = data["old-rows.csv"].splitlines()
+            rows[0] = ",".join(f["name"] for f in fields).encode()
+            with self.assertRaises(ValueError):
+                audit.assess(
+                    data | {"older.json": json.dumps(doc).encode(), "old-rows.csv": b"\n".join(rows)}
                 )
 
         def test_incompatible_release(self):

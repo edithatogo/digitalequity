@@ -1,8 +1,9 @@
 {
   "basis": "frozen external public releases only",
   "code_sha256": {
-    "tests/test_route_time_support.py": "8209a18250e836d7755b8b62fc32d1e37346edd28685ce406222227b78e7a1af",
-    "tools/route_time_support.py": "8debc1f070c8f554fb0df9098d1f6897d3141c04929abbcf04f6498d300e0f9b",
+    "tests/test_route_time_support.py": "f7385110dc3384a016e89cd0a7535562c86d809ec19392b893e18cd71953ba5b",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/route_time_support.py": "b0687efdf47b80e4b51a165f786a337b0db1fe88914c45283141c401117a1230",
     "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
   },
   "implementation_runtime": "CPython 3.15.1",
@@ -38,11 +39,11 @@
       "disjoint_half_unit": 247,
       "january_cells": 36,
       "january_disjoint_full_unit": 4,
-      "within_route_metadata_disjoint_full_unit": 183,
-      "within_route_metadata_months": 2088
+      "within_route_metadata_cells": 2088,
+      "within_route_metadata_disjoint_full_unit": 183
     },
     "timing_dictionary_boundary": "January 2024 isolated",
-    "volume_dictionary_disagreement": "PM peak excluded"
+    "volume_dictionary_disagreement": "PM volume conflict, all volume fields unused"
   },
   "track": "TRACK-13"
 }
