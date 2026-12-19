@@ -1,0 +1,116 @@
+{
+  "format": "track11-round-calendar-verification-v1",
+  "scope": "TRACK-11-PR-1 readiness. Conditional exclusion of funded activation years for HPF50.",
+  "checked_utc": "2026-12-19",
+  "tested_commit": "9bdab99ced929b11e57ba8ac708d548fe8b91668",
+  "prior_evidence_revision": "8a50c6b56bd37772f31f66e698056cfb5f7c73c7",
+  "code_sha256": {
+    "tools/round_calendar_support.py": "9edd3ef4061bb35c6290419883a1e0070c2002a838159655bc19e55efa30e579",
+    "tests/test_round_calendar_support.py": "de13536d2ad8a3ecd185dadf8e88960657f494ec16687626687a12fb61f1299b",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/study_calendar.py": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4",
+    "tools/health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+    "tools/intervention_windows.py": "251c20c5acfcdc974b288928e332cb84f45836ccab5b1b182dc4af87b62aab7b",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "source_lock_sha256": "39033c52e0e953dc2f0d5a284d15251f519e80311cf7e8cda3546768a00672d6",
+  "timing_sha256": {
+    "obs-final.json": "9d03867fce51725df6732fa4d3b9addd7fb82e02cfd7be7afed5f94cc0172f36",
+    "fnq/features_before.json": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+    "panels-final.json": "4c53b9140ccb8a00ad52d37135f7ced7d30c6b2ca64f86035598129601b53ef4"
+  },
+  "runtime": {
+    "python": "3.15.1",
+    "pdftotext": "26.12.0",
+    "mutool": "1.24.9",
+    "ruff": "0.17.4"
+  },
+  "paths": {
+    "T": "Qualified timing directory, immutable inputs",
+    "J": "Four public files in source-lock.json and local checks",
+    "V": "conductor/verification containing both pinned prior receipts"
+  },
+  "commands": [
+    ".venv/bin/python -IBS tests/test_round_calendar_support.py",
+    ".venv/bin/python -IBS tools/round_calendar_support.py --offline --timing \"$T\" --chronology \"$J\" --verification \"$V\"",
+    ".venv/bin/python -IB tools/round_calendar_support.py --offline --timing \"$T\" --chronology \"$J\" --verification \"$V\"",
+    "ruff check --target-version py315 --no-cache tools/round_calendar_support.py tests/test_round_calendar_support.py",
+    "ruff format --check --target-version py315 --no-cache --line-length 108 tools/round_calendar_support.py tests/test_round_calendar_support.py"
+  ],
+  "external_artifact": {
+    "bytes": 2983,
+    "sha256": "fcf1f04eb510c977b9f24ede45e99cc6a42d6089c85e3ce2c88c3edd9444b16e",
+    "identical_replays": true
+  },
+  "local_check_sha256": {
+    "alternate.py": "1f269ce4485421e2050d3edfc817da07087def08ea3ef1693fc18e5df7c342d3",
+    "alternate-final.json": "fb66357bb93f41d1a35a821ec50894e233206c155caf234edfdbacbd4c864339",
+    "challenge.py": "55cd83bb4c06bb3e781adc419b738937be0ad6aabdc8b27f14c52b0f16e8dee6",
+    "challenge.json": "8a9759271c92eda06ceccdc381aad76547e9df468570e375299e17d36fa0c93f",
+    "red.log": "c3e85a98afb579ab6ecd113e75a2d6bfdd4190804493163ad11054ab462ac0d7",
+    "review-red.log": "bfd35bbae7ada3dfa8793d1829a5fa0d1e05ccc9b454c65ed29e3e2f5fbd07de",
+    "decoder-red.log": "4eda1b1011a91bb5c001a80e190e41971f527e491e0f4cffe9f5464914a71e82",
+    "green.log": "bc90d64c5571a97c2a469415dc542c892004594a06365e0f2ea3c88427edcf2b"
+  },
+  "conductor_review": {
+    "role": "implementer self-review and separate local recomputation",
+    "plan": "readiness diagnostic only. PR-2 and PR-3 remain blocked",
+    "initial_red": "missing module",
+    "review_fixes": [
+      "Six malformed date or count cases now fail closed.",
+      "A changed decoder reading now fails against the separately checked activation digest."
+    ],
+    "tests_passed": 10,
+    "style": "Ruff check and format passed",
+    "challenge": "Single-byte change, symlink and missing file for nine inputs, plus missing offline flag. Exit 2, empty stdout, no local paths or traceback.",
+    "cli": {
+      "all_refused": true,
+      "challenges": 28,
+      "originals_unchanged": 9,
+      "portable_replay": true
+    },
+    "crosscheck": "MuPDF dates and licence pages. Rebuild positive matches against the national after-response. Enumerate every possible reported day and recheck calendar counts separately.",
+    "independent_scientific_review": false
+  },
+  "checks": {
+    "scope": "Aggregate support only. Local technical review, no row release.",
+    "population": "Positive June 2019 regional matches. A prior signal can come from another asset.",
+    "events": "National first activations under each round. No use of administrative months, plans, funding dates or negative tests for timing.",
+    "conditional_on": [
+      "correct_funded_round_identity",
+      "reported_national_first_includes_all_round_activations",
+      "same_activation_definition_across_round_and_candidate"
+    ],
+    "year_rule": "Three clean prior years, the candidate year and one following year. A partial candidate year counts in this optimistic screen.",
+    "activation_date_precision": [
+      "month",
+      "day",
+      "month"
+    ],
+    "round_dates_rechecked": 3,
+    "hpf50_count_cells": 36,
+    "distinct_records": 12,
+    "without_anticipation": {
+      "2015-16_excluded": 7,
+      "2016-17_excluded": 2,
+      "pairs_checked": 24,
+      "pairs_excluded": 9,
+      "partial_year_only_of_remaining_15": 10,
+      "distinct_records_excluded_both_years": 2
+    },
+    "one_year_anticipation": {
+      "2016-17_excluded": 2,
+      "pairs_checked": 12,
+      "partial_year_only_of_remaining_10": 5
+    },
+    "estimand_approved": false,
+    "first_service_intervals_added": 0,
+    "new_control_sites": 0,
+    "site_to_health_area_join": false,
+    "assigned_cohort": null,
+    "causal_status": "not_estimable",
+    "effect": null,
+    "release_authorised": false
+  }
+}
