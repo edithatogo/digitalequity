@@ -1,0 +1,43 @@
+{
+  "schema": "digitalequity.mbs-enrolment-comparison.v1",
+  "accessed_utc": "2026-12-19",
+  "resources": {
+    "2024-06": {
+      "file": "enrolment-2024-06.csv",
+      "bytes": 1584,
+      "sha256": "72ab26fc1b4c370d9258dd6958decddd45f1b8426bf161c40609239a8a6650e5",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/0eb2a263-59ed-4d22-93f2-165839a1185f/download/june-2024-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-29T07:17:10.272120",
+      "name": "June 2024 – Medicare Enrolment Data.csv",
+      "resource": "0eb2a263-59ed-4d22-93f2-165839a1185f"
+    },
+    "2025-06": {
+      "file": "enrolment-2025-06.csv",
+      "bytes": 1583,
+      "sha256": "84a65a1dfdcc92aac7aa5548d9785d51b7e63ec99ff99ac648bf5de8d0c0c66b",
+      "url": "https://data.gov.au/data/dataset/c8cee0b0-7b3a-4555-9bbb-f2acc0e4182b/resource/5f7aed75-88af-4dc4-8213-83af41a8febb/download/june-2025-medicare-enrolment-data.csv",
+      "last_modified": "2026-10-29T06:33:25.046817",
+      "name": "June 2025 – Medicare Enrolment Data",
+      "resource": "5f7aed75-88af-4dc4-8213-83af41a8febb"
+    }
+  },
+  "annual": {
+    "file": "annual-2025-26.pdf",
+    "bytes": 5701566,
+    "sha256": "56ad5c103cfcce53a279f5030799ee0106a1e36fecc8212f8728c80c30460a37",
+    "url": "https://www.servicesaustralia.gov.au/sites/default/files/2026-10/annual-report-2025-26.pdf",
+    "publisher": "Services Australia",
+    "edition": "Annual Report 2025–26",
+    "location": "Table 3, PDF page 79"
+  },
+  "previous_method": {
+    "file": "uqsupport.raw",
+    "bytes": 161127,
+    "sha256": "2f4c6acaade0cb641e3f20b7648051433c356eb758640c8d00f8190f5b812380",
+    "url": "https://coh.centre.uq.edu.au/files/6113/THActivity_supporting_information_June2021.pdf",
+    "publisher": "Centre for Online Health, University of Queensland",
+    "edition": "June 2021",
+    "location": "Notes from Services Australia, PDF page 5"
+  },
+  "limits": "The two earlier June tables test the choice of field only. The annual report uses rounded national totals from the same publisher. The old item-report method is a historical lead. Neither establishes the geography or denominator of the current item file. No grant to distribute the source documents or reproduce the tables."
+}
