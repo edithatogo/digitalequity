@@ -78,6 +78,8 @@ failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Parse the same verified bytes in `tools/calibration_protocol.py`, bind
   the original collection plan separately and reject inconsistent instrument,
   site and route identities. High priority for evidence integrity and holdout

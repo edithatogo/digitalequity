@@ -58,12 +58,13 @@ identity, currency, capability and completeness evidence; licensed NHSD access
 is optional and cannot block independent public outcome work.
 
 - [x] Define/check preparation gate and failure invariants with synthetic fixtures.
-- [~] Implement bounded source/analysis contract and explicit refusal states:
-  Medicare urgent-care layer qualified as a candidate. Other facility and
-  workforce sources remain open.
-- [!] Execute real-source positive and negative acceptance checks; retain
-  commands, input/code hashes and real-source limits. The Medicare urgent-care
-  replay passed. The wider source set is incomplete.
+- [x] Implement candidate checks and refusal rules for urgent care,
+  pharmacies, schools, workforce, Medicare services and enrolments.
+- [x] Replay the available sources and test exclusions. Retain commands,
+  hashes and limits in the [source checks](../../verification/track-09-20261219/).
+- [!] Verify permissions, operating premises, service capability,
+  geographic coverage and the denominator for each intended use.
+  The candidate checks leave the broader inventories incomplete.
 - [x] Independently review the delivered adapters and apply fixes. Retain
   source-specific receipts and report hashes.
 - [!] Complete the full facility and workforce review once the outstanding
@@ -92,6 +93,8 @@ failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Reject unrequested fields throughout query envelopes before saving data
   in `tools/medicare_ucc.py`. High priority for data minimisation. (238272e)
 

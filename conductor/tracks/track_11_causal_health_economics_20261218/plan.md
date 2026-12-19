@@ -87,6 +87,8 @@ failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Apply the actual estimator minimum of three clean pre-periods and two
   post-periods to `tools/study_calendar.py`. High risk of mistaking one
   contrast for study readiness. (f39295e)

@@ -108,6 +108,8 @@ failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Reject Boolean catalogue counts, incomplete scene identifiers and
   disagreement on eligibility between search windows in
   `tools/jasper_water.py`. Medium risk of accepting invalid observations.

@@ -118,6 +118,8 @@ failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Require reconciled claim counts, literal pass status and unique, complete
   timing membership by site, operator and service in
   `tools/intervention_windows.py`. High risk of incorrect attribution.

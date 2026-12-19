@@ -143,6 +143,8 @@ use the accepted receipts.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Reject mixed survey releases in `tools/mobile_audit_support.py` at the
   release index. High risk of inflating the survey denominator. (36939c5)
 

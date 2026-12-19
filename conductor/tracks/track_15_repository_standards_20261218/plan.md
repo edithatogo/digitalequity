@@ -171,6 +171,8 @@ failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
+- [x] Task: Apply review suggestions 66fb232
+  ([19 December review](../../verification/continuation-20261219/review.md)).
 - [x] Reject incomplete and contradictory parity evidence at
   `tools/package_qualified_binary.py`. Medium risk of packaging unverified
   binaries. Preserve the separate source, licence and digest checks. (04c3b28)
