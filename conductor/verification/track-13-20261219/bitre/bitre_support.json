@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19T03:10:30.585422+00:00",
+  "track_scope": "TRACK-13-PR-2 heavy-vehicle source qualification only",
+  "acquisition": "Anonymous public HTTPS GET, separate from offline replay. No raw inputs in Git.",
+  "command": ".venv/bin/python -IB tools/bitre_support.py --offline --source-root \"$INPUTS\"",
+  "output_sha256": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316",
+  "versions": {
+    "python": "3.15.1"
+  },
+  "code_sha256": {
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/qld_snapshots.py": "fda6c915ad9a5c81e27e9ac87824d074a855de53c5cd410c5cc80ea8600413e6",
+    "tools/bitre_support.py": "3e6014a4c06db2cc82065b3778be8cb1fc5c3c6d2ec4620ef02dbe5a65bb6bfd",
+    "tests/test_bitre_support.py": "e632d448f0151b12a08d743d93c5a4c29d3ef10c50c47e9b7be6d01f2539f890",
+    "tests/native_bitre_support.py": "c17de42aa45c0d8e8c6c48e23e26f9e4c4bf474a4ccd736e502d55f4cb69330b"
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/python -IB tests/test_bitre_support.py",
+      "passed": 7
+    },
+    {
+      "command": ".venv/bin/python -IB tests/native_bitre_support.py --source-root \"$INPUTS\"",
+      "passed": 1
+    }
+  ],
+  "review_and_fixes": [
+    "The first six tests failed to import before implementation. A new decimal precision case exposed 20.199999999999996 for 60.3 minus 40.1. Use decimal differences on published speeds.",
+    "Checked all nine pages against the two separate ID inventories and server group counts. Independent in-memory SQLite aggregation reproduced distinct parent counts, coverage, duplicate-fragment disposition and complete positive speed spans."
+  ],
+  "evidence": {
+    "period": "Calendar 2022",
+    "selection": "Provider intersection in WGS84. Native layer EPSG:3857. No length clipping.",
+    "selection_bbox_wgs84": [
+      145.65,
+      -17.05,
+      145.85,
+      -16.8
+    ],
+    "source_lock_sha256": "83b242a549ae539c3276856cac50fe0b7e159da937414b568b780fa9df30c574",
+    "speed_support": {
+      "eligible_for_calibration": false,
+      "fragments": 609,
+      "holdout_assignment": null,
+      "hour": {
+        "absent_parent_bins": 5902,
+        "available_parent_bins": 8690,
+        "conflicting_parent_bins": 0,
+        "extra_fragment_rows": 21,
+        "median_within_parent_span_kmh": 31.69336158,
+        "null_parent_bins": 0,
+        "parents_complete": 45,
+        "parents_complete_positive": 45,
+        "partial_parent_bins": 0,
+        "periods": 24,
+        "possible_parent_bins": 14592,
+        "rows": 8711,
+        "zero_parent_bins": 81
+      },
+      "independent_vehicles": null,
+      "missing": [
+        "directed journeys",
+        "departure and arrival",
+        "operating conditions",
+        "independent instrument and trip identities",
+        "pre-frozen holdout"
+      ],
+      "month": {
+        "absent_parent_bins": 1200,
+        "available_parent_bins": 6096,
+        "conflicting_parent_bins": 0,
+        "extra_fragment_rows": 12,
+        "median_within_parent_span_kmh": 15.0885858,
+        "null_parent_bins": 0,
+        "parents_complete": 323,
+        "parents_complete_positive": 321,
+        "partial_parent_bins": 0,
+        "periods": 12,
+        "possible_parent_bins": 7296,
+        "rows": 6108,
+        "zero_parent_bins": 12
+      },
+      "observed_trip_seconds": null,
+      "parents": 608,
+      "parents_complete_in_both": 39,
+      "parents_present_in_both": 608,
+      "use": "Aggregate heavy-vehicle support only. Both views share the calendar year.",
+      "validated_score": null,
+      "validation_residuals": null
+    },
+    "attribution": "© Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023 and © OpenStreetMap contributors",
+    "sqlite_version": "3.53.1",
+    "weekday": {
+      "support": "not admitted",
+      "service": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1",
+      "reason": "3,949 IDs returned. Attribute queries including weekday returned service error 500, including the full field list. A small query without weekday succeeded. No bins or values inferred."
+    }
+  },
+  "limits": [
+    "The spatial selection includes intersecting linework with two LGA labels. It is not a municipal census or a clipped network. The service warns of small samples. Time convention and observation counts are unknown.",
+    "One speed per matched OSM ID and period, retaining aggregate zeros. Rank spans only among complete positive profiles. Membership in both views precludes claiming an independent validation set. No fit, holdout, time savings, clinical or route-performance claim."
+  ],
+  "independent_review": "pending"
+}
