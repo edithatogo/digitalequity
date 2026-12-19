@@ -20,13 +20,27 @@ health, an active controller, an eligible scan or a scheduled run.
 
 ## Installed components
 
-| Component | Behaviour | Evidence |
-|---|---|---|
-| `make verify` | Executes the existing Rust/contracts, estimator, continuation and automation profiles through one command | Central-schema receipt, source/command manifest, bounded logs and native check receipts |
-| Maintenance source contract | Checks immutable references, producer/schema bindings, allowed permissions, Renovate and tracked local-only material | Source hashes and explicit failure reasons |
-| Central Rust advisory audit | Runs the reusable `rust-audit.yml` against committed `Cargo.lock` with Rust 1.100.1 | Independent hosted advisory result |
-| Central public CI intake | Observes current branch and PR checks and retains failure/hold diagnosis | Bounded JSON artifact, including incomplete/unavailable states |
-| Renovate | Keeps the shared provider and requires review of Conductor and managed workflows | Reviewed dependency PRs and their receiving checks |
+- **Component** `make verify`
+  - **Behaviour** Executes the existing Rust/contracts, estimator, continuation
+    and automation profiles through one command
+  - **Evidence** Central-schema receipt, source/command manifest, bounded logs
+    and native check receipts
+- **Component** Maintenance source contract
+  - **Behaviour** Checks immutable references, producer/schema bindings,
+    allowed permissions, Renovate and tracked local-only material
+  - **Evidence** Source hashes and explicit failure reasons
+- **Component** Central Rust advisory audit
+  - **Behaviour** Runs the reusable `rust-audit.yml` against committed
+    `Cargo.lock` with Rust 1.100.1
+  - **Evidence** Independent hosted advisory result
+- **Component** Central public CI intake
+  - **Behaviour** Observes current branch and PR checks and retains
+    failure/hold diagnosis
+  - **Evidence** Bounded JSON artifact, including incomplete/unavailable states
+- **Component** Renovate
+  - **Behaviour** Keeps the shared provider and requires review of Conductor
+    and managed workflows
+  - **Evidence** Reviewed dependency PRs and their receiving checks
 
 The [verification guide](verification.md) gives provisioning, local commands,
 profile contents, failure semantics and receipt interpretation. Existing
@@ -49,7 +63,8 @@ uses the committed lock and excludes consumer audit-ignore configuration.
 `generate-library-lock: false` prevents a missing lock from being regenerated
 silently. A successful audit describes the advisory database at that run's time.
 
-In Repository maintenance all direct actions and shared workflow references are immutable commit pins.
+In Repository maintenance all direct actions and shared workflow references are
+immutable commit pins.
 Every checkout disables persisted credentials. The default permission there is
 `contents: read`; CI observation adds only `actions: read` and
 `pull-requests: read`. It uses the normal ephemeral GitHub Actions token and
@@ -87,14 +102,27 @@ the producer first. The local source contract verifies their normalized hashes
 and CI compares both files byte for byte with a fresh rendering. Independent
 contract tests reject duplicate workflow keys.
 
-| Trigger | Work and evidence |
-| --- | --- |
-| PR, merge group and all runs below | Check managed files and the Conductor gitlink, inject three faults in isolated copies of the harness, check privacy, build a lockfile CycloneDX inventory and measure locked Rust coverage. Retain LCOV and a summary of every job result including skips. |
-| Push to main | Send only the measured LCOV artifact to Codecov from a separate OIDC job without a project checkout. Verify provider processing separately. |
-| Push to main, Monday 05:47 Brisbane or manual run on main | Assess PRs, open issues, merge conflicts and inactive branches. Retain reports for review. |
-| Monday 05:47 Brisbane or manual run on main | Run full privacy, universal health, community, ALint, OpenGrep, cargo-deny, Grype, Zizmor and Scorecard checks. Report unresolved policy or licensing failures. Check Conductor readiness. |
-| Issue opened, edited or reopened | Apply matching taxonomy labels with issue write access limited to this job. Only pinned producer code runs. |
-| Contracts or estimator workflow completion | Observe startup failures using the reviewed workflow IDs and file hashes. A change to either workflow requires central review before retry eligibility. |
+Trigger — Work and evidence
+
+- **PR, merge group and all runs below** — Check managed files and the
+  Conductor gitlink, inject three faults in isolated copies of the harness,
+  check privacy, build a lockfile CycloneDX inventory and measure locked Rust
+  coverage. Retain LCOV and a summary of every job result including skips.
+- **Push to main** — Send only the measured LCOV artifact to Codecov from a
+  separate OIDC job without a project checkout. Verify provider processing
+  separately.
+- **Push to main, Monday 05:47 Brisbane or manual run on main** — Assess PRs,
+  open issues, merge conflicts and inactive branches. Retain reports for
+  review.
+- **Monday 05:47 Brisbane or manual run on main** — Run full privacy, universal
+  health, community, ALint, OpenGrep, cargo-deny, Grype, Zizmor and Scorecard
+  checks. Report unresolved policy or licensing failures. Check Conductor
+  readiness.
+- **Issue opened, edited or reopened** — Apply matching taxonomy labels with
+  issue write access limited to this job. Only pinned producer code runs.
+- **Contracts or estimator workflow completion** — Observe startup failures
+  using the reviewed workflow IDs and file hashes. A change to either workflow
+  requires central review before retry eligibility.
 
 Startup recovery requires both central qualification and
 `MAINTENANCE_CI_RETRY_ENABLED`. Both are initially off. The only eligible retry

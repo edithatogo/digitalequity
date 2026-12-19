@@ -24,7 +24,10 @@ cells**, including 94 suppressed cells, and 2,352 descriptive comparisons.
 [Execution evidence](../conductor/verification/continuation-20261218/health/fnq-execution.json)
 and the [health methods guide](health-descriptive.md) preserve the source definitions.
 
-| Native SA3 | Total PPH, 2023–24 | GP, 2024–25 | Specialist, 2024–25 | Allied health, 2024–25 |
+Total PPH covers 2023–24. GP, specialist and allied health columns cover
+2024–25.
+
+| Native SA3 | Total PPH | GP | Specialist | Allied health |
 | --- | ---: | ---: | ---: | ---: |
 | Cairns – North | 2,196 | 575.69 | 64.09 | 91.15 |
 | Cairns – South | 3,391 | 554.44 | 57.51 | 85.91 |
@@ -181,6 +184,8 @@ captured MBSP layer specifies CC BY 4.0. ADII-derived material retains
 **CC BY-NC-SA 4.0**, with attribution to Thomas et al. (2025), RMIT, Swinburne
 and Telstra, DOI 10.60836/mtsq-at22. FNQROC material has internal
 educational/noncommercial permission; provider-outage reuse remains unresolved.
-No blanket dataset licence is assigned. The [Apache-2.0 licence](../LICENSE) covers project-owned code only. Suppression, overlapping PPH categories, area-versus-individual
+No blanket dataset licence is assigned. The [Apache-2.0 licence](../LICENSE)
+covers project-owned code only. Suppression, overlapping PPH categories,
+area-versus-individual
 interpretation and First Nations data governance remain material constraints
 before policy-grade conclusions or broader publication.

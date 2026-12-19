@@ -21,7 +21,8 @@ Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
 **Status, 18 December 2026:** six-area FNQ analysis has been executed before
-national descriptive analysis across 340 published SA3s. Tracks 10 and 14 are archived for the native
+national descriptive analysis across 340 published SA3s. Tracks 10 and 14 are
+archived for the native
 comparison and the disclosure worklist. Seven tracks remain open. The
 causal and health economic studies are `not_estimable` with explicit reasons;
 they do not block descriptive reporting. Tracks 00–06 and the
@@ -90,8 +91,10 @@ preserved when sources, methods or runtime versions change.
 
 ## Get started
 
-The qualified execution platform is **Linux x86_64 with seccomp support**. Rust is
-pinned in [rust-toolchain.toml](rust-toolchain.toml); native component versions and
+The qualified execution platform is **Linux x86_64 with seccomp support**. Rust
+is
+pinned in [rust-toolchain.toml](rust-toolchain.toml); native component versions
+and
 installation requirements are in the [foundation runtime guide](docs/foundation-runtime.md).
 macOS and Windows execution have not been qualified.
 
@@ -190,14 +193,16 @@ make verify
 See [verification](docs/verification.md) for dependency provisioning, focused
 profiles and the immutable receipts produced by this command. Local and hosted
 checks share the same explicit command inventory. The
-[maintenance automation](docs/repository-maintenance.md) checks for drift against the pinned
+[maintenance automation](docs/repository-maintenance.md) checks for drift
+against the pinned
 producer and reports coverage, workflow failures and repository health.
 See the shared [accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md).
 
 [Contract CI](.github/workflows/contracts.yml),
 [estimator CI](.github/workflows/outcomes-estimator.yml) and
 [repository maintenance](.github/workflows/repository-maintenance.yml) check
-software, numerical behaviour and the descriptive source contracts. Complete native source/spatial/report qualification has separate
+software, numerical behaviour and the descriptive source contracts. Complete
+native source/spatial/report qualification has separate
 [drivers](tests/) and [receipts](conductor/verification/); hosted CI does not replace
 those checks.
 

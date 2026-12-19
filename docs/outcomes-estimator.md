@@ -72,14 +72,16 @@ successful complete result. Callers must check the exit status.
 Input has exactly `schema_version`, `rows` and `options`.
 `schema_version` is `outcomes-estimator-1`. Every row has exactly these fields:
 
-| Field | Required representation |
-| --- | --- |
-| `unit_id` | Nonnegative integer, identifying the original panel unit |
-| `time` | Nonnegative consecutive integer period index |
-| `cohort` | Positive first-treatment period, or zero for study-window untreated |
-| `value` | Finite observed outcome in the design's unchanged units |
-| `cluster_id` | Nonnegative integer assignment cluster; constant within unit; a cluster has one cohort |
-| `weight` | Finite positive sampling weight; constant within unit |
+Field — Required representation
+
+- `unit_id` — Nonnegative integer, identifying the original panel unit
+- `time` — Nonnegative consecutive integer period index
+- `cohort` — Positive first-treatment period, or zero for study-window
+  untreated
+- `value` — Finite observed outcome in the design's unchanged units
+- `cluster_id` — Nonnegative integer assignment cluster; constant within unit;
+  a cluster has one cohort
+- `weight` — Finite positive sampling weight; constant within unit
 
 Integers must be exactly representable within `2^53-1`. Unknown columns,
 duplicate unit/period keys, null/nonfinite values, time gaps, changing unit

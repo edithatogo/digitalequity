@@ -1,22 +1,28 @@
 # TRACK-08 implementation plan
 
-Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice owns one concrete contract and retains independent evidence. Mark only executed and verified work complete.
+Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
+owns one concrete contract and retains independent evidence. Mark only executed
+and verified work complete.
 
 ## TRACK-08-PR-1 — Inventory
 
 Prerequisites: TRACK-00, TRACK-04, TRACK-06.
 
-Capture complete funded-site selections with stable counts and membership, first regional then national; retain original status fields.
+Capture complete funded-site selections with stable counts and membership,
+first regional then national; retain original status fields.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
-- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [x] Independently review, apply verified fixes and reconcile registry/receipts.
-
 
 ### Current acceptance — 18 December 2026
 
-**Regional and national inventories passed.** 31 selected FNQ-context sites from 258 Queensland source records; 1,338 national funded sites. Repeated captures verify identity/count/geometry/attributes and preserve programme status.
+**Regional and national inventories passed.** 31 selected FNQ-context sites
+from 258 Queensland source records; 1,338 national funded sites. Repeated
+captures verify identity/count/geometry/attributes and preserve programme
+status.
 
 Evidence: [current receipts](../../verification/continuation-20261218/interventions/).
 
@@ -24,57 +30,112 @@ Evidence: [current receipts](../../verification/continuation-20261218/interventi
 
 Prerequisites: TRACK-08-PR-1.
 
-Classify actual start, bounded operational interval, forecast, funding and current status separately. Record source excerpts, geography, conflicting evidence, closure and reversal possibilities.
+Classify actual start, bounded operational interval, forecast, funding and
+current status separately. Record source excerpts, geography, conflicting
+evidence, closure and reversal possibilities.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
-- [~] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. Software and conservative actual-source adjudication pass; qualified first-service intervals remain unavailable.
-- [x] Independently review, apply verified fixes and reconcile registry/receipts for the delivered contract; retain substantive acceptance gaps below.
+- [~] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits. Software and conservative
+  actual-source adjudication pass; qualified first-service intervals remain
+  unavailable.
+- [x] Independently review, apply verified fixes and reconcile
+  registry/receipts for the delivered contract; retain substantive acceptance
+  gaps below.
 
+### PR 2 acceptance on 18 December 2026
 
-### Current acceptance — 18 December 2026
+**Inventory-bound, conflict-aware timing adjudication implemented and reviewed;
+commissioning remains unavailable.** The new ledger retains 30 FNQROC claims
+and one permission-blocked Telstra candidate. Seventeen historical records have
+reviewed exact inventory identities, yielding 12 site-level operational upper
+bounds and five unknown onsets. Thirteen historical identities remain
+unresolved. The other ten operational observations keep unmatched upper-bound
+evidence. No first-service intervals or eligible comparison areas are admitted.
 
-**Inventory-bound, conflict-aware timing adjudication implemented and reviewed; commissioning remains unavailable.** The new ledger retains 30 FNQROC claims and one permission-blocked Telstra candidate. Seventeen historical records have reviewed exact inventory identities, yielding 12 site-level operational upper bounds and five unknown onsets. Thirteen historical identities remain unresolved. The other ten operational observations keep unmatched upper-bound evidence. No first-service intervals or eligible comparison areas are admitted.
+Evidence:
+[timing execution and independent review](../../verification/track-08-20261218/).
+The prior
+[inventory/history receipts](../../verification/continuation-20261218/interventions/)
+remain immutable.
 
-Evidence: [timing execution and independent review](../../verification/track-08-20261218/). The prior [inventory/history receipts](../../verification/continuation-20261218/interventions/) remain immutable.
-
-Remaining source acceptance: resolve the 13 historical identity differences using original corroboration; obtain permitted source-backed first-service intervals; qualify withdrawals, reversals and the relevant network-history support. An administrative completion month cannot resolve these requirements.
+Remaining source acceptance: resolve the 13 historical identity differences
+using original corroboration; obtain permitted source-backed first-service
+intervals; qualify withdrawals, reversals and the relevant network-history
+support. An administrative completion month cannot resolve these requirements.
 
 ## TRACK-08-PR-3 — Outage validation
 
 Prerequisites: TRACK-08-PR-2.
 
-Admit permitted provider outage records with native start/end, timezone, area and network scope; only validate scenarios against outages with compatible asset links and observation coverage.
+Admit permitted provider outage records with native start/end, timezone, area
+and network scope; only validate scenarios against outages with compatible
+asset links and observation coverage.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
-- [x] Implement bounded offline CSV qualification and explicit refusal states. Scenario validation remains gated by its required external evidence.
-- [!] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. Software and real-source quarantine checks pass; actual analytical admission remains blocked.
-- [x] Independently review the delivered qualifier, apply verified fixes and reconcile registry/receipts; retain source/scientific blockers below.
+- [x] Implement bounded offline CSV qualification and explicit refusal states.
+  Scenario validation remains gated by its required external evidence.
+- [!] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits. Software and real-source quarantine
+  checks pass; actual analytical admission remains blocked.
+- [x] Independently review the delivered qualifier, apply verified fixes and
+  reconcile registry/receipts; retain source/scientific blockers below.
 
+### PR 3 acceptance on 18 December 2026
 
-### Current acceptance — 18 December 2026
+**Outage analytical admission blocked after expanded source qualification.**
+Two identical complete Vodafone CSV responses contain seven records, all
+missing timezone labels. Four durations disagree with unzoned clocks; one
+publication date precedes its outage. The second response is cached.
+Research-copy permission is separate from unreviewed
+analytical-use/redistribution permission. Independent register completeness and
+compatible asset/observation support remain unresolved. The original Optus
+result remains a five-of-318 preview.
 
-**Outage analytical admission blocked after expanded source qualification.** Two identical complete Vodafone CSV responses contain seven records, all missing timezone labels. Four durations disagree with unzoned clocks; one publication date precedes its outage. The second response is cached. Research-copy permission is separate from unreviewed analytical-use/redistribution permission. Independent register completeness and compatible asset/observation support remain unresolved. The original Optus result remains a five-of-318 preview.
-
-Evidence: [current execution and review](../../verification/track-08-20261218/), [blocker register](../../../docs/track-08-blockers.md), and immutable [original preview receipts](../../verification/continuation-20261218/interventions/).
+Evidence:
+[current execution and review](../../verification/track-08-20261218/),
+[blocker register](../../../docs/track-08-blockers.md), and immutable
+[original preview receipts](../../verification/continuation-20261218/interventions/).
 
 ## Review and archive decision — 18 December 2026
 
-The user authorised implementation, blocker resolution, review, fixes and then archival. The bounded timing and outage qualification implementations pass independent review after fixes, with explicit verification receipts. The source and scientific gates above are still unmet, so the original track remains `in_progress` and PR-3 remains `blocked`. No acceptance requirement is deleted, deferred to a new track or re-labelled complete to make archival possible. Archive only after actual-source timing and permitted outage/scenario acceptance are verified.
+The user authorised implementation, blocker resolution, review, fixes and then
+archival. The bounded timing and outage qualification implementations pass
+independent review after fixes, with explicit verification receipts. The source
+and scientific gates above are still unmet, so the original track remains
+`in_progress` and PR-3 remains `blocked`. No acceptance requirement is deleted,
+deferred to a new track or re-labelled complete to make archival possible.
+Archive only after actual-source timing and permitted outage/scenario
+acceptance are verified.
 
 ## Compatibility and rollback
 
-Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+Existing accepted contracts and archived receipts remain unchanged. New tools
+are explicit supplements, not an alternative orchestration stack. Roll back by
+reverting the source commit and retaining the immutable original evidence. A
+failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
-- [x] Require reconciled claim counts, literal pass status and unique, complete timing membership by site, operator and service in `tools/intervention_windows.py`. High risk of incorrect attribution. (c7a3818)
+- [x] Require reconciled claim counts, literal pass status and unique, complete
+  timing membership by site, operator and service in
+  `tools/intervention_windows.py`. High risk of incorrect attribution.
+  (c7a3818)
 
 ### Review report — 18 December 2026
 
-Nine tests passed after rejecting impossible counts and cross-service matches. Two offline replays preserved 12 upper bounds and five unbounded sites among 17 matches. The [Cape Tribulation challenge](../../verification/track-08-20261218/cape-tribulation-challenge.json) matched the Optus ID in both government captures, excluded the nearby Telstra record and preserved the difference between an operator report and an administrative month (efc6b9f).
+Nine tests passed after rejecting impossible counts and cross-service matches.
+Two offline replays preserved 12 upper bounds and five unbounded sites among 17
+matches. The
+[Cape Tribulation challenge](../../verification/track-08-20261218/cape-tribulation-challenge.json)
+matched the Optus ID in both government captures, excluded the nearby Telstra
+record and preserved the difference between an operator report and an
+administrative month (efc6b9f).
 
-Keep open. The announcement and programme table come from one operator. Neither independent first-service evidence, a control population nor a permitted outage scenario follows from this match.
+Keep open. The announcement and programme table come from one operator. Neither
+independent first-service evidence, a control population nor a permitted outage
+scenario follows from this match.
 
 ### Timing review, 19 December 2026
 

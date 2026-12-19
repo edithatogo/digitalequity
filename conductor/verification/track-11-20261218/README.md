@@ -10,20 +10,31 @@ concerns only those 12 sites, with no assignment to health areas.
 Even if first service occurred as late as 30 June 2019, neither outcome panel
 could supply two clean annual observations before that financial year.
 
-| Panel | Observed financial years | Possible onset years in panel | Possible baseline with zero anticipation | Earlier clean comparison |
-| --- | --- | --- | --- | --- |
-| Potentially preventable hospitalisations | 2017–18 to 2023–24 | 2017–18 or 2018–19 | 2017–18 only if onset was in 2018–19 | None |
-| Medicare | 2023–24 to 2024–25 | None | None | None |
+- **Panel** Potentially preventable hospitalisations
+  - **Observed financial years** 2017–18 to 2023–24
+  - **Possible onset years in panel** 2017–18 or 2018–19
+  - **Possible baseline with zero anticipation** 2017–18 only if onset was in
+    2018–19
+  - **Earlier clean comparison** None
+- **Panel** Medicare
+  - **Observed financial years** 2023–24 to 2024–25
+  - **Possible onset years in panel** None
+  - **Possible baseline with zero anticipation** None
+  - **Earlier clean comparison** None
 
 Allowing one year of anticipation removes the remaining candidate baseline.
 Neither panel meets the [production period requirements](../../../src/outcomes_analysis.rs).
 For the latest possible onset in 2018–19, a consecutive panel must cover
 at least the following years.
 
-| Calendar requirement | Latest start with zero anticipation | Latest start with one year of anticipation |
+The last two columns give the latest possible start with zero or one year of
+anticipation. The production minimum requires three clean pre periods and two
+post periods.
+
+| Calendar requirement | No anticipation | One year |
 | --- | --- | --- |
 | Baseline and one earlier comparison | 2016–17 | 2015–16 |
-| Production minimum of three clean pre periods and two post periods | 2015–16 | 2014–15 |
+| Production minimum | 2015–16 | 2014–15 |
 
 For production the panel must also extend through at least 2019–20, because
 the onset year counts as the first post period. Earlier onset requires

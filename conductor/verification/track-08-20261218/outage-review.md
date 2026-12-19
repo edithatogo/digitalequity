@@ -15,26 +15,50 @@ acceptance boundaries.
 
 ## Verification checks
 
-| File | Reviewed SHA-256 |
-| --- | --- |
-| `tools/intervention_history.py` | `8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c` |
-| `tests/test_intervention_history.py` | `4016269406a1fcc4e92a4c873a726f5e14efb87a33e23c5cde40794c84a882a4` |
+File — Reviewed SHA-256
 
-- `python3 -I -B tests/test_intervention_history.py`: 56 passed; no skipped or expected-failure cases.
+- `tools/intervention_history.py` —
+  `8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c`
+- `tests/test_intervention_history.py` —
+  `4016269406a1fcc4e92a4c873a726f5e14efb87a33e23c5cde40794c84a882a4`
+
+- `python3 -I -B tests/test_intervention_history.py`: 56 passed; no skipped or
+  expected-failure cases.
 - `git diff --check`: passed.
-- Actual Vodafone manifest `aac1cc29c9ef32fce7f895be898b3be0ba2c6e4aeb99fdd06fb18202b3e24b15`: seven parsed, seven defective, zero source-qualified records. Independent source review and the retained execution helper both confirm the result.
-- Actual-source helper: producer exit 0 and 30 independent assertions passed. Exact command, inputs, original failed-run hashes and output hash are in [outage execution](./outage-execution.json).
-- History replay remains 17 site adjudications, 12 upper bounds, no commissioning intervals; its 27 assertions pass on the final producer. Original v1 and Optus outputs replay byte-for-byte.
-- The explicit continuation and automation harness profiles pass; native Rust/estimator checks are separately evaluated by hosted CI.
+- Actual Vodafone manifest
+  `aac1cc29c9ef32fce7f895be898b3be0ba2c6e4aeb99fdd06fb18202b3e24b15`: seven
+  parsed, seven defective, zero source-qualified records. Independent source
+  review and the retained execution helper both confirm the result.
+- Actual-source helper: producer exit 0 and 30 independent assertions passed.
+  Exact command, inputs, original failed-run hashes and output hash are in
+  [outage execution](./outage-execution.json).
+- History replay remains 17 site adjudications, 12 upper bounds, no
+  commissioning intervals; its 27 assertions pass on the final producer.
+  Original v1 and Optus outputs replay byte-for-byte.
+- The explicit continuation and automation harness profiles pass; native
+  Rust/estimator checks are separately evaluated by hosted CI.
 
 ## Findings and fixes
 
-| Finding | Applied fix | Regression |
-| --- | --- | --- |
-| Actual export link is a provider web component | Recognise the observed `vha-button` href as well as ordinary anchors | Initial real-source failed receipt preserved; synthetic provider-button link passes |
-| Stable source data could describe an event ending after the first capture | Validate stable closed events against the earliest retained capture | An event ending between the two capture times is quarantined |
-| HTTP header names were handled case-sensitively | Normalize header names; reject conflicting duplicate normalized names; distinguish encoded body length | Lower-case length mismatch, conflicting duplicates and identity/gzip cases |
-| Missing count categories needed explicit preservation | Retain raw counts and distinguish unknown, not applicable, suppressed, zero and unallocated source text | Both premises and combined-service categories covered |
+- **Finding** Actual export link is a provider web component
+  - **Applied fix** Recognise the observed `vha-button` href as well as
+    ordinary anchors
+  - **Regression** Initial real-source failed receipt preserved; synthetic
+    provider-button link passes
+- **Finding** Stable source data could describe an event ending after the first
+  capture
+  - **Applied fix** Validate stable closed events against the earliest retained
+    capture
+  - **Regression** An event ending between the two capture times is quarantined
+- **Finding** HTTP header names were handled case-sensitively
+  - **Applied fix** Normalize header names; reject conflicting duplicate
+    normalized names; distinguish encoded body length
+  - **Regression** Lower-case length mismatch, conflicting duplicates and
+    identity/gzip cases
+- **Finding** Missing count categories needed explicit preservation
+  - **Applied fix** Retain raw counts and distinguish unknown, not applicable,
+    suppressed, zero and unallocated source text
+  - **Regression** Both premises and combined-service categories covered
 
 The earlier timing findings—conflicting intervals, lifecycle evidence preceding
 first service and inflated distinct-site counts—remain fixed. No required source

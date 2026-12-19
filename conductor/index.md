@@ -1,6 +1,19 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–06, source extensions, offline inventory verification and bounded Medicare source admission reviewed and archived**. Original source delivery was received through [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery is recorded by PR #4–8. Track03 final receiving [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with successful receiving CI; its [dated delivery receipt](./verification/track-03-delivery-20261215.json) preserves exact identities. Status date: 18 December 2026, Australia/Brisbane. Tracks 07–15 are defined under the [continuation authority](./continuation-authorization-20261218.json); 08, 10 and 12–15 are active. Tracks 07, 09 and 11 remain evidence-blocked. Tracks 12 and 13 have begun source and protocol checks. Both still require empirical evidence.
+Status: **TRACK-00–06, source extensions, offline inventory verification and
+bounded Medicare source admission reviewed and archived**. Original source
+delivery was received through
+[PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery
+is recorded by PR #4–8. Track03 final receiving
+[PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with
+successful receiving CI; its
+[dated delivery receipt](./verification/track-03-delivery-20261215.json)
+preserves exact identities. Status date: 18 December 2026, Australia/Brisbane.
+Tracks 07–15 are defined under the
+[continuation authority](./continuation-authorization-20261218.json); 08, 10
+and 12–15 are active. Tracks 07, 09 and 11 remain evidence-blocked. Tracks 12
+and 13 have begun source and protocol checks. Both still require empirical
+evidence.
 
 ## Definition
 
@@ -49,7 +62,10 @@ Status: **TRACK-00–06, source extensions, offline inventory verification and b
 - [Verified repository delivery](./verification/track-01-delivery.json)
 - [Remaining source-specific follow-ons](./archive/track_01_coverage_discrepancy_20261214/follow-ons.md)
 
-The first empirical report is qualified for local review only. Broader redistribution remains subject to the recorded ABS source-terms qualification; carrier-specific performance, verified RTT and complete population exposure remain unavailable for the admitted Ookla slice.
+The first empirical report is qualified for local review only. Broader
+redistribution remains subject to the recorded ABS source-terms qualification;
+carrier-specific performance, verified RTT and complete population exposure
+remain unavailable for the admitted Ookla slice.
 
 ## Implemented and archived bounded care access
 
@@ -62,7 +78,11 @@ The first empirical report is qualified for local review only. Broader redistrib
 - [Frozen real-source sensitivity protocol](./protocols/track-02-fnq-hospital-20261215-v1.json)
 - [Separate source and analytical follow-ons](./archive/track_02_care_access_20261214/follow-ons.md)
 
-The first real report is hospital-only, mixed-vintage and restricted to selected origin support. Legacy carrier predictions do not establish standard coverage tiers; all 94 selected residents remain coverage-unknown. Clinical readiness, complete GP/pharmacy access and national prevalence are not established.
+The first real report is hospital-only, mixed-vintage and restricted to
+selected origin support. Legacy carrier predictions do not establish standard
+coverage tiers; all 94 selected residents remain coverage-unknown. Clinical
+readiness, complete GP/pharmacy access and national prevalence are not
+established.
 
 ## Implemented and archived emergency-corridor analysis
 
@@ -84,7 +104,11 @@ The first real report is hospital-only, mixed-vintage and restricted to selected
 - [Accepted P3 scenarios and public exposure](./verification/track-04/p3-disaster-analysis.json)
 - [Remaining source/method work](./archive/track_04_disaster_continuity_20261214/follow-ons.md)
 
-P4 reporting passed 24 native checks on the exact accepted producers. The public result is exposure-only; no observed carrier-outage import, raster adapter, engineering topology or empirical resilience validation is claimed. Track04 is completed, reviewed and archived; its formal review and exact receiving delivery are recorded separately.
+P4 reporting passed 24 native checks on the exact accepted producers. The
+public result is exposure-only; no observed carrier-outage import, raster
+adapter, engineering topology or empirical resilience validation is claimed.
+Track04 is completed, reviewed and archived; its formal review and exact
+receiving delivery are recorded separately.
 
 ## Tracks
 
@@ -99,39 +123,90 @@ P4 reporting passed 24 native checks on the exact accepted producers. The public
 - [Conductor setup protocol](https://github.com/gemini-cli-extensions/conductor/blob/6e8f9a860bcdd6a2c423473c12e745200688c633/skills/conductor-setup/SKILL.md)
 - [Conductor track protocol](https://github.com/gemini-cli-extensions/conductor/blob/6e8f9a860bcdd6a2c423473c12e745200688c633/skills/conductor-new-track/SKILL.md)
 
-The supplied brief authorises automatic preparation of all seven draft tracks and one final architectural review. It supersedes the upstream skill's repeated setup interviews. The architecture was subsequently approved; see the dated approval record. The installed upstream files are unmodified.
+The supplied brief authorises automatic preparation of all seven draft tracks
+and one final architectural review. It supersedes the upstream skill's repeated
+setup interviews. The architecture was subsequently approved; see the dated
+approval record. The installed upstream files are unmodified.
 
-Track04 implementation evidence: [P1 review fixes](./verification/track-04/p1-review-fixes.json), [P4 local report](./verification/track-04/p4-disaster-report.json), and [completion receipt](./verification/track-04-completion.json). No receiving merge result is inferred from local acceptance.
+Track04 implementation evidence:
+[P1 review fixes](./verification/track-04/p1-review-fixes.json),
+[P4 local report](./verification/track-04/p4-disaster-report.json), and
+[completion receipt](./verification/track-04-completion.json). No receiving
+merge result is inferred from local acceptance.
 
-[Track 05 completion](../docs/track-05-completion.md) records the qualified building/terrain, scenario, validation and report workflow. Its [completion receipt](./verification/track-05-completion.json) preserves actual native evidence and explicitly unavailable empirical calibration.
+[Track 05 completion](../docs/track-05-completion.md) records the qualified
+building/terrain, scenario, validation and report workflow. Its
+[completion receipt](./verification/track-05-completion.json) preserves actual
+native evidence and explicitly unavailable empirical calibration.
 
-[Track 05 formal archive review](../docs/reviews/track-05-archive-review.md) confirms the bounded completed scope and retained [research/source follow-ons](./archive/track_05_indoor_reception_20261214/follow-ons.md).
+[Track 05 formal archive review](../docs/reviews/track-05-archive-review.md)
+confirms the bounded completed scope and retained
+[research/source follow-ons](./archive/track_05_indoor_reception_20261214/follow-ons.md).
 
 ## Track 06 completed and archived
 
-[Track 06 completion](../docs/track-06-completion.md) records bounded source import, native panels, a qualified established estimator and verified local reports. All four phases are complete. The public Cairns pilot retains 14 outcomes and 14 unknown exposures and is not causally estimable. Its [completion receipt](./verification/track-06-completion.json) separates engineering evidence from scientific identification.
+[Track 06 completion](../docs/track-06-completion.md) records bounded source
+import, native panels, a qualified established estimator and verified local
+reports. All four phases are complete. The public Cairns pilot retains 14
+outcomes and 14 unknown exposures and is not causally estimable. Its
+[completion receipt](./verification/track-06-completion.json) separates
+engineering evidence from scientific identification.
 
-The [Track 06 formal review](../docs/reviews/track-06-archive-review.md), [review receipt](./verification/track-06-archive-review.json) and [archive](./archive/track_06_intervention_outcomes_20261214/index.md) retain verified corrections and the [remaining scientific/source prerequisites](./archive/track_06_intervention_outcomes_20261214/follow-ons.md).
+The [Track 06 formal review](../docs/reviews/track-06-archive-review.md),
+[review receipt](./verification/track-06-archive-review.json) and
+[archive](./archive/track_06_intervention_outcomes_20261214/index.md) retain
+verified corrections and the
+[remaining scientific/source prerequisites](./archive/track_06_intervention_outcomes_20261214/follow-ons.md).
 
 ## Completed source continuation — 16 December 2026
 
-[Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md) records five qualified PPH categories and all 258 records in the captured Queensland MBSP funded-site selection. Both slices are complete and archived; all five final public reports remain non-estimable. Original archived receipts are preserved. This work does not establish operational timing, statistical independence or causal identification.
+[Track 06 source extensions](./archive/track_06_source_extensions_20261216/index.md)
+records five qualified PPH categories and all 258 records in the captured
+Queensland MBSP funded-site selection. Both slices are complete and archived;
+all five final public reports remain non-estimable. Original archived receipts
+are preserved. This work does not establish operational timing, statistical
+independence or causal identification.
 
 ## Completed inventory verification — 16 December 2026
 
-[Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md) provides trusted-snapshot verification and a reconciled current source register. All 45 focused tests and the independent review pass; the bounded continuation is archived. [Completion evidence](./verification/track-06-inventory-verification/completion.json) separates local qualification from receiving delivery. Original scientific/source follow-ons remain open.
+[Offline MBSP inventory verification](./archive/track_06_inventory_verification_20261216/index.md)
+provides trusted-snapshot verification and a reconciled current source
+register. All 45 focused tests and the independent review pass; the bounded
+continuation is archived.
+[Completion evidence](./verification/track-06-inventory-verification/completion.json)
+separates local qualification from receiving delivery. Original
+scientific/source follow-ons remain open.
 
 ## Completed Medicare source admission
 
-[AIHW PHC19 GP outcome admission](./archive/track_06_medicare_admission_20261216/index.md) is complete, independently reviewed and archived. All 39 native checks pass, including eight public checks; the accepted import contains eight observations matched to twelve original cells. [Completion evidence](./verification/track-06-medicare/completion.json) retains the separate receiving boundary. Telehealth modalities, later analytical designs and causal identification remain separate follow-ons.
+[AIHW PHC19 GP outcome admission](./archive/track_06_medicare_admission_20261216/index.md)
+is complete, independently reviewed and archived. All 39 native checks pass,
+including eight public checks; the accepted import contains eight observations
+matched to twelve original cells.
+[Completion evidence](./verification/track-06-medicare/completion.json) retains
+the separate receiving boundary. Telehealth modalities, later analytical
+designs and causal identification remain separate follow-ons.
 
 ## Regional-first substantive continuation
 
-[Track 07 public datasets and replay](../docs/track-07-digital-inclusion.md) cover Census geography and digital inclusion at their separate native scales.
+[Track 07 public datasets and replay](../docs/track-07-digital-inclusion.md)
+cover Census geography and digital inclusion at their separate native scales.
 
-The [current registry](./tracks.md) and [machine-readable dependency plan](./architecture-plan.json) define Tracks 07–15 with explicit sources, acceptance criteria and inherited follow-ons. National descriptive work is independent of causal identification; empirical effect and economic estimates remain evidence-gated.
+The [current registry](./tracks.md) and
+[machine-readable dependency plan](./architecture-plan.json) define Tracks
+07–15 with explicit sources, acceptance criteria and inherited follow-ons.
+National descriptive work is independent of causal identification; empirical
+effect and economic estimates remain evidence-gated.
 
-The [current findings](../docs/continuation-20261218.md), [health methods](../docs/health-descriptive.md), [regional profile replay](../docs/regional-equity.md) and [telecom history](../docs/intervention-history.md) document executed regional and national work. [Study readiness](./verification/continuation-20261218/readiness/execution.json) retains null causal/economic estimates. Final source, output and independent-review receipts are under [continuation verification](./verification/continuation-20261218/).
+The [current findings](../docs/continuation-20261218.md),
+[health methods](../docs/health-descriptive.md),
+[regional profile replay](../docs/regional-equity.md) and
+[telecom history](../docs/intervention-history.md) document executed regional
+and national work.
+[Study readiness](./verification/continuation-20261218/readiness/execution.json)
+retains null causal/economic estimates. Final source, output and
+independent-review receipts are under
+[continuation verification](./verification/continuation-20261218/).
 
 ## Public evidence continuation, 19 December 2026
 

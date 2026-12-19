@@ -2,7 +2,8 @@
 
 ## Purpose and inherited scope
 
-This track implements the outstanding substantive requirements below; it does not rewrite the acceptance boundaries of archived Tracks 00–06.
+This track implements the outstanding substantive requirements below; it does
+not rewrite the acceptance boundaries of archived Tracks 00–06.
 
 - T03: vehicle-km denominators and corridor sensitivity
 - T04-F01
@@ -18,7 +19,9 @@ This track implements the outstanding substantive requirements below; it does no
 
 Track dependencies: TRACK-03, TRACK-04, TRACK-07, TRACK-08, TRACK-09.
 
-Source IDs refer to the [source register](../../sources.json). Each acquired release additionally needs exact bytes, source-specific terms and an admission receipt. A catalogue entry alone is insufficient.
+Source IDs refer to the [source register](../../sources.json). Each acquired
+release additionally needs exact bytes, source-specific terms and an admission
+receipt. A catalogue entry alone is insufficient.
 
 - `DEA_WATER_LANDSAT`
 - `DEA_WATER_SENTINEL_NRT`
@@ -42,23 +45,35 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 
 ### Hazard extension
 
-Admit additional openly reusable flood/hazard products with extent, CRS, temporal coverage, nodata and source uncertainty.
+Admit additional openly reusable flood/hazard products with extent, CRS,
+temporal coverage, nodata and source uncertainty.
 
 ### Empirical validation
 
-Link actual event/outage/closure observations to supported sites/roads/facilities; do not infer power/backhaul dependencies from geographic proximity.
+Link actual event/outage/closure observations to supported
+sites/roads/facilities; do not infer power/backhaul dependencies from
+geographic proximity.
 
 ### Regional resilience
 
-Run regional exposure and sensitivity analyses with complete supported population; empirical person-hour/reliability estimates require observed outage and restoration support.
+Run regional exposure and sensitivity analyses with complete supported
+population; empirical person-hour/reliability estimates require observed outage
+and restoration support.
 
 ## Acceptance criteria
 
-- Missing topology or closure evidence stays unknown and does not become a reliability estimate.
+- Missing topology or closure evidence stays unknown and does not become a
+  reliability estimate.
 - Raster nodata, all-water areas, islands and zero population have explicit handling.
-- Emergency capability is source-backed; no operational dispatch or emergency-call guarantees.
+- Emergency capability is source-backed; no operational dispatch or
+  emergency-call guarantees.
 
 ## Execution and limits
 
-Acquisition is separate from offline analysis. Prefer freely accessible, legally reusable primary sources; controlled-access options remain optional where independent work can proceed. Raw public snapshots and derived data stay outside Git; only compact qualification receipts enter version control. Use fresh output directories, source hashes, native geography and explicit unknown/suppressed states. No new spend, credentials, publication or operational clinical claims.
-
+Acquisition is separate from offline analysis. Prefer freely accessible,
+legally reusable primary sources; controlled-access options remain optional
+where independent work can proceed. Raw public snapshots and derived data stay
+outside Git; only compact qualification receipts enter version control. Use
+fresh output directories, source hashes, native geography and explicit
+unknown/suppressed states. No new spend, credentials, publication or
+operational clinical claims.

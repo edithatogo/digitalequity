@@ -10,7 +10,8 @@ inventory, Rust pin and offline Cargo commands.
 
 ## Provision once, verify offline
 
-Use repo-local CPython 3.15.1 on Linux x86_64 for the qualified numerical environment and
+Use repo-local CPython 3.15.1 on Linux x86_64 for the qualified numerical
+environment and
 Rust 1.100.1. The continuation profile also needs Node.js 20 or newer on
 `PATH` for the browser CSV checker. The test uses built-in modules and
 synthetic data, with no package installation or source download.
@@ -49,12 +50,25 @@ creates a private temporary directory and prints the receipt location.
 
 ## Profiles and CI
 
-| Profile | Checks | Existing hosted job |
-|---|---|---|
-| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build, thirteen Python suites including the maintenance workflow check, three Rust CLI parity checks | `contracts` |
-| `estimator` | Qualified dependency versions and the existing numerical, clustered-inference and invalid-design suite | `estimator` |
-| `continuation` | Source readiness, intervention history, health descriptors, regional equity, SEIFA reconciliation, native geography support, native ADII, public release checks, Medicare urgent-care records, exact overlap, cohort calendars, Jasper scene coverage, calibration and review worklists | `continuation-contracts` |
-| `automation` | Maintenance source bindings, their refusal tests and harness failure/evidence tests | `source-contract` |
+- **Profile** `contracts`
+  - **Checks** Rust toolchain, formatting, locked/offline unit tests, Clippy
+    and build, thirteen Python suites including the maintenance workflow check,
+    three Rust CLI parity checks
+  - **Existing hosted job** `contracts`
+- **Profile** `estimator`
+  - **Checks** Qualified dependency versions and the existing numerical,
+    clustered-inference and invalid-design suite
+  - **Existing hosted job** `estimator`
+- **Profile** `continuation`
+  - **Checks** Source readiness, intervention history, health descriptors,
+    regional equity, SEIFA reconciliation, native geography support, native
+    ADII, public release checks, Medicare urgent-care records, exact overlap,
+    cohort calendars, Jasper scene coverage, calibration and review worklists
+  - **Existing hosted job** `continuation-contracts`
+- **Profile** `automation`
+  - **Checks** Maintenance source bindings, their refusal tests and harness
+    failure/evidence tests
+  - **Existing hosted job** `source-contract`
 
 Add new continuation suites to `CONTINUATION_TESTS` in `tools/verify.py`.
 The independent contracts workflow checks for duplicate YAML keys in the
@@ -156,9 +170,11 @@ profile. Set `CHECKS` to its fresh verification directory and `PACKAGE` to an
 unused external path. Save the printed digest separately with the review evidence.
 
 ```sh
-.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir "$PACKAGE" \
+.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir \
+  "$PACKAGE" \
   --indoor-receipt "$CHECKS/qualified-indoor-contracts.json"
-.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir "$PACKAGE" \
+.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir \
+  "$PACKAGE" \
   --verify-sha256 "$RETAINED_DIGEST"
 ```
 

@@ -7,14 +7,41 @@ is retained; code execution and refusal tests do not complete those requirements
 
 ## Gates and concrete next inputs
 
-| Gate | Work completed | Evidence still required |
-| --- | --- | --- |
-| Historical asset identity | Original FNQROC pages reviewed; 17 exact programme/round/operator/locality/state matches admitted; 13 remain unresolved | Original corroboration for different spellings, operator conflicts and out-of-selection sites; no guessed aliases |
-| Actual first service | Conservative upper-bound adjudication, conflict detection and lifecycle separation delivered; Irvinebank candidate retained but excluded | Source-specific permission for the candidate, or another permitted original record establishing first-service timing; relevant withdrawal/reversal history |
-| Provider source quality | Official Vodafone CSV and terms retained with two captures and a pinned reporting instrument; seven records diagnosed | Explicit provider timezone evidence, corrected or explained durations/publication chronology, version/revision support and an independently evidenced intended release |
-| Provider permission | Research-copy, analytical-use and redistribution decisions kept separate | A verified source-specific grant for the intended analytical use; publication permission remains a separate decision |
-| Scenario validation | Native locality/postcode/service scope and reporting thresholds preserved; unsupported assignments refused | Predeclared event/asset matching, compatible independent asset evidence, observation windows/denominators and shared-event rules |
-| Archive | Independent reviews completed and fixes verified; registry remains synchronized | Actual-source acceptance of the original timing and outage/scenario requirements, followed by final completion review |
+- **Gate** Historical asset identity
+  - **Work completed** Original FNQROC pages reviewed; 17 exact
+    programme/round/operator/locality/state matches admitted; 13 remain
+    unresolved
+  - **Evidence still required** Original corroboration for different spellings,
+    operator conflicts and out-of-selection sites; no guessed aliases
+- **Gate** Actual first service
+  - **Work completed** Conservative upper-bound adjudication, conflict
+    detection and lifecycle separation delivered; Irvinebank candidate retained
+    but excluded
+  - **Evidence still required** Source-specific permission for the candidate,
+    or another permitted original record establishing first-service timing;
+    relevant withdrawal/reversal history
+- **Gate** Provider source quality
+  - **Work completed** Official Vodafone CSV and terms retained with two
+    captures and a pinned reporting instrument; seven records diagnosed
+  - **Evidence still required** Explicit provider timezone evidence, corrected
+    or explained durations/publication chronology, version/revision support and
+    an independently evidenced intended release
+- **Gate** Provider permission
+  - **Work completed** Research-copy, analytical-use and redistribution
+    decisions kept separate
+  - **Evidence still required** A verified source-specific grant for the
+    intended analytical use; publication permission remains a separate decision
+- **Gate** Scenario validation
+  - **Work completed** Native locality/postcode/service scope and reporting
+    thresholds preserved; unsupported assignments refused
+  - **Evidence still required** Predeclared event/asset matching, compatible
+    independent asset evidence, observation windows/denominators and
+    shared-event rules
+- **Gate** Archive
+  - **Work completed** Independent reviews completed and fixes verified;
+    registry remains synchronized
+  - **Evidence still required** Actual-source acceptance of the original timing
+    and outage/scenario requirements, followed by final completion review
 
 ## Investigated timing alternatives
 
@@ -53,11 +80,16 @@ captures, not an assertion that no suitable dataset exists.
 The following information is needed from the provider or another authoritative
 source before a revised export can be qualified:
 
-1. State the timezone convention for every event endpoint, including daylight-saving transitions.
-2. Explain or correct the four reported-duration discrepancies and the publication date that precedes its outage; retain revision provenance.
-3. Identify the intended release, reporting coverage, record count and revision policy, including cached exports.
-4. State permission for the proposed noncommercial research analysis separately from permission to redistribute original or derived records.
-5. Identify available asset/network links and observation coverage that could support the defined validation scope.
+1. State the timezone convention for every event endpoint, including
+   daylight-saving transitions.
+2. Explain or correct the four reported-duration discrepancies and the
+   publication date that precedes its outage; retain revision provenance.
+3. Identify the intended release, reporting coverage, record count and revision
+   policy, including cached exports.
+4. State permission for the proposed noncommercial research analysis separately
+   from permission to redistribute original or derived records.
+5. Identify available asset/network links and observation coverage that could
+   support the defined validation scope.
 
 No request has been sent. This document records the concrete unresolved evidence;
 it does not assume that user approval can create a provider's data or rights.

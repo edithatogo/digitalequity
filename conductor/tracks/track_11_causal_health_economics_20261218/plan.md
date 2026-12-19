@@ -1,22 +1,30 @@
 # TRACK-11 implementation plan
 
-Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice owns one concrete contract and retains independent evidence. Mark only executed and verified work complete.
+Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
+owns one concrete contract and retains independent evidence. Mark only executed
+and verified work complete.
 
 ## TRACK-11-PR-1 — Readiness and design
 
 Prerequisites: TRACK-08, TRACK-09, TRACK-10.
 
-Create a machine-readable study readiness report that identifies actual operational timing, untreated/not-yet-treated comparisons, independent clusters, pre-periods, comparable outcome definitions, positivity and estimand review.
+Create a machine-readable study readiness report that identifies actual
+operational timing, untreated/not-yet-treated comparisons, independent
+clusters, pre-periods, comparable outcome definitions, positivity and estimand
+review.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
-- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [x] Independently review, apply verified fixes and reconcile registry/receipts.
-
 
 ### Current acceptance — 18 December 2026
 
-**Readiness contract passed.** Nine causal and eight economic gates produce explicit missing/insufficient reasons; outputs remain null. Even all passed gates only permit independent scientific review. Descriptive analysis remains independent.
+**Readiness contract passed.** Nine causal and eight economic gates produce
+explicit missing/insufficient reasons; outputs remain null. Even all passed
+gates only permit independent scientific review. Descriptive analysis remains
+independent.
 
 Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
 
@@ -24,17 +32,24 @@ Evidence: [current receipts](../../verification/continuation-20261218/readiness/
 
 Prerequisites: TRACK-11-PR-1.
 
-Freeze an estimand, design and sensitivity protocol only when evidence supports it; reuse the qualified ModernDiD bridge. Demonstrate parallel-trend sensitivity, spillover handling and design estimability before interpreting effects.
+Freeze an estimand, design and sensitivity protocol only when evidence supports
+it; reuse the qualified ModernDiD bridge. Demonstrate parallel-trend
+sensitivity, spillover handling and design estimability before interpreting
+effects.
 
 - [!] Define/check source, method and failure invariants with meaningful fixtures.
 - [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [!] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [!] Independently review, apply verified fixes and reconcile registry/receipts.
 
+### PR 2 acceptance on 18 December 2026
 
-### Current acceptance — 18 December 2026
-
-**Causal study blocked by evidence.** Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study.
+**Causal study blocked by evidence.** Require verified onsets/history, complete
+untreated/not-yet-treated inventory, independent clusters, pre-period
+alignment, overlap, spillover/reversal evidence and reviewed estimand/design.
+Existing ModernDiD computation remains available without an identified public
+study.
 
 Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
 
@@ -42,33 +57,51 @@ Evidence: [current receipts](../../verification/continuation-20261218/readiness/
 
 Prerequisites: TRACK-11-PR-2.
 
-Require identified effects plus sourced resource quantities, unit-cost year, perspective, horizon, discounting and outcome/utility mapping. Propagate effect and cost uncertainty; distinguish scenario costing from empirical cost-effectiveness.
+Require identified effects plus sourced resource quantities, unit-cost year,
+perspective, horizon, discounting and outcome/utility mapping. Propagate effect
+and cost uncertainty; distinguish scenario costing from empirical
+cost-effectiveness.
 
 - [!] Define/check source, method and failure invariants with meaningful fixtures.
 - [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [!] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [!] Independently review, apply verified fixes and reconcile registry/receipts.
 
+### PR 3 acceptance on 18 December 2026
 
-### Current acceptance — 18 December 2026
-
-**Health economics blocked by evidence and unselected sources.** No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced.
+**Health economics blocked by evidence and unselected sources.** No identified
+effects, sourced resource quantities, selected/admitted unit-cost or utility
+datasets, perspective/horizon/discounting protocol or joint uncertainty model
+are established. No empirical ICER or QALY result is produced.
 
 Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
 
 ## Compatibility and rollback
 
-Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+Existing accepted contracts and archived receipts remain unchanged. New tools
+are explicit supplements, not an alternative orchestration stack. Roll back by
+reverting the source commit and retaining the immutable original evidence. A
+failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
-- [x] Apply the actual estimator minimum of three clean pre-periods and two post-periods to `tools/study_calendar.py`. High risk of mistaking one contrast for study readiness. (f39295e)
+- [x] Apply the actual estimator minimum of three clean pre-periods and two
+  post-periods to `tools/study_calendar.py`. High risk of mistaking one
+  contrast for study readiness. (f39295e)
 
 ### Review report — 18 December 2026
 
-Ten tests passed, including period boundaries. An independent check covered 4,536 calendar cases for reference and contrast arithmetic. The [calendar replay](../../verification/track-11-20261218/README.md) against the corrected timing evidence changed only input and tool hashes (78bf547). Even the latest possible onset for the 12 bounded sites would require observations starting by 2015–16, or 2014–15 with a year of anticipation.
+Ten tests passed, including period boundaries. An independent check covered
+4,536 calendar cases for reference and contrast arithmetic. The
+[calendar replay](../../verification/track-11-20261218/README.md) against the
+corrected timing evidence changed only input and tool hashes (78bf547). Even
+the latest possible onset for the 12 bounded sites would require observations
+starting by 2015–16, or 2014–15 with a year of anticipation.
 
-Keep both studies blocked. Neither observed calendar meets the production requirement. Earlier series alone would still leave assignment, controls and identification unresolved. No estimates or economic extrapolation.
+Keep both studies blocked. Neither observed calendar meets the production
+requirement. Earlier series alone would still leave assignment, controls and
+identification unresolved. No estimates or economic extrapolation.
 
 ### Historical and cost review, 19 December 2026
 

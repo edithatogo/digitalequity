@@ -140,17 +140,22 @@ half-open asserted date interval. The v1 replay remains available for historical
 unmatched ledgers. A v1 claim that asserts a funded-site identity is now refused;
 it must migrate to the inventory-bound v2 identity contract.
 
-| Evidence kind | Permitted timing conclusion |
-| --- | --- |
-| `operational_by` | Unknown lower bound; exclusive upper bound from the observed period |
-| `operational_interval` | A first-service interval only when the reviewed source actually establishes that event |
-| `forecast` | No actual operational date |
-| `administrative_complete` | No actual operational date |
-| `funding_award` | No actual operational date |
-| `observed_not_operational` | Site status at that observation; no area-level untreated control |
-| `untested` | Unknown operation and exposure |
-| `service_withdrawal`, `service_restoration`, `technology_reversal` | Separate lifecycle evidence; never an automatic first-service date |
-| `programme_cancellation` | Administrative lifecycle evidence; not proof of a service withdrawal |
+Evidence kind — Permitted timing conclusion
+
+- `operational_by` — Unknown lower bound; exclusive upper bound from the
+  observed period
+- `operational_interval` — A first-service interval only when the reviewed
+  source actually establishes that event
+- `forecast` — No actual operational date
+- `administrative_complete` — No actual operational date
+- `funding_award` — No actual operational date
+- `observed_not_operational` — Site status at that observation; no area-level
+  untreated control
+- `untested` — Unknown operation and exposure
+- `service_withdrawal`, `service_restoration`, `technology_reversal` — Separate
+  lifecycle evidence; never an automatic first-service date
+- `programme_cancellation` — Administrative lifecycle evidence; not proof of a
+  service withdrawal
 
 Unreviewed resource permissions block admission of operational bounds. A
 funded-site ID requires a structured, reviewed identity proof bound to an exact
@@ -219,7 +224,8 @@ reports no technical visibility.
 This is a local qualification preview, with **analytical admission false**.
 Only the first displayed page was captured, CSV/full pagination was not acquired,
 and resource reuse terms still require resolution. The
-[ACMA's rules](https://www.acma.gov.au/industry-rules-outage-registers) explain that
+[ACMA's rules](https://www.acma.gov.au/industry-rules-outage-registers) explain
+that
 these registers concern selected major and significant local outages, and that
 multiple carrier records may refer to one underlying event. They do not supply
 a denominator of all failures or all subscriber service-time. The

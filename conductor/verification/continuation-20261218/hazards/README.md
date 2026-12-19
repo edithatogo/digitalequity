@@ -46,7 +46,8 @@ the tested combination.
 ```sh
 .venv/bin/python --version
 .venv/bin/python -I -B tests/test_dea_water.py
-uv pip install --only-binary :all: --python .venv/bin/python rasterio==1.5.2 numpy==2.5.5 tifffile==2026.12.12
+uv pip install --only-binary :all: --python .venv/bin/python rasterio==1.5.2 \
+  numpy==2.5.5 tifffile==2026.12.12
 ```
 
 Use the four retained files named in the lock under the ignored

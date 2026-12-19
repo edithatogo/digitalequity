@@ -1,13 +1,16 @@
 # Repository agent context
 
-Read [the repository agent guide](../AGENTS.md), [the project workflow](../conductor/workflow.md), [Conductor index](../conductor/index.md)
+Read [the repository agent guide](../AGENTS.md),
+[the project workflow](../conductor/workflow.md),
+[Conductor index](../conductor/index.md)
 and the selected track's specification and plan before changing source. The
 project workflow and current user authorization are authoritative.
 
 Rust source is in `src/`, source helpers in `tools/`, meaningful acceptance and
 refusal cases in `tests/`, contracts in `contracts/`, and exact compact receipts
 in `conductor/verification/`. Use `make verify` after provisioning the declared
-dependencies; focused profiles are described in [verification](../docs/verification.md). Run the native
+dependencies; focused profiles are described in
+[verification](../docs/verification.md). Run the native
 qualification for the affected capability where its pinned runtime is available.
 
 Keep real source assets and derived research tables outside Git. Preserve

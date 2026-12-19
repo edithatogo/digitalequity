@@ -39,12 +39,27 @@ The output contains the shared-schema `verification-receipt.json`, a companion
 qualification receipts. No raw research data or local native runtime is copied.
 Per-check diagnostic logs retain at most 128 KiB; the manifest records truncation.
 
-| Profile | Checks | Separate requirements |
-|---|---|---|
-| `contracts` | Declared Rust toolchain and Python contract dependencies; formatting, locked offline Rust unit tests, Clippy, build; the eleven existing explicit Python suites; three Rust CLI parity checks | Provision Rust and locked Cargo dependencies before running |
-| `estimator` | Installed versions match the exact declared package pins; existing numerical qualification command | Provision hash-locked `requirements-outcomes.txt` on its qualified Python/platform |
-| `continuation` | Workbook dependency versions; source readiness, intervention histories, descriptive health and regional profile suites | Provision hash-locked `requirements-description.txt` |
-| `automation` | Maintenance policy, its refusal cases, and harness failure/evidence invariants | Provision the existing contract dependency for receipt schema validation and maintenance dependencies |
+- **Profile** `contracts`
+  - **Checks** Declared Rust toolchain and Python contract dependencies;
+    formatting, locked offline Rust unit tests, Clippy, build; the eleven
+    existing explicit Python suites; three Rust CLI parity checks
+  - **Separate requirements** Provision Rust and locked Cargo dependencies
+    before running
+- **Profile** `estimator`
+  - **Checks** Installed versions match the exact declared package pins;
+    existing numerical qualification command
+  - **Separate requirements** Provision hash-locked `requirements-outcomes.txt`
+    on its qualified Python/platform
+- **Profile** `continuation`
+  - **Checks** Workbook dependency versions; source readiness, intervention
+    histories, descriptive health and regional profile suites
+  - **Separate requirements** Provision hash-locked
+    `requirements-description.txt`
+- **Profile** `automation`
+  - **Checks** Maintenance policy, its refusal cases, and harness
+    failure/evidence invariants
+  - **Separate requirements** Provision the existing contract dependency for
+    receipt schema validation and maintenance dependencies
 
 Each check receives an explicit command, timeout and dependencies. Independent
 checks continue after a failure. A CLI parity check is skipped when its current

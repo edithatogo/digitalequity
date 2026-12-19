@@ -35,7 +35,8 @@ locked workbook reader before offline analysis.
 
 ```sh
 .venv/bin/python -I -B --version
-uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes -r requirements-description.txt
+uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes \
+  -r requirements-description.txt
 ```
 
 Explicit online preparation can reacquire the three exact ABS/ADII files:
@@ -118,7 +119,9 @@ collection. Its revised affordability measure is not compared with earlier
 releases. Figure 1 has no confidence intervals; differences computed from its
 rounded displayed values may differ from unrounded publisher calculations.
 
-The [separate dashboard extract](track-07-digital-inclusion.md) provides native LGA estimates. Its map IDs lack a verified ABS vintage, so the SA3 profiles remain unchanged.
+The [separate dashboard extract](track-07-digital-inclusion.md) provides native
+LGA estimates. Its map IDs lack a verified ABS vintage, so the SA3 profiles
+remain unchanged.
 
 ## Which observations can be compared?
 
@@ -162,9 +165,11 @@ inputs. The AIHW copyright page captured for replay differs from earlier
 snapshots. The underlying archives matched and no new rights are inferred.
 
 ```sh
-.venv/bin/python -I -B tools/health_irsd_overlap.py --offline --abs "$ABS" --aihw "$AIHW" | \
+.venv/bin/python -I -B tools/health_irsd_overlap.py --offline --abs "$ABS" \
+  --aihw "$AIHW" | \
   cmp - conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json
-.venv/bin/python -I -B tests/verify_health_irsd_overlap.py --offline --abs "$ABS" --aihw "$AIHW"
+.venv/bin/python -I -B tests/verify_health_irsd_overlap.py --offline --abs \
+  "$ABS" --aihw "$AIHW"
 ```
 
 Nationally, 102 SA3 labels also appear verbatim among dashboard LGA labels.

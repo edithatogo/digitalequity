@@ -2,7 +2,8 @@
 
 ## Purpose and inherited scope
 
-This track implements the outstanding substantive requirements below; it does not rewrite the acceptance boundaries of archived Tracks 00–06.
+This track implements the outstanding substantive requirements below; it does
+not rewrite the acceptance boundaries of archived Tracks 00–06.
 
 - T05-F01
 - T05-F02
@@ -14,7 +15,9 @@ This track implements the outstanding substantive requirements below; it does no
 
 Track dependencies: TRACK-01, TRACK-02, TRACK-03, TRACK-05, TRACK-07, TRACK-09.
 
-Source IDs refer to the [source register](../../sources.json). Each acquired release additionally needs exact bytes, source-specific terms and an admission receipt. A catalogue entry alone is insufficient.
+Source IDs refer to the [source register](../../sources.json). Each acquired
+release additionally needs exact bytes, source-specific terms and an admission
+receipt. A catalogue entry alone is insufficient.
 
 - `OOKLA_MOBILE_TILES`
 - `AUDIT_NONALIGNMENT_CSV`
@@ -32,23 +35,33 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 
 ### Evidence protocol
 
-Specify paired indoor/outdoor upload and verified RTT, network/device/time context, reference travel observations and consent/rights without inventing measurements.
+Specify paired indoor/outdoor upload and verified RTT, network/device/time
+context, reference travel observations and consent/rights without inventing
+measurements.
 
 ### Calibration
 
-Fit only to supported empirical measurements, freeze spatial/temporal holdouts and compare against the current uncalibrated baseline.
+Fit only to supported empirical measurements, freeze spatial/temporal holdouts
+and compare against the current uncalibrated baseline.
 
 ### Validation
 
-Report residuals, uncertainty, sample/independence coverage and leakage checks. Retain scenario-only scores until independent validation succeeds.
+Report residuals, uncertainty, sample/independence coverage and leakage checks.
+Retain scenario-only scores until independent validation succeeds.
 
 ## Acceptance criteria
 
 - Building structure is never substituted for measured materials or entry loss.
 - Crowdsourced tile means are not independent devices or population prevalence.
-- Calibration requires holdout evidence and produces null validated scores when unavailable.
+- Calibration requires holdout evidence and produces null validated scores when
+  unavailable.
 
 ## Execution and limits
 
-Acquisition is separate from offline analysis. Prefer freely accessible, legally reusable primary sources; controlled-access options remain optional where independent work can proceed. Raw public snapshots and derived data stay outside Git; only compact qualification receipts enter version control. Use fresh output directories, source hashes, native geography and explicit unknown/suppressed states. No new spend, credentials, publication or operational clinical claims.
-
+Acquisition is separate from offline analysis. Prefer freely accessible,
+legally reusable primary sources; controlled-access options remain optional
+where independent work can proceed. Raw public snapshots and derived data stay
+outside Git; only compact qualification receipts enter version control. Use
+fresh output directories, source hashes, native geography and explicit
+unknown/suppressed states. No new spend, credentials, publication or
+operational clinical claims.

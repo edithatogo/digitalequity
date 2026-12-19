@@ -1,22 +1,30 @@
 # TRACK-15 implementation plan
 
-Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice owns one concrete contract and retains independent evidence. Mark only executed and verified work complete.
+Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
+owns one concrete contract and retains independent evidence. Mark only executed
+and verified work complete.
 
 ## Phase 1 — TRACK-15-PR-1 — Standards integration
 
 Prerequisites: .
 
-Pin applicable edithatogo/repository-standards reusable workflows to an exact reviewed SHA, least permissions, and retain the existing numerical/contract CI.
+Pin applicable edithatogo/repository-standards reusable workflows to an exact
+reviewed SHA, least permissions, and retain the existing numerical/contract CI.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
-- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [x] Independently review, apply verified fixes and reconcile registry/receipts.
-
 
 ### Current acceptance — 18 December 2026
 
-**Pinned maintenance integration implemented and hosted checks passed.** Least-permission workflow uses reviewed immutable central Rust-audit SHA, retains current CI/Renovate and introduces no automatic merge service. Source contract and 21 refusal tests pass. Hosted source-contract, continuation-contracts and Rust advisory jobs, plus existing contracts and estimator, passed at main commit059643c63e38c46609d17de009108512943fd36d.
+**Pinned maintenance integration implemented and hosted checks passed.**
+Least-permission workflow uses reviewed immutable central Rust-audit SHA,
+retains current CI/Renovate and introduces no automatic merge service. Source
+contract and 21 refusal tests pass. Hosted source-contract,
+continuation-contracts and Rust advisory jobs, plus existing contracts and
+estimator, passed at main commit059643c63e38c46609d17de009108512943fd36d.
 
 Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
 
@@ -24,30 +32,53 @@ Evidence: [current receipts](../../verification/continuation-20261218/maintenanc
 
 Prerequisites: TRACK-15-PR-1.
 
-Validate new adapters, track dependencies, receipts and source-contract invariants without downloading real data or invoking paid compute during routine CI.
+Validate new adapters, track dependencies, receipts and source-contract
+invariants without downloading real data or invoking paid compute during
+routine CI.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
-- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [x] Independently review, apply verified fixes and reconcile registry/receipts.
 
+### PR 2 acceptance on 18 December 2026
 
-### Current acceptance — 18 December 2026
-
-**Continuation CI implementation verified locally and in GitHub.** The workflow explicitly runs source, intervention, health and profile tests with isolated Python and hashed workbook dependencies. The actual hosted continuation-contracts job passed. Repository-wide final delivery checks are recorded separately.
+**Continuation CI implementation verified locally and in GitHub.** The workflow
+explicitly runs source, intervention, health and profile tests with isolated
+Python and hashed workbook dependencies. The actual hosted
+continuation-contracts job passed. Repository-wide final delivery checks are
+recorded separately.
 
 Evidence: [current receipts](../../verification/continuation-20261218/maintenance/).
 
 ## Phase 3 — TRACK-15-PR-4 — Deterministic harness and CI observation
 
-Prerequisites: TRACK-15-PR-2. One independently receivable work package, authorised by the explicit request to add the standards harness and CI/CD.
+Prerequisites: TRACK-15-PR-2. One independently receivable work package,
+authorised by the explicit request to add the standards harness and CI/CD.
 
-- [x] Reuse the central verification receipt contract and expose one deterministic local/CI command.
-- [x] Preserve every existing contract, estimator and continuation check with immutable evidence and explicit failures.
-- [x] Reuse the pinned central public CI failure collector with read-only permissions and preserve incomplete observations.
-- [x] Verify failure cases, review independently and qualify the implementation candidate in hosted CI. Receiving-head observation is recorded separately.
+- [x] Reuse the central verification receipt contract and expose one
+  deterministic local/CI command.
+- [x] Preserve every existing contract, estimator and continuation check with
+  immutable evidence and explicit failures.
+- [x] Reuse the pinned central public CI failure collector with read-only
+  permissions and preserve incomplete observations.
+- [x] Verify failure cases, review independently and qualify the implementation
+  candidate in hosted CI. Receiving-head observation is recorded separately.
 
-Local verification passed 466 tests in 17 suites, plus the producer collector's 38 tests. The full local attempt retains failures for absent Rust and estimator dependencies; eight dependent checks remain unexecuted. Independent code review has no remaining blocking finding. [Local evidence](../../verification/repository-harness-20261218/local-verification.json) preserves that attempt. The [hosted qualification](../../verification/repository-harness-20261218/hosted-qualification.json) then verified 852 tests, the shared advisory gate, all four CodeQL analyses and the exact artifact/source bindings at implementation commit `be3c249bcb7757fe777d49a315e4b69a22a74f62`. The receipt is a dated candidate snapshot; [PR #41](https://github.com/edithatogo/digitalequity/pull/41) and its receiving-main checks establish delivery. Natural schedule recurrence and broader Track 15 requirements remain open.
+Local verification passed 466 tests in 17 suites, plus the producer collector's
+38 tests. The full local attempt retains failures for absent Rust and estimator
+dependencies; eight dependent checks remain unexecuted. Independent code review
+has no remaining blocking finding.
+[Local evidence](../../verification/repository-harness-20261218/local-verification.json)
+preserves that attempt. The
+[hosted qualification](../../verification/repository-harness-20261218/hosted-qualification.json)
+then verified 852 tests, the shared advisory gate, all four CodeQL analyses and
+the exact artifact/source bindings at implementation commit
+`be3c249bcb7757fe777d49a315e4b69a22a74f62`. The receipt is a dated candidate
+snapshot; [PR #41](https://github.com/edithatogo/digitalequity/pull/41) and its
+receiving-main checks establish delivery. Natural schedule recurrence and
+broader Track 15 requirements remain open.
 
 ### Continuation regression after PR #42
 
@@ -104,15 +135,17 @@ complete distribution, scientific qualification or the other open Phase 4 gates.
 
 Prerequisites: TRACK-15-PR-2.
 
-Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.
+Document reproducible artifact/replay routes and Linux qualification; other
+operating systems require actual native tests. Code licensing is an explicit
+owner decision; do not invent a license.
 
 - [x] Define/check source, method and failure invariants with meaningful fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
-- [x] Execute positive and negative acceptance checks; retain commands, input/code hashes and real-source limits.
+- [x] Execute positive and negative acceptance checks; retain commands,
+  input/code hashes and real-source limits.
 - [x] Independently review, apply verified fixes and reconcile registry/receipts.
 
-
-### Current acceptance — 18 December 2026
+### PR 3 acceptance on 18 December 2026
 
 **Linux x86_64 replay passed.** The [downloaded package and verification results](../../verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json)
 are tied to 6c5538e. The separate build log digest matched the retained package.
@@ -129,14 +162,28 @@ DuckDB or OSRM. Native evidence, hosted checks and community defaults remain sep
 
 ## Compatibility and rollback
 
-Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+Existing accepted contracts and archived receipts remain unchanged. New tools
+are explicit supplements, not an alternative orchestration stack. Roll back by
+reverting the source commit and retaining the immutable original evidence. A
+failed source must not erase successful independent work.
 
 ## Phase: Review Fixes
 
-- [x] Reject incomplete and contradictory parity evidence at `tools/package_qualified_binary.py`. Medium risk of packaging unverified binaries. Preserve the separate source, licence and digest checks. (04c3b28)
+- [x] Reject incomplete and contradictory parity evidence at
+  `tools/package_qualified_binary.py`. Medium risk of packaging unverified
+  binaries. Preserve the separate source, licence and digest checks. (04c3b28)
 
 ### Review report — 18 December 2026
 
-Seven packaging and 37 maintenance tests passed. Eight workflow tests passed after updating the action allowlist to require exactly the pinned checkout and setup actions. All 12 direct jobs across five workflows verify the patch before use (bbea6c3). Producer c133e8f passed 11 checks. Both managed files matched regenerated bytes and all three controlled mutations were detected. Local Python 3.15.1 reported no dependency conflicts. The integrated estimator, continuation and automation profiles passed 28 checks.
+Seven packaging and 37 maintenance tests passed. Eight workflow tests passed
+after updating the action allowlist to require exactly the pinned checkout and
+setup actions. All 12 direct jobs across five workflows verify the patch before
+use (bbea6c3). Producer c133e8f passed 11 checks. Both managed files matched
+regenerated bytes and all three controlled mutations were detected. Local
+Python 3.15.1 reported no dependency conflicts. The integrated estimator,
+continuation and automation profiles passed 28 checks.
 
-Pass Linux distribution for the recorded build. Keep cumulative maintenance open for independent upstream runtime qualification, scheduled and receiving checks including coverage paths, and effective community defaults. No operational settings changed.
+Pass Linux distribution for the recorded build. Keep cumulative maintenance
+open for independent upstream runtime qualification, scheduled and receiving
+checks including coverage paths, and effective community defaults. No
+operational settings changed.

@@ -14,18 +14,48 @@ reviewed source mapping.
 
 ## Publisher assets and terms
 
-The original and recovered source qualifications retain distinct identities. The original terms checksum remains admitted; the recovered public source uses only the separately reviewed exact snapshot below. The [source-recovery receipt](../conductor/verification/track-06/p2-source-recovery.json) records the changed HTML and byte-identical analytical assets without rewriting historical qualification.
+The original and recovered source qualifications retain distinct identities.
+The original terms checksum remains admitted; the recovered public source uses
+only the separately reviewed exact snapshot below. The
+[source-recovery receipt](../conductor/verification/track-06/p2-source-recovery.json)
+records the changed HTML and byte-identical analytical assets without rewriting
+historical qualification.
 
-| Asset | Scope | SHA256 |
-| --- | --- | --- |
-| AIHW HPF76 CSV ZIP | Published 25 February 2026; 6,906,798 bytes | `7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332` |
-| Original CSV member | 252,540,398 uncompressed bytes, 868,000 records, CP1252 | `0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638` |
-| Embedded metadata workbook | Original HPF76 data dictionary | `a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f` |
-| Embedded readme | Original publisher source definitions | `5a3763d5c959c8efc70be7b7c5c3935cf2ae862fb16ab15a2befd39af013644c` |
-| Original AIHW terms snapshot | Historical qualification on 15 December 2026; original HTML bytes were lost during the temporary-workspace reset and are unavailable | `a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9` |
-| Separately admitted recovered AIHW terms snapshot | Newly acquired and independently reviewed copyright HTML used by the recovered public source; byte or semantic equality to the missing original is not asserted | `24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5` |
-| ABS SA3 pair | Two complete MultiPolygons, delivered EPSG:7844, 144,102 bytes | `64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8` |
-| ABS service terms | Source-specific CC BY 4.0 declaration | `510f865ed5a69b8612fc0049495862768ab767e44d73f51f32cc202bfdcad117` |
+- **Asset** AIHW HPF76 CSV ZIP
+  - **Scope** Published 25 February 2026; 6,906,798 bytes
+  - **SHA256**
+    `7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332`
+- **Asset** Original CSV member
+  - **Scope** 252,540,398 uncompressed bytes, 868,000 records, CP1252
+  - **SHA256**
+    `0c0287511efc18fa580ea6d1e14a394413efec5d7d2b7f705c62883fe2b93638`
+- **Asset** Embedded metadata workbook
+  - **Scope** Original HPF76 data dictionary
+  - **SHA256**
+    `a8ab2231393a9a455e77c65e30e75da7045afd0164682d138946063733f2d64f`
+- **Asset** Embedded readme
+  - **Scope** Original publisher source definitions
+  - **SHA256**
+    `5a3763d5c959c8efc70be7b7c5c3935cf2ae862fb16ab15a2befd39af013644c`
+- **Asset** Original AIHW terms snapshot
+  - **Scope** Historical qualification on 15 December 2026; original HTML bytes
+    were lost during the temporary-workspace reset and are unavailable
+  - **SHA256**
+    `a1d06b5fbe2733c787c93a0ac8710eb26c33188db5bafb54723e38ac8c3c20d9`
+- **Asset** Separately admitted recovered AIHW terms snapshot
+  - **Scope** Newly acquired and independently reviewed copyright HTML used by
+    the recovered public source; byte or semantic equality to the missing
+    original is not asserted
+  - **SHA256**
+    `24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5`
+- **Asset** ABS SA3 pair
+  - **Scope** Two complete MultiPolygons, delivered EPSG:7844, 144,102 bytes
+  - **SHA256**
+    `64404c897e67f8124777ff5e9379ea616c322af12277a9ab282e4493e6e4a9e8`
+- **Asset** ABS service terms
+  - **Scope** Source-specific CC BY 4.0 declaration
+  - **SHA256**
+    `510f865ed5a69b8612fc0049495862768ab767e44d73f51f32cc202bfdcad117`
 
 The [official AIHW data page](https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data)
 links this exact ZIP:
@@ -49,7 +79,11 @@ hashes. Current landing pages cannot replace the admitted immutable bytes.
 
 ## Category extension — 16 December 2026
 
-The versioned [category-specific adapter](outcomes-categories.md) adds four published aggregates alongside Total PPH using the same exact release. Each selection retains its own numerator, population companion, definition and suppression. The legacy adapter and historical qualification below retain their original Total PPH meaning.
+The versioned [category-specific adapter](outcomes-categories.md) adds four
+published aggregates alongside Total PPH using the same exact release. Each
+selection retains its own numerator, population companion, definition and
+suppression. The legacy adapter and historical qualification below retain their
+original Total PPH meaning.
 
 ## Separate Medicare GP source import — 16 December 2026
 
@@ -95,20 +129,31 @@ The two-area/all-persons selection has 672 original records, including unused
 companion categories. It emits 42 Total PPH observations: two areas, seven
 financial years and three measure types.
 
-| Publisher field or value | Canonical interpretation |
-| --- | --- |
-| `GeographicUnit=SA3`, `GeographicCode` | Native ASGS2021 area key; no finer health allocation |
-| `Worksheet=Table4` | Published SA3 table |
-| `PPHGroup=Total PPH`, `PPHCondition=Total PPH` | `potentially_preventable_hospitalisations`, definition `aihw_nhapi18_2024_nhmd_hpf76_v1` |
-| `Year=2017–18` | Annual financial-year window `[2017-07-01T00:00:00Z, 2018-07-01T00:00:00Z)`; source label retained |
-| `Number of hospitalisations` | Published integral count; value and numerator `observed` when released |
-| `Estimated resident population` | Published ERP, status `estimated`; never inferred from a rounded rate |
-| Crude rate per 100,000 | Published estimate and multiplier; not recomputed |
-| Age-standardised rate per 100,000 | Direct standardisation, Australia 2001 standard population; not replaced by crude arithmetic |
-| `All persons`, `Females`, `Males`, `0–64`, `65+` | Separate explicit subgroups; real pilot selects all persons |
-| Empty value, `n.p.`, `Not published` | Null and `suppressed`; no subtraction or zero filling |
-| Empty value, `..`, `Not applicable` | Null and `not_applicable` |
-| Unflagged blanks, unknown flags, negative/nonfinite values, duplicate cells | Rejected |
+Publisher field or value — Canonical interpretation
+
+- `GeographicUnit=SA3`, `GeographicCode` — Native ASGS2021 area key; no finer
+  health allocation
+- `Worksheet=Table4` — Published SA3 table
+- `PPHGroup=Total PPH`, `PPHCondition=Total PPH` —
+  `potentially_preventable_hospitalisations`, definition
+  `aihw_nhapi18_2024_nhmd_hpf76_v1`
+- `Year=2017–18` — Annual financial-year window
+  `[2017-07-01T00:00:00Z, 2018-07-01T00:00:00Z)`; source label retained
+- `Number of hospitalisations` — Published integral count; value and numerator
+  `observed` when released
+- `Estimated resident population` — Published ERP, status `estimated`; never
+  inferred from a rounded rate
+- **Crude rate per 100,000** — Published estimate and multiplier; not
+  recomputed
+- **Age-standardised rate per 100,000** — Direct standardisation, Australia
+  2001 standard population; not replaced by crude arithmetic
+- `All persons`, `Females`, `Males`, `0–64`, `65+` — Separate explicit
+  subgroups; real pilot selects all persons
+- Empty value, `n.p.`, `Not published` — Null and `suppressed`; no subtraction
+  or zero filling
+- Empty value, `..`, `Not applicable` — Null and `not_applicable`
+- **Unflagged blanks, unknown flags, negative/nonfinite values, duplicate
+  cells** — Rejected
 
 Numerator and denominator statuses are independent of the visible rate. A
 published rate may retain a suppressed numerator; the row keeps a suppression
