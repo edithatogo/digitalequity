@@ -9,6 +9,9 @@ extend-ignore-identifiers-re = [
     '^(ba3dcd4|cace2a6|e232ded)$',
 ]
 extend-ignore-re = [
+    # Locked audit licence label and exact regulator origin in the reader.
+    '\bCC BY-NC-ND 3\.0\b',
+    '"https://www\.aer\.gov\.au"',
     # Published MNHP field alias, including the provider's spelling.
     '"Backup Power Capcity after upgrade \(Hours\)"',
     # Creative Commons NoDerivatives, Conductor slice and OSM node references.
@@ -32,6 +35,9 @@ extend-ignore-re = [
 ]
 
 [default.extend-identifiers]
+# Exact regulator source key and Creative Commons reference ID.
+AER_ERGON_RIN_2024 = "AER_ERGON_RIN_2024"
+by_nd = "by_nd"
 # Queensland historical cadastre field names, as published by the layer.
 cover_typ = "cover_typ"
 parcel_typ = "parcel_typ"

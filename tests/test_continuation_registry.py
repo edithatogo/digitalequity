@@ -632,7 +632,14 @@ class PublicReceiptTests(unittest.TestCase):
             ".github/workflows/standards-events.yml": 3,
         }
         self.assertEqual(set(replaced), set(expected_pins))
-        self.check_files(BASE.parent, previous | update["changed_driver_sha256"] | replaced)
+        spelling = json.loads((BASE / "verification/followup-20261219/spelling.json").read_bytes())
+        self.assertEqual(previous[".typos.toml"], spelling["before_sha256"])
+        self.assertEqual(spelling["diagnostics"], {"before": 15, "after": 0, "files": 9})
+        self.assertEqual(spelling["controls_detected"], list(range(1, 10)))
+        self.check_files(BASE.parent, spelling["sources_sha256"])
+        current_files = previous | update["changed_driver_sha256"] | replaced
+        current_files[".typos.toml"] = spelling["after_sha256"]
+        self.check_files(BASE.parent, current_files)
         for filename, count in expected_pins.items():
             raw = (BASE.parent / filename).read_bytes()
             self.assertEqual(raw.count(pin.encode()), count)
