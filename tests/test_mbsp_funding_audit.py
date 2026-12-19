@@ -70,6 +70,21 @@ class DisplayPrecisionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 audit.compare(audit.Funding("Round 1", funded, built, "1", 250000, "0.1", "0.2"), "0.9")
 
+    def test_mixture_rejects_boolean_and_inconsistent_upgrade(self):
+        base = audit.Funding("Round 2", 1, 1, "1", 123456, "0.1", "0.2")
+        with self.assertRaises(ValueError):
+            audit.mixture(base._replace(funded=True), ["Small cell"])
+        with self.assertRaises(ValueError):
+            audit.mixture(base, ["Macrocell (4G upgrade)"])
+        with self.assertRaises(ValueError):
+            audit.millions("2.4", wider=1)
+
+    def test_exact_and_disjoint_intervals(self):
+        low = (1000000, 1000000)
+        self.assertEqual(audit.denominators(low, 1000000), (1, 1))
+        coarser = audit.millions("1.2")
+        self.assertFalse(audit.overlap(low, coarser))
+
     def test_no_gap_reclassification(self):
         observed = audit.status(10, 4, 3, 3, 1)
         self.assertEqual(observed["arithmetic_remainder"], 3)
@@ -118,6 +133,27 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--sources"]:
         @classmethod
         def setUpClass(cls):
             cls.result = audit.replay(base, timing)
+
+        def test_changed_tax_basis_or_status_cannot_reuse_unchanged_numbers(self):
+            body = audit.pages((base / "mbsp-eval.pdf").read_bytes(), 28, 28)[28]
+            for before, after in (
+                ("inclusive", "exclusive"),
+                ("31 round", "30 round"),
+                ("In Progress", "0"),
+                ("Macro Cell funded", "Macro Cell built"),
+            ):
+                self.assertIn(before, body)
+                with self.subTest(before=before), self.assertRaises(ValueError):
+                    audit.evaluation(body.replace(before, after))
+
+        def test_status_decoder_refuses_missing_or_displaced_count(self):
+            text = audit.pages((base / "mbsp-eval.pdf").read_bytes(), 20, 28)
+            rows = audit.evaluation(text[28])
+            paragraph = " ".join(text[20].split())
+            for before, after in (("206", "207"), ("1,133", "1,,133"), ("October 2024", "October 2023")):
+                self.assertIn(before, paragraph)
+                with self.subTest(before=before), self.assertRaises(ValueError):
+                    audit.programme_counts(paragraph.replace(before, after), rows)
 
         def test_funding_does_not_time_activations(self):
             assignments = self.result["counts"]

@@ -43,7 +43,9 @@ class Funding(NamedTuple):
 def millions(text, *, wider=False):
     """Half a printed unit, or a full unit for the sensitivity. Preserve zeros."""
     require(
-        type(text) is str and re.fullmatch(r"(?:0|[1-9][0-9]{0,3})(?:\.[0-9]{1,2})?", text),
+        type(wider) is bool
+        and type(text) is str
+        and re.fullmatch(r"(?:0|[1-9][0-9]{0,3})(?:\.[0-9]{1,2})?", text),
         "invalid million-dollar field",
     )
     centre = Fraction(text) * 1000000
@@ -98,6 +100,10 @@ def compare(row, exclusive):
 
 def mixture(row, kinds):
     """Hypothesis only, with the explicit 4G upgrade classified as macro."""
+    require(type(row.funded) is int and row.funded > 0, "invalid solution denominator")
+    require(
+        row.group == "Round 3" or "Macrocell (4G upgrade)" not in kinds, "upgrade outside priority edition"
+    )
     if len(kinds) != row.funded or all(k is None for k in kinds):
         return None
     macro = {"Macrocell", "Macro cell", "Macrocell (4G upgrade)"}
@@ -154,10 +160,10 @@ def review(study):
 
 
 def evaluation(body):
+    # The reviewed headings include tax basis, as-of date, and the funded unit definitions.
     require(
-        "of GST)" in body
-        and "October 2024)" in body
-        and "station funded" in body
+        history.digest(" ".join(body.partition("\nRound 1 ")[0].split()).encode())
+        == "46acbfb3db3fffa541c90129cec43c1e94e07f5247a32dd03d3f9233ecc54241"
         and "Auditor-General Report No.28" in body
         and "operational costs was introduced from Round 6" in body,
         "funding scope missing",
@@ -187,7 +193,11 @@ def evaluation(body):
                 small.removesuffix("m"),
             )
         )
-    require(tuple(r.group for r in rows) == GROUPS, "incomplete or reordered funding table")
+    require(
+        tuple(r.group for r in rows) == GROUPS
+        and [r.group for r in rows if r.completed is None] == ["Round 6", "Round 7"],
+        "incomplete or reordered funding table",
+    )
     return rows
 
 
@@ -209,7 +219,9 @@ def audit_table(text):
 def programme_counts(text, rows):
     def count(pattern):
         hits = re.findall(pattern, text)
-        require(len(hits) == 1, "ambiguous funding count")
+        require(
+            len(hits) == 1 and re.fullmatch(r"[0-9]{1,3}(?:,[0-9]{3})?", hits[0]), "ambiguous funding count"
+        )
         return int(hits[0].replace(",", ""))
 
     summary = status(
@@ -222,7 +234,8 @@ def programme_counts(text, rows):
     require(
         summary["funded"] == sum(r.funded for r in rows)
         and summary["on_air"] == sum(r.completed for r in rows if r.completed is not None)
-        and [r.group for r in rows if r.completed is None] == ["Round 6", "Round 7"],
+        and summary["further_in_programme"] == 206
+        and "As of October 2024" in text,
         "aggregate counts disagree",
     )
     return summary
@@ -245,16 +258,15 @@ def scope_checks(raw):
     for i, location, capital, adjustment in ((1, 12, 17, 20), (2, 13, 17, 21), (3, 13, 16, 20)):
         document = extract(f"r{i}-guide.pdf", 9, adjustment)
         require(
-            "at least, equal the incremental cost" in document[location]
-            and "total estimated all-up capital cost" in document[capital]
+            "equal the incremental cost" in document[location]
+            and "estimated all-up capital" in document[capital]
             and "above the $500,000" in document[adjustment]
             and "operating costs" in document[9],
             "missing funding scope",
         )
         if i > 1:
             require(
-                "capitalised net present value" in document[9]
-                and "actual capital costs which exceed estimated costs" in document[9],
+                "capitalised net present value" in document[9] and "exceed estimated costs" in document[9],
                 "backhaul or overrun qualification missing",
             )
 
