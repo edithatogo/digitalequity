@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: Apache-2.0
 """Synthetic linkage tests. Use --sources DIR for the frozen public inventories."""
 
+import csv
 import hashlib
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
+from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -52,13 +55,31 @@ class UnitTests(unittest.TestCase):
         self.assertEqual(run([base], [project(), project("outside")])["anchored"], 0)
         other = edition(2020, "Telstra")
         self.assertEqual(run([other])["anchored"], 0)
-        self.assertEqual(run([base, other])["shared_operator_ids"], 1)
+        self.assertEqual(run([base, other])["sites_with_same_id_in_other_carrier_that_year"], 1)
         for extra in (row(), row(lat="-1.3"), row(number="1234568")):
             self.assertEqual(run([edition(entries=[row(), extra])])["anchored"], 0)
         conflict = edition(2022, entries=[row(2022, number="1234568")])
         self.assertEqual(run([base, conflict])["anchored"], 0)
         move = edition(2022, entries=[row(2022, lat="-1.3")])
         self.assertEqual(run([base, move], [project(), project("outside", lat="-1.3")])["anchored"], 0)
+
+    def test_ambiguous_editions_still_expose_competing_ids(self):
+        two = edition(2022, entries=[row(2022), row(2022, number="1234568")])
+        self.assertEqual(run([edition(), two])["anchored"], 0)
+        moved = edition(2022, entries=[row(2022, lat="-1.3")])
+        nearby = [project(), project("outside", lat="-1.3"), project("another", lat="-1.3")]
+        self.assertEqual(run([edition(), moved], nearby)["anchored"], 0)
+
+    def test_same_identifier_with_incompatible_funding_round(self):
+        wrong = edition(2022, entries=[row(2022)[:-1] + "1"])
+        self.assertEqual(run([edition(), wrong])["anchored"], 0)
+
+    def test_rounding_can_move_a_pair_across_a_boundary(self):
+        pair = edition(entries=[row(lat="-1.234549")])
+        sample = [project(lat="-1.234551")]
+        self.assertEqual(run([pair], sample)["anchored"], 1)
+        self.assertEqual(run([pair], sample, places=4)["anchored"], 0)
+        self.assertEqual(audit.round_to(Decimal("1.234565"), 5), Decimal("1.23456"))
 
     def test_discrepancy_does_not_backdate(self):
         older = edition(entries=[row(lat="-1.23450")])
@@ -112,6 +133,50 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--sources"]:
     root = Path(sys.argv[2])
 
     class RetainedTests(unittest.TestCase):
+        def test_optus_source_locators_independent_of_linker(self):
+            with audit.files._directory(audit.BASE) as fd:
+                entries = json.loads(audit.read(fd, "sources.json", audit.LOCK))["sources"]
+            with audit.files._directory(root) as fd:
+
+                def source(name):
+                    return audit.read(fd, name, entries[name]["sha256"])
+
+                def extract(name, line):
+                    raw = source(name + ".csv")
+                    reader = csv.DictReader(io.StringIO(raw.decode("latin-1"), newline=""))
+                    return next(r for r in reader if reader.line_num == line)
+
+                def position(r):
+                    return tuple(round(Decimal(r[k]), 5) for k in ("Latitude", "Longitude"))
+
+                attrs = [
+                    r["attributes"]
+                    for r in json.loads(source("selection.json"), parse_float=Decimal)["features"]
+                ]
+                programme = {r["MBSP_ID"]: r for r in attrs}
+                selected = json.loads(source("selected.json"))
+                self.assertEqual(sum(programme[k]["Grantee"] == "Telstra" for k in selected), 14)
+                tinaroo = programme["MBSP2-QLD-063"]
+                cape = programme["MBSP2-QLD-019"]
+                self.assertEqual(
+                    (tinaroo["Completion_Date"], cape["Completion_Date"]), ("Sep, 2019", "Dec, 2020")
+                )
+                first = extract("Optus-2020", 6331)
+                old = extract("Optus-2021", 6552)
+                new = extract("Optus-2022", 6850)
+                other = extract("Telstra-2021", 8135)
+                for row_ in (first, old, new):
+                    self.assertEqual(
+                        (row_["MNO"], row_["Round"], row_["LTE700"], row_["UMTS900"]),
+                        ("Optus", "2", "Y", "Y"),
+                    )
+                self.assertEqual(position(tinaroo), position(first))
+                self.assertNotEqual(position(cape), position(old))
+                self.assertEqual(position(cape), position(new))
+                self.assertEqual(old["RFNSA ID"], new["RFNSA ID"])
+                self.assertEqual(old["RFNSA ID"], other["RFNSA ID"])
+                self.assertEqual((other["MNO"], other["Round"]), ("Telstra", "PL"))
+
         def test_exact_replay(self):
             result = cli("--offline", "--sources", root)
             self.assertEqual((result.returncode, result.stderr), (0, b""))

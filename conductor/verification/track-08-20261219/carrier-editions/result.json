@@ -1,5 +1,7 @@
 {
   "absence": "unknown",
+  "annual_inventory_month_day": "01-31",
+  "cofunding_as_at_2020": "2020-06-30",
   "first_retail_service": null,
   "five_places": {
     "anchored": 9,
@@ -18,8 +20,8 @@
       "2022": 1,
       "2025": 1
     },
-    "shared_operator_ids": 1,
     "sites": 17,
+    "sites_with_same_id_in_other_carrier_that_year": 1,
     "without_anchor": 8
   },
   "four_places_sensitivity_only": {
@@ -45,13 +47,15 @@
       "2023": 2,
       "2025": 1
     },
-    "shared_operator_ids": 2,
     "sites": 17,
+    "sites_with_same_id_in_other_carrier_that_year": 2,
     "without_anchor": 4
   },
+  "geodetic_equivalence_established": false,
   "inventory_count": 18,
   "inventory_rows": 175380,
   "manifest_sha256": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+  "matching_basis": "published_numeric_attributes_only",
   "scope": "carrier_deployment_inventory_only",
   "treatment_admitted": false,
   "two_optus_cases_five_places": {
@@ -69,8 +73,8 @@
       "2020": 1,
       "2022": 1
     },
-    "shared_operator_ids": 1,
     "sites": 2,
+    "sites_with_same_id_in_other_carrier_that_year": 1,
     "without_anchor": 0
   },
   "wrong_year_excluded": {

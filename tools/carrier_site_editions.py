@@ -114,18 +114,32 @@ class Edition:
         require(self.rows, "empty site release")
 
     def matches(self, group, places):
-        projects, candidates = {}, {}
+        """Retain contested pairs for conflict checks. Only singleton pairs can link."""
+        projects, candidates = defaultdict(list), defaultdict(list)
         for p in group:
             if p.carrier == self.carrier:
-                register(projects, rounded(p.position, places), p)
+                projects[rounded(p.position, places)].append(p)
         for site in self.rows:
             key = rounded(site.position, places)
             if key in projects:
-                register(candidates, key, site)
-        for key, site in candidates.items():
-            p = projects[key]
-            if p and site and site.deployed:
-                yield p, site
+                candidates[key].append(site)
+        for key, rows in candidates.items():
+            unique = len(rows) == len(projects[key]) == 1
+            for p in projects[key]:
+                for site in rows:
+                    if site.deployed:
+                        yield p, site, unique
+
+
+def compatible(editions, p, number):
+    """Other operators' rounds are unrelated, even with a shared RFNSA number."""
+    for e in editions:
+        if e.carrier != p.carrier or number not in e.ids:
+            continue
+        row = e.ids[number]
+        if row is None or (row.deployed and row.funding_round and row.funding_round != p.funding_round):
+            return False
+    return True
 
 
 def earlier(year, p):
@@ -137,15 +151,15 @@ def screen(group, selected, editions, places):
     owners, numbers, hits = defaultdict(set), defaultdict(set), defaultdict(set)
     candidates, prior = set(), set()
     for e in editions:
-        for p, site in e.matches(group, places):
-            if e.year < 2020:
+        for p, site, unique in e.matches(group, places):
+            if e.year < 2020 and unique:
                 candidates.add(p.key)
                 if earlier(e.year, p):
                     prior.add(p.key)
             elif site.number:
                 owners[p.carrier, site.number].add(p.key)
                 numbers[p.key].add(site.number)
-                if e.ids.get(site.number) and site.funding_round == p.funding_round:
+                if unique and e.ids.get(site.number) and site.funding_round == p.funding_round:
                     hits[p.key].add(e.year)
 
     first, discordant = Counter(), Counter()
@@ -154,7 +168,7 @@ def screen(group, selected, editions, places):
         if p.key not in selected or not hits[p.key] or len(numbers[p.key]) != 1:
             continue
         (number,) = numbers[p.key]
-        if owners[p.carrier, number] != {p.key}:
+        if owners[p.carrier, number] != {p.key} or not compatible(editions, p, number):
             continue
         year = min(hits[p.key])
         first[str(year)] += 1
@@ -189,7 +203,7 @@ def screen(group, selected, editions, places):
         "discordant_by_year": dict(discordant),
         "discordant_before_first_match": prior_disagreements,
         "consistent_with_telstra_precision": coarser,
-        "shared_operator_ids": len(shared),
+        "sites_with_same_id_in_other_carrier_that_year": len(shared),
     }
 
 
@@ -271,6 +285,10 @@ def replay(root):
     editions = release(entries, data)
     return {
         "scope": "carrier_deployment_inventory_only",
+        "matching_basis": "published_numeric_attributes_only",
+        "geodetic_equivalence_established": False,
+        "annual_inventory_month_day": "01-31",
+        "cofunding_as_at_2020": "2020-06-30",
         "manifest_sha256": LOCK,
         "inventory_count": len(editions),
         "inventory_rows": sum(len(e.rows) for e in editions),
