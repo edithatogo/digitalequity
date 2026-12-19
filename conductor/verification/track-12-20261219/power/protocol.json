@@ -3,10 +3,9 @@
   "chronology": "After the network-wide diagnostics, date coverage and service label inventory were seen. Before tabulating the selected labels in these windows. This is a retrospective support check.",
   "labels": [
     "Cairns",
-    "Innisfail",
-    "Tully"
+    "Tully/Innisfail"
   ],
-  "basis": "Cairns is the original test area. Use Innisfail and Tully as two nearby named service areas to test sensitivity to the label. No mapping from these names to ABS or road geography. These three labels are not a regional denominator.",
+  "basis": "Use the exact operator labels for the original Cairns area and the nearby southern comparison. No mapping to statistical areas or roads. These are not a regional denominator.",
   "windows": {
     "prior": [
       "2023-11-11",
@@ -22,5 +21,10 @@
     ]
   },
   "basis_windows": "Calendar dates inclusive. The first two follow the existing restoration screen. The third extends through the supply milestone in section 5.3. It includes the landfall window. Do not add windows.",
-  "unit": "Event date in the exclusions schedule. Reconcile distinct identifiers and feeder entries separately. Check reported minutes against the product of displayed interruptions and duration as a diagnostic only. No summation across identifiers, attribution to Jasper, inference to telecoms, restoration clock or person-time."
+  "unit": "Event date in the exclusions schedule. Reconcile distinct identifiers and feeder entries separately. Check reported minutes against the product of displayed interruptions and duration as a diagnostic only. No summation across identifiers, attribution to Jasper, inference to telecoms, restoration clock or person-time.",
+  "correction": {
+    "date_utc": "2026-12-19T08:21:11Z",
+    "first_protocol": "fbe1a22",
+    "reason": "The initial exact-label check failed before counting local events. Innisfail and Tully are one service label in the source inventory. Preserve the composite name and all three original windows."
+  }
 }
