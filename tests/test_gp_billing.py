@@ -5,9 +5,11 @@ import datetime as dt
 import math
 import sys
 import unittest
+from io import BytesIO
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from tests import verify_gp_billing as independent
 from tools import gp_billing as gp
 
 
@@ -119,6 +121,84 @@ class RateTests(unittest.TestCase):
     def test_replay_requires_all_locked_files(self):
         with self.assertRaisesRegex(ValueError, "source file unavailable"):
             gp.extract(gp.EVIDENCE)
+
+
+class IndependentSupportTests(unittest.TestCase):
+    def setUp(self):
+        # One partially withheld total, one fully withheld total, one observed
+        # total. The fourth Queensland and interstate sites are outside FNQ.
+        self.inventory = {"3000" + str(i): (f"Example {i}", "3") for i in range(1, 5)}
+        self.inventory["10001"] = ("Other", "1")
+        self.selected = {"30001", "30002", "30003"}
+        self.tables = {
+            1: {("Total", "Total"): 0},
+            2: {("NSW", "Total", "Total"): 0, ("Qld", "Total", "Total"): 0},
+            3: {("Qld", "30001", "Example 1", "Total", "Total"): 2,
+                ("Qld", "30002", "Example 2", "Total", "Total"): 12,
+                ("Qld", "30003", "Example 3", "Total", "Total"): 0,
+                ("Qld", "30003", "Example 3", "Age group", "65+"): 1,
+                ("Qld", "30004", "Example 4", "Total", "Total"): 11,
+                ("NSW", "10001", "Other", "Total", "Total"): 12},
+        }
+
+    def test_nested_geographies_count_months_and_series_separately(self):
+        totals = independent.derive_support(self.tables, self.inventory, self.selected)
+        for label, count in {
+            "qld_month_cells": 60, "qld_published_month_cells": 34, "qld_unavailable_month_cells": 26,
+            "fnq_month_cells": 48, "fnq_published_month_cells": 33, "fnq_unavailable_month_cells": 15,
+            "fnq_total_month_cells": 36, "fnq_published_total_month_cells": 22,
+            "fnq_unavailable_total_month_cells": 14, "fnq_complete_series_of_4": 1,
+            "fnq_partial_series_of_4": 2, "fnq_fully_withheld_series_of_4": 1,
+            "fnq_complete_total_series_of_3": 1, "fnq_partial_total_series_of_3": 1,
+            "fnq_fully_withheld_total_series_of_3": 1,
+        }.items():
+            with self.subTest(label=label):
+                self.assertEqual(totals[label], count)
+
+    def test_physical_zero_and_absent_marker_and_duplicate_stratum(self):
+        labels = ["Qld", "30001", "Example 1", "Total", "Total"]
+        fields = "".join(f'<c r="{column}3" t="inlineStr"><is><t>{value}</t></is></c>'
+                         for column, value in zip("ABCDEF", [*labels, "Bulk-billing rate"], strict=True))
+        absent = '<c r="SN3" t="inlineStr"><is><t>n.p.</t></is></c>'
+        zeros = "".join(f'<c r="S{c}3" t="n"><v>0</v></c>' for c in "OPQRSTUVWXY")
+        row = f'<row r="3">{fields}{absent}{zeros}</row>'
+        profile = {"labels": labels, "source_cells": "SN3:SY3",
+                   "monthly": [{"status": "n.p.", "fraction": None}]
+                   + [{"status": "published", "fraction": 0}] * 11}
+
+        def parse(body):
+            stream = BytesIO(f'<sheetData xmlns="{independent.TAG[1:-1]}">{body}</sheetData>'.encode())
+            return independent.compare_table(stream, 3, {"profiles": [profile]})
+
+        count, series = parse(row)
+        self.assertEqual(count, {"published": 11, "n.p.": 1})
+        self.assertEqual(series, {tuple(labels): 1})
+        with self.assertRaisesRegex(ValueError, "duplicate source stratum"):
+            parse(row + row)
+        with self.assertRaisesRegex(ValueError, "unexpected absence marker"):
+            parse(row.replace("n.p.", "unknown"))
+
+    def test_missing_or_inconsistent_evidence_does_not_pass(self):
+        expected = independent.derive_support(self.tables, self.inventory, self.selected)
+        independent.check_support(expected, expected.copy())
+        for key, value in expected.items():
+            changed = {**expected, key: value + 1 if type(value) is int else "changed"}
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                independent.check_support(expected, changed)
+        for wrong in ({}, {**expected, "extra": 0}, {**expected, "fnq_partial_total_series_of_3": True},
+                      {**expected, "fnq_complete_series_of_4": 1.0}):
+            with self.assertRaises(ValueError):
+                independent.check_support(expected, wrong)
+
+    def test_impossible_status_count_or_state_disagreement_fails(self):
+        for count in (-1, 13, True):
+            self.tables[3][("Qld", "30001", "Example 1", "Total", "Total")] = count
+            with self.assertRaises(ValueError):
+                independent.derive_support(self.tables, self.inventory, self.selected)
+        self.tables[3][("Qld", "30001", "Example 1", "Total", "Total")] = 0
+        self.inventory["30001"] = ("Example 1", "1")
+        with self.assertRaises(ValueError):
+            independent.derive_support(self.tables, self.inventory, self.selected)
 
 
 if __name__ == "__main__":

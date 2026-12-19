@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from tests.verify_phidu_atlas import FNQ, areas, check
 from tools.edition_bytes import read_edition
+from tools.source_readiness import strict_json
 
 REPORT = (3497818, "bfbf4d6445d2f9190584ad9dc78bccad1e4e4b95a2860b6cda8329e92e475469")
 HWE97 = (61118173, "912f18d7ec00630b2220ed99a5051d514d3353acfc49e4e1650d624fb0fd71ae")
@@ -29,7 +30,7 @@ TAG = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
 def compare_table(stream, number, data):
     profiles = iter(data["profiles"])
     columns = ["S" + suffix for suffix in COLUMNS[number - 1]]
-    count = Counter()
+    count, withheld = Counter(), {}
     for _, row in ET.iterparse(stream):
         if row.tag != TAG + "row":
             continue
@@ -43,6 +44,9 @@ def compare_table(stream, number, data):
             fields = ("ABC", "ABCD", "ABCDEF")[number - 1]
             values = [cells[c + n].findtext(f"{TAG}is/{TAG}t") for c in fields]
             if values[-1] == "Bulk-billing rate":
+                key = tuple(values[:-1])
+                check(key not in withheld, "duplicate source stratum")
+                withheld[key] = 0
                 item = next(profiles)
                 check(item["labels"] == values[:-1], "row identity mismatch")
                 check(item["source_cells"] == f"{columns[0]}{n}:{columns[-1]}{n}", "locator mismatch")
@@ -53,17 +57,17 @@ def compare_table(stream, number, data):
                     else:
                         check(cell.findtext(f"{TAG}is/{TAG}t") == "n.p.", "unexpected absence marker")
                         expected = {"status": "n.p.", "fraction": None}
+                        withheld[key] += 1
                     check(supplied == expected, "changed rate or withheld cell")
                     count[expected["status"]] += 1
         row.clear()
     check(next(profiles, None) is None, "unexpected additional report rows")
-    return count
+    return count, withheld
 
 
-def check_inventory(root, report):
+def check_inventory(root, report, local):
     inventory = areas(root)
-    native = {code: (name, state) for state, code, name, _, _ in
-              (p["labels"] for p in report["tables"]["Table 3"]["profiles"])}
+    native = {code: (name, state) for state, code, name, _, _ in local}
     states = dict(zip("123456789", ("NSW", "Vic", "Qld", "SA", "WA", "Tas", "NT", "ACT", "OT"), strict=True))
     check(set(native) == set(inventory) - {"99399"} and report["absent_abs_lgas"] == ["99399"],
           "wrong omitted LGA")
@@ -83,7 +87,46 @@ def check_inventory(root, report):
         else:
             check(code == "40250" and official.startswith(name), "unexpected name change")
             names["truncated"] += 1
-    return names
+    return names, inventory, set(selection)
+
+
+def derive_support(tables, inventory, selection):
+    """Count source markers before evaluating any of the recorded support claims."""
+    length = len(MONTHS)
+    local = tables[3]
+    codes = {key[1] for key in local}
+    qld = {code for code, (_, state) in inventory.items() if state == "3"}
+    check(selection <= qld <= codes, "incomplete Queensland geography")
+    check(all((key[0] == "Qld") == (key[1] in qld) for key in local), "Queensland assignment differs")
+    check(all(type(n) is int and 0 <= n <= length for n in local.values()), "invalid withheld month count")
+    support = {
+        "australia_groups": len(tables[1]), "jurisdiction_groups": len(tables[2]),
+        "jurisdictions": len({key[0] for key in tables[2]}), "local_groups": len(local),
+        "abs_lgas": len(inventory), "workbook_lgas": len(codes), "qld_lgas": len(qld),
+        "fnq_selection_lgas": len(selection),
+        "fnq_scope": "Existing 14-LGA selection only. No FNQ aggregate, equivalence to six SA3s or official regional boundary.",
+    }
+    for region, members in (("qld", qld), ("fnq", selection)):
+        all_groups = [n for key, n in local.items() if key[1] in members]
+        totals = [n for key, n in local.items() if key[1] in members and key[-2:] == ("Total", "Total")]
+        check(len(totals) == len(members), "missing area total")
+        for prefix, values in (("", all_groups), ("total_", totals)):
+            cells = len(values) * length
+            support[f"{region}_{prefix}month_cells"] = cells
+            support[f"{region}_unavailable_{prefix}month_cells"] = sum(values)
+            support[f"{region}_published_{prefix}month_cells"] = cells - sum(values)
+            if region == "fnq":
+                suffix = f"{prefix}series_of_{len(values)}"
+                support[f"fnq_complete_{suffix}"] = values.count(0)
+                support[f"fnq_partial_{suffix}"] = sum(0 < n < length for n in values)
+                support[f"fnq_fully_withheld_{suffix}"] = values.count(length)
+    return support
+
+
+def check_support(actual, recorded):
+    check(isinstance(recorded, dict) and actual.keys() == recorded.keys(), "support fields changed")
+    for key, value in actual.items():
+        check(type(recorded[key]) is type(value) and recorded[key] == value, f"support disagrees for {key}")
 
 
 def verify(root, path):
@@ -99,12 +142,12 @@ def verify(root, path):
           "preliminary period mismatch")
     check(not report["release_authorised"] and not report["decision"]["source_admitted"]
           and report["decision"]["status"] == "eligible_for_adapter_review", "scope overstated")
-    checked = {}
+    checked, tables = {}, {}
     with ZipFile(BytesIO(read_edition(root / "bulk.xlsx", *HWE97))) as book:
         for i in (1, 2, 3):
             with book.open(f"xl/worksheets/sheet{i + 1}.xml") as stream:
                 name = f"Table {i}"
-                checked[name] = compare_table(stream, i, report["tables"][name])
+                checked[name], tables[i] = compare_table(stream, i, report["tables"][name])
     check(sum(sum(c.values()) for c in checked.values()) == 27156, "wrong cell count")
     entry = entries["about"]
     about = read_edition(root / entry["path"], entry["bytes"], entry["sha256"])
@@ -112,7 +155,14 @@ def verify(root, path):
     overall, = [p for p in report["tables"]["Table 1"]["profiles"] if p["labels"] == ["Total", "Total"]]
     june = overall["monthly"][MONTHS.index("2026-06")]["fraction"]
     check(anchor and round(100 * june) == int(anchor[1]), "same-release rounded headline disagrees")
-    return {"matched": checked, "abs_labels": check_inventory(root, report), "rounded_headline": "same_release_match"}
+    names, inventory, selection = check_inventory(root, report, tables[3])
+    support = derive_support(tables, inventory, selection)
+    receipt = strict_json(lock.with_name("verification.json"))
+    check_support(support, receipt.get("support"))
+    summary = {"matched": checked, "abs_labels": names, "rounded_headline": "same_release_match"}
+    check(json.dumps(summary, sort_keys=True) == json.dumps(receipt.get("separate_reader"), sort_keys=True),
+          "reader evidence differs from receipt")
+    return {**summary, "support": support}
 
 
 if __name__ == "__main__":

@@ -5,8 +5,8 @@
   "scope": "Fraction of Medicare GP attendances bulk billed by service month from November 2025 through October 2026. Use each published geography and demographic margin separately.",
   "implementation": {
     "tools/gp_billing.py": "6206c8cbb730af706236d00959c70783425cde055fe3d910b4b79d39b9ea79ed",
-    "tests/test_gp_billing.py": "0c0b39840a93c4a667504e2a5f87e8739cf0d0019ab8470aad5f538c8c60274d",
-    "tests/verify_gp_billing.py": "24cd498cd4f648a07574eab4d261236efa417cc8a9f933ec36cc58c90c8c0ce3",
+    "tests/test_gp_billing.py": "7fdb3dafecc96fb345739e7721aa6a4e66f803e4d4658f80f1f24cf494c9ca7d",
+    "tests/verify_gp_billing.py": "40509c4a91539e94fc38f3c523619468bf60f3383e9f17c244cee6d01e51b84c",
     "tests/verify_phidu_atlas.py": "98f112639b84138d61244c177e564c3551c31b41dc506c94351fada26f87d6c4",
     "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
     "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
@@ -62,7 +62,7 @@
     "ruff check --no-cache tools/gp_billing.py tests/test_gp_billing.py tests/verify_gp_billing.py"
   ],
   "tdd": "The initial import failed. The first live replay refused a duplicate use of terms as a distinct review. The gate now cites the separate technical review and licence deed. A self-review fixture exposed StopIteration on a missing header. The fix rejects missing and truncated input with ValueError.",
-  "focused_tests_passed": 11,
+  "focused_tests_passed": 15,
   "verified_sources": 10,
   "replay_output": {
     "bytes": 3497818,
@@ -103,10 +103,23 @@
     "qld_lgas": 78,
     "fnq_selection_lgas": 14,
     "qld_unavailable_month_cells": 1050,
+    "qld_month_cells": 3744,
+    "qld_published_month_cells": 2694,
+    "qld_total_month_cells": 936,
+    "qld_unavailable_total_month_cells": 192,
+    "qld_published_total_month_cells": 744,
     "fnq_unavailable_month_cells": 264,
     "fnq_complete_series_of_56": 34,
     "fnq_complete_total_series_of_14": 11,
     "fnq_fully_withheld_total_series_of_14": 3,
+    "fnq_month_cells": 672,
+    "fnq_published_month_cells": 408,
+    "fnq_partial_series_of_56": 0,
+    "fnq_fully_withheld_series_of_56": 22,
+    "fnq_total_month_cells": 168,
+    "fnq_unavailable_total_month_cells": 36,
+    "fnq_published_total_month_cells": 132,
+    "fnq_partial_total_series_of_14": 0,
     "fnq_scope": "Existing 14-LGA selection only. No FNQ aggregate, equivalence to six SA3s or official regional boundary."
   },
   "negatives": {
@@ -126,5 +139,15 @@
   },
   "disposition": "The further_outcomes checks support local review of published shares. ACT has no SEIFA rows for quintiles 2 and 3, and LGA 99399 has no workbook rows. Keep the report-specific missingness and attribution limits. The processing-month modality denominator remains open.",
   "source_admitted": false,
-  "release_authorised": false
+  "release_authorised": false,
+  "support_review": {
+    "finding": "The initial XML check covered every published cell but did not recalculate the regional support claims.",
+    "fix": "Use the physical worksheet labels and n.p. markers and the independent ABS selection. Compare all support fields and the separate reader evidence. Count partial and fully withheld series separately. Totals are publisher strata and are also included in the all-series counts.",
+    "focused_red_green": "Three new fixtures failed before the support checker. The additional physical XML fixture distinguishes zero and withheld values and rejects duplicate strata and unexpected markers.",
+    "support_fields_checked": 27,
+    "in_memory_receipt_drift_refusals": 133,
+    "drift_cases": "Delete and alter each support field. Replace each integer with a float, string and boolean. Add a field.",
+    "reader_stdout_sha256": "9ad5362d6ba03b8dc5727d75e5e31ce68642a540d975716e2fd729425455f26b",
+    "reader_stdout_bytes": 1181
+  }
 }
