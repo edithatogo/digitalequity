@@ -25,6 +25,7 @@ receipt. A catalogue entry alone is insufficient.
 - `AIHW_MBS_LOCAL`
 - `AIHW_HWE_108`
 - `MBSP_ACTIVATION_RECORDS`
+- `INFRA_MNHP`
 
 [HWE 108](../../verification/track-11-20261219/README.md) provides
 descriptive inpatient spending in 2023–24 Australian dollars. A local

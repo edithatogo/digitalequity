@@ -2029,15 +2029,38 @@
       "id": "INFRA_MNHP",
       "title": "Mobile Network Hardening Program",
       "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-network-hardening-program",
-      "access": "Public programme/site lists; not acquired",
-      "license": "Asset-specific terms to confirm",
+      "access": "Public programme lists. Queensland Stage 1 and combined registers checked for TRACK-11.",
+      "license": "CC BY 4.0 for the two spatial services in the 19 December lock. Check terms separately for other files.",
       "cadence": "Quarterly map and milestones",
       "spatial_unit": "Battery/generator/transmission/site-hardening projects",
       "limitations": "Target runtime is not measured performance; separate funded/completed/verified. Shared intervention owner handles admission.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Programme information for TRACK-04. TRACK-11 verified complete Queensland capture, repeated layers and administrative identities only.",
       "track_ids": [
-        "TRACK-04"
+        "TRACK-04",
+        "TRACK-11"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-11"
+          ],
+          "slices": [
+            "TRACK-11-PR-3"
+          ],
+          "use": "Check the full Queensland funded-site frame against the dedicated and combined MNHP Stage 1 registers using identity and administrative fields.",
+          "limitations": "Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
+          "evidence_sha256": {
+            "verification/track-11-20261219/economic-support/verification.json": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d",
+            "verification/track-11-20261219/economic-support/source-lock.json": "f18f4b0c76cc03260356890563cb377a5d9c890081f066b83a2440249eefed80"
+          },
+          "authorises_release": false,
+          "links": [
+            "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0?f=json",
+            "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0?f=json"
+          ]
+        }
       ]
     },
     {
@@ -2970,9 +2993,11 @@
           "limitations": "Suppressed counts remain unknown. No marginal local cost, intervention quantity or utility.",
           "evidence_sha256": {
             "verification/track-11-20261219/catalogue.json": "9792f797a60982a34ad2e4d2ab804b703b83a1ce0addff5e6b0664ffecc03297",
-            "verification/track-11-20261219/execution.json": "27890a3d516147178bd541fb47373c6734626cfbd8fc6847a83882ca7960c21c"
+            "verification/track-11-20261219/execution.json": "27890a3d516147178bd541fb47373c6734626cfbd8fc6847a83882ca7960c21c",
+            "verification/track-11-20261219/economic-support/verification.json": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "economic_scope": "The project can derive 40 Queensland average costs per bed day from aggregate expenditure. All 40 episode counts are suppressed. No marginal cost transfer."
         }
       ]
     },
@@ -4105,7 +4130,8 @@
       "TRACK-11": [
         "SRC-G06-AIHW-PPH",
         "AIHW_HWE_108",
-        "MBSP_ACTIVATION_RECORDS"
+        "MBSP_ACTIVATION_RECORDS",
+        "INFRA_MNHP"
       ],
       "TRACK-12": [
         "QLD_JASPER_RECOVERY",

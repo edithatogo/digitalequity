@@ -7,3 +7,4 @@
 - [19 December source checks](../../verification/track-11-20261219/README.md)
 - [Integration and review checks](../../verification/continuation-20261219/evidence-review.json)
 - [Conditional round-date exclusions](../../verification/track-11-20261219/round-calendar/verification.json)
+- [Economic support and limitations](../../verification/track-11-20261219/economic-support/verification.json)

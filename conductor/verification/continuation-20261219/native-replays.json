@@ -151,7 +151,9 @@
     "conductor/verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7",
     "conductor/verification/track-12-20261219/sensitivity/qualification.json": "9ce8f54dfa697e03b20040c61b1039c6cc16998b57ace73ab44e1600a5fb0552",
     "conductor/verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337",
-    "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43"
+    "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43",
+    "conductor/verification/track-11-20261219/economic-support/verification.json": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d",
+    "conductor/verification/track-11-20261219/economic-support/source-lock.json": "f18f4b0c76cc03260356890563cb377a5d9c890081f066b83a2440249eefed80"
   },
   "separate_checks": {
     "schools": {
@@ -578,8 +580,74 @@
         }
       },
       "decision": "Fictional travel only. No empirical score, fit or independent journey evidence."
+    },
+    "economic_support": {
+      "receipt": "conductor/verification/track-11-20261219/economic-support/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "39a6e82d6d1eff28b2ba07f68a02d7ace911ac261907d1a46dc775f6770f33cd",
+      "linux_sha256": "39a6e82d6d1eff28b2ba07f68a02d7ace911ac261907d1a46dc775f6770f33cd",
+      "fictional_both_sha256": "f1f2f0bcfc3fee71eb538e8d7bc9882c597298c340945596ac04e2f4c4d31191",
+      "reviewed_utc": "2026-12-19T05:57:33.053211+00:00",
+      "fixtures_passed_per_platform": 12,
+      "revisions": [
+        {
+          "reviewed_source_revision": "dcfeb7b3be77ac650d665d64371153fea0b9589e",
+          "integrated_revision": "7332b0b30f78ea4c512a9907e1c69ab619bbf004",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "9e7555a51f239b5ba1a90cf766c51c0aec02771c",
+          "integrated_revision": "0bfd365c418209ad321c75a445b0895464a3676e",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "06d239e52aee81f763efedbf63b7a8235ff7a329",
+          "integrated_revision": "d5320bfa3d2c0d109a950fd267aed93a1cbccee7",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "16ab20eda7841a102c1a9484ea0355237bf010fc",
+          "integrated_revision": "14e083eaf19ac08dcbd1b24969ae9c13a3849b6d",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "SQLite full state and regional joins on the second capture by site ID, location, grantee, state and LGA. Match each flagged ID in both Stage 1 views. Retain all funded sites in the denominator.",
+      "state_funded_sites": 258,
+      "state_three_way_matches": 77,
+      "regional_funded_sites": 31,
+      "regional_early_rounds": 19,
+      "regional_three_way_matches": 9,
+      "regional_upgrade_types": {
+        "Lead-acid Battery Upgrade": 6,
+        "Zinc-Bromine Power Upgrade": 3
+      },
+      "independent_sources": false,
+      "economic_status": "not_estimable",
+      "requirements": {
+        "identified_effects": "missing",
+        "resource_quantities": "insufficient",
+        "unit_costs_and_price_year": "insufficient",
+        "perspective_and_horizon": "missing",
+        "discounting": "missing",
+        "outcome_utility_mapping": "missing",
+        "joint_uncertainty": "missing",
+        "reviewed_economic_protocol": "missing"
+      },
+      "withheld": {
+        "incremental_resource_quantities": null,
+        "intervention_unit_cost": null,
+        "incremental_cost": null,
+        "causal_effect": null,
+        "icer": null,
+        "qaly_gain": null,
+        "observed_runtime": null,
+        "incremental_backup_hours": null,
+        "battery_units": null,
+        "local_grant": null
+      },
+      "decision": "Descriptive only. Post-upgrade ratings cannot quantify added power or prices. Keep the fictional joint calculation separate."
     }
   },
-  "additional_review_utc": "2026-12-19T05:50:15.342586+00:00",
-  "additional_tree_revision": "14e19bdd31163d1e7a3c65bf96b7747d0c01124a"
+  "additional_review_utc": "2026-12-19T05:57:33.053211+00:00",
+  "additional_tree_revision": "14e083eaf19ac08dcbd1b24969ae9c13a3849b6d"
 }

@@ -1755,14 +1755,16 @@ Primary source: [Queensland storm-tide hazard series](https://www.data.qld.gov.a
 
 Primary source: [Mobile Network Hardening Program](https://www.infrastructure.gov.au/media-communications/phone/mobile-network-hardening-program)
 
-- **Access:** Public programme/site lists; not acquired
-- **Licence / terms:** Asset-specific terms to confirm
-- **Cadence:** Quarterly map and milestones
-- **Native support:** Battery/generator/transmission/site-hardening projects
-- **Limits:** Target runtime is not measured performance; separate
-  funded/completed/verified. Shared intervention owner handles admission.
-- **Verification:** Primary source documentation/metadata; analytical asset
-  bytes not acquired
+- **Access** — Public [Stage 1](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0)
+  and [combined](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0)
+  registers. The [source lock](./verification/track-11-20261219/economic-support/source-lock.json)
+  includes the CC BY 4.0 service terms. Check other files separately.
+- **Scope** — TRACK-04 retains programme metadata. TRACK-11 reconciled
+  77 Queensland Stage 1 sites against both registers on 19 December.
+  Nine of 31 regional funded sites matched. The two registers share
+  the same source. Labels describe capacity after the upgrade.
+- **Limits** — No measured runtime, incremental capacity or local
+  price. See the [economic review](./verification/track-11-20261219/economic-support/verification.json).
 
 ## ACMA_OUTAGE_REGISTER_RULES — ACMA industry rules for historical outage registers
 

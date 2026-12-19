@@ -585,7 +585,8 @@
         "SRC-G06-AIHW-PPH",
         "AIHW_MBS_LOCAL",
         "AIHW_HWE_108",
-        "MBSP_ACTIVATION_RECORDS"
+        "MBSP_ACTIVATION_RECORDS",
+        "INFRA_MNHP"
       ],
       "depends_on": [
         "TRACK-08",
@@ -2015,13 +2016,15 @@
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
         "AIHW_MBS_LOCAL",
-        "AIHW_HWE_108"
+        "AIHW_HWE_108",
+        "INFRA_MNHP"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "verification": "verification/continuation-20261218/readiness/",
-      "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced."
+      "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
+      "economic_review": "verification/track-11-20261219/economic-support/verification.json"
     },
     {
       "id": "TRACK-12-PR-1",

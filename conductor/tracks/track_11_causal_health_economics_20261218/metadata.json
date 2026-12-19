@@ -21,7 +21,8 @@
     "SRC-G06-AIHW-PPH",
     "AIHW_MBS_LOCAL",
     "AIHW_HWE_108",
-    "MBSP_ACTIVATION_RECORDS"
+    "MBSP_ACTIVATION_RECORDS",
+    "INFRA_MNHP"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -47,7 +48,7 @@
   ],
   "remaining_work": [
     "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. The round screen rules out nine of 24 conditional activation years. It does not give a local treatment date.",
-    "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only."
+    "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect."
   ],
   "verification_directory": "verification/continuation-20261218/readiness/",
   "unresolved_source_dependencies": [
@@ -56,5 +57,6 @@
     "Outcome and utility mapping"
   ],
   "source_review": "verification/track-11-20261219/",
-  "integration_review": "verification/continuation-20261219/evidence-review.json"
+  "integration_review": "verification/continuation-20261219/evidence-review.json",
+  "economic_review": "verification/track-11-20261219/economic-support/verification.json"
 }

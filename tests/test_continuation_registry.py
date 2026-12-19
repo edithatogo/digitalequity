@@ -146,7 +146,7 @@ class PublicReceiptTests(unittest.TestCase):
                                         "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
                                         "carrier_editions", "carrier_maps", "claims", "enrolment",
                                         "round_calendar", "route_times", "jasper_sensitivity",
-                                        "travel_holdout"})
+                                        "travel_holdout", "economic_support"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -345,6 +345,28 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertIs(record["release_authorised"], False)
         for key in ("validated_travel_seconds", "heldout_accuracy", "baseline_comparison", "calibrated_score"):
             self.assertIsNone(record[key])
+
+    def test_hardening_ratings_cannot_supply_a_resource_or_service_effect(self):
+        entry, record = self.reviewed_pair("economic_support")
+        for report, key in (("public", "macos_sha256"), ("fictional", "fictional_both_sha256")):
+            self.assertEqual(entry[key], record["external_artifacts"][report + "-final.json"]["sha256"])
+        lock = Path(entry["receipt"]).with_name("source-lock.json")
+        self.check_files(BASE.parent, {str(lock): record["source_lock_sha256"]})
+        self.check_files(BASE / "verification",
+                         json.loads((BASE.parent / lock).read_bytes())["verification_sha256"])
+        self.assertEqual((entry["state_funded_sites"], entry["state_three_way_matches"]), (258, 77))
+        self.assertEqual((entry["regional_funded_sites"], entry["regional_early_rounds"],
+                          entry["regional_three_way_matches"]), (31, 19, 9))
+        self.assertEqual(entry["regional_upgrade_types"],
+                         {"Lead-acid Battery Upgrade": 6, "Zinc-Bromine Power Upgrade": 3})
+        self.assertIs(entry["independent_sources"], False)
+        self.assertEqual(entry["economic_status"], "not_estimable")
+        self.assertEqual(Counter(entry["requirements"].values()), {"missing": 6, "insufficient": 2})
+        self.assertEqual(entry["withheld"], dict.fromkeys((
+            "incremental_resource_quantities", "intervention_unit_cost", "incremental_cost",
+            "causal_effect", "icer", "qaly_gain", "observed_runtime", "incremental_backup_hours",
+            "battery_units", "local_grant",
+        )))
 
     def test_calendar_exclusions_are_conditional_and_do_not_assign_exposure(self):
         entry, record = self.reviewed_pair("round_calendar")

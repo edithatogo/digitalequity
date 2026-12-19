@@ -37,11 +37,11 @@ it; reuse the qualified ModernDiD bridge. Demonstrate parallel-trend
 sensitivity, spillover handling and design estimability before interpreting
 effects.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands,
-  input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Enumerate feasible pre-periods and check the source calendars.
+- [x] Exercise exclusions and anticipation against independent enumeration.
+- [x] Verify the refusal to infer a cohort from programme milestones.
+- [!] Verify actual timing and counterfactual support before freezing
+  the design, running an empirical analysis or reviewing effects.
 
 ### PR 2 acceptance on 18 December 2026
 
@@ -62,11 +62,12 @@ perspective, horizon, discounting and outcome/utility mapping. Propagate effect
 and cost uncertainty; distinguish scenario costing from empirical
 cost-effectiveness.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands,
-  input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Test pricing, discounting and paired uncertainty with fictional data.
+- [x] Reconcile funded identities and verify that ratings cannot supply
+  costs. Check the Queensland spending cells and suppression rules.
+- [x] Review and fix ambiguous scope and incomplete inventory handling.
+- [!] Identify benefits, resource use, prices, utilities and the joint
+  model under a reviewed protocol before estimating cost-effectiveness.
 
 ### PR 3 acceptance on 18 December 2026
 
@@ -137,3 +138,19 @@ identification unresolved. No estimates or economic extrapolation.
 - [!] PR-2 remains unidentifiable. No local date, cohort, untreated
   comparator or health-area assignment follows from this exclusion.
   PR-3 still lacks an identified benefit for economic analysis.
+
+### Health economics review on 19 December 2026
+
+- [x] Match 77 Queensland Stage 1 sites in both registers against all
+  258 funded sites. An independent SQL join on the repeat capture
+  reproduced nine matches among 31 regional sites, all within the 19
+  from rounds 1 and 2. The other sites have unknown treatment histories.
+- [x] Check the [economic calculation](../../verification/track-11-20261219/economic-support/verification.json)
+  with 12 fixtures on each platform. The two fictional outputs matched.
+  The public outputs also matched, including all eight unresolved gates.
+- [!] Six lead-acid and three zinc-bromine labels identify upgrade
+  types only. The registers give post-upgrade ratings. They omit the
+  change in capacity, observed runtime, battery counts and local prices.
+  Descriptive hospital spending cannot supply those costs. PR-3 remains
+  blocked and the estimated effect, incremental cost, ICER and QALY
+  gain remain absent.
