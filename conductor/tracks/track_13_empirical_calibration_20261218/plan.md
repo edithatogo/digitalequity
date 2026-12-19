@@ -126,3 +126,16 @@ validated score.
   summarise the same responses. Stricter filters retain subsets.
 - [!] Keep PR-2 and PR-3 open. No paired positions, measured reference
   trips or independent holdouts qualified. Report no fitted score.
+
+### Trip independence checks on 19 December 2026
+
+- [x] Reconcile the [two Brisbane releases](../../verification/track-13-20261219/route-times/README.md).
+  All 216 peak times repeat across 108 common numeric site-month keys.
+  A separate decimal calculation reproduced 247 of 3,420 speed and time
+  combinations incompatible with a constant route length under both
+  rounding checks. Route continuity is unknown. No values were changed.
+- [x] Separate measurements from simulation in the Kuranda study.
+  Nine fixture and three source tests passed on both platforms.
+- [!] PR-2 still needs eligible reference journeys or matched mobile
+  episodes. The same releases cannot independently validate a fit
+  under PR-3. No travel or mobile accuracy is claimed.

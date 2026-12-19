@@ -136,7 +136,16 @@
     "conductor/verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
     "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
     "conductor/verification/track-07-20261219/carrier-maps/qualification.json": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785",
-    "conductor/verification/track-07-20261219/carrier-maps/sources.json": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a"
+    "conductor/verification/track-07-20261219/carrier-maps/sources.json": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a",
+    "conductor/verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c",
+    "conductor/verification/track-11-20261219/round-calendar/source-lock.json": "39033c52e0e953dc2f0d5a284d15251f519e80311cf7e8cda3546768a00672d6",
+    "conductor/verification/track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "conductor/verification/track-11-20261219/feasibility.json": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6",
+    "conductor/verification/track-13-20261219/route-times/verification.json": "b484e8e5c8cdd06c67f055741a6f1cc85c1d6663d36ca643f9f4df42c489e42a",
+    "conductor/verification/track-13-20261219/route-times/sources.json": "8a718ce2d5336d86fe66e7146afeab866ddb807a596cbfeefc33d53ef2b114e8",
+    "conductor/verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526",
+    "conductor/verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+    "conductor/verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9"
   },
   "separate_checks": {
     "schools": {
@@ -359,8 +368,93 @@
       "reviewed_utc": "2026-12-19T05:13:07.409565+00:00",
       "decision": "The historical site frame cannot identify coverage classes or matched driving records.",
       "tested_revision": "c6829e8745c3174baebc498ec99643b01f238815"
+    },
+    "round_calendar": {
+      "receipt": "conductor/verification/track-11-20261219/round-calendar/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "fcf1f04eb510c977b9f24ede45e99cc6a42d6089c85e3ce2c88c3edd9444b16e",
+      "linux_sha256": "fcf1f04eb510c977b9f24ede45e99cc6a42d6089c85e3ce2c88c3edd9444b16e",
+      "sources_matched": 9,
+      "matched_scope": "Four chronology and licence originals, two earlier receipts and three prior inputs.",
+      "fixtures_passed_per_platform": 10,
+      "additional_native_tests_per_platform": 0,
+      "reviewed_utc": "2026-12-19T05:19:07.613536+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "9bdab99ced929b11e57ba8ac708d548fe8b91668",
+          "integrated_revision": "a27313398bd50307d2fad35c884c9bec723e40fa",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "c6b20ea11a060551913da57a1925c39ed1eb7ef4",
+          "integrated_revision": "a3d076284a0b060e34a950b3780e68766728bae8",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "Read the national first activations on PDF pages 42 and 39. Compared five Round 1, five Round 2 and two Round 3 positive matches with the June ends of the two HPF50 financial years.",
+      "decision": "Conditional funded activation screen. First local service, controls, geographical linkage and causal effects remain unresolved."
+    },
+    "route_times": {
+      "receipt": "conductor/verification/track-13-20261219/route-times/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "5869c733e7e93096d23787b140bc65deea11f56dea6d98faacb04b66a47cca05",
+      "linux_sha256": "5869c733e7e93096d23787b140bc65deea11f56dea6d98faacb04b66a47cca05",
+      "sources_matched": 7,
+      "matched_scope": "Two published series, the linked reference and their support files.",
+      "fixtures_passed_per_platform": 9,
+      "additional_native_tests_per_platform": 3,
+      "reviewed_utc": "2026-12-19T05:19:07.615028+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "c2fdebe95d276c31314e6b293e8fd6fd252e365a",
+          "integrated_revision": "05446881d6f21d75ba542c265853eed585d91a3f",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "7b525f23b1fea4fcb5f9dcca76dd4cab6da7f1a6",
+          "integrated_revision": "98e7d4d59fd0eb9736ca67c256c7b1eec47698e1",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "222f8d9cdddb0ac3e6ebf14540b2cb06717e723c",
+          "integrated_revision": "dfd39a243b45988e737523ea3700861a3874ecf7",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "Rekeyed numeric IDs and dates. Compared both reported peaks on every common key. Recomputed the two distance intervals in decimal units and reproduced each affected route count without identifying the routes.",
+      "decision": "No independent instrumented journeys. The length check is a sensitivity to a constant distance assumption. The two releases cannot be used as independent folds."
+    },
+    "claims": {
+      "receipt": "conductor/verification/track-09-20261219/mbs-modality/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342",
+      "linux_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342",
+      "sources_matched": 32,
+      "matched_scope": "31 public files plus a frozen local review. No private source.",
+      "fixtures_passed_per_platform": 10,
+      "additional_native_tests_per_platform": 0,
+      "reviewed_utc": "2026-12-19T05:19:07.616110+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "e232dedcadc18fbfe91fc111c0348ae14de1fbd1",
+          "integrated_revision": "92cc70146b19be57a2c194a62601103bfe6bd230",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "b506adca41948f26a62b9713f0b41d139220388c",
+          "integrated_revision": "9ee3bd5c59b0de054f85841e77f42501bd4f57cd",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "e3a9707819b5cebc373cfcf221f5c44013356998",
+          "integrated_revision": "f545f6ab52e67195627413a5f6b7bd71400abccb",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_calculation": "SQLite 3.54.0 checked all 192 published cells and the 96 half-year repeats against the local report. A separate non-network XPath read with libxml 2.9.13 confirmed both item and subgroup definitions across five XML schedules.",
+      "decision": "Two published items by processing month and State only. Neither the allocation mechanism nor the suppression rules or compatible population base have been established."
     }
   },
-  "additional_review_utc": "2026-12-19T05:13:07.418572+00:00",
-  "additional_tree_revision": "c6829e8745c3174baebc498ec99643b01f238815"
+  "additional_review_utc": "2026-12-19T05:19:07.616115+00:00",
+  "additional_tree_revision": "f545f6ab52e67195627413a5f6b7bd71400abccb"
 }

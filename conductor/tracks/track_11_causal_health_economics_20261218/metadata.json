@@ -20,7 +20,8 @@
     "INFRA_MBSP_LAYER",
     "SRC-G06-AIHW-PPH",
     "AIHW_MBS_LOCAL",
-    "AIHW_HWE_108"
+    "AIHW_HWE_108",
+    "MBSP_ACTIVATION_RECORDS"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -45,7 +46,7 @@
     "TRACK-11-PR-3"
   ],
   "remaining_work": [
-    "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study.",
+    "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. The round screen rules out nine of 24 conditional activation years. It does not give a local treatment date.",
     "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only."
   ],
   "verification_directory": "verification/continuation-20261218/readiness/",

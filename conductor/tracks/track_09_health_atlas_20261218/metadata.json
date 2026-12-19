@@ -29,7 +29,8 @@
     "QLD_SCHOOL_PRIMARY_CARE",
     "PC_ROGS_PHARMACY",
     "PBS_APPROVALS_2025",
-    "HWD_GP_CALENDAR"
+    "HWD_GP_CALENDAR",
+    "SA_MBS_ITEM_STATE"
   ],
   "follow_on_ids": [
     "T02: GP/pharmacy/urgent care and workforce",
@@ -55,7 +56,7 @@
   ],
   "remaining_work": [
     "Verify facility identity, currency, completeness and service capability. Keep the unresolved 2024 GP headcount, FTE geography and suppression decisions separate.",
-    "Obtain actual joint modality and geography evidence. Do not substitute separate survey margins, practitioner registrations or residence counts."
+    "Resolve State allocation, denominator and suppression for the two published Medicare items. Joint State, item and modality labels are verified. No regional, joint disadvantage or provider allocation follows."
   ],
   "verification_directory": "verification/continuation-20261218/health/",
   "preparation_evidence": "verification/track-09-20261218/",

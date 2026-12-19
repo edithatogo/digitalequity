@@ -120,3 +120,20 @@ identification unresolved. No estimates or economic extrapolation.
   requirements still prevent effect, ICER and QALY estimates.
 
 [Independent review and revision mapping](../../verification/continuation-20261219/evidence-review.json)
+
+### Conditional calendar exclusions on 19 December 2026
+
+- [x] Check the first reported national activations in December 2015,
+  on 8 March 2017 and in June 2018. The
+  [round screen](../../verification/track-11-20261219/round-calendar/verification.json)
+  assumes complete first-activation reporting, consistent definitions
+  and correct project identities.
+- [x] Among 12 positive June 2019 records, rule out seven candidates
+  in 2015–16 and two in 2016–17 for the funded build or upgrade.
+  Ten of the remaining 15 site-years permit only partial-year exposure.
+  With a year of anticipation, only 2016–17 remains. The same two
+  Round 3 records are excluded in both calendars. Ten fixture tests
+  passed on each platform. The native reports matched.
+- [!] PR-2 remains unidentifiable. No local date, cohort, untreated
+  comparator or health-area assignment follows from this exclusion.
+  PR-3 still lacks an identified benefit for economic analysis.

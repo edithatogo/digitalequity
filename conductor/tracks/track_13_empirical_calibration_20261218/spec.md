@@ -30,6 +30,7 @@ receipt. A catalogue entry alone is insufficient.
 - `TMR_CAIRNS_2014`
 - `TMR_CAIRNS_2022`
 - `RTR_MOBILE_AGGREGATES`
+- `BCC_CORRIDOR_TIMES`
 
 ## Functional requirements
 

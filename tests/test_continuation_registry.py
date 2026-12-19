@@ -144,7 +144,8 @@ class PublicReceiptTests(unittest.TestCase):
         entries = ledger["additional_reviews"]
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
                                         "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
-                                        "carrier_editions", "carrier_maps"})
+                                        "carrier_editions", "carrier_maps", "claims",
+                                        "round_calendar", "route_times"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -262,6 +263,56 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(entries["observation_support"]["linux_sha256"],
                          support["commands"]["replay"]["sha256"])
         self.assertFalse(entries["observation_support"]["population_exposure_admitted"])
+
+    def reviewed_pair(self, name):
+        path = BASE / "verification/continuation-20261219/native-replays.json"
+        entry = json.loads(path.read_bytes())["additional_reviews"][name]
+        self.assertEqual(entry["macos_sha256"], entry["linux_sha256"])
+        return entry, json.loads((BASE.parent / entry["receipt"]).read_bytes())
+
+    def test_state_claims_remain_separate_from_provider_geography_and_population_rates(self):
+        entry, record = self.reviewed_pair("claims")
+        proof = record["positive"]
+        self.assertEqual(entry["linux_sha256"], proof["report_sha256"])
+        self.assertEqual(proof["items"], {"91800": "video", "91891": "phone"})
+        self.assertEqual(proof["distinct_cells"], 2 * 8 * 12)
+        self.assertEqual(proof["same_supplier_cells_checked_once_against_half_year"], 2 * 8 * 6)
+        self.assertIs(proof["independent_publication"], False)
+        self.assertEqual({x["gate"] for x in record["holds"]}, {"allocation_basis", "suppression", "denominator"})
+        self.assertTrue(all(x["status"] == "insufficient" for x in record["holds"]))
+        review = (BASE.parent / entry["receipt"]).with_name("review.json")
+        self.assertEqual(hashlib.sha256(review.read_bytes()).hexdigest(), record["review_sha256"])
+        decision = json.loads(review.read_bytes())
+        self.assertIs(decision["ckan_isopen"], False)
+        self.assertIs(decision["source_admitted"], False)
+        self.assertFalse(record["scientific_acceptance"] or record["release_authorised"])
+
+    def test_calendar_exclusions_are_conditional_and_do_not_assign_exposure(self):
+        entry, record = self.reviewed_pair("round_calendar")
+        self.assertEqual(entry["macos_sha256"], record["external_artifact"]["sha256"])
+        result = record["checks"]
+        self.assertEqual((result["distinct_records"], result["hpf50_count_cells"]), (12, 36))
+        primary, lagged = result["without_anticipation"], result["one_year_anticipation"]
+        self.assertEqual((primary["pairs_checked"], primary["pairs_excluded"]), (24, 9))
+        self.assertEqual((lagged["pairs_checked"], lagged["2016-17_excluded"]), (12, 2))
+        self.assertEqual(primary["distinct_records_excluded_both_years"], 2)
+        self.assertEqual((result["first_service_intervals_added"], result["new_control_sites"]), (0, 0))
+        self.assertEqual(result["causal_status"], "not_estimable")
+        self.assertIsNone(result["effect"])
+        self.assertIsNone(result["assigned_cohort"])
+        self.assertFalse(result["site_to_health_area_join"] or result["release_authorised"])
+
+    def test_republished_travel_times_cannot_validate_an_independent_holdout(self):
+        entry, record = self.reviewed_pair("route_times")
+        stats = record["technical_summary"]
+        self.assertEqual(entry["sources_matched"], 7)
+        self.assertEqual(stats["overlap"], {"common_keys": 108, "equal_both_peaks": 108, "equal_peak_seconds": 216})
+        self.assertEqual(stats["numeric_keys_union"], 900 + 1710 - 108)
+        for key in ("disjoint_full_unit", "disjoint_half_unit"):
+            self.assertEqual(stats["speed_time_length_check"][key], 247)
+        self.assertFalse(stats["fit_authorised"] or stats["fnq_reference_support"])
+        self.assertIsNone(stats["independent_trip_count"])
+        self.assertIsNone(stats["physical_route_continuity"])
 
     def test_native_replays_bind_the_code_and_preserve_missing_evidence(self):
         folder = BASE / "verification"

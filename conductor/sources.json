@@ -3563,6 +3563,111 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "MBSP_ACTIVATION_RECORDS",
+      "title": "Mobile Black Spot Program first activations by funded round",
+      "url": "https://archive.budget.gov.au/2018-19/ministerial-statements/2018-19-regional-ministerial-budget-statement.pdf",
+      "access": "Official public release reviewed locally",
+      "license": "Commonwealth of Australia. Budget statement CC BY 3.0 AU. Departmental annual report links to CC BY 4.0 International. Retain the attribution and exclusions in the source lock.",
+      "cadence": "2018\u201319 Budget and 2017\u201318 departmental annual report",
+      "spatial_unit": "National round. Dates retain their day or month precision.",
+      "limitations": "Conditional on correct round identity, common definitions and complete reporting. These are not first-service dates for the communities.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Test the earliest possible activation of the funded build within the existing outcome calendar.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-11"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-11"
+          ],
+          "slices": [
+            "TRACK-11-PR-1",
+            "TRACK-11-PR-2"
+          ],
+          "use": "Test the earliest possible activation of the funded build within the existing outcome calendar.",
+          "limitations": "Conditional on correct round identity, common definitions and complete reporting. These are not first-service dates for the communities.",
+          "evidence_sha256": {
+            "verification/track-11-20261219/round-calendar/source-lock.json": "39033c52e0e953dc2f0d5a284d15251f519e80311cf7e8cda3546768a00672d6",
+            "verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "BCC_CORRIDOR_TIMES",
+      "title": "Brisbane City Council corridor peak travel times and route metadata",
+      "url": "https://data.brisbane.qld.gov.au/explore/dataset/traffic-management-key-corridor-monthly-performance-report/",
+      "access": "Official public release reviewed locally",
+      "license": "Brisbane City Council CC BY 4.0. Preserve credits for both series and their route list.",
+      "cadence": "Published monthly series and a separate reference snapshot",
+      "spatial_unit": "Corridor site identifier and month, two peak summaries",
+      "limitations": "Neither edition supplies the individual directed journey observations needed for calibration. Constant route length remains an unverified assumption. No transfer to FNQ.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Reconcile repeated peak times, definitions and timing support before considering independent reference journeys.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Reconcile repeated peak times, definitions and timing support before considering independent reference journeys.",
+          "limitations": "Neither edition supplies the individual directed journey observations needed for calibration. Constant route length remains an unverified assumption. No transfer to FNQ.",
+          "evidence_sha256": {
+            "verification/track-13-20261219/route-times/sources.json": "8a718ce2d5336d86fe66e7146afeab866ddb807a596cbfeefc33d53ef2b114e8",
+            "verification/track-13-20261219/route-times/verification.json": "b484e8e5c8cdd06c67f055741a6f1cc85c1d6663d36ca643f9f4df42c489e42a"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "SA_MBS_ITEM_STATE",
+      "title": "Services Australia Medicare Statistics and corresponding MBS schedules",
+      "url": "https://data.gov.au/data/dataset/medicare-statistics",
+      "access": "Official public release reviewed locally",
+      "license": "The dataset names CC BY 3.0 Australia. The API also records isopen=false. The linked MBS schedules are restricted to the personal non-commercial source check. No reproduction of original material or quantitative extract.",
+      "cadence": "Monthly by processing date. Confirm published subgroup and effective schedule for each edition separately.",
+      "spatial_unit": "Published State field by MBS item and processing month",
+      "limitations": "State allocation, suppression and a compatible population denominator are unverified. No claim of provider location, facility supply, rate or FNQ measurement.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Verify two joint item, modality and State series for November 2025 to October 2026. Count the same supplier's overlapping release only once.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Verify two joint item, modality and State series for November 2025 to October 2026. Count the same supplier's overlapping release only once.",
+          "limitations": "State allocation, suppression and a compatible population denominator are unverified. No claim of provider location, facility supply, rate or FNQ measurement.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+            "verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
+            "verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -3981,11 +4086,13 @@
         "QLD_SCHOOL_PRIMARY_CARE",
         "PC_ROGS_PHARMACY",
         "PBS_APPROVALS_2025",
-        "HWD_GP_CALENDAR"
+        "HWD_GP_CALENDAR",
+        "SA_MBS_ITEM_STATE"
       ],
       "TRACK-11": [
         "SRC-G06-AIHW-PPH",
-        "AIHW_HWE_108"
+        "AIHW_HWE_108",
+        "MBSP_ACTIVATION_RECORDS"
       ],
       "TRACK-12": [
         "QLD_JASPER_RECOVERY",
@@ -4003,7 +4110,8 @@
         "BITRE_HEAVY_SPEEDS",
         "TMR_CAIRNS_2014",
         "TMR_CAIRNS_2022",
-        "RTR_MOBILE_AGGREGATES"
+        "RTR_MOBILE_AGGREGATES",
+        "BCC_CORRIDOR_TIMES"
       ],
       "TRACK-07": [
         "AUDIT_PLANNED_ROADS",
@@ -4034,7 +4142,10 @@
       "RTR_MOBILE_AGGREGATES",
       "AUDIT_PLANNED_ROADS",
       "HWD_GP_CALENDAR",
-      "MTDG_WUJAL_SERIES"
+      "MTDG_WUJAL_SERIES",
+      "MBSP_ACTIVATION_RECORDS",
+      "BCC_CORRIDOR_TIMES",
+      "SA_MBS_ITEM_STATE"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

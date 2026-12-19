@@ -164,3 +164,16 @@ establish operating capacity.
   share Medicare data and provide no independent adjustment.
 - [!] Keep the single-person difference unresolved in PR-3. No provider
   allocation, staffing, appointment capacity or service estimate follows.
+
+### Joint Medicare dimensions on 19 December 2026
+
+- [x] Confirm the [published cells](../../verification/track-09-20261219/mbs-modality/verification.json)
+  for two items, eight State categories and 12 processing months.
+  A separate SQLite read agreed on all 192 cells. The 96 repeated cells
+  in the half-year file are from the same supplier. Count each once.
+- [x] Check item and subgroup against five schedules. Ten synthetic
+  tests passed on each platform and the offline reports matched.
+  The processing date gives no exact date of service.
+- [!] PR-3 still lacks the release's State allocation method,
+  suppression rules and denominator. Do not derive a provider location,
+  service rate, patient count or FNQ estimate.

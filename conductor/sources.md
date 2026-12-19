@@ -1,6 +1,6 @@
 # Source register
 
-**127 source, policy, specification and method references.** The architecture
+**130 source, policy, specification and method references.** The architecture
 register was established on 14 December 2026. The Track 00/01 historical
 baseline is **14 direct input files across ten source families**: 13 inputs
 from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That
@@ -2571,3 +2571,34 @@ the Australian Research Council. The press account cited by the
 report cannot corroborate it independently. The technical observations
 identify neither a unique asset nor a continuous operating interval.
 The reports carry CC BY 4.0. Preserve the credits and third-party rights.
+
+## MBSP_ACTIVATION_RECORDS — National first activation dates
+
+The [2018–19 budget, p. 38](https://archive.budget.gov.au/2018-19/ministerial-statements/2018-19-regional-ministerial-budget-statement.pdf#page=42)
+reports the first two rounds. The departmental
+[annual report, p. 25](https://www.infrastructure.gov.au/sites/default/files/doca_annual_report_17-18.pdf#page=39)
+covers the Priority Locations round. See the [source lock](./verification/track-11-20261219/round-calendar/source-lock.json)
+for the Commonwealth of Australia credits, terms and exceptions.
+National first activations can rule out some dates for funded deployments
+under explicit assumptions. They do not date first service at a local site.
+
+## BCC_CORRIDOR_TIMES — Monthly corridor summaries
+
+The [Brisbane comparison](./verification/track-13-20261219/route-times/README.md)
+links both releases and the published route list. The overlapping six
+months repeat the same two peak times for each of 18 corridors.
+© Brisbane City Council, published under CC BY 4.0. The separate Queensland
+access strategy provides context for Kuranda. No vehicle records were used.
+
+## SA_MBS_ITEM_STATE — Medicare items by processing month
+
+[Services Australia](https://data.gov.au/data/dataset/medicare-statistics)
+publishes services by item, State and processing month. For November 2025
+through October 2026, the selected items identify
+[video](https://www9.health.gov.au/mbs/fullDisplay.cfm?q=91800&type=item)
+and [phone](https://www9.health.gov.au/mbs/fullDisplay.cfm?q=91891&type=item)
+services. The [review](./verification/track-09-20261219/mbs-modality/review.json)
+records which fields were checked against the five applicable schedules.
+The dataset names CC BY 3.0 Australia. Its conflicting catalogue flag
+remains visible. The MBS schedules have separate terms. Only the metadata
+and verification results are retained here.

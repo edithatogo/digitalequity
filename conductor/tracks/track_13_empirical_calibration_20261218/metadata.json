@@ -28,7 +28,8 @@
     "BITRE_HEAVY_SPEEDS",
     "TMR_CAIRNS_2014",
     "TMR_CAIRNS_2022",
-    "RTR_MOBILE_AGGREGATES"
+    "RTR_MOBILE_AGGREGATES",
+    "BCC_CORRIDOR_TIMES"
   ],
   "follow_on_ids": [
     "T05-F01",
@@ -54,7 +55,7 @@
   ],
   "remaining_work": [
     "Verify permission and source-specific eligibility before admitting any public measurement packet.",
-    "Obtain eligible same-episode indoor/outdoor pairs or instrumented reference trips. Neither heavy-vehicle speed aggregates nor household diaries qualify.",
+    "Obtain eligible same-episode indoor/outdoor pairs or instrumented reference trips. Neither heavy-vehicle speed aggregates nor household diaries qualify. The two Brisbane series repeat all 216 overlapping peak times. The Kuranda report describes measurement and simulation without a holdout of independent trips.",
     "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
   ],
   "verification_directory": "verification/continuation-20261218/calibration/",

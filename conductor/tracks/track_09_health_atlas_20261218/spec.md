@@ -34,6 +34,7 @@ receipt. A catalogue entry alone is insufficient.
 - `PC_ROGS_PHARMACY`
 - `PBS_APPROVALS_2025`
 - `HWD_GP_CALENDAR`
+- `SA_MBS_ITEM_STATE`
 
 ## Functional requirements
 
