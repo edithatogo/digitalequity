@@ -38,6 +38,8 @@ class ResourceExamples(unittest.TestCase):
             ],
         )
         self.assertEqual(result["mean_delta_by_resource"], {"equipment": "5/2", "field_work": "-29"})
+        self.assertEqual(result["resource_units"], {"equipment": "module", "field_work": "labour_hour"})
+        self.assertEqual(result["cost_basis"], "present value in fictional base year tokens")
         self.assertEqual(result["mean_delta_cost"], "-53/2")
         self.assertEqual(result["mean_delta_output"], "-1/2")
         self.assertEqual(result["variance_delta_cost"], "2883/4")
@@ -141,11 +143,14 @@ class PublicEligibility(unittest.TestCase):
             common,
             LGA="Cairns",
             Round="Round 1",
+            Site_Status="Complete",
             MBSP_ID="a",
             Base_Station_Type="Macro cell",
             MNHP_Funded=economics.STAGE_FLAG,
         )
-        other = dict(asset, MBSP_ID="b", MNHP_Funded="No", Base_Station_Type="Small Cell")
+        other = dict(
+            asset, MBSP_ID="b", MNHP_Funded="No", Base_Station_Type="Small Cell", Site_Status="In Progress"
+        )
         match = dict(common, Local_Government_Area="Cairns", Site_Status="Complete")
         stage = dict(
             match,
@@ -164,6 +169,9 @@ class PublicEligibility(unittest.TestCase):
 
     def test_related_layers_do_not_add_sites_or_conflate_hours(self):
         result = economics.inventory(*self.inputs())
+        self.assertEqual(result["regional_mbsp_administrative_status"], {"Complete": 1, "In Progress": 1})
+        self.assertEqual(result["queensland_mnhp_combined_records"], 2)
+        self.assertEqual(result["queensland_stage_one_sites"], 1)
         self.assertEqual(result["regional_mbsp_sites"], 2)
         self.assertEqual(result["regional_stage_one_sites"], 1)
         self.assertEqual(result["regional_without_stage_one_flag"], 1)
@@ -173,8 +181,22 @@ class PublicEligibility(unittest.TestCase):
         self.assertIsNone(result["incremental_backup_hours"])
         self.assertIsNone(result["battery_units"])
         self.assertIsNone(result["local_incremental_cost"])
+        self.assertIsNone(result["local_grant"])
         self.assertFalse(result["independent_sources"])
         self.assertNotIn("Example", json.dumps(result))
+
+    def test_do_not_silently_drop_assets_or_assume_other_programs(self):
+        for i, key in (
+            (0, "LGA"),
+            (0, "Round"),
+            (0, "Site_Status"),
+            (0, "Base_Station_Type"),
+            (2, "Round"),
+        ):
+            inputs = self.inputs()
+            inputs[i][1][key] = None
+            with self.subTest(key=key, i=i), self.assertRaises(ValueError):
+                economics.inventory(*inputs)
 
     def test_join_must_hold_for_all_three_views(self):
         for i, key, value in [
@@ -230,6 +252,11 @@ class PublicEligibility(unittest.TestCase):
             for i, cat in enumerate(["Acute", "Chronic", "Vaccine", "Total"])
         ]
         result = economics.spend(rows, ["2023-24"])
+        # Expenditure and the derived average were each rounded directly from
+        # the workbook. The rounded total cannot resolve this half-cent tie.
+        for average in ("2.50", "2.51"):
+            tie = {**rows[0], "expenditure_aud": "20.04", "per_bed_day_aud": average}
+            self.assertEqual(economics.spend([tie, *rows[1:]], ["2023-24"]), result)
         self.assertEqual(
             result,
             {
@@ -247,6 +274,8 @@ class PublicEligibility(unittest.TestCase):
             ("per_episode_aud", "4"),
             ("bed_days", True),
             ("per_bed_day_aud", "np"),
+            ("per_bed_day_aud", "2.51"),
+            ("expenditure_aud", "20.001"),
             ("scope", "National"),
             ("year", "2024-25"),
         ]:

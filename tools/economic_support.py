@@ -191,6 +191,8 @@ def evaluate(example):
     return {
         **SCOPE,
         "real_rate": example["real_rate"],
+        "resource_units": dict(UNITS),
+        "cost_basis": "present value in fictional base year tokens",
         "output_basis": "undiscounted_horizon_total",
         "states": rows,
         "mean_delta_by_resource": {r: str(m) for r, m in means.items()},
@@ -266,7 +268,22 @@ def index(rows, key):
 def inventory(assets, dedicated, combined):
     """One funded-site denominator. Stage labels do not date activation or measure backup runtime."""
     mbsp = index(assets, "MBSP_ID")
-    require(all(a["MNHP_Funded"] in ("No", STAGE_FLAG) for a in assets), "unknown funding marker")
+    # Validate selection fields before slicing. Unknown LGA or round would silently
+    # move an unflagged record out of the regional or early-round denominator.
+    for a in mbsp.values():
+        require(
+            isinstance(a["LGA"], str)
+            and a["LGA"].strip()
+            and a["Round"] in {f"Round {n}" for n in ("1", "2", "3", "4", "5", "5A", "6", "7", "8")}
+            and a["Site_Status"] in ("Complete", "In Progress", "On Hold")
+            and isinstance(a["Base_Station_Type"], str)
+            and a["MNHP_Funded"] in ("No", STAGE_FLAG),
+            "unknown MBSP scope or funding marker",
+        )
+    require(
+        all(a["Round"] in (STAGE, "Round 1 - Stage 2", "Round 2", "Round 3") for a in combined),
+        "unverified hardening stage",
+    )
     flagged = {k for k, a in mbsp.items() if a["MNHP_Funded"] == STAGE_FLAG}
     stage = index(dedicated, "MBSP_ID")
     all_stage = index((a for a in combined if a["Round"] == STAGE), "MNHP_ID")
@@ -305,12 +322,16 @@ def inventory(assets, dedicated, combined):
         "unreviewed capacity or upgrade label",
     )
     return {
-        "unit": "distinct funded MBSP site ID",
+        "site_unit": "distinct funded MBSP site ID",
+        "combined_record_unit": "MNHP feature across all stages and rounds before matching",
         "queensland_mbsp_sites": len(mbsp),
         "queensland_mnhp_combined_records": len(combined),
         "queensland_stage_one_sites": len(flagged),
         "regional_mbsp_sites": len(region),
         "regional_mbsp_by_type": dict(sorted(cells.items())),
+        "regional_mbsp_administrative_status": dict(
+            sorted(Counter(mbsp[k]["Site_Status"] for k in region).items())
+        ),
         "regional_mbsp_round_one_or_two": sum(mbsp[k]["Round"] in ("Round 1", "Round 2") for k in region),
         "regional_stage_one_sites": len(matched),
         "regional_stage_one_by_mbsp_round": labels(mbsp, "Round"),
@@ -319,11 +340,12 @@ def inventory(assets, dedicated, combined):
         "dedicated_hours_labels": specific,
         "combined_hours_labels": general,
         "independent_sources": False,
-        "use": "Same program, overlapping records. Post-upgrade ratings only. Unflagged does not mean untreated.",
+        "use": "Related MNHP layers. Ratings and status do not measure service. Unflagged does not mean untreated.",
         "incremental_backup_hours": None,
         "observed_runtime": None,
         "battery_units": None,
-        "funding_scope": "National MNHP Round 1 across two stages. No allocation to sites or MBSP.",
+        "funding_scope": "National MNHP Round 1 across two stages. Do not allocate program funding to sites or MBSP.",
+        "local_grant": None,
         "local_incremental_cost": None,
     }
 
@@ -352,11 +374,17 @@ def spend(rows, years):
         seen.add(ident)
         cells.remove(key)
         days = row["bed_days"]
+        # The source adapter rounds each quantity directly from original spend.
+        # In cents, the half-open intervals [total ± .5) and days × [average ± .5)
+        # must overlap. Dividing a displayed total could double-round the ratio.
+        total = 100 * quantity(row["expenditure_aud"])
+        average = 100 * quantity(row["per_bed_day_aud"])
         require(
             type(days) is int
             and days > 0
-            and round(quantity(row["expenditure_aud"]) / days, 2) == quantity(row["per_bed_day_aud"]),
-            "reported expenditure per bed day does not reconcile",
+            and total.denominator == average.denominator == 1
+            and 2 * abs(total - days * average) < 1 + days,
+            "derived expenditure per bed day incompatible with independently rounded total",
         )
     return {
         "published_aggregates": len(rows),
@@ -425,7 +453,8 @@ def public_support(timing, sources, verification):
             "financial_years": cost["years"],
             **qld,
             "unit": "Table 1 year by category, including total",
-            "use": "Average hospital spending only. No local, marginal or cross-source transfer.",
+            "per_bed_day_basis": "Project-derived from original spending and bed days. Displayed cents checked for compatibility.",
+            "use": "Descriptive hospital spending only. No local, marginal or cross-source transfer.",
         },
         "study_id": study["study_id"],
         "economic_status": study["economic"]["status"],
@@ -433,6 +462,8 @@ def public_support(timing, sources, verification):
         "perspective": None,
         "horizon_years": None,
         "real_rate": None,
+        "intervention_price_year": None,
+        "incremental_resource_quantities": None,
         "intervention_unit_cost": None,
         "joint_distribution": None,
         "incremental_cost": None,
