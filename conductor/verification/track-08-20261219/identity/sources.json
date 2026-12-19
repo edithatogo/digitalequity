@@ -1,0 +1,146 @@
+{
+  "purpose": "Closed review of named geographic associations and programme history. No timing, population or coverage admission.",
+  "licences": {
+    "queensland": "© State of Queensland. Current official locality definitions and selected bounded place names checked under CC BY 4.0. The source package endpoints and licences are verified separately.",
+    "programme": "The Commonwealth inventory and terms remain bound by the prior qualification. Departmental web and PDF material is used for limited local research checks under the separate copyright notice. No blanket open licence or external redistribution.",
+    "other": "Reports by Telstra, TCICA researchers and Gulf Savannah Development are references only. No source text, tables or analytical data are distributed."
+  },
+  "sources": [
+    {
+      "path": "round4.pdf",
+      "bytes": 403120,
+      "sha256": "c4d9af40f7f454055fd800410d65d2aa0c1faedd6f4d56bfc72bb9be5a7edce7",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mbsp_round_4_-_list_of_180_funded_base_stations_0.pdf",
+      "captured_utc": "2026-12-19T03:57:11Z",
+      "locator": "Department of Communications and the Arts, March 2019 Round 4 awards, pp. 3–4, Queensland. Award names, state, carrier and type only."
+    },
+    {
+      "path": "senate.pdf",
+      "bytes": 11307099,
+      "sha256": "c6bda84858cde9c27fd821af41c3fb98920b92fdd5f7c36fd556a53875c8cefe",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/foi24-204-documents-released.pdf",
+      "captured_utc": "2026-12-19T03:51:14Z",
+      "locator": "Commonwealth October 2023 Senate Estimates, FOI 24-204, Document 37, Attachment D, PDF pp. 314–321. Original rows 20, 45 and alternative row 66. Lists are separately sorted."
+    },
+    {
+      "path": "faq.html",
+      "bytes": 690648,
+      "sha256": "c535b70751c13056f69a776292a1bc52f59b4b035a5301d466470cd929ee3328",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program/frequently-asked-questions-mobile-black-spot-program",
+      "captured_utc": "2026-12-19T03:51:13Z",
+      "locator": "Commonwealth MBSP FAQ, Questions 9 and 10, status at retrieval only. Explicit alternate geography, enhanced coverage and no current program alternative sections."
+    },
+    {
+      "path": "tcica.pdf",
+      "bytes": 6644187,
+      "sha256": "dc3bbd80ee0dfa81bb58e97a0d3c5d39a251b295e23d1b8e5bd99e4ee50cf4c1",
+      "url": "https://tcica.com.au/wp-content/uploads/2021/08/tcica-digital-connectivity-strategy.pdf",
+      "captured_utc": "2026-12-19T03:53:45Z",
+      "locator": "Babacan et al. (2021) for TCICA, ISBN 978-0-6452143-1-4. PDF pp. 56–57, 77, 83, 109. Geographical naming and network labels. Cites the programme and FNQROC."
+    },
+    {
+      "path": "burke.pdf",
+      "bytes": 4864818,
+      "sha256": "92b6aa0ef7f0cf757d8577daee9b4c853293b1c7f640f7c80229a57dbffaf8fb",
+      "url": "https://www.burke.qld.gov.au/files/assets/public/v/1/our-region/documents/lower_gulf_marine_and_riverine_economic_development_strategy.pdf",
+      "captured_utc": "2026-12-19T03:51:14Z",
+      "locator": "Gulf Savannah Development, Lower Gulf Marine and Riverine Economic Development, March 2018, p. 49, digital infrastructure projects. Named road project and endpoints only."
+    },
+    {
+      "path": "telstra2018.pdf",
+      "bytes": 1691340,
+      "sha256": "4180ce4d576d4f80d61379e2d5f05537fbf3f39948f88cb2def09107c0e39db1",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/submissions/telstra_1_of_2.pdf",
+      "captured_utc": "2026-12-19T03:52:58Z",
+      "locator": "Telstra, Regional Telecommunications Review, 7 August 2018, Appendix 2 pp. 33, 39–40. Reproduces Commonwealth programme identifiers. No independent dates."
+    },
+    {
+      "path": "rcp.pdf",
+      "bytes": 976605,
+      "sha256": "347d253dd70d053ec0c05cf821281cdaa39bcbdfe4c49a62b855ce0d0424ec14",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rcp-rollout-schedule-october-2025.pdf",
+      "captured_utc": "2026-12-19T03:55:54Z",
+      "locator": "Commonwealth Regional Connectivity Program, October 2025 rollout update, p. 68. Same name, another carrier and programme."
+    },
+    {
+      "path": "qld-locality-terms.json",
+      "bytes": 10880,
+      "sha256": "704bed2f4542bb74aadb727507a24c4e219963c4dbeb349ebf86ed6f3799360c",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=locality-boundaries-queensland",
+      "captured_utc": "2026-12-19T03:54:18Z",
+      "locator": "Queensland Locality boundaries, package record and REST resource, CC BY 4.0."
+    },
+    {
+      "path": "layer.json",
+      "bytes": 14741,
+      "sha256": "89fbd0fc49cc84a50a85e86f4521a0c8c1a1125e97c7db75d7432f5bf743db40",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/2?f=json",
+      "captured_utc": "2026-12-19T03:54:27Z",
+      "locator": "Locality layer 2, published by the State of Queensland, 2026."
+    },
+    {
+      "path": "localities.json",
+      "bytes": 125800,
+      "sha256": "f5a5afbf3a55e0d789c9c5539268d9fa6c0f13358d9ab9a7e2eda5c078346caf",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/2/query?where=UPPER(locality)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27)&outFields=objectid%2Clocality%2Cloc_code%2Clga&orderByFields=objectid&outSR=4326&f=json&returnGeometry=true",
+      "captured_utc": "2026-12-19T03:54:36Z",
+      "locator": "Eight queried names, six returned polygons. Present geometry only."
+    },
+    {
+      "path": "locality-count.json",
+      "bytes": 11,
+      "sha256": "1fb6f6be8607ab15c04198cba240a52c2ae4524e5d0d79068813f1972f29054c",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/2/query?where=UPPER(locality)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27)&outFields=objectid%2Clocality%2Cloc_code%2Clga&orderByFields=objectid&outSR=4326&f=json&returnCountOnly=true",
+      "captured_utc": "2026-12-19T03:55:13Z",
+      "locator": "Same selected names, count only."
+    },
+    {
+      "path": "locality-ids.json",
+      "bytes": 74,
+      "sha256": "0e1e9a5cd5717e1f1526f5c40b387bced4d2da38ced408dd197c0f054f63a6e8",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/2/query?where=UPPER(locality)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27)&outFields=objectid%2Clocality%2Cloc_code%2Clga&orderByFields=objectid&outSR=4326&f=json&returnIdsOnly=true",
+      "captured_utc": "2026-12-19T03:55:13Z",
+      "locator": "Same selected names, membership only."
+    },
+    {
+      "path": "qld-names-terms.json",
+      "bytes": 11381,
+      "sha256": "bc66559c22c09a1dd77c9c597cffcc8bd4ff42b7b1f38745240470d973a6ab6c",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=place-names-gazetteer-queensland",
+      "captured_utc": "2026-12-19T03:55:13Z",
+      "locator": "Queensland Place names gazetteer, package record and REST resource, CC BY 4.0."
+    },
+    {
+      "path": "qld-geography.json",
+      "bytes": 10498,
+      "sha256": "f656001a3907d7380928effebdecf8fb50729bb05f679b73e9872bb2a7188cc1",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/FoundationData/FeatureServer/4?f=json",
+      "captured_utc": "2026-12-19T03:55:19Z",
+      "locator": "Place name gazetteer layer 4, published by the State of Queensland."
+    },
+    {
+      "path": "qld-placenames.json",
+      "bytes": 3556,
+      "sha256": "b66d6c8afb2a84cb6330f25f5f3608c801559e99f65970b00ee4d78ea677c7eb",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/FoundationData/FeatureServer/4/query?where=UPPER(place_name)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27GOLDSBOROUGH%20VALLEY%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27%2C%27MUSGRAVE%20RIVER%27%2C%27MUSGRAVE%20RIVER%20ROADHOUSE%27%2C%27ELIOT%20FALLS%27%2C%27NORTHERN%20PENINSULAR%20AIRPORT%27%2C%27NORTHERN%20PENINSULA%20AIRPORT%27)%20OR%20UPPER(alt_name)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27GOLDSBOROUGH%20VALLEY%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27%2C%27MUSGRAVE%20RIVER%27%2C%27MUSGRAVE%20RIVER%20ROADHOUSE%27%2C%27ELIOT%20FALLS%27%2C%27NORTHERN%20PENINSULAR%20AIRPORT%27%2C%27NORTHERN%20PENINSULA%20AIRPORT%27)&outFields=objectid%2Cref_no%2Cplace_name%2Calt_name%2Ctype%2Cdescription%2Cstatus%2Ccurrency%2Cgazetted_date%2Clga_name&orderByFields=objectid&returnGeometry=false&f=json",
+      "captured_utc": "2026-12-19T03:55:28Z",
+      "locator": "Selected place and alternative names. Gazette dates refer to names, not historical boundary geometry."
+    },
+    {
+      "path": "qld-name-count.json",
+      "bytes": 12,
+      "sha256": "8a5c7f0a249309a0a490436246d7e4c75abc97488ad2da0c6e85a517ac13cdd2",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/FoundationData/FeatureServer/4/query?where=UPPER(place_name)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27GOLDSBOROUGH%20VALLEY%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27%2C%27MUSGRAVE%20RIVER%27%2C%27MUSGRAVE%20RIVER%20ROADHOUSE%27%2C%27ELIOT%20FALLS%27%2C%27NORTHERN%20PENINSULAR%20AIRPORT%27%2C%27NORTHERN%20PENINSULA%20AIRPORT%27)%20OR%20UPPER(alt_name)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27GOLDSBOROUGH%20VALLEY%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27%2C%27MUSGRAVE%20RIVER%27%2C%27MUSGRAVE%20RIVER%20ROADHOUSE%27%2C%27ELIOT%20FALLS%27%2C%27NORTHERN%20PENINSULAR%20AIRPORT%27%2C%27NORTHERN%20PENINSULA%20AIRPORT%27)&outFields=objectid%2Cref_no%2Cplace_name%2Calt_name%2Ctype%2Cdescription%2Cstatus%2Ccurrency%2Cgazetted_date%2Clga_name&orderByFields=objectid&returnGeometry=false&f=json&returnCountOnly=true",
+      "captured_utc": "2026-12-19T03:57:11Z",
+      "locator": "Same selected names, count only."
+    },
+    {
+      "path": "qld-name-ids.json",
+      "bytes": 116,
+      "sha256": "50f531ef3e06cbf4b9fdc9811213834e4f7b90059172a5ab985bd60497853f48",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Basemaps/FoundationData/FeatureServer/4/query?where=UPPER(place_name)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27GOLDSBOROUGH%20VALLEY%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27%2C%27MUSGRAVE%20RIVER%27%2C%27MUSGRAVE%20RIVER%20ROADHOUSE%27%2C%27ELIOT%20FALLS%27%2C%27NORTHERN%20PENINSULAR%20AIRPORT%27%2C%27NORTHERN%20PENINSULA%20AIRPORT%27)%20OR%20UPPER(alt_name)%20IN%20(%27COOKTOWN%27%2C%27GOLDSBOROUGH%27%2C%27GOLDSBOROUGH%20VALLEY%27%2C%27SPEEWAH%27%2C%27SPEERWAH%27%2C%27FORSAYTH%27%2C%27FORSYTH%27%2C%27DAINTREE%27%2C%27CAPE%20TRIBULATION%27%2C%27MUSGRAVE%20RIVER%27%2C%27MUSGRAVE%20RIVER%20ROADHOUSE%27%2C%27ELIOT%20FALLS%27%2C%27NORTHERN%20PENINSULAR%20AIRPORT%27%2C%27NORTHERN%20PENINSULA%20AIRPORT%27)&outFields=objectid%2Cref_no%2Cplace_name%2Calt_name%2Ctype%2Cdescription%2Cstatus%2Ccurrency%2Cgazetted_date%2Clga_name&orderByFields=objectid&returnGeometry=false&f=json&returnIdsOnly=true",
+      "captured_utc": "2026-12-19T03:55:54Z",
+      "locator": "Same selected names, membership only."
+    }
+  ]
+}
