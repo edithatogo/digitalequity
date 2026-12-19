@@ -42,7 +42,8 @@ class ContinuationContractTests(unittest.TestCase):
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
                       "track07_release", "mobile_audit", "medicare_ucc", "health_irsd_overlap", "study_calendar",
-                      "jasper_water", "cairns_travel_sources", "calibration_protocol", "intervention_windows", "mobile_audit_support",
+                      "jasper_water", "public_area_snapshots", "jasper_gfm", "jasper_stage",
+                      "coastal_support", "fnq_traffic", "bitre_support", "cairns_travel_sources", "calibration_protocol", "intervention_windows", "mobile_audit_support",
                       "phidu_atlas", "rogs_gp", "abs_telehealth", "workforce_verification",
                       "operating_observations", "pph_feasibility",
                       "publication_readiness", "equity_join_audit", "continuation_registry"):
