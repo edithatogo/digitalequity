@@ -43,6 +43,7 @@ class ContinuationContractTests(unittest.TestCase):
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
                       "track07_release", "mobile_audit", "medicare_ucc", "health_irsd_overlap", "study_calendar",
                       "jasper_water", "calibration_protocol", "intervention_windows", "mobile_audit_support",
+                      "phidu_atlas", "rogs_gp", "abs_telehealth",
                       "publication_readiness", "equity_join_audit", "continuation_registry"):
             with self.subTest(suite=suite):
                 self.assertEqual(inputs.count(f"tests/test_{suite}.py"), 1)
