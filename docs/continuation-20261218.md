@@ -155,7 +155,7 @@ acceptance dependencies:
 
 | Track | Next substantive requirement |
 | --- | --- |
-| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. The national mobile audit and licensed carrier tiers still need admission. |
+| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. [Mobile source review](reviews/track-07-mobile.md) records the downloaded audit and pending carrier extract. Both still need admission. |
 | **08 – Intervention history** | Obtain actual onset or defensible two-sided intervals, stable identities, complete network histories and reversals; qualify full provider-outage releases and rights. |
 | **09 – Health atlas** | Add independently qualified GP, pharmacy, urgent-care and workforce inventories with currency, capability and completeness; admit further outcomes and genuine modality cross-tabs where available. |
 | **10 – Descriptive equity** | Extend compatible local digital-health joins when geographic/temporal support exists; retain missingness, denominators and source uncertainty. The present SA3 health/SEIFA profiles already stand independently of causal feasibility. |

@@ -83,7 +83,7 @@ Authorised on 18 December 2026. Tracks 07, 08 and 09 are independent initial wor
 | --- | --- | --- | --- |
 | TRACK-07-PR-1 | Source admission | TRACK-00, TRACK-01 | completed; [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
 | TRACK-07-PR-2 | FNQ support | TRACK-07-PR-1 | completed; [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
-| TRACK-07-PR-3 | National support | TRACK-07-PR-2 | blocked on audit and carrier inputs after public release verification, [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
+| TRACK-07-PR-3 | National support | TRACK-07-PR-2 | blocked on [audit qualification and carrier extract](../docs/reviews/track-07-mobile.md), [bounded acceptance](./tracks/track_07_national_sources_20261218/plan.md) |
 | TRACK-08-PR-1 | Inventory | TRACK-00, TRACK-04, TRACK-06 | completed; [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
 | TRACK-08-PR-2 | Timing adjudication | TRACK-08-PR-1 | in_progress (contract reviewed in #48; source timing incomplete); [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |
 | TRACK-08-PR-3 | Outage validation | TRACK-08-PR-2 | blocked (qualifier reviewed; actual admission unresolved); [bounded acceptance](./tracks/track_08_intervention_history_20261218/plan.md) |

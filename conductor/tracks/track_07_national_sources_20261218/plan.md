@@ -95,3 +95,17 @@ keep the following requirements explicit.
 - [!] Independently review the complete national slice after both sources pass and reconcile the archive.
 
 Keep this track open for those two sources. Independent descriptive work may use the accepted receipts.
+
+## Review fixes and mobile sources, 19 December 2026
+
+- [x] Download the original audit CSV in Chrome. Record incomplete file verification separately.
+- [x] Request the release definitions and terms, and a no-cost standard-compatible carrier extract.
+- [x] Record the map change date and distinguish the displayed models from the September comparator.
+- [x] Publish and check the public source catalogue and local browser checker at immutable Hub revisions.
+- [x] Bind SEIFA outputs to the regional and national execution receipts and check both release manifests.
+- [x] Add offline inventory checks and synthetic fixtures to the continuation profile in `f5c7e1715937`.
+- [!] Verify the audit file, resolve its permitted uses and validate both mobile sources before final review and archive.
+
+The [review](../../../docs/reviews/track-07-mobile.md) and
+[updated evidence](../../verification/continuation-20261218/sources/track07-mobile-review.json) supplement the earlier decisions.
+No mobile observations or model geometries were admitted. Both row counts remain unknown.
