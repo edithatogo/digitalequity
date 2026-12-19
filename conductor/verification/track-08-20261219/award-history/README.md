@@ -50,11 +50,15 @@ It cannot assign the June 2019 Daintree observation to a specific asset.
 The [ACCC editions][carrier] give one unique deployed Optus Round 2 row
 at the exact published numerical position in 2022. The RFNSA identifier
 4873011 is shared by Optus Round 2 and Telstra priority records in all six
-annual editions from 2021 through 2026. In four years both positions equal
-the Optus programme position. They differ in 2021 and 2023. None of these
-six Telstra positions equals the priority award position exactly. Numeric
-agreement alone cannot establish a common datum, exact position or tower.
-Absence of the ID in 2020 gives no start bound.
+annual editions from 2021 through 2026. The check requires matching
+integer years across the two carriers and rejects a repeated year, even
+when the rows are identical. All six distinct years must be present.
+
+In four years both positions equal the Optus programme position. The
+positions differ in 2021 and 2023. None of the six Telstra positions
+equals the priority award position exactly. Numeric agreement alone
+cannot establish a common datum, exact position or tower. Absence of the
+ID in 2020 gives no start bound.
 
 The Workbench lead prompted a separate public reference check.
 

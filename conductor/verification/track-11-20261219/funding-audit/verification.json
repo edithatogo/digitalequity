@@ -3,13 +3,13 @@
   "verified_utc": "2026-12-19",
   "scope": "Technical readiness and local public-source checks. No review authority, causal admission, publication or archive.",
   "source_lock_sha256": "658f79079fa4c2ce2863badfcc1b18eb47f62a5bbe5c1ba27fbbfed95d800694",
-  "technical_note_sha256": "841a86110a7604facdaff9f1b3b5374e7c6ac433424389fe7f150b8f2287e520",
+  "technical_note_sha256": "d94a8061fc612c3d930560d0ca948d4ce4c64cd539031a78151a125922eee46f",
   "implementation": "6a6f675527833afb192e10a7b67ce6c97fe4efac",
   "review_fixes": "c61044e7f43eae8fda57679daf846722ff438846",
-  "tested_revision": "c61044e7f43eae8fda57679daf846722ff438846",
+  "tested_revision": "c29ad5def555de2ebbf3ddf140e6242ba8971a1a",
   "code_sha256": {
-    "tools/mbsp_funding_audit.py": "3b80a5aded9a7965354ce0fc967f2fbf396c549a0809ec5cd0c17ae5d4a82324",
-    "tests/test_mbsp_funding_audit.py": "a65f66051e6794b652e4a885385c4367dffb93daec54bf3393e5fa88054c6394",
+    "tools/mbsp_funding_audit.py": "d65a0d84f39a16f7cad90bad229adb87a2124d790435470fbb558860c4e28876",
+    "tests/test_mbsp_funding_audit.py": "a23bded0eba7a4b3d41c4772915d34698b021e333ddc10540d2d11cb4de5dbfe",
     "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
     "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
     "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
@@ -19,7 +19,7 @@
     "tools/carrier_site_editions.py": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc",
     "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
     "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
-    "tools/mbsp_award_history.py": "50790a7e1e1649858c79d27b4bf38e1d66cdfb76bb083e626eaf86608ed5d11a"
+    "tools/mbsp_award_history.py": "00f53d8484819d429595e036c2cccb72c7fce640bc8afe1baf7a03e94bd45fe6"
   },
   "local_runtime": {
     "system": "macOS 27.2.1 arm64",
@@ -42,22 +42,22 @@
     "ruff format --check --no-cache --target-version py315 --line-length 108 tools/mbsp_funding_audit.py tests/test_mbsp_funding_audit.py"
   ],
   "run": {
-    "fixture_tests": 11,
-    "additional_source_tests": 5,
+    "fixture_tests": 12,
+    "additional_source_tests": 6,
     "failures": 0,
     "ruff_check_and_format": "passed",
-    "stdout_sha256": "59987ba42c629e70eb4d263cae0cc6d1048c3ca637e82370dce70859f2f8840d",
-    "stdout_bytes": 2232,
-    "same_pre_and_post_review_output": true,
+    "stdout_sha256": "eefc738554549425df36e008469a4be94abe907aa589e8ccb7bb5e6a543fce76",
+    "stdout_bytes": 2746,
+    "same_pre_and_post_review_output": false,
     "same_without_site_packages": true
   },
   "linux": {
     "owner": "integration lane",
     "runtime": "Ubuntu 26.04 x86_64 under Apple Container with Rosetta, CPython 3.15.1 -IBS",
-    "commit": "c61044e7f43eae8fda57679daf846722ff438846",
-    "fixtures_passed": 11,
-    "total_with_sources_passed": 16,
-    "stdout_sha256": "59987ba42c629e70eb4d263cae0cc6d1048c3ca637e82370dce70859f2f8840d",
+    "commit": "c29ad5def555de2ebbf3ddf140e6242ba8971a1a",
+    "fixtures_passed": 12,
+    "total_with_sources_passed": 18,
+    "stdout_sha256": "eefc738554549425df36e008469a4be94abe907aa589e8ccb7bb5e6a543fce76",
     "same_as_local": true
   },
   "controls": {
@@ -72,7 +72,7 @@
     "xlsx_reader": "3.1.5",
     "source_tables_sha256": "b7b39d3b68fe5682fefedf97cb8d5ea5b7c5475b5b15428c80423b6e74001cfc",
     "reported_totals": 8,
-    "recomputed_signals": 48,
+    "recomputed_signals": 56,
     "positive_integer_candidates_tested": 40000,
     "higher_candidates_excluded_by_direct_comparison": true,
     "evaluation_sum_agrees": true,
@@ -98,8 +98,9 @@
       "Bind the printed tax and measurement headings, keep both in-progress labels, and verify the date, count notation and remaining status count.",
       "Normalise wrapped text before changing it in the negative test and confirm the marker exists."
     ],
-    "alternate_method": "MuPDF extraction of two tables and three sets of guideline clauses. Integer arithmetic in doubled dollars and direct enumeration check the published amounts. The independent workbook reader uses openpyxl. Separate enumeration verifies inclusive endpoints on 52,800 synthetic display intervals.",
-    "remaining": "A national funding average and a shared-site investment threshold cannot identify local incremental quantities, price year, utility, allocation or causal effects."
+    "alternate_method": "MuPDF extraction of two tables and three sets of guideline clauses. Integer arithmetic in doubled dollars and direct enumeration check the published amounts. The independent workbook reader uses openpyxl. Separate enumeration verifies inclusive endpoints on 52,800 synthetic display intervals. The wider check also enumerates 1 to 5,000 for every round and excludes larger counts by direct comparison.",
+    "remaining": "A national funding average and a shared-site investment threshold cannot identify local incremental quantities, price year, utility, allocation or causal effects.",
+    "cross_review": "The wider test previously reported only whether the funded count fit. It now returns the full inclusive range. Round 3 admits only 103, excluding the funded count of 102. Round 5 admits only 181, excluding the funded count of 182. These mathematical possibilities do not establish the counts used by the authors."
   },
   "external_checks_sha256": {
     "alternate-funding.py": "e2fd8639020653c89821ff33c09c1cba4f835a431c2ecac7e5ff42be7a8bad25",
@@ -113,7 +114,14 @@
     "t11-review-green.log": "f43aa895af98431d4db8f3f0e9356a661209447527d1ab4c75543c8b4da9fe75",
     "t11-final-fixtures.log": "4c3b3b2f85f7f81206f2731efca1a5c61f58b2f6c54d820b4003b988757b84ec",
     "enumerate-denominators.py": "26d946864e00ff1aaf7831b54632c9f32fd7884a1027a842f7786e77d112e37c",
-    "funding-denominators.json": "1a06579585be4b203075e58a27d6900dee23059afe7c945f113cf6e61f318383"
+    "funding-denominators.json": "1a06579585be4b203075e58a27d6900dee23059afe7c945f113cf6e61f318383",
+    "alternate-cross-funding.py": "80826462339f2dad0544a4ba1fc9d2beb14aa6b98504dc3020998790781b97af",
+    "check-cross-cli.py": "f00ce2c4e6541312e106c17522c89a49ebe242cb327274ba396823bb2eeea2a0",
+    "funding-cross-adverse.json": "c47a01649c82f5f3699543353ed2e87207d3227663d988eb2d73b74e420e9535",
+    "funding-cross-alternate.json": "809bd610ac71fca7114f6e95280cc1d99535743eba22c5941cbae6c54aea8a13",
+    "t11-cross-fixture.log": "ddbc5bf15c26bf2c15a86c04aa1c4eb9dbb31a4d245c800b95a5282be426a476",
+    "t11-cross-native.log": "d9e73d9e73879a823d156e4d209b6a031c9896ef4ce0d6eda0230fe8fe6ac226",
+    "t11-cross-red.log": "eba7cf91256492bde4e5c898237ff2e7cb01053535543fc25af0eae2a80f1e52"
   },
   "aggregate_result": {
     "format": "mbsp-funding-audit-v1",
@@ -135,6 +143,10 @@
         "completed": false,
         "any_integer": true,
         "wider_funded": true,
+        "wider_integer_range": [
+          496,
+          504
+        ],
         "conditional_tax_factor": true,
         "mix": null
       },
@@ -143,6 +155,10 @@
         "completed": false,
         "any_integer": true,
         "wider_funded": true,
+        "wider_integer_range": [
+          266,
+          266
+        ],
         "conditional_tax_factor": true,
         "mix": true
       },
@@ -151,6 +167,10 @@
         "completed": false,
         "any_integer": false,
         "wider_funded": false,
+        "wider_integer_range": [
+          103,
+          103
+        ],
         "conditional_tax_factor": true,
         "mix": false
       },
@@ -159,6 +179,10 @@
         "completed": false,
         "any_integer": true,
         "wider_funded": true,
+        "wider_integer_range": [
+          180,
+          180
+        ],
         "conditional_tax_factor": true,
         "mix": true
       },
@@ -167,6 +191,10 @@
         "completed": false,
         "any_integer": false,
         "wider_funded": false,
+        "wider_integer_range": [
+          181,
+          181
+        ],
         "conditional_tax_factor": true,
         "mix": true
       },
@@ -175,6 +203,10 @@
         "completed": false,
         "any_integer": true,
         "wider_funded": true,
+        "wider_integer_range": [
+          68,
+          68
+        ],
         "conditional_tax_factor": true,
         "mix": null
       },
@@ -183,6 +215,10 @@
         "completed": null,
         "any_integer": false,
         "wider_funded": true,
+        "wider_integer_range": [
+          41,
+          41
+        ],
         "conditional_tax_factor": true,
         "mix": null
       },
@@ -191,6 +227,10 @@
         "completed": null,
         "any_integer": false,
         "wider_funded": true,
+        "wider_integer_range": [
+          62,
+          62
+        ],
         "conditional_tax_factor": true,
         "mix": null
       }
@@ -238,5 +278,28 @@
       "sha256": null,
       "bytes": null
     }
-  ]
+  ],
+  "prior_revision": {
+    "commit": "c61044e7f43eae8fda57679daf846722ff438846",
+    "run": {
+      "fixture_tests": 11,
+      "additional_source_tests": 5,
+      "failures": 0,
+      "ruff_check_and_format": "passed",
+      "stdout_sha256": "59987ba42c629e70eb4d263cae0cc6d1048c3ca637e82370dce70859f2f8840d",
+      "stdout_bytes": 2232,
+      "same_pre_and_post_review_output": true,
+      "same_without_site_packages": true
+    },
+    "linux": {
+      "owner": "integration lane",
+      "runtime": "Ubuntu 26.04 x86_64 under Apple Container with Rosetta, CPython 3.15.1 -IBS",
+      "commit": "c61044e7f43eae8fda57679daf846722ff438846",
+      "fixtures_passed": 11,
+      "total_with_sources_passed": 16,
+      "stdout_sha256": "59987ba42c629e70eb4d263cae0cc6d1048c3ca637e82370dce70859f2f8840d",
+      "same_as_local": true
+    }
+  },
+  "cross_review_commit": "c29ad5def555de2ebbf3ddf140e6242ba8971a1a"
 }

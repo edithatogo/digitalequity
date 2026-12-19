@@ -39,10 +39,14 @@ the interval for the average. The tool solves for all counts that could
 overlap the published total.
 
 - Rounds 3, 5, 6 and 7 admit **no integer denominator** under these
-  assumptions. Allowing a full printed unit on the total restores
-  compatibility at the funded counts for 6 and 7. Rounds 3 and 5 still
-  fail. These differences do not identify which figures, classifications
-  or conventions explain the result.
+  assumptions.
+- Allowing a full printed unit on the total restores compatibility at the
+  funded counts for Rounds 6 and 7. In Round 3 only 103 is compatible,
+  excluding the funded count of 102. In Round 5 only 181 is compatible,
+  excluding the funded count of 182. These are sensitivity results.
+  They do not establish the denominators used in the evaluation or the
+  reason for the differences. The field `wider_integer_range` gives the
+  inclusive endpoints, or `null` if no positive integer is compatible.
 - None of the six numeric completion counts reproduces the funded average
   at the printed precision. The two later rounds are in progress. Their
   completion counts remain unknown.

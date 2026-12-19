@@ -3,13 +3,13 @@
   "verified_utc": "2026-12-19",
   "scope": "Technical readiness and local public-source checks. No review authority, causal admission, publication or archive.",
   "source_lock_sha256": "1501355d408224cabfbd199540030a1961322eddb434569c957a8fa79ea31ab3",
-  "technical_note_sha256": "dd9abd23ade30edda50f7fd156289ff7f638592653035d260b055df2273281e6",
+  "technical_note_sha256": "b34da10d153525a38e8873143632f2527902e8b3bef1406925821bf317ca59ec",
   "implementation": "3f85aa99b3c1328496b960e8d11ed78fb7a19ade",
   "review_fixes": "b6c78c1f174bab6747a6ee94f065f0df8aa70f60",
-  "tested_revision": "c61044e7f43eae8fda57679daf846722ff438846",
+  "tested_revision": "c29ad5def555de2ebbf3ddf140e6242ba8971a1a",
   "code_sha256": {
-    "tools/mbsp_award_history.py": "50790a7e1e1649858c79d27b4bf38e1d66cdfb76bb083e626eaf86608ed5d11a",
-    "tests/test_mbsp_award_history.py": "23a37a1f684956e064bf747c6af219bd501ece0a018027686a7b75329ade8f77",
+    "tools/mbsp_award_history.py": "00f53d8484819d429595e036c2cccb72c7fce640bc8afe1baf7a03e94bd45fe6",
+    "tests/test_mbsp_award_history.py": "4932ad0963e99ba2076b6814d208aa7575c36fc2b95322e2d46509747a404246",
     "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
     "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
     "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
@@ -41,7 +41,7 @@
     "ruff format --check --no-cache --target-version py315 --line-length 108 tools/mbsp_award_history.py tests/test_mbsp_award_history.py"
   ],
   "run": {
-    "fixture_tests": 18,
+    "fixture_tests": 20,
     "additional_source_tests": 4,
     "failures": 0,
     "ruff_check_and_format": "passed",
@@ -53,9 +53,9 @@
   "linux": {
     "owner": "integration lane",
     "runtime": "Ubuntu 26.04 x86_64 under Apple Container with Rosetta, CPython 3.15.1 -IBS",
-    "commit": "c61044e7f43eae8fda57679daf846722ff438846",
-    "fixtures_passed": 18,
-    "total_with_sources_passed": 22,
+    "commit": "c29ad5def555de2ebbf3ddf140e6242ba8971a1a",
+    "fixtures_passed": 20,
+    "total_with_sources_passed": 24,
     "stdout_sha256": "4a096f9283a890ebc8f18a8214bf9f716704fbb87672e6f5ad0944813a32b72e",
     "same_as_local": true
   },
@@ -94,7 +94,8 @@
       "anchor and pair_summary require a true deployment flag. Additional state and council checks preserve the original selection."
     ],
     "alternate_method": "Read all 1,296 proposals using openpyxl. SQLite full outer joins against features_after verify national, state, regional and round-specific differences. Cross-check the 17 earlier assignments, alternate MuPDF parliamentary counts and direct carrier CSV rows. openpyxl warned on a print header or footer. Data field hashes agreed.",
-    "remaining": "No local service start or complete counterfactual history, no compatible licensed outage set. Current and historical awards do not identify area service or continuity."
+    "remaining": "No local service start or complete counterfactual history, no compatible licensed outage set. Current and historical awards do not identify area service or continuity.",
+    "cross_review": "A duplicate inventory year could count twice, even if the records conflicted. The check now requires matching edition years and a distinct integer for each pair, reviews all six years and materialises single-pass inputs before counting position matches. The aggregate is unchanged."
   },
   "external_checks_sha256": {
     "alternate-awards.py": "8a7fdbce1a6fd1e1bf5d3bae09e278b5a67a3960f951be63bdf9b8a9350b13f5",
@@ -106,7 +107,15 @@
     "t8-pair-red.log": "3d7351167f44da2fc5b33f92a257c27bc72300fb31b0f541f59cdcb82583d94f",
     "t8-review-red.log": "65aab79f1033557caaf453ffc6e2db3c593ccd0a18752fa6a645fc10c7272907",
     "t8-review-green.log": "650e9858e0057e4d6dd2ee01807453bd9a0689178cfc0dc61907d75eb979fb8b",
-    "t8-final-fixtures.log": "e102e541459cd2c6aab5128db2c860ab50420536197a02bbe142366c6c4420e9"
+    "t8-final-fixtures.log": "e102e541459cd2c6aab5128db2c860ab50420536197a02bbe142366c6c4420e9",
+    "alternate-cross-awards.py": "d7742d4dbf045dd7383709da0a644267ff5640562a7e1a913b4431b5c7656d14",
+    "check-cross-cli.py": "f00ce2c4e6541312e106c17522c89a49ebe242cb327274ba396823bb2eeea2a0",
+    "award-cross-adverse.json": "c56ae01597893ff92e765aa817ddc231de920005fb20ec23c854cdc131747819",
+    "award-cross-alternate.json": "722b2e3c0ce2538561c7554797fa4376dbcaa19b8cf1d2bce9cf144ada4942e5",
+    "t8-cross-fixture.log": "6f8afb37792466e8ea62b9b94ea2bd420e28c32503b2e97f4cc286ae8b7b186a",
+    "t8-cross-native.log": "c6f7a040561ef71747975b251851aecc38830715ffa15762426ce9425a1b6775",
+    "t8-cross-red.log": "d5b98d42840811b353c20b5057937a880d05d094e1521612d8f0dac1187f8523",
+    "t8-cross-iterator-red.log": "4dc2a0d39f95a6ced6eb549d8b455ff3d3c4a03882020fe0867980758fd9a180"
   },
   "aggregate_result": {
     "format": "mbsp-award-history-v1",
@@ -319,5 +328,28 @@
       "sha256": "6f4a5446e2c81fb6e6b168411ab352910f59b9b168b255ae0e16c68c36077889",
       "bytes": 287440
     }
-  ]
+  ],
+  "prior_revision": {
+    "commit": "c61044e7f43eae8fda57679daf846722ff438846",
+    "run": {
+      "fixture_tests": 18,
+      "additional_source_tests": 4,
+      "failures": 0,
+      "ruff_check_and_format": "passed",
+      "stdout_sha256": "4a096f9283a890ebc8f18a8214bf9f716704fbb87672e6f5ad0944813a32b72e",
+      "stdout_bytes": 3417,
+      "same_pre_and_post_review_output": true,
+      "same_without_site_packages": true
+    },
+    "linux": {
+      "owner": "integration lane",
+      "runtime": "Ubuntu 26.04 x86_64 under Apple Container with Rosetta, CPython 3.15.1 -IBS",
+      "commit": "c61044e7f43eae8fda57679daf846722ff438846",
+      "fixtures_passed": 18,
+      "total_with_sources_passed": 22,
+      "stdout_sha256": "4a096f9283a890ebc8f18a8214bf9f716704fbb87672e6f5ad0944813a32b72e",
+      "same_as_local": true
+    }
+  },
+  "cross_review_commit": "c29ad5def555de2ebbf3ddf140e6242ba8971a1a"
 }
