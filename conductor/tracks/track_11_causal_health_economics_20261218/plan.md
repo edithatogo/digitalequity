@@ -154,3 +154,19 @@ identification unresolved. No estimates or economic extrapolation.
   Descriptive hospital spending cannot supply those costs. PR-3 remains
   blocked and the estimated effect, incremental cost, ICER and QALY
   gain remain absent.
+
+### Attribution sensitivity on 19 December 2026
+
+- [x] Hold eight reports fixed and vary attribution of the four signals
+  observed before completion. All 16 subsets give nine distinct round
+  profiles. Each of the two Priority Locations is excluded in both
+  candidate financial years. The two disputed Round 2 sites can add at
+  most two compatible site-years between them.
+- [x] Verify [both calendars](../../verification/track-08-20261219/commissioning/verification.json)
+  by direct enumeration. Without anticipation, 13 to 15 site-years
+  remain compatible, including eight to ten partial years. With one
+  year of anticipation, eight to ten remain, including three to five
+  partial years. The 11 fixture tests passed on both platforms.
+- [!] These are conditional counts under selected attribution rules.
+  Even the eight fixed reports may reflect other equipment. No
+  probability, exposure, comparison area or effect follows from them.

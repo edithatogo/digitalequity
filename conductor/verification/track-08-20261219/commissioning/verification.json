@@ -1,0 +1,215 @@
+{
+  "format": "commissioning_disagreement_review_v1",
+  "checked_utc": "2026-12-19T06:10:46.034875+00:00",
+  "tested_commit": "b75a1f0c908b78144505b37568c4b93cf3ac9154",
+  "code_sha256": {
+    "tools/commissioning_sensitivity.py": "215ef9e0292e0002bb2de4a06de3c9bf5e781c788dbfe5d2ffb4ad5390fc14d2",
+    "tests/test_commissioning_sensitivity.py": "8115532852cb00b7d7eed3b52dd30c242b79d6822a7eacdcc231afe8e3950ee7",
+    "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
+    "tools/round_calendar_support.py": "9edd3ef4061bb35c6290419883a1e0070c2002a838159655bc19e55efa30e579",
+    "tools/carrier_site_editions.py": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tools/health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/intervention_windows.py": "251c20c5acfcdc974b288928e332cb84f45836ccab5b1b182dc4af87b62aab7b",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/study_calendar.py": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
+  },
+  "prior_sha256": {
+    "conductor/verification/track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "conductor/verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c",
+    "conductor/verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
+  },
+  "source_checks_sha256": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+  "external_sha256": {
+    "observations": "9d03867fce51725df6732fa4d3b9addd7fb82e02cfd7be7afed5f94cc0172f36",
+    "inventory": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+    "rounds": "fcf1f04eb510c977b9f24ede45e99cc6a42d6089c85e3ce2c88c3edd9444b16e",
+    "annual_manifest": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
+  },
+  "output_sha256": "61fe50a7bfe202fab50c231283a7b78aa3226b8d56c66c3b244a6ac01f25f512",
+  "reproduction": [
+    ".venv/bin/python -IBS tests/test_commissioning_sensitivity.py",
+    ".venv/bin/python -IBS tools/commissioning_sensitivity.py --offline --observations $TIMING/obs-final.json --calendar $VERIFIED_ROUND_CALENDAR --inventories $CARRIER_INPUTS"
+  ],
+  "input_scope": "Original observation export, verified round calendar output and 23 locked annual inputs. Keep rows outside Git. The separate public records in sources.json challenge attribution only.",
+  "review": {
+    "operator": "Codex, software review and independent recalculation only",
+    "specification": "TRACK-08-PR-2 and TRACK-11-PR-2. Distinguish a reported local observation from operation of the particular funded asset. Retain all original claims.",
+    "initial_failure": "The test module could not import the unimplemented study. Negative review found two unknown identity values and two empty fields accepted by the subset function.",
+    "fix": "Require recognised nonregional status and populated location, round and provider. Rerun fixtures and check identical public results.",
+    "platforms": [
+      "macOS arm64",
+      "Linux x86_64"
+    ],
+    "python": "3.15.1",
+    "fixture_passes_each": 11,
+    "native_rejections_macos": 13,
+    "mutations": "Missing, changed or linked observation and calendar. Missing inventory, linked root, or altered state selection, CSV files, selector or terms.",
+    "independent_check": "Enumerate labelled subsets with bit flags. Compare individual national activation dates against both ends of each financial year. Verify every count, subset multiplicity and exclusion independently of the screen function.",
+    "result": "pass for the bounded calculation. Empirical identification remains blocked."
+  },
+  "observation_counts": {
+    "operational": 12,
+    "positive_before_completion": 4,
+    "negative_after_completion": 1,
+    "always_retained_by_round": {
+      "Round 1": 5,
+      "Round 2": 3
+    },
+    "contested_by_round": {
+      "Round 2": 2,
+      "Round 3": 2
+    },
+    "combinations": 16,
+    "first_service_interval": null,
+    "causal_effect": null,
+    "new_controls": 0
+  },
+  "calendars": {
+    "zero_anticipation": {
+      "sites": [
+        8,
+        12
+      ],
+      "tested_site_years": [
+        16,
+        24
+      ],
+      "excluded_site_years": [
+        3,
+        9
+      ],
+      "compatible_site_years": [
+        13,
+        15
+      ],
+      "partial_only": [
+        8,
+        10
+      ],
+      "excluded_in_every_year": [
+        0,
+        2
+      ],
+      "distinct_round_counts": 9,
+      "combinations": 16
+    },
+    "one_year_anticipation": {
+      "sites": [
+        8,
+        12
+      ],
+      "tested_site_years": [
+        8,
+        12
+      ],
+      "excluded_site_years": [
+        0,
+        2
+      ],
+      "compatible_site_years": [
+        8,
+        10
+      ],
+      "partial_only": [
+        3,
+        5
+      ],
+      "excluded_in_every_year": [
+        0,
+        2
+      ],
+      "distinct_round_counts": 9,
+      "combinations": 16
+    }
+  },
+  "annual_support": {
+    "five_places": {
+      "operational_after_completion": {
+        "sites": 8,
+        "anchored": 4,
+        "earlier": 0,
+        "first_inventory_year": {
+          "2020": 4
+        },
+        "candidate_before_july_2019": 4
+      },
+      "operational_before_completion": {
+        "sites": 4,
+        "anchored": 2,
+        "earlier": 0,
+        "first_inventory_year": {
+          "2020": 2
+        },
+        "candidate_before_july_2019": 0
+      },
+      "not_operational_after_completion": {
+        "sites": 1,
+        "anchored": 0,
+        "earlier": 0,
+        "first_inventory_year": {},
+        "candidate_before_july_2019": 0
+      },
+      "remaining": {
+        "sites": 4,
+        "anchored": 3,
+        "earlier": 0,
+        "first_inventory_year": {
+          "2022": 1,
+          "2020": 1,
+          "2025": 1
+        },
+        "candidate_before_july_2019": 0
+      }
+    },
+    "four_places_sensitivity_only": {
+      "operational_after_completion": {
+        "sites": 8,
+        "anchored": 7,
+        "earlier": 0,
+        "first_inventory_year": {
+          "2020": 5,
+          "2023": 2
+        },
+        "candidate_before_july_2019": 5
+      },
+      "operational_before_completion": {
+        "sites": 4,
+        "anchored": 3,
+        "earlier": 0,
+        "first_inventory_year": {
+          "2021": 1,
+          "2020": 2
+        },
+        "candidate_before_july_2019": 0
+      },
+      "not_operational_after_completion": {
+        "sites": 1,
+        "anchored": 0,
+        "earlier": 0,
+        "first_inventory_year": {},
+        "candidate_before_july_2019": 0
+      },
+      "remaining": {
+        "sites": 4,
+        "anchored": 3,
+        "earlier": 0,
+        "first_inventory_year": {
+          "2022": 1,
+          "2020": 1,
+          "2025": 1
+        },
+        "candidate_before_july_2019": 0
+      }
+    }
+  },
+  "interpretation": "All eight earlier-completed positives are held fixed only for this sensitivity. Vary attribution of the four signals observed before completion. Two Priority Locations contribute no compatible site-year. A prior completion and a subsequent negative observation cannot exclude reversal or loss of signal.",
+  "new_admissions": 0,
+  "assigned_cohort": null,
+  "effect": null,
+  "authorises_release": false
+}

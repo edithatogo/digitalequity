@@ -504,12 +504,15 @@
           "evidence_sha256": {
             "verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
             "verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
-            "verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a"
+            "verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
           "authorises_release": false,
           "access": "Public catalogue, guide and 18 verified CSV files",
           "license": "ACCC site inventory catalogue CC BY 2.5 AU. Government point metadata CC BY 4.0. Keep attribution and third-party limits.",
-          "availability_status": "technical_inventory_review"
+          "availability_status": "technical_inventory_review",
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
         },
         {
           "reviewed_date": "2026-12-19",
@@ -1658,9 +1661,12 @@
           "limitations": "Bounds do not establish a first public service date. Retain disagreements.",
           "evidence_sha256": {
             "verification/track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
-            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0"
+            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
         }
       ]
     },
@@ -1678,10 +1684,30 @@
       "track_ids": [
         "TRACK-00",
         "TRACK-03",
-        "TRACK-06"
+        "TRACK-06",
+        "TRACK-08"
       ],
       "availability_status": "programme_reference_only",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-08-PR-2"
+          ],
+          "use": "Check programme award, council planning, geographic and completion evidence for the five June timing disagreements.",
+          "limitations": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
+          },
+          "authorises_release": false,
+          "records_reviewed": 13
+        }
+      ]
     },
     {
       "id": "INFRA_MBSP_CATALOGUE",
@@ -2433,9 +2459,12 @@
           "limitations": "Keep repeated series separate. Code labels do not establish common geographic support.",
           "evidence_sha256": {
             "verification/track-11-20261219/catalogue.json": "9792f797a60982a34ad2e4d2ab804b703b83a1ce0addff5e6b0664ffecc03297",
-            "verification/track-11-20261219/execution.json": "27890a3d516147178bd541fb47373c6734626cfbd8fc6847a83882ca7960c21c"
+            "verification/track-11-20261219/execution.json": "27890a3d516147178bd541fb47373c6734626cfbd8fc6847a83882ca7960c21c",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "attribution_review": "Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified."
         }
       ]
     },
@@ -2761,9 +2790,12 @@
           "limitations": "Bounds do not establish a first public service date. Retain disagreements.",
           "evidence_sha256": {
             "verification/track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
-            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0"
+            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
         }
       ]
     },
@@ -2818,9 +2850,12 @@
           "limitations": "A variation or scheduled date cannot establish operation.",
           "evidence_sha256": {
             "verification/track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
-            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0"
+            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
         }
       ]
     },
@@ -2852,9 +2887,12 @@
           "limitations": "A variation or scheduled date cannot establish operation.",
           "evidence_sha256": {
             "verification/track-08-20261219/catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
-            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0"
+            "verification/track-08-20261219/execution.json": "4af1b3ee1982443f07f69d337164ddb169f1f7a1e5e678c6beb9803f6fe8bdc0",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open."
         }
       ]
     },
@@ -3628,9 +3666,12 @@
           "limitations": "Conditional on correct round identity, common definitions and complete reporting. These are not first-service dates for the communities.",
           "evidence_sha256": {
             "verification/track-11-20261219/round-calendar/source-lock.json": "39033c52e0e953dc2f0d5a284d15251f519e80311cf7e8cda3546768a00672d6",
-            "verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c"
+            "verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c",
+            "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+            "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "attribution_review": "Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified."
         }
       ]
     },
@@ -4115,7 +4156,8 @@
         "TCICA_CONNECTIVITY",
         "QLD_LOCALITY_NAMES",
         "MTDG_WUJAL_SERIES",
-        "ACCC_MIR_DATA"
+        "ACCC_MIR_DATA",
+        "INFRA_MBSP_PROGRAMME"
       ],
       "TRACK-09": [
         "SRC-G06-PHIDU",

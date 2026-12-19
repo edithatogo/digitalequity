@@ -146,7 +146,7 @@ class PublicReceiptTests(unittest.TestCase):
                                         "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
                                         "carrier_editions", "carrier_maps", "claims", "enrolment",
                                         "round_calendar", "route_times", "jasper_sensitivity",
-                                        "travel_holdout", "economic_support"})
+                                        "travel_holdout", "economic_support", "commissioning"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -367,6 +367,39 @@ class PublicReceiptTests(unittest.TestCase):
             "causal_effect", "icer", "qaly_gain", "observed_runtime", "incremental_backup_hours",
             "battery_units", "local_grant",
         )))
+
+    def test_disputed_attribution_never_promotes_a_calendar_match_to_treatment(self):
+        entry, evidence = self.reviewed_pair("commissioning")
+        self.assertEqual(entry["linux_sha256"], evidence["output_sha256"])
+        self.check_files(BASE.parent, evidence["prior_sha256"])
+        file = Path(entry["receipt"]).with_name("sources.json")
+        self.check_files(BASE.parent, {str(file): evidence["source_checks_sha256"]})
+        sources = json.loads((BASE.parent / file).read_bytes())
+        self.assertIs(sources["analytical_use"], False)
+        table = sources["table_validation"]
+        self.assertEqual((table["column_header"], sum(table["date_entries"])), ("Completion Date", 83))
+        self.assertEqual((table["priority_matches"], table["commissioning_dates"]), (2, 0))
+        point = sources["planning_point_check"]
+        self.assertEqual((point["half_even_matches"], point["half_up_matches"]), (1, 0))
+        counts = evidence["observation_counts"]
+        self.assertEqual((counts["operational"], counts["positive_before_completion"],
+                          counts["negative_after_completion"]), (12, 4, 1))
+        self.assertIsNone(counts["first_service_interval"])
+        self.assertEqual(counts["new_controls"], 0)
+        for name, bounds in (("zero_anticipation", [13, 15]), ("one_year_anticipation", [8, 10])):
+            stats = evidence["calendars"][name]
+            self.assertEqual((stats["distinct_round_counts"], stats["combinations"]), (9, 16))
+            self.assertEqual(stats["compatible_site_years"], bounds)
+        for precision, matches in (("five_places", 2), ("four_places_sensitivity_only", 3)):
+            strata = evidence["annual_support"][precision]
+            self.assertEqual(sum(r["sites"] for r in strata.values()), 17)
+            row = strata["operational_before_completion"]
+            self.assertEqual((row["sites"], row["anchored"], row["earlier"],
+                              row["candidate_before_july_2019"]), (4, matches, 0, 0))
+        self.assertIsNone(evidence["effect"])
+        self.assertIsNone(evidence["assigned_cohort"])
+        self.assertEqual(evidence["new_admissions"], 0)
+        self.assertIs(evidence["authorises_release"], False)
 
     def test_calendar_exclusions_are_conditional_and_do_not_assign_exposure(self):
         entry, record = self.reviewed_pair("round_calendar")

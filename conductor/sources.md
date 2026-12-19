@@ -1430,6 +1430,17 @@ Primary source: [Mobile Black Spot Program official rollout and funded-round lis
   acquisition in this slice is confined to the separately catalogued
   five-record point-service sample.
 
+The [five-site review](./verification/track-08-20261219/commissioning/sources.json)
+separates nine locally checked records from four indexed-text references.
+The [priority awards](https://www.infrastructure.gov.au/sites/default/files/list-125-priority-locations-outcomes_0.pdf#page=5)
+describe planned facilities. The heading in
+[FOI 24-436](https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf#page=169)
+identifies completion dates. The
+[Wonga Beach proposal](https://douglas.qld.gov.au/download/planning-services/development_applications/Application_108.pdf#page=26)
+concerns a different parcel and service from the
+[NBN application](https://douglas.qld.gov.au/download/council_meetings/meeting_agendas/5.4-Material-Change-of-Use-for-Telecommunication-Facilities-at-1746-Mossman-Daintree-Road-Wonga-Beach.pdf).
+The planning records cannot identify the signal measured in June 2019.
+
 ## INFRA_MBSP_CATALOGUE — Departmental catalogue: Mobile Black Spot Program
 
 Primary source: [Departmental catalogue: Mobile Black Spot Program](https://catalogue.data.infrastructure.gov.au/dataset/rdh-mobileblackspotprogram)

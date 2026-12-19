@@ -1747,8 +1747,9 @@
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
       "verification": "verification/track-08-20261218/",
-      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding.",
-      "supplementary_verification": "verification/track-08-20261219/identity/qualification.json"
+      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
+      "supplementary_verification": "verification/track-08-20261219/identity/qualification.json",
+      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json"
     },
     {
       "id": "TRACK-08-PR-3",
@@ -1999,7 +2000,8 @@
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "verification": "verification/continuation-20261218/readiness/",
-      "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study."
+      "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified.",
+      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json"
     },
     {
       "id": "TRACK-11-PR-3",

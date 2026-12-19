@@ -153,7 +153,9 @@
     "conductor/verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337",
     "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43",
     "conductor/verification/track-11-20261219/economic-support/verification.json": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d",
-    "conductor/verification/track-11-20261219/economic-support/source-lock.json": "f18f4b0c76cc03260356890563cb377a5d9c890081f066b83a2440249eefed80"
+    "conductor/verification/track-11-20261219/economic-support/source-lock.json": "f18f4b0c76cc03260356890563cb377a5d9c890081f066b83a2440249eefed80",
+    "conductor/verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+    "conductor/verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef"
   },
   "separate_checks": {
     "schools": {
@@ -646,8 +648,17 @@
         "local_grant": null
       },
       "decision": "Descriptive only. Post-upgrade ratings cannot quantify added power or prices. Keep the fictional joint calculation separate."
+    },
+    "commissioning": {
+      "receipt": "conductor/verification/track-08-20261219/commissioning/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "61fe50a7bfe202fab50c231283a7b78aa3226b8d56c66c3b244a6ac01f25f512",
+      "linux_sha256": "61fe50a7bfe202fab50c231283a7b78aa3226b8d56c66c3b244a6ac01f25f512",
+      "fixtures_passed_per_platform": 11,
+      "reviewed_utc": "2026-12-19T06:10:46.034875+00:00",
+      "decision": "The reported observation and the identity of its transmitter remain separate. No activation date or service area was added."
     }
   },
-  "additional_review_utc": "2026-12-19T05:57:33.053211+00:00",
-  "additional_tree_revision": "14e083eaf19ac08dcbd1b24969ae9c13a3849b6d"
+  "additional_review_utc": "2026-12-19T06:10:46.034875+00:00",
+  "additional_tree_revision": "b75a1f0c908b78144505b37568c4b93cf3ac9154"
 }

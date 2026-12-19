@@ -201,3 +201,20 @@ scenario follows from this match.
 - [!] A January deployment snapshot cannot establish first retail service.
   Retain the five timing conflicts. Thirteen of the 30 report observations
   lack an exact regional match. Keep outage checks separate.
+
+### Conflicting observations on 19 December 2026
+
+- [x] Revisit all five disagreements in the
+  [public source review](../../verification/track-08-20261219/commissioning/sources.json).
+  The federal table gives completion months. Regional equipment,
+  planning approval and variation records do not identify a first
+  operational date. The Wonga Beach proposal matches at five decimal
+  places under one tie rule and misses under another.
+- [x] Reconcile the four earlier positive reports to the
+  [annual inventory screen](../../verification/track-08-20261219/commissioning/verification.json).
+  Two have qualifying later records at five decimal places. Three
+  match at four. Neither comparison establishes an earlier record.
+  Preserve the remaining negative observation after completion.
+- [!] PR-2 still lacks verified service intervals. Failure to receive a
+  signal cannot distinguish the footprint, a temporary outage or a
+  withdrawal. No comparison site was added.

@@ -11,3 +11,4 @@
 - [Additional locality checks](../../verification/track-08-20261219/identity/qualification.json)
 - [Jasper service milestones](../../verification/track-12-20261219/service-windows/verification.json)
 - [Annual carrier inventories](../../verification/track-08-20261219/carrier-editions/README.md)
+- [Signal attribution sensitivity](../../verification/track-08-20261219/commissioning/verification.json)
