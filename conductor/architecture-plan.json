@@ -504,7 +504,8 @@
         "ABS_PATIENT_EXPERIENCES_2024_25",
         "QLD_SCHOOL_PRIMARY_CARE",
         "PC_ROGS_PHARMACY",
-        "PBS_APPROVALS_2025"
+        "PBS_APPROVALS_2025",
+        "HWD_GP_CALENDAR"
       ],
       "depends_on": [
         "TRACK-02",
@@ -1843,7 +1844,8 @@
         "ABS_PATIENT_EXPERIENCES_2024_25",
         "QLD_SCHOOL_PRIMARY_CARE",
         "PC_ROGS_PHARMACY",
-        "PBS_APPROVALS_2025"
+        "PBS_APPROVALS_2025",
+        "HWD_GP_CALENDAR"
       ],
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",

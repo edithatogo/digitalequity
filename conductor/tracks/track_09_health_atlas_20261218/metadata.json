@@ -28,7 +28,8 @@
     "ABS_PATIENT_EXPERIENCES_2024_25",
     "QLD_SCHOOL_PRIMARY_CARE",
     "PC_ROGS_PHARMACY",
-    "PBS_APPROVALS_2025"
+    "PBS_APPROVALS_2025",
+    "HWD_GP_CALENDAR"
   ],
   "follow_on_ids": [
     "T02: GP/pharmacy/urgent care and workforce",

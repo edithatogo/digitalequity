@@ -1,6 +1,6 @@
 # Source register
 
-**125 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+**126 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
 
 Historical qualifications and acquisition totals keep their original scope.
 The [19 December review](#public-source-checks-on-19-december-2026)
@@ -1737,3 +1737,13 @@ The four planned layers lack a completed-visit field. Their object IDs
 cannot identify the September test frame. The publisher identifies
 CC BY 4.0 and separate third-party caveats. The check uses metadata
 and counts. It excludes geometry.
+
+## HWD_GP_CALENDAR — General practice headcounts
+
+[Calendar workbook](https://hwd.health.gov.au/resources/data/dataset-gp-calendar-years-2020-to-2025.xlsx)
+· [Cross-publication check](./verification/track-09-20261219/headcount/verification.json)
+
+The national 2024 value agrees with the Report on Government Services.
+The sources share Medicare data and differ in the treatment of territory
+and multiple-state records. The one-person difference remains unresolved.
+Only the check results are retained. No workforce estimates are released.

@@ -2796,12 +2796,14 @@
           "slices": [
             "TRACK-09-PR-3"
           ],
-          "use": "Check GP rate intervals against their matching population edition.",
-          "limitations": "Retain the regional and state denominators separately. FTE does not measure appointments.",
+          "use": "Check GP rate intervals against their matching population edition. Reconcile RoGS Tables 10A.8, 10A.20 and 10A.21 across releases and formats.",
+          "limitations": "Retain the regional and state denominators separately. FTE does not measure appointments. No correction for the one-person 2024 difference.",
           "evidence_sha256": {
             "verification/track-09-20261219/rogs-lock.json": "0b1188bee93aa2a949700ee5fc8b871a2ff05b19911062c5829c722884ef4e6c",
             "verification/track-09-20261219/rogs-review.json": "e1a8b0117933e6f1c04a0b3a7f2f2194e0f3a0daba6dee12d8939c8b02db0d7d",
-            "verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111"
+            "verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111",
+            "verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+            "verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419"
           },
           "authorises_release": false
         }
@@ -3428,6 +3430,40 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "HWD_GP_CALENDAR",
+      "title": "GP calendar year workforce publication",
+      "url": "https://hwd.health.gov.au/resources/data/dataset-gp-calendar-years-2020-to-2025.xlsx",
+      "access": "Official public release reviewed locally",
+      "license": "HWD personal or internal reference to unaltered material. Separate PC and third-party terms. No redistribution.",
+      "cadence": "Calendar years 2020 to 2025",
+      "spatial_unit": "National and jurisdiction summaries of GP service location",
+      "limitations": "Shared Medicare lineage and differing territory conventions preclude repairing the 2024 state partition or inferring capacity.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Test 2024 national agreement and distinguish single-state and multi-state reporting from RoGS geography.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Test 2024 national agreement and distinguish single-state and multi-state reporting from RoGS geography.",
+          "limitations": "Shared Medicare lineage and differing territory conventions preclude repairing the 2024 state partition or inferring capacity.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
+            "verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -3843,7 +3879,8 @@
         "ABS_PATIENT_EXPERIENCES_2024_25",
         "QLD_SCHOOL_PRIMARY_CARE",
         "PC_ROGS_PHARMACY",
-        "PBS_APPROVALS_2025"
+        "PBS_APPROVALS_2025",
+        "HWD_GP_CALENDAR"
       ],
       "TRACK-11": [
         "SRC-G06-AIHW-PPH",
@@ -3891,7 +3928,8 @@
       "PC_ROGS_PHARMACY",
       "PBS_APPROVALS_2025",
       "RTR_MOBILE_AGGREGATES",
-      "AUDIT_PLANNED_ROADS"
+      "AUDIT_PLANNED_ROADS",
+      "HWD_GP_CALENDAR"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

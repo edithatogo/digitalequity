@@ -48,7 +48,7 @@ CONTINUATION_TESTS = (
     "test_dea_water.py", "test_calibration_protocol.py", "test_intervention_windows.py",
     "test_operating_observations.py", "test_pph_feasibility.py",
     "test_mobile_audit.py", "test_medicare_ucc.py",
-    "test_pharmacy_approvals.py", "test_mbsp_identity_review.py",
+    "test_pharmacy_approvals.py", "test_gp_headcount_review.py", "test_mbsp_identity_review.py",
     "test_health_irsd_overlap.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_abs_telehealth.py",
     "test_workforce_verification.py", "test_school_primary_care.py", "test_study_calendar.py",
     "test_jasper_water.py", "test_cairns_travel_sources.py", "test_public_area_snapshots.py",

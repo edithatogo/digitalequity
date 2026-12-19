@@ -30,6 +30,7 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `QLD_SCHOOL_PRIMARY_CARE`
 - `PC_ROGS_PHARMACY`
 - `PBS_APPROVALS_2025`
+- `HWD_GP_CALENDAR`
 
 ## Functional requirements
 

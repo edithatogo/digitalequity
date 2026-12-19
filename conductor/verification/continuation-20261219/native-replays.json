@@ -127,7 +127,9 @@
     "conductor/verification/track-13-20261219/mobile-pair/source-lock.json": "186d91c5b15ae854e31d057b0fd54a63495d118d8ea5bd02f007df63846e2787",
     "conductor/verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6",
     "conductor/verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f",
-    "conductor/verification/track-07-20261219/routes/sources.json": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57"
+    "conductor/verification/track-07-20261219/routes/sources.json": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57",
+    "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+    "conductor/verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419"
   },
   "separate_checks": {
     "schools": {
@@ -224,6 +226,34 @@
         }
       ],
       "decision": "The viewer describes the plan. The layer IDs, historical coverage date and ACCC reporting timetable do not identify survey visits or adjudicate individual cases."
+    },
+    "gp_headcounts": {
+      "receipt": "conductor/verification/track-09-20261219/headcount/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "3e873de0b1ebde3879050b52dccf4d09ade9d7bc2440db84c8b01c4e0ce97895",
+      "linux_sha256": "3e873de0b1ebde3879050b52dccf4d09ade9d7bc2440db84c8b01c4e0ce97895",
+      "sources_matched": 13,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T04:37:36.480048+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "4e316cc2452a0ae8a31e1e2b83c82eb860b59148",
+          "integrated_revision": "a12cee5986ac9bd386d748c01b749c3f125e36a7",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "01b464737a33fd3e7c698f279f42ea266b590862",
+          "integrated_revision": "23624f106ac7f583b8f963b3439edf86e2a048ed",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "33d2bb6bf68f1050a63045cb1e9bebd6d1896fd9",
+          "integrated_revision": "4c39749d8cf610c99f6522b681939b499af56717",
+          "identical_changed_files": 1
+        }
+      ],
+      "independent_reader": "Checked workbook XML and relationships without Excel or openpyxl. Reconciled Table 10A.8 M5:U5 to CSV line 1172 including blank Other, National - Providers F11 and eight HWD F12 single-state cells. No formula or cached substitution at these positions.",
+      "decision": "The 2024 national count agrees across releases. The two state conventions and discrepancies differ. Neither spreadsheet provides an independent correction or verifies clinical capacity."
     }
   },
   "additional_review_utc": "2026-12-19T04:16:33.433497+00:00",

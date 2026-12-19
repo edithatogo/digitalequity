@@ -117,3 +117,14 @@ Keep open for durable premises identifiers, service dates, capability, other fac
   release flag at the same file length.
 - [!] None of the six facility checks establishes an operating premises
   inventory or service capacity. PR-3 remains open.
+
+### GP headcount review on 19 December 2026
+
+- [x] Match all 279 [workbook and CSV cells](../../verification/track-09-20261219/headcount/verification.json)
+  and 135 overlapping values from 2019 to 2023. Recheck the key cells
+  directly in XML. Nine tests and the replay passed on both platforms.
+- [x] Compare the 2024 national value with Health Workforce Data.
+  The state conventions and differences diverge. The national sources
+  share Medicare data and provide no independent adjustment.
+- [!] Keep the single-person difference unresolved in PR-3. No provider
+  allocation, staffing, appointment capacity or service estimate follows.

@@ -143,7 +143,7 @@ class PublicReceiptTests(unittest.TestCase):
         ledger = json.loads((root / "continuation-20261219/native-replays.json").read_bytes())
         entries = ledger["additional_reviews"]
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
-                                        "mobile_aggregates", "audit_roads"})
+                                        "mobile_aggregates", "audit_roads", "gp_headcounts"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -151,6 +151,16 @@ class PublicReceiptTests(unittest.TestCase):
                 source = json.loads((BASE.parent / entry["receipt"]).read_bytes())
                 self.check_files(BASE.parent, source["code_sha256"] | entry["integrated_dependencies"])
                 documents[key] = source
+        gp = documents["gp_headcounts"]
+        for platform in ("macos_sha256", "linux_sha256"):
+            self.assertEqual(entries["gp_headcounts"][platform], gp["fresh_outputs_sha256"])
+        checks = gp["checks"]
+        self.assertEqual((checks["cross_format_cells"], checks["matching_cells_2019_2023"]), (279, 135))
+        self.assertIs(checks["national_2024_agrees"], True)
+        self.assertEqual(checks["reconciliation"], "hold_unreconciled")
+        for key in ("independent_evidence", "geographic_partition_explained",
+                    "source_admitted", "numeric_export", "release_authorised"):
+            self.assertIs(checks[key], False)
         audit = documents["audit_roads"]
         self.assertEqual(entries["audit_roads"]["linux_sha256"], audit["output_sha256"])
         self.assertEqual(entries["audit_roads"]["macos_sha256"], audit["output_sha256"])
