@@ -69,3 +69,32 @@ percentage is unchanged by a path correction. No native-platform, model,
 causal, source-data or scientific qualification follows from software coverage.
 Rollback is an ordinary revert of this bounded configuration change, retaining
 the original and receiving observations.
+
+## Receiving validation, 19 December 2026
+
+All seven workflows on the reviewed [PR 47](https://github.com/edithatogo/digitalequity/pull/47)
+head succeeded. The job rollup contained 18 successes and 12 skips.
+The subsequent [main push](https://github.com/edithatogo/digitalequity/actions/runs/50421821915)
+generated the same LCOV bytes. The corrected provider reports now match
+all 38 measured paths directly. Of 28,227 distinct positions, 9,062
+were hit and 19,165 missed. There were no partials. The path correction
+changed no measured state. It left src/lib.rs unmeasured.
+
+The [receiving receipt](../../verification/continuation-20261219/receiving-codecov.json)
+binds the earlier and corrected reports, Git tree, uploaded artifact,
+separate LLVM summary and reviewed verifier. To reproduce locally, supply
+the exact retained ZIP, commit response and Rust response. Read the
+expected digests from the receipt independently of these files.
+
+```sh
+.venv/bin/python -I -B tools/coverage_reconciliation.py \
+  --revision "$REVISION" --artifact "$ZIP" --artifact-sha256 "$ZIP_SHA" \
+  --commit-report "$COMMIT_JSON" --commit-sha256 "$COMMIT_SHA" \
+  --rust-report "$RUST_JSON" --rust-sha256 "$RUST_SHA"
+```
+
+The provider request must use the singular flag parameter. The verifier
+rejects a substituted unfiltered response and impossible LCOV summaries.
+Nine regression cases passed after review at f9e9b29. This closes the
+coverage mapping check only. The patch status does not establish project
+coverage policy or scheduled execution with a new producer.

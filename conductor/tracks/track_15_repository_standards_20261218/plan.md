@@ -91,9 +91,11 @@ for all five event classes. The hosted result is recorded separately by CI.
 - [x] Implement the anchored Codecov prefix mapping, verify all 38 observed
   source/line mappings and unchanged-path controls, validate the exact provider
   configuration and pass the automation source contract and 59 tests.
-- [ ] Obtain independent review, pass the existing hosted gates and verify the
-  actual corrected receiving-main report before coverage acceptance. See the
-  [bounded correction record](./codecov-paths-20261218.md).
+- [x] Independently verify the corrected [receiving report](../../verification/continuation-20261219/receiving-codecov.json).
+  All 38 measured Rust paths and 28,227 line states match at de285f6.
+  [PR 47](https://github.com/edithatogo/digitalequity/pull/47) passed
+  seven head workflows. The [correction record](./codecov-paths-20261218.md)
+  separates job skips and the unmeasured source file.
 
 This remains part of TRACK-15-PR-5 and repository-standards issue #3. It does not
 complete distribution, scientific qualification or the other open Phase 4 gates.

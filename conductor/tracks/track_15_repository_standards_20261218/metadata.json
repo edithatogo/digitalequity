@@ -4,7 +4,7 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Repository standards and distribution automation",
   "repositories": [
     "."
@@ -37,7 +37,7 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Check receiving coverage and hosted maintenance, including the shared runtime exceptions recorded in docs/repository-maintenance.md. Native spatial qualification and non-Linux platforms remain separate.",
+    "Verify the newly pinned shared components on a receiving head and resolve outstanding health diagnostics independently of the verified Codecov mapping. Retain separate native qualification.",
     "Observe a natural scheduled run and verify effective required checks and community defaults."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
@@ -45,7 +45,7 @@
   "harness_delivery": "https://github.com/edithatogo/digitalequity/pull/41",
   "maintenance_profile": "conductor/cycle.json",
   "codecov_path_correction": {
-    "status": "in_progress",
+    "status": "completed",
     "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
     "work_package": "TRACK-15-PR-5",
     "record": "./codecov-paths-20261218.md",
@@ -58,8 +58,12 @@
     "configuration_validation": "Codecov stateless validator HTTP200 Valid",
     "focused_automation_tests_passed": 59,
     "native_measurement_workflows_thresholds_and_other_tracks_changed": false,
-    "hosted_receiving_acceptance": "pending",
-    "estate_acceptance_count_change": 0
+    "hosted_receiving_acceptance": "verified_for_measured_rust_paths_and_line_states",
+    "estate_acceptance_count_change": 0,
+    "receiving_main": "de285f668205f41033173e531672ba2e865532c0",
+    "receiving_run": 50421821915,
+    "receiving_paths_matching_git": 38,
+    "receiving_evidence": "verification/continuation-20261219/receiving-codecov.json"
   },
   "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json"
 }
