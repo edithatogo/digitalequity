@@ -445,10 +445,29 @@
         "TRACK-01",
         "TRACK-02",
         "TRACK-03",
-        "TRACK-04"
+        "TRACK-04",
+        "TRACK-07"
       ],
       "availability_status": "reference_only",
-      "qualification_evidence": "verification/track-00-source-availability.json"
+      "qualification_evidence": "verification/track-00-source-availability.json",
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-07"
+          ],
+          "slices": [
+            "TRACK-07-PR-3"
+          ],
+          "use": "Verify footnote 12 against the separately decoded Optus 2026 site rows and compare the corresponding 2025 report and inventory.",
+          "limitations": "The report and CSV use the same reporting system and do not validate each other independently. The model date does not establish measurement dates.",
+          "evidence_sha256": {
+            "verification/track-07-20261219/carrier-maps/qualification.json": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785"
+          },
+          "authorises_release": false,
+          "availability_status": "published_footnote_reviewed"
+        }
+      ]
     },
     {
       "id": "ACCC_MIR_DATA",
@@ -464,7 +483,8 @@
       "track_ids": [
         "TRACK-01",
         "TRACK-06",
-        "TRACK-08"
+        "TRACK-08",
+        "TRACK-07"
       ],
       "availability_status": "deferred_access_or_terms",
       "qualification_evidence": "verification/track-00-source-availability.json",
@@ -488,6 +508,24 @@
           "access": "Public catalogue, guide and 18 verified CSV files",
           "license": "ACCC site inventory catalogue CC BY 2.5 AU. Government point metadata CC BY 4.0. Keep attribution and third-party limits.",
           "availability_status": "technical_inventory_review"
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-07"
+          ],
+          "slices": [
+            "TRACK-07-PR-3"
+          ],
+          "use": "Inventory the 171 catalogue entries and screen two historical Optus 3G site releases and their four KMLs, January 2025 and 2026.",
+          "limitations": "The files predate the standard and do not establish a retail service, site links or the audit denominator. Grouped inner rings affect the older maps.",
+          "evidence_sha256": {
+            "verification/track-07-20261219/carrier-maps/sources.json": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a",
+            "verification/track-07-20261219/carrier-maps/qualification.json": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785"
+          },
+          "authorises_release": false,
+          "license": "ACCC catalogue CC BY 2.5 AU, retain attribution. OGC schema for reference only. No raw redistribution.",
+          "availability_status": "historical_map_screen_only"
         }
       ]
     },
@@ -3968,7 +4006,9 @@
         "RTR_MOBILE_AGGREGATES"
       ],
       "TRACK-07": [
-        "AUDIT_PLANNED_ROADS"
+        "AUDIT_PLANNED_ROADS",
+        "ACCC_MIR_DATA",
+        "ACCC_MIR"
       ]
     },
     "new_source_ids": [

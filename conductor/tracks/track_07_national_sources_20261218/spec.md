@@ -32,6 +32,8 @@ receipt. A catalogue entry alone is insufficient.
 - `ADII_2025`
 
 - `AUDIT_PLANNED_ROADS`
+- `ACCC_MIR_DATA`
+- `ACCC_MIR`
 
 ## Functional requirements
 

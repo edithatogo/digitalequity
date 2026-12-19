@@ -422,7 +422,9 @@
         "ABS_SEIFA_SA3_2021",
         "ABS_TERMS",
         "ADII_2025",
-        "AUDIT_PLANNED_ROADS"
+        "AUDIT_PLANNED_ROADS",
+        "ACCC_MIR_DATA",
+        "ACCC_MIR"
       ],
       "depends_on": [
         "TRACK-00",
@@ -1677,7 +1679,9 @@
         "ABS_SEIFA_SA3_2021",
         "ABS_TERMS",
         "ADII_2025",
-        "AUDIT_PLANNED_ROADS"
+        "AUDIT_PLANNED_ROADS",
+        "ACCC_MIR_DATA",
+        "ACCC_MIR"
       ],
       "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",

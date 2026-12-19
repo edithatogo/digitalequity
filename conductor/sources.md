@@ -689,6 +689,20 @@ The ACCC catalogue specifies CC BY 2.5 AU. Programme metadata specifies
 CC BY 4.0. This review covers site attributes. It provides no evidence
 of subscriber access and does not qualify a standardised coverage map.
 
+A separate [historical map review](./verification/track-07-20261219/carrier-maps/qualification.json)
+also checked two Optus site files and four maps. The ACCC
+[2025 report, note 20](https://www.accc.gov.au/system/files/Mobile%20Infrastructure%20Report%202025.pdf#page=22)
+and [2026 report, note 12](https://www.accc.gov.au/system/files/mobile-infrastructure-report-2026.pdf#page=22)
+agree with their respective January site inventories. They share the
+same reporting process. Counts of active 3G sites do not identify a
+retail service or a link between map labels and sites.
+
+The [nine inputs](./verification/track-07-20261219/carrier-maps/sources.json)
+include the [OGC KML schema](https://schemas.opengis.net/kml/2.2.0/ogckml22.xsd).
+A polygon can have many inner boundaries. Each boundary allows at most
+one linear ring. Both 2025 maps contain groups with several rings per
+boundary. No analytical geometry or service estimate was admitted.
+
 ## ACCC_2025_REST — DITRDCSA Mobile Coverages and Sites ACCC January 2025 REST service
 
 Primary source: [DITRDCSA Mobile Coverages and Sites ACCC January 2025 REST service](https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Coverages_and_Sites_ACCC/MapServer)

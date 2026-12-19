@@ -134,7 +134,9 @@
     "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb",
     "conductor/verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
     "conductor/verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
-    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
+    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+    "conductor/verification/track-07-20261219/carrier-maps/qualification.json": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785",
+    "conductor/verification/track-07-20261219/carrier-maps/sources.json": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a"
   },
   "separate_checks": {
     "schools": {
@@ -346,8 +348,19 @@
         }
       ],
       "decision": "No earlier qualifying dated inventory for these 17 sites. The first retail service dates remain unknown."
+    },
+    "carrier_maps": {
+      "receipt": "conductor/verification/track-07-20261219/carrier-maps/qualification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "9847c71760eebe36930b5bf6b8352bbfc0b6d76dcb7fc3560ba33a79746e8b76",
+      "linux_sha256": "9847c71760eebe36930b5bf6b8352bbfc0b6d76dcb7fc3560ba33a79746e8b76",
+      "sources_matched": 9,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T05:13:07.409565+00:00",
+      "decision": "The historical site frame cannot identify coverage classes or matched driving records.",
+      "tested_revision": "c6829e8745c3174baebc498ec99643b01f238815"
     }
   },
-  "additional_review_utc": "2026-12-19T05:04:39.308896+00:00",
-  "additional_tree_revision": "8a50c6b56bd37772f31f66e698056cfb5f7c73c7"
+  "additional_review_utc": "2026-12-19T05:13:07.418572+00:00",
+  "additional_tree_revision": "c6829e8745c3174baebc498ec99643b01f238815"
 }

@@ -211,3 +211,23 @@ remain unknown.
   Moderate and Basic maps. They do not establish an observed fourth class.
 - [!] PR-3 still needs permission and matched observation, road and
   prediction records. No absent tier or unsurveyed length is imputed.
+
+### Historical map editions on 19 December 2026
+
+- [x] Verify all 171 catalogue entries by type, including 115 combined
+  maps, 25 band archives and 29 site files. Keep the guide and letter
+  separate. Inspect two Optus site files and four 3G maps. The
+  [offline checks](../../verification/track-07-20261219/carrier-maps/qualification.json)
+  reproduced identical results on both platforms. All 27 changed,
+  missing or linked file checks failed as required.
+- [x] Test whether distinct legend counts identify sites. The two
+  2026 maps and site file all have 115 distinct values. For 2025,
+  the outdoor map has 224 and the external antenna map has 226,
+  against 158 site identifiers. No common key is established.
+- [x] Inspect each inner boundary. Reading only its first ring would
+  omit 15,335 rings outdoors and 25,703 for external antennas in
+  the 2025 files. The two 2026 files show no such grouping.
+  This check covers one schema rule. It cannot validate topology.
+- [!] Both January inventories predate the June 2026 mapping standard.
+  PR-3 still needs the audit's actual driving frame, exact comparison
+  editions and permission for a compatible carrier layer.

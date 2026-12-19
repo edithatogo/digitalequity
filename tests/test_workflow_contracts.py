@@ -47,6 +47,7 @@ class ContinuationContractTests(unittest.TestCase):
                       "coastal_support", "fnq_traffic", "bitre_support", "mobile_pair_support",
                       "cairns_travel_sources", "calibration_protocol", "intervention_windows", "mobile_audit_support",
                       "audit_route_inventory", "gp_headcount_review", "jasper_service_windows", "carrier_site_editions",
+                      "carrier_map_support",
                       "phidu_atlas", "school_primary_care", "rogs_gp", "abs_telehealth", "workforce_verification",
                       "operating_observations", "pph_feasibility",
                       "publication_readiness", "equity_join_audit", "continuation_registry"):

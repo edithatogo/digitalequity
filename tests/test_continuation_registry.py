@@ -144,7 +144,7 @@ class PublicReceiptTests(unittest.TestCase):
         entries = ledger["additional_reviews"]
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
                                         "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
-                                        "carrier_editions"})
+                                        "carrier_editions", "carrier_maps"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -156,6 +156,26 @@ class PublicReceiptTests(unittest.TestCase):
                 self.assertEqual(set(revisions), expected)
                 self.check_files(BASE.parent, bindings | revisions)
                 documents[key] = source
+        maps = documents["carrier_maps"]
+        for platform in ("macos_sha256", "linux_sha256"):
+            self.assertEqual(entries["carrier_maps"][platform], maps["output_sha256"])
+        audit = maps["technical_review"]
+        self.assertEqual((audit["catalogue_entries"]["resources"], audit["catalogue_entries"]["latest_year"]),
+                         (171, 2026))
+        for year, site_count, label_counts in (("2025", 158, (224, 226)), ("2026", 115, (115, 115))):
+            self.assertEqual(audit["site_frame"][year]["distinct_ids"], site_count)
+            suffix = "25.kml" if year == "2025" else ".kml"
+            for stem, count in zip(("outdoor", "external"), label_counts, strict=True):
+                layer = audit["map_structure"][stem + suffix]
+                self.assertEqual(layer["distinct_labels"], count)
+                self.assertEqual(layer["inner_boundaries"] + layer["rings_beyond_first"], layer["inner_rings"])
+                self.assertIsNone(layer["site_crosswalk"])
+                self.assertFalse(layer["geometry_admitted"])
+                self.assertFalse(layer["standard_tier"])
+        self.assertEqual(sum(x["rings_beyond_first"] for x in audit["map_structure"].values()), 41038)
+        for key in ("site_service", "label_identity_stable", "audit_comparator", "driven_road_denominator"):
+            self.assertIsNone(audit[key])
+        self.assertIs(audit["analytical_admission"], False)
         inventory = documents["carrier_editions"]
         record = entries["carrier_editions"]
         for platform in ("macos_sha256", "linux_sha256"):

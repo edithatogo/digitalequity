@@ -26,7 +26,9 @@
     "ABS_SEIFA_SA3_2021",
     "ABS_TERMS",
     "ADII_2025",
-    "AUDIT_PLANNED_ROADS"
+    "AUDIT_PLANNED_ROADS",
+    "ACCC_MIR_DATA",
+    "ACCC_MIR"
   ],
   "follow_on_ids": [
     "T00: national geography and complete population support",
@@ -49,7 +51,7 @@
   ],
   "remaining_work": [
     "Confirm file-specific use terms, road frame, date and category definitions, and the row-level prediction edition. Resolve contradictory prediction and feedback fields.",
-    "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts."
+    "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts. Neither January 2025 nor January 2026 qualifies. Do not infer a footprint crosswalk from the number of map labels."
   ],
   "verification_directory": "verification/continuation-20261218/sources/",
   "public_receipt": "verification/continuation-20261218/sources/track07-public-releases.json",
