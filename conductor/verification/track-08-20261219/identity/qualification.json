@@ -1,0 +1,191 @@
+{
+  "checked_utc": "2026-12-19T04:03:45.241564+00:00",
+  "status": "verified_review_only",
+  "TRACK_08_PR_2": "open",
+  "independent_integration_review": "pending",
+  "scientific_acceptance": false,
+  "source_revision": "063f38b4361f4d1cd07ce356095f78975e22d0d8",
+  "platform": "Darwin arm64",
+  "python": "3.15.1",
+  "pdftotext": "pdftotext version 26.12.0",
+  "ruff": "ruff 0.17.4",
+  "code_sha256": {
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
+    "tools/mbsp_identity_review.py": "de2b339eedde230a29d675d710d1f58023e1d229cc36f4342db575b09090ad2a",
+    "tests/test_mbsp_identity_review.py": "2650d2ff97bd3ba1e57b4fde1f2befd9430de54241addf928032fe791c473fd1"
+  },
+  "historical_timing_sha256": "d225f7079adc71ba946d8c6265b6d37cf844ae8cb16e9848266ff22a6b4419e6",
+  "departmental_terms_sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
+  "departmental_terms": "https://www.infrastructure.gov.au/copyright",
+  "commands": [
+    ".venv/bin/python -IBS tests/test_mbsp_identity_review.py",
+    ".venv/bin/python -IBS tests/test_mbsp_identity_review.py --sources \"$T\"",
+    ".venv/bin/python -IBS tools/mbsp_identity_review.py --offline --sources \"$T\" --rows \"$I/final-rows.json\"",
+    ".venv/bin/python -IB tools/mbsp_identity_review.py --offline --sources \"$T\" --rows \"$I/final-site-rows.json\"",
+    "ruff check --target-version py315 --no-cache tools/mbsp_identity_review.py tests/test_mbsp_identity_review.py",
+    "ruff format --check --target-version py315 --no-cache --line-length 108 tools/mbsp_identity_review.py tests/test_mbsp_identity_review.py"
+  ],
+  "fixtures_passed": 11,
+  "native_passed": 3,
+  "summary_and_rows_byte_identical": true,
+  "summary_sha256": "5e267d2b715456eb5c2b31254a78146742bbfce78d4e7698bbf0b79c05e1104f",
+  "cli_refusals": [
+    {
+      "case": "missing-offline",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "72505fc30fe5b414d87eff10b8965d6e2b33804e28c727adc65a7102fe732aa8"
+    },
+    {
+      "case": "overwrite",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "cd53897e5995cbfb2a473b84d89383116a94a9bd8fca3a2f6472cc552011e1de"
+    },
+    {
+      "case": "inside-repo",
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "7d0a087f616d9af30a3aa806ebe4333eb7cfaaca427f3d2b129153c1bd6e367e"
+    }
+  ],
+  "evidence": {
+    "scope": "identity_review_only",
+    "source_lock_sha256": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+    "prior_reconciliation_sha256": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "unresolved_reviewed": 13,
+    "dispositions": {
+      "corroborated_corridor_outside_selection": 1,
+      "exact_outside_selection": 1,
+      "different_round": 1,
+      "spatial_candidate_only": 1,
+      "parish_spelling_unresolved": 1,
+      "spelling_unresolved": 1,
+      "street_locality_corroborated": 1,
+      "carrier_disagreement": 2,
+      "two_places_combined": 1,
+      "historical_award_not_built": 2,
+      "airport_carrier_disagreement": 1
+    },
+    "original_round_4_queensland": 26,
+    "current_round_4_queensland": 21,
+    "source_upper_bounds_not_transferred": 10,
+    "reported_operation_conflicts": 1,
+    "prior_regional_matches": 17,
+    "prior_upper_bounds": 12,
+    "new_admitted_sites": 0,
+    "first_service_intervals": 0,
+    "controls": 0,
+    "effect": null,
+    "rows_sha256": "733902a1b90b7c077f8ba2b61a0f61953d574d341e0b5722d59f49ce48a4ca68"
+  },
+  "cross_checks": {
+    "raw_pdf_pages": {
+      "round4": [
+        3,
+        4
+      ],
+      "senate": [
+        315,
+        317,
+        321
+      ],
+      "tcica": [
+        57,
+        109
+      ],
+      "telstra2018": [
+        39,
+        40
+      ],
+      "burke": [
+        49
+      ],
+      "rcp": [
+        68
+      ]
+    },
+    "method": "Poppler -raw on the indicated physical pages and a state count across all six March award pages. The comparison uses the same decoder as the main read. No independent observation implied.",
+    "point_comparison": "Six direct Queensland locality point queries matched all local polygon hits, including the two nearby Cape Tribulation points. Same layer, another geometry implementation. Responses ordered by MBSP ID within prefixes MBSP, MBSP2, MBSPPL. Exact query uses each inventory feature x,y pair, not name matching.",
+    "point_query_template": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Boundaries/AdministrativeBoundaries/MapServer/2/query?geometry={x}%2C{y}&geometryType=esriGeometryPoint&inSR=4326&spatialRel=esriSpatialRelIntersects&outFields=objectid%2Clocality%2Cloc_code&returnGeometry=false&f=json",
+    "query_checks": [
+      {
+        "response_sha256": "a726a5a870369cf1562eed8c9de13bd4da1698fa2a555fda12b1aeeb23648023",
+        "bytes": 437,
+        "capture_utc": "2026-12-19T03:57:21Z"
+      },
+      {
+        "response_sha256": "9c06f63a4f6070b0aa01eda800adea53ffbdbd98face527dfbba95254de57f8d",
+        "bytes": 441,
+        "capture_utc": "2026-12-19T03:57:21Z"
+      },
+      {
+        "response_sha256": "8e8e5e5923de1f7e93f3782b83669099adf9644ed4a4e3539ed1ce7c652ac4e3",
+        "bytes": 436,
+        "capture_utc": "2026-12-19T03:57:21Z"
+      },
+      {
+        "response_sha256": "3366f53adc30e22af1a407345546ac887466c420aa4e9a5627429c522ff8b504",
+        "bytes": 443,
+        "capture_utc": "2026-12-19T03:57:22Z"
+      },
+      {
+        "response_sha256": "3366f53adc30e22af1a407345546ac887466c420aa4e9a5627429c522ff8b504",
+        "bytes": 443,
+        "capture_utc": "2026-12-19T03:57:22Z"
+      },
+      {
+        "response_sha256": "f613cf115184943e8a1628e08d8d89e3d5f52e7aaffbd07a0c5b5eeb1d742325",
+        "bytes": 435,
+        "capture_utc": "2026-12-19T03:57:22Z"
+      }
+    ]
+  },
+  "other_screened_references": [
+    {
+      "url": "https://websync.msc.qld.gov.au/development_applications/files/7/MCU170005%20-%20Delegated%20Report.pdf",
+      "captured_utc": "2026-12-19T03:52:20Z",
+      "sha256": "03a7c912b6015e8a0a14f6b4499a20979897302fb0a0729c668a73e0091c1651",
+      "response": 200,
+      "locator_and_scope": "Mareeba Shire delegated report, version 13 December 2017, pp. 1–2, 8, 10. Describes an initial signal gap and proposal. No first service day or proof of continuous absence."
+    },
+    {
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rtr2021-submission-no-356-qut-digital-media-research-centre-and-jcu-the-cairns-institute-redacted-pt-2.pdf",
+      "captured_utc": "2026-12-19T03:52:58Z",
+      "sha256": "8d50c69ed0d1da51c27e9c304960dc2d445d66180e8d6914f96b66e6bd8dae5c",
+      "response": 200,
+      "locator_and_scope": "Public 2021 review submission 356 part 2, PDF p. 10, Table 2. Funded Queensland project references, no operating dates."
+    },
+    {
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mbsp_government_priority_locations_-_accessible_word_version_17_may_0.pdf",
+      "captured_utc": "2026-12-19T03:52:19Z",
+      "sha256": "0a40fc765b2e09b74d882fadc48da6a72797c5e2343b27f723a7a4167a7a3f43",
+      "response": 200,
+      "locator_and_scope": "Commonwealth May 2017 priority list p. 2. Combined Daintree and Cape Tribulation naming, no service."
+    },
+    {
+      "url": "https://www.hpw.qld.gov.au/__data/assets/pdf_file/0017/4283/mobilecoveragelocationsrd4.pdf",
+      "captured_utc": "2026-12-19T03:51:13Z",
+      "sha256": null,
+      "response": 403,
+      "locator_and_scope": "Indexed Round 4 state grant IDs, p. 2. No retrieved source bytes, no ID assignment."
+    },
+    {
+      "url": "https://www.cairns.qld.gov.au/__data/assets/pdf_file/0010/239590/Clause-No-2_-Governance-Committee-21-March-2018.pdf",
+      "captured_utc": "2026-12-19T03:56:40Z",
+      "sha256": null,
+      "response": 403,
+      "locator_and_scope": "Goldsborough Valley Phone Tower council agenda. No retrieved edition."
+    },
+    {
+      "url": "https://www.optus.com.au/connected/work-education/optus-yarrabah-festival-2026",
+      "captured_utc": "2026-12-19T03:55:54Z",
+      "sha256": null,
+      "response": 403,
+      "locator_and_scope": "Optus Yarrabah article. No retrieved edition."
+    }
+  ]
+}
