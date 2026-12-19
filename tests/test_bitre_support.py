@@ -1,23 +1,36 @@
 # SPDX-License-Identifier: Apache-2.0
 """Synthetic support, leakage and refusal checks for BITRE segment summaries."""
 
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bitre_support as bs
 
 
 def observation(oid=1, parent=7, speed=41, area="Cairns", dim="hour", period="08", **fields):
-    return dict(objectid=oid, osm_id=parent, med_speed=speed, segment_length=1,
-                state_name_2021="Queensland", lga_name_2022=area, type="primary",
-                name="Example", **{dim: period}) | fields
+    return (
+        dict(
+            objectid=oid,
+            osm_id=parent,
+            med_speed=speed,
+            segment_length=1,
+            state_name_2021="Queensland",
+            lga_name_2022=area,
+            type="primary",
+            name="Example",
+            **{dim: period},
+        )
+        | fields
+    )
 
 
 def profile(dim, parent, speed):
-    return [observation(oid=parent*100+i, parent=parent, speed=speed+i, dim=dim, period=t)
-            for i, t in enumerate(bs.PERIODS[dim])]
+    return [
+        observation(oid=parent * 100 + i, parent=parent, speed=speed + i, dim=dim, period=t)
+        for i, t in enumerate(bs.PERIODS[dim])
+    ]
 
 
 def month(**options):
@@ -42,8 +55,12 @@ class SupportTests(unittest.TestCase):
         self.assertFalse(out["eligible_for_calibration"])
 
     def test_fragment_missing_disagreement_zero_and_null_are_distinct(self):
-        hr = [observation(), observation(oid=2, area="Mareeba", speed=20),
-              observation(oid=3, parent=8, speed=0), observation(oid=4, parent=9, speed=None)]
+        hr = [
+            observation(),
+            observation(oid=2, area="Mareeba", speed=20),
+            observation(oid=3, parent=8, speed=0),
+            observation(oid=4, parent=9, speed=None),
+        ]
         out = bs.audit(hr, [month()])
         self.assertEqual(out["hour"]["conflicting_parent_bins"], 1)
         self.assertEqual(out["hour"]["null_parent_bins"], 1)
@@ -68,41 +85,60 @@ class SupportTests(unittest.TestCase):
         self.assertIsNone(out["independent_vehicles"])
 
     def test_decimal_support_retains_published_speed_precision(self):
-        hr = [x | dict(med_speed=40.1) for x in profile("hour", 4, 40)]
+        hr = [x | {"med_speed": 40.1} for x in profile("hour", 4, 40)]
         hr[-1]["med_speed"] = 60.3
         report = bs.audit(hr, [month()])
         self.assertEqual(report["hour"]["median_within_parent_span_kmh"], 20.2)
 
     def test_refuse_identity_drift_or_repeated_keys(self):
         x = observation()
-        for rows in ([x, x], [x, x | dict(objectid=2)], [x, x | dict(osm_id=8)]):
+        for rows in ([x, x], [x, x | {"objectid": 2}], [x, x | {"osm_id": 8}]):
             with self.assertRaises(ValueError):
                 bs.audit(rows, [month()])
-        for attr in (dict(name="Other"), dict(segment_length=2), dict(type="trunk")):
+        for attr in ({"name": "Other"}, {"segment_length": 2}, {"type": "trunk"}):
             with self.assertRaises(ValueError):
                 bs.audit([x], [month(**attr)])
 
     def test_refuse_malformed_unaligned_support(self):
-        for field, bad in (("hour", "24"), ("hour", "8"), ("osm_id", 1.1), ("osm_id", False),
-                           ("segment_length", 0), ("segment_length", True), ("med_speed", -1),
-                           ("med_speed", float("nan")), ("med_speed", True), ("objectid", 0),
-                           ("type", "service"), ("state_name_2021", "Other"), ("lga_name_2022", "")):
+        for field, bad in (
+            ("hour", "24"),
+            ("hour", "8"),
+            ("osm_id", 1.1),
+            ("osm_id", False),
+            ("segment_length", 0),
+            ("segment_length", True),
+            ("med_speed", -1),
+            ("med_speed", float("nan")),
+            ("med_speed", True),
+            ("objectid", 0),
+            ("type", "service"),
+            ("state_name_2021", "Other"),
+            ("lga_name_2022", ""),
+        ):
             with self.subTest(field=field), self.assertRaises(ValueError):
                 bs.audit([observation() | {field: bad}], [month()])
         with self.assertRaises(ValueError):
-            bs.audit([observation()], [month() | dict(month="Unknown")])
+            bs.audit([observation()], [month() | {"month": "Unknown"}])
         with self.assertRaises(ValueError):
             bs.audit([], [month()])
 
     def test_page_id_manifest_and_transfer_flags(self):
         rows = [observation(), observation(oid=2, parent=9)]
-        page = dict(exceededTransferLimit=False, objectIdFieldName="objectid",
-                    features=[dict(attributes=r) for r in rows])
+        page = {
+            "exceededTransferLimit": False,
+            "objectIdFieldName": "objectid",
+            "features": [{"attributes": r} for r in rows],
+        }
         self.assertEqual(bs.collect([2, 1], [page]), rows)
-        for ids, pages in (([1, 1], [page]), ([1], [page]), ([1, 2], [page, page]),
-                           ([1, 2], [page | dict(exceededTransferLimit=True)]),
-                           ([1, 2, 3], [page]), ([True, 2], [page]),
-                           ([1, 2], [page | dict(features=page["features"][::-1])])):
+        for ids, pages in (
+            ([1, 1], [page]),
+            ([1], [page]),
+            ([1, 2], [page, page]),
+            ([1, 2], [page | {"exceededTransferLimit": True}]),
+            ([1, 2, 3], [page]),
+            ([True, 2], [page]),
+            ([1, 2], [page | {"features": page["features"][::-1]}]),
+        ):
             with self.assertRaises(ValueError):
                 bs.collect(ids, pages)
 

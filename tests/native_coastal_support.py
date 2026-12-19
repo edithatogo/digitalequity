@@ -4,9 +4,9 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
 import rasterio
@@ -31,20 +31,32 @@ class CoastalReplay(unittest.TestCase):
                 for feature in page["features"]:
                     # GDAL's scanline fill accepts a list of rings with even-odd
                     # parity. These are temporary masks, never geometry exports.
-                    polygons[k].append(dict(type="Polygon", coordinates=feature["geometry"]["rings"]))
+                    polygons[k].append({"type": "Polygon", "coordinates": feature["geometry"]["rings"]})
             self.assertEqual(len(polygons[k]), count)
         with rasterio.Env(PROJ_NETWORK="OFF", GDAL_NUM_THREADS="1"):
             for columns, rows in ((80, 100), (40, 50)):
                 transform = rasterio.transform.from_bounds(145.65, -17.05, 145.85, -16.8, columns, rows)
-                masks = [rasterize(polygons[k], out_shape=(rows, columns), transform=transform,
-                                   dtype="uint8", all_touched=False, skip_invalid=False) for k in (11, 12)]
-                codes = np.flipud(masks[0] + 2*masks[1])
+                masks = [
+                    rasterize(
+                        polygons[k],
+                        out_shape=(rows, columns),
+                        transform=transform,
+                        dtype="uint8",
+                        all_touched=False,
+                        skip_invalid=False,
+                    )
+                    for k in (11, 12)
+                ]
+                codes = np.flipud(masks[0] + 2 * masks[1])
                 evidence = result["support"][str(columns)]
                 self.assertEqual(evidence["boundary"], 0)
-                self.assertEqual(hashlib.sha256(codes.tobytes()).hexdigest(),
-                                 evidence["south_to_north_sha256"])
-                self.assertEqual(np.bincount(codes.ravel(), minlength=4).tolist(),
-                                 [evidence[k] for k in ("neither", "high_only", "medium_only", "both")])
+                self.assertEqual(
+                    hashlib.sha256(codes.tobytes()).hexdigest(), evidence["south_to_north_sha256"]
+                )
+                self.assertEqual(
+                    np.bincount(codes.ravel(), minlength=4).tolist(),
+                    [evidence[k] for k in ("neither", "high_only", "medium_only", "both")],
+                )
 
 
 if __name__ == "__main__":

@@ -7,15 +7,15 @@ trips, event traffic or the population of the road section's host area.
 
 import argparse
 import calendar
+import json
+import re
+import sys
 from collections import Counter, defaultdict
 from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from decimal import Decimal
 from io import BytesIO
-import json
 from pathlib import Path
-import re
-import sys
 from zipfile import BadZipFile
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -30,9 +30,21 @@ YEARS = (2023, 2024, 2025)
 BOTH = "BOTH DIRECTIONS"
 WITH = "WITH GAZETTAL"
 AGAINST = "AGAINST GAZETTAL"
-FIELDS = ("TRAFFIC_YEAR", "COLLECTION_YEAR", "ROAD_SECTION_ID", "ROAD_NAME", "SITE_ID",
-          "SITE_TYPE", "SITE_THROUGH_DISTANCE", "SEG_START_THROUGH_DISTANCE",
-          "SEG_END_THROUGH_DISTANCE", "DISTRICT_ID", "DISTRICT_NAME", "TRAVEL_DIRECTION", "AADT")
+FIELDS = (
+    "TRAFFIC_YEAR",
+    "COLLECTION_YEAR",
+    "ROAD_SECTION_ID",
+    "ROAD_NAME",
+    "SITE_ID",
+    "SITE_TYPE",
+    "SITE_THROUGH_DISTANCE",
+    "SEG_START_THROUGH_DISTANCE",
+    "SEG_END_THROUGH_DISTANCE",
+    "DISTRICT_ID",
+    "DISTRICT_NAME",
+    "TRAVEL_DIRECTION",
+    "AADT",
+)
 
 
 def metres(km):
@@ -47,23 +59,37 @@ def metres(km):
 def segments(rows, year):
     groups = defaultdict(dict)
     for row in rows:
-        if (type(row["TRAFFIC_YEAR"]) is not int or row["TRAFFIC_YEAR"] != year
-                or type(row["COLLECTION_YEAR"]) is not int
-                or not 1900 <= row["COLLECTION_YEAR"] <= year
-                or row["DISTRICT_ID"] != 403 or row["DISTRICT_NAME"] != "Far North"
-                or type(row["SITE_ID"]) is not int or row["SITE_ID"] <= 0
-                or row["SITE_TYPE"] not in ("P", "C")
-                or type(row["ROAD_SECTION_ID"]) not in (int, str)
-                or not re.fullmatch("[A-Z0-9]+", str(row["ROAD_SECTION_ID"]))
-                or not isinstance(row["ROAD_NAME"], str) or not row["ROAD_NAME"].strip()):
+        if (
+            type(row["TRAFFIC_YEAR"]) is not int
+            or row["TRAFFIC_YEAR"] != year
+            or type(row["COLLECTION_YEAR"]) is not int
+            or not 1900 <= row["COLLECTION_YEAR"] <= year
+            or row["DISTRICT_ID"] != 403
+            or row["DISTRICT_NAME"] != "Far North"
+            or type(row["SITE_ID"]) is not int
+            or row["SITE_ID"] <= 0
+            or row["SITE_TYPE"] not in ("P", "C")
+            or type(row["ROAD_SECTION_ID"]) not in (int, str)
+            or not re.fullmatch("[A-Z0-9]+", str(row["ROAD_SECTION_ID"]))
+            or not isinstance(row["ROAD_NAME"], str)
+            or not row["ROAD_NAME"].strip()
+        ):
             raise ValueError("invalid traffic estimate identity")
         start = metres(row["SEG_START_THROUGH_DISTANCE"])
         end = metres(row["SEG_END_THROUGH_DISTANCE"])
         site = metres(row["SITE_THROUGH_DISTANCE"])
         if start >= end or type(row["AADT"]) is not int or row["AADT"] < 0:
             raise ValueError("reversed segment or missing/invalid traffic")
-        key = (str(row["ROAD_SECTION_ID"]), start, end, row["SITE_ID"], site,
-               row["COLLECTION_YEAR"], row["ROAD_NAME"], row["SITE_TYPE"])
+        key = (
+            str(row["ROAD_SECTION_ID"]),
+            start,
+            end,
+            row["SITE_ID"],
+            site,
+            row["COLLECTION_YEAR"],
+            row["ROAD_NAME"],
+            row["SITE_TYPE"],
+        )
         direction = row["TRAVEL_DIRECTION"]
         if direction in groups[key] or direction not in (BOTH, WITH, AGAINST):
             raise ValueError("duplicate or invalid traffic direction")
@@ -77,10 +103,14 @@ def segments(rows, year):
 def total(values, year):
     length = sum(m for m, _ in values)
     traffic = sum(m * v for m, v in values)
-    return dict(segments=len(values), represented_metres=length,
-                estimated_vehicle_metres_per_day=traffic if length else None,
-                estimated_vehicle_metres_in_year=traffic * (366 if calendar.isleap(year) else 365)
-                if length else None)
+    return {
+        "segments": len(values),
+        "represented_metres": length,
+        "estimated_vehicle_metres_per_day": traffic if length else None,
+        "estimated_vehicle_metres_in_year": traffic * (366 if calendar.isleap(year) else 365)
+        if length
+        else None,
+    }
 
 
 def inspect_year(rows, year, cautions):
@@ -119,13 +149,26 @@ def inspect_year(rows, year, cautions):
                 screened.append(pair)
     if cautions - found:
         raise ValueError("unmatched publication caution")
-    return dict(traffic_year=year, direction_rows=len(rows), sections=len(roads),
-                distinct_sites=len(sites), internal_gap_metres=gaps,
-                nonzero_section_starts=nonzero, older_collection=old,
-                publication_caution=warnings, outside_segment=outside, reported_zero=zero,
-                all_published=total(full, year), same_year=total(fresh, year),
-                same_year_screened=total(screened, year), section_20A=total(section, year),
-                section_20A_name=names.get("20A"), observed_event_vehicle_km=None, crash_rate=None, service_disruption=None)
+    return {
+        "traffic_year": year,
+        "direction_rows": len(rows),
+        "sections": len(roads),
+        "distinct_sites": len(sites),
+        "internal_gap_metres": gaps,
+        "nonzero_section_starts": nonzero,
+        "older_collection": old,
+        "publication_caution": warnings,
+        "outside_segment": outside,
+        "reported_zero": zero,
+        "all_published": total(full, year),
+        "same_year": total(fresh, year),
+        "same_year_screened": total(screened, year),
+        "section_20A": total(section, year),
+        "section_20A_name": names.get("20A"),
+        "observed_event_vehicle_km": None,
+        "crash_rate": None,
+        "service_disruption": None,
+    }
 
 
 def district_rows(sheet):
@@ -137,8 +180,9 @@ def district_rows(sheet):
     selected = defaultdict(list)
     for source in values:
         row = dict(zip(FIELDS, (source[i] for i in indexes)))
-        if row["TRAFFIC_YEAR"] in YEARS and (row["DISTRICT_ID"] == 403 or
-                                               row["DISTRICT_NAME"] == "Far North"):
+        if row["TRAFFIC_YEAR"] in YEARS and (
+            row["DISTRICT_ID"] == 403 or row["DISTRICT_NAME"] == "Far North"
+        ):
             selected[row["TRAFFIC_YEAR"]].append(row)
     return selected
 
@@ -158,11 +202,17 @@ def publication_notes(sheet):
 
 def compare_editions(primary, secondary, year):
     """Compare all selected fields, accounting for repeated secondary keys."""
+
     def index(rows):
         groups = defaultdict(list)
         for r in rows:
-            key = (str(r["ROAD_SECTION_ID"]), r["SITE_ID"], metres(r["SEG_START_THROUGH_DISTANCE"]),
-                   metres(r["SEG_END_THROUGH_DISTANCE"]), r["TRAVEL_DIRECTION"])
+            key = (
+                str(r["ROAD_SECTION_ID"]),
+                r["SITE_ID"],
+                metres(r["SEG_START_THROUGH_DISTANCE"]),
+                metres(r["SEG_END_THROUGH_DISTANCE"]),
+                r["TRAVEL_DIRECTION"],
+            )
             if groups[key] and groups[key][0] != r:
                 raise ValueError("conflicting rows at the same direction key")
             groups[key].append(r)
@@ -182,12 +232,15 @@ def compare_editions(primary, secondary, year):
         keys = [(road, site, start, end, d) for d in (BOTH, WITH, AGAINST)]
         if all(a[k] == b.get(k) for k in keys):
             stable.append((end - start, traffic))
-    return dict(secondary_direction_rows=len(secondary),
-                extra_secondary_direction_rows=len(secondary) - len(b),
-                primary_only_direction_rows=len(a.keys() - b.keys()),
-                secondary_only_direction_rows=len(b.keys() - a.keys()),
-                conflicting_direction_rows=conflicts, changed_fields=dict(changes),
-                agreed_unique_segments=total(stable, year))
+    return {
+        "secondary_direction_rows": len(secondary),
+        "extra_secondary_direction_rows": len(secondary) - len(b),
+        "primary_only_direction_rows": len(a.keys() - b.keys()),
+        "secondary_only_direction_rows": len(b.keys() - a.keys()),
+        "conflicting_direction_rows": conflicts,
+        "changed_fields": dict(changes),
+        "agreed_unique_segments": total(stable, year),
+    }
 
 
 def notice_date(data, identifier):
@@ -195,10 +248,13 @@ def notice_date(data, identifier):
     if len(bodies) != 1:
         raise ValueError("expected exactly one news statement")
     article = strict_json(JsonSnapshot(bodies[0]))
-    if (article["@type"] != "NewsArticle" or article["mainEntityOfPage"] != "/statements/" + identifier
-            or article["publisher"]["name"] != "The State of Queensland"
-            or article["author"]["name"] != "The State of Queensland"
-            or "Captain Cook Highway" not in article["articleBody"]):
+    if (
+        article["@type"] != "NewsArticle"
+        or article["mainEntityOfPage"] != "/statements/" + identifier
+        or article["publisher"]["name"] != "The State of Queensland"
+        or article["author"]["name"] != "The State of Queensland"
+        or "Captain Cook Highway" not in article["articleBody"]
+    ):
         raise ValueError("unmatched State road statement")
     published = datetime.fromisoformat(article["datePublished"])
     if published.utcoffset() != timedelta(0):
@@ -208,30 +264,47 @@ def notice_date(data, identifier):
 
 def corridor(dates, names):
     """Manual abstractions of pinned, individually reviewed official statements."""
-    if (names != [ROAD_NAME] * len(YEARS) or dates != {
-            "99398": "2023-12-22", "99463": "2024-01-10", "99525": "2024-01-20"}):
+    if names != [ROAD_NAME] * len(YEARS) or dates != {
+        "99398": "2023-12-22",
+        "99463": "2024-01-10",
+        "99525": "2024-01-20",
+    }:
         raise ValueError("road identity or statement dates changed")
     reports = [
         ("99398", "reported_closed", "Buchan(s) Point to Oak Beach", 27),
         ("99463", "forecast_only", "Ellis Beach to Port Douglas", None),
         ("99525", "reported_reopened_with_controls", "Buchans Point to Oak Beach", None),
     ]
-    return dict(road_section="20A", support="historical named road only",
-                reports=[dict(id=k, published_aest=dates[k], status=status,
-                              named_limits=extent, reported_closed_km=km)
-                         for k, status, extent, km in reports],
-                onset=None, actual_reopening_time=None, duration_hours=None,
-                affected_segment_ids=None, lost_vehicle_km=None, network_outage=None)
+    return {
+        "road_section": "20A",
+        "support": "historical named road only",
+        "reports": [
+            {
+                "id": k,
+                "published_aest": dates[k],
+                "status": status,
+                "named_limits": extent,
+                "reported_closed_km": km,
+            }
+            for k, status, extent, km in reports
+        ],
+        "onset": None,
+        "actual_reopening_time": None,
+        "duration_hours": None,
+        "affected_segment_ids": None,
+        "lost_vehicle_km": None,
+        "network_outage": None,
+    }
 
 
 def replay(root):
+    _, entries = reviewed(root, "census", LOCK)
     from openpyxl import load_workbook
 
-    _, entries = reviewed(root, "census", LOCK)
-
     def book(role):
-        return load_workbook(BytesIO(snapshot(root, entries[role])), read_only=True,
-                             keep_links=False, data_only=False)
+        return load_workbook(
+            BytesIO(snapshot(root, entries[role])), read_only=True, keep_links=False, data_only=False
+        )
 
     with closing(book("series")) as source:
         by_year = district_rows(source["aadt_2015_2025"])
@@ -243,12 +316,17 @@ def replay(root):
     estimates = [inspect_year(by_year[y], y, notes[y]) for y in YEARS]
     _, notices = inventory(root, "notice", NOTICE_LOCK)
     dates = {n: notice_date(snapshot(root, notices[n]), n) for n in ("99398", "99463", "99525")}
-    return dict(scope="TMR district 403, published segments only", source_lock_sha256=LOCK,
-                notice_lock_sha256=NOTICE_LOCK,
-                named_road_reports=corridor(dates, [y["section_20A_name"] for y in estimates]),
-                annual_2025_cross_check=compare_editions(by_year[2025], check[2025], 2025),
-                estimates=estimates, observed_trips=None, complete_closure_history=None,
-                regional_denominator_complete=False)
+    return {
+        "scope": "TMR district 403, published segments only",
+        "source_lock_sha256": LOCK,
+        "notice_lock_sha256": NOTICE_LOCK,
+        "named_road_reports": corridor(dates, [y["section_20A_name"] for y in estimates]),
+        "annual_2025_cross_check": compare_editions(by_year[2025], check[2025], 2025),
+        "estimates": estimates,
+        "observed_trips": None,
+        "complete_closure_history": None,
+        "regional_denominator_complete": False,
+    }
 
 
 if __name__ == "__main__":

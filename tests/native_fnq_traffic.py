@@ -2,11 +2,11 @@
 """Opt-in OOXML cross-check using directional subtotals, independent of openpyxl."""
 
 import argparse
+import sys
+import unittest
 from collections import Counter
 from decimal import Decimal
 from pathlib import Path
-import sys
-import unittest
 from xml.etree import ElementTree as ET
 from zipfile import ZipFile
 
@@ -49,8 +49,11 @@ class CensusReplay(unittest.TestCase):
                 ends = [Decimal(row[index]).quantize(Decimal("0.001")) for index in ("I", "J")]
                 self.assertEqual([float(x) for x in ends], [float(row["I"]), float(row["J"])])
                 km = ends[1] - ends[0]
-                for scope, keep in (("all_published", True), ("same_year", row["B"] == row["A"]),
-                                    ("section_20A", row["C"] == "20A")):
+                for scope, keep in (
+                    ("all_published", True),
+                    ("same_year", row["B"] == row["A"]),
+                    ("section_20A", row["C"] == "20A"),
+                ):
                     if keep:
                         key = int(row["A"]), scope
                         length[key] += km
@@ -62,8 +65,10 @@ class CensusReplay(unittest.TestCase):
                 key = year, scope
                 self.assertEqual(length[key] * 500, item[scope]["represented_metres"])
                 self.assertEqual(vehicle_km[key] * 1000, item[scope]["estimated_vehicle_metres_per_day"])
-                self.assertEqual(vehicle_km[key] * (366000 if year == 2024 else 365000),
-                                 item[scope]["estimated_vehicle_metres_in_year"])
+                self.assertEqual(
+                    vehicle_km[key] * (366000 if year == 2024 else 365000),
+                    item[scope]["estimated_vehicle_metres_in_year"],
+                )
         with ZipFile(ROOT / "aadt_2025.xlsx") as book:
             for row in cells(book, 1):
                 if row.get("R") == "403" and row["A"] == "2025":

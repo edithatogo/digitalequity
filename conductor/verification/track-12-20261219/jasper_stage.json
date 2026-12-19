@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "checked_utc": "2026-12-19T03:01:22.068988+00:00",
+  "checked_utc": "2026-12-19T03:21:33.363909+00:00",
   "track_scope": "TRACK-12-PR-1 station-level hazard support",
   "acquisition": "Anonymous public HTTPS GET, separate from offline replay. No raw inputs in Git.",
   "command": ".venv/bin/python -IB tools/jasper_stage.py --offline --source-root \"$INPUTS\"",
@@ -12,10 +12,10 @@
   "code_sha256": {
     "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
     "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
-    "tools/qld_snapshots.py": "fda6c915ad9a5c81e27e9ac87824d074a855de53c5cd410c5cc80ea8600413e6",
-    "tools/jasper_stage.py": "b024066c733834a1d610f447472023a7b60896d64596ef0c4ceb625e10232e74",
-    "tests/test_jasper_stage.py": "caf45b3933c536d639beeafa0501607778ca2fb0885d1300df8d1470fd370489",
-    "tests/native_jasper_stage.py": "a97a952d6ce00221498fae6ba89a5df187311dd563e8cbf6e325a985d5a38c7b"
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/jasper_stage.py": "6517a12e3699441a48614a1c8a0ec421c36dc8e767e7730ebbc636d3aa343298",
+    "tests/test_jasper_stage.py": "12d56b182ec779540666e50b3417cfe6bde3bc3a05d3b7ca9a62890d260006c9",
+    "tests/native_jasper_stage.py": "60e2b781f74aa03acfee8ef3360bd187e50f93f883a22686b814e70e309b0630"
   },
   "tests": [
     {
@@ -29,7 +29,8 @@
   ],
   "review_and_fixes": [
     "Pinned the dates, quality rules and selection before archive parsing. The initial unit run failed on the missing implementation. The archive uses Deflate64, unsupported by Python zipfile and the host bsdtar. Read only reviewed members via Info-ZIP with size and CRC checks.",
-    "Fixed header handling in the independent test reader. Checked all 252 dates and their quality codes, matched maxima to raw point records for every supported six-day window under each rule. Both extractions share the archive decoder and source."
+    "Fixed header handling in the independent test reader. Checked all 252 dates and their quality codes, matched maxima to raw point records for every supported six-day window under each rule. Both extractions share the archive decoder and source.",
+    "Ruff 0.17.4 review followed by targeted unit and native checks. Output remained byte-identical."
   ],
   "evidence": {
     "days_per_station": 12,
@@ -68,176 +69,6 @@
       "60_estimate": 12,
       "255_blank_absent_from_codebook": 12
     },
-    "station_review": {
-      "108002A": {
-        "primary_qualified_days": [
-          0,
-          0
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": null
-      },
-      "108003A": {
-        "primary_qualified_days": [
-          6,
-          4
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": null
-      },
-      "108008A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 5519,
-        "allow_fair_change_mm": 5519
-      },
-      "109001A": {
-        "primary_qualified_days": [
-          0,
-          0
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": 6622
-      },
-      "110001D": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 13824,
-        "allow_fair_change_mm": 13824
-      },
-      "110002A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 10123,
-        "allow_fair_change_mm": 10123
-      },
-      "110003A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 3241,
-        "allow_fair_change_mm": 3241
-      },
-      "110011B": {
-        "primary_qualified_days": [
-          6,
-          4
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": null
-      },
-      "110018A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 3455,
-        "allow_fair_change_mm": 3455
-      },
-      "110019B": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 1388,
-        "allow_fair_change_mm": 1388
-      },
-      "110020A": {
-        "primary_qualified_days": [
-          6,
-          4
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": null
-      },
-      "110021A": {
-        "primary_qualified_days": [
-          0,
-          0
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": 7137
-      },
-      "110022A": {
-        "primary_qualified_days": [
-          0,
-          0
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": 4959
-      },
-      "110024A": {
-        "primary_qualified_days": [
-          0,
-          0
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": 948
-      },
-      "110025A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 2154,
-        "allow_fair_change_mm": 2154
-      },
-      "110026A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 1352,
-        "allow_fair_change_mm": 1352
-      },
-      "110104A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 3807,
-        "allow_fair_change_mm": 3807
-      },
-      "111005A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 6079,
-        "allow_fair_change_mm": 6079
-      },
-      "111007A": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 7202,
-        "allow_fair_change_mm": 7202
-      },
-      "111101D": {
-        "primary_qualified_days": [
-          6,
-          6
-        ],
-        "primary_change_mm": 6822,
-        "allow_fair_change_mm": 6822
-      },
-      "111105A": {
-        "primary_qualified_days": [
-          6,
-          0
-        ],
-        "primary_change_mm": null,
-        "allow_fair_change_mm": null
-      }
-    },
     "named_location_comparison": {
       "source": "https://www.bom.gov.au/qld/flood/brochures/barron/barron.shtml",
       "accessed": "2026-12-19",
@@ -266,11 +97,16 @@
         }
       },
       "disposition": "Peak dates agree at named locations. Heights and times differ. Gauge co-identity, datum and revision history are unresolved. Keep each source as published."
+    },
+    "exclusions_by_station": {
+      "fair_only": 4,
+      "estimated_days_present": 4,
+      "blank_both_windows": 1
     }
   },
   "limits": [
     "Stage differences compare heights at each individual gauge. They do not measure flood depth, validate a radar cell or establish any road, network, population or service consequence.",
-    "The captured open network roster omits closed gauges. Three prefixes plus 111 were retained as specified. No transformation of coordinates with unspecified datum, spatial interpolation, pooled height or dry-period assumption."
+    "The captured open network roster omits closed gauges. Prefixes 108 to 111 were retained as specified. No transformation of coordinates with unspecified datum, spatial interpolation, pooled height or dry-period assumption."
   ],
   "independent_review": "pending"
 }

@@ -31,9 +31,12 @@ def reviewed(root, name, digest):
     lock, by_id = inventory(root, name, digest)
     data = strict_json(JsonSnapshot(snapshot(root, by_id["catalogue"])))
     catalogue = data["result"]
-    if (data.get("success") is not True or catalogue["name"] != lock["dataset"]
-            or catalogue["license_id"] != "CC-BY-4.0"
-            or catalogue["license_url"] != "https://creativecommons.org/licenses/by/4.0/"):
+    if (
+        data.get("success") is not True
+        or catalogue["name"] != lock["dataset"]
+        or catalogue["license_id"] != "CC-BY-4.0"
+        or catalogue["license_url"] != "https://creativecommons.org/licenses/by/4.0/"
+    ):
         raise ValueError("unconfirmed Queensland Open Data release or licence")
     urls = [r["url"] for r in catalogue["resources"]]
     for role, entry in by_id.items():

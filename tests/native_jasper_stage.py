@@ -2,13 +2,13 @@
 """Opt-in raw archived stage check. Shares the host Deflate64 decoder only."""
 
 import argparse
-from collections import Counter
-from decimal import Decimal
 import hashlib
-from pathlib import Path
 import subprocess
 import sys
 import unittest
+from collections import Counter
+from decimal import Decimal
+from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import jasper_stage as js
@@ -24,16 +24,19 @@ class GaugeReplay(unittest.TestCase):
         self.assertTrue(inventory[0].startswith(b"STATION,STNAME,"))
         names = {x[:7].decode() for x in inventory[1:] if 108 <= int(x[:3]) <= 111}
         self.assertEqual(names, self.output["records"].keys())
-        windows = [[f"{d:02d}/{month}/2023".encode() for d in range(start, start+6)]
-                   for month, start in ((11, 11), (12, 13))]
+        windows = [
+            [f"{d:02d}/{month}/2023".encode() for d in range(start, start + 6)]
+            for month, start in ((11, 11), (12, 13))
+        ]
         targets = set(windows[0] + windows[1])
         quality = Counter()
         for name in names:
             daily, point = {}, {}
             for kind in ("dm", "ps"):
                 member = name.lower() + "." + kind + ".csv"
-                raw = subprocess.check_output(["/usr/bin/unzip", "-p", ROOT / "WRM_WM_SDVR_OPEN.zip",
-                                               member], env={}, timeout=45)
+                raw = subprocess.check_output(
+                    ["/usr/bin/unzip", "-p", ROOT / "WRM_WM_SDVR_OPEN.zip", member], env={}, timeout=45
+                )
                 self.assertEqual(self.output["member_sha256"][member], hashlib.sha256(raw).hexdigest())
                 for row in raw.splitlines():
                     if row[:10] not in targets:

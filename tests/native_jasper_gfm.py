@@ -4,9 +4,9 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import sys
 import unittest
+from pathlib import Path
 
 import numpy as np
 import pyproj
@@ -23,39 +23,53 @@ def centres():
     inverse = pyproj.Transformer.from_crs(projection, 4326, always_xy=True)
     west, south, east, north = 145.65, -17.05, 145.85, -16.8
     l, b, r, t = forward.transform_bounds(west, south, east, north, densify_pts=301)
-    x, y = np.meshgrid(10 + 20*np.arange(int(l//20)-3, int(r//20)+4),
-                       10 + 20*np.arange(int(t//20)+3, int(b//20)-4, -1))
+    x, y = np.meshgrid(
+        10 + 20 * np.arange(int(l // 20) - 3, int(r // 20) + 4),
+        10 + 20 * np.arange(int(t // 20) + 3, int(b // 20) - 4, -1),
+    )
     lon, lat = inverse.transform(x, y, errcheck=True)
     keep = (lon >= west) & (lon < east) & (lat >= south) & (lat < north)
-    return (8100000-y[keep])//20, (x[keep]-8400000)//20
+    return (8100000 - y[keep]) // 20, (x[keep] - 8400000) // 20
 
 
 def read_tiles(path, row, col):
     with tifffile.TiffFile(path) as image:
         page = image.pages[0]
         tags = page.geotiff_tags
-        required = dict(GTRasterTypeGeoKey=1, GeographicTypeGeoKey=4326,
-                        ProjCoordTransGeoKey=12, ProjLinearUnitsGeoKey=9001,
-                        ProjFalseEastingGeoKey=6988408.5356, ProjFalseNorthingGeoKey=7654884.53733,
-                        ProjCenterLongGeoKey=131.5, ProjCenterLatGeoKey=-19.5,
-                        ModelPixelScale=[20, 20, 0], ModelTiepoint=[0, 0, 0, 8400000, 8100000, 0])
-        if (any(tags[k] != v for k, v in required.items()) or page.nodata != 255
-                or page.shape != (15000, 15000) or page.tilelength != 512 or page.tilewidth != 512):
+        required = {
+            "GTRasterTypeGeoKey": 1,
+            "GeographicTypeGeoKey": 4326,
+            "ProjCoordTransGeoKey": 12,
+            "ProjLinearUnitsGeoKey": 9001,
+            "ProjFalseEastingGeoKey": 6988408.5356,
+            "ProjFalseNorthingGeoKey": 7654884.53733,
+            "ProjCenterLongGeoKey": 131.5,
+            "ProjCenterLatGeoKey": -19.5,
+            "ModelPixelScale": [20, 20, 0],
+            "ModelTiepoint": [0, 0, 0, 8400000, 8100000, 0],
+        }
+        if (
+            any(tags[k] != v for k, v in required.items())
+            or page.nodata != 255
+            or page.shape != (15000, 15000)
+            or page.tilelength != 512
+            or page.tilewidth != 512
+        ):
             raise ValueError("unexpected raw GeoTIFF support")
-        top, bottom = row.min()//512, row.max()//512
-        left, right = col.min()//512, col.max()//512
-        block = np.empty(((bottom-top+1)*512, (right-left+1)*512), dtype=np.uint8)
-        for i in range(top, bottom+1):
-            for j in range(left, right+1):
-                index = int(30*i+j)
+        top, bottom = row.min() // 512, row.max() // 512
+        left, right = col.min() // 512, col.max() // 512
+        block = np.empty(((bottom - top + 1) * 512, (right - left + 1) * 512), dtype=np.uint8)
+        for i in range(top, bottom + 1):
+            for j in range(left, right + 1):
+                index = int(30 * i + j)
                 image.filehandle.seek(page.dataoffsets[index])
                 raw = image.filehandle.read(page.databytecounts[index])
                 values, offset, _ = page.decode(raw, index)
-                if offset[2:4] != (512*i, 512*j):
+                if offset[2:4] != (512 * i, 512 * j):
                     raise ValueError("misplaced TIFF block")
-                y, x = 512*(i-top), 512*(j-left)
-                block[y:y+512, x:x+512] = values[0, :, :, 0]
-        return block[row-512*top, col-512*left]
+                y, x = 512 * (i - top), 512 * (j - left)
+                block[y : y + 512, x : x + 512] = values[0, :, :, 0]
+        return block[row - 512 * top, col - 512 * left]
 
 
 class RadarReplay(unittest.TestCase):
@@ -69,10 +83,18 @@ class RadarReplay(unittest.TestCase):
             catalogue = json.loads((ROOT / f"GFM-{tag}.json").read_text())
             self.assertEqual(len(catalogue["features"]), 3)
             for feature in catalogue["features"]:
-                layers = [read_tiles(ROOT / entry["href"].split("/")[-1], row, col)
-                          for entry in (feature["assets"][k] for k in (
-                              "ensemble_flood_extent", "exclusion_mask",
-                              "advisory_flags", "ensemble_likelihood"))]
+                layers = [
+                    read_tiles(ROOT / entry["href"].split("/")[-1], row, col)
+                    for entry in (
+                        feature["assets"][k]
+                        for k in (
+                            "ensemble_flood_extent",
+                            "exclusion_mask",
+                            "advisory_flags",
+                            "ensemble_likelihood",
+                        )
+                    )
+                ]
                 if np.all(layers[0] == 255):
                     self.assertTrue(all(np.all(a == 255) for a in layers))
                 else:
@@ -92,13 +114,16 @@ class RadarReplay(unittest.TestCase):
                 states[mask > 0] = 6
                 states[coded == 255] = 2
                 grids[tag] = states
-            encoded = grids["base"]*9 + grids["event"]
-            self.assertEqual(hashlib.sha256(encoded.tobytes()).hexdigest(),
-                             output["ordered_state_pairs_sha256"])
-            self.assertEqual(int(((grids["base"] < 2) & (grids["event"] < 2)).sum()),
-                             output["both_eligible"])
-            self.assertEqual(int(((grids["base"] == 0) & (grids["event"] == 1)).sum()),
-                             output["new_detections"])
+            encoded = grids["base"] * 9 + grids["event"]
+            self.assertEqual(
+                hashlib.sha256(encoded.tobytes()).hexdigest(), output["ordered_state_pairs_sha256"]
+            )
+            self.assertEqual(
+                int(((grids["base"] < 2) & (grids["event"] < 2)).sum()), output["both_eligible"]
+            )
+            self.assertEqual(
+                int(((grids["base"] == 0) & (grids["event"] == 1)).sum()), output["new_detections"]
+            )
 
 
 if __name__ == "__main__":
