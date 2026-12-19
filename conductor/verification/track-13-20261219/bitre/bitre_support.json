@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "checked_utc": "2026-12-19T03:21:33.373277+00:00",
+  "checked_utc": "2026-12-19T03:41:59.532157+00:00",
   "track_scope": "TRACK-13-PR-2 heavy-vehicle source qualification only",
   "acquisition": "Anonymous public HTTPS GET, separate from offline replay. No raw inputs in Git.",
   "command": ".venv/bin/python -IB tools/bitre_support.py --offline --source-root \"$INPUTS\"",
@@ -18,18 +18,21 @@
   },
   "tests": [
     {
-      "command": ".venv/bin/python -IB tests/test_bitre_support.py",
-      "passed": 7
+      "command": ".venv/bin/python -IBS tests/test_bitre_support.py",
+      "passed": 7,
+      "elapsed_seconds": 0.066
     },
     {
       "command": ".venv/bin/python -IB tests/native_bitre_support.py --source-root \"$INPUTS\"",
-      "passed": 1
+      "passed": 1,
+      "elapsed_seconds": 0.261
     }
   ],
   "review_and_fixes": [
     "The test module failed to import before implementation. A new decimal precision case exposed 20.199999999999996 for 60.3 minus 40.1. Use decimal differences on published speeds.",
     "Checked all nine pages against the two separate ID inventories and server group counts. Independent in-memory SQLite aggregation reproduced distinct parent counts, coverage, duplicate-fragment disposition and complete positive speed spans.",
-    "Ruff 0.17.4 review followed by targeted unit and native checks. Output remained byte-identical."
+    "Ruff 0.17.4 review followed by targeted unit and native checks. Output remained byte-identical.",
+    "Verified the excluded weekday queries separately against the retained ID inventory, four failed attribute pages and one limited control. No weekday rows were admitted. Replayed the admitted summaries and the SQLite cross-check offline."
   ],
   "evidence": {
     "period": "Calendar 2022",
@@ -96,12 +99,34 @@
     "weekday": {
       "support": "not admitted",
       "service": "https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer/1",
-      "reason": "3,949 IDs returned. Attribute queries including weekday returned service error 500, including the full field list. A small query without weekday succeeded. No bins or values inferred."
+      "reason": "3,949 IDs returned. Attribute queries including weekday returned service error 500, including the full field list. A small query without weekday succeeded. No bins or values inferred.",
+      "exclusion_receipt": {
+        "path": "weekday-exclusion.json",
+        "sha256": "a784ceb807ee71b91f744377bf4b7765666f27779a04b99aa2fd9d6d955dd911"
+      }
     }
   },
   "limits": [
     "The spatial selection includes intersecting linework with two LGA labels. It is not a municipal census or a clipped network. The service warns of small samples. Time convention and observation counts are unknown.",
     "One speed per matched OSM ID and period, retaining aggregate zeros. Rank spans only among complete positive profiles. Membership in both views precludes claiming an independent validation set. No fit, holdout, time savings, clinical or route-performance claim."
   ],
-  "independent_review": "pending"
+  "independent_review": "pending",
+  "previous_binding": {
+    "lane_revision": "4c431109364851652fb50ebcf286ed83ac6e1a49",
+    "integrated_revision": "0b77a874c1bad9677480e80a4e5fe0367c1ba416",
+    "receipt_sha256": "a3bd8b06ee2503c09aa3fa39c810b8bf34b4f68cdf758e19a784c60dff488142",
+    "checked_utc": "2026-12-19T03:21:33.373277+00:00",
+    "source_lock_sha256": "83b242a549ae539c3276856cac50fe0b7e159da937414b568b780fa9df30c574",
+    "output_sha256": "d28d4d6182221ad549bb6f0a5b2e52f04ebe8ed18ad58307eb97f8edcde6d316",
+    "code_sha256": {
+      "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+      "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+      "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+      "tools/bitre_support.py": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623",
+      "tests/test_bitre_support.py": "82a1d64fb1a110638c126d2053c868d80f96ab75acb235333ae17780600adaf1",
+      "tests/native_bitre_support.py": "6f577f20196bc3d1c5ea2768547be60ef0c486d07cee4dc9cb3c8e91f08b3a53"
+    },
+    "change": "Linked a separate exclusion record for the weekday service responses. The admitted hourly and monthly inventory, analytical code and result bytes are unchanged."
+  },
+  "replay_elapsed_seconds": 0.167
 }

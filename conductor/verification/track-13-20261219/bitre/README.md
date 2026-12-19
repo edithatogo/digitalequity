@@ -2,7 +2,7 @@
 Can 2022 heavy-vehicle speeds around Cairns validate individual journey times? The [BITRE feature service](https://spatial.infrastructure.gov.au/server/rest/services/Hosted/BITRE_Congestion_Median_Speed_WFL1/FeatureServer) supplies aggregate speeds. It lacks directed trips, departures, arrivals and independent vehicle counts. The [travel protocol](../../../../docs/calibration-protocol.md#reference-travel) therefore leaves calibration and validation scores unset.
 
 ## What the source supports
-The [hour map](https://spatial.infrastructure.gov.au/portal/home/item.html?id=5bb45df217f648d9bbf73fc4806e2204) and [month map](https://spatial.infrastructure.gov.au/portal/home/item.html?id=3492542e99b74337bf06c41acca4a6bd) identify the speed unit as km/h. Both summaries use 2022 telematics. The publisher warns that the sample is small. A separate [weekday map](https://spatial.infrastructure.gov.au/portal/home/item.html?id=843075bc51c54d57961a64072e683bd8) returned 3,949 IDs, but queries including the weekday field failed with service error 500. It contributes no observations here.
+The [hour map](https://spatial.infrastructure.gov.au/portal/home/item.html?id=5bb45df217f648d9bbf73fc4806e2204) and [month map](https://spatial.infrastructure.gov.au/portal/home/item.html?id=3492542e99b74337bf06c41acca4a6bd) identify the speed unit as km/h. Both summaries use 2022 telematics. The publisher warns that the sample is small. A separate [weekday map](https://spatial.infrastructure.gov.au/portal/home/item.html?id=843075bc51c54d57961a64072e683bd8) returned 3,949 IDs, but queries including the weekday field failed with service error 500. The [exclusion record](weekday-exclusion.json) pairs each retained request with its response fingerprint. The explicit field list and the wildcard failed at both offsets. The error number comes from ArcGIS. HTTP status was unavailable. A three-row query omitted weekday and changed other parameters, so it cannot establish the cause. No weekday observations entered the summaries.
 
 Both admitted views returned the same 608 OpenStreetMap IDs. One ID had fragments with two local government labels and agreeing speeds. Count each parent once per hour or month, record absent combinations separately and retain published zeros.
 
@@ -27,6 +27,14 @@ The [source inventory](bitre-lock.json) preserves both item configurations, prov
 .venv/bin/python -IB tests/test_bitre_support.py
 .venv/bin/python -IB tools/bitre_support.py --offline --source-root "$INPUTS"
 .venv/bin/python -IB tests/native_bitre_support.py --source-root "$INPUTS"
+```
+
+To check the excluded responses and request text separately, run the following from the same directory with `jq` and `shasum`. The 14 files include the base query, the ID response, four complete page requests, their four service errors, the small control response and three metadata files. The limited control URL was reconstructed. No full request text for that control was retained.
+
+```sh
+weekday=conductor/verification/track-13-20261219/bitre/weekday-exclusion.json
+jq -r '.. | objects | select(.bytes and .path and .sha256) | "\(.sha256)  \(.path)"' "$weekday" |
+  (cd "$INPUTS" && shasum -a 256 -c -)
 ```
 
 © Commonwealth of Australia (Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts) 2023. [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL 1.0](https://opendatacommons.org/licenses/odbl/1-0/). Local selection and summary by this project. Redistribution of underlying or derived databases remains unassessed.
