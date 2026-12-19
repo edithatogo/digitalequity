@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "sources": [
+    {
+      "id": "qra",
+      "path": "qra.pdf",
+      "url": "https://www.qra.qld.gov.au/sites/default/files/2025-02/2023-24_State_Recovery_and_Resilience_Plan.pdf",
+      "sha256": "800aab46f5826f01d8f425cad8013cbee0257d045d458d71b28c6127b0df89c5",
+      "bytes": 8636896,
+      "captured_utc": "2026-12-19T03:38:57.922042+00:00",
+      "attribution": "© The State of Queensland (Queensland Reconstruction Authority) June 2024",
+      "reference_period": "Jasper and associated flooding, December 2023. Document DOC/24/33617 version 1.0, June 2024. Page 2 marks it as a consultation draft.",
+      "native_support": "Queensland plan, event aggregates. No locations assigned to customers. Source licence on PDF page 2.",
+      "rights": {
+        "license": "CC BY 4.0 International, government text. Exclude imagery, marks and third-party material.",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "terms",
+      "path": "cc-by.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "bytes": 49542,
+      "captured_utc": "2026-12-19T03:38:58.150904+00:00",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 19 December 2026",
+      "native_support": "CC BY 4.0 International legal code. QRA declares this licence on p.2 and prints a legacy link.",
+      "rights": {
+        "license": "Public legal code for reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "duplicate_url": {
+    "url": "https://www.qra.qld.gov.au/sites/default/files/2024-08/PUBLISHED_2023-2024_State_Recovery_and_Resilience_Plan_10_July_2024.PDF",
+    "bytes": 8636896,
+    "sha256": "800aab46f5826f01d8f425cad8013cbee0257d045d458d71b28c6127b0df89c5",
+    "captured_utc": "2026-12-19T03:39:41.179978+00:00",
+    "support": "Identical PDF. Filename and web paths are not evidence of approval or different editions."
+  },
+  "calendar": {
+    "path": "conductor/verification/continuation-20261218/hazards/jasper/protocol.json",
+    "bytes": 1731,
+    "sha256": "18bd90fc69eeea9c568fb6ff674e16d883bf3e4db5a1c9fba70afe30f55dbf5e"
+  },
+  "boxes": {
+    "edition": [
+      2,
+      40,
+      525,
+      284,
+      622
+    ],
+    "rights": [
+      2,
+      40,
+      655,
+      284,
+      729
+    ],
+    "landfall": [
+      12,
+      40,
+      392,
+      290,
+      414
+    ],
+    "impact": [
+      12,
+      302,
+      231,
+      574,
+      274
+    ],
+    "households": [
+      21,
+      40,
+      201,
+      295,
+      222
+    ],
+    "mobile": [
+      21,
+      40,
+      271,
+      295,
+      292
+    ],
+    "panel_heading": [
+      24,
+      305,
+      78,
+      530,
+      96
+    ],
+    "homes": [
+      24,
+      338,
+      237,
+      534,
+      246
+    ],
+    "people": [
+      24,
+      338,
+      400,
+      540,
+      411
+    ],
+    "panel_date": [
+      24,
+      40,
+      779,
+      290,
+      788
+    ],
+    "stages": [
+      62,
+      324,
+      179,
+      560,
+      228
+    ],
+    "restoration": [
+      62,
+      324,
+      313,
+      555,
+      336
+    ]
+  },
+  "boxes_units": "One-based PDF page, left, top, right, bottom at 72 points per inch. Include word origins on top and left only for edges.",
+  "passages_sha256": "93e5950494c24b65318218fcd983a452ee1456fe261bc94487e0c08ca2bc06a2"
+}
