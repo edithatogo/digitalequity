@@ -2,7 +2,7 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 `edithatogo/repository-standards`. The reviewed producer candidate is pinned to
-[`8f8393bf8698680b9c4e30b8bbde81e670fdc201`](https://github.com/edithatogo/repository-standards/tree/8f8393bf8698680b9c4e30b8bbde81e670fdc201).
+[`4e7c6902ea77f276100630d0e9c446dea6fe396a`](https://github.com/edithatogo/repository-standards/tree/4e7c6902ea77f276100630d0e9c446dea6fe396a).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
@@ -80,7 +80,7 @@ continuation cursor or promise a complete historical inventory.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/8f8393bf8698680b9c4e30b8bbde81e670fdc201/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/4e7c6902ea77f276100630d0e9c446dea6fe396a/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
