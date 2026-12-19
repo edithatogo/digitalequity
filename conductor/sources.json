@@ -2971,9 +2971,11 @@
             "verification/track-09-20261219/rogs-review.json": "e1a8b0117933e6f1c04a0b3a7f2f2194e0f3a0daba6dee12d8939c8b02db0d7d",
             "verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111",
             "verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
-            "verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419"
+            "verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
+            "verification/track-09-20261219/headcount/allocation.json": "dbd164a16eac48b5ad431541832ba09ec6a6c8d64d5b9f48bb9d77d2d38f438a"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "supplement": "The eight-jurisdiction sum is lower. Duplication alone cannot produce that sign under full assignment to a common population. No attribution or correction."
         }
       ]
     },
@@ -3643,9 +3645,11 @@
           "limitations": "Shared Medicare lineage and differing territory conventions preclude repairing the 2024 state partition or inferring capacity.",
           "evidence_sha256": {
             "verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
-            "verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e"
+            "verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+            "verification/track-09-20261219/headcount/allocation.json": "dbd164a16eac48b5ad431541832ba09ec6a6c8d64d5b9f48bb9d77d2d38f438a"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "supplement": "The eight-jurisdiction sum is lower. Duplication alone cannot produce that sign under full assignment to a common population. No attribution or correction."
         }
       ]
     },

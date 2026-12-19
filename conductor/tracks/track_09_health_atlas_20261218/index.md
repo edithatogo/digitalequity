@@ -11,3 +11,4 @@
 - [Additional pharmacy checks](../../verification/track-09-20261219/pharmacy/verification.json)
 - [Medicare processing months](../../verification/track-09-20261219/mbs-modality/verification.json)
 - [Monthly enrolment comparison](../../verification/track-09-20261219/enrolment/verification.json)
+- [GP allocation check](../../verification/track-09-20261219/headcount/allocation.json)

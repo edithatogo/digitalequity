@@ -64,5 +64,6 @@
   "integration_review": "verification/continuation-20261219/evidence-review.json",
   "supplementary_review": "verification/continuation-20261219/native-replays.json",
   "school_review": "verification/track-09-20261219/schools/execution.json",
-  "pharmacy_review": "verification/track-09-20261219/pharmacy/verification.json"
+  "pharmacy_review": "verification/track-09-20261219/pharmacy/verification.json",
+  "gp_allocation_review": "verification/track-09-20261219/headcount/allocation.json"
 }

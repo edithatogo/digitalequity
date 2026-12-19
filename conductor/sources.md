@@ -2565,7 +2565,9 @@ and counts. It excludes geometry.
 
 The national 2024 value agrees with the Report on Government Services.
 The sources share Medicare data and differ in the treatment of territory
-and multiple-state records. The one-person difference remains unresolved.
+and multiple-state records. The jurisdiction sum is one below the national
+total. The [allocation check](./verification/track-09-20261219/headcount/allocation.json)
+rules out repeated counting alone if everyone is assigned at least once.
 Only the check results are retained. No workforce estimates are released.
 
 ## MTDG_WUJAL_SERIES — Wujal Wujal service observations

@@ -162,7 +162,10 @@ establish operating capacity.
 - [x] Compare the 2024 national value with Health Workforce Data.
   The state conventions and differences diverge. The national sources
   share Medicare data and provide no independent adjustment.
-- [!] Keep the single-person difference unresolved in PR-3. No provider
+- [x] Check the [sign of the difference](../../verification/track-09-20261219/headcount/allocation.json).
+  If all GPs enter at least one jurisdiction, extra assignments can only
+  raise the sum. The territory note concerns two later service tables.
+- [!] Keep the net difference of one unresolved in PR-3. No provider
   allocation, staffing, appointment capacity or service estimate follows.
 
 ### Joint Medicare dimensions on 19 December 2026

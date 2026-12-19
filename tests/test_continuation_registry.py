@@ -540,6 +540,33 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(record["selected_results"]["release_authorised"])
         self.assertRegex(record["selected_results"]["dispositions_sha256"], "^[a-f0-9]{64}$")
 
+    def test_gp_shortfall_cannot_be_explained_by_duplicate_assignments_alone(self):
+        from itertools import product
+
+        root = BASE / "verification/track-09-20261219/headcount"
+        review = json.loads((root / "allocation.json").read_bytes())
+        self.check_files(BASE.parent, review["input_sha256"])
+        self.assertEqual(review["national_minus_sum"], 1)
+        self.assertIs(review["duplicated_assignments_alone_sufficient"], False)
+        self.assertIsNone(review["identified_omissions"])
+        self.assertIsNone(review["assigned_territory"])
+        self.assertFalse(review["population_rate_permitted"])
+        self.assertFalse(review["methodological_independence"])
+        self.assertFalse(review["authorises_release"])
+        # Synthetic people. Count zero, one or two assignments each. Multiple
+        # omission patterns can share a signed residual of one.
+        cases = set()
+        for assignments in product(range(3), repeat=4):
+            missing = assignments.count(0)
+            repeated = sum(max(x - 1, 0) for x in assignments)
+            shortfall = len(assignments) - sum(assignments)
+            self.assertEqual(shortfall, missing - repeated)
+            if missing == 0:
+                self.assertLessEqual(shortfall, 0)
+            if shortfall == review["national_minus_sum"]:
+                cases.add((missing, repeated))
+        self.assertEqual(cases, {(1, 0), (2, 1)})
+
     def test_public_road_replay_withholds_operational_claims(self):
         path = BASE / "verification/track-12-20261219/road-window/verification.json"
         record = json.loads(path.read_bytes())

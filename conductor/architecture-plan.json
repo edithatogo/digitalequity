@@ -1865,8 +1865,8 @@
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
-      "verification": "verification/track-09-20261218/",
-      "acceptance_note": "Confirmed candidate releases for urgent care, GP workload, registrations, telehealth and school programmes. Capacity, premises and full workforce and service coverage remain incomplete.",
+      "verification": "verification/track-09-20261219/",
+      "acceptance_note": "Candidate facilities, workforce, school and service sources checked. The 2024 jurisdiction headcount sum falls short of the national figure by one. Duplicated assignments alone cannot explain this direction. The 96 enrolment keys give no validated service rate. Capacity, premises, allocation and suppression rules remain unresolved.",
       "supplementary_verification": "verification/track-09-20261219/"
     },
     {
