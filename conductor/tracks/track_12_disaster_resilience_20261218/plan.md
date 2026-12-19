@@ -187,3 +187,8 @@ retrieval returned 403.
   and five native checks each. Reject missing prior qualification.
 - [!] The two-date screen cannot establish affected residents, duration
   or connectivity. PR-2 and the empirical part of PR-3 remain blocked.
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Separate reported restoration from planned works and aggregate
+  reporting. Verify geographic and temporal coverage.

@@ -1,0 +1,26 @@
+{
+  "defined_utc": "2026-12-19T08:15:43Z",
+  "chronology": "After the network-wide diagnostics, date coverage and service label inventory were seen. Before tabulating the selected labels in these windows. This is a retrospective support check.",
+  "labels": [
+    "Cairns",
+    "Innisfail",
+    "Tully"
+  ],
+  "basis": "Cairns is the original test area. Use Innisfail and Tully as two nearby named service areas to test sensitivity to the label. No mapping from these names to ABS or road geography. These three labels are not a regional denominator.",
+  "windows": {
+    "prior": [
+      "2023-11-11",
+      "2023-11-16"
+    ],
+    "landfall": [
+      "2023-12-13",
+      "2023-12-18"
+    ],
+    "extended": [
+      "2023-12-13",
+      "2023-12-24"
+    ]
+  },
+  "basis_windows": "Calendar dates inclusive. The first two follow the existing restoration screen. The third extends through the supply milestone in section 5.3. It includes the landfall window. Do not add windows.",
+  "unit": "Event date in the exclusions schedule. Reconcile distinct identifiers and feeder entries separately. Check reported minutes against the product of displayed interruptions and duration as a diagnostic only. No summation across identifiers, attribution to Jasper, inference to telecoms, restoration clock or person-time."
+}

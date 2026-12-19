@@ -155,3 +155,8 @@ validated score.
 - [!] The constant-speed fixture cannot validate the routing engine.
   The public diary schema and heavy-vehicle profiles supplied no
   admissible reference journeys. PR-2 and PR-3 remain empirically blocked.
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Check whether public travel times include independent regional
+  observations and disjoint calibration and validation periods.

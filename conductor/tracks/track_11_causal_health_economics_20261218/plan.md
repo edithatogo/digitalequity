@@ -172,3 +172,8 @@ identification unresolved. No estimates or economic extrapolation.
 - [!] These are conditional counts under selected attribution rules.
   Even the eight fixed reports may reflect other equipment. No
   probability, exposure, comparison area or effect follows from them.
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Verify funding scope, timing and cost units before using
+  any amount as a health economics input.

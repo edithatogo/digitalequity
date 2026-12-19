@@ -233,3 +233,8 @@ remain unknown.
 - [!] Both January inventories predate the June 2026 mapping standard.
   PR-3 still needs the audit's actual driving frame, exact comparison
   editions and permission for a compatible carrier layer.
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Test independent route and carrier evidence against the drive
+  audit dates, permitted uses and denominator.

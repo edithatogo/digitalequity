@@ -237,3 +237,8 @@ scenario follows from this match.
 - [!] The later records cannot establish first use. Neither the
   reported signal nor a missing annual match identifies the asset
   carrying service in June 2019.
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Reconcile award history and commissioning against dated reports.
+  Test duplicate names and missing identities.

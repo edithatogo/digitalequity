@@ -228,3 +228,8 @@ operational settings changed.
   historical records. The fix in 11b45b8 cleared all six diagnostics.
   Three unrelated misspellings still failed the Linux check. See the
   [runtime record](../../verification/continuation-20261219/shared-runtime.json).
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Reproduce three outstanding producer cases and 22 diagnostics.
+  Verify caller identity, the model hold and receiving checks.

@@ -196,3 +196,8 @@ establish operating capacity.
   a link between the eligible-person count and the service denominator,
   consistent State attribution and the disclosure rules. Do not infer
   patient residence, provider location or a regional rate.
+
+## Public evidence and verification follow-up, 19 December 2026
+
+- [~] Check public workforce, facility and Medicare documentation for
+  consistent denominator and service geography.
