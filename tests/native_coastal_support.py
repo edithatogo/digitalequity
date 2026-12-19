@@ -3,9 +3,12 @@
 
 import argparse
 import hashlib
+import itertools
 import json
 import sys
 import unittest
+from collections import Counter
+from decimal import Decimal, localcontext
 from pathlib import Path
 
 import numpy as np
@@ -17,8 +20,40 @@ import coastal_support as cs
 
 
 class CoastalReplay(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.result = cs.replay(ROOT)
+
+    def test_all_frozen_ring_roles_and_isolated_contacts(self):
+        # Separate orientation formula and vertex frequencies, without using
+        # the producer's signed areas, integer scale or segment intersections.
+        with localcontext() as arithmetic:
+            arithmetic.prec = 52
+            for k, count, expected in ((11, 68, (178, 463, 312, 36)), (12, 3443, (3443, 229, 170, 61))):
+                shells = holes = touches = with_contacts = 0
+                ids = set()
+                for offset in range(0, count, 500):
+                    raw = (ROOT / f"coast-page-{k}-{offset}.json").read_bytes()
+                    for feature in json.loads(raw, parse_float=Decimal)["features"]:
+                        ids.add(feature["attributes"]["objectid"])
+                        seen = Counter()
+                        for ring in feature["geometry"]["rings"]:
+                            sign = sum((u - x) * (y + v) for (x, y), (u, v) in itertools.pairwise(ring))
+                            self.assertNotEqual(sign, 0)
+                            shells += sign > 0
+                            holes += sign < 0
+                            seen.update({tuple(p) for p in ring})
+                        touches += sum(n > 1 for n in seen.values())
+                        with_contacts += any(n > 1 for n in seen.values())
+                layer = self.result["layers"][str(k)]
+                self.assertEqual(len(ids), count)
+                self.assertEqual((shells, holes, touches, with_contacts), expected)
+                self.assertEqual(
+                    (layer["shells"], layer["holes"], layer["point_contacts"]), (shells, holes, touches)
+                )
+
     def test_gdal_centre_membership_and_service_spots(self):
-        result = cs.replay(ROOT)
+        result = self.result
         self.assertEqual(result["status"], "native_probe_support_only")
         polygons = {}
         for k, count in ((11, 68), (12, 3443)):

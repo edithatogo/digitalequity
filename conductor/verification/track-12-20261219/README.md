@@ -26,6 +26,8 @@ The [Queensland coastal service](https://spatial-gis.information.qld.gov.au/arcg
 
 The [map request page](https://www.qld.gov.au/environment/coasts-waterways/plans/hazards/request) describes at least 1% annual risk and a 0.8 m rise by 2100. Its high category starts above 1 m. The [hazard explanation](https://www.qld.gov.au/environment/coasts-waterways/plans/hazards/about) includes 1 m itself. Keep the supplied classes and the horizon. The feature responses do not establish individual probabilities or the exact edition relationship to the [catalogue](https://www.data.qld.gov.au/dataset/storm-tide-queensland-series).
 
+All 3,511 features passed the topology checks before sampling. The reader tests exact segment intersections, Esri ring orientation, nesting and whether touching rings disconnect an interior. It retained 482 isolated ring contacts across 97 features. A separate calculation confirmed the 3,621 exterior rings, 692 holes and contact counts. No feature needed repair or removal.
+
 Two readers agreed at 10,000 fixed probe centres. Eight server spot checks also agreed. The [probe counts](coastal_support.json) describe sampling support only. A centre outside both classes remains uncharacterised. [Input inventory](coast-lock.json).
 
 ## Road evidence

@@ -3,6 +3,7 @@
 
 import argparse
 import hashlib
+import itertools
 import json
 import sys
 from bisect import bisect_left, bisect_right
@@ -11,13 +12,12 @@ from decimal import Decimal
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import itertools
 
 from dea_water import JsonSnapshot
 from qld_snapshots import HERE, inventory, snapshot
 from source_readiness import strict_json
 
-LOCK = "b19d3a8ca8ff3c3386ee4a26724318b8a38a4ca82474d3b783387401f964a1f6"
+LOCK = "d47bb8b53e5f9467d67f5392d6d61b90fcd4e5f85e56deb6121bf7463573760f"
 SCALE = 10**15
 
 
@@ -53,21 +53,162 @@ def index(points):
     return sorted(by_y), by_y
 
 
-def probe(rings, grid):
-    """Even-odd interior across parts and holes with explicit edge hits."""
+def turn(a, b, p):
+    return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+
+
+def contact(a, b, c, d):
+    """Intersect lexicographically ordered segments. Only isolated touches can be valid."""
+    if b < c or d < a:
+        return None
+    if b == c or d == a:
+        return max(a, c)
+    first, second = turn(a, b, c), turn(a, b, d)
+    if first == second == 0:
+        raise ValueError("overlapping polygon edges")
+    if first * second > 0:
+        return None
+    third, fourth = turn(c, d, a), turn(c, d, b)
+    if third * fourth > 0:
+        return None
+    for side, p in ((first, c), (second, d), (third, a), (fourth, b)):
+        if side == 0:
+            return p
+    raise ValueError("crossing polygon edges")
+
+
+def contacts(parts):
+    """Sweep edge envelopes, retaining incident rays at inter-ring point contacts."""
+    edges = []
+    for i, ring in enumerate(parts):
+        for u, v in itertools.pairwise(ring):
+            a, b = sorted((u, v))
+            edges.append((a, b, min(a[1], b[1]), max(a[1], b[1]), i))
+    active = []
+    nodes = defaultdict(lambda: defaultdict(set))
+    for edge in sorted(edges):
+        a, b, lo, hi, i = edge
+        active = [prev for prev in active if prev[1][0] >= a[0]]
+        for c, d, lower, upper, j in active:
+            if hi < lower or upper < lo:
+                continue
+            p = contact(a, b, c, d)
+            if p is None:
+                continue
+            if i == j:
+                # Vertices are unique, so only adjacent edges can share an endpoint.
+                if p not in (a, b) or p not in (c, d):
+                    raise ValueError("self-intersection at a non-adjacent edge")
+                continue
+            nodes[p][i].update(q for q in (a, b) if q != p)
+            nodes[p][j].update(q for q in (c, d) if q != p)
+        active.append(edge)
+    return nodes
+
+
+def in_sector(p, a, b, q):
+    """Is ray pq strictly between pa and pb counterclockwise? Shared rays already failed."""
+    left, right = turn(p, a, q) > 0, turn(p, q, b) > 0
+    return left and right if turn(p, a, b) > 0 else left or right
+
+
+def contained(inner, outer):
+    # Evaluate just inside the first edge of the inner ring. The rational
+    # offset is nonzero and less than one integer coordinate unit, so it
+    # avoids every possible vertex contact even when all vertices touch.
+    (x, y), (u, v) = inner[:2]
+    scale = max(abs(u - x), abs(v - y)) + 1
+    px, py = x * scale + u - x, y * scale + v - y
+    inside = False
+    for (a, b), (c, d) in itertools.pairwise(outer):
+        if (b * scale > py) != (d * scale > py):
+            cross = (px - a * scale) * (d - b) - (c - a) * (py - b * scale)
+            if (cross < 0) == (d > b):
+                inside = not inside
+    return inside
+
+
+def check_contacts(nodes, owners):
+    """A contact cycle within one shell and its holes disconnects its interior."""
+    components = list(range(len(owners)))
+
+    def root(i):
+        while i != components[i]:
+            components[i] = components[components[i]]
+            i = components[i]
+        return i
+
+    for p, rays in nodes.items():
+        for (a, b), (c, d) in itertools.combinations(rays.values(), 2):
+            if in_sector(p, a, b, c) != in_sector(p, a, b, d):
+                raise ValueError("rings cross at a shared vertex")
+        # Multiple rings at one point form one node, not a cycle. Distinct
+        # parts of a multipolygon may touch without joining their interiors.
+        first = {}
+        for i in rays:
+            owner = owners[i]
+            if owner not in first:
+                first[owner] = i
+                continue
+            x, y = root(first[owner]), root(i)
+            if x == y:
+                raise ValueError("ring contacts disconnect polygon interior")
+            components[y] = x
+
+
+def validate_rings(rings, *, esri):
+    """Check complete feature topology independently of the chosen sample locations."""
     if not rings:
         raise ValueError("empty polygon")
-    ys, xs = grid
-    inside, boundary = set(), set()
+    parts, areas, bounds = [], [], []
     for ring in rings:
         if len(ring) < 4 or ring[-1] != ring[0]:
             raise ValueError("open or incomplete ring")
         vertices = [(coord(x), coord(y)) for x, y in ring]
         if any(abs(y) > 90 * SCALE for _, y in vertices):
             raise ValueError("invalid latitude")
-        signed = 0
+        if len(set(vertices)) != len(vertices) - 1:
+            raise ValueError("repeated or pinched polygon vertex")
+        signed = sum(a * d - b * c for (a, b), (c, d) in itertools.pairwise(vertices))
+        if not signed:
+            raise ValueError("degenerate polygon ring")
+        x, y = zip(*vertices)
+        bounds.append((min(x), min(y), max(x), max(y)))
+        areas.append(signed)
+        parts.append(vertices)
+    nodes = contacts(parts)
+    # ArcGIS responses use clockwise shells. The generic probe helper also
+    # supports a consistent reversal of the complete winding convention.
+    clockwise = esri or max(areas, key=abs) < 0
+    shell = [(a < 0) == clockwise for a in areas]
+    owners = []
+    for i, (w, s, e, n) in enumerate(bounds):
+        larger = [
+            j
+            for j, (left, bottom, right, top) in enumerate(bounds)
+            if left <= w and bottom <= s and e <= right and n <= top and abs(areas[j]) > abs(areas[i])
+        ]
+        parent = next(
+            (j for j in sorted(larger, key=lambda k: abs(areas[k])) if contained(parts[i], parts[j])), None
+        )
+        if shell[i] != (parent is None or not shell[parent]):
+            raise ValueError("orphan hole or invalid ring nesting")
+        owners.append(i if shell[i] else parent)
+    check_contacts(nodes, owners)
+    return parts, sum(shell), len(nodes)
+
+
+def probe(rings, grid, *, esri=False):
+    parts, _, _ = validate_rings(rings, esri=esri)
+    return _sample_validated(parts, grid)
+
+
+def _sample_validated(parts, grid):
+    """Even-odd interior across validated parts and holes with explicit edge hits."""
+    ys, xs = grid
+    inside, boundary = set(), set()
+    for vertices in parts:
         for (a, b), (c, d) in itertools.pairwise(vertices):
-            signed += a * d - b * c
             for y in ys[bisect_left(ys, min(b, d)) : bisect_right(ys, max(b, d))]:
                 for x in xs[y]:
                     cross = (x - a) * (d - b) - (c - a) * (y - b)
@@ -77,8 +218,6 @@ def probe(rings, grid):
                         # A rightward ray crosses this edge. Use half-open y
                         # intervals so a shared vertex is never counted twice.
                         inside.symmetric_difference_update(((x, y),))
-        if not signed:
-            raise ValueError("degenerate polygon ring")
     return inside - boundary, boundary
 
 
@@ -170,7 +309,7 @@ def replay(root):
         selected = sorted(ids)
         hits[k] = set()
         observed = {p: set() for p in checks}
-        rings = vertices = 0
+        rings = vertices = shells = touches = 0
         for offset in range(0, count, 500):
             raw = snapshot(root, entries[f"page_{k}_{offset}"])
             strict_json(JsonSnapshot(raw))  # Reject duplicate keys and non-finite JSON literals.
@@ -180,7 +319,15 @@ def replay(root):
                 parts = feature["geometry"]["rings"]
                 rings += len(parts)
                 vertices += sum(len(ring) for ring in parts)
-                inside, edge = probe(parts, grid)
+                try:
+                    validated, exterior, nodes = validate_rings(parts, esri=True)
+                except ValueError as exc:
+                    raise ValueError(
+                        f"layer {k} object {feature['attributes']['objectid']} failed topology: {exc}"
+                    ) from exc
+                shells += exterior
+                touches += nodes
+                inside, edge = _sample_validated(validated, grid)
                 hits[k].update(inside)
                 boundaries.update(edge)
                 for p in checks:
@@ -197,6 +344,9 @@ def replay(root):
             "features": count,
             "rings": rings,
             "vertices": vertices,
+            "shells": shells,
+            "holes": rings - shells,
+            "point_contacts": touches,
             "alternate_wgs84_features": len(alternate),
             "gda94_only": sorted(ids - alternate),
             "wgs84_only": sorted(alternate - ids),
