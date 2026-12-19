@@ -25,3 +25,14 @@ The bounded identity check passed authoring review after fixes in 063f38b. The [
 ### Earlier failures and disposition
 
 The initial test run failed on the absent implementation. Review tests then produced six failures and two missing-field errors. All were corrected. Ruff identified import order, iteration and flag notation. The qualified inputs and outputs remain immutable. Independent integration review and scientific acceptance are outstanding.
+
+### Locality ring review on 19 December 2026
+
+All six frozen rings and 1,548 point decisions passed a separate geometric
+check. A constructed self-crossing polygon with nonzero signed area could
+still accept a point in either winding. Commit `bc5ef02` checks ring
+topology once per locality, before evaluating the sites. The point test
+retains the boundary tolerance. Twelve fixture tests, three native checks
+and all three CLI refusal cases passed. The summary and external rows
+remain byte-identical after the fix. Current locality membership cannot
+identify the transmitter in the earlier observation.

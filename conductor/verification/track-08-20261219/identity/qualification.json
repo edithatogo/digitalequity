@@ -1,10 +1,10 @@
 {
-  "checked_utc": "2026-12-19T04:03:45.241564+00:00",
+  "checked_utc": "2026-12-19T04:13:12.299089+00:00",
   "status": "verified_review_only",
   "TRACK_08_PR_2": "open",
-  "independent_integration_review": "pending",
+  "independent_integration_review": "Six simple rings and 1,548 point decisions reproduced. Reject nonzero-area crossings before the first point. No eligible controls or first public service intervals.",
   "scientific_acceptance": false,
-  "source_revision": "063f38b4361f4d1cd07ce356095f78975e22d0d8",
+  "source_revision": "bc5ef02292769344dc8cf1817d7acb035ec7603a",
   "platform": "Darwin arm64",
   "python": "3.15.1",
   "pdftotext": "pdftotext version 26.12.0",
@@ -14,8 +14,12 @@
     "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
     "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
     "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
-    "tools/mbsp_identity_review.py": "de2b339eedde230a29d675d710d1f58023e1d229cc36f4342db575b09090ad2a",
-    "tests/test_mbsp_identity_review.py": "2650d2ff97bd3ba1e57b4fde1f2befd9430de54241addf928032fe791c473fd1"
+    "tools/mbsp_identity_review.py": "041d0a19d197b85ebe8b496beb157d109fe7f433534df6baecb1fbe4bf11051c",
+    "tests/test_mbsp_identity_review.py": "96de79cb0de129359461f37f383da6fdec7d7ca5516d3137bb923447c0ea0c1b",
+    "tools/coastal_support.py": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
   },
   "historical_timing_sha256": "d225f7079adc71ba946d8c6265b6d37cf844ae8cb16e9848266ff22a6b4419e6",
   "departmental_terms_sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
@@ -28,7 +32,7 @@
     "ruff check --target-version py315 --no-cache tools/mbsp_identity_review.py tests/test_mbsp_identity_review.py",
     "ruff format --check --target-version py315 --no-cache --line-length 108 tools/mbsp_identity_review.py tests/test_mbsp_identity_review.py"
   ],
-  "fixtures_passed": 11,
+  "fixtures_passed": 12,
   "native_passed": 3,
   "summary_and_rows_byte_identical": true,
   "summary_sha256": "5e267d2b715456eb5c2b31254a78146742bbfce78d4e7698bbf0b79c05e1104f",
@@ -187,5 +191,10 @@
       "response": 403,
       "locator_and_scope": "Optus Yarrabah article. No retrieved edition."
     }
-  ]
+  ],
+  "previous_qualification": {
+    "commit": "5cfbf1233ca719a0ec43f4652bdebb53b4371abb",
+    "sha256": "f171a142746b09c5aef25c74e29665d6379f4351fa0540a111c660f9f4faa760",
+    "summary_unchanged": true
+  }
 }
