@@ -115,7 +115,9 @@ def mechanisms(evidence, n):
 def strata(blocks, places, groups):
     universe = set(range(1, len(blocks) + 1))
     require(
-        sum(map(len, groups.values())) == len(blocks) and set().union(*groups.values()) == universe,
+        sum(map(len, groups.values())) == len(blocks)
+        and all(type(i) is int for ids in groups.values() for i in ids)
+        and set().union(*groups.values()) == universe,
         "incomplete or overlapping partition",
     )
     require(
@@ -156,6 +158,9 @@ def sensitivity(blocks, places, evidence):
     def total(ids):
         return support.total([blocks[i - 1] for i in ids])
 
+    groups = mechanisms(evidence, len(blocks))
+    unavailable = {i for i, p in enumerate(places, 1) if p in ("outside", "invalid")}
+    require(unavailable <= groups["no_opportunity"], "opportunity in unavailable geography")
     baseline = evidence["primary"]["primary"].change
     comparisons = {}
     for guard, variants in evidence.items():
@@ -170,7 +175,7 @@ def sensitivity(blocks, places, evidence):
                 "added_change": total(change - baseline),
                 "ordered_block_states_sha256": hashlib.sha256(flags).hexdigest(),
             }
-    return {"by_rule": comparisons, "partition": strata(blocks, places, mechanisms(evidence, len(blocks)))}
+    return {"by_rule": comparisons, "partition": strata(blocks, places, groups)}
 
 
 def radar_pairs(root, refs):
@@ -248,9 +253,53 @@ def categories(pairs):
     return state
 
 
+def square_loss(blocks, single, square):
+    """Did a block lose the target because it had no complete eligible square?"""
+    require(
+        square.change <= square.opportunity <= single.opportunity
+        and square.change <= single.change <= single.opportunity,
+        "square support exceeds native support",
+    )
+    missing = single.change - square.opportunity
+    other = (single.change & square.opportunity) - square.change
+    return {
+        "no_paired_square": support.total([blocks[i - 1] for i in missing]),
+        "paired_square_without_target": support.total([blocks[i - 1] for i in other]),
+    }
+
+
+def layout(positions, labels, pairs, n):
+    """Refuse impossible positions or conflicting ownership before any nodata filtering."""
+    import numpy as np
+
+    require(
+        positions.ndim == 1
+        and positions.dtype.kind == "i"
+        and len(positions) > 0
+        and 0 <= positions[0]
+        and positions[-1] < radar.SHAPE[0] * radar.SHAPE[1]
+        and np.all(positions[1:] > positions[:-1]),
+        "invalid or duplicate ordinal",
+    )
+    require(
+        set(labels) == set(GUARDS)
+        and set(pairs) == set(radar.MODES)
+        and all(x.shape == positions.shape and x.dtype == np.uint8 for x in pairs.values()),
+        "missing or unaligned scenarios",
+    )
+    for ids in labels.values():
+        require(
+            ids.shape == positions.shape and ids.dtype.kind == "i" and not np.any((ids < -2) | (ids > n)),
+            "invalid or overlapping ownership",
+        )
+    extra = labels["extra_cell"]
+    require(not np.any((extra > 0) & (extra != labels["primary"])), "new assignment under stricter guard")
+
+
 def evaluate(blocks, places, positions, labels, pairs):
     import numpy as np
 
+    layout(positions, labels, pairs, len(blocks))
     summaries = {}
     ledger = {k: {g: {} for g in GUARDS} for k in SCALES}
     for mode, values in pairs.items():
@@ -273,6 +322,15 @@ def evaluate(blocks, places, positions, labels, pairs):
                 ledger[k][guard][mode] = Evidence(frozenset(a), frozenset(c))
     return {
         "centre_accounting": summaries,
+        "single_to_square_loss": {
+            guard: {
+                mode: square_loss(
+                    blocks, ledger["single"][guard][mode], ledger["joint_square"][guard][mode]
+                )
+                for mode in radar.MODES
+            }
+            for guard in GUARDS
+        },
         "whole_block_sensitivity": {k: sensitivity(blocks, places, v) for k, v in ledger.items()},
     }
 
@@ -297,6 +355,11 @@ def replay(geography_root, radar_root):
         "protocol_sha256": PLAN,
         "native_ordinal_sha256": ORDER,
         "scope": "Radar transitions only. Published Census persons remain in entire 2021 Mesh Blocks.",
+        "change_definition": "No detection to detection only. Class zero can include reference water.",
+        "causal_effect": None,
+        "population_coverage_rate": None,
+        "island_status_outside_named_check": None,
+        "inundated_land_area": None,
         **comparison,
         "population_exposed": None,
         "all_water_footprint": None,

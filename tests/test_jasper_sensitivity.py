@@ -104,6 +104,25 @@ class Checks(unittest.TestCase):
             with self.assertRaises(ValueError):
                 analysis.strata(blocks, ["internal"] * 3, bad)
 
+    def test_unavailable_geography_cannot_contribute(self):
+        evidence = {g: {m: seen([1], [1]) for m in analysis.radar.MODES} for g in analysis.GUARDS}
+        for bad_place in ("outside", "invalid"):
+            with self.assertRaises(ValueError):
+                analysis.sensitivity([block(1)], [bad_place], evidence)
+        for bad in (True, 1.0):
+            with self.assertRaises(ValueError):
+                analysis.strata([block(1)], ["internal"], {"a": {bad}})
+
+    def test_scale_loss_retains_opportunity_distinction(self):
+        blocks = [block(i, count=i) for i in (1, 2, 3)]
+        single = seen([1, 2, 3], [1, 2, 3])
+        square = seen([1, 2], [1])
+        result = analysis.square_loss(blocks, single, square)
+        self.assertEqual(result["paired_square_without_target"]["persons_in_blocks"], 2)
+        self.assertEqual(result["no_paired_square"]["persons_in_blocks"], 3)
+        with self.assertRaises(ValueError):
+            analysis.square_loss(blocks, square, single)
+
     def test_partial_or_unreviewed_inputs_produce_no_summary(self):
         with tempfile.TemporaryDirectory() as root:
             for flags in ([], ["--offline"]):
@@ -141,6 +160,14 @@ if __name__ == "__main__" and "--result" in sys.argv:
     report = json.loads(args.result.read_bytes())
 
     class Native(unittest.TestCase):
+        def test_output_binding(self):
+            receipt = json.loads((analysis.FOLDER / "qualification.json").read_bytes())
+            self.assertEqual(analysis.sha256(args.result), receipt["result_sha256"])
+            for name, expected in receipt["code_sha256"].items():
+                self.assertEqual(analysis.sha256(analysis.HERE.parents[2] / name), expected)
+            self.assertEqual(report["protocol_sha256"], analysis.PLAN)
+            self.assertEqual(report["native_ordinal_sha256"], analysis.ORDER)
+
         def test_independent_windows(self):
             checked = analysis.pinned()
             blocks, features, refs = analysis.mesh.load(args.geography_root)
@@ -226,6 +253,19 @@ if __name__ == "__main__" and "--result" in sys.argv:
                         self.assertEqual(actual, independently)
                     observed = compare((owner > 0) & good, owner)
                     active = compare((owner > 0) & good & (old == 0) & (new == 1), owner)
+                    losses = report["single_to_square_loss"][guard][mode]
+                    removed = active["single"] - active["joint_square"]
+                    for key, affected in (
+                        ("paired_square_without_target", removed & observed["joint_square"]),
+                        ("no_paired_square", removed - observed["joint_square"]),
+                    ):
+                        self.assertEqual(
+                            losses[key],
+                            {
+                                "blocks": len(affected),
+                                "persons_in_blocks": sum(blocks[i - 1].persons for i in affected),
+                            },
+                        )
                     for scope, ids in active.items():
                         actual = report["whole_block_sensitivity"][scope]["by_rule"][guard][mode]
                         flags = bytearray(len(blocks))
@@ -270,6 +310,10 @@ if __name__ == "__main__" and "--result" in sys.argv:
                 self.assertEqual(subsets["torres_strait_islands"]["no_opportunity"]["blocks"], 19)
             for key in (
                 "population_exposed",
+                "causal_effect",
+                "inundated_land_area",
+                "population_coverage_rate",
+                "island_status_outside_named_check",
                 "all_water_footprint",
                 "individual_location",
                 "travel_continuity",
@@ -282,6 +326,29 @@ if __name__ == "__main__" and "--result" in sys.argv:
                 self.assertIsNone(report[key])
             self.assertIs(report["scenario_validation_eligible"], False)
             self.assertIs(report["publication_authorised"], False)
+
+        def test_withheld_owners_are_checked_even_when_nodata(self):
+            pos = np.array([0, 1], dtype="int64")
+            regular = np.array([1, 1], dtype="int32")
+            empty = {mode: np.array([20, 20], dtype="uint8") for mode in analysis.radar.MODES}
+            for positions, primary, extra in (
+                (pos, [-3, 1], [-1, 1]),
+                (pos, [-4, 1], [0, 1]),
+                (pos, [0, 1], [1, 1]),
+                (pos, [2, 1], [-1, 1]),
+                (pos, [True, True], regular),
+                (pos.astype(float), regular, regular),
+                (pos + 2**32, regular, regular),
+                (np.array([1, 1]), regular, regular),
+            ):
+                with self.subTest(primary=primary, extra=extra), self.assertRaises(ValueError):
+                    analysis.evaluate(
+                        [block(1)],
+                        ["internal"],
+                        positions,
+                        {"primary": np.asarray(primary), "extra_cell": np.asarray(extra)},
+                        empty,
+                    )
 
         def test_all_pair_categories(self):
             pairs = np.arange(81, dtype=np.uint8)
