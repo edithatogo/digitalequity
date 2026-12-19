@@ -2,53 +2,67 @@
   "status": "programme_metadata_checked_gp_admission_blocked",
   "verified_utc": "2026-12-19",
   "python": "3.15.1",
-  "reviewed_revision": "ebbd238a512020fabf7bb247bf4233e3f76ba92b",
+  "reviewed_revision": "f6c00d824ed7706b81745aa0c7677b84d40e960c",
   "producer_sha256": {
-    "tools/school_primary_care.py": "fbec1ba597a68ab9443c81d8c3b6a69098edee3606939a2eb9c156d31fdf0c30",
+    "tools/school_primary_care.py": "d57c10607c89058b1cc8a906d98a65dac4e683cee33c9e577864fb0e667d421e",
     "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
     "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
     "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
     "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
-    "tests/test_school_primary_care.py": "58a21a73ab0cd2ab3284d43d5d78e7ac30b97a36b11f64512b23d738fa99011c",
+    "tests/test_school_primary_care.py": "16ddbb208a63198f201aa58edad2adbd574830fb7e538a745986eeee1f35439e",
     "tests/test_health_atlas_readiness.py": "22e0d56a7d64274130263306fb36805918c5a0e8f5be7f2629000fc0ce0a2fe1"
   },
   "source_lock_sha256": "81ad8d8ee3472294bcb865b1d73c804169e510fa536985e90406e05dd0e7013c",
+  "rights_review_sha256": "7a88c2ae57d5af9158e32f1aeafdd6d4892181d160682011833e7fff9d3a05b5",
+  "dossier_sha256": "5f94a726a19fbbd32952db528c93295d5ade9992daefd96291f6e9a26f7f7a0d",
   "commands": [
     ".venv/bin/python --version",
     ".venv/bin/python -I -B tests/test_school_primary_care.py -v",
     ".venv/bin/python -I -B tests/test_health_atlas_readiness.py",
     ".venv/bin/python -I -B tools/school_primary_care.py --offline --source-root \"$SRC\" --output \"$OUT\""
   ],
-  "aggregate_report_sha256": "08251cd829225378c966c646ea08fdf3d3601f547b21e3a808d8174c877770bf",
+  "aggregate_report_sha256": "84dc68d8b00daeb72265c2d53fc45fbfa318ae99050b7eec19f7cef0d5d04ce8",
+  "previous": {
+    "path": "execution-v1.json",
+    "sha256": "1e0331dc9b51959e848f286e17857207c6d7d93df821cd708b777513f714e3cb",
+    "aggregate_report_sha256": "08251cd829225378c966c646ea08fdf3d3601f547b21e3a808d8174c877770bf",
+    "use": "Historical only. Superseded for analytical rights and unresolved campus handling."
+  },
   "checks": {
-    "school_tests": 11,
+    "school_tests": 13,
     "atlas_readiness_tests": 12,
-    "all_originals_matched": 10,
-    "same_count_provider_swap_detected": true,
-    "two_parsers_agree_on_all_memberships": true,
-    "first_and_corrected_replay_identical": true,
-    "negative_checks": {
-      "after_dossier_change": "refused_before_roster_parser",
-      "existing_output": "exit_2_no_stdout",
-      "modified_geography": "exit_2_no_stdout",
-      "modified_junior": "exit_2_no_stdout",
-      "modified_miscellaneous": "exit_2_no_stdout",
-      "modified_primary": "exit_2_no_stdout",
-      "modified_primary_grant": "exit_2_no_stdout",
+    "originals_verified": 10,
+    "distinct_review_verified": true,
+    "independent_candidate_set_crosscheck": "Four sets reviewed separately against the native site labels, retaining both centre codes for each of the four holds. The resulting disposition digest matched all 70 decisions.",
+    "earlier_selected_results_unchanged": true,
+    "two_positive_replays_identical": true,
+    "refusals": {
       "modified_roster": "exit_2_no_stdout",
       "modified_secondary_grant": "exit_2_no_stdout",
-      "modified_senior": "exit_2_no_stdout",
-      "modified_special": "exit_2_no_stdout",
+      "modified_primary_grant": "exit_2_no_stdout",
       "modified_terms": "exit_2_no_stdout",
-      "symlink": "exit_2_no_stdout"
+      "modified_geography": "exit_2_no_stdout",
+      "modified_primary": "exit_2_no_stdout",
+      "modified_junior": "exit_2_no_stdout",
+      "modified_senior": "exit_2_no_stdout",
+      "modified_miscellaneous": "exit_2_no_stdout",
+      "modified_special": "exit_2_no_stdout",
+      "symlink": "exit_2_no_stdout",
+      "existing_output": "exit_2_no_stdout",
+      "missing_p12_normalisation": "dispositions_refused",
+      "modified_rights_note": "refused_before_roster_parser",
+      "missing_rights_note": "refused_before_roster_parser",
+      "staged_review_changed": "refused_before_roster_parser",
+      "after_dossier_change": "refused_before_roster_parser"
     }
   },
   "selected_results": {
+    "name_only_sha256": "c7227ab48347e0699b197a300dfdf5881968ece911fe05b924a9114330b7a594",
+    "assignments_sha256": "f6bf82b9574d763705a410c4926d455f0f3aae0285d5142f773544fccae9f3bc",
+    "dispositions_sha256": "f4b12ecb37b1824c8be3180ec5312278d70091ff1ad579e100cdcadffbb845b4",
     "site_points": 1593,
     "reference_centres": 1288,
     "unique_name_candidates": 67,
-    "name_only_sha256": "c7227ab48347e0699b197a300dfdf5881968ece911fe05b924a9114330b7a594",
-    "assignments_sha256": "f6bf82b9574d763705a410c4926d455f0f3aae0285d5142f773544fccae9f3bc",
     "all": {
       "memberships": 70,
       "matched_memberships": 66,
@@ -57,6 +71,26 @@
       "unmatched": 0,
       "explicit_nurse_practitioner": 9,
       "provider_unspecified": 61
+    },
+    "by_programme": {
+      "secondary": {
+        "memberships": 50,
+        "matched_memberships": 46,
+        "matched_centres": 46,
+        "multiple_candidates": 4,
+        "unmatched": 0,
+        "explicit_nurse_practitioner": 9,
+        "provider_unspecified": 41
+      },
+      "primary": {
+        "memberships": 20,
+        "matched_memberships": 20,
+        "matched_centres": 20,
+        "multiple_candidates": 0,
+        "unmatched": 0,
+        "explicit_nurse_practitioner": 0,
+        "provider_unspecified": 20
+      }
     },
     "far_north_queensland_education_region": {
       "memberships": 7,
@@ -79,11 +113,5 @@
     "completeness",
     "native_geography"
   ],
-  "local_evidence_sha256": {
-    "schools-final-tests.log": "e6914f27cba7772d514c448b0de36d4020df43e9f6627a637e02a350797638d1",
-    "atlas-readiness-tests.log": "fe28fe8e83a3e97c1dd9ca047468e19cd97e711d1c84581e1b40b8a6750e8e48",
-    "school-negatives.json": "87c27920775bae918a3681bb2c8153e79a30d210de4f3d9b95d40807d7c21155",
-    "schools-review-red.log": "1f9646e729a0de7b640f86604d1245f2288c8c2dff664829717623aecc21d2b6"
-  },
   "qualification": "Reconciliation of public programme membership and education metadata only. Separate parsers used the same releases. No independent scientific acceptance, operational qualification, current facility inventory or release authority."
 }

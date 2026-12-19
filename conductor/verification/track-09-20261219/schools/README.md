@@ -15,9 +15,13 @@ The [five 2026 school site files](https://www.data.qld.gov.au/dataset/queensland
 
 ## Verification and decisions
 
-Two parsers agreed on every programme, school, education region and provider annotation. A separate comparison of exact names with campus-specific labels confirmed the fourth ambiguity. The code checks both sets of decisions against fingerprints so provider swaps and lost campus holds cannot pass on totals alone. These are checks of the same public releases, with no independent evidence of service delivery.
+Two parsers agreed on every programme, school, education region and provider annotation. A separate comparison with campus-specific labels confirmed the fourth ambiguity. These checks used the same public releases and provide no independent evidence of service delivery.
 
-The [source lock](source-lock.json) binds all ten originals. The [execution receipt](execution.json) covers the reviewed files, 11 new tests, 12 atlas readiness tests and 13 negative checks. Each source in turn was changed by one byte at constant length in an isolated copy. A symbolic link, a change after dossier verification and an existing output were also rejected. The original output stayed intact.
+The [original receipt](execution-v1.json) preserves the first two fingerprints. Those fingerprints recorded both disputed and absent matches as null. The current check also binds each decision and its sorted set of candidate centre codes. Removing P–12 normalisation changes a two-campus hold to an unmatched record and now fails. Substituting another disputed code also fails. Ordering or repeating the same centre across layers does not affect this decision.
+
+The [source lock](source-lock.json) binds all ten originals. The [separate rights review](rights-review.json) covers the school list, each funding page, the departmental terms and exclusions, the geographic catalogue and all five site files. The geography catalogue alone cannot establish reuse rights for programme text. The atlas checker verifies the ten originals and this review in a private temporary directory. It then checks the publisher bytes again before parsing. No change to the frozen source directory is needed.
+
+The [current receipt](execution.json) records 13 school tests, 12 atlas readiness tests, two identical positive replays and 17 refusals. Each original was changed by one byte at constant length in an isolated copy. Further challenges covered symbolic links, a change after dossier verification, output reuse, absent or altered review evidence, a changed temporary review and loss of campus normalisation. No failed check produced a report or replaced a prior result.
 
 Use the retained local copies at the paths in the lock under `SRC` and a new external file at `OUT`. Check for Python 3.15.1 before continuing. A changed release requires a new review.
 
