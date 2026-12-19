@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "retrieved_utc": "2026-12-19",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "by4.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "reference_period": "2026-12-19 retrieval",
+      "native_support": "Licence scope",
+      "attribution": "Creative Commons",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 legal code for reference",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "prior",
+      "path": "mtdg-2023.pdf",
+      "url": "https://www.admscentre.org.au/files/mtdg/Wujal%20Wujal%20Community%20Update%20Report%202023.pdf",
+      "bytes": 5810378,
+      "sha256": "fb339bec8fa39f5d0a5aa1cf7239f994f334f4d6d82763e39545a9f909b3cf0d",
+      "reference_period": "2023 edition, December 2023",
+      "native_support": "Radio context only, same research programme",
+      "attribution": "Mapping the Digital Gap, ARC Centre of Excellence for Automated Decision-Making and Society. Author and copyright credits: https://www.admscentre.org.au/files/mtdg/Wujal%20Wujal%20Community%20Update%20Report%202023.pdf#page=2",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, p.2. Technical checks only. Exclude images, third-party content and personal accounts.",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "update",
+      "path": "mtdg-2024.pdf",
+      "url": "https://gecko.healthinfonet.org.au/uploads/resources/51024_51024.pdf",
+      "bytes": 46566625,
+      "sha256": "70385a862f3cddde945c3dffd1abd2d32c12fad2c6a7d449b4bb7cdb8557f4e0",
+      "reference_period": "2024 edition, May 2025 publication, DOI 10.60836/9rx0-y540",
+      "native_support": "Selected technical references for fixed and mobile service, December 2023 to May 2024",
+      "attribution": "Mapping the Digital Gap, ARC Centre of Excellence for Automated Decision-Making and Society. Author and copyright credits: https://gecko.healthinfonet.org.au/uploads/resources/51024_51024.pdf#page=2",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0, p.2. Technical checks only. Exclude images, third-party content and personal accounts.",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "locator": "One-based PDF page and zero-based token range [start, stop) in NFKC Poppler -raw output. The document numbers and keyed passages are bound together.",
+  "spans": {
+    "prior": {
+      "prior_issue": [1, 21, 22],
+      "prior_licence": [2, 430, 436],
+      "prior_radio": [13, 18, 26]
+    },
+    "update": {
+      "issue": [1, 19, 21],
+      "licence": [2, 413, 419],
+      "support": [2, 360, 378],
+      "fieldwork": [4, 258, 262],
+      "provider": [9, 52, 65],
+      "service": [9, 68, 79],
+      "radio": [14, 11, 19],
+      "flood": [17, 121, 126],
+      "breach": [19, 102, 108],
+      "fixed_loss": [19, 112, 132],
+      "temporary_repair": [19, 137, 152],
+      "backup": [19, 206, 216],
+      "switch": [19, 217, 240],
+      "battery": [19, 314, 325],
+      "satellite": [20, 280, 289],
+      "generator": [20, 307, 335],
+      "alternate_cell": [21, 61, 68],
+      "withdrawal": [21, 82, 91],
+      "inspection": [22, 6, 30],
+      "mobile_return": [22, 67, 87],
+      "intermittent": [22, 87, 103],
+      "mobile_loss": [24, 224, 248],
+      "relay": [24, 275, 281],
+      "other_cell": [25, 147, 156],
+      "cable": [26, 117, 148],
+      "repair_check": [26, 206, 221]
+    }
+  },
+  "passages_sha256": "ff0da63034087200d4794f7bc56178dcb427fb45d7ae0c2f32ba2d4e4b72b394"
+}
