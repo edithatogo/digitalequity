@@ -41,7 +41,7 @@ CONTRACT_TESTS = (
     "test_medicare_source_extract.py", "test_workflow_contracts.py",
 )
 CONTINUATION_TESTS = (
-    "test_source_readiness.py", "test_intervention_history.py",
+    "test_source_readiness.py", "test_health_atlas_readiness.py", "test_intervention_history.py",
     "test_health_descriptive.py", "test_regional_equity.py",
     "test_seifa_reconciliation.py", "test_national_geography.py", "test_adii_lga.py",
     "test_track07_release.py", "test_mobile_audit.py",

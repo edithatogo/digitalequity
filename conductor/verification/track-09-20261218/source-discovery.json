@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "review_reference_date": "2026-12-18",
+  "stage": "candidate_discovery_only",
+  "new_source_bytes_admitted": 0,
+  "native_qualification": false,
+  "existing_outcome_acceptances_unchanged": true,
+  "candidates": [
+    {
+      "family": "gp",
+      "id": "GA_NHSD_LEGACY",
+      "url": "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer",
+      "scope": "National historical GP/pharmacy points",
+      "finding": "Publisher notice scheduled retirement 2026-11-30; replacement restricted to government users. Indexed legacy metadata is not proof of current service. Historical licensing and G-NAF conditions do not establish replacement rights.",
+      "next": "Obtain a lawful dated extract with stable premises identifiers, operational status, service taxonomy and completeness evidence; NHSD integration is optional.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "pharmacy",
+      "id": "QLD_PBOC_REGISTER_CANDIDATE",
+      "url": "https://www.pboc.qld.gov.au/pharmacy-business-register",
+      "scope": "Queensland licensed pharmacy businesses",
+      "finding": "Register omits effective and expiry dates, may duplicate premises during ownership transfers, and separately lists suspended/cancelled licences. Statutory scope excludes some hospital services. Licence is not evidence of opening, dispensing availability or PBS approval.",
+      "next": "Obtain permitted minimal premises-only snapshot with stable licence/premises IDs, dates, closure status, completeness and capability; exclude personal holder information.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "urgent_care",
+      "id": "MEDICARE_UCC_FINDER_CANDIDATE",
+      "url": "https://www.health.gov.au/find-a-medicare-ucc",
+      "scope": "National Medicare UCC programme",
+      "finding": "Public finder identifies programme-specific clinics and their stated role; displayed list loads in batches. Not evidence of full urgent-care sector coverage or a complete downloadable snapshot.",
+      "next": "Acquire dated full programme inventory and documented scope, site IDs, operating dates, clinical capabilities and reuse terms; do not merge programme announcements with operating clinics.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "workforce",
+      "id": "NHWDS_CANDIDATE",
+      "url": "https://hwd.health.gov.au/datatool/",
+      "scope": "National Health Workforce Dataset; region-specific export needed",
+      "finding": "Public tool offers customised tables behind login/register. Published workforce summaries do not substitute for exact regional export. Site copyright allows specified unaltered personal/internal noncommercial use; specific analytical reuse needs assessment.",
+      "next": "Obtain permitted native-region export, reference period, employment basis, profession, headcount/FTE definitions, population denominators and suppression rules.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "workforce",
+      "id": "GP_PRIMARY_CARE_2025_26_CANDIDATE",
+      "url": "https://hwd.health.gov.au/resources/data/gp-primarycare.html",
+      "scope": "National/state/remoteness; financial year 2020-21 to 2025-26",
+      "finding": "Publisher lists 19-sheet workbook updated 2026-09-10; MMM 2023 revision changes historical values. MBS-based GP workforce differs from NHWDS employment measures.",
+      "next": "Obtain exact workbook and rights; review measure definitions and native dimensions. Do not allocate state/MMM aggregates to SA3.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "phidu",
+      "id": "PHIDU_QLD_LGA_CANDIDATE",
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/lga/phidu_data_lga_qld.xlsx",
+      "scope": "Queensland LGA; published population-health geography",
+      "finding": "Official workbook link discovered, binary retrieval failed here. PHIDU general terms CC BY-NC-SA 3.0 AU; specific workbook notes and derivative obligations need verification. Native LGA allocations can be estimates.",
+      "next": "Retain original workbook and terms, indicator dictionary, geography/version, numerator/denominator, suppression, allocation and standardisation; assess rights and noncommercial use.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "modality",
+      "id": "AIHW_MBS_MODALITY_CANDIDATE",
+      "url": "https://www.aihw.gov.au/reports/primary-health-care/medicare-subsidised-gp-allied-health-specialist/contents/about",
+      "scope": "Native published Medicare service utilisation",
+      "finding": "Existing accepted PHC19 extraction is not a jointly stratified modality table. Additional published releases require exact item and dimension support.",
+      "next": "Obtain exact table with modality, geography and period jointly supported, item rules, denominator, allocation basis, suppression and licence.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    },
+    {
+      "family": "further_outcomes",
+      "id": "PHIDU_OUTCOMES_CANDIDATE",
+      "url": "https://phidu.torrens.edu.au/social-health-atlases/data",
+      "scope": "Publisher-native PHA/LGA/PHN",
+      "finding": "Workbook and metadata discovery only; no exact new outcome release or native qualification.",
+      "next": "Obtain specific permitted release and reviewed measure identities, age-standardisation, denominator, residence/provider allocation and suppression.",
+      "status": "blocked",
+      "data_sha256": null,
+      "terms_sha256": null
+    }
+  ],
+  "supporting_references": [
+    "https://researchdata.edu.au/national-healthdirect-health-facilities/3425583",
+    "https://www.pboc.qld.gov.au/licences/licence-application-process",
+    "https://www.health.gov.au/using-our-websites/copyright",
+    "https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content",
+    "https://phidu.torrens.edu.au/help-and-information/help-guides-and-faq/geographical-structures"
+  ],
+  "limitations": [
+    "NHSD successor is optional; no government-only access assumed.",
+    "Existing OSM road extract is not a facility inventory.",
+    "No exact new source or terms bytes acquired; PHIDU download unsuccessful.",
+    "Hugging Face discovery connector unavailable; no alternative archive admitted.",
+    "No holder-level details, raw source rows, new credentials, or paid access."
+  ]
+}

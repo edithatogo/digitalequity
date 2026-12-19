@@ -2713,6 +2713,12 @@
     "physical_parquet_rows": 8,
     "native_cases_passed": 39
   },
+  "track_09_supply_candidate_review": {
+    "status": "blocked",
+    "source_discovery": "verification/track-09-20261218/source-discovery.json",
+    "new_source_bytes_admitted": 0,
+    "previous_source_admissions_unchanged": true
+  },
   "continuation_20261218": {
     "reviewed_date": "2026-12-18",
     "status": "bounded_regional_and_national_descriptive_source_continuation_executed",

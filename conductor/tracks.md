@@ -28,7 +28,7 @@ Tracks 07, 08 and 09 begin in parallel; Track 15 proceeds independently. Track 1
 
 - [!] **TRACK-07 — National source acquisition and geography support** — [specification and plan](./tracks/track_07_national_sources_20261218/index.md). [Public releases verified](../docs/track-07-digital-inclusion.md). [Mobile review](../docs/reviews/track-07-mobile.md) documents the pending audit checks and requested carrier extract.
 - [~] **TRACK-08 — Telecom intervention histories and operational evidence** — [specification and plan](./tracks/track_08_intervention_history_20261218/index.md). Inventory-bound timing contract reviewed; source and outage acceptance remain open.
-- [~] **TRACK-09 — Healthcare services, workforce and utilisation atlas** — [specification and plan](./tracks/track_09_health_atlas_20261218/index.md).
+- [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** — [specification and plan](./tracks/track_09_health_atlas_20261218/index.md). Regional and national descriptions accepted; facility/workforce source admission blocked.
 - [~] **TRACK-10 — Regional and national descriptive digital health equity** — [specification and plan](./tracks/track_10_digital_health_description_20261218/index.md).
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** — [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
 - [ ] **TRACK-12 — Observed disaster and emergency resilience extension** — [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
