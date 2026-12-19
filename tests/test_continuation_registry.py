@@ -1,10 +1,10 @@
 """Keep the handoff and the implementation queue in agreement."""
-from collections import Counter
 import hashlib
 import json
-from pathlib import Path
 import re
 import unittest
+from collections import Counter
+from pathlib import Path
 
 BASE = Path(__file__).resolve().parents[1] / "conductor"
 
@@ -43,12 +43,26 @@ class ContinuationRegistryTests(unittest.TestCase):
                     self.assertNotRegex(path.read_text(), r"(?m)^- \[[!~ ]\]")
                 else:
                     self.assertEqual(record["status"], owner["status"])
+                    if owner["status"] in {"in_progress", "blocked"}:
+                        self.assertTrue(owner["remaining_work"])
+                        self.assertTrue(any(p["status"] != "completed" for p in parts))
                     self.assertEqual(path.parent, BASE / "tracks" / owner["track_id"])
                     self.assertIn(f'- [{indicators[owner["status"]]}] **{track} —', registry)
                 for part in parts:
                     self.assertEqual(part["plan_path"], record["plan_path"])
                     self.assertEqual(part["spec_path"], record["spec_path"])
                     self.assertTrue((BASE / part["spec_path"]).is_file())
+                    if part["status"] == "new":
+                        continue
+                    with self.subTest(slice=part["id"]):
+                        ref = part["verification"]
+                        self.assertIsInstance(ref, str)
+                        self.assertTrue(ref.strip())
+                        root = BASE.parent / "docs" if ref.startswith("docs/") else BASE / "verification"
+                        evidence = (BASE.parent if ref.startswith("docs/") else BASE) / ref
+                        self.assertTrue(evidence.resolve().is_relative_to(root.resolve()))
+                        self.assertTrue(evidence.is_file() or
+                                        evidence.is_dir() and any(evidence.rglob("*.json")), ref)
                 self.assertEqual(len(parts), owner["planned_pr_count"])
                 ids = Counter(p["id"] for p in parts)
                 self.assertEqual(ids, Counter(record["pr_ids"]))
@@ -72,6 +86,36 @@ class PublicReceiptTests(unittest.TestCase):
                 self.assertTrue(path.is_file() and not path.is_symlink())
                 self.assertTrue(path.resolve().is_relative_to(base.resolve()))
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
+
+    def test_public_review_preserves_the_eleven_unmet_acceptance_decisions(self):
+        review = json.loads((BASE / "verification/continuation-20261219/dispositions.json").read_bytes())
+        self.assertTrue(review["public_research_only"])
+        self.assertIs(review["scientific_acceptance"], False)
+        self.assertIs(review["release_authorised"], False)
+        self.assertEqual(review["new_archives"], [])
+        self.assertEqual(review["earlier_archives_in_range"], ["TRACK-10", "TRACK-14"])
+        self.check_files(BASE.parent, review["common_receipts_sha256"])
+        expected = {7: (3,), 8: (2, 3), 9: (3,), 11: (2, 3), 12: (2, 3), 13: (2, 3), 15: (5,)}
+        self.assertEqual(set(review["tracks"]), {f"TRACK-{i:02}" for i in expected})
+        totals = Counter()
+        for number, pending in expected.items():
+            name = f"TRACK-{number:02}"
+            item = review["tracks"][name]
+            parts = item["slices"]
+            with self.subTest(track=name):
+                self.assertEqual(item["status"], "in_progress" if number in {8, 15} else "blocked")
+                self.assertEqual(set(parts), {f"{name}-PR-{i}" for i in range(1, 6 if number == 15 else 4)})
+                self.assertEqual(set(item["needs_evidence"]), {f"{name}-PR-{i}" for i in pending})
+                for key, state in parts.items():
+                    if key not in item["needs_evidence"]:
+                        self.assertEqual(state, "completed")
+                    else:
+                        self.assertTrue(item["needs_evidence"][key].strip())
+                        active = key in {"TRACK-08-PR-2", "TRACK-15-PR-5"}
+                        self.assertEqual(state, "in_progress" if active else "blocked")
+                totals.update(parts.values())
+                self.check_files(BASE.parent, item["receipts_sha256"])
+        self.assertEqual(totals, {"completed": 12, "in_progress": 2, "blocked": 9})
 
     def test_audit_receipt_separates_verified_copy_from_analysis(self):
         review = BASE / "verification/continuation-20261218/sources/track07-september-structure.json"

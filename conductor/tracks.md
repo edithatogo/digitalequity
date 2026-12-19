@@ -23,9 +23,9 @@ receipts.
 
 ---
 
-Ten historical tracks and 37 bounded implementation slices remain complete and
-archived. The authorised continuation below carries forward outstanding
-substantive requirements without changing historical receipts.
+Before the 18 December continuation, ten historical work packages and
+37 implementation slices were already archived. Tracks 10 and 14 have since
+joined them. Earlier receipts remain unchanged.
 
 ## Completed source continuation
 
@@ -86,7 +86,12 @@ estimate effects only when its evidence gates pass.
 
 ## Verified continuation results
 
-The [current findings and remaining work](../docs/continuation-20261218.md)
+The [19 December review](./verification/continuation-20261219/review.md)
+covers the seven open tracks. The
+[per-slice decisions](./verification/continuation-20261219/dispositions.json)
+link the accepted checks and the evidence still needed for each open item.
+
+The [18 December summary](../docs/continuation-20261218.md)
 records the executed FNQ and national descriptors. National descriptive output
 does not depend on Track 11. A completed bounded slice does not close its whole
 source family or qualify the native runtime. No new track is archived while its

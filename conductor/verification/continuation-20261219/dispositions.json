@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "checked_utc": "2026-12-19T07:10:37Z",
+  "reviewed_revision": "11183c1d968d89f58f2616a88eae100abe3ae593",
+  "reviewer": "Codex, technical review of implementation and public evidence",
+  "public_research_only": true,
+  "scope": "Snapshot at the reviewed implementation. The current queue and its owning plans govern later decisions. Programme, provider and scientific decisions require separate evidence.",
+  "verification": {
+    "python": "3.15.1",
+    "macos_passing_checks": {
+      "source": 2,
+      "estimator": 2,
+      "continuation": 55,
+      "automation": 4
+    },
+    "software_receipt_sha256": "ccbd1fce412d4afad51815d5942ac78479a1e0c616f33ae9b4fd3e992426284e",
+    "required_mutations_detected": 3,
+    "linux_contracts": "Separate hosted workflow. The local profile selection excludes Linux-only checks."
+  },
+  "source_register": {
+    "new_ids": 27,
+    "track_links": 44
+  },
+  "receiving_recheck": {
+    "utc": "2026-12-19T06:59:50Z",
+    "main": "de285f668205f41033173e531672ba2e865532c0",
+    "required_contexts": [],
+    "effective_rules": [],
+    "scheduled_runs": 0,
+    "producer": "d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+    "producer_workflow_runs": 0
+  },
+  "common_receipts_sha256": {
+    "conductor/verification/continuation-20261219/native-replays.json": "202a2300760bf35b6335ce181e4c94ddd887825d3d8648d0cdbc79c607c300bd",
+    "conductor/verification/continuation-20261219/evidence-review.json": "1e0d86d43ae9613a274f63b2e93cda8b6fe08c0ff0bd716e31e445ff73dbb334"
+  },
+  "tracks": {
+    "TRACK-07": {
+      "status": "blocked",
+      "slices": {
+        "TRACK-07-PR-1": "completed",
+        "TRACK-07-PR-2": "completed",
+        "TRACK-07-PR-3": "blocked"
+      },
+      "reviewed_result": "Verified two matching copies, 7,180 source records and map ring accounting. The driving layers describe plans.",
+      "needs_evidence": {
+        "TRACK-07-PR-3": "Obtain reuse rights, actual road survey coverage, comparison definitions and a permitted carrier model for the correct edition. Resolve the conflicting prediction and feedback fields."
+      },
+      "receipts_sha256": {
+        "conductor/verification/continuation-20261218/sources/track07-september-structure.json": "b97ee4136e76c013b59bd75258e81361a7ebabb8e1b3ad80d1e6169ce04502b8",
+        "conductor/verification/track-07-20261219/carrier-maps/qualification.json": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785",
+        "conductor/verification/track-07-20261219/routes/qualification.json": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f"
+      }
+    },
+    "TRACK-08": {
+      "status": "in_progress",
+      "slices": {
+        "TRACK-08-PR-1": "completed",
+        "TRACK-08-PR-2": "in_progress",
+        "TRACK-08-PR-3": "blocked"
+      },
+      "reviewed_result": "Matched 17 of 30 regional claims. Checked site chronology, competing early signals and two parcel histories without assigning a first-service date.",
+      "needs_evidence": {
+        "TRACK-08-PR-2": "Resolve 13 identities and five timing conflicts. Verify first public service, network histories and reversals.",
+        "TRACK-08-PR-3": "Establish analytical rights, register completeness, zoned event times, compatible assets and observation coverage."
+      },
+      "receipts_sha256": {
+        "conductor/verification/track-08-20261218/outage-execution.json": "92a0e536140eab44a9b0815b60eb32cd7c3bcef73c814e12aea98fb4a2b8303d",
+        "conductor/verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
+        "conductor/verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+        "conductor/verification/track-08-20261219/identity/qualification.json": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a",
+        "conductor/verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6",
+        "conductor/verification/track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164"
+      }
+    },
+    "TRACK-09": {
+      "status": "blocked",
+      "slices": {
+        "TRACK-09-PR-1": "completed",
+        "TRACK-09-PR-2": "completed",
+        "TRACK-09-PR-3": "blocked"
+      },
+      "reviewed_result": "Checked candidate facilities, geographic workforce totals and service and enrolment windows. Duplication alone cannot explain the headcount shortfall.",
+      "needs_evidence": {
+        "TRACK-09-PR-3": "Verify permissions, operating premises, staffing, coverage, provider geography, allocation, suppression and valid denominators."
+      },
+      "receipts_sha256": {
+        "conductor/verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7",
+        "conductor/verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
+        "conductor/verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526",
+        "conductor/verification/track-09-20261219/pharmacy/verification.json": "4bf753c6baa55b3a23691a38c71c10c8f4a4e8bcfac0a0bcb586929280fba109",
+        "conductor/verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111",
+        "conductor/verification/track-09-20261219/schools/execution.json": "a4ac136a7ab0bb2d31040d358b8d67220fccda99a7ea443219ae55d141d87d4e",
+        "conductor/verification/track-09-20261219/schools/rights-review.json": "7a88c2ae57d5af9158e32f1aeafdd6d4892181d160682011833e7fff9d3a05b5",
+        "conductor/verification/track-09-20261219/source-decisions.json": "f9aa8fc609f9b9f764e129a20fa50b9590d2e3a0247588da4968b33339157d7f"
+      }
+    },
+    "TRACK-11": {
+      "status": "blocked",
+      "slices": {
+        "TRACK-11-PR-1": "completed",
+        "TRACK-11-PR-2": "blocked",
+        "TRACK-11-PR-3": "blocked"
+      },
+      "reviewed_result": "Varied attribution of four early signals. Nine sites appear in both hardening registers, which share a source.",
+      "needs_evidence": {
+        "TRACK-11-PR-2": "Identify local onsets and controls. Establish independent clusters, comparable periods, common support, spillovers and the study design.",
+        "TRACK-11-PR-3": "Identify effects, local resource use, incremental costs and utilities. Specify perspective, horizon, discounting and joint uncertainty."
+      },
+      "receipts_sha256": {
+        "conductor/verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+        "conductor/verification/track-11-20261219/economic-support/verification.json": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d",
+        "conductor/verification/track-11-20261219/feasibility.json": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6",
+        "conductor/verification/track-11-20261219/round-calendar/verification.json": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c"
+      }
+    },
+    "TRACK-12": {
+      "status": "blocked",
+      "slices": {
+        "TRACK-12-PR-1": "completed",
+        "TRACK-12-PR-2": "blocked",
+        "TRACK-12-PR-3": "blocked"
+      },
+      "reviewed_result": "Replayed river, radar and road evidence. The January reports establish a closure and a controlled reopening. Radar accounting covers 5,085 blocks.",
+      "needs_evidence": {
+        "TRACK-12-PR-2": "Obtain matched segments, outage and recovery histories, continuous observation and asset dependencies.",
+        "TRACK-12-PR-3": "Link time-specific population, isolation and transport records to matched disruption episodes before estimating impacts."
+      },
+      "receipts_sha256": {
+        "conductor/verification/track-12-20261219/coastal_support.json": "098f0fb0d1f7d097a3df787b4e0d2180b10b91452d5403f2eb7edd6727f61a19",
+        "conductor/verification/track-12-20261219/fnq_traffic.json": "1941a7aaf6639f233d54da1bef20f28c2332ac54eee787f1198c1064d509512c",
+        "conductor/verification/track-12-20261219/jasper_gfm.json": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
+        "conductor/verification/track-12-20261219/jasper_stage.json": "eceec100f330513ab5c4f348847a62646fb0c3225d59764bde7c9845fc8b1250",
+        "conductor/verification/track-12-20261219/restoration/qualification.json": "f75d52f02452d98ddea00a9a5f810882c8508b6f5ea4ebc625af5cffecdd816f",
+        "conductor/verification/track-12-20261219/road-window/verification.json": "b142bc68b68e5078cf9f63088cbc3608b77dc263f71214425fd2428131abeb07",
+        "conductor/verification/track-12-20261219/sensitivity/qualification.json": "9ce8f54dfa697e03b20040c61b1039c6cc16998b57ace73ab44e1600a5fb0552",
+        "conductor/verification/track-12-20261219/service-windows/verification.json": "eaaa21b8b496fa86947d0a657b5c9f6d2840d8bdbfa48fc24e59453f4b561852",
+        "conductor/verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+      }
+    },
+    "TRACK-13": {
+      "status": "blocked",
+      "slices": {
+        "TRACK-13-PR-1": "completed",
+        "TRACK-13-PR-2": "blocked",
+        "TRACK-13-PR-3": "blocked"
+      },
+      "reviewed_result": "Identified repeated travel summaries. The fictional holdout improved overall while remote error increased.",
+      "needs_evidence": {
+        "TRACK-13-PR-2": "Obtain permitted, paired mobile observations or independent instrumented journeys and freeze a supported baseline.",
+        "TRACK-13-PR-3": "Test a real fit on independent spatial and temporal holdouts with leakage, uncertainty and residual checks."
+      },
+      "receipts_sha256": {
+        "conductor/verification/track-13-20261219/bitre/bitre_support.json": "c04ac0d5d91f9cba469b668544159f6f627c9b9c4a9d90d6a2c82b057cd2b0a4",
+        "conductor/verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6",
+        "conductor/verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337",
+        "conductor/verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6",
+        "conductor/verification/track-13-20261219/route-times/verification.json": "b484e8e5c8cdd06c67f055741a6f1cc85c1d6663d36ca643f9f4df42c489e42a"
+      }
+    },
+    "TRACK-15": {
+      "status": "in_progress",
+      "slices": {
+        "TRACK-15-PR-1": "completed",
+        "TRACK-15-PR-2": "completed",
+        "TRACK-15-PR-3": "completed",
+        "TRACK-15-PR-4": "completed",
+        "TRACK-15-PR-5": "in_progress"
+      },
+      "reviewed_result": "Qualified the five shared components using Python 3.15.1 for this consumer and verified the public coverage mapping on the receiving revision.",
+      "needs_evidence": {
+        "TRACK-15-PR-5": "Check adoption and effective required checks on the receiving revision. Verify community defaults, health and natural scheduled runs."
+      },
+      "receipts_sha256": {
+        "conductor/verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
+        "conductor/verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+        "conductor/verification/continuation-20261219/shared-runtime.json": "00b15b581d7637b91c145e62b1fefe2826bf6b1a6fd857f4d60982523675714d"
+      }
+    }
+  },
+  "earlier_archives_in_range": [
+    "TRACK-10",
+    "TRACK-14"
+  ],
+  "new_archives": [],
+  "scientific_acceptance": false,
+  "release_authorised": false
+}

@@ -1692,7 +1692,8 @@
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
       "verification": "verification/continuation-20261218/sources/",
-      "acceptance_note": "Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. Chrome downloaded the audit CSV. File identity, source terms and a permitted standard-compatible carrier extract remain outstanding."
+      "acceptance_note": "Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. Both acquisitions of the audit CSV match. Its 7,180 case records lack a surveyed road denominator. Resolve permitted use, category definitions and the conflicting prediction and feedback fields. A matched carrier extract with verified tiers and rights is still required.",
+      "supplementary_verification": "verification/track-07-20261219/carrier-maps/qualification.json"
     },
     {
       "id": "TRACK-08-PR-1",
@@ -1869,7 +1870,7 @@
       "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
       "verification": "verification/track-09-20261219/",
       "acceptance_note": "Candidate facilities, workforce, school and service sources checked. The 2024 jurisdiction headcount sum falls short of the national figure by one. Duplicated assignments alone cannot explain this direction. The 96 enrolment keys give no validated service rate. Capacity, premises, allocation and suppression rules remain unresolved.",
-      "supplementary_verification": "verification/track-09-20261219/"
+      "supplementary_verification": "verification/track-09-20261219/headcount/verification.json"
     },
     {
       "id": "TRACK-10-PR-1",
@@ -2001,9 +2002,10 @@
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
-      "verification": "verification/continuation-20261218/readiness/",
+      "verification": "verification/track-11-20261219/round-calendar/verification.json",
       "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified.",
-      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json"
+      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+      "supplementary_verification": "verification/continuation-20261218/readiness/"
     },
     {
       "id": "TRACK-11-PR-3",
@@ -2026,9 +2028,10 @@
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
-      "verification": "verification/continuation-20261218/readiness/",
+      "verification": "verification/track-11-20261219/economic-support/verification.json",
       "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
-      "economic_review": "verification/track-11-20261219/economic-support/verification.json"
+      "economic_review": "verification/track-11-20261219/economic-support/verification.json",
+      "supplementary_verification": "verification/continuation-20261218/readiness/"
     },
     {
       "id": "TRACK-12-PR-1",
@@ -2120,8 +2123,8 @@
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "All 5,085 blocks retained. Paired centres support an observation audit only. Population exposure, person-hours and service reliability remain unknown. Apply both boundary rules, all three radar quality screens and both neighbourhood sizes to the same audited 5,085 blocks. A measurement opportunity cannot establish service or person-hours.",
+      "verification": "verification/track-12-20261219/sensitivity/qualification.json",
+      "acceptance_note": "Both boundary rules, all three radar quality screens and both neighbourhood sizes were checked on the same 5,085 blocks. Paired centres establish observation opportunities only. Population exposure, person-hours and service reliability remain unknown.",
       "supplementary_verification": "verification/track-12-20261219/support/qualification.json",
       "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json"
     },
@@ -2208,7 +2211,7 @@
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
-      "verification": null,
+      "verification": "verification/track-13-20261219/holdout/verification.json",
       "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
       "holdout_review": "verification/track-13-20261219/holdout/verification.json"
     },
