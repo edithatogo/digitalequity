@@ -1,0 +1,31 @@
+{
+  "scope": "Local non-commercial descriptive research on the PHIDU December 2026 LGA releases only",
+  "date_basis": "Workbook Front_page and Social Health Atlas notes cover. Source access on 19 December 2026.",
+  "analytical_rights": "CC BY-NC-SA 3.0 AU under workbook B1, PHIDU attribution policy and notes p. 1. Attribute modifications, keep share-alike obligations and original notices. No release authorised.",
+  "source_licence": "https://creativecommons.org/licenses/by-nc-sa/3.0/au/",
+  "native_geography": "ASGS 2021 LGA codes. Do not recode unknown areas, unincorporated areas or regions to local facilities.",
+  "allocation_basis": "Preserve the worksheet label of residence and Notes p. 1. No assumption about actual workplace, staff availability, patient destination or relationship between the two tables.",
+  "workforce": {
+    "source": "Health_workforce and Notes pp. 136–137, PHIDU using NHWDS and ABS ERP",
+    "indicator_definition": "15 separately published groups of registered practitioners. Preserve overlapping professional groups and their source totals. No aggregation.",
+    "denominator": "Total estimated resident population at 30 June 2023. Published rates per 100,000 checked against each original numerator and denominator.",
+    "reference_period": "2023",
+    "suppression": "Worksheet Key A8:B12. Require complete numeric triplets for the selected registered population rows. Preserve published zeros. Never interpret a published zero as verified absence. A suppressed row has no retained count, ERP or rate. Withhold fractional-input rows from all headcount results pending explanation of the source geography.",
+    "employment_basis": "No employment or practice-location classification established by this release.",
+    "headcount_fte": "Counts only. No FTE, workload or opening hours.",
+    "completeness": "Test geographic coverage of this extract only. No completeness claim about the practising workforce."
+  },
+  "ed": {
+    "source": "ED_total_triage_category and Notes pp. 145–147, PHIDU using AIHW and ABS ERP",
+    "indicator_definition": "Public emergency presentations in reporting scope. Preserve each triage group and the separately published all-presentation estimate. No private or all-service coverage claim.",
+    "reference_period": "1 July 2022 to 30 June 2023",
+    "denominator": "Total population using the average of ABS estimated resident populations at 30 June 2022 and 30 June 2023. Numeric denominator is not supplied in this table.",
+    "rate_standardisation": "Indirectly age-standardised rates per 100,000 using the Australian standard. Never recompute from the workforce denominator.",
+    "allocation_basis": "Resident LGA estimates allocated by PHIDU from Population Health Areas using population shares. Preserve data quality ratings, fractional values and suppressed estimates. No subgroup reallocation.",
+    "suppression": "Worksheet Key A8:B9 and Notes p. 147. The publisher withholds counts under six. Do not calculate missing cells from totals or retained rates. Keep the all-blank LGA separate from suppression. Never classify a blank as zero."
+  },
+  "independent_scientific_review": "pending",
+  "native_qualification": false,
+  "release_authorised": false,
+  "geographic_audit": "Explicit comparison against ABS 2021 LGA allocation codes, with missing areas reported and the single label discrepancy retained. No area harmonisation or spatial interpolation."
+}
