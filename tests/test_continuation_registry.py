@@ -423,7 +423,12 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(set(update["changed_driver_sha256"]), {
             "tools/verify.py", "tests/test_verification_harness.py",
         })
-        self.assertEqual(len(update["new_synthetic_tests"]), 9)
+        # Bind each module. An offsetting omission and addition leave the sum unchanged.
+        self.assertEqual(update["new_synthetic_tests"], {
+            "audit_vintages": 10, "mbsp_award_history": 20, "mbsp_funding_audit": 12,
+            "gp_billing": 15, "licensed_facilities": 10, "ed_activity": 8,
+            "jasper_palmerston": 6, "jasper_power": 10, "priority_links": 10,
+        })
         self.assertEqual(sum(update["new_synthetic_tests"].values()), 101)
         self.assertEqual(set(update["new_inputs_sha256"]),
                          {f"tests/test_{key}.py" for key in update["new_synthetic_tests"]}
