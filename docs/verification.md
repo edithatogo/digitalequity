@@ -11,7 +11,11 @@ inventory, Rust pin and offline Cargo commands.
 ## Provision once, verify offline
 
 Use CPython 3.12.16 on Linux x86_64 for the qualified numerical environment and
-Rust 1.100.1. Dependency acquisition is a separate, explicit step:
+Rust 1.100.1. The continuation profile also needs Node.js 20 or newer on
+`PATH` for the browser CSV checker. The test uses built-in modules and
+synthetic data, with no package installation or source download.
+
+Provision dependencies before verification.
 
 ```sh
 python3 -m venv .venv

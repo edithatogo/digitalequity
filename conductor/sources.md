@@ -532,6 +532,10 @@ Primary source: [Official carrier coverage-map links and publication requirement
 - **Limits:** Do not scrape proprietary map tiles; obtain a permitted extract. Brand counts are not counts of independent networks or failure domains. PR6 qualifies the local-file boundary only; it does not establish a general extraction entitlement or dataset reuse licence.
 - **Verification:** Documentation remains reference-only. Import and exclusive partition of all four declared standard tiers are qualified with synthetic local files; no complete provider-standard geospatial extract acquired.
 
+[Mobile review, 19 December](./verification/continuation-20261218/sources/track07-mobile-review.json) records the requested extract
+and map versions. The December change to the displayed comparator does
+not establish which model underlies the September file.
+
 ## TELSTRA_WHOLESALE_MAP — Telstra Wholesale standardized mobile coverage map
 
 Primary source: [Telstra Wholesale standardized mobile coverage map](https://www.telstrawholesale.com.au/products/mobiles/coverage.html)
@@ -580,12 +584,16 @@ Primary source: [National Audit mobile coverage non-alignments, September 2026 d
 
 Primary source: [National Audit non-alignment CSV September 2026](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv)
 
-- **Access:** Exact official linked download URL; direct read unavailable in research tool
+- **Access:** Official CSV downloaded through Chrome on 18 December 2026. File verification pending.
 - **Licence / terms:** Verification required before import/export
 - **Cadence:** September 2026 snapshot
 - **Native support:** Road-segment observations/categories; column schema unverified
 - **Limits:** Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.
 - **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+
+[Mobile review, 19 December](./verification/continuation-20261218/sources/track07-mobile-review.json) records the subsequent download, terms request
+and public [source catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit).
+The historical retrieval failure above is retained. The catalogue contains no audit rows.
 
 ## OOKLA_MOBILE_TILES — Speedtest by Ookla mobile tile aggregates
 

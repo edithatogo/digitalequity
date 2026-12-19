@@ -456,6 +456,15 @@
           "status": "source_unavailable",
           "verification": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
           "analysis_rows": null
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "historical_qualification_preserved": true,
+          "status": "extract_requested",
+          "scope": "The audit map documents changed model years. No authorised geometry or applicable terms have arrived. A no-cost extract was requested.",
+          "verification": "verification/continuation-20261218/sources/track07-mobile-review.json",
+          "analytical_admission": false,
+          "analysis_rows": null
         }
       ]
     },
@@ -532,7 +541,7 @@
       "id": "AUDIT_NONALIGNMENT_CSV",
       "title": "National Audit non-alignment CSV September 2026",
       "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
-      "access": "Exact official linked download URL; direct read unavailable in research tool",
+      "access": "Official CSV downloaded through Chrome on 18 December 2026. File verification pending.",
       "license": "Verification required before import/export",
       "cadence": "September 2026 snapshot",
       "spatial_unit": "Road-segment observations/categories; column schema unverified",
@@ -558,6 +567,15 @@
           "historical_qualification_preserved": true,
           "status": "source_unavailable",
           "verification": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+          "analysis_rows": null
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "historical_qualification_preserved": true,
+          "status": "downloaded_pending_verification",
+          "scope": "The browser downloaded the September file. Its byte identity, columns, observation period, definitions and comparison release await verification. Terms requested from the publisher. The public Hub record links to the original.",
+          "verification": "verification/continuation-20261218/sources/track07-mobile-review.json",
+          "analytical_admission": false,
           "analysis_rows": null
         }
       ]

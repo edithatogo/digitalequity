@@ -35,6 +35,33 @@ def producer(kind, scope):
     return EVIDENCE / f"track07-{prefix}-{scope}.json"
 
 
+def check_seifa(scope, items):
+    # Only the independent ABS file was selected from a mixed-source run.
+    folder = EVIDENCE.parent / "description"
+    receipt = strict_json(folder / f"{scope}-execution.json")
+    profile, = [r for r in receipt["outputs"] if r["path"] == "seifa_profiles.csv"]
+    actual = items.get(f"seifa/{scope}/seifa_profiles.csv", {})
+    prerequisite = sha256(folder / "fnq-execution.json") if scope == "national" else None
+    if (receipt["scope"] != scope or receipt["status"] != "passed"
+            or receipt["geography_vintage"] != "ASGS2021"
+            or receipt["regional_prerequisite_sha256"] != prerequisite
+            or any(actual.get(key) != profile[key] for key in ("sha256", "bytes"))):
+        raise ValueError("SEIFA profile differs from accepted execution")
+
+
+def check_manifest(manifest, release, files):
+    """Require one entry per published payload, excluding the manifest itself."""
+    expected = set(files) - {"manifest.json"}
+    entries = manifest["files"]
+    if (manifest["dataset"] != release["repository"]
+            or manifest["license"] != release["license"].upper()
+            or len(entries) != len(expected) or {r["path"] for r in entries} != expected):
+        raise ValueError("manifest identity, licence or inventory differs")
+    for entry in entries:
+        if any(entry[k] != files[entry["path"]][k] for k in ("sha256", "bytes")):
+            raise ValueError("manifest payload differs from the release")
+
+
 def inventory(kind, release):
     if ((release["repository"], release["license"]) != POLICY[kind]
             or release["visibility"] != "public" or not GIT_OID.fullmatch(release["revision"])):
@@ -70,6 +97,7 @@ def inventory(kind, release):
                 raise ValueError("national receipt does not match FNQ")
         outputs = {f"{folder}/receipt.json": sha256(path)}
         if kind == "abs":
+            check_seifa(scope, items)
             expected.update({f"seifa/{scope}/receipt.json", f"seifa/{scope}/seifa_profiles.csv"})
             outputs.update({f"{folder}/{r['path']}": r["sha256"] for r in receipt["outputs"]
                             if r["path"] != CROSSWALK})
@@ -123,6 +151,7 @@ def verify(kind, root, release):
         raise ValueError("expected materialized dataset directory")
     for path, row in files.items():
         check_file(root, path, row)
+    check_manifest(strict_json(root / "manifest.json"), release, files)
     if kind == "abs":
         for scope, paths in (("fnq", [f"geography/fnq/{CROSSWALK}.gz"]), ("national", PARTS)):
             receipt = strict_json(producer(kind, scope))
