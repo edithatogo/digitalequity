@@ -123,7 +123,9 @@
     "conductor/verification/track-08-20261219/identity/sources.json": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
     "conductor/verification/track-09-20261219/pharmacy/source-lock.json": "a036a2814276ac40246fb067bd27d2080ddaf05a7d10fbbd9291ad3750690b70",
     "conductor/verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
-    "conductor/verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8"
+    "conductor/verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+    "conductor/verification/track-13-20261219/mobile-pair/source-lock.json": "186d91c5b15ae854e31d057b0fd54a63495d118d8ea5bd02f007df63846e2787",
+    "conductor/verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6"
   },
   "separate_checks": {
     "schools": {
@@ -169,6 +171,29 @@
       "linux_native": 5,
       "population_exposure_admitted": false,
       "decision": "The same six whole-block partitions reproduce on the second platform. These are not individual observations or separate cohorts."
+    },
+    "mobile_aggregates": {
+      "receipt": "conductor/verification/track-13-20261219/mobile-pair/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "c3a6340d035ed2f374c191da05a06ae64c47e06d0d9c9813571401ed9acb9fc4",
+      "linux_sha256": "c3a6340d035ed2f374c191da05a06ae64c47e06d0d9c9813571401ed9acb9fc4",
+      "views": 8,
+      "distinct_histograms": 5,
+      "fixtures_passed_per_platform": 11,
+      "reviewed_utc": "2026-12-19T04:29:19.462062+00:00",
+      "revisions": [
+        {
+          "reviewed_source_revision": "f592ed9c0f3324c6a4c2434bc463ffd5ef134cec",
+          "integrated_revision": "f567c07a4d0783e11d3fe067d523ffae1082e2a2",
+          "identical_changed_files": 4
+        },
+        {
+          "reviewed_source_revision": "965aef1bb0c4e72d56ba6b59abfb22713715b228",
+          "integrated_revision": "eb6d3baa205dac574cc0ab56ee74af8311b5596d",
+          "identical_changed_files": 1
+        }
+      ],
+      "decision": "The two resolutions and four nested upload selections per technology cannot be counted as independent tests. No fitted score or matched positions."
     }
   },
   "additional_review_utc": "2026-12-19T04:16:33.433497+00:00",

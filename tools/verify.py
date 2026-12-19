@@ -54,7 +54,7 @@ CONTINUATION_TESTS = (
     "test_jasper_water.py", "test_cairns_travel_sources.py", "test_public_area_snapshots.py",
     "test_jasper_restoration.py", "test_jasper_support.py",
     "test_jasper_gfm.py", "test_jasper_stage.py", "test_coastal_support.py", "test_fnq_traffic.py",
-    "test_bitre_support.py",
+    "test_bitre_support.py", "test_mobile_pair_support.py",
     "test_mobile_audit_support.py", "test_continuation_registry.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory

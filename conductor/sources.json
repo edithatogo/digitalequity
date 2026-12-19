@@ -3359,6 +3359,41 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "RTR_MOBILE_AGGREGATES",
+      "title": "RTR-NetTest conditional ping histograms",
+      "url": "https://www.rtr.at/TKP/service/rtr-nettest/help/legal_aspects/netztest_3rd_party_open_data.en.html",
+      "access": "Official public release reviewed locally",
+      "license": "RTR-GmbH, CC BY 4.0 for measurement results. Code, documentation and attribution are recorded individually.",
+      "cadence": "Frozen aggregate queries with separate timestamps",
+      "spatial_unit": "Coordinate filter overlapping Far North Queensland and offshore areas",
+      "limitations": "No matched positions, building, instruments, clock, independent holdout or denominator of attempts.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check coarse and fine ping histograms and nested upload filters for each network technology.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Check coarse and fine ping histograms and nested upload filters for each network technology.",
+          "limitations": "No matched positions, building, instruments, clock, independent holdout or denominator of attempts.",
+          "evidence_sha256": {
+            "verification/track-13-20261219/mobile-pair/source-lock.json": "186d91c5b15ae854e31d057b0fd54a63495d118d8ea5bd02f007df63846e2787",
+            "verification/track-13-20261219/mobile-pair/verification.json": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -3794,7 +3829,8 @@
       "TRACK-13": [
         "BITRE_HEAVY_SPEEDS",
         "TMR_CAIRNS_2014",
-        "TMR_CAIRNS_2022"
+        "TMR_CAIRNS_2022",
+        "RTR_MOBILE_AGGREGATES"
       ]
     },
     "new_source_ids": [
@@ -3816,7 +3852,8 @@
       "TCICA_CONNECTIVITY",
       "QLD_LOCALITY_NAMES",
       "PC_ROGS_PHARMACY",
-      "PBS_APPROVALS_2025"
+      "PBS_APPROVALS_2025",
+      "RTR_MOBILE_AGGREGATES"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

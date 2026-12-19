@@ -674,7 +674,8 @@
         "OSRM_LOCAL",
         "BITRE_HEAVY_SPEEDS",
         "TMR_CAIRNS_2014",
-        "TMR_CAIRNS_2022"
+        "TMR_CAIRNS_2022",
+        "RTR_MOBILE_AGGREGATES"
       ],
       "depends_on": [
         "TRACK-01",
@@ -2143,7 +2144,8 @@
         "OSRM_LOCAL",
         "BITRE_HEAVY_SPEEDS",
         "TMR_CAIRNS_2014",
-        "TMR_CAIRNS_2022"
+        "TMR_CAIRNS_2022",
+        "RTR_MOBILE_AGGREGATES"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
@@ -2168,7 +2170,8 @@
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
         "OSRM_LOCAL",
-        "BITRE_HEAVY_SPEEDS"
+        "BITRE_HEAVY_SPEEDS",
+        "RTR_MOBILE_AGGREGATES"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",

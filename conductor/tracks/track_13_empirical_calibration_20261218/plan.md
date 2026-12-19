@@ -85,3 +85,14 @@ Close the protocol slice only. Keep calibration and validation blocked for relev
 - [!] The two travel surveys and the speed profiles do not meet the
   [calibration protocol](../../../docs/calibration-protocol.md). Leave the
   validation score unknown until a separate holdout is eligible.
+
+### Mobile measurement review on 19 December 2026
+
+- [x] Check eight [RTR-NetTest views](../../verification/track-13-20261219/mobile-pair/verification.json)
+  across two technologies and four upload filters. An independent
+  histogram check agreed. Eleven tests passed on each platform and the
+  macOS and Linux reports matched byte for byte.
+- [x] Retain five distinct histogram vectors. Coarse and fine bins
+  summarise the same responses. Stricter filters retain subsets.
+- [!] Keep PR-2 and PR-3 open. No paired positions, measured reference
+  trips or independent holdouts qualified. Report no fitted score.

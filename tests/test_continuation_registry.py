@@ -142,7 +142,7 @@ class PublicReceiptTests(unittest.TestCase):
         root = BASE / "verification"
         ledger = json.loads((root / "continuation-20261219/native-replays.json").read_bytes())
         entries = ledger["additional_reviews"]
-        self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support"})
+        self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support", "mobile_aggregates"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -150,6 +150,17 @@ class PublicReceiptTests(unittest.TestCase):
                 source = json.loads((BASE.parent / entry["receipt"]).read_bytes())
                 self.check_files(BASE.parent, source["code_sha256"] | entry["integrated_dependencies"])
                 documents[key] = source
+        mobile = documents["mobile_aggregates"]
+        series = entries["mobile_aggregates"]
+        self.assertEqual(series["linux_sha256"], mobile["checks"]["stdout_sha256"])
+        self.assertEqual(series["macos_sha256"], series["linux_sha256"])
+        self.assertEqual(series["views"], 8)
+        self.assertLess(series["distinct_histograms"], series["views"])
+        self.assertEqual(mobile["decision"]["evidence_status"], "aggregate_only")
+        for name in ("paired_observations", "heldout_accuracy", "calibrated_score", "baseline_comparison"):
+            self.assertIsNone(mobile["decision"][name])
+        for name in ("fit_authorised", "release_authorised"):
+            self.assertIs(mobile["decision"][name], False)
         identity = documents["localities"]["evidence"]
         self.assertEqual(sum(identity["dispositions"].values()), identity["unresolved_reviewed"])
         self.assertEqual(identity["unresolved_reviewed"], 13)

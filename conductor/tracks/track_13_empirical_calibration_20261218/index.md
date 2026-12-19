@@ -6,4 +6,5 @@
 - [Master registry](../../tracks.md)
 - [Road speeds](../../verification/track-13-20261219/bitre/README.md)
 - [Travel survey verification](../../verification/track-13-20261219/cairns-surveys.json)
+- [Mobile aggregates](../../verification/track-13-20261219/mobile-pair/verification.json)
 - [Integration checks](../../verification/continuation-20261219/native-replays.json)

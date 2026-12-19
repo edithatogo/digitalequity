@@ -1,6 +1,6 @@
 # Source register
 
-**123 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+**124 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
 
 Historical qualifications and acquisition totals keep their original scope.
 The [19 December review](#public-source-checks-on-19-december-2026)
@@ -1716,3 +1716,13 @@ Check the 2025 jurisdiction totals under the separate reference terms. Common
 federal approvals do not supply an independent licensed-premises series.
 
 Public personal reference only. No reuse or release rights inferred.
+
+## RTR_MOBILE_AGGREGATES — RTR-NetTest conditional ping histograms
+
+[Publisher](https://www.rtr.at/TKP/service/rtr-nettest/help/legal_aspects/netztest_3rd_party_open_data.en.html)
+· [Verification](./verification/track-13-20261219/mobile-pair/verification.json)
+
+RTR-GmbH publishes measurement results under CC BY 4.0. The local check
+compares filtered aggregates from a rectangle overlapping Far North
+Queensland. No individual tests were downloaded. The eight views do
+not identify matched indoor and outdoor positions or independent devices.
