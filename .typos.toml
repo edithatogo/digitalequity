@@ -32,6 +32,9 @@ extend-ignore-re = [
 ]
 
 [default.extend-identifiers]
+# Queensland historical cadastre field names, as published by the layer.
+cover_typ = "cover_typ"
+parcel_typ = "parcel_typ"
 # Exact field names of the combined and Stage 1 MNHP layers.
 Backup_Power_Capcity_after_upgrade = "Backup_Power_Capcity_after_upgrade"
 Backup_Power_Capcity_after_upgrade__Hours_ = "Backup_Power_Capcity_after_upgrade__Hours_"

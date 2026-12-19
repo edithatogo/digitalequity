@@ -174,7 +174,7 @@
       "receipts_sha256": {
         "conductor/verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
         "conductor/verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
-        "conductor/verification/continuation-20261219/shared-runtime.json": "00b15b581d7637b91c145e62b1fefe2826bf6b1a6fd857f4d60982523675714d"
+        "conductor/verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8"
       }
     }
   },
@@ -184,5 +184,10 @@
   ],
   "new_archives": [],
   "scientific_acceptance": false,
-  "release_authorised": false
+  "release_authorised": false,
+  "receipt_update": {
+    "utc": "2026-12-19T07:14:42Z",
+    "prior_shared_runtime_sha256": "00b15b581d7637b91c145e62b1fefe2826bf6b1a6fd857f4d60982523675714d",
+    "change": "After the review, the Linux spelling check identified two provider fields. Exact names verified in the layer and all 21 historical records. Three unrelated misspellings still fail. The acceptance decisions are unchanged."
+  }
 }

@@ -231,7 +231,7 @@
       ".github/repository-standards.json": "0673eb6233ba7f1212850bbc96ad870478f48fead8c4623a321cbcab169d2c81",
       "tools/standards/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
       ".github/health-immutable-markdown.json": "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654",
-      ".typos.toml": "02fb6a79aa90198d17fa02ffa74867c8d22302043018825e1047462b4d7ed768",
+      ".typos.toml": "5d9141549385da6fa8125839a70f576124559a88742bfed525a0bc01b1f7086f",
       "tools/check_maintenance_contract.py": "c4629049566aa6a8212e3b4a144dc377b2ebad3e458b4b7d00dddd2ed2565fb4",
       "tools/verify.py": "7fdb50a3fa20936af6e125bdccaf185650b93e4855c5c96b5fdcaf8a3f866f0e",
       "tests/test_workflow_contracts.py": "97a016ebd5994fc467c2a4853b0deb487d0a2e490263e7a70dd889a20324147e",
@@ -301,6 +301,27 @@
       "added_test_sha256": {
         "tests/test_mbsp_parcel_review.py": "c3fedd29d67f1b49544ac1bc845db5f98bd6675836d2ec00544250be57d826e7"
       }
+    },
+    "cadastre_spelling_check": {
+      "utc": "2026-12-19T07:14:41Z",
+      "initial_revision": "ed7806feee07461099d3d60c2da8c3ba41fe1f43",
+      "typos": "1.36.2",
+      "before_sha256": "02fb6a79aa90198d17fa02ffa74867c8d22302043018825e1047462b4d7ed768",
+      "before_diagnostics": 6,
+      "provider_identifiers": [
+        "cover_typ",
+        "parcel_typ"
+      ],
+      "provider_metadata_sha256": "5382a448ecdaf19533dc81b8ea6bd45e5518a96b369e8e2490a9eab3caca5e9a",
+      "checked_historical_rows": 21,
+      "after_diagnostics": 0,
+      "remaining_negative_controls": [
+        "ordinary prose",
+        "unrelated compound identifier",
+        "extended field name"
+      ],
+      "negative_control_diagnostics": 3,
+      "negative_sha256": "75a58c52e3f6dda7a4e0649c6248c53fef262bf18b55cb24f0c34b39ce629dbe"
     }
   },
   "public_candidate": {
