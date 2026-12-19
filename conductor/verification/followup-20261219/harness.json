@@ -1,0 +1,49 @@
+{
+  "checked_utc": "2026-12-19T08:36:57Z",
+  "before": "304a3d331ade4d1f0b9b010c78dc581b39c20263",
+  "prior_qualification_sha256": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+  "old_driver_sha256": "7fdb50a3fa20936af6e125bdccaf185650b93e4855c5c96b5fdcaf8a3f866f0e",
+  "changed_driver_sha256": {
+    "tools/verify.py": "ef2ab502cbfd339f7e4d76f4075d01d79599c9fbcbb540eb04bf37f9886b79cf",
+    "tests/test_verification_harness.py": "712dd6cb91955a28e97846c1c9561f0ccf772e16685d9c8bb43ac4d7d7db9054"
+  },
+  "new_inputs_sha256": {
+    "tests/test_audit_vintages.py": "dc476d6904452012962ab0eb1bfe64bd0b5ede78a09951e3d84fcb822a004502",
+    "tests/test_mbsp_award_history.py": "4932ad0963e99ba2076b6814d208aa7575c36fc2b95322e2d46509747a404246",
+    "tests/test_mbsp_funding_audit.py": "a23bded0eba7a4b3d41c4772915d34698b021e333ddc10540d2d11cb4de5dbfe",
+    "tests/test_gp_billing.py": "7fdb3dafecc96fb345739e7721aa6a4e66f803e4d4658f80f1f24cf494c9ca7d",
+    "tests/test_licensed_facilities.py": "b41fedb6705e75ced3e48d859740ee92926fe425d9ebdc3a870c43219b39cb86",
+    "tests/test_ed_activity.py": "40b556c8b7bc705e06d853e003f5451f894579423b01904cfd2df7ba46c922a8",
+    "tests/test_jasper_palmerston.py": "8c88966c940efb6aec391962162080cfc3aeceedf745cc787008f51293a30c60",
+    "tests/test_jasper_power.py": "37c6f06ce51c04fc1b679a5fa293bc047369db0d24224b0b6776bb7614b592d1",
+    "tests/test_priority_links.py": "b921e2e7ef9dee0312f6cedcf3eb048e701d793eddc3bb3cd3a3f91a7b6597e7",
+    "tools/audit_vintages.py": "ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4d8e573bd171d593a8976070",
+    "tools/mbsp_award_history.py": "00f53d8484819d429595e036c2cccb72c7fce640bc8afe1baf7a03e94bd45fe6",
+    "tools/mbsp_funding_audit.py": "d65a0d84f39a16f7cad90bad229adb87a2124d790435470fbb558860c4e28876",
+    "tools/gp_billing.py": "6206c8cbb730af706236d00959c70783425cde055fe3d910b4b79d39b9ea79ed",
+    "tools/licensed_facilities.py": "79aa68375b13ce370bd53409e4691e800d16034b712aaf29f5bee7e395556a76",
+    "tools/ed_activity.py": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7",
+    "tools/jasper_palmerston.py": "ba00a403b45ed2950edd35e6358dae15246b80e88f79dc3d85cd37aae161c7df",
+    "tools/jasper_power.py": "83295cf3aa64b9075b6208d9d56fadd17b373b04eb341712a6f6ef17327ff9fd",
+    "tools/priority_links.py": "3874b24b106ba63d203066d35355002b74fee2c36927294d28b200bb1aaeff83"
+  },
+  "new_synthetic_tests": {
+    "audit_vintages": 10,
+    "mbsp_award_history": 20,
+    "mbsp_funding_audit": 12,
+    "gp_billing": 15,
+    "licensed_facilities": 10,
+    "ed_activity": 8,
+    "jasper_palmerston": 6,
+    "jasper_power": 10,
+    "priority_links": 10
+  },
+  "harness_tests": 23,
+  "profile_modules": {
+    "contracts": 23,
+    "estimator": 2,
+    "continuation": 64,
+    "automation": 4
+  },
+  "limits": "macOS CPython 3.15.1. Executed the nine fixture commands in the continuation plan after all nine failed registration checks. Required offline fixtures exclude publisher downloads and native replays. The harness still refuses empty, skipped and expected-failure suites. The suite counts exclude the source and runtime identity checks. The earlier qualification covers the prior driver only."
+}

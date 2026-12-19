@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Run the explicit software checks locally and in CI, retaining failed evidence.
 
 Provision dependencies before invoking this command. It never downloads them.
@@ -10,12 +10,9 @@ Binary packaging also remains a separate post-validation operation.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import platform
 import re
 import selectors
@@ -26,7 +23,9 @@ import sys
 import tempfile
 import time
 import tomllib
-
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ("contracts", "estimator", "continuation", "automation")
@@ -59,7 +58,10 @@ CONTINUATION_TESTS = (
     "test_jasper_restoration.py", "test_jasper_support.py", "test_jasper_service_windows.py",
     "test_jasper_gfm.py", "test_jasper_sensitivity.py", "test_jasper_stage.py", "test_coastal_support.py", "test_fnq_traffic.py",
     "test_bitre_support.py", "test_mobile_pair_support.py",
-    "test_mobile_audit_support.py", "test_audit_route_inventory.py", "test_continuation_registry.py",
+    "test_mobile_audit_support.py", "test_audit_route_inventory.py", "test_audit_vintages.py",
+    "test_mbsp_award_history.py", "test_mbsp_funding_audit.py", "test_gp_billing.py",
+    "test_licensed_facilities.py", "test_ed_activity.py", "test_jasper_palmerston.py",
+    "test_jasper_power.py", "test_priority_links.py", "test_continuation_registry.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
@@ -256,7 +258,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in
                         ("test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
-                         "test_national_geography.py", "test_phidu_atlas.py", "test_rogs_gp.py",
+                         "test_national_geography.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_gp_billing.py",
                          "test_abs_telehealth.py", "test_workforce_verification.py", "test_pph_feasibility.py") else ()) for name in CONTINUATION_TESTS]
     if "automation" in profiles:
         checks += [Check("automation/source-contract", (*python, str(root / "tools/check_maintenance_contract.py"),
@@ -362,7 +364,7 @@ def run_checks(root: Path, output: Path, checks: list[Check], runner=run_command
 
 
 def verify(root: Path, output: Path, profiles: tuple[str, ...]) -> dict:
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     before = after = None
     records, commands, artifacts = [], [], []
     try:

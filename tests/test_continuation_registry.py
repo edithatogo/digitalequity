@@ -416,7 +416,20 @@ class PublicReceiptTests(unittest.TestCase):
         path = BASE / "verification/continuation-20261219/shared-runtime.json"
         result = json.loads(path.read_bytes())
         product, client = result["producer"], result["consumer"]
-        self.check_files(BASE.parent, client["tracked_inputs_sha256"])
+        update = json.loads((BASE / "verification/followup-20261219/harness.json").read_bytes())
+        self.check_files(path.parent, {path.name: update["prior_qualification_sha256"]})
+        previous = client["tracked_inputs_sha256"]
+        self.assertEqual(update["old_driver_sha256"], previous["tools/verify.py"])
+        self.assertEqual(set(update["changed_driver_sha256"]), {
+            "tools/verify.py", "tests/test_verification_harness.py",
+        })
+        self.assertEqual(len(update["new_synthetic_tests"]), 9)
+        self.assertEqual(sum(update["new_synthetic_tests"].values()), 101)
+        self.assertEqual(set(update["new_inputs_sha256"]),
+                         {f"tests/test_{key}.py" for key in update["new_synthetic_tests"]}
+                         | {f"tools/{key}.py" for key in update["new_synthetic_tests"]})
+        self.check_files(BASE.parent, update["new_inputs_sha256"])
+        self.check_files(BASE.parent, previous | update["changed_driver_sha256"])
         setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
         self.assertEqual(product["revision"], setup["upstream"]["revision"])
         source, = [r for r in json.loads((BASE / "sources.json").read_bytes())["sources"]
