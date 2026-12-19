@@ -2859,23 +2859,23 @@
     {
       "id": "REPOSITORY_STANDARDS_PINNED",
       "title": "Digital Equity maintenance producer and shared runtime",
-      "url": "https://github.com/edithatogo/repository-standards/commit/d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+      "url": "https://github.com/edithatogo/repository-standards/commit/fa0459bdd4882524b30e5510ecb757f4cece66cd",
       "access": "Public Git commit and exact tree verified via CLI",
       "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
       "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
       "spatial_unit": "Not applicable: repository automation source",
-      "limitations": "No schedule observation or required-check enforcement on main. Community and health passed on a feature revision. No operational approval or central deployment.",
+      "limitations": "A public feature branch and separate main check. No installation of this producer on main, natural scheduled run, required-check enforcement or deployment is established.",
       "reviewed_date": "2026-12-19",
-      "verification_scope": "Rebuild both generated workflows, qualify five shared components on project Python 3.15.1 and check two ordinary hosted workflows separately.",
+      "verification_scope": "Compare all five shared components and policy inputs, rerender the pair, test the new Linux installer and preserve earlier results under their own revision.",
       "track_ids": [
         "TRACK-15"
       ],
       "availability_status": "consumer_candidate_qualified_receiving_open",
-      "repository_revision": "d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+      "repository_revision": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
       "component": ".github/workflows/rust-audit.yml",
       "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
-      "qualification_evidence": "verification/continuation-20261219/shared-runtime.json",
-      "source_contract_evidence": "verification/continuation-20261219/shared-runtime.json",
+      "qualification_evidence": "verification/followup-20261219/runtime.json",
+      "source_contract_evidence": "verification/followup-20261219/runtime.json",
       "repository_licence_decision": "Apache-2.0 for project-owned code",
       "new_licence_assigned": false,
       "continuation_updates": [
@@ -2887,12 +2887,14 @@
           "slices": [
             "TRACK-15-PR-5"
           ],
-          "use": "Rebuild both generated workflows, qualify five shared components on project Python 3.15.1 and check two ordinary hosted workflows separately.",
-          "limitations": "No schedule observation or required-check enforcement on main. Community and health passed on a feature revision. No operational approval or central deployment.",
+          "use": "Compare all five shared components and policy inputs, rerender the pair, test the new Linux installer and preserve earlier results under their own revision.",
+          "limitations": "A public feature branch and separate main check. No installation of this producer on main, natural scheduled run, required-check enforcement or deployment is established.",
           "evidence_sha256": {
             "verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
             "verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
-            "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122"
+            "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
+            "verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647",
+            "verification/followup-20261219/receiving.json": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d"
           },
           "authorises_release": false
         }
@@ -2919,6 +2921,29 @@
           "qualification_evidence": "verification/continuation-20261218/maintenance/adoption-verification.json",
           "source_contract_evidence": "verification/continuation-20261218/maintenance/source-contract.json",
           "repository_licence_decision": "owner_decision_required",
+          "new_licence_assigned": false
+        },
+        {
+          "id": "REPOSITORY_STANDARDS_PINNED",
+          "title": "Digital Equity maintenance producer and shared runtime",
+          "url": "https://github.com/edithatogo/repository-standards/commit/d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+          "access": "Public Git commit and exact tree verified via CLI",
+          "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
+          "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
+          "spatial_unit": "Not applicable: repository automation source",
+          "limitations": "No schedule observation or required-check enforcement on main. Community and health passed on a feature revision. No operational approval or central deployment.",
+          "reviewed_date": "2026-12-19",
+          "verification_scope": "Rebuild both generated workflows, qualify five shared components on project Python 3.15.1 and check two ordinary hosted workflows separately.",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "availability_status": "consumer_candidate_qualified_receiving_open",
+          "repository_revision": "d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+          "component": ".github/workflows/rust-audit.yml",
+          "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+          "qualification_evidence": "verification/continuation-20261219/shared-runtime.json",
+          "source_contract_evidence": "verification/continuation-20261219/shared-runtime.json",
+          "repository_licence_decision": "Apache-2.0 for project-owned code",
           "new_licence_assigned": false
         }
       ]

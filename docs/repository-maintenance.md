@@ -2,7 +2,7 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 `edithatogo/repository-standards`. The reviewed producer candidate is pinned to
-[`d2c7f70c26f13110f89aa67030642f3c70c82a6f`](https://github.com/edithatogo/repository-standards/tree/d2c7f70c26f13110f89aa67030642f3c70c82a6f).
+[`fa0459bdd4882524b30e5510ecb757f4cece66cd`](https://github.com/edithatogo/repository-standards/tree/fa0459bdd4882524b30e5510ecb757f4cece66cd).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
@@ -99,7 +99,7 @@ continuation cursor or promise a complete historical inventory.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/d2c7f70c26f13110f89aa67030642f3c70c82a6f/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/fa0459bdd4882524b30e5510ecb757f4cece66cd/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
@@ -195,7 +195,31 @@ Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
 this work does not change repository protections.
 
-## Qualification on 19 December 2026
+## Producer follow-up on 19 December 2026
+
+The [runtime comparison](../conductor/verification/followup-20261219/runtime.json)
+checks 23 files across the five shared components. Only the Linux health
+installer changed in that set. It installs checksum-pinned actionlint
+1.17.1. The 22 diagnostics in the earlier review are resolved. Both
+platforms rejected changes to four caller identity properties and one
+runner label. The only active benchmark job validates fixtures.
+
+The Cargo inventory and Grype composite actions each create and invoke
+a private interpreter inside one step. The
+[hosted decision](https://github.com/edithatogo/repository-standards/runs/155727919164)
+cleared both earlier path findings. The generator reproduced both
+managed callers exactly. Replacing the producer revision with the
+previous pin reproduces all four earlier consumer files byte for byte.
+
+At [main 10f3ef6](https://github.com/edithatogo/digitalequity/commit/10f3ef60c17d29121ef3a1ff04900a8edbd071ec),
+the [receiving check](../conductor/verification/followup-20261219/receiving.json)
+still found the older producer, a missing local licence, no required
+contexts and no scheduled runs. The candidate health check reported
+3,025 Markdown issues on that checkout. The separately verified Rust
+report matched 38 measured files and 28,227 line states. The successful
+patch status does not establish a project status.
+
+## Earlier qualification on 19 December 2026
 
 The [runtime record](../conductor/verification/continuation-20261219/shared-runtime.json)
 connects the exact producer files to the generated consumer workflows.

@@ -37,7 +37,7 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "On the receiving revision, verify the installed caller pair, runtime, health and community defaults. The checked feature head passed all eight community checks. The observed main head lacked its own licence and failed Markdown checks.",
+    "Verify installation of the reviewed producer on main. Check the actual managed files, interpreter, local licence, health results and inherited defaults there. At 10f3ef6 the earlier producer was still installed and the licence and Markdown checks failed.",
     "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
@@ -66,5 +66,7 @@
     "receiving_evidence": "verification/continuation-20261219/receiving-codecov.json"
   },
   "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json",
-  "runtime_review": "verification/continuation-20261219/shared-runtime.json"
+  "runtime_review": "verification/followup-20261219/runtime.json",
+  "initial_runtime_review": "verification/continuation-20261219/shared-runtime.json",
+  "receiving_review": "verification/followup-20261219/receiving.json"
 }

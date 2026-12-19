@@ -233,3 +233,20 @@ operational settings changed.
 
 - [~] Reproduce three outstanding producer cases and 22 diagnostics.
   Verify caller identity, the model hold and receiving checks.
+
+- [x] Verify all 23 component files and seven policy inputs. The
+  health installer changed. The new checker preserves all 20 caller
+  identity references in the original eleven workflows. All five
+  deliberately incorrect variants failed on both platforms.
+- [x] Correct both composite path findings. The
+  [new hosted check](https://github.com/edithatogo/repository-standards/runs/155727919164)
+  passed. Rebuilding the two workflows left zero drift. Restoring the
+  old pin reproduces all four previous consumer files.
+- [x] Confirm the main Rust coverage match on all 38 measured files.
+  At 10f3ef6 the earlier producer remained installed. The local licence
+  and Markdown checks failed.
+- [!] PR-5 requires installation on the receiving revision, successful
+  health and community checks, effective required checks and evidence
+  from the natural schedule. No settings or activation changes.
+
+[Verification files](./index.md#evidence-follow-up)

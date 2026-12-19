@@ -609,12 +609,43 @@ class PublicReceiptTests(unittest.TestCase):
                          {f"tests/test_{key}.py" for key in update["new_synthetic_tests"]}
                          | {f"tools/{key}.py" for key in update["new_synthetic_tests"]})
         self.check_files(BASE.parent, update["new_inputs_sha256"])
-        self.check_files(BASE.parent, previous | update["changed_driver_sha256"])
+        current = json.loads((BASE / "verification/followup-20261219/runtime.json").read_bytes())
+        self.assertEqual(current["prior_revision"], product["revision"])
+        self.assertEqual(current["prior_qualification_sha256"], update["prior_qualification_sha256"])
+        self.assertEqual(current["python"], "3.15.1")
+        self.assertFalse(current["deployed"] or current["controller_activated"])
+        pin = current["revision"]
+        self.assertRegex(pin, r"^[a-f0-9]{40}$")
+        self.assertNotEqual(pin, product["revision"])
+        self.assertEqual(current["policy_sha256"], product["policy_sha256"])
+        components = {k: v["sha256"] for k, v in product["components"].items()}
+        installer = ".github/actions/universal-health/install.sh"
+        self.assertNotEqual(components["universal-health"][installer],
+                            current["components"]["universal-health"][installer])
+        components["universal-health"][installer] = current["components"]["universal-health"][installer]
+        self.assertEqual(current["components"], components)
+        replaced = current["consumer"]["replaced_inputs_sha256"]
+        expected_pins = {
+            ".github/repository-standards.json": 1,
+            ".github/workflows/repository-maintenance.yml": 2,
+            ".github/workflows/standards-automation.yml": 18,
+            ".github/workflows/standards-events.yml": 3,
+        }
+        self.assertEqual(set(replaced), set(expected_pins))
+        self.check_files(BASE.parent, previous | update["changed_driver_sha256"] | replaced)
+        for filename, count in expected_pins.items():
+            raw = (BASE.parent / filename).read_bytes()
+            self.assertEqual(raw.count(pin.encode()), count)
+            restored = raw.replace(pin.encode(), product["revision"].encode())
+            self.assertEqual(hashlib.sha256(restored).hexdigest(), previous[filename])
         setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
-        self.assertEqual(product["revision"], setup["upstream"]["revision"])
+        self.assertEqual(pin, setup["upstream"]["revision"])
         source, = [r for r in json.loads((BASE / "sources.json").read_bytes())["sources"]
                    if r["id"] == "REPOSITORY_STANDARDS_PINNED"]
-        self.assertEqual(source["repository_revision"], product["revision"])
+        self.assertEqual(source["repository_revision"], pin)
+        self.assertEqual(source["qualification_evidence"], "verification/followup-20261219/runtime.json")
+        self.assertEqual(source["url"], current["url"])
+        self.assertEqual(current["consumer"]["rust_audit_git_blob"], client["rust_audit_git_blob"])
         self.assertEqual(source["component_git_blob"], client["rust_audit_git_blob"])
         self.assertEqual(set(product["components"]), {
             "universal-health", "community-standards", "privacy-secrets",
@@ -634,8 +665,9 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(bindings, setup["maintenance_profile"]["template_sha256"])
         for name, digest in bindings.items():
             raw = (BASE.parent / name).read_bytes()
-            self.assertIn(product["revision"].encode(), raw)
-            normalised = raw.replace(product["revision"].encode(), b"__PIN__")
+            self.assertIn(pin.encode(), raw)
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), current["consumer"]["rendered_sha256"][name])
+            normalised = raw.replace(pin.encode(), b"__PIN__")
             self.assertEqual(hashlib.sha256(normalised).hexdigest(), digest)
         self.assertFalse(client["startup_retry_qualified"])
         runs = product["software_suites"]
@@ -645,6 +677,45 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(runs["linux_x86_64"]["unique_mac_skips_passed_in_separate_suites"]
                          + len(runs["not_exercised"]) + 1, suite["skipped"])
         self.assertEqual(len(runs["not_exercised"]), 3)
+
+    def test_lint_remediation_preserves_the_origin_checks_and_the_model_hold(self):
+        root = BASE / "verification/followup-20261219"
+        runtime = json.loads((root / "runtime.json").read_bytes())
+        old = json.loads((root.parent / "continuation-20261219/shared-runtime.json").read_bytes())
+        lint = runtime["lint"]
+        self.assertEqual(lint["before"], old["producer"]["tooling"]["diagnostics_after"])
+        self.assertEqual(lint["before"], 22)
+        self.assertEqual(lint["identity_properties"], {
+            "workflow_sha": 8, "workflow_file_path": 4, "workflow_ref": 4, "workflow_repository": 4,
+        })
+        self.assertEqual(set(lint["platforms"]), {"linux_amd64", "darwin_arm64"})
+        for runs in lint["platforms"].values():
+            self.assertEqual(runs["diagnostics_by_workflow_count"], {"11": 0, "17": 0, "75": 0})
+            self.assertCountEqual(runs["rejected_mutations"], [*lint["identity_properties"], "conductor-cycle"])
+        self.assertEqual(lint["active_benchmark_jobs"], ["validation-only"])
+        self.assertEqual(lint["ignored_diagnostics"], [])
+        self.assertFalse(runtime["authorises_release"])
+
+    def test_receiving_main_does_not_inherit_feature_branch_qualification(self):
+        root = BASE / "verification/followup-20261219"
+        main = json.loads((root / "receiving.json").read_bytes())
+        prior = json.loads((root.parent / "continuation-20261219/receiving-codecov.json").read_bytes())
+        self.assertNotEqual(main["revision"], prior["matched"]["revision"])
+        report = main["coverage"]["matched"]
+        self.assertEqual(main["revision"], report["revision"])
+        for key in ("lcov_sha256", "measured_sources_sha256", "files", "hits", "misses", "partials", "lines"):
+            self.assertEqual(report[key], prior["matched"][key])
+        self.assertEqual(report["hits"] + report["misses"] + report["partials"], report["lines"])
+        self.assertEqual(main["coverage"]["status"], {"context": "codecov/patch", "state": "success"})
+        self.assertFalse(main["coverage"]["project_status_inferred"])
+        self.assertEqual(main["community"]["failed"], ["license"])
+        self.assertEqual(main["community"]["passed"], 7)
+        self.assertEqual(main["health"]["result"], "fail")
+        self.assertEqual(main["required_contexts"], [])
+        self.assertEqual(main["effective_rules"], [])
+        self.assertEqual(main["natural_schedule_count"], 0)
+        self.assertNotEqual(main["installed_producer"], main["tested_producer"])
+        self.assertFalse(main["qualified_main_runtime"] or main["authorises_release"])
 
     def test_receiving_evidence_cannot_be_inferred_from_software_qualification(self):
         folder = BASE / "verification/continuation-20261219"

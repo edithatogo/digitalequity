@@ -2296,19 +2296,21 @@ Primary source: [FNQROC Mobile Coverage Report V2.1, 15 August 2019](https://www
 
 ## REPOSITORY_STANDARDS_PINNED
 
-The [reviewed producer](https://github.com/edithatogo/repository-standards/commit/d2c7f70c26f13110f89aa67030642f3c70c82a6f)
+The [reviewed producer](https://github.com/edithatogo/repository-standards/commit/fa0459bdd4882524b30e5510ecb757f4cece66cd)
 binds the generated callers and five shared components to
-`d2c7f70c26f13110f89aa67030642f3c70c82a6f`.
-The [shared runtime review](./verification/continuation-20261219/shared-runtime.json)
-records the consumer comparison, source hashes, tests and remaining
-limits. The Rust advisory workflow retained its earlier Git blob
+`fa0459bdd4882524b30e5510ecb757f4cece66cd`.
+The [runtime comparison](./verification/followup-20261219/runtime.json)
+records the changed installer and the four consumer pin updates.
+The [prior qualification](./verification/continuation-20261219/shared-runtime.json)
+and [receiving check](./verification/followup-20261219/receiving.json)
+identify their own revisions. The Rust advisory workflow retained its Git blob
 `060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459`.
 
 The licence for project-owned code is [Apache-2.0](../LICENSE).
 Other material retains its own terms. The public feature revision
 passed eight community checks with its own licence and six inherited
-defaults. The receiving snapshot lacked a local licence. A new producer
-revision requires a fresh comparison.
+defaults. Main still lacked a local licence at 10f3ef6. Verify each
+revision against its own installed workflows.
 
 The 18 December [Rust audit review](https://github.com/edithatogo/repository-standards/blob/eb9b548fa1f286c3c68d1962dfcd64d78dfedb75/.github/workflows/rust-audit.yml)
 and [local adoption](./verification/continuation-20261218/maintenance/adoption-verification.json)
