@@ -1,0 +1,90 @@
+{
+  "scope": "Source review only. No analytical admission, redistribution or replay of these materials. All items screened on 19 December 2026. Third-party rights remain unassessed.",
+  "direct_reference_only": [
+    {
+      "id": "telstra",
+      "attribution": "Telstra, public submission to the 2024 Regional Telecommunications Review",
+      "edition": "31 July 2024",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rtirc-2024-telstra-submission.pdf",
+      "bytes": 3326421,
+      "sha256": "c005a42f6c487451d2f820da8ca9b5f0a405a11b9f60b51c755aee02f9b50dea",
+      "accessed_utc": "2026-12-19T03:32:50.891478+00:00",
+      "locator": "PDF p.71, Box 5, Jasper",
+      "reason": "Event-wide mobile impacts and network power impacts use different site categories. Membership and recovery times unknown."
+    },
+    {
+      "id": "ergon",
+      "attribution": "Ergon Energy, Cyclone Jasper cost pass-through application, AER public copy",
+      "edition": "October 2024",
+      "url": "https://www.aer.gov.au/system/files/2024-12/Ergon%20Energy%20-%20Cost%20Pass%20Through%20Application%20-%20Tropical%20Cyclone%20Jasper%20-%20October%202024.pdf",
+      "bytes": 15451654,
+      "sha256": "db4dee2e05d065e5895b31f2001308643ae7f207b215a81a60047248c543912f",
+      "accessed_utc": "2026-12-19T03:32:49.384716+00:00",
+      "locator": "PDF pp.7, 25–26, second impact bullet and sections 5.2–5.3",
+      "reason": "Landfall restoration has a narrower base than later flood impacts. Mobile generation may precede permanent repairs. Do not combine with QRA as independent observations."
+    },
+    {
+      "id": "cook",
+      "attribution": "Cook Shire Council, external TC Jasper review commissioned from Strategic Disaster Solutions",
+      "edition": "2024, exact release date unresolved",
+      "url": "https://www.cook.qld.gov.au/wp-content/uploads/2024/09/Cook-Shire-Council-Post-TC-Jasper-External-Review-2024-.pdf",
+      "bytes": 2053283,
+      "sha256": "897e9c108d9b01175a2c71028f5d06421c6710a0a046a87fb3cb4c37dac14226",
+      "accessed_utc": "2026-12-19T03:32:50.228448+00:00",
+      "locator": "PDF pp.10 and 25–26, communications and Appendix A entries for 20 and 24 December 2023 and 6 January 2024",
+      "reason": "Council contact and general restoration have separate entries. The review gives no operator-specific restoration time. January repairs may overlap generator supply."
+    },
+    {
+      "id": "pm19",
+      "attribution": "Prime Minister of Australia, Star 102.7 FM Cairns interview transcript",
+      "edition": "19 December 2023",
+      "url": "https://www.pm.gov.au/media/radio-interview-star-1027-fm-cairns",
+      "bytes": 30316,
+      "sha256": "93f535579ef3c8c61433cfc04860c458fb87866b5705299055c8a40d21afa400",
+      "accessed_utc": "2026-12-19T03:34:25.580573+00:00",
+      "locator": "Final question on lack of electricity and water",
+      "reason": "A dated approximate count of people. No common customer denominator or exact observation time."
+    },
+    {
+      "id": "delay",
+      "attribution": "Telstra, Queensland Customer Service Guarantee exemption notice",
+      "edition": "14 December 2023 reference by filename and exemption start",
+      "url": "https://www.telstra.com.au/content/dam/tcom/personal/consumer-advice/performance-standards-exemptions/20231214-QLD-E-C-I-TROPICAL-CYCLONE-JASPER.pdf",
+      "bytes": 122881,
+      "sha256": "c86be84ee6f4a175c59fef19206021c85b329aeda5ca7145cef2ff0938b02cdd",
+      "accessed_utc": "2026-12-19T03:34:44.189606+00:00",
+      "locator": "PDF p.1, impact and forecast paragraphs",
+      "reason": "An exemption and service forecast supply neither observed outages nor a restoration date."
+    }
+  ],
+  "discovery_only": [
+    {
+      "issuer": "Optus",
+      "url": "https://www.optus.com.au/content/dam/optus/documents/about-us/sustainability/reporting/2024/fy2024-optus-sustainability-report.pdf",
+      "locator": "2024 Sustainability Report p.33, Jasper case study, third paragraph",
+      "sha256": null,
+      "reason": "Primary case study on Mossman. Indexed text accessible but direct retrieval returned HTTP 403. No admitted edition."
+    },
+    {
+      "issuer": "Guardian Australia reporting statements by Vodafone",
+      "url": "https://www.theguardian.com/australia-news/live/2023/dec/20/australia-news-live-albanese-hails-significant-progress-in-pacific-diplomacy-rain-eases-nsw-fires?page=with%3Ablock-65825c888f08de6aa11006ff",
+      "locator": "20 December 2023, 14:33 AEDT, Vodafone update",
+      "sha256": null,
+      "reason": "Carrier comments relayed through press coverage. No independently verified incident log."
+    },
+    {
+      "issuer": "Guardian Australia reporting statements by Telstra and Optus",
+      "url": "https://www.theguardian.com/australia-news/live/2023/dec/20/australia-news-live-albanese-hails-significant-progress-in-pacific-diplomacy-rain-eases-nsw-fires?page=with%3Ablock-658247898f0840199197ee07",
+      "locator": "20 December 2023, 12:48 AEDT, Telstra and Optus update",
+      "sha256": null,
+      "reason": "Press account of two carriers. Earlier and later site counts have no matched membership."
+    },
+    {
+      "issuer": "Barron Flood Plain Action Group",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rtirc-2024-barron-flood-plain-action-group.pdf",
+      "locator": "2024 Regional Telecommunications Review submission, p.2",
+      "sha256": null,
+      "reason": "Submission reuses the same 20 December news account. No independent replication."
+    }
+  ]
+}
