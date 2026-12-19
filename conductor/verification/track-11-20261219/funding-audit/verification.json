@@ -1,0 +1,242 @@
+{
+  "format": "track-11-funding-audit-verification-v1",
+  "verified_utc": "2026-12-19",
+  "scope": "Technical readiness and local public-source checks. No review authority, causal admission, publication or archive.",
+  "source_lock_sha256": "658f79079fa4c2ce2863badfcc1b18eb47f62a5bbe5c1ba27fbbfed95d800694",
+  "technical_note_sha256": "841a86110a7604facdaff9f1b3b5374e7c6ac433424389fe7f150b8f2287e520",
+  "implementation": "6a6f675527833afb192e10a7b67ce6c97fe4efac",
+  "review_fixes": "c61044e7f43eae8fda57679daf846722ff438846",
+  "tested_revision": "c61044e7f43eae8fda57679daf846722ff438846",
+  "code_sha256": {
+    "tools/mbsp_funding_audit.py": "3b80a5aded9a7965354ce0fc967f2fbf396c549a0809ec5cd0c17ae5d4a82324",
+    "tests/test_mbsp_funding_audit.py": "a65f66051e6794b652e4a885385c4367dffb93daec54bf3393e5fa88054c6394",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/mbsp_identity_review.py": "041d0a19d197b85ebe8b496beb157d109fe7f433534df6baecb1fbe4bf11051c",
+    "tools/coastal_support.py": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954",
+    "tools/carrier_site_editions.py": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/mbsp_award_history.py": "50790a7e1e1649858c79d27b4bf38e1d66cdfb76bb083e626eaf86608ed5d11a"
+  },
+  "local_runtime": {
+    "system": "macOS 27.2.1 arm64",
+    "interpreter": "repository CPython 3.15.1",
+    "pdftotext": "26.12.0",
+    "mutool": "1.24.9",
+    "ruff": "0.17.4",
+    "alternate_xlsx": "openpyxl 3.1.5"
+  },
+  "inputs": {
+    "X": "External public source directory",
+    "T": "Locked timing directory"
+  },
+  "commands": [
+    ".venv/bin/python -IBS tests/test_mbsp_funding_audit.py",
+    ".venv/bin/python -IBS tests/test_mbsp_funding_audit.py --sources \"$X\" --timing \"$T\"",
+    ".venv/bin/python -IBS tools/mbsp_funding_audit.py --offline --sources \"$X\" --timing \"$T\"",
+    ".venv/bin/python -IB tools/mbsp_funding_audit.py --offline --sources \"$X\" --timing \"$T\"",
+    "ruff check --target-version py315 --no-cache tools/mbsp_funding_audit.py tests/test_mbsp_funding_audit.py",
+    "ruff format --check --no-cache --target-version py315 --line-length 108 tools/mbsp_funding_audit.py tests/test_mbsp_funding_audit.py"
+  ],
+  "run": {
+    "fixture_tests": 11,
+    "additional_source_tests": 5,
+    "failures": 0,
+    "ruff_check_and_format": "passed",
+    "stdout_sha256": "59987ba42c629e70eb4d263cae0cc6d1048c3ca637e82370dce70859f2f8840d",
+    "stdout_bytes": 2232,
+    "same_pre_and_post_review_output": true,
+    "same_without_site_packages": true
+  },
+  "linux": {
+    "owner": "integration lane",
+    "runtime": "Ubuntu 26.04 x86_64 under Apple Container with Rosetta, CPython 3.15.1 -IBS",
+    "commit": "c61044e7f43eae8fda57679daf846722ff438846",
+    "fixtures_passed": 11,
+    "total_with_sources_passed": 16,
+    "stdout_sha256": "59987ba42c629e70eb4d263cae0cc6d1048c3ca637e82370dce70859f2f8840d",
+    "same_as_local": true
+  },
+  "controls": {
+    "editions": 14,
+    "failed_closed": 43,
+    "controls": "omitted --offline once, missing, symlink and first-byte mutation per input. Exit 2 and no stdout, path or traceback.",
+    "restored": true,
+    "portable_replay": true
+  },
+  "alternate": {
+    "pdf_reader": "mutool draw -F txt",
+    "xlsx_reader": "3.1.5",
+    "source_tables_sha256": "b7b39d3b68fe5682fefedf97cb8d5ea5b7c5475b5b15428c80423b6e74001cfc",
+    "reported_totals": 8,
+    "recomputed_signals": 48,
+    "positive_integer_candidates_tested": 40000,
+    "higher_candidates_excluded_by_direct_comparison": true,
+    "evaluation_sum_agrees": true,
+    "anao_early_sum_differs_within_display_precision": true,
+    "guidance_editions": 3,
+    "application_and_settlement_separate": true,
+    "synthetic_check": {
+      "synthetic_intervals": 52800,
+      "positive_counts_per_case": 119,
+      "mismatches": 0
+    }
+  },
+  "review": {
+    "role": "Implementer self-review with separate parsers and cross-platform execution",
+    "scientific_acceptance": false,
+    "source_independence_claimed": false,
+    "archivable": false,
+    "scope": "Track 11 PR-3. Funding denominator and incremental cost feasibility only. PR-2 remains blocked.",
+    "first_failure": "Missing module. The first implementation passed nine fixtures and three public-source tests.",
+    "review_failures": "Eight failures across typed count handling and changed table labels, reporting period or programme counts. The first fix left one test modifying a date before line breaks were normalised.",
+    "fixes": [
+      "Require integer denominators and boolean sensitivity selection. Reject the marked upgrade outside the priority round.",
+      "Bind the printed tax and measurement headings, keep both in-progress labels, and verify the date, count notation and remaining status count.",
+      "Normalise wrapped text before changing it in the negative test and confirm the marker exists."
+    ],
+    "alternate_method": "MuPDF extraction of two tables and three sets of guideline clauses. Integer arithmetic in doubled dollars and direct enumeration check the published amounts. The independent workbook reader uses openpyxl. Separate enumeration verifies inclusive endpoints on 52,800 synthetic display intervals.",
+    "remaining": "A national funding average and a shared-site investment threshold cannot identify local incremental quantities, price year, utility, allocation or causal effects."
+  },
+  "external_checks_sha256": {
+    "alternate-funding.py": "e2fd8639020653c89821ff33c09c1cba4f835a431c2ecac7e5ff42be7a8bad25",
+    "check-cli.py": "996f0981e192f89ddce96ffec0d4341961d58c80bb333ba8efe3b25881218f0d",
+    "funding-alternate.json": "effe8dadb91ac706d04bdf3a0f788a58e4a0632187fd993937ac8df09a4fff6d",
+    "funding-adverse.json": "c47a01649c82f5f3699543353ed2e87207d3227663d988eb2d73b74e420e9535",
+    "t11-red.log": "f6fe9e19d9f706dbf9c7f5b90f8c3daae7f4b67a0c6d32c942c8765a70fa7d46",
+    "t11-first.log": "4a0cc2af4133f3bfdc41ff370c5d4a0f42636d4f7f096857dc6dfd996cbaba68",
+    "t11-review-red.log": "1523134d3e49fefc8adc8aee3e73a34f543559a2a8a72e324e886c99406e15ed",
+    "t11-review-partial.log": "d7e963d353e07dc9b3f74b8cd6947aba5b3ae4b0ffc62361b7f784a3e7fea5b8",
+    "t11-review-green.log": "f43aa895af98431d4db8f3f0e9356a661209447527d1ab4c75543c8b4da9fe75",
+    "t11-final-fixtures.log": "4c3b3b2f85f7f81206f2731efca1a5c61f58b2f6c54d820b4003b988757b84ec",
+    "enumerate-denominators.py": "26d946864e00ff1aaf7831b54632c9f32fd7884a1027a842f7786e77d112e37c",
+    "funding-denominators.json": "1a06579585be4b203075e58a27d6900dee23059afe7c945f113cf6e61f318383"
+  },
+  "aggregate_result": {
+    "format": "mbsp-funding-audit-v1",
+    "scope": "descriptive funding checks only",
+    "counts": {
+      "funded": 1400,
+      "on_air": 1133,
+      "further_in_programme": 206,
+      "arithmetic_remainder": 61,
+      "cancelled": null,
+      "attributable_site_cost": null
+    },
+    "workbook_disagreement": [
+      "Round 5A"
+    ],
+    "round_checks": {
+      "Round 1": {
+        "funded": true,
+        "completed": false,
+        "any_integer": true,
+        "wider_funded": true,
+        "conditional_tax_factor": true,
+        "mix": null
+      },
+      "Round 2": {
+        "funded": true,
+        "completed": false,
+        "any_integer": true,
+        "wider_funded": true,
+        "conditional_tax_factor": true,
+        "mix": true
+      },
+      "Round 3": {
+        "funded": false,
+        "completed": false,
+        "any_integer": false,
+        "wider_funded": false,
+        "conditional_tax_factor": true,
+        "mix": false
+      },
+      "Round 4": {
+        "funded": true,
+        "completed": false,
+        "any_integer": true,
+        "wider_funded": true,
+        "conditional_tax_factor": true,
+        "mix": true
+      },
+      "Round 5": {
+        "funded": false,
+        "completed": false,
+        "any_integer": false,
+        "wider_funded": false,
+        "conditional_tax_factor": true,
+        "mix": true
+      },
+      "Round 5A": {
+        "funded": true,
+        "completed": false,
+        "any_integer": true,
+        "wider_funded": true,
+        "conditional_tax_factor": true,
+        "mix": null
+      },
+      "Round 6": {
+        "funded": false,
+        "completed": null,
+        "any_integer": false,
+        "wider_funded": true,
+        "conditional_tax_factor": true,
+        "mix": null
+      },
+      "Round 7": {
+        "funded": false,
+        "completed": null,
+        "any_integer": false,
+        "wider_funded": true,
+        "conditional_tax_factor": true,
+        "mix": null
+      }
+    },
+    "award_sources_independent": false,
+    "joint_site_cost_identified": false,
+    "incremental_capital_components_observed": false,
+    "can_price_from_grant_ceiling": false,
+    "operating_funding_from": "Round 6",
+    "study": {
+      "status": "not_estimable",
+      "causal_effect": null,
+      "icer": null,
+      "qaly_gain": null,
+      "local_marginal_unit_cost": null,
+      "causal_blockers": 9,
+      "economic_blockers": 8
+    }
+  },
+  "reference_only": [
+    {
+      "url": "https://www.optus.com.au/about/media-centre/media-releases/2020/12/seas-the-day-with-better-than-ever-optus-mobile-coverage-in-cape-tribulation",
+      "retrieval_utc": "2026-12-19T07:55:56Z",
+      "locator": "Carrier statement of joint site investment, paragraphs 1–3. Web inspection only.",
+      "edition": "15 December 2020",
+      "cli_http": 403,
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "url": "https://documents.parliament.qld.gov.au/tableoffice/tabledpapers/2017/5517T1097.pdf",
+      "retrieval_utc": "2026-12-19T08:08:33Z",
+      "locator": "Queensland 2017 estimates pre-hearing question 12, part b, p. 83. Web inspection only.",
+      "edition": "2017 estimates, reporting 2016–17 expenditure",
+      "cli_http": 403,
+      "sha256": null,
+      "bytes": null
+    },
+    {
+      "url": "https://documents.parliament.qld.gov.au/tableoffice/questionsanswers/2015/713-2015.pdf",
+      "retrieval_utc": "2026-12-19T07:55:57Z",
+      "locator": "Question 713 lead remains unverified. No claim admitted.",
+      "edition": null,
+      "cli_http": 504,
+      "sha256": null,
+      "bytes": null
+    }
+  ]
+}
