@@ -4494,6 +4494,40 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "UMLAUT_MOBILE_AU_2026",
+      "title": "Telstra Australia mobile network benchmark, December 2026",
+      "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q2/2026-Telstra-Australia-Mobile-Benchmark-Certificate-final-v1.pdf",
+      "access": "Public PDF. The cover gives the edition month. The test dates and the separate crowd period appear in the method table.",
+      "license": "Reference and method check only. No rights to redistribute the report, extract observations or obtain the underlying tests inferred.",
+      "cadence": "December 2026 report",
+      "spatial_unit": "Australian national summary and schematic route map",
+      "limitations": "The map labels Cairns. The report gives no regional denominator or common episode key joining upload and latency. National sample categories cannot be pooled or interpreted as counts of unique devices.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check for paired upload and latency observations on the Cairns route and a study group separate from the training data.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Check for paired upload and latency observations on the Cairns route and a study group separate from the training data.",
+          "limitations": "The map labels Cairns. The report gives no regional denominator or common episode key joining upload and latency. National sample categories cannot be pooled or interpreted as counts of unique devices.",
+          "evidence_sha256": {
+            "verification/track-13-20261219/mobile-benchmark/verification.json": "af17c2ceac917c1fd006ecacc99ca5193958b430170f19fc6f4287267d96edea"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -4958,7 +4992,8 @@
         "DESRAIL_DEPOSITS",
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
-        "TRANSLINK_CNS_PRODUCTS"
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "TRACK-07": [
         "AUDIT_PLANNED_ROADS",
@@ -5014,7 +5049,8 @@
       "UNSW_NATURALISTIC_DRIVING",
       "TRANSLINK_CNS_PRODUCTS",
       "QLD_MBSP_2016_ESTIMATES",
-      "QLD_MBSP_2017_DELIVERY"
+      "QLD_MBSP_2017_DELIVERY",
+      "UMLAUT_MOBILE_AU_2026"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

@@ -229,6 +229,39 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual((road["construction_to_open_days"], road["publication_to_open_days"]), (33, [50, 38]))
         self.assertIsNone(road["unresolved"]["full_restoration_date"])
 
+    def test_benchmark_map_label_does_not_establish_a_local_mobile_pair(self):
+        path = BASE / "verification/track-13-20261219/mobile-benchmark/verification.json"
+        row = json.loads(path.read_bytes())
+        self.assertEqual(row["source"]["sha256"],
+                         "ad9de1bf780fa477b7f35f492ddd7aaac57b5bce006ec03187ab2aeacb27101f")
+        self.assertEqual(row["route_map"]["label"], "Cairns")
+        self.assertEqual(row["dedicated_dates"], ["2026-11-03", "2026-11-25"])
+        self.assertEqual(row["crowd_calendar_weeks"], [25, 48])
+        self.assertEqual(row["sample_categories"], {"voice": 31049, "voice_ott": 29695, "data": 307063})
+        self.assertEqual(set(row["readers"]), {"macOS", "Linux"})
+        self.assertEqual(row["readers"]["macOS"]["summary_sha256"], row["readers"]["Linux"]["summary_sha256"])
+        self.assertEqual(row["readers"]["macOS"]["summary_sha256"], hashlib.sha256(json.dumps({
+            key: row[key] for key in ("sample_categories", "crowd_calendar_weeks", "dedicated_dates")
+        }, indent=2, sort_keys=True).encode() + b"\n").hexdigest())
+        self.assertEqual(len(set(row["controls_rejected"])), 9)
+        for key in ("can_pool", "admitted", "authorises_release"):
+            self.assertIs(row[key], False)
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        parts = [part for part in plan["pull_request_slices"]
+                 if path.relative_to(BASE).as_posix() in part.get("followup_evidence", [])]
+        self.assertEqual({part["id"] for part in parts}, {"TRACK-13-PR-2", "TRACK-13-PR-3"})
+        for part in parts:
+            self.assertIn(row["source"]["id"], part["source_ids"])
+        self.assertEqual(row["not_identified"], dict.fromkeys((
+            "fnq_denominator", "independent_devices", "paired_episodes", "joint_outcome",
+            "calibrated_score", "validation_score",
+        )))
+        self.check_files(BASE.parent, row["inputs_sha256"])
+        # A valid aggregate report still cannot be read as a measured episode.
+        from tools import calibration_protocol as protocol
+        with self.assertRaises(protocol.Refusal):
+            protocol.fields(row["sample_categories"], protocol.MOBILE)
+
     def test_repeated_travel_measurements_are_not_holdouts(self):
         root = BASE / "verification/track-13-20261219"
         link = json.loads((root / "priority-links/verification.json").read_bytes())["summary"]

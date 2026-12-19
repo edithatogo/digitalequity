@@ -706,7 +706,8 @@
         "DESRAIL_DEPOSITS",
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
-        "TRANSLINK_CNS_PRODUCTS"
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "depends_on": [
         "TRACK-01",
@@ -1779,7 +1780,8 @@
       "supplementary_verification": "verification/track-08-20261219/identity/qualification.json",
       "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
       "followup_evidence": [
-        "verification/track-08-20261219/award-history/verification.json"
+        "verification/track-08-20261219/award-history/verification.json",
+        "verification/followup-20261219/queensland-selection.json"
       ]
     },
     {
@@ -2048,7 +2050,8 @@
       "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
       "supplementary_verification": "verification/continuation-20261218/readiness/",
       "followup_evidence": [
-        "verification/track-11-20261219/funding-audit/verification.json"
+        "verification/track-11-20261219/funding-audit/verification.json",
+        "verification/followup-20261219/queensland-selection.json"
       ]
     },
     {
@@ -2245,7 +2248,8 @@
         "DESRAIL_DEPOSITS",
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
-        "TRANSLINK_CNS_PRODUCTS"
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
@@ -2256,7 +2260,8 @@
       "followup_evidence": [
         "verification/track-13-20261219/priority-links/verification.json",
         "verification/track-13-20261219/desrail/verification.json",
-        "verification/track-13-20261219/journeys/verification.json"
+        "verification/track-13-20261219/journeys/verification.json",
+        "verification/track-13-20261219/mobile-benchmark/verification.json"
       ]
     },
     {
@@ -2283,7 +2288,8 @@
         "DESRAIL_DEPOSITS",
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
-        "TRANSLINK_CNS_PRODUCTS"
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
@@ -2294,7 +2300,8 @@
       "followup_evidence": [
         "verification/track-13-20261219/priority-links/verification.json",
         "verification/track-13-20261219/desrail/verification.json",
-        "verification/track-13-20261219/journeys/verification.json"
+        "verification/track-13-20261219/journeys/verification.json",
+        "verification/track-13-20261219/mobile-benchmark/verification.json"
       ]
     },
     {

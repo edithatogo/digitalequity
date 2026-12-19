@@ -17,3 +17,4 @@
 - [Shared rail captures](../../verification/track-13-20261219/journeys/verification.json)
 - [Journey and vehicle counts](../../verification/track-13-20261219/priority-links/verification.json)
 - [Independent source checks](../../verification/followup-20261219/public-checks.json)
+- [Australian mobile benchmark](../../verification/track-13-20261219/mobile-benchmark/verification.json)

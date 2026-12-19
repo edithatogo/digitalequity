@@ -1,0 +1,78 @@
+{
+  "source": {
+    "id": "UMLAUT_MOBILE_AU_2026",
+    "title": "Telstra Australia mobile network benchmark, December 2026",
+    "publisher": "umlaut / Accenture",
+    "edition": "2026-12",
+    "basis": "Public PDF. The cover gives the edition month. The test dates and the separate crowd period appear in the method table.",
+    "url": "https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q2/2026-Telstra-Australia-Mobile-Benchmark-Certificate-final-v1.pdf",
+    "request_utc": "2026-12-19T09:28:04Z",
+    "sha256": "ad9de1bf780fa477b7f35f492ddd7aaac57b5bce006ec03187ab2aeacb27101f",
+    "bytes": 3026666,
+    "rights": "Reference and method check only. No rights to redistribute the report, extract observations or obtain the underlying tests inferred."
+  },
+  "reviewed_utc": "2026-12-19T09:35:09Z",
+  "review": "Visual inspection of PDF pages 1, 2, 3 and 10. Check against printed pages 2–4 and 18–19. The rendered cover and study identify Australia. Both Poppler text modes also return a New Zealand label that is absent in the rendered cover and in MuPDF text. The reason is unknown. A cover text match alone is insufficient.",
+  "route_map": {
+    "label": "Cairns",
+    "source": "Printed page 4, map. Visual check only. No inference about a particular street or site."
+  },
+  "crowd_calendar_weeks": [
+    25,
+    48
+  ],
+  "dedicated_dates": [
+    "2026-11-03",
+    "2026-11-25"
+  ],
+  "sample_categories": {
+    "data": 307063,
+    "voice": 31049,
+    "voice_ott": 29695
+  },
+  "units": "PDF page 2 gives outdoor drive and walk sample counts. The seven-second HTTP upload stream and the fixed 5 MB file transfer are distinct measures. Page 10 separates data service results from latency classes in the crowd summary. The groups have different sampling frames and overlapping calendar time.",
+  "readers": {
+    "macOS": {
+      "python": "3.15.1",
+      "tool": "Poppler 26.12.0",
+      "mode": "poppler",
+      "summary_sha256": "ce01dcd48fc7ced7547027e40524561bb236e729fab61e739e6a965ce89112f1",
+      "note": "Raw text for the counts. Other extraction modes order the columns differently. Checked the rendered pages separately."
+    },
+    "Linux": {
+      "python": "3.15.1",
+      "tool": "MuPDF 1.27.0",
+      "mode": "mupdf",
+      "summary_sha256": "ce01dcd48fc7ced7547027e40524561bb236e729fab61e739e6a965ce89112f1",
+      "note": "Text only. The reader warned that ICC support was unavailable."
+    }
+  },
+  "controls_rejected": [
+    "missing category",
+    "wrong unit",
+    "missing duration",
+    "different table",
+    "unknown week",
+    "missing page",
+    "wrong digest",
+    "short copy",
+    "symbolic link"
+  ],
+  "inputs_sha256": {
+    "conductor/verification/track-13-20261219/mobile-benchmark/check.py": "d86fcc554141354d93d19754a5246cb1c2e560b6f9e18433f5a11de2b30a5578",
+    "tools/calibration_protocol.py": "75c3119c4bc18273ca491082b09a3990f3c57fca4d29538d816b9790a91f400a",
+    "docs/calibration-protocol.md": "d53ba5b253631e8c0782f6676e9aaeebd101588903f99804037435905e835f4f"
+  },
+  "decision": "The map labels Cairns. The report gives no regional denominator or common episode key joining upload and latency. National sample categories cannot be pooled or interpreted as counts of unique devices.",
+  "admitted": false,
+  "can_pool": false,
+  "authorises_release": false,
+  "not_identified": {
+    "fnq_denominator": null,
+    "independent_devices": null,
+    "paired_episodes": null,
+    "joint_outcome": null,
+    "calibrated_score": null,
+    "validation_score": null
+  }
+}

@@ -39,6 +39,7 @@ Additional public sources checked on 19 December 2026
 - `QLD_SEGMENT_STUDY`
 - `UNSW_NATURALISTIC_DRIVING`
 - `TRANSLINK_CNS_PRODUCTS`
+- `UMLAUT_MOBILE_AU_2026`
 
 ## Functional requirements
 

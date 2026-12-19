@@ -164,6 +164,9 @@ validated score.
   exclude one disputed end and retain 3,550 missing ends. Exclude one
   outside the calendar. Two rail deposits share three raw captures.
   Six thresholds in one study cannot provide six validation samples.
+- [x] Compare the Australian mobile benchmark with the criteria for
+  a measured pair. The Cairns label on the map does not connect
+  national upload tests to individual crowd latency observations.
 - [!] PR-2 needs permitted independent measurements with paired journeys
   or mobile observations. PR-3 needs a frozen model and genuinely
   disjoint spatial and temporal checks. No fitted score is available.

@@ -2769,3 +2769,13 @@ The August 2017 list separates tower delivery from small cells.
 Neither answer links the named locations to individual service starts.
 The indexed text was readable. Both direct file requests returned HTTP
 504, so neither PDF enters the analysis.
+
+## UMLAUT_MOBILE_AU_2026 — Telstra Australia mobile network benchmark
+
+[December 2026 report](https://www.accenture.com/content/dam/accenture/final/accenture-com/document-fy27/q2/2026-Telstra-Australia-Mobile-Benchmark-Certificate-final-v1.pdf)
+[Verification](./verification/track-13-20261219/mobile-benchmark/verification.json)
+
+The map on printed page 4 labels Cairns. The methods on pages 2–3
+and results on pages 18–19 describe two different sampling frames.
+No local denominator or joint latency and upload measurement is
+available for calibration or an independent test.
