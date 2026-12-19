@@ -34,7 +34,10 @@
     "ABS_ASGS2021",
     "ABS_COUNTS2021",
     "ABS_LICENSE",
-    "MTDG_WUJAL_SERIES"
+    "MTDG_WUJAL_SERIES",
+    "QLD_PALMERSTON_REOPENING",
+    "AER_ERGON_RIN_2024",
+    "TELSTRA_RTIRC_2024"
   ],
   "follow_on_ids": [
     "T03: vehicle-km denominators and corridor sensitivity",
@@ -72,5 +75,9 @@
   "supplementary_evidence": "verification/track-12-20261219/",
   "support_review": "verification/track-12-20261219/support/qualification.json",
   "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json",
-  "road_review": "verification/track-12-20261219/road-window/verification.json"
+  "road_review": "verification/track-12-20261219/road-window/verification.json",
+  "followup_public_checks": [
+    "verification/track-12-20261219/palmerston/verification.json",
+    "verification/track-12-20261219/power/verification.json"
+  ]
 }

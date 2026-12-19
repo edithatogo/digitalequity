@@ -22,7 +22,9 @@
     "AIHW_MBS_LOCAL",
     "AIHW_HWE_108",
     "MBSP_ACTIVATION_RECORDS",
-    "INFRA_MNHP"
+    "INFRA_MNHP",
+    "MBSP_EVALUATION",
+    "INFRA_MBSP_PROGRAMME"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -59,5 +61,8 @@
   "source_review": "verification/track-11-20261219/",
   "integration_review": "verification/continuation-20261219/evidence-review.json",
   "economic_review": "verification/track-11-20261219/economic-support/verification.json",
-  "commissioning_review": "verification/track-08-20261219/commissioning/verification.json"
+  "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+  "followup_public_checks": [
+    "verification/track-11-20261219/funding-audit/verification.json"
+  ]
 }

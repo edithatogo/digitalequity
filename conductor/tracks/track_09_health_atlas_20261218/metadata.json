@@ -30,7 +30,11 @@
     "PC_ROGS_PHARMACY",
     "PBS_APPROVALS_2025",
     "HWD_GP_CALENDAR",
-    "SA_MBS_ITEM_STATE"
+    "SA_MBS_ITEM_STATE",
+    "AIHW_HWE_97",
+    "QLD_PRIVATE_FACILITIES",
+    "AU_DECLARED_HOSPITALS",
+    "QLD_ED_QUARTERS"
   ],
   "follow_on_ids": [
     "T02: GP/pharmacy/urgent care and workforce",
@@ -65,5 +69,10 @@
   "supplementary_review": "verification/continuation-20261219/native-replays.json",
   "school_review": "verification/track-09-20261219/schools/execution.json",
   "pharmacy_review": "verification/track-09-20261219/pharmacy/verification.json",
-  "gp_allocation_review": "verification/track-09-20261219/headcount/allocation.json"
+  "gp_allocation_review": "verification/track-09-20261219/headcount/allocation.json",
+  "followup_public_checks": [
+    "verification/track-09-20261219/ed-activity/verification.json",
+    "verification/track-09-20261219/gp-billing/verification.json",
+    "verification/track-09-20261219/licensed-facilities/verification.json"
+  ]
 }

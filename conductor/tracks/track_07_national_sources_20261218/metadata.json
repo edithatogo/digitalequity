@@ -28,7 +28,8 @@
     "ADII_2025",
     "AUDIT_PLANNED_ROADS",
     "ACCC_MIR_DATA",
-    "ACCC_MIR"
+    "ACCC_MIR",
+    "AUDIT_PUBLIC_VIEWER"
   ],
   "follow_on_ids": [
     "T00: national geography and complete population support",
@@ -56,5 +57,8 @@
   "verification_directory": "verification/continuation-20261218/sources/",
   "public_receipt": "verification/continuation-20261218/sources/track07-public-releases.json",
   "remaining_source_gates": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
-  "structural_review": "verification/continuation-20261218/sources/track07-september-structure.json"
+  "structural_review": "verification/continuation-20261218/sources/track07-september-structure.json",
+  "followup_public_checks": [
+    "verification/track-07-20261219/vintages/verification.json"
+  ]
 }

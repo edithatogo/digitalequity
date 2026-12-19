@@ -2636,3 +2636,115 @@ Manufacturing and Regional and Rural Development) 2026, CC BY 4.0.
 The archive dates are edit times. The check uses only lot geometry and
 technical attributes. It tests consistency with proposed sites, leaving
 as-built identity and service timing open.
+
+## AUDIT_PUBLIC_VIEWER — National Audit public map viewer
+
+[Publisher](https://d1zckiwudrcznp.cloudfront.net/)
+[Evidence](./verification/track-07-20261219/vintages/verification.json)
+
+The December viewer rule does not establish which prediction was attached to
+each September record.
+
+## AIHW_HWE_97 — Medicare bulk billing of GP attendances
+
+[Publisher](https://www.aihw.gov.au/reports/medicare/medicare-bulk-billing-gp-attendances-monthly-data/contents/about)
+[Evidence](./verification/track-09-20261219/gp-billing/verification.json)
+
+Published service-month shares cannot establish provider capacity or
+reconstruct withheld values.
+
+## QLD_PRIVATE_FACILITIES — Queensland private facility licensing list
+
+[Publisher](https://www.health.qld.gov.au/system-governance/licences/private-health/facilities)
+[Evidence](./verification/track-09-20261219/licensed-facilities/verification.json)
+
+The lists have distinct dates and scopes. Coincident labels cannot confirm
+service availability.
+
+## AU_DECLARED_HOSPITALS — Australian declared hospitals
+
+[Publisher](https://www.health.gov.au/resources/publications/list-of-declared-hospitals)
+[Evidence](./verification/track-09-20261219/licensed-facilities/verification.json)
+
+The lists have distinct dates and scopes. Coincident labels cannot confirm
+service availability.
+
+## QLD_ED_QUARTERS — Queensland quarterly emergency department activity
+
+[Publisher](https://www.data.qld.gov.au/api/3/action/package_show?id=emergency-departments-quarterly-data)
+[Evidence](./verification/track-09-20261219/ed-activity/verification.json)
+
+An attendance count cannot date opening or confirm continuous coverage. The
+Queensland total is a comparator.
+
+## MBSP_EVALUATION — Mobile Black Spot Program evaluation and audit checks
+
+[Publisher](https://www.infrastructure.gov.au/sites/default/files/documents/mobile-black-spot-program-evaluation-report.pdf)
+[Evidence](./verification/track-11-20261219/funding-audit/verification.json)
+
+Grant ceilings, mixed price bases and programme totals do not identify local
+incremental cost or treatment.
+
+## QLD_PALMERSTON_REOPENING — Palmerston Highway recovery chronology
+
+[Publisher](https://www.qra.qld.gov.au/news-case-studies/case-studies/palmerston-highways-post-cyclone-road-recovery-finds-fast-lane)
+[Evidence](./verification/track-12-20261219/palmerston/verification.json)
+
+Construction duration and dates of public reports do not measure
+uninterrupted closure or complete restoration.
+
+## AER_ERGON_RIN_2024 — Ergon Energy 2023–24 annual reporting schedules
+
+[Publisher](https://www.aer.gov.au/documents/ergon-energy-2023-24-annual-reporting-rin-templates)
+[Evidence](./verification/track-12-20261219/power/verification.json)
+
+Exclusions omit other events. They cannot establish mobile outages, affected
+people, restoration or person-hours.
+
+## TELSTRA_RTIRC_2024 — Telstra regional review submission
+
+[Publisher](https://www.infrastructure.gov.au/sites/default/files/documents/rtirc-2024-telstra-submission.pdf)
+[Evidence](./verification/track-12-20261219/power/verification.json)
+
+Affected mobile sites and sites losing mains power have different
+definitions. Their overlap remains unknown.
+
+## QLD_TMR_PRIORITY_LINKS — Queensland priority route travel times
+
+[Publisher](https://www.data.qld.gov.au/api/3/action/package_show?id=travel-times-for-key-priority-routes-2022)
+[Evidence](./verification/track-13-20261219/priority-links/verification.json)
+
+A conflicting interval cannot be pooled. Aggregate links do not establish
+independent journeys.
+
+## DESRAIL_DEPOSITS — DesRail releases on Zenodo
+
+[Publisher](https://doi.org/10.5281/zenodo.23308675)
+[Evidence](./verification/track-13-20261219/desrail/verification.json)
+
+Both releases share captures. Schedule and prediction files cannot verify
+realised journeys.
+
+## QLD_SEGMENT_STUDY — Queensland travel observations and sensitivity supplement
+
+[Publisher](https://link.springer.com/article/10.1007/s11292-026-09803-y)
+[Evidence](./verification/track-13-20261219/journeys/verification.json)
+
+Repeated segments and alternate filters cannot supply independent training
+and test sets from aggregate counts.
+
+## UNSW_NATURALISTIC_DRIVING — Australian Naturalistic Driving Study recruitment
+
+[Publisher](https://www.unsw.edu.au/research/ands)
+[Evidence](./verification/track-13-20261219/journeys/verification.json)
+
+The stated recruitment design covers New South Wales and Victoria. There is
+no verified Far North Queensland cohort here.
+
+## TRANSLINK_CNS_PRODUCTS — Cairns GTFS and real-time product directory
+
+[Publisher](https://translink.com.au/about-translink/open-data)
+[Evidence](./verification/track-13-20261219/journeys/verification.json)
+
+Product names do not establish actual past departure and arrival times or a
+held-out journey history.

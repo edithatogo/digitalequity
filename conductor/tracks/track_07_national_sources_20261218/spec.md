@@ -35,6 +35,10 @@ receipt. A catalogue entry alone is insufficient.
 - `ACCC_MIR_DATA`
 - `ACCC_MIR`
 
+Additional public sources checked on 19 December 2026
+
+- `AUDIT_PUBLIC_VIEWER`
+
 ## Functional requirements
 
 ### Source admission

@@ -32,6 +32,11 @@ descriptive inpatient spending in 2023–24 Australian dollars. A local
 intervention still requires matched resource quantities, marginal unit
 costs with a price year, and defensible outcome and utility mappings.
 
+Additional public sources checked on 19 December 2026
+
+- `MBSP_EVALUATION`
+- `INFRA_MBSP_PROGRAMME`
+
 ## Functional requirements
 
 ### Readiness and design

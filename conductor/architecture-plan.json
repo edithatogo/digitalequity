@@ -424,7 +424,8 @@
         "ADII_2025",
         "AUDIT_PLANNED_ROADS",
         "ACCC_MIR_DATA",
-        "ACCC_MIR"
+        "ACCC_MIR",
+        "AUDIT_PUBLIC_VIEWER"
       ],
       "depends_on": [
         "TRACK-00",
@@ -511,7 +512,11 @@
         "PC_ROGS_PHARMACY",
         "PBS_APPROVALS_2025",
         "HWD_GP_CALENDAR",
-        "SA_MBS_ITEM_STATE"
+        "SA_MBS_ITEM_STATE",
+        "AIHW_HWE_97",
+        "QLD_PRIVATE_FACILITIES",
+        "AU_DECLARED_HOSPITALS",
+        "QLD_ED_QUARTERS"
       ],
       "depends_on": [
         "TRACK-02",
@@ -587,7 +592,9 @@
         "AIHW_MBS_LOCAL",
         "AIHW_HWE_108",
         "MBSP_ACTIVATION_RECORDS",
-        "INFRA_MNHP"
+        "INFRA_MNHP",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME"
       ],
       "depends_on": [
         "TRACK-08",
@@ -639,7 +646,10 @@
         "ABS_ASGS2021",
         "ABS_COUNTS2021",
         "ABS_LICENSE",
-        "MTDG_WUJAL_SERIES"
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024",
+        "TELSTRA_RTIRC_2024"
       ],
       "depends_on": [
         "TRACK-03",
@@ -687,7 +697,12 @@
         "TMR_CAIRNS_2014",
         "TMR_CAIRNS_2022",
         "RTR_MOBILE_AGGREGATES",
-        "BCC_CORRIDOR_TIMES"
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS"
       ],
       "depends_on": [
         "TRACK-01",
@@ -1686,14 +1701,18 @@
         "ADII_2025",
         "AUDIT_PLANNED_ROADS",
         "ACCC_MIR_DATA",
-        "ACCC_MIR"
+        "ACCC_MIR",
+        "AUDIT_PUBLIC_VIEWER"
       ],
       "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
       "verification": "verification/continuation-20261218/sources/",
       "acceptance_note": "Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. Both acquisitions of the audit CSV match. Its 7,180 case records lack a surveyed road denominator. Resolve permitted use, category definitions and the conflicting prediction and feedback fields. A matched carrier extract with verified tiers and rights is still required.",
-      "supplementary_verification": "verification/track-07-20261219/carrier-maps/qualification.json"
+      "supplementary_verification": "verification/track-07-20261219/carrier-maps/qualification.json",
+      "followup_evidence": [
+        "verification/track-07-20261219/vintages/verification.json"
+      ]
     },
     {
       "id": "TRACK-08-PR-1",
@@ -1752,7 +1771,10 @@
       "verification": "verification/track-08-20261219/",
       "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open. Later annual records match the two proposed IDs at different precisions. The Injinoo parcel result changes by coordinate operation.",
       "supplementary_verification": "verification/track-08-20261219/identity/qualification.json",
-      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json"
+      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+      "followup_evidence": [
+        "verification/track-08-20261219/award-history/verification.json"
+      ]
     },
     {
       "id": "TRACK-08-PR-3",
@@ -1863,14 +1885,23 @@
         "PC_ROGS_PHARMACY",
         "PBS_APPROVALS_2025",
         "HWD_GP_CALENDAR",
-        "SA_MBS_ITEM_STATE"
+        "SA_MBS_ITEM_STATE",
+        "AIHW_HWE_97",
+        "QLD_PRIVATE_FACILITIES",
+        "AU_DECLARED_HOSPITALS",
+        "QLD_ED_QUARTERS"
       ],
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
       "verification": "verification/track-09-20261219/",
       "acceptance_note": "Candidate facilities, workforce, school and service sources checked. The 2024 jurisdiction headcount sum falls short of the national figure by one. Duplicated assignments alone cannot explain this direction. The 96 enrolment keys give no validated service rate. Capacity, premises, allocation and suppression rules remain unresolved.",
-      "supplementary_verification": "verification/track-09-20261219/headcount/verification.json"
+      "supplementary_verification": "verification/track-09-20261219/headcount/verification.json",
+      "followup_evidence": [
+        "verification/track-09-20261219/gp-billing/verification.json",
+        "verification/track-09-20261219/licensed-facilities/verification.json",
+        "verification/track-09-20261219/ed-activity/verification.json"
+      ]
     },
     {
       "id": "TRACK-10-PR-1",
@@ -1997,7 +2028,9 @@
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
         "AIHW_MBS_LOCAL",
-        "MBSP_ACTIVATION_RECORDS"
+        "MBSP_ACTIVATION_RECORDS",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
@@ -2005,7 +2038,10 @@
       "verification": "verification/track-11-20261219/round-calendar/verification.json",
       "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified.",
       "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
-      "supplementary_verification": "verification/continuation-20261218/readiness/"
+      "supplementary_verification": "verification/continuation-20261218/readiness/",
+      "followup_evidence": [
+        "verification/track-11-20261219/funding-audit/verification.json"
+      ]
     },
     {
       "id": "TRACK-11-PR-3",
@@ -2023,7 +2059,9 @@
         "SRC-G06-AIHW-PPH",
         "AIHW_MBS_LOCAL",
         "AIHW_HWE_108",
-        "INFRA_MNHP"
+        "INFRA_MNHP",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
@@ -2031,7 +2069,10 @@
       "verification": "verification/track-11-20261219/economic-support/verification.json",
       "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
       "economic_review": "verification/track-11-20261219/economic-support/verification.json",
-      "supplementary_verification": "verification/continuation-20261218/readiness/"
+      "supplementary_verification": "verification/continuation-20261218/readiness/",
+      "followup_evidence": [
+        "verification/track-11-20261219/funding-audit/verification.json"
+      ]
     },
     {
       "id": "TRACK-12-PR-1",
@@ -2087,13 +2128,20 @@
         "QLD_JASPER_RECOVERY",
         "QLD_TRAFFIC_CENSUS",
         "QLD_JASPER_HIGHWAY",
-        "MTDG_WUJAL_SERIES"
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024",
+        "TELSTRA_RTIRC_2024"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "verification": "verification/track-12-20261219/",
-      "acceptance_note": "Two reports support a closure on the same named corridor. The controlled reopening on 20 January is verified by date. Aggregate electricity and reported communications milestones remain separate. No continuous incident history, precise segments, asset topology or provider recovery series."
+      "acceptance_note": "Two reports support a closure on the same named corridor. The controlled reopening on 20 January is verified by date. Aggregate electricity and reported communications milestones remain separate. No continuous incident history, precise segments, asset topology or provider recovery series.",
+      "followup_evidence": [
+        "verification/track-12-20261219/palmerston/verification.json",
+        "verification/track-12-20261219/power/verification.json"
+      ]
     },
     {
       "id": "TRACK-12-PR-3",
@@ -2118,7 +2166,9 @@
         "ABS_COUNTS2021",
         "ABS_LICENSE",
         "CEMS_GFM_3_1",
-        "MTDG_WUJAL_SERIES"
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
@@ -2126,7 +2176,11 @@
       "verification": "verification/track-12-20261219/sensitivity/qualification.json",
       "acceptance_note": "Both boundary rules, all three radar quality screens and both neighbourhood sizes were checked on the same 5,085 blocks. Paired centres establish observation opportunities only. Population exposure, person-hours and service reliability remain unknown.",
       "supplementary_verification": "verification/track-12-20261219/support/qualification.json",
-      "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json"
+      "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json",
+      "followup_evidence": [
+        "verification/track-12-20261219/palmerston/verification.json",
+        "verification/track-12-20261219/power/verification.json"
+      ]
     },
     {
       "id": "TRACK-13-PR-1",
@@ -2178,14 +2232,24 @@
         "TMR_CAIRNS_2014",
         "TMR_CAIRNS_2022",
         "RTR_MOBILE_AGGREGATES",
-        "BCC_CORRIDOR_TIMES"
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "verification": "verification/track-13-20261219/",
       "acceptance_note": "BITRE profiles use overlapping road identifiers. Cairns survey diaries lack eligible instrumented journeys. No mobile pair, fit or validated score admitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
-      "holdout_review": "verification/track-13-20261219/holdout/verification.json"
+      "holdout_review": "verification/track-13-20261219/holdout/verification.json",
+      "followup_evidence": [
+        "verification/track-13-20261219/priority-links/verification.json",
+        "verification/track-13-20261219/desrail/verification.json",
+        "verification/track-13-20261219/journeys/verification.json"
+      ]
     },
     {
       "id": "TRACK-13-PR-3",
@@ -2206,14 +2270,24 @@
         "OSRM_LOCAL",
         "BITRE_HEAVY_SPEEDS",
         "RTR_MOBILE_AGGREGATES",
-        "BCC_CORRIDOR_TIMES"
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "verification": "verification/track-13-20261219/holdout/verification.json",
       "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
-      "holdout_review": "verification/track-13-20261219/holdout/verification.json"
+      "holdout_review": "verification/track-13-20261219/holdout/verification.json",
+      "followup_evidence": [
+        "verification/track-13-20261219/priority-links/verification.json",
+        "verification/track-13-20261219/desrail/verification.json",
+        "verification/track-13-20261219/journeys/verification.json"
+      ]
     },
     {
       "id": "TRACK-14-PR-1",

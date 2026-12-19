@@ -313,8 +313,20 @@ class PublicReceiptTests(unittest.TestCase):
                     self.assertIn(code, track["source_ids"])
                     self.assertIn(f"`{code}`", spec)
                     self.assertIn(name, rows[code]["track_ids"])
-                    entry, = [item for item in rows[code]["continuation_updates"]
-                              if item.get("reviewed_date") == "2026-12-19" and name in item["track_ids"]]
+                    reviews = [item for item in rows[code]["continuation_updates"]
+                               if item.get("reviewed_date") == "2026-12-19"]
+                    legacy = [item for item in reviews if "track_ids" not in item]
+                    if code == "AUDIT_NONALIGNMENT_CSV":
+                        self.assertEqual([i["status"] for i in legacy],
+                                         ["downloaded_pending_verification", "structure_verified_admission_blocked"])
+                        for original in legacy:
+                            self.assertIs(original["historical_qualification_preserved"], True)
+                            self.assertIs(original["analytical_admission"], False)
+                            self.assertIsNone(original["analysis_rows"])
+                            self.assertTrue((BASE / original["verification"]).is_file())
+                    else:
+                        self.assertFalse(legacy)
+                    entry, = [item for item in reviews if name in item.get("track_ids", [])]
                     self.check_files(BASE, entry["evidence_sha256"])
                     self.assertFalse(entry["authorises_release"])
                     applicable = [part for part in entry["slices"] if slices[part]["track_id"] == name]

@@ -36,6 +36,13 @@ receipt. A catalogue entry alone is insufficient.
 - `HWD_GP_CALENDAR`
 - `SA_MBS_ITEM_STATE`
 
+Additional public sources checked on 19 December 2026
+
+- `AIHW_HWE_97`
+- `QLD_PRIVATE_FACILITIES`
+- `AU_DECLARED_HOSPITALS`
+- `QLD_ED_QUARTERS`
+
 ## Functional requirements
 
 ### Regional outcomes

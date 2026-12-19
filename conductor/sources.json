@@ -507,14 +507,20 @@
             "verification/track-08-20261219/carrier-editions/result.json": "30250eab83bab5b955b133161b86fdd65d78bf3f5699d2bdf60e376bfc39529a",
             "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
             "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
-            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6"
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6",
+            "verification/track-08-20261219/award-history/source-lock.json": "1501355d408224cabfbd199540030a1961322eddb434569c957a8fa79ea31ab3",
+            "verification/track-08-20261219/award-history/verification.json": "2934f6dc6223700ae06d45e5d53eb04eff51cbb84db4054a89eeb1fb47d74d82"
           },
           "authorises_release": false,
           "access": "Public catalogue, guide and 18 verified CSV files",
           "license": "ACCC site inventory catalogue CC BY 2.5 AU. Government point metadata CC BY 4.0. Keep attribution and third-party limits.",
           "availability_status": "technical_inventory_review",
           "attribution_review": "Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open.",
-          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution."
+          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution.",
+          "additional_review": {
+            "use": "Check identity and shared grant records over six reporting years.",
+            "limitations": "Repeated carrier and site labels are not independent mobile measurements."
+          }
         },
         {
           "reviewed_date": "2026-12-19",
@@ -724,6 +730,23 @@
           "logical_records": 7180,
           "analysis_rows": null,
           "analytical_admission": false
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-07"
+          ],
+          "slices": [
+            "TRACK-07-PR-3"
+          ],
+          "use": "Test field dates, batch labels and conditional prediction conflicts.",
+          "limitations": "No row-level map edition or complete survey frame. No analytical admission.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-07-20261219/vintages/sources.json": "688136e61b9fe5ed936423f3f389ae9d847c4be8011eea6f5e7993f596a575c1",
+            "verification/track-07-20261219/vintages/verification.json": "a88c0e4d0d0d43fb95942eff43686ba391261af7f4c8c0692afb13047f155baa"
+          },
+          "authorises_release": false
         }
       ]
     },
@@ -1689,7 +1712,8 @@
         "TRACK-00",
         "TRACK-03",
         "TRACK-06",
-        "TRACK-08"
+        "TRACK-08",
+        "TRACK-11"
       ],
       "availability_status": "programme_reference_only",
       "qualification_evidence": "verification/track-00-source-availability.json",
@@ -1707,11 +1731,36 @@
           "evidence_sha256": {
             "verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
             "verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
-            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6"
+            "verification/track-08-20261219/parcels/verification.json": "b3d0cce836fcf4ffa01b0e4be94633f004e83aae2adf7f0a2e545ebad73d8bd6",
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-08-20261219/award-history/source-lock.json": "1501355d408224cabfbd199540030a1961322eddb434569c957a8fa79ea31ab3",
+            "verification/track-08-20261219/award-history/verification.json": "2934f6dc6223700ae06d45e5d53eb04eff51cbb84db4054a89eeb1fb47d74d82"
           },
           "authorises_release": false,
           "records_reviewed": 13,
-          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution."
+          "supplement": "Check two disputed early observations against proposed parcels and later annual site IDs. No onset or operational attribution.",
+          "additional_review": {
+            "use": "Reconcile historical national rounds and selected regional councils.",
+            "limitations": "ID changes or withdrawal from a programme cannot date service or establish reversal."
+          }
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-11"
+          ],
+          "slices": [
+            "TRACK-11-PR-2",
+            "TRACK-11-PR-3"
+          ],
+          "use": "Test the award base for funding denominators.",
+          "limitations": "The common award sources cannot independently validate spending or switch-on dates.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/award-history/verification.json": "2934f6dc6223700ae06d45e5d53eb04eff51cbb84db4054a89eeb1fb47d74d82",
+            "verification/track-11-20261219/funding-audit/source-lock.json": "658f79079fa4c2ce2863badfcc1b18eb47f62a5bbe5c1ba27fbbfed95d800694",
+            "verification/track-11-20261219/funding-audit/verification.json": "9a6aeb7db1c88448eae99fbe00e704b0d74167050b3683d8b1126921fb50c1eb"
+          },
+          "authorises_release": false
         }
       ]
     },
@@ -2980,10 +3029,18 @@
             "verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111",
             "verification/track-09-20261219/headcount/verification.json": "00e8320547a2f274f3eb675754fd945f13a8bd1fad547531e4823a8dca425a4e",
             "verification/track-09-20261219/headcount/source-lock.json": "662382ef3354ea3a36483dd4960b89883d15c307d85ce43ec154b8ae89384419",
-            "verification/track-09-20261219/headcount/allocation.json": "dbd164a16eac48b5ad431541832ba09ec6a6c8d64d5b9f48bb9d77d2d38f438a"
+            "verification/track-09-20261219/headcount/allocation.json": "dbd164a16eac48b5ad431541832ba09ec6a6c8d64d5b9f48bb9d77d2d38f438a",
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-09-20261219/gp-billing/review.json": "bdd8356abe9de1f5b91c43b56bb87d8dd8374a98b732a8a157dbe5865544f60e",
+            "verification/track-09-20261219/gp-billing/source-lock.json": "7373599725d0a333f39007c43c95ab54fa14ec50fd82c3d96648165f1c352c59",
+            "verification/track-09-20261219/gp-billing/verification.json": "cd0df4b605e4727befbc0be0219ff1b35d45dcf0f877aea2e06d7dff4e3b32a1"
           },
           "authorises_release": false,
-          "supplement": "The eight-jurisdiction sum is lower. Duplication alone cannot produce that sign under full assignment to a common population. No attribution or correction."
+          "supplement": "The eight-jurisdiction sum is lower. Duplication alone cannot produce that sign under full assignment to a common population. No attribution or correction.",
+          "additional_review": {
+            "use": "Recheck the published national denominator separately from billing activity.",
+            "limitations": "No evidence that duplication alone resolves the headcount shortfall. Billing shares cannot reconcile providers."
+          }
         }
       ]
     },
@@ -3843,6 +3900,503 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "AUDIT_PUBLIC_VIEWER",
+      "title": "National Audit public map viewer",
+      "url": "https://d1zckiwudrcznp.cloudfront.net/",
+      "access": "Public document or metadata review",
+      "license": "Visual review only. Preserve third-party map rights.",
+      "cadence": "Change log dated 2 December 2026",
+      "spatial_unit": "Audit year and comparison layer",
+      "limitations": "The December viewer rule does not establish which prediction was attached to each September record.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Separate carrier comparison rules across displayed years.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-07"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-07"
+          ],
+          "slices": [
+            "TRACK-07-PR-3"
+          ],
+          "use": "Separate carrier comparison rules across displayed years.",
+          "limitations": "The December viewer rule does not establish which prediction was attached to each September record.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-07-20261219/vintages/sources.json": "688136e61b9fe5ed936423f3f389ae9d847c4be8011eea6f5e7993f596a575c1",
+            "verification/track-07-20261219/vintages/verification.json": "a88c0e4d0d0d43fb95942eff43686ba391261af7f4c8c0692afb13047f155baa"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "AIHW_HWE_97",
+      "title": "Medicare bulk billing of GP attendances",
+      "url": "https://www.aihw.gov.au/reports/medicare/medicare-bulk-billing-gp-attendances-monthly-data/contents/about",
+      "access": "Public document or metadata review",
+      "license": "AIHW and ABS CC BY 4.0 for covered material. Exclusions and third-party rights preserved.",
+      "cadence": "November 2025 to October 2026",
+      "spatial_unit": "Reporting geography and month",
+      "limitations": "Published service-month shares cannot establish provider capacity or reconstruct withheld values.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Verify HWE 97 monthly support including suppressed cells by source geography.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Verify HWE 97 monthly support including suppressed cells by source geography.",
+          "limitations": "Published service-month shares cannot establish provider capacity or reconstruct withheld values.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/gp-billing/review.json": "bdd8356abe9de1f5b91c43b56bb87d8dd8374a98b732a8a157dbe5865544f60e",
+            "verification/track-09-20261219/gp-billing/source-lock.json": "7373599725d0a333f39007c43c95ab54fa14ec50fd82c3d96648165f1c352c59",
+            "verification/track-09-20261219/gp-billing/verification.json": "cd0df4b605e4727befbc0be0219ff1b35d45dcf0f877aea2e06d7dff4e3b32a1"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_PRIVATE_FACILITIES",
+      "title": "Queensland private facility licensing list",
+      "url": "https://www.health.qld.gov.au/system-governance/licences/private-health/facilities",
+      "access": "Public document or metadata review",
+      "license": "Queensland Health CC BY-ND 4.0 for covered material. Original retained. No adaptation shared.",
+      "cadence": "20 October 2026",
+      "spatial_unit": "Facility listing",
+      "limitations": "The lists have distinct dates and scopes. Coincident labels cannot confirm service availability.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Reconcile literal name and address candidates across two registers.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Reconcile literal name and address candidates across two registers.",
+          "limitations": "The lists have distinct dates and scopes. Coincident labels cannot confirm service availability.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/licensed-facilities/review.json": "5a6a10d11c0e3143431183a38a2a3d4cd04ed962e27d31d43b56f8a46df50fac",
+            "verification/track-09-20261219/licensed-facilities/source-lock.json": "e67c1e54c3572de596a6901d67a775011e5e9d60487c96343ea4d3bf4cf1247a",
+            "verification/track-09-20261219/licensed-facilities/verification.json": "cf072a62d419fdb4bf3287fef6bf967a4f3332059477d8dbe65e03f6f214d639"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "AU_DECLARED_HOSPITALS",
+      "title": "Australian declared hospitals",
+      "url": "https://www.health.gov.au/resources/publications/list-of-declared-hospitals",
+      "access": "Public document or metadata review",
+      "license": "Commonwealth personal non-commercial reference to the unmodified edition. No redistribution.",
+      "cadence": "18 December 2026",
+      "spatial_unit": "Facility listing",
+      "limitations": "The lists have distinct dates and scopes. Coincident labels cannot confirm service availability.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Reconcile literal name and address candidates across two registers.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Reconcile literal name and address candidates across two registers.",
+          "limitations": "The lists have distinct dates and scopes. Coincident labels cannot confirm service availability.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/licensed-facilities/review.json": "5a6a10d11c0e3143431183a38a2a3d4cd04ed962e27d31d43b56f8a46df50fac",
+            "verification/track-09-20261219/licensed-facilities/source-lock.json": "e67c1e54c3572de596a6901d67a775011e5e9d60487c96343ea4d3bf4cf1247a",
+            "verification/track-09-20261219/licensed-facilities/verification.json": "cf072a62d419fdb4bf3287fef6bf967a4f3332059477d8dbe65e03f6f214d639"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_ED_QUARTERS",
+      "title": "Queensland quarterly emergency department activity",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=emergency-departments-quarterly-data",
+      "access": "Public document or metadata review",
+      "license": "Queensland Health. CC BY 4.0 data with separate appendix terms. See review.json.",
+      "cadence": "July 2025 to June 2026",
+      "spatial_unit": "Reporting hospital and quarter",
+      "limitations": "An attendance count cannot date opening or confirm continuous coverage. The Queensland total is a comparator.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check named hospital coverage against separately published lists.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Check named hospital coverage against separately published lists.",
+          "limitations": "An attendance count cannot date opening or confirm continuous coverage. The Queensland total is a comparator.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/ed-activity/review.json": "7e7c3c84d1aa9b198952bbda2c8e52e59a0d78179df328c19aebdbe7e73f0890",
+            "verification/track-09-20261219/ed-activity/source-lock.json": "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811",
+            "verification/track-09-20261219/ed-activity/verification.json": "de504acebfdce62405dbf1d417797974ba259989a6451353e7f6a83847d17a19"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "MBSP_EVALUATION",
+      "title": "Mobile Black Spot Program evaluation and audit checks",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/mobile-black-spot-program-evaluation-report.pdf",
+      "access": "Public document or metadata review",
+      "license": "Departmental and third-party terms. ANAO CC BY-NC-ND 3.0 AU with exclusions. References only.",
+      "cadence": "Evaluation, audit and guide editions in the source lock",
+      "spatial_unit": "Programme round",
+      "limitations": "Grant ceilings, mixed price bases and programme totals do not identify local incremental cost or treatment.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check funded, completed and alternative count denominators against published spending.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-11"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-11"
+          ],
+          "slices": [
+            "TRACK-11-PR-2",
+            "TRACK-11-PR-3"
+          ],
+          "use": "Check funded, completed and alternative count denominators against published spending.",
+          "limitations": "Grant ceilings, mixed price bases and programme totals do not identify local incremental cost or treatment.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/award-history/source-lock.json": "1501355d408224cabfbd199540030a1961322eddb434569c957a8fa79ea31ab3",
+            "verification/track-11-20261219/funding-audit/source-lock.json": "658f79079fa4c2ce2863badfcc1b18eb47f62a5bbe5c1ba27fbbfed95d800694",
+            "verification/track-11-20261219/funding-audit/verification.json": "9a6aeb7db1c88448eae99fbe00e704b0d74167050b3683d8b1126921fb50c1eb"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_PALMERSTON_REOPENING",
+      "title": "Palmerston Highway recovery chronology",
+      "url": "https://www.qra.qld.gov.au/news-case-studies/case-studies/palmerston-highways-post-cyclone-road-recovery-finds-fast-lane",
+      "access": "Public document or metadata review",
+      "license": "State of Queensland and QRA CC BY 4.0 subject to exclusions. Facts only.",
+      "cadence": "December 2023 to February 2024 events, later accounts separately dated",
+      "spatial_unit": "Named corridor",
+      "limitations": "Construction duration and dates of public reports do not measure uninterrupted closure or complete restoration.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Compare works start, closure reports and temporary reopening.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-12"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12"
+          ],
+          "slices": [
+            "TRACK-12-PR-2",
+            "TRACK-12-PR-3"
+          ],
+          "use": "Compare works start, closure reports and temporary reopening.",
+          "limitations": "Construction duration and dates of public reports do not measure uninterrupted closure or complete restoration.",
+          "evidence_sha256": {
+            "verification/track-12-20261219/palmerston/palmerston-lock.json": "ce7d3f8b31df39dff57f7c950b928c10818e7f70635a91f1fc308b437ed51f2a",
+            "verification/track-12-20261219/palmerston/verification.json": "0865c534e6b6b23c96e6180aa6623dbc1134866c0cd32cca59f8727b8ccdceca"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "AER_ERGON_RIN_2024",
+      "title": "Ergon Energy 2023\u201324 annual reporting schedules",
+      "url": "https://www.aer.gov.au/documents/ergon-energy-2023-24-annual-reporting-rin-templates",
+      "access": "Public document or metadata review",
+      "license": "AER notice preserves third-party rights. Local structural check only.",
+      "cadence": "Year to 30 June 2024, workbook dated 31 October",
+      "spatial_unit": "Annual feeder labels and exclusion dates",
+      "limitations": "Exclusions omit other events. They cannot establish mobile outages, affected people, restoration or person-hours.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check excluded electricity events and restore the correct unit of counting.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-12"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12"
+          ],
+          "slices": [
+            "TRACK-12-PR-2",
+            "TRACK-12-PR-3"
+          ],
+          "use": "Check excluded electricity events and restore the correct unit of counting.",
+          "limitations": "Exclusions omit other events. They cannot establish mobile outages, affected people, restoration or person-hours.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-12-20261219/power/protocol.json": "0d97b09b7a424a7d7a524633929b03ac79f7b337979db367d95958ff85954e83",
+            "verification/track-12-20261219/power/sources.json": "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383",
+            "verification/track-12-20261219/power/verification.json": "b5bc5c6aeb79db9e52d9c9211f587b84aa8eda1985573df70ae8a04b88d2e875"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "TELSTRA_RTIRC_2024",
+      "title": "Telstra submission to the 2024 Regional Telecommunications Review",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rtirc-2024-telstra-submission.pdf",
+      "access": "Public document or metadata review",
+      "license": "Public review only. No broader rights inferred.",
+      "cadence": "31 July 2024, Box 5",
+      "spatial_unit": "Incident-wide counts",
+      "limitations": "Affected mobile sites and sites losing mains power have different definitions. Their overlap remains unknown.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Separate the Jasper and later Queensland storm paragraphs.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-12"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12"
+          ],
+          "slices": [
+            "TRACK-12-PR-2"
+          ],
+          "use": "Separate the Jasper and later Queensland storm paragraphs.",
+          "limitations": "Affected mobile sites and sites losing mains power have different definitions. Their overlap remains unknown.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-12-20261219/power/protocol.json": "0d97b09b7a424a7d7a524633929b03ac79f7b337979db367d95958ff85954e83",
+            "verification/track-12-20261219/power/sources.json": "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383",
+            "verification/track-12-20261219/power/verification.json": "b5bc5c6aeb79db9e52d9c9211f587b84aa8eda1985573df70ae8a04b88d2e875"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_TMR_PRIORITY_LINKS",
+      "title": "Queensland priority route travel times",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=travel-times-for-key-priority-routes-2022",
+      "access": "Public document or metadata review",
+      "license": "State of Queensland Department of Transport and Main Roads, CC BY 4.0. No data redistributed.",
+      "cadence": "2022\u201323 series, 19 available monthly files",
+      "spatial_unit": "Link and interval end",
+      "limitations": "A conflicting interval cannot be pooled. Aggregate links do not establish independent journeys.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check calendar overlaps, shared endpoints and incompatible values.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Check calendar overlaps, shared endpoints and incompatible values.",
+          "limitations": "A conflicting interval cannot be pooled. Aggregate links do not establish independent journeys.",
+          "evidence_sha256": {
+            "verification/track-13-20261219/priority-links/priority-lock.json": "60d652fa5a21bffd268a193c4ed83fabf3f26ab4dc5c8e4692e6fe9dfc860529",
+            "verification/track-13-20261219/priority-links/protocol.json": "899e1f4fd2bd18edcf6424a74490e10753e37709e84a45487f9af2bbd1a13388",
+            "verification/track-13-20261219/priority-links/verification.json": "734d7dd8d557de0b8e2c646432fea818844c1ffbc007219e298db00246a0a034"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "DESRAIL_DEPOSITS",
+      "title": "DesRail releases on Zenodo",
+      "url": "https://doi.org/10.5281/zenodo.23308675",
+      "access": "Public document or metadata review",
+      "license": "Corry, Burdett, Dendle and Kozan. Record-level CC BY 4.0. Third-party feed rights separate.",
+      "cadence": "2026 versions 23308676 and 23967385",
+      "spatial_unit": "Capture archive metadata",
+      "limitations": "Both releases share captures. Schedule and prediction files cannot verify realised journeys.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Compare both records with DataCite metadata and the authors\u2019 notes.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Compare both records with DataCite metadata and the authors\u2019 notes.",
+          "limitations": "Both releases share captures. Schedule and prediction files cannot verify realised journeys.",
+          "evidence_sha256": {
+            "verification/track-13-20261219/desrail/verification.json": "8e60bcf8a2a9bc5f256e7c982f22ff62b48385138fcb2819c99af2fb0040c552"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_SEGMENT_STUDY",
+      "title": "Queensland travel observations and sensitivity supplement",
+      "url": "https://link.springer.com/article/10.1007/s11292-026-09803-y",
+      "access": "Public document or metadata review",
+      "license": "Abstract, matching method and results, Table S1 link and rights. CC BY 4.0 article with separate third-party terms. No underlying observations admitted.",
+      "cadence": "3 December 2026, publication date on article",
+      "spatial_unit": "Published study or product metadata",
+      "limitations": "Repeated segments and alternate filters cannot supply independent training and test sets from aggregate counts.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check geography, independence and reported units before considering calibration.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Check geography, independence and reported units before considering calibration.",
+          "limitations": "Repeated segments and alternate filters cannot supply independent training and test sets from aggregate counts.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-13-20261219/journeys/source-lock.json": "58d0dd5ed2bf34896a939473e0d56cb2d13bc87200f02bb711c2d91cbee2fb44",
+            "verification/track-13-20261219/journeys/verification.json": "792a856b6f90557ff495b0e4e6aa661645611b90e67ec884096e7318f52fc738"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "UNSW_NATURALISTIC_DRIVING",
+      "title": "Australian Naturalistic Driving Study recruitment",
+      "url": "https://www.unsw.edu.au/research/ands",
+      "access": "Public document or metadata review",
+      "license": "Cohort geography in the project description only. No vehicle or participant data requested.",
+      "cadence": "Project description and recruitment plan as accessed, no record date assumed",
+      "spatial_unit": "Published study or product metadata",
+      "limitations": "The stated recruitment design covers New South Wales and Victoria. There is no verified Far North Queensland cohort here.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check geography, independence and reported units before considering calibration.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Check geography, independence and reported units before considering calibration.",
+          "limitations": "The stated recruitment design covers New South Wales and Victoria. There is no verified Far North Queensland cohort here.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-13-20261219/journeys/source-lock.json": "58d0dd5ed2bf34896a939473e0d56cb2d13bc87200f02bb711c2d91cbee2fb44",
+            "verification/track-13-20261219/journeys/verification.json": "792a856b6f90557ff495b0e4e6aa661645611b90e67ec884096e7318f52fc738"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "TRANSLINK_CNS_PRODUCTS",
+      "title": "Cairns GTFS and real-time product directory",
+      "url": "https://translink.com.au/about-translink/open-data",
+      "access": "Public document or metadata review",
+      "license": "CNS directory entries only. No live feed calls, course of travel or vehicle data.",
+      "cadence": "Service directory as accessed",
+      "spatial_unit": "Published study or product metadata",
+      "limitations": "Product names do not establish actual past departure and arrival times or a held-out journey history.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check geography, independence and reported units before considering calibration.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Check geography, independence and reported units before considering calibration.",
+          "limitations": "Product names do not establish actual past departure and arrival times or a held-out journey history.",
+          "evidence_sha256": {
+            "verification/followup-20261219/public-checks.json": "1fb01ace49b297925e49b95a3ab9fe557e965e04db369252679e376b3c3d5631",
+            "verification/track-13-20261219/journeys/source-lock.json": "58d0dd5ed2bf34896a939473e0d56cb2d13bc87200f02bb711c2d91cbee2fb44",
+            "verification/track-13-20261219/journeys/verification.json": "792a856b6f90557ff495b0e4e6aa661645611b90e67ec884096e7318f52fc738"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",
@@ -4264,13 +4818,19 @@
         "PC_ROGS_PHARMACY",
         "PBS_APPROVALS_2025",
         "HWD_GP_CALENDAR",
-        "SA_MBS_ITEM_STATE"
+        "SA_MBS_ITEM_STATE",
+        "AIHW_HWE_97",
+        "QLD_PRIVATE_FACILITIES",
+        "AU_DECLARED_HOSPITALS",
+        "QLD_ED_QUARTERS"
       ],
       "TRACK-11": [
         "SRC-G06-AIHW-PPH",
         "AIHW_HWE_108",
         "MBSP_ACTIVATION_RECORDS",
-        "INFRA_MNHP"
+        "INFRA_MNHP",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME"
       ],
       "TRACK-12": [
         "QLD_JASPER_RECOVERY",
@@ -4282,19 +4842,29 @@
         "ABS_ASGS2021",
         "ABS_COUNTS2021",
         "ABS_LICENSE",
-        "MTDG_WUJAL_SERIES"
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024",
+        "TELSTRA_RTIRC_2024"
       ],
       "TRACK-13": [
         "BITRE_HEAVY_SPEEDS",
         "TMR_CAIRNS_2014",
         "TMR_CAIRNS_2022",
         "RTR_MOBILE_AGGREGATES",
-        "BCC_CORRIDOR_TIMES"
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS"
       ],
       "TRACK-07": [
         "AUDIT_PLANNED_ROADS",
         "ACCC_MIR_DATA",
-        "ACCC_MIR"
+        "ACCC_MIR",
+        "AUDIT_NONALIGNMENT_CSV",
+        "AUDIT_PUBLIC_VIEWER"
       ],
       "TRACK-15": [
         "REPOSITORY_STANDARDS_PINNED"
@@ -4327,7 +4897,21 @@
       "MBSP_ACTIVATION_RECORDS",
       "BCC_CORRIDOR_TIMES",
       "SA_MBS_ITEM_STATE",
-      "QLD_CADASTRE_HISTORY"
+      "QLD_CADASTRE_HISTORY",
+      "AUDIT_PUBLIC_VIEWER",
+      "AIHW_HWE_97",
+      "QLD_PRIVATE_FACILITIES",
+      "AU_DECLARED_HOSPITALS",
+      "QLD_ED_QUARTERS",
+      "MBSP_EVALUATION",
+      "QLD_PALMERSTON_REOPENING",
+      "AER_ERGON_RIN_2024",
+      "TELSTRA_RTIRC_2024",
+      "QLD_TMR_PRIORITY_LINKS",
+      "DESRAIL_DEPOSITS",
+      "QLD_SEGMENT_STUDY",
+      "UNSW_NATURALISTIC_DRIVING",
+      "TRANSLINK_CNS_PRODUCTS"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

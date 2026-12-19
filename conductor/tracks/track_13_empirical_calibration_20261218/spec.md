@@ -32,6 +32,14 @@ receipt. A catalogue entry alone is insufficient.
 - `RTR_MOBILE_AGGREGATES`
 - `BCC_CORRIDOR_TIMES`
 
+Additional public sources checked on 19 December 2026
+
+- `QLD_TMR_PRIORITY_LINKS`
+- `DESRAIL_DEPOSITS`
+- `QLD_SEGMENT_STUDY`
+- `UNSW_NATURALISTIC_DRIVING`
+- `TRANSLINK_CNS_PRODUCTS`
+
 ## Functional requirements
 
 ### Evidence protocol

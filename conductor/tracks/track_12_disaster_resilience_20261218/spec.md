@@ -42,6 +42,12 @@ receipt. A catalogue entry alone is insufficient.
 - `ABS_LICENSE`
 - `MTDG_WUJAL_SERIES`
 
+Additional public sources checked on 19 December 2026
+
+- `QLD_PALMERSTON_REOPENING`
+- `AER_ERGON_RIN_2024`
+- `TELSTRA_RTIRC_2024`
+
 ## Functional requirements
 
 ### Hazard extension

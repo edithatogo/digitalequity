@@ -29,7 +29,12 @@
     "TMR_CAIRNS_2014",
     "TMR_CAIRNS_2022",
     "RTR_MOBILE_AGGREGATES",
-    "BCC_CORRIDOR_TIMES"
+    "BCC_CORRIDOR_TIMES",
+    "QLD_TMR_PRIORITY_LINKS",
+    "DESRAIL_DEPOSITS",
+    "QLD_SEGMENT_STUDY",
+    "UNSW_NATURALISTIC_DRIVING",
+    "TRANSLINK_CNS_PRODUCTS"
   ],
   "follow_on_ids": [
     "T05-F01",
@@ -61,5 +66,10 @@
   "verification_directory": "verification/continuation-20261218/calibration/",
   "supplementary_evidence": "verification/track-13-20261219/",
   "supplementary_review": "verification/continuation-20261219/native-replays.json",
-  "holdout_review": "verification/track-13-20261219/holdout/verification.json"
+  "holdout_review": "verification/track-13-20261219/holdout/verification.json",
+  "followup_public_checks": [
+    "verification/track-13-20261219/desrail/verification.json",
+    "verification/track-13-20261219/journeys/verification.json",
+    "verification/track-13-20261219/priority-links/verification.json"
+  ]
 }
