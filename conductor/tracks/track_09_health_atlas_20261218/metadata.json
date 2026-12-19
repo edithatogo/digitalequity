@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Healthcare services, workforce and utilisation atlas",
   "repositories": [
     "."
@@ -47,8 +47,11 @@
     "TRACK-09-PR-3"
   ],
   "remaining_work": [
-    "Preparation gate implemented and focused tests passed; no new source release or native admission. Complete facility inventories, workforce denominators, modality-specific utilisation, PHIDU and further outcomes remain evidence-blocked."
+    "Verify facility identity, currency, completeness and service capability. Keep the unresolved 2024 GP headcount, FTE geography and suppression decisions separate.",
+    "Obtain actual joint modality and geography evidence. Do not substitute separate survey margins, practitioner registrations or residence counts."
   ],
   "verification_directory": "verification/continuation-20261218/health/",
-  "preparation_evidence": "verification/track-09-20261218/"
+  "preparation_evidence": "verification/track-09-20261218/",
+  "source_review": "verification/track-09-20261219/",
+  "integration_review": "verification/continuation-20261219/evidence-review.json"
 }

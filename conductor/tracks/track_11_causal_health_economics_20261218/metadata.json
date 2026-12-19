@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Evidence-gated causal and health economic studies",
   "repositories": [
     "."
@@ -45,12 +45,14 @@
   ],
   "remaining_work": [
     "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study.",
-    "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced."
+    "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only."
   ],
   "verification_directory": "verification/continuation-20261218/readiness/",
   "unresolved_source_dependencies": [
-    "Resource quantities",
-    "Unit costs with price year",
-    "Outcome/utility mapping"
-  ]
+    "Intervention resource quantities",
+    "Intervention-specific marginal unit costs and price year",
+    "Outcome and utility mapping"
+  ],
+  "source_review": "verification/track-11-20261219/",
+  "integration_review": "verification/continuation-20261219/evidence-review.json"
 }

@@ -75,3 +75,21 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 Nine tests passed after rejecting impossible counts and cross-service matches. Two offline replays preserved 12 upper bounds and five unbounded sites among 17 matches. The [Cape Tribulation challenge](../../verification/track-08-20261218/cape-tribulation-challenge.json) matched the Optus ID in both government captures, excluded the nearby Telstra record and preserved the difference between an operator report and an administrative month (efc6b9f).
 
 Keep open. The announcement and programme table come from one operator. Neither independent first-service evidence, a control population nor a permitted outage scenario follows from this match.
+
+### Timing review, 19 December 2026
+
+- [x] Bind operational observations to distinct operators and inventory
+  editions. Retain five disagreements among the 17 regional matches.
+  Twelve positive observations are upper bounds only. Review fixes
+  landed at c615366 and eaa115d. All 78 focused tests passed.
+- [x] Verify the [source reconciliation](../../verification/track-08-20261219/README.md).
+  Independent replay matched the exact report. Changed membership and
+  duplicate output tests produced no replacement result.
+- [~] Resolve the 13 remaining regional identities and verify first public
+  service. The 19 dated on-air sites fall outside the selected region.
+  Neither the documented programme withdrawal nor the variation confirms
+  that an existing service ceased.
+- [!] Verify outage reporting rights, zoned clocks, completeness,
+  network identity and asset observation support before validation.
+
+[Independent review and revision mapping](../../verification/continuation-20261219/evidence-review.json)

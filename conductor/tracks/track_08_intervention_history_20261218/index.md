@@ -4,5 +4,6 @@
 - [Plan](./plan.md)
 - [Metadata](./metadata.json)
 - [Master registry](../../tracks.md)
-
-Current execution: [verification and independent review](../../verification/track-08-20261218/). Track remains active until the plan’s original source and scientific acceptance gates pass.
+- [Prior timing and outage review](../../verification/track-08-20261218/README.md)
+- [19 December source checks](../../verification/track-08-20261219/README.md)
+- [Integration and review checks](../../verification/continuation-20261219/evidence-review.json)

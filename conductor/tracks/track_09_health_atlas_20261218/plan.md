@@ -47,7 +47,8 @@ Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with 
 - [x] Define/check preparation gate and failure invariants with synthetic fixtures.
 - [~] Implement bounded source/analysis contract and explicit refusal states: Medicare urgent-care layer qualified as a candidate. Other facility and workforce sources remain open.
 - [!] Execute real-source positive and negative acceptance checks; retain commands, input/code hashes and real-source limits. The Medicare urgent-care replay passed. The wider source set is incomplete.
-- [ ] Independently review completed source adapters, apply verified fixes and reconcile final registry/receipts. Local preparation review fixes are recorded separately; full-track review remains outstanding.
+- [x] Independently review the delivered adapters and apply fixes. Retain source-specific receipts and report hashes.
+- [!] Complete the full facility and workforce review once the outstanding sources pass.
 
 
 ### Current acceptance — 18 December 2026
@@ -69,3 +70,20 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 Ten tests passed including nine altered responses. The [Queensland replay](../../verification/track-09-20261218/medicare-ucc.json) verified the retained digest, atlas decisions and source count. Both captures reconcile 26 state records to the same 137-record national release. Only the limited programme snapshot qualified.
 
 Keep open for durable premises identifiers, service dates, capability, other facilities, workforce and utilisation denominators. A layer record cannot establish operating capacity.
+
+### Workforce and utilisation review, 19 December 2026
+
+- [x] Run the [candidate checks](../../verification/track-09-20261219/README.md).
+  The Queensland and national practitioner profiles, GP audit and
+  telehealth survey checks reproduced their original outputs.
+- [x] Fix the high-priority verifier defect at 7017b24. Numerical agreement
+  had allowed altered admission and uncertainty claims. Check the entire
+  report digest before parsing and verify the ABS rounding indicators
+  against the source cells. The three regression tests and all 18 altered
+  public report refusals passed. The prior 65 checks remain traceable.
+- [!] Keep PR-3 open. Registration does not establish current staffing.
+  The 2024 GP headcount remains unresolved. Separate survey margins do
+  not identify local joint utilisation. Facility capability, completeness
+  and permitted use remain prerequisites for service estimates.
+
+[Independent review and revision mapping](../../verification/continuation-20261219/evidence-review.json)

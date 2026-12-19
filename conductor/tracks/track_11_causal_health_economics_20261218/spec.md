@@ -21,7 +21,10 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `SRC-G06-AIHW-PPH`
 - `AIHW_MBS_LOCAL`
 
-Unit-cost datasets, resource-quantity evidence and outcome/utility mapping sources are **not yet selected or admitted**. These are explicit unresolved dependencies, not implicit permissions or hypothetical evidence.
+[HWE 108](../../verification/track-11-20261219/README.md) provides
+descriptive inpatient spending in 2023–24 Australian dollars. A local
+intervention still requires matched resource quantities, marginal unit
+costs with a price year, and defensible outcome and utility mappings.
 
 ## Functional requirements
 

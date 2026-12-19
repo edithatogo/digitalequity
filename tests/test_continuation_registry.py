@@ -1,5 +1,6 @@
 """Keep the handoff and the implementation queue in agreement."""
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -58,3 +59,50 @@ class ContinuationRegistryTests(unittest.TestCase):
                     prefix = "| " + part["id"] + " |"
                     row, = [line for line in queue.splitlines() if line.startswith(prefix)]
                     self.assertRegex(row.split("|")[4].strip(), "^" + re.escape(part["status"]) + r"\b")
+
+
+class PublicReceiptTests(unittest.TestCase):
+    """Bind technical reviews to the actual checked code without fetching data."""
+
+    def check_files(self, base, bindings):
+        self.assertTrue(bindings)
+        for name, expected in bindings.items():
+            with self.subTest(file=name):
+                path = base / name
+                self.assertTrue(path.is_file() and not path.is_symlink())
+                self.assertTrue(path.resolve().is_relative_to(base.resolve()))
+                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
+
+    def test_audit_receipt_separates_verified_copy_from_analysis(self):
+        review = BASE / "verification/continuation-20261218/sources/track07-september-structure.json"
+        receipt = json.loads(review.read_bytes())
+        observed = receipt["structural_result"]
+        self.check_files(BASE.parent, receipt["checks"]["inputs"])
+        self.assertIs(observed["analytical_admission"], False)
+        self.assertIs(observed["feedback_prediction_conflict"], True)
+        self.assertIsNone(observed["survey_denominator"])
+        self.assertIsNone(observed["analysis_rows"])
+        sources = json.loads((BASE / "sources.json").read_bytes())["sources"]
+        for source_id in ("AUDIT_NONALIGNMENT_CSV", "AUDIT_NONALIGNMENT"):
+            entry, = [s for s in sources if s["id"] == source_id]
+            record, = [event for event in entry["continuation_updates"]
+                       if event.get("verification") == str(review.relative_to(BASE))]
+            self.assertEqual(record["logical_records"], observed["records"])
+            self.assertEqual(record["asset_sha256"], observed["sha256"])
+            self.assertIs(record["analytical_admission"], False)
+
+    def test_use_current_verifiers_with_the_original_release_receipts(self):
+        ledger = json.loads((BASE / "verification/continuation-20261219/evidence-review.json").read_bytes())
+        self.assertEqual(set(ledger["tracks"]), {"TRACK-08", "TRACK-09", "TRACK-11"})
+        for track, receipt in ledger["tracks"].items():
+            with self.subTest(track=track):
+                self.check_files(BASE.parent, {receipt["evidence"]: receipt["evidence_sha256"]})
+                path = BASE.parent / receipt["evidence"]
+                original = json.loads(path.read_bytes())
+                if track == "TRACK-09":
+                    inputs = original["file_sha256"] | receipt["current_verification_inputs"]
+                    self.check_files(path.parent, original["verification_sha256"])
+                else:
+                    inputs = original["source_and_tests_sha256"]
+                    self.check_files(path.parent, original["artifact_sha256"])
+                self.check_files(BASE.parent, inputs)

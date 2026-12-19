@@ -69,3 +69,21 @@ Existing accepted contracts and archived receipts remain unchanged. New tools ar
 Ten tests passed, including period boundaries. An independent check covered 4,536 calendar cases for reference and contrast arithmetic. The [calendar replay](../../verification/track-11-20261218/README.md) against the corrected timing evidence changed only input and tool hashes (78bf547). Even the latest possible onset for the 12 bounded sites would require observations starting by 2015–16, or 2014–15 with a year of anticipation.
 
 Keep both studies blocked. Neither observed calendar meets the production requirement. Earlier series alone would still leave assignment, controls and identification unresolved. No estimates or economic extrapolation.
+
+### Historical and cost review, 19 December 2026
+
+- [x] Check each outcome edition in its own geography. Preserve the
+  smallest correspondence weights and compare currency to cents after
+  the eb65908 fix. The [feasibility checks](../../verification/track-11-20261219/README.md)
+  passed 59 focused tests and independent enumeration of 400 missing-year
+  and anticipation combinations. Substituted editions were rejected.
+- [x] HPF 50 alone provides enough calendar years. Without anticipation,
+  2015–16 and 2016–17 qualify for timing review. With one year of
+  anticipation only 2016–17 remains. No treatment cohort was assigned.
+- [x] Check 480 HWE 108 expenditure rows and preserve 40 unavailable
+  Queensland episode counts. All seven overlapping national denominators
+  disagree with HPF 76. Do not transfer average costs between releases.
+- [!] Both studies remain blocked. The nine causal and eight economic
+  requirements still prevent effect, ICER and QALY estimates.
+
+[Independent review and revision mapping](../../verification/continuation-20261219/evidence-review.json)

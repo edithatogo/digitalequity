@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Telecom intervention histories and operational evidence",
   "repositories": [
     "."
@@ -46,8 +46,10 @@
     "TRACK-08-PR-3"
   ],
   "remaining_work": [
-    "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding.",
+    "Confirm 13 regional identities and validate first-service intervals. Keep five timing conflicts explicit. The 19 documented on-air dates are outside the regional selection. A programme withdrawal does not demonstrate service reversal.",
     "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
   ],
-  "verification_directory": "verification/track-08-20261218/"
+  "verification_directory": "verification/track-08-20261218/",
+  "source_review": "verification/track-08-20261219/",
+  "integration_review": "verification/continuation-20261219/evidence-review.json"
 }
