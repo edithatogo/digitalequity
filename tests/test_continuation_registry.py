@@ -87,6 +87,146 @@ class PublicReceiptTests(unittest.TestCase):
                 self.assertTrue(path.resolve().is_relative_to(base.resolve()))
                 self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
 
+    def test_reviewed_public_replays_match_by_edition(self):
+        folder = BASE / "verification/followup-20261219"
+        packet = json.loads((folder / "replays.json").read_bytes())
+        harness = json.loads((folder / "harness.json").read_bytes())
+        self.check_files(BASE.parent, packet["files_sha256"])
+        self.check_files(BASE.parent, packet["earlier_standalone_qualification"])
+        self.assertTrue(packet["public_inputs_only"])
+        self.assertFalse(packet["scientific_acceptance"] or packet["authorises_release"])
+        docs = {}
+        qualified = {}
+        self.assertEqual(set(packet["host_outputs"]), {
+            "07/vintages", "08/award-history", "09/gp-billing", "09/ed-activity",
+            "09/licensed-facilities", "11/funding-audit", "12/palmerston", "12/power",
+            "13/priority-links", "13/desrail", "13/journeys",
+        })
+        for key, row in packet["host_outputs"].items():
+            with self.subTest(release=key):
+                number, label = key.split("/")
+                ref = f"conductor/verification/track-{number}-20261219/{label}/verification.json"
+                self.assertEqual(row["receipt"], ref)
+                self.assertIn(ref, packet["files_sha256"])
+                self.assertIs(row["analytical_admission"], False)
+                docs[key] = data = json.loads((BASE.parent / ref).read_bytes())
+                if row["module"]:
+                    qualified[row["module"]] = row["synthetic_cases"]
+                    for name in (f"tools/{row['module']}.py", f"tests/test_{row['module']}.py"):
+                        self.assertEqual(packet["files_sha256"][name], harness["new_inputs_sha256"][name])
+                if label == "journeys":
+                    self.assertEqual(row["check_only_cases_per_platform"], 6)
+                    self.assertNotIn("mac_sha256", row)
+                    self.assertNotIn("linux_sha256", row)
+                    continue
+                if number == "09":
+                    expected = data["replay_output"]["sha256"]
+                    self.assertFalse(data["source_admitted"] or data["release_authorised"])
+                elif number in {"08", "11"}:
+                    expected = data["run"]["stdout_sha256"]
+                    self.assertEqual(expected, data["linux"]["stdout_sha256"])
+                elif label in {"vintages", "power"}:
+                    expected = data["checks_each"]["offline_stdout_sha256"]
+                else:
+                    expected = data["checks"]["macos_stdout_sha256" if label == "palmerston" else "stdout_sha256"]
+                self.assertRegex(expected, r"^[a-f0-9]{64}$")
+                self.assertEqual(row["mac_sha256"], expected)
+                self.assertEqual(row["linux_sha256"], expected)
+        self.assertEqual(qualified, harness["new_synthetic_tests"])
+        self.assertEqual(packet["host_outputs"]["09/gp-billing"]["independent_reader_sha256"],
+                         docs["09/gp-billing"]["support_review"]["reader_stdout_sha256"])
+
+    def test_independent_challenges_do_not_promote_reported_counts(self):
+        folder = BASE / "verification/followup-20261219"
+        packet = json.loads((folder / "public-checks.json").read_bytes())
+        self.assertFalse(packet["analytical_admission"] or packet["authorises_release"])
+        self.assertEqual(set(packet["checks"]), {"TRACK-07", "TRACK-08", "TRACK-09", "TRACK-12", "TRACK-13"})
+        for item in packet["checks"].values():
+            self.check_files(BASE.parent, item["review"])
+        storm = packet["checks"]["TRACK-12"]
+        # Consecutive paragraphs in the same carrier submission refer to different incidents.
+        self.assertEqual([(r["date"], r["label"], r["mobile_sites_impacted"],
+                           r["network_sites_with_power_loss"]) for r in storm["incidents"]],
+                         [("2023-12-13", "Jasper", 72, 90),
+                          ("2023-12-24", "South East and South West Queensland", 358, 373)])
+        previous = BASE / "verification/track-12-20261219/restoration/excluded.json"
+        carrier, = [s for s in json.loads(previous.read_bytes())["direct_reference_only"] if s["id"] == "telstra"]
+        self.assertEqual(storm["publisher"], {k: carrier[k] for k in (
+            "url", "bytes", "sha256", "edition", "accessed_utc", "locator", "attribution")})
+        for field in ("intersection", "baseline", "restored", "site_rate"):
+            self.assertIsNone(storm[field])
+
+    def test_coverage_awards_and_costs_remain_unidentified(self):
+        def release(name):
+            return json.loads((BASE / f"verification/track-{name}/verification.json").read_bytes())
+
+        comparison = release("07-20261219/vintages")["technical_diagnostics"]
+        self.assertEqual([comparison[key]["prediction_disagreements"]
+                          for key in ("same_geometry", "same_tile", "joint")], [5, 8, 0])
+        self.assertEqual(comparison["feedback_contradictions"], 3)
+        self.assertIsNone(comparison["map_version_for_rows"])
+        self.assertIs(comparison["analytical_admission"], False)
+        awards = release("08-20261219/award-history")["aggregate_result"]
+        for unit, left, right in (("rounds_1_to_5", 124, 56), ("regional_rounds_1_to_4", 4, 1)):
+            delta = awards[unit]
+            self.assertEqual(delta["awards"] - delta["shared_ids"], left)
+            self.assertEqual(delta["inventory"] - delta["shared_ids"], right)
+        self.assertEqual(awards["control_history"], "not_estimable")
+        funding = release("11-20261219/funding-audit")["aggregate_result"]
+        runs = funding["round_checks"]
+        self.assertEqual({k for k, v in runs.items() if not v["any_integer"]},
+                         {"Round 3", "Round 5", "Round 6", "Round 7"})
+        for i, valid in ((3, 103), (5, 181)):
+            self.assertEqual(runs[f"Round {i}"]["wider_integer_range"], [valid, valid])
+            self.assertIs(runs[f"Round {i}"]["wider_funded"], False)
+        self.assertEqual(funding["study"]["status"], "not_estimable")
+        for key in ("causal_effect", "icer", "qaly_gain", "local_marginal_unit_cost"):
+            self.assertIsNone(funding["study"][key])
+
+    def test_supply_reports_and_exclusions_have_distinct_denominators(self):
+        def release(name):
+            return json.loads((BASE / f"verification/track-{name}/verification.json").read_bytes())
+
+        share = release("09-20261219/gp-billing")["support"]
+        self.assertEqual([share[f"fnq_{label}_total_series_of_14"]
+                          for label in ("complete", "partial", "fully_withheld")], [11, 0, 3])
+        self.assertEqual(share["fnq_published_month_cells"] + share["fnq_unavailable_month_cells"], 672)
+        listings = release("09-20261219/licensed-facilities")["identity_checks"]
+        self.assertEqual((listings["exact_name_and_address_candidates"], listings["common_names"]), (82, 120))
+        activity = release("09-20261219/ed-activity")["separate_reader"]
+        self.assertEqual((activity["positive_hospital_quarters"], activity["checked_total_cells"]), (44, 48))
+        power = release("12-20261219/power")
+        rows = power["support"]["annual"]
+        self.assertEqual((rows["entries"], rows["event_ids"]), (585, 326))
+        self.assertEqual(sum(rows["category_entries"].values()) + rows["missing_category"], rows["entries"])
+        self.assertIs(power["withheld"]["telecom_dependence_established"], False)
+        for name in ("attributable_events", "outage_rate", "person_hours", "restored_by"):
+            self.assertIsNone(power["withheld"][name])
+        road = release("12-20261219/palmerston")["result"]
+        self.assertEqual((road["construction_to_open_days"], road["publication_to_open_days"]), (33, [50, 38]))
+        self.assertIsNone(road["unresolved"]["full_restoration_date"])
+
+    def test_repeated_travel_measurements_are_not_holdouts(self):
+        root = BASE / "verification/track-13-20261219"
+        link = json.loads((root / "priority-links/verification.json").read_bytes())["summary"]
+        calendar = link["calendar_balance"]
+        self.assertEqual(calendar["unseen_calendar_ends"] + calendar["inside_calendar_ends"], 55392)
+        self.assertEqual(calendar["uncontested_calendar_ends"] + calendar["conflicting_calendar_ends"], 51842)
+        self.assertEqual((calendar["differing_cells"], calendar["outside_calendar_ends"]), (6, 1))
+        self.assertIs(calendar["conflict_pooling_permitted"], False)
+        self.assertIs(link["fit_authorised"], False)
+        self.assertIsNone(link["heldout_accuracy"])
+        rail = json.loads((root / "desrail/verification.json").read_bytes())["result"]
+        self.assertEqual((rail["deposit_families"], rail["shared_raw_capture_descriptors"]), (1, 3))
+        self.assertIsNone(rail["verified_journey_count"])
+        trips = json.loads((root / "journeys/verification.json").read_bytes())["eligibility"]
+        self.assertEqual(trips["possible_retained_vehicle_counts"], [46777, 46811])
+        self.assertEqual(trips["retained_observations"] - trips["possible_retained_vehicle_counts"][1],
+                         trips["minimum_records_beyond_one_per_vehicle"])
+        self.assertEqual(trips["independent_reference_journeys_admitted"], 0)
+        for key in ("empirical_fit", "validation_score"):
+            self.assertIsNone(trips[key])
+
     def test_public_review_preserves_the_eleven_unmet_acceptance_decisions(self):
         review = json.loads((BASE / "verification/continuation-20261219/dispositions.json").read_bytes())
         self.assertTrue(review["public_research_only"])
