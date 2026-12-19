@@ -620,6 +620,93 @@ class PublicReceiptTests(unittest.TestCase):
             "battery_units", "local_grant",
         )))
 
+    def test_producer_case_coverage_keeps_cancelled_jobs_and_mixed_revisions_visible(self):
+        root = BASE / "verification/followup-20261219"
+        packet = json.loads((root / "producer-tests.json").read_bytes())
+        current = json.loads((root / "runtime.json").read_bytes())
+        prior = json.loads((root.parent / "continuation-20261219/shared-runtime.json").read_bytes())
+        self.check_files(BASE.parent, packet["inputs_sha256"])
+        self.assertEqual(set(packet["inputs_sha256"]), {
+            "conductor/verification/continuation-20261219/shared-runtime.json",
+            *(f"conductor/verification/followup-20261219/{name}.json"
+              for name in ("runtime", "spelling", "receiving")),
+        })
+        self.assertIs(packet["authorises_release"], False)
+        self.assertIs(packet["installed_on_main"], False)
+        self.assertEqual(packet["pin"], current["revision"])
+        required = set(prior["producer"]["software_suites"]["not_exercised"])
+        first, pin, replacement = packet["hosted"]
+        self.assertEqual(pin["pr_head"], current["revision"])
+        self.assertEqual(pin["head_tree"], current["git_tree"])
+        self.assertEqual(len({row["pr_head"] for row in packet["hosted"]}), 3)
+        self.assertEqual(packet["comparison"]["observed"], replacement["pr_head"])
+        self.assertEqual(packet["comparison"]["workflow_tree"], current["lint"]["workflows_tree"])
+        self.assertEqual(packet["comparison"]["identical_component_inputs"],
+                         sum(len(files) for files in current["components"].values()) + len(current["policy_sha256"]))
+        self.assertEqual(packet["comparison"]["other_files_changed"], 17)
+        for record in packet["hosted"]:
+            engine, skill = record["jobs"]
+            self.assertEqual([engine["name"], skill["name"]], ["explicit-targets", "skill-updates"])
+            for job in record["jobs"]:
+                self.assertEqual(job["url"], "https://github.com/edithatogo/repository-standards/"
+                                 f"actions/runs/{job['run']}/job/{job['job']}")
+                if record == pin:
+                    self.assertEqual(job["status"], "cancelled")
+                    self.assertIsNone(job["tests_passed"])
+                    self.assertIsNone(job["checkout"])
+                    self.assertEqual(job["verified_tests"], [])
+                    continue
+                self.assertEqual(job["status"], "success")
+                self.assertEqual(job["matches_head_tree"], job["tree"] == record["head_tree"])
+                self.assertRegex(job["log_sha256"], r"^[a-f0-9]{64}$")
+            if record != pin:
+                self.assertEqual(engine["checkout"], record["pr_head"])
+                self.assertTrue(engine["matches_head_tree"])
+                self.assertNotIn(skill["checkout"], {row["pr_head"] for row in packet["hosted"]})
+                self.assertEqual(skill["checkout_parents"], [record["base"], record["pr_head"]])
+                self.assertEqual([engine["tests_passed"], skill["tests_passed"]], [13, 5])
+                self.assertEqual([len(engine["verified_tests"]), len(skill["verified_tests"])], [2, 1])
+                self.assertEqual({name.rsplit(".", 1)[1] for name in
+                                  engine["verified_tests"] + skill["verified_tests"]}, required)
+        self.assertFalse(first["jobs"][1]["matches_head_tree"])
+        self.assertTrue(replacement["jobs"][1]["matches_head_tree"])
+        self.assertEqual([job["verified_tests"] for job in first["jobs"]],
+                         [job["verified_tests"] for job in replacement["jobs"]])
+        self.assertEqual(packet["live_apm_case"], replacement["jobs"][1]["verified_tests"][0])
+        groups = packet["separate_cases"]
+        self.assertEqual({key: len(vals) for key, vals in groups.items()},
+                         {"linux_privacy": 50, "linux_focus": 7, "macos_starter": 1})
+        for group, modules in {
+            "linux_focus": ("test_estate_audit_credential.", "test_health_spelling_inventory."),
+            "linux_privacy": ("test_privacy_",),
+            "macos_starter": ("test_template_maintenance.",),
+        }.items():
+            self.assertTrue(all(test.startswith(modules) for test in groups[group]))
+        local_ids = set().union(*groups.values())
+        self.assertEqual(len(local_ids), 58)
+        all_skips = local_ids | set(first["jobs"][0]["verified_tests"])
+        self.assertEqual(len(all_skips), 60)
+        self.assertNotIn(packet["live_apm_case"], all_skips)
+        digest = hashlib.sha256(("\n".join(sorted(all_skips)) + "\n").encode()).hexdigest()
+        self.assertEqual(len(packet["full_runs"]), 2)
+        for run, record, total, separate in zip(packet["full_runs"], [first, pin], [3630, 3631], [60, 58], strict=True):
+            self.assertEqual(run["head"], record["pr_head"])
+            self.assertEqual((run["total"], run["passed"], run["skipped"], run["failures"]),
+                             (total, total - 60, 60, 0))
+            self.assertEqual(run["skip_identifiers_sha256"], digest)
+            self.assertEqual(run["separately_passed_at_head"], separate)
+        self.assertEqual(pin["workflows"], {"success": 12, "cancelled": 11})
+        self.assertEqual(replacement["workflows"], {"success": 23})
+        self.assertEqual(packet["replacement_checks"]["head"], replacement["pr_head"])
+        self.assertEqual(packet["replacement_checks"]["buckets"], {"pass": 45, "skipping": 14})
+        checks = packet["replacement_checks"]["required"]
+        self.assertEqual(len(checks), 3)
+        for entry in checks:
+            run_id = 50470142862 if entry["name"] == "policy-gate" else 50470143044
+            self.assertRegex(entry["link"], rf"/actions/runs/{run_id}/job/[0-9]+$")
+        self.assertEqual({entry["name"]: entry["state"] for entry in checks},
+                         {"Analyze (python)": "SUCCESS", "Analyze (actions)": "SUCCESS", "policy-gate": "SUCCESS"})
+
     def test_shared_runtime_is_pinned_to_the_qualified_files_and_scope(self):
         path = BASE / "verification/continuation-20261219/shared-runtime.json"
         result = json.loads(path.read_bytes())

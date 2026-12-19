@@ -231,9 +231,20 @@ operational settings changed.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Reproduce three outstanding producer cases and 22 diagnostics.
+- [x] Reproduce three outstanding producer cases and 22 diagnostics.
   Verify caller identity, the model hold and receiving checks.
-
+- [x] Match the three test names to
+  [individual job results](../../verification/followup-20261219/producer-tests.json).
+  The first head passed all 60 skipped cases separately. The
+  installed skill passed in both full runs. On the consumer pin,
+  3,571 tests passed and 60 skipped. Separate runs covered 58.
+  GitHub cancelled both relevant jobs on that pin after the PR
+  changed. The two engine cases passed on each adjacent head.
+- [x] Review replacement head 8eff0a8. All 23 workflows succeeded,
+  with 45 passing checks and 14 skipped. All three required checks
+  passed. Seventeen files differ from the consumer pin. The five
+  components and seven policy inputs match. Keep the consumer
+  revision fixed and assess deployment separately.
 - [x] Verify all 23 component files and seven policy inputs. The
   health installer changed. The new checker preserves all 20 caller
   identity references in the original eleven workflows. All five

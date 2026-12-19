@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "track": "TRACK-15-PR-5",
+  "checked_utc": "2026-12-19T09:41:07Z",
+  "pin": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+  "source_pr": "https://github.com/edithatogo/repository-standards/pull/606",
+  "inputs_sha256": {
+    "conductor/verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+    "conductor/verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647",
+    "conductor/verification/followup-20261219/receiving.json": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d",
+    "conductor/verification/followup-20261219/spelling.json": "134da1454871eba63ab85e6d9f16a2e27a3670acecd9e168fefe79e8858db0db"
+  },
+  "scope": "Technical acceptance of the three outstanding tests using public producer code and fictional fixtures. No project data, model execution, release or settings change. Check the consumer separately.",
+  "accounting": "CPython 3.15.1 on macOS arm64, installed skill enabled and install scripts disabled. One entry per full unittest identifier. Read the test status through intervening warning lines. Record cohort digests as SHA-256 over sorted UTF-8 identifiers, each with a trailing LF. The live skill case is already a pass in each full suite. Only the separate tests whose identifiers were skipped in that suite count towards the gap.",
+  "full_runs": [
+    {
+      "head": "6fad72fe828063b1d9d07e7bdc1efdd569dfe164",
+      "total": 3630,
+      "passed": 3570,
+      "skipped": 60,
+      "seconds": 916.45,
+      "failures": 0,
+      "log_sha256": "d6da451c8b82d3ce3b1f7c72ebc35726e90e5c157134fe087a99981224d31334",
+      "resource_warnings_observed": true,
+      "identifiers_sha256": "29bc3b84ee8aeec02898444ee56e8ed49e10fa1621bc646d32aae20bd206a1e1",
+      "skip_identifiers_sha256": "4bb8c2e6d675a49260f0d762363052400995e93a9757448ee3f78e1de091a01c",
+      "separately_passed_at_head": 60,
+      "separate_logs_sha256": {
+        "linux_privacy": "b9cdeb6c0ea2064214256eb006f4168ff2dc7bd00f563b14ade6192921363fca",
+        "linux_focus": "971d096f3176d7bd6870107694598444f6a7b360f9a067e464d29b072e54b9b6",
+        "macos_starter": "af92a997b9714c4c163e97a3b0e9418de8163c12bcafd5096593f06f73875081"
+      }
+    },
+    {
+      "head": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+      "total": 3631,
+      "passed": 3571,
+      "skipped": 60,
+      "seconds": 1014.167,
+      "failures": 0,
+      "log_sha256": "e3206b773ce74f94ef37bde9c328d3e24f108794f0f0c7eb9090e6631e93ab5d",
+      "resource_warnings_observed": true,
+      "identifiers_sha256": "6849b5f054a7548378add914f9a983ecad10395deec3189a393045573577f825",
+      "skip_identifiers_sha256": "4bb8c2e6d675a49260f0d762363052400995e93a9757448ee3f78e1de091a01c",
+      "separately_passed_at_head": 58,
+      "separate_logs_sha256": {
+        "linux_privacy": "755171c9ffd6b570976c267e81a8d0d486787893d5fb0d0f2be6c1eb27a18cbf",
+        "linux_focus": "f501363de53167c22bd0ed6b9690a0280d7b8a433a00034d98413a833ed6840e",
+        "macos_starter": "39cc667ad61e037aa86af96833f404e1a72ef5ba1124cf67afb098f743317011"
+      }
+    }
+  ],
+  "live_apm_case": "test_agent_skills_apm.AgentSkillsApmTests.test_installed_authentext_accepts_identity_and_blocks_numeric_drift",
+  "apm": {
+    "audit_checks": 15,
+    "installed_tests": 5,
+    "mode": "frozen installation without scripts",
+    "audit_log_sha256": "2562fb6df6a39d62bc315566f3c0faa8185a93c2df0548093935c1014b7f78ac",
+    "installed_log_sha256": "a8e205d5372f87ab2fe31c7d8f9d79e2b23b5b4b3a9864694ef481f8a43e7651"
+  },
+  "separate_cases": {
+    "linux_privacy": [
+      "test_privacy_dapane_numeric.DapaneNumericReviewBehaviorTests.test_changed_columns_and_new_phone_revoke_the_whole_blob_admission",
+      "test_privacy_dapane_numeric.DapaneNumericReviewBehaviorTests.test_identical_bytes_at_an_unreviewed_path_still_block",
+      "test_privacy_dapane_numeric.DapaneNumericReviewBehaviorTests.test_identical_digits_in_an_unreviewed_contact_cell_still_block",
+      "test_privacy_dapane_numeric.DapaneNumericReviewBehaviorTests.test_numeric_admission_keeps_neighboring_contact_blocking_and_value_free",
+      "test_privacy_dapane_numeric.DapaneNumericReviewBehaviorTests.test_real_registry_does_not_admit_different_bytes_at_the_reviewed_path",
+      "test_privacy_dapane_numeric.DapaneNumericReviewBehaviorTests.test_sensitive_and_staged_scopes_do_not_apply_the_exact_review",
+      "test_privacy_pelican_numeric.PelicanNumericReviewBehaviorTests.test_acquisition_byte_length_keeps_neighboring_contact_blocking",
+      "test_privacy_pelican_numeric.PelicanNumericReviewBehaviorTests.test_cubic_body_geometry_keeps_neighboring_identifier_blocking",
+      "test_privacy_pelican_numeric.PelicanNumericReviewBehaviorTests.test_quadratic_beak_geometry_keeps_neighboring_identifier_blocking",
+      "test_privacy_pelican_numeric.PelicanNumericReviewBehaviorTests.test_quadratic_neck_geometry_keeps_neighboring_contact_blocking",
+      "test_privacy_pelican_numeric.PelicanNumericReviewBehaviorTests.test_quadratic_pouch_geometry_keeps_neighboring_contact_blocking",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_changed_header_or_new_text_revokes_the_whole_blob_review",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_changed_identity_fields_do_not_apply_the_review",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_exact_geometry_review_keeps_numeric_ocr_text_blocking",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_identical_bytes_at_an_unreviewed_path_remain_blocking",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_identical_geometry_at_an_unreviewed_span_remains_blocking",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_real_registry_does_not_admit_different_bytes_at_a_reviewed_path",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_sensitive_profile_blocks_and_cannot_be_registered_as_a_review",
+      "test_privacy_rcagent_blood_gas.RcagentBloodGasReviewBehaviorTests.test_staged_content_stays_blocking_even_with_an_exact_index_blob_review",
+      "test_privacy_scan.PresidioIntegrationTests.test_argument_parser_does_not_echo_invalid_values",
+      "test_privacy_scan.PresidioIntegrationTests.test_binary_lfs_and_oversized_files_are_visible_skips",
+      "test_privacy_scan.PresidioIntegrationTests.test_chunk_boundary_keeps_identifier_detection",
+      "test_privacy_scan.PresidioIntegrationTests.test_committed_blob_not_modified_worktree_is_scanned",
+      "test_privacy_scan.PresidioIntegrationTests.test_contextual_australian_identifier_blocks_without_plaintext",
+      "test_privacy_scan.PresidioIntegrationTests.test_diff_scope_ignores_unchanged_files",
+      "test_privacy_scan.PresidioIntegrationTests.test_email_in_data_path_blocks",
+      "test_privacy_scan.PresidioIntegrationTests.test_failure_does_not_print_git_error_or_supplied_argument",
+      "test_privacy_scan.PresidioIntegrationTests.test_invalid_australian_checksum_is_not_accepted",
+      "test_privacy_scan.PresidioIntegrationTests.test_isolated_cli_ignores_target_python_import_shadowing",
+      "test_privacy_scan.PresidioIntegrationTests.test_newline_filename_is_json_escaped",
+      "test_privacy_scan.PresidioIntegrationTests.test_no_network_call_during_email_detection",
+      "test_privacy_scan.PresidioIntegrationTests.test_public_bibliographic_contact_is_advisory",
+      "test_privacy_scan.PresidioIntegrationTests.test_real_credit_card_review_keeps_a_neighboring_match_blocking",
+      "test_privacy_scan.PresidioIntegrationTests.test_real_phone_review_keeps_an_unreviewed_phone_blocking",
+      "test_privacy_scan.PresidioIntegrationTests.test_recognizer_warning_fails_closed_without_echo",
+      "test_privacy_scan.PresidioIntegrationTests.test_remaining_supported_entities_use_real_recognizers",
+      "test_privacy_scan.PresidioIntegrationTests.test_scan_error_is_sanitized",
+      "test_privacy_scan.PresidioIntegrationTests.test_sensitive_profile_blocks_contact_outside_data_paths",
+      "test_privacy_scan.PresidioIntegrationTests.test_skip_report_is_bounded_without_losing_coverage_counts",
+      "test_privacy_scan.PresidioIntegrationTests.test_staged_blob_not_modified_worktree_is_scanned",
+      "test_privacy_scan.PresidioIntegrationTests.test_staged_scope_ignores_unchanged_index_blobs",
+      "test_privacy_scan.PresidioIntegrationTests.test_submodule_is_reported_without_traversal",
+      "test_privacy_scan.PresidioIntegrationTests.test_symlink_never_reads_external_target",
+      "test_privacy_scan.PresidioIntegrationTests.test_unformatted_contextless_numeric_match_is_advisory",
+      "test_privacy_scan.PresidioIntegrationTests.test_valid_but_missing_commit_fails_closed",
+      "test_privacy_searchright_reviews.SearchRightPresidioTests.test_every_identity_mismatch_keeps_the_actual_span_blocking",
+      "test_privacy_searchright_reviews.SearchRightPresidioTests.test_new_phone_and_changed_blob_remain_blocking",
+      "test_privacy_searchright_reviews.SearchRightPresidioTests.test_real_recognizers_admit_only_all_31_exact_numeric_spans",
+      "test_privacy_searchright_reviews.SearchRightPresidioTests.test_sensitive_and_staged_scans_do_not_use_numeric_reviews",
+      "test_privacy_unimelb_abn.PublicInstitutionalAbnRecognizerTests.test_public_abn_fragment_review_does_not_hide_a_neighboring_tfn"
+    ],
+    "linux_focus": [
+      "test_estate_audit_credential.NativeSigningTests.test_invalid_private_key_produces_fixed_error",
+      "test_estate_audit_credential.NativeSigningTests.test_rejected_key_cli_has_no_key_diagnostics_or_api_request",
+      "test_estate_audit_credential.NativeSigningTests.test_rsa_pss_key_cannot_emit_a_token_labelled_rs256",
+      "test_estate_audit_credential.NativeSigningTests.test_signature_and_claims_verify_without_persisting_private_key",
+      "test_estate_audit_credential.NativeSigningTests.test_traditional_pkcs1_and_larger_rsa_keys_remain_compatible",
+      "test_estate_audit_credential.NativeSigningTests.test_weak_or_non_rsa_keys_are_rejected_before_signing",
+      "test_health_spelling_inventory.SpellingInventoryTests.test_actual_pinned_tool_keeps_filename_and_coverage_failures"
+    ],
+    "macos_starter": [
+      "test_template_maintenance.StarterLocalSelectionAndCIContractTests.test_generated_starters_enforce_testpaths_strict_markers_and_local_selection_parity"
+    ]
+  },
+  "hosted": [
+    {
+      "pr_head": "6fad72fe828063b1d9d07e7bdc1efdd569dfe164",
+      "head_tree": "dbefd33dc1ec2b449bd43105c71be932f21407f1",
+      "jobs": [
+        {
+          "run": 50467896605,
+          "job": 155722076530,
+          "url": "https://github.com/edithatogo/repository-standards/actions/runs/50467896605/job/155722076530",
+          "name": "explicit-targets",
+          "status": "success",
+          "checkout": "6fad72fe828063b1d9d07e7bdc1efdd569dfe164",
+          "tree": "dbefd33dc1ec2b449bd43105c71be932f21407f1",
+          "matches_head_tree": true,
+          "verified_tests": [
+            "test_opengrep_reviewed_findings.ReviewedFindingsTests.test_actual_pinned_engine_result_uses_the_same_disposition",
+            "test_opengrep_sast_standard.OpenGrepStandardContractTests.test_configured_severities_detect_inert_markers_with_actual_engine"
+          ],
+          "tests_passed": 13,
+          "log_sha256": "d7aafd9fc5c43bb55877777a3c8dd837b36bc9fdb0292f77275f0745957ea53f"
+        },
+        {
+          "run": 50467896536,
+          "job": 155722076488,
+          "url": "https://github.com/edithatogo/repository-standards/actions/runs/50467896536/job/155722076488",
+          "name": "skill-updates",
+          "status": "success",
+          "checkout": "7edb9431b4418e29d51870c92303a2af549c5c6c",
+          "tree": "19d856d74c95c4804953cb7416b657f1bcba071e",
+          "matches_head_tree": false,
+          "verified_tests": [
+            "test_agent_skills_apm.AgentSkillsApmTests.test_installed_authentext_accepts_identity_and_blocks_numeric_drift"
+          ],
+          "tests_passed": 5,
+          "log_sha256": "92ff15a7ae1ecd9faef67f631a0679368602c9653fa828d9a91f9995e9459524",
+          "checkout_parents": [
+            "613422dc046d858c39866e61bea6dcab67ebdd7f",
+            "6fad72fe828063b1d9d07e7bdc1efdd569dfe164"
+          ]
+        }
+      ],
+      "workflows": {
+        "success": 23
+      },
+      "runs_sha256": "80a8b4a6a34f538c16c5a9611f40044beb2fbfa5d5467e74425df241c781a442",
+      "base": "613422dc046d858c39866e61bea6dcab67ebdd7f"
+    },
+    {
+      "pr_head": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+      "head_tree": "393996fb3cd97b5a33c73cfa68e1c2ba6f30dca2",
+      "jobs": [
+        {
+          "run": 50469602055,
+          "job": 155727390154,
+          "url": "https://github.com/edithatogo/repository-standards/actions/runs/50469602055/job/155727390154",
+          "name": "explicit-targets",
+          "status": "cancelled",
+          "verified_tests": [],
+          "checkout": null,
+          "tests_passed": null
+        },
+        {
+          "run": 50469602089,
+          "job": 155727390737,
+          "url": "https://github.com/edithatogo/repository-standards/actions/runs/50469602089/job/155727390737",
+          "name": "skill-updates",
+          "status": "cancelled",
+          "verified_tests": [],
+          "checkout": null,
+          "tests_passed": null
+        }
+      ],
+      "workflows": {
+        "success": 12,
+        "cancelled": 11
+      },
+      "runs_sha256": "f20948d3d7c51cb9c7576d1097b50ccb9716f86d35384b4b624759785de26ca6"
+    },
+    {
+      "pr_head": "8eff0a8a5dd0d5bdff2a174e0bdaa8b9ad151fcb",
+      "head_tree": "529de03bb73f02b5fe4c850d6ae3b25bde376bf6",
+      "jobs": [
+        {
+          "run": 50470142939,
+          "job": 155729106836,
+          "url": "https://github.com/edithatogo/repository-standards/actions/runs/50470142939/job/155729106836",
+          "name": "explicit-targets",
+          "status": "success",
+          "checkout": "8eff0a8a5dd0d5bdff2a174e0bdaa8b9ad151fcb",
+          "tree": "529de03bb73f02b5fe4c850d6ae3b25bde376bf6",
+          "matches_head_tree": true,
+          "verified_tests": [
+            "test_opengrep_reviewed_findings.ReviewedFindingsTests.test_actual_pinned_engine_result_uses_the_same_disposition",
+            "test_opengrep_sast_standard.OpenGrepStandardContractTests.test_configured_severities_detect_inert_markers_with_actual_engine"
+          ],
+          "tests_passed": 13,
+          "log_sha256": "fc78706576062c5affcc02baa8077a7659f08afd313b9d287b2efe65d122791c"
+        },
+        {
+          "run": 50470142883,
+          "job": 155729107434,
+          "url": "https://github.com/edithatogo/repository-standards/actions/runs/50470142883/job/155729107434",
+          "name": "skill-updates",
+          "status": "success",
+          "checkout": "8b8fda1486b37c536093de58c27a3db99891e6ba",
+          "tree": "529de03bb73f02b5fe4c850d6ae3b25bde376bf6",
+          "matches_head_tree": true,
+          "verified_tests": [
+            "test_agent_skills_apm.AgentSkillsApmTests.test_installed_authentext_accepts_identity_and_blocks_numeric_drift"
+          ],
+          "tests_passed": 5,
+          "log_sha256": "7d8af0af0ee4468dfc15d66248c877f80014ea7e7759389726007f12002309c7",
+          "checkout_parents": [
+            "06815f7b6f5e439cc641b3f188f5e57ffb4b82a9",
+            "8eff0a8a5dd0d5bdff2a174e0bdaa8b9ad151fcb"
+          ]
+        }
+      ],
+      "workflows": {
+        "success": 23
+      },
+      "runs_sha256": "9971eef4b21a900560a500787297358fce3dd0b98d16f49b36bfd7cba66b5f8a",
+      "base": "06815f7b6f5e439cc641b3f188f5e57ffb4b82a9"
+    }
+  ],
+  "interpretation": "Read the test name, final result and checkout from each successful Linux job. Resolve __main__ to the executed test module for the skill case. The two default engine tests passed with inert examples on the first and replacement heads. Their local legacy mode is excluded. The first temporary merge used by the skill job differs from the first head. The second matches its head tree. The two cancelled jobs on the pin give no credit.",
+  "comparison": {
+    "observed": "8eff0a8a5dd0d5bdff2a174e0bdaa8b9ad151fcb",
+    "other_files_changed": 17,
+    "identical_component_inputs": 30,
+    "workflow_tree": "f6ad18b53c34c6a05cd89fd0a08f5e6a0eae3456",
+    "other_common_sha256": {
+      "tests/test_opengrep_reviewed_findings.py": "45d1dffc23f5b426db3b0ed886b2de4c545dc9efa7475de78322e158bb47acf7",
+      "tests/test_opengrep_sast_standard.py": "8a49f248f90baa17a19de7f94d8314cbc6c86089055ecd29b7af3aa9bcf5dc87",
+      "tests/test_agent_skills_apm.py": "17a646181c6d27272955f0d9b597751daea4db22f5a22492f481ef5e133a1f87",
+      ".github/workflows/conductor.yml": "9e1726c42c832603fea750e6d32ca4efc010848163cba96a8785fa803e210145",
+      ".github/workflows/opengrep-explicit-targets-canary.yml": "750ec69ec57c0b04784507473c051d35f0a58aacf25dd72a336d04a9ef300a3b",
+      "tests/fixtures/held-cpu-benchmark.yml.txt": "80d9ec6b97b36cc58bc0ead635d3fc1d6c822a8dbabcc90af41bc12b235b473c",
+      ".github/actions/cargo-lock-sbom/action.yml": "886fe48754dfc5b0b46a4c2511df0b03a40ddfeb6296d809e520d4a2c0059487",
+      ".github/actions/grype-scan/action.yml": "b0a35b3d76c5a9675aeb62e501fa52c1cfd088709bd9c5401edd95bbf6d653f2",
+      "tests/test_maintenance_profile.py": "3fbec2b09262fabf0c04c352cf7a1937f84df7ccc77e2ad6a0c25791f24a7e1e",
+      ".github/actionlint.yaml": "5933efedd20ddaf7b186397b2808d7defa68ccfd185968e276f8563a22ac628f",
+      ".github/workflows/rust-audit.yml": "310cf42677283538ecf3391f013804dabc23df28964a799fc93b59b82833a2b8"
+    },
+    "boundary": "Read-only comparison after the producer PR changed externally. All 23 component files and seven policy inputs match. The full repositories differ. No test transfer or repinning."
+  },
+  "replacement_checks": {
+    "head": "8eff0a8a5dd0d5bdff2a174e0bdaa8b9ad151fcb",
+    "buckets": {
+      "pass": 45,
+      "skipping": 14
+    },
+    "required": [
+      {
+        "bucket": "pass",
+        "link": "https://github.com/edithatogo/repository-standards/actions/runs/50470143044/job/155730666183",
+        "name": "Analyze (python)",
+        "state": "SUCCESS",
+        "workflow": "CodeQL"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/edithatogo/repository-standards/actions/runs/50470143044/job/155730666081",
+        "name": "Analyze (actions)",
+        "state": "SUCCESS",
+        "workflow": "CodeQL"
+      },
+      {
+        "bucket": "pass",
+        "link": "https://github.com/edithatogo/repository-standards/actions/runs/50470142862/job/155729106657",
+        "name": "policy-gate",
+        "state": "SUCCESS",
+        "workflow": "Policy gate"
+      }
+    ],
+    "scope": "Read back once all 23 workflows finished. This snapshot has open PR status. A workflow may contain jobs which did not run. No merge inferred."
+  },
+  "installed_on_main": false,
+  "authorises_release": false
+}

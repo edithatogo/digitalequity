@@ -2465,8 +2465,14 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "docs/repository-maintenance.md",
-      "acceptance_note": "Two generated callers, 12 jobs and five shared components verified on the feature revision. The Codecov mapping passed on main. Recheck adoption, community defaults and effective rules on the receiving revision and observe scheduled execution.",
-      "runtime_review": "verification/continuation-20261219/shared-runtime.json"
+      "acceptance_note": "Two generated callers, 12 jobs and five shared components verified on the feature revision. The Codecov mapping passed on main. Recheck adoption, community defaults and effective rules on the receiving revision and observe scheduled execution. The three producer tests have passing evidence. All 22 diagnostics were resolved. The pinned head has two cancelled engine cases with passes on adjacent revisions only. No receiving deployment inferred.",
+      "runtime_review": "verification/continuation-20261219/shared-runtime.json",
+      "followup_evidence": [
+        "verification/followup-20261219/runtime.json",
+        "verification/followup-20261219/producer-tests.json",
+        "verification/followup-20261219/spelling.json",
+        "verification/followup-20261219/receiving.json"
+      ]
     }
   ],
   "repository": "edithatogo/digitalequity",

@@ -12,3 +12,4 @@
 - [Producer and caller comparison](../../verification/followup-20261219/runtime.json)
 - [Main, community and coverage](../../verification/followup-20261219/receiving.json)
 - [Producer pull request](https://github.com/edithatogo/repository-standards/pull/606)
+- [Three outstanding cases and full run accounting](../../verification/followup-20261219/producer-tests.json)
