@@ -1,0 +1,67 @@
+{
+  "publications": {
+    "study": {
+      "label": "Anderson, Love, Truelove et al., Journal of Experimental Criminology, DOI 10.1007/s11292-026-09803-y",
+      "url": "https://link.springer.com/article/10.1007/s11292-026-09803-y",
+      "edition": "3 December 2026, publication date on article",
+      "read_utc": "2026-12-19T08:42:43Z",
+      "kind": "HTML",
+      "bytes": 425724,
+      "sha256": "53a9ef701d4e78d1315554cc9762c2227e1df793c5324b5dba24b13856b34cdd",
+      "scope": "Abstract, matching method and results, Table S1 link and rights. CC BY 4.0 article with separate third-party terms. No underlying observations admitted."
+    },
+    "supp": {
+      "label": "Anderson et al., linked supplementary material, Table S1",
+      "url": "https://static-content.springer.com/esm/art%3A10.1007%2Fs11292-026-09803-y/MediaObjects/11292_2026_9803_MOESM1_ESM.docx",
+      "edition": "Attached to the inspected article, no separate issue date asserted",
+      "read_utc": "2026-12-19T08:43:26Z",
+      "kind": "DOCX",
+      "bytes": 13022,
+      "sha256": "db8206d27d543475548d271470a9e950aa1193b8a7a9ec23c9c9761a9a8d69a1",
+      "scope": "Aggregate sensitivity table. Local structure and arithmetic only. No republication."
+    },
+    "nsw": {
+      "label": "UNSW, Australian Naturalistic Driving Study",
+      "url": "https://www.unsw.edu.au/research/ands",
+      "edition": "Project description and recruitment plan as accessed, no record date assumed",
+      "read_utc": "2026-12-19T08:42:42Z",
+      "kind": "HTML",
+      "bytes": 252797,
+      "sha256": "97b56621f15b355b6585c4e84454637afe522caefe1f3b91b8170ed6ada972e8",
+      "scope": "Cohort geography in the project description only. No vehicle or participant data requested."
+    },
+    "qld": {
+      "label": "Queensland open data, Translink real-time data",
+      "url": "https://www.data.qld.gov.au/dataset/translink-real-time-data",
+      "edition": "Metadata last updated 15 October 2026, version 1.0",
+      "read_utc": "2026-12-19T08:42:42Z",
+      "kind": "HTML",
+      "bytes": 38869,
+      "sha256": "c45a3c5e092c48687c3adb0e4ca3ea6499465abc23e7aa2e3f689f9c94d7f28f",
+      "scope": "Cairns product labels and CC BY 4.0 catalogue declaration only."
+    },
+    "trans": {
+      "label": "Translink, Open data",
+      "url": "https://translink.com.au/about-translink/open-data",
+      "edition": "Service directory as accessed",
+      "read_utc": "2026-12-19T08:42:42Z",
+      "kind": "HTML",
+      "bytes": 50916,
+      "sha256": "040a0db98411b254efabe659a487ba623a18f452bc0b14ab8a21fa3b748e9b83",
+      "scope": "CNS directory entries only. No live feed calls, course of travel or vehicle data."
+    },
+    "terms": {
+      "label": "Translink, Open data terms and conditions",
+      "url": "https://translink.com.au/about-translink/open-data/terms-and-conditions",
+      "edition": "Terms as accessed, no effective date assumed",
+      "read_utc": "2026-12-19T08:43:24Z",
+      "kind": "HTML",
+      "bytes": 47239,
+      "sha256": "b2a027e27facaeb4fb0e4fc0bbd4bb8524f6833eda69dd67bd32f3ebf81e5858",
+      "scope": "CC BY subject to separate published conditions. No operational use, application or redistribution."
+    }
+  },
+  "scope": "Post hoc eligibility check only. Distinguish a repeated instrument, a changed exclusion threshold and an independent reference. The eligibility rules in the existing Track 13 protocol remain unchanged.",
+  "analytical_admission": false,
+  "redistribution": false
+}
