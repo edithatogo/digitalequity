@@ -1,0 +1,18 @@
+{
+  "scope": "Local Australian Bureau of Statistics Patient Experiences 2024–25, Tables 26.1 and 26.2. Aggregate self-reported telehealth use only.",
+  "analytical_rights": "The ABS copyright page licenses published aggregate tables under CC BY 4.0, excluding marked third-party material, emblems and unit records. Retain attribution and identify the adapted selection. No microdata, release authority or endorsement.",
+  "source_licence": "https://creativecommons.org/licenses/by/4.0/",
+  "indicator_definition": "Data item list, Telehealth rows 6–16. TELEHTH covers at least one consultation for the respondent's health. TELETYP is a multiple response among users. Table 26 expresses estimates and percentages by practitioner type relative to all in-scope persons in the column. Preserve the published all-user total independently. Never sum provider categories.",
+  "item_definition": "Survey responses, no Medicare item numbers or claims.",
+  "modality_definition": "A consultation by phone, video or other communications technology. No separate telephone or video result. Mode of survey interview is unrelated.",
+  "denominator": "Persons aged 15 years and over usually resident in private dwellings within the ABS survey scope. Exclusions include Very Remote areas, Indigenous Community Strata, non-private dwellings and additional groups in the methodology Scope section. Weighted to the in-scope December 2024 ERP benchmark. Table 26.1 row 16 is the estimated number in thousands, never an unweighted sample size.",
+  "reference_period": "2024–25 survey, released 18 November 2025. Respondents report the previous 12 months. No assignment to a specific service date or claim year.",
+  "native_geography": "Methodology glossary and data item list Geography rows 20–24, 56 and 68. ASGS 2016 remoteness with Outer Regional and Remote combined. SEIFA 2016 IRSD quintiles as published. No conversion to the project 2021 geography or inference about an individual's disadvantage.",
+  "allocation_basis": "Survey residence. The Very Remote exclusion changed from the previous edition. No FNQ or provider-location estimate.",
+  "suppression": "Estimate RSE from 25 to 50 percent inclusive means caution. Reject unavailable or higher-RSE cells in this bounded extract and retain the workbook caution format check. Table 26.2 margins are percentage points at 95 percent. A displayed zero can reflect rounding. Perturbation prevents deterministic reconstruction of counts, percentages or totals.",
+  "joint_dimension_support": "Separate columns for disadvantage, remoteness and the published national total. No joint geography by disadvantage, state, local area, Medicare service category or telephone versus video split.",
+  "rate_standardisation": "Published survey proportions only. No age standardisation applied or asserted.",
+  "independent_scientific_review": "pending",
+  "native_qualification": false,
+  "release_authorised": false
+}
