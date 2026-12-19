@@ -1,0 +1,99 @@
+{
+  "track": "TRACK-12-PR-2",
+  "checked_utc": "2026-12-19T08:30:32Z",
+  "reviewed_inputs_sha256": {
+    "tools/jasper_power.py": "83295cf3aa64b9075b6208d9d56fadd17b373b04eb341712a6f6ef17327ff9fd",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tests/test_jasper_power.py": "37c6f06ce51c04fc1b679a5fa293bc047369db0d24224b0b6776bb7614b592d1",
+    "tests/native_jasper_power.py": "50b9934fb9bbb23dea3d676fa83bbaa1844289838b97b90fbc1b80917734db51",
+    "conductor/verification/track-12-20261219/power/protocol.json": "0d97b09b7a424a7d7a524633929b03ac79f7b337979db367d95958ff85954e83",
+    "conductor/verification/track-12-20261219/power/sources.json": "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383"
+  },
+  "platforms": [
+    "macOS arm64",
+    "Ubuntu 26.04 x86_64 on Apple Container with Rosetta"
+  ],
+  "runtime": "Repo-local CPython 3.15.1 and openpyxl 3.1.5. Independent reader uses the standard library.",
+  "commands": [
+    "$PY -IBS tests/test_jasper_power.py",
+    "$PY -IB tests/native_jasper_power.py --sources \"$SRC\"",
+    "$PY -IB tools/jasper_power.py --offline --sources \"$SRC\""
+  ],
+  "checks_each": {
+    "synthetic": 10,
+    "independent_xml_sql": 3,
+    "offline_stdout_sha256": "1d7818254db259014602fe71b6f9f59a38c1bd4b49b493d97bbf75f37d0300a1"
+  },
+  "other_checks": "macOS Ruff and 24 CLI refusals. Each of six inputs absent, changed at equal size, truncated or symlinked. Exit 2 with no stdout.",
+  "review_fix": "The original comparison failed for three interruptions of 1.1 minutes against 1.8 reported minutes. Decimal comparison preserves equality at the threshold. Both platforms reproduced the original edition digest after correction.",
+  "support": {
+    "linked_inventory_keys": 457,
+    "inventory_size": 1207,
+    "template": {
+      "days": 366,
+      "days_covered_by_call_columns": 366,
+      "days_with_maifi_cells": 0,
+      "notification_rows_with_id": 0,
+      "zero_duration_only_rows": 19302
+    },
+    "annual": {
+      "category_entries": {
+        "2": 18,
+        "5": 255,
+        "6": 12,
+        "7": 77,
+        "8": 123
+      },
+      "distinct_dates": 164,
+      "entries": 585,
+      "event_ids": 326,
+      "missing_category": 100,
+      "product_gap_over_half_minute_per_interruption": 160
+    },
+    "calendar_checks": {
+      "extended": {
+        "network_ids": 61,
+        "network_entries": 70,
+        "exact_label_ids": {
+          "Cairns": 41,
+          "Tully/Innisfail": 6
+        },
+        "ids_spanning_any_two_or_more_network_labels": 0
+      },
+      "landfall": {
+        "network_ids": 54,
+        "network_entries": 63,
+        "exact_label_ids": {
+          "Cairns": 41,
+          "Tully/Innisfail": 6
+        },
+        "ids_spanning_any_two_or_more_network_labels": 0
+      },
+      "prior": {
+        "network_ids": 2,
+        "network_entries": 2,
+        "exact_label_ids": {
+          "Cairns": 0,
+          "Tully/Innisfail": 0
+        },
+        "ids_spanning_any_two_or_more_network_labels": 0
+      }
+    }
+  },
+  "interpretation": [
+    "Annual feeder labels in 3.6.8 resolve all feeder keys in STPIS 6.8. Distinct outage identifiers and feeder rows differ. This schedule describes exclusions. Neither coverage of all interruptions nor attribution to the cyclone follows.",
+    "The minutes diagnostic compares displayed fields. Durations may differ from interruption-weighted means. Do not correct, total or translate them to person-hours.",
+    "6.7 has call fields for each day. The MAIFI switch is No and the performance cells are blank. 6.10 has zero-duration placeholders without event keys. Neither sheet supplies a linked restoration clock.",
+    "The October 2024 application at section 5.3 reports a supply milestone allowing mobile generation through 24 December. Attachment 3 screens work and assets. Neither defines a mobile network footprint. The later public Wujal Wujal item discusses individual reconnections.",
+    "The two exact service labels have no verified correspondence to a road, statistical boundary or mobile operator. The extended window includes the shorter window. Missing recorded exclusions cannot demonstrate service."
+  ],
+  "withheld": {
+    "attributable_events": null,
+    "outage_rate": null,
+    "person_hours": null,
+    "restored_by": null,
+    "telecom_dependence_established": false
+  },
+  "redistribution": false,
+  "empirical_service_estimate_admitted": false
+}
