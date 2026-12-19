@@ -2,6 +2,7 @@
 """Adverse cases for the 2019 programme identity supplement."""
 
 import copy
+import json
 import sys
 import tempfile
 import unittest
@@ -113,7 +114,7 @@ class AssignmentTests(unittest.TestCase):
         summary = review.classify([claim], {})
         self.assertEqual(summary[0]["disposition"], "historical_award_not_built")
         self.assertIsNone(summary[0]["current_candidate"])
-        self.assertIsNone(summary[0]["operating_before"])
+        self.assertIsNone(summary[0]["funded_asset_operating_before"])
         self.assertIs(summary[0]["eligible_control"], False)
         self.assertTrue(summary[0]["reported_operation_conflicts_with_award_history"])
         for key, value in (
@@ -136,12 +137,41 @@ class AssignmentTests(unittest.TestCase):
             "regional_site": None,
         }
         self.assertEqual(
-            review.classify([case], {"Goldsborough": "X"})[0]["disposition"], "spatial_candidate_only"
+            review.classify([case], {"Goldsborough": "MBSP-QLD-034"})[0]["disposition"],
+            "spatial_candidate_only",
         )
         with self.assertRaises(ValueError):
             review.classify([case, case], {"Goldsborough": "X"})
         with self.assertRaises(ValueError):
             review.classify([case], {})
+
+    def test_reject_wrong_round_operator_or_candidate(self):
+        case = {
+            "identity": "no_same_round_location",
+            "round_name": "Round 2",
+            "carrier": "Telstra",
+            "location": "Cooktown",
+            "status": "operational",
+            "regional_site": None,
+            "operating_before": "2019-07-01",
+        }
+        checked = {"Cooktown": "MBSP2-QLD-036"}
+        for key, bad in (("round_name", "Round 1"), ("carrier", "Optus"), ("identity", "carrier_conflict")):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                review.classify([{**case, key: bad}], checked)
+        with self.assertRaises(ValueError):
+            review.classify([case], {"Cooktown": "MBSP-QLD-034"})
+        row = review.classify([case], checked)[0]
+        self.assertEqual(row["source_observation_before"], "2019-07-01")
+        self.assertIsNone(row["funded_asset_operating_before"])
+
+    def test_round_count_disallows_boolean_id(self):
+        with self.assertRaises(ValueError):
+            review.complete({"features": [feature(True)]}, {"objectIds": [1]}, {"count": 1})
+        with self.assertRaises(ValueError):
+            review.complete(
+                {"features": [feature(1)]}, {"objectIds": [1], "exceededTransferLimit": True}, {"count": 1}
+            )
 
     def test_unique_and_intact_passage(self):
         marker = [(44, "Village Green", 2)]
@@ -161,5 +191,82 @@ class AssignmentTests(unittest.TestCase):
             runner.assert_not_called()
 
 
-if __name__ == "__main__":
+if __name__ == "__main__" and sys.argv[1:2] == ["--sources"]:
+    root = Path(sys.argv[2])
+
+    class NativeTests(unittest.TestCase):
+        def test_review_scope(self):
+            summary, rows = review.replay(root)
+            self.assertEqual(len(rows), 13)
+            self.assertEqual(sum(r["source_observation_before"] == "2019-07-01" for r in rows), 10)
+            self.assertTrue(
+                all(
+                    r["funded_asset_operating_before"] is None and r["eligible_control"] is False
+                    for r in rows
+                )
+            )
+            self.assertEqual(sum(bool(r["current_candidate"]) for r in rows), 3)
+            self.assertEqual(summary["reported_operation_conflicts"], 1)
+            self.assertEqual(
+                [
+                    summary[k]
+                    for k in (
+                        "prior_regional_matches",
+                        "prior_upper_bounds",
+                        "new_admitted_sites",
+                        "first_service_intervals",
+                        "controls",
+                    )
+                ],
+                [17, 12, 0, 0, 0],
+            )
+            self.assertIsNone(summary["effect"])
+
+        def test_changed_award_and_alternative_are_rejected(self):
+            files = review.load_sources(root / "public-identity")
+            rows = "\n".join(review.pages(files["round4.pdf"], 1, 6).values())
+            senate = review.pages(files["senate.pdf"], 314, 321)
+            faq = files["faq.html"].decode()
+            self.assertEqual(review.review_awards(rows, senate, faq), 26)
+            for bad in (
+                rows.replace("Eliot Falls", "Wrong Falls"),
+                rows.replace("Musgrave River Rh", "Other Rh"),
+            ):
+                with self.assertRaises(ValueError):
+                    review.review_awards(bad, senate, faq)
+            changed = senate[321].replace("Yarraden 5 Telstra", "Yarraden 4 Optus")
+            with self.assertRaises(ValueError):
+                review.review_awards(rows, {**senate, 321: changed}, faq)
+            with self.assertRaises(ValueError):
+                review.review_awards(rows, senate, faq.replace("<p>Eliot Falls, QLD</p>", ""))
+            with self.assertRaises(ValueError):
+                review.review_awards(
+                    rows,
+                    senate,
+                    faq.replace("<li>Musgrave River", "<li>Eliot Falls, QLD</li><li>Musgrave River"),
+                )
+
+        def test_changed_boundaries_and_licence_are_rejected(self):
+            files = review.load_sources(root / "public-identity")
+            inventory = json.loads(
+                review.history.checked_read(root / "fnq/features_before.json", review.prior.FEATURES["fnq"])
+            )
+            for key, item in (
+                ("qld-locality-terms.json", "result"),
+                ("qld-names-terms.json", "result"),
+                ("localities.json", "spatialReference"),
+            ):
+                change = json.loads(files[key])
+                change[item]["license_id" if item == "result" else "wkid"] = "changed"
+                with self.assertRaises(ValueError):
+                    review.geographic_check({**files, key: json.dumps(change).encode()}, inventory)
+            candidate = next(
+                f for f in inventory["features"] if f["attributes"]["MBSP_ID"] == "MBSP2-QLD-036"
+            )
+            candidate["geometry"] = {"x": 148, "y": -25}
+            with self.assertRaises(ValueError):
+                review.geographic_check(files, inventory)
+
+    unittest.main(argv=[sys.argv[0], "NativeTests"])
+elif __name__ == "__main__":
     unittest.main()

@@ -42,7 +42,9 @@ def complete(data, ids, count):
     rows = data["features"]
     keys = [f["attributes"]["objectid"] for f in rows]
     require(
-        not data.get("exceededTransferLimit")
+        all(not query.get("exceededTransferLimit") for query in (data, ids, count))
+        and type(count["count"]) is int
+        and all(type(k) is int for k in keys + ids["objectIds"])
         and keys == ids["objectIds"]
         and len(set(keys)) == len(keys) == count["count"],
         "incomplete locality query",
@@ -181,6 +183,7 @@ def review_awards(published, senate, faq):
         and "\n66 Yarraden 5 Telstra QLD\n" in senate[321],
         "original or alternative history differs",
     )
+    require(all(faq.count(f'id="collapse-{k}">') == 1 for k in (9, 10, 11)), "ambiguous FAQ headings")
     alternatives, current = faq.split('id="collapse-9">')[1].split('id="collapse-10">')
     enhanced, without = current.split('id="collapse-11">')[0].split("no alternate coverage solutions")
     require(
@@ -188,7 +191,10 @@ def review_awards(published, senate, faq):
         and "<td>Yarraden (Musgrave River Roadhouse—Telstra), QLD</td>" in alternatives
         and "coverage is being enhanced" in enhanced
         and "<li>Musgrave River Roadhouse, QLD (Optus)</li>" in enhanced
-        and "<p>Eliot Falls, QLD</p>" in without,
+        and "<p>Eliot Falls, QLD</p>" in without
+        and "Eliot Falls" not in enhanced
+        and "Musgrave River" not in without
+        and without.count("Eliot Falls") == enhanced.count("Musgrave River") == 1,
         "alternate coverage categories differ",
     )
     return len(queensland)
@@ -310,6 +316,13 @@ CASES = {
 }
 
 
+LINKS = {
+    "Cooktown": ("Round 2", "MBSP2-QLD-036"),
+    "Goldsborough": ("Round 1", "MBSP-QLD-034"),
+    "Between Croydon and Georgetown": ("Round 1", "MBSP-QLD-037"),
+}
+
+
 def classify(unresolved, links):
     result, seen = [], set()
     for row in unresolved:
@@ -325,15 +338,24 @@ def classify(unresolved, links):
                 row["round_name"] == "Round 4" and (row["carrier"], row["status"]) == expected,
                 "wrong award or observation",
             )
-        linked = key in ("Cooktown", "Goldsborough", "Between Croydon and Georgetown")
-        require((key in links) == linked and (not linked or links[key]), "unsupported assignment")
+        if key in LINKS:
+            require(
+                (row["round_name"], links.get(key)) == LINKS[key]
+                and row["carrier"] == "Telstra"
+                and row["status"] == "operational"
+                and row["identity"] == "no_same_round_location",
+                "unsupported assignment",
+            )
+        else:
+            require(key not in links, "unsupported assignment")
         result.append(
             {
                 "native_label": key,
                 "disposition": CASES[key],
                 "current_candidate": links.get(key),
                 "reported_operation_conflicts_with_award_history": key == "Eliot Falls",
-                "operating_before": None,
+                "source_observation_before": row.get("operating_before"),
+                "funded_asset_operating_before": None,
                 "eligible_control": False,
             }
         )
@@ -350,6 +372,10 @@ def replay(root):
     require(
         summary == {k: v for k, v in receipt.items() if k not in ("on_air_review", "programme_changes")},
         "frozen reconciliation changed",
+    )
+    require(
+        history.digest(history.json_bytes(payload)) == receipt["observations_sha256"],
+        "unreviewed observations supplied",
     )
     history.checked_read(root / "infra-terms.html", prior.FOI_TERMS_SHA)
     inputs = load_sources(root / "public-identity")
@@ -371,6 +397,9 @@ def replay(root):
         "dispositions": dict(Counter(v["disposition"] for v in review)),
         "original_round_4_queensland": original,
         "current_round_4_queensland": sum(s["Round"] == "Round 4" for s in sites),
+        "source_upper_bounds_not_transferred": sum(
+            r["source_observation_before"] is not None for r in review
+        ),
         "reported_operation_conflicts": sum(
             v["reported_operation_conflicts_with_award_history"] for v in review
         ),
