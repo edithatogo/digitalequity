@@ -1,0 +1,64 @@
+{
+  "track": "TRACK-07-PR-3",
+  "checked_utc": "2026-12-19T08:17:45Z",
+  "reviewed_inputs_sha256": {
+    "tools/audit_vintages.py": "ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4d8e573bd171d593a8976070",
+    "tools/mobile_audit.py": "48319dfbff45670faf993e7b541112b02868cc3fd2e4cec7056a12bc7362c34b",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tests/test_audit_vintages.py": "dc476d6904452012962ab0eb1bfe64bd0b5ede78a09951e3d84fcb822a004502",
+    "tests/native_audit_vintages.py": "3de6f53b99520b852f957b0feb89afd55785ea130ba23722b712cc1ba79b44d5",
+    "conductor/verification/track-07-20261219/vintages/sources.json": "688136e61b9fe5ed936423f3f389ae9d847c4be8011eea6f5e7993f596a575c1"
+  },
+  "platforms": [
+    "macOS arm64",
+    "Ubuntu 26.04 x86_64 on Apple Container with Rosetta"
+  ],
+  "runtime": "Repo-local CPython 3.15.1. Standard library with -IBS.",
+  "commands": [
+    "$PY -IBS tests/test_audit_vintages.py",
+    "$PY -IBS tests/native_audit_vintages.py --sources \"$SRC\"",
+    "$PY -IBS tools/audit_vintages.py --offline --sources \"$SRC\""
+  ],
+  "checks_each": {
+    "synthetic": 10,
+    "independent_sql": 3,
+    "offline_stdout_sha256": "9f5a43dc9cd86aa7690f15fce74f53b3f3656aaf5768d64c234d71bb4299c010"
+  },
+  "extras": "macOS, Ruff and 18 CLI refusals. Six source inputs each tested absent, changed at equal size and symlinked, with no stdout. Separate ledger mutation check.",
+  "technical_diagnostics": {
+    "analytical_admission": false,
+    "complete_survey_frame": null,
+    "excess_rows_ignoring_only_fid": 1,
+    "export_precedes_viewer_migration": true,
+    "feedback_contradictions": 3,
+    "field_later_than_batch_prefix": 386,
+    "independent_observations": null,
+    "joint": {
+      "groups": 7179,
+      "prediction_disagreements": 0
+    },
+    "map_version_for_rows": null,
+    "records": 7180,
+    "redistribution": false,
+    "same_geometry": {
+      "groups": 5700,
+      "prediction_disagreements": 5
+    },
+    "same_tile": {
+      "groups": 5540,
+      "prediction_disagreements": 8
+    },
+    "tile_operator_multiple_shapes": 1534
+  },
+  "review": [
+    "After inspecting these cases, compare exact WKT text and literal tile identifiers as alternative keys. Hold operator, area, date fields, batch, measured category, feedback and further details fixed. The two projections can each map to conflicting predictions.",
+    "Independent review requested the joint dependency check. A failing synthetic test was followed by the implementation and a second SQLite GROUP BY and count of distinct predictions. With both fields present no such disagreements remain. One pair matches except for feature identifier. There is no proof these are repeated observations of one event.",
+    "The three logically inconsistent feedback records remain. Where the provider field says coverage was not found the publisher definition presupposes predicted coverage, absent in the prediction field for these records. No correction inferred.",
+    "All field dates precede the 30 June 2026 map deadline. Under the unverified YYYYMM reading, 386 dates are later than their batch prefix month. The 4,626 y2-labelled rows coincide with the selected calendar overlaps in this edition. Neither calendar dates nor the suffix establish the prediction used.",
+    "The December viewer comparison rule postdates the September attachment. Separate measured, simulated and predicted layers. The change log and static explanatory text do not establish retrospective reprocessing. The web interface is a manual observation, separate from the reproducible CSV diagnostic."
+  ],
+  "rights": "Source diagnostics only. No geometry, row, clinical inference or republication. See sources.json.",
+  "remaining": "The complete surveyed frame, row-specific comparator versions, eligible rights and resolution of feedback definitions remain unavailable. No national disagreement or coverage rate.",
+  "archive": false,
+  "scientific_acceptance": false
+}
