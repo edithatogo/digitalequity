@@ -75,6 +75,15 @@ The independent contracts workflow checks for duplicate YAML keys in the
 maintenance workflow and verifies that each required suite runs through the
 continuation profile once.
 
+The [follow-up inventory](../conductor/verification/followup-20261219/harness.json)
+adds 101 synthetic cases in nine suites. They exercise prediction
+editions, award history, funding denominators, GP billing, facilities,
+emergency department activity, road closure timing, electricity records
+and travel intervals. Check each suite count independently. The
+[public file replays](../conductor/verification/followup-20261219/replays.json)
+use separate releases outside Git. Passing the fixtures cannot replace
+the file checks or prove an independent comparison group.
+
 The three established workflows invoke these profiles. Checks run in a fixed
 profile order, independent of the order of requested profile names. An invalid
 or empty plan cannot pass. A missing test file or a suite containing no tests

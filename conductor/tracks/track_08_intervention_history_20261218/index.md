@@ -13,3 +13,9 @@
 - [Annual carrier inventories](../../verification/track-08-20261219/carrier-editions/README.md)
 - [Signal attribution sensitivity](../../verification/track-08-20261219/commissioning/verification.json)
 - [Planning parcels and annual IDs](../../verification/track-08-20261219/parcels/verification.json)
+
+## Evidence follow-up
+
+- [Award turnover and carrier years](../../verification/track-08-20261219/award-history/verification.json)
+- [Queensland selection and delivery](../../verification/followup-20261219/queensland-selection.json)
+- [Independent source checks](../../verification/followup-20261219/public-checks.json)

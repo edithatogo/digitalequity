@@ -240,5 +240,16 @@ scenario follows from this match.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Reconcile award history and commissioning against dated reports.
+- [x] Reconcile award history and commissioning against dated reports.
   Test duplicate names and missing identities.
+- [x] Compare 1,229 historical awards with 1,161 current records.
+  The 1,105 shared identifiers leave 124 absent and 56 added. Keep
+  proposals, awards and observed service distinct. Require all six
+  carrier years and reject a repeated year. The shared Cape Tribulation
+  site cannot supply two independent interventions.
+- [!] PR-2 retains 13 unresolved survey identities and five timing
+  conflicts. The State delivery list supplies no first-service dates.
+  PR-3 needs dated outage records, asset links and adequate observation
+  coverage with permission for analysis.
+
+[Verification files](./index.md#evidence-follow-up)

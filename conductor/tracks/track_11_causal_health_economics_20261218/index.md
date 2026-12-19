@@ -9,3 +9,8 @@
 - [Conditional round-date exclusions](../../verification/track-11-20261219/round-calendar/verification.json)
 - [Economic support and limitations](../../verification/track-11-20261219/economic-support/verification.json)
 - [Signal attribution sensitivity](../../verification/track-08-20261219/commissioning/verification.json)
+
+## Evidence follow-up
+
+- [Funding denominators](../../verification/track-11-20261219/funding-audit/verification.json)
+- [Queensland selection and delivery](../../verification/followup-20261219/queensland-selection.json)

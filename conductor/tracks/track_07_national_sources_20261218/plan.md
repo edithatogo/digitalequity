@@ -236,5 +236,14 @@ remain unknown.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Test independent route and carrier evidence against the drive
+- [x] Test independent route and carrier evidence against the drive
   audit dates, permitted uses and denominator.
+- [x] Check 7,180 records against the date of the viewer change.
+  Grouping by shape alone gave five prediction disagreements and
+  grouping by tile gave eight. The joint check gave none, but three
+  feedback contradictions remain. A later viewer cannot date the
+  underlying predictions.
+- [!] PR-3 needs the road survey frame, definitions, prediction edition,
+  compatible carrier extract and permission for the intended use.
+
+[Verification files](./index.md#evidence-follow-up)

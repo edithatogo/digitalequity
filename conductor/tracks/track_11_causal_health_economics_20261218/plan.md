@@ -175,5 +175,15 @@ identification unresolved. No estimates or economic extrapolation.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Verify funding scope, timing and cost units before using
+- [x] Verify funding scope, timing and cost units before using
   any amount as a health economics input.
+- [x] Recalculate all feasible denominators at published and wider
+  precision. Four of eight rounds have no integer solution at printed
+  precision. In the wider analysis, 103 and 181 remain inconsistent
+  with 102 and 182 funded projects in Rounds 3 and 5.
+- [!] PR-2 needs supported onsets, comparison histories, independent
+  clusters and a reviewed design. Nominations alone supply no controls.
+  PR-3 needs effects, local quantities, marginal prices, utility inputs
+  and uncertainty. Effects, ICERs and QALYs remain unestimated.
+
+[Verification files](./index.md#evidence-follow-up)

@@ -12,3 +12,10 @@
 - [Medicare processing months](../../verification/track-09-20261219/mbs-modality/verification.json)
 - [Monthly enrolment comparison](../../verification/track-09-20261219/enrolment/verification.json)
 - [GP allocation check](../../verification/track-09-20261219/headcount/allocation.json)
+
+## Evidence follow-up
+
+- [GP billing and secondary reading](../../verification/track-09-20261219/ed-activity/verification.json)
+- [Emergency department activity](../../verification/track-09-20261219/gp-billing/verification.json)
+- [Licensed facility identity](../../verification/track-09-20261219/licensed-facilities/verification.json)
+- [Independent source checks](../../verification/followup-20261219/public-checks.json)

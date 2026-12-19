@@ -158,5 +158,14 @@ validated score.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Check whether public travel times include independent regional
+- [x] Check whether public travel times include independent regional
   observations and disjoint calibration and validation periods.
+- [x] Reconcile 55,392 expected interval ends. Of 51,842 present,
+  exclude one disputed end and retain 3,550 missing ends. Exclude one
+  outside the calendar. Two rail deposits share three raw captures.
+  Six thresholds in one study cannot provide six validation samples.
+- [!] PR-2 needs permitted independent measurements with paired journeys
+  or mobile observations. PR-3 needs a frozen model and genuinely
+  disjoint spatial and temporal checks. No fitted score is available.
+
+[Verification files](./index.md#evidence-follow-up)

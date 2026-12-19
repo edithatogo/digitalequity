@@ -199,5 +199,14 @@ establish operating capacity.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Check public workforce, facility and Medicare documentation for
+- [x] Check public workforce, facility and Medicare documentation for
   consistent denominator and service geography.
+- [x] Cross-check all 27 GP support fields using a second reader.
+  Eleven of 14 regional GP total series are complete. Three are fully
+  withheld. Of 120 shared facility names, 82 also match on address.
+  The 44 positive emergency department quarters measure activity.
+- [!] PR-3 needs verified operating sites, service availability, provider
+  geography, permissions and denominator rules. The State headcounts
+  fall one short of the national total. Do not impute the difference.
+
+[Verification files](./index.md#evidence-follow-up)

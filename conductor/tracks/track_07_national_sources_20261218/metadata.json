@@ -52,7 +52,8 @@
   ],
   "remaining_work": [
     "Confirm file-specific use terms, road frame, date and category definitions, and the row-level prediction edition. Resolve contradictory prediction and feedback fields.",
-    "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts. Neither January 2025 nor January 2026 qualifies. Do not infer a footprint crosswalk from the number of map labels."
+    "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts. Neither January 2025 nor January 2026 qualifies. Do not infer a footprint crosswalk from the number of map labels.",
+    "Resolve the three feedback contradictions and verify the road frame and prediction edition independently of the December viewer change."
   ],
   "verification_directory": "verification/continuation-20261218/sources/",
   "public_receipt": "verification/continuation-20261218/sources/track07-public-releases.json",

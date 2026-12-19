@@ -190,5 +190,15 @@ retrieval returned 403.
 
 ## Public evidence and verification follow-up, 19 December 2026
 
-- [~] Separate reported restoration from planned works and aggregate
+- [x] Separate reported restoration from planned works and aggregate
   reporting. Verify geographic and temporal coverage.
+- [x] Separate the two December storms in the carrier submission.
+  Jasper affected 72 mobile sites. The separate power count covers 90
+  network sites. The 358 and 373 figures concern the later storm.
+  Keep the 33 days of Palmerston works distinct from the 50 and 38
+  days measured from publication of the closure reports.
+- [!] PR-2 needs dated, linked recovery logs. The 585 exclusion entries
+  across 326 electricity event IDs cannot supply telecom restoration.
+  PR-3 requires matched transport and population exposure.
+
+[Verification files](./index.md#evidence-follow-up)

@@ -52,7 +52,8 @@
   ],
   "remaining_work": [
     "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. The round screen rules out nine of 24 conditional activation years. It does not give a local treatment date. Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified.",
-    "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect."
+    "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
+    "Reconcile source denominators for Rounds 3 and 5. Do not equate a shortlisted location with an untreated control or double count shared investment."
   ],
   "verification_directory": "verification/continuation-20261218/readiness/",
   "unresolved_source_dependencies": [

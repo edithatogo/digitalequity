@@ -10,3 +10,10 @@
 - [Integration checks](../../verification/continuation-20261219/native-replays.json)
 - [Corridor timing and overlap](../../verification/track-13-20261219/route-times/README.md)
 - [Fictional holdout and public refusal](../../verification/track-13-20261219/holdout/verification.json)
+
+## Evidence follow-up
+
+- [Travel calendar](../../verification/track-13-20261219/desrail/verification.json)
+- [Shared rail captures](../../verification/track-13-20261219/journeys/verification.json)
+- [Journey and vehicle counts](../../verification/track-13-20261219/priority-links/verification.json)
+- [Independent source checks](../../verification/followup-20261219/public-checks.json)
