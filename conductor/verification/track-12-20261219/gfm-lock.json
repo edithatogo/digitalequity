@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "protocol_sha256": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "GFM-Terms_and_conditions.html",
+      "url": "https://extwiki.eodc.eu/GFM/Terms_and_conditions",
+      "bytes": 4408,
+      "sha256": "4b9547681d3caa7080b0253ccb902360b73d788a9a15b0401cf6d6c5a0ed6746",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Provider GFM-specific data terms linking to GloFAS terms",
+      "rights": {
+        "license": "Public reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "versions",
+      "path": "GFM-GFMVersioning.html",
+      "url": "https://extwiki.eodc.eu/GFM/GFMVersioning",
+      "bytes": 26182,
+      "sha256": "d89eb6545b8ba1069ff8be52ce5d79709d6300a77f30a39763b7f19b0b12dcb5",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "V3.1.0 release notes and later version differences",
+      "rights": {
+        "license": "Public reference only",
+        "terms_source_id": "versions",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "guide",
+      "path": "gfm-guide.pdf",
+      "url": "https://extwiki.eodc.eu/gfm_assets/gfm4.0_pum_2025.pdf",
+      "bytes": 3194078,
+      "sha256": "3ab6ff267ed30f56a1b30207cf62863123862c5317bc29aca232f84a27433f15",
+      "attribution": "European Union, CEMS GFM Product User Manual by the Expert Flood Monitoring Alliance",
+      "reference_period": "V20251201",
+      "native_support": "PUM 4.0 sections 3 and 6. Layer conventions checked against V3.1.0 metadata. No assumption of equivalent algorithms or reference masks.",
+      "rights": {
+        "license": "CC BY 4.0 subject to noted exceptions",
+        "terms_source_id": "guide",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "collection",
+      "path": "GFM-collection.json",
+      "url": "https://stac.eodc.eu/api/v1/collections/GFM",
+      "bytes": 11022,
+      "sha256": "d738ec723a4205c4d310f4767419d2fe4d7e755dd4cdc6f22859fbc069bb1c10",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Public STAC product catalogue and licence pointer",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "base",
+      "path": "GFM-base.json",
+      "url": "https://stac.eodc.eu/api/v1/search?collections=GFM&bbox=145.65,-17.05,145.85,-16.8&datetime=2023-11-10T14:00:00Z%2F2023-11-16T13:59:59Z&limit=100",
+      "bytes": 34594,
+      "sha256": "15570046e89fa5b21acdef3e9aafc669f715f2a689a896e8528752514fd5b233",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T14:00:00Z to 2023-11-16T13:59:59Z",
+      "native_support": "All intersecting items returned by STAC for this WGS84 rectangle",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195250_VV_OC020M_E084N078T3/ensemble_flood_extent",
+      "path": "ENSEMBLE_FLOOD_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/OC020M/2023/11/10/ENSEMBLE_FLOOD_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "bytes": 140024,
+      "sha256": "090e2cb11b262a4facae195d77fecdf3843c707a5c98ca3f4b94c2fb38e53358",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:50Z processed 2024-05-10T17:07:32.486579Z",
+      "native_support": "ensemble_flood_extent, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195250_VV_OC020M_E084N078T3/exclusion_mask",
+      "path": "EXCLUSION_LAYER_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/OC020M/2023/11/10/EXCLUSION_LAYER_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "bytes": 632526,
+      "sha256": "1e820c8383b4a9a3f88ef326e51fa68d81e904cce16686d208a84867db438f94",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:50Z processed 2024-05-10T17:07:32.486579Z",
+      "native_support": "exclusion_mask, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195250_VV_OC020M_E084N078T3/advisory_flags",
+      "path": "ADVFLAG_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/OC020M/2023/11/10/ADVFLAG_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "bytes": 137819,
+      "sha256": "0c1d16c3af6a6b2df3e241f8f69f1777366dba3d1519772d34e934141f579df8",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:50Z processed 2024-05-10T17:07:32.486579Z",
+      "native_support": "advisory_flags, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195250_VV_OC020M_E084N078T3/ensemble_likelihood",
+      "path": "ENSEMBLE_UNCERTAINTY_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/uncertainty/OC020M/2023/11/10/ENSEMBLE_UNCERTAINTY_20231110T195250_VV_OC020M_E084N078T3.tif",
+      "bytes": 4499443,
+      "sha256": "2cb1ed67b2a36633b83a7a2d27b2b33e42e1d75f2dd0a05f4afec158c21fa54e",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:50Z processed 2024-05-10T17:07:32.486579Z",
+      "native_support": "ensemble_likelihood, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195225_VV_OC020M_E084N078T3/ensemble_flood_extent",
+      "path": "ENSEMBLE_FLOOD_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/OC020M/2023/11/10/ENSEMBLE_FLOOD_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "bytes": 223901,
+      "sha256": "3106ba1783df23a2643cf6886950a08a63832cef293c019f965e2edd976af037",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:25Z processed 2024-05-10T17:05:48.904791Z",
+      "native_support": "ensemble_flood_extent, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195225_VV_OC020M_E084N078T3/exclusion_mask",
+      "path": "EXCLUSION_LAYER_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/OC020M/2023/11/10/EXCLUSION_LAYER_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "bytes": 2836282,
+      "sha256": "48c07aca556835c4c1e0483d3ace59964eb41c35a9410c05ebc3ae740772c48e",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:25Z processed 2024-05-10T17:05:48.904791Z",
+      "native_support": "exclusion_mask, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195225_VV_OC020M_E084N078T3/advisory_flags",
+      "path": "ADVFLAG_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/OC020M/2023/11/10/ADVFLAG_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "bytes": 186689,
+      "sha256": "4d4fa26c005f2e55d8e076a3af635275972751b6671eaf539ecf496af8e6e453",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:25Z processed 2024-05-10T17:05:48.904791Z",
+      "native_support": "advisory_flags, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195225_VV_OC020M_E084N078T3/ensemble_likelihood",
+      "path": "ENSEMBLE_UNCERTAINTY_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/uncertainty/OC020M/2023/11/10/ENSEMBLE_UNCERTAINTY_20231110T195225_VV_OC020M_E084N078T3.tif",
+      "bytes": 19634425,
+      "sha256": "5346f421e7a50dc5c45a8a684ef9aa0044f8a430f28481516374a7f65aeaae05",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:25Z processed 2024-05-10T17:05:48.904791Z",
+      "native_support": "ensemble_likelihood, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195200_VV_OC020M_E084N078T3/ensemble_flood_extent",
+      "path": "ENSEMBLE_FLOOD_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/OC020M/2023/11/10/ENSEMBLE_FLOOD_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "bytes": 167792,
+      "sha256": "862830d3bc1579fb7f6725240803952e34363d87a53fdfb9efe52b1fd6f24501",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:00Z processed 2024-05-15T22:42:02.869882Z",
+      "native_support": "ensemble_flood_extent, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195200_VV_OC020M_E084N078T3/exclusion_mask",
+      "path": "EXCLUSION_LAYER_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/OC020M/2023/11/10/EXCLUSION_LAYER_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "bytes": 1116452,
+      "sha256": "d521021173b4d697edb52d330e5e210f566678aa428f78d2a28ca499a6e628a9",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:00Z processed 2024-05-15T22:42:02.869882Z",
+      "native_support": "exclusion_mask, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195200_VV_OC020M_E084N078T3/advisory_flags",
+      "path": "ADVFLAG_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/OC020M/2023/11/10/ADVFLAG_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "bytes": 178197,
+      "sha256": "4ba414d0bac66dbdfde40a97db622fc332bb0dc4c32451b5843216cb5c01b819",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:00Z processed 2024-05-15T22:42:02.869882Z",
+      "native_support": "advisory_flags, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231110T195200_VV_OC020M_E084N078T3/ensemble_likelihood",
+      "path": "ENSEMBLE_UNCERTAINTY_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/uncertainty/OC020M/2023/11/10/ENSEMBLE_UNCERTAINTY_20231110T195200_VV_OC020M_E084N078T3.tif",
+      "bytes": 5280492,
+      "sha256": "ef7d005d36c3e1749d8c37242b22a9ce4e72e209f9798a30b3a9fc23c47db7d6",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-11-10T19:52:00Z processed 2024-05-15T22:42:02.869882Z",
+      "native_support": "ensemble_likelihood, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "event",
+      "path": "GFM-event.json",
+      "url": "https://stac.eodc.eu/api/v1/search?collections=GFM&bbox=145.65,-17.05,145.85,-16.8&datetime=2023-12-12T14:00:00Z%2F2023-12-18T13:59:59Z&limit=100",
+      "bytes": 34595,
+      "sha256": "1ac10466944ff646e477067cea3f24cab705bc590578913c7bcbfd8fac09e546",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-12T14:00:00Z to 2023-12-18T13:59:59Z",
+      "native_support": "All intersecting items returned by STAC for this WGS84 rectangle",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195248_VV_OC020M_E084N078T3/ensemble_flood_extent",
+      "path": "ENSEMBLE_FLOOD_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/OC020M/2023/12/16/ENSEMBLE_FLOOD_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "bytes": 138913,
+      "sha256": "ca9fac536e46bdb6b9199f0a45e7643e05dee2a31642de9065aeb23539b1cc8a",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:48Z processed 2024-05-10T17:44:16.207009Z",
+      "native_support": "ensemble_flood_extent, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195248_VV_OC020M_E084N078T3/exclusion_mask",
+      "path": "EXCLUSION_LAYER_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/OC020M/2023/12/16/EXCLUSION_LAYER_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "bytes": 631352,
+      "sha256": "4cfc627e58806c4d1c93950b8631b62754151728762e4dd6095697a65eb5898b",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:48Z processed 2024-05-10T17:44:16.207009Z",
+      "native_support": "exclusion_mask, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195248_VV_OC020M_E084N078T3/advisory_flags",
+      "path": "ADVFLAG_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/OC020M/2023/12/16/ADVFLAG_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "bytes": 137855,
+      "sha256": "06bdefa45e1200bc38516dc813bcae523f6f96bc9f90006ad0800cd2be4a4e56",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:48Z processed 2024-05-10T17:44:16.207009Z",
+      "native_support": "advisory_flags, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195248_VV_OC020M_E084N078T3/ensemble_likelihood",
+      "path": "ENSEMBLE_UNCERTAINTY_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/uncertainty/OC020M/2023/12/16/ENSEMBLE_UNCERTAINTY_20231216T195248_VV_OC020M_E084N078T3.tif",
+      "bytes": 3161902,
+      "sha256": "e3708a237cc6cdaaa6f551edeeab0f185f89c84b93cd7a8ef0c3bcb0ea2691cf",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:48Z processed 2024-05-10T17:44:16.207009Z",
+      "native_support": "ensemble_likelihood, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195223_VV_OC020M_E084N078T3/ensemble_flood_extent",
+      "path": "ENSEMBLE_FLOOD_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/OC020M/2023/12/16/ENSEMBLE_FLOOD_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "bytes": 254817,
+      "sha256": "8b5986b1bc32846e2d2438d353396fad23e63f1a94e1fb05c9d564ac2da2c3eb",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:23Z processed 2024-05-10T17:44:34.748257Z",
+      "native_support": "ensemble_flood_extent, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195223_VV_OC020M_E084N078T3/exclusion_mask",
+      "path": "EXCLUSION_LAYER_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/OC020M/2023/12/16/EXCLUSION_LAYER_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "bytes": 2847673,
+      "sha256": "8f59f7b343c5509191f33af299c99d9746ca0e9d72c6290b615fe0312bcb2624",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:23Z processed 2024-05-10T17:44:34.748257Z",
+      "native_support": "exclusion_mask, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195223_VV_OC020M_E084N078T3/advisory_flags",
+      "path": "ADVFLAG_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/OC020M/2023/12/16/ADVFLAG_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "bytes": 215167,
+      "sha256": "da085f0bcd12f7c025f2e83b3e05a803ebd15a959dc5481e989c5ffcd378ded2",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:23Z processed 2024-05-10T17:44:34.748257Z",
+      "native_support": "advisory_flags, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195223_VV_OC020M_E084N078T3/ensemble_likelihood",
+      "path": "ENSEMBLE_UNCERTAINTY_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/uncertainty/OC020M/2023/12/16/ENSEMBLE_UNCERTAINTY_20231216T195223_VV_OC020M_E084N078T3.tif",
+      "bytes": 12194768,
+      "sha256": "c7ded196ed04dc7aecd6c221b47f3c49b6ebfffe6a7901b4e439388bb00d3616",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:52:23Z processed 2024-05-10T17:44:34.748257Z",
+      "native_support": "ensemble_likelihood, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195158_VV_OC020M_E084N078T3/ensemble_flood_extent",
+      "path": "ENSEMBLE_FLOOD_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/flood_extent/OC020M/2023/12/16/ENSEMBLE_FLOOD_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "bytes": 158399,
+      "sha256": "ea7be332d5949c453f1bb36d0d8b17e3b82ddca94623aeff9f7e335edd0a69b9",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:51:58Z processed 2024-05-15T23:21:43.155428Z",
+      "native_support": "ensemble_flood_extent, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195158_VV_OC020M_E084N078T3/exclusion_mask",
+      "path": "EXCLUSION_LAYER_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/exclusion_layer/OC020M/2023/12/16/EXCLUSION_LAYER_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "bytes": 1117592,
+      "sha256": "26ec6e919412b39af3fe6d9092711936540cdf8b5c7002997fe6c2fd94b00011",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:51:58Z processed 2024-05-15T23:21:43.155428Z",
+      "native_support": "exclusion_mask, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195158_VV_OC020M_E084N078T3/advisory_flags",
+      "path": "ADVFLAG_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/advisory_flags/OC020M/2023/12/16/ADVFLAG_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "bytes": 184269,
+      "sha256": "cd8532c1ab4011028466357812c20f5474e241620fcf4a18e0687136ef040eb7",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:51:58Z processed 2024-05-15T23:21:43.155428Z",
+      "native_support": "advisory_flags, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "ENSEMBLE_FLOOD_20231216T195158_VV_OC020M_E084N078T3/ensemble_likelihood",
+      "path": "ENSEMBLE_UNCERTAINTY_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "url": "https://data.eodc.eu/collections/GFM_ARCHIVE/uncertainty/OC020M/2023/12/16/ENSEMBLE_UNCERTAINTY_20231216T195158_VV_OC020M_E084N078T3.tif",
+      "bytes": 3053575,
+      "sha256": "819d8e628125cb0ac0149a7ec54908e63f0a8fb0f92b7287baf963dfba273616",
+      "attribution": "Copernicus Emergency Management Service (CEMS), Global Flood Monitoring via EODC",
+      "reference_period": "2023-12-16T19:51:58Z processed 2024-05-15T23:21:43.155428Z",
+      "native_support": "ensemble_likelihood, GFM v3.1.0, Sentinel-1 VV OC020M_E084N078T3 at 20 m, uint8 nodata 255",
+      "rights": {
+        "license": "Copernicus GFM open access, CEMS acknowledgement required",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}
