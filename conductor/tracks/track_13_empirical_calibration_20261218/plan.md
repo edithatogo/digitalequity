@@ -36,11 +36,12 @@ Prerequisites: TRACK-13-PR-1.
 Fit only to supported empirical measurements, freeze spatial/temporal holdouts
 and compare against the current uncalibrated baseline.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands,
-  input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Test fictional trip eligibility and reject missing repeat visits.
+- [x] Freeze a training-only candidate and test replay against the
+  prespecified fictional baseline.
+- [x] Verify real summary refusals, review and fix the fixture writer.
+- [!] Qualify actual measurements, holdouts and the real baseline before
+  empirical fitting or scientific review.
 
 ### PR 2 acceptance on 18 December 2026
 
@@ -55,11 +56,12 @@ Prerequisites: TRACK-13-PR-2.
 Report residuals, uncertainty, sample/independence coverage and leakage checks.
 Retain scenario-only scores until independent validation succeeds.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands,
-  input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Check geographic, temporal, instrument and cluster separation.
+- [x] Compare errors within strata and under cluster deletion. Keep the
+  failed fictional diagnostic visible.
+- [x] Run independent residual checks and fix incomplete visit coverage.
+- [!] Require a qualified real fit and independent validation evidence
+  before reporting any measured model performance.
 
 ### PR 3 acceptance on 18 December 2026
 
@@ -139,3 +141,15 @@ validated score.
 - [!] PR-2 still needs eligible reference journeys or matched mobile
   episodes. The same releases cannot independently validate a fit
   under PR-3. No travel or mobile accuracy is claimed.
+
+### Training and holdout review on 19 December 2026
+
+- [x] Check the [training and validation exercise](../../verification/track-13-20261219/holdout/verification.json)
+  with twelve synthetic tests on each platform. The training receipt,
+  held-out comparison and public refusals matched byte for byte.
+- [x] Retain the fictional failure. Mean absolute error fell from 50 to
+  45 seconds overall while remote error rose from 47.5 to 77.5 seconds.
+  Deleting one cluster at a time is a sensitivity check only.
+- [!] The constant-speed fixture cannot validate the routing engine.
+  The public diary schema and heavy-vehicle profiles supplied no
+  admissible reference journeys. PR-2 and PR-3 remain empirically blocked.

@@ -64,11 +64,12 @@
   ],
   "remaining_work": [
     "PR-2 needs dated closure segments, compatible asset or incident identities, observation coverage, provider recovery intervals and power or backhaul evidence. The Jasper field report gives service milestones only. Seek dated provider logs and asset identities before inferring first return or continuity.",
-    "PR-3 now has complete whole-block accounting. Service continuity still requires time-resolved population and travel support, unknown island status and linked PR-2 observations."
+    "PR-3 has complete whole-block accounting and radar sensitivity. Link observed PR-2 incidents, closures and recovery with time-specific population, transport continuity and island status before estimating impacts."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",
   "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
   "supplementary_review": "verification/continuation-20261219/native-replays.json",
   "supplementary_evidence": "verification/track-12-20261219/",
-  "support_review": "verification/track-12-20261219/support/qualification.json"
+  "support_review": "verification/track-12-20261219/support/qualification.json",
+  "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json"
 }

@@ -2114,8 +2114,9 @@
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "verification": null,
-      "acceptance_note": "All 5,085 blocks retained. Paired centres support an observation audit only. Population exposure, person-hours and service reliability remain unknown.",
-      "supplementary_verification": "verification/track-12-20261219/support/qualification.json"
+      "acceptance_note": "All 5,085 blocks retained. Paired centres support an observation audit only. Population exposure, person-hours and service reliability remain unknown. Apply both boundary rules, all three radar quality screens and both neighbourhood sizes to the same audited 5,085 blocks. A measurement opportunity cannot establish service or person-hours.",
+      "supplementary_verification": "verification/track-12-20261219/support/qualification.json",
+      "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json"
     },
     {
       "id": "TRACK-13-PR-1",
@@ -2173,7 +2174,8 @@
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "verification": "verification/track-13-20261219/",
-      "acceptance_note": "BITRE profiles use overlapping road identifiers. Cairns survey diaries lack eligible instrumented journeys. No mobile pair, fit or validated score admitted."
+      "acceptance_note": "BITRE profiles use overlapping road identifiers. Cairns survey diaries lack eligible instrumented journeys. No mobile pair, fit or validated score admitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
+      "holdout_review": "verification/track-13-20261219/holdout/verification.json"
     },
     {
       "id": "TRACK-13-PR-3",
@@ -2200,7 +2202,8 @@
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "verification": null,
-      "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
+      "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
+      "holdout_review": "verification/track-13-20261219/holdout/verification.json"
     },
     {
       "id": "TRACK-14-PR-1",

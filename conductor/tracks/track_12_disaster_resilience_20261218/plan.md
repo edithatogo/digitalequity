@@ -79,11 +79,12 @@ Run regional exposure and sensitivity analyses with complete supported
 population; empirical person-hour/reliability estimates require observed outage
 and restoration support.
 
-- [!] Define/check source, method and failure invariants with meaningful fixtures.
-- [!] Implement bounded source/analysis contract and explicit refusal states.
-- [!] Execute positive and negative acceptance checks; retain commands,
-  input/code hashes and real-source limits.
-- [!] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Verify transition, boundary, spatial support and missingness rules.
+- [x] Implement regional radar sensitivity with all blocks retained.
+- [x] Run synthetic and native checks on both platforms. Review and fix
+  invalid assignments on unavailable cells and record loss of support.
+- [!] Link eligible PR-2 observations to time-specific population and
+  travel support before the empirical resilience review.
 
 ### PR 3 acceptance on 18 December 2026
 
@@ -165,3 +166,16 @@ retrieval returned 403.
   retains that failure separately.
 - [!] PR-2 still lacks matched provider logs and the first and permanent
   restoration times. PR-3 cannot infer continuity, exposure or reliability.
+
+### Regional sensitivity on 19 December 2026
+
+- [x] Verify the [sensitivity comparison](../../verification/track-12-20261219/sensitivity/README.md)
+  against the original pixel grid. For a single eligible centre,
+  865 blocks had an observation opportunity. Requiring a complete
+  two-by-two square reduced this to 427. The other 4,658 remain unknown
+  under the square rule. Ten and eight blocks respectively included the
+  transition. Both blocks that lost it still had eligible squares.
+- [x] Confirm the same report on both platforms with eight synthetic
+  and five native checks each. Reject missing prior qualification.
+- [!] The two-date screen cannot establish affected residents, duration
+  or connectivity. PR-2 and the empirical part of PR-3 remain blocked.

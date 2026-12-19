@@ -148,7 +148,10 @@
     "conductor/verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
     "conductor/verification/track-09-20261219/enrolment/comparison-lock.json": "c4fd27acbdf444f1ab91ab1a0954acf9a811e384144c766737ee5a3599ebde25",
     "conductor/verification/track-09-20261219/enrolment/source-lock.json": "2610163aca9ac4370cd77551c5b2ef3b55ef4e73e221762860d682a8645e0e4b",
-    "conductor/verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7"
+    "conductor/verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7",
+    "conductor/verification/track-12-20261219/sensitivity/qualification.json": "9ce8f54dfa697e03b20040c61b1039c6cc16998b57ace73ab44e1600a5fb0552",
+    "conductor/verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337",
+    "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43"
   },
   "separate_checks": {
     "schools": {
@@ -472,8 +475,111 @@
       ],
       "independent_calculation": "SQLite read the eligible row for all 96 State-months. A separate verifier matched six rounded figures across three annual controls.",
       "decision": "Potential denominator identified. The allocation join, population definition and disclosure rules for the current items remain open."
+    },
+    "jasper_sensitivity": {
+      "receipt": "conductor/verification/track-12-20261219/sensitivity/qualification.json",
+      "integrated_dependencies": {
+        "conductor/verification/track-12-20261219/sensitivity/protocol.json": "b9cbf4f0e98d9628bd55acf16e1abc1a0d1d2ecaade19284f5ae90069b673a43",
+        "conductor/verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+      },
+      "macos_sha256": "8e13ba555c0f2c6e57234a631f89fa02b01040ab3533b612fe1dc7b0608a604c",
+      "linux_sha256": "8e13ba555c0f2c6e57234a631f89fa02b01040ab3533b612fe1dc7b0608a604c",
+      "reviewed_utc": "2026-12-19T05:50:15.342586+00:00",
+      "fixtures_passed_per_platform": 8,
+      "additional_native_tests_per_platform": 5,
+      "revisions": [
+        {
+          "reviewed_source_revision": "c64475a57c27f034e6fee80a9c6e3d68713ccf49",
+          "integrated_revision": "1f082f3c0ac10d5d80d2df0bb31ecfa5a736af01",
+          "identical_changed_files": 1
+        },
+        {
+          "reviewed_source_revision": "bedb35a9cfc33fcd723297c9dc50fccc64fc25e9",
+          "integrated_revision": "799c3246d6549aeb925052d9d49663e7cbfaa1b9",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "ce35efdd03fc4add4a123c681749d06e8b89822d",
+          "integrated_revision": "a64727371ae878a0bd3bf186a0fd04200f197e67",
+          "identical_changed_files": 3
+        },
+        {
+          "reviewed_source_revision": "03db2c1601ff69e55a0164b6f8bb356d2a1bf970",
+          "integrated_revision": "aa6b0eb16d276e2cab7d7bbced22e616b5d93011",
+          "identical_changed_files": 1
+        }
+      ],
+      "initial_linux_refusal": "Missing prior geographical support receipt. Supplied its exact locked bytes in the isolated Linux replay and verified all eight prior readers.",
+      "checks": {
+        "blocks": 5085,
+        "persons_in_whole_blocks": 285701,
+        "primary_opportunity": {
+          "joint_square": 427,
+          "single": 865
+        },
+        "primary_change": {
+          "joint_square": 8,
+          "single": 10
+        },
+        "stricter_buffer_and_quality": {
+          "joint_square": 8,
+          "single": 8
+        },
+        "advisory_allowed": {
+          "joint_square": 10,
+          "single": 12
+        },
+        "unassigned_changes": 34,
+        "paired_square_only_without_target": 2
+      },
+      "decision": "Blocks indicate measurement support. A transition does not identify the population exposed or any service interruption."
+    },
+    "travel_holdout": {
+      "receipt": "conductor/verification/track-13-20261219/holdout/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "f447b38da91c473dab188912a2c921d9f258fd3dc982176d4581aeea625890c2",
+      "linux_sha256": "f447b38da91c473dab188912a2c921d9f258fd3dc982176d4581aeea625890c2",
+      "public_screen_sha256": "407bd5f6f93b2eb3c6db3c25dedbe96fa2d58d091c4e23d472a2d27becdb649f",
+      "public_screen": "not_admitted",
+      "reviewed_utc": "2026-12-19T05:50:15.342586+00:00",
+      "fixtures_passed_per_platform": 12,
+      "revisions": [
+        {
+          "reviewed_source_revision": "935e007b5b49a71e19e9732d5d9073ee8d814c54",
+          "integrated_revision": "bea24f87a7753cee9cb1c6e5c6993c6d395e812f",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "2da6c69e987dce3b4587fa728051a132d2726a04",
+          "integrated_revision": "21d6b0833f5ef111731cec348fb73d05d414a812",
+          "identical_changed_files": 2
+        },
+        {
+          "reviewed_source_revision": "8a7d71701fa0a3c508d64d0be31ddf46e9dd61bc",
+          "integrated_revision": "14e19bdd31163d1e7a3c65bf96b7747d0c01124a",
+          "identical_changed_files": 1
+        }
+      ],
+      "fictional_only": {
+        "all_strata_pass": false,
+        "mean_absolute_error_seconds": {
+          "all": [
+            50.0,
+            45.0
+          ],
+          "remote": [
+            47.5,
+            77.5
+          ],
+          "urban": [
+            52.5,
+            12.5
+          ]
+        }
+      },
+      "decision": "Fictional travel only. No empirical score, fit or independent journey evidence."
     }
   },
-  "additional_review_utc": "2026-12-19T05:39:25.613620+00:00",
-  "additional_tree_revision": "b40c5e40e0f6c45c47281cdbbe8087379f38b102"
+  "additional_review_utc": "2026-12-19T05:50:15.342586+00:00",
+  "additional_tree_revision": "14e19bdd31163d1e7a3c65bf96b7747d0c01124a"
 }

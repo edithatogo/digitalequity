@@ -45,7 +45,7 @@ CONTINUATION_TESTS = (
     "test_health_descriptive.py", "test_regional_equity.py",
     "test_seifa_reconciliation.py", "test_national_geography.py", "test_adii_lga.py",
     "test_track07_release.py", "test_equity_join_audit.py", "test_publication_readiness.py",
-    "test_dea_water.py", "test_calibration_protocol.py", "test_intervention_windows.py",
+    "test_dea_water.py", "test_calibration_protocol.py", "test_calibration_holdout.py", "test_intervention_windows.py",
     "test_operating_observations.py", "test_pph_feasibility.py",
     "test_mobile_audit.py", "test_medicare_ucc.py",
     "test_pharmacy_approvals.py", "test_gp_headcount_review.py", "test_mbsp_identity_review.py",
@@ -56,7 +56,7 @@ CONTINUATION_TESTS = (
     "test_workforce_verification.py", "test_school_primary_care.py", "test_study_calendar.py",
     "test_jasper_water.py", "test_cairns_travel_sources.py", "test_public_area_snapshots.py",
     "test_jasper_restoration.py", "test_jasper_support.py", "test_jasper_service_windows.py",
-    "test_jasper_gfm.py", "test_jasper_stage.py", "test_coastal_support.py", "test_fnq_traffic.py",
+    "test_jasper_gfm.py", "test_jasper_sensitivity.py", "test_jasper_stage.py", "test_coastal_support.py", "test_fnq_traffic.py",
     "test_bitre_support.py", "test_mobile_pair_support.py",
     "test_mobile_audit_support.py", "test_audit_route_inventory.py", "test_continuation_registry.py",
 )

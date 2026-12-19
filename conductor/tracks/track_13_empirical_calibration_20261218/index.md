@@ -9,3 +9,4 @@
 - [Mobile aggregates](../../verification/track-13-20261219/mobile-pair/verification.json)
 - [Integration checks](../../verification/continuation-20261219/native-replays.json)
 - [Corridor timing and overlap](../../verification/track-13-20261219/route-times/README.md)
+- [Fictional holdout and public refusal](../../verification/track-13-20261219/holdout/verification.json)

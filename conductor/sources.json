@@ -121,9 +121,11 @@
           "evidence_sha256": {
             "verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
             "verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
-            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53",
+            "verification/track-12-20261219/sensitivity/qualification.json": "9ce8f54dfa697e03b20040c61b1039c6cc16998b57ace73ab44e1600a5fb0552"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "sensitivity_scope": "Apply both boundary rules, all three radar quality screens and both neighbourhood sizes to the same audited 5,085 blocks. A measurement opportunity cannot establish service or person-hours."
         }
       ]
     },
@@ -3077,9 +3079,11 @@
             "verification/track-12-20261219/gfm-lock.json": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021",
             "verification/track-12-20261219/gfm-protocol.json": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
             "verification/track-12-20261219/jasper_gfm.json": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
-            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53",
+            "verification/track-12-20261219/sensitivity/qualification.json": "9ce8f54dfa697e03b20040c61b1039c6cc16998b57ace73ab44e1600a5fb0552"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "sensitivity_scope": "Apply both boundary rules, all three radar quality screens and both neighbourhood sizes to the same audited 5,085 blocks. A measurement opportunity cannot establish service or person-hours."
         }
       ]
     },
@@ -3181,9 +3185,11 @@
           "evidence_sha256": {
             "verification/track-13-20261219/bitre/bitre-lock.json": "83b242a549ae539c3276856cac50fe0b7e159da937414b568b780fa9df30c574",
             "verification/track-13-20261219/bitre/bitre_support.json": "c04ac0d5d91f9cba469b668544159f6f627c9b9c4a9d90d6a2c82b057cd2b0a4",
-            "verification/track-13-20261219/bitre/weekday-exclusion.json": "a784ceb807ee71b91f744377bf4b7765666f27779a04b99aa2fd9d6d955dd911"
+            "verification/track-13-20261219/bitre/weekday-exclusion.json": "a784ceb807ee71b91f744377bf4b7765666f27779a04b99aa2fd9d6d955dd911",
+            "verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "holdout_scope": "The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring."
         }
       ]
     },
@@ -3214,9 +3220,11 @@
           "use": "Check schema, counts and survey support only.",
           "limitations": "No individual records extracted for calibration. Diaries lack independent instrumented reference journeys.",
           "evidence_sha256": {
-            "verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6"
+            "verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6",
+            "verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "holdout_scope": "The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring."
         }
       ]
     },
@@ -3247,9 +3255,11 @@
           "use": "Check schema, counts and survey support only.",
           "limitations": "No individual records extracted for calibration. Diaries lack independent instrumented reference journeys.",
           "evidence_sha256": {
-            "verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6"
+            "verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6",
+            "verification/track-13-20261219/holdout/verification.json": "4de550f87007107ce1623873c49fd0223655cdfd1f18726afe6ee5130f278337"
           },
-          "authorises_release": false
+          "authorises_release": false,
+          "holdout_scope": "The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring."
         }
       ]
     },

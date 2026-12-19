@@ -145,7 +145,8 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
                                         "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
                                         "carrier_editions", "carrier_maps", "claims", "enrolment",
-                                        "round_calendar", "route_times"})
+                                        "round_calendar", "route_times", "jasper_sensitivity",
+                                        "travel_holdout"})
         documents = {}
         for key, entry in entries.items():
             with self.subTest(review=key):
@@ -154,6 +155,9 @@ class PublicReceiptTests(unittest.TestCase):
                 bindings = source["sha256"] if key == "service_windows" else source["code_sha256"]
                 revisions = entry["integrated_dependencies"]
                 expected = {"tests/verify_rogs_gp.py", "tools/edition_bytes.py"} if key == "pharmacies" else set()
+                if key == "jasper_sensitivity":
+                    expected = {"conductor/verification/track-12-20261219/sensitivity/protocol.json",
+                                "conductor/verification/track-12-20261219/support/qualification.json"}
                 self.assertEqual(set(revisions), expected)
                 self.check_files(BASE.parent, bindings | revisions)
                 documents[key] = source
@@ -306,6 +310,41 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertIsNone(review[name])
         for name in ("scientific_acceptance", "source_admitted", "release_authorised"):
             self.assertIs(record[name], False)
+
+    def test_jasper_sensitivity_distinguishes_unsupported_blocks_from_no_change(self):
+        item, evidence = self.reviewed_pair("jasper_sensitivity")
+        self.assertEqual(item["linux_sha256"], evidence["result_sha256"])
+        structural = item["checks"]
+        self.assertEqual(structural["blocks"], 5085)
+        self.assertEqual(structural["persons_in_whole_blocks"], 285701)
+        self.assertEqual(structural["primary_opportunity"], {"single": 865, "joint_square": 427})
+        self.assertEqual(structural["primary_change"], {"single": 10, "joint_square": 8})
+        self.assertEqual(structural["stricter_buffer_and_quality"], {"single": 8, "joint_square": 8})
+        self.assertEqual(structural["advisory_allowed"], {"single": 12, "joint_square": 10})
+        self.assertEqual(structural["paired_square_only_without_target"], 2)
+        self.assertEqual(structural["unassigned_changes"], 34)
+        for k in ("person_hours", "population_exposure", "service_reliability"):
+            self.assertIsNone(evidence["limits"][k])
+        self.assertIs(evidence["limits"]["asset_dependency_evidence"], False)
+        self.assertIs(evidence["limits"]["publication_authorised"], False)
+
+    def test_public_travel_inputs_cannot_inherit_the_fictional_holdout(self):
+        item, record = self.reviewed_pair("travel_holdout")
+        self.assertEqual(item["linux_sha256"], record["checks"][2]["stdout_sha256"])
+        self.assertEqual(item["public_screen_sha256"], record["checks"][3]["stdout_sha256"])
+        for control in record["checks"][3]["input_summaries"].values():
+            frozen = json.loads((BASE.parent / control["receipt"]).read_bytes())
+            self.assertEqual(frozen[control["field"]], control["sha256"])
+        self.assertEqual(item["public_screen"], "not_admitted")
+        example = item["fictional_only"]
+        self.assertIs(example["all_strata_pass"], False)
+        errors = example["mean_absolute_error_seconds"]
+        self.assertLess(errors["all"][1], errors["all"][0])
+        self.assertGreater(errors["remote"][1], errors["remote"][0])
+        self.assertIs(record["fit_authorised"], False)
+        self.assertIs(record["release_authorised"], False)
+        for key in ("validated_travel_seconds", "heldout_accuracy", "baseline_comparison", "calibrated_score"):
+            self.assertIsNone(record[key])
 
     def test_calendar_exclusions_are_conditional_and_do_not_assign_exposure(self):
         entry, record = self.reviewed_pair("round_calendar")

@@ -9,3 +9,4 @@
 - [Integration checks](../../verification/continuation-20261219/native-replays.json)
 - [Additional support checks](../../verification/track-12-20261219/support/qualification.json)
 - [Jasper service milestones](../../verification/track-12-20261219/service-windows/verification.json)
+- [Radar measurement sensitivity](../../verification/track-12-20261219/sensitivity/README.md)

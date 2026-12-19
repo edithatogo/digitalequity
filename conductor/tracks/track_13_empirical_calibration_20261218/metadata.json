@@ -56,9 +56,10 @@
   "remaining_work": [
     "Verify permission and source-specific eligibility before admitting any public measurement packet.",
     "Obtain eligible same-episode indoor/outdoor pairs or instrumented reference trips. Neither heavy-vehicle speed aggregates nor household diaries qualify. The two Brisbane series repeat all 216 overlapping peak times. The Kuranda report describes measurement and simulation without a holdout of independent trips.",
-    "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
+    "Replace the fictional exercise with eligible reference data before fitting. Freeze a real baseline, training plan and independent spatial and temporal holdouts. Assess residuals, cluster support, uncertainty and leakage without reusing outcomes for tuning."
   ],
   "verification_directory": "verification/continuation-20261218/calibration/",
   "supplementary_evidence": "verification/track-13-20261219/",
-  "supplementary_review": "verification/continuation-20261219/native-replays.json"
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "holdout_review": "verification/track-13-20261219/holdout/verification.json"
 }
