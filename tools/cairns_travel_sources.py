@@ -93,7 +93,8 @@ def native(executable, *args):
 def summary(edition):
     return {
         "period": edition.period, "sa1_vintage": edition.vintage, "sha256": edition.sha256,
-        "schema_sha256": edition.schema_sha256, "table_counts": dict(edition.tables),
+        "schema_sha256": edition.schema_sha256, "scope": "schema_metadata_only",
+        "unweighted_table_sizes": dict(edition.tables), "weights_applied": False,
         "role": "household_travel_diary", "fit_authorised": False,
         "missing_evidence": ["route_and_operating_conditions", "verified_instrument_and_timestamps",
                              "prospective_spatial_and_temporal_holdouts"],
@@ -128,10 +129,16 @@ def main():
         for tool in ("mdb-schema", "mdb-count"):
             if native(tool, "--version") != b"mdbtools v1.0.1\n":
                 raise ValueError("expected mdbtools v1.0.1")
-        results = [inspect(edition, path) for edition, path in
-                   zip(EDITIONS, (args.survey_2014, args.survey_2022_23), strict=True)]
-    except (ValueError, OSError, subprocess.SubprocessError) as exc:
-        parser.error(str(exc))
+    except (ValueError, OSError, subprocess.SubprocessError):
+        parser.error("both editions require mdb-schema and mdb-count from mdbtools v1.0.1")
+    results = []
+    for edition, path in zip(EDITIONS, (args.survey_2014, args.survey_2022_23), strict=True):
+        try:
+            results.append(inspect(edition, path))
+        except ValueError:
+            parser.error(f"{edition.period} source, schema or table counts failed verification")
+        except (OSError, subprocess.SubprocessError):
+            parser.error(f"{edition.period} file or MDB reader unavailable")
     print(json.dumps({"mdbtools": "1.0.1", "editions": results}, sort_keys=True, indent=2))
 
 

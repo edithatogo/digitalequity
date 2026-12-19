@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Synthetic table definitions only. No household observations are needed."""
 from dataclasses import replace
+from contextlib import redirect_stderr, redirect_stdout
 import hashlib
+from io import StringIO
 from pathlib import Path
 import sys
 import tempfile
@@ -35,6 +37,24 @@ class CairnsTests(unittest.TestCase):
                 self.assertIsNone(result["validated_travel_seconds"])
                 self.assertIn("route_and_operating_conditions", result["missing_evidence"])
                 self.assertNotIn("rows", result)
+                self.assertEqual(result["scope"], "schema_metadata_only")
+                self.assertEqual(result["unweighted_table_sizes"], dict(edition.tables))
+                self.assertFalse(result["weights_applied"])
+
+    def test_second_release_mismatch_never_emits_a_partial_summary_or_path(self):
+        output, diagnostic = StringIO(), StringIO()
+        argv = ["checker", "--offline", "--survey-2014", "first",
+                "--survey-2022-23", "/private/hidden/survey.accdb"]
+        results = [survey.summary(survey.EDITIONS[0]), ValueError(argv[-1])]
+        with (patch.object(sys, "argv", argv), redirect_stdout(output), redirect_stderr(diagnostic),
+              patch.object(survey, "native", return_value=b"mdbtools v1.0.1\n"),
+              patch.object(survey, "inspect", side_effect=results), self.assertRaises(SystemExit) as exit_):
+            survey.main()
+        self.assertEqual(exit_.exception.code, 2)
+        self.assertEqual(output.getvalue(), "")
+        self.assertIn("2022-23", diagnostic.getvalue())
+        self.assertNotIn(argv[-1], diagnostic.getvalue())
+        self.assertNotIn("survey.accdb", diagnostic.getvalue())
 
     def test_distinguish_vintages_and_identifier_types(self):
         old, recent = survey.EDITIONS
