@@ -1,0 +1,58 @@
+{
+  "status": "bounded_implementation_verified",
+  "original_track_acceptance": "blocked",
+  "checked_utc": "2026-12-19",
+  "reviewed_source_revision": "cace2a6d688e9f204771cbc4cd01bce66aa4f185",
+  "runtime": {
+    "python": "3.15.1",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "openpyxl": "3.1.5"
+  },
+  "source_and_tests_sha256": {
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/pph_costs.py": "53144b3d648036a6955ba3d0176f5f8b324f8f6e158f2927158a4005daaeb03a",
+    "tools/pph_history.py": "cb0b3330d9793724f430d1d3ca02f4535e9cc4492170db7be7d260918d0ec762",
+    "tools/pph_feasibility.py": "307903a1e64047b6d75980bd7fb58b4cbec6dbd106528aeae823d2c6af5ca4af",
+    "tools/health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685",
+    "tools/study_calendar.py": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4",
+    "tools/intervention_windows.py": "251c20c5acfcdc974b288928e332cb84f45836ccab5b1b182dc4af87b62aab7b",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tests/test_pph_feasibility.py": "8d1d02a15e9a5f0ac88b3a58206fe384123c77584bc0d39e920bbb9f174ae0aa",
+    "tests/test_health_descriptive.py": "5d9b1d1391096bdf06c89ab782fd8e17dfa5770d57a430901276f8d584fbe2bf",
+    "tests/test_study_calendar.py": "80f9ac40f0c3dfc704318fa152edfd1afd03e32fbfc9c06338900c80e4265b49",
+    "tests/test_source_readiness.py": "274b967c15d666f2c5bb1391cb66434184e9ce6b6149eaef222878c0571d7580",
+    "requirements-description.txt": "120769144a4f4e08a91fef49f7b93083b7d694489ada78f3723925aa2eeaa079"
+  },
+  "commands": {
+    "focused": ".venv/bin/python -B -m unittest tests.test_pph_feasibility tests.test_study_calendar tests.test_source_readiness tests.test_health_descriptive",
+    "offline": ".venv/bin/python -B tools/pph_feasibility.py --offline --sources \"$X\" --current-pph \"$PPH\" --rows \"$X/panels-verified.json\""
+  },
+  "artifact_sha256": {
+    "feasibility.json": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6",
+    "catalogue.json": "9792f797a60982a34ad2e4d2ab804b703b83a1ce0addff5e6b0664ffecc03297"
+  },
+  "local_check_sha256": {
+    "check-11-final.py": "66e6c854b1de5d389774a9feb8ed466c306a1c4fb707490abecdc5c6c37caa6c",
+    "verify-11-final.log": "b2a729e437480cc0b676a2359d506a2ce143207fac16ad4923f1b092c6212ac0",
+    "11-invalid.err": "ad031c0c248eab67df38cde8d23f537c04e61587aa0301acea8dedff3dd61bfc",
+    "audit-precision.log": "d86f11a628d43e174cab7f711cb770c5d367ded3654d996587e66ec0ca461198",
+    "11-replay-tests.log": "82596f9a6f57be9806a080d60cf088521713efaba3fb8093644f7650a3bfe3ca",
+    "panels-verified.json": "4c53b9140ccb8a00ad52d37135f7ced7d30c6b2ca64f86035598129601b53ef4"
+  },
+  "checks": {
+    "new_tests": 12,
+    "focused_tests": 59,
+    "cost_totals_reverified_to_cents": 480,
+    "averages_reverified_to_cents": 920,
+    "suppressed_counts_preserved": 40,
+    "legacy_rows_rechecked": 54,
+    "HPF76_area_measurements_rechecked": 168,
+    "national_count_comparisons_rechecked": 7,
+    "calendar_enumeration": "six areas and separate releases, anticipation zero and one",
+    "failure_retained": "Substituting a legacy XLSX at --current-pph failed before parsing with zero stdout"
+  },
+  "review_scope": "Same implementation lane used alternate parsers on the same sources. No independent scientific review or acceptance asserted."
+}

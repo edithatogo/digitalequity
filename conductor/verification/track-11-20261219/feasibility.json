@@ -1,0 +1,344 @@
+{
+  "format": "pph_feasibility_v1",
+  "edition_sha256": {
+    "p1516.xlsx": "cc565a137b2cd7c9ac01c9e0ad33f0b8e4fe36fb82fe17d47ae6bbf2d0f020e6",
+    "m1516.pdf": "25eeba54c97571eb2b634f490f7ae2658f785711c91bfd565d1c2a78d701c1fb",
+    "p2018.xlsx": "ccbaca330349807aa15f5de50a26548d2b27734a79b634d7c3a92a32c33fb95f",
+    "m2018.pdf": "874660483dec93d082012327551b35d04715a7c781a677ea876ec3b1503500c4",
+    "pph.zip": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+    "m2024.pdf": "da31d930a19dc8e5ec38cdb31015b1b86f564a6760cb97bedf7b8d16c49c3886",
+    "cost.xlsx": "e7830b22be1b88877e4f23fc24a8c039a89099443cfd6b2566a4224831fbc6d4",
+    "cost.pdf": "14642feb1b21ff2537832822f9912b26b7a983beb9307c0736e33294594bf2fd",
+    "copyright.html": "292fe28bec8158c1ab11d0056cb982f83b3a409a6f507f18bb5d726ffcbefff8",
+    "correspondence.csv": "70b1df58c038531dea07996ddd2fc16e91596e0ffe988b44ad6bf23956118a70",
+    "abs2016.html": "21394ed2d5c75490789294aa2b671a831fa90c90447ab8d66805c6f0e428bf9c",
+    "pharmacy-statement.html": "1b05d6d69ea29b26e871a6c3915ec34bbb1cdef416d4a1d2f2fff7c2c93774b9",
+    "vecs-statement.html": "561de6d59c535c0388ef06b04fdb4e82d185c319650381f03ea1039fdc999167",
+    "qld-copyright.html": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73",
+    "abs-terms.html": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575"
+  },
+  "study_inputs_sha256": {
+    "conductor/verification/track-08-20261218/intervention-windows.json": "4b5288c90aa8c85f7009edde42f8727af3023c568d237241668adfe1da703a11",
+    "conductor/verification/continuation-20261218/description/health-irsd-overlap.json": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4",
+    "conductor/protocols/continuation-20261218-study-readiness.json": "9271707b6a92d197da7e648bb95c8fc4b3f1cb2234c9201023edb80f4964ae21",
+    "conductor/verification/continuation-20261218/readiness/execution.json": "932bc028df189d958e440c0a688ea8c9463136aaf93b3b9c2f724e156969d40d"
+  },
+  "rows_sha256": "4c53b9140ccb8a00ad52d37135f7ced7d30c6b2ca64f86035598129601b53ef4",
+  "upper_exclusive": "2019-07-01",
+  "upper_bound_only_sites": 12,
+  "required_pre": 3,
+  "required_post_including_onset": 2,
+  "count_calendar_by_release": {
+    "HPF37": {
+      "asgs": "2011",
+      "years": [
+        "2013-14",
+        "2014-15",
+        "2015-16"
+      ],
+      "area_years": 18,
+      "observed_counts": 18,
+      "assigned_cohort": null,
+      "zero_anticipation": [],
+      "one_year_anticipation": []
+    },
+    "HPF50": {
+      "asgs": "2016",
+      "years": [
+        "2012-13",
+        "2013-14",
+        "2014-15",
+        "2015-16",
+        "2016-17",
+        "2017-18"
+      ],
+      "area_years": 36,
+      "observed_counts": 36,
+      "assigned_cohort": null,
+      "zero_anticipation": [
+        "2015-16",
+        "2016-17"
+      ],
+      "one_year_anticipation": [
+        "2016-17"
+      ]
+    },
+    "HPF76": {
+      "asgs": "2021",
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ],
+      "area_years": 42,
+      "observed_counts": 42,
+      "assigned_cohort": null,
+      "zero_anticipation": [],
+      "one_year_anticipation": []
+    }
+  },
+  "geography_2016_to_2021": {
+    "one_to_one_unit_weight": 5,
+    "multiple_outbound": 1,
+    "multiple_inbound": 0,
+    "small_links": 1
+  },
+  "same_code_year_comparisons": {
+    "HPF37_HPF50": {
+      "count": {
+        "equal": 18
+      },
+      "crude_rate_per_100000": {
+        "different": 17,
+        "equal": 1
+      },
+      "standardised_rate_per_100000": {
+        "different": 18
+      },
+      "bed_days": {
+        "equal": 12,
+        "different": 6
+      }
+    },
+    "HPF50_HPF76": {
+      "count": {
+        "different": 1,
+        "equal": 5
+      },
+      "population": {
+        "different": 6
+      },
+      "crude_rate_per_100000": {
+        "different": 6
+      },
+      "standardised_rate_per_100000": {
+        "different": 6
+      }
+    }
+  },
+  "concurrent_service_review": {
+    "pharmacy_pilot": {
+      "source": "pharmacy-statement.html",
+      "publication_date": "2024-04-24",
+      "publication_fy": "2023-24",
+      "publication_in_HPF76": true,
+      "local_start": null,
+      "exposure_assigned": false,
+      "overlap_with_local_service_use": "unknown"
+    },
+    "virtual_emergency_care": {
+      "source": "vecs-statement.html",
+      "publication_date": "2024-07-04",
+      "publication_fy": "2024-25",
+      "publication_in_HPF76": false,
+      "local_start": null,
+      "exposure_assigned": false,
+      "overlap_with_local_service_use": "unknown"
+    }
+  },
+  "historical_series_pooled": false,
+  "exposure_assigned": false,
+  "cost_evidence": {
+    "edition": "HWE108",
+    "price_basis": "AUD 2023-24, ABS health services CPI",
+    "years": [
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18",
+      "2018-19",
+      "2019-20",
+      "2020-21",
+      "2021-22",
+      "2022-23",
+      "2023-24"
+    ],
+    "aggregates": 480,
+    "by_scope": {
+      "National": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "QLD": {
+        "published_aggregates": 40,
+        "episodes_np": 40,
+        "per_episode_available": 0,
+        "per_bed_day_available": 40
+      },
+      "Major cities": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Inner regional": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Outer regional": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Remote": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Very remote": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Quintile 1—Lowest": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Quintile 2": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Quintile 3": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Quintile 4": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      },
+      "Quintile 5—Highest": {
+        "published_aggregates": 40,
+        "episodes_np": 0,
+        "per_episode_available": 40,
+        "per_bed_day_available": 40
+      }
+    },
+    "national_counts_compared_with_HPF76": {
+      "different": 7
+    },
+    "cross_source_price_transfer": false,
+    "marginal_cost_or_savings": null
+  },
+  "study": {
+    "schema_version": "1.0.0",
+    "study_id": "fnq-mobile-intervention-health-economics-v1",
+    "descriptive_analysis_requires_causal_feasibility": false,
+    "causal_effect": null,
+    "icer": null,
+    "qaly_gain": null,
+    "causal": {
+      "status": "not_estimable",
+      "blockers": [
+        {
+          "gate": "operational_timing",
+          "status": "insufficient",
+          "reason": "Current programme statuses and historical operational upper bounds do not identify actual onset or complete treatment history."
+        },
+        {
+          "gate": "comparison_support",
+          "status": "missing",
+          "reason": "No adjudicated complete untreated/not-yet-treated inventory."
+        },
+        {
+          "gate": "independent_clusters",
+          "status": "missing",
+          "reason": "Independent treatment and comparison clusters have not been established."
+        },
+        {
+          "gate": "pre_intervention_outcomes",
+          "status": "insufficient",
+          "reason": "A historical calendar can support some candidate years. Service onset and controls remain unknown."
+        },
+        {
+          "gate": "outcome_comparability",
+          "status": "insufficient",
+          "reason": "Different SA3 vintages, geography mappings and conflicting overlap values preclude simple pooling."
+        },
+        {
+          "gate": "positivity",
+          "status": "missing",
+          "reason": "Overlap cannot be assessed without accepted treatment/control definitions."
+        },
+        {
+          "gate": "spillovers_and_reversals",
+          "status": "missing",
+          "reason": "No evidence-backed radio service boundaries, network reversals or spillover protocol."
+        },
+        {
+          "gate": "reviewed_estimand",
+          "status": "missing",
+          "reason": "No scientific estimand approval is recorded."
+        },
+        {
+          "gate": "reviewed_design",
+          "status": "missing",
+          "reason": "No scientifically reviewed identified design is recorded."
+        }
+      ]
+    },
+    "economic": {
+      "status": "not_estimable",
+      "blockers": [
+        {
+          "gate": "identified_effects",
+          "status": "missing",
+          "reason": "No accepted evidence for identified effects."
+        },
+        {
+          "gate": "resource_quantities",
+          "status": "insufficient",
+          "reason": "Aggregate hospital episodes and bed days do not establish incremental intervention quantities."
+        },
+        {
+          "gate": "unit_costs_and_price_year",
+          "status": "insufficient",
+          "reason": "Average inpatient spending at 2023-24 prices is not a transferable local or marginal intervention cost."
+        },
+        {
+          "gate": "perspective_and_horizon",
+          "status": "missing",
+          "reason": "No accepted evidence for perspective and horizon."
+        },
+        {
+          "gate": "discounting",
+          "status": "missing",
+          "reason": "No accepted evidence for discounting."
+        },
+        {
+          "gate": "outcome_utility_mapping",
+          "status": "missing",
+          "reason": "No accepted evidence for outcome utility mapping."
+        },
+        {
+          "gate": "joint_uncertainty",
+          "status": "missing",
+          "reason": "No accepted evidence for joint uncertainty."
+        },
+        {
+          "gate": "reviewed_economic_protocol",
+          "status": "missing",
+          "reason": "No accepted evidence for reviewed economic protocol."
+        }
+      ]
+    }
+  }
+}
