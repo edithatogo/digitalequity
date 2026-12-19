@@ -1,0 +1,303 @@
+{
+  "catalogued_utc": "2026-12-19",
+  "scope": "Public sources only. External originals retained separately. Dates distinguish publication, update and capture. File names are relative to the offline replay root.",
+  "assets": [
+    {
+      "path": "fnqroc.pdf",
+      "label": "FNQROC Mobile Coverage Report V2.1, physical pages 13–14",
+      "kind": "pdf",
+      "url": "https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf",
+      "edition_date": "2019-08-15",
+      "date_basis": "report revision. Observation month June 2019",
+      "bytes": 2941065,
+      "sha256": "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5",
+      "use": "input"
+    },
+    {
+      "path": "foi.pdf",
+      "label": "Commonwealth FOI 24-436, Document 04, physical pages 20–26, 33, 40 and 53",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/foi-24-436-documents-for-disclosure-log.pdf",
+      "edition_date": null,
+      "date_basis": "Public disclosure. Schedule as at 30 June 2023",
+      "bytes": 22380771,
+      "sha256": "198c3d48690643cbdcf461dfdd4db6d6e6f6b8b030e5c4f9fc7f98234c2af22a",
+      "use": "input"
+    },
+    {
+      "path": "foi-258.pdf",
+      "label": "Commonwealth FOI 24-258, physical pages 40–41, 59, 96 and 273",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/foi24-258-documents-for-publication-on-disclosure-log.pdf",
+      "edition_date": null,
+      "date_basis": "Public disclosure. 2017–2018 variation and 2020 explanation",
+      "bytes": 57836912,
+      "sha256": "107eed4230d506b6509f4e651a2d4efe2b721225c2ffa35a499aeedf01987fad",
+      "use": "input"
+    },
+    {
+      "path": "infra-terms.html",
+      "label": "Commonwealth departmental copyright statement",
+      "kind": "html",
+      "url": "https://www.infrastructure.gov.au/copyright",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 657002,
+      "sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
+      "use": "input"
+    },
+    {
+      "path": "tinaroo.html",
+      "label": "Optus release carried by Mirage News",
+      "kind": "html",
+      "url": "https://www.miragenews.com/optus-switches-on-a-new-tower-in-tinaroo-to-tackle-mobile-blackspot/",
+      "edition_date": "2019-11-28",
+      "date_basis": "publication only",
+      "bytes": 55223,
+      "sha256": "8e8d87a4f84153cc37e3410dea45bdc5eaee40e1af375a88b5a0389c63a84b78",
+      "use": "review_only"
+    },
+    {
+      "path": "telstra.html",
+      "label": "Telstra milestone article",
+      "kind": "html",
+      "url": "https://www.telstra.com.au/exchange/350-sites-on-air--and-more-to-come",
+      "edition_date": "2018-03-28",
+      "date_basis": "publication only",
+      "bytes": 193935,
+      "sha256": "ce493feac016f2786fe4cf76aa3460e7178dced4f2b68e3c47c7d78b133da723",
+      "use": "review_only"
+    },
+    {
+      "path": "rtirc.pdf",
+      "label": "Telstra RTIRC submission, Table 1, physical page 52",
+      "kind": "pdf",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/rtirc-2024-telstra-submission.pdf",
+      "edition_date": "2024-07-31",
+      "date_basis": "submission cover",
+      "bytes": 3326421,
+      "sha256": "c005a42f6c487451d2f820da8ca9b5f0a405a11b9f60b51c755aee02f9b50dea",
+      "use": "review_only"
+    },
+    {
+      "path": "telstra-register.html",
+      "label": "Telstra public outage search page",
+      "kind": "html",
+      "url": "https://www.telstra.com.au/outages/outage-register",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 191024,
+      "sha256": "dd1d66c47452f2e630d2c3ae68bb91424e8f3cf6cf01be80e213d6a0e77a0192",
+      "use": "review_only"
+    },
+    {
+      "path": "telstra-terms.html",
+      "label": "Telstra terms",
+      "kind": "html",
+      "url": "https://www.telstra.com.au/terms-of-use",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 263520,
+      "sha256": "b6e7893cebf793b36ae07716c162ea36173ae28f3bccb1bc9573c4a87eebabef",
+      "use": "review_only"
+    },
+    {
+      "path": "nbn.html",
+      "label": "NBN public major outage page",
+      "kind": "html",
+      "url": "https://www.nbnco.com.au/utility/major-significant-local-outages-register",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 489459,
+      "sha256": "3a46ce817a87e99f9b99f98d5c7bcdb1b3257d062fd3d3ecd0bb4903160539c2",
+      "use": "review_only"
+    },
+    {
+      "path": "nbn-terms.html",
+      "label": "NBN site terms",
+      "kind": "html",
+      "url": "https://www.nbnco.com.au/utility/terms-and-conditions-of-use",
+      "edition_date": null,
+      "date_basis": "no issue date relied upon. Identity is fixed by the accessed bytes",
+      "bytes": 357056,
+      "sha256": "64a8417ca0ee1fb943840b5a1c93ee14ce5ba8e107f7e91532e106330a7bae8e",
+      "use": "review_only"
+    },
+    {
+      "path": "fnq/layer.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=json",
+      "edition_date": "2026-12-19T02:38:11.181955+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 11155,
+      "sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307",
+      "use": "input"
+    },
+    {
+      "path": "fnq/terms.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+      "edition_date": "2026-12-19T02:38:11.494585+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 3600,
+      "sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
+      "use": "input"
+    },
+    {
+      "path": "fnq/count_before.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+      "edition_date": "2026-12-19T02:38:11.700952+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 13,
+      "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a",
+      "use": "input"
+    },
+    {
+      "path": "fnq/ids_before.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+      "edition_date": "2026-12-19T02:38:11.901061+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 1139,
+      "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba",
+      "use": "input"
+    },
+    {
+      "path": "fnq/features_before.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+      "edition_date": "2026-12-19T02:38:12.227973+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 138373,
+      "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+      "use": "input"
+    },
+    {
+      "path": "fnq/features_after.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+      "edition_date": "2026-12-19T02:38:12.569034+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 138373,
+      "sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+      "use": "input"
+    },
+    {
+      "path": "fnq/ids_after.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+      "edition_date": "2026-12-19T02:38:12.768921+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 1139,
+      "sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba",
+      "use": "input"
+    },
+    {
+      "path": "fnq/count_after.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+      "edition_date": "2026-12-19T02:38:12.972547+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 13,
+      "sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a",
+      "use": "input"
+    },
+    {
+      "path": "national/layer.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1?f=json",
+      "edition_date": "2026-12-19T02:40:05.195797+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 11155,
+      "sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307",
+      "use": "input"
+    },
+    {
+      "path": "national/terms.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+      "edition_date": "2026-12-19T02:40:05.408331+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 3600,
+      "sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
+      "use": "input"
+    },
+    {
+      "path": "national/count_before.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+      "edition_date": "2026-12-19T02:40:05.611595+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 14,
+      "sha256": "a9909074fae1422d7a6e227a73c7ff04b888e7a0b8954eeb3367ede81437c794",
+      "use": "input"
+    },
+    {
+      "path": "national/ids_before.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnIdsOnly=true&f=json",
+      "edition_date": "2026-12-19T02:40:05.833160+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 5629,
+      "sha256": "6b34d2dfc22a2ed4ef55f1decc2ae9f7c3c45467a5cd29f5dc58d40ea46ca538",
+      "use": "input"
+    },
+    {
+      "path": "national/features_before.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+      "edition_date": "2026-12-19T02:40:06.285801+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 721703,
+      "sha256": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3",
+      "use": "input"
+    },
+    {
+      "path": "national/features_after.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&outFields=%2A&returnGeometry=true&outSR=4326&orderByFields=MBSP_ID%2COBJECTID&resultRecordCount=2000&f=json",
+      "edition_date": "2026-12-19T02:40:06.753403+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 721703,
+      "sha256": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3",
+      "use": "input"
+    },
+    {
+      "path": "national/ids_after.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnIdsOnly=true&f=json",
+      "edition_date": "2026-12-19T02:40:06.996023+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 5629,
+      "sha256": "6b34d2dfc22a2ed4ef55f1decc2ae9f7c3c45467a5cd29f5dc58d40ea46ca538",
+      "use": "input"
+    },
+    {
+      "path": "national/count_after.json",
+      "label": "Commonwealth Mobile Black Spot Program funded inventory",
+      "kind": "json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json",
+      "edition_date": "2026-12-19T02:40:07.182677+00:00",
+      "date_basis": "timestamp of captured response, not a rollout date",
+      "bytes": 14,
+      "sha256": "a9909074fae1422d7a6e227a73c7ff04b888e7a0b8954eeb3367ede81437c794",
+      "use": "input"
+    }
+  ]
+}

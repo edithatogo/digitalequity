@@ -1,0 +1,48 @@
+{
+  "status": "bounded_implementation_verified",
+  "original_track_acceptance": "blocked",
+  "checked_utc": "2026-12-19",
+  "reviewed_source_revision": "cace2a6d688e9f204771cbc4cd01bce66aa4f185",
+  "runtime": {
+    "python": "3.15.1",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "pdftotext": "pdftotext version 26.12.0"
+  },
+  "source_and_tests_sha256": {
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/operating_observations.py": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63",
+    "tests/test_operating_observations.py": "d035d98b014e0ed4d860ee1c07ecca5ecb65cd9dbcd3b0247fb01012a9ed2dcc",
+    "tests/test_intervention_history.py": "4016269406a1fcc4e92a4c873a726f5e14efb87a33e23c5cde40794c84a882a4",
+    "tests/test_intervention_windows.py": "efa9d67b83775c7419640f92f141cdbfe503de32492068c0e539694d75359c9b"
+  },
+  "commands": {
+    "focused": ".venv/bin/python -B -m unittest tests.test_operating_observations tests.test_intervention_history tests.test_intervention_windows",
+    "offline": ".venv/bin/python -B tools/operating_observations.py --offline --sources \"$X\" --fnq-sha256 d59a74d2e8e8528c0ee57850c365f2fe42f001124fc9fb9b9429628f87c79d47 --national-sha256 dce191c22ac0e279cf1c821f047bd9406eb3069278b0af83c8f9c2f94bfb5d9b --review-on-air --review-variation --rows \"$X/obs-verified.json\""
+  },
+  "artifact_sha256": {
+    "reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "catalogue.json": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d"
+  },
+  "local_check_sha256": {
+    "check-08-final.py": "de9412815e7c606c7dad5fe22b858ced87ecf1521acba6d4407436d79c76f952",
+    "verify-08-final.log": "130734e8a464252ac0affbc88f65e21cb839264d1803ab7dc4aafcf33dff1a8e",
+    "08-duplicate.err": "e75e80a561f142860d0881e206d9dda92c9ed9825bbe33ae02b245dae805e7fd",
+    "08-core-only.json": "f5b159f516261679525d787bf38bfc8fd460234353b84e146834e5647a1f5060",
+    "08-replay-tests.log": "81a1d13a07eca4f86dcd40fec822912f08060b2ae4b219e8f177ed896ad8e661",
+    "obs-verified.json": "9d03867fce51725df6732fa4d3b9addd7fb82e02cfd7be7afed5f94cc0172f36"
+  },
+  "checks": {
+    "new_tests": 13,
+    "focused_tests": 78,
+    "parsed_fnqroc_rows_rechecked": 30,
+    "on_air_rows_rechecked": 19,
+    "verified_against_current_month": 18,
+    "month_disagreements": 1,
+    "inventory_change_review": "A removed funded ID is absent and a varied ID remains listed. No treatment or control created.",
+    "failure_retained": "Attempt to overwrite obs-verified.json failed with zero stdout and unchanged file"
+  },
+  "review_scope": "Same implementation lane used alternate parsers on the same sources. No independent scientific review or acceptance asserted."
+}
