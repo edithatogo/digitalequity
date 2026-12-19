@@ -253,7 +253,7 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
         "failures": failures,
         "open_gates": {
             "repository_licence": "present_not_legally_assessed" if licence_paths else "owner_decision_required",
-            "full_community_gate": ("pending_effective_defaults_qualification" if licence_paths
+            "full_community_gate": ("effective_defaults_not_observed_by_this_check" if licence_paths
                                     else "pending_licence_and_effective_defaults_qualification"),
             "required_check_enforcement": "not_observed_by_this_check",
             "native_spatial_runtime": "separate_qualification_required",

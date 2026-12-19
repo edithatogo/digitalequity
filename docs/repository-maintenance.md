@@ -2,7 +2,7 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 `edithatogo/repository-standards`. The reviewed producer candidate is pinned to
-[`7a8c7d57db5d079b302b16fcaae9afb510479202`](https://github.com/edithatogo/repository-standards/tree/7a8c7d57db5d079b302b16fcaae9afb510479202).
+[`d2c7f70c26f13110f89aa67030642f3c70c82a6f`](https://github.com/edithatogo/repository-standards/tree/d2c7f70c26f13110f89aa67030642f3c70c82a6f).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
@@ -13,6 +13,10 @@ health, community standards, privacy, conflict reconciliation and Conductor.
 Inventory and analysis steps also check their private interpreters. Both
 intake tasks that continue after a failed inspection require a successful
 runtime check. An unconditional upload preserves any diagnostics.
+All 12 upload steps, including the six in the generated callers, use the
+reviewed Node 24 action.
+The profile binds the two observed workflow IDs to their updated Git blobs.
+The retry setting and permissions are unchanged.
 
 This pin is specific to the receiving repository. Keep the central runtime
 proposal separate. A successful interpreter check does not certify repository
@@ -95,7 +99,7 @@ continuation cursor or promise a complete historical inventory.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/7a8c7d57db5d079b302b16fcaae9afb510479202/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/d2c7f70c26f13110f89aa67030642f3c70c82a6f/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
@@ -131,7 +135,9 @@ An ordinary test failure never qualifies.
 
 [Conductor](../conductor/cycle.json) is disabled for execution. Its plan
 selects the [one maintenance package](../conductor/work-packages.json)
-after the deterministic harness. Distribution remains independently open.
+after the deterministic harness. The recorded Linux x86_64 package passed
+its [distribution checks](../conductor/verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json).
+That evidence only covers the named binary and operating system.
 Execution requires a commissioned isolated runner, persistent checkout and
 state, reviewed configuration and the repository switch. The existing
 integrator retains responsibility for repair, merge and branch cleanup.

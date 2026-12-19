@@ -103,6 +103,7 @@ class MaintenanceContractTests(unittest.TestCase):
         (self.root / "LICENSE").write_text("not legal advice", encoding="utf-8")
         result = self.result()
         self.assertEqual(result["open_gates"]["repository_licence"], "present_not_legally_assessed")
+        self.assertEqual(result["open_gates"]["full_community_gate"], "effective_defaults_not_observed_by_this_check")
 
     def test_floating_or_dynamic_action_rejected(self):
         for reference in ("v4", "main", "${{ inputs.ref }}"):
