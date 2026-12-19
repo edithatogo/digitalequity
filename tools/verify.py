@@ -253,6 +253,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
                          "--output", str(output / "maintenance-source-contract.json")),
                          inputs=("tools/check_maintenance_contract.py",), outputs=("maintenance-source-contract.json",)),
                    test("automation", "test_maintenance_contract.py"),
+                   test("automation", "test_coverage_reconciliation.py"),
                    test("automation", "test_verification_harness.py")]
     return checks
 
