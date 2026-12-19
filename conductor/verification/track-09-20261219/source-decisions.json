@@ -1,0 +1,200 @@
+{
+  "scope": "TRACK-09-PR-3 public research, qualification metadata only. All row data and external inputs remain outside Git.",
+  "accessed": "2026-12-19",
+  "accepted_existing_outcomes_unchanged": true,
+  "native_qualification": false,
+  "release_authorised": false,
+  "new_slices": [
+    {
+      "id": "PHIDU_QLD_LGA_CANDIDATE",
+      "related": [
+        "PHIDU_OUTCOMES_CANDIDATE"
+      ],
+      "status": "verified_candidate_profiles",
+      "lock": "phidu-lock.json",
+      "review": "phidu-review.json",
+      "limit": "Registered counts, geographic coverage and public ED estimates only. Withhold employment, facility, service capacity and geographical completeness claims."
+    },
+    {
+      "id": "ROGS_GP_2026",
+      "status": "internal_consistency_checks_only",
+      "lock": "rogs-lock.json",
+      "review": "rogs-review.json",
+      "limit": "FTE rates compatible after accounting for rounding. A headcount discrepancy in 2024 remains unresolved. No estimates exported or site allocation."
+    },
+    {
+      "id": "ABS_PEX_2024_25",
+      "status": "verified_candidate_profiles",
+      "lock": "telehealth-lock.json",
+      "review": "telehealth-review.json",
+      "limit": "Separate 2016 remoteness and disadvantage margins. Medicare item, state and joint geography by disadvantage support absent. No Very Remote extrapolation."
+    }
+  ],
+  "supporting_sources": [
+    {
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/allocation-files",
+      "edition": "ABS 2021 LGA allocation file index",
+      "path": "abs.html",
+      "bytes": 158433,
+      "sha256": "8323f92d2d893faa98fdb78c8183d99666fcbd8948beadfae2b16fa9ba0cb093"
+    },
+    {
+      "url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/allocation-files/LGA_2021_AUST.xlsx",
+      "edition": "ABS 2021 LGA allocation, used to audit coverage only. Commonwealth of Australia. See ABS CC BY 4.0 terms in telehealth-lock.json.",
+      "path": "lga-2021.xlsx",
+      "bytes": 20000485,
+      "sha256": "a6da592da9ec042fb50c3246b3f9e20d49af1b82846a31b2e60f52808d23b37a"
+    },
+    {
+      "url": "https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25",
+      "edition": "ABS Patient Experiences 2024–25 release page",
+      "path": "abs-patient.html",
+      "bytes": 376158,
+      "sha256": "91b6d245d822fe5d6ce7336fde89f02d3705709eaa4735f16aa00ee6f773bb01"
+    },
+    {
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/health/primary-and-community-health/",
+      "edition": "RoGS section 10 released 5 February 2026",
+      "path": "rogs.html",
+      "bytes": 401380,
+      "sha256": "9f30fcdf6b2a72ca49753267f92725ec53010e59bda2cb9c2bdf0238ee02ae69"
+    },
+    {
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/approach/statistical-context/",
+      "edition": "RoGS section 2 released 29 January 2026",
+      "path": "rogs-erp.html",
+      "bytes": 487842,
+      "sha256": "e12ca172f4770429019df4fc68ddaa36b46e44c18f3804ee23b54fb1d373854f"
+    },
+    {
+      "url": "https://www.health.gov.au/sites/default/files/2023-10/guide-to-the-coag-section-19-2-exemptions-initiative.pdf",
+      "edition": "COAG s19(2) guide, October 2023 URL, sections 2–4 and 11. Context only, no current eligibility decision.",
+      "path": "coag-guide.pdf",
+      "bytes": 817109,
+      "sha256": "3bed305342cae9b572044e36b450ab3cd68b48a3a57086a762878e6baff7e2aa"
+    },
+    {
+      "url": "https://www.health.gov.au/using-our-websites/copyright",
+      "edition": "Department of Health copyright page at access date",
+      "path": "hterms.html",
+      "bytes": 36146,
+      "sha256": "951811e8d0180e5efa103e6878e2aceead919c0571bcf11f5aafbfef393adc39"
+    }
+  ],
+  "unresolved": [
+    {
+      "id": "GP_PRIMARY_CARE_2025_26_CANDIDATE",
+      "family": "workforce",
+      "sources": [
+        {
+          "url": "https://hwd.health.gov.au/resources/data/gp-primarycare.html",
+          "edition": "Publisher landing page",
+          "path": "gp.html",
+          "bytes": 14516,
+          "sha256": "1ff53ec2c7e75264fdef1c6d0ec83057cd6f6c27d77debe45edd64a90a1895f5"
+        },
+        {
+          "url": "https://hwd.health.gov.au/assets/js/hwd/pagecontent-flat.json",
+          "edition": "Publisher file list. GP resource dated 18 December 2026.",
+          "path": "catalogue.json",
+          "bytes": 211474,
+          "sha256": "6e73caa3b4f6d15f6c71354ef3dbd785b3082f70377f2f749d45d15d9c4ee37c"
+        },
+        {
+          "url": "https://hwd.health.gov.au/resources/data/dataset-gp-financial-years-202021-to-202526.xlsx",
+          "edition": "2020–21 to 2025–26 financial years, 19 worksheets",
+          "path": "hwd-gp-fy.xlsx",
+          "bytes": 501286,
+          "sha256": "a621fccebf14ed6544e1f4006363db7fca0995c57c3d3ae4018b50da12da03ee"
+        },
+        {
+          "url": "https://hwd.health.gov.au/using-our-website/copyright.html",
+          "edition": "Workforce site terms at access date",
+          "path": "copyright.html",
+          "bytes": 22182,
+          "sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d"
+        }
+      ],
+      "finding": "Notes rows 9 and 28–37 identify updated ERP, single versus multiple region counts, and a transition from three months to one month of processing after the period. One eligible service can count a GP. Workload FTE differs. Section 19(2) exemptions can allow eligible MBS services in approved public settings, including qualifying telehealth. Do not classify MBS activity as private premises or all primary care.",
+      "hold": "Only unchanged personal or internal use confirmed under site terms. No HWD workbook derivative, public data release, join to RoGS, clinical employment or local allocation. Exact redistribution and reuse terms and source-specific coverage remain necessary."
+    },
+    {
+      "id": "PBS_APPROVED_SUPPLIERS_2025",
+      "family": "pharmacy",
+      "sources": [
+        {
+          "url": "https://www.pbs.gov.au/statistics/expenditure-prescriptions/expenditure-prescriptions-report-1-july-2024-30-june-2025",
+          "edition": "2024–25 edition",
+          "path": "pbi.html",
+          "bytes": 22760,
+          "sha256": "383bedb3501ec87841b8184527a0b57c9c4b6d7e0a29569d62b2e03316003b81"
+        },
+        {
+          "url": "https://pbs.gov.au/statistics/expenditure-prescriptions/2024-2025/Expenditure-prescriptions-report-tables-2024-25.XLSX",
+          "edition": "Table 13, as at 30 June 2025",
+          "path": "pbs.xlsx",
+          "bytes": 468764,
+          "sha256": "147f4c5392e256d85beb3e47dfd8445085e5a8f0ecbbd330b535774d81aadf99"
+        },
+        {
+          "url": "https://www.pbs.gov.au/general/copyright",
+          "edition": "Copyright page, last updated 6 July 2022",
+          "path": "pbterms.html",
+          "bytes": 14948,
+          "sha256": "637097176af0a991d389a3dbf72dfcf194e8a71a08fe87cacd5dde667cf787c3"
+        }
+      ],
+      "finding": "Table13-14(a)-(b) A2:E13. In all four supplier categories, eight jurisdiction cells reconcile to the published total. Community pharmacies are separate from private hospitals, participating public hospitals and dispensing doctors.",
+      "hold": "Personal reference only. No supplier values or derivatives released. PBS approval is distinct from licenced premises, unique sites, service dates and operational capability."
+    },
+    {
+      "id": "QLD_PBOC_REGISTER_CANDIDATE",
+      "family": "pharmacy",
+      "web_only": [
+        "https://www.parliament.qld.gov.au/Work-of-the-Assembly/Tabled-Papers/docs/5826t1886/5826t1886.pdf#page=8",
+        "https://www.pboc.qld.gov.au/licences/when-to-apply-for-a-licence",
+        "https://www.pboc.qld.gov.au/licences/authorised-premises"
+      ],
+      "finding": "Council annual report 2025–26 p. 8 describes the June licensing launch and an early count of licensed businesses. The transition guidance includes some corporate owners with an application deadline of 1 November 2027.",
+      "hold": "Web discovery only. Direct requests returned 403. An interim count of businesses does not reconcile to all physical premises or PBS suppliers. No holder records acquired."
+    },
+    {
+      "id": "GA_NHSD_LEGACY",
+      "family": "gp_pharmacy",
+      "sources": [
+        {
+          "url": "https://data.gov.au/data/api/3/action/package_show?id=national-healthdirect-health-facilities",
+          "edition": "Dataset catalogue modified 8 January 2026",
+          "path": "nhsd-metadata.json",
+          "bytes": 11068,
+          "sha256": "4ec23967524b99bf8764e1dfcd1d2e8330ea5701f9408332aa3d4cf9321ac8a2"
+        },
+        {
+          "url": "https://d28rz98at9flks.cloudfront.net/149331/149331_05_1.pdf",
+          "edition": "Geoscience Australia eCat 149331 product metadata, labelled 2025",
+          "path": "ga-health.pdf",
+          "bytes": 268785,
+          "sha256": "33737537752d7f6561ef710ccf570252468db44d29a0a82775d62493a59009c7"
+        }
+      ],
+      "web_only": [
+        "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer"
+      ],
+      "finding": "The catalogue licence is unspecified. Product metadata describes a CC BY 4.0 compilation with G-NAF notices. Its GP class also includes nurse-led, community, deputising and other services. Pharmacy includes hospital and general pharmacy services. SERVICE_ID represents a service at a site. The revision history cites a March 2024 capture, which does not establish the currency of a particular distribution.",
+      "hold": "Published withdrawal date 30 November 2026. Direct service metadata request returned 403. Government-only successor is outside scope. No identifying records, service layer downloads, licence transfer, premises interpretation or current coverage inference."
+    },
+    {
+      "id": "QLD_TRAUMA_ILLNESS",
+      "family": "further_outcomes",
+      "web_only": [
+        "https://www.performance.health.qld.gov.au/statewide-performance/trauma-and-illness"
+      ],
+      "hold": "Direct request returned 403. No source bytes or measures admitted. Separately checked PHIDU ED estimates are residence-based and cannot supply physical facility performance or current capability."
+    },
+    {
+      "id": "AIHW_MBS_MODALITY_CANDIDATE",
+      "family": "modality",
+      "hold": "No independently qualified joint Medicare item by modality and geography table. ABS Patient Experiences concerns people reporting consultations, with no direct mapping to claims."
+    }
+  ]
+}

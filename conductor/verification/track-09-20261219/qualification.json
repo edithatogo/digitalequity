@@ -1,0 +1,263 @@
+{
+  "scope": "TRACK-09-PR-3, public candidate adapters, offline technical verification on 19 December 2026",
+  "base_commit": "5ff5934af7f2872db4c6b98748a006d9fb8063b7",
+  "reviewed_code_commit": "bb4b770b7e3cf599b85ab4b6ed97a0076c03116c",
+  "runtime": {
+    "python": "3.15.1",
+    "openpyxl": "3.1.5",
+    "pdftotext": "26.12.0"
+  },
+  "execution": {
+    "focused_command": ".venv/bin/python -I -B tests/<test_name>.py",
+    "tests_passed": {
+      "test_source_readiness": 17,
+      "test_health_atlas_readiness": 12,
+      "test_medicare_ucc": 10,
+      "test_phidu_atlas": 15,
+      "test_rogs_gp": 6,
+      "test_abs_telehealth": 5
+    },
+    "total_passed": 65,
+    "failed": 0,
+    "skipped": 0,
+    "source_manifest_and_byte_verification": "All reviewed locks, committed review copies, recorded supporting bytes and external outputs matched. Discovery-only pages and denied requests have no source hash or admission.",
+    "new_qualification": "Separate offline invocations. Commands and external file names are in README.md. No live rows in version control."
+  },
+  "file_sha256": {
+    "requirements-description.txt": "120769144a4f4e08a91fef49f7b93083b7d694489ada78f3723925aa2eeaa079",
+    "tests/test_abs_telehealth.py": "68232d5777f9e3b3bba665b10d9984a7ec1af18f09b01f2def1b48e1228ee36c",
+    "tests/test_health_atlas_readiness.py": "22e0d56a7d64274130263306fb36805918c5a0e8f5be7f2629000fc0ce0a2fe1",
+    "tests/test_medicare_ucc.py": "f837010587ba000de5bbecd08969e85591709889dd0b50b42c846eace1332890",
+    "tests/test_phidu_atlas.py": "a4e4f7848047ce6977200ce0952997a90858ee8b27c0fcb9dafe057176d2e96b",
+    "tests/test_rogs_gp.py": "9b795649c3f9cfec2d8e01d5bb1a2f3778651e40106473132417074c24718cb1",
+    "tests/test_source_readiness.py": "274b967c15d666f2c5bb1391cb66434184e9ce6b6149eaef222878c0571d7580",
+    "tests/verify_abs_telehealth.py": "50bb7eaca921805318398f0fbc3075a51df6e553510ab0cde6468bc12b74db0a",
+    "tests/verify_phidu_atlas.py": "8bf4e54c0ac47769dbbfbc4e1ee1d98bf996bc19d7077d94824841ba76b6316d",
+    "tests/verify_rogs_gp.py": "a6cbb2aefb4c642ca5e7f3f6aa18d31592ec96defb876e81876a235b37814a69",
+    "tools/abs_telehealth.py": "3faf49c95e47d9bd08a40afe2efebbd28cad3f93b9cbaea83a09f46044c56f53",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/phidu_atlas.py": "dc72dffcbf1af4cee4f1939ba685fa18bdd9be757528835299c0637ac1c0ca5e",
+    "tools/rogs_gp.py": "42a1259f1eab4542ebedc043e2a5590d806278aa38a3e3b86159e59d574ec0ea",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "verification_sha256": {
+    "phidu-lock.json": "9d7dbafe7beafa5e9e254f3499e0bb4f148115c3519a6447aa8842674ec2b83f",
+    "phidu-review.json": "fb9f79861b6fc7093c71714d658071451825cbf8c86e6e89d879869ff9096002",
+    "rogs-lock.json": "0b1188bee93aa2a949700ee5fc8b871a2ff05b19911062c5829c722884ef4e6c",
+    "rogs-review.json": "e1a8b0117933e6f1c04a0b3a7f2f2194e0f3a0daba6dee12d8939c8b02db0d7d",
+    "source-decisions.json": "f9aa8fc609f9b9f764e129a20fa50b9590d2e3a0247588da4968b33339157d7f",
+    "telehealth-lock.json": "cd748d74d19a824f6db6c5e2a34bf26bcb14f4831eae48499224354a6cf3a0f9",
+    "telehealth-review.json": "d85fc7d470d59c3cf9ee80a011c11805af263a6fe356a4797870aa1f8297d67c"
+  },
+  "positive": {
+    "aust": {
+      "external_files": [
+        "aust-v3.json",
+        "aust-v4.json"
+      ],
+      "bytes_each": 1845840,
+      "identical": true,
+      "summary": {
+        "scope": "aust",
+        "areas": 544,
+        "fnq_areas": 14,
+        "workforce": {
+          "published": 8100,
+          "source_suppressed": 30,
+          "fractional_input_unresolved": 30
+        },
+        "ed": {
+          "published_estimate": 3024,
+          "source_suppressed": 234,
+          "source_blank": 6
+        },
+        "ed_allocation": {
+          "Good": 360,
+          "Poor": 150,
+          "Acceptable": 34
+        },
+        "profile_sha256": "2623c61ae3d5e57509c3e1dd9fb2f304199abac57f82f51ae29484c54e653daa"
+      }
+    },
+    "qld": {
+      "external_files": [
+        "qld-v3.json",
+        "qld-v4.json"
+      ],
+      "bytes_each": 268737,
+      "identical": true,
+      "summary": {
+        "scope": "qld",
+        "areas": 78,
+        "fnq_areas": 14,
+        "workforce": {
+          "published": 1170
+        },
+        "ed": {
+          "source_suppressed": 55,
+          "published_estimate": 413
+        },
+        "ed_allocation": {
+          "Good": 49,
+          "Poor": 28,
+          "Acceptable": 1
+        },
+        "profile_sha256": "5a18ac895cc09cae7c28642d3627577a70e58836419358535c75c207fcf2444b"
+      }
+    },
+    "abs": {
+      "external_files": [
+        "abs-v1.json",
+        "abs-v2.json"
+      ],
+      "bytes_each": 30311,
+      "identical": true,
+      "summary": {
+        "sha256": "c2109b8f5d0a98368da35f511bc74adf5956b92969d0500a88628478c71f463c",
+        "strata": {
+          "irsd_2016": 5,
+          "remoteness_2016": 3,
+          "australia": 1
+        },
+        "quality": {
+          "published": 48,
+          "use_with_caution": 6
+        }
+      }
+    },
+    "gp": {
+      "external_files": [
+        "gp-v2.json",
+        "gp-v3.json"
+      ],
+      "bytes_each": 17290,
+      "identical": true,
+      "summary": {
+        "headcounts": {
+          "2024": "hold_unreconciled",
+          "2023": "reconciled",
+          "2022": "reconciled",
+          "2021": "reconciled",
+          "2020": "reconciled"
+        },
+        "fte_rate_checks": {
+          "compatible": 235,
+          "not_applicable": 35
+        },
+        "sha256": "aa72ca346b7ead4f9d7647cabfda2e2b841740b84768fed85e235e112467c449"
+      }
+    }
+  },
+  "independent_implementation_same_sources": {
+    "phidu": {
+      "qld": {
+        "output_sha256": "5a18ac895cc09cae7c28642d3627577a70e58836419358535c75c207fcf2444b",
+        "abs_areas": 78,
+        "abs_missing": [],
+        "abs_name_differences": [],
+        "verified_workforce": 1170,
+        "verified_ed": 468,
+        "fnq_ed": {
+          "published_estimate": 78,
+          "source_suppressed": 6
+        },
+        "fnq_workforce": {
+          "published": 210
+        }
+      },
+      "aust": {
+        "output_sha256": "2623c61ae3d5e57509c3e1dd9fb2f304199abac57f82f51ae29484c54e653daa",
+        "abs_areas": 547,
+        "abs_missing": [
+          "51710",
+          "51860",
+          "99399"
+        ],
+        "abs_name_differences": [
+          "40250"
+        ],
+        "verified_workforce": 8160,
+        "verified_ed": 3264,
+        "fnq_ed": {
+          "published_estimate": 78,
+          "source_suppressed": 6
+        },
+        "fnq_workforce": {
+          "published": 210
+        }
+      }
+    },
+    "rogs": {
+      "years": 5,
+      "independent_display_checks": {
+        "compatible": 235,
+        "not_applicable": 35
+      },
+      "headcount_held": [
+        2024
+      ]
+    },
+    "telehealth": {
+      "population_cells": 18,
+      "measure_cells": 216,
+      "flagged": 6
+    }
+  },
+  "mutated_source_and_stale_receipt_checks": {
+    "rejections": 15,
+    "exit": 2,
+    "output_created": false,
+    "details": {
+      "phidu_atlas": [
+        "source bytes differ from lock: terms",
+        "source bytes differ from lock: notes",
+        "source bytes differ from lock: review",
+        "source bytes differ from lock: qld",
+        "regional output differs from verified replay"
+      ],
+      "rogs_gp": [
+        "source bytes differ from lock: terms",
+        "source bytes differ from lock: notes",
+        "source bytes differ from lock: review",
+        "source bytes differ from lock: gp",
+        "source bytes differ from lock: erp"
+      ],
+      "abs_telehealth": [
+        "source bytes differ from lock: terms",
+        "source bytes differ from lock: notes",
+        "source bytes differ from lock: review",
+        "source bytes differ from lock: tele",
+        "source bytes differ from lock: items"
+      ]
+    }
+  },
+  "review_fix_regressions": {
+    "initially_accepted": [
+      "abs_joint",
+      "abs_group",
+      "gp_extra",
+      "gp_release",
+      "phidu_forged_link"
+    ],
+    "rejected_after_fix": {
+      "abs_joint": "survey margin differs",
+      "abs_group": "survey group differs",
+      "gp_extra": "unexpected GP jurisdiction",
+      "gp_release": "unsupported GP release",
+      "phidu_forged_link": "national regional receipt differs"
+    }
+  },
+  "review": "Local implementation review. Independent code path for source values, not a separate scientific assessment or independent evidence source.",
+  "limits": {
+    "facilities_complete": false,
+    "workforce_admitted": false,
+    "clinical_capacity": null,
+    "joint_medicare_modality": null,
+    "native_qualification": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "track_closed": false
+  }
+}
