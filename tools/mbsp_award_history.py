@@ -62,6 +62,7 @@ class Site:
     carrier: str
     state: str
     council: str | None
+    kind: str | None = None
 
 
 def sources(base, timing):
@@ -118,12 +119,18 @@ def sheet(raw, group, count):
 
 
 def valid(site):
+    suffix = r"[0-9]{2}(?:-[AB])?" if site.group == "Round 3" else r"[0-9]{3}"
     require(
         site.group in PREFIX
         and site.state in history.STATES
         and type(site.key) is str
-        and re.fullmatch(rf"{PREFIX[site.group]}-{site.state}-[0-9]{{2,3}}(?:-[AB])?", site.key),
+        and re.fullmatch(rf"{PREFIX[site.group]}-{site.state}-{suffix}", site.key),
         "unresolved award ID, state or round",
+    )
+    require(
+        (site.group == "Round 5" and site.council is None)
+        or (type(site.council) is str and site.council.strip()),
+        "missing or malformed award council",
     )
     require(
         all(type(v) is str and v.strip() for v in (site.name, site.carrier)), "missing name or operator"
@@ -135,10 +142,17 @@ def parse_row(group, row):
         len(row) == len(HEADERS[group]) and all(type(c) is str and c.strip() for c in row),
         "invalid award row",
     )
+    kind = None if group == "Round 1" else row[-1]
+    if kind is not None:
+        require(
+            kind in {"Macrocell", "Macro cell", "Small cell", "Small Cell"}
+            or (kind == "Macrocell (4G upgrade)" and group == "Round 3"),
+            "unreviewed solution type",
+        )
     if group == "Round 5A":
         require(row[2] in history.STATES, "unknown proposal state")
-        return Site(group, None, row[0], row[1], row[2], None)
-    result = Site(group, row[1], row[0], row[2], row[3], row[5] if len(row) > 5 else None)
+        return Site(group, None, row[0], row[1], row[2], None, kind)
+    result = Site(group, row[1], row[0], row[2], row[3], row[5] if len(row) > 5 else None, kind)
     valid(result)
     return result
 
@@ -219,6 +233,10 @@ def check_alternatives(entries, missing, additions):
         len(entries) == len(set(entries)) and len(missing) == sum(q[1] in missing for q in entries),
         "inconsistent historical alternative list",
     )
+    # All five cross-listed entries are specifically Round 5 Telstra.
+    require(
+        {("Round 5", name, "Telstra") for name in missing} <= set(entries), "alternative context changed"
+    )
     present = {match(q, additions) for q in entries if q[1] not in missing}
     require(present == set(keyed(additions)), "changed or unmatched alternative")
     return len(missing)
@@ -295,9 +313,14 @@ def observations(raw, before, after, state):
     prior._check_observations([asdict(c) for c in claims], prior.REVIEWED_FNQ)
     summary, rows = prior.reconcile(claims, state)
     exact = [r for r in rows if r["regional_site"]]
+    proposed = keyed(before)
     for r in exact:
         query = (r["round_name"], r["location"], r["carrier"])
-        require(match(query, before) == match(query, after) == r["regional_site"], "assignment changed")
+        require(
+            match(query, before) == match(query, after) == r["regional_site"]
+            and proposed[r["regional_site"]].council in history.FNQ_LGAS,
+            "assignment changed",
+        )
     school = match(("Round 5", "Rossville State School", "Telstra"), before)
     town = match(("Round 4", "Rossville", "Telstra"), before)
     require(
@@ -318,7 +341,7 @@ def anchor(rows, point):
     candidates = [r for r in rows if r.position == point]
     require(
         len(candidates) == 1
-        and candidates[0].deployed
+        and candidates[0].deployed is True
         and candidates[0].funding_round == "2"
         and re.fullmatch("[0-9]{7}", candidates[0].number),
         "no unique carrier anchor",
@@ -334,8 +357,8 @@ def pair_summary(pairs, optus, priority):
             and b
             and a.number == b.number
             and re.fullmatch("[0-9]{7}", a.number)
-            and a.deployed
-            and b.deployed
+            and a.deployed is True
+            and b.deployed is True
             and (a.funding_round, b.funding_round) == ("2", "PL"),
             "incomplete paired carrier evidence",
         )

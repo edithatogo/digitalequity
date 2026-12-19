@@ -64,6 +64,27 @@ class MembershipTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "council"):
             awards.regional([replace(site(), council=None)], [site()])
 
+    def test_expected_id_form_and_round_specific_geography(self):
+        for invalid in (
+            replace(site(), key="MBSP4-QLD-02"),
+            replace(site(), key="MBSP4-QLD-002-A"),
+            replace(site(), council=None),
+            replace(site(), council=True),
+        ):
+            with self.assertRaises(ValueError):
+                awards.compare([invalid], [site()])
+        key = "MBSPPL-QLD-07-A"
+        challenger = replace(site(), group="Round 3", key=key)
+        self.assertEqual(awards.compare([challenger], [challenger])["shared_ids"], 1)
+
+    def test_listed_alternative_cannot_hide_an_operator_substitution(self):
+        removed = ("Round 5", "First", "Optus")
+        retained = ("Round 4", "Second", "Telstra")
+        with self.assertRaises(ValueError):
+            awards.check_alternatives(
+                [removed, retained], {removed[1]}, [site(name="Second", carrier="Telstra")]
+            )
+
     def test_match_full_tuple_instead_of_same_locality(self):
         query = ("Round 4", "Village", "Optus")
         other = [site(2, carrier="Telstra"), replace(site(3), state="NSW", key="MBSP4-NSW-003")]
@@ -73,7 +94,7 @@ class MembershipTests(unittest.TestCase):
                 awards.match(query, candidate)
 
     def test_approved_alternative_can_be_absent_from_both_editions(self):
-        one, two = ("Round 4", "First", "Optus"), ("Round 4", "Second", "Telstra")
+        one, two = ("Round 5", "First", "Telstra"), ("Round 4", "Second", "Telstra")
         original = site(name="First")
         replacements = [site(2, name="Second", carrier="Telstra")]
         self.assertEqual(awards.check_alternatives([one, two], {one[1]}, replacements), 1)
@@ -113,6 +134,13 @@ class PairedHistoryTests(unittest.TestCase):
                 [(a, b), (a._replace(number="0000003"), b._replace(number="0000003"))], (1, 2), (1, 3)
             )
 
+    def test_numeric_deployment_flag_is_not_a_confirmation(self):
+        record = carriers.Site((1, 2), "0000001", "2", 1)
+        with self.assertRaises(ValueError):
+            awards.anchor([record], (1, 2))
+        with self.assertRaises(ValueError):
+            awards.pair_summary([(record, record._replace(funding_round="PL"))], (1, 2), (1, 3))
+
     def test_no_unique_anchor_from_collocated_numeric_matches(self):
         row = carriers.Site((1, 2), "0000001", "2", True)
         for rows in (
@@ -151,6 +179,17 @@ class SheetTests(unittest.TestCase):
         self.assertIsNone(row.council)
         with self.assertRaises(ValueError):
             awards.parse_row("Round 5", names)
+
+    def test_proposed_cell_type_retains_upgrade_and_absence(self):
+        fields = ("Place", "MBSPPL-QLD-01", "Operator", "QLD", "District", "Cook", "City")
+        candidate = awards.parse_row("Round 3", (*fields, "Macrocell (4G upgrade)"))
+        self.assertEqual(candidate.kind, "Macrocell (4G upgrade)")
+        with self.assertRaises(ValueError):
+            awards.parse_row("Round 3", (*fields, "Macro"))
+        unknown = awards.parse_row(
+            "Round 1", ("Name", "MBSP-QLD-001", "Operator", "QLD", "District", "Cook", "RDA")
+        )
+        self.assertIsNone(unknown.kind)
 
     def test_missing_or_displaced_header(self):
         for change in ("", "Other", "x", "1"):
