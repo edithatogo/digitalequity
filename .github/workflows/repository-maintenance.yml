@@ -34,7 +34,7 @@ jobs:
       - name: Verify automation source and failure contracts
         run: python -I -B tools/verify.py --profile automation --output-dir "$RUNNER_TEMP/verify-automation"
       - name: Retain bounded maintenance and harness evidence
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2; existing qualified caller pin
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         if: always()
         with:
           name: maintenance-source-${{ github.run_id }}-${{ github.run_attempt }}
@@ -61,7 +61,7 @@ jobs:
         run: python -I -B tools/verify.py --profile continuation --output-dir "$RUNNER_TEMP/verify-continuation"
       - name: Retain continuation verification evidence
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: verification-continuation-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/verify-continuation/
@@ -110,7 +110,7 @@ jobs:
           python -B standards/scripts/public_ci_failure_intake.py > "$RUNNER_TEMP/ci-observation.json"
       - name: Retain the bounded CI observation
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02  # v4.6.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: ci-observation-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/ci-observation.json

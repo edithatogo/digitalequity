@@ -55,6 +55,36 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_retained_evidence_uses_the_qualified_node24_uploader(self):
+        expected = {
+            "contracts": {"verification-contracts", "qualified-dhe"},
+            "outcomes-estimator": {"qualified-outcomes-estimator"},
+            "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
+            "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
+                                     "maintenance-results"},
+        }
+        found = {}
+        for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
+            for job in yaml.load(path.read_text(), Loader=WorkflowLoader)["jobs"].values():
+                for step in job.get("steps", []):
+                    uses = step.get("uses", "")
+                    if not uses.startswith("actions/upload-artifact@"):
+                        continue
+                    options = step["with"]
+                    suffix = "-${{ github.run_id }}-${{ github.run_attempt }}"
+                    name = options["name"].removesuffix(suffix)
+                    with self.subTest(workflow=path.stem, name=name):
+                        self.assertEqual(uses, "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9")
+                        self.assertTrue(options["name"].endswith(suffix))
+                        self.assertNotIn(name, found.setdefault(path.stem, set()))
+                        found[path.stem].add(name)
+                        self.assertEqual(options["if-no-files-found"], "error")
+                        self.assertEqual(options["retention-days"], "3" if name == "qualified-dhe" else "14")
+                        self.assertEqual(options.get("archive", "true"), "true")
+                        self.assertEqual(options.get("include-hidden-files", "false"), "false")
+                        self.assertEqual(options.get("overwrite", "false"), "false")
+        self.assertEqual(found, expected)
+
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
             with self.subTest(workflow=path.name):
