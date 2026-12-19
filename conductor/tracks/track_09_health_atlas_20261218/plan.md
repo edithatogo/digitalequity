@@ -177,3 +177,16 @@ establish operating capacity.
 - [!] PR-3 still lacks the release's State allocation method,
   suppression rules and denominator. Do not derive a provider location,
   service rate, patient count or FNQ estimate.
+
+### Population denominator review on 19 December 2026
+
+- [x] Identify the eligible-person field in 12 month-end enrolment tables.
+  The [replay and review](../../verification/track-09-20261219/enrolment/verification.json)
+  matched all 96 State-months to the two items by label. Count each
+  snapshot once. A second reader checked six rounded national totals.
+- [x] Reject multiple-card subtraction. It disagreed in every State-month.
+  Both platforms passed nine fixtures and returned the same report.
+- [!] The historical help text predates the current files. PR-3 still needs
+  a link between the eligible-person count and the service denominator,
+  consistent State attribution and the disclosure rules. Do not infer
+  patient residence, provider location or a regional rate.

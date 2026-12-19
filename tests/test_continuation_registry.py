@@ -144,7 +144,7 @@ class PublicReceiptTests(unittest.TestCase):
         entries = ledger["additional_reviews"]
         self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support",
                                         "mobile_aggregates", "audit_roads", "gp_headcounts", "service_windows",
-                                        "carrier_editions", "carrier_maps", "claims",
+                                        "carrier_editions", "carrier_maps", "claims", "enrolment",
                                         "round_calendar", "route_times"})
         documents = {}
         for key, entry in entries.items():
@@ -286,6 +286,26 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertIs(decision["ckan_isopen"], False)
         self.assertIs(decision["source_admitted"], False)
         self.assertFalse(record["scientific_acceptance"] or record["release_authorised"])
+
+    def test_population_snapshot_is_unique_across_item_categories_and_stays_unlinked(self):
+        item, _ = self.reviewed_pair("claims")
+        entry, record = self.reviewed_pair("enrolment")
+        self.assertEqual(record["public_inputs"]["prior_service_report_sha256"], item["macos_sha256"])
+        self.assertEqual(entry["macos_sha256"], record["output_sha256"])
+        self.assertEqual(entry["sources_matched"], 17)
+        checks = record["checks"]
+        self.assertEqual(checks["matching_state_months"], 8 * 12)
+        self.assertEqual(checks["item_cells"], 2 * checks["matching_state_months"])
+        self.assertEqual(checks["multiple_card_shortcut_disagreements"], 8 * 12)
+        self.assertEqual(checks["rounded_national_comparisons"], 6)
+        self.assertIs(checks["release_specific_linkage"], False)
+        review = record["review"]
+        self.assertEqual(set(review["remaining"]), {"allocation_basis", "denominator", "suppression"})
+        self.assertIs(review["independent_population_source"], False)
+        for name in ("population_rate", "provider_geography", "regional_estimate"):
+            self.assertIsNone(review[name])
+        for name in ("scientific_acceptance", "source_admitted", "release_authorised"):
+            self.assertIs(record[name], False)
 
     def test_calendar_exclusions_are_conditional_and_do_not_assign_exposure(self):
         entry, record = self.reviewed_pair("round_calendar")

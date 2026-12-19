@@ -10,3 +10,4 @@
 - [School programmes](../../verification/track-09-20261219/schools/README.md)
 - [Additional pharmacy checks](../../verification/track-09-20261219/pharmacy/verification.json)
 - [Medicare processing months](../../verification/track-09-20261219/mbs-modality/verification.json)
+- [Monthly enrolment comparison](../../verification/track-09-20261219/enrolment/verification.json)

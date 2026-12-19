@@ -56,7 +56,7 @@
   ],
   "remaining_work": [
     "Verify facility identity, currency, completeness and service capability. Keep the unresolved 2024 GP headcount, FTE geography and suppression decisions separate.",
-    "Resolve State allocation, denominator and suppression for the two published Medicare items. Joint State, item and modality labels are verified. No regional, joint disadvantage or provider allocation follows."
+    "Verify the published enrolment field against an explicit denominator rule for this release. Resolve State allocation, multiple-card geography and item suppression. Two service items match the State labels and 96 month-end snapshots. No regional or provider allocation follows."
   ],
   "verification_directory": "verification/continuation-20261218/health/",
   "preparation_evidence": "verification/track-09-20261218/",

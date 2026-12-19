@@ -2602,3 +2602,13 @@ records which fields were checked against the five applicable schedules.
 The dataset names CC BY 3.0 Australia. Its conflicting catalogue flag
 remains visible. The MBS schedules have separate terms. Only the metadata
 and verification results are retained here.
+
+The agency also publishes month-end enrolments. Its
+[annual report, Table 3](https://www.servicesaustralia.gov.au/sites/default/files/2026-10/annual-report-2025-26.pdf#page=79)
+matches the rounded national person and card counts for June 2024, 2025
+and 2026. This is a consistency check within one publisher.
+The [older reporting notes, PDF page 5](https://coh.centre.uq.edu.au/files/6113/THActivity_supporting_information_June2021.pdf#page=5)
+refer to the patient address when claiming and enrolments at month end.
+The [current field check](./verification/track-09-20261219/enrolment/verification.json)
+does not establish that those rules transfer to the flat files. State
+allocation and suppression remain unresolved.

@@ -3642,9 +3642,9 @@
       "license": "The dataset names CC BY 3.0 Australia. The API also records isopen=false. The linked MBS schedules are restricted to the personal non-commercial source check. No reproduction of original material or quantitative extract.",
       "cadence": "Monthly by processing date. Confirm published subgroup and effective schedule for each edition separately.",
       "spatial_unit": "Published State field by MBS item and processing month",
-      "limitations": "State allocation, suppression and a compatible population denominator are unverified. No claim of provider location, facility supply, rate or FNQ measurement.",
+      "limitations": "The monthly enrolment field is present. Its alignment with the service extract, State allocation, cross-State treatment of multiple cards and suppression are unverified. No regional rate or provider-location claim.",
       "reviewed_date": "2026-12-19",
-      "verification_scope": "Verify two joint item, modality and State series for November 2025 to October 2026. Count the same supplier's overlapping release only once.",
+      "verification_scope": "Verify two joint item, modality and State series for November 2025 to October 2026. Count the same supplier's overlapping release only once. Check one month-end eligible-person snapshot per State against the service keys and three June comparisons against annual Table 3.",
       "availability_status": "scoped_public_evidence_only",
       "track_ids": [
         "TRACK-09"
@@ -3658,12 +3658,15 @@
           "slices": [
             "TRACK-09-PR-3"
           ],
-          "use": "Verify two joint item, modality and State series for November 2025 to October 2026. Count the same supplier's overlapping release only once.",
-          "limitations": "State allocation, suppression and a compatible population denominator are unverified. No claim of provider location, facility supply, rate or FNQ measurement.",
+          "use": "Verify two joint item, modality and State series for November 2025 to October 2026. Count the same supplier's overlapping release only once. Check one month-end eligible-person snapshot per State against the service keys and three June comparisons against annual Table 3.",
+          "limitations": "The monthly enrolment field is present. Its alignment with the service extract, State allocation, cross-State treatment of multiple cards and suppression are unverified. No regional rate or provider-location claim.",
           "evidence_sha256": {
             "verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
             "verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
-            "verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526"
+            "verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526",
+            "verification/track-09-20261219/enrolment/comparison-lock.json": "c4fd27acbdf444f1ab91ab1a0954acf9a811e384144c766737ee5a3599ebde25",
+            "verification/track-09-20261219/enrolment/source-lock.json": "2610163aca9ac4370cd77551c5b2ef3b55ef4e73e221762860d682a8645e0e4b",
+            "verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7"
           },
           "authorises_release": false
         }

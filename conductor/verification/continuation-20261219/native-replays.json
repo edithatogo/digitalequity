@@ -145,7 +145,10 @@
     "conductor/verification/track-13-20261219/route-times/sources.json": "8a718ce2d5336d86fe66e7146afeab866ddb807a596cbfeefc33d53ef2b114e8",
     "conductor/verification/track-09-20261219/mbs-modality/verification.json": "968573b427722346f4c263d17397e4295f072873be79b12a41888eff6133f526",
     "conductor/verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
-    "conductor/verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9"
+    "conductor/verification/track-09-20261219/mbs-modality/review.json": "06223da43fda00a82e0716af7af0464530138ddee9de1bdb9c6c458b023b5cf9",
+    "conductor/verification/track-09-20261219/enrolment/comparison-lock.json": "c4fd27acbdf444f1ab91ab1a0954acf9a811e384144c766737ee5a3599ebde25",
+    "conductor/verification/track-09-20261219/enrolment/source-lock.json": "2610163aca9ac4370cd77551c5b2ef3b55ef4e73e221762860d682a8645e0e4b",
+    "conductor/verification/track-09-20261219/enrolment/verification.json": "4d7a5c985c59ab52abe9547d335ab02902031ac8e4eed81b34413c42a8a985e7"
   },
   "separate_checks": {
     "schools": {
@@ -453,8 +456,24 @@
       ],
       "independent_calculation": "SQLite 3.54.0 checked all 192 published cells and the 96 half-year repeats against the local report. A separate non-network XPath read with libxml 2.9.13 confirmed both item and subgroup definitions across five XML schedules.",
       "decision": "Two published items by processing month and State only. Neither the allocation mechanism nor the suppression rules or compatible population base have been established."
+    },
+    "enrolment": {
+      "receipt": "conductor/verification/track-09-20261219/enrolment/verification.json",
+      "integrated_dependencies": {},
+      "macos_sha256": "aafa61f00a7f22855e7eafc5f1ab427257b599ce3488fb428a050cb9237ef30e",
+      "linux_sha256": "aafa61f00a7f22855e7eafc5f1ab427257b599ce3488fb428a050cb9237ef30e",
+      "sources_matched": 17,
+      "fixtures_passed_per_platform": 9,
+      "reviewed_utc": "2026-12-19T05:39:25.613620+00:00",
+      "revisions": [
+        {
+          "integrated_revision": "b40c5e40e0f6c45c47281cdbbe8087379f38b102"
+        }
+      ],
+      "independent_calculation": "SQLite read the eligible row for all 96 State-months. A separate verifier matched six rounded figures across three annual controls.",
+      "decision": "Potential denominator identified. The allocation join, population definition and disclosure rules for the current items remain open."
     }
   },
-  "additional_review_utc": "2026-12-19T05:19:07.616115+00:00",
-  "additional_tree_revision": "f545f6ab52e67195627413a5f6b7bd71400abccb"
+  "additional_review_utc": "2026-12-19T05:39:25.613620+00:00",
+  "additional_tree_revision": "b40c5e40e0f6c45c47281cdbbe8087379f38b102"
 }
