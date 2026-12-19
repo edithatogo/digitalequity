@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "rogs-terms.html",
+      "url": "https://www.pc.gov.au/copyright/",
+      "bytes": 101734,
+      "sha256": "4c870b960da87ceb842f22904ed87941077cf5313065a25a8ad21a69a29afd5a",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. Commonwealth of Australia 2026. Technical checks only.",
+      "reference_period": "accessed 19 December 2026",
+      "native_support": "PC attribution and third-party exceptions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 report compilation only. Third-party content excluded. Local checks only.",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "notes",
+      "path": "rogs-health.pdf",
+      "url": "https://assets.pc.gov.au/2026-02/rogs-2026-parte-overview-and-sections.pdf?VersionId=n1cjNpCZReupbaACsAvMC0.z6kNbwSlU",
+      "bytes": 9789409,
+      "sha256": "6160a310f7866362927b16515a9e653042661a902da87e34f4e2850d5edaaf5f",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. Commonwealth of Australia 2026. Technical checks only.",
+      "reference_period": "February 2026",
+      "native_support": "Report imprint and GP definitions",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 report compilation only. Third-party content excluded. Local checks only.",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "review",
+      "path": "rogs-review.json",
+      "url": "local:conductor/verification/track-09-20261219/rogs-review.json",
+      "bytes": 2755,
+      "sha256": "e1a8b0117933e6f1c04a0b3a7f2f2194e0f3a0daba6dee12d8939c8b02db0d7d",
+      "attribution": "Digital Equity verification of the 2026 Report on Government Services",
+      "reference_period": "19 December 2026",
+      "native_support": "Local cross-table review",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Project technical review for internal research use",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "gp",
+      "path": "rogs.xlsx",
+      "url": "https://assets.pc.gov.au/2026-01/rogs-2026-parte-section10-primary-and-community-health-data-tables_0.xlsx?VersionId=dhbsbDjTKGQMTdhUt6hXYhyRTwePk28I",
+      "bytes": 1024226,
+      "sha256": "99c6ff08e0a48026b780370aa4d02a8edb36b1b11049dd6ce92087005481a36c",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. Commonwealth of Australia 2026. Technical checks only.",
+      "reference_period": "2020–2024",
+      "native_support": "Tables 10A.8, 10A.19 and 10A.62. States, territories, Australia and remoteness strata",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 report compilation only. Third-party content excluded. Local checks only.",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "erp",
+      "path": "rogs-erp.xlsx",
+      "url": "https://assets.pc.gov.au/2026-01/rogs-2026-parta-section2-statistical-context-data-tables_0.xlsx?VersionId=cFJnD.Ztk.KV8uK_YtCYjdQmPbyqyKWZ",
+      "bytes": 593580,
+      "sha256": "d3c61479c646d7510a6dcfe2aa36ad17e3bf0771967fd3d5a8acc4be85fe4b36",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. Commonwealth of Australia 2026. Technical checks only.",
+      "reference_period": "2020–2024",
+      "native_support": "Tables 2A.1 and 2A.3. State and remoteness ERP at 30 June",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 report compilation only. Third-party content excluded. Local checks only.",
+        "terms_source_id": "terms",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}
