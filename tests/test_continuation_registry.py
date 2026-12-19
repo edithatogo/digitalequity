@@ -138,6 +138,40 @@ class PublicReceiptTests(unittest.TestCase):
                     for part in applicable:
                         self.assertIn(code, slices[part]["source_ids"])
 
+    def test_new_observations_cannot_be_promoted_to_impact_or_capacity(self):
+        root = BASE / "verification"
+        ledger = json.loads((root / "continuation-20261219/native-replays.json").read_bytes())
+        entries = ledger["additional_reviews"]
+        self.assertEqual(set(entries), {"localities", "pharmacies", "observation_support"})
+        documents = {}
+        for key, entry in entries.items():
+            with self.subTest(review=key):
+                self.assertIn(entry["receipt"], ledger["reviewed_inputs"])
+                source = json.loads((BASE.parent / entry["receipt"]).read_bytes())
+                self.check_files(BASE.parent, source["code_sha256"] | entry["integrated_dependencies"])
+                documents[key] = source
+        identity = documents["localities"]["evidence"]
+        self.assertEqual(sum(identity["dispositions"].values()), identity["unresolved_reviewed"])
+        self.assertEqual(identity["unresolved_reviewed"], 13)
+        for key in ("new_admitted_sites", "first_service_intervals", "controls"):
+            self.assertEqual(identity[key], 0)
+        self.assertIsNone(identity["effect"])
+        pharmacy = documents["pharmacies"]["decision"]
+        self.assertFalse(pharmacy["independent_inventory"])
+        self.assertFalse(pharmacy["source_admitted"])
+        self.assertIsNone(pharmacy["licensed_premises"])
+        self.assertIsNone(pharmacy["service_capacity"])
+        support = documents["observation_support"]
+        for name, total in support["denominators"]["all"].items():
+            parts = support["primary"]["support"]
+            self.assertEqual(sum(p[name] for p in parts.values()), total)
+            paired = parts["some_paired"][name] + parts["all_assigned_paired"][name]
+            field = "any_paired_blocks" if name == "blocks" else "whole_block_persons"
+            self.assertEqual(paired, support["comparison"]["primary"]["primary"][field])
+        self.assertEqual(entries["observation_support"]["linux_sha256"],
+                         support["commands"]["replay"]["sha256"])
+        self.assertFalse(entries["observation_support"]["population_exposure_admitted"])
+
     def test_native_replays_bind_the_code_and_preserve_missing_evidence(self):
         folder = BASE / "verification"
         ledger = json.loads((folder / "continuation-20261219/native-replays.json").read_bytes())

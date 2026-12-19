@@ -30,7 +30,10 @@
     "QLD_HYDRO_ARCHIVE",
     "CEMS_GFM_3_1",
     "QLD_TRAFFIC_CENSUS",
-    "QLD_JASPER_HIGHWAY"
+    "QLD_JASPER_HIGHWAY",
+    "ABS_ASGS2021",
+    "ABS_COUNTS2021",
+    "ABS_LICENSE"
   ],
   "follow_on_ids": [
     "T03: vehicle-km denominators and corridor sensitivity",
@@ -60,10 +63,11 @@
   ],
   "remaining_work": [
     "PR-2 needs dated closure segments, compatible asset or incident identities, observation coverage, provider recovery intervals and power or backhaul evidence.",
-    "PR-3 needs supported land, island, population and travel denominators. Empirical service continuity requires the PR-2 observations."
+    "PR-3 now has complete whole-block accounting. Service continuity still requires time-resolved population and travel support, unknown island status and linked PR-2 observations."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",
   "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
   "supplementary_review": "verification/continuation-20261219/native-replays.json",
-  "supplementary_evidence": "verification/track-12-20261219/"
+  "supplementary_evidence": "verification/track-12-20261219/",
+  "support_review": "verification/track-12-20261219/support/qualification.json"
 }

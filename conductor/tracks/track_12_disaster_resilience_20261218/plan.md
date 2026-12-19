@@ -97,3 +97,19 @@ Keep open for observable event and baseline support and remaining hazard product
   Mobile service restoration and permanent repairs remain unknown.
 - [!] PR-3 cannot assign lost person-hours or reliability from the
   observed milestones, gauge maxima or radar classifications.
+
+### Regional observation support on 19 December 2026
+
+- [x] Freeze the [supplemental protocol](../../verification/track-12-20261219/support/protocol.json)
+  before reading the geographic comparison. The earlier rectangle totals
+  were known. Reconcile all 5,085 Mesh Blocks and 285,701 published usual
+  residents. Keep water, zero-population and outside blocks in the ledger.
+- [x] Inspect the [six sensitivity checks](../../verification/track-12-20261219/support/README.md).
+  Under the primary rules, 865 blocks had a stable paired centre. With an
+  additional boundary cell this fell to 642. All 19 Torres Strait Islands
+  SA2 blocks were outside the rectangle. Independent review confirmed
+  the datum fix and the original denominator. All five native checks
+  passed again on Linux x86_64 under Rosetta.
+- [!] The 67,885 residents counted in whole blocks with a paired centre
+  do not establish where residents were inside each block. PR-3 still
+  lacks individual exposure and linked service disruption observations.

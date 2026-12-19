@@ -17,7 +17,8 @@
       "verification_scope": "Actual national ASGS2021 GDA2020 Shapefile ZIP bytes and embedded terms metadata admitted; bounded native import of two Mesh Blocks, fourteen SA1s and one Brinsmead SA2. Canonical output EPSG:7844; exact crosswalk area EPSG:9473.",
       "track_ids": [
         "TRACK-00",
-        "TRACK-07"
+        "TRACK-07",
+        "TRACK-12"
       ],
       "availability_status": "bounded_public_asset_qualified",
       "qualification_evidence": "verification/track-00-source-availability.json",
@@ -36,6 +37,23 @@
           "status": "derived_tables_published",
           "verification": "verification/continuation-20261218/sources/track07-public-releases.json",
           "release": "abs"
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12"
+          ],
+          "slices": [
+            "TRACK-12-PR-3"
+          ],
+          "use": "Reconcile all six SA3s and preserve the reviewed terms edition.",
+          "limitations": "Whole-block Census counts cannot identify exposure or a population inside a radar pixel.",
+          "evidence_sha256": {
+            "verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+            "verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+          },
+          "authorises_release": false
         }
       ]
     },
@@ -69,7 +87,8 @@
       "verification_scope": "Actual 2021 Mesh Block Counts XLSX admitted. Queensland Table 3/Table 3.1 mapping qualified for MB 30182690000 (94 residents) and MB 30184210000 (observed zero).",
       "track_ids": [
         "TRACK-00",
-        "TRACK-07"
+        "TRACK-07",
+        "TRACK-12"
       ],
       "availability_status": "bounded_public_asset_qualified",
       "qualification_evidence": "verification/track-00-source-availability.json",
@@ -88,6 +107,23 @@
           "status": "derived_tables_published",
           "verification": "verification/continuation-20261218/sources/track07-public-releases.json",
           "release": "abs"
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12"
+          ],
+          "slices": [
+            "TRACK-12-PR-3"
+          ],
+          "use": "Reconcile all six SA3s and preserve the reviewed terms edition.",
+          "limitations": "Whole-block Census counts cannot identify exposure or a population inside a radar pixel.",
+          "evidence_sha256": {
+            "verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+            "verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+          },
+          "authorises_release": false
         }
       ]
     },
@@ -162,7 +198,28 @@
       "limitations": "Microdata and third-party exceptions; per-product notices prevail.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
-      "track_ids": []
+      "track_ids": [
+        "TRACK-12"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-12"
+          ],
+          "slices": [
+            "TRACK-12-PR-3"
+          ],
+          "use": "Reconcile all six SA3s and preserve the reviewed terms edition.",
+          "limitations": "Whole-block Census counts cannot identify exposure or a population inside a radar pixel.",
+          "evidence_sha256": {
+            "verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+            "verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
+          },
+          "authorises_release": false
+        }
+      ]
     },
     {
       "id": "ADII",
@@ -2948,14 +3005,16 @@
             "TRACK-12"
           ],
           "slices": [
-            "TRACK-12-PR-1"
+            "TRACK-12-PR-1",
+            "TRACK-12-PR-3"
           ],
           "use": "Pair 20 metre classifications after exclusions and likelihood checks.",
           "limitations": "Discordant pixels remain unknown. The rectangular selection includes water.",
           "evidence_sha256": {
             "verification/track-12-20261219/gfm-lock.json": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021",
             "verification/track-12-20261219/gfm-protocol.json": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
-            "verification/track-12-20261219/jasper_gfm.json": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a"
+            "verification/track-12-20261219/jasper_gfm.json": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
+            "verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53"
           },
           "authorises_release": false
         }
@@ -3126,6 +3185,176 @@
           "limitations": "No individual records extracted for calibration. Diaries lack independent instrumented reference journeys.",
           "evidence_sha256": {
             "verification/track-13-20261219/cairns-surveys.json": "e365cdd80b132ce58f4c899fd2ecbb295615f0b268f903a5524b25943a0fb3d6"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "INFRA_MBSP_R4",
+      "title": "Round 4 awards and Senate responses",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mbsp_round_4_-_list_of_180_funded_base_stations_0.pdf",
+      "access": "Official public release reviewed locally",
+      "license": "Departmental copyright and third-party restrictions apply. Local review only.",
+      "cadence": "March 2019 list and later departmental accounts",
+      "spatial_unit": "Project and operator",
+      "limitations": "A current count cannot measure cancellations. Retain operator and round changes.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Separate the original award, change and later non-build evidence.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-08"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-08-PR-2"
+          ],
+          "use": "Separate the original award, change and later non-build evidence.",
+          "limitations": "A current count cannot measure cancellations. Retain operator and round changes.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/identity/sources.json": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+            "verification/track-08-20261219/identity/qualification.json": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "TCICA_CONNECTIVITY",
+      "title": "TCICA digital connectivity strategy",
+      "url": "https://tcica.com.au/wp-content/uploads/2021/08/tcica-digital-connectivity-strategy.pdf",
+      "access": "Official public release reviewed locally",
+      "license": "Local document review, no redistribution.",
+      "cadence": "Edition identified in source inventory",
+      "spatial_unit": "Project locality",
+      "limitations": "A project location does not identify the serving transmitter.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Corroborate the Cooktown project and identify the limit of its use.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-08"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-08-PR-2"
+          ],
+          "use": "Corroborate the Cooktown project and identify the limit of its use.",
+          "limitations": "A project location does not identify the serving transmitter.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/identity/sources.json": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+            "verification/track-08-20261219/identity/qualification.json": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "QLD_LOCALITY_NAMES",
+      "title": "Queensland locality boundaries and place names",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=locality-boundaries-queensland",
+      "access": "Official public release reviewed locally",
+      "license": "State of Queensland CC BY 4.0 for the reviewed material.",
+      "cadence": "Localities and gazetteer at retrieval",
+      "spatial_unit": "Gazetted locality",
+      "limitations": "The current boundary does not identify past service or reception.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check six gazetted names and their locality boundaries.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-08"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-08"
+          ],
+          "slices": [
+            "TRACK-08-PR-2"
+          ],
+          "use": "Check six gazetted names and their locality boundaries.",
+          "limitations": "The current boundary does not identify past service or reception.",
+          "evidence_sha256": {
+            "verification/track-08-20261219/identity/sources.json": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+            "verification/track-08-20261219/identity/qualification.json": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "PC_ROGS_PHARMACY",
+      "title": "RoGS pharmacy approvals, original and later editions",
+      "url": "https://www.pc.gov.au/ongoing/report-on-government-services/2018/data-downloads/",
+      "access": "Official public release reviewed locally",
+      "license": "PC compilation subject to separate edition notices, no third-party rights assumed.",
+      "cadence": "2018 and 2026 reports",
+      "spatial_unit": "Published jurisdictions and remoteness groups",
+      "limitations": "National agreement masks offsetting NSW and Victoria differences. Hold the earlier geography.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Compare original 2017 totals with the later series and preserve geography conflicts.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Compare original 2017 totals with the later series and preserve geography conflicts.",
+          "limitations": "National agreement masks offsetting NSW and Victoria differences. Hold the earlier geography.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/pharmacy/source-lock.json": "a036a2814276ac40246fb067bd27d2080ddaf05a7d10fbbd9291ad3750690b70",
+            "verification/track-09-20261219/pharmacy/verification.json": "4bf753c6baa55b3a23691a38c71c10c8f4a4e8bcfac0a0bcb586929280fba109"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "PBS_APPROVALS_2025",
+      "title": "PBS approved suppliers, Table 13",
+      "url": "https://www.pbs.gov.au/statistics/expenditure-prescriptions/expenditure-prescriptions-report-1-july-2024-30-june-2025",
+      "access": "Public reference checked separately from the reusable data",
+      "license": "Public personal reference only. No reuse or release rights inferred.",
+      "cadence": "30 June 2025",
+      "spatial_unit": "Published jurisdictions",
+      "limitations": "Common federal approvals do not supply an independent licensed-premises series.",
+      "reviewed_date": "2026-12-19",
+      "verification_scope": "Check the 2025 jurisdiction totals under the separate reference terms.",
+      "availability_status": "scoped_public_evidence_only",
+      "track_ids": [
+        "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-19",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "slices": [
+            "TRACK-09-PR-3"
+          ],
+          "use": "Check the 2025 jurisdiction totals under the separate reference terms.",
+          "limitations": "Common federal approvals do not supply an independent licensed-premises series.",
+          "evidence_sha256": {
+            "verification/track-09-20261219/pharmacy/source-lock.json": "a036a2814276ac40246fb067bd27d2080ddaf05a7d10fbbd9291ad3750690b70",
+            "verification/track-09-20261219/pharmacy/verification.json": "4bf753c6baa55b3a23691a38c71c10c8f4a4e8bcfac0a0bcb586929280fba109"
           },
           "authorises_release": false
         }
@@ -3534,13 +3763,18 @@
         "INFRA_FOI_24_436",
         "INFRA_FOI_24_258",
         "TELSTRA_OUTAGE_REGISTER",
-        "QLD_JASPER_RECOVERY"
+        "QLD_JASPER_RECOVERY",
+        "INFRA_MBSP_R4",
+        "TCICA_CONNECTIVITY",
+        "QLD_LOCALITY_NAMES"
       ],
       "TRACK-09": [
         "SRC-G06-PHIDU",
         "PC_ROGS_GP_2026",
         "ABS_PATIENT_EXPERIENCES_2024_25",
-        "QLD_SCHOOL_PRIMARY_CARE"
+        "QLD_SCHOOL_PRIMARY_CARE",
+        "PC_ROGS_PHARMACY",
+        "PBS_APPROVALS_2025"
       ],
       "TRACK-11": [
         "SRC-G06-AIHW-PPH",
@@ -3552,7 +3786,10 @@
         "CEMS_GFM_3_1",
         "QLD_STORM_TIDE",
         "QLD_TRAFFIC_CENSUS",
-        "QLD_JASPER_HIGHWAY"
+        "QLD_JASPER_HIGHWAY",
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_LICENSE"
       ],
       "TRACK-13": [
         "BITRE_HEAVY_SPEEDS",
@@ -3574,7 +3811,12 @@
       "QLD_JASPER_HIGHWAY",
       "BITRE_HEAVY_SPEEDS",
       "TMR_CAIRNS_2014",
-      "TMR_CAIRNS_2022"
+      "TMR_CAIRNS_2022",
+      "INFRA_MBSP_R4",
+      "TCICA_CONNECTIVITY",
+      "QLD_LOCALITY_NAMES",
+      "PC_ROGS_PHARMACY",
+      "PBS_APPROVALS_2025"
     ],
     "scope": "Additional source families and limited reviews. Historical acquisition totals, controlled access and scientific decisions have separate scopes."
   }

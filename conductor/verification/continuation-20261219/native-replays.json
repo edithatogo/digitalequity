@@ -116,7 +116,14 @@
     "tests/test_public_area_snapshots.py": "5fd6abdadaf389dbe0a700488e6bb2610616570530dc069533e33aed4499d91c",
     "conductor/verification/track-12-20261219/coast-protocol.json": "cfed63138e6e36e0ef3a995c047add42386c020afe4e698e7d7a271903d476ef",
     "conductor/verification/track-12-20261219/gfm-protocol.json": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
-    "conductor/verification/track-12-20261219/protocol.json": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7"
+    "conductor/verification/track-12-20261219/protocol.json": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7",
+    "conductor/verification/track-08-20261219/identity/qualification.json": "68043e070732527bed28a33f7f77c60141c0741c0b1bd55308d5b2819090b21a",
+    "conductor/verification/track-09-20261219/pharmacy/verification.json": "4bf753c6baa55b3a23691a38c71c10c8f4a4e8bcfac0a0bcb586929280fba109",
+    "conductor/verification/track-12-20261219/support/qualification.json": "1f13c628388f104976c759cda77e4ca4b5b80d316b364e3ad424932365a2ce53",
+    "conductor/verification/track-08-20261219/identity/sources.json": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+    "conductor/verification/track-09-20261219/pharmacy/source-lock.json": "a036a2814276ac40246fb067bd27d2080ddaf05a7d10fbbd9291ad3750690b70",
+    "conductor/verification/track-12-20261219/support/support-lock.json": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+    "conductor/verification/track-12-20261219/support/protocol.json": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8"
   },
   "separate_checks": {
     "schools": {
@@ -138,5 +145,32 @@
     }
   },
   "scientific_acceptance": false,
-  "release_authorised": false
+  "release_authorised": false,
+  "additional_reviews": {
+    "localities": {
+      "receipt": "conductor/verification/track-08-20261219/identity/qualification.json",
+      "integrated_dependencies": {},
+      "decision": "Six locality geometries and 1,548 point decisions checked. Thirteen unresolved claims remain separate from analytical assignments."
+    },
+    "pharmacies": {
+      "receipt": "conductor/verification/track-09-20261219/pharmacy/verification.json",
+      "integrated_dependencies": {
+        "tests/verify_rogs_gp.py": "dde249bf7180f8bf3050186ac1a844cede4cf1a9b38df8fdec8c30c106f28e52",
+        "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
+      },
+      "decision": "The earlier GP verifier changed after source review. Its check and sheets functions match the reviewed syntax trees. The integrated XML comparison passed and rejected a same-length release change. Common upstream approvals cannot verify licensed premises."
+    },
+    "observation_support": {
+      "receipt": "conductor/verification/track-12-20261219/support/qualification.json",
+      "integrated_dependencies": {},
+      "protocol_integration_commit": "9a1bd9749c8048967a07c5a1826f9477e60f6301",
+      "linux_sha256": "b6c4b33c125fef200b0f9d00f89087c8bb35701dc698f930147507abafeaf564",
+      "linux_fixtures": 10,
+      "linux_native": 5,
+      "population_exposure_admitted": false,
+      "decision": "The same six whole-block partitions reproduce on the second platform. These are not individual observations or separate cohorts."
+    }
+  },
+  "additional_review_utc": "2026-12-19T04:16:33.433497+00:00",
+  "additional_tree_revision": "a0a1647dce386be5cf8f44f43304e7c20505c2d6"
 }

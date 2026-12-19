@@ -34,6 +34,9 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `CEMS_GFM_3_1`
 - `QLD_TRAFFIC_CENSUS`
 - `QLD_JASPER_HIGHWAY`
+- `ABS_ASGS2021`
+- `ABS_COUNTS2021`
+- `ABS_LICENSE`
 
 ## Functional requirements
 

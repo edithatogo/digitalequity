@@ -103,3 +103,17 @@ Keep open for durable premises identifiers, service dates, capability, other fac
 - [!] Nine entries specify a nurse practitioner. Provider type for 61
   remains unknown. No site point is a verified clinic location. Full
   GP and pharmacy coverage, staffing and appointments remain unverified.
+
+### Pharmacy approval review on 19 December 2026
+
+- [x] Verify the [approval table checks](../../verification/track-09-20261219/pharmacy/verification.json)
+  using two readers. All eight jurisdictions and the national total agree
+  in 2025 but rely on shared approval records. In 2017 NSW and Victoria
+  differences offset in the national total. Tasmania conflicts with
+  the metropolitan footnote. Withhold the 2017 geographic breakdown.
+- [x] Apply the [source-specific review](../../verification/track-09-20261219/pharmacy/source-lock.json).
+  Keep the public PBS personal reference separate. No values or workbook
+  derivatives are released. The integrated XML verifier rejected a changed
+  release flag at the same file length.
+- [!] None of the six facility checks establishes an operating premises
+  inventory or service capacity. PR-3 remains open.

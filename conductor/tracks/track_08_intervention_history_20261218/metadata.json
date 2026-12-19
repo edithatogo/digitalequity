@@ -24,7 +24,10 @@
     "FNQROC_MOBILE_2019",
     "INFRA_FOI_24_436",
     "INFRA_FOI_24_258",
-    "QLD_JASPER_RECOVERY"
+    "QLD_JASPER_RECOVERY",
+    "INFRA_MBSP_R4",
+    "TCICA_CONNECTIVITY",
+    "QLD_LOCALITY_NAMES"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -56,5 +59,6 @@
   "source_review": "verification/track-08-20261219/",
   "integration_review": "verification/continuation-20261219/evidence-review.json",
   "supplementary_review": "verification/continuation-20261219/native-replays.json",
-  "jasper_review": "verification/track-12-20261219/restoration/qualification.json"
+  "jasper_review": "verification/track-12-20261219/restoration/qualification.json",
+  "locality_review": "verification/track-08-20261219/identity/qualification.json"
 }

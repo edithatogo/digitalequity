@@ -102,3 +102,16 @@ Keep open. The announcement and programme table come from one operator. Neither 
 - [!] Up to 30,000 mobile users offline is an aggregate bound. PR-3
   needs linked providers, assets, event intervals and observation coverage.
   An electricity supply milestone cannot date mobile recovery.
+
+### Programme identity review on 19 December 2026
+
+- [x] Reconcile [13 unresolved observations](../../verification/track-08-20261219/identity/README.md)
+  using original award records, gazetted names and current localities.
+  The Hutchinson Street project corroborates the Cooktown identity.
+  The observed transmitter remains unknown. Keep the Eliot Falls conflict
+  and the different carrier at Musgrave River Roadhouse separate.
+- [x] Refuse self-crossing locality rings. Both point decisions and evidence
+  hashes reproduced after the fix. See the [review](../../verification/track-08-20261219/identity/review.md).
+- [!] PR-2 retains 17 regional matches, including 12 one-sided bounds and
+  five conflicts. No additional first public-service date or eligible
+  untreated comparison emerged.

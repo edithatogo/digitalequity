@@ -25,6 +25,9 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 - `INFRA_FOI_24_436`
 - `INFRA_FOI_24_258`
 - `QLD_JASPER_RECOVERY`
+- `INFRA_MBSP_R4`
+- `TCICA_CONNECTIVITY`
+- `QLD_LOCALITY_NAMES`
 
 ## Functional requirements
 

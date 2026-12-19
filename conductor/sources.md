@@ -1,6 +1,6 @@
 # Source register
 
-**118 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
+**123 source, policy, specification and method references.** The architecture register was established on 14 December 2026. The Track 00/01 historical baseline is **14 direct input files across ten source families**: 13 inputs from Track 00 and one pinned Ookla mobile-quarter object from Track 01. That historical input-file measure is retained; it is not relabelled as a count of original publisher downloads. Track 01 acceptance remains bounded to Brinsmead, 2025 Q1.
 
 Historical qualifications and acquisition totals keep their original scope.
 The [19 December review](#public-source-checks-on-19-december-2026)
@@ -1664,3 +1664,55 @@ Check schema, counts and survey support only. No individual records extracted
 for calibration. Diaries lack independent instrumented reference journeys.
 
 [Source terms](https://creativecommons.org/licenses/by/4.0/)
+
+## INFRA_MBSP_R4 — Round 4 awards and Senate responses
+
+[Publisher](https://www.infrastructure.gov.au/sites/default/files/mbsp_round_4_-_list_of_180_funded_base_stations_0.pdf)
+· [Verification](./verification/track-08-20261219/identity/qualification.json)
+
+Separate the original award, change and later non-build evidence. A current
+count cannot measure cancellations. Retain operator and round changes.
+
+Departmental copyright and third-party restrictions apply. Local review only.
+
+## TCICA_CONNECTIVITY — TCICA digital connectivity strategy
+
+[Publisher](https://tcica.com.au/wp-content/uploads/2021/08/tcica-digital-connectivity-strategy.pdf)
+· [Verification](./verification/track-08-20261219/identity/qualification.json)
+
+Corroborate the Cooktown project and identify the limit of its use. A project
+location does not identify the serving transmitter.
+
+Local document review, no redistribution.
+
+## QLD_LOCALITY_NAMES — Queensland locality boundaries and place names
+
+[Publisher](https://www.data.qld.gov.au/api/3/action/package_show?id=locality-boundaries-queensland)
+· [Verification](./verification/track-08-20261219/identity/qualification.json)
+
+Check six gazetted names and their locality boundaries. The current boundary
+does not identify past service or reception.
+
+State of Queensland CC BY 4.0 for the reviewed material.
+
+## PC_ROGS_PHARMACY — RoGS pharmacy approvals, original and later editions
+
+[Publisher](https://www.pc.gov.au/ongoing/report-on-government-services/2018/data-downloads/)
+· [Verification](./verification/track-09-20261219/pharmacy/verification.json)
+
+Compare original 2017 totals with the later series and preserve geography
+conflicts. National agreement masks offsetting NSW and Victoria differences.
+Hold the earlier geography.
+
+PC compilation subject to separate edition notices, no third-party rights
+assumed.
+
+## PBS_APPROVALS_2025 — PBS approved suppliers, Table 13
+
+[Publisher](https://www.pbs.gov.au/statistics/expenditure-prescriptions/expenditure-prescriptions-report-1-july-2024-30-june-2025)
+· [Verification](./verification/track-09-20261219/pharmacy/verification.json)
+
+Check the 2025 jurisdiction totals under the separate reference terms. Common
+federal approvals do not supply an independent licensed-premises series.
+
+Public personal reference only. No reuse or release rights inferred.
