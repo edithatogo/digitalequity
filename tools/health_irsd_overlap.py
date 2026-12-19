@@ -26,7 +26,7 @@ import health_descriptive as health
 import regional_equity as regional
 from source_readiness import sha256
 
-AUDIT = "ffb71563c7816a732dd98a6a3314949a4ee95e783146777581509f59c009cd6e"
+AUDIT = "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54"
 # 18 Dec public copyright page. It is distinct from both original terms snapshots.
 COPYRIGHT = "68ff75f44071ec5acd67aa1858c2976b872af6fdec07678ca6ae264bf2c080fd"
 OUTCOMES = {"gp_attendances", "allied_health_attendances", "specialist_attendances", "total_pph"}
@@ -163,7 +163,7 @@ def replay(scope, aihw, abs_root, inputs, prior):
 
 def run(aihw, abs_root):
     inputs = {}
-    prior = audit.admitted("description/join-audit.json", AUDIT, inputs)
+    prior = audit.admitted("description/join-audit-20261219.json", AUDIT, inputs)
     if (prior["tool_sha256"] != sha256(Path(audit.__file__))
             or any(sha256(Path(__file__).with_name(name)) != expected
                    for name, expected in prior["dependencies_sha256"].items())):

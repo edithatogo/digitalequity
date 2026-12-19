@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import health_irsd_overlap as replay
@@ -99,6 +100,28 @@ class OverlapTests(unittest.TestCase):
             self.assertEqual(seifa["sha256"], chain["seifa"])
             self.assertEqual(joined["path"], "health_seifa_profiles.csv")
 
+    def test_current_join_changes_only_the_release_reader(self):
+        base = replay.audit.BASE / "description"
+        old = json.loads((base / "join-audit.json").read_bytes())
+        new = json.loads((base / "join-audit-20261219.json").read_bytes())
+        deps = old["dependencies_sha256"].copy()
+        current = replay.sha256(Path(replay.__file__).with_name("track07_release.py"))
+        self.assertNotEqual(current, deps["track07_release.py"])
+        deps["track07_release.py"] = current
+        self.assertEqual(new, old | {"dependencies_sha256": deps})
+        self.assertEqual(replay.sha256(base / "join-audit-20261219.json"), replay.AUDIT)
+
+    def test_release_reader_drift_stops_before_source_access(self):
+        original = replay.sha256
+
+        def changed(path):
+            return "0" * 64 if path.name == "track07_release.py" else original(path)
+
+        with patch.object(replay, "sha256", side_effect=changed), patch.object(replay, "check_file") as read:
+            with self.assertRaisesRegex(ValueError, "support audit implementation changed"):
+                replay.run(Path("missing"), Path("missing"))
+            read.assert_not_called()
+
     def test_changed_terms_or_hash_prevent_even_regional_processing(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory).resolve()
@@ -108,7 +131,11 @@ class OverlapTests(unittest.TestCase):
 
     def test_compact_receipt_binds_original_output_hashes_and_overlap(self):
         root = Path(__file__).resolve().parents[1] / "conductor/verification/continuation-20261218"
-        receipt = json.loads((root / "description/health-irsd-overlap.json").read_bytes())
+        receipt = json.loads((root / "description/health-irsd-overlap-20261219.json").read_bytes())
+        baseline = json.loads((root / "description/health-irsd-overlap.json").read_bytes())
+        for key in baseline.keys() - {"receipt_sha256", "tool_sha256"}:
+            self.assertEqual(receipt[key], baseline[key], key)
+        self.assertEqual(receipt["receipt_sha256"]["description/join-audit-20261219.json"], replay.AUDIT)
         self.assertEqual(receipt["tool_sha256"], replay.sha256(Path(replay.__file__)))
         self.assertFalse(receipt["archived_terms_bytes_reproduced"])
         self.assertFalse(receipt["new_source_admission"])

@@ -10,7 +10,7 @@ from pathlib import Path
 import zipfile
 
 RECEIPT = (Path(__file__).resolve().parents[1] /
-           "conductor/verification/continuation-20261218/description/health-irsd-overlap.json")
+           "conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json")
 
 
 def checked(path, digest):
@@ -40,7 +40,7 @@ def selected(row, family):
 
 
 def verify(aihw, abs_root):
-    receipt = json.loads(checked(RECEIPT, "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4"))
+    receipt = json.loads(checked(RECEIPT, "513769a73725ae6e6cceb6f4b74fc14260c4837e99b4e61eb252fd0596d088b9"))
     checked(aihw / "copyright.html", receipt["copyright_sha256"])
     for scope in ("fnq", "national"):
         expected = receipt["scopes"][scope]
