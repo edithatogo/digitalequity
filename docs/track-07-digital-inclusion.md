@@ -44,7 +44,7 @@ public revisions. Download the two revisions separately with LFS objects
 materialized, then check them without a network connection.
 
 ```sh
-python -I -B tools/track07_release.py --abs ../abs-snapshot --adii ../adii-snapshot
+.venv/bin/python -I -B tools/track07_release.py --abs ../abs-snapshot --adii ../adii-snapshot
 ```
 
 The verifier uses every listed file. It decompresses national parts 01–10
@@ -62,7 +62,7 @@ Git. Live changes require a reviewed replacement lock. Acquisition is separate
 from replay. The parser reads data literals and never executes website code.
 
 ```sh
-python -I -B tools/adii_lga.py --offline --source-root ../adii-source \
+.venv/bin/python -I -B tools/adii_lga.py --offline --source-root ../adii-source \
   --scope fnq --out ../adii-fnq
 ```
 
@@ -71,7 +71,7 @@ before running Australia. Use fresh output directories for both runs.
 
 ```sh
 expected=$(sha256sum conductor/verification/continuation-20261218/sources/track07-adii-fnq.json | cut -d' ' -f1)
-python -I -B tools/adii_lga.py --offline --source-root ../adii-source \
+.venv/bin/python -I -B tools/adii_lga.py --offline --source-root ../adii-source \
   --scope national --out ../adii-national --regional-receipt ../adii-fnq/receipt.json \
   --expected-regional-sha256 "$expected"
 ```
@@ -82,7 +82,7 @@ and common source hashes. Compare the resulting
 with the release. [Review evidence](reviews/track-07-national-sources.md)
 records the independent comparisons.
 
-## Mobile sources awaiting verification
+## Mobile source verification
 
 The [public catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit) lists six audit categories,
 three map comparisons by audit year and eight carrier layers. It links to the
@@ -96,21 +96,25 @@ Use the [browser checker](https://huggingface.co/spaces/edithatogo/digitalequity
 without uploading it. Alternatively, keep the file outside Git and run
 
 ```sh
-python3 -I -B tools/mobile_audit.py --offline --csv ../audit.csv
+.venv/bin/python -I -B tools/mobile_audit.py --offline --september-2026 \
+  --csv ../audit.csv
 ```
 
-The checker reports SHA-256, byte count, column names and logical record
-count. Add `--expected-sha256 "$digest"` to compare an independent copy with
-a previously retained fingerprint. A matching digest alone cannot establish
-the source, licence or meaning of any column. The checker accepts UTF-8
-CSV up to 5 MB with distinct, simple column names. Investigate any rejected
-file against the publisher's schema before changing the parser.
+The September option rejects a different edition before parsing it.
+Omit the option only for a general inventory. The
+[verified file](../conductor/verification/continuation-20261218/sources/track07-september-structure.json)
+contains 7,180 records. A fresh departmental download matched the earlier
+copy. Dates in the file span 6 June 2024 to 30 May 2026. Neither feature
+ID nor tile and operator uniquely identifies a case. Batch and feature
+ID together were unique within these bytes.
 
-Chrome downloaded the file on 18 December. The file check ended before it
-returned an inventory. The department was asked to clarify the
-[release definitions](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments), observation dates, comparison
-model and [usage terms](https://www.infrastructure.gov.au/copyright). Verify the native road units
-and the six category definitions before any geographic comparison.
+The [release notes](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
+define a missing-coverage case in relation to a positive prediction.
+Some records instead report no operator claim. Keep that inconsistency
+visible. The geometry check covers syntax and ring closure only. Confirm
+the native road frame, category meanings, comparator and
+[usage terms](https://www.infrastructure.gov.au/copyright) before analysis.
+No coverage percentage can be derived from this case file alone.
 
 ### Distinguish coverage predictions from measurements
 

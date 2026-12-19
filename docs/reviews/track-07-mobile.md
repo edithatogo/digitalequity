@@ -67,3 +67,12 @@ A dated supplement preserves the earlier failed attempts. The offline
 checker exports only file identity and structure, and explicitly returns
 `analytical_admission: false`. The browser checker is matched to its
 published files. Routine verification needs no external data or live service.
+
+## File review supplement, 19 December 2026
+
+The [file qualification](../../conductor/verification/continuation-20261218/sources/track07-september-structure.json)
+resolves the outstanding byte identity and schema checks. Both copies
+yielded 7,180 logical records and all 14 fields. The feedback conflict
+and unconfirmed road denominator preclude a coverage estimate. Keep
+this source and the standard-compatible carrier model outside the
+analytical release. No publication or permissions changed.

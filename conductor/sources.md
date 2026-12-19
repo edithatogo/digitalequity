@@ -573,23 +573,22 @@ Primary source: [National Audit methodology fact sheet October 2025](https://www
 
 Primary source: [National Audit mobile coverage non-alignments, September 2026 download](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
 
-- **Access:** Official public CSV link verified; bytes not acquired
-- **Licence / terms:** Explicit CSV reuse terms need admission-time verification
-- **Cadence:** Monthly visualization updates; linked September 2026 CSV published 18 September 2026
-- **Native support:** Non-aligned road segments and operator feedback categories
-- **Limits:** Compares with January 2025 ACCC map reference; outage/development/coverage-not-found/feedback status cannot be converted into a measured telehealth failure.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+The 18 September 2026 release compares road testing with predicted
+handheld coverage. Its notes identify the ACCC Infrastructure RKR
+series last published in November 2025. Individual cases lack a confirmed
+comparator edition. The release does not establish outage or service rates.
 
 ## AUDIT_NONALIGNMENT_CSV — National Audit non-alignment CSV September 2026
 
 Primary source: [National Audit non-alignment CSV September 2026](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv)
 
-- **Access:** Official CSV downloaded through Chrome on 18 December 2026. File verification pending.
-- **Licence / terms:** Verification required before import/export
-- **Cadence:** September 2026 snapshot
-- **Native support:** Road-segment observations/categories; column schema unverified
-- **Limits:** Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+The original download and a second public retrieval matched. The
+[structure check](./verification/continuation-20261218/sources/track07-september-structure.json)
+verified 7,180 logical records and 14 fields. Field dates run from 6 June
+2024 through 30 May 2026. Their event meaning is unresolved. The case
+file lacks a complete survey denominator. Feedback and predicted coverage
+can disagree. Retain the file outside Git pending confirmation of source
+terms, road units, category meanings and the prediction edition.
 
 [Mobile review, 19 December](./verification/continuation-20261218/sources/track07-mobile-review.json) records the subsequent download, terms request
 and public [source catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit).

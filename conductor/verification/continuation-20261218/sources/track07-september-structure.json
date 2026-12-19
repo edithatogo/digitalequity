@@ -1,0 +1,128 @@
+{
+  "schema_version": "1.0.0",
+  "as_of": "2026-12-19",
+  "track": "TRACK-07-PR-3",
+  "earlier_report": {
+    "name": "track07-mobile-review.json",
+    "sha256": "2c212507eaa9824f508e72a9783e206c716fb99d7549b4d376489e03bc4d7f1d"
+  },
+  "status": "structure_verified_admission_blocked",
+  "source": {
+    "id": "AUDIT_NONALIGNMENT_CSV",
+    "provider": "Australian Government Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+    "attribution": "© Commonwealth of Australia",
+    "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+    "publication_date": "2026-09-18"
+  },
+  "documents": {
+    "release.html": {
+      "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
+      "bytes": 658612,
+      "sha256": "10c09023031659910bbd60feb57067daab0004782d73db663dd4d5e3af895f82"
+    },
+    "audit.html": {
+      "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage",
+      "bytes": 660855,
+      "sha256": "de0826ef1c32c110e48b4b7926b5d3f838f79548c9b1ef3d54d1dc063f8eb49f"
+    },
+    "copyright.html": {
+      "url": "https://www.infrastructure.gov.au/copyright",
+      "bytes": 657002,
+      "sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f"
+    },
+    "methods.pdf": {
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national-audit-of-mobile-coverage-methodology-fact-sheet-october2025.pdf",
+      "bytes": 939075,
+      "sha256": "c13d742111bed142a4080eb8191455651c689ac548e26ae8d1d62d2e8f3b51a1"
+    }
+  },
+  "acquisition": [
+    "Retained 18 December download",
+    "Fresh 19 December public HTTP/1.1 response. Status 200 and Content-Length 2573417. Independent SHA-256 match."
+  ],
+  "structural_result": {
+    "sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+    "bytes": 2573417,
+    "columns": [
+      "WKT",
+      "fid",
+      "Tile Id",
+      "MNO",
+      "State",
+      "LGA",
+      "Audit Data",
+      "MNO Predicted Coverage",
+      "MNO Feedback on non-alignment",
+      "Further Details",
+      "Year",
+      "Day",
+      "Month",
+      "Batch Item"
+    ],
+    "records": 7180,
+    "analytical_admission": false,
+    "field_date_range": [
+      "2024-06-06",
+      "2026-05-30"
+    ],
+    "batch_fid_unique": true,
+    "fid_unique": false,
+    "tile_operator_unique": false,
+    "feedback_prediction_conflict": true,
+    "analysis_rows": null,
+    "comparison_release": null,
+    "survey_denominator": null,
+    "raw_redistribution": false
+  },
+  "checks": {
+    "revision": "45de653553ab29393c4847af1fe5e382c7424ddb",
+    "inputs": {
+      "tools/mobile_audit.py": "48319dfbff45670faf993e7b541112b02868cc3fd2e4cec7056a12bc7362c34b",
+      "tests/test_mobile_audit.py": "c2d57fa47cee15c8e2d603a573f05a78d953aaff0376823610cce54efcb09596",
+      "tools/mobile-audit/audit.mjs": "022e33eb1c089f0daf33f8bddaf8ef0e7ac54cfd7029ef15c7f0d9e7dfab80ef"
+    },
+    "command": ".venv/bin/python -I -B tools/mobile_audit.py --offline --september-2026 --csv \"$CSV\"",
+    "runtime": "CPython 3.15.1",
+    "tests_passed": 11,
+    "independent_inventory": {
+      "runtime": "Node.js 26.15.0",
+      "matched_fields": [
+        "analytical_admission",
+        "bytes",
+        "columns",
+        "records",
+        "sha256"
+      ]
+    },
+    "second_reader": {
+      "polars": "2.2.0",
+      "verified": [
+        "sha256",
+        "bytes",
+        "columns",
+        "records",
+        "field_date_range",
+        "batch_fid_unique",
+        "fid_unique",
+        "tile_operator_unique",
+        "feedback_prediction_conflict"
+      ],
+      "sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c"
+    },
+    "independent_review": "Passed for file and field structure only. Independent parsers of the same object are not independent observations."
+  },
+  "limits": [
+    "This case file is not a full surveyed road frame. No all-road or population denominator, loss rate, outage or service result.",
+    "Field dates need a source definition. The combined batch and feature key is unique in this edition only. Multipolygon syntax and ring closure do not certify topology, CRS or a road segment identifier.",
+    "The published coverage-not-found definition assumes a positive prediction. Contradictory field combinations remain unresolved. No row was recoded or counted as a failure.",
+    "Release notes identify the ACCC Infrastructure RKR handheld series last published 12 November 2025. The October 2025 methodology names 31 January 2024 on page 14. The map changed again on 2 December 2026. Do not assign an edition to individual cases from these dates.",
+    "No file-specific grant was established for analytical use or redistribution. Keep the raw file external. Separately require a permitted, versioned carrier extract with mapped tiers and exclusions."
+  ],
+  "carrier": {
+    "id": "CARRIER_TIER_MAPS",
+    "admitted": false,
+    "instrument": "https://www.legislation.gov.au/F2026L00381/asmade/text",
+    "locator": "Section 8(6) and (7)",
+    "decision": "No applicant entitlement assumed. No carrier geometry acquired."
+  }
+}

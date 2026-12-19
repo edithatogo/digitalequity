@@ -116,8 +116,21 @@ Keep open pending the permitted full survey and compatible carrier tiers. No new
 - [x] Publish and check the public source catalogue and local browser checker at immutable Hub revisions.
 - [x] Bind SEIFA outputs to the regional and national execution receipts and check both release manifests.
 - [x] Add offline inventory checks and synthetic fixtures to the continuation profile in `f5c7e1715937`.
-- [!] Verify the audit file, resolve its permitted uses and validate both mobile sources before final review and archive.
+- [x] Bind the September CSV to two matching acquisitions and verify its field structure.
+- [!] Confirm permitted uses and validate both mobile sources before final review and archive.
 
 The [review](../../../docs/reviews/track-07-mobile.md) and
 [updated evidence](../../verification/continuation-20261218/sources/track07-mobile-review.json) supplement the earlier decisions.
 No mobile observations or model geometries were admitted. Both row counts remain unknown.
+
+### Structural review, 19 December 2026
+
+- [x] Check the two acquisitions, date fields, duplicate keys and ring
+  syntax. Independent review and 11 tests passed at `45de653`.
+- [x] Preserve the feedback and prediction conflict in the
+  [source receipt](../../verification/continuation-20261218/sources/track07-september-structure.json).
+  Both parsers matched the file inventory. A third reader verified the
+  structural findings.
+- [!] Track 07 PR-3 remains blocked on use terms, a verified road frame,
+  comparator definitions and permission for a compatible carrier model.
+  The 7,180 source records supply no analysis denominator.

@@ -47,10 +47,11 @@
     "TRACK-07-PR-3"
   ],
   "remaining_work": [
-    "Verify the downloaded September audit file and obtain specific use terms. Validate the comparison release, native observations and category semantics before admission.",
+    "Confirm file-specific use terms, road frame, date and category definitions, and the row-level prediction edition. Resolve contradictory prediction and feedback fields.",
     "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts."
   ],
   "verification_directory": "verification/continuation-20261218/sources/",
   "public_receipt": "verification/continuation-20261218/sources/track07-public-releases.json",
-  "remaining_source_gates": "verification/continuation-20261218/sources/track07-remaining-source-gates.json"
+  "remaining_source_gates": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
+  "structural_review": "verification/continuation-20261218/sources/track07-september-structure.json"
 }
