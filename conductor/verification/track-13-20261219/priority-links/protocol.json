@@ -1,0 +1,14 @@
+{
+  "question": "Do distinct month and directed link identifiers also separate collection points?",
+  "scope": "Screening only. Queensland TMR public 15-minute means, January 2022 through July 2023.",
+  "known_before_download": "Catalogue, field definitions and link dictionary including node and coordinate multiplicity inspected. No monthly time file inspected in this lane.",
+  "chronology": "Frozen before obtaining monthly files here, after historical collection. This is not a prospective calibration split.",
+  "timing": "Audit all 19 monthly files for time grid, width, positive, missing, unknown and duplicate support. Use interval ends. Do not estimate trip timing or impute missing cells.",
+  "first_month": "2023-05",
+  "gap_month": "2023-06",
+  "last_month": "2023-07",
+  "split": "After the April dictionary release, compare May with July, excluding June. Split all dictionary edges sorted by numeric origin then destination, alternating from index zero (first month) and one (last month).",
+  "stress_test": "Report reverse-direction and shared-endpoint overlap on the allocated and positive-support sets. Compare allocating whole weak components ordered by smallest node, alternating from index zero. Verify shared endpoints cannot cross component partitions.",
+  "stops": "An unresolved link, endpoint alias, overlapping collection site or missing support precludes a claim of spatial separation. Even disjoint IDs cannot establish path, cluster or journey independence.",
+  "decision": "No calibration, predictions, validation scores, routing model update, consent inference, personal data, or scientific acceptance. No geography transfer from these links."
+}
