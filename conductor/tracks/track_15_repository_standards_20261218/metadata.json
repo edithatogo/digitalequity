@@ -19,7 +19,7 @@
     "T00: maintenance and additional-platform qualification"
   ],
   "planned_pr_count": 5,
-  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026). User explicitly requested the repository-standards deterministic and automation harness/CI-CD in digitalequity on 18 December 2026. Owner requested cumulative automation in repository-standards and adoption here on 18 December 2026.",
+  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026). User explicitly requested the repository-standards deterministic and automation harness/CI-CD in digitalequity on 18 December 2026. Owner requested cumulative automation in repository-standards and adoption here on 18 December 2026.",
   "acceptance_criteria": [
     "No mutable third-party action references, Qodo, duplicate integrator or automated merge/security bypass.",
     "Existing contract and estimator CI continue to pass.",
@@ -42,5 +42,22 @@
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",
   "harness_delivery": "https://github.com/edithatogo/digitalequity/pull/41",
-  "maintenance_profile": "conductor/cycle.json"
+  "maintenance_profile": "conductor/cycle.json",
+  "codecov_path_correction": {
+    "status": "in_progress",
+    "parent_issue": "https://github.com/edithatogo/repository-standards/issues/3",
+    "work_package": "TRACK-15-PR-5",
+    "record": "./codecov-paths-20261218.md",
+    "observed_main": "a20c7cdd39c154da32a0b79d31ebf9937f4f0a78",
+    "observed_native_run": 50269273132,
+    "observed_processed_files": 38,
+    "observed_processed_paths_matching_git": 0,
+    "local_mapping_verified_files": 38,
+    "unchanged_path_controls": 4,
+    "configuration_validation": "Codecov stateless validator HTTP200 Valid",
+    "focused_automation_tests_passed": 59,
+    "native_measurement_workflows_thresholds_and_other_tracks_changed": false,
+    "hosted_receiving_acceptance": "pending",
+    "estate_acceptance_count_change": 0
+  }
 }

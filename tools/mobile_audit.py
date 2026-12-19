@@ -42,12 +42,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--csv", type=Path, required=True)
+    parser.add_argument("--expected-sha256", help="compare against an independently retained fingerprint")
     args = parser.parse_args()
     try:
         if args.csv.is_symlink() or not args.csv.is_file():
             raise ValueError("expected a regular local file")
         with args.csv.open("rb") as stream:
             result = inventory(stream.read(MAX_BYTES + 1))
+        if args.expected_sha256 is not None and result["sha256"] != args.expected_sha256:
+            raise ValueError("CSV differs from the separately retained SHA-256")
         print(json.dumps(result, indent=2))
     except (OSError, ValueError, csv.Error) as exc:
         parser.error(str(exc))

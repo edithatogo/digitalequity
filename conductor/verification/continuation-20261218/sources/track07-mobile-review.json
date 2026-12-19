@@ -1,0 +1,152 @@
+{
+  "schema_version": "1.0.0",
+  "verification_date": "2026-12-19",
+  "track": "TRACK-07-PR-3",
+  "status": "blocked",
+  "prior_evidence": "track07-remaining-source-gates.json",
+  "audit": {
+    "id": "AUDIT_NONALIGNMENT_CSV",
+    "provider": "Australian Government Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts",
+    "attribution": "© Commonwealth of Australia",
+    "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+    "publication_date": "2026-09-18",
+    "release_notes": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
+    "terms_url": "https://www.infrastructure.gov.au/copyright",
+    "chrome_download": "completed_on_2026-12-18",
+    "file_check": "interrupted_before_inventory_returned",
+    "source_sha256": null,
+    "source_bytes": null,
+    "source_rows": null,
+    "analysis_rows": null,
+    "observed_dates": null,
+    "comparison_release": null,
+    "rights": "Source-specific use, private storage and publication terms requested. No CC marking established for the file.",
+    "analytical_admission": false,
+    "raw_redistribution": false,
+    "usage_request_sent": "2026-12-18",
+    "independent_retrieval": [
+      {
+        "run": 50277894221,
+        "outcome": "HTTP/2 stream error"
+      },
+      {
+        "run": 50277956375,
+        "outcome": "HTTP/1.1 timeout without bytes"
+      }
+    ]
+  },
+  "carrier": {
+    "id": "CARRIER_TIER_MAPS",
+    "visualisation": "https://d1zckiwudrcznp.cloudfront.net/",
+    "standard": "https://www.legislation.gov.au/F2026L00381/asmade/text",
+    "access_section": "8(6)-(7)",
+    "access_route": "https://www.vodafone.com.au/network/coverage-checker",
+    "extract_request_sent": "2026-12-18",
+    "permitted_extract_received": false,
+    "analytical_admission": false,
+    "analysis_rows": null,
+    "historical_release": "https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026",
+    "legacy_map_reference_date": "2026-01-31",
+    "view": {
+      "observed": "2026-12-18",
+      "change_log_migration": "2026-12-02",
+      "latest_displayed_map_update": "2026-07",
+      "series_by_audit_year": {
+        "1": "ACCC RKR 2025",
+        "2": "ACMA standard 2026",
+        "3": "ACMA standard 2026"
+      },
+      "applies_to_september_csv": null,
+      "tiers": [
+        "good",
+        "moderate",
+        "basic",
+        "no_coverage"
+      ],
+      "technologies": {
+        "Telstra": [
+          "4G",
+          "5G NSA",
+          "5G SA"
+        ],
+        "Optus": [
+          "4G",
+          "5G NSA",
+          "5G SA"
+        ],
+        "TPG": [
+          "4G",
+          "5G combined"
+        ]
+      }
+    }
+  },
+  "publication": {
+    "raw_audit_included": false,
+    "carrier_geometry_included": false,
+    "visibility": "public",
+    "evidence": "Exact text read back at immutable Hub revisions, excluding platform defaults.",
+    "space": {
+      "url": "https://huggingface.co/spaces/edithatogo/digitalequity-mobile-audit",
+      "revision": "fba31d5f90d0def13b6bb6e19f5d28e3a3ac49df",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 992,
+          "git_blob": "4d774457401cc9fa07594b897f768dc7ea397e10"
+        },
+        {
+          "path": "audit.mjs",
+          "bytes": 2092,
+          "git_blob": "2baf958e04d68eb30d0690225a6c7d5bc60bb6d1"
+        },
+        {
+          "path": "index.html",
+          "bytes": 3442,
+          "git_blob": "18946567978289495ca18a6111ca5bbee7306091"
+        },
+        {
+          "path": "page.mjs",
+          "bytes": 894,
+          "git_blob": "cbfae47a858836cee1cc16f52c11e88a3cb65c68"
+        }
+      ]
+    },
+    "dataset": {
+      "url": "https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit",
+      "revision": "67659e0029fd38236da5e29768b8e2482d48d69b",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3139,
+          "git_blob": "2db45e4fa01b704bb9ffe489879265a7db27ef9e"
+        },
+        {
+          "path": "audit_categories.jsonl",
+          "bytes": 2342,
+          "git_blob": "0f7167a964a847dd5786bc2f90d452d7b3e01418"
+        },
+        {
+          "path": "carrier_layers.jsonl",
+          "bytes": 1385,
+          "git_blob": "df3f395c516a7d1d71159f17f64713e47f51895a"
+        },
+        {
+          "path": "map_comparators.jsonl",
+          "bytes": 541,
+          "git_blob": "f74eb443f4573c9e5cfae5d1a0840172f6757e76"
+        },
+        {
+          "path": "source.json",
+          "bytes": 1331,
+          "git_blob": "9eda8b2ce23cee83def8bb0dedd5c179c436a027"
+        }
+      ],
+      "metadata_counts": {
+        "audit_categories": 6,
+        "map_comparators": 3,
+        "carrier_layers": 8
+      }
+    }
+  }
+}

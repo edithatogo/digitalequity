@@ -1,0 +1,4 @@
+# The isolated uploader has no Git checkout. Codecov's default CI path mapping
+# leaves this extra prefix on the measured Rust files; map it to the Git root.
+fixes:
+  - "^digitalequity/::"
