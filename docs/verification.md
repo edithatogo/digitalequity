@@ -2,9 +2,9 @@
 
 `make verify` runs the explicit software checks used by GitHub Actions and writes
 fresh evidence outside the checkout. The harness follows the
-[central conformance standard](https://github.com/edithatogo/repository-standards/blob/3721c1809d832e05bf3eef9d36bcc07aed810a6f/docs/continuous-conformance-standard.md)
+[central conformance standard](https://github.com/edithatogo/repository-standards/blob/7a8c7d57db5d079b302b16fcaae9afb510479202/docs/continuous-conformance-standard.md)
 and uses its unchanged
-[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/3721c1809d832e05bf3eef9d36bcc07aed810a6f/schemas/verification-receipt.schema.json).
+[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/7a8c7d57db5d079b302b16fcaae9afb510479202/schemas/verification-receipt.schema.json).
 The repository-specific driver preserves the existing scientific software test
 inventory, Rust pin and offline Cargo commands.
 
@@ -136,7 +136,7 @@ has a separate MDB Tools dependency and does not require a GIS library.
 The producer pin and schema digest are in
 [`.github/repository-standards.json`](../.github/repository-standards.json).
 Review the received producer revision and use its
-[profile generator](https://github.com/edithatogo/repository-standards/blob/3721c1809d832e05bf3eef9d36bcc07aed810a6f/docs/cumulative-maintenance.md)
+[profile generator](https://github.com/edithatogo/repository-standards/blob/7a8c7d57db5d079b302b16fcaae9afb510479202/docs/cumulative-maintenance.md)
 to render both managed callers. Update the Rust audit and collector pins,
 manifest, documentation and reviewed hashes in `tools/check_maintenance_contract.py`
 together. Hash each generated file with SHA-256 after replacing the exact
