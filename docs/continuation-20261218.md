@@ -155,7 +155,7 @@ acceptance dependencies:
 
 | Track | Evidence and remaining requirements |
 | --- | --- |
-| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. The [mobile audit](../conductor/verification/continuation-20261218/sources/track07-mobile-audit-support.json) still needs the exact CSV, its survey denominator and carrier rights. |
+| **07 – Sources/geography** | Native population crosswalks and 2024 LGA estimates published. Keep the SEIFA residual separate. [Mobile source review](reviews/track-07-mobile.md) records the downloaded audit and pending carrier extract. Both still need admission. |
 | **08 – Intervention history** | [The Cape Tribulation lead](../conductor/verification/track-08-20261218/cape-tribulation-challenge.json) resolves operator identity only. [Timing across 136 site-years](../conductor/verification/track-08-20261218/intervention-windows.json) yielded 72 with first service established before the year, 12 only by year-end and 52 unresolved. Seek actual onsets, controls, histories and permitted outage records. |
 | **09 – Health atlas** | [26 Queensland Medicare urgent-care records](../conductor/verification/track-09-20261218/medicare-ucc.json) matched the national layer. Service capacity remains unknown. Add independently qualified GP, pharmacy, urgent-care and workforce inventories with currency, capability and completeness; admit further outcomes and genuine modality cross-tabs where available. |
 | **10 – Descriptive equity** | [Verified 1,317 of 1,360 pairs](../conductor/verification/continuation-20261218/description/health-irsd-overlap.json). All eight unsupported IRSD cells lacked health values. No compatible SA3 digital exposure was available. |

@@ -41,7 +41,7 @@ class ContinuationContractTests(unittest.TestCase):
         inputs = [path for check in checks for path in check.inputs]
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
-                      "track07_release", "medicare_ucc", "health_irsd_overlap", "study_calendar",
+                      "track07_release", "mobile_audit", "medicare_ucc", "health_irsd_overlap", "study_calendar",
                       "jasper_water", "calibration_protocol", "intervention_windows", "mobile_audit_support",
                       "publication_readiness", "equity_join_audit", "continuation_registry"):
             with self.subTest(suite=suite):

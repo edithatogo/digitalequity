@@ -107,3 +107,17 @@ Four mixed-release cases reproduced the error before the fix. All five tests in 
 The [ACCC 2026 report](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026) describes the 31 January inventory, before the 30 June mapping change. It cannot establish coverage under the later standard. The [audit route plans](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage) and [non-alignment cases](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments) provide neither the complete observed frame nor an all-road denominator.
 
 Keep open pending the permitted full survey and compatible carrier tiers. No new source or rights admitted.
+
+## Review fixes and mobile sources, 19 December 2026
+
+- [x] Download the original audit CSV in Chrome. Record incomplete file verification separately.
+- [x] Request the release definitions and terms, and a no-cost standard-compatible carrier extract.
+- [x] Record the map change date and distinguish the displayed models from the September comparator.
+- [x] Publish and check the public source catalogue and local browser checker at immutable Hub revisions.
+- [x] Bind SEIFA outputs to the regional and national execution receipts and check both release manifests.
+- [x] Add offline inventory checks and synthetic fixtures to the continuation profile in `f5c7e1715937`.
+- [!] Verify the audit file, resolve its permitted uses and validate both mobile sources before final review and archive.
+
+The [review](../../../docs/reviews/track-07-mobile.md) and
+[updated evidence](../../verification/continuation-20261218/sources/track07-mobile-review.json) supplement the earlier decisions.
+No mobile observations or model geometries were admitted. Both row counts remain unknown.

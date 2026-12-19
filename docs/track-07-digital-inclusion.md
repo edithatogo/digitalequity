@@ -82,20 +82,53 @@ and common source hashes. Compare the resulting
 with the release. [Review evidence](reviews/track-07-national-sources.md)
 records the independent comparisons.
 
-## Missing mobile evidence
+## Mobile sources awaiting verification
 
-The [September audit](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
-lists a CSV. Retrieval did not supply an admissible file, and the
-[department's terms](https://www.infrastructure.gov.au/copyright) require
-checking the individual resource. Obtain the file and applicable terms,
-verify the release, observation dates, method and spatial support, then
-map its native categories before any comparison.
+The [public catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit) lists six audit categories,
+three map comparisons by audit year and eight carrier layers. It links to the
+[September CSV](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv) hosted by the department.
+The catalogue contains descriptions only. Both analysis row counts remain
+unknown and the published ABS and ADII tables are unchanged.
 
-The [ACCC 2026 report](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026)
-dates the historical maps to 31 January, before the new standard. A
-[provider access route](https://www.vodafone.com.au/network/coverage-checker)
-exists. A permitted extract still needs a reference date, model, footprint,
-radio technology and documented standard tiers. No request was sent.
+### Verify a download
 
-[The outstanding inputs](../conductor/verification/continuation-20261218/sources/track07-remaining-source-gates.json)
-have unknown row counts. Neither input contributes to the published tables.
+Use the [browser checker](https://huggingface.co/spaces/edithatogo/digitalequity-mobile-audit) to inspect a local copy
+without uploading it. Alternatively, keep the file outside Git and run
+
+```sh
+python3 -I -B tools/mobile_audit.py --offline --csv ../audit.csv
+```
+
+The checker reports SHA-256, byte count, column names and logical record
+count. Add `--expected-sha256 "$digest"` to compare an independent copy with
+a previously retained fingerprint. A matching digest alone cannot establish
+the source, licence or meaning of any column. The checker accepts UTF-8
+CSV up to 5 MB with distinct, simple column names. Investigate any rejected
+file against the publisher's schema before changing the parser.
+
+Chrome downloaded the file on 18 December. The file check ended before it
+returned an inventory. The department was asked to clarify the
+[release definitions](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments), observation dates, comparison
+model and [usage terms](https://www.infrastructure.gov.au/copyright). Verify the native road units
+and the six category definitions before any geographic comparison.
+
+### Distinguish coverage predictions from measurements
+
+In the [audit map](https://d1zckiwudrcznp.cloudfront.net/), open **Info on map and methodology**
+and select **MNO**. On 18 December the map listed the 2025 ACCC series for
+year 1 and the 2026 ACMA standard series for years 2 and 3. The change log
+dates the switch to 2 December, after the September CSV release. Keep its
+comparison model unknown pending confirmation. The
+[ACCC historical series](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026) is dated
+31 January 2026 and cannot establish a provider's later standard tiers.
+
+A no-cost extract was requested through the [provider](https://www.vodafone.com.au/network/coverage-checker).
+Check access under [section 8](https://www.legislation.gov.au/F2026L00381/asmade/text) and confirm the model,
+date, network footprint, technology, mode, tiers, spatial coverage and
+permitted uses before importing geometry. Keep TPG's combined 5G layer
+distinct from separately reported standalone and non-standalone layers.
+Validate FNQ first and then Australia. Preserve missing coverage separately
+from a provider's explicit no-coverage tier.
+
+See the [review](reviews/track-07-mobile.md) and [source record](../conductor/verification/continuation-20261218/sources/track07-mobile-review.json)
+for the two requests, attempted retrievals and verified Hub revisions.

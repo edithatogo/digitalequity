@@ -26,7 +26,7 @@ Ten historical tracks and 37 bounded implementation slices remain complete and a
 
 Tracks 10 and 14 completed descriptive analysis and disclosure preparation. Seven tracks retain unmet evidence or operating requirements. Track 11 may estimate effects only when its evidence gates pass.
 
-- [!] **TRACK-07 — National source acquisition and geography support** — [specification and plan](./tracks/track_07_national_sources_20261218/index.md). [Public releases verified](../docs/track-07-digital-inclusion.md). Mobile audit and carrier inputs remain blocked.
+- [!] **TRACK-07 — National source acquisition and geography support** — [specification and plan](./tracks/track_07_national_sources_20261218/index.md). [Public releases verified](../docs/track-07-digital-inclusion.md). [Mobile review](../docs/reviews/track-07-mobile.md) documents the pending audit checks and requested carrier extract.
 - [~] **TRACK-08 — Telecom intervention histories and operational evidence** — [specification and plan](./tracks/track_08_intervention_history_20261218/index.md). Inventory-bound timing contract reviewed; source and outage acceptance remain open.
 - [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** — [specification and plan](./tracks/track_09_health_atlas_20261218/index.md). Regional and national descriptions accepted; facility/workforce source admission blocked.
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** — [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).

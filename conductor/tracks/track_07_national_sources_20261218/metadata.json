@@ -4,7 +4,8 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
+  "mobile_review": "verification/continuation-20261218/sources/track07-mobile-review.json",
   "description": "National source acquisition and geography support",
   "repositories": [
     "."
@@ -46,7 +47,7 @@
     "TRACK-07-PR-3"
   ],
   "remaining_work": [
-    "Obtain the September 2026 non-alignment CSV and specific use terms. Validate native observations and category semantics before admission.",
+    "Verify the downloaded September audit file and obtain specific use terms. Validate the comparison release, native observations and category semantics before admission.",
     "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts."
   ],
   "verification_directory": "verification/continuation-20261218/sources/",

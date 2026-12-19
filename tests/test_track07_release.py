@@ -49,6 +49,30 @@ class ReleaseTests(unittest.TestCase):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 release.inventory("abs", data)
 
+    def test_seifa_profiles_must_match_original_accepted_outputs(self):
+        for scope in ("fnq", "national"):
+            for key, bad in (("sha256", "a" * 64), ("bytes", 1)):
+                data = copy.deepcopy(self.rows["abs"])
+                entry = next(f for f in data["files"]
+                             if f["path"] == f"seifa/{scope}/seifa_profiles.csv")
+                entry[key] = bad
+                with self.subTest(scope=scope, key=key), self.assertRaisesRegex(ValueError, "SEIFA"):
+                    release.inventory("abs", data)
+
+    def test_manifest_excludes_no_payload_and_cannot_mix_sources(self):
+        for kind in ("abs", "adii"):
+            data = self.rows[kind]
+            files = release.inventory(kind, data)
+            rows = [{k: item[k] for k in ("path", "bytes", "sha256")}
+                    for name, item in files.items() if name != "manifest.json"]
+            good = dict(dataset=data["repository"], license=data["license"].upper(), files=rows)
+            release.check_manifest(good, data, files)
+            for bad in (dict(good, dataset="other"), dict(good, license="other"),
+                        dict(good, files=rows[1:]), dict(good, files=rows + rows[:1]),
+                        dict(good, files=[dict(rows[0], sha256="a"*64), *rows[1:]])):
+                with self.subTest(kind=kind), self.assertRaises(ValueError):
+                    release.check_manifest(bad, data, files)
+
     def test_paths_stay_in_snapshot(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

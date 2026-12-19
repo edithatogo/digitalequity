@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Australian mobile coverage audit | September 2026</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; background:#f2f6f5; color:#183036; font:17px/1.52 system-ui,sans-serif }
+    main { max-width:780px; margin:0 auto; padding:36px 22px }
+    header { border-top:5px solid #006956; padding-top:15px; font-size:.8rem; letter-spacing:.12em; font-weight:700; color:#006052 }
+    h1 { font-size:clamp(2rem,5vw,2.9rem); line-height:1.08; margin:.6em 0 .3em }
+    h2 { font-size:1.25rem; margin:0 0 12px }
+    a { color:#005c59; text-underline-offset:3px }
+    .download, input::file-selector-button { display:inline-block; border:none; background:#005f53; color:white; padding:11px 17px; border-radius:6px; font-weight:600; text-decoration:none; cursor:pointer }
+    .download:hover,input::file-selector-button:hover { background:#123642 }
+    section { margin:26px 0; background:white; padding:24px; border-radius:10px; border:1px solid #c8d6d3 }
+    input { max-width:100%; font-size:1rem }
+    input::file-selector-button { margin-right:12px }
+    p { margin:12px 0 18px }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:14px }
+    footer,#status { font-size:.94rem; color:#38575c }
+    :focus-visible { outline:3px solid #b54b02; outline-offset:5px }
+  </style>
+  <script type="module" src="./page.mjs"></script>
+</head>
+<body><main>
+  <header>DIGITAL EQUITY &nbsp; / &nbsp; AUSTRALIA &nbsp; / &nbsp; SEPTEMBER 2026</header>
+  <h1>Mobile coverage audit</h1>
+  <p>Explore where road tests and mobile network predictions differ. The Department of Infrastructure lists the September non-alignment file as 2.45 MB.</p>
+  <a class="download" href="https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv" target="_blank" rel="noopener noreferrer">Download the official CSV ↗</a>
+  <section>
+    <h2><label for="source">Check a downloaded copy</label></h2>
+    <p>Choose the CSV to calculate its SHA-256 fingerprint and check its structure. Your browser reads the file locally. No rows are sent to a server.</p>
+    <input type="file" id="source" accept=".csv,text/csv">
+    <div aria-live="polite"><p id="status">Choose a file to begin.</p><pre id="result"></pre></div>
+  </section>
+  <h2>What the file can tell you</h2>
+  <p>The file lists discrepancies. Estimating a failure rate requires the full surveyed road network. A planned outage, an unexplained difference and confirmed absence of service have different meanings.</p>
+  <footer>Source © Commonwealth of Australia. <a href="https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments" target="_blank" rel="noopener">Release notes</a> · <a href="https://www.infrastructure.gov.au/copyright" target="_blank" rel="noopener">Terms of use</a> · <a href="https://d1zckiwudrcznp.cloudfront.net/" target="_blank" rel="noopener">Audit map</a></footer>
+</main></body>
+</html>
