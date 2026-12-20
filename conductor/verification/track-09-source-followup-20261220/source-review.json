@@ -38,7 +38,8 @@
         "appointment capacity",
         "unique national patients"
       ],
-      "acquisition": "Current workbook links unresolved; archived binary acquisition failed; no workbook originals retained."
+      "acquisition": "Current workbook links unresolved; archived binary acquisition failed; no workbook originals retained.",
+      "client_definitions": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/technical-notes"
     },
     {
       "candidate": "QAIHC membership",
@@ -69,8 +70,8 @@
       "candidate": "GA HealthDirect legacy service",
       "url": "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer",
       "status": "already_registered_deprecated",
-      "decommissioning_notice_date": "2026-11-30",
-      "reason": "Reuse the existing deprecated-source record; no new adapter or current-availability claim."
+      "reason": "Reuse the existing deprecated-source record; no new adapter or current-availability claim.",
+      "scheduled_decommissioning_date": "2026-11-30"
     }
   ],
   "historical_locators": {

@@ -11,10 +11,11 @@
       "captured_bytes": 1274605,
       "sha256": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d",
       "pinpoints": [
-        "PDF page 5: GP enumeration and workload definitions",
-        "PDF page 7: source differences and main-job geography",
-        "PDF pages 24-25: weekly survey-based FTE",
-        "PDF page 30: geography comparison"
+        "Printed PDF page 5: GP enumeration and workload definitions",
+        "Printed PDF page 7: source differences and main-job geography",
+        "Printed PDF page 24: claims-based GP FTE, 40 hours per week over 46 weeks",
+        "Printed PDF page 25: NHWDS survey FTE, reported weekly hours divided by 40",
+        "Printed PDF page 29: Table 3 MBS versus NHWDS geography comparison"
       ],
       "findings": [
         "Main-job-area NHWDS GP counts identify employment during the survey reference week, with main-job location first and practice then residence as fallbacks.",
@@ -105,7 +106,8 @@
       "sha256": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd",
       "findings": [
         "Captured digest exactly matches existing Track09 mortality source lock.",
-        "Health workforce pages 136-137 describe 15 published groups, overlapping professions, 2023 NHWDS and 30 June 2023 ERP. These notes do not identify a workplace-versus-residence field or FTE.",
+        "The workforce section on printed pages 136-137 describes 15 published groups, overlapping professions, 2023 NHWDS and 30 June 2023 ERP. It does not name the underlying NHWDS location field or publish FTE.",
+        "The general introduction on printed page v describes atlas geography as usual residence. Retain that general statement and require workforce-specific field confirmation before interpreting these counts as workplace supply.",
         "No new explanation of fractional mortality numbers found; retain existing interpretation hold."
       ]
     },

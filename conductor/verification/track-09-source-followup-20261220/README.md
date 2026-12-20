@@ -16,7 +16,7 @@ index and metadata files. Open PRs #67 and #70 were checked for overlap.
 The existing integrator retains the shared source registers, work packages,
 verification entry points, maintenance and mortality guide.
 
-## Qualified source findings
+## Source findings and limits
 
 ### Aboriginal Community Controlled Health Services
 
@@ -32,9 +32,11 @@ the source's combined workforce metric.
 
 The [quality statement][quality] assigns jurisdiction/remoteness by the
 organisation's main-site physical address. Public aggregates cannot allocate
-staff to every outlet. Organisation-level clients may duplicate people
-across organisations; contacts and episodes are different measures.
-Collected site information is not a publicly released premises inventory.
+staff to every outlet. [Client definitions][clients] allow duplication
+between organisations; contacts and episodes are different measures.
+The [collection's data availability statement][collection] confirms that
+unit records are unavailable; collected site information is not a public
+premises inventory.
 
 [Participation and exclusions][interpretation] vary by measure and period.
 Keep primary-care and maternal-and-child-health-only organisations separate.
@@ -94,7 +96,7 @@ another release only after proving the definitions are linked.
 | HealthInfoNet directory | Service discovery | Primary rights, premises, currency and completeness unqualified |
 | Medicare ACCHS directions | Administrative billing authority | No complete operating-site inventory |
 | Queensland pharmacy register | Licences and listed premises | Dates, transfers, closures, completeness and rights require qualification |
-| GA HealthDirect legacy | Historical directory | Already deprecated; decommissioning notice dated 30 November 2026 |
+| GA HealthDirect legacy | Historical directory | Already deprecated; notice specifies decommissioning on 30 November 2026 |
 
 Exact primary and terms URLs are in
 [source-review.json](./source-review.json). No register rows were imported.
@@ -155,6 +157,8 @@ Track 11 receiving. Reconsider archival only after those gates pass.
 [workforce]: https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/osr-staff-fte
 [organisations]: https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/osr-organisations
 [interpretation]: https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/technical-notes/interpreting-osr-data
+[clients]: https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/technical-notes
+[collection]: https://www.aihw.gov.au/about-our-data/our-data-collections/online-services-report-osr
 [data]: https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/data
 [rights]: https://www.aihw.gov.au/copyright
 [hospital]: https://www.aihw.gov.au/hospitals/topics/hospital-resources/workforce
