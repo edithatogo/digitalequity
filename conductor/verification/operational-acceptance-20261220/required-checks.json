@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "observed_date": "2026-12-20",
+  "repository": "edithatogo/digitalequity",
+  "observation": "Authenticated GitHub connector GET of the native ruleset after Browser creation.",
+  "endpoint": "https://api.github.com/repos/edithatogo/digitalequity/rulesets/30015852",
+  "ruleset": {
+    "id": 30015852,
+    "name": "Digital Equity main acceptance",
+    "target": "branch",
+    "source_type": "Repository",
+    "source": "edithatogo/digitalequity",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/main"
+        ]
+      }
+    },
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "required_reviewers": [],
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": true,
+          "require_extra_approval_for_unattributed_changes": true,
+          "allowed_merge_methods": [
+            "merge",
+            "squash",
+            "rebase"
+          ]
+        }
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "contracts",
+              "integration_id": 15368
+            },
+            {
+              "context": "continuation-contracts",
+              "integration_id": 15368
+            },
+            {
+              "context": "estimator",
+              "integration_id": 15368
+            },
+            {
+              "context": "source-contract",
+              "integration_id": 15368
+            },
+            {
+              "context": "rust-advisory / advisory-audit",
+              "integration_id": 15368
+            },
+            {
+              "context": "policy",
+              "integration_id": 15368
+            },
+            {
+              "context": "lock-inventory",
+              "integration_id": 15368
+            },
+            {
+              "context": "privacy",
+              "integration_id": 15368
+            },
+            {
+              "context": "coverage",
+              "integration_id": 15368
+            },
+            {
+              "context": "mutation",
+              "integration_id": 15368
+            },
+            {
+              "context": "evidence",
+              "integration_id": 15368
+            }
+          ]
+        }
+      }
+    ],
+    "node_id": "RRS_lACqUmVwb3NpdG9yec5ZPBlszgHKAWw",
+    "created_at": "2026-12-20T12:30:42.452+11:00",
+    "updated_at": "2026-12-20T12:30:42.520+11:00",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "_links": {
+      "self": {
+        "href": "https://api.github.com/repos/edithatogo/digitalequity/rulesets/30015852"
+      },
+      "html": {
+        "href": "https://github.com/edithatogo/digitalequity/rules/30015852"
+      }
+    }
+  },
+  "required_checks_configured": true,
+  "natural_schedule_observed": false,
+  "controller_activated": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "scope": "Native active main-branch configuration and no-bypass readback. A negative merge canary was not performed; normal protected reception and natural schedule evidence remain separate."
+}

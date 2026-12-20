@@ -1,0 +1,158 @@
+"""Functional boundaries for explicit native profiles; no native-engine mocks."""
+from __future__ import annotations
+
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+import io
+import tarfile
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+import bootstrap_native_qualification as BOOTSTRAP
+import qualify_platform_boundary as PLATFORM
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location("qualify_native_suite", ROOT / "tools/qualify_native_suite.py")
+SUITE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = SUITE
+SPEC.loader.exec_module(SUITE)
+
+
+class NativeSuiteTests(unittest.TestCase):
+    def test_cached_download_must_match_reviewed_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "osrm.tar.gz").write_bytes(b"not the reviewed OSRM archive")
+            with self.assertRaisesRegex(ValueError, "archive checksum mismatch"):
+                BOOTSTRAP.acquire("osrm.tar.gz", root, None)
+
+    def test_archive_links_cannot_become_executables(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / "fixture.tar"
+            with tarfile.open(archive, "w") as stream:
+                data = tarfile.TarInfo("tool")
+                data.type = tarfile.SYMTYPE
+                data.linkname = "/outside/tool"
+                stream.addfile(data)
+                regular = tarfile.TarInfo("regular")
+                regular.size = 4
+                stream.addfile(regular, io.BytesIO(b"data"))
+            with self.assertRaisesRegex(ValueError, "regular native archive member"):
+                BOOTSTRAP.extract_member(archive, "tool", root / "rejected")
+            self.assertFalse((root / "rejected").exists())
+            BOOTSTRAP.extract_member(archive, "regular", root / "accepted")
+            self.assertEqual((root / "accepted").read_bytes(), b"data")
+
+    def test_platform_error_must_be_explicit_refusal_not_any_failure(self):
+        error = json.dumps({"status": "failed", "error": PLATFORM.REFUSAL})
+        PLATFORM.require_refusal(subprocess.CompletedProcess([], 1, "", error))
+        for status, stdout, stderr in [(0, "", error), (2, "", error),
+                                       (-11, "", error), (1, "partial output", error),
+                                       (1, "", '{"status":"failed","error":"missing input"}')]:
+            with self.subTest(status=status, stdout=stdout, stderr=stderr):
+                with self.assertRaises(ValueError):
+                    PLATFORM.require_refusal(subprocess.CompletedProcess([], status, stdout, stderr))
+
+    def test_native_workflow_is_scoped_read_only_and_uses_standard_runners(self):
+        import yaml
+        workflow = yaml.safe_load((ROOT / ".github/workflows/native-qualification.yml").read_text())
+        events = workflow.get("on", workflow.get(True))
+        self.assertEqual(set(events), {"workflow_dispatch", "pull_request"})
+        self.assertIsNone(events["workflow_dispatch"])
+        self.assertEqual(events["pull_request"], {"paths": ["src/**", "Cargo.toml", "Cargo.lock",
+            "rust-toolchain.toml", "tools/qualify_platform_boundary.py", ".github/workflows/native-qualification.yml"]})
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertEqual(set(workflow["jobs"]), {"build", "linux", "platform-boundary"})
+        self.assertEqual(workflow["jobs"]["build"]["runs-on"], "ubuntu-24.04")
+        self.assertIn("github.event_name == 'workflow_dispatch'", workflow["jobs"]["build"]["if"])
+        native = workflow["jobs"]["linux"]
+        self.assertEqual(native["runs-on"], "ubuntu-24.04")
+        self.assertEqual(native["needs"], "build")
+        self.assertEqual(native["strategy"]["matrix"]["profile"], list(SUITE.PROFILES))
+        self.assertIn("@sha256:", native["container"]["image"])
+        platforms = workflow["jobs"]["platform-boundary"]["strategy"]["matrix"]["runner"]
+        self.assertEqual(platforms, ["macos-15-intel", "windows-2025"])
+        for job in workflow["jobs"].values():
+            self.assertNotIn("permissions", job)
+            self.assertNotIn("continue-on-error", job)
+            for step in job["steps"]:
+                self.assertNotIn("continue-on-error", step)
+                if step.get("uses", "").startswith("actions/checkout@"):
+                    self.assertIs(step["with"]["persist-credentials"], False)
+
+    def test_explicit_profiles_have_real_producer_dependencies(self):
+        expected = {
+            "routing": ["routing"],
+            "care": ["care-import", "care-origins", "care-access", "care-report", "medallion"],
+            "corridor": ["corridor-import", "corridor-analysis", "corridor-report", "medallion"],
+            "disaster": ["hazard-import", "disaster-analysis", "disaster-report", "medallion"],
+            "indoor": ["indoor-import", "indoor-analysis", "indoor-report-preparation", "indoor-report", "medallion"],
+            "outcomes": ["outcomes-import", "outcomes-analysis", "outcomes-report", "medallion"],
+        }
+        for name, names in expected.items():
+            with self.subTest(profile=name):
+                steps = SUITE.plan(name, Path("/qualification"), "/dhe", "/runtime.json", "a" * 40, "b" * 64)
+                self.assertEqual([step.name for step in steps], names)
+                self.assertEqual(len({step.receipt for step in steps}), len(steps))
+                if name != "routing":
+                    self.assertEqual(steps[-1].script, "tests/qualify_medallion_producers.py")
+                    self.assertIn("--manifest", steps[-1].arguments)
+                    self.assertIn("--source-root", steps[-1].arguments)
+                self.assertFalse(any("--public-job" in step.arguments for step in steps))
+        with self.assertRaisesRegex(ValueError, "Unknown native profile"):
+            SUITE.plan("all-discovered-tests", Path("/q"), "/dhe", "/r", "a", "b")
+
+    def test_preparation_cannot_be_counted_as_native_execution(self):
+        steps = SUITE.plan("indoor", Path("/q"), "/dhe", "/r", "a", "b")
+        preparation = next(step for step in steps if "preparation" in step.name)
+        self.assertEqual(preparation.evidence_class, "fixture_preparation_only")
+        self.assertEqual(preparation.expected_status, "ready_for_native_p4_qualification")
+        self.assertIn("--synthetic-only", preparation.arguments)
+        report = next(step for step in steps if step.name == "indoor-report")
+        self.assertIn(str(preparation.receipt), report.arguments)
+        self.assertIn("--execute", report.arguments)
+
+    def test_zero_exit_without_passing_receipt_does_not_qualify(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "receipt.json"
+            step = SUITE.Step("sample", "sample.py", (), path)
+            with self.assertRaises(FileNotFoundError):
+                SUITE.verify_step(step, 0)
+            path.write_text(json.dumps({"status": "failed"}))
+            with self.assertRaisesRegex(RuntimeError, "required receipt"):
+                SUITE.verify_step(step, 0)
+            path.write_text(json.dumps({"status": "passed"}))
+            with self.assertRaisesRegex(RuntimeError, "driver exited 1"):
+                SUITE.verify_step(step, 1)
+            self.assertEqual(SUITE.verify_step(step, 0)["status"], "passed")
+
+    def test_outputs_are_external_to_git(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            repo = root / "source"
+            repo.mkdir()
+            (repo / ".git").write_text("gitdir: elsewhere\n")
+            with self.assertRaisesRegex(ValueError, "outside Git"):
+                SUITE.outside_git(repo / "nested" / "results")
+            self.assertEqual(SUITE.outside_git(root / "evidence"), root / "evidence")
+
+    def test_isolated_loader_allows_only_explicit_project_siblings(self):
+        with tempfile.TemporaryDirectory() as directory:
+            tests = Path(directory) / "tests"
+            tests.mkdir()
+            (tests / "fixture_dependency.py").write_text("ANSWER = 42\n")
+            script = tests / "driver.py"
+            script.write_text("import sys\nfrom fixture_dependency import ANSWER\nfrom tests.fixture_dependency import ANSWER as NAMESPACE\nassert sys.flags.isolated\nassert ANSWER == NAMESPACE == 42\nprint(sys.argv[1])\n")
+            process = subprocess.run([sys.executable, "-I", "-B", "-c", SUITE.DRIVER_RUNNER,
+                                      str(script), "actual-driver-argument"], capture_output=True, text=True)
+            self.assertEqual(process.returncode, 0, process.stderr)
+            self.assertEqual(process.stdout.strip(), "actual-driver-argument")
+
+
+if __name__ == "__main__":
+    unittest.main()

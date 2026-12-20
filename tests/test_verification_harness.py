@@ -187,6 +187,17 @@ class VerificationHarnessTests(unittest.TestCase):
         self.assertEqual(dict(check.environment)["DHE_BINARY"], str(ROOT / "target/debug/dhe"))
         self.assertIn(str(ROOT / "tools/check_medallion.py"), check.command)
 
+    def test_python_medallion_cli_requires_current_build_and_its_own_receipt(self):
+        checks = verify.plan(ROOT, self.output, ("contracts",))
+        matching = [check for check in checks if check.name == "contracts/python-medallion-cli"]
+        self.assertEqual(len(matching), 1)
+        check = matching[0]
+        self.assertEqual(check.dependencies, ("contracts/rust-build", "contracts/python-dependencies"))
+        self.assertEqual(check.outputs, ("qualified-python-medallion-cli.json",))
+        self.assertEqual(dict(check.environment)["DHE_BINARY"], str(ROOT / "target/debug/dhe"))
+        self.assertIn(str(ROOT / "tests/qualify_python_medallion.py"), check.command)
+        self.assertIn("--receipt", check.command)
+
     def test_profile_and_check_order_is_canonical(self):
         profiles = verify.selected_profiles(["automation", "contracts", "automation"])
         self.assertEqual(profiles, ("contracts", "automation"))

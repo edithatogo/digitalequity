@@ -274,3 +274,26 @@ jobs on `059643c63e38c46609d17de009108512943fd36d`, with the original contract
 and estimator jobs. Those historical bytes remain unchanged. The harness
 increment records its own source and receiving evidence under
 [repository-harness-20261218](../conductor/verification/repository-harness-20261218/).
+
+
+## Operational follow-through — 20 December 2026
+
+The owner authorised the remaining infrastructure and operational gates.
+[Native ruleset 30015852](https://github.com/edithatogo/digitalequity/rules/30015852)
+is active on main with eleven provider-bound required checks and no bypass
+actors. The authenticated readback records that configuration; the public
+observer separately retains its inability to read the bypass list. This is
+not inferred from workflow YAML or a successful collection job.
+
+The [operational guide](operational-acceptance.md) records the exact evidence,
+next natural schedule times and retained controlled-controller failure. The
+single native attempt stopped at the CLI's read-only app-server initialization
+before model work; persistent hosted execution remains disabled. Natural
+scheduled-run evidence and ordinary main reception of PR #52 remain separate.
+The privacy scan is still required. Existing source, scientific and publication
+holds remain with their owning tracks.
+
+[Native infrastructure qualification](native-qualification.md) reuses the
+existing engines and standard free public runners. Explicit Python medallion
+adapters retain their supplement qualification; native family and operating
+system results are separately observed.

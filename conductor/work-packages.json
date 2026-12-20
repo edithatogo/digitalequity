@@ -4,16 +4,17 @@
   "packages": [
     {
       "id": "TRACK-15-PR-5",
-      "objective": "Qualify and reconcile the cumulative maintenance adoption",
+      "objective": "Qualify cumulative maintenance and controlled operational acceptance; integrate shared Track 15 infrastructure",
       "status": "review",
       "milestones": [
         "TRACK-15-PR-5"
       ],
       "integrator": "Track 15 integrator",
-      "branch": "feat/cumulative-maintenance-20261218",
+      "branch": "codex/infrastructure-acceptance-20261220",
       "pull_request": null,
       "acceptance": [
-        "Pinned managed files match the producer. Local tests and independent review pass. Hosted receiving checks remain separate."
+        "Pinned managed files match the producer. Local tests and independent review pass. Hosted receiving checks remain separate.",
+        "Native required-check enforcement, original natural scheduled runs and controlled controller execution retain independent evidence; source, research and publication holds remain with their owners."
       ],
       "context": [
         "AGENTS.md",
@@ -25,32 +26,52 @@
         {
           "owner": "Track 15 integrator",
           "paths": [
+            ".github/operational-acceptance.json",
+            ".github/workflows/operational-acceptance.yml",
+            "conductor/architecture-plan.json",
+            "conductor/dependencies.json",
+            "conductor/stacked-prs.md",
+            "conductor/tracks.md",
+            "conductor/tracks/track_15_repository_standards_20261218/index.md",
+            "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
             "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+            "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+            "conductor/verification/infrastructure-acceptance-20261220/",
+            "conductor/verification/operational-acceptance-20261220/",
+            "conductor/work-packages.json",
+            "docs/operational-acceptance.md",
             "docs/repository-maintenance.md",
+            "tests/test_continuation_registry.py",
+            "tests/test_maintenance_contract.py",
+            "tests/test_operational_acceptance.py",
+            "tests/test_verification_harness.py",
             "tests/test_workflow_contracts.py",
-            "tests/test_maintenance_contract.py"
+            "tools/check_maintenance_contract.py",
+            "tools/operational_acceptance.py",
+            "tools/verify.py"
           ]
         }
       ],
       "evidence": [],
       "exclusions": [
-        "No changes to scientific inputs, workflow authority, dependencies, provider settings or release state."
+        "No scientific inputs, research gates, dependencies or publication state are changed. The 20 December instruction authorises required-check enforcement and controlled local commissioning; persistent hosted execution retains its own runner gate."
       ]
     },
     {
       "id": "TRACK-15-PR-6",
-      "objective": "Implement and qualify a frozen medallion reference catalogue using the existing source, canonical and native run contracts",
+      "objective": "Extend and qualify the frozen medallion catalogue with explicit Python receipt adapters and native producer-family checks",
       "status": "review",
       "milestones": [
         "TRACK-15-PR-6"
       ],
       "integrator": "Track 15 medallion integrator",
-      "branch": "codex/medallion-infrastructure-20261220",
-      "pull_request": 58,
+      "branch": "codex/python-adapters-recovery-20261220",
+      "pull_request": null,
       "acceptance": [
         "Expected inventory and snapshot digests bind deterministic local evidence. Source, terms, dependencies, outputs and canonical lineage pass the existing validators.",
         "Artifact-level bronze, silver and gold preserve source rights, evidence class, feasibility and the native qualification boundary. Original assets and historical receipts remain unchanged.",
-        "Focused acceptance, existing harness and registry checks, and independent review pass with actual evidence. Hosted receiving delivery is recorded separately."
+        "Focused acceptance, existing harness and registry checks, and independent review pass with actual evidence. Hosted receiving delivery is recorded separately.",
+        "Explicit versioned Python adapters retain their supplement boundary. Actual OSRM and each other native producer family have separate receipts. Unsupported operating systems must refuse before output and remain unqualified."
       ],
       "context": [
         "AGENTS.md",
@@ -65,40 +86,54 @@
         {
           "owner": "Track 15 medallion integrator",
           "paths": [
-            "src/medallion.rs",
+            ".github/workflows/native-qualification.yml",
+            "README.md",
+            "conductor/verification/medallion-20261220/README.md",
+            "conductor/verification/medallion-20261220/harness-extension.json",
+            "conductor/verification/medallion-20261220/implementation.json",
+            "conductor/verification/medallion-20261220/native-build.json",
+            "conductor/verification/medallion-20261220/native-evidence.json",
+            "conductor/verification/medallion-20261220/native-initial-failure.json",
+            "conductor/verification/medallion-20261220/native-qualification.json",
+            "docs/medallion.md",
+            "docs/native-qualification.md",
+            "docs/verification.md",
             "src/lib.rs",
             "src/main.rs",
-            "tools/verify.py",
-            "tools/check_medallion.py",
+            "src/medallion.rs",
+            "src/medallion/python.rs",
+            "src/offline.rs",
             "tests/native_medallion.py",
-            "tests/test_verification_harness.py",
-            "README.md",
-            "docs/medallion.md",
-            "docs/verification.md",
-            "conductor/tracks/track_15_repository_standards_20261218/spec.md",
-            "conductor/tracks/track_15_repository_standards_20261218/plan.md",
-            "conductor/tracks/track_15_repository_standards_20261218/index.md",
-            "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
-            "conductor/architecture-plan.json",
-            "conductor/stacked-prs.md",
-            "conductor/dependencies.json",
-            "conductor/work-packages.json",
-            "conductor/tracks.md",
-            "tests/test_continuation_registry.py",
-            "conductor/verification/medallion-20261220/harness-extension.json",
-            "conductor/verification/medallion-20261220/README.md",
-            "conductor/verification/medallion-20261220/implementation.json",
-            "conductor/verification/medallion-20261220/native-qualification.json",
-            "conductor/verification/medallion-20261220/native-build.json",
-            "conductor/verification/medallion-20261220/native-initial-failure.json",
-            "conductor/verification/medallion-20261220/native-evidence.json"
+            "tests/qualify_medallion_producers.py",
+            "tests/qualify_python_medallion.py",
+            "tests/test_medallion_python.py",
+            "tests/test_native_suite.py",
+            "tools/bootstrap_native_qualification.py",
+            "tools/check_medallion.py",
+            "tools/medallion_python.py",
+            "tools/prepare_indoor_report_qualification.py",
+            "tools/qualify_indoor_analysis.py",
+            "tools/qualify_native_suite.py",
+            "tools/qualify_platform_boundary.py"
           ]
         }
       ],
       "evidence": [
-        "conductor/verification/medallion-20261220/README.md",
-        "conductor/verification/medallion-20261220/harness-extension.json",
-        "conductor/verification/medallion-20261220/native-evidence.json"
+        {
+          "kind": "implementation",
+          "path": "conductor/verification/medallion-20261220/README.md",
+          "sha256": "12f4480821b4b1374e8d9409ac59e0840a6253bf2309267abf60765eb4897c26"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/medallion-20261220/harness-extension.json",
+          "sha256": "6fed4b327efbb7b4c2b9610decc51bfdb7348245cac88ff7a94ded2b36e0b226"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/medallion-20261220/native-evidence.json",
+          "sha256": "2e46bdc38f2ff84a2213ccd65a454f1b407b9c84ddf12815734ad6736766d28a"
+        }
       ],
       "exclusions": [
         "No relocation or rewrite of historical raw assets, native runs or receipts; no automatic source acquisition or data publication.",

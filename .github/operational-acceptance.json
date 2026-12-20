@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "repository_id": 1497110892,
+  "default_branch": "main",
+  "ruleset": {
+    "name": "Digital Equity main acceptance",
+    "target": "branch",
+    "enforcement": "active",
+    "bypass_actors": [],
+    "conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": []}},
+    "rules": [
+      {"type": "deletion"},
+      {"type": "non_fast_forward"},
+      {"type": "pull_request", "parameters": {
+        "dismiss_stale_reviews_on_push": false,
+        "require_code_owner_review": false,
+        "require_last_push_approval": false,
+        "required_approving_review_count": 0,
+        "required_review_thread_resolution": true
+      }},
+      {"type": "required_status_checks", "parameters": {
+        "strict_required_status_checks_policy": true,
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {"context": "contracts", "integration_id": 15368},
+          {"context": "estimator", "integration_id": 15368},
+          {"context": "source-contract", "integration_id": 15368},
+          {"context": "continuation-contracts", "integration_id": 15368},
+          {"context": "rust-advisory / advisory-audit", "integration_id": 15368},
+          {"context": "policy", "integration_id": 15368},
+          {"context": "lock-inventory", "integration_id": 15368},
+          {"context": "privacy", "integration_id": 15368},
+          {"context": "coverage", "integration_id": 15368},
+          {"context": "mutation", "integration_id": 15368},
+          {"context": "evidence", "integration_id": 15368}
+        ]
+      }}
+    ]
+  },
+  "scheduled_workflows": [
+    {
+      "id": 458930804,
+      "path": ".github/workflows/repository-maintenance.yml",
+      "cron": "23 19 * * 0",
+      "required_job_groups": ["source-contract", "continuation-contracts", "rust-advisory", "ci-observation"],
+      "allowed_skipped_jobs": []
+    },
+    {
+      "id": 458993732,
+      "path": ".github/workflows/standards-automation.yml",
+      "cron": "47 19 * * 0",
+      "required_job_groups": ["policy", "lock-inventory", "privacy", "coverage", "intake", "conflicts", "conductor", "mutation", "universal-health", "community", "alint", "opengrep", "dependency-policy", "zizmor", "scorecard", "evidence"],
+      "allowed_skipped_jobs": ["codecov", "conductor / cycle"]
+    }
+  ]
+}

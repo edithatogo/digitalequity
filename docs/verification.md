@@ -52,8 +52,9 @@ creates a private temporary directory and prints the receipt location.
 
 - **Profile** `contracts`
   - **Checks** Rust toolchain, formatting, locked/offline unit tests, Clippy
-    and build, thirteen Python suites including the maintenance workflow check,
-    three Rust CLI parity checks and the offline medallion CLI qualification
+    and build, explicit Python suites including the maintenance workflow and
+    receipt-adapter checks, three Rust CLI parity checks and both offline
+    medallion CLI qualifications
   - **Existing hosted job** `contracts`
 - **Profile** `estimator`
   - **Checks** Qualified dependency versions and the existing numerical,
@@ -66,8 +67,8 @@ creates a private temporary directory and prints the receipt location.
     cohort calendars, Jasper scene coverage, calibration and review worklists
   - **Existing hosted job** `continuation-contracts`
 - **Profile** `automation`
-  - **Checks** Maintenance source bindings, their refusal tests and harness
-    failure/evidence tests
+  - **Checks** Maintenance source bindings, their refusal tests, operational
+    observation, native-profile boundaries and harness failure/evidence tests
   - **Existing hosted job** `source-contract`
 
 Add new continuation suites to `CONTINUATION_TESTS` in `tools/verify.py`.
@@ -144,6 +145,13 @@ profile exercises its offline Bronze CLI with synthetic sources. The separate
 table-to-analysis-to-report chain with the existing pinned DuckDB, spatial
 extension and GDAL runtime. It invokes the existing native manifest verifier;
 a passing Bronze CLI check alone is not Silver/Gold runtime qualification.
+
+The explicit Python receipt adapters have a separate Rust-to-isolated-Python
+CLI check in the contracts profile. It verifies retained provenance and
+complete declared lineage without rerunning the original descriptive producer.
+The [native profile guide](native-qualification.md) provides actual OSRM and
+five report-family qualification using the existing native drivers. Its platform
+jobs distinguish successful unsupported-platform refusal from native execution.
 
 Software verification does not acquire or publish research datasets, renew
 native-platform qualification, establish causal identification or select a code

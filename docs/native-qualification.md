@@ -1,0 +1,101 @@
+# Explicit native infrastructure qualification
+
+The native qualification workflow reuses the existing Rust executable,
+GDAL 3.10.3, system PROJ 9.6.0, DuckDB CLI/Spatial 2.0.1, OSRM 26.6.5,
+Node 24.24.0 and the pinned CPython 3.15.1 / ModernDiD environment. It does not
+add an application dependency or acquire research datasets.
+
+## Scope and evidence
+
+When manually dispatched, the [workflow](../.github/workflows/native-qualification.yml)
+first builds and contract-tests the exact selected source revision. Each Linux
+profile receives that run's binary, checks its source revision and checksum,
+provisions the reviewed runtime and executes the existing producer drivers.
+A successful receipt requires actual CLI execution and passing producer receipts;
+fixture preparation alone cannot qualify a native path.
+
+| Profile | Executed producer evidence | Catalogue evidence |
+| --- | --- | --- |
+| `routing` | Eight existing OSRM routing tests: native costs, directions, turn restrictions, closures, snap failures and declared profile helpers | Routing is a producer qualification; no report catalogue is implied |
+| `care` | Source import, origins, computed access and the matching computed report | Source closure, all producing ancestors and local care-report members |
+| `corridor` | Crash import, native corridor analysis and its report handoff | Canonical risk/allocation tables, source-only dependencies and report members |
+| `disaster` | Hazard import, native continuity analysis and its report handoff | Native isolation scenarios, ancestry and report members |
+| `indoor` | Building/raster import, scenarios and synthetic report preparation/execution | Uncalibrated synthetic viability and all local report members |
+| `outcomes` | Source import, actual synthetic estimation and local reporting | Outcome/exposure panels, actual estimate producer and Gold report members |
+
+For the five report families, `tests/qualify_medallion_producers.py` follows
+recorded producer dependencies, verifies exact asset/terms bytes, and registers
+the completed runs in the reference catalogue. An authored source-only bundle
+has a separate synthetic Bronze receipt; no producing run is invented for it.
+Original source rights, quality fields, analytical limits, tables and report
+hashes are retained. Missing ancestors, changed Gold files, changed inventories
+and an existing output destination must be rejected. Repeated snapshots must be
+byte-identical and original source/producer files must remain unchanged.
+
+A passing synthetic test establishes software behavior for the recorded binary
+and runtime. It does not admit an empirical source, resolve scientific
+identification, calibrate an indoor score, validate observed travel times or
+authorize publication. Those gates remain with their owning tracks.
+
+## Platforms
+
+Linux x86_64 remains the only admitted native execution platform. Its existing
+kernel seccomp boundary is unchanged. Hosted native runs use standard
+`ubuntu-24.04` public runners and a digest-pinned official CPython 3.15.1 Debian
+13 image. The bootstrap refuses changed archives, missing native libraries or
+GDAL/PROJ versions outside the recorded qualification contract.
+
+The separate `macos-15-intel` and `windows-2025` jobs build the actual binary and
+check the explicit unsupported-platform refusal. They require a structured
+exit-1 refusal at the network boundary, with no catalogue output. A crash,
+missing executable, compiler failure or unrelated missing-input error fails the
+job. These receipts explicitly set `native_runtime_qualified: false`. Native
+execution on those platforms still requires an equivalent enforced offline
+boundary and independent producer qualification; a successful refusal is not
+that qualification.
+
+All jobs use `contents: read`; there is no repair or merge permission, and only
+standard public hosted runners are selected. The heavy Linux build and six
+native profiles run only on manual dispatch. Pull requests changing Rust
+source/locks, the platform-boundary driver or this workflow run only the two
+macOS/Windows build-and-refusal jobs. This provides actual platform evidence
+before reception without duplicating the routine Linux contracts workflow.
+The job matrix is explicit; it does not discover and execute arbitrary tests.
+
+## Local replay
+
+Provision the declared CPython 3.15.1 interpreter, the existing contracts
+requirements (the indoor oracle uses JSON Schema) and the existing outcome
+requirements first. If using a virtual environment, create it with `--copies`:
+resolving an interpreter symlink must not discard its installed estimator
+environment. Install the existing GDAL/PROJ command-line programs and the system
+GDAL Python binding needed to author tiny synthetic raster fixtures.
+
+Use a new destination outside **every** Git working tree. The bootstrap obtains
+only checksum-pinned software archives and uses the existing
+`tools/pin_runtime.py` inventory implementation. It records native executables,
+linked libraries, extension and PROJ database bytes, then invokes the existing
+offline native manifest verifier. Provisioning success is distinct from a
+producer-family pass.
+
+```sh
+python -I -B tools/bootstrap_native_qualification.py \
+  --binary /absolute/path/to/qualified/dhe \
+  --output /external/new-native-runtime
+
+python -I -B tools/qualify_native_suite.py \
+  --profile care \
+  --binary /absolute/path/to/qualified/dhe \
+  --runtime /external/new-native-runtime/runtime.json \
+  --expected-commit COMPILED_SOURCE_COMMIT \
+  --output /external/new-care-run \
+  --evidence-copy-dir /external/new-care-receipts
+```
+
+Choose one of the six explicit profiles. Keep failures and successful receipts;
+do not overwrite an earlier attempt. The optional receipt-copy directory keeps
+small driver receipts and their execution identities separate from native
+working files. Hosted qualification retains these receipts for 14 days and the
+contract-tested binary for three days. Runtime identities and native source/
+output working directories remain outside Git. No raw research source or
+empirical derived table is uploaded by this workflow.

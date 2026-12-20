@@ -321,6 +321,7 @@ fn run(job_path: &Path, output: &Path, runtime: &Path, expected: Option<&str>) -
     publish_no_replace(&staging, output)?;
     Ok(report)
 }
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn publish_no_replace(source: &Path, target: &Path) -> Result<()> {
     use std::{ffi::CString, os::unix::ffi::OsStrExt};
     let a = CString::new(source.as_os_str().as_bytes())?;
@@ -345,6 +346,10 @@ fn publish_no_replace(source: &Path, target: &Path) -> Result<()> {
         std::io::Error::last_os_error()
     );
     Ok(())
+}
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn publish_no_replace(_source: &Path, _target: &Path) -> Result<()> {
+    bail!("atomic immutable publication is not qualified on this platform")
 }
 fn verify_manifest(input: &Path) -> Result<Value> {
     runtime::verify_manifest(input)
@@ -570,6 +575,7 @@ mod publication_tests {
     use super::*;
 
     #[test]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     fn publication_preserves_existing_empty_directory_and_staged_file() {
         let parent = tempfile::tempdir().unwrap();
         let source = parent.path().join("stage");
@@ -584,5 +590,18 @@ mod publication_tests {
         publish_no_replace(&source, &output).unwrap();
         assert_eq!(fs::read(output.join("result")).unwrap(), b"first");
         assert!(!source.exists());
+    }
+
+    #[test]
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    fn unqualified_publication_preserves_source_and_absent_target() {
+        let parent = tempfile::tempdir().unwrap();
+        let source = parent.path().join("stage");
+        let target = parent.path().join("new");
+        fs::create_dir(&source).unwrap();
+        fs::write(source.join("result"), b"first").unwrap();
+        assert!(publish_no_replace(&source, &target).is_err());
+        assert_eq!(fs::read(source.join("result")).unwrap(), b"first");
+        assert!(!target.exists());
     }
 }

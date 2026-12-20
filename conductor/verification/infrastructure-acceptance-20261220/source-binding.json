@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "work_packages": [
+    "TRACK-15-PR-5",
+    "TRACK-15-PR-6"
+  ],
+  "prior_consumer_revision": "742bfb5381011ccde018887455d9490dfbdbe786",
+  "prior_consumer_tree": "4ce974c2c4f2f08cd5f3820b1478168221e816af",
+  "preserved_receipts_sha256": {
+    "conductor/verification/medallion-20261220/harness-extension.json": "6fed4b327efbb7b4c2b9610decc51bfdb7348245cac88ff7a94ded2b36e0b226",
+    "conductor/verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+    "conductor/verification/producer-adoption-20261220/adoption.json": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa"
+  },
+  "current_source_sha256": {
+    ".github/operational-acceptance.json": "73384d04eaf7dcf5784ed7b73eaa0b14efe0fa70ddfd587804540c178c84be3c",
+    ".github/workflows/native-qualification.yml": "147be574cc30e12b06536d815066da04053dfdf707449d90ffb2a566f41bb116",
+    ".github/workflows/operational-acceptance.yml": "dc87f3b02a40bd6f4e1e0bc610b1b1ec9c8a82f8596a0abf3ecddefe6410660d",
+    "conductor/work-packages.json": "e6af5033ab6b7b46cb41609f73356023ff85a0e28fb6d7d811a39ebd224c126d",
+    "src/main.rs": "7779531b5896dc398bfc4688b2d03a149775078bd470b08e28d4839013a6276a",
+    "src/medallion.rs": "f126626957d5b686692dbdd3138a141d15fe9b91c2ce7572f6e661eb70f4880b",
+    "src/medallion/python.rs": "dec9c067a3139bdced54fd3e12ef874c55a2ffc3c2d6560e16a964f29dc73311",
+    "src/offline.rs": "315a259765df116294bde5c542986ec21742fa3a882fcf2af096329875d66070",
+    "tests/qualify_medallion_producers.py": "88f75b589f0842a592c63038a1351eb66045a49be1b4469aa6a8aaabf9d2c250",
+    "tests/qualify_python_medallion.py": "97891fc9e48f9a2d45479a85b0da76b449a90e73c12290fc18cf8220a10b760d",
+    "tests/test_continuation_registry.py": "2f1262d3829895e6692e621c4c0c665292d44e8e8a2670a39fe79a27b416ccd9",
+    "tests/test_maintenance_contract.py": "4a7065e4c7ed0e1b64d9b546d9d55e9e8a0e3a2922ed18cde4ea3fadc74baa6b",
+    "tests/test_medallion_python.py": "cddefa2f2e3d2d2d47fd6c60c3820c2b581d599f5d44c319bd1c57ea3a487aeb",
+    "tests/test_native_suite.py": "d7bd2d93900c069e869cd99b039ef5aed8b50d1a688856c03938264d08daddee",
+    "tests/test_operational_acceptance.py": "f94ed35456a8257602b0ac8361093940aa1b5f1909aa02f2eff8a79b5420138c",
+    "tests/test_verification_harness.py": "2b227ed1782770b4fb3b0e8de3d446e4a463842b72e57a04bc40b714116e655b",
+    "tools/bootstrap_native_qualification.py": "58f104b446ea3cf420f73c5c11b124c6f6342738b0022c0f5fb51d3cba708707",
+    "tools/check_maintenance_contract.py": "cd7ca73a38b9d382af1b6b51b275a218c7ac70ed77ff6535df4f2c1adf57df15",
+    "tools/check_medallion.py": "951149ae3f8df8a9293946e9afaf0b0556fb27e94362335aa55963f8dfbd58f0",
+    "tools/medallion_python.py": "7dcf59ba908ac229346cfca42c3d1daf2f065e6a758bd12ea175f3131bbefa02",
+    "tools/operational_acceptance.py": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59",
+    "tools/prepare_indoor_report_qualification.py": "03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649",
+    "tools/qualify_indoor_analysis.py": "51777a9418c1a47c7b1b2e4d68fa65fc01acd04190460dbe1acde7b3b5393690",
+    "tools/qualify_native_suite.py": "22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+    "tools/qualify_platform_boundary.py": "a496d5ca72c9ba3074c1a4044694f8206207d6d24f3e3c8554b7021d4bb95296",
+    "tools/verify.py": "c6e382c4199c018cae797341e0a0b4e5fbd3be13f4100873497a4c11f48840f8",
+    "tests/test_workflow_contracts.py": "64644570e227fb5083afabb95537cefdaf5d96c4e9d850363cb4e4295be4a094"
+  },
+  "added_checks": [
+    "contracts/test_medallion_python",
+    "contracts/python-medallion-cli",
+    "automation/test_operational_acceptance",
+    "automation/test_native_suite"
+  ],
+  "scope": "Forward source and harness registration only; historical qualifications remain bound to their own immutable source and bytes. Actual integrated hosted, native and operational observations are separate.",
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "native_runtime_requalification_inferred": false
+}

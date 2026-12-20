@@ -1,0 +1,357 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Versioned offline reference adapters for three existing Python receipt families.
+
+Only repository-owned verification code runs. Retained producer code and receipt
+commands are data. File/provenance checks do not repeat descriptive calculations
+or confer native-runtime, scientific or publication qualification.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import stat
+import sys
+
+if __package__:
+    from . import source_readiness as readiness
+else:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import source_readiness as readiness
+
+
+ADAPTERS = {"health-descriptive/1", "regional-equity/1.0.0", "source-readiness/1.0.0"}
+HEALTH_OUTPUTS = {
+    "observations.csv": "silver", "comparisons.csv": "gold", "changes.csv": "gold",
+    "distributions.csv": "gold", "report.md": "gold", "source-inventory.json": None,
+}
+REGIONAL_OUTPUTS = {
+    "seifa_profiles.csv": "silver", "adii_geographic_context.csv": "gold",
+    "health_seifa_profiles.csv": "gold", "health_linkage_exclusions.csv": None,
+    "summary.json": "gold", "report.md": "gold",
+}
+FNQ = ["30601", "30602", "30603", "30604", "30605", "31501"]
+HEALTH_RECEIPT_FIELDS = {
+    "format", "status", "scope", "offline", "validation_status", "sa3_geography_vintage",
+    "geography_codes", "created_utc", "fnq_sa3_codes", "observation_count", "comparison_count",
+    "change_count", "distribution_count", "sources", "outputs", "status_counts", "native_geographies",
+    "regional_prerequisite", "script_sha256", "python_version", "causal_estimation",
+    "native_dhe_qualification", "limitations",
+}
+REGIONAL_RECEIPT_FIELDS = {
+    "schema_version", "status", "scope", "acceptance_scope", "geography_codes", "geography_vintage",
+    "source_lock_sha256", "tool_sha256", "source_validator_sha256", "source_receipts", "runtime",
+    "health_source", "regional_prerequisite_sha256", "outputs", "summary",
+    "native_dhe_runtime_qualification", "redistribution",
+}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def fields(value, required, optional=()):
+    require(isinstance(value, dict) and set(required) <= value.keys()
+            and value.keys() <= set(required) | set(optional), "unsupported adapter fields")
+
+
+def local_path(base, supplied, directory=False):
+    require(isinstance(supplied, str) and supplied and "\0" not in supplied
+            and "://" not in supplied, "expected a local path")
+    path = Path(supplied)
+    path = path if path.is_absolute() else base / path
+    require(path.is_absolute(), "absolute resolution base required")
+    current = Path(path.anchor)
+    for part in path.parts[1:]:
+        if part == "..":
+            require(current.is_dir(), "parent traversal needs a directory")
+            current = current.parent
+            continue
+        current /= part
+        mode = current.lstat().st_mode
+        require(stat.S_ISREG(mode) or stat.S_ISDIR(mode), "symlinks and special files are refused")
+    require(current.is_dir() if directory else current.is_file(), "missing local file or directory")
+    return current.resolve(strict=True)
+
+
+class Files:
+    def __init__(self):
+        self.checked = {}
+
+    def check(self, base, reference, size=None):
+        fields(reference, {"path", "sha256"})
+        digest = reference["sha256"]
+        require(isinstance(digest, str) and readiness.SHA256.fullmatch(digest), "invalid SHA-256")
+        path = local_path(base, reference["path"])
+        count = path.stat().st_size
+        if size is not None:
+            require(type(size) is int and size > 0 and count == size, "file byte count differs")
+        require(readiness.sha256(path) == digest, "file differs from pinned SHA-256")
+        result = {"path": str(path), "sha256": digest, "bytes": count}
+        require(str(path) not in self.checked or self.checked[str(path)] == result,
+                "conflicting file identities")
+        self.checked[str(path)] = result
+        return result
+
+    def document(self, base, reference):
+        ref = self.check(base, reference)
+        require(0 < ref["bytes"] <= 8 * 1024 * 1024, "receipt exceeds bounded JSON size")
+        return ref, readiness.strict_json(Path(ref["path"]))
+
+    def recheck(self):
+        for ref in list(self.checked.values()):
+            self.check(Path("/"), {key: ref[key] for key in ("path", "sha256")}, ref["bytes"])
+
+
+def source_lock(entry, base, files):
+    require(("source_lock" in entry) == ("source_root" in entry), "source lock and root are paired")
+    if "source_lock" not in entry:
+        require(entry["adapter"] == "source-readiness/1.0.0", "descriptive adapter needs its source lock")
+        return None, None, None
+    ref, lock = files.document(base, entry["source_lock"])
+    root = local_path(base, entry["source_root"], directory=True)
+    verified = readiness.verify_sources(lock, root)
+    records = []
+    for item in lock["sources"]:
+        asset = files.check(root, {"path": item["path"], "sha256": item["sha256"]}, item["bytes"])
+        records.append({"layer": "bronze", "record": item, "asset": asset,
+                        "native_analytical_admission": False})
+    return {"lock_ref": ref, "source_root": str(root), "document": lock, "sources": records}, verified, root
+
+
+def producers(entry, receipt, base, files, required):
+    supplied = entry.get("producer_files", {})
+    fields(supplied, required)
+    result = {}
+    for name, field in required.items():
+        reference = files.check(base, supplied[name])
+        require(reference["sha256"] == receipt[field], "retained producer differs from receipt provenance")
+        result[name] = reference
+    return result
+
+
+def artifacts(receipt, base, files, mapping, list_form=False):
+    outputs = receipt.get("outputs")
+    if list_form:
+        require(isinstance(outputs, list), "expected declared output list")
+        indexed = {}
+        for item in outputs:
+            fields(item, {"path", "sha256", "bytes"})
+            require(isinstance(item["path"], str) and item["path"] not in indexed,
+                    "duplicate or invalid output declaration")
+            indexed[item["path"]] = {key: item[key] for key in ("sha256", "bytes")}
+        outputs = indexed
+    require(isinstance(outputs, dict) and set(outputs) == set(mapping), "output set differs from adapter contract")
+    result = []
+    for name in sorted(mapping):
+        descriptor = outputs[name]
+        fields(descriptor, {"sha256", "bytes"})
+        ref = files.check(base, {"path": name, "sha256": descriptor["sha256"]}, descriptor["bytes"])
+        result.append({"name": name, "layer": mapping[name], "file": ref,
+                       "purpose": "supporting_evidence" if mapping[name] is None else "local_descriptive_artifact"})
+    return result
+
+
+def read_run(entry, base, files):
+    fields(entry, {"id", "adapter", "receipt"}, {
+        "source_lock", "source_root", "producer_files", "source_ids", "output_root",
+        "study_protocol", "dependencies",
+    })
+    require(isinstance(entry["id"], str) and entry["id"].strip(), "missing Python run identity")
+    family = entry["adapter"]
+    require(isinstance(family, str) and family in ADAPTERS, "unsupported versioned Python adapter")
+    receipt_ref, receipt = files.document(base, entry["receipt"])
+    lock, verified, root = source_lock(entry, base, files)
+    deps = entry.get("dependencies", [])
+    require(isinstance(deps, list) and all(isinstance(item, str) and item for item in deps)
+            and len(deps) == len(set(deps)), "duplicate or invalid dependency identities")
+    result = {"id": entry["id"], "adapter": family, "receipt_ref": receipt_ref, "receipt": receipt,
+              "source_lock_sha256": lock["lock_ref"]["sha256"] if lock else None,
+              "source_root": str(root) if root else None, "parent_runs": sorted(deps),
+              "native_dhe_qualification": False, "scientific_admission_granted": False,
+              "publication_authorised": False, "producer_files": {}, "artifacts": [], "layer": None,
+              "verification": {"scope": "retained_files_provenance_and_source_lock", "numerical_reanalysis": False}}
+    if family == "source-readiness/1.0.0":
+        require(not set(entry) & {"producer_files", "source_ids", "output_root"}, "unsupported readiness fields")
+        expected = {"schema_version": "1.0.0", "mode": "offline_preparation_check"}
+        if verified is not None:
+            expected["sources"] = verified
+        if "study_protocol" in entry:
+            ref, protocol = files.document(base, entry["study_protocol"])
+            expected["study"] = readiness.study_readiness(protocol, lock["document"] if lock else None, root)
+            result["study_protocol"] = {"file": ref, "document": protocol}
+        require(verified is not None or "study_protocol" in entry, "empty readiness input")
+        require(receipt == expected and not deps, "readiness receipt differs from current verified inputs")
+        result["record_type"] = "preparation_evidence"
+        result["verification"]["readiness_replayed"] = True
+        result["verification"]["original_producer_identity"] = "not_recorded_by_this_receipt_format"
+        return result, lock
+
+    require("study_protocol" not in entry, "descriptive adapter does not accept a study protocol")
+    scope = receipt.get("scope")
+    require(isinstance(scope, str) and scope in {"fnq", "national"}, "unsupported geographic scope")
+    output_root = local_path(base, entry["output_root"], directory=True) if "output_root" in entry else Path(receipt_ref["path"]).parent
+    result.update(layer="gold", record_type="python_descriptive_supplement", scope=scope, output_root=str(output_root))
+    if family == "health-descriptive/1":
+        fields(receipt, HEALTH_RECEIPT_FIELDS)
+        require(receipt.get("format") == "digitalequity.health-descriptive.v1"
+                and receipt.get("status") == "executed" and receipt.get("validation_status") == "passed"
+                and receipt.get("offline") is True and receipt.get("native_dhe_qualification") is False
+                and receipt.get("causal_estimation") == "not_attempted_not_identified",
+                "unsupported health receipt or qualification promotion")
+        require(receipt.get("sa3_geography_vintage") == "ASGS2021" and receipt.get("fnq_sa3_codes") == FNQ
+                and (scope != "fnq" or receipt.get("geography_codes") == FNQ), "health geographic support differs")
+        require(isinstance(receipt.get("limitations"), list) and receipt["limitations"], "health limitations are required")
+        result["producer_files"] = producers(entry, receipt, base, files, {"health_descriptive.py": "script_sha256"})
+        declared = receipt.get("sources")
+        require(isinstance(declared, dict) and set(declared) == {"pph", "medicare"}, "health source roles differ")
+        mapping = entry.get("source_ids")
+        fields(mapping, declared.keys())
+        require(all(isinstance(value, str) for value in mapping.values()) and len(set(mapping.values())) == 2,
+                "health source mapping is ambiguous")
+        sources = {item["id"]: item for item in lock["document"]["sources"]}
+        for role, identity in mapping.items():
+            require(identity in sources, "health source is absent from lock")
+            item, original = sources[identity], declared[role]
+            terms = sources[item["rights"]["terms_source_id"]]
+            expected = {"sha256": item["sha256"], "bytes": item["bytes"], "source_url": item["url"],
+                        "terms_sha256": terms["sha256"], "terms_url": terms["url"], "license": item["rights"]["license"]}
+            require(original == expected, "health source/terms metadata differs from its lock")
+        result["source_ids"] = mapping
+        result["artifacts"] = artifacts(receipt, output_root, files, HEALTH_OUTPUTS)
+    else:
+        fields(receipt, REGIONAL_RECEIPT_FIELDS)
+        require("source_ids" not in entry, "regional source IDs are already bound by the receipt")
+        require(receipt.get("schema_version") == "1.0.0" and receipt.get("status") == "passed"
+                and receipt.get("acceptance_scope") == "exact_native_health_seifa_profiles_and_separate_digital_context_not_causal"
+                and receipt.get("native_dhe_runtime_qualification") is False,
+                "unsupported regional receipt or qualification promotion")
+        require(receipt.get("geography_vintage") == "ASGS2021"
+                and (scope != "fnq" or receipt.get("geography_codes") == FNQ), "regional geographic support differs")
+        require(receipt.get("source_lock_sha256") == lock["lock_ref"]["sha256"]
+                and receipt.get("source_receipts") == verified, "regional source closure differs from its lock")
+        require(isinstance(receipt.get("redistribution"), str) and receipt["redistribution"], "regional rights statement missing")
+        result["producer_files"] = producers(entry, receipt, base, files, {
+            "regional_equity.py": "tool_sha256", "source_readiness.py": "source_validator_sha256",
+        })
+        result["artifacts"] = artifacts(receipt, output_root, files, REGIONAL_OUTPUTS, list_form=True)
+        summary = readiness.strict_json(output_root / "summary.json")
+        require(receipt.get("summary") == summary and summary.get("scope") == scope
+                and "national_causal_estimate" in summary and summary["national_causal_estimate"] is None
+                and "fnq_digital_inclusion_estimate" in summary and summary["fnq_digital_inclusion_estimate"] is None,
+                "regional summary changed or promotes an unavailable estimate")
+    return result, lock
+
+
+def link_runs(runs):
+    by_hash = {}
+    for run in runs.values():
+        digest = run["receipt_ref"]["sha256"]
+        require(digest not in by_hash, "one receipt has multiple registered identities")
+        by_hash[digest] = run
+
+    def parent(digest, family, scope):
+        require(isinstance(digest, str) and digest in by_hash, "missing registered Python ancestor")
+        value = by_hash[digest]
+        require(value["adapter"] == family and value.get("scope") == scope, "dependency family or scope differs")
+        return value
+
+    for run in runs.values():
+        receipt, family, required = run["receipt"], run["adapter"], set()
+        if family == "health-descriptive/1":
+            prior = receipt.get("regional_prerequisite")
+            if run["scope"] == "fnq":
+                require(prior is None, "FNQ health receipt cannot inherit a national prerequisite")
+            else:
+                fields(prior, {"sha256", "format", "scope", "script_sha256"})
+                ancestor = parent(prior["sha256"], family, "fnq")
+                require(prior == {"sha256": ancestor["receipt_ref"]["sha256"],
+                                 "format": ancestor["receipt"]["format"], "scope": "fnq",
+                                 "script_sha256": ancestor["receipt"]["script_sha256"]}
+                        and receipt["sources"] == ancestor["receipt"]["sources"]
+                        and receipt["script_sha256"] == ancestor["receipt"]["script_sha256"],
+                        "national health prerequisite provenance differs")
+                required.add(ancestor["id"])
+        elif family == "regional-equity/1.0.0":
+            health = receipt.get("health_source")
+            fields(health, {"receipt_sha256", "observations_sha256", "script_sha256"})
+            ancestor = parent(health["receipt_sha256"], "health-descriptive/1", run["scope"])
+            require(health["observations_sha256"] == ancestor["receipt"]["outputs"]["observations.csv"]["sha256"]
+                    and health["script_sha256"] == ancestor["receipt"]["script_sha256"],
+                    "regional health dependency provenance differs")
+            required.add(ancestor["id"])
+            prior = receipt.get("regional_prerequisite_sha256")
+            if run["scope"] == "fnq":
+                require(prior is None, "FNQ regional receipt has an unexpected prerequisite")
+            else:
+                ancestor = parent(prior, family, "fnq")
+                require(run["source_lock_sha256"] == ancestor["source_lock_sha256"]
+                        and receipt["tool_sha256"] == ancestor["receipt"]["tool_sha256"]
+                        and receipt["source_validator_sha256"] == ancestor["receipt"]["source_validator_sha256"],
+                        "regional prerequisite source or producer differs")
+                required.add(ancestor["id"])
+        require(set(run["parent_runs"]) == required, "declared dependency closure differs from receipt")
+    complete = set()
+    while True:
+        ready = {identity for identity, run in runs.items()
+                 if identity not in complete and set(run["parent_runs"]) <= complete}
+        if not ready:
+            break
+        complete |= ready
+    require(len(complete) == len(runs), "cyclic Python receipt lineage")
+
+
+def verify_inventory(path, expected_sha256):
+    files = Files()
+    inventory_ref, inventory = files.document(Path.cwd(), {"path": str(path), "sha256": expected_sha256})
+    fields(inventory, {"schema_version", "sources", "runs", "python"})
+    require(inventory.get("schema_version") == "1.1.0", "Python receipts require medallion inventory 1.1.0")
+    section = inventory.get("python")
+    fields(section, {"schema_version", "runs", "interpreter"})
+    require(section["schema_version"] == "1.0.0" and isinstance(section["runs"], list)
+            and section["runs"], "unsupported or empty Python receipt inventory")
+    base = Path(inventory_ref["path"]).parent
+    fields(section["interpreter"], {"path", "sha256", "version"})
+    require(section["interpreter"]["version"] == "3.15.1", "unsupported adapter interpreter version")
+    interpreter = files.check(base, {key: section["interpreter"][key] for key in ("path", "sha256")})
+    require(Path(interpreter["path"]) == Path(sys.executable).resolve(strict=True),
+            "running interpreter differs from inventory pin")
+    runs, locks = {}, {}
+    for entry in section["runs"]:
+        run, lock = read_run(entry, base, files)
+        require(run["id"] not in runs, "duplicate Python run identity")
+        runs[run["id"]] = run
+        if lock:
+            key = (lock["lock_ref"]["sha256"], lock["source_root"])
+            require(key not in locks or locks[key] == lock, "conflicting source-lock identities")
+            locks[key] = lock
+    link_runs(runs)
+    files.recheck()
+    return {"schema_version": "1.0.0", "kind": "dhe-python-continuation-references",
+            "adapter_sha256": readiness.sha256(Path(__file__)),
+            "source_verifier_sha256": readiness.sha256(Path(readiness.__file__)),
+            "source_locks": [locks[key] for key in sorted(locks)],
+            "runs": [runs[key] for key in sorted(runs)],
+            "native_dhe_qualification": False, "scientific_admission_granted": False,
+            "publication_authorised": False}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--inventory", type=Path, required=True)
+    parser.add_argument("--expected-sha256", required=True)
+    args = parser.parse_args()
+    try:
+        require(sys.version_info[:3] == (3, 15, 1) and sys.implementation.name == "cpython",
+                "adapter requires CPython 3.15.1")
+        result = verify_inventory(args.inventory, args.expected_sha256)
+    except (ValueError, OSError, KeyError, TypeError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(result, sort_keys=True, allow_nan=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

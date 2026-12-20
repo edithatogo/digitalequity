@@ -11,6 +11,7 @@ from unittest.mock import patch
 from tools.historical_source import BASELINE, SOURCE_CONFIGS, SOURCE_PREFIXES, read_historical_source
 
 BASE = Path(__file__).resolve().parents[1] / "conductor"
+INFRASTRUCTURE_BASELINE = "742bfb5381011ccde018887455d9490dfbdbe786"
 
 
 class HistoricalSourceTests(unittest.TestCase):
@@ -936,7 +937,7 @@ class PublicReceiptTests(unittest.TestCase):
                          + len(runs["not_exercised"]) + 1, suite["skipped"])
         self.assertEqual(len(runs["not_exercised"]), 3)
 
-    def test_medallion_extension_is_bound_to_current_source_files(self):
+    def test_medallion_extension_is_bound_to_its_receiving_source(self):
         update = json.loads((BASE / "verification/followup-20261219/harness.json").read_bytes())
         extension = json.loads((BASE / "verification/medallion-20261220/harness-extension.json").read_bytes())
         self.assertEqual(extension["work_package"], "TRACK-15-PR-6")
@@ -948,7 +949,8 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(extension["prior_driver_sha256"], update["changed_driver_sha256"])
         self.assertEqual(set(extension["changed_driver_sha256"]), set(update["changed_driver_sha256"]))
         self.assertEqual(set(extension["new_inputs_sha256"]), {"tools/check_medallion.py"})
-        self.check_current_files(BASE.parent, extension["changed_driver_sha256"] | extension["new_inputs_sha256"])
+        for name, digest in (extension["changed_driver_sha256"] | extension["new_inputs_sha256"]).items():
+            read_historical_source(BASE.parent, name, digest, INFRASTRUCTURE_BASELINE)
         self.assertEqual(extension["added_check"], "contracts/medallion-cli")
         self.assertEqual(extension["added_harness_case"], "test_medallion_cli_requires_current_build_and_retained_receipt")
         qualified, repeated = extension["qualifications"]
@@ -960,6 +962,38 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertTrue(run["source_unchanged"])
         self.assertFalse(extension["native_runtime_qualified"] or extension["scientific_acceptance"]
                          or extension["authorises_release"])
+
+    def test_infrastructure_extension_binds_current_adapters_and_operational_source(self):
+        record = json.loads((BASE / "verification/infrastructure-acceptance-20261220/source-binding.json").read_bytes())
+        self.assertEqual(record["prior_consumer_revision"], INFRASTRUCTURE_BASELINE)
+        self.assertEqual(record["work_packages"], ["TRACK-15-PR-5", "TRACK-15-PR-6"])
+        self.assertEqual(set(record["preserved_receipts_sha256"]), {
+            "conductor/verification/medallion-20261220/harness-extension.json",
+            "conductor/verification/continuation-20261219/shared-runtime.json",
+            "conductor/verification/producer-adoption-20261220/adoption.json",
+        })
+        self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
+        self.assertEqual(set(record["current_source_sha256"]), {
+            "src/medallion.rs", "src/medallion/python.rs", "src/main.rs", "src/offline.rs",
+            "tools/medallion_python.py", "tools/check_medallion.py", "tools/qualify_native_suite.py",
+            "tools/bootstrap_native_qualification.py", "tools/qualify_platform_boundary.py",
+            "tools/prepare_indoor_report_qualification.py", "tools/qualify_indoor_analysis.py",
+            "tools/verify.py", "tools/check_maintenance_contract.py", "tools/operational_acceptance.py",
+            "tests/test_medallion_python.py", "tests/qualify_python_medallion.py",
+            "tests/test_native_suite.py", "tests/qualify_medallion_producers.py",
+            "tests/test_maintenance_contract.py", "tests/test_verification_harness.py",
+            "tests/test_operational_acceptance.py", "tests/test_continuation_registry.py",
+            "tests/test_workflow_contracts.py",
+            ".github/workflows/native-qualification.yml", ".github/workflows/operational-acceptance.yml",
+            ".github/operational-acceptance.json", "conductor/work-packages.json",
+        })
+        self.check_current_files(BASE.parent, record["current_source_sha256"])
+        self.assertEqual(record["added_checks"], [
+            "contracts/test_medallion_python", "contracts/python-medallion-cli",
+            "automation/test_operational_acceptance", "automation/test_native_suite",
+        ])
+        self.assertFalse(record["scientific_acceptance"] or record["authorises_release"]
+                         or record["native_runtime_requalification_inferred"])
 
     def test_current_producer_has_a_bounded_forward_adoption_record(self):
         folder = BASE / "verification/producer-adoption-20261220"

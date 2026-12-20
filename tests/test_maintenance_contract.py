@@ -12,7 +12,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
-from check_maintenance_contract import inspect, read_regular
+from check_maintenance_contract import OPERATIONAL_CALLER, OPERATIONAL_INPUTS, inspect, read_regular
 from package_qualified_binary import validate_parity
 from tests.test_distribution import parity_fixture
 
@@ -25,6 +25,11 @@ def copy_formatting_evidence(root):
         target = root / entry["path"]
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / entry["path"]).read_bytes())
+
+    for name in OPERATIONAL_INPUTS:
+        target = root / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes((ROOT / name).read_bytes())
 
 
 class MaintenanceContractTests(unittest.TestCase):
@@ -59,6 +64,8 @@ class MaintenanceContractTests(unittest.TestCase):
         for relative in current["maintenance_profile"]["template_sha256"]:
             data = (source / relative).read_text()
             (self.root / relative).write_text(data.replace(current["upstream"]["revision"], self.pin))
+        (self.root / OPERATIONAL_CALLER).write_text(
+            (source / OPERATIONAL_CALLER).read_text().replace(current["upstream"]["revision"], self.pin))
         source_workflow = (source / ".github/workflows/repository-maintenance.yml").read_text()
         observer = re.search(r"^  ci-observation:\n.*?(?=^  [A-Za-z0-9_-]+:|\Z)", source_workflow,
                              re.MULTILINE | re.DOTALL).group(0)
@@ -306,6 +313,39 @@ class HarnessAdoptionTests(unittest.TestCase):
         copied.write_bytes(path.read_bytes())
         self.assert_rejected("duplicate-observer.yml: unadmitted privileged trigger")
         self.assert_rejected("duplicate-observer.yml: unreviewed repository-standards component")
+
+    def test_operational_observation_requires_the_complete_reviewed_source(self):
+        path = self.root / OPERATIONAL_CALLER
+        original = path.read_text()
+        for changed in (
+            original + "\n",
+            original.replace("workflow_run:", "pull_request_target:"),
+            original.replace("actions: read", "actions: write"),
+            original.replace("workflow_run.event == 'schedule'", "workflow_run.event != 'schedule'"),
+            original.replace("head_branch == 'main'", "head_branch != 'main'"),
+            original.replace("head_repository.id == 1497110892", "head_repository.id != 1497110892"),
+            original.replace("persist-credentials: false", "persist-credentials: true"),
+        ):
+            with self.subTest(changed=changed != original):
+                self.assertNotEqual(changed, original)
+                path.write_text(changed)
+                self.assert_rejected("operational observer drift")
+        path.unlink()
+        self.assert_rejected("operational observer missing")
+
+    def test_operational_authority_does_not_follow_copied_bytes(self):
+        path = self.root / OPERATIONAL_CALLER
+        (self.root / ".github/workflows/copied-observation.yml").write_bytes(path.read_bytes())
+        self.assert_rejected("copied-observation.yml: unadmitted privileged trigger")
+
+    def test_changed_operational_policy_or_collector_requires_review(self):
+        for name in OPERATIONAL_INPUTS:
+            with self.subTest(file=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n")
+                self.assert_rejected("operational input drift")
+                path.write_bytes(original)
 
     def test_missing_or_rewritten_authority_is_refused(self):
         path = self.root / ".github/workflows/standards-events.yml"

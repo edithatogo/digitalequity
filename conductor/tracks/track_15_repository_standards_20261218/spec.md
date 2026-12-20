@@ -88,10 +88,23 @@ Must:
   harness. Record local verification and receiving delivery separately.
 
 Should retain a readable source-to-result view and exact rollback instructions.
-Could add a separately qualified Python supplemental adapter when its producer
-receipts and evidence boundaries are explicitly supported. This increment
-requires no new dependencies or shared database service. Apache Iceberg remains
+The explicit 20 December follow-up requires versioned Python supplemental
+adapters for supported producer receipts, retaining their existing evidence
+boundaries. Inventory version 1.1.0 adds health-descriptive, regional-equity and
+source-readiness adapters; native inventory 1.0.0 retains its meaning. Other
+receipt families require their own format and provenance qualification.
+This increment requires no new dependencies or shared database service. Apache Iceberg remains
 deferred pending a concrete concurrency or snapshot-management requirement.
+
+### Explicit operational follow-through
+
+The owner authorised ordinary reception of PR #52, broader native qualification,
+effective required-check enforcement, natural scheduled evidence and controlled
+controller activation. Reuse the existing producer, Conductor runtime and free
+standard public runners. Keep each gate independent. A refused unsupported OS
+is not an admitted native execution platform; an unavailable model runtime is
+not a completed controller cycle. Preserve source, research and publication
+holds with their owning tracks.
 
 ## Acceptance criteria
 

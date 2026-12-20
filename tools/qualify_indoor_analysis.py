@@ -509,10 +509,12 @@ def main():
     parser.add_argument('--work-dir',type=Path,required=True)
     parser.add_argument('--binary',type=Path,required=True)
     parser.add_argument('--runtime',type=Path,required=True)
-    parser.add_argument('--public-template',type=Path,required=True)
+    parser.add_argument('--public-template',type=Path)
     parser.add_argument('--public-p2',type=Path)
     parser.add_argument('--identity-label',default='development_uncommitted')
     args=parser.parse_args()
+    if args.public_p2 and not args.public_template:
+        parser.error('--public-p2 requires --public-template')
     q=Qualification(args)
     try:
         p2,population,cohort,membership,cells,p2_job=synthetic_inputs(q)
@@ -608,7 +610,7 @@ def main():
              'status':'passed','identity_label':args.identity_label,'executable':reference(q.binary),
              'runtime':reference(q.runtime),'driver':reference(__file__),'cases':q.cases,'checks':q.checks,
              'actual_producers':q.producers,'elapsed_seconds':time.time()-q.started,
-             'qualification_scope':'native synthetic known answers and frozen bounded public scenario; no empirical calibration, no rural holdout claim'})
+             'qualification_scope':('native synthetic known answers and frozen bounded public scenario' if args.public_p2 else 'native synthetic known answers only')+'; no empirical calibration, no rural holdout claim'})
     except Exception as error:
         save(q.work/'receipt.json',{'schema_version':'track05-native-analysis-qualification-1',
              'status':'failed','identity_label':args.identity_label,'error':str(error),

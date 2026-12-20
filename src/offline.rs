@@ -1,5 +1,7 @@
 //! The analysis process and every child inherit a Linux seccomp socket denial.
-use anyhow::{Result, bail, ensure};
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
+use anyhow::ensure;
+use anyhow::{Result, bail};
 
 #[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 pub fn enforce() -> Result<()> {
@@ -53,6 +55,7 @@ pub fn enforce() -> Result<()> {
 pub fn enforce() -> Result<()> {
     bail!("offline execution is qualified only on Linux x86_64; no silent unguarded fallback")
 }
+#[cfg(all(target_os = "linux", target_arch = "x86_64"))]
 pub fn probe() -> Result<()> {
     for family in [libc::AF_INET, libc::AF_INET6] {
         let fd = unsafe { libc::socket(family, libc::SOCK_STREAM, 0) };
@@ -68,4 +71,9 @@ pub fn probe() -> Result<()> {
         );
     }
     Ok(())
+}
+
+#[cfg(not(all(target_os = "linux", target_arch = "x86_64")))]
+pub fn probe() -> Result<()> {
+    bail!("offline execution is qualified only on Linux x86_64; no silent unguarded fallback")
 }

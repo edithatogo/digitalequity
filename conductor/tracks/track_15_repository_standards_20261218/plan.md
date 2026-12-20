@@ -229,7 +229,7 @@ operational settings changed.
   Three unrelated misspellings still failed the Linux check. See the
   [runtime record](../../verification/continuation-20261219/shared-runtime.json).
 
-## Public evidence and verification follow-up, 19 December 2026
+## Phase 4 evidence and verification follow-up, 19 December 2026
 
 - [x] Reproduce three outstanding producer cases and 22 diagnostics.
   Verify caller identity, the model hold and receiving checks.
@@ -310,7 +310,7 @@ paths. Catalogue generation reads retained evidence and writes only its new
 external snapshot. Revert the new command and catalogue integration to roll
 back; original analytical commands and historical receipts remain intact.
 
-## Infrastructure follow-through — 20 December 2026
+## Phase 4 integration follow-through — 20 December 2026
 
 The existing work package owns these corrections; no new orchestration service
 or source-dependent research completion is introduced.
@@ -347,6 +347,53 @@ or source-dependent research completion is introduced.
   findings in PR #52 have been resolved through the existing review process.
   The scan remains enabled and no exception or history rewrite is introduced.
 
-The receiving audit on 20 December found no effective required checks and no
-natural maintenance schedule run. Those operating requirements remain open;
-repository settings and schedules are unchanged.
+The earlier receiving audit on 20 December found no effective required checks
+and no natural maintenance schedule run. The subsequent explicit operational
+instruction authorised the activation recorded below; the earlier audit and
+its immutable receipts retain their original observation.
+
+## Phase 7 — TRACK-15-PR-6 — Explicit adapters and native qualification
+
+The four 20 December follow-ups extend the existing work packages. PR #58 is
+already received into PR #52 at f4220dc. The integration branch's conflicts were
+resolved at 742bfb5; its main reception still requires the privacy gate.
+
+- [x] Add explicit health-descriptive, regional-equity and source-readiness
+  Python adapters with fixed isolated invocation, retained inputs, output and
+  prerequisite closure. Keep original receipt qualifications separate.
+- [x] Register adapter unit and Rust-to-Python CLI checks in the existing
+  contracts harness, with independent source bindings and retained failures.
+- [x] Add six explicit native profiles using existing producer drivers, pinned
+  OSRM/GDAL/PROJ/DuckDB/Python dependencies and synthetic inputs only.
+- [x] Add standard public macOS and Windows compilation/refusal jobs without
+  weakening the Linux offline guard or promoting unsupported native execution.
+- [~] Complete actual native evidence for every producer family and receiving
+  source. The new Linux OSRM run passed eight tests; other families and hosted
+  integrated-source results are recorded separately as they complete.
+- [~] Receive the integrated infrastructure through its actual hosted checks;
+  source-only or synthetic qualification does not establish main delivery.
+
+## Phase 8 — TRACK-15-PR-5 — Operational acceptance follow-through
+
+- [x] Activate native ruleset 30015852 on main: eleven provider-bound required
+  checks, current-base enforcement, pull requests, resolved conversations,
+  deletion and force-push protection, and no bypass actors. Retain authenticated
+  configuration evidence independently of the public observer's visibility.
+- [x] Add a read-only collector for effective rules and actual first-attempt
+  scheduled workflow/job evidence, preserving missing or unobservable states.
+- [x] Repair work-package evidence schemas, shared writer reservations and
+  canonical phase context. Resolve the bounded commissioning packet using the
+  existing pinned central validator and controller.
+- [!] Complete controlled controller execution. The actual single attempt is
+  held because Codex app-server initialization failed on the managed read-only
+  filesystem before model execution. No fresh review completed; private state
+  and the charged attempt are retained, and hosted activation stays disabled.
+- [~] Observe the original natural schedules: Monday 21 December at 05:23 and
+  05:47 Brisbane. A manual run does not substitute for either natural event.
+- [~] Receive PR #52 into main only after its exact historical privacy findings
+  pass the existing central review and the enforced checks. Preserve the
+  original source, research and publication holds.
+
+See the [operational guide](../../../docs/operational-acceptance.md),
+[native profile guide](../../../docs/native-qualification.md) and
+[forward source binding](../../verification/infrastructure-acceptance-20261220/source-binding.json).

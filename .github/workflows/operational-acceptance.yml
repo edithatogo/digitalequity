@@ -1,0 +1,57 @@
+name: Operational acceptance observation
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Repository maintenance, Standards automation]
+    types: [completed]
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: operational-acceptance-observation
+  cancel-in-progress: false
+
+jobs:
+  observe:
+    if: >-
+      github.repository == 'edithatogo/digitalequity' &&
+      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
+       (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' &&
+        github.event.workflow_run.head_branch == 'main' &&
+        github.event.workflow_run.head_repository.id == 1497110892))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          ref: ${{ github.sha }}
+          path: project
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: edithatogo/repository-standards
+          ref: 3723466f0686592669a08f1d5f0df8f0b5e0cfa0
+          persist-credentials: false
+          path: standards
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Observe enforcement and actual scheduler results
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          umask 077
+          python -I -B project/tools/operational_acceptance.py --standards-root standards --output "$RUNNER_TEMP/operational-acceptance.json"
+      - name: Retain the bounded operational observation
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: operational-acceptance-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/operational-acceptance.json
+          if-no-files-found: error
+          retention-days: 14
