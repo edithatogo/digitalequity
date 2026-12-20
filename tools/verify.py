@@ -54,6 +54,7 @@ CONTINUATION_TESTS = (
     "test_round_calendar_support.py", "test_commissioning_sensitivity.py",
     "test_economic_support.py", "test_route_time_support.py",
     "test_health_irsd_overlap.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_abs_telehealth.py",
+    "test_phidu_mortality.py", "test_aihw_mortality.py",
     "test_workforce_verification.py", "test_school_primary_care.py", "test_study_calendar.py",
     "test_jasper_water.py", "test_cairns_travel_sources.py", "test_public_area_snapshots.py",
     "test_jasper_restoration.py", "test_jasper_support.py", "test_jasper_service_windows.py",

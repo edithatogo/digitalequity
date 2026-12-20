@@ -2395,13 +2395,13 @@
       "id": "SRC-G06-PHIDU",
       "title": "PHIDU Social Health Atlas workbooks",
       "url": "https://phidu.torrens.edu.au/social-health-atlases/data",
-      "access": "Public Excel workbooks and archive links verified; no data downloaded",
+      "access": "Exact Queensland and national December 2026 workbooks, notes and terms captured outside Git; bounded by-sex mortality reproduction verified.",
       "license": "CC BY-NC-SA 3.0 AU; non-commercial and share-alike restrictions",
       "cadence": "Indicator-specific releases and reference windows",
       "spatial_unit": "PHA, LGA and PHN for whole population; IARE for Indigenous products",
       "limitations": "Source: https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content . Archives are not guaranteed annual comparable panels. Preserve window, boundary, standardisation and suppression metadata.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "Bounded by-sex mortality source reproduction: 78 Queensland LGAs including fourteen FNQ areas, then 544 nationally; complete independent XML comparisons. Earlier workforce and ED reviews retain their own scopes.",
       "track_ids": [
         "TRACK-06",
         "TRACK-09"
@@ -2421,6 +2421,22 @@
             "verification/track-09-20261219/phidu-lock.json": "9d7dbafe7beafa5e9e254f3499e0bb4f148115c3519a6447aa8842674ec2b83f",
             "verification/track-09-20261219/phidu-review.json": "fb9f79861b6fc7093c71714d658071451825cbf8c86e6e89d879869ff9096002",
             "verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111"
+          },
+          "authorises_release": false
+        },
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "use": "Reproduce the published by-sex mortality measures at native LGA support for one 2019\u20132023 window.",
+          "limitations": "Retain fractional numbers as unresolved and all suppression, confidence bounds and indirect rate semantics. No annual local panel, reconstructed cells, regional aggregate, causal estimate or release follows.",
+          "evidence_sha256": {
+            "verification/track-09-20261220/mortality/source-lock.json": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
+            "verification/track-09-20261220/mortality/review.json": "887707f3baa23b4f04cd8b1c7a39d029d9790c31d852aeb53029aa99e7ee87c8",
+            "verification/track-09-20261220/mortality/qualification.json": "6606f38672914f0992d610edaff78d869dbc72431f1063641bc8e8ade70a6c2d",
+            "verification/track-09-20261220/mortality/qld-verification.json": "5e8a751896b24e06652979fd52eafbb00fc85fdd03ea1a4550bd86c40243899a",
+            "verification/track-09-20261220/mortality/aust-verification.json": "afe85f55890bdab52326bb0cbf52adbaa7c8b72a76d607fc793dce7336d54684"
           },
           "authorises_release": false
         }
@@ -2527,16 +2543,33 @@
       "id": "SRC-G06-AIHW-DEATHS",
       "title": "AIHW Deaths in Australia",
       "url": "https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia/data",
-      "access": "Public report/data landing verified; actual data asset remains an implementation admission step",
+      "access": "Exact 18 June 2026 workbook, download metadata, definition and terms captured outside Git; bounded national S6.3 reproduction verified.",
       "license": "AIHW default CC BY 4.0, subject to separate resource-specific terms",
       "cadence": "Latest observed report June 2026; deaths through 2024, some subgroup multi-year windows",
       "spatial_unit": "National and priority-population summaries; assess each table's actual support",
       "limitations": "This source does not by itself establish a stable annual local-area avoidable-mortality panel. Overlapping windows must not become independent annual observations.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "National S6.3 only: 84 sex/year observations, 336 published measures and 12 same-workbook S6.1 comparisons. Independent XML comparison and software review passed; full source/native/scientific/publication admission remains separate.",
       "track_ids": [
         "TRACK-06",
         "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "use": "Reproduce the national potentially avoidable mortality S6.3 measures for registration years 1997\u20132024, separately by sex.",
+          "limitations": "Counts, percentages, crude rates and directly standardised rates stay separate. Preserve source revision states. This national table supplies no local observations, local comparison group or causal estimate.",
+          "evidence_sha256": {
+            "verification/track-09-20261220/aihw-mortality/source-lock.json": "355fd1de92a6f69a5bed97384ffd70d3d5ea8ae0bccf02d9418a1ea24869c4cc",
+            "verification/track-09-20261220/aihw-mortality/review.json": "d341c09152da279d865ec69042ea7613259d151b7d1fedb38c92e2664ee17324",
+            "verification/track-09-20261220/aihw-mortality/verification.json": "72d539e68db9c0530085f977b558d09bbfc0a2749e5c1482dceac50a122470d8",
+            "verification/track-09-20261220/aihw-mortality/conductor-review.json": "5bee784604ff377a6b61a86ae644f23591b5a88493328b9f1d3518e0c771a29a"
+          },
+          "authorises_release": false
+        }
       ]
     },
     {
@@ -2860,23 +2893,23 @@
     {
       "id": "REPOSITORY_STANDARDS_PINNED",
       "title": "Digital Equity maintenance producer and shared runtime",
-      "url": "https://github.com/edithatogo/repository-standards/commit/be847c7a31467143878f53e5a84abc9181ef750c",
-      "access": "Public merged Git commit; bounded producer inputs and current consumer source bindings verified",
+      "url": "https://github.com/edithatogo/repository-standards/commit/6a48e069ff09b6011cabe460ed0ffd876918c570",
+      "access": "Public received producer commit; current source bindings checked; fresh consumer receiving checks pending",
       "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
       "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
       "spatial_unit": "Not applicable: repository automation source",
-      "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
+      "limitations": "Adopt the actually received protected producer revision after preserving the received maintenance catalogue, both earlier adoption receipts and complete source anchors. Bind the exact eight-file scanner closure and 39 retained runtime inputs, regenerate the existing managed callers, and retain the distinct 7a, 37 and 085 qualifications. Fresh consumer receiving checks remain open.",
       "reviewed_date": "2026-12-20",
-      "verification_scope": "Preserve the historical 372 review at consumer 742bfb and all its receipts. Compare retained runtime and policy inputs, separately bind the changed generator/templates, new event receipt wrapper and unchanged execution roots, and bind both regenerated callers. Receiving execution and operational acceptance remain open.",
+      "verification_scope": "Preserve the be847 maintenance review at consumer 4017db5 and both earlier receipts; bind received main 6a48 and its exact eight-file scanner closure, retaining the original 7a, 37 and 085 qualification identities and complete source anchors.",
       "track_ids": [
         "TRACK-15"
       ],
-      "availability_status": "consumer_source_bindings_checked_receiving_open",
-      "repository_revision": "be847c7a31467143878f53e5a84abc9181ef750c",
+      "availability_status": "received_producer_source_bindings_checked_consumer_receiving_open",
+      "repository_revision": "6a48e069ff09b6011cabe460ed0ffd876918c570",
       "component": ".github/workflows/rust-audit.yml",
       "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
-      "qualification_evidence": "verification/maintenance-20261220/producer-forward-adoption.json",
-      "source_contract_evidence": "verification/maintenance-20261220/producer-forward-adoption.json",
+      "qualification_evidence": "verification/privacy-adoption-20261220/adoption.json",
+      "source_contract_evidence": "verification/privacy-adoption-20261220/adoption.json",
       "repository_licence_decision": "Apache-2.0 for project-owned code",
       "new_licence_assigned": false,
       "continuation_updates": [
@@ -2926,6 +2959,21 @@
           "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
           "evidence_sha256": {
             "verification/maintenance-20261220/producer-forward-adoption.json": "70131a4636801840927322de675b6de06e32e51377b985c2484a259496e36f75"
+          },
+          "authorises_release": false
+        },
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "slices": [
+            "TRACK-15-PR-5"
+          ],
+          "use": "Preserve the be847 maintenance review at consumer 4017db5 and both earlier receipts; bind received main 6a48 and its exact eight-file scanner closure, retaining the original 7a, 37 and 085 qualification identities and complete source anchors.",
+          "limitations": "Adopt the actually received protected producer revision after preserving the received maintenance catalogue, both earlier adoption receipts and complete source anchors. Bind the exact eight-file scanner closure and 39 retained runtime inputs, regenerate the existing managed callers, and retain the distinct 7a, 37 and 085 qualifications. Fresh consumer receiving checks remain open.",
+          "evidence_sha256": {
+            "verification/privacy-adoption-20261220/adoption.json": "d8ef6e245a4276798343c7bbfcc1b6724778511bffb4b8d414dd90081438cfc3"
           },
           "authorises_release": false
         }
@@ -3075,6 +3123,80 @@
               "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
               "evidence_sha256": {
                 "verification/producer-adoption-20261220/adoption.json": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa"
+              },
+              "authorises_release": false
+            }
+          ]
+        },
+        {
+          "id": "REPOSITORY_STANDARDS_PINNED",
+          "title": "Digital Equity maintenance producer and shared runtime",
+          "url": "https://github.com/edithatogo/repository-standards/commit/be847c7a31467143878f53e5a84abc9181ef750c",
+          "access": "Public merged Git commit; bounded producer inputs and current consumer source bindings verified",
+          "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
+          "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
+          "spatial_unit": "Not applicable: repository automation source",
+          "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
+          "reviewed_date": "2026-12-20",
+          "verification_scope": "Preserve the historical 372 review at consumer 742bfb and all its receipts. Compare retained runtime and policy inputs, separately bind the changed generator/templates, new event receipt wrapper and unchanged execution roots, and bind both regenerated callers. Receiving execution and operational acceptance remain open.",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "availability_status": "consumer_source_bindings_checked_receiving_open",
+          "repository_revision": "be847c7a31467143878f53e5a84abc9181ef750c",
+          "component": ".github/workflows/rust-audit.yml",
+          "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+          "qualification_evidence": "verification/maintenance-20261220/producer-forward-adoption.json",
+          "source_contract_evidence": "verification/maintenance-20261220/producer-forward-adoption.json",
+          "repository_licence_decision": "Apache-2.0 for project-owned code",
+          "new_licence_assigned": false,
+          "continuation_updates": [
+            {
+              "reviewed_date": "2026-12-19",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Compare all five shared components and policy inputs, rerender the pair, test the new Linux installer and preserve earlier results under their own revision.",
+              "limitations": "A public feature branch and separate main check. No installation of this producer on main, natural scheduled run, required-check enforcement or deployment is established.",
+              "evidence_sha256": {
+                "verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+                "verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+                "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
+                "verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647",
+                "verification/followup-20261219/receiving.json": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d"
+              },
+              "authorises_release": false
+            },
+            {
+              "reviewed_date": "2026-12-20",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Preserve 23 recorded component files and seven policy inputs, compare six additional execution roots, rerender both managed callers and run focused privacy tests on CPython 3.15.1. Retain prior reviews and findings without adjudication.",
+              "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
+              "evidence_sha256": {
+                "verification/producer-adoption-20261220/adoption.json": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa"
+              },
+              "authorises_release": false
+            },
+            {
+              "reviewed_date": "2026-12-20",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Preserve the historical 372 review at consumer 742bfb and all its receipts. Compare retained runtime and policy inputs, separately bind the changed generator/templates, new event receipt wrapper and unchanged execution roots, and bind both regenerated callers. Receiving execution and operational acceptance remain open.",
+              "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
+              "evidence_sha256": {
+                "verification/maintenance-20261220/producer-forward-adoption.json": "70131a4636801840927322de675b6de06e32e51377b985c2484a259496e36f75"
               },
               "authorises_release": false
             }

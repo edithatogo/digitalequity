@@ -142,7 +142,9 @@
         "Expected inventory and snapshot digests bind deterministic local evidence. Source, terms, dependencies, outputs and canonical lineage pass the existing validators.",
         "Artifact-level bronze, silver and gold preserve source rights, evidence class, feasibility and the native qualification boundary. Original assets and historical receipts remain unchanged.",
         "Focused acceptance, existing harness and registry checks, and independent review pass with actual evidence. Hosted receiving delivery is recorded separately.",
-        "Explicit versioned Python adapters retain their supplement boundary. Actual OSRM and each other native producer family have separate receipts. Unsupported operating systems must refuse before output and remain unqualified."
+        "Explicit versioned Python adapters retain their supplement boundary. Actual OSRM and each other native producer family have separate receipts. Unsupported operating systems must refuse before output and remain unqualified.",
+        "The explicit connectivity profile reuses the existing importer, full comparison and native medallion drivers. Their independent fixtures and lineages remain separate, including date-gap coverage for the Time replacement.",
+        "Connectivity qualification explicitly installs the existing mpmath 1.3.0 numerical oracle with its reviewed wheel hash and refuses missing or wrong audit versions before creating outputs or invoking native producers."
       ],
       "context": [
         "AGENTS.md",
@@ -168,6 +170,7 @@
             "conductor/verification/medallion-20261220/native-qualification.json",
             "docs/medallion.md",
             "docs/native-qualification.md",
+            "requirements-native-audit.txt",
             "src/main.rs",
             "src/medallion.rs",
             "src/medallion/python.rs",
@@ -222,11 +225,17 @@
           "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-03dc.json",
           "sha256": "2f89736ba59fffdf6441d885a078d363a0f4f60516a5db7d97aa5045406ee4ec",
           "source_sha": "2ba114ae1fb18db2435841fd708ff942d255ee16"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json",
+          "sha256": "1a66af31d9294c9862647416ff8dc301adbcf5fca9cb0445356ef9201cbd490f",
+          "source_sha": "eaaf3875f121d1bc0a9ec71aa7575cfe6de88e13"
         }
       ],
       "exclusions": [
         "No relocation or rewrite of historical raw assets, native runs or receipts; no automatic source acquisition or data publication.",
-        "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or dependencies.",
+        "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or production dependencies. Existing versioned numerical-audit dependencies may be explicitly pinned and provisioned for native qualification.",
         "No automatic conversion of Python supplements into native-qualified runs and no Apache Iceberg deployment.",
         "PR 58 was received into the PR 52 integration branch as f4220dc726649fdd2cdb396f0862b1c709d30334. This is not receiving-main acceptance and does not complete TRACK-15-PR-5.",
         "Shared Track 15 metadata, continuation-registry checks and the producer catalogue entry transfer to the Track 15 integrator in TRACK-15-PR-5. The former medallion integrator remains the named contributor for its nonoverlapping implementation and preserved historical evidence."

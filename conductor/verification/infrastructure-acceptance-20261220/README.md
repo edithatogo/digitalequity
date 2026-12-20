@@ -25,6 +25,16 @@ Its independently anchored package verification passed. Native-family results
 remain attached to their frozen binary; these later software checks do not
 relabel them or establish receiving-main acceptance.
 
+The [integrated Time qualification](hosted-qualification-865.json) passed
+all 26 commands and 28 required checks on GitHub checkout eaaf387 / tree
+93f0768, from head 8655079. It includes 271 Rust library tests, eight temporal
+boundary groups, 13 adapter unit tests and seven actual Rust-to-Python cases
+containing 20 decisions. Both platform builds and their three structured
+refusals name this same source. The independently captured build-receipt
+digest matched the retained package and its complete source bindings passed
+verification. Actual native-family execution uses this new binary and keeps
+its results separate from the earlier frozen packages below.
+
 The newly received 338a134 Linux binary passed all eight OSRM native cases.
 The earlier d977b5a binary separately passed the complete outcomes workflow:
 25 import, 17 analysis and 27 report cases, followed by catalogue qualification.

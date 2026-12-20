@@ -76,7 +76,7 @@ jobs:
       fail-fast: false
       max-parallel: 2
       matrix:
-        profile: [routing, care, corridor, disaster, indoor, outcomes]
+        profile: [routing, connectivity, care, corridor, disaster, indoor, outcomes]
     env:
       OMP_NUM_THREADS: '1'
       OPENBLAS_NUM_THREADS: '1'
@@ -98,10 +98,11 @@ jobs:
       - name: Check received binary identity
         run: |
           python -I -c 'import hashlib,json,os,pathlib; p=pathlib.Path(os.environ["RUNNER_TEMP"])/"native-binary"; r=json.loads((p/"build-receipt.json").read_text()); assert r["code_commit"]==os.environ["GITHUB_SHA"] and not r["build_source_dirty"]; assert hashlib.sha256((p/"dhe").read_bytes()).hexdigest()==r["binary_sha256"]; (p/"dhe").chmod(0o755)'
-      - name: Provision the existing estimator environment
+      - name: Provision existing estimator and audit dependencies
         run: |
           python -m pip install -r requirements-contracts.txt
           python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
+          python -m pip install --only-binary=:all: --require-hashes -r requirements-native-audit.txt
       - name: Pin and verify the actual native runtime
         run: >-
           python -I -B tools/bootstrap_native_qualification.py

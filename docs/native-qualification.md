@@ -17,14 +17,33 @@ fixture preparation alone cannot qualify a native path.
 | Profile | Executed producer evidence | Catalogue evidence |
 | --- | --- | --- |
 | `routing` | Eight existing OSRM routing tests: native costs, directions, turn restrictions, closures, snap failures and declared profile helpers | Routing is a producer qualification; no report catalogue is implied |
+| `connectivity` | Independent importer and comparison suites, then the existing native comparison/report chain | Four acquired synthetic sources, six actual native producing runs and the local report catalogue |
 | `care` | Source import, origins, computed access and the matching computed report | Source closure, all producing ancestors and local care-report members |
 | `corridor` | Crash import, native corridor analysis and its report handoff | Canonical risk/allocation tables, source-only dependencies and report members |
 | `disaster` | Hazard import, native continuity analysis and its report handoff | Native isolation scenarios, ancestry and report members |
 | `indoor` | Building/raster import, scenarios and synthetic report preparation/execution | Uncalibrated synthetic viability and all local report members |
 | `outcomes` | Source import, actual synthetic estimation and local reporting | Outcome/exposure panels, actual estimate producer and Gold report members |
 
-For the five report families, `tests/qualify_medallion_producers.py` follows
-recorded producer dependencies, verifies exact asset/terms bytes, and registers
+The connectivity profile runs `tests/qualify_connectivity_import.py`,
+`tests/qualify_connectivity_compare.py` and `tests/native_medallion.py` in separate
+output directories. The importer suite checks quarter boundaries and the Q4
+calendar rollover. The comparison suite exercises map-reference dates,
+0/31/90-day gaps and whole-quarter support. The medallion driver creates its own
+native canonical inputs, comparison and local report, then checks the reference
+catalogue and the independent population-mass oracle. Its report does not use
+the separate importer suite as a parent. No real-source acquisition arguments
+or invented dependency handoffs join these qualifications.
+
+The comparison suite's independent meridian-length oracle uses mpmath 1.3.0,
+the version already recorded in the authored spatial-reference fixture.
+`requirements-native-audit.txt` locks its existing audit dependency and wheel
+hash. The connectivity profile checks that exact version before creating
+output directories or invoking a producer. Its receipt records the observed
+audit version alongside the native binary and runtime identities.
+
+For care, corridor, disaster, indoor and outcomes,
+`tests/qualify_medallion_producers.py` follows recorded producer dependencies,
+verifies exact asset/terms bytes, and registers
 the completed runs in the reference catalogue. An authored source-only bundle
 has a separate synthetic Bronze receipt; no producing run is invented for it.
 Original source rights, quality fields, analytical limits, tables and report
@@ -55,7 +74,7 @@ boundary and independent producer qualification; a successful refusal is not
 that qualification.
 
 All jobs use `contents: read`; there is no repair or merge permission, and only
-standard public hosted runners are selected. The heavy Linux build and six
+standard public hosted runners are selected. The heavy Linux build and seven
 native profiles run only on manual dispatch. Pull requests changing Rust
 source/locks, the platform-boundary driver or this workflow run only the two
 macOS/Windows build-and-refusal jobs. This provides actual platform evidence
@@ -70,6 +89,16 @@ requirements first. If using a virtual environment, create it with `--copies`:
 resolving an interpreter symlink must not discard its installed estimator
 environment. Install the existing GDAL/PROJ command-line programs and the system
 GDAL Python binding needed to author tiny synthetic raster fixtures.
+
+For the connectivity profile, install the audit lock in the driver interpreter:
+
+```sh
+python -m pip install --only-binary=:all: --require-hashes -r requirements-native-audit.txt
+```
+
+The audit library belongs to the qualification driver environment. Keep its
+version and environment identity with any independently resumed comparison
+receipt, and preserve earlier failed attempts and completed driver evidence.
 
 Use a new destination outside **every** Git working tree. The bootstrap obtains
 only checksum-pinned software archives and uses the existing
@@ -92,7 +121,7 @@ python -I -B tools/qualify_native_suite.py \
   --evidence-copy-dir /external/new-care-receipts
 ```
 
-Choose one of the six explicit profiles. Keep failures and successful receipts;
+Choose one of the seven explicit profiles. Keep failures and successful receipts;
 do not overwrite an earlier attempt. The optional receipt-copy directory keeps
 small driver receipts and their execution identities separate from native
 working files. Hosted qualification retains these receipts for 14 days and the

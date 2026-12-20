@@ -7,9 +7,15 @@ medallion completion first, reusing existing dependencies. Implementation,
 local qualification and receiving delivery are separate acceptance steps.
 The [executed evidence](../conductor/verification/medallion-20261220/README.md)
 records the hosted contract build and the same binary's native qualification.
-[PR #58](https://github.com/edithatogo/digitalequity/pull/58) carries the change;
-receiving delivery remains open while the inherited maintenance workflow
-startup failures are resolved.
+[PR #58](https://github.com/edithatogo/digitalequity/pull/58) is received into
+the [PR #52 integration](https://github.com/edithatogo/digitalequity/pull/52).
+The [PR #64 follow-through](https://github.com/edithatogo/digitalequity/pull/64)
+adds the explicit Python adapters and native qualification profiles. Its
+[current hosted software receipt](../conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json)
+qualifies the integrated Time build and adapters on the recorded CI source.
+Main reception still requires the central privacy adoption and the enforced
+receiving checks; native producer and operating-system acceptance retain
+their separate evidence.
 
 ## Purpose and storage boundary
 

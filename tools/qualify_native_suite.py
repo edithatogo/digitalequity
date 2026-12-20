@@ -18,7 +18,8 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-PROFILES = ("routing", "care", "corridor", "disaster", "indoor", "outcomes")
+PROFILES = ("routing", "connectivity", "care", "corridor", "disaster", "indoor", "outcomes")
+MPMATH_AUDIT_VERSION = "1.3.0"
 DRIVER_RUNNER = """import pathlib, runpy, sys
 script = pathlib.Path(sys.argv[1]).resolve()
 sys.argv = sys.argv[1:]
@@ -54,7 +55,7 @@ class Step:
 
 
 def plan(profile, output, binary, runtime, commit, binary_sha):
-    """Explicit dependencies: reports consume the actual earlier producers."""
+    """Explicit native paths; reports consume their own actual producers."""
     if profile not in PROFILES:
         raise ValueError("Unknown native profile")
     output = Path(output)
@@ -70,6 +71,14 @@ def plan(profile, output, binary, runtime, commit, binary_sha):
 
     if profile == "routing":
         add("routing", "tests/test_native_routing.py", "--work-dir", receipt="acceptance-summary.json")
+        return steps
+    if profile == "connectivity":
+        # These are separate qualifications. The original medallion driver
+        # creates its own native comparison/report chain; no importer handoff
+        # or shared lineage is invented between these test suites.
+        add("connectivity-import", "tests/qualify_connectivity_import.py")
+        add("connectivity-compare", "tests/qualify_connectivity_compare.py", "--work-dir")
+        add("connectivity-medallion", "tests/native_medallion.py")
         return steps
     if profile == "care":
         add("care-import", "tests/qualify_care_import.py")
@@ -127,11 +136,24 @@ def verify_step(step, returncode):
     return receipt
 
 
+def require_profile_prerequisites(profile):
+    if profile != "connectivity":
+        return {}
+    try:
+        import mpmath
+    except ImportError as error:
+        raise ValueError("Connectivity qualification requires the existing mpmath audit oracle; install requirements-native-audit.txt") from error
+    if mpmath.__version__ != MPMATH_AUDIT_VERSION:
+        raise ValueError("Connectivity qualification requires mpmath " + MPMATH_AUDIT_VERSION + "; install requirements-native-audit.txt")
+    return {"mpmath": mpmath.__version__}
+
+
 def execute(args):
     if sys.version_info[:3] != (3, 15, 1):
         raise ValueError("Native qualification requires CPython 3.15.1")
     if (platform.system(), platform.machine()) != ("Linux", "x86_64"):
         raise ValueError("Native execution remains qualified only on Linux x86_64")
+    prerequisites = require_profile_prerequisites(args.profile)
     output = outside_git(args.output)
     output.mkdir(parents=True, exist_ok=False)
     evidence = outside_git(args.evidence_copy_dir) if args.evidence_copy_dir else None
@@ -142,6 +164,7 @@ def execute(args):
                 "runtime": {"path": str(runtime), "sha256": sha(runtime)}}
     result = {"schema_version": "native-suite-1.0.0", "status": "running", "profile": args.profile,
               "started_at": datetime.now(timezone.utc).isoformat(), "python": sys.version,
+              "driver_prerequisites": prerequisites,
               "orchestrator_sha256": sha(__file__),
               "expected_compiled_commit": args.expected_commit, "steps": [], **identity,
               "scientific_admission_granted": False, "publication_authorised": False,

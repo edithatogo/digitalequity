@@ -364,8 +364,11 @@ resolved at 742bfb5; its main reception still requires the privacy gate.
   prerequisite closure. Keep original receipt qualifications separate.
 - [x] Register adapter unit and Rust-to-Python CLI checks in the existing
   contracts harness, with independent source bindings and retained failures.
-- [x] Add six explicit native profiles using existing producer drivers, pinned
-  OSRM/GDAL/PROJ/DuckDB/Python dependencies and synthetic inputs only.
+- [x] Add seven explicit native profiles using existing producer drivers, pinned
+  OSRM/GDAL/PROJ/DuckDB/Python dependencies and synthetic inputs only. The
+  connectivity profile separately qualifies import, full comparison (including
+  map-date gaps) and the original native medallion path; it does not invent an
+  importer-to-report lineage between independent fixtures.
 - [x] Add standard public macOS and Windows compilation/refusal jobs without
   weakening the Linux offline guard or promoting unsupported native execution.
 - [~] Complete actual native evidence for every producer family and receiving
@@ -431,9 +434,12 @@ It does not create another integrator or mark the continuation received.
   all historical records and keep the scan enabled.
 - [~] Qualify the incoming Chrono replacement at 04ffca9. The integration
   branch now uses Time 0.3.55 through an explicit compatibility adapter and
-  retained date/timestamp reference cases. The frozen older native packages
-  do not qualify this changed producer code. Require a fresh integrated build
-  and independent native producer evidence; do not ignore RUSTSEC-2026-0543.
+  retained date/timestamp reference cases. The integrated eaaf387 hosted build
+  passed all 28 contracts checks, including 271 Rust tests and the actual
+  Python-adapter CLI cases; both platform builds use the same source. The
+  frozen older native packages do not qualify this changed producer code.
+  Retain independent native producer evidence for the new binary; do not
+  ignore RUSTSEC-2026-0543.
 - [!] Bind the ten independently reviewed static-analysis boundaries to
   exact native findings and a retained review reference before using the
   existing reviewed-findings contract. New or changed findings must still fail.

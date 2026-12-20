@@ -1,0 +1,129 @@
+{
+  "canaries": [
+    {
+      "base_revision": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+      "consumer_receiving_claimed": false,
+      "detected_finding_count": 4,
+      "finding_count": 0,
+      "original_runtime_log_reproduced": false,
+      "repository": "edithatogo/digitalequity",
+      "reviewed_nonsecret_count": 4,
+      "runtime_requalified": false,
+      "scope": "isolated_native_merge_of_pinned_source_and_base",
+      "source_revision": "742bfb5381011ccde018887455d9490dfbdbe786",
+      "tested_merge": "5f458900893d0b81ff1d5f3cbce16849a67d8b69"
+    },
+    {
+      "blocking_finding_count": 0,
+      "detected_finding_count": 1,
+      "repository": "edithatogo/closer-to-whom",
+      "reviewed_nonsecret_count": 1,
+      "scope": "exact_commit_range",
+      "source_base": "a2cb63f0ec7943a31bf8a560451690ec36822eec",
+      "source_head": "886b46438664990c25c46af374ca0beec2dce81f"
+    },
+    {
+      "blocking_finding_count": 0,
+      "detected_finding_count": 1,
+      "repository": "edithatogo/closer-to-whom",
+      "reviewed_nonsecret_count": 1,
+      "scope": "exact_commit_range",
+      "source_base": "a2cb63f0ec7943a31bf8a560451690ec36822eec",
+      "source_head": "7e53e1d8485d0733cbcf39134ecc87956ac99348"
+    }
+  ],
+  "delta_preflight": {
+    "applicable_categories_passed": 4,
+    "elapsed_seconds": 7.2604,
+    "not_applicable_categories": 1
+  },
+  "force_push": false,
+  "members": [
+    {
+      "bytes": 690,
+      "path": "producer700-affected-controls.json",
+      "content_id": "sha256:c9556e2298535ad131a71b6149132bcd2620489211a11aec6c58d56a8cd066ef"
+    },
+    {
+      "bytes": 13092,
+      "path": "producer700-affected-controls.log",
+      "content_id": "sha256:5a79cf59cbcdec46a05adc24abc0817913dd51d5923bb2d39eebdeba1ae39a6a"
+    },
+    {
+      "bytes": 5498,
+      "path": "producer700-delta-preflight.json",
+      "content_id": "sha256:b3e67b868a9622417c09a46041b90d2292a583314d4c1e4c5dcc340cdc95b174"
+    },
+    {
+      "bytes": 4506,
+      "path": "producer700-independent-review-track-status.json",
+      "content_id": "sha256:6a47ee62ebd798e6ac779b0eaceded7a3925c818ed54f835aa9fcc7b696d59a3"
+    },
+    {
+      "bytes": 2217,
+      "path": "run-central700-controls.py",
+      "content_id": "sha256:98ac8e641ac7aa6b96ffae5050a02687fcb44e281e0e200541d0378ec5b52bf8"
+    }
+  ],
+  "not_claimed": {
+    "consumer_received_main": true,
+    "controller_activation": true,
+    "current_candidate_hosted_checks_passed": true,
+    "full_history_disposition_complete": true,
+    "natural_schedule_acceptance": true,
+    "producer_received_main": true,
+    "scientific_or_publication_acceptance": true
+  },
+  "observed_at_utc": "2026-12-20T04:05:35.423522+00:00",
+  "parents": [
+    "37b52c0d972f06a467690a593172e2c7cb579569",
+    "700caf123209bfbdd0fe12458e6c0f9c14c92aee"
+  ],
+  "preserved_scopes": [
+    {
+      "receipt_content_id": "sha256:b5265218f25660f236f65e5d851af6a8ba89eb2bcb0de33039bff53b36db9eb1",
+      "revision": "7a18d39cfc17e1eefe1ef401dd86ba6905166bcf"
+    },
+    {
+      "receipt_content_id": "sha256:3cd8fb24ec8b068edd069ab19a9087b687e3b6d4be74422a1ac1c13030665d5b",
+      "revision": "37b52c0d972f06a467690a593172e2c7cb579569"
+    }
+  ],
+  "publication_used_expected_head_lease": true,
+  "published_candidate_revision": "08501bdacc36d202770d164bb12458b1c7fcae9e",
+  "pull_request": 620,
+  "qualification": {
+    "consumer_receiving_claimed": false,
+    "elapsed_seconds": 46.138,
+    "errors": 0,
+    "failures": 0,
+    "log_file": "producer700-affected-controls.log",
+    "log_content_id": "sha256:5a79cf59cbcdec46a05adc24abc0817913dd51d5923bb2d39eebdeba1ae39a6a",
+    "modules": [
+      "test_secrets_scan",
+      "test_secrets_merge_copies",
+      "test_secrets_digitalequity_review",
+      "test_secrets_ctw_review"
+    ],
+    "passed": 73,
+    "producer_receiving_claimed": false,
+    "producer_revision": "dab3def9346e77d4713b6ae4f5db78b7fa624676",
+    "producer_tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+    "schema_version": 1,
+    "skipped": [],
+    "source_clean_before_after": true,
+    "status": "passed",
+    "tests_run": 73
+  },
+  "repository": "edithatogo/repository-standards",
+  "same_tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+  "schema_version": 1,
+  "tested_local_revision": "dab3def9346e77d4713b6ae4f5db78b7fa624676",
+  "retained_original_receipt": {
+    "filename": "producer700-reconciliation-qualification.json",
+    "bytes": 4228,
+    "content_id": "sha256:a1e8c55aad70311858f2c39447395c42fbf3772cf41764a20ebfc87399d600dd",
+    "serialization": "JSON indent=2, ensure_ascii=True, preserved key order, one trailing LF",
+    "projection": "Only file-digest metadata changes representation: members[].sha256 becomes content_id; preserved_scopes[].receipt_sha256 becomes receipt_content_id; qualification.log_sha256 becomes log_content_id. Each renamed value gains the explicit sha256: prefix. The original receipt and every qualification identity remain unchanged."
+  }
+}

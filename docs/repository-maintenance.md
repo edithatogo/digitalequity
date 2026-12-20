@@ -1,23 +1,53 @@
 # Repository maintenance adoption
 
 Track 15 adopts the applicable deterministic harness and automation from
-`edithatogo/repository-standards`. The reviewed published producer is pinned to
-[`be847c7a31467143878f53e5a84abc9181ef750c`](https://github.com/edithatogo/repository-standards/tree/be847c7a31467143878f53e5a84abc9181ef750c).
-The [adoption manifest](../.github/repository-standards.json) binds the shared
-components, copied verification schema and consumer command.
+edithatogo/repository-standards. The current local consumer adoption pins
+[6a48e069ff09b6011cabe460ed0ffd876918c570](https://github.com/edithatogo/repository-standards/tree/6a48e069ff09b6011cabe460ed0ffd876918c570),
+received through protected squash [producer PR #620](https://github.com/edithatogo/repository-standards/pull/620)
+on 20 December 2026. Its tree exactly matches the reviewed 08501bd candidate.
+The [producer reception record](../conductor/verification/privacy-adoption-20261220/producer-reception.json)
+binds the three successful required Actions-provider checks and the active,
+strict, no-bypass rule. Fresh consumer receiving checks and main delivery remain
+open. The [adoption manifest](../.github/repository-standards.json) binds the
+shared components, copied verification schema and consumer command.
 
 The earlier 20 December integration adopted producer 3723466 after receiving
 workflows failed before creating jobs. Its retained review compared 23 runtime
 files and seven policy inputs. The evidence does not establish the startup
 cause, and that historical qualification keeps its original revision.
 
-The current increment adopts merged
-[standards PR #617](https://github.com/edithatogo/repository-standards/pull/617).
-It retains the 23 runtime components and four policy inputs, changes the
-generator and two templates, and adds the bounded event-receipt wrapper.
-The [forward-adoption record](../conductor/verification/maintenance-20261220/producer-forward-adoption.json)
+The retained maintenance increment adopted merged
+[standards PR #617](https://github.com/edithatogo/repository-standards/pull/617)
+at be847c7. It retains the 23 runtime components and four policy inputs,
+changes the generator and two templates, and adds the bounded event-receipt
+wrapper. The [forward-adoption record](../conductor/verification/maintenance-20261220/producer-forward-adoption.json)
 binds those changes, both generated callers and the original source review.
-Existing privacy findings and receiving-main acceptance remain open.
+
+The separate [privacy adoption record](../conductor/verification/privacy-adoption-20261220/adoption.json)
+binds the eight-file scanner closure, including the original registry and
+closed merge-copy registry, all 39 previously bound producer inputs, and the
+regenerated callers. It preserves both older adoption receipts and their
+original source catalogues. The Markdown source register and historical runtime
+receipt retain their complete reviewed source-anchor bytes; current metadata
+is recorded in conductor/sources.json. The incoming mortality source entries
+and their separate harness extension remain intact.
+
+Earlier source qualifications keep their original identities: the 7a18d39
+packet, [37 follow-up](../conductor/verification/privacy-adoption-20261220/producer37-delta-qualification.json)
+and [085 reconciliation](../conductor/verification/privacy-adoption-20261220/producer700-candidate-qualification.json)
+are distinct from received main 6a48e0. Their explicit SHA-256 file content
+identifiers losslessly reconstruct the retained original receipts. The
+[initial projection control](../conductor/verification/privacy-adoption-20261220/projection-qualification.json)
+and [reconciliation projection control](../conductor/verification/privacy-adoption-20261220/reconciliation-projection-qualification.json)
+retain their actual source revisions and require an invented unreviewed
+neighbor to remain blocking. Those bounded metadata controls do not replace a
+fresh consumer receiving scan.
+
+The two reviewed integrity-metadata roles do not establish a full-history
+privacy pass. The original 49-test log remains unavailable, and neither its
+payload nor its historical runtime result is requalified. Consumer receiving,
+full-history disposition, natural schedule evidence and controlled activation
+retain their separate acceptance requirements.
 
 The twelve jobs that run Python across the five workflows select and verify
 CPython 3.15.1 before running scripts. Seven come from the managed pair.

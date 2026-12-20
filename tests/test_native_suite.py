@@ -9,6 +9,8 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+from types import SimpleNamespace
 import io
 import tarfile
 
@@ -116,6 +118,11 @@ class NativeSuiteTests(unittest.TestCase):
         self.assertEqual(native["needs"], "build")
         self.assertEqual(native["strategy"]["matrix"]["profile"], list(SUITE.PROFILES))
         self.assertIn("@sha256:", native["container"]["image"])
+        commands = "\n".join(step.get("run", "") for step in native["steps"])
+        self.assertIn("--only-binary=:all: --require-hashes -r requirements-native-audit.txt", commands)
+        audit_lock = (ROOT / "requirements-native-audit.txt").read_text()
+        self.assertIn("mpmath==" + SUITE.MPMATH_AUDIT_VERSION, audit_lock)
+        self.assertRegex(audit_lock, r"--hash=sha256:[0-9a-f]{64}")
         platforms = workflow["jobs"]["platform-boundary"]["strategy"]["matrix"]["runner"]
         self.assertEqual(platforms, ["macos-15-intel", "windows-2025"])
         for job in workflow["jobs"].values():
@@ -129,24 +136,67 @@ class NativeSuiteTests(unittest.TestCase):
     def test_explicit_profiles_have_real_producer_dependencies(self):
         expected = {
             "routing": ["routing"],
+            "connectivity": ["connectivity-import", "connectivity-compare", "connectivity-medallion"],
             "care": ["care-import", "care-origins", "care-access", "care-report", "medallion"],
             "corridor": ["corridor-import", "corridor-analysis", "corridor-report", "medallion"],
             "disaster": ["hazard-import", "disaster-analysis", "disaster-report", "medallion"],
             "indoor": ["indoor-import", "indoor-analysis", "indoor-report-preparation", "indoor-report", "medallion"],
             "outcomes": ["outcomes-import", "outcomes-analysis", "outcomes-report", "medallion"],
         }
+        self.assertEqual(set(SUITE.PROFILES), set(expected))
         for name, names in expected.items():
             with self.subTest(profile=name):
                 steps = SUITE.plan(name, Path("/qualification"), "/dhe", "/runtime.json", "a" * 40, "b" * 64)
                 self.assertEqual([step.name for step in steps], names)
                 self.assertEqual(len({step.receipt for step in steps}), len(steps))
-                if name != "routing":
+                if name == "connectivity":
+                    self.assertEqual([step.script for step in steps], [
+                        "tests/qualify_connectivity_import.py",
+                        "tests/qualify_connectivity_compare.py",
+                        "tests/native_medallion.py"])
+                    self.assertIn("--work-dir", steps[1].arguments)
+                    for step in steps:
+                        self.assertEqual(step.evidence_class, "native_execution")
+                        self.assertEqual(step.expected_status, "passed")
+                        self.assertEqual(set(arg for arg in step.arguments if arg.startswith("--")),
+                            {"--binary", "--runtime", "--work-dir" if step.name == "connectivity-compare" else "--output"})
+                elif name != "routing":
                     self.assertEqual(steps[-1].script, "tests/qualify_medallion_producers.py")
                     self.assertIn("--manifest", steps[-1].arguments)
                     self.assertIn("--source-root", steps[-1].arguments)
                 self.assertFalse(any("--public-job" in step.arguments for step in steps))
         with self.assertRaisesRegex(ValueError, "Unknown native profile"):
             SUITE.plan("all-discovered-tests", Path("/q"), "/dhe", "/r", "a", "b")
+
+    def test_connectivity_profile_uses_existing_standalone_cli_contracts(self):
+        steps = SUITE.plan("connectivity", Path("/q"), "/dhe", "/runtime.json", "a" * 40, "b" * 64)
+        for step in steps:
+            with self.subTest(driver=step.script):
+                process = subprocess.run([sys.executable, "-I", "-B", "-c", SUITE.DRIVER_RUNNER,
+                    str(ROOT / step.script), "--help"], capture_output=True, text=True, timeout=30)
+                self.assertEqual(process.returncode, 0, process.stderr)
+                for argument in step.arguments:
+                    if argument.startswith("--"):
+                        self.assertIn(argument, process.stdout)
+
+    def test_missing_audit_oracle_fails_before_any_output_or_native_execution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output, evidence = Path(directory) / "output", Path(directory) / "evidence"
+            args = SimpleNamespace(profile="connectivity", output=output, evidence_copy_dir=evidence)
+            with mock.patch.dict(sys.modules, {"mpmath": None}):
+                with self.assertRaisesRegex(ValueError, "requirements-native-audit.txt"):
+                    SUITE.execute(args)
+            self.assertFalse(output.exists())
+            self.assertFalse(evidence.exists())
+
+    def test_audit_version_is_exact_and_other_profiles_do_not_require_it(self):
+        with mock.patch.dict(sys.modules, {"mpmath": SimpleNamespace(__version__="1.4.1")}):
+            with self.assertRaisesRegex(ValueError, r"requires mpmath 1\.3\.0"):
+                SUITE.require_profile_prerequisites("connectivity")
+        with mock.patch.dict(sys.modules, {"mpmath": None}):
+            for profile in SUITE.PROFILES:
+                if profile != "connectivity":
+                    self.assertEqual(SUITE.require_profile_prerequisites(profile), {})
 
     def test_preparation_cannot_be_counted_as_native_execution(self):
         steps = SUITE.plan("indoor", Path("/q"), "/dhe", "/r", "a", "b")

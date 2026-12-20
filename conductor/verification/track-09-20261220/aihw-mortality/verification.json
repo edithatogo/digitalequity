@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-20",
+  "candidate_id": "AIHW-PHE229-S6.3-20260618",
+  "scope": "Exact-release national descriptive Table S6.3 only; no local panel, causal or publication acceptance.",
+  "software_and_source_checks": "passed",
+  "independent_code_review": "passed_no_material_findings",
+  "source_lock": {
+    "bytes": 4866,
+    "sha256": "355fd1de92a6f69a5bed97384ffd70d3d5ea8ae0bccf02d9418a1ea24869c4cc"
+  },
+  "workbook": {
+    "bytes": 585021,
+    "sha256": "af10d71875bf39e350960fd92babd6287362ef2916425962ac053e5448f35045"
+  },
+  "runtime": {
+    "python": "3.15.1",
+    "openpyxl": "3.1.5",
+    "full_inventory": "retained outside Git with native checks"
+  },
+  "red_phase": {
+    "command": ".venv/bin/python -I -B tests/test_aihw_mortality.py",
+    "returncode": 1,
+    "tests": 11,
+    "subtest_errors": 73,
+    "outcome": "Expected failure against unimplemented reader and boundary entry points.",
+    "external_log": {
+      "filename": "aihw-red-tests.log",
+      "bytes": 62972,
+      "sha256": "a06372de3504db952c65de3961b228526e59b7af54e32b04651a68bf8fc7949c"
+    }
+  },
+  "synthetic_contracts": {
+    "command": ".venv/bin/python -I -B tests/test_aihw_mortality.py",
+    "returncode": 0,
+    "tests": 15,
+    "external_log": {
+      "filename": "aihw-green-tests.log",
+      "bytes": 114,
+      "sha256": "21c2bcb2ed7ebb1bfa4c84d6a5ba53bac84d284721248f58f461cd5f72b997b1"
+    }
+  },
+  "native_checks": [
+    {
+      "name": "exact_edition_fresh_output",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "immutable_existing_output",
+      "returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "changed_workbook",
+      "returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "changed_terms",
+      "returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "symlink_source",
+      "returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "missing_workbook",
+      "returncode": 2,
+      "passed": true
+    },
+    {
+      "name": "independent_ooxml",
+      "returncode": 0,
+      "passed": true
+    },
+    {
+      "name": "altered_report_refused",
+      "returncode": 1,
+      "passed": true
+    }
+  ],
+  "external_native_receipt": {
+    "filename": "aihw-native-checks.json",
+    "bytes": 8329,
+    "sha256": "1f4311929025b3d0b5965634642a3ee996cb625d1837a228d05007ccd03e8d03"
+  },
+  "output": {
+    "filename": "aihw-s6.3-report-v2.json",
+    "bytes": 51073,
+    "sha256": "9f7bf5089ea5a7281463c1c895e4c6e88be2438533855da76a385bb9b392c053",
+    "observations": 84,
+    "measure_cells": 336,
+    "registration_years": 28,
+    "sex_groups": 3,
+    "revision_statuses": {
+      "final": 75,
+      "revised": 3,
+      "preliminary": 6
+    },
+    "replay_matches_initial_output": true,
+    "stored_in_git": false
+  },
+  "independent_verification": {
+    "command": ".venv/bin/python -I -B tests/verify_aihw_mortality.py --offline --source \"$AIHW_SOURCE_ROOT/AIHW-PHE-229-report-supplementary-tables.xlsx\" --report \"$AIHW_OUTPUT\"",
+    "method": "Standard-library OOXML reader; no production-reader or openpyxl import.",
+    "compared_measure_cells": 336,
+    "within_workbook_2024_comparison_cells": 12,
+    "independent_mortality_ascertainment": false,
+    "whole_output_hash_checked": true
+  },
+  "code_sha256": {
+    "tools/aihw_mortality.py": "82f16ab28d444d9fa9dab1e136159b46b617246d2fbce221615950ed4826488c",
+    "tests/test_aihw_mortality.py": "c15a6ea835b0e2f49b39ed5514dd3ea8faafed5fab2a46be2b8c818f95736a78",
+    "tests/verify_aihw_mortality.py": "c204f2fc086d52d64ca7c8b3cb1ee0cf9f078e11fa3d5d522837a6f95a1167f2",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+    "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "limits": [
+    "Only the fixed 18 June 2026 national S6.3 edition is qualified.",
+    "Percentages and rates remain published values; denominator counts and confidence intervals remain null.",
+    "Source eligibility is distinct from native-platform admission and scientific acceptance.",
+    "National direct rates are not combined with PHIDU indirect local rates or pooled periods.",
+    "Local panel and causal effect remain null; scientific and onward-release acceptance remain false."
+  ],
+  "independent_code_review_evidence": {
+    "path": "conductor-review.json",
+    "sha256": "5bee784604ff377a6b61a86ae644f23591b5a88493328b9f1d3518e0c771a29a",
+    "reviewed_verification_snapshot": "The independent receipt binds the pre-review verification JSON. This status update records the returned review; source, producer, test and verifier bytes are unchanged."
+  }
+}
