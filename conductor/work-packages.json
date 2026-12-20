@@ -11,7 +11,7 @@
       ],
       "integrator": "Track 15 integrator",
       "branch": "codex/receiving-acceptance-20261220",
-      "pull_request": null,
+      "pull_request": 66,
       "acceptance": [
         "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
         "PR 52 is received only after its full historical privacy gate and all applicable hosted checks pass. Its receiving main requires separate health, community and event-aware maintenance evidence.",
