@@ -19,3 +19,9 @@
 - [Emergency department activity](../../verification/track-09-20261219/gp-billing/verification.json)
 - [Licensed facility identity](../../verification/track-09-20261219/licensed-facilities/verification.json)
 - [Independent source checks](../../verification/followup-20261219/public-checks.json)
+
+## Mortality follow-up, 20 December 2026
+
+[Source-discovery checkpoint](../../verification/track-09-20261220/README.md)
+restores the inherited T06-F02 mortality requirement and identifies the exact
+PHIDU source available for the next adapter. Full qualification remains open.

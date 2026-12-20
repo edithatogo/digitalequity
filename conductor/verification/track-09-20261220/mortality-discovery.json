@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-20",
+  "track": "TRACK-09",
+  "inherited_requirement": "T06-F02",
+  "reviewed_revision": "9140994d16bbe01a85226910a4d39d9548bd1335",
+  "scope": "Discovery and source-schema inspection only; no mortality adapter or analytical admission.",
+  "source_register_ids": [
+    "SRC-G06-PHIDU",
+    "SRC-G06-AIHW-DEATHS"
+  ],
+  "phidu": {
+    "workbook": {
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/lga/phidu_data_lga_qld.xlsx",
+      "bytes": 4903308,
+      "sha256": "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731",
+      "matches_previous_release": true
+    },
+    "notes": {
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/notes/phidu_data_sources_notes.pdf",
+      "bytes": 1659968,
+      "sha256": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd",
+      "matches_previous_release": true,
+      "printed_pages": [
+        121,
+        122,
+        123
+      ]
+    },
+    "terms": {
+      "url": "https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content",
+      "bytes": 44196,
+      "sha256": "d8d9589919ced63fd9356a180ead74d27364c999ba2e20f1d5b42943c600ded1",
+      "matches_previous_release": false,
+      "licence": "CC-BY-NC-SA-3.0-AU",
+      "conditions": [
+        "Noncommercial use",
+        "PHIDU attribution without endorsement",
+        "Share-alike conditions"
+      ],
+      "supplemental_lock_required": true
+    },
+    "previous_lock": "conductor/verification/track-09-20261219/phidu-lock.json",
+    "period": "2019 to 2023",
+    "geography": "ASGS 2021 LGA of residence",
+    "sheets": [
+      {
+        "name": "Avoidable_mortality_by_sex",
+        "rows": 132,
+        "columns": 28,
+        "groups": 3
+      },
+      {
+        "name": "Avoidable_mortality_by_cause",
+        "rows": 132,
+        "columns": 136,
+        "groups": 15
+      }
+    ],
+    "measure_block": [
+      "Number",
+      "Average annual indirectly age-standardised rate per 100000",
+      "Rate lower 95% confidence limit",
+      "Rate upper 95% confidence limit",
+      "Standardised death ratio",
+      "Ratio lower 95% confidence limit",
+      "Ratio upper 95% confidence limit",
+      "Significance"
+    ],
+    "suppression": "The mortality key withholds numbers 1 to 4. Preserve # and linked .. without reconstruction; published zero and five are valid source cases.",
+    "standardisation": "Indirect, Australian standard; preserve publisher measures without pooling or recomputation.",
+    "denominator_basis": "Population aged 0 to 74; mean ABS estimated resident population at 30 June 2019 through 30 June 2023. No numeric denominator is supplied by the inspected mortality blocks.",
+    "source_revision_status": {
+      "final": [
+        2019,
+        2020,
+        2021
+      ],
+      "preliminary": [
+        2022,
+        2023
+      ]
+    },
+    "inspection_runtime": {
+      "python": "3.15.1",
+      "openpyxl": "3.1.5",
+      "project_execution": false
+    },
+    "outstanding": [
+      "Full coded-area inventory and fractional-number interpretation",
+      "Mortality-specific method and rights review with a new supplemental lock",
+      "Bounded adapter and synthetic refusal tests",
+      "Independent actual-source verification",
+      "FNQ execution before a separately qualified national extension"
+    ]
+  },
+  "aihw": {
+    "url": "https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia/data",
+    "report_date": "2026-06-18",
+    "asset_acquired": false,
+    "reader_implemented": false,
+    "status": "Official report metadata and documentation only; workbook identity and schema remain unverified."
+  },
+  "raw_sources_in_git": false,
+  "derived_mortality_rows_in_git": false,
+  "source_admitted": false,
+  "native_qualification": false,
+  "scientific_acceptance": false,
+  "release_authorised": false,
+  "archive_eligible": false,
+  "interruption": "The executor disconnected and reconnection timed out during source inspection. Preserve this checkpoint; implementation and verification remain pending."
+}

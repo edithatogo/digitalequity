@@ -21,6 +21,7 @@ receipt. A catalogue entry alone is insufficient.
 - `AIHW_MYHOSPITALS`
 - `QLD_QSPATIAL_INFRASTRUCTURE_AREAS`
 - `SRC-G06-AIHW-PPH`
+- `SRC-G06-AIHW-DEATHS`
 - `AIHW_MBS_LOCAL`
 - `AIHW_MBS_GEOGRAPHY`
 - `NHWDS`
@@ -62,6 +63,15 @@ independently of causal design. Include missingness and uncertainty limits.
 Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with
 identity, currency, capability and completeness evidence; licensed NHSD access
 is optional and cannot block independent public outcome work.
+
+### Additional mortality outcomes
+
+T06-F02 includes avoidable mortality. Review the exact AIHW deaths release and
+any separately permitted local mortality source before admitting its tables.
+Preserve the publisher's age range, cause definition, reference population,
+geographic support and observation window. A national or multi-year table does
+not establish an annual FNQ series. Overlapping windows are not independent
+annual observations; do not interpolate them or reconstruct suppressed cells.
 
 ## Acceptance criteria
 
