@@ -1,0 +1,70 @@
+{
+  "format": "track08_source_refresh_v1",
+  "checked_at": "2026-12-20T01:28:54.878505+00:00",
+  "repository_ref": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+  "reference_receipt": "conductor/verification/track-08-20261218/outage-execution.json",
+  "reference_receipt_sha256": "92a0e536140eab44a9b0815b60eb32cd7c3bcef73c814e12aea98fb4a2b8303d",
+  "scope": "Read-only current-source byte refresh; no new analytical qualification or scientific admission",
+  "vodafone_sources": [
+    {
+      "name": "vodafone-register.csv",
+      "url": "https://www.vodafone.com.au/content/dam/vha/documents/others/network-outage-register.csv",
+      "retrieved_at": "2026-12-20T01:28:20.140029+00:00",
+      "status": 200,
+      "sha256": "20ac9eb64ae331100a1522e7bd342889d385a7da578258cc752ac3da9d513aa9",
+      "size_bytes": 3114,
+      "matches_retained_18_dec_asset": true
+    },
+    {
+      "name": "vodafone-landing.html",
+      "url": "https://www.vodafone.com.au/network/status/outage-register",
+      "retrieved_at": "2026-12-20T01:28:20.141426+00:00",
+      "status": 200,
+      "sha256": "799b0eb105dd93cbb5c0811d1326db06a2cea370ce5e41a467d09716f0d4ba8a",
+      "size_bytes": 82951,
+      "matches_retained_18_dec_asset": true
+    },
+    {
+      "name": "vodafone-terms.html",
+      "url": "https://www.vodafone.com.au/about/legal/online",
+      "retrieved_at": "2026-12-20T01:28:20.142265+00:00",
+      "status": 200,
+      "sha256": "a1706340b370086f99fafc7d8e3856e6edbab17cd050e063cd94759485d8f7a1",
+      "size_bytes": 107723,
+      "matches_retained_18_dec_asset": true
+    }
+  ],
+  "csv_rows": 7,
+  "new_analysis_permission": false,
+  "independent_count": null,
+  "archive_eligible": false,
+  "ajana_acquisition": [
+    {
+      "name": "ajana-hansard.pdf",
+      "requested_url": "https://www.parliament.wa.gov.au/hansard/daily/uh/2016-04-06/pdf/download",
+      "retrieved_at": "2026-12-20T01:27:38.172969+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "name": "wa-parliament-copyright.html",
+      "requested_url": "https://www.parliament.wa.gov.au/WebCMS/webcms.nsf/content/copyright",
+      "retrieved_at": "2026-12-20T01:27:44.303536+00:00",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
+  "pr52_newer_state": {
+    "head": "742bfb5381011ccde018887455d9490dfbdbe786",
+    "regional_matches": 17,
+    "positive_upper_bounds": 12,
+    "timing_conflicts": 5,
+    "unmatched_survey_identities": 13,
+    "first_service_intervals_accepted": 0
+  },
+  "limits": [
+    "Current Vodafone CSV, landing and terms bytes exactly match retained18December evidence; no corrected timezone, duration or chronology released in these captures.",
+    "200 response and stable bytes do not establish outage-universe coverage or independent register count.",
+    "No interpretation of website permission was upgraded.",
+    "Ajana original PDF and copyright bytes remain unavailable through ordinary acquisition; web-rendered content is discovery evidence only.",
+    "PR52 contains newer unreceived Track08 source work; merge/integration remains parent decision."
+  ]
+}

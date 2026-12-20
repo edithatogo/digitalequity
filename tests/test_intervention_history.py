@@ -308,6 +308,67 @@ class AdjudicationTests(unittest.TestCase):
         self.assertFalse(result["complete_network_history"])
         self.assertEqual(result["control_areas_established"], 0)
 
+    def test_actual_observations_after_source_capture_are_refused(self):
+        for kind in ("operational_interval", "operational_by", "observed_not_operational",
+                     "service_withdrawal", "service_restoration", "technology_reversal"):
+            with self.subTest(kind=kind):
+                ledger = copy.deepcopy(self.ledger)
+                ledger["claims"][0].update(kind=kind, period_start="2035-01-01",
+                                            period_end_exclusive="2035-02-01")
+                with self.assertRaisesRegex(ValueError, "observation.*source capture"):
+                    history.assess_history(ledger, self.assets)
+
+    def test_future_forecast_does_not_become_actual_timing(self):
+        self.ledger["claims"][0].update(kind="forecast", period_start="2035-01-01",
+                                        period_end_exclusive="2035-02-01")
+        result = self.assess()
+        item = result["adjudications"][0]
+        self.assertEqual(item["status"], "unknown")
+        self.assertIsNone(item["commissioning_lower"])
+        self.assertIsNone(item["commissioning_upper_exclusive"])
+        self.assertEqual(result["claims"][0]["asserted_period_start"], "2035-01-01")
+        self.assertEqual(result["causal_readiness"], "not_estimable")
+
+    def test_coarse_actual_interval_overlapping_capture_keeps_original_precision(self):
+        self.ledger["claims"][0].update(period_start="2026-12-01",
+                                        period_end_exclusive="2027-01-01")
+        item = self.assess()["adjudications"][0]
+        self.assertEqual(item["status"], "interval_evidenced")
+        self.assertEqual(item["commissioning_lower"], "2026-12-01")
+        self.assertEqual(item["commissioning_upper_exclusive"], "2027-01-01")
+
+    def test_capture_boundary_retains_possible_local_date_without_assigning_timezone(self):
+        self.ledger["claims"][0].update(period_start="2026-12-19",
+                                        period_end_exclusive="2026-12-20")
+        # At 10:00 UTC it can already be the next date at UTC+14. The ledger
+        # supplies date-only evidence, so do not assume its observation zone.
+        item = self.assess()["adjudications"][0]
+        self.assertEqual(item["commissioning_lower"], "2026-12-19")
+        self.assertEqual(item["commissioning_upper_exclusive"], "2026-12-20")
+        self.ledger["sources"][0]["retrieved_at"] = "2026-12-18T09:59:59+00:00"
+        with self.assertRaisesRegex(ValueError, "observation.*source capture"):
+            self.assess()
+
+    def test_claim_uses_its_own_capture_not_the_latest_source_in_the_ledger(self):
+        newer = copy.deepcopy(self.ledger["sources"][0])
+        newer.update(id="later", retrieved_at="2036-01-01T10:00:00+00:00")
+        self.ledger["sources"].append(newer)
+        self.ledger["claims"][0].update(period_start="2035-01-01",
+                                        period_end_exclusive="2035-02-01")
+        with self.assertRaisesRegex(ValueError, "observation.*source capture"):
+            self.assess()
+        self.ledger["claims"][0]["source_id"] = "later"
+        self.assertEqual(self.assess()["adjudications"][0]["status"], "interval_evidenced")
+
+    def test_initial_publication_date_does_not_replace_capture_of_a_revision(self):
+        self.ledger["sources"][0]["source_revision"] = "Synthetic updated edition"
+        self.ledger["claims"][0].update(period_start="2025-06-01",
+                                        period_end_exclusive="2025-07-01")
+        item = self.assess()["adjudications"][0]
+        self.assertEqual(item["status"], "interval_evidenced")
+        self.assertEqual(item["commissioning_lower"], "2025-06-01")
+        self.assertEqual(item["commissioning_upper_exclusive"], "2025-07-01")
+
     def test_disjoint_first_service_claims_are_an_unresolved_conflict(self):
         self.add_claim("second", "operational_interval", "2019-07-01", "2019-08-01")
         result = self.assess()

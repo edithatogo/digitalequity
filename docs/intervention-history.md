@@ -173,6 +173,17 @@ Different service scopes are kept separate. Forecasts, funding, administrative
 completion, nonoperational observations and unreviewed sources never supply a
 lower onset bound. Publication dates never supply observation dates.
 
+The v2 contract also checks the capture chronology of actual operational,
+nonoperational and service withdrawal/restoration/reversal observations. An
+observation cannot begin wholly after its own source was captured. Because
+these are date-only intervals with no asserted observation timezone, the check
+allows the latest possible civil date at UTC+14; it does not assign that zone
+to the observation. Coarse intervals that overlap capture retain their original
+endpoints. Future forecasts remain forecasts, and an older initial publication
+date does not invalidate a later observation in a revised source. This check
+refuses impossible chronology; it does not establish first service or prove
+the interpretation of an otherwise plausible claim.
+
 The new actual-source ledger retains the 30 FNQROC claims and one Telstra timing
 candidate. Independent review matched **17 FNQROC records** to the verified
 31-record regional inventory: **12 establish operational upper bounds**, while

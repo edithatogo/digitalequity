@@ -516,6 +516,8 @@ def _adjudicate_history(ledger: dict, assets: Path) -> dict:
              "administrative_complete", "observed_not_operational", "untested",
              "service_withdrawal", "service_restoration", "technology_reversal", "programme_cancellation"}
     lifecycle = {"service_withdrawal", "service_restoration", "technology_reversal", "programme_cancellation"}
+    observations = {"operational_interval", "operational_by", "observed_not_operational",
+                    "service_withdrawal", "service_restoration", "technology_reversal"}
     rows, seen, grouped = [], set(), {}
     for claim in claims:
         if not isinstance(claim, dict):
@@ -535,6 +537,15 @@ def _adjudicate_history(ledger: dict, assets: Path) -> dict:
         start, end = _date(claim.get("period_start")), _date(claim.get("period_end_exclusive"))
         if end <= start:
             raise ValueError("claim interval must be nonempty and half-open")
+        if kind in observations:
+            captured_at = dt.datetime.fromisoformat(source["retrieved_at"])
+            # Date-only observations have no asserted timezone. UTC+14 gives
+            # the latest possible civil date without assigning a local zone.
+            # Keep coarse intervals that overlap capture; never substitute an
+            # initial publication date for the capture of a revised source.
+            latest_local_date = (captured_at + dt.timedelta(hours=14)).date()
+            if start > latest_local_date:
+                raise ValueError(f"claim {identity}: actual observation begins after its source capture")
         geography = claim.get("geography")
         if not isinstance(geography, dict) or set(geography) != {"kind", "name", "state", "vintage"}:
             raise ValueError("native geography and explicit unknown fields are required")
