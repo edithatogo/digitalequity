@@ -261,3 +261,27 @@ operational settings changed.
   from the natural schedule. No settings or activation changes.
 
 [Verification files](./index.md#evidence-follow-up)
+
+## Infrastructure follow-through — 20 December 2026
+
+The existing work package owns these corrections; no new orchestration service
+or source-dependent research completion is introduced.
+
+- [x] Reproduce the main maintenance failure after PR #55 and bind its
+  independently deployed, read-only observer to exact reviewed caller bytes.
+  [PR #56](https://github.com/edithatogo/digitalequity/pull/56) retains the
+  separate producer pin and tests missing, changed and copied callers.
+- [x] Require complete contracts evidence before retaining a new binary:
+  ordered required checks, successful commands, clean unchanged source,
+  exact artifacts and parity. Retain that evidence in schema 1.2.0 packages;
+  historical schema 1.1.0 replay keeps its narrower meaning.
+- [~] Run the complete software profiles and the real retained-binary replay
+  on the final integrated source, then observe its hosted checks. Synthetic
+  packager tests do not establish native spatial-runtime qualification.
+- [!] Receive the broader continuation only after the historical privacy
+  findings in PR #52 have been resolved through the existing review process.
+  The scan remains enabled and no exception or history rewrite is introduced.
+
+The receiving audit on 20 December found no effective required checks and no
+natural maintenance schedule run. Those operating requirements remain open;
+repository settings and schedules are unchanged.

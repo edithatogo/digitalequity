@@ -174,9 +174,11 @@ integration commit for rollback and retain the earlier receipts.
 
 ## Retained binary verification
 
-From a clean checkout, use the same revision and binary that passed the contracts
-profile. Set `CHECKS` to its fresh verification directory and `PACKAGE` to an
-unused external path. Save the printed digest separately with the review evidence.
+From a clean checkout, use the same revision, interpreter and binary that passed
+the contracts profile. Set `CHECKS` to its fresh verification directory and
+`PACKAGE` to an unused external path. Keep the whole verification directory,
+including its receipt, manifest, logs and parity outputs. Save the printed digest
+separately with the review evidence.
 
 ```sh
 .venv/bin/python -I -B tools/package_qualified_binary.py --output-dir \
@@ -187,8 +189,22 @@ unused external path. Save the printed digest separately with the review evidenc
   --verify-sha256 "$RETAINED_DIGEST"
 ```
 
-The second command reads the package without executing it. It checks the build
-receipt against the independently retained digest, the exact checkout, Cargo lock,
-binary, indoor parity and project licence. It rejects indirect or additional members.
-A digest from the candidate package alone cannot establish origin. Keep the platform,
-contract-run evidence and any spatial runtime evidence with the verification record.
+Assembly requires the complete passing contracts check inventory, successful
+recorded commands, unchanged clean source identities and every artifact digest.
+It reads this evidence from the parent directory of `--indoor-receipt`; the
+existing hosted caller supplies that directory. Failed, skipped, omitted,
+changed or indirect evidence prevents package creation.
+
+New schema `1.2.0` packages retain the complete verification directory. The
+second command reads the package without executing it and checks the retained
+digests, clean source identity, Cargo lock, binary, indoor parity and project
+licence. It also checks that every required contract result and artifact remains
+present. It rejects indirect or additional members. Original command arguments
+are checked during assembly; replay preserves their bound manifest while allowing
+the checkout and interpreter to move.
+
+Historical schema `1.1.0` packages retain their earlier identity and indoor parity
+checks. Replaying one does not add complete verification evidence or upgrade its
+recorded qualification. A separately retained digest establishes which package
+was reviewed; this binding is not an independent build attestation. Keep the
+platform and any spatial runtime evidence with the verification record.

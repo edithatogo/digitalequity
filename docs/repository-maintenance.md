@@ -175,10 +175,12 @@ A natural scheduled execution remains a separate observation after installation.
 Verification artifacts contain command logs, source identities, synthetic
 qualification results and compact receipts and are retained for fourteen days.
 The contract-tested binary remains a separate artifact retained for three days,
-with its own build/source receipt. Packaging requires a passing indoor parity
-receipt bound to that binary digest and exact checkout commit. Research source
-assets, derived analytical tables and local native runtime inventories are
-outside these uploads.
+with its own build/source receipt. New packages require the complete passing
+contracts verification record, a clean unchanged checkout and parity evidence
+bound to the binary. The retained manifest, logs and output digests accompany
+the package for offline replay. Historical packages retain their original,
+narrower acceptance. Research source assets, derived analytical tables and
+local native runtime inventories are outside these uploads.
 
 ## Historical Markdown
 
