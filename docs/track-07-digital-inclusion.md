@@ -7,7 +7,9 @@ reports the 2024 survey wave. For example, the dashboard estimates Cairns at
 The dashboard extract supplies no uncertainty intervals. The difference is
 descriptive and cannot establish a health effect.
 
-| Selection | Provider areas | Area and metric pairs | Values available | Withheld |
+Areas are provider areas. Pairs count area and metric combinations.
+
+| Selection | Areas | Pairs | Values available | Withheld |
 | --- | ---: | ---: | ---: | ---: |
 | FNQ, Queensland | 14 | 56 | 56 | 0 |
 | Australia, including the regional subset | 545 | 2,180 | 2,176 | 4 |
@@ -44,7 +46,7 @@ public revisions. Download the two revisions separately with LFS objects
 materialized, then check them without a network connection.
 
 ```sh
-python -I -B tools/track07_release.py --abs ../abs-snapshot --adii ../adii-snapshot
+.venv/bin/python -I -B tools/track07_release.py --abs ../abs-snapshot --adii ../adii-snapshot
 ```
 
 The verifier uses every listed file. It decompresses national parts 01–10
@@ -62,7 +64,8 @@ Git. Live changes require a reviewed replacement lock. Acquisition is separate
 from replay. The parser reads data literals and never executes website code.
 
 ```sh
-python -I -B tools/adii_lga.py --offline --source-root ../adii-source \
+.venv/bin/python -I -B tools/adii_lga.py --offline --source-root \
+  ../adii-source \
   --scope fnq --out ../adii-fnq
 ```
 
@@ -70,9 +73,13 @@ Check the output against the [retained FNQ receipt](../conductor/verification/co
 before running Australia. Use fresh output directories for both runs.
 
 ```sh
-expected=$(sha256sum conductor/verification/continuation-20261218/sources/track07-adii-fnq.json | cut -d' ' -f1)
-python -I -B tools/adii_lga.py --offline --source-root ../adii-source \
-  --scope national --out ../adii-national --regional-receipt ../adii-fnq/receipt.json \
+expected=$(sha256sum \
+  conductor/verification/continuation-20261218/sources/track07-adii-fnq.json | \
+  cut -d' ' -f1)
+.venv/bin/python -I -B tools/adii_lga.py --offline --source-root \
+  ../adii-source \
+  --scope national --out ../adii-national --regional-receipt \
+    ../adii-fnq/receipt.json \
   --expected-regional-sha256 "$expected"
 ```
 
@@ -82,48 +89,75 @@ and common source hashes. Compare the resulting
 with the release. [Review evidence](reviews/track-07-national-sources.md)
 records the independent comparisons.
 
-## Mobile sources awaiting verification
+## Mobile source verification
 
-The [public catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit) lists six audit categories,
+The
+[public catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit)
+lists six audit categories,
 three map comparisons by audit year and eight carrier layers. It links to the
-[September CSV](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv) hosted by the department.
+[September CSV](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv)
+hosted by the department.
 The catalogue contains descriptions only. Both analysis row counts remain
 unknown and the published ABS and ADII tables are unchanged.
 
+### Verify the public guide
+
+Keep a materialised copy of the [September catalogue revision](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit/tree/cf21a09308cbecea74e507d0e95640cb7091b3ab)
+outside Git. The [readback record](../conductor/verification/continuation-20261218/sources/track07-mobile-catalogue.json)
+covers the guide, source metadata and three reference tables. Run
+
+```sh
+.venv/bin/python -IB tools/track07_release.py --mobile ../catalogue
+```
+
+This checks all five files and their interpretation against the source reviews.
+It does not fetch the CSV. To check the department's file, use a separate directory.
+
 ### Verify a download
 
-Use the [browser checker](https://huggingface.co/spaces/edithatogo/digitalequity-mobile-audit) to inspect a local copy
+Use the
+[browser checker](https://huggingface.co/spaces/edithatogo/digitalequity-mobile-audit)
+to inspect a local copy
 without uploading it. Alternatively, keep the file outside Git and run
 
 ```sh
-python3 -I -B tools/mobile_audit.py --offline --csv ../audit.csv
+.venv/bin/python -I -B tools/mobile_audit.py --offline --september-2026 \
+  --csv ../audit.csv
 ```
 
-The checker reports SHA-256, byte count, column names and logical record
-count. Add `--expected-sha256 "$digest"` to compare an independent copy with
-a previously retained fingerprint. A matching digest alone cannot establish
-the source, licence or meaning of any column. The checker accepts UTF-8
-CSV up to 5 MB with distinct, simple column names. Investigate any rejected
-file against the publisher's schema before changing the parser.
+The September option rejects a different edition before parsing it.
+Omit the option only for a general inventory. The
+[verified file](../conductor/verification/continuation-20261218/sources/track07-september-structure.json)
+contains 7,180 records. A fresh departmental download matched the earlier
+copy. Dates in the file span 6 June 2024 to 30 May 2026. Neither feature
+ID nor tile and operator uniquely identifies a case. Batch and feature
+ID together were unique within these bytes.
 
-Chrome downloaded the file on 18 December. The file check ended before it
-returned an inventory. The department was asked to clarify the
-[release definitions](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments), observation dates, comparison
-model and [usage terms](https://www.infrastructure.gov.au/copyright). Verify the native road units
-and the six category definitions before any geographic comparison.
+The [release notes](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
+define a missing-coverage case in relation to a positive prediction.
+The [comparison checks](../conductor/verification/track-07-20261219/vintages/verification.json)
+found three such records where the prediction field reports no operator claim. Keep that inconsistency
+visible. The geometry check covers syntax and ring closure only. Confirm
+the native road frame, category meanings, comparator and
+[usage terms](https://www.infrastructure.gov.au/copyright) before analysis.
+No coverage percentage can be derived from this case file alone.
 
 ### Distinguish coverage predictions from measurements
 
-In the [audit map](https://d1zckiwudrcznp.cloudfront.net/), open **Info on map and methodology**
+In the [audit map](https://d1zckiwudrcznp.cloudfront.net/), open **Info on map
+and methodology**
 and select **MNO**. On 18 December the map listed the 2025 ACCC series for
 year 1 and the 2026 ACMA standard series for years 2 and 3. The change log
 dates the switch to 2 December, after the September CSV release. Keep its
 comparison model unknown pending confirmation. The
-[ACCC historical series](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026) is dated
+[ACCC historical series](https://www.accc.gov.au/by-industry/telecommunications-and-internet/mobile-services-regulation/mobile-infrastructure-report/mobile-infrastructure-report-2026)
+is dated
 31 January 2026 and cannot establish a provider's later standard tiers.
 
 A no-cost extract was requested through the [provider](https://www.vodafone.com.au/network/coverage-checker).
-Check access under [section 8](https://www.legislation.gov.au/F2026L00381/asmade/text) and confirm the model,
+Check access under
+[section 8](https://www.legislation.gov.au/F2026L00381/asmade/text) and confirm
+the model,
 date, network footprint, technology, mode, tiers, spatial coverage and
 permitted uses before importing geometry. Keep TPG's combined 5G layer
 distinct from separately reported standalone and non-standalone layers.

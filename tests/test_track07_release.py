@@ -2,11 +2,15 @@
 import copy
 import gzip
 import hashlib
+import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 from tools import track07_release as release
+from tools import mobile_audit
 from tools.source_readiness import strict_json, sha256
 
 
@@ -121,3 +125,73 @@ class ReleaseTests(unittest.TestCase):
         for name in ("audit", "carrier"):
             self.assertIsNone(evidence[name]["analysis_rows"])
             self.assertTrue(evidence[name]["required_evidence"])
+
+
+class MobileCatalogueTests(unittest.TestCase):
+    def setUp(self):
+        self.guide = strict_json(release.EVIDENCE / "track07-mobile-catalogue.json")
+        self.receipt = release.catalogue_inputs(self.guide)
+
+    def test_receipts_match_the_parser_and_its_independent_checks(self):
+        result = self.receipt["structural_result"]
+        self.assertEqual(result["sha256"], mobile_audit.SEPTEMBER_SHA256)
+        self.assertEqual(result["columns"], list(mobile_audit.SEPTEMBER_COLUMNS))
+        self.assertEqual(result["records"], 7180)
+        self.assertIs(result["analytical_admission"], False)
+        prior = self.receipt["earlier_report"]
+        self.assertEqual(sha256(release.EVIDENCE / prior["name"]), prior["sha256"])
+        root = Path(release.__file__).resolve().parents[1]
+        comparison = strict_json(root / "conductor/verification/track-07-20261219/vintages/verification.json")
+        for inputs in (self.receipt["checks"]["inputs"], comparison["reviewed_inputs_sha256"]):
+            for path, digest in inputs.items():
+                self.assertEqual(sha256(root / path), digest, path)
+        diagnostics = comparison["technical_diagnostics"]
+        self.assertEqual(diagnostics["records"], result["records"])
+        self.assertEqual(diagnostics["feedback_contradictions"], 3)
+        self.assertIsNone(diagnostics["complete_survey_frame"])
+        self.assertIsNone(diagnostics["map_version_for_rows"])
+
+    def test_catalogue_rejects_duplicate_files_changed_reviews_and_admission(self):
+        files = self.guide["files"]
+        for key, value in (("structure_sha256", "0" * 64), ("vintages_sha256", "1" * 64),
+                           ("analytical_admission", True), ("gated", True), ("revision", "main"),
+                           ("files", files[:-1] + files[:1]), ("files", files + files[:1])):
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                release.catalogue_inputs(self.guide | {key: value})
+
+    def test_snapshot_refuses_unreviewed_claims_even_if_the_manifest_matches(self):
+        result = self.receipt["structural_result"]
+        source = {"source_csv_" + k: result[k] for k in ("bytes", "records", "sha256", "columns")}
+        source.update(source_csv=self.receipt["source"]["url"], attribution=self.receipt["source"]["attribution"],
+                      source_terms=self.receipt["documents"]["copyright.html"]["url"],
+                      analytical_admission=False, raw_redistribution=False, source_mirrored_here=False,
+                      carrier_geometries_included=False, survey_denominator=None, analysis_rows=None,
+                      source_csv_comparator=None)
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            def snapshot(metadata):
+                for row in self.guide["files"]:
+                    data = json.dumps(metadata).encode() if row["path"] == "source.json" else b"fixture"
+                    (root / row["path"]).write_bytes(data)
+                    row.update(bytes=len(data), sha256=hashlib.sha256(data).hexdigest(), oid=release.git_blob(data))
+                return release.verify_mobile(root, self.guide)
+
+            self.assertIs(snapshot(source)["analytical_admission"], False)
+            (root / "README.md").write_bytes(b"changed")
+            with self.assertRaisesRegex(ValueError, "snapshot content"):
+                release.verify_mobile(root, self.guide)
+            for key, value in (("raw_redistribution", True), ("survey_denominator", 0), ("analysis_rows", 7180),
+                               ("source_csv_comparator", "current"), ("source_csv_sha256", "0" * 64)):
+                with self.subTest(key=key), self.assertRaisesRegex(ValueError, "interpretation"):
+                    snapshot(source | {key: value})
+            (root / "unexpected.csv").touch()
+            with self.assertRaisesRegex(ValueError, "unexpected"):
+                snapshot(source)
+
+    def test_mobile_option_does_not_allow_incomplete_primary_release_pair(self):
+        for flags in ([], ["--abs", "."], ["--adii", ".", "--mobile", "."]):
+            run = subprocess.run([sys.executable, "-IB", release.__file__, *flags],
+                                 capture_output=True, timeout=10)
+            self.assertEqual(run.returncode, 2)
+            self.assertIn(b"together", run.stderr)
+            self.assertEqual(run.stdout, b"")

@@ -517,13 +517,13 @@
       "id": "AUDIT_NONALIGNMENT",
       "title": "National Audit mobile coverage non-alignments, September 2026 download",
       "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
-      "access": "Official public CSV link verified; bytes not acquired",
+      "access": "Public link and September attachment checked.",
       "license": "Explicit CSV reuse terms need admission-time verification",
       "cadence": "Monthly visualization updates; linked September 2026 CSV published 18 September 2026",
       "spatial_unit": "Non-aligned road segments and operator feedback categories",
-      "limitations": "Compares with January 2025 ACCC map reference; outage/development/coverage-not-found/feedback status cannot be converted into a measured telehealth failure.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "limitations": "The release page describes an ACCC handheld series. Individual prediction editions remain unknown. Discrepancies cannot establish telehealth failures.",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "The file has 7,180 logical records. Structure verified without analytical admission.",
       "track_ids": [
         "TRACK-01"
       ],
@@ -534,6 +534,17 @@
           "status": "linked_csv_remains_unadmitted",
           "source_register_id": "AUDIT_NONALIGNMENT_CSV",
           "scope": "Linked resource retrieval was HTTP403; no bytes or new rights admission. Prior metadata-only qualification remains historical."
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "historical_qualification_preserved": true,
+          "status": "structure_verified_admission_blocked",
+          "verification": "verification/continuation-20261218/sources/track07-september-structure.json",
+          "source_register_id": "AUDIT_NONALIGNMENT_CSV",
+          "asset_sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+          "logical_records": 7180,
+          "analysis_rows": null,
+          "analytical_admission": false
         }
       ]
     },
@@ -541,13 +552,13 @@
       "id": "AUDIT_NONALIGNMENT_CSV",
       "title": "National Audit non-alignment CSV September 2026",
       "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
-      "access": "Official CSV downloaded through Chrome on 18 December 2026. File verification pending.",
+      "access": "Two September CSV downloads matched exactly.",
       "license": "Verification required before import/export",
       "cadence": "September 2026 snapshot",
-      "spatial_unit": "Road-segment observations/categories; column schema unverified",
-      "limitations": "Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "spatial_unit": "Selected non-alignment cases with 14 fields. No complete road frame.",
+      "limitations": "Three records conflict with the feedback definition. Survey exposure, prediction edition and rights remain unresolved.",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "The file has 7,180 logical records. Structure verified without analytical admission.",
       "track_ids": [
         "TRACK-01",
         "TRACK-07"
@@ -577,6 +588,17 @@
           "verification": "verification/continuation-20261218/sources/track07-mobile-review.json",
           "analytical_admission": false,
           "analysis_rows": null
+        },
+        {
+          "reviewed_date": "2026-12-19",
+          "historical_qualification_preserved": true,
+          "status": "structure_verified_admission_blocked",
+          "verification": "verification/continuation-20261218/sources/track07-september-structure.json",
+          "source_register_id": "AUDIT_NONALIGNMENT_CSV",
+          "asset_sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+          "logical_records": 7180,
+          "analysis_rows": null,
+          "analytical_admission": false
         }
       ]
     },

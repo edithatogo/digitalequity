@@ -573,27 +573,29 @@ Primary source: [National Audit methodology fact sheet October 2025](https://www
 
 Primary source: [National Audit mobile coverage non-alignments, September 2026 download](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
 
-- **Access:** Official public CSV link verified; bytes not acquired
+- **Access:** Public link and September attachment checked.
 - **Licence / terms:** Explicit CSV reuse terms need admission-time verification
 - **Cadence:** Monthly visualization updates; linked September 2026 CSV published 18 September 2026
 - **Native support:** Non-aligned road segments and operator feedback categories
-- **Limits:** Compares with January 2025 ACCC map reference; outage/development/coverage-not-found/feedback status cannot be converted into a measured telehealth failure.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Limits:** The release page describes an ACCC handheld series. Individual prediction editions remain unknown. Discrepancies cannot establish telehealth failures.
+- **Verification:** The file has 7,180 logical records. Structure verified without analytical admission.
 
 ## AUDIT_NONALIGNMENT_CSV — National Audit non-alignment CSV September 2026
 
 Primary source: [National Audit non-alignment CSV September 2026](https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv)
 
-- **Access:** Official CSV downloaded through Chrome on 18 December 2026. File verification pending.
+- **Access:** Two September CSV downloads matched exactly.
 - **Licence / terms:** Verification required before import/export
 - **Cadence:** September 2026 snapshot
-- **Native support:** Road-segment observations/categories; column schema unverified
-- **Limits:** Pin bytes/hash and inspect dates, geometry and category semantics on admission; no data have been ingested.
-- **Verification:** Primary source documentation/metadata; analytical asset bytes not acquired
+- **Native support:** Selected non-alignment cases with 14 fields. No complete road frame.
+- **Limits:** Three records conflict with the feedback definition. Survey exposure, prediction edition and rights remain unresolved.
+- **Verification:** The file has 7,180 logical records. Structure verified without analytical admission.
 
 [Mobile review, 19 December](./verification/continuation-20261218/sources/track07-mobile-review.json) records the subsequent download, terms request
 and public [source catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit).
-The historical retrieval failure above is retained. The catalogue contains no audit rows.
+The [September receipt](./verification/continuation-20261218/sources/track07-september-structure.json)
+supersedes the earlier pending identity check. The [catalogue](./verification/continuation-20261218/sources/track07-mobile-catalogue.json)
+contains file identity and guide tables only. No audit rows were mirrored.
 
 ## OOKLA_MOBILE_TILES — Speedtest by Ookla mobile tile aggregates
 

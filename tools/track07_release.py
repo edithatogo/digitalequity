@@ -1,4 +1,4 @@
-"""Check local snapshots against the two reviewed Track 07 public releases offline."""
+"""Verify the ABS and ADII snapshots or the mobile source catalogue offline."""
 from __future__ import annotations
 
 import argparse
@@ -161,14 +161,74 @@ def verify(kind, root, release):
             "files_verified": len(files)}
 
 
+MOBILE_FILES = {"README.md", "source.json", "audit_categories.jsonl",
+                "carrier_layers.jsonl", "map_comparators.jsonl"}
+
+
+def catalogue_inputs(release):
+    """Bind the public guide to the independent file and comparison reviews."""
+    structure = EVIDENCE / "track07-september-structure.json"
+    comparison = EVIDENCE.parents[1] / "track-07-20261219/vintages/verification.json"
+    if (release["repository"] != "edithatogo/digitalequity-mobile-audit"
+            or not GIT_OID.fullmatch(release["revision"]) or release["visibility"] != "public"
+            or any(release[key] is not False for key in
+                   ("gated", "analytical_admission", "source_mirrored_here", "carrier_geometries_included"))
+            or sha256(structure) != release["structure_sha256"]
+            or sha256(comparison) != release["vintages_sha256"]):
+        raise ValueError("invalid catalogue identity, scope or evidence")
+    files = release["files"]
+    if (len(files) != len(MOBILE_FILES) or {row["path"] for row in files} != MOBILE_FILES
+            or any(row["storage"] != "git" or type(row["bytes"]) is not int
+                   or not 0 < row["bytes"] <= 100_000 or not SHA256.fullmatch(row["sha256"])
+                   or not GIT_OID.fullmatch(row["oid"]) for row in files)):
+        raise ValueError("invalid mobile catalogue inventory")
+    return strict_json(structure)
+
+
+def check_mobile_source(source, receipt):
+    result = receipt["structural_result"]
+    if (source["source_csv"] != receipt["source"]["url"]
+            or source["source_terms"] != receipt["documents"]["copyright.html"]["url"]
+            or source["attribution"] != receipt["source"]["attribution"]
+            or any(source["source_csv_" + key] != result[key]
+                   for key in ("sha256", "bytes", "columns", "records"))
+            or any(source[key] is not False for key in ("analytical_admission", "raw_redistribution",
+                                                        "source_mirrored_here", "carrier_geometries_included"))
+            or any(source[key] is not None for key in ("source_csv_comparator", "survey_denominator",
+                                                       "analysis_rows"))):
+        raise ValueError("source identity or interpretation differs from review")
+
+
+def verify_mobile(root, release):
+    receipt = catalogue_inputs(release)
+    if root.is_symlink() or not root.is_dir():
+        raise ValueError("expected materialized catalogue directory")
+    if {p.name for p in root.iterdir()} - {".git", ".gitattributes"} != MOBILE_FILES:
+        raise ValueError("unexpected or missing catalogue file")
+    for row in release["files"]:
+        check_file(root, row["path"], row)
+    check_mobile_source(strict_json(root / "source.json"), receipt)
+    return {"repository": release["repository"], "revision": release["revision"],
+            "files_verified": len(release["files"]), "analytical_admission": False,
+            "source_csv_included": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--abs", type=Path, required=True)
-    parser.add_argument("--adii", type=Path, required=True)
+    parser.add_argument("--abs", type=Path)
+    parser.add_argument("--adii", type=Path)
+    parser.add_argument("--mobile", type=Path, help="verify a local public guide, without the road CSV")
     args = parser.parse_args()
+    if bool(args.abs) != bool(args.adii) or not (args.abs or args.mobile):
+        parser.error("provide --abs and --adii together, --mobile, or all three")
     try:
-        releases = strict_json(EVIDENCE / "track07-public-releases.json")["releases"]
-        print(json.dumps([verify(k, getattr(args, k), releases[k]) for k in POLICY], indent=2))
+        results = []
+        if args.abs:
+            releases = strict_json(EVIDENCE / "track07-public-releases.json")["releases"]
+            results.extend(verify(k, getattr(args, k), releases[k]) for k in POLICY)
+        if args.mobile:
+            results.append(verify_mobile(args.mobile, strict_json(EVIDENCE / "track07-mobile-catalogue.json")))
+        print(json.dumps(results, indent=2))
     except (ValueError, OSError, KeyError, TypeError, EOFError) as error:
         parser.error(str(error))
 
