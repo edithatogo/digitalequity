@@ -15,13 +15,18 @@
 
 ## Evidence follow-up
 
-- [GP billing and secondary reading](../../verification/track-09-20261219/ed-activity/verification.json)
-- [Emergency department activity](../../verification/track-09-20261219/gp-billing/verification.json)
+- [GP billing and secondary reading](../../verification/track-09-20261219/gp-billing/verification.json)
+- [Emergency department activity](../../verification/track-09-20261219/ed-activity/verification.json)
 - [Licensed facility identity](../../verification/track-09-20261219/licensed-facilities/verification.json)
 - [Independent source checks](../../verification/followup-20261219/public-checks.json)
 
 ## Mortality follow-up, 20 December 2026
 
-[Source-discovery checkpoint](../../verification/track-09-20261220/README.md)
-restores the inherited T06-F02 mortality requirement and identifies the exact
-PHIDU source available for the next adapter. Full qualification remains open.
+- [Source discovery and execution](../../verification/track-09-20261220/README.md)
+- [Mortality source guide](../../../docs/mortality-sources.md)
+- [PHIDU source reproduction](../../verification/track-09-20261220/mortality/qualification.json)
+- [AIHW source reproduction](../../verification/track-09-20261220/aihw-mortality/verification.json)
+
+Both bounded readers have passed source comparisons and independent review.
+Full Track 09 admission, scientific, native and publication requirements remain
+open; the historical discovery checkpoint retains its original observations.

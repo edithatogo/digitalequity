@@ -222,18 +222,32 @@ accepted PPH and Medicare slices keep their original scope and evidence.
 - [x] Identify and inspect the mortality sheets in the exact previously locked
   PHIDU Queensland workbook and its matching December notes. Preserve the
   [discovery checkpoint](../../verification/track-09-20261220/mortality-discovery.json).
-- [~] Complete a mortality-specific review and supplemental source lock. The
+- [x] Complete a mortality-specific review and supplemental source lock. The
   newly captured licence HTML differs from the historical bytes; the existing
   workforce and ED review does not qualify mortality methods.
-- [ ] Implement and independently verify the descriptive source contract.
-  Complete coded-area and fractional-number checks, preserve linked
-  suppression and uncertainty, and qualify FNQ before any national extension.
-- [!] The separately advertised AIHW workbook has not been acquired. Metadata
-  and a narrative report do not qualify a workbook reader.
+- [x] Implement and independently verify the PHIDU by-sex descriptive source
+  contract. Check all 78 Queensland LGAs and the fourteen-LGA FNQ selection
+  before the 544-LGA national extension. Preserve fractions, linked suppression,
+  uncertainty and the national blank significance marker. Eleven synthetic
+  tests and both complete independent XML comparisons passed.
+- [x] Acquire the exact AIHW workbook and supporting terms. Implement the
+  national S6.3 reader, preserving all 84 sex/year observations, 336 measures
+  and the registration-year/revision semantics. Fifteen synthetic tests and the
+  complete independent XML comparison passed; twelve same-workbook S6.1 totals
+  also agree. Keep direct and indirect rates separate.
+- [x] Independently review both readers, apply the disclosure and verifier
+  snapshot fixes, and retain exact source, code and output identities in the
+  [PHIDU qualification](../../verification/track-09-20261220/mortality/qualification.json)
+  and [AIHW qualification](../../verification/track-09-20261220/aihw-mortality/verification.json).
 - [!] A national or overlapping multi-year table cannot close the annual local
   mortality or causal-identification gate. Preserve this requirement until a
   permitted source and a defensible design support it.
+- [!] Resolve the interpretation of published fractional PHIDU numbers before
+  treating them as individual deaths. The bounded reproduction does not supply
+  full source admission, native `dhe` qualification or publication acceptance.
 
-The workspace disconnected during source inspection. No mortality adapter,
-actual-source output, national replay or full-track archive is claimed by this
-checkpoint. The existing facility, workforce and denominator holds remain.
+The initial discovery checkpoint records the earlier executor disconnection.
+After recovery, both supplements and their actual-source replays completed as
+documented in the [mortality guide](../../../docs/mortality-sources.md). Its raw
+inputs and derived rows remain outside Git. The existing facility, workforce
+and denominator holds remain, so Track 09 is not eligible for archive.

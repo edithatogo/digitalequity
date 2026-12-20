@@ -2395,13 +2395,13 @@
       "id": "SRC-G06-PHIDU",
       "title": "PHIDU Social Health Atlas workbooks",
       "url": "https://phidu.torrens.edu.au/social-health-atlases/data",
-      "access": "Public Excel workbooks and archive links verified; no data downloaded",
+      "access": "Exact Queensland and national December 2026 workbooks, notes and terms captured outside Git; bounded by-sex mortality reproduction verified.",
       "license": "CC BY-NC-SA 3.0 AU; non-commercial and share-alike restrictions",
       "cadence": "Indicator-specific releases and reference windows",
       "spatial_unit": "PHA, LGA and PHN for whole population; IARE for Indigenous products",
       "limitations": "Source: https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content . Archives are not guaranteed annual comparable panels. Preserve window, boundary, standardisation and suppression metadata.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "Bounded by-sex mortality source reproduction: 78 Queensland LGAs including fourteen FNQ areas, then 544 nationally; complete independent XML comparisons. Earlier workforce and ED reviews retain their own scopes.",
       "track_ids": [
         "TRACK-06",
         "TRACK-09"
@@ -2421,6 +2421,22 @@
             "verification/track-09-20261219/phidu-lock.json": "9d7dbafe7beafa5e9e254f3499e0bb4f148115c3519a6447aa8842674ec2b83f",
             "verification/track-09-20261219/phidu-review.json": "fb9f79861b6fc7093c71714d658071451825cbf8c86e6e89d879869ff9096002",
             "verification/track-09-20261219/qualification.json": "1b1a867418fdd3656a55adcbdf788e63914effece33915ec5d1843c893656111"
+          },
+          "authorises_release": false
+        },
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "use": "Reproduce the published by-sex mortality measures at native LGA support for one 2019–2023 window.",
+          "limitations": "Retain fractional numbers as unresolved and all suppression, confidence bounds and indirect rate semantics. No annual local panel, reconstructed cells, regional aggregate, causal estimate or release follows.",
+          "evidence_sha256": {
+            "verification/track-09-20261220/mortality/source-lock.json": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
+            "verification/track-09-20261220/mortality/review.json": "887707f3baa23b4f04cd8b1c7a39d029d9790c31d852aeb53029aa99e7ee87c8",
+            "verification/track-09-20261220/mortality/qualification.json": "6606f38672914f0992d610edaff78d869dbc72431f1063641bc8e8ade70a6c2d",
+            "verification/track-09-20261220/mortality/qld-verification.json": "5e8a751896b24e06652979fd52eafbb00fc85fdd03ea1a4550bd86c40243899a",
+            "verification/track-09-20261220/mortality/aust-verification.json": "afe85f55890bdab52326bb0cbf52adbaa7c8b72a76d607fc793dce7336d54684"
           },
           "authorises_release": false
         }
@@ -2527,16 +2543,33 @@
       "id": "SRC-G06-AIHW-DEATHS",
       "title": "AIHW Deaths in Australia",
       "url": "https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia/data",
-      "access": "Public report/data landing verified; actual data asset remains an implementation admission step",
+      "access": "Exact 18 June 2026 workbook, download metadata, definition and terms captured outside Git; bounded national S6.3 reproduction verified.",
       "license": "AIHW default CC BY 4.0, subject to separate resource-specific terms",
       "cadence": "Latest observed report June 2026; deaths through 2024, some subgroup multi-year windows",
       "spatial_unit": "National and priority-population summaries; assess each table's actual support",
       "limitations": "This source does not by itself establish a stable annual local-area avoidable-mortality panel. Overlapping windows must not become independent annual observations.",
-      "reviewed_date": "2026-12-14",
-      "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "National S6.3 only: 84 sex/year observations, 336 published measures and 12 same-workbook S6.1 comparisons. Independent XML comparison and software review passed; full source/native/scientific/publication admission remains separate.",
       "track_ids": [
         "TRACK-06",
         "TRACK-09"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-09"
+          ],
+          "use": "Reproduce the national potentially avoidable mortality S6.3 measures for registration years 1997–2024, separately by sex.",
+          "limitations": "Counts, percentages, crude rates and directly standardised rates stay separate. Preserve source revision states. This national table supplies no local observations, local comparison group or causal estimate.",
+          "evidence_sha256": {
+            "verification/track-09-20261220/aihw-mortality/source-lock.json": "355fd1de92a6f69a5bed97384ffd70d3d5ea8ae0bccf02d9418a1ea24869c4cc",
+            "verification/track-09-20261220/aihw-mortality/review.json": "d341c09152da279d865ec69042ea7613259d151b7d1fedb38c92e2664ee17324",
+            "verification/track-09-20261220/aihw-mortality/verification.json": "72d539e68db9c0530085f977b558d09bbfc0a2749e5c1482dceac50a122470d8",
+            "verification/track-09-20261220/aihw-mortality/conductor-review.json": "5bee784604ff377a6b61a86ae644f23591b5a88493328b9f1d3518e0c771a29a"
+          },
+          "authorises_release": false
+        }
       ]
     },
     {

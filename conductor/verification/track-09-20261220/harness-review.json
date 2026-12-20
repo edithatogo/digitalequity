@@ -1,0 +1,69 @@
+{
+  "authorises_release": false,
+  "checked_date": "2026-12-20",
+  "findings": [
+    "Only tools/verify.py moves from medallion current binding to verified ancestor binding; the other medallion files remain current-byte checked.",
+    "The new forward record binds the exact current driver and both registered test files and preserves historical receipt bytes.",
+    "The complete predecessor comparison permits exactly the one intended test registration line and preserves every other driver byte.",
+    "The received ancestor is verified locally; the old feature-branch qualification revision remains unchanged historical metadata."
+  ],
+  "fixes_required": [],
+  "focused_tests": {
+    "command": ".venv/bin/python -I -B - (read-only review script selecting the four test IDs below)",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "ids": [
+      "PublicReceiptTests.test_medallion_extension_preserves_its_source_bindings",
+      "PublicReceiptTests.test_mortality_harness_extends_only_the_explicit_test_inventory",
+      "HistoricalSourceTests.test_current_source_binding_does_not_fall_back_to_historical_bytes",
+      "HistoricalSourceTests.test_receipt_drift_cannot_be_excused_by_a_historical_copy"
+    ],
+    "log": {
+      "bytes": 812,
+      "path": "/workspace/scratch/3ca90d633715/track09-harness-review-20261220/focused-tests.log",
+      "sha256": "b590f23a01a1b30b51c75e7298917977a1c110f55a8f77f97dd83965de6c45dd"
+    },
+    "run": 4,
+    "skipped": 0
+  },
+  "limits": "This narrow review and its four focused tests do not substitute for the root integration profiles, hosted receiving checks, native runtime qualification, scientific acceptance or publication authorisation.",
+  "native_runtime_qualified": false,
+  "provenance": {
+    "current_driver_sha256": "231a5bf361f86b7e226d57ff4aec74136a98cd1df807055a836422b7f3d2de19",
+    "historical_qualification_revision_preserved_without_claiming_object_availability": true,
+    "literal_added_line_occurrences": 1,
+    "prior_receipts_match_current_and_received_bytes": [
+      "conductor/verification/medallion-20261220/harness-extension.json",
+      "conductor/verification/medallion-20261220/implementation.json"
+    ],
+    "qualified_predecessor_sha256": "16809ca6589ce71f42daf35f702bc82b8523a99cd967af3069eab356792a8eef",
+    "received_revision": "4017db5d2aaa30b5b49ec595481f04f6e5656480",
+    "removing_one_registration_line_restores_all_predecessor_bytes": true,
+    "unchanged_medallion_test_and_cli_bindings_checked_as_current_bytes": true
+  },
+  "repository_revision": "4017db5d2aaa30b5b49ec595481f04f6e5656480",
+  "result": "passed_no_material_findings",
+  "review": "conductor-review of bounded mortality harness registration and historical-source compatibility",
+  "reviewed_files_sha256": {
+    "conductor/verification/medallion-20261220/harness-extension.json": "6fed4b327efbb7b4c2b9610decc51bfdb7348245cac88ff7a94ded2b36e0b226",
+    "conductor/verification/medallion-20261220/implementation.json": "18bf7e7d49d62c77bea433c05978260fe74d3dce6914f3a1652e30c21b46792c",
+    "conductor/verification/track-09-20261220/harness-extension.json": "316e6f560f8396de7948f21eab74a410f758582a9044985623dd1d849b7095b3",
+    "tests/test_aihw_mortality.py": "c15a6ea835b0e2f49b39ed5514dd3ea8faafed5fab2a46be2b8c818f95736a78",
+    "tests/test_continuation_registry.py": "e107538e88542c48e4155413fa1b39600150b684f5c5527c4e2f4b5afdac5f35",
+    "tests/test_phidu_mortality.py": "6bf7ec5322c871bf9cf8cb01bbe3630ba8b0c73658bf4c4c3c2bac3b51bfa628",
+    "tests/test_verification_harness.py": "d4f577032252bf33d93d0e02b72433ef12ff6f73a16e2460d2275c05b2cddc26",
+    "tools/check_medallion.py": "951149ae3f8df8a9293946e9afaf0b0556fb27e94362335aa55963f8dfbd58f0",
+    "tools/verify.py": "231a5bf361f86b7e226d57ff4aec74136a98cd1df807055a836422b7f3d2de19"
+  },
+  "runtime": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.15.1",
+    "system": "Linux"
+  },
+  "schema_version": 1,
+  "scientific_acceptance": false,
+  "source_unchanged_during_review": true,
+  "work_package": "TRACK-09"
+}

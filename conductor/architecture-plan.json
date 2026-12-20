@@ -532,7 +532,12 @@
         "T06-F05"
       ],
       "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
-      "continuation_evidence": "verification/continuation-20261218/health/"
+      "continuation_evidence": "verification/continuation-20261218/health/",
+      "mortality_evidence": [
+        "verification/track-09-20261220/mortality/qualification.json",
+        "verification/track-09-20261220/aihw-mortality/verification.json"
+      ],
+      "mortality_scope": "Bounded PHIDU by-sex LGA and AIHW national S6.3 reproduction reviewed; original facility/workforce, native, scientific and publication acceptance remain open."
     },
     {
       "id": "TRACK-10",

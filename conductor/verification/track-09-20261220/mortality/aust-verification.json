@@ -1,0 +1,55 @@
+{
+  "annual_panel": false,
+  "assertions": 20555,
+  "causal_identification": false,
+  "compared_groups": 1632,
+  "fnq_areas": 14,
+  "fnq_statuses": {
+    "fractional_number_unresolved": 3,
+    "published_whole_number": 32,
+    "source_suppressed": 7
+  },
+  "fractional_native_areas": 20,
+  "native_areas": 544,
+  "native_qualification": false,
+  "negative_checks": {
+    "all_passed": true,
+    "cases": [
+      "changed_release_claim",
+      "disclosed_suppressed_measure",
+      "rounded_fractional_number",
+      "missing_native_area",
+      "changed_output_whitespace"
+    ],
+    "changed_byte_refusals": 5,
+    "semantic_refusals": 4
+  },
+  "openpyxl_imported": false,
+  "output_bytes": 570768,
+  "output_sha256": "85d2a2ed5bf3d22abd6c42eefef3a1200ffb8824f7ca22c96d89323e3a15c9a5",
+  "production_modules_imported": false,
+  "python_version": "3.15.1",
+  "release_authorised": false,
+  "result": "pass",
+  "scope": "aust",
+  "source_admitted": false,
+  "source_lock_sha256": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
+  "source_measure_cells": 13056,
+  "statuses": {
+    "fractional_number_unresolved": 58,
+    "published_whole_number": 1372,
+    "source_suppressed": 202
+  },
+  "suppressed_significance_markers": {
+    "''": 1,
+    "'..'": 201
+  },
+  "verification": "Independent ZIP/XML against every native named-area/sex field and all output metadata; complete frozen output bytes bound",
+  "verified_source_count": 4,
+  "verifier_sha256": "a1fac7d478269dfb1ba7f653e775d731df121aeea58e39616d9b6d7d0f49de44",
+  "workbook": {
+    "name": "phidu-aust.xlsx",
+    "sha256": "4f709689b1f1d44e65dbc81c7397d69629fbfb2cab26946a454ea3ede334f1ff",
+    "size_bytes": 23206219
+  }
+}

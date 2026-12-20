@@ -244,3 +244,11 @@ archives and discover other public data. Its archive inventories and rights
 metadata were useful evidence about candidates, but public visibility was not
 treated as a new reuse grant. No Hub file was substituted for the exact reviewed
 HPF76/PHC19 bytes, and no new Hub dataset was published.
+
+## Mortality follow-up
+
+The [mortality supplements](mortality-sources.md) separately reproduce the
+PHIDU 2019–2023 native-LGA by-sex measures and AIHW's published national annual
+series. They retain their distinct rate definitions, source terms, revision
+states, suppression and unresolved fractional-number interpretation. Their
+qualification does not change the original HPF76/PHC19 source contracts.
