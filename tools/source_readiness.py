@@ -119,10 +119,15 @@ def verify_sources(lock: dict, source_root: Path) -> list[dict]:
     return verified
 
 
-def study_readiness(protocol: dict) -> dict:
-    """Fail closed on absent evidence while preserving independent description."""
+def study_readiness(protocol: dict, source_lock: dict | None = None,
+                    source_root: Path | None = None) -> dict:
+    """Bind passed gates to verified source IDs; semantic review stays separate."""
     if not isinstance(protocol, dict) or protocol.get("schema_version") != "1.0.0":
         raise ValueError("unsupported study-readiness protocol")
+    if (source_lock is None) != (source_root is None):
+        raise ValueError("study source lock and source root must be supplied together")
+    verified = {item["id"]: item["sha256"] for item in
+                verify_sources(source_lock, source_root)} if source_lock is not None else {}
     result = {"schema_version": "1.0.0", "study_id": protocol.get("study_id"),
               "descriptive_analysis_requires_causal_feasibility": False,
               "causal_effect": None, "icer": None, "qaly_gain": None}
@@ -147,6 +152,9 @@ def study_readiness(protocol: dict) -> dict:
                     and isinstance(e.get("sha256"), str) and SHA256.fullmatch(e["sha256"])
                     for e in evidence)):
                 raise ValueError("passed gate lacks immutable evidence: " + name)
+            if status == "passed" and any(
+                    verified.get(e["reference"]) != e["sha256"] for e in evidence):
+                raise ValueError("passed gate lacks verified source evidence: " + name)
             if status != "passed":
                 blockers.append({"gate": name, "status": status,
                                  "reason": gate.get("reason", "Evidence unavailable")})
@@ -166,7 +174,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--source-lock", type=Path)
     parser.add_argument("--source-root", type=Path)
-    parser.add_argument("--study-protocol", type=Path)
+    parser.add_argument("--study-protocol", type=Path,
+                        help="passed evidence references must name IDs in the verified source lock")
     parser.add_argument("--offline", required=True, action="store_true")
     args = parser.parse_args()
     if bool(args.source_lock) != bool(args.source_root):
@@ -175,10 +184,11 @@ def main() -> int:
         parser.error("supply a source lock or study protocol")
     output = {"schema_version": "1.0.0", "mode": "offline_preparation_check"}
     try:
+        lock = strict_json(args.source_lock) if args.source_lock else None
         if args.source_lock:
-            output["sources"] = verify_sources(strict_json(args.source_lock), args.source_root)
+            output["sources"] = verify_sources(lock, args.source_root)
         if args.study_protocol:
-            output["study"] = study_readiness(strict_json(args.study_protocol))
+            output["study"] = study_readiness(strict_json(args.study_protocol), lock, args.source_root)
     except (ValueError, OSError) as exc:
         print(str(exc), file=sys.stderr)
         return 2

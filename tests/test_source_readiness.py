@@ -8,6 +8,8 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import io
+import json
+import subprocess
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from source_readiness import (CAUSAL_GATES, ECONOMIC_GATES, strict_json,
@@ -102,21 +104,64 @@ class SourceReadinessTests(unittest.TestCase):
             study_readiness({"schema_version": "1.0.0", "causal": {"funded_is_live": {}}})
 
     def test_all_checklists_passed_still_requires_scientific_review(self):
-        passed = {"status": "passed", "evidence": [{"reference": "synthetic",
-                   "sha256": "a" * 64}]}
+        passed = {"status": "passed", "evidence": [{"reference": "SOURCE",
+                   "sha256": self.lock["sources"][0]["sha256"]}]}
         result = study_readiness({"schema_version": "1.0.0",
             "causal": {n: passed for n in CAUSAL_GATES},
-            "economic": {n: passed for n in ECONOMIC_GATES}})
+            "economic": {n: passed for n in ECONOMIC_GATES}}, self.lock, self.root)
         self.assertEqual(result["causal"]["status"], "eligible_for_independent_scientific_review")
         self.assertIsNone(result["causal_effect"])
         self.assertIsNone(result["icer"])
 
     def test_economics_cannot_pass_with_missing_causal_evidence(self):
-        passed = {"status": "passed", "evidence": [{"reference": "synthetic",
-                   "sha256": "a" * 64}]}
+        passed = {"status": "passed", "evidence": [{"reference": "SOURCE",
+                   "sha256": self.lock["sources"][0]["sha256"]}]}
         result = study_readiness({"schema_version": "1.0.0",
-            "economic": {n: passed for n in ECONOMIC_GATES}})
+            "economic": {n: passed for n in ECONOMIC_GATES}}, self.lock, self.root)
         self.assertEqual(result["economic"]["status"], "not_estimable")
+
+    def test_passed_gates_require_verified_local_evidence(self):
+        evidence = {"reference": "SOURCE", "sha256": self.lock["sources"][0]["sha256"]}
+        protocol = {"schema_version": "1.0.0", "causal": {
+            "operational_timing": {"status": "passed", "evidence": [evidence]}}}
+        with self.assertRaisesRegex(ValueError, "verified source evidence"):
+            study_readiness(protocol)
+        for changed in (evidence | {"reference": "UNVERIFIED"}, evidence | {"sha256": "a" * 64}):
+            candidate = copy.deepcopy(protocol)
+            candidate["causal"]["operational_timing"]["evidence"] = [changed]
+            with self.subTest(evidence=changed), self.assertRaisesRegex(ValueError, "verified source evidence"):
+                study_readiness(candidate, self.lock, self.root)
+        (self.root / "source.txt").write_text("other source\n")
+        with self.assertRaisesRegex(ValueError, "differ"):
+            study_readiness(protocol, self.lock, self.root)
+
+    def test_partial_evidence_configuration_rejected(self):
+        protocol = {"schema_version": "1.0.0"}
+        for lock, root in ((self.lock, None), (None, self.root)):
+            with self.subTest(lock=lock, root=root), self.assertRaisesRegex(ValueError, "together"):
+                study_readiness(protocol, lock, root)
+
+    def test_cli_checks_the_same_locked_evidence_for_passed_gates(self):
+        evidence = {"reference": "SOURCE", "sha256": self.lock["sources"][0]["sha256"]}
+        protocol = {"schema_version": "1.0.0", "study_id": "fixture", "causal": {
+            "operational_timing": {"status": "passed", "evidence": [evidence]}}}
+        protocol_path = self.root / "study.json"
+        lock_path = self.root / "lock.json"
+        protocol_path.write_text(json.dumps(protocol))
+        lock_path.write_text(json.dumps(self.lock))
+        command = [sys.executable, "-I", "-B", str(Path(__file__).resolve().parents[1]
+                   / "tools/source_readiness.py"), "--offline", "--study-protocol", str(protocol_path)]
+        absent = subprocess.run(command, capture_output=True, text=True, check=False)
+        self.assertEqual(absent.returncode, 2)
+        self.assertEqual(absent.stdout, "")
+        result = subprocess.run(command + ["--source-lock", str(lock_path), "--source-root", str(self.root)],
+                                capture_output=True, text=True, check=False)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        output = json.loads(result.stdout)
+        self.assertEqual(output["sources"], verify_sources(self.lock, self.root))
+        self.assertEqual(output["study"], study_readiness(protocol, self.lock, self.root))
+        self.assertIsNone(output["study"]["causal_effect"])
+        self.assertNotIn("operational_timing", [b["gate"] for b in output["study"]["causal"]["blockers"]])
 
     def test_acquisition_rejects_unknown_hosts_before_network(self):
         import json
