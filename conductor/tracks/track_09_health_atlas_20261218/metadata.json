@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "description": "Healthcare services, workforce and utilisation atlas",
   "repositories": [
     "."
@@ -17,6 +17,7 @@
     "AIHW_MYHOSPITALS",
     "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
     "SRC-G06-AIHW-PPH",
+    "SRC-G06-AIHW-DEATHS",
     "AIHW_MBS_LOCAL",
     "AIHW_MBS_GEOGRAPHY",
     "NHWDS",
@@ -59,6 +60,7 @@
     "TRACK-09-PR-3"
   ],
   "remaining_work": [
+    "Complete the inherited T06-F02 avoidable-mortality source review and adapter qualification. Preserve actual native geography, reference periods, standardisation and suppression; national or overlapping multi-year observations cannot establish an annual FNQ panel.",
     "Verify facility identity, currency, completeness and service capability. Keep the unresolved 2024 GP headcount, FTE geography and suppression decisions separate.",
     "Verify the published enrolment field against an explicit denominator rule for this release. Resolve State allocation, multiple-card geography and item suppression. Two service items match the State labels and 96 month-end snapshots. No regional or provider allocation follows.",
     "Verify the 82 name and address candidates against dated operating records. Preserve withheld GP series and distinguish recorded activity from available capacity."

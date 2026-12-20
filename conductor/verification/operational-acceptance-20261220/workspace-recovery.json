@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-20",
+  "observation": "workspace_reconnected",
+  "committed_source_recovered": true,
+  "compact_controller_attempt_recovered": true,
+  "private_commissioning_candidate_recovered": true,
+  "external_controller_checkpoint_recovered": false,
+  "external_controller_process_log_recovered": false,
+  "known_controller_attempts": 1,
+  "known_repair_rounds": 0,
+  "attempt_budget_reset": false,
+  "controller_reinvoked_after_recovery": false,
+  "controller_activated": false,
+  "held_reason": "The execution service replacement removed the external temporary checkpoint and process log. Their previously recorded compact failure result remains in controller-attempt.json; no private state has been fabricated or reset. Reconcile the existing charged attempt and missing checkpoint before another invocation.",
+  "source_checkpoint_library_file": "digitalequity-infrastructure-checkpoint-2026-12-20.zip",
+  "source_checkpoint_sha256": "163793de712f08a4441dcce5ffa411f9813a377648f457616680f081c78816eb",
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}

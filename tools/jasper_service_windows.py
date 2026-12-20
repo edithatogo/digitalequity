@@ -217,5 +217,5 @@ if __name__ == "__main__":
     args = parser.parse_args()
     try:
         print(json.dumps(replay(args.source_root), indent=2, sort_keys=True, allow_nan=False))
-    except ValueError, OSError, TypeError, KeyError, IndexError, subprocess.SubprocessError:
+    except (ValueError, OSError, TypeError, KeyError, IndexError, subprocess.SubprocessError):
         parser.error("check the locked service reports, terms and qualified Poppler version")

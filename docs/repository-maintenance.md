@@ -2,26 +2,31 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 `edithatogo/repository-standards`. The reviewed published producer is pinned to
-[`3723466f0686592669a08f1d5f0df8f0b5e0cfa0`](https://github.com/edithatogo/repository-standards/tree/3723466f0686592669a08f1d5f0df8f0b5e0cfa0).
+[`be847c7a31467143878f53e5a84abc9181ef750c`](https://github.com/edithatogo/repository-standards/tree/be847c7a31467143878f53e5a84abc9181ef750c).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
-The 20 December integration adopts the published producer merge after the
-earlier receiving workflows failed before creating jobs. The available evidence
-does not establish the specific startup cause. The 23 recorded runtime files and seven policy inputs
-match, and regenerating both managed callers changes only the revision. This is
-a bounded component comparison, not an assertion that the producer trees are
-identical. The existing Digital Equity privacy findings still require evidence
-and review; this pin change does not adjudicate them.
+The earlier 20 December integration adopted producer 3723466 after receiving
+workflows failed before creating jobs. Its retained review compared 23 runtime
+files and seven policy inputs. The evidence does not establish the startup
+cause, and that historical qualification keeps its original revision.
 
-All 12 direct jobs across the five workflows select and verify CPython 3.15.1
-before running scripts. Seven of these jobs come from the managed pair.
+The current increment adopts merged
+[standards PR #617](https://github.com/edithatogo/repository-standards/pull/617).
+It retains the 23 runtime components and four policy inputs, changes the
+generator and two templates, and adds the bounded event-receipt wrapper.
+The [forward-adoption record](../conductor/verification/maintenance-20261220/producer-forward-adoption.json)
+binds those changes, both generated callers and the original source review.
+Existing privacy findings and receiving-main acceptance remain open.
+
+The twelve jobs that run Python across the five workflows select and verify
+CPython 3.15.1 before running scripts. Seven come from the managed pair.
 The isolated Digital Equity producer selects CPython 3.15.1 for universal
 health, community standards, privacy, conflict reconciliation and Conductor.
 Inventory and analysis steps also check their private interpreters. Both
 intake tasks that continue after a failed inspection require a successful
 runtime check. An unconditional upload preserves any diagnostics.
-All 12 upload steps, including the six in the generated callers, use the
+All 15 upload steps, including the nine in the generated callers, use the
 reviewed Node 24 action.
 The profile binds the two observed workflow IDs to their updated Git blobs.
 The retry setting and permissions are unchanged.
@@ -127,7 +132,7 @@ write-permission and inherited-secret refusals remain in force.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/be847c7a31467143878f53e5a84abc9181ef750c/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
@@ -140,6 +145,10 @@ Trigger — Work and evidence
   Conductor gitlink, inject three faults in isolated copies of the harness,
   check privacy, build a lockfile CycloneDX inventory and measure locked Rust
   coverage. Retain LCOV and a summary of every job result including skips.
+- **PR and merge group** — Compare the event's dependency graph base and head
+  with the existing central dependency-review action. Require all scopes and
+  low severity or above. The aggregate fails on absent or unsuccessful review.
+  This is separate from the Rust advisory and full dependency-policy checks.
 - **Push to main** — Send only the measured LCOV artifact to Codecov from a
   separate OIDC job without a project checkout. Verify provider processing
   separately.
@@ -152,9 +161,18 @@ Trigger — Work and evidence
   readiness.
 - **Issue opened, edited or reopened** — Apply matching taxonomy labels with
   issue write access limited to this job. Only pinned producer code runs.
+  Retain numeric issue identity, reviewed labels and the bounded outcome.
 - **Contracts or estimator workflow completion** — Observe startup failures
   using the reviewed workflow IDs and file hashes. A change to either workflow
   requires central review before retry eligibility.
+
+Event receipts retain the consumer revision, producer, run, attempt and exact
+target identity for fourteen days. They exclude issue titles, bodies, arbitrary
+labels and free-text errors. Command failures, missing or malformed reports,
+output limits and timeouts stay failures. A label acknowledgement is not
+independent readback and an observation is not a repair. The aggregate's
+`all_passed` verdict requires every applicable job to pass and every
+inapplicable job to be skipped; it does not claim scheduled scans ran on a PR.
 
 Startup recovery requires both central qualification and
 `MAINTENANCE_CI_RETRY_ENABLED`. Both are initially off. The only eligible retry
@@ -223,7 +241,46 @@ and their effective inheritance separately.
 No CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
 workflow installation. Main had no protecting ruleset at the initial audit;
-this work does not change repository protections.
+the [exact proposal](required-checks.md) records nine provider-bound contexts
+and remains unapplied. This work does not change repository protections.
+
+## Manual full-run findings on 20 December 2026
+
+The [manual full run](https://github.com/edithatogo/digitalequity/actions/runs/50564893166)
+tested main at f257b1e. Its eighteen native jobs reported eight successes,
+eight failures and two intended child-job skips. A manual run does not prove
+natural recurrence. The next scheduled windows after that observation are
+21 December at 05:23 and 05:47 Australia/Brisbane.
+
+The integration repairs the missing ALint and cargo-deny configurations.
+[ALint](../.alint.yml) reuses rare-venomics' two bundled profiles without
+overrides. Native ALint 0.24.0 passed with no errors or warnings and seven
+informational notes. [Cargo-deny](../deny.toml) retains the central Rust
+policy and adds only the observed MIT-0 and Zlib licence identifiers. Native
+cargo-deny 0.22.2 accepted all 132 licence checks and the source policy; three
+duplicate-version warnings retain their existing treatment. Its advisory
+gate still fails on Chrono 0.4.46, RUSTSEC-2026-0543. No advisory is ignored.
+
+Four parenthesized exception clauses preserve their Python 3.15.1 ASTs and
+passed 51 existing tests. OpenGrep 1.33.1 then scanned all 91 expected Python
+files with zero parser errors. Its ten findings remain visible: nine audited
+local executable selections and one Git object identifier operation. The
+independent review identified their intended boundaries, but an exact native
+finding disposition with a retained review reference remains a separate step.
+No rule or path is excluded to manufacture a passing scan.
+
+The generated workflow's Zizmor trigger disposition covers only the reviewed
+pinned producer and current public main-run identity. It consumes no
+triggering-run executable code, logs or artifacts. The observer is read-only;
+the separate startup writer remains disabled. Renew this review before
+changing those boundaries or qualifying the writer.
+
+Historical privacy findings remain separate: the earlier PR comparison found
+four generic-key matches; the manual full-history scan found 38. Its four
+blocking personal-data matches were numeric `tile_y` fields in the synthetic
+connectivity fixture. Preserve the fixture and original evidence while their
+exact provenance is adjudicated. Receiving-main health and community checks,
+effective protections and natural scheduled execution remain open.
 
 ## Producer follow-up on 19 December 2026
 

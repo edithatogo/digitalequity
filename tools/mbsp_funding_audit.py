@@ -328,6 +328,6 @@ if __name__ == "__main__":
     options = parser.parse_args()
     try:
         result = replay(options.sources, options.timing)
-    except OSError, ValueError, KeyError, BadZipFile, ParseError, subprocess.SubprocessError:
+    except (OSError, ValueError, KeyError, BadZipFile, ParseError, subprocess.SubprocessError):
         parser.error("unverified funding or study edition")
     sys.stdout.buffer.write(history.json_bytes(result))

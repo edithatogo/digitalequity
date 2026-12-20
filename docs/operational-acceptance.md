@@ -26,8 +26,11 @@ targets `refs/heads/main`, with no bypass actors. The authenticated
 [readback](../conductor/verification/operational-acceptance-20261220/required-checks.json)
 records the actual configuration and server update time. A separate read-only
 API observation found `main` protected and all four rule types effective.
-This is configuration evidence; a successful ordinary protected receiving merge
-is recorded separately.
+The [protected receiving record](../conductor/verification/operational-acceptance-20261220/protected-receiving.json)
+independently records PR #62's ordinary merge at 01:41:05 UTC, after ruleset
+activation, with all eleven required contexts successful under GitHub Actions
+App 15368. That observation does not qualify PR #52 or constitute a deliberately
+failing merge canary.
 
 GitHub's public ruleset response omits the bypass list for an unauthorised
 reader. The collector therefore retained `bypass_configuration_unobservable`
@@ -108,9 +111,14 @@ configured. CLI, configuration and interpreter identities were pinned.
 The actual CLI process exited before model execution: its in-process app server
 could not initialise on the managed read-only filesystem. The attempt remains
 `held` with one charged attempt and zero repair rounds. No implementation or
-fresh review completed, and controller activation is not accepted. The retained
-private state and attempt budget must be reconciled before any later invocation.
-The canonical hosted configuration remains disabled.
+fresh review completed, and controller activation is not accepted. The later
+[workspace recovery](../conductor/verification/operational-acceptance-20261220/workspace-recovery.json)
+preserved the source, private commissioning checkout and compact failure
+receipt, but the external temporary checkpoint and process log were lost.
+The recorded attempt remains charged. No state has been fabricated or reset,
+and no second invocation occurred. Reconcile the existing attempt and missing
+checkpoint before any later invocation. The canonical hosted configuration
+remains disabled.
 
 Preflight also exposed malformed work-package evidence entries, overlapping
 shared-plan ownership, duplicate canonical plan links and checklists outside

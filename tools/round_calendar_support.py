@@ -255,7 +255,7 @@ if __name__ == "__main__":
     try:
         result = replay(args.timing, args.chronology, args.verification)
         sys.stdout.buffer.write(history.json_bytes(result))
-    except ValueError, TypeError, KeyError, IndexError, OSError, subprocess.SubprocessError:
+    except (ValueError, TypeError, KeyError, IndexError, OSError, subprocess.SubprocessError):
         parser.error(
             "recheck the pinned round sources, qualified timing records, HPF50 panel and prior receipts"
         )

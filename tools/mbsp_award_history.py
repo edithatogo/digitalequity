@@ -485,6 +485,6 @@ if __name__ == "__main__":
     options = parser.parse_args()
     try:
         result = replay(options.sources, options.timing, options.carriers)
-    except ValueError, OSError, BadZipFile, ET.ParseError, KeyError, subprocess.SubprocessError:
+    except (ValueError, OSError, BadZipFile, ET.ParseError, KeyError, subprocess.SubprocessError):
         parser.error("unverified award or history edition")
     sys.stdout.buffer.write(history.json_bytes(result))
