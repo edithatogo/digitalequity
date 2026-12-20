@@ -30,11 +30,31 @@ analytical results. This increment makes those stages inspectable and
 verifiable in one frozen snapshot. The catalogue is an index; the existing
 source and run contracts remain authoritative.
 
-| Layer | Records | Admission and interpretation |
-| --- | --- | --- |
-| Bronze | Retained original source assets and their exact source/terms receipts | A recorded asset retains its source edition, native support, eligibility and rights. Acquisition does not establish analytical or redistribution permission. |
-| Silver | Canonical input and intermediate tables from verified native runs | Existing schemas, relationships, source/terms checks and producing manifests remain required. Suppression, missingness, geography and evidence classes are preserved. |
-| Gold | Analytical result tables and report artifacts from verified native runs | Existing feasibility and report rights decisions still apply. A local descriptive or scenario result does not become a causal finding or a publishable output by entering this layer. |
+- **Layer:** Bronze
+
+  **Records:** Retained original source assets and their exact source/terms
+  receipts
+
+  **Admission and interpretation:** A recorded asset retains its source edition,
+  native support, eligibility and rights. Acquisition does not establish
+  analytical or redistribution permission.
+
+- **Layer:** Silver
+
+  **Records:** Canonical input and intermediate tables from verified native runs
+
+  **Admission and interpretation:** Existing schemas, relationships,
+  source/terms checks and producing manifests remain required. Suppression,
+  missingness, geography and evidence classes are preserved.
+
+- **Layer:** Gold
+
+  **Records:** Analytical result tables and report artifacts from verified
+  native runs
+
+  **Admission and interpretation:** Existing feasibility and report rights
+  decisions still apply. A local descriptive or scenario result does not become
+  a causal finding or a publishable output by entering this layer.
 
 Layer assignment applies to each artifact. A run can contain inherited source
 tables, intermediate tables and analytical results. The whole run is not
@@ -48,14 +68,37 @@ manifest through catalogue registration.
 
 ## Reused implementation
 
-| Existing component | Responsibility retained |
-| --- | --- |
-| `runtime::Asset` and the `source_release` contract | Source identity, original asset, terms, eligibility and reuse/redistribution decisions |
-| `contracts::validate`, `contracts::validate_row` and the contract catalogue | Canonical schemas, keys, relationships, source lineage and scientific data invariants |
-| `runtime::verify_manifest` | Source, terms, dependency, output and canonical-content verification for native runs |
-| Existing DuckDB CLI and `Context::parquet` | Sorted ZSTD Parquet, GeoParquet metadata and physical-output validation |
-| Existing report modules and shared source-licence policy | Portable report boundaries, attribution and permitted use |
-| Existing deterministic verification harness | Explicit local/CI checks and retained failure evidence |
+- **Existing component:** `runtime::Asset` and the `source_release` contract
+
+  **Responsibility retained:** Source identity, original asset, terms,
+  eligibility and reuse/redistribution decisions
+
+- **Existing component:** `contracts::validate`, `contracts::validate_row` and
+  the contract catalogue
+
+  **Responsibility retained:** Canonical schemas, keys, relationships, source
+  lineage and scientific data invariants
+
+- **Existing component:** `runtime::verify_manifest`
+
+  **Responsibility retained:** Source, terms, dependency, output and
+  canonical-content verification for native runs
+
+- **Existing component:** Existing DuckDB CLI and `Context::parquet`
+
+  **Responsibility retained:** Sorted ZSTD Parquet, GeoParquet metadata and
+  physical-output validation
+
+- **Existing component:** Existing report modules and shared source-licence
+  policy
+
+  **Responsibility retained:** Portable report boundaries, attribution and
+  permitted use
+
+- **Existing component:** Existing deterministic verification harness
+
+  **Responsibility retained:** Explicit local/CI checks and retained failure
+  evidence
 
 No new database service, scheduler or dependency is required. DuckDB remains a
 disposable working index. Apache Iceberg is deferred until a demonstrated
@@ -136,14 +179,34 @@ A bronze-only catalogue does not require native analysis engines.
 
 The deterministic snapshot has the following top-level fields:
 
-| Field | Meaning |
-| --- | --- |
-| `schema_version`, `kind` | Format `1.0.0` and `dhe-medallion-reference-catalogue` |
-| `inventory` | Resolved inventory path and pinned SHA-256 |
-| `contract_sha256`, `table_catalogue_sha256` | Identities of the existing canonical contract and table catalogue used for classification |
-| `sources` | Bronze entries containing role, asset and terms file references, the unchanged receipt and an explicit analytical-admission decision |
-| `runs` | Verified producing runs with resolved manifest/bundle references, the original `manifest`, canonical tables, report members, supporting artifacts and dependency lineage |
-| `scope` | Reference-only storage, native verification boundary and explicit limitations on scientific admission, publication and Python supplements |
+- **Field:** `schema_version`, `kind`
+
+  **Meaning:** Format `1.0.0` and `dhe-medallion-reference-catalogue`
+
+- **Field:** `inventory`
+
+  **Meaning:** Resolved inventory path and pinned SHA-256
+
+- **Field:** `contract_sha256`, `table_catalogue_sha256`
+
+  **Meaning:** Identities of the existing canonical contract and table catalogue
+  used for classification
+
+- **Field:** `sources`
+
+  **Meaning:** Bronze entries containing role, asset and terms file references,
+  the unchanged receipt and an explicit analytical-admission decision
+
+- **Field:** `runs`
+
+  **Meaning:** Verified producing runs with resolved manifest/bundle references,
+  the original `manifest`, canonical tables, report members, supporting
+  artifacts and dependency lineage
+
+- **Field:** `scope`
+
+  **Meaning:** Reference-only storage, native verification boundary and explicit
+  limitations on scientific admission, publication and Python supplements
 
 Each canonical table in `runs[].tables` has its own layer, row count and
 canonical-table contract. A run's `layer` describes its known producing
@@ -190,11 +253,37 @@ a Python section is refused; `1.1.0` requires a nonempty explicit section.
 Python section supplies verified acquired source locks. The two evidence
 types are not merged or silently converted.
 
-| Adapter | Accepted retained evidence | Verification and retained boundary |
-| --- | --- | --- |
-| `health-descriptive/1` | `digitalequity.health-descriptive.v1`, FNQ and national execution receipts | Exact six outputs, original producer hash, explicit `pph`/`medicare` source roles and terms, and the registered FNQ prerequisite for national receipts. Published health observations are Silver; descriptive comparisons, changes, distributions and report are Gold. The source inventory remains supporting evidence. |
-| `regional-equity/1.0.0` | Regional-equity `1.0.0`, FNQ and national receipts | Exact six outputs, source-lock and source-validator identity, matching registered health receipt and observations, and the FNQ prerequisite for national receipts. SEIFA profiles are Silver; descriptive profiles, digital context, summary and report are Gold. Linkage exclusions remain supporting evidence. |
-| `source-readiness/1.0.0` | `1.0.0` offline preparation checks | Replays the existing source verifier and study-readiness rules against pinned source locks and optional protocol. Missing causal/economic gates remain missing. This is preparation evidence with no analytical layer. The original format does not record producer identity; the catalogue states that limit. |
+- **Adapter:** `health-descriptive/1`
+
+  **Accepted retained evidence:** `digitalequity.health-descriptive.v1`, FNQ and
+  national execution receipts
+
+  **Verification and retained boundary:** Exact six outputs, original producer
+  hash, explicit `pph`/`medicare` source roles and terms, and the registered FNQ
+  prerequisite for national receipts. Published health observations are Silver;
+  descriptive comparisons, changes, distributions and report are Gold. The
+  source inventory remains supporting evidence.
+
+- **Adapter:** `regional-equity/1.0.0`
+
+  **Accepted retained evidence:** Regional-equity `1.0.0`, FNQ and national
+  receipts
+
+  **Verification and retained boundary:** Exact six outputs, source-lock and
+  source-validator identity, matching registered health receipt and
+  observations, and the FNQ prerequisite for national receipts. SEIFA profiles
+  are Silver; descriptive profiles, digital context, summary and report are
+  Gold. Linkage exclusions remain supporting evidence.
+
+- **Adapter:** `source-readiness/1.0.0`
+
+  **Accepted retained evidence:** `1.0.0` offline preparation checks
+
+  **Verification and retained boundary:** Replays the existing source verifier
+  and study-readiness rules against pinned source locks and optional protocol.
+  Missing causal/economic gates remain missing. This is preparation evidence
+  with no analytical layer. The original format does not record producer
+  identity; the catalogue states that limit.
 
 The adapters verify retained files and provenance. They do not repeat the
 original descriptive calculations or certify the historical execution
@@ -218,18 +307,32 @@ registered ancestors for brevity):
       "sha256": "<independently retained interpreter SHA-256>",
       "version": "3.15.1"
     },
-    "runs": [{
-      "id": "health-fnq",
-      "adapter": "health-descriptive/1",
-      "receipt": {"path": "/retained/health/fnq/receipt.json", "sha256": "<receipt SHA-256>"},
-      "source_lock": {"path": "/retained/source-lock.json", "sha256": "<lock SHA-256>"},
-      "source_root": "/retained/sources",
-      "source_ids": {"pph": "AIHW_PPH", "medicare": "AIHW_MEDICARE"},
-      "producer_files": {
-        "health_descriptive.py": {"path": "/retained/producers/health_descriptive.py", "sha256": "<original producer SHA-256>"}
-      },
-      "dependencies": []
-    }]
+    "runs": [
+      {
+        "id": "health-fnq",
+        "adapter": "health-descriptive/1",
+        "receipt": {
+          "path": "/retained/health/fnq/receipt.json",
+          "sha256": "<receipt SHA-256>"
+        },
+        "source_lock": {
+          "path": "/retained/source-lock.json",
+          "sha256": "<lock SHA-256>"
+        },
+        "source_root": "/retained/sources",
+        "source_ids": {
+          "pph": "AIHW_PPH",
+          "medicare": "AIHW_MEDICARE"
+        },
+        "producer_files": {
+          "health_descriptive.py": {
+            "path": "/retained/producers/health_descriptive.py",
+            "sha256": "<original producer SHA-256>"
+          }
+        },
+        "dependencies": []
+      }
+    ]
   }
 }
 ```

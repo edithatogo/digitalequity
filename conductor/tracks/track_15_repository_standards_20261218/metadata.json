@@ -39,7 +39,7 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Qualify full maintenance on receiving main d550f352435fca5fd7614a823660be37f7aa496b. PR #52 was merged with all eleven enforced checks passing; separate full-history privacy provenance and operating acceptance are not inferred from the merge.",
+    "Qualify full maintenance after the receiving repairs. PR 52 and PR 66 are received with all eleven enforced checks passing; the original d550f352 manual attempt failed privacy, Markdown health and Zizmor. Full-history privacy, complete retained native evidence and operating acceptance remain separate.",
     "Complete hosted receiving qualification of explicit Python adapters and expanded native profiles. Three Python formats are supported; other supplemental families retain their existing qualification boundaries.",
     "Retain actual successful Linux qualification for each producer family and platform-specific refusal evidence. macOS and Windows native execution remain unqualified without an enforced offline boundary.",
     "Observe the original natural maintenance schedules. Required-check ruleset 30015852 is active with no bypass actors; public observation cannot independently see the bypass list.",
@@ -77,5 +77,7 @@
   "medallion_contract": "docs/medallion.md",
   "medallion_qualification": "verification/medallion-20261220/README.md",
   "operational_acceptance": "docs/operational-acceptance.md",
-  "native_qualification": "docs/native-qualification.md"
+  "native_qualification": "docs/native-qualification.md",
+  "maintenance_repair": "verification/maintenance-repair-20261220/implementation.json",
+  "latest_receiving_review": "verification/maintenance-repair-20261220/receiving-main-221369d.json"
 }
