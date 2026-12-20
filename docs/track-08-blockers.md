@@ -16,7 +16,7 @@ The specific requests below are prepared in
 | Further programmes | October 2026 RCP mobile/fixed/satellite leads and the Sky Muster programme milestone reviewed | Retained permitted originals, resource-specific rights and native spatial/temporal qualification; no inferred local exposure from completion or national milestones |
 | Provider quality | Vodafone seven-row defects reproduced; Optus remains 5/318; current raw NBN HTML/CSV agree on 44 unique references | Vodafone zones/chronology; complete Optus export; NBN's two duration discrepancies, invalid publication year and eight ambiguous representations; obtainable Vocus export |
 | Rights and observation coverage | Research copy, analytical use and publication remain separate; thresholded current registers distinguished from Jasper 2023 | Provider permission, historical observation windows, service/asset links, geographic scope and independently supported intended release |
-| Receiving verification | Identity/timing/programme peer reviews completed; minor findings incorporated; recovered local suites pass 62 and nine tests | Hosted checks must be received on the candidate; recover/replay provider outputs generated after the durable checkpoint |
+| Receiving verification | Identity/timing/programme peer reviews completed; minor findings incorporated; recovered candidate suites pass 62, nine and 50 tests | Hosted checks must be received; the full-history registry replay passes, and independent provider outputs are retained separately from the original lost outputs |
 
 The earlier 43-record NBN assessment below is a historical capture. The current
 44-record refresh does not overwrite it or prove completeness. Neither a

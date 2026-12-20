@@ -94,12 +94,35 @@ NBN web entries 163, 156 and 122, confirming the two cited duration discrepancie
 and invalid publication year. The reviewer verified Python 3.15.1 and the
 producer Git blob, then attempted archive inspection and replay. The executor
 disconnected before that inspection returned output. No independent replay or
-44-reference archived-byte membership pass is claimed. Final outputs produced
-after checkpoint version 0 still require replay and separate retention.
+44-reference archived-byte membership pass is claimed. The original post-checkpoint producer outputs remain unrecovered.
+
+After reconnection, the independent reviewer verified all 13 archive member
+paths and all nine retained source-body hashes and sizes. Existing Vodafone
+and Optus commands completed successfully, reproducing their seven-row and
+five-of-318 results. NBN's retained HTML and CSV each contain 44 unique references
+with matching membership; the two duration disagreements, one invalid year and
+eight ambiguous representations were independently reproduced. A new manifest,
+complete results and review were saved as a separate private appendix.
+
+The retained NBN HTML SHA-256 is
+`752461225f32c0cc6961632529802616e265f0f40d66eecd5ae3ee7701dce678`.
+The later producer observation's `2e8e0316...` body is not in the checkpoint.
+The new replay verifies the retained edition; it does not recover or retroactively
+retain the later original. Neither edition establishes analytical eligibility.
 
 No recorded response count proves event completeness, coverage without outages
 or a link to an individual mobile asset. Preserve missing timezones, contradictory
 duration fields, source-native geography and unresolved analytical rights.
+
+## Final documentary review
+
+A second review of all eight changed files at `a98e4d27` passed twelve parsed
+document invariants and found no blocking scientific or eligibility defect.
+The reviewer independently compared the two producer and two test Git blobs
+at base and candidate; all four are unchanged. One minor remaining notice
+correction replaces the paraphrased annual-report non-endorsement sentence with
+the source's prescribed form. That correction is incorporated. The later
+provider replay amendment is separately identified above.
 
 ## Software verification and receiving responsibility
 
@@ -109,6 +132,12 @@ Python 3.15.1. Their source and test Git blob identities are recorded in
 `receipt.json`. Earlier transport-disconnected attempts remain recorded as
 attempts without results. No production code, framework, database or
 orchestration change was required.
+
+The same 62+9 suites subsequently passed on candidate a98e4d27. Its registry
+suite initially failed because the shallow checkout lacked historical Git
+objects. After full history was obtained, all 50 registry tests passed. The
+private verification archive retains both runs and the earlier storage failure.
+No test was skipped or converted to an expected failure.
 
 The integrator retains shared-registry ownership, hosted checks, receiving and
 any eventual merge. The contribution does not archive the track, close its

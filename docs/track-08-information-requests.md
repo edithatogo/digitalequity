@@ -192,7 +192,8 @@ identifies its attribution and non-endorsement requirements.
 Source: Licensed from the Commonwealth of Australia under a Creative Commons
 Attribution 3.0 Australia Licence.
 
-No Commonwealth endorsement of this contribution is implied. The full prescribed
+The Commonwealth of Australia does not necessarily endorse the content of this
+publication. The full prescribed
 attribution and non-endorsement notice is on physical page 2 of the
 [annual report][annual]; retain that notice with any subsequently admitted copy.
 The [CC BY 3.0 AU licence](https://creativecommons.org/licenses/by/3.0/au/)

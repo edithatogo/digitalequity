@@ -108,18 +108,72 @@
       "analytical_admission": false,
       "csv_sha256": "821720d2703b3e04d98e610313bae177e4bb2b4fc509628d03cff6486aaf7b7f",
       "html_sha256": "2e8e0316c0357f6cdf3a7a8c15d80973ae0fbaf2b6a98ab8ca8b495a4e1bc9c4",
-      "diagnostics_sha256": "3d0e2b0ac9a2d4ffc4bf477a0c35516f85a17909ef7ffd09d29b5a18b7f77415"
+      "diagnostics_sha256": "3d0e2b0ac9a2d4ffc4bf477a0c35516f85a17909ef7ffd09d29b5a18b7f77415",
+      "observation_editions": {
+        "original_producer_later_observation": {
+          "html_sha256": "2e8e0316c0357f6cdf3a7a8c15d80973ae0fbaf2b6a98ab8ca8b495a4e1bc9c4",
+          "original_body_in_checkpoint_v0": false,
+          "final_outputs_retained": false,
+          "status": "Historical producer observation preserved; not the independent replay input"
+        },
+        "retained_checkpoint_independently_replayed": {
+          "html_sha256": "752461225f32c0cc6961632529802616e265f0f40d66eecd5ae3ee7701dce678",
+          "html_byte_count": 491416,
+          "csv_sha256": "821720d2703b3e04d98e610313bae177e4bb2b4fc509628d03cff6486aaf7b7f",
+          "csv_byte_count": 70442,
+          "html_unique_references": 44,
+          "csv_unique_references": 44,
+          "membership_agrees": true
+        }
+      }
     },
     "vocus": {
       "status": "landing and published CSV ordinary GET returned 403",
       "analytical_admission": false
     },
-    "final_output_preservation": "Fresh qualifier outputs executed after durable checkpoint; recover or replay if ephemeral originals vanished. No final-output persistence claim.",
+    "final_output_preservation": "Original producer outputs after checkpoint v0 were not recovered. A separate independent replay from the retained checkpoint completed and its new manifest/results were saved privately; both evidence chains remain distinct.",
     "observation_denominator_established": false,
     "reporting_scope": "Relevant outages resolved from 2026-03-31, including earlier starts extending beyond that date; no Jasper-2023 observation coverage inferred",
     "reporting_source": "https://www.acma.gov.au/industry-rules-outage-registers",
     "independent_register_completeness_established": false,
-    "compatible_asset_links_established": false
+    "compatible_asset_links_established": false,
+    "independent_replay": {
+      "status": "passed_source_integrity_and_quality_reproduction",
+      "python_version": "3.15.1",
+      "producer_git_blob": "df539033b7f0895d0e762982a816dd6e10aa3675",
+      "archive_member_paths_checked": 13,
+      "duplicate_member_paths": 0,
+      "source_body_hashes_and_sizes_verified": 9,
+      "vodafone": {
+        "exit_code": 0,
+        "records": 7,
+        "records_missing_timezone": 7,
+        "start_and_end_utc": null,
+        "duration_disagreements": 4,
+        "publication_before_outage": 1,
+        "qualified_records": 0,
+        "manifest_sha256": "ed816af071c08375a5436dd0517ae3c1a85399e45c0ee1eab586f835bc25460c",
+        "qualification_sha256": "009e8c47162f092b18a5624f4cbb69c987d50a3d01f9f5a6fbed25329be51177"
+      },
+      "optus": {
+        "exit_code": 0,
+        "observed_records": 5,
+        "displayed_total": 318,
+        "preview_sha256": "6c4f5480e980b0173d2e2a906c4d81e09243a3453aa2fdd850e569b00e1417d6"
+      },
+      "nbn": {
+        "html_unique_references": 44,
+        "csv_unique_references": 44,
+        "membership_agrees": true,
+        "rows_requiring_review": 11,
+        "duration_disagreements": 2,
+        "invalid_publication_dates": 1,
+        "ambiguous_duration_representations": 8,
+        "diagnostics_sha256": "71fab4b2604b9ed487e076a84280f2108278a35a07b2c1d4b94baa79b8678150"
+      },
+      "analytical_eligibility": "not_estimable",
+      "independent_review_summary_sha256": "3169ee979a5081dbe716636ef21310a83888a41e05993bc034a06970d7fdfc1f"
+    }
   },
   "private_deliverables": [
     {
@@ -154,6 +208,28 @@
       "checkpoint_version": 0,
       "source_bodies": 3,
       "interpretation": "Original HTML/rights captures and failed PDF attempts; acquisition queue only"
+    },
+    {
+      "filename": "digitalequity-track08-independent-provider-replay-20261220.zip",
+      "sha256": "dc68bcd1588d12613bfe0058ed13d8994ff43427791506a11873bbbca9c5cba7",
+      "byte_count": 14879,
+      "checkpoint_version": 0,
+      "original_source_payloads": "Retained in the earlier outage checkpoint; appendix contains new replay manifest, outputs and integrity review",
+      "library_creation": "succeeded",
+      "local_library_xattrs": "Attempt failed with ENOSPC after Library creation; durable Library version remains available"
+    },
+    {
+      "filename": "digitalequity-track08-candidate-verification-20261220.zip",
+      "sha256": "7663f56675675069163e08f4af6a6775e2254f2d9362c3af25cc8ee2f585b9a0",
+      "byte_count": 19660,
+      "checkpoint_version": 1,
+      "scope": "Exact candidate 62+9 passes, original missing-history registry failure and successful full-history 50-test replay, with complete logs",
+      "prior_version": {
+        "version": 0,
+        "sha256": "efe292d8ec646c32b15220dd199455e3641a43af5b44d5ec4a9c49ed7c6bd072",
+        "byte_count": 17252,
+        "retained_in_latest_archive": true
+      }
     }
   ],
   "verification": {
@@ -226,23 +302,57 @@
         "archive_member_check_completed": false,
         "existing_qualifier_replay_completed": false,
         "replay_blocker": "Executor disconnected before archive inspection returned output; no replay pass is claimed",
-        "runtime_and_producer_identity_rechecked": true
+        "runtime_and_producer_identity_rechecked": true,
+        "independent_replay_followup": {
+          "status": "completed_after_reconnection",
+          "archive_member_check_completed": true,
+          "existing_qualifier_replay_completed": true,
+          "raw_44_reference_membership_independently_reproduced": true,
+          "source_edition": "Retained checkpoint HTML 752461225f32c0cc6961632529802616e265f0f40d66eecd5ae3ee7701dce678",
+          "original_interrupted_attempt_preserved": true,
+          "analytical_admission_endorsed": false
+        }
+      },
+      "final_documentary_review": {
+        "reviewer": "service_dates",
+        "candidate": "a98e4d27c94a06665472ccbca3f87a218a89213f",
+        "files_reviewed": 8,
+        "parsed_document_invariants_passed": 12,
+        "blocking_findings": 0,
+        "low_findings": 1,
+        "fix": "Complete the source's prescribed annual-report non-endorsement sentence",
+        "producer_and_test_blobs_independently_compared": 4,
+        "source_identity_binding": "All four unchanged between base and candidate",
+        "provider_amendment_scope": "Earlier interrupted replay remains historical; independent appendix is added separately"
       }
     },
     "hosted_checks": {
-      "status": "pending_before_final_candidate",
-      "prior_candidate": "8d207aa4ef7e39346170a18eb149199723b476b6",
+      "status": "queued_on_reviewed_candidate",
+      "candidate": "a98e4d27c94a06665472ccbca3f87a218a89213f",
+      "event": "pull_request",
       "observed_runs": [
         {
-          "id": 50620419185,
-          "name": "Outcome estimator numerical qualification",
-          "status": "pending",
+          "id": 50621392868,
+          "name": "Repository maintenance",
+          "status": "queued",
           "conclusion": null
         },
         {
-          "id": 50620419314,
+          "id": 50621392901,
+          "name": "Standards automation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50621392529,
           "name": "Foundation and gap analysis contracts",
-          "status": "pending",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50621392499,
+          "name": "Outcome estimator numerical qualification",
+          "status": "queued",
           "conclusion": null
         }
       ],
@@ -283,6 +393,49 @@
       "json_roundtrip": "passed",
       "eligibility_counts_and_track_state": "unchanged",
       "scope": "Document/metadata consistency only; not a substitute for Python regressions or independent source replay"
+    },
+    "candidate_local_checks": {
+      "candidate": "a98e4d27c94a06665472ccbca3f87a218a89213f",
+      "runtime": "Python 3.15.1",
+      "runner": "Existing tools.verify.TEST_RUNNER; rejects empty/skipped/expected-failure suites",
+      "tests": [
+        {
+          "suite": "test_intervention_history.py",
+          "test_count": 62,
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "suite": "test_intervention_windows.py",
+          "test_count": 9,
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "suite": "test_continuation_registry.py",
+          "test_count": 50,
+          "status": "failed_missing_historical_git_objects",
+          "exit_code": 1,
+          "subtest_errors": 291,
+          "first_missing_commit_example": "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367"
+        }
+      ],
+      "initial_output_preparation_failure": "ENOSPC on workspace; task-owned tmpfs output used without changing permissions",
+      "retained_archive_sha256": "efe292d8ec646c32b15220dd199455e3641a43af5b44d5ec4a9c49ed7c6bd072",
+      "full_history_recovery": {
+        "status": "passed",
+        "suite": "test_continuation_registry.py",
+        "test_count": 50,
+        "exit_code": 0,
+        "full_git_history": true,
+        "started_at": "2026-12-20T11:55:24.003841+00:00",
+        "finished_at": "2026-12-20T11:55:35.543207+00:00",
+        "log_sha256": "51db65af30c7b1478945af766a40d187389c1734eedab2619ea0aa520889957d",
+        "initial_missing_history_failure_preserved": true
+      },
+      "final_disposition": "62 intervention-history, nine intervention-window and 50 full-history registry tests passed; original interrupted/ENOSPC/shallow-history attempts retained.",
+      "retained_final_archive_sha256": "7663f56675675069163e08f4af6a6775e2254f2d9362c3af25cc8ee2f585b9a0",
+      "retained_final_archive_version": 1
     }
   },
   "remaining_acceptance": [
@@ -290,7 +443,14 @@
     "Resolve all thirteen serving-asset identities and five timing conflicts with permitted asset-specific records.",
     "Capture and qualify additional programme sources without turning completion, forecasts or national availability into area exposure.",
     "Obtain provider rights, corrected or explained timestamps, historical observation denominators and compatible asset links.",
-    "Recover or replay final provider outputs; retain fresh source/result receipts.",
-    "Complete the existing applicable regression and hosted checks on the receiving candidate; retain final provider outputs. Independent contextual review is complete but does not establish scientific acceptance."
-  ]
+    "Receive applicable hosted checks on the actual receiving candidate. All 121 targeted local tests and independent source-quality replay are retained; these do not establish scientific acceptance or recover the original producer outputs."
+  ],
+  "receiving_handover": {
+    "pull_request": 74,
+    "url": "https://github.com/edithatogo/digitalequity/pull/74",
+    "draft": true,
+    "shared_registry_owner_unchanged": true,
+    "merge_performed": false,
+    "track_archived": false
+  }
 }

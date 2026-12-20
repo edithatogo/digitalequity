@@ -71,9 +71,14 @@ was introduced.
 The workspace repeatedly disconnected and cleared temporary paths. Original
 failed attempts remain distinguished from later reacquisition. The durable
 provider checkpoint contains original bodies and prior execution summaries;
-final local qualifier outputs generated after that checkpoint require recovery
-or independent replay; that work is distinct from recovery of the input archive. A source hash alone does not
-claim retained original bytes.
+final local qualifier outputs generated after that checkpoint were not recovered.
+A separate reviewer subsequently verified all nine retained source-body hashes
+and sizes, replayed the existing Vodafone and Optus tools, and reproduced the
+NBN membership and eleven review flags. The new manifest/results and review
+were saved in a separate private appendix. The retained NBN HTML digest begins `75246122`; the later producer observation
+has digest `2e8e0316` and is not in checkpoint version 0. The independent 44-record
+result is bound to the retained edition. A source hash alone does not claim
+retained original bytes.
 
 ## Verification and receiving boundary
 
@@ -84,6 +89,11 @@ existing suites passed all 62 and nine tests respectively under Python 3.15.1.
 The receipt preserves those earlier failures and the tested source identities;
 production code and tests are unchanged by this contribution. Existing hosted
 checks at the receiving candidate must supply their own results before reception.
+The 62+9 suites also passed on candidate `a98e4d27`. An added registry check
+reported missing historical Git objects in the shallow checkout. After the
+full history was obtained, all 50 registry tests passed. Both the original
+failure and successful replay are retained. The final total is 121 passing
+local tests; hosted checks remain separate.
 
 Independent reviewers checked the 13-case register, the five-conflict package
 and the additional programme interpretation. They found no blocking defect in
@@ -96,3 +106,9 @@ not reproduce historical spatial calculations or grant source admission.
 See the [independent review record](./review.md) for scope and limitations. The integrator owns shared-registry reconciliation, applicable
 hosted gates and any eventual reception. The track remains open until its
 original source and scientific requirements are met.
+
+## Integrator delivery
+
+[Draft PR 74](https://github.com/edithatogo/digitalequity/pull/74) is the focused
+receiving handover. Its changed paths are track-local documentation and compact
+receipts. Production code, tests, shared registries and workflows are unchanged.

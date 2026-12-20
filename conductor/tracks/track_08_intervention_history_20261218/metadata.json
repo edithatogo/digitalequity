@@ -62,7 +62,7 @@
     "Reconcile the 124 award-only and 56 inventory-only IDs before selecting comparison sites. Require dated service evidence even for the shared Cape Tribulation site.",
     "The 20 December follow-through independently reviewed all 13 identity cases and five timing conflicts; none is resolved as a serving asset or first-service interval. Obtain the original FNQROC KMZ/table-to-feature crosswalk, authoritative as-built identifiers and permitted dated public-service records.",
     "NBN raw HTML/CSV agree on 44 unique references; two duration discrepancies, one invalid publication year and eight ambiguous duration representations remain review issues. Additional programme sources remain an acquisition queue, not admitted area exposure. The source-specific information requests are unsent.",
-    "The initial local regression attempts were interrupted by executor disconnection; after reconnection the existing 62 intervention-history and nine intervention-window tests passed under Python 3.15.1. Receive applicable checks on the actual candidate and recover/replay final provider outputs generated after the durable original-body checkpoint."
+    "The initial disconnected, ENOSPC and shallow-history attempts are retained. Candidate a98e4d27 passes all 62 intervention-history, nine intervention-window and 50 full-history registry tests under Python 3.15.1. Independent provider replay is retained with new outputs and an explicit NBN edition crosswalk. The integrator must receive applicable hosted checks; original source and scientific gates remain open."
   ],
   "verification_directory": "verification/track-08-20261218/",
   "source_review": "verification/track-08-20261219/",
@@ -77,5 +77,6 @@
     "verification/track-08-20261220/evidence-followthrough/receipt.json"
   ],
   "evidence_followthrough_review": "verification/track-08-20261220/evidence-followthrough/review.md",
-  "information_requests": "docs/track-08-information-requests.md"
+  "information_requests": "docs/track-08-information-requests.md",
+  "evidence_followthrough_pull_request": 74
 }
