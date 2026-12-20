@@ -29,6 +29,13 @@ MANAGED_CALLERS = {
     ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
     ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
 }
+# Independently deployed by PR #55; the cumulative profile does not generate it.
+RECONCILIATION_CALLER = ".github/workflows/merge-conflict-reconcile.yml"
+RECONCILIATION_SHA256 = "a9a327a3b32404045d4ac34b1b4635461ccaf8cbc6e00a46e815c44bb3f37f54"
+RECONCILIATION_REFERENCE = (
+    "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml"
+    "@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+)
 OBSERVATION = {
     "enabled": True,
     "mode": "read_only",
@@ -173,6 +180,9 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
             failures.append(str(exc))
             continue
         workflow_texts[relative] = text
+        reconciliation = relative == RECONCILIATION_CALLER and hashes[relative] == RECONCILIATION_SHA256
+        if relative == RECONCILIATION_CALLER and not reconciliation:
+            failures.append(f"{relative}: reconciliation caller drift requires review")
         # Scope the permission exceptions to the entire reviewed workflow, including
         # its trigger, ref guard, fixed checkout and command. Keep the template
         # hashes independent of the editable manifest and check live bytes in CI.
@@ -188,7 +198,9 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
             failures.append(f"{relative}: explicit contents-read default required")
         if re.search(r"^[ \t]*permissions:[ \t]*[^ \t\r\n#]", text, re.MULTILINE):
             failures.append(f"{relative}: inline permissions are outside this checker's admitted syntax")
-        if not managed and re.search(r"^\s*(?:pull_request_target:|workflow_run:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
+        if not managed and re.search(r"^\s*(?:pull_request_target:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
+            failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
+        if not managed and not reconciliation and re.search(r"^\s*workflow_run:", text, re.MULTILINE):
             failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
         if not managed and re.search(r"^[ \t]*[A-Za-z_-]+:[ \t]*['\"]?(?:write|write-all)['\"]?[ \t]*(?:#.*)?$", text, re.MULTILINE):
             failures.append(f"{relative}: write permission is outside this adoption")
@@ -203,11 +215,14 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
                 if reference.rsplit("@", 1)[-1] != expected_revision:
                     failures.append(f"{relative}: managed component pin mismatch")
             elif reference.startswith("edithatogo/repository-standards/"):
-                failures.append(f"{relative}: unreviewed repository-standards component")
+                if not (reconciliation and reference == RECONCILIATION_REFERENCE):
+                    failures.append(f"{relative}: unreviewed repository-standards component")
         if "actions/checkout@" in text and "persist-credentials: false" not in text:
             failures.append(f"{relative}: checkout credentials must not persist")
     for missing in sorted(set(MANAGED_CALLERS) - workflow_texts.keys()):
         failures.append(f"{missing}: managed caller missing")
+    if RECONCILIATION_CALLER not in workflow_texts:
+        failures.append(f"{RECONCILIATION_CALLER}: reconciliation caller missing")
     if len(standards_calls) != 1:
         failures.append("exactly one reviewed Rust advisory caller is required")
     if standards_calls != [expected_revision]:
