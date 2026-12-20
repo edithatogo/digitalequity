@@ -1,0 +1,173 @@
+{
+  "format": "track08_evidence_followthrough_v1",
+  "reviewed_on": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "owning_slices": [
+    "TRACK-08-PR-2",
+    "TRACK-08-PR-3"
+  ],
+  "ownership": {
+    "contributor": "Track 08 evidence contributor",
+    "integrator": "Existing Digital Equity integrator",
+    "shared_registry_owner": "Track 15 integrator",
+    "excluded_pull_request": 67,
+    "issue69_agent_started": false
+  },
+  "historical_acceptance_preserved": {
+    "survey_observations": 30,
+    "regional_inventory_sites": 31,
+    "exact_regional_matches": 17,
+    "operational_upper_bounds": 12,
+    "unresolved_identity_cases": 13,
+    "timing_conflicts": 5,
+    "admitted_first_service_intervals": 0,
+    "eligible_untreated_comparisons": 0
+  },
+  "this_pass": {
+    "identity_cases_reviewed": 13,
+    "timing_cases_reviewed": 5,
+    "new_verified_historical_asset_links": 0,
+    "new_site_first_service_intervals": 0,
+    "new_eligible_treated_histories": 0,
+    "new_eligible_comparison_histories": 0,
+    "new_outage_analytical_admissions": 0,
+    "provider_communications_sent": 0,
+    "track_status": "in_progress",
+    "causal_readiness": "not_estimable"
+  },
+  "programme_extension": {
+    "status": "reviewed_acquisition_queue_only",
+    "ledger_admitted": false,
+    "sources": [
+      {
+        "url": "https://www.infrastructure.gov.au/sites/default/files/ar_2015_16_web_full.pdf",
+        "revision": "Department of Communications and the Arts annual report 2015-16",
+        "locator": "physical pages 2 and 35; printed pages ii and 25",
+        "interpretation": "National Sky Muster availability from 2016-04-29; no individual site or household exposure",
+        "rights": "CC BY 3.0 AU text with stated exceptions; not CC BY 4.0",
+        "original_capture_status": "ordinary GET returned HTTP 403",
+        "sha256": null
+      },
+      {
+        "url": "https://www.infrastructure.gov.au/sites/default/files/documents/regional-connectivity-program-rcp-rounds-1-to-3-rollout-update-regional-october-2026.pdf",
+        "revision": "October 2026; landing page published 2026-10-27",
+        "locator": "physical pages 2, 53, 67 and 68",
+        "interpretation": "Mobile, fixed-wireless and satellite programme status and forecasts; no inferred public-service onset",
+        "rights": "resource-specific analytical permission not established",
+        "original_capture_status": "no durable completed acquisition established",
+        "sha256": null
+      },
+      {
+        "url": "https://statements.qld.gov.au/statements/82381",
+        "revision": "2017-08-23",
+        "interpretation": "Funding and planned macro, small-cell and microwave interventions remain distinct",
+        "rights_url": "https://www.qld.gov.au/legal/copyright",
+        "rights": "Linked CC BY 4.0 terms, with exceptions; no new admitted ledger claim",
+        "original_capture_status": "local capture observed before disconnect; no durable digest receipt retained",
+        "sha256": null
+      }
+    ]
+  },
+  "provider_refresh": {
+    "source_code_git_blob": "df539033b7f0895d0e762982a816dd6e10aa3675",
+    "source_code_path": "tools/intervention_history.py",
+    "python_version": "3.15.1",
+    "vodafone": {
+      "records": 7,
+      "missing_timezone": 7,
+      "duration_disagreements_against_unzoned_clocks": 4,
+      "publication_precedes_outage": 1,
+      "qualified_records": 0,
+      "csv_sha256": "20ac9eb64ae331100a1522e7bd342889d385a7da578258cc752ac3da9d513aa9",
+      "manifest_sha256": "79b5a99f8333b0a9b30120468ac1d3e25f75c9464e1eb29cb2e666eaa87cb60b"
+    },
+    "optus": {
+      "observed_records": 5,
+      "displayed_total": 318,
+      "analytical_admission": false,
+      "html_sha256": "9c962b25c290ae4b2a25f621e7f52f19e1301a406715424163b05b3ae73edf30"
+    },
+    "nbn": {
+      "csv_unique_references": 44,
+      "html_unique_references": 44,
+      "membership_agrees": true,
+      "duration_disagreements": 2,
+      "invalid_publication_dates": 1,
+      "ambiguous_duration_representations": 8,
+      "rows_requiring_review": 11,
+      "analytical_admission": false,
+      "csv_sha256": "821720d2703b3e04d98e610313bae177e4bb2b4fc509628d03cff6486aaf7b7f",
+      "html_sha256": "2e8e0316c0357f6cdf3a7a8c15d80973ae0fbaf2b6a98ab8ca8b495a4e1bc9c4",
+      "diagnostics_sha256": "3d0e2b0ac9a2d4ffc4bf477a0c35516f85a17909ef7ffd09d29b5a18b7f77415"
+    },
+    "vocus": {
+      "status": "landing and published CSV ordinary GET returned 403",
+      "analytical_admission": false
+    },
+    "final_output_preservation": "Fresh qualifier outputs executed after durable checkpoint; recover or replay if ephemeral originals vanished. No final-output persistence claim.",
+    "independent_register_completeness": false,
+    "compatible_asset_links": false,
+    "observation_denominator_established": false,
+    "reporting_scope": "Relevant outages resolved from 2026-03-31, including earlier starts extending beyond that date; no Jasper-2023 observation coverage inferred",
+    "reporting_source": "https://www.acma.gov.au/industry-rules-outage-registers"
+  },
+  "private_deliverables": [
+    {
+      "filename": "track08-identity-adjudication.json",
+      "sha256": "3afcc9adb9d8185de9dfc7c413e9bf260b7d1c417550bd8f06bad3e12c0e3b99",
+      "original_source_bytes_retained": false
+    },
+    {
+      "filename": "track08-identity-requests.md",
+      "sha256": "aa3ad7abc20b174bd0b3cafec63c53b7bf4856e0e9293fbb5678dd7b2a059841"
+    },
+    {
+      "filename": "digitalequity-track08-service-date-context-20261220.zip",
+      "sha256": "3c4aecbeb1aa343013f4ac4281a951e2a2b64253c2668ddef1bfda321037a623",
+      "byte_count": 5210,
+      "original_source_bytes_retained": false,
+      "pdf_pinpoint_checks": 11
+    },
+    {
+      "filename": "digitalequity-track08-outage-evidence-20261220.zip",
+      "sha256": "b4a18a80cd37bab255bc21e64b2f5a73509e893db7b433f69f10540ab5ece95c",
+      "byte_count": 245978,
+      "checkpoint_version": 0,
+      "reacquired_original_bodies": 9,
+      "final_qualifier_outputs_included": false
+    }
+  ],
+  "verification": {
+    "local_regression_attempts": [
+      {
+        "command": ".venv/bin/python -I -B tests/test_intervention_history.py -q",
+        "status": "interrupted_executor_disconnected",
+        "exit_code": null,
+        "passed": null
+      },
+      {
+        "command": ".venv/bin/python -I -B tests/test_intervention_windows.py -q",
+        "status": "interrupted_executor_disconnected",
+        "exit_code": null,
+        "passed": null
+      }
+    ],
+    "independent_review": {
+      "status": "pending"
+    },
+    "hosted_checks": {
+      "status": "pending_exact_candidate_head"
+    },
+    "scientific_acceptance": false,
+    "whole_track_complete": false
+  },
+  "remaining_acceptance": [
+    "Acquire the FNQROC KMZ and original table-to-feature correction/crosswalk.",
+    "Resolve all thirteen serving-asset identities and five timing conflicts with permitted asset-specific records.",
+    "Capture and qualify additional programme sources without turning completion, forecasts or national availability into area exposure.",
+    "Obtain provider rights, corrected or explained timestamps, historical observation denominators and compatible asset links.",
+    "Recover or replay final provider outputs; retain fresh source/result receipts.",
+    "Complete independent review and exact-head applicable regression/hosted checks; hand over to the existing integrator."
+  ]
+}
