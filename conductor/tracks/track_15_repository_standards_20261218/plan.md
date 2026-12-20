@@ -271,6 +271,18 @@ or source-dependent research completion is introduced.
   independently deployed, read-only observer to exact reviewed caller bytes.
   [PR #56](https://github.com/edithatogo/digitalequity/pull/56) retains the
   separate producer pin and tests missing, changed and copied callers.
+- [x] Receive the observer repair and the
+  [study-evidence binding](https://github.com/edithatogo/digitalequity/pull/57)
+  on main. All five receiving workflows passed at ad132fb.
+- [x] Verify historical receipt source bytes at their immutable Git revision,
+  provision history in continuation CI, and continue checking scientific
+  receipt bytes in the current checkout. Admit the one independently reviewed
+  helper transition through a separate compatibility record; preserve the
+  original audit and results.
+- [x] Replace the upstream revision that GitHub Actions could not resolve with
+  published merge 3723466. Compare all 23 retained runtime files and seven
+  policy inputs, regenerate both managed callers and preserve their normalized
+  hashes. Retain the old receipts and the separate privacy findings.
 - [x] Require complete contracts evidence before retaining a new binary:
   ordered required checks, successful commands, clean unchanged source,
   exact artifacts and parity. Retain that evidence in schema 1.2.0 packages;
