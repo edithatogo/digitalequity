@@ -100,6 +100,19 @@ hosted by the department.
 The catalogue contains descriptions only. Both analysis row counts remain
 unknown and the published ABS and ADII tables are unchanged.
 
+### Verify the public guide
+
+Keep a materialised copy of the [September catalogue revision](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit/tree/cf21a09308cbecea74e507d0e95640cb7091b3ab)
+outside Git. The [readback record](../conductor/verification/continuation-20261218/sources/track07-mobile-catalogue.json)
+covers the guide, source metadata and three reference tables. Run
+
+```sh
+.venv/bin/python -IB tools/track07_release.py --mobile ../catalogue
+```
+
+This checks all five files and their interpretation against the source reviews.
+It does not fetch the CSV. To check the department's file, use a separate directory.
+
 ### Verify a download
 
 Use the
@@ -122,7 +135,8 @@ ID together were unique within these bytes.
 
 The [release notes](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
 define a missing-coverage case in relation to a positive prediction.
-Some records instead report no operator claim. Keep that inconsistency
+The [comparison checks](../conductor/verification/track-07-20261219/vintages/verification.json)
+found three such records where the prediction field reports no operator claim. Keep that inconsistency
 visible. The geometry check covers syntax and ring closure only. Confirm
 the native road frame, category meanings, comparator and
 [usage terms](https://www.infrastructure.gov.au/copyright) before analysis.

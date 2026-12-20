@@ -81,3 +81,79 @@ yielded 7,180 logical records and all 14 fields. The feedback conflict
 and unconfirmed road denominator preclude a coverage estimate. Keep
 this source and the standard-compatible carrier model outside the
 analytical release. No publication or permissions changed.
+
+## Catalogue review, 20 December 2026
+
+### Medium, fixed — the guide lacked a reference fingerprint
+
+The public guide previously left the digest and count unknown. Two acquisitions
+matched and the [structure review](../../conductor/verification/continuation-20261218/sources/track07-september-structure.json)
+pins the file. The guide now supplies the SHA-256, exact length, field names and
+logical count. [Offline verification](../../tools/track07_release.py) checks
+the five guide files against the [readback record](../../conductor/verification/continuation-20261218/sources/track07-mobile-catalogue.json).
+The department still hosts the road file.
+
+### High, open — a case count cannot support a coverage rate
+
+The [comparison review](../../conductor/verification/track-07-20261219/vintages/verification.json)
+found five conflicting prediction groups using geometry and eight using
+tile identity. Using both resolved the grouping discrepancy while leaving
+three feedback contradictions. Keep all cases unchanged. Confirm what the
+dates mean, obtain the surveyed frame, identify each comparison edition
+and verify permission for both inputs before analysis.
+
+### Verification and rollback
+
+The focused local run passed 42 tests using CPython 3.15.1. It verified
+pinned input hashes and exercised synthetic fixtures, including changed
+catalogue bytes and unsupported admission. The raw CSV was unavailable in
+this workspace. The native replay evidence comes from the recorded prior
+runs. No independent native rerun or change to scientific acceptance is claimed.
+Revert the focused PR to roll back code. The previous public guide revision
+is retained in the readback record.
+
+## Road and carrier integration review, 20 December 2026
+
+The [route inventory](../../conductor/verification/track-07-20261219/routes/README.md)
+identifies the pilot and three annual road plans. A planned segment may
+be replaced or omitted. None establishes which roads a vehicle actually
+tested. The [carrier review](../../conductor/verification/track-07-20261219/carrier-maps/qualification.json)
+covers four historical Optus 3G layers. The two January editions predate
+the new mapping standard. In 2025, using just the first ring of each
+inner boundary would omit 15,335 rings outdoors and 25,703 in the
+external antenna layer. Preserve those counts without assuming that
+matching labels identify sites.
+
+### Medium, fixed — release identity and interpretation
+
+The earlier case comparison assumed one release per input. The corrected
+[comparison](../../tools/mobile_audit_support.py) rejects a frame mixing
+releases. It reports unknown and contradictory classifications separately
+from missing keys. Even complete agreement on keys cannot establish a
+survey denominator. The [regression tests](../../tests/test_mobile_audit_support.py)
+include both mixed case lists and mixed survey frames. The older four-test
+record predates [the fix](https://github.com/edithatogo/digitalequity/commit/36939c5e9ff52d547a82127a659d83f30d27c64e).
+This review covers the five-test version.
+
+### Verification and outstanding evidence
+
+The focused Python 3.15.1 run passed 64 tests, including 20 survey, route
+and carrier tests and two new checks that bind the stored results to their
+source inventories and code. Both reconstructed summaries matched the
+original output digests. Those checks use recorded evidence. Replaying the
+external source objects requires the precise local editions in each
+manifest. The earlier qualification records retain their original status.
+
+To repeat source checks offline, keep the 20 [planning responses](../../conductor/verification/track-07-20261219/routes/sources.json)
+and nine [historical map inputs](../../conductor/verification/track-07-20261219/carrier-maps/sources.json)
+outside Git in separate directories with the manifest names.
+
+```sh
+.venv/bin/python -IBS tools/audit_route_inventory.py --offline --sources ../routes
+.venv/bin/python -IBS tools/carrier_map_support.py --offline --sources ../carrier-maps
+```
+
+The reviewed scope is limited to structural checks. Final review still
+requires an authorised tier layer, the complete surveyed frame, resolved
+case definitions and the prediction editions that applied at testing.
+Revert this integration separately from the September catalogue if needed.

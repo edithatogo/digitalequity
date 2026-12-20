@@ -27,8 +27,16 @@ import regional_equity as regional
 from source_readiness import sha256
 
 AUDIT = "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54"
-COMPATIBILITY = "description/source-helper-compatibility-20261220.json"
-COMPATIBILITY_SHA256 = "89d59b7e7308cfeed2a107b9cea03a79a4d9596ef158b8d31690b7277977e733"
+COMPATIBILITIES = {
+    "source_readiness.py": (
+        "description/source-helper-compatibility-20261220.json",
+        "89d59b7e7308cfeed2a107b9cea03a79a4d9596ef158b8d31690b7277977e733",
+    ),
+    "track07_release.py": (
+        "description/release-helper-compatibility-20261220.json",
+        "72c16313293b3cb21951aa6fc225e8522926a3d30a4bea37fce19fb3caeef2f2",
+    ),
+}
 # 18 Dec public copyright page. It is distinct from both original terms snapshots.
 COPYRIGHT = "68ff75f44071ec5acd67aa1858c2976b872af6fdec07678ca6ae264bf2c080fd"
 OUTCOMES = {"gp_attendances", "allied_health_attendances", "specialist_attendances", "total_pph"}
@@ -164,20 +172,23 @@ def replay(scope, aihw, abs_root, inputs, prior):
 
 
 def implementation(prior, inputs):
-    """Admit one separately reviewed helper transition; retain the frozen audit."""
+    """Admit only the two pinned helper transitions; retain the frozen audit."""
     expected = prior["dependencies_sha256"]
     actual = {name: sha256(Path(__file__).with_name(name)) for name in expected}
-    if (prior["tool_sha256"] != sha256(Path(audit.__file__))
-            or any(actual[name] != digest for name, digest in expected.items()
-                   if name != "source_readiness.py")):
+    if prior["tool_sha256"] != sha256(Path(audit.__file__)):
         raise ValueError("support audit implementation changed")
-    if actual["source_readiness.py"] != expected["source_readiness.py"]:
-        compatibility = audit.admitted(COMPATIBILITY, COMPATIBILITY_SHA256, inputs)
-        if (compatibility["dependency"] != "source_readiness.py"
+    for name, digest in expected.items():
+        if actual[name] == digest:
+            continue
+        if name not in COMPATIBILITIES:
+            raise ValueError("support audit implementation changed")
+        receipt, receipt_sha256 = COMPATIBILITIES[name]
+        compatibility = audit.admitted(receipt, receipt_sha256, inputs)
+        if (compatibility["dependency"] != name
                 or compatibility["audit"] != {
                     "path": "description/join-audit-20261219.json", "sha256": AUDIT}
-                or compatibility["historical"]["sha256"] != expected["source_readiness.py"]
-                or compatibility["compatible"]["sha256"] != actual["source_readiness.py"]):
+                or compatibility["historical"]["sha256"] != digest
+                or compatibility["compatible"]["sha256"] != actual[name]):
             raise ValueError("support audit implementation changed")
     return actual
 

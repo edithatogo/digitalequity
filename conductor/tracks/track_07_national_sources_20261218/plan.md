@@ -187,7 +187,7 @@ new source or rights admitted.
 The [review](../../../docs/reviews/track-07-mobile.md) and
 [updated evidence](../../verification/continuation-20261218/sources/track07-mobile-review.json)
 supplement the earlier decisions.
-No mobile observations or model geometries were admitted. Both row counts
+No mobile observations or model geometries were admitted. Analysis row counts
 remain unknown.
 
 ### Structural review, 19 December 2026
@@ -247,3 +247,27 @@ remain unknown.
   compatible carrier extract and permission for the intended use.
 
 [Verification files](./index.md#evidence-follow-up)
+
+## September file and public catalogue, 20 December 2026
+
+- [x] Check the September edition against independent inventories and publish its file identity.
+- [x] Verify both [file structure](../../verification/continuation-20261218/sources/track07-september-structure.json)
+  and [comparison evidence](../../verification/track-07-20261219/vintages/verification.json)
+  against their pinned inputs. Reuse the existing checks from the parallel review.
+- [x] Verify all five [public catalogue files](../../verification/continuation-20261218/sources/track07-mobile-catalogue.json)
+  after publication. Test changed identities, unsupported rights and extra local payloads.
+- [!] Obtain definitions for the three contradictory feedback records, the complete
+  survey frame, row-specific prediction editions and use terms. Obtain and qualify
+  the authorised carrier extract. Keep TRACK-07-PR-3 open for these and the final review.
+
+## Route and carrier evidence, 20 December 2026
+
+- [x] Verify the survey support, route and historical carrier checks in offline CI.
+- [x] Check all four planned route counts against the independent [route review](../../verification/track-07-20261219/routes/README.md)
+  and the September receipt. Retain the distinction between planned and surveyed routes.
+- [x] Reconcile [historical map](../../verification/track-07-20261219/carrier-maps/qualification.json)
+  ring counts and verify that neither edition qualifies as a standard-compatible layer.
+- [x] Exercise the corrected mixed-release check and preserve unmatched and unknown cases.
+  See the [integration review](../../../docs/reviews/track-07-mobile.md#road-and-carrier-integration-review-20-december-2026).
+- [!] No survey frame, row-specific prediction version or permission has been established by these checks.
+  Leave TRACK-07-PR-3 and final archive open.

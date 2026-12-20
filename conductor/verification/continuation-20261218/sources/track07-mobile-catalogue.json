@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "verified": "2026-12-20",
+  "repository": "edithatogo/digitalequity-mobile-audit",
+  "revision": "cf21a09308cbecea74e507d0e95640cb7091b3ab",
+  "previous_revision": "67659e0029fd38236da5e29768b8e2482d48d69b",
+  "visibility": "public",
+  "gated": false,
+  "scope": "Catalogue only. Byte-for-byte readback of five published files, excluding platform defaults. The department hosts the observation file.",
+  "structure_sha256": "b97ee4136e76c013b59bd75258e81361a7ebabb8e1b3ad80d1e6169ce04502b8",
+  "vintages_sha256": "a88c0e4d0d0d43fb95942eff43686ba391261af7f4c8c0692afb13047f155baa",
+  "analytical_admission": false,
+  "source_mirrored_here": false,
+  "carrier_geometries_included": false,
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4261,
+      "oid": "65c4f039b8b2ef93cfd18b9c348b1c747f0f4929",
+      "storage": "git",
+      "sha256": "d2e5e27b7c204f433bdea2995db956e19c5cb4cf7743797ea66dc4ea1f0881a9"
+    },
+    {
+      "path": "source.json",
+      "bytes": 2230,
+      "oid": "d5e954f2a6eeb7764d46d1aa539dbef5722d11e0",
+      "storage": "git",
+      "sha256": "0424d3de83960dcb031f8eca2fbdbf1a75b86971b7528e68c75d5fd36275cbdb"
+    },
+    {
+      "path": "audit_categories.jsonl",
+      "bytes": 2342,
+      "oid": "0f7167a964a847dd5786bc2f90d452d7b3e01418",
+      "storage": "git",
+      "sha256": "30378acd0dfec47bfb83c458e1409bc6fee696698dce5326937e38fd5e2adadb"
+    },
+    {
+      "path": "map_comparators.jsonl",
+      "bytes": 541,
+      "oid": "f74eb443f4573c9e5cfae5d1a0840172f6757e76",
+      "storage": "git",
+      "sha256": "33271c52b1bf1e391e00a340a6be60411f7c771e6b6e8a4fc31b5b0627b17610"
+    },
+    {
+      "path": "carrier_layers.jsonl",
+      "bytes": 1385,
+      "oid": "df3f395c516a7d1d71159f17f64713e47f51895a",
+      "storage": "git",
+      "sha256": "e69031119154df7ed9f038c142b056d251c607280c76e830dc5c3695a32b3e04"
+    }
+  ]
+}

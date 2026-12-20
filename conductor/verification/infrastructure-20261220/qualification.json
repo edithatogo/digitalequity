@@ -1,0 +1,109 @@
+{
+  "schema_version": "1.0.0",
+  "checked_date": "2026-12-20",
+  "owner_track": "TRACK-15",
+  "scope": "Software infrastructure qualification for PR60; source, scientific, native-runtime and operating acceptance remain separate.",
+  "pull_request": "https://github.com/edithatogo/digitalequity/pull/60",
+  "target_branch": "codex/digital-equity-parallel-20261218",
+  "qualified_source": {
+    "head": "91eb29925745c6620417b8a3faf62ccdae7fe796",
+    "ci_merge": "b46b6b4cef8e0a38fa1f935c2aa4848d3e45f52d",
+    "receiving_merge": "d3eadef8efd7b54fd3983b08bb1601298ad489ac",
+    "tree": "fea8be0ce6c4d8591ae2ae736bf84436486c452e",
+    "all_three_trees_equal": true
+  },
+  "local_verification": {
+    "revision": "f2cf47dc191f19054ce5d96333b08fd0168d6844",
+    "tree": "fea8be0ce6c4d8591ae2ae736bf84436486c452e",
+    "python": "3.15.1",
+    "rust": "1.100.1",
+    "command": "make verify PYTHON=.venv/bin/python VERIFY_OUTPUT=<fresh-external-directory>",
+    "profiles": [
+      "contracts",
+      "estimator",
+      "continuation",
+      "automation"
+    ],
+    "checks": {
+      "passed": 95,
+      "failed": 0,
+      "skipped": 0
+    },
+    "source_clean": true,
+    "source_unchanged": true,
+    "receipt_sha256": "db94ef8d7f492a553558475acbb803ee9e85eba6fdb62fc14189982635d16665",
+    "manifest_sha256": "cc9db87d7672d26a3baa230bb1927fc27fec24ca3cebed887140a7cf2ed42692",
+    "rust_test_executions": 255,
+    "python_unittest_executions": 1343,
+    "count_scope": "Execution counts include repeated suite/parity invocations, not unique tests."
+  },
+  "hosted_verification": {
+    "head": "91eb29925745c6620417b8a3faf62ccdae7fe796",
+    "workflow_runs": {
+      "contracts": 50560856857,
+      "estimator": 50560856895,
+      "maintenance": 50560857104,
+      "standards": 50560857198
+    },
+    "workflow_result": "all_four_success",
+    "checks": {
+      "success": 13,
+      "skipped": 12,
+      "failure": 0,
+      "pending": 0
+    },
+    "skip_scope": "Existing workflow event/ref conditions; not omitted checks in the local all-profile run.",
+    "unresolved_review_threads": 0
+  },
+  "retained_package": {
+    "schema_version": "1.2.0",
+    "run_id": 50560856857,
+    "job_id": 156010859188,
+    "artifact_id": 17338952328,
+    "artifact_name": "qualified-dhe-50560856857-1",
+    "archive_bytes": 9563829,
+    "archive_sha256": "f9f5eb4ad7859d09e8426815af6bb01f0f502c736725b6aa7d363d1c095e97af",
+    "build_receipt_sha256": "b26719fb10aae9c49a5518caa616fa893354f094f910e5676f6eb5881d932fd4",
+    "independent_build_digest_source": "GitHub contracts job assembly stdout",
+    "offline_replay_result": "passed",
+    "offline_replay_executed_supplied_binary": false,
+    "source_bundle_sha256": "3ee7eba3cdd3f1604913f8e765b74997dec2ed3e2e69662a28794b77fafb133d",
+    "source_bundle_verified_without_prerequisites": true
+  },
+  "producer": {
+    "previous": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+    "published": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+    "published_tree": "f90c91f654406742d6a30f1dbaed4d81f28daf16",
+    "runtime_files_matched": 23,
+    "policy_inputs_matched": 7,
+    "generated_callers_changed_only_by_revision": true,
+    "managed_drift": [],
+    "whole_tree_equivalence_claimed": false,
+    "changed_paths_outside_bounded_comparison": 33,
+    "digitalequity_privacy_exceptions_added": 0
+  },
+  "main_repairs": {
+    "observer": {
+      "pr": 56,
+      "merge": "0abdd804f40105f76027c4324607b619c7006b44"
+    },
+    "study_evidence": {
+      "pr": 57,
+      "merge": "ad132fbcb1cc98349b93d11a69146b80a1cd551f"
+    },
+    "receiving_workflows_at_ad132": "all_five_success"
+  },
+  "preservation": {
+    "earlier_failed_receipts_retained": true,
+    "original_scientific_receipts_changed": false,
+    "source_observations_acquired_or_published": false,
+    "compiler_recovery": "Publication/Clippy targets provisioned serially after recorded SIGKILL, then the unchanged full command inventory passed."
+  },
+  "open_acceptance": [
+    "PR52 historical privacy findings require evidence and adjudication; the original producer scan log was not recovered.",
+    "Effective required-check enforcement and natural scheduled execution remain open.",
+    "GDAL/PROJ/DuckDB/OSRM and other operating systems require their own actual runtime qualification.",
+    "Scientific source rights, denominators, identification and outcome acceptance remain with their owning tracks."
+  ],
+  "limits": "This is a dated qualification of the identified tree. Subsequent main integration and helper changes require their own fresh checks. This receipt is not an independent build attestation."
+}

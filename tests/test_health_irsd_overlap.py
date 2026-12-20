@@ -101,14 +101,18 @@ class OverlapTests(unittest.TestCase):
             self.assertEqual(seifa["sha256"], chain["seifa"])
             self.assertEqual(joined["path"], "health_seifa_profiles.csv")
 
-    def test_current_join_changes_only_the_release_reader(self):
+    def test_historical_join_changed_only_the_recorded_release_reader(self):
         base = replay.audit.BASE / "description"
         old = json.loads((base / "join-audit.json").read_bytes())
         new = json.loads((base / "join-audit-20261219.json").read_bytes())
         deps = old["dependencies_sha256"].copy()
-        current = replay.sha256(Path(replay.__file__).with_name("track07_release.py"))
-        self.assertNotEqual(current, deps["track07_release.py"])
-        deps["track07_release.py"] = current
+        from tools.historical_source import read_historical_source
+        root = Path(__file__).resolve().parents[1]
+        historical = read_historical_source(root, "tools/track07_release.py",
+                                            new["dependencies_sha256"]["track07_release.py"])
+        recorded = hashlib.sha256(historical).hexdigest()
+        self.assertNotEqual(recorded, deps["track07_release.py"])
+        deps["track07_release.py"] = recorded
         self.assertEqual(new, old | {"dependencies_sha256": deps})
         self.assertEqual(replay.sha256(base / "join-audit-20261219.json"), replay.AUDIT)
 
@@ -130,20 +134,40 @@ class OverlapTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "copyright.html"):
                 replay.run(root, root)
 
-    def test_reviewed_helper_transition_records_actual_identity(self):
+    def test_both_reviewed_helper_transitions_record_actual_identities(self):
         inputs = {}
         prior = replay.audit.admitted("description/join-audit-20261219.json", replay.AUDIT, inputs)
         actual = replay.implementation(prior, inputs)
-        compatibility = replay.audit.admitted(replay.COMPATIBILITY, replay.COMPATIBILITY_SHA256, {})
-        self.assertEqual(actual["source_readiness.py"], compatibility["compatible"]["sha256"])
-        self.assertEqual(prior["dependencies_sha256"]["source_readiness.py"],
-                         compatibility["historical"]["sha256"])
-        self.assertNotEqual(actual["source_readiness.py"], prior["dependencies_sha256"]["source_readiness.py"])
-        self.assertEqual(inputs[replay.COMPATIBILITY], replay.COMPATIBILITY_SHA256)
+        self.assertEqual(set(replay.COMPATIBILITIES), {"source_readiness.py", "track07_release.py"})
+        for name, (path, digest) in replay.COMPATIBILITIES.items():
+            with self.subTest(dependency=name):
+                compatibility = replay.audit.admitted(path, digest, {})
+                self.assertEqual(actual[name], compatibility["compatible"]["sha256"])
+                self.assertEqual(prior["dependencies_sha256"][name], compatibility["historical"]["sha256"])
+                self.assertNotEqual(actual[name], prior["dependencies_sha256"][name])
+                self.assertEqual(inputs[path], digest)
+
+    def test_original_and_individual_reviewed_versions_remain_distinct(self):
+        prior = replay.audit.admitted("description/join-audit-20261219.json", replay.AUDIT, {})
+        original = replay.sha256
+        for changed in ((), ("source_readiness.py",), ("track07_release.py",), tuple(replay.COMPATIBILITIES)):
+            with self.subTest(changed=changed):
+                expected = prior["dependencies_sha256"].copy()
+                for name in changed:
+                    expected[name] = original(Path(replay.__file__).with_name(name))
+
+                def observed(path):
+                    return expected[path.name] if path.name in expected else original(path)
+
+                inputs = {}
+                with patch.object(replay, "sha256", side_effect=observed):
+                    self.assertEqual(replay.implementation(prior, inputs), expected)
+                self.assertEqual(inputs, dict(replay.COMPATIBILITIES[name] for name in changed))
 
     def test_unknown_helper_or_changed_compatibility_stops_before_source_access(self):
-        for module, filename in ((replay, "source_readiness.py"),
-                                 (replay.audit, Path(replay.COMPATIBILITY).name)):
+        changes = [(replay, name) for name in ("source_readiness.py", "track07_release.py", "regional_equity.py")]
+        changes += [(replay.audit, Path(path).name) for path, _ in replay.COMPATIBILITIES.values()]
+        for module, filename in changes:
             original = module.sha256
 
             def changed(path):
@@ -158,7 +182,8 @@ class OverlapTests(unittest.TestCase):
     def test_imported_helper_closure_matches_independent_historical_bytes(self):
         from tools.historical_source import read_historical_source
         root = Path(__file__).resolve().parents[1]
-        compatibility = replay.audit.admitted(replay.COMPATIBILITY, replay.COMPATIBILITY_SHA256, {})
+        path, digest = replay.COMPATIBILITIES["source_readiness.py"]
+        compatibility = replay.audit.admitted(path, digest, {})
         old = read_historical_source(root, "tools/source_readiness.py",
                                      compatibility["historical"]["sha256"],
                                      revision=compatibility["historical"]["revision"]).decode()
@@ -187,6 +212,64 @@ class OverlapTests(unittest.TestCase):
             self.assertEqual(exported_source(old), exported_source(new))
             self.assertEqual(hashlib.sha256(exported_source(old)).hexdigest(),
                              comparison["unchanged_export_source_sha256"][name])
+        self.assertFalse(compatibility["scientific_replay_performed"])
+        self.assertFalse(compatibility["historical_results_modified"])
+        self.assertFalse(compatibility["source_admission_changed"])
+
+    def test_imported_release_closure_matches_both_pinned_git_sources(self):
+        from tools.historical_source import read_historical_source
+        root = Path(__file__).resolve().parents[1]
+        path, digest = replay.COMPATIBILITIES["track07_release.py"]
+        compatibility = replay.audit.admitted(path, digest, {})
+        versions = []
+        for label in ("historical", "compatible"):
+            version = compatibility[label]
+            raw = read_historical_source(root, "tools/track07_release.py", version["sha256"],
+                                         revision=version["revision"])
+            blob = b"blob %d\0" % len(raw) + raw
+            self.assertEqual(hashlib.sha1(blob, usedforsecurity=False).hexdigest(), version["git_blob"])
+            versions.append(raw.decode())
+        old, new = versions
+        self.assertEqual(new, (root / "tools/track07_release.py").read_text())
+        added = {"catalogue_inputs", "check_mobile_source", "verify_mobile"}
+
+        def unchanged_module(text):
+            tree = ast.parse(text)
+            tree.body = [node for index, node in enumerate(tree.body) if not (
+                index == 0 and isinstance(node, ast.Expr) and isinstance(node.value, ast.Constant)
+                and isinstance(node.value.value, str)
+                or isinstance(node, ast.FunctionDef) and node.name in {"main", *added}
+                or isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                    and target.id == "MOBILE_FILES" for target in node.targets))]
+            return ast.dump(tree, include_attributes=False).encode()
+
+        self.assertEqual(unchanged_module(old), unchanged_module(new))
+        comparison = compatibility["comparison"]
+        self.assertEqual(comparison["changed_functions"], ["main"])
+        self.assertEqual(set(comparison["unused_added_functions"]), added)
+        self.assertEqual(comparison["unused_added_assignments"], ["MOBILE_FILES"])
+        self.assertEqual(hashlib.sha256(unchanged_module(old)).hexdigest(),
+                         comparison["remaining_module_ast_sha256"])
+        old_functions = {node.name for node in ast.parse(old).body if isinstance(node, ast.FunctionDef)}
+        new_functions = {node.name for node in ast.parse(new).body if isinstance(node, ast.FunctionDef)}
+        self.assertEqual(new_functions - old_functions, added)
+        self.assertEqual(set(comparison["unchanged_existing_function_source_sha256"]), old_functions - {"main"})
+        exports = comparison["unchanged_export_source_sha256"]
+        self.assertEqual(set(exports), {"EVIDENCE", "check_file", "inventory"})
+        for name, expected in (exports | comparison["unchanged_existing_function_source_sha256"]).items():
+            def exported_source(text):
+                for node in ast.parse(text).body:
+                    if ((isinstance(node, ast.FunctionDef) and node.name == name)
+                            or isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                                and target.id == name for target in node.targets)):
+                        return ast.get_source_segment(text, node).encode()
+                self.fail("missing release helper")
+
+            self.assertEqual(exported_source(old), exported_source(new))
+            self.assertEqual(hashlib.sha256(exported_source(old)).hexdigest(), expected)
+        for node in ast.parse(new).body:
+            if isinstance(node, ast.FunctionDef) and node.name in {"main", *added}:
+                self.assertFalse(node.decorator_list or node.args.defaults or node.args.kw_defaults)
         self.assertFalse(compatibility["scientific_replay_performed"])
         self.assertFalse(compatibility["historical_results_modified"])
         self.assertFalse(compatibility["source_admission_changed"])

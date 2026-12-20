@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "mobile_review": "verification/continuation-20261218/sources/track07-mobile-review.json",
   "description": "National source acquisition and geography support",
   "repositories": [
@@ -51,7 +51,7 @@
     "TRACK-07-PR-3"
   ],
   "remaining_work": [
-    "Confirm file-specific use terms, road frame, date and category definitions, and the row-level prediction edition. Resolve contradictory prediction and feedback fields.",
+    "Obtain file-specific use terms, survey frame and row-level comparison editions. Resolve the date definitions and three contradictory feedback records.",
     "Obtain a permitted standard-compatible carrier extract. Validate its model, footprint, date, mode, tiers and rights using the established coverage contracts. Neither January 2025 nor January 2026 qualifies. Do not infer a footprint crosswalk from the number of map labels.",
     "Resolve the three feedback contradictions and verify the road frame and prediction edition independently of the December viewer change."
   ],
@@ -59,7 +59,10 @@
   "public_receipt": "verification/continuation-20261218/sources/track07-public-releases.json",
   "remaining_source_gates": "verification/continuation-20261218/sources/track07-remaining-source-gates.json",
   "structural_review": "verification/continuation-20261218/sources/track07-september-structure.json",
+  "catalogue_review": "verification/continuation-20261218/sources/track07-mobile-catalogue.json",
   "followup_public_checks": [
-    "verification/track-07-20261219/vintages/verification.json"
+    "verification/track-07-20261219/vintages/verification.json",
+    "verification/track-07-20261219/routes/qualification.json",
+    "verification/track-07-20261219/carrier-maps/qualification.json"
   ]
 }

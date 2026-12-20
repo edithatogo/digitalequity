@@ -62,8 +62,8 @@ estimate effects only when its evidence gates pass.
 - [!] **TRACK-07 — National source acquisition and geography support** —
   [specification and plan](./tracks/track_07_national_sources_20261218/index.md).
   [Public releases verified](../docs/track-07-digital-inclusion.md).
-  [Mobile review](../docs/reviews/track-07-mobile.md) documents the pending
-  audit checks and requested carrier extract.
+  [Mobile review](../docs/reviews/track-07-mobile.md) records the verified
+  September file and outstanding source requirements.
 - [~] **TRACK-08 — Telecom intervention histories and operational evidence** —
   [specification and plan](./tracks/track_08_intervention_history_20261218/index.md).
   Inventory-bound timing contract reviewed; source and outage acceptance remain

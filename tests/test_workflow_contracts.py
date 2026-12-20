@@ -52,7 +52,7 @@ class ContinuationContractTests(unittest.TestCase):
         inputs = [path for check in checks for path in check.inputs]
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
-                      "track07_release", "mobile_audit", "medicare_ucc", "health_irsd_overlap", "study_calendar",
+                      "track07_release", "mobile_audit", "audit_vintages", "medicare_ucc", "health_irsd_overlap", "study_calendar",
                       "jasper_water", "public_area_snapshots", "jasper_gfm", "jasper_stage",
                       "jasper_restoration", "jasper_support", "pharmacy_approvals", "mbsp_identity_review",
                       "coastal_support", "fnq_traffic", "bitre_support", "mobile_pair_support",

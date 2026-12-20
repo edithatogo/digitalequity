@@ -809,14 +809,18 @@ The original download and a second public retrieval matched. The
 verified 7,180 logical records and 14 fields. Field dates run from 6 June
 2024 through 30 May 2026. Their event meaning is unresolved. The case
 file lacks a complete survey denominator. Feedback and predicted coverage
-can disagree. Retain the file outside Git pending confirmation of source
+can disagree; three records conflict with the feedback definition. Retain
+the file outside Git pending confirmation of source
 terms, road units, category meanings and the prediction edition.
 
 [Mobile review, 19 December](./verification/continuation-20261218/sources/track07-mobile-review.json)
 records the subsequent download, terms request
 and public [source catalogue](https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit).
-The historical retrieval failure above is retained. The catalogue contains no
-audit rows.
+The historical retrieval failure is retained in the dated receipts. The
+[September receipt](./verification/continuation-20261218/sources/track07-september-structure.json)
+supersedes the earlier pending identity check. The
+[catalogue](./verification/continuation-20261218/sources/track07-mobile-catalogue.json)
+contains file identity and guide tables only. No audit rows were mirrored.
 
 ## OOKLA_MOBILE_TILES — Speedtest by Ookla mobile tile aggregates
 

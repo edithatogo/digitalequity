@@ -335,9 +335,14 @@ or source-dependent research completion is introduced.
   ordered required checks, successful commands, clean unchanged source,
   exact artifacts and parity. Retain that evidence in schema 1.2.0 packages;
   historical schema 1.1.0 replay keeps its narrower meaning.
-- [~] Run the complete software profiles and the real retained-binary replay
-  on the final integrated source, then observe its hosted checks. Synthetic
-  packager tests do not establish native spatial-runtime qualification.
+- [x] Qualify PR #60's exact source tree `fea8be0ce6c4d8591ae2ae736bf84436486c452e`
+  with all 95 local checks, all four hosted workflows and the real retained
+  schema 1.2.0 package replay. The independent build digest and self-contained
+  source bundle are recorded in the
+  [dated qualification](../../verification/infrastructure-20261220/qualification.json).
+  This qualification belongs to that tree; subsequent medallion and main
+  integration changes require their own receiving evidence. Package replay
+  does not establish native spatial-runtime qualification.
 - [!] Receive the broader continuation only after the historical privacy
   findings in PR #52 have been resolved through the existing review process.
   The scan remains enabled and no exception or history rewrite is introduced.
