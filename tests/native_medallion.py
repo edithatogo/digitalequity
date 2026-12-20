@@ -18,7 +18,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT / "tools")]
 from pin_runtime import digest
-from qualify_connectivity_compare import Qualification as Comparison, read, save
+from qualify_connectivity_compare import Qualification as Comparison, read, save, scenario
 from qualify_connectivity_report import Qualification as Report
 
 
@@ -92,8 +92,8 @@ class Qualification:
         return result
 
     def assert_catalogue(self, catalogue, inventory):
-        require(len(catalogue["sources"]) == 3 and len(catalogue["runs"]) == 5,
-                "expected three acquired sources and five actual native runs")
+        require(len(catalogue["sources"]) == 4 and len(catalogue["runs"]) == 6,
+                "expected four acquired sources and six actual native runs")
         require(catalogue["scope"]["publication_authorised"] is False and
                 catalogue["scope"]["scientific_admission_granted"] is False,
                 "catalogue upgraded its acceptance scope")
@@ -159,22 +159,40 @@ class Qualification:
         require({"area", "population", "connectivity_observation", "coverage_discrepancy"}
                 <= observed_tables, "native Silver or Gold table evidence missing")
         self.record("native_layers_lineage_rights_and_quality", {
-            "sources": 3, "runs": 5, "tables": sorted(observed_tables),
+            "sources": 4, "runs": 6, "tables": sorted(observed_tables),
             "scientific_admission_granted": False, "publication_authorised": False})
 
     def execute(self):
         self.comparison.prepare()
-        compared, _ = self.comparison.run("comparison", self.comparison.job(coverage=False))
+        # The existing comparison contract requires a coverage map for an
+        # individual-test failure fraction. Reuse its qualified map-free tile
+        # support and independent population-mass oracle instead.
+        tiles, source = self.comparison.canonical(
+            "synthetic_tiles", "connectivity_observation", self.comparison.tile_rows(),
+            [self.comparison.pop_dep])
+        job = self.comparison.job(source, tiles, "tile_aggregate",
+                                  ["population_weighted_screening_exposure"], coverage=False)
+        job["parameters"].update(
+            setting="unknown", uncertainty={"method": "none"}, minimum_independent_units=20,
+            population={"area_type": "MB", "geography_version": "ASGS2021",
+                        "population_concept": "usual_residence", "reference_period": "2021-08-10"},
+            scenarios=[scenario("source-latency", measure="source_latency_ms", context="source_default")])
+        compared, _ = self.comparison.run("comparison", job)
         self.comparison.verify(compared)
         dependency = {"path": str(compared / "bundle.json"), "sha256": digest(compared / "bundle.json")}
-        reported = self.report.run("local-report", self.report.report_job(dependency), alias=True)
+        report_job = self.report.report_job(dependency)
+        report_job["parameters"].update(
+            title="Synthetic population screening report",
+            research_question="Are known population masses and unknown support retained?",
+            population="500 synthetic residents on three polygons; no real people")
+        reported = self.report.run("local-report", report_job, alias=True)
         rows, _ = self.report.verify(reported, False)
-        require(len(rows) == 1 and abs(float(rows[0]["value"]) - 2 / 3) < 1e-12,
+        require(len(rows) == 1 and abs(float(rows[0]["value"]) - 0.25) < 1e-6,
                 "native report differs from the independent known fraction")
-        require([float(rows[0][key]) for key in
-                 ("numerator", "evaluated_denominator", "unknown_denominator", "total_denominator")]
-                == [2, 3, 1, 4], "native report changed known and unknown counts")
-        self.record("real_native_comparison_and_local_report", {"value": 2 / 3, "counts": [2, 3, 1, 4]})
+        require(all(abs(float(rows[0][key]) - expected) < 1e-6 for key, expected in zip(
+            ("numerator", "evaluated_denominator", "unknown_denominator", "total_denominator"),
+            (100, 400, 100, 500))), "native report changed known and unknown population masses")
+        self.record("real_native_comparison_and_local_report", {"value": 0.25, "population_masses": [100, 400, 100, 500]})
 
         inventory = collect_inventory(self.comparison.work, self.report.output)
         inventory_path = self.output / "inventory.json"
@@ -196,12 +214,12 @@ class Qualification:
         negatives.mkdir()
         missing = copy.deepcopy(inventory)
         missing["runs"] = [ref for ref in missing["runs"] if Path(ref["path"]).parent.name != "synthetic_areas-canonical"]
-        require(len(missing["runs"]) == 4, "ancestor fixture did not remove exactly one producer")
+        require(len(missing["runs"]) == 5, "ancestor fixture did not remove exactly one producer")
         missing_path = negatives / "missing-ancestor.json"
         save(missing_path, missing)
         self.snapshot("missing-ancestor", missing_path, negatives / "missing-catalogue.json",
                       "bundle lineage lacks an identical registered manifest")
-        self.record("missing_registered_ancestor_refused", {"remaining_runs": 4, "partial_output": False})
+        self.record("missing_registered_ancestor_refused", {"remaining_runs": 5, "partial_output": False})
 
         changed = copy.deepcopy(inventory)
         source_copy = negatives / "altered-source.json"

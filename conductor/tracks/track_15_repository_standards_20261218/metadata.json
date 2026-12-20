@@ -41,7 +41,7 @@
   "remaining_work": [
     "Verify installation of the reviewed producer on main. Check the actual managed files, interpreter, local licence, health results and inherited defaults there. At 10f3ef6 the earlier producer was still installed and the licence and Markdown checks failed.",
     "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt.",
-    "Complete TRACK-15-PR-6 medallion snapshot and verification implementation, focused acceptance, independent review and separate receiving delivery. Preserve the existing eleven acceptance holds and historical receipts."
+    "Complete receiving delivery of qualified TRACK-15-PR-6 in PR #58; resolve inherited workflow startup and integration gates. Software and synthetic native qualification passed. Preserve the eleven existing acceptance holds and historical receipts."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",
@@ -72,5 +72,6 @@
   "runtime_review": "verification/followup-20261219/runtime.json",
   "initial_runtime_review": "verification/continuation-20261219/shared-runtime.json",
   "receiving_review": "verification/followup-20261219/receiving.json",
-  "medallion_contract": "docs/medallion.md"
+  "medallion_contract": "docs/medallion.md",
+  "medallion_qualification": "verification/medallion-20261220/README.md"
 }

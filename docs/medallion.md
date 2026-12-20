@@ -1,10 +1,15 @@
 # Medallion catalogue
 
-**Status: implementation in progress, 20 December 2026.**
+**Status: software and synthetic native qualification passed, 20 December 2026.**
 [TRACK-15-PR-6](../conductor/tracks/track_15_repository_standards_20261218/plan.md#phase-6--track-15-pr-6--medallion-catalogue)
 owns the shared data infrastructure. The user requested infrastructure and
 medallion completion first, reusing existing dependencies. Implementation,
 local qualification and receiving delivery are separate acceptance steps.
+The [executed evidence](../conductor/verification/medallion-20261220/README.md)
+records the hosted contract build and the same binary's native qualification.
+[PR #58](https://github.com/edithatogo/digitalequity/pull/58) carries the change;
+receiving delivery remains open while the inherited maintenance workflow
+startup failures are resolved.
 
 ## Purpose and storage boundary
 

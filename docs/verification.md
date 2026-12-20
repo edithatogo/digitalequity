@@ -2,9 +2,9 @@
 
 `make verify` runs the explicit software checks used by GitHub Actions and writes
 fresh evidence outside the checkout. The harness follows the
-[central conformance standard](https://github.com/edithatogo/repository-standards/blob/fa0459bdd4882524b30e5510ecb757f4cece66cd/docs/continuous-conformance-standard.md)
+[central conformance standard](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/docs/continuous-conformance-standard.md)
 and uses its unchanged
-[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/fa0459bdd4882524b30e5510ecb757f4cece66cd/schemas/verification-receipt.schema.json).
+[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/schemas/verification-receipt.schema.json).
 The repository-specific driver preserves the existing scientific software test
 inventory, Rust pin and offline Cargo commands.
 
@@ -114,6 +114,22 @@ fails if source changes during the run. A local receipt is not a signed build
 attestation or evidence that GitHub executed the same source. Hosted check URLs
 and the received commit are recorded separately.
 
+Historical continuation receipts retain the source hashes recorded when their
+checks ran. The registry verifies those source and test bytes at the fixed Git
+revision that retained them; it still hashes scientific evidence and protocol
+files in the checkout. It does not execute historical code or use an earlier
+result to pass current tests. Current suites run independently in the same
+profile. The continuation job fetches full Git history so this check remains
+offline; an unavailable revision, unsafe path or mismatched digest fails.
+
+The health/IRSD overlap replay has a separate, narrowly pinned
+[helper compatibility record](../conductor/verification/continuation-20261218/description/source-helper-compatibility-20261220.json).
+It admits the reviewed source-readiness change because the functions imported
+by that replay are unchanged. Unknown helper revisions and changes to other
+dependencies still fail before observations are accessed. Fresh replay output
+records the actual helper digest and compatibility record. The comparison does
+not rerun the scientific analysis or alter its original results.
+
 ## Separate native and scientific qualification
 
 The native routing and runtime-review drivers and the GDAL-dependent synthetic
@@ -166,7 +182,7 @@ has a separate MDB Tools dependency and does not require a GIS library.
 The producer pin and schema digest are in
 [`.github/repository-standards.json`](../.github/repository-standards.json).
 Review the received producer revision and use its
-[profile generator](https://github.com/edithatogo/repository-standards/blob/fa0459bdd4882524b30e5510ecb757f4cece66cd/docs/cumulative-maintenance.md)
+[profile generator](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/docs/cumulative-maintenance.md)
 to render both managed callers. Update the Rust audit and collector pins,
 manifest, documentation and reviewed hashes in `tools/check_maintenance_contract.py`
 together. Hash each generated file with SHA-256 after replacing the exact
@@ -181,9 +197,11 @@ integration commit for rollback and retain the earlier receipts.
 
 ## Retained binary verification
 
-From a clean checkout, use the same revision and binary that passed the contracts
-profile. Set `CHECKS` to its fresh verification directory and `PACKAGE` to an
-unused external path. Save the printed digest separately with the review evidence.
+From a clean checkout, use the same revision, interpreter and binary that passed
+the contracts profile. Set `CHECKS` to its fresh verification directory and
+`PACKAGE` to an unused external path. Keep the whole verification directory,
+including its receipt, manifest, logs and parity outputs. Save the printed digest
+separately with the review evidence.
 
 ```sh
 .venv/bin/python -I -B tools/package_qualified_binary.py --output-dir \
@@ -194,8 +212,22 @@ unused external path. Save the printed digest separately with the review evidenc
   --verify-sha256 "$RETAINED_DIGEST"
 ```
 
-The second command reads the package without executing it. It checks the build
-receipt against the independently retained digest, the exact checkout, Cargo lock,
-binary, indoor parity and project licence. It rejects indirect or additional members.
-A digest from the candidate package alone cannot establish origin. Keep the platform,
-contract-run evidence and any spatial runtime evidence with the verification record.
+Assembly requires the complete passing contracts check inventory, successful
+recorded commands, unchanged clean source identities and every artifact digest.
+It reads this evidence from the parent directory of `--indoor-receipt`; the
+existing hosted caller supplies that directory. Failed, skipped, omitted,
+changed or indirect evidence prevents package creation.
+
+New schema `1.2.0` packages retain the complete verification directory. The
+second command reads the package without executing it and checks the retained
+digests, clean source identity, Cargo lock, binary, indoor parity and project
+licence. It also checks that every required contract result and artifact remains
+present. It rejects indirect or additional members. Original command arguments
+are checked during assembly; replay preserves their bound manifest while allowing
+the checkout and interpreter to move.
+
+Historical schema `1.1.0` packages retain their earlier identity and indoor parity
+checks. Replaying one does not add complete verification evidence or upgrade its
+recorded qualification. A separately retained digest establishes which package
+was reviewed; this binding is not an independent build attestation. Keep the
+platform and any spatial runtime evidence with the verification record.

@@ -48,6 +48,12 @@ operational timing, untreated/not-yet-treated comparisons, independent
 clusters, pre-periods, comparable outcome definitions, positivity and estimand
 review.
 
+A passed gate's `evidence[].reference` names a source ID in the lock supplied
+with `--source-lock`; its `sha256` must match the verified file beneath
+`--source-root`. Both arguments are required for passed gates. Verification
+reuses the existing source and terms checks. Matching bytes establishes evidence
+identity; relevance, independence and scientific acceptance still require review.
+
 ### Causal study
 
 Freeze an estimand, design and sensitivity protocol only when evidence supports

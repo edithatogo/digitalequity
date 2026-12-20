@@ -23,6 +23,17 @@ class WorkflowLoader(yaml.BaseLoader):
 
 
 class ContinuationContractTests(unittest.TestCase):
+    def test_continuation_retains_history_for_offline_receipt_verification(self):
+        path = verify.ROOT / ".github/workflows/repository-maintenance.yml"
+        workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        steps = workflow["jobs"]["continuation-contracts"]["steps"]
+        checkout, = [step for step in steps
+                     if step.get("uses", "").startswith("actions/checkout@")]
+        self.assertEqual(checkout["with"]["fetch-depth"], "0")
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        self.assertNotIn("if", checkout)
+        self.assertNotIn("continue-on-error", checkout)
+
     def test_maintenance_runs_one_continuation_command(self):
         path = verify.ROOT / ".github/workflows/repository-maintenance.yml"
         with path.open(encoding="utf-8") as source:

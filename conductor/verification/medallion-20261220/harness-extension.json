@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-6",
+  "qualification_revision": "76f0e935910dc6d8f3fd475af1eefd0dd08ce005",
+  "reason": "Extend the existing contracts verification profile with the synthetic offline medallion CLI check and one harness dependency/output gate test.",
+  "prior_receipts_sha256": {
+    "conductor/verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+    "conductor/verification/followup-20261219/harness.json": "07298ab39c5bb67635252613102a5e9854e26c8c2b283c522cfaea595d6f0d42"
+  },
+  "prior_driver_sha256": {
+    "tools/verify.py": "ef2ab502cbfd339f7e4d76f4075d01d79599c9fbcbb540eb04bf37f9886b79cf",
+    "tests/test_verification_harness.py": "712dd6cb91955a28e97846c1c9561f0ccf772e16685d9c8bb43ac4d7d7db9054"
+  },
+  "changed_driver_sha256": {
+    "tools/verify.py": "16809ca6589ce71f42daf35f702bc82b8523a99cd967af3069eab356792a8eef",
+    "tests/test_verification_harness.py": "d4f577032252bf33d93d0e02b72433ef12ff6f73a16e2460d2275c05b2cddc26"
+  },
+  "new_inputs_sha256": {
+    "tools/check_medallion.py": "951149ae3f8df8a9293946e9afaf0b0556fb27e94362335aa55963f8dfbd58f0"
+  },
+  "added_check": "contracts/medallion-cli",
+  "added_harness_case": "test_medallion_cli_requires_current_build_and_retained_receipt",
+  "runtime": {
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+    "system": "Linux"
+  },
+  "working_files_sha256": "540c0fc3d799a8f0d1b94f3a6e51417a529e6e509e92baa1817d2b2a4e1e7bab",
+  "qualifications": [
+    {
+      "evidence_directory": "/workspace/scratch/5106cf4a5057/medallion-python-verified-20261220",
+      "generated_at": "2026-12-20T00:21:20.834136+00:00",
+      "source_revision": "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367",
+      "source_dirty": true,
+      "result": "pass",
+      "profiles": [
+        "automation"
+      ],
+      "automation_checks": {
+        "automation/source-contract": "pass",
+        "automation/test_maintenance_contract": "pass",
+        "automation/test_coverage_reconciliation": "pass",
+        "automation/test_verification_harness": "pass"
+      },
+      "harness_tests": 24,
+      "source_unchanged": true,
+      "failed_checks": [],
+      "files_sha256": {
+        "verification-receipt.json": "19b4f0af9fa4c12be3892afc82fff5b17a338941395265c416bfb712868b20fa",
+        "manifest.json": "aaaa4aa21af45a5f88b46de054b115ba6ffd47f5f991f8fb24e3d64bea3a3d90",
+        "03-automation-test_verification_harness.log": "bf0153f14dbde734f6f95f7011b89507ca97d673a903fe01bcb0078557322a42"
+      }
+    },
+    {
+      "evidence_directory": "/workspace/scratch/5106cf4a5057/medallion-python-revision-20261220",
+      "generated_at": "2026-12-20T00:22:01.510521+00:00",
+      "source_revision": "76f0e935910dc6d8f3fd475af1eefd0dd08ce005",
+      "source_dirty": false,
+      "result": "fail",
+      "profiles": [
+        "estimator",
+        "continuation",
+        "automation"
+      ],
+      "automation_checks": {
+        "automation/source-contract": "pass",
+        "automation/test_maintenance_contract": "pass",
+        "automation/test_coverage_reconciliation": "pass",
+        "automation/test_verification_harness": "pass"
+      },
+      "harness_tests": 24,
+      "source_unchanged": true,
+      "failed_checks": [
+        "continuation/test_continuation_registry"
+      ],
+      "files_sha256": {
+        "verification-receipt.json": "cc36d6bfbdfee7ba4e9756cfe9bfd1601343b050158652d819b70761e004d74b",
+        "manifest.json": "40b5b6a3f6ee39a3db80758eb74a8e7fc8dbeed3d60990a3d5abb192f2d3a5e4",
+        "69-automation-test_verification_harness.log": "bead7a5125ad78c5ac38ffc07ff9c61566c37ce38866feed8f9ae7e41d3f735d",
+        "65-continuation-test_continuation_registry.log": "4270ff52532277228377bce51f1c9bf0b675f98fc8766af92da5c31395c17ea7"
+      }
+    }
+  ],
+  "native_runtime_qualified": false,
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "limits": "Forward binding for exactly the two changed harness files; older receipts and every other input pin remain authoritative and unchanged. Both local runs passed all four automation checks and 24 harness tests with identical working source bytes. The committed multi-profile run remains failed because the prior registry still required the two superseded driver digests; its failed receipt is retained. This record qualifies harness registration and behavior, not native Silver/Gold execution, scientific admission, publication or hosted receiving delivery."
+}

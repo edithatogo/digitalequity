@@ -2296,11 +2296,18 @@ Primary source: [FNQROC Mobile Coverage Report V2.1, 15 August 2019](https://www
 
 ## REPOSITORY_STANDARDS_PINNED
 
-The [reviewed producer](https://github.com/edithatogo/repository-standards/commit/fa0459bdd4882524b30e5510ecb757f4cece66cd)
-binds the generated callers and five shared components to
-`fa0459bdd4882524b30e5510ecb757f4cece66cd`.
-The [runtime comparison](./verification/followup-20261219/runtime.json)
-records the changed installer and the four consumer pin updates.
+The [reviewed published producer](https://github.com/edithatogo/repository-standards/commit/3723466f0686592669a08f1d5f0df8f0b5e0cfa0)
+binds the current generated callers and maintenance manifest to
+`3723466f0686592669a08f1d5f0df8f0b5e0cfa0`.
+The [20 December forward adoption](./verification/producer-adoption-20261220/adoption.json)
+records exact component and caller comparisons and the separately tested
+privacy-scanner changes. The full producer trees differ, and the retained
+component comparison does not qualify inactive controller changes or
+adjudicate Digital Equity findings. Receiving and operational acceptance
+remain separate.
+
+The historical [19 December runtime comparison](./verification/followup-20261219/runtime.json)
+records the changed installer and four consumer updates to `fa0459bdd`.
 The [prior qualification](./verification/continuation-20261219/shared-runtime.json)
 and [receiving check](./verification/followup-20261219/receiving.json)
 identify their own revisions. The Rust advisory workflow retained its Git blob

@@ -280,24 +280,68 @@ verification commands, compatibility and rollback.
 
 - [x] Inspect the existing source-to-canonical-to-report flow and specify the
   bounded contract using existing source, native manifest and Parquet machinery.
-- [~] Implement deterministic snapshot and verification commands with frozen
+- [x] Implement deterministic snapshot and verification commands with frozen
   inventory identities, source/terms checks and complete native run lineage.
-- [ ] Verify artifact-level bronze/silver/gold assignment and preserve rights,
+- [x] Verify artifact-level bronze/silver/gold assignment and preserve rights,
   qualification, evidence class, feasibility and report boundaries.
-- [ ] Execute focused positive and failure cases for complete replay, changed
+- [x] Execute focused positive and failure cases for complete replay, changed
   or missing evidence, conflicting identities, held rights, paths and outputs.
-- [ ] Run the affected standard harness and registry checks; retain actual
+- [x] Run the affected standard harness and registry checks; retain actual
   commands, revisions, outcomes and independent review findings.
-- [ ] Apply verified fixes and record bounded implementation acceptance.
-  Observe receiving delivery separately before reporting repository completion.
+- [x] Apply verified fixes and record bounded implementation acceptance.
+- [~] Observe receiving delivery separately before reporting repository
+  completion. PR #58 incorporates the existing PR #60 distribution and
+  producer repairs; inherited maintenance and standards startup failures
+  require separate receiving evidence.
 
 ### Acceptance state — 20 December 2026
 
-**In progress.** The contract and work package are recorded. Implementation,
-test execution, independent review and hosted receiving evidence are not
-established by this plan. No new source or scientific result is admitted.
+**Implementation qualified; receiving delivery in progress.** The
+[executed evidence](../../verification/medallion-20261220/README.md) records
+26 passing hosted contract checks, 72 passing estimator/continuation/automation
+checks under CPython 3.15.1, independent review and eight native cases on the
+exact hosted binary. Four synthetic source assets, six native producing runs
+and 72 unchanged retained files establish the bounded catalogue qualification.
+The source, scientific and publication holds remain unchanged. Failed attempts
+remain recorded with their causes and successful replacements.
 
 Compatibility: preserve existing canonical contracts and absolute source/run
 paths. Catalogue generation reads retained evidence and writes only its new
 external snapshot. Revert the new command and catalogue integration to roll
 back; original analytical commands and historical receipts remain intact.
+
+## Infrastructure follow-through — 20 December 2026
+
+The existing work package owns these corrections; no new orchestration service
+or source-dependent research completion is introduced.
+
+- [x] Reproduce the main maintenance failure after PR #55 and bind its
+  independently deployed, read-only observer to exact reviewed caller bytes.
+  [PR #56](https://github.com/edithatogo/digitalequity/pull/56) retains the
+  separate producer pin and tests missing, changed and copied callers.
+- [x] Receive the observer repair and the
+  [study-evidence binding](https://github.com/edithatogo/digitalequity/pull/57)
+  on main. All five receiving workflows passed at ad132fb.
+- [x] Verify historical receipt source bytes at their immutable Git revision,
+  provision history in continuation CI, and continue checking scientific
+  receipt bytes in the current checkout. Admit the one independently reviewed
+  helper transition through a separate compatibility record; preserve the
+  original audit and results.
+- [x] Adopt published producer merge 3723466 after the previous receiving
+  workflows failed before creating jobs. Compare all 23 retained runtime files and seven
+  policy inputs, regenerate both managed callers and preserve their normalized
+  hashes. Retain the old receipts and the separate privacy findings.
+- [x] Require complete contracts evidence before retaining a new binary:
+  ordered required checks, successful commands, clean unchanged source,
+  exact artifacts and parity. Retain that evidence in schema 1.2.0 packages;
+  historical schema 1.1.0 replay keeps its narrower meaning.
+- [~] Run the complete software profiles and the real retained-binary replay
+  on the final integrated source, then observe its hosted checks. Synthetic
+  packager tests do not establish native spatial-runtime qualification.
+- [!] Receive the broader continuation only after the historical privacy
+  findings in PR #52 have been resolved through the existing review process.
+  The scan remains enabled and no exception or history rewrite is introduced.
+
+The receiving audit on 20 December found no effective required checks and no
+natural maintenance schedule run. Those operating requirements remain open;
+repository settings and schedules are unchanged.

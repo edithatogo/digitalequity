@@ -27,6 +27,8 @@ import regional_equity as regional
 from source_readiness import sha256
 
 AUDIT = "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54"
+COMPATIBILITY = "description/source-helper-compatibility-20261220.json"
+COMPATIBILITY_SHA256 = "89d59b7e7308cfeed2a107b9cea03a79a4d9596ef158b8d31690b7277977e733"
 # 18 Dec public copyright page. It is distinct from both original terms snapshots.
 COPYRIGHT = "68ff75f44071ec5acd67aa1858c2976b872af6fdec07678ca6ae264bf2c080fd"
 OUTCOMES = {"gp_attendances", "allied_health_attendances", "specialist_attendances", "total_pph"}
@@ -161,23 +163,39 @@ def replay(scope, aihw, abs_root, inputs, prior):
             "health_seifa_sha256": output["sha256"]}
 
 
+def implementation(prior, inputs):
+    """Admit one separately reviewed helper transition; retain the frozen audit."""
+    expected = prior["dependencies_sha256"]
+    actual = {name: sha256(Path(__file__).with_name(name)) for name in expected}
+    if (prior["tool_sha256"] != sha256(Path(audit.__file__))
+            or any(actual[name] != digest for name, digest in expected.items()
+                   if name != "source_readiness.py")):
+        raise ValueError("support audit implementation changed")
+    if actual["source_readiness.py"] != expected["source_readiness.py"]:
+        compatibility = audit.admitted(COMPATIBILITY, COMPATIBILITY_SHA256, inputs)
+        if (compatibility["dependency"] != "source_readiness.py"
+                or compatibility["audit"] != {
+                    "path": "description/join-audit-20261219.json", "sha256": AUDIT}
+                or compatibility["historical"]["sha256"] != expected["source_readiness.py"]
+                or compatibility["compatible"]["sha256"] != actual["source_readiness.py"]):
+            raise ValueError("support audit implementation changed")
+    return actual
+
+
 def run(aihw, abs_root):
     inputs = {}
     prior = audit.admitted("description/join-audit-20261219.json", AUDIT, inputs)
-    if (prior["tool_sha256"] != sha256(Path(audit.__file__))
-            or any(sha256(Path(__file__).with_name(name)) != expected
-                   for name, expected in prior["dependencies_sha256"].items())):
-        raise ValueError("support audit implementation changed")
+    dependencies = implementation(prior, inputs)
     check_file(aihw / "copyright.html", 111569, COPYRIGHT)
     scopes = {}
     for scope in ("fnq", "national"):
         scopes[scope] = replay(scope, aihw, abs_root, inputs, prior["scopes"][scope])
     check_file(aihw / "copyright.html", 111569, COPYRIGHT)
     return {
-        "schema_version": "0.1.0", "status": "exact_observation_and_profile_hashes_matched",
+        "schema_version": "0.1.1", "status": "exact_observation_and_profile_hashes_matched",
         "command": ".venv/bin/python -I -B tools/health_irsd_overlap.py --offline --aihw <aihw> --abs <abs>",
         "python": platform.python_version(), "tool_sha256": sha256(Path(__file__)),
-        "receipt_sha256": inputs, "scopes": scopes,
+        "receipt_sha256": inputs, "dependencies_sha256": dependencies, "scopes": scopes,
         "inputs": {k: {"archive_sha256": v["zip_sha256"], "archive_url": v["url"],
                        "prior_terms_sha256": v["terms_sha256"]} for k, v in health.SOURCES.items()},
         "attribution": "Based on Australian Institute of Health and Welfare material. "
