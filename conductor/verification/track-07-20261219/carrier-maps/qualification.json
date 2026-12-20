@@ -1,0 +1,127 @@
+{
+  "schema": "digitalequity.carrier-map-qualification.v1",
+  "tested_revision": "c6829e8745c3174baebc498ec99643b01f238815",
+  "checked_utc": "2026-12-19T05:13:07.406377+00:00",
+  "code_sha256": {
+    "tools/carrier_map_support.py": "1700ce568d2063c72aa4c9dd97b2098a79a898f4a46a24169aa259e32da4220b",
+    "tests/test_carrier_map_support.py": "2b59d01fed78f14a467586f31ddb8149a68cef396d77feaa5789885822f1f697",
+    "conductor/verification/track-07-20261219/carrier-maps/sources.json": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "output_sha256": "9847c71760eebe36930b5bf6b8352bbfc0b6d76dcb7fc3560ba33a79746e8b76",
+  "technical_review": {
+    "analytical_admission": false,
+    "audit_comparator": null,
+    "catalogue_entries": {
+      "band_archives": 25,
+      "combined_maps": 115,
+      "guide_or_letter": 2,
+      "latest_map_files": 29,
+      "latest_year": 2026,
+      "resources": 171,
+      "site_files": 29
+    },
+    "common_labels_by_mode": {
+      "Ext Ant": 113,
+      "Outdoor": 113
+    },
+    "driven_road_denominator": null,
+    "label_identity_stable": null,
+    "map_structure": {
+      "external.kml": {
+        "distinct_labels": 115,
+        "geometry_admitted": false,
+        "inner_boundaries": 138,
+        "inner_rings": 138,
+        "multi_ring_boundaries": 0,
+        "placemarks": 117,
+        "polygons": 688,
+        "rings_beyond_first": 0,
+        "site_crosswalk": null,
+        "standard_tier": false
+      },
+      "external25.kml": {
+        "distinct_labels": 226,
+        "geometry_admitted": false,
+        "inner_boundaries": 1321,
+        "inner_rings": 27024,
+        "multi_ring_boundaries": 774,
+        "placemarks": 230,
+        "polygons": 37893,
+        "rings_beyond_first": 25703,
+        "site_crosswalk": null,
+        "standard_tier": false
+      },
+      "outdoor.kml": {
+        "distinct_labels": 115,
+        "geometry_admitted": false,
+        "inner_boundaries": 129,
+        "inner_rings": 129,
+        "multi_ring_boundaries": 0,
+        "placemarks": 116,
+        "polygons": 841,
+        "rings_beyond_first": 0,
+        "site_crosswalk": null,
+        "standard_tier": false
+      },
+      "outdoor25.kml": {
+        "distinct_labels": 224,
+        "geometry_admitted": false,
+        "inner_boundaries": 1034,
+        "inner_rings": 16369,
+        "multi_ring_boundaries": 598,
+        "placemarks": 227,
+        "polygons": 28393,
+        "rings_beyond_first": 15335,
+        "site_crosswalk": null,
+        "standard_tier": false
+      }
+    },
+    "site_frame": {
+      "2025": {
+        "distinct_ids": 158,
+        "rows": 9391,
+        "three_g_rows": 158
+      },
+      "2026": {
+        "distinct_ids": 115,
+        "rows": 9499,
+        "three_g_rows": 115
+      }
+    },
+    "site_service": null,
+    "source_lock": "7c44ad4024808ed7689109fbf38401f43ea584be13bd9d6ecec2062d3e08fc6a"
+  },
+  "format": "Retrospective metadata, structure and denial checks. No analytical map or site rows retained.",
+  "checks": {
+    "python": "3.15.1",
+    "passed_per_platform": 9,
+    "macos_mutations_rejected": 27,
+    "commands": [
+      ".venv/bin/python -IBS tests/test_carrier_map_support.py",
+      ".venv/bin/python -IBS tools/carrier_map_support.py --offline --sources \"$INPUTS\""
+    ],
+    "independent_inventory": "SQLite 3.54.0 CSV import with OR across UMTS columns and distinct RFNSA IDs. Confirmed both inventory sizes and the 158 and 115 site rows.",
+    "independent_shape": "xmllint 2.9.13 non-network XPath counts of placemarks, distinct legend texts, polygons, boundaries, inner rings and multiple-ring groups agree on all four files. This does not validate all schema constraints or polygon topology.",
+    "interpretation": "Both ACCC footnotes agree with the inventories. They are the same reporting family, not separate network observations. No join on legend values or label counts.",
+    "review": "Added denominators for the ring counts. Fail on missing, changed and symlinked evidence. No assumption about first service, covered populations, road length, map-to-site identity or stability of labels."
+  },
+  "public_references": [
+    {
+      "url": "https://www.accc.gov.au/system/files/Mobile%20Infrastructure%20Report%202025.pdf#page=22",
+      "scope": "Footnote 20, reference 31 January 2025. Public PDF text read independently of the inventory."
+    },
+    {
+      "url": "https://www.accc.gov.au/system/files/mobile-infrastructure-report-2026.pdf#page=22",
+      "scope": "Footnote 12 and PDF p.9, reference 31 January 2026. Public PDF text verified. Direct local transfer returned HTTP 403, so the PDF is not an offline input."
+    },
+    {
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/3g-network-switch",
+      "scope": "General switch-off context only. The notice cannot date the last operating individual site.",
+      "retrieved_sha256": "5cacd1cee564467ccf1c5389c5377d19a6a34b17149f0105d87de1f3c81aa69e"
+    }
+  ],
+  "scientific_acceptance": false,
+  "release_authorised": false
+}

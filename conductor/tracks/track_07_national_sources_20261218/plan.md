@@ -121,3 +121,15 @@ No mobile observations or model geometries were admitted. Analysis row counts re
 - [!] Obtain definitions for the three contradictory feedback records, the complete
   survey frame, row-specific prediction editions and use terms. Obtain and qualify
   the authorised carrier extract. Keep TRACK-07-PR-3 open for these and the final review.
+
+## Route and carrier evidence, 20 December 2026
+
+- [x] Verify the survey support, route and historical carrier checks in offline CI.
+- [x] Check all four planned route counts against the independent [route review](../../verification/track-07-20261219/routes/README.md)
+  and the September receipt. Retain the distinction between planned and surveyed routes.
+- [x] Reconcile [historical map](../../verification/track-07-20261219/carrier-maps/qualification.json)
+  ring counts and verify that neither edition qualifies as a standard-compatible layer.
+- [x] Exercise the corrected mixed-release check and preserve unmatched and unknown cases.
+  See the [integration review](../../../docs/reviews/track-07-mobile.md#road-and-carrier-integration-review-20-december-2026).
+- [!] No survey frame, row-specific prediction version or permission has been established by these checks.
+  Leave TRACK-07-PR-3 and final archive open.

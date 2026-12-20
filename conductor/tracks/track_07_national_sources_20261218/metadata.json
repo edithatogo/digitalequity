@@ -7,7 +7,11 @@
   "updated_at": "2026-12-20",
   "structural_review": "verification/continuation-20261218/sources/track07-september-structure.json",
   "catalogue_review": "verification/continuation-20261218/sources/track07-mobile-catalogue.json",
-  "followup_public_checks": ["verification/track-07-20261219/vintages/verification.json"],
+  "followup_public_checks": [
+    "verification/track-07-20261219/vintages/verification.json",
+    "verification/track-07-20261219/routes/qualification.json",
+    "verification/track-07-20261219/carrier-maps/qualification.json"
+  ],
   "mobile_review": "verification/continuation-20261218/sources/track07-mobile-review.json",
   "description": "National source acquisition and geography support",
   "repositories": [

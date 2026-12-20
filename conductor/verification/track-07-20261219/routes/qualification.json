@@ -1,0 +1,126 @@
+{
+  "checked_utc": "2026-12-19T04:33:03.009284+00:00",
+  "status": "metadata_checked_only",
+  "track_07_pr3": "open",
+  "base": "2f71dd32ec46ecaba0cda20c3ca050be1736c5ad",
+  "implementation": "0aafddac7bb7c891ef7ea5f2ea005dde659e65ce",
+  "reviewed_revision": "bb31d44043aae74e2d91177a5d3e1322dfda550f",
+  "code_sha256": {
+    "tools/audit_route_inventory.py": "1c0ce959d76dab53275e003e16715d095903cd828cf14ef4db6319e6b297b2e4",
+    "tests/test_audit_route_inventory.py": "1250cf324270491f7b93aa721e3791a87272116f6b006cd55013b4478feb9c4e",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+  },
+  "platform": "Darwin arm64",
+  "python": "3.15.1",
+  "ruff": "ruff 0.17.4",
+  "jq": "jq-1.7.1-apple",
+  "commands": [
+    ".venv/bin/python -IBS tests/test_audit_route_inventory.py",
+    ".venv/bin/python -IBS tests/test_audit_route_inventory.py --sources \"$F\"",
+    ".venv/bin/python -IBS tools/audit_route_inventory.py --offline --sources \"$F\"",
+    ".venv/bin/python -IB tools/audit_route_inventory.py --offline --sources \"$F\"",
+    "ruff check --target-version py315 --no-cache tools/audit_route_inventory.py tests/test_audit_route_inventory.py",
+    "ruff format --check --target-version py315 --no-cache --line-length 108 tools/audit_route_inventory.py tests/test_audit_route_inventory.py"
+  ],
+  "fixture_tests_passed": 6,
+  "native_tests_passed": 3,
+  "review_regressions_before_fix": 7,
+  "cli_refusals": {
+    "omit-offline": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "9c0328f37e14c3ceb793060f7644cc4be32dc8a58eed592a8095c9b66a337d6e"
+    },
+    "abbreviation": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "9c0328f37e14c3ceb793060f7644cc4be32dc8a58eed592a8095c9b66a337d6e"
+    },
+    "missing": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "d3aab0e8741c3d28653c75609012dfef83072cdd25d2c49924f72e86fdfed386"
+    },
+    "changed": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "fc36598ca6742b9873b62ae442626016e9037c210994811fefdd98c3243bfc9c"
+    },
+    "link": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "1e7f26c59ff397b265746b3baa9e7833c5f89f71b7f05dd538d3f9f8ca85ad49"
+    },
+    "export": {
+      "exit": 2,
+      "stdout_bytes": 0,
+      "stderr_sha256": "f67b8c707f5df0e322a91e51a2dac928b2588109188f073abe724ce60907c2d3"
+    }
+  },
+  "output_sha256": "ac00b40860012c1d590b73b9aff08eb9a0a6e17b67b1d57d44e110aeffd9ec47",
+  "same_bytes_with_site": true,
+  "jq_distinct_counts_agree": true,
+  "evidence": {
+    "absent_tier": "unknown",
+    "analytical_admission": false,
+    "carrier_tiers_admitted": false,
+    "layer_feature_counts": {
+      "Pilot_Audit_Roads": 13901,
+      "Year_1_Roads": 254432,
+      "Year_2_Roads": 292956,
+      "Year_3_Roads": 238132
+    },
+    "manifest_sha256": "d24b21c3986eb29f1c2cd235f94232bd9438a95ef792735db8da51e2ff498b57",
+    "planning_map_coverage_as_of": "2025-01-31",
+    "scope": "planned_route_inventory_only",
+    "september_case_comparator": null,
+    "survey_denominator": null,
+    "surveyed_metres": null
+  },
+  "reference_only": {
+    "scope": "Reviewed alongside the 20 route captures. These references have no role in computing counts. No CSV reread, footprint import or permission transfer.",
+    "comparison_candidate": "2873661f55666e8371653063fcc75f2948f4164e",
+    "september_receipt": {
+      "path": "conductor/verification/continuation-20261218/sources/track07-september-structure.json",
+      "sha256": "b97ee4136e76c013b59bd75258e81361a7ebabb8e1b3ad80d1e6169ce04502b8",
+      "locked_csv_sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+      "csv_reread": false
+    },
+    "objects": {
+      "audit-plan.html": {
+        "sha256": "de0826ef1c32c110e48b4b7926b5d3f838f79548c9b1ef3d54d1dc063f8eb49f",
+        "bytes": 660855,
+        "observed_utc": "2026-12-19T04:24:49Z",
+        "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage"
+      },
+      "audit-routes-methods.pdf": {
+        "sha256": "c13d742111bed142a4080eb8191455651c689ac548e26ae8d1d62d2e8f3b51a1",
+        "bytes": 939075,
+        "observed_utc": "2026-12-19T04:24:49Z",
+        "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national-audit-of-mobile-coverage-methodology-fact-sheet-october2025.pdf"
+      },
+      "rkr-catalogue.json": {
+        "sha256": "e926e99f3b21cbab4ecfbc2722141d6e2991c37f208e4e7449516bb179447eb6",
+        "bytes": 152203,
+        "observed_utc": "2026-12-19T04:22:27Z",
+        "url": "https://data.gov.au/data/api/3/action/package_show?id=accc-mobile-infrastructure-report-data-release"
+      },
+      "guide-v6.pdf": {
+        "sha256": "7708f36322abb963b81620187212b207e4835f358b22f43e4587af63d95050eb",
+        "bytes": 514850,
+        "observed_utc": "2026-12-19T04:23:00Z",
+        "url": "https://data.gov.au/data/dataset/4b472a18-d0fa-409c-994a-ab17162bcb90/resource/769c78a5-14c4-4742-9844-78a38aad7825/download/accc-mobile-infrastructure-report-data-release-data-interpretation-guide-v6.pdf"
+      },
+      "acma-map-standard.html": {
+        "sha256": "881bb8e43f74c66a9403a3a8aec262e1a6b9a0210b27779210bd67bfc73cab57",
+        "bytes": 94299,
+        "observed_utc": "2026-12-19T04:24:49Z",
+        "url": "https://www.legislation.gov.au/F2026L00381/asmade/2026-03-31/text/original/epub/OEBPS/document_1/document_1.html"
+      }
+    },
+    "accc_publications": "The ACCC website and amendment PDFs were read in the public web reader. Direct CLI requests returned HTML status 403. No ACCC-hosted publication file accepted from those responses."
+  },
+  "independent_integration_review": "pending",
+  "scientific_acceptance": false
+}

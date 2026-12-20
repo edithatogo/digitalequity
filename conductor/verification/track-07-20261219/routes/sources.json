@@ -1,0 +1,136 @@
+{
+  "format": "audit_route_metadata_v1",
+  "attribution": "Commonwealth of Australia, Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts. National Audit of Mobile Coverage.",
+  "local_use": "Metadata and feature-count checks only. No geometry, survey data, road length or carrier model admitted.",
+  "terms": "Each item in the portal states CC BY 4.0 International and cautions about third-party inputs. Attribution and licence apply to the indicated source only.",
+  "terms_files": [
+    "roads-meta.json",
+    "roads-map-meta.json",
+    "main-meta.json",
+    "pilot-meta.json"
+  ],
+  "redistribution": "No raw return or geometry redistributed. Review OpenStreetMap provenance and any other third-party terms before geographical reuse.",
+  "observation_time": "UTC request start. Current responses retrieved separately on 19 December 2026. No atomic service transaction.",
+  "sources": {
+    "main-meta.json": {
+      "sha256": "afc9af5803af674ddbebe1929ce637190c056d307c05effd6d7a1989028b9f28",
+      "bytes": 3720,
+      "observed_utc": "2026-12-19T04:23:00Z",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/6c099487f4f14857a5db771ca7960731?f=json"
+    },
+    "main-service.json": {
+      "sha256": "5f3ad73477a7aed7941fa5a39bc7348e741d5cc45755efb9fe26aca4672280e2",
+      "bytes": 4932,
+      "observed_utc": "2026-12-19T04:23:00Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer?f=json"
+    },
+    "main0-count.json": {
+      "sha256": "0f0631003f260eb65d35bf1fd4ce663f6c0a25ef117558d56337f2f42b29e59a",
+      "bytes": 16,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+    },
+    "main0-ids.json": {
+      "sha256": "f04ec9547cfd0796e4257752a5ecdd6b9557a6bd39f558e5eda4078876b60f3c",
+      "bytes": 1669965,
+      "observed_utc": "2026-12-19T04:25:29Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/0/query?where=1%3D1&returnIdsOnly=true&f=json"
+    },
+    "main0.json": {
+      "sha256": "8e352a3f8739d5f14d82fe8a98b8f7ace8cac9b355448d9d3d8a2258fa747f04",
+      "bytes": 4007,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/0?f=json"
+    },
+    "main1-count.json": {
+      "sha256": "12b8c70f4066446595e40a3d67da7ee19cf9d29c3ae64c08876380c96f0e53bd",
+      "bytes": 16,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/1/query?where=1%3D1&returnCountOnly=true&f=json"
+    },
+    "main1-ids.json": {
+      "sha256": "52f63a286b837f3407b47aa8daf776dce530b5fe57f25230475579550353f4de",
+      "bytes": 1939633,
+      "observed_utc": "2026-12-19T04:25:29Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/1/query?where=1%3D1&returnIdsOnly=true&f=json"
+    },
+    "main1.json": {
+      "sha256": "e3f806001a5b8e2719f0b40cc7502f3c35d318cc47557e46fd14da8af681b61f",
+      "bytes": 4004,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/1?f=json"
+    },
+    "main2-count.json": {
+      "sha256": "9a90b8ad15f98c2c1a0da63895cb4c11b12171df402b6c707e563ecb5357b39f",
+      "bytes": 16,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/2/query?where=1%3D1&returnCountOnly=true&f=json"
+    },
+    "main2-ids.json": {
+      "sha256": "24d3e95de975c0dc245ef3404d5ea4a3adb683ccf89872fcdb270491f1ff9b82",
+      "bytes": 1555865,
+      "observed_utc": "2026-12-19T04:25:29Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/2/query?where=1%3D1&returnIdsOnly=true&f=json"
+    },
+    "main2.json": {
+      "sha256": "4a88202318bf72067c83ed1d43aa1facb11d228eaf7552838334c3c5180286a7",
+      "bytes": 3996,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Main_Audit_Roads_DITRDCA_2024/MapServer/2?f=json"
+    },
+    "pilot-meta.json": {
+      "sha256": "a9afe7bff1d3587e271daae9fa3be93bebadec9dd3b1b7337bf9dcda808bd31e",
+      "bytes": 3114,
+      "observed_utc": "2026-12-19T04:23:00Z",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/39c2b7ee3e164e92b6afbd3430ea36a0?f=json"
+    },
+    "pilot-service.json": {
+      "sha256": "11dd366f858bdcbc9bbaa2e1b0db602404d92ad7fcb17679e482ca2446565d0b",
+      "bytes": 3404,
+      "observed_utc": "2026-12-19T04:23:00Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Pilot_Audit_Roads_DITRDCA_2024/MapServer?f=json"
+    },
+    "pilot0-count.json": {
+      "sha256": "1fdb72694cd056d7237616bc660ae4544c41635803327e31817d87f01b1a19d7",
+      "bytes": 15,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Pilot_Audit_Roads_DITRDCA_2024/MapServer/0/query?where=1%3D1&returnCountOnly=true&f=json"
+    },
+    "pilot0-ids.json": {
+      "sha256": "c05431e87c10e5cbc16635ba295250cc00d0a836fce88917f99757182a080369",
+      "bytes": 74000,
+      "observed_utc": "2026-12-19T04:25:29Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Pilot_Audit_Roads_DITRDCA_2024/MapServer/0/query?where=1%3D1&returnIdsOnly=true&f=json"
+    },
+    "pilot0.json": {
+      "sha256": "22243564f148839348b5c109c73ebb855c48b5cae92626a0ed7f083b5eeb3022",
+      "bytes": 4450,
+      "observed_utc": "2026-12-19T04:23:14Z",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Pilot_Audit_Roads_DITRDCA_2024/MapServer/0?f=json"
+    },
+    "roads-items.json": {
+      "sha256": "a38a8f4bf4536dcfa1478edc8129c484f095088b6d788a7cbdb890c99ff7760b",
+      "bytes": 29163,
+      "observed_utc": "2026-12-19T04:22:27Z",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/2c2a2ffb0a9d47e7b0e50590da86ee66/data?f=json"
+    },
+    "roads-map-meta.json": {
+      "sha256": "494843cb9a3f16ff28d1175bd614e751d831841372448251eb9726bbee2d5c0e",
+      "bytes": 5155,
+      "observed_utc": "2026-12-19T04:22:46Z",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/06adbe6ad6f74bb9be0af805386d41f9?f=json"
+    },
+    "roads-map.json": {
+      "sha256": "8462817423245e056534f55636de449f5b48d8d4caf439c59e43b44fd50f2ee6",
+      "bytes": 13224,
+      "observed_utc": "2026-12-19T04:22:46Z",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/06adbe6ad6f74bb9be0af805386d41f9/data?f=json"
+    },
+    "roads-meta.json": {
+      "sha256": "6f7ae6fe79b6a99b113a17279c42b8ee14ea688ae8be9ad56451df83c1593fe6",
+      "bytes": 5182,
+      "observed_utc": "2026-12-19T04:22:27Z",
+      "url": "https://spatial.infrastructure.gov.au/portal/sharing/rest/content/items/2c2a2ffb0a9d47e7b0e50590da86ee66?f=json"
+    }
+  }
+}

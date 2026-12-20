@@ -195,3 +195,48 @@ class MobileCatalogueTests(unittest.TestCase):
             self.assertEqual(run.returncode, 2)
             self.assertIn(b"together", run.stderr)
             self.assertEqual(run.stdout, b"")
+
+
+class RoadEvidenceTests(unittest.TestCase):
+    """Cross-check the offline evidence without downloading or publishing road geometry."""
+
+    def reviewed(self, folder, key, lock):
+        root = Path(release.__file__).resolve().parents[1]
+        path = root / "conductor/verification/track-07-20261219" / folder
+        receipt = strict_json(path / "qualification.json")
+        self.assertEqual(sha256(path / "sources.json"), lock)
+        for name, expected in receipt["code_sha256"].items():
+            self.assertEqual(sha256(root / name), expected, name)
+        output = receipt[key]
+        raw = (json.dumps(output, sort_keys=True, indent=2, allow_nan=False) + "\n").encode()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), receipt["output_sha256"])
+        self.assertIs(receipt["scientific_acceptance"], False)
+        self.assertIs(output["analytical_admission"], False)
+        return receipt, output
+
+    def test_planned_routes_do_not_supply_a_survey_frame(self):
+        from tools import audit_route_inventory as routes
+        receipt, output = self.reviewed("routes", "evidence", routes.LOCK)
+        case = receipt["reference_only"]["september_receipt"]
+        self.assertEqual(case["sha256"], sha256(release.EVIDENCE / "track07-september-structure.json"))
+        self.assertEqual(case["locked_csv_sha256"], mobile_audit.SEPTEMBER_SHA256)
+        self.assertEqual(output["manifest_sha256"], routes.LOCK)
+        self.assertEqual(output["scope"], "planned_route_inventory_only")
+        self.assertEqual(output["absent_tier"], "unknown")
+        self.assertIs(output["carrier_tiers_admitted"], False)
+        for key in ("september_case_comparator", "survey_denominator", "surveyed_metres"):
+            self.assertIsNone(output[key])
+
+    def test_legacy_maps_preserve_ring_counts_without_implying_tiers_or_site_identity(self):
+        from tools import carrier_map_support as maps
+        receipt, output = self.reviewed("carrier-maps", "technical_review", maps.LOCK)
+        self.assertEqual(output["source_lock"], maps.LOCK)
+        self.assertIs(receipt["release_authorised"], False)
+        for key in ("driven_road_denominator", "audit_comparator", "site_service", "label_identity_stable"):
+            self.assertIsNone(output[key])
+        self.assertEqual(set(output["map_structure"]), set(maps.LAYERS))
+        for row in output["map_structure"].values():
+            self.assertEqual(row["inner_rings"] - row["inner_boundaries"], row["rings_beyond_first"])
+            self.assertIsNone(row["site_crosswalk"])
+            self.assertIs(row["geometry_admitted"], False)
+            self.assertIs(row["standard_tier"], False)
