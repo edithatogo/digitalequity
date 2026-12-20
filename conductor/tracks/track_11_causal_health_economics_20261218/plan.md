@@ -20,6 +20,22 @@ Create a machine-readable study readiness report that identifies actual operatio
 
 Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
 
+### Evidence binding — 20 December 2026
+
+- [x] Bind every passed causal or economic gate to locally verified evidence
+  through the existing source lock and source root. Check absent evidence locks,
+  unverified references, changed digests and the CLI path with synthetic inputs.
+
+The continuation profile passed 214 tests in ten suites on Python 3.12.16 at
+local implementation revision `a946aacc`. The retained missing/insufficient study
+output matched the preceding helper byte for byte. Hosted receiving checks
+remain separate.
+
+Missing and insufficient gates retain their existing results. Passing evidence
+identity checks permits independent scientific review only; effects, ICERs and
+QALYs remain null. Historical receipts retain their original source revision;
+replay them with that revision rather than replacing their recorded digests.
+
 ## TRACK-11-PR-2 — Causal study
 
 Prerequisites: TRACK-11-PR-1.
