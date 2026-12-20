@@ -41,7 +41,8 @@ class ContinuationContractTests(unittest.TestCase):
         inputs = [path for check in checks for path in check.inputs]
         for suite in ("source_readiness", "intervention_history", "health_descriptive",
                       "regional_equity", "seifa_reconciliation", "national_geography", "adii_lga",
-                      "track07_release", "mobile_audit", "audit_vintages"):
+                      "track07_release", "mobile_audit", "audit_vintages", "mobile_audit_support",
+                      "audit_route_inventory", "carrier_map_support"):
             with self.subTest(suite=suite):
                 self.assertEqual(inputs.count(f"tests/test_{suite}.py"), 1)
 
