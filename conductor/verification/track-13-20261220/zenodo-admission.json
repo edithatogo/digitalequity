@@ -1,0 +1,118 @@
+{
+  "schema_version": "1.0.0",
+  "checked_on": "2026-12-20",
+  "time_zone": "Australia/Brisbane",
+  "dataset_doi": "10.5281/zenodo.22681162",
+  "concept_doi": "10.5281/zenodo.22681161",
+  "scientific_claim": "Source metadata qualification only; no observation, fit, prediction-error or validation result.",
+  "tls": {
+    "verified": true,
+    "ca_bundle": "/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+    "weakened": false
+  },
+  "attempts": [
+    {
+      "method": "HEAD",
+      "url": "https://zenodo.org/api/records/22681162",
+      "http_status": 403,
+      "curl_exit": 22,
+      "evidence": "Initial tool response only."
+    },
+    {
+      "method": "GET",
+      "url": "https://zenodo.org/api/records/22681162",
+      "http_status": 403,
+      "curl_exit": 22,
+      "body": "zenodo-api.response",
+      "headers": "zenodo-api.headers",
+      "body_bytes": 772,
+      "body_sha256": "f0d4b16fb19b89c4651301732e250b1597e35ce4269add79c4324ee0ed042229"
+    },
+    {
+      "method": "GET",
+      "url": "https://zenodo.org/records/22681162",
+      "http_status": 403,
+      "curl_exit": 22,
+      "body": "zenodo-landing.response",
+      "headers": "zenodo-landing.headers",
+      "body_bytes": 772,
+      "body_sha256": "539d1b2b2d23453ed4ae1838d37f093c67b1c9596515aa2a004fd6e400e0238b"
+    },
+    {
+      "method": "GET",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.22681162",
+      "http_status": 200,
+      "curl_exit": 0,
+      "body": "zenodo-datacite.response",
+      "headers": "zenodo-datacite.headers",
+      "body_bytes": 24166,
+      "body_sha256": "b88dc013de048077a508a4b07310ba09b17bbb68d9be959b72f72beb9a0519a1"
+    },
+    {
+      "method": "HEAD",
+      "url": "https://zenodo.org/records/22681162/files/Measurements.zip?download=1",
+      "http_status": 403,
+      "curl_exit": 22,
+      "headers": "zenodo-measurements-head.headers",
+      "asset_size_bytes": null
+    },
+    {
+      "method": "HEAD",
+      "url": "https://zenodo.org/records/22681162/files/Auxiliary_files.zip?download=1",
+      "http_status": 403,
+      "curl_exit": 22,
+      "headers": "zenodo-auxiliary-head.headers",
+      "asset_size_bytes": null
+    }
+  ],
+  "rights_update": {
+    "previous_status": "Exact dataset licence unverified in source-screening.json.",
+    "evidence_level": "Original publisher-supplied DOI registration metadata retrieved from DataCite.",
+    "licence_identifier": "cc-by-4.0",
+    "licence_identifier_scheme": "SPDX",
+    "licence_name": "Creative Commons Attribution 4.0 International",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+    "issued": "2026-09-09",
+    "decision": "Dataset licence identified in exact DOI metadata. Original archive bytes and file-specific notices were not inspected; no redistribution performed."
+  },
+  "measurement_support": {
+    "original_metadata_statement": "Entire campaign conducted on fourth floor of CS@KAU, Karlstad University, Sweden.",
+    "technologies": [
+      "LTE-A",
+      "NB-IoT",
+      "5G NR",
+      "WiFi",
+      "UWB"
+    ],
+    "documented_scenarios": [
+      "indoor-to-indoor",
+      "outdoor-to-indoor"
+    ],
+    "receiver_support": "Indoor measurement points in offices, laboratory and open space.",
+    "per_sample_data_declared": "3GPP channel indicators in CSV; WiFi RSS in text; UWB CIR and ranging text.",
+    "declared_archives": [
+      "Measurements.zip",
+      "Auxiliary_files.zip"
+    ],
+    "outside_reference_measurements_verified": false,
+    "paired_mobile_upload_rtt_verified": false,
+    "spatial_temporal_holdouts_verified": false
+  },
+  "admission": {
+    "metadata_acquired": true,
+    "raw_measurement_bytes_acquired": false,
+    "archive_manifest_inspected": false,
+    "archive_size_verified": false,
+    "archive_checksum_verified": false,
+    "fit_authorised": false,
+    "empirical_validation_completed": false,
+    "model_version_frozen": false,
+    "assessment_status": "scenario_only",
+    "blockers": [
+      "Original metadata/file endpoints return HTTP403.",
+      "Asset sizes and archive manifests unavailable, so no bulk transfer attempted.",
+      "Outdoor transmitters observed indoors are not a matched exterior reference for building-entry loss.",
+      "No independent observations or holdouts admitted."
+    ]
+  }
+}

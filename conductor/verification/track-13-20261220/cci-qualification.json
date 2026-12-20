@@ -1,0 +1,64 @@
+{
+  "analytical_admission": false,
+  "assessment_status": "scenario_only",
+  "baseline_comparison": null,
+  "blockers": [
+    "conflicting_identity_for_identical_logs",
+    "unresolved_distance_metadata",
+    "no_matched_outdoor_reference_or_verified_building_class",
+    "no_absolute_dates_verified_RTT_or_exact_payload_counters",
+    "no_geodetic_accuracy_or_FNQ_support",
+    "no_frozen_disjoint_spatial_temporal_holdout",
+    "dataset_rights_scope_unresolved"
+  ],
+  "calibrated_score": null,
+  "downlink": {
+    "aggregate_rows": 2,
+    "elapsed_span_seconds": null,
+    "exact_payload_counters": false,
+    "rows_without_original_intervals": 120,
+    "scope": "lossy shifted export; intervals and transfer amounts cannot be recovered"
+  },
+  "fit_authorised": false,
+  "heldout_accuracy": null,
+  "independent_holdout_verified": false,
+  "inventory": {
+    "conflicting_context_groups": 10,
+    "distinct_blob_identities": 347,
+    "duplicate_group_sizes": {
+      "2": 12,
+      "3": 1
+    },
+    "duplicate_groups": 13,
+    "independent_trials": null,
+    "path_context_conflicts": 2,
+    "scope": "complete original file inventory; distinct bytes do not establish independence",
+    "trial_paths": 361
+  },
+  "measurement_rights": "repository GPL-3.0; separate dataset scope unresolved",
+  "prediction_error": null,
+  "release_authorised": false,
+  "rssi": {
+    "distance_labels": "Feet; README filename description says meters",
+    "groups": 36,
+    "independent_sites": null,
+    "labelled_numeric_total": "-32822",
+    "labelled_values": 360,
+    "unlabelled_cell_role": "unresolved; excluded from the observation denominator",
+    "unlabelled_cells_equal_neighbour_mean": 2,
+    "unlabelled_numeric_cells": 2
+  },
+  "separately_acquired_conflicting_logs_equal": true,
+  "source_lock_sha256": "acca4ddf2489d5890c9e66837d79e1ed7c01a44586d167e5800dffca1a5dd493",
+  "source_revision": "3d9a7854ab1c161081b4a19e3b50072df3179cd0",
+  "source_status": "acquired_measurements_held",
+  "uplink": {
+    "absolute_collection_timestamps": false,
+    "aggregate_rows": 1,
+    "elapsed_span_seconds": "120.40",
+    "exact_payload_counters": false,
+    "intervals": 121,
+    "round_trip_observations": null,
+    "scope": "one elapsed-clock capture; receiver aggregate is the same run"
+  }
+}
