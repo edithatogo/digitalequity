@@ -328,9 +328,10 @@ or source-dependent research completion is introduced.
   helper transition through a separate compatibility record; preserve the
   original audit and results.
 - [x] Adopt published producer merge 3723466 after the previous receiving
-  workflows failed before creating jobs. Compare all 23 retained runtime files and seven
-  policy inputs, regenerate both managed callers and preserve their normalized
-  hashes. Retain the old receipts and the separate privacy findings.
+  workflows failed before creating jobs. Compare all 23 retained runtime
+  files and seven policy inputs, regenerate both managed callers and
+  preserve their normalized hashes. Retain the old receipts and the
+  separate privacy findings.
 - [x] Require complete contracts evidence before retaining a new binary:
   ordered required checks, successful commands, clean unchanged source,
   exact artifacts and parity. Retain that evidence in schema 1.2.0 packages;
@@ -350,3 +351,40 @@ or source-dependent research completion is introduced.
 The receiving audit on 20 December found no effective required checks and no
 natural maintenance schedule run. Those operating requirements remain open;
 repository settings and schedules are unchanged.
+
+## Cumulative maintenance qualification — 20 December 2026
+
+This continues TRACK-15-PR-5 on [PR #52](https://github.com/edithatogo/digitalequity/pull/52).
+The shared increment is [repository-standards PR #617](https://github.com/edithatogo/repository-standards/pull/617).
+It does not create another integrator or mark the continuation received.
+
+- [x] Execute the first manual full maintenance run on main. Record its
+  eight successful, eight failed and two intentionally skipped native jobs
+  separately from natural scheduled evidence.
+- [x] Reuse the strict dependency-review action on PR and merge-group events;
+  require event-applicable success and the exact expected skips in the aggregate.
+- [x] Retain bounded event receipts from the existing label and startup
+  commands. Keep actual failures, exact run identity and disabled recovery.
+- [x] Add the existing ALint baseline and central Cargo licence/source policy.
+  Native ALint passes; dependency licensing and sources pass. Keep the real
+  Chrono advisory and duplicate-version warnings visible.
+- [x] Resolve four scanner parser warnings without changing Python semantics.
+  All four AST comparisons and 51 affected tests pass; all 91 source files
+  scan with zero analysis errors and ten retained findings.
+- [x] Reconcile the actual integration branch, source-bound historical evidence
+  and shared writer ownership. Prepare the exact unapplied required-check
+  proposal, including the distinct CodeQL provider identity.
+- [~] Receive the producer, regenerate and review the complete consumer binding,
+  qualify the combined source and observe receiving-main checks.
+- [!] Resolve historical privacy provenance and review the four synthetic
+  coordinate matches through the existing exact review controls. Preserve
+  all historical records and keep the scan enabled.
+- [!] Replace and qualify the unmaintained Chrono dependency. Compare Jiff
+  and Time against current parsing, serialization, UTC/date handling and
+  retained native contracts; do not ignore RUSTSEC-2026-0543.
+- [!] Bind the ten independently reviewed static-analysis boundaries to
+  exact native findings and a retained review reference before using the
+  existing reviewed-findings contract. New or changed findings must still fail.
+- [!] Qualify effective required checks and natural scheduled operation.
+  Provider settings remain excluded from this source package. Conductor
+  execution and automatic retry retain their separate commissioning gates.

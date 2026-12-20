@@ -5,36 +5,92 @@
     {
       "id": "TRACK-15-PR-5",
       "objective": "Qualify and reconcile the cumulative maintenance adoption",
-      "status": "review",
+      "status": "held",
       "milestones": [
         "TRACK-15-PR-5"
       ],
       "integrator": "Track 15 integrator",
-      "branch": "feat/cumulative-maintenance-20261218",
-      "pull_request": null,
+      "branch": "codex/digital-equity-parallel-20261218",
+      "pull_request": 52,
       "acceptance": [
-        "Pinned managed files match the producer. Local tests and independent review pass. Hosted receiving checks remain separate."
+        "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
+        "PR 52 is received only after its full historical privacy gate and all applicable hosted checks pass. Its receiving main requires separate health, community and event-aware maintenance evidence.",
+        "Effective required checks and natural scheduled execution retain separate operating acceptance. The proposed ruleset is documentation, not activation or automatic merge authority."
       ],
       "context": [
         "AGENTS.md",
         ".github/repository-standards.json",
         "conductor/tracks/track_15_repository_standards_20261218/spec.md",
-        "conductor/architecture-plan.json"
+        "conductor/architecture-plan.json",
+        "conductor/workflow.md",
+        "docs/required-checks.md",
+        ".github/required-checks.json"
       ],
       "writers": [
         {
           "owner": "Track 15 integrator",
           "paths": [
+            ".alint.yml",
+            ".github/repository-standards.json",
+            ".github/required-checks.json",
+            ".github/workflows/repository-maintenance.yml",
+            ".github/workflows/standards-automation.yml",
+            ".github/workflows/standards-events.yml",
+            "conductor/architecture-plan.json",
+            "conductor/dependencies.json",
+            "conductor/sources.json",
+            "conductor/stacked-prs.md",
+            "conductor/tracks.md",
+            "conductor/tracks/track_15_repository_standards_20261218/index.md",
+            "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
             "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+            "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+            "conductor/verification/maintenance-20261220/producer-forward-adoption.json",
+            "conductor/work-packages.json",
+            "deny.toml",
             "docs/repository-maintenance.md",
+            "docs/required-checks.md",
+            "docs/verification.md",
+            "tests/test_continuation_registry.py",
+            "tests/test_maintenance_contract.py",
             "tests/test_workflow_contracts.py",
-            "tests/test_maintenance_contract.py"
+            "tools/check_maintenance_contract.py",
+            "tools/jasper_service_windows.py",
+            "tools/mbsp_award_history.py",
+            "tools/mbsp_funding_audit.py",
+            "tools/round_calendar_support.py"
           ]
         }
       ],
-      "evidence": [],
+      "evidence": [
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-20261220/qualification.json",
+          "sha256": "9816c78e968235256307bf53105dc85cd24e404bebc9f70edba31da4e4b848a7",
+          "source_sha": "91eb29925745c6620417b8a3faf62ccdae7fe796"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/verification/continuation-20261219/receiving-codecov.json",
+          "sha256": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+          "source_sha": "de285f668205f41033173e531672ba2e865532c0"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/verification/followup-20261219/receiving.json",
+          "sha256": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d",
+          "source_sha": "10f3ef60c17d29121ef3a1ff04900a8edbd071ec"
+        },
+        {
+          "kind": "implementation",
+          "path": "conductor/verification/maintenance-20261220/producer-forward-adoption.json",
+          "sha256": "70131a4636801840927322de675b6de06e32e51377b985c2484a259496e36f75"
+        }
+      ],
       "exclusions": [
-        "No changes to scientific inputs, workflow authority, dependencies, provider settings or release state."
+        "No changes to scientific inputs, provider settings, automatic merge authority or release state. This package proposes required checks but does not modify protections.",
+        "Recorded receiving evidence covers its named historical component and revision, including failed health and community observations; it does not establish that the complete PR 52 continuation is on main.",
+        "The Track 15 integrator owns shared Track 15 metadata. The medallion contributor retains its separate code and bounded qualification ownership under TRACK-15-PR-6."
       ]
     },
     {
@@ -44,7 +100,7 @@
       "milestones": [
         "TRACK-15-PR-6"
       ],
-      "integrator": "Track 15 medallion integrator",
+      "integrator": "Track 15 integrator",
       "branch": "codex/medallion-infrastructure-20261220",
       "pull_request": 58,
       "acceptance": [
@@ -74,17 +130,6 @@
             "tests/test_verification_harness.py",
             "README.md",
             "docs/medallion.md",
-            "docs/verification.md",
-            "conductor/tracks/track_15_repository_standards_20261218/spec.md",
-            "conductor/tracks/track_15_repository_standards_20261218/plan.md",
-            "conductor/tracks/track_15_repository_standards_20261218/index.md",
-            "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
-            "conductor/architecture-plan.json",
-            "conductor/stacked-prs.md",
-            "conductor/dependencies.json",
-            "conductor/work-packages.json",
-            "conductor/tracks.md",
-            "tests/test_continuation_registry.py",
             "conductor/verification/medallion-20261220/harness-extension.json",
             "conductor/verification/medallion-20261220/README.md",
             "conductor/verification/medallion-20261220/implementation.json",
@@ -96,14 +141,36 @@
         }
       ],
       "evidence": [
-        "conductor/verification/medallion-20261220/README.md",
-        "conductor/verification/medallion-20261220/harness-extension.json",
-        "conductor/verification/medallion-20261220/native-evidence.json"
+        {
+          "kind": "implementation",
+          "path": "conductor/verification/medallion-20261220/README.md",
+          "sha256": "12f4480821b4b1374e8d9409ac59e0840a6253bf2309267abf60765eb4897c26"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/medallion-20261220/harness-extension.json",
+          "sha256": "6fed4b327efbb7b4c2b9610decc51bfdb7348245cac88ff7a94ded2b36e0b226",
+          "source_sha": "76f0e935910dc6d8f3fd475af1eefd0dd08ce005"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/medallion-20261220/native-evidence.json",
+          "sha256": "2e46bdc38f2ff84a2213ccd65a454f1b407b9c84ddf12815734ad6736766d28a",
+          "source_sha": "a0fac0e7eab570cd5679e385442e98383b1f8912"
+        },
+        {
+          "kind": "implementation",
+          "path": "conductor/verification/medallion-20261220/implementation.json",
+          "sha256": "18bf7e7d49d62c77bea433c05978260fe74d3dce6914f3a1652e30c21b46792c",
+          "source_sha": "ead6c109063025e50dee1dfc970e3935de28ab2d"
+        }
       ],
       "exclusions": [
         "No relocation or rewrite of historical raw assets, native runs or receipts; no automatic source acquisition or data publication.",
         "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or dependencies.",
-        "No automatic conversion of Python supplements into native-qualified runs and no Apache Iceberg deployment."
+        "No automatic conversion of Python supplements into native-qualified runs and no Apache Iceberg deployment.",
+        "PR 58 was received into the PR 52 integration branch as f4220dc726649fdd2cdb396f0862b1c709d30334. This is not receiving-main acceptance and does not complete TRACK-15-PR-5.",
+        "Shared Track 15 metadata, continuation-registry checks and the producer catalogue entry transfer to the Track 15 integrator in TRACK-15-PR-5. The former medallion integrator remains the named contributor for its nonoverlapping implementation and preserved historical evidence."
       ]
     }
   ]

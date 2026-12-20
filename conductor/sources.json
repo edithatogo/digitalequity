@@ -2859,23 +2859,23 @@
     {
       "id": "REPOSITORY_STANDARDS_PINNED",
       "title": "Digital Equity maintenance producer and shared runtime",
-      "url": "https://github.com/edithatogo/repository-standards/commit/3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
-      "access": "Public merged Git commit; exact Git tree and retained component identities compared",
+      "url": "https://github.com/edithatogo/repository-standards/commit/be847c7a31467143878f53e5a84abc9181ef750c",
+      "access": "Public merged Git commit; bounded producer inputs and current consumer source bindings verified",
       "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
       "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
       "spatial_unit": "Not applicable: repository automation source",
-      "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
+      "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
       "reviewed_date": "2026-12-20",
-      "verification_scope": "Preserve 23 recorded component files and seven policy inputs, compare six additional execution roots, rerender both managed callers and run focused privacy tests on CPython 3.15.1. Retain prior reviews and findings without adjudication.",
+      "verification_scope": "Preserve the historical 372 review at consumer 742bfb and all its receipts. Compare retained runtime and policy inputs, separately bind the changed generator/templates, new event receipt wrapper and unchanged execution roots, and bind both regenerated callers. Receiving execution and operational acceptance remain open.",
       "track_ids": [
         "TRACK-15"
       ],
-      "availability_status": "consumer_candidate_qualified_receiving_open",
-      "repository_revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+      "availability_status": "consumer_source_bindings_checked_receiving_open",
+      "repository_revision": "be847c7a31467143878f53e5a84abc9181ef750c",
       "component": ".github/workflows/rust-audit.yml",
       "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
-      "qualification_evidence": "verification/producer-adoption-20261220/adoption.json",
-      "source_contract_evidence": "verification/producer-adoption-20261220/adoption.json",
+      "qualification_evidence": "verification/maintenance-20261220/producer-forward-adoption.json",
+      "source_contract_evidence": "verification/maintenance-20261220/producer-forward-adoption.json",
       "repository_licence_decision": "Apache-2.0 for project-owned code",
       "new_licence_assigned": false,
       "continuation_updates": [
@@ -2910,6 +2910,21 @@
           "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
           "evidence_sha256": {
             "verification/producer-adoption-20261220/adoption.json": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa"
+          },
+          "authorises_release": false
+        },
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "slices": [
+            "TRACK-15-PR-5"
+          ],
+          "use": "Preserve the historical 372 review at consumer 742bfb and all its receipts. Compare retained runtime and policy inputs, separately bind the changed generator/templates, new event receipt wrapper and unchanged execution roots, and bind both regenerated callers. Receiving execution and operational acceptance remain open.",
+          "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
+          "evidence_sha256": {
+            "verification/maintenance-20261220/producer-forward-adoption.json": "70131a4636801840927322de675b6de06e32e51377b985c2484a259496e36f75"
           },
           "authorises_release": false
         }
@@ -3000,6 +3015,65 @@
                 "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
                 "verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647",
                 "verification/followup-20261219/receiving.json": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d"
+              },
+              "authorises_release": false
+            }
+          ]
+        },
+        {
+          "id": "REPOSITORY_STANDARDS_PINNED",
+          "title": "Digital Equity maintenance producer and shared runtime",
+          "url": "https://github.com/edithatogo/repository-standards/commit/3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+          "access": "Public merged Git commit; exact Git tree and retained component identities compared",
+          "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
+          "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
+          "spatial_unit": "Not applicable: repository automation source",
+          "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
+          "reviewed_date": "2026-12-20",
+          "verification_scope": "Preserve 23 recorded component files and seven policy inputs, compare six additional execution roots, rerender both managed callers and run focused privacy tests on CPython 3.15.1. Retain prior reviews and findings without adjudication.",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "availability_status": "consumer_candidate_qualified_receiving_open",
+          "repository_revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+          "component": ".github/workflows/rust-audit.yml",
+          "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+          "qualification_evidence": "verification/producer-adoption-20261220/adoption.json",
+          "source_contract_evidence": "verification/producer-adoption-20261220/adoption.json",
+          "repository_licence_decision": "Apache-2.0 for project-owned code",
+          "new_licence_assigned": false,
+          "continuation_updates": [
+            {
+              "reviewed_date": "2026-12-19",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Compare all five shared components and policy inputs, rerender the pair, test the new Linux installer and preserve earlier results under their own revision.",
+              "limitations": "A public feature branch and separate main check. No installation of this producer on main, natural scheduled run, required-check enforcement or deployment is established.",
+              "evidence_sha256": {
+                "verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+                "verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+                "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
+                "verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647",
+                "verification/followup-20261219/receiving.json": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d"
+              },
+              "authorises_release": false
+            },
+            {
+              "reviewed_date": "2026-12-20",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Preserve 23 recorded component files and seven policy inputs, compare six additional execution roots, rerender both managed callers and run focused privacy tests on CPython 3.15.1. Retain prior reviews and findings without adjudication.",
+              "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
+              "evidence_sha256": {
+                "verification/producer-adoption-20261220/adoption.json": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa"
               },
               "authorises_release": false
             }

@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0.0",
+  "checked_date": "2026-12-20",
+  "status": "bounded_source_adoption_recorded",
+  "scope": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
+  "history": {
+    "consumer_revision": "742bfb5381011ccde018887455d9490dfbdbe786",
+    "adoption_path": "verification/producer-adoption-20261220/adoption.json",
+    "adoption_sha256": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa",
+    "catalogue_sha256": "b851e7387fe4602c7e141aabc6fcdac8864c2c5cd389cdb06f1b279d0c92ccca",
+    "prior_catalogue_entry_sha256": "649df8ea874f82462140c180832620cd86d427c106b80989cb3b8371adbbe823",
+    "catalogue_digest_encoding": "UTF-8 JSON, sort_keys=True, separators=(comma,colon), ensure_ascii=False; exclude prior_reviews only."
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+    "revision": "be847c7a31467143878f53e5a84abc9181ef750c",
+    "prior_tree": "f90c91f654406742d6a30f1dbaed4d81f28daf16",
+    "tree": "fd7b1a69c011de4f03e93bd71c7d435a80fa5397",
+    "url": "https://github.com/edithatogo/repository-standards/commit/be847c7a31467143878f53e5a84abc9181ef750c",
+    "receiving_pull_request": "https://github.com/edithatogo/repository-standards/pull/617",
+    "retained_components_sha256": {
+      "universal-health": {
+        ".github/actions/universal-health/action.yml": "b459e0c94781a811daaa751656aa6385473826648f751c43bf7363c002d50897",
+        ".github/actions/universal-health/install.sh": "3aaab00a07cb87129a24a558feaaddda24f32197b3f55a399c36fcd8e9829045",
+        ".github/actions/universal-health/check.sh": "0c3b8cad0e0c8dbe4eeb68034efd8b9e7800d1e922996c9b57302d34e50565c1",
+        ".github/actions/universal-health/yamllint.lock": "e7b8defddc98fee84674be043b4fb023d0f61a71b629994adafddbd22b5111b8",
+        "scripts/health_spelling_inventory.py": "00e6da1301c07638eab96f3f49376777d6bfed40b5140188de960eb11db568e8",
+        "scripts/health_immutable_markdown.py": "5275fe1a9fba6378936aa86e2cf786f97e783909cadfc5e7427d0caf8799df7b"
+      },
+      "community-standards": {
+        ".github/actions/community-standards/action.yml": "e02ab7cd2d430bbe7a92210e619563c10665a3e2f6e61fe8ee43f74fb8f18756",
+        "scripts/check_community_standards.py": "73d111159beefe4ff9276d8617fd474c6972c462d1e7cc984c95c7b01fe5e04e"
+      },
+      "privacy-secrets": {
+        ".github/actions/privacy-secrets/action.yml": "e5b004e75c29426fedd39056eea942200665d9834342b689f5a1a6e34f0f5dd2",
+        "privacy/install.sh": "267e84c0eab043b786b4ad9b3bb1ab14196890cc7b10b9e2e7b4f878ffab1532",
+        "privacy/requirements.in": "6ea2f6d01c8d6db58de21bc696a417da333a6718fab129a1c74dbbc8ba11b7fd",
+        "privacy/requirements.lock": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
+        "privacy/build-requirements.lock": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
+        "scripts/build_privacy_guard_wheels.py": "79cbe78689391f3b6569dd973d5816a0d907b102d8505dc2dd8a40f1a74c025e",
+        "scripts/privacy_guard.py": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
+        "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+      },
+      "reusable-merge-conflict-reconcile": {
+        ".github/workflows/reusable-merge-conflict-reconcile.yml": "742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653",
+        "scripts/merge_conflict_github.py": "118c20246cbeb681338a05a8f9a7cff73c523fd622426e2634d49b6ff739bc86",
+        "scripts/merge_conflict_controller.py": "8678216aa43f630232aebe611ad3c916df0d7d161bd6eac32d95fdab0682218a"
+      },
+      "reusable-conductor-cycle": {
+        ".github/workflows/reusable-conductor-cycle.yml": "e4f8802f0f09118e31efc859b23b65a48fca7d72c86348fd30208113ef9e2059",
+        "scripts/conductor_cycle_workflow.py": "7e7ed5dba6cfee7959fe3d3faba2acf4456f53efab3ddac5cda0bbeac010c520",
+        "scripts/conductor_cycle_runtime.py": "f1fd1e9e7e3d88fded3409d21b481051e87a83c5fd6881ccce7b5ccd2978adf5",
+        "scripts/conductor_cycle.py": "62c727ed3844459ddfcd7c7127b8dfe5195e99b27a0eb9b5f9432bd7954b6864"
+      }
+    },
+    "retained_policy_sha256": {
+      "profiles/cumulative-maintenance.json": "2be7d729be641f87009bddeb2cb6e044c742ff7f1afc7adbee737ad178bdebad",
+      "scripts/maintenance_mutation.py": "1027f86cd8d3347869df88d96b7c53d18f240c35ddd0962047453456ec755311",
+      "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
+      "security/offline-ai/provision/sources.json": "d945d49f3e763d56d88c1b749227e1417aba6febfad41cb57b413af299833385"
+    },
+    "unchanged_git_blobs": {
+      ".github/actions/cargo-lock-sbom/action.yml": {
+        "git_blob": "53e7c54fb2abd46896af25ea78f49ecfa68529d8",
+        "mode": "100644"
+      },
+      ".github/actions/community-standards/action.yml": {
+        "git_blob": "f52635c0a9f1140e22603a52f77adcbe9768e51c",
+        "mode": "100644"
+      },
+      ".github/actions/grype-scan/action.yml": {
+        "git_blob": "a0766d315b490ff5a193fe417bda72b502ccc468",
+        "mode": "100644"
+      },
+      ".github/actions/privacy-secrets/action.yml": {
+        "git_blob": "d409f096125b6bd2edb882c5801ada18cfd08216",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/action.yml": {
+        "git_blob": "a90ae0e58b59fca945c10b26943bb7fcf45f92c2",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/check.sh": {
+        "git_blob": "618a0a6b400fc36d8f31521971083acb1eb8b924",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/install.sh": {
+        "git_blob": "1874a31e0fc7e293fb7fd7ce3adb70f0da24d609",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/yamllint.lock": {
+        "git_blob": "228e39876c53dcfef2df37c617cede3e47e8e0f5",
+        "mode": "100644"
+      },
+      ".github/workflows/reusable-conductor-cycle.yml": {
+        "git_blob": "4ff8ab947c2db64d5639cc753206c2d7f918c28c",
+        "mode": "100644"
+      },
+      ".github/workflows/reusable-merge-conflict-reconcile.yml": {
+        "git_blob": "d63877df190fcf1fc0ab3e91d91c70144d552582",
+        "mode": "100644"
+      },
+      ".github/workflows/reusable-opengrep-sast.yml": {
+        "git_blob": "af70a4ea79e45d325a93e5bc72f492eef0591203",
+        "mode": "100644"
+      },
+      ".github/workflows/rust-audit.yml": {
+        "git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+        "mode": "100644"
+      },
+      ".github/workflows/rust-dependency-policy.yml": {
+        "git_blob": "ede42b88eff076301621b9082309b5fdcf84f5ce",
+        "mode": "100644"
+      },
+      "privacy/build-requirements.lock": {
+        "git_blob": "f16eb5c6fd196ff1fe65544069a7fe3c9104b996",
+        "mode": "100644"
+      },
+      "privacy/install.sh": {
+        "git_blob": "f3a1b082dc51ebda2e515679e112c05a6f0089f4",
+        "mode": "100644"
+      },
+      "privacy/requirements.in": {
+        "git_blob": "07eb3c071b5a3c08c9a0b32e7335e942a1bbfc4d",
+        "mode": "100644"
+      },
+      "privacy/requirements.lock": {
+        "git_blob": "1868b111cda3a4730cbe4b9805e82bb4916d992a",
+        "mode": "100644"
+      },
+      "profiles/cumulative-maintenance.json": {
+        "git_blob": "ea2cd057589a09a20f18f1ce1876957ca4752e3a",
+        "mode": "100644"
+      },
+      "schemas/verification-receipt.schema.json": {
+        "git_blob": "730561b4ffd2ab8790905f76b648eefcfc8c328f",
+        "mode": "100644"
+      },
+      "scripts/build_privacy_guard_wheels.py": {
+        "git_blob": "5e551c2ca962ac11ee7c8b5ce633d874960b4882",
+        "mode": "100644"
+      },
+      "scripts/check_community_standards.py": {
+        "git_blob": "258d5c81d0bb6d8572a620bcb847b34cf948293f",
+        "mode": "100644"
+      },
+      "scripts/conductor_cycle.py": {
+        "git_blob": "94b1cadb61aa1c456162f3e0068567fb4b3dbc0d",
+        "mode": "100644"
+      },
+      "scripts/conductor_cycle_runtime.py": {
+        "git_blob": "3bedadd22a4c8c7da5b3564406ae56b4177f3435",
+        "mode": "100644"
+      },
+      "scripts/conductor_cycle_workflow.py": {
+        "git_blob": "c9d73bb26b6c3bcd52599729e871aa108f1b7b30",
+        "mode": "100644"
+      },
+      "scripts/health_immutable_markdown.py": {
+        "git_blob": "2c3273dae582bf7625e67fee1e0419cf54f31655",
+        "mode": "100644"
+      },
+      "scripts/health_spelling_inventory.py": {
+        "git_blob": "ed49fc6214e8658c545f7d053872596afc1a5b8c",
+        "mode": "100644"
+      },
+      "scripts/maintenance_mutation.py": {
+        "git_blob": "0884f6fe897d37105930df3755411f50368ffb43",
+        "mode": "100644"
+      },
+      "scripts/merge_conflict_controller.py": {
+        "git_blob": "e26d873deda3b52894edc944393b3a1334efdf2d",
+        "mode": "100644"
+      },
+      "scripts/merge_conflict_github.py": {
+        "git_blob": "4075cbd6d8c8f4e372374df78a1ab8ed4b2d4326",
+        "mode": "100644"
+      },
+      "scripts/privacy_guard.py": {
+        "git_blob": "1d79bef061ddc4ceaca759c51168e27d846fec71",
+        "mode": "100755"
+      },
+      "scripts/privacy_scan.py": {
+        "git_blob": "da378a796a7d0a1dbe217c14cf35250383f494a6",
+        "mode": "100755"
+      },
+      "scripts/public_ci_failure_intake.py": {
+        "git_blob": "949cbf0f10af47c049da098540925490e6d9e53a",
+        "mode": "100644"
+      },
+      "security/offline-ai/provision/sources.json": {
+        "git_blob": "5be4a98a88ed363a014a9824f867c9a705e157ba",
+        "mode": "100644"
+      }
+    },
+    "changed_policy_inputs": {
+      "scripts/maintenance_profile.py": {
+        "prior_sha256": "b07b44a3a6167a8b268b086b2e1c8c0fc5c7c8ff3e9995b0c5041ebeeba61387",
+        "current_sha256": "b7d4e705ed4c4cd7a11c67c9bdaf8f43817752a99b9f4ba4221df12522c92bd4",
+        "prior_git_blob": "e19638ca76cef22756184a279e5990e25355ae2a",
+        "current_git_blob": "8b1a9afef02a6173df9886c1f960c0b1839867b0",
+        "mode": "100644",
+        "scope": "Require the dependency-review job and event receipt wrapper in generated consumers; enforce event-aware mandatory checks and exact managed templates."
+      },
+      "managed-files/maintenance/standards-automation.yml.in": {
+        "prior_sha256": "ce934b36cd1dbd1229b8c39bc8576e8ccd1c6ad7b0f7cb0dcdb19c67969d3804",
+        "current_sha256": "41a1830afe4934382df39d3d8b9c88966c6de9dfc98b1279714bec5adc8e0904",
+        "prior_git_blob": "a9f2dde6bb4da78b269093630891428fe36867e4",
+        "current_git_blob": "9d0e49999c3daf2b8ccef433658119b63bcf814f",
+        "mode": "100644",
+        "scope": "Run pinned dependency review on pull requests and merge groups; require its success in event-aware source and aggregate evidence gates."
+      },
+      "managed-files/maintenance/standards-events.yml.in": {
+        "prior_sha256": "6ec3fd72bdb7cb91c272b6b9d3ee6809991f34422e7403ceecf3580e941ea88c",
+        "current_sha256": "448bde09de819ff8760ec0d51ac9c25790cef9da1c149bc946bf2305e2b90ee6",
+        "prior_git_blob": "1a6e24c70064ecdbce0903fbd7c8997d4a24c58a",
+        "current_git_blob": "8766a9c543d2097466d0b7ac61d9ff637842d79e",
+        "mode": "100644",
+        "scope": "Wrap existing label and startup commands with bounded identity-bound receipts and retain only those receipts; retain the disabled startup-retry qualification gate."
+      }
+    },
+    "new_runtime_inputs": {
+      "scripts/maintenance_event_receipt.py": {
+        "sha256": "a1cd1e261bba6a004a4be3df2ff809197eb2d0981064634bc9d0fdd94e67d39b",
+        "git_blob": "7d52fb487d5debc1cc3ededb4c826e10e0e69875",
+        "mode": "100644",
+        "introduced_after_prior_revision": true,
+        "scope": "Run the existing scoped label or startup command, validate event and producer identities, discard free-text reports, retain bounded projected metadata and propagate failure."
+      }
+    },
+    "event_execution_roots": {
+      "scripts/maintenance_startup.py": {
+        "prior_sha256": "d49fb1453e62e737c5d50f31ce9d46c8aac95e6e4c6acb89299e71c158a0e93b",
+        "current_sha256": "d49fb1453e62e737c5d50f31ce9d46c8aac95e6e4c6acb89299e71c158a0e93b",
+        "prior_git_blob": "a990c95ba0a62e0d98d0508268a877773da70ff7",
+        "current_git_blob": "a990c95ba0a62e0d98d0508268a877773da70ff7",
+        "mode": "100644"
+      },
+      "scripts/issue_label_triage.py": {
+        "prior_sha256": "3863c57c49e76548a152bc1c8527ae07535819ef06c0d072080f3ede35a6ff9a",
+        "current_sha256": "3863c57c49e76548a152bc1c8527ae07535819ef06c0d072080f3ede35a6ff9a",
+        "prior_git_blob": "f64437a7959dfbbcb74651e6df21b7378dfb6d32",
+        "current_git_blob": "f64437a7959dfbbcb74651e6df21b7378dfb6d32",
+        "mode": "100644"
+      }
+    },
+    "comparison_scope": "Compare exact Git blobs, modes and SHA-256 digests at the two named producer commits for 23 retained component files, seven policy inputs, six additional execution roots, two event execution roots and the new event receipt runtime. Other producer tree changes are outside this bounded identity comparison."
+  },
+  "consumer": {
+    "current_inputs_sha256": {
+      ".github/repository-standards.json": "360177822e2679f3abcb6c41869e875b690e6edef631924ef2254bb4668ad6ab",
+      ".github/workflows/repository-maintenance.yml": "c1d885916a0ba9bb2d36fedf87a15d3c2ef905be28a98cc374dddb1b9afa3f04",
+      ".github/workflows/standards-automation.yml": "a64469e80dbd62442d33a5e8ce075b020742a0d60781f0ff381bdd0696922b52",
+      ".github/workflows/standards-events.yml": "de2488e357652924af066103b275b0e5a7be2d95faccbc62d8fe1ef8c869930e"
+    },
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6
+    },
+    "normalised_managed_callers_sha256": {
+      ".github/workflows/standards-automation.yml": "3b92695e0f3b42c1d13b93256697bbc460c9da281ff725b48d8de083098fc3f4",
+      ".github/workflows/standards-events.yml": "a6a217609838e90e7691901b230a3264d9dc097718866a2a19fbcf44fab859d8"
+    },
+    "controller_config_sha256": "62081721ed6f850e76bc34d6f5f6daca40d014407bae6c19c5bcc64e7d68b302",
+    "controller_enabled": false,
+    "render_scope": "Both managed callers are regenerated from the received producer. All four adopted source inputs bind the same immutable revision; event commands now bind that pin explicitly as well as at checkout."
+  },
+  "limits": {
+    "full_producer_tree_equivalence": false,
+    "startup_failure_cause_established": false,
+    "hosted_receiving_qualified": false,
+    "controller_activated": false,
+    "privacy_findings_adjudicated": false,
+    "native_runtime_qualified": false,
+    "scientific_acceptance": false,
+    "authorises_release": false,
+    "consumer_received_on_main": false,
+    "natural_schedule_verified": false,
+    "required_checks_enforced": false
+  }
+}
