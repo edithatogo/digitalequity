@@ -13,12 +13,16 @@ import subprocess
 
 BASELINE = "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367"
 SOURCE_PREFIXES = ("src/", "tools/", "tests/", ".github/workflows/")
+# The active adoption manifest evolves with reviewed producer updates. Other
+# configuration, including immutable declarations, stays outside this scope.
+SOURCE_CONFIGS = (".github/repository-standards.json",)
 
 
 def read_historical_source(root, relative_path, expected_sha256, revision=BASELINE):
     """Verify a regular source blob at an exact ancestor; never fetch or run it."""
     if (not isinstance(relative_path, str) or "\\" in relative_path
-            or "\0" in relative_path or not relative_path.startswith(SOURCE_PREFIXES)):
+            or "\0" in relative_path
+            or not (relative_path.startswith(SOURCE_PREFIXES) or relative_path in SOURCE_CONFIGS)):
         raise ValueError("historical reads require an explicitly scoped source path")
     relative = PurePosixPath(relative_path)
     if (relative.is_absolute() or ".." in relative.parts

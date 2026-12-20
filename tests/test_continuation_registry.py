@@ -8,7 +8,7 @@ import unittest
 from collections import Counter
 from pathlib import Path
 from unittest.mock import patch
-from tools.historical_source import BASELINE, SOURCE_PREFIXES, read_historical_source
+from tools.historical_source import BASELINE, SOURCE_CONFIGS, SOURCE_PREFIXES, read_historical_source
 
 BASE = Path(__file__).resolve().parents[1] / "conductor"
 
@@ -27,11 +27,26 @@ class HistoricalSourceTests(unittest.TestCase):
         self.receipt = self.root / "conductor/verification/receipt.json"
         self.receipt.parent.mkdir(parents=True)
         self.receipt.write_text('{"historical": true}\n')
+        self.adoption = self.root / ".github/repository-standards.json"
+        self.adoption.parent.mkdir()
+        self.original_adoption = b'{"producer": "original"}\n'
+        self.adoption.write_bytes(self.original_adoption)
+        self.immutable_inputs = (
+            ".github/health-immutable-markdown.json",
+            ".github/repository-standards.json.backup",
+            ".github/copilot-instructions.md",
+            "conductor/protocols/protocol.json",
+        )
+        for name in self.immutable_inputs:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"original input\n")
         self.git("init", "-q", "-b", "main")
         self.commit()
         self.revision = self.git("rev-parse", "HEAD").decode().strip()
         self.expected = hashlib.sha256(self.original).hexdigest()
         self.source.write_text("updated source\n")
+        self.adoption.write_text('{"producer": "updated"}\n')
         self.commit()
 
     def git(self, *args):
@@ -49,6 +64,23 @@ class HistoricalSourceTests(unittest.TestCase):
     def test_old_source_is_verified_without_executing_or_replacing_current_code(self):
         self.assertEqual(self.read(), self.original)
         self.assertEqual(self.source.read_text(), "updated source\n")
+
+    def test_exact_adoption_configuration_can_evolve_after_its_recorded_review(self):
+        expected = hashlib.sha256(self.original_adoption).hexdigest()
+        self.assertEqual(self.read(path=".github/repository-standards.json", expected=expected),
+                         self.original_adoption)
+        self.assertEqual(self.adoption.read_text(), '{"producer": "updated"}\n')
+
+    def test_other_configuration_and_immutable_inputs_remain_current_byte_checked(self):
+        for name in self.immutable_inputs:
+            with self.subTest(path=name):
+                path = self.root / name
+                expected = hashlib.sha256(path.read_bytes()).hexdigest()
+                with self.assertRaisesRegex(ValueError, "explicitly scoped source path"):
+                    self.read(path=name, expected=expected)
+                path.write_bytes(b"changed input\n")
+                with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):
+                    PublicReceiptTests().check_files(self.root, {name: expected})
 
     def test_changed_digest_missing_file_and_mutable_revisions_are_refused(self):
         for args in ({"expected": "0" * 64}, {"path": "tools/absent.py"},
@@ -161,7 +193,7 @@ class PublicReceiptTests(unittest.TestCase):
                 path = base / name
                 self.assertTrue(path.resolve().is_relative_to(base.resolve()))
                 relative = path.relative_to(BASE.parent).as_posix()
-                if relative.startswith(SOURCE_PREFIXES):
+                if relative.startswith(SOURCE_PREFIXES) or relative in SOURCE_CONFIGS:
                     raw = read_historical_source(BASE.parent, relative, expected)
                 else:
                     # Receipts, protocols and other immutable evidence are still
@@ -844,12 +876,12 @@ class PublicReceiptTests(unittest.TestCase):
         current_files[".typos.toml"] = spelling["after_sha256"]
         self.check_files(BASE.parent, current_files)
         for filename, count in expected_pins.items():
-            raw = (read_historical_source(BASE.parent, filename, current_files[filename])
-                   if filename.startswith(SOURCE_PREFIXES) else (BASE.parent / filename).read_bytes())
+            raw = read_historical_source(BASE.parent, filename, current_files[filename])
             self.assertEqual(raw.count(pin.encode()), count)
             restored = raw.replace(pin.encode(), product["revision"].encode())
             self.assertEqual(hashlib.sha256(restored).hexdigest(), previous[filename])
-        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+        manifest = ".github/repository-standards.json"
+        setup = json.loads(read_historical_source(BASE.parent, manifest, current_files[manifest]))
         self.assertEqual(pin, setup["upstream"]["revision"])
         source, = [r for r in json.loads((BASE / "sources.json").read_bytes())["sources"]
                    if r["id"] == "REPOSITORY_STANDARDS_PINNED"]
