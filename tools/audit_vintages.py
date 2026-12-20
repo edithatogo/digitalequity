@@ -44,6 +44,7 @@ def diagnose(raw, notes):
     meta = mobile_audit.check_structure(raw)
     rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     by_shape, by_tile, joint, shapes = (defaultdict(set) for _ in range(4))
+    without_feedback = defaultdict(set)
     non_id = set()
     export = date.fromisoformat(notes["csv_published"])
     deadline = date.fromisoformat(notes["map_publication_deadline"])
@@ -70,11 +71,18 @@ def diagnose(raw, notes):
         by_shape[common, row["WKT"]].add(prediction)
         by_tile[common, row["Tile Id"]].add(prediction)
         joint[common, row["WKT"], row["Tile Id"]].add(prediction)
+        # Feedback and audit labels must not partition candidate support before
+        # checking predictions. Neither this key nor the historical keys prove
+        # that records are repeated, independent or share a map edition.
+        support = (row["MNO"], row["State"], row["LGA"], stamp, batch,
+                   row["WKT"], row["Tile Id"])
+        without_feedback[support].add(prediction)
         shapes[row["MNO"], row["Tile Id"]].add(row["WKT"])
     return {
         "records": meta["records"],
         "same_geometry": conflicts(by_shape),
         "joint": conflicts(joint),
+        "joint_without_feedback": conflicts(without_feedback),
         "same_tile": conflicts(by_tile),
         "tile_operator_multiple_shapes": sum(len(group) > 1 for group in shapes.values()),
         "excess_rows_ignoring_only_fid": meta["records"] - len(non_id),

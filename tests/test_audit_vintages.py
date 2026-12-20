@@ -78,6 +78,36 @@ class VintageTests(unittest.TestCase):
         self.assertEqual(out["feedback_contradictions"], 1)
         self.assertEqual(out["same_geometry"]["prediction_disagreements"], 0)
 
+    def test_feedback_or_details_cannot_hide_candidate_support_disagreement(self):
+        for field, value in ((8, "Coverage not found"), (9, "different feedback detail")):
+            with self.subTest(field=field):
+                positive = record()
+                positive[field] = value
+                out = self.check(positive, record(2, predicts=False))
+                self.assertEqual(out["joint"], {"groups": 2, "prediction_disagreements": 0})
+                self.assertEqual(out["joint_without_feedback"],
+                                 {"groups": 1, "prediction_disagreements": 1})
+                self.assertEqual(out["feedback_contradictions"], 0)
+                self.assertIsNone(out["independent_observations"])
+                self.assertIsNone(out["map_version_for_rows"])
+                self.assertFalse(out["analytical_admission"])
+                self.assertNotIn(value, str(out))
+
+    def test_candidate_support_keeps_operator_geography_and_visit_distinct(self):
+        alternatives = [record(2, predicts=False, day=5),
+                        record(2, predicts=False, batch="202602-b1"),
+                        record(2, predicts=False, tile=2),
+                        record(2, predicts=False, lon=147)]
+        for field, value in ((3, "TPG"), (4, "NSW"), (5, "another synthetic area")):
+            other = record(2, predicts=False)
+            other[field] = value
+            alternatives.append(other)
+        for other in alternatives:
+            with self.subTest(other=other):
+                out = self.check(record(), other)
+                self.assertEqual(out["joint_without_feedback"],
+                                 {"groups": 2, "prediction_disagreements": 0})
+
     def test_overlapping_months_include_both_endpoints(self):
         notes = screen.record()
         self.assertEqual(screen.years("2025-12", notes), {1, 2})

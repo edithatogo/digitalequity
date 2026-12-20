@@ -31,6 +31,25 @@ class AuditSupportTests(unittest.TestCase):
         self.assertIsNone(result["outage_count"])
         self.assertFalse(result["analytical_admission"])
 
+    def test_zero_selected_cases_requires_independent_nonempty_support(self):
+        for category in ("aligned", "unknown", "nonaligned"):
+            with self.subTest(category=category):
+                result = compare_support([], [key() | {"category": category}])
+                self.assertEqual(result["selected_count"], 0)
+                self.assertEqual(result["outside_frame"], 0)
+                self.assertEqual(result["frame_counts"], {
+                    label: int(label == category) for label in ("aligned", "nonaligned", "unknown")
+                })
+                self.assertEqual(result["unlisted_nonaligned"], int(category == "nonaligned"))
+                self.assertEqual(result["status"], "support_disagreement" if category == "nonaligned"
+                                 else "consistent_keys_only")
+                self.assertIsNone(result["surveyed_metres"])
+                self.assertIsNone(result["outage_count"])
+                self.assertFalse(result["analytical_admission"])
+        for frame in (None, []):
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                compare_support([], frame)
+
     def test_all_composite_keys_and_symmetric_disagreements(self):
         for change in (key("r2"), key(release="edition-2"), key(support="provider-B")):
             result = compare_support([key()], [change | {"category": "nonaligned"}])

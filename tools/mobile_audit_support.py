@@ -14,7 +14,7 @@ CATEGORIES = ("aligned", "nonaligned", "unknown")
 
 def _index(rows: list[dict], *, classified: bool) -> dict:
     fields = set(IDENTITY) | ({"category"} if classified else set())
-    if not isinstance(rows, list) or not rows:
+    if not isinstance(rows, list) or (classified and not rows):
         raise ValueError("expected non-empty audit support")
     values = {}
     for row in rows:
@@ -29,7 +29,7 @@ def _index(rows: list[dict], *, classified: bool) -> dict:
         if label not in CATEGORIES:
             raise ValueError("unmapped survey classification")
         values[key] = label
-    if len({key[0] for key in values}) != 1:
+    if len({key[0] for key in values}) > 1:
         raise ValueError("a survey frame or case list must describe one release")
     return values
 
@@ -40,8 +40,11 @@ def compare_support(selected: list[dict], frame: list[dict] | None = None) -> di
     selected contains only verified, non-aligned observation keys. An unresolved
     operator explanation is a separate question from agreement with a map.
     frame contains explicit classifications on independently surveyed support.
+    An empty selection is meaningful only with a nonempty independent frame.
     """
     cases = _index(selected, classified=False)
+    if not cases and frame is None:
+        raise ValueError("zero selected cases require an independent survey frame")
     report = {"status": "frame_missing", "selected_count": len(cases),
               "frame_counts": None, "outside_frame": None, "unlisted_nonaligned": None,
               "conflicting_or_unresolved": None, "surveyed_metres": None,
