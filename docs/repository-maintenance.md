@@ -1,10 +1,17 @@
 # Repository maintenance adoption
 
 Track 15 adopts the applicable deterministic harness and automation from
-`edithatogo/repository-standards`. The reviewed producer candidate is pinned to
-[`fa0459bdd4882524b30e5510ecb757f4cece66cd`](https://github.com/edithatogo/repository-standards/tree/fa0459bdd4882524b30e5510ecb757f4cece66cd).
+`edithatogo/repository-standards`. The reviewed published producer is pinned to
+[`3723466f0686592669a08f1d5f0df8f0b5e0cfa0`](https://github.com/edithatogo/repository-standards/tree/3723466f0686592669a08f1d5f0df8f0b5e0cfa0).
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
+
+The 20 December integration replaces an unresolvable PR-history pin with the
+published producer merge. The 23 recorded runtime files and seven policy inputs
+match, and regenerating both managed callers changes only the revision. This is
+a bounded component comparison, not an assertion that the producer trees are
+identical. The existing Digital Equity privacy findings still require evidence
+and review; this pin change does not adjudicate them.
 
 All 12 direct jobs across the five workflows select and verify CPython 3.15.1
 before running scripts. Seven of these jobs come from the managed pair.
@@ -119,7 +126,7 @@ write-permission and inherited-secret refusals remain in force.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/fa0459bdd4882524b30e5510ecb757f4cece66cd/docs/cumulative-maintenance.md)
+The [standards profile](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
@@ -175,10 +182,12 @@ A natural scheduled execution remains a separate observation after installation.
 Verification artifacts contain command logs, source identities, synthetic
 qualification results and compact receipts and are retained for fourteen days.
 The contract-tested binary remains a separate artifact retained for three days,
-with its own build/source receipt. Packaging requires a passing indoor parity
-receipt bound to that binary digest and exact checkout commit. Research source
-assets, derived analytical tables and local native runtime inventories are
-outside these uploads.
+with its own build/source receipt. New packages require the complete passing
+contracts verification record, a clean unchanged checkout and parity evidence
+bound to the binary. The retained manifest, logs and output digests accompany
+the package for offline replay. Historical packages retain their original,
+narrower acceptance. Research source assets, derived analytical tables and
+local native runtime inventories are outside these uploads.
 
 ## Historical Markdown
 

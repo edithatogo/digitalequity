@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "checked_date": "2026-12-20",
+  "status": "compatible_imported_helpers_verified",
+  "scope": "Source-code compatibility for the health/IRSD overlap replay only. No scientific data replay or new output qualification.",
+  "audit": {
+    "path": "description/join-audit-20261219.json",
+    "sha256": "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54"
+  },
+  "dependency": "source_readiness.py",
+  "historical": {
+    "revision": "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367",
+    "git_blob": "0bf239f8d8fcaef51aa169b2b671bbce32f1d8cf",
+    "sha256": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+  },
+  "compatible": {
+    "revision": "04c2908d9ce3e21e9adbb4cfc1972696babdf5c8",
+    "git_blob": "9d756be50eac23858c581662f2b00e7b616795bc",
+    "sha256": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479"
+  },
+  "comparison": {
+    "python": "3.15.1",
+    "changed_functions": [
+      "study_readiness",
+      "main"
+    ],
+    "remaining_module_ast_equal": true,
+    "ast_normalization": "ast.parse; omit only top-level functions study_readiness and main; ast.dump(include_attributes=False)",
+    "remaining_module_ast_sha256": "1fd631e14d979901a7e081c8a5fcc008e5f43c539a5a0f3873edc54155c699d3",
+    "unchanged_export_source_sha256": {
+      "SHA256": "eb0c67a374cba07f69faa76d05da0f3a40383579e9cda91c023a1caeac810d09",
+      "sha256": "6bc5228cf69915a22ae90be427a8c9d301633c063a3e9bc6d7ff08e3c81bc44f",
+      "strict_json": "cf439a02a9928a600e72d6468ff4e34a5e34a894b639f9a2d3b95533168a4bac",
+      "verify_sources": "aa6c91488afc180888357692f852a596c0e11f49a51694efa92552eb8493e971"
+    }
+  },
+  "imported_closure": {
+    "health_irsd_overlap.py": [
+      "sha256"
+    ],
+    "equity_join_audit.py": [
+      "sha256",
+      "strict_json"
+    ],
+    "regional_equity.py": [
+      "sha256",
+      "strict_json",
+      "verify_sources"
+    ],
+    "adii_lga.py": [
+      "sha256",
+      "strict_json",
+      "verify_sources"
+    ],
+    "track07_release.py": [
+      "SHA256",
+      "sha256",
+      "strict_json"
+    ]
+  },
+  "validation": {
+    "command": ".venv/bin/python -I -B -c 'import sys, unittest; sys.path[:0] = [\".\", \"tests\"]; suite = unittest.defaultTestLoader.loadTestsFromName(\"test_source_readiness\"); result = unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())'",
+    "tests": 20,
+    "passed": 20,
+    "failed": 0,
+    "scope": "Synthetic source-lock, input-integrity and study-gate checks, including isolated CLI execution. No source observations processed."
+  },
+  "runtime_admission": "Only the exact compatible full helper digest is admitted through this independently pinned receipt. Every other dependency retains its historical full-file digest.",
+  "scientific_replay_performed": false,
+  "historical_results_modified": false,
+  "source_admission_changed": false
+}

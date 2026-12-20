@@ -1,4 +1,5 @@
 """Synthetic checks on the count of comparable profile cells and receipt boundaries."""
+import ast
 import hashlib
 import json
 from pathlib import Path
@@ -129,6 +130,67 @@ class OverlapTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "copyright.html"):
                 replay.run(root, root)
 
+    def test_reviewed_helper_transition_records_actual_identity(self):
+        inputs = {}
+        prior = replay.audit.admitted("description/join-audit-20261219.json", replay.AUDIT, inputs)
+        actual = replay.implementation(prior, inputs)
+        compatibility = replay.audit.admitted(replay.COMPATIBILITY, replay.COMPATIBILITY_SHA256, {})
+        self.assertEqual(actual["source_readiness.py"], compatibility["compatible"]["sha256"])
+        self.assertEqual(prior["dependencies_sha256"]["source_readiness.py"],
+                         compatibility["historical"]["sha256"])
+        self.assertNotEqual(actual["source_readiness.py"], prior["dependencies_sha256"]["source_readiness.py"])
+        self.assertEqual(inputs[replay.COMPATIBILITY], replay.COMPATIBILITY_SHA256)
+
+    def test_unknown_helper_or_changed_compatibility_stops_before_source_access(self):
+        for module, filename in ((replay, "source_readiness.py"),
+                                 (replay.audit, Path(replay.COMPATIBILITY).name)):
+            original = module.sha256
+
+            def changed(path):
+                return "0" * 64 if path.name == filename else original(path)
+
+            with self.subTest(filename=filename), patch.object(module, "sha256", side_effect=changed), \
+                    patch.object(replay, "check_file") as read:
+                with self.assertRaises(ValueError):
+                    replay.run(Path("missing"), Path("missing"))
+                read.assert_not_called()
+
+    def test_imported_helper_closure_matches_independent_historical_bytes(self):
+        from tools.historical_source import read_historical_source
+        root = Path(__file__).resolve().parents[1]
+        compatibility = replay.audit.admitted(replay.COMPATIBILITY, replay.COMPATIBILITY_SHA256, {})
+        old = read_historical_source(root, "tools/source_readiness.py",
+                                     compatibility["historical"]["sha256"],
+                                     revision=compatibility["historical"]["revision"]).decode()
+        new = (root / "tools/source_readiness.py").read_text()
+
+        def unchanged_module(text):
+            tree = ast.parse(text)
+            tree.body = [node for node in tree.body if not isinstance(node, ast.FunctionDef)
+                         or node.name not in {"study_readiness", "main"}]
+            return ast.dump(tree, include_attributes=False).encode()
+
+        self.assertEqual(unchanged_module(old), unchanged_module(new))
+        comparison = compatibility["comparison"]
+        self.assertEqual(comparison["changed_functions"], ["study_readiness", "main"])
+        self.assertEqual(hashlib.sha256(unchanged_module(old)).hexdigest(),
+                         comparison["remaining_module_ast_sha256"])
+        for name in ("SHA256", "sha256", "strict_json", "verify_sources"):
+            def exported_source(text):
+                for node in ast.parse(text).body:
+                    if ((isinstance(node, ast.FunctionDef) and node.name == name)
+                            or (isinstance(node, ast.Assign) and any(
+                                isinstance(target, ast.Name) and target.id == name for target in node.targets))):
+                        return ast.get_source_segment(text, node).encode()
+                self.fail("missing imported helper")
+
+            self.assertEqual(exported_source(old), exported_source(new))
+            self.assertEqual(hashlib.sha256(exported_source(old)).hexdigest(),
+                             comparison["unchanged_export_source_sha256"][name])
+        self.assertFalse(compatibility["scientific_replay_performed"])
+        self.assertFalse(compatibility["historical_results_modified"])
+        self.assertFalse(compatibility["source_admission_changed"])
+
     def test_compact_receipt_binds_original_output_hashes_and_overlap(self):
         root = Path(__file__).resolve().parents[1] / "conductor/verification/continuation-20261218"
         receipt = json.loads((root / "description/health-irsd-overlap-20261219.json").read_bytes())
@@ -136,7 +198,10 @@ class OverlapTests(unittest.TestCase):
         for key in baseline.keys() - {"receipt_sha256", "tool_sha256"}:
             self.assertEqual(receipt[key], baseline[key], key)
         self.assertEqual(receipt["receipt_sha256"]["description/join-audit-20261219.json"], replay.AUDIT)
-        self.assertEqual(receipt["tool_sha256"], replay.sha256(Path(replay.__file__)))
+        from tools.historical_source import read_historical_source
+        historical_code = read_historical_source(root.parents[2], "tools/health_irsd_overlap.py",
+                                                 receipt["tool_sha256"])
+        self.assertEqual(hashlib.sha256(historical_code).hexdigest(), receipt["tool_sha256"])
         self.assertFalse(receipt["archived_terms_bytes_reproduced"])
         self.assertFalse(receipt["new_source_admission"])
         self.assertIsNone(receipt["digital_health_association"])

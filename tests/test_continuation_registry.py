@@ -2,11 +2,119 @@
 import hashlib
 import json
 import re
+import subprocess
+import tempfile
 import unittest
 from collections import Counter
 from pathlib import Path
+from unittest.mock import patch
+from tools.historical_source import BASELINE, SOURCE_CONFIGS, SOURCE_PREFIXES, read_historical_source
 
 BASE = Path(__file__).resolve().parents[1] / "conductor"
+
+
+class HistoricalSourceTests(unittest.TestCase):
+    def setUp(self):
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.root = Path(temporary.name)
+        (self.root / "tools/nested").mkdir(parents=True)
+        self.source = self.root / "tools/fixture.py"
+        self.original = b"raise RuntimeError('historical code must not execute')\n"
+        self.source.write_bytes(self.original)
+        (self.root / "tools/nested/file.py").write_text("fixture\n")
+        (self.root / "tools/alias.py").symlink_to("fixture.py")
+        self.receipt = self.root / "conductor/verification/receipt.json"
+        self.receipt.parent.mkdir(parents=True)
+        self.receipt.write_text('{"historical": true}\n')
+        self.adoption = self.root / ".github/repository-standards.json"
+        self.adoption.parent.mkdir()
+        self.original_adoption = b'{"producer": "original"}\n'
+        self.adoption.write_bytes(self.original_adoption)
+        self.immutable_inputs = (
+            ".github/health-immutable-markdown.json",
+            ".github/repository-standards.json.backup",
+            ".github/copilot-instructions.md",
+            "conductor/protocols/protocol.json",
+        )
+        for name in self.immutable_inputs:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"original input\n")
+        self.git("init", "-q", "-b", "main")
+        self.commit()
+        self.revision = self.git("rev-parse", "HEAD").decode().strip()
+        self.expected = hashlib.sha256(self.original).hexdigest()
+        self.source.write_text("updated source\n")
+        self.adoption.write_text('{"producer": "updated"}\n')
+        self.commit()
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root, stderr=subprocess.PIPE)
+
+    def commit(self):
+        self.git("add", ".")
+        self.git("-c", "user.name=Historical source fixture", "-c",
+                 "user.email=fixture@example.invalid", "commit", "-q", "-m", "Synthetic fixture")
+
+    def read(self, path="tools/fixture.py", expected=None, revision=None):
+        return read_historical_source(self.root, path, expected or self.expected,
+                                      revision or self.revision)
+
+    def test_old_source_is_verified_without_executing_or_replacing_current_code(self):
+        self.assertEqual(self.read(), self.original)
+        self.assertEqual(self.source.read_text(), "updated source\n")
+
+    def test_exact_adoption_configuration_can_evolve_after_its_recorded_review(self):
+        expected = hashlib.sha256(self.original_adoption).hexdigest()
+        self.assertEqual(self.read(path=".github/repository-standards.json", expected=expected),
+                         self.original_adoption)
+        self.assertEqual(self.adoption.read_text(), '{"producer": "updated"}\n')
+
+    def test_other_configuration_and_immutable_inputs_remain_current_byte_checked(self):
+        for name in self.immutable_inputs:
+            with self.subTest(path=name):
+                path = self.root / name
+                expected = hashlib.sha256(path.read_bytes()).hexdigest()
+                with self.assertRaisesRegex(ValueError, "explicitly scoped source path"):
+                    self.read(path=name, expected=expected)
+                path.write_bytes(b"changed input\n")
+                with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):
+                    PublicReceiptTests().check_files(self.root, {name: expected})
+
+    def test_changed_digest_missing_file_and_mutable_revisions_are_refused(self):
+        for args in ({"expected": "0" * 64}, {"path": "tools/absent.py"},
+                     {"revision": "HEAD"}, {"revision": self.revision[:12]},
+                     {"revision": "0" * 40}):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                self.read(**args)
+
+    def test_only_safe_regular_source_paths_can_use_history(self):
+        for path in ("../tools/fixture.py", "/tools/fixture.py", "tools/../fixture.py",
+                     "tools//fixture.py", "tools/./fixture.py", "tools/alias.py", "tools/nested",
+                     "conductor/verification/receipt.json", "conductor/protocols/protocol.json"):
+            with self.subTest(path=path), self.assertRaises(ValueError):
+                self.read(path=path)
+
+    def test_present_but_unrelated_commit_is_refused(self):
+        self.git("checkout", "--orphan", "unrelated")
+        self.commit()
+        with self.assertRaisesRegex(ValueError, "ancestor unavailable"):
+            self.read()
+
+    def test_shallow_history_is_a_failure_instead_of_current_source_fallback(self):
+        with tempfile.TemporaryDirectory() as folder:
+            checkout = Path(folder) / "shallow"
+            subprocess.run(["git", "clone", "--depth=1", self.root.as_uri(), str(checkout)],
+                           check=True, capture_output=True)
+            with self.assertRaisesRegex(ValueError, "full Git history"):
+                read_historical_source(checkout, "tools/fixture.py", self.expected, self.revision)
+
+    def test_receipt_drift_cannot_be_excused_by_a_historical_copy(self):
+        expected = hashlib.sha256(self.receipt.read_bytes()).hexdigest()
+        self.receipt.write_text('{"historical": false}\n')
+        with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):
+            PublicReceiptTests().check_files(self.root, {"conductor/verification/receipt.json": expected})
 
 
 class ContinuationRegistryTests(unittest.TestCase):
@@ -76,16 +184,23 @@ class ContinuationRegistryTests(unittest.TestCase):
 
 
 class PublicReceiptTests(unittest.TestCase):
-    """Bind technical reviews to the actual checked code without fetching data."""
+    """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
     def check_files(self, base, bindings):
         self.assertTrue(bindings)
         for name, expected in bindings.items():
             with self.subTest(file=name):
                 path = base / name
-                self.assertTrue(path.is_file() and not path.is_symlink())
                 self.assertTrue(path.resolve().is_relative_to(base.resolve()))
-                self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), expected)
+                relative = path.relative_to(BASE.parent).as_posix()
+                if relative.startswith(SOURCE_PREFIXES) or relative in SOURCE_CONFIGS:
+                    raw = read_historical_source(BASE.parent, relative, expected)
+                else:
+                    # Receipts, protocols and other immutable evidence are still
+                    # checked in this checkout. History cannot excuse their drift.
+                    self.assertTrue(path.is_file() and not path.is_symlink())
+                    raw = path.read_bytes()
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), expected)
 
     def test_reviewed_public_replays_match_by_edition(self):
         folder = BASE / "verification/followup-20261219"
@@ -331,7 +446,7 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertEqual(record["asset_sha256"], observed["sha256"])
             self.assertIs(record["analytical_admission"], False)
 
-    def test_use_current_verifiers_with_the_original_release_receipts(self):
+    def test_recorded_verifiers_match_the_original_release_receipts(self):
         ledger = json.loads((BASE / "verification/continuation-20261219/evidence-review.json").read_bytes())
         self.assertEqual(set(ledger["tracks"]), {"TRACK-08", "TRACK-09", "TRACK-11"})
         for track, receipt in ledger["tracks"].items():
@@ -761,11 +876,12 @@ class PublicReceiptTests(unittest.TestCase):
         current_files[".typos.toml"] = spelling["after_sha256"]
         self.check_files(BASE.parent, current_files)
         for filename, count in expected_pins.items():
-            raw = (BASE.parent / filename).read_bytes()
+            raw = read_historical_source(BASE.parent, filename, current_files[filename])
             self.assertEqual(raw.count(pin.encode()), count)
             restored = raw.replace(pin.encode(), product["revision"].encode())
             self.assertEqual(hashlib.sha256(restored).hexdigest(), previous[filename])
-        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+        manifest = ".github/repository-standards.json"
+        setup = json.loads(read_historical_source(BASE.parent, manifest, current_files[manifest]))
         self.assertEqual(pin, setup["upstream"]["revision"])
         source, = [r for r in json.loads((BASE / "sources.json").read_bytes())["sources"]
                    if r["id"] == "REPOSITORY_STANDARDS_PINNED"]
@@ -782,7 +898,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(product["deployed"] or result["controller_activated"])
         totals = Counter()
         for file, stats in client["direct_jobs_and_uploads"].items():
-            raw = (BASE.parent / file).read_text()
+            raw = read_historical_source(BASE.parent, file, current_files[file]).decode("utf-8")
             self.assertEqual(raw.count("!= (3, 15, 1)"), stats["jobs_with_verified_python"])
             self.assertEqual(raw.count("uses: actions/upload-artifact@" + client["uploader_revision"]),
                              stats["pinned_node24_uploads"])
@@ -791,7 +907,7 @@ class PublicReceiptTests(unittest.TestCase):
         bindings = client["generated_callers"]["normalised_sha256"]
         self.assertEqual(bindings, setup["maintenance_profile"]["template_sha256"])
         for name, digest in bindings.items():
-            raw = (BASE.parent / name).read_bytes()
+            raw = read_historical_source(BASE.parent, name, current_files[name])
             self.assertIn(pin.encode(), raw)
             self.assertEqual(hashlib.sha256(raw).hexdigest(), current["consumer"]["rendered_sha256"][name])
             normalised = raw.replace(pin.encode(), b"__PIN__")
