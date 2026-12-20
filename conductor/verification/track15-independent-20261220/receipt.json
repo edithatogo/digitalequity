@@ -1,0 +1,449 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "track": "TRACK-15",
+  "generated_at": "2026-12-20T12:04:57.534711+00:00",
+  "status": "in_progress",
+  "archive_authorised_by_acceptance": false,
+  "shared_integration_performed": false,
+  "controller_activated": false,
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "source_acquisition": false,
+  "scope": "Independent source audit, existing native evidence verification, narrow CI correction and exact receiving handoff; no replacement integrator or framework",
+  "observed_references": {
+    "observed_at": "2026-12-20 11:52:48 UTC",
+    "consumer": {
+      "ref": "refs/heads/main",
+      "node_id": "REF_kwDOWTwZbK9yZWZzL2hlYWRzL21haW4",
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/git/refs/heads/main",
+      "object": {
+        "sha": "221369dba5d91396bc1950e50d7378754b9dec5f",
+        "type": "commit",
+        "url": "https://api.github.com/repos/edithatogo/digitalequity/git/commits/221369dba5d91396bc1950e50d7378754b9dec5f"
+      }
+    },
+    "receiver": {
+      "number": 67,
+      "url": "https://github.com/edithatogo/digitalequity/pull/67",
+      "head": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "base": "221369dba5d91396bc1950e50d7378754b9dec5f",
+      "state": "open",
+      "updated_at": "2026-12-20T11:44:20Z",
+      "github_test_merge_sha": "35e1a89b041757526c914a4135a55d6198a7c636",
+      "merged": false,
+      "merge_commit_kind": "provisional_pull_request_test_merge_not_received_merge"
+    },
+    "producer": {
+      "ref": "refs/heads/main",
+      "node_id": "REF_kwDOTo_Doa9yZWZzL2hlYWRzL21haW4",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/git/refs/heads/main",
+      "object": {
+        "sha": "52bbf40fb5fd6e00df5a60e9187c84686060342e",
+        "type": "commit",
+        "url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/52bbf40fb5fd6e00df5a60e9187c84686060342e"
+      }
+    },
+    "ci": {
+      "total_count": 4,
+      "runs": [
+        {
+          "id": 50620719250,
+          "name": "Standards automation",
+          "status": "queued",
+          "conclusion": null,
+          "event": "pull_request",
+          "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+          "head_branch": "codex/track15-ci-routing-20261220",
+          "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620719250",
+          "updated_at": "2026-12-20T11:44:06Z"
+        },
+        {
+          "id": 50620718948,
+          "name": "Foundation and gap analysis contracts",
+          "status": "queued",
+          "conclusion": null,
+          "event": "pull_request",
+          "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+          "head_branch": "codex/track15-ci-routing-20261220",
+          "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620718948",
+          "updated_at": "2026-12-20T11:44:06Z"
+        },
+        {
+          "id": 50620719310,
+          "name": "Repository maintenance",
+          "status": "queued",
+          "conclusion": null,
+          "event": "pull_request",
+          "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+          "head_branch": "codex/track15-ci-routing-20261220",
+          "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620719310",
+          "updated_at": "2026-12-20T11:44:06Z"
+        },
+        {
+          "id": 50620718969,
+          "name": "Outcome estimator numerical qualification",
+          "status": "queued",
+          "conclusion": null,
+          "event": "pull_request",
+          "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+          "head_branch": "codex/track15-ci-routing-20261220",
+          "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620718969",
+          "updated_at": "2026-12-20T11:44:06Z"
+        }
+      ]
+    },
+    "schedules": {
+      "total_count": 1,
+      "runs": [
+        {
+          "id": 50608365593,
+          "name": "Merge conflict reconciliation",
+          "status": "completed",
+          "conclusion": "cancelled",
+          "event": "schedule",
+          "head_sha": "221369dba5d91396bc1950e50d7378754b9dec5f",
+          "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50608365593",
+          "updated_at": "2026-12-20T09:53:26Z"
+        }
+      ]
+    }
+  },
+  "identities": {
+    "consumer_main": "221369dba5d91396bc1950e50d7378754b9dec5f",
+    "receiver_head": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "compiled_source_tree": "a0ad1fa8ebb8ced5ca88ef39a59e4b39e255b20a",
+    "verifier_contribution": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9",
+    "ci_contribution": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+    "ci_tree": "143c61f8abffb5499ff55481cd989642382a93e7",
+    "consumer_producer_pin": "cde1264b18dcac210b2325ede9e5531349e01285",
+    "observed_producer_tip": "52bbf40fb5fd6e00df5a60e9187c84686060342e"
+  },
+  "native": {
+    "run_id": 50601351417,
+    "attempt": 1,
+    "event": "workflow_dispatch",
+    "conclusion": "success",
+    "completed_at": "2026-12-20T11:36:53Z",
+    "source_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+    "build_receipt_sha256": "b197f0cb441c20fbb2b5e182b14f4418996a3ad03f5a32610e2d972cf3ccfda3",
+    "payload_files": 139,
+    "plan_steps": 26,
+    "native_execution_steps": 25,
+    "fixture_preparation_steps": 1,
+    "profiles": [
+      {
+        "profile": "routing",
+        "artifact_id": 17360676437,
+        "artifact_sha256": "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+        "artifact_bytes": 16306,
+        "payloads": 9,
+        "steps": 1,
+        "receipt_sha256": "3bf098726396b4f95ef9375b36b725cdf0b13f4442a717e46b63df19de3c6645",
+        "status": "verified"
+      },
+      {
+        "profile": "connectivity",
+        "artifact_id": 17359864352,
+        "artifact_sha256": "dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+        "artifact_bytes": 27485,
+        "payloads": 17,
+        "steps": 3,
+        "receipt_sha256": "4cfb62b2858345039ef150822815d0dc59ea788e0bc3df448f4b9c86d6554a54",
+        "status": "verified"
+      },
+      {
+        "profile": "care",
+        "artifact_id": 17362002214,
+        "artifact_sha256": "5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+        "artifact_bytes": 32870,
+        "payloads": 25,
+        "steps": 5,
+        "receipt_sha256": "abcde1ff5aac2138aebea7a0da784b2f94554d5b91ea0da13bd957dd2f886397",
+        "status": "verified"
+      },
+      {
+        "profile": "corridor",
+        "artifact_id": 17362167220,
+        "artifact_sha256": "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+        "artifact_bytes": 31323,
+        "payloads": 21,
+        "steps": 4,
+        "receipt_sha256": "46391cfdf061309a01e7df317b4fc85b71fd0170aff38ea7c859c29d7ece88c7",
+        "status": "verified"
+      },
+      {
+        "profile": "disaster",
+        "artifact_id": 17362963353,
+        "artifact_sha256": "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+        "artifact_bytes": 34205,
+        "payloads": 21,
+        "steps": 4,
+        "receipt_sha256": "5a4459673c8ec1a27c298be2dbf3872e1ff70733fed949a6afe29047ce46c33f",
+        "status": "verified"
+      },
+      {
+        "profile": "indoor",
+        "artifact_id": 17363266791,
+        "artifact_sha256": "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+        "artifact_bytes": 44873,
+        "payloads": 25,
+        "steps": 5,
+        "receipt_sha256": "c4f2d846935548cf8f785359ce880ac9cfc089f04da4df54b9f65d24b6ffbf53",
+        "status": "verified"
+      },
+      {
+        "profile": "outcomes",
+        "artifact_id": 17362764184,
+        "artifact_sha256": "8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+        "artifact_bytes": 28065,
+        "payloads": 21,
+        "steps": 4,
+        "receipt_sha256": "d02897bf2858bc081af5ecb61a675512fd077f0199ba3ddb3936568eabd29e3d",
+        "status": "verified"
+      }
+    ],
+    "independent_review_sha256": "5af358b1079b658794130cb1d57028fb34cc8b5b188c6c1697a6e12837267a35",
+    "verifier_test_methods": 31,
+    "verifier_test_skips": 0,
+    "local_native_producers_rerun": false,
+    "native_verifier_receipt_flags_preserved": true,
+    "independent_build_attestation": false,
+    "separate_build_verification_members": 32,
+    "platform_refusals": [
+      "macos",
+      "windows"
+    ],
+    "source_classification": "bounded synthetic qualification"
+  },
+  "ci": {
+    "pull_request": 73,
+    "url": "https://github.com/edithatogo/digitalequity/pull/73",
+    "draft": true,
+    "commit": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+    "files": [
+      ".github/workflows/contracts.yml",
+      ".github/workflows/outcomes-estimator.yml"
+    ],
+    "added_lines": 4,
+    "deleted_lines": 0,
+    "python": "3.15.1",
+    "existing_unit_tests": 130,
+    "skipped_tests": 0,
+    "expected_failures": 0,
+    "route_checks_passed": 20,
+    "baseline_route_failures": 8,
+    "automation_check_records_passed": 9,
+    "independent_review_sha256": "b82e5c3af1dd4efbf7d3d4586b96ea1c09145933bf885d2cbc11ec0e3e0434c9",
+    "automation_receipt_sha256": "a5936fc0fba489f63900c135c501526bdb5441cf9117c295a8e4bef6829cd61b",
+    "hosted_required_checks_passed": false,
+    "operating_boundary": "Main and all tag pushes, PRs, merge groups and manual dispatch remain; branch-only pushes without an open PR no longer run these two workflows automatically.",
+    "audit_scope": {
+      "rust_source_files_under_src_reviewed": 42,
+      "whole_tree_rust_inventory": 43,
+      "root_build_rs_outside_original_source_read_batch": true,
+      "python_tools": 99,
+      "top_level_python_functions": 862,
+      "workflows": 8,
+      "direct_cargo_dependencies_with_actual_uses": 15
+    }
+  },
+  "full_maintenance": {
+    "last_full_run": 50594617061,
+    "last_full_source": "d550f352435fca5fd7614a823660be37f7aa496b",
+    "last_full_conclusion": "failure",
+    "gitleaks": {
+      "detected": 40,
+      "reviewed": 4,
+      "blocking": 36
+    },
+    "presidio": {
+      "selected": 1079,
+      "scanned": 1071,
+      "blocking": 4,
+      "advisory": 179,
+      "reviewed": 0,
+      "coverage_complete": false,
+      "skipped_binary": 6,
+      "skipped_submodule": 1,
+      "skipped_symlink": 1
+    },
+    "received_producer_exact_reviews": "PR632 adds36 exact nonsecret historical records; four coordinate changes remain existing integrator-owned handoff",
+    "last_pr_range_run": 50600769877,
+    "pr_range_privacy": {
+      "selected": 31,
+      "scanned": 31,
+      "blocking": 0,
+      "advisory": 7,
+      "skipped": 0
+    },
+    "pr_scope_not_full_maintenance": true,
+    "coverage_percentage_claimed": true,
+    "mutation_scope": "three verification-harness invariants, not application-wide mutation qualification",
+    "coverage_scope": "retained historical Rust LCOV, not Codecov reconciliation or Python/native-runtime coverage",
+    "coverage_native_summary": {
+      "lines_hit": 9921,
+      "lines_found": 29797,
+      "percent": 33.295298184380975
+    },
+    "coverage_explicit_line_states": {
+      "lines_hit": 9803,
+      "lines_found": 29255,
+      "missed": 19452,
+      "percent": 33.5088019142027
+    },
+    "coverage_functions": {
+      "hit": 932,
+      "found": 2340,
+      "percent": 39.82905982905983
+    },
+    "coverage_branches": {
+      "hit": 0,
+      "found": 0,
+      "coverage_available": false
+    },
+    "coverage_measured_files": 41,
+    "whole_tree_rust_files": 43,
+    "coverage_unmeasured_paths": [
+      "src/lib.rs",
+      "src/temporal_tests.rs"
+    ],
+    "zero_covered_measured_paths": [
+      "src/care_import.rs",
+      "src/corridor_import.rs",
+      "src/medallion/python.rs",
+      "src/offline.rs"
+    ],
+    "coverage_summary_discrepancy": {
+      "per_file_mismatches": 37,
+      "source_records": 41,
+      "duplicate_source_or_line_records": 0,
+      "parser_filters_accepted_line_records": false,
+      "native_summary_excess_total": 542,
+      "native_summary_excess_hits": 118,
+      "cause": "already present in the original artifact; exporter or measurement cause unestablished",
+      "action": "Producer owner investigates original LCOV generation; preserve both metrics and avoid consumer normalization workaround"
+    },
+    "mutation_measured": {
+      "mutations": 3,
+      "killed": 3,
+      "survived": 0,
+      "scope": "verification-harness invariants only"
+    },
+    "payload_review_sha256": "1c74e2c0fd47671d9bf06287cd46ecbd1043b48aa17d0dfec8faecb5e53e07c1",
+    "scope_reconciliation_sha256": "aff118f2fa6ce6bab31b4c796c6b88d796f79e574c655135fb38bb2043a68b1e",
+    "skipped_whole_jobs": 11,
+    "grype_step_skipped": true,
+    "codecov_reconciliation_performed": false
+  },
+  "controller": {
+    "enabled": false,
+    "charged_attempts": 1,
+    "repair_rounds": 0,
+    "original_checkpoint_available": false,
+    "original_process_log_available": false,
+    "original_failure": "CLI0.172.0-alpha.2 initialization failed with Read-only file system(os error30) before model execution",
+    "supported_actions": [
+      "plan",
+      "run",
+      "status"
+    ],
+    "missing_checkpoint_behavior": "persistent_state_missing",
+    "current_controller_blob": "94b1cadb61aa1c456162f3e0068567fb4b3dbc0d",
+    "current_documentation_blob": "e3ead166904b28c40b931e49f11a485901bb79eb",
+    "producer_recheck": "63bc3cb to52bbf40 changes only scripts/f02_apply_settings.py unused import; no recovery interface added"
+  },
+  "operating_requirements": [
+    {
+      "requirement": 1,
+      "name": "Cumulative repository-standards adoption",
+      "state": "receiving_owner_pending",
+      "owner": "existing PR67 integrator and shared producer owner",
+      "evidence": "consumer cde1264; observed producer52bbf40; no automatic adoption inferred",
+      "next_action": "Select the actually reviewed and received immutable producer; regenerate managed callers and verify complete receiving diff. Preserve historical editions."
+    },
+    {
+      "requirement": 2,
+      "name": "Native verifier integration",
+      "state": "independently_qualified_contribution_composition_pending",
+      "owner": "existing PR67 integrator",
+      "evidence": "ef9f31f;31 tests; seven real archive verifications; integration-reconciliation.json",
+      "next_action": "Receive all three contribution files, reserve paths, add the explicit automation test, rederive the actual tool census, and refresh current source bindings. At ef9f31f actual100 versus declared99, with exactly the new verifier missing and no existing hash mismatches."
+    },
+    {
+      "requirement": 3,
+      "name": "Seven Linux native profiles",
+      "state": "exact_source_execution_and_retained_evidence_verified",
+      "owner": "existing PR67 integrator for receiving applicability",
+      "evidence": "run50601351417 attempt1; seven profile archives;139payloads;26steps=25native+1preparation; independent review passed",
+      "next_action": "Retain exact source/binary/runtime/driver/log inventories. Requalify only when changed relevant inputs require it. macOS and Windows remain unsupported for native execution."
+    },
+    {
+      "requirement": 4,
+      "name": "Full maintenance qualification",
+      "state": "full_history_and_event_applicable_receiving_run_pending",
+      "owner": "existing producer review owners and PR67 integrator",
+      "evidence": "full run50594617061 failed; PR-range run50600769877 succeeded with event skips and bounded coverage/mutation scopes; actual LCOV33.2953% summary versus33.5088% explicitDA with37/41 per-file discrepancies; actual mutation3/3 harness invariants killed",
+      "next_action": "Compose received reviewed findings and source corrections, then execute actual full-history privacy/security, health, dependency, coverage and mutation checks on the receiving source. Keep legitimate findings and scanner failures visible. Investigate original producer LCOV summary/DA mismatch and retain actual coverage gaps; do not manufacture equality or expand mutation-scope claims."
+    },
+    {
+      "requirement": 5,
+      "name": "Medallion catalogue acceptance",
+      "state": "implementation_present_native_evidence_available_receiving_closeout_pending",
+      "owner": "existing medallion contributor and PR67 integrator",
+      "evidence": "existing Asset/FileRef/Parquet/source-rights/native manifest contracts and three explicit Python adapters; seven native profiles",
+      "next_action": "Bind accepted current profile evidence to PR6 and composed hosted receiving checks; preserve inventory1.0/1.1 and Python supplement boundaries. No new storage platform is justified."
+    },
+    {
+      "requirement": 6,
+      "name": "Natural maintenance schedules",
+      "state": "future_natural_events_pending",
+      "owner": "existing schedule acceptance and receiving agent",
+      "evidence": "original schedules due2026-12-21T05:23:00+10:00 and2026-12-21T05:47:00+10:00; only unrelated cancelled scheduled run observed",
+      "next_action": "Observe original schedule events, first attempts, exact sources, required job inventories and retained artifacts; manual dispatch cannot replace them."
+    },
+    {
+      "requirement": 7,
+      "name": "Conductor commissioning",
+      "state": "held_missing_authentic_checkpoint",
+      "owner": "existing commissioning owner",
+      "evidence": "one charged attempt;zero repair rounds;original checkpoint and process log lost;controller disabled;unchanged controller at producer52bbf40",
+      "next_action": "Recover an authentic original checkpoint if available and use the supported bound status inspection. No reset, synthetic reconstruction, replacement namespace, held execution or new permissions. Without authentic recovery and supported reconciliation, keep held."
+    },
+    {
+      "requirement": 8,
+      "name": "Ponytail redundancy audit",
+      "state": "narrow_correction_locally_passed_hosted_checks_pending",
+      "owner": "PR73 contributor and existing integrator",
+      "evidence": "788eb7f; four lines in two workflows;130 no-skip existing tests;20 source-routing checks;independent audit",
+      "next_action": "Receive the bounded correction after required hosted checks. Preserve distinct independent oracles, native boundaries, medallion wrapper and producer-owned validators."
+    },
+    {
+      "requirement": 9,
+      "name": "Distribution and reproducible builds",
+      "state": "schema1.2_package_replay_verified_independent_build_attestation_unestablished",
+      "owner": "existing distribution contributor and PR67 integrator",
+      "evidence": "separately logged build receipt b197f0cb...;all32 separate verification members match package;exact source/binary/lock/licence bindings",
+      "next_action": "Retain the demonstrated package replay and operating limits. Independently reproduced bit-identical builds and receiving-main qualification require their own evidence."
+    }
+  ],
+  "retention": {
+    "historical_receipts_rewritten": false,
+    "failed_and_interrupted_attempts_preserved": true,
+    "missing_temporary_native_receipts_reconstructed": false,
+    "durable_native_receipts_match_recorded_hashes": true,
+    "missing_controller_evidence_reconstructed": false,
+    "zero_byte_serialization_remnant": "native/independent-review-final.json retained in evidence bundle, not accepted as JSON verification"
+  },
+  "integrator_handoff": {
+    "owner": "existing Track15 integrator, PR67",
+    "merge_and_prune_owner_unchanged": true,
+    "verifier_composition_comment": "https://github.com/edithatogo/digitalequity/pull/67#issuecomment-7885328942",
+    "receipt_directory": "conductor/verification/track15-independent-20261220/",
+    "explicit_test_registration": "test(\"automation\", \"test_native_evidence_verification.py\")",
+    "tool_census_at_verifier_contribution": 100,
+    "declared_tool_census_at_verifier_contribution": 99,
+    "rederive_on_composed_source": true
+  }
+}

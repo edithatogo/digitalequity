@@ -1,0 +1,164 @@
+{
+  "binary_archive_sha256": "2a7cb09452c51d1b2a0eac5b4af2565acd03f10025b4d2772771b423398ef61e",
+  "binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+  "build_verification_members": 32,
+  "checks_completed": [
+    "All seven original archive digests and byte counts match independently read GitHub artifact metadata and upload logs.",
+    "Every one of 139 payload inventory entries matches original archived bytes, sizes and SHA256; no unlisted or missing payload.",
+    "Both qualification copies match; all 26 typed execution copies, stdout/stderr and driver receipt hashes agree.",
+    "All planned driver hashes and orchestrator hash match regular Git source blobs at the exact compiled commit.",
+    "All runtime JSON digests, tool hash/version inventories, PROJ database and spatial extension bindings agree; recorded environment is Linux x86_64 with kernel seccomp.",
+    "Seven durable verifier receipts match their previously recorded SHA256 values, aggregate content, source/binary identities and raw-archive results.",
+    "25 native execution steps and one indoor fixture_preparation_only step retain their distinct evidence classes and expected receipt status.",
+    "Binary archive matches provider anchor, build receipt matches independent build-log hash, and binary bytes match receipt and extracted copy.",
+    "Build source tree, clean-build flag, run/attempt, Cargo.lock, licence, verification receipt and manifest identities agree.",
+    "All 32 separately uploaded build-verification members are byte-identical to the qualified binary package verification members and recorded list.",
+    "Existing binary package verifier replay receipt and log agree on exact source, zero exit and anchored build receipt; no rebuild is claimed.",
+    "Both downloaded macOS/Windows archives match independent digests and retain three structured exit-1 refusal checks with native/scientific/publication flags false.",
+    "The retained verifier test log contains 31 successful test methods, an OK footer and no skipped methods; tests were not duplicated by this review."
+  ],
+  "execution_reference": {
+    "check_result": "All data checks passed before final receipt write failed with ENOSPC",
+    "session_id": 25620,
+    "successful_checks_rerun_for_serialization": false
+  },
+  "failed_attempts_preserved": [
+    "Initial execution failed before process creation during executor recovery.",
+    "First executed independent review failed when a temporary original replay receipt was absent; independent-review.json and log retained.",
+    "Second executed review completed every data check; receipt write failed with ENOSPC; successful check outputs recorded in session25620."
+  ],
+  "findings": [],
+  "fixture_preparation_only_steps": 1,
+  "independently_logged_build_receipt_sha256": "b197f0cb441c20fbb2b5e182b14f4418996a3ad03f5a32610e2d972cf3ccfda3",
+  "limitations": [
+    "The first original temporary replay path /tmp/digitalequity-track15-routing-replay3/verification.json disappeared after executor recovery. Retained copies were verified against recorded hashes and original archives; missing temporary originals were not reconstructed.",
+    "This is retained evidence integrity and claim review, not new native execution, independent two-build reproducibility attestation, receiving-main qualification or shared integration."
+  ],
+  "native_execution_steps": 25,
+  "native_runtime_reexecuted": false,
+  "platforms": [
+    {
+      "archive_sha256": "4ccc4e9a2ad8ceb0481ab35c894b2cedc4a13c96101a440c9dffe54a8112b2c7",
+      "artifact_id": 17356868375,
+      "native_runtime_qualified": false,
+      "operating_system": "Darwin",
+      "refusal_checks": 3
+    },
+    {
+      "archive_sha256": "7eebf3165f2edafce54e6abb972d321ec60f3145b0b20a90ae9b5db1c83b8fe2",
+      "artifact_id": 17357326893,
+      "native_runtime_qualified": false,
+      "operating_system": "Windows",
+      "refusal_checks": 3
+    }
+  ],
+  "profiles": [
+    {
+      "archive_sha256": "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+      "artifact_id": 17360676437,
+      "payload_files": 9,
+      "profile": "routing",
+      "retained_receipt_sha256": "3bf098726396b4f95ef9375b36b725cdf0b13f4442a717e46b63df19de3c6645",
+      "status": "independently_verified",
+      "steps": 1
+    },
+    {
+      "archive_sha256": "dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+      "artifact_id": 17359864352,
+      "payload_files": 17,
+      "profile": "connectivity",
+      "retained_receipt_sha256": "4cfb62b2858345039ef150822815d0dc59ea788e0bc3df448f4b9c86d6554a54",
+      "status": "independently_verified",
+      "steps": 3
+    },
+    {
+      "archive_sha256": "5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+      "artifact_id": 17362002214,
+      "payload_files": 25,
+      "profile": "care",
+      "retained_receipt_sha256": "abcde1ff5aac2138aebea7a0da784b2f94554d5b91ea0da13bd957dd2f886397",
+      "status": "independently_verified",
+      "steps": 5
+    },
+    {
+      "archive_sha256": "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+      "artifact_id": 17362167220,
+      "payload_files": 21,
+      "profile": "corridor",
+      "retained_receipt_sha256": "46391cfdf061309a01e7df317b4fc85b71fd0170aff38ea7c859c29d7ece88c7",
+      "status": "independently_verified",
+      "steps": 4
+    },
+    {
+      "archive_sha256": "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+      "artifact_id": 17362963353,
+      "payload_files": 21,
+      "profile": "disaster",
+      "retained_receipt_sha256": "5a4459673c8ec1a27c298be2dbf3872e1ff70733fed949a6afe29047ce46c33f",
+      "status": "independently_verified",
+      "steps": 4
+    },
+    {
+      "archive_sha256": "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+      "artifact_id": 17363266791,
+      "payload_files": 25,
+      "profile": "indoor",
+      "retained_receipt_sha256": "c4f2d846935548cf8f785359ce880ac9cfc089f04da4df54b9f65d24b6ffbf53",
+      "status": "independently_verified",
+      "steps": 5
+    },
+    {
+      "archive_sha256": "8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+      "artifact_id": 17362764184,
+      "payload_files": 21,
+      "profile": "outcomes",
+      "retained_receipt_sha256": "d02897bf2858bc081af5ecb61a675512fd077f0199ba3ddb3936568eabd29e3d",
+      "status": "independently_verified",
+      "steps": 4
+    }
+  ],
+  "publication_authorised": false,
+  "receipt_written_at": "2026-12-20T11:53:39.617978+00:00",
+  "retained_inputs": {
+    "binary-package-replay.json": "95293f10ee189ea6c1064b23ee5e85c785b9a4cc3fc4482264bfb24cee327746",
+    "binary-package-replay.log": "809dec6bc9f00539fef4c794d5fbea09efab636ea42e8d1bf16a4847e75da020",
+    "independent-review.json": "6b0e1e41ff3156c719fa45074421fbc89ac7c08f969cb44ec9b03df7451ef337",
+    "platform-boundaries.json": "361a741a365088563c710c3bd8768716a8ad39e3d2f7182315e93f4c2cf1e871",
+    "profile-verifications-final.json": "92e459714892fee74e4f766438b10e75e2fcbb779ad2d94825b9f75aae01ff9e",
+    "verifier-tests-attempt2.log": "3b3ab176343f244ce67d56a8fd2858ec350cb2dc7e918f0e66e5bf0fd28927ed"
+  },
+  "reviewer": "producer_native_review independent agent",
+  "schema_version": 1,
+  "scientific_admission_granted": false,
+  "scope": "Independent data and claim review of original downloaded archives and retained verification receipt copies; no native producer rerun",
+  "serialization_followthrough": {
+    "preserved": true,
+    "prior_final_bytes": 0,
+    "prior_final_path": "/workspace/scratch/b80b9a4e4d02/evidence/native/independent-review-final.json",
+    "prior_final_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "prior_final_status": "incomplete_serialization",
+    "retry_result": "New unique receipt retained without replacing earlier evidence."
+  },
+  "shared_integration_performed": false,
+  "source_acquisition": false,
+  "source_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "source_tree": "a0ad1fa8ebb8ced5ca88ef39a59e4b39e255b20a",
+  "source_worktrees_observed_clean_before_review": [
+    "compiled-source at 21f34b3830e0fb3a25372481c75803498001fee4",
+    "verifier-source at ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9",
+    "digitalequity at 21f34b3830e0fb3a25372481c75803498001fee4"
+  ],
+  "status": "passed",
+  "total_payload_files": 139,
+  "total_plan_steps": 26,
+  "verifier_commit": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9",
+  "verifier_test_methods": 31,
+  "verifier_test_skips": 0,
+  "workflow": {
+    "attempt": 1,
+    "conclusion": "success",
+    "event": "workflow_dispatch",
+    "provider_completed_at": "2026-12-20T11:36:53Z",
+    "run_id": 50601351417
+  }
+}

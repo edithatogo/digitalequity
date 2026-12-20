@@ -1,0 +1,176 @@
+{
+  "stage": "after",
+  "base_revision": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "observed_revision": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+  "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+  "parser": "tests/test_workflow_contracts.py:WorkflowLoader",
+  "yaml_version": "6.0.3",
+  "status": "passed",
+  "checks": 20,
+  "failures": 0,
+  "files": [
+    {
+      "path": ".github/workflows/contracts.yml",
+      "before_sha256": "4117fe3b0abcffe3f4e7fdc6033316c53f108a901e6c59fd152ae222a0f459d5",
+      "candidate_sha256": "2d7b2c2f8262ddba75d80d0249b3708ef13cb9646bff539a983f82701d27dc43",
+      "before_blob": "0c37919d904d95f18faf4350a75d2e1dfb4c99d3"
+    },
+    {
+      "path": ".github/workflows/outcomes-estimator.yml",
+      "before_sha256": "567cd3538151f360246cc573fad8bca19921003d13d167318d1c90a412b2cf68",
+      "candidate_sha256": "794cfd98ca4a67f8b50a9fba2563e25228b9337a380eab57f3308d0e4be40b5e",
+      "before_blob": "eb895446da2fc8f46440bbcd73f816a78056073a"
+    }
+  ],
+  "results": [
+    {
+      "workflow": "contracts",
+      "check": "explicit_branch_and_tag_filters",
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "push",
+      "ref": "refs/heads/main",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "push",
+      "ref": "refs/heads/codex/example",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "push",
+      "ref": "refs/heads/main-copy",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "push",
+      "ref": "refs/tags/v0.1.0",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "push",
+      "ref": "refs/tags/release/v0.1.0",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "pull_request",
+      "ref": "refs/pull/1/merge",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "merge_group",
+      "ref": "refs/heads/gh-readonly-queue/main/example",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "event": "workflow_dispatch",
+      "ref": "refs/heads/codex/example",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "contracts",
+      "check": "all_other_bytes_unchanged",
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "check": "explicit_branch_and_tag_filters",
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "push",
+      "ref": "refs/heads/main",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "push",
+      "ref": "refs/heads/codex/example",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "push",
+      "ref": "refs/heads/main-copy",
+      "expected": false,
+      "observed": false,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "push",
+      "ref": "refs/tags/v0.1.0",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "push",
+      "ref": "refs/tags/release/v0.1.0",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "pull_request",
+      "ref": "refs/pull/1/merge",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "merge_group",
+      "ref": "refs/heads/gh-readonly-queue/main/example",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "event": "workflow_dispatch",
+      "ref": "refs/heads/codex/example",
+      "expected": true,
+      "observed": true,
+      "pass": true
+    },
+    {
+      "workflow": "outcomes-estimator",
+      "check": "all_other_bytes_unchanged",
+      "pass": true
+    }
+  ],
+  "scope": "Parsed source event selection and exact four-line diff; hosted execution remains separate"
+}

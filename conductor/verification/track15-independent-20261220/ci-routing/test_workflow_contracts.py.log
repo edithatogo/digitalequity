@@ -1,0 +1,17 @@
+test_continuation_plan_includes_each_required_suite_once (test_workflow_contracts.ContinuationContractTests.test_continuation_plan_includes_each_required_suite_once) ... ok
+test_continuation_retains_history_for_offline_receipt_verification (test_workflow_contracts.ContinuationContractTests.test_continuation_retains_history_for_offline_receipt_verification) ... ok
+test_maintenance_runs_one_continuation_command (test_workflow_contracts.ContinuationContractTests.test_maintenance_runs_one_continuation_command) ... ok
+test_cycle_is_scoped_to_the_reviewed_maintenance_package (test_workflow_contracts.MaintenanceProfileTests.test_cycle_is_scoped_to_the_reviewed_maintenance_package) ... ok
+test_direct_python_jobs_verify_the_selected_patch_before_use (test_workflow_contracts.MaintenanceProfileTests.test_direct_python_jobs_verify_the_selected_patch_before_use) ... ok
+test_every_workflow_has_unique_mapping_keys (test_workflow_contracts.MaintenanceProfileTests.test_every_workflow_has_unique_mapping_keys) ... ok
+test_intake_collects_artifacts_but_never_runs_python_after_a_failed_probe (test_workflow_contracts.MaintenanceProfileTests.test_intake_collects_artifacts_but_never_runs_python_after_a_failed_probe) ... ok
+test_issue_and_retry_jobs_only_run_pinned_standards (test_workflow_contracts.MaintenanceProfileTests.test_issue_and_retry_jobs_only_run_pinned_standards) ... ok
+test_managed_pins_require_review_in_renovate (test_workflow_contracts.MaintenanceProfileTests.test_managed_pins_require_review_in_renovate) ... ok
+test_only_measurement_artifact_reaches_oidc_job (test_workflow_contracts.MaintenanceProfileTests.test_only_measurement_artifact_reaches_oidc_job) ... ok
+test_retained_evidence_uses_the_qualified_node24_uploader (test_workflow_contracts.MaintenanceProfileTests.test_retained_evidence_uses_the_qualified_node24_uploader) ... ok
+test_work_package_evidence_and_shared_paths_are_unambiguous (test_workflow_contracts.MaintenanceProfileTests.test_work_package_evidence_and_shared_paths_are_unambiguous) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 26.720s
+
+OK

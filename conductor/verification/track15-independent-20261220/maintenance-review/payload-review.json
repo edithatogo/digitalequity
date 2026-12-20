@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-20T12:00:20.137352+00:00",
+  "run_id": 50600769877,
+  "event": "pull_request",
+  "run_attempt": 1,
+  "metadata_head_revision": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "actual_checkout_revision": "35e1a89b041757526c914a4135a55d6198a7c636",
+  "content_equivalent_tree": "a0ad1fa8ebb8ced5ca88ef39a59e4b39e255b20a",
+  "source_bounds_revision": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "scope": "Historical retained Rust LCOV and three verification-harness mutation invariants only; no tests or CI executed during inspection.",
+  "coverage": {
+    "status": "parsed",
+    "artifact_id": 17360476842,
+    "artifact_sha256": "beb704edfa2cdce5f703b673bc5a6b02aba4cf268f4e4fd9d7a0d16f6441b3b4",
+    "lcov_sha256": "62a331e86947ca9466139d077b484fd2ade3be3c4c8101460bd160c674c66811",
+    "existing_parser": "tools/coverage_reconciliation.py:read_artifact/source_bounds/native_states",
+    "parser_sha256": "aaf98e9417c49b5eb097d2111058b627978545c7a8102e9bb4ef6ca3b87f5c0c",
+    "measured_files": 41,
+    "tracked_rust_files": 43,
+    "unmeasured_rust_files": [
+      "src/lib.rs",
+      "src/temporal_tests.rs"
+    ],
+    "lines": 29255,
+    "hits": 9803,
+    "misses": 19452,
+    "line_percent": 33.5088019142027,
+    "native_lf": 29797,
+    "native_lh": 9921,
+    "native_line_percent": 33.295298184380975,
+    "native_function_and_branch_totals": {
+      "FNF": 2340,
+      "FNH": 932,
+      "BRF": 0,
+      "BRH": 0
+    },
+    "function_percent": 39.82905982905983,
+    "branch_percent": null,
+    "line_summary_matches_explicit_states": false,
+    "per_file": [
+      {
+        "path": "build.rs",
+        "lines": 44,
+        "hits": 43,
+        "misses": 1,
+        "line_percent": 97.72727272727273,
+        "source_blob": "22c3551056519029724c3c44e835fbcc071cf169"
+      },
+      {
+        "path": "src/care_access.rs",
+        "lines": 1033,
+        "hits": 199,
+        "misses": 834,
+        "line_percent": 19.26427879961278,
+        "source_blob": "6e1e61eaf91f601cba7fe4c52693ac36b6261235"
+      },
+      {
+        "path": "src/care_import.rs",
+        "lines": 626,
+        "hits": 0,
+        "misses": 626,
+        "line_percent": 0.0,
+        "source_blob": "51c2349c78fdcc11396e8d2db5cff1de29e7431b"
+      },
+      {
+        "path": "src/care_origins.rs",
+        "lines": 143,
+        "hits": 49,
+        "misses": 94,
+        "line_percent": 34.26573426573427,
+        "source_blob": "bcb172cab42d5f52494eda72494a0dd617f15fcb"
+      },
+      {
+        "path": "src/care_report.rs",
+        "lines": 759,
+        "hits": 295,
+        "misses": 464,
+        "line_percent": 38.866930171278,
+        "source_blob": "009c26a0db513ee3ff6e86640ee38ace6f341a83"
+      },
+      {
+        "path": "src/classification.rs",
+        "lines": 225,
+        "hits": 87,
+        "misses": 138,
+        "line_percent": 38.666666666666664,
+        "source_blob": "a70ff0118cba9256be0370cba195704a809575c8"
+      },
+      {
+        "path": "src/connectivity_compare.rs",
+        "lines": 1144,
+        "hits": 74,
+        "misses": 1070,
+        "line_percent": 6.468531468531468,
+        "source_blob": "7778f4f8533d40befbeac4f9b57a21c3a36e498b"
+      },
+      {
+        "path": "src/connectivity_import.rs",
+        "lines": 412,
+        "hits": 34,
+        "misses": 378,
+        "line_percent": 8.25242718446602,
+        "source_blob": "7b8519667eb11076d2bde539ee5954594a763d8a"
+      },
+      {
+        "path": "src/connectivity_report.rs",
+        "lines": 696,
+        "hits": 251,
+        "misses": 445,
+        "line_percent": 36.0632183908046,
+        "source_blob": "90c1f8df8b5f2aa951f8182e6155f65dd9540a41"
+      },
+      {
+        "path": "src/contracts.rs",
+        "lines": 1318,
+        "hits": 1224,
+        "misses": 94,
+        "line_percent": 92.86798179059181,
+        "source_blob": "084f62080961182414b6223ce5322f78f177e7a5"
+      },
+      {
+        "path": "src/corridor_analysis.rs",
+        "lines": 1152,
+        "hits": 50,
+        "misses": 1102,
+        "line_percent": 4.340277777777778,
+        "source_blob": "ff5be6c48f84e1db4cbcc54a614d28354ea09ff8"
+      },
+      {
+        "path": "src/corridor_contracts.rs",
+        "lines": 556,
+        "hits": 449,
+        "misses": 107,
+        "line_percent": 80.75539568345324,
+        "source_blob": "5c0b1bb9da9293ee5f5f390828cc9b864dbc585a"
+      },
+      {
+        "path": "src/corridor_import.rs",
+        "lines": 492,
+        "hits": 0,
+        "misses": 492,
+        "line_percent": 0.0,
+        "source_blob": "62b02e075601963ad64ce233be2d1f27cb1f1ec8"
+      },
+      {
+        "path": "src/corridor_report.rs",
+        "lines": 1018,
+        "hits": 171,
+        "misses": 847,
+        "line_percent": 16.797642436149314,
+        "source_blob": "79ba3caeb84fde3ae1d85c525cca447db20f8a6d"
+      },
+      {
+        "path": "src/covariates.rs",
+        "lines": 686,
+        "hits": 133,
+        "misses": 553,
+        "line_percent": 19.387755102040817,
+        "source_blob": "e8c2bacbf0981d5e03e110cea5ad1cee13820e63"
+      },
+      {
+        "path": "src/coverage.rs",
+        "lines": 401,
+        "hits": 40,
+        "misses": 361,
+        "line_percent": 9.975062344139651,
+        "source_blob": "d0541e8446409c34d5383623e3ed7ab56f1bb585"
+      },
+      {
+        "path": "src/disaster_analysis.rs",
+        "lines": 1650,
+        "hits": 71,
+        "misses": 1579,
+        "line_percent": 4.303030303030303,
+        "source_blob": "b12e27d2964299107a352ed2e39524db804c7850"
+      },
+      {
+        "path": "src/disaster_contracts.rs",
+        "lines": 700,
+        "hits": 651,
+        "misses": 49,
+        "line_percent": 93.0,
+        "source_blob": "a9f55c3126c3b6bee08d77fa7fa12c0a0eff3dd8"
+      },
+      {
+        "path": "src/disaster_report.rs",
+        "lines": 1331,
+        "hits": 693,
+        "misses": 638,
+        "line_percent": 52.06611570247934,
+        "source_blob": "6ce1ad681249fb2b1add28d49b77acbc43f129f1"
+      },
+      {
+        "path": "src/geography.rs",
+        "lines": 417,
+        "hits": 115,
+        "misses": 302,
+        "line_percent": 27.577937649880095,
+        "source_blob": "275fc6483eeb3481e1d65494aab193db7acf9855"
+      },
+      {
+        "path": "src/hazard_import.rs",
+        "lines": 559,
+        "hits": 90,
+        "misses": 469,
+        "line_percent": 16.100178890876567,
+        "source_blob": "d43e77ee854301a1db9e88212304330aee5ce097"
+      },
+      {
+        "path": "src/indoor_analysis.rs",
+        "lines": 1270,
+        "hits": 113,
+        "misses": 1157,
+        "line_percent": 8.89763779527559,
+        "source_blob": "4da5e8a3080734f1309825b561d03e3c5364bb0a"
+      },
+      {
+        "path": "src/indoor_contracts.rs",
+        "lines": 848,
+        "hits": 793,
+        "misses": 55,
+        "line_percent": 93.51415094339623,
+        "source_blob": "6c8cc8993c72ad5e1e37f1dbbe73e79e63d715cc"
+      },
+      {
+        "path": "src/indoor_import.rs",
+        "lines": 826,
+        "hits": 118,
+        "misses": 708,
+        "line_percent": 14.285714285714286,
+        "source_blob": "7ae1755fb85bf5515c7b269e30f49163658e40a0"
+      },
+      {
+        "path": "src/indoor_report.rs",
+        "lines": 781,
+        "hits": 160,
+        "misses": 621,
+        "line_percent": 20.486555697823302,
+        "source_blob": "7df17fadad9b9a918abfdbd4add82b0610b47bfd"
+      },
+      {
+        "path": "src/indoor_validate.rs",
+        "lines": 1381,
+        "hits": 144,
+        "misses": 1237,
+        "line_percent": 10.427226647356989,
+        "source_blob": "70564dc7b3519064a509ea8ec7ccdac649c703f5"
+      },
+      {
+        "path": "src/interventions.rs",
+        "lines": 342,
+        "hits": 137,
+        "misses": 205,
+        "line_percent": 40.058479532163744,
+        "source_blob": "7fda093209ee5128fe93255261923127918bb8f2"
+      },
+      {
+        "path": "src/main.rs",
+        "lines": 269,
+        "hits": 30,
+        "misses": 239,
+        "line_percent": 11.152416356877323,
+        "source_blob": "30d33f57d8a4b3b887f57f435a2f76f05b2f96a2"
+      },
+      {
+        "path": "src/medallion.rs",
+        "lines": 775,
+        "hits": 508,
+        "misses": 267,
+        "line_percent": 65.54838709677419,
+        "source_blob": "b644f9e8aa5572e2d324847b65f3d4ea3ed0c5f5"
+      },
+      {
+        "path": "src/medallion/python.rs",
+        "lines": 48,
+        "hits": 0,
+        "misses": 48,
+        "line_percent": 0.0,
+        "source_blob": "8c0519196719aecc9c2ecf4dce64a68314e72d1f"
+      },
+      {
+        "path": "src/medicare_import.rs",
+        "lines": 516,
+        "hits": 260,
+        "misses": 256,
+        "line_percent": 50.3875968992248,
+        "source_blob": "162585b81c63778ed30b2ee0fec7aa1e086f919f"
+      },
+      {
+        "path": "src/offline.rs",
+        "lines": 50,
+        "hits": 0,
+        "misses": 50,
+        "line_percent": 0.0,
+        "source_blob": "4470deb3f4f6be8fc326a55671240407bc3e0d0f"
+      },
+      {
+        "path": "src/outcomes_analysis.rs",
+        "lines": 1269,
+        "hits": 1003,
+        "misses": 266,
+        "line_percent": 79.03861308116628,
+        "source_blob": "a1ddb5d8f5033f6e3d3e53ffbdd1bba84c7d11c4"
+      },
+      {
+        "path": "src/outcomes_contracts.rs",
+        "lines": 602,
+        "hits": 446,
+        "misses": 156,
+        "line_percent": 74.08637873754152,
+        "source_blob": "cdb6aa80099be29e47f287dfb67e3865bbf4891b"
+      },
+      {
+        "path": "src/outcomes_import.rs",
+        "lines": 603,
+        "hits": 296,
+        "misses": 307,
+        "line_percent": 49.08789386401327,
+        "source_blob": "e1cf4cbcb44375216a37bb9e194991aff1aa19f0"
+      },
+      {
+        "path": "src/outcomes_panel.rs",
+        "lines": 882,
+        "hits": 259,
+        "misses": 623,
+        "line_percent": 29.365079365079364,
+        "source_blob": "97d9b3bb251cef0723d0f575e5c36b4e32b9d22a"
+      },
+      {
+        "path": "src/outcomes_report.rs",
+        "lines": 845,
+        "hits": 227,
+        "misses": 618,
+        "line_percent": 26.86390532544379,
+        "source_blob": "004d84b3ea92c2045cbfbdc55c2a979da5e9713f"
+      },
+      {
+        "path": "src/radio.rs",
+        "lines": 311,
+        "hits": 60,
+        "misses": 251,
+        "line_percent": 19.292604501607716,
+        "source_blob": "db5e12609a9036bfc368ac353672fc62b7607f7c"
+      },
+      {
+        "path": "src/route.rs",
+        "lines": 1040,
+        "hits": 172,
+        "misses": 868,
+        "line_percent": 16.53846153846154,
+        "source_blob": "0153657ff97a589f1a3d9d63e74038c6ffcc3e0f"
+      },
+      {
+        "path": "src/runtime.rs",
+        "lines": 1038,
+        "hits": 169,
+        "misses": 869,
+        "line_percent": 16.28131021194605,
+        "source_blob": "d920e61e615404d04e34eebaa872553dc6200022"
+      },
+      {
+        "path": "src/temporal.rs",
+        "lines": 197,
+        "hits": 189,
+        "misses": 8,
+        "line_percent": 95.93908629441624,
+        "source_blob": "dd47d9eb8572b692e9e9ab5ed680fceb82edcd9e"
+      }
+    ],
+    "codecov_reconciled": false,
+    "boundary": "Rust LCOV from this historical PR merge tree only; no Python/native-runtime/scientific coverage claim. Codecov job skipped."
+  },
+  "mutation": {
+    "status": "parsed",
+    "artifact_id": 17360317840,
+    "artifact_sha256": "e494d350fd05b0c70de3049d73fd95f7c9d981cfafe1796388eb1ed30f091c58",
+    "payload_sha256": "40b780e07bb8c18c936256922657e9e43afc94f8004eece24cea3c22c48383e8",
+    "results": {
+      "empty_and_ambiguous_plans_are_rejected": "killed",
+      "failed_prerequisite_blocks_dependents_and_independent_checks_continue": "killed",
+      "zero_exit_without_required_receipt_fails": "killed"
+    },
+    "cases": 3,
+    "killed": 3,
+    "survived": 0,
+    "other_results": {},
+    "producer_revision": "cde1264b18dcac210b2325ede9e5531349e01285",
+    "producer_script": "scripts/maintenance_mutation.py",
+    "producer_script_blob": "0884f6fe897d37105930df3755411f50368ffb43",
+    "scope": "Exactly three verification-harness invariants in tools/verify.py; not whole-repository or Rust/scientific-code mutation qualification."
+  },
+  "errors": [],
+  "status": "parsed",
+  "preserved_skips": {
+    "jobs": [
+      "conflicts",
+      "dependency-policy",
+      "universal-health",
+      "alint",
+      "community",
+      "conductor",
+      "intake",
+      "zizmor",
+      "opengrep",
+      "scorecard",
+      "codecov"
+    ],
+    "steps": [
+      {
+        "job": "lock-inventory",
+        "step": "grype-scan"
+      }
+    ]
+  },
+  "full_maintenance_acceptance": false
+}

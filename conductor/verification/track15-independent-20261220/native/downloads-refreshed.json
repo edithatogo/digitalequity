@@ -1,0 +1,44 @@
+[
+  {
+    "artifact_id": 17357332758,
+    "bytes": 9693117,
+    "sha256": "2a7cb09452c51d1b2a0eac5b4af2565acd03f10025b4d2772771b423398ef61e",
+    "status": "verified_download"
+  },
+  {
+    "artifact_id": 17357526617,
+    "bytes": 47263,
+    "sha256": "c299a5809ab8483029d9326bc755fdbda47d20e511a85d94760e5e008f3470c9",
+    "status": "verified_download"
+  },
+  {
+    "artifact_id": 17363266791,
+    "bytes": 44873,
+    "sha256": "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+    "status": "verified_download"
+  },
+  {
+    "artifact_id": 17362167220,
+    "bytes": 31323,
+    "sha256": "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+    "status": "verified_download"
+  },
+  {
+    "artifact_id": 17362002214,
+    "bytes": 32870,
+    "sha256": "5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+    "status": "verified_download"
+  },
+  {
+    "artifact_id": 17360676437,
+    "bytes": 16306,
+    "sha256": "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+    "status": "verified_download"
+  },
+  {
+    "artifact_id": 17359864352,
+    "bytes": 27485,
+    "sha256": "dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+    "status": "verified_download"
+  }
+]

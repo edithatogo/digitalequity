@@ -1,0 +1,508 @@
+[
+  {
+    "profile": "routing",
+    "artifact_id": 17360676437,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17360676437.zip",
+      "--expected-artifact-sha256",
+      "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+      "--profile",
+      "routing",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-routing-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17360676437.zip",
+      "artifact_size_bytes": 16306,
+      "checked_file_count": 9,
+      "checked_step_count": 1,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:37.000900+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "routing",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tests/test_native_routing.py",
+          "driver_sha256": "4c47c26469c599d3525eeb699a0f27f70ce0bb85acd3fdfadd9dba664ede0f94",
+          "evidence_class": "native_execution",
+          "name": "routing"
+        }
+      ]
+    },
+    "receipt_sha256": "3bf098726396b4f95ef9375b36b725cdf0b13f4442a717e46b63df19de3c6645"
+  },
+  {
+    "profile": "connectivity",
+    "artifact_id": 17359864352,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17359864352.zip",
+      "--expected-artifact-sha256",
+      "dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+      "--profile",
+      "connectivity",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-connectivity-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17359864352.zip",
+      "artifact_size_bytes": 27485,
+      "checked_file_count": 17,
+      "checked_step_count": 3,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:49.981954+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "connectivity",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tests/qualify_connectivity_import.py",
+          "driver_sha256": "612ced75d8b61ca28247239a0a2d0415af7d6e01ae42a6f323198b1ea30290f5",
+          "evidence_class": "native_execution",
+          "name": "connectivity-import"
+        },
+        {
+          "driver": "tests/qualify_connectivity_compare.py",
+          "driver_sha256": "c9a4488d044352d94083f0a074c2f6216e89613612aef35643707ed2f3966980",
+          "evidence_class": "native_execution",
+          "name": "connectivity-compare"
+        },
+        {
+          "driver": "tests/native_medallion.py",
+          "driver_sha256": "873c9c8cc9335fa8011dc3eb26df45a93a06d6a50cfe31b2170e4063bb5db474",
+          "evidence_class": "native_execution",
+          "name": "connectivity-medallion"
+        }
+      ]
+    },
+    "receipt_sha256": "4cfb62b2858345039ef150822815d0dc59ea788e0bc3df448f4b9c86d6554a54"
+  },
+  {
+    "profile": "care",
+    "artifact_id": 17362002214,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362002214.zip",
+      "--expected-artifact-sha256",
+      "5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+      "--profile",
+      "care",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-care-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362002214.zip",
+      "artifact_size_bytes": 32870,
+      "checked_file_count": 25,
+      "checked_step_count": 5,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:50.122036+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "care",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tests/qualify_care_import.py",
+          "driver_sha256": "3e0a48ed752049a22517ad63de12ecae6f1158a3228d11a73d673a55011c1503",
+          "evidence_class": "native_execution",
+          "name": "care-import"
+        },
+        {
+          "driver": "tests/qualify_care_origins.py",
+          "driver_sha256": "836373e2f06a1b561e20612e78d6c049a564ad177e4fa6a3780270be40fad129",
+          "evidence_class": "native_execution",
+          "name": "care-origins"
+        },
+        {
+          "driver": "tests/qualify_care_access.py",
+          "driver_sha256": "1c06cc0637a539093016129c75fa1b7eb623dc415b9055ca116b48507a10b745",
+          "evidence_class": "native_execution",
+          "name": "care-access"
+        },
+        {
+          "driver": "tests/qualify_care_report.py",
+          "driver_sha256": "5b35a16278c645100c33094586bc2f34840e36eaedc9063e01e8c7da31e90cb2",
+          "evidence_class": "native_execution",
+          "name": "care-report"
+        },
+        {
+          "driver": "tests/qualify_medallion_producers.py",
+          "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "evidence_class": "native_execution",
+          "name": "medallion"
+        }
+      ]
+    },
+    "receipt_sha256": "abcde1ff5aac2138aebea7a0da784b2f94554d5b91ea0da13bd957dd2f886397"
+  },
+  {
+    "profile": "corridor",
+    "artifact_id": 17362167220,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362167220.zip",
+      "--expected-artifact-sha256",
+      "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+      "--profile",
+      "corridor",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-corridor-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362167220.zip",
+      "artifact_size_bytes": 31323,
+      "checked_file_count": 21,
+      "checked_step_count": 4,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:50.252916+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "corridor",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tests/qualify_corridor_import.py",
+          "driver_sha256": "ef15a393e02a14c781ceef8b61a901c6bc49301083ee3722d97b0a249b3e64ac",
+          "evidence_class": "native_execution",
+          "name": "corridor-import"
+        },
+        {
+          "driver": "tests/qualify_corridor_analysis.py",
+          "driver_sha256": "f548cdfc00af66907c8a8161a083ba1da8a02db90af944839497064931034d0c",
+          "evidence_class": "native_execution",
+          "name": "corridor-analysis"
+        },
+        {
+          "driver": "tests/qualify_corridor_report.py",
+          "driver_sha256": "366c96db26859737a9cc6c65de81166e566ceb0b12567a6f8d4995666947903b",
+          "evidence_class": "native_execution",
+          "name": "corridor-report"
+        },
+        {
+          "driver": "tests/qualify_medallion_producers.py",
+          "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "evidence_class": "native_execution",
+          "name": "medallion"
+        }
+      ]
+    },
+    "receipt_sha256": "46391cfdf061309a01e7df317b4fc85b71fd0170aff38ea7c859c29d7ece88c7"
+  },
+  {
+    "profile": "disaster",
+    "artifact_id": 17362963353,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362963353.zip",
+      "--expected-artifact-sha256",
+      "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+      "--profile",
+      "disaster",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-disaster-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362963353.zip",
+      "artifact_size_bytes": 34205,
+      "checked_file_count": 21,
+      "checked_step_count": 4,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:50.391295+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "disaster",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tests/qualify_hazard_import.py",
+          "driver_sha256": "d66dd3c6930fd268ef2c62a4d540fd195d768cb8b9d386f4eb4759b2faf88fa2",
+          "evidence_class": "native_execution",
+          "name": "hazard-import"
+        },
+        {
+          "driver": "tests/qualify_disaster_analysis.py",
+          "driver_sha256": "e6ad28f0a2776d57e85499871bb2289b43146912d101cd5a4ac583b951747712",
+          "evidence_class": "native_execution",
+          "name": "disaster-analysis"
+        },
+        {
+          "driver": "tests/qualify_disaster_report.py",
+          "driver_sha256": "5ab972e06f3935ec3906e56e37bbede568ac06a1b346ee1753bf64a00baec524",
+          "evidence_class": "native_execution",
+          "name": "disaster-report"
+        },
+        {
+          "driver": "tests/qualify_medallion_producers.py",
+          "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "evidence_class": "native_execution",
+          "name": "medallion"
+        }
+      ]
+    },
+    "receipt_sha256": "5a4459673c8ec1a27c298be2dbf3872e1ff70733fed949a6afe29047ce46c33f"
+  },
+  {
+    "profile": "indoor",
+    "artifact_id": 17363266791,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17363266791.zip",
+      "--expected-artifact-sha256",
+      "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+      "--profile",
+      "indoor",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-indoor-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17363266791.zip",
+      "artifact_size_bytes": 44873,
+      "checked_file_count": 25,
+      "checked_step_count": 5,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:50.545456+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "indoor",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tools/qualify_indoor_import.py",
+          "driver_sha256": "8334831cca8d4fa4deaa170f91352aab063f3a1c4fe8fc8f9dd21487610ab0f1",
+          "evidence_class": "native_execution",
+          "name": "indoor-import"
+        },
+        {
+          "driver": "tools/qualify_indoor_analysis.py",
+          "driver_sha256": "51777a9418c1a47c7b1b2e4d68fa65fc01acd04190460dbe1acde7b3b5393690",
+          "evidence_class": "native_execution",
+          "name": "indoor-analysis"
+        },
+        {
+          "driver": "tools/prepare_indoor_report_qualification.py",
+          "driver_sha256": "03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649",
+          "evidence_class": "fixture_preparation_only",
+          "name": "indoor-report-preparation"
+        },
+        {
+          "driver": "tools/qualify_indoor_report.py",
+          "driver_sha256": "46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db",
+          "evidence_class": "native_execution",
+          "name": "indoor-report"
+        },
+        {
+          "driver": "tests/qualify_medallion_producers.py",
+          "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "evidence_class": "native_execution",
+          "name": "medallion"
+        }
+      ]
+    },
+    "receipt_sha256": "c4f2d846935548cf8f785359ce880ac9cfc089f04da4df54b9f65d24b6ffbf53"
+  },
+  {
+    "profile": "outcomes",
+    "artifact_id": 17362764184,
+    "command": [
+      "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+      "-I",
+      "-B",
+      "/workspace/scratch/b80b9a4e4d02/verifier-source/tools/verify_native_evidence.py",
+      "--artifact",
+      "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362764184.zip",
+      "--expected-artifact-sha256",
+      "8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+      "--profile",
+      "outcomes",
+      "--expected-commit",
+      "21f34b3830e0fb3a25372481c75803498001fee4",
+      "--expected-binary-sha256",
+      "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "--source-repo",
+      "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "--output",
+      "/tmp/digitalequity-track15-outcomes-replay3"
+    ],
+    "returncode": 0,
+    "receipt": {
+      "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362764184.zip",
+      "artifact_size_bytes": 28065,
+      "checked_file_count": 21,
+      "checked_step_count": 4,
+      "errors": [],
+      "evidence_integrity_verified": true,
+      "expected_artifact_sha256": "8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+      "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "generated_at": "2026-12-20T11:46:50.704098+00:00",
+      "native_runtime_qualified": false,
+      "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+      "profile": "outcomes",
+      "publication_authorised": false,
+      "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "schema_version": "native-evidence-verification-1.0.0",
+      "scientific_admission_granted": false,
+      "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+      "source_acquisition": false,
+      "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+      "status": "verified",
+      "steps": [
+        {
+          "driver": "tests/qualify_outcomes_import.py",
+          "driver_sha256": "1222fc9c08296bd2cf8df51649d0c975417e396deba49d66ee182000cb49a9e7",
+          "evidence_class": "native_execution",
+          "name": "outcomes-import"
+        },
+        {
+          "driver": "tests/qualify_outcomes_analysis.py",
+          "driver_sha256": "5f0d85ecf2b2e6213265f615eceb2beee8fd8f7ffbb3aeca60e285b2619ed39d",
+          "evidence_class": "native_execution",
+          "name": "outcomes-analysis"
+        },
+        {
+          "driver": "tests/qualify_outcomes_report.py",
+          "driver_sha256": "6918d687597b7d2a73fb6fe04e764b2b6c14a0863c31c5d3208e86d4545ad828",
+          "evidence_class": "native_execution",
+          "name": "outcomes-report"
+        },
+        {
+          "driver": "tests/qualify_medallion_producers.py",
+          "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "evidence_class": "native_execution",
+          "name": "medallion"
+        }
+      ]
+    },
+    "receipt_sha256": "d02897bf2858bc081af5ecb61a675512fd077f0199ba3ddb3936568eabd29e3d"
+  }
+]

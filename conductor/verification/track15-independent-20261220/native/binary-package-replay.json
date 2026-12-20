@@ -1,0 +1,188 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-20T11:50:55.652235+00:00",
+  "completed_at": "2026-12-20T11:50:56.393054+00:00",
+  "compiled_source_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "verifier_source_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "command": [
+    "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+    "-I",
+    "-B",
+    "/workspace/scratch/b80b9a4e4d02/compiled-source/tools/package_qualified_binary.py",
+    "--output-dir",
+    "/workspace/scratch/b80b9a4e4d02/evidence/native/binary-package",
+    "--verify-sha256",
+    "b197f0cb441c20fbb2b5e182b14f4418996a3ad03f5a32610e2d972cf3ccfda3"
+  ],
+  "returncode": 0,
+  "status": "passed",
+  "python_version": "Python 3.15.1",
+  "log": "binary-package-replay.log",
+  "build_receipt_sha256": "b197f0cb441c20fbb2b5e182b14f4418996a3ad03f5a32610e2d972cf3ccfda3",
+  "build_receipt_anchor": "provider-observation.json: job156136791346 separately fetched log at2026-12-20T08:59:08.9964908Z",
+  "verification_artifact_id": 17357526617,
+  "verification_artifact_sha256": "c299a5809ab8483029d9326bc755fdbda47d20e511a85d94760e5e008f3470c9",
+  "verification_members_identical_to_package": [
+    {
+      "path": "00-contracts-rust-toolchain.log",
+      "sha256": "940f6cdb109acbbfd92f19f62e12e02859869f1d57933f44196a313a823e784a",
+      "bytes": 74
+    },
+    {
+      "path": "01-contracts-python-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "02-contracts-rust-format.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "03-contracts-rust-tests.log",
+      "sha256": "d7ae7ca05c3c3bf3687dd88d0d219fe20838d7b104312fd7183a586a0aa846c2",
+      "bytes": 26815
+    },
+    {
+      "path": "04-contracts-rust-publication.log",
+      "sha256": "fc5c80bc84a1236bf555aa176535504de00daf5c4c3f57675c53e52d1090790f",
+      "bytes": 442
+    },
+    {
+      "path": "05-contracts-rust-clippy.log",
+      "sha256": "86786b02458ac1501be2b044c49d7e2beb6832dd389418441b95fdee377f10a3",
+      "bytes": 2876
+    },
+    {
+      "path": "06-contracts-rust-build.log",
+      "sha256": "690156d1559613ab94e359d800e62874fde18246d4fe0701fceaf4d5521e4167",
+      "bytes": 132
+    },
+    {
+      "path": "07-contracts-test_contracts.log",
+      "sha256": "98fbff7dd21c4a7324d6ada0a20be0a84d5885433ba4de235b2fb1de1ee99e10",
+      "bytes": 5177
+    },
+    {
+      "path": "08-contracts-test_connectivity_contracts.log",
+      "sha256": "71a6a56a28414a50286d3d6701c2cd1be67f2a8a2c118ab82fad3e89d115d5d6",
+      "bytes": 6045
+    },
+    {
+      "path": "09-contracts-test_care_contracts.log",
+      "sha256": "38561f42da87efb59ed33202d462ba698351bdd29f0458c3a1069220e4f305e6",
+      "bytes": 2210
+    },
+    {
+      "path": "10-contracts-test_corridor_contracts.log",
+      "sha256": "d5ddb8f1b6787376b37671c1caf800e11eef82adb9bdad6ef4126e4318ea3f31",
+      "bytes": 4470
+    },
+    {
+      "path": "11-contracts-test_disaster_contracts.log",
+      "sha256": "af914a960c9faf46d993e7e55f0940f1b3233bbf2056ae97bd87b176763fd41e",
+      "bytes": 6982
+    },
+    {
+      "path": "12-contracts-test_indoor_contracts.log",
+      "sha256": "4bf9f1ee79e0205e199dff1a8ac3a2bfba93578371565808273d9fbe7cebcc7a",
+      "bytes": 5133
+    },
+    {
+      "path": "13-contracts-test_indoor_report_oracles.log",
+      "sha256": "05aee103d3815682320b0a1392ea3950af5f0d3190bbda9b70734415d6dfd4a6",
+      "bytes": 2001
+    },
+    {
+      "path": "14-contracts-test_outcomes_contracts.log",
+      "sha256": "3fe820c4f699bde78597ee6c143cc5498d1583201c45f786451666dd75dba9ba",
+      "bytes": 7257
+    },
+    {
+      "path": "15-contracts-test_mbsp_inventory_acquisition.log",
+      "sha256": "54d61866b7e20900cc8ebcec0239c805527714a99e3e6d18575e7bcdf6d0fe52",
+      "bytes": 2730
+    },
+    {
+      "path": "16-contracts-test_mbsp_inventory_verification.log",
+      "sha256": "79cd9f9d6b82dc33b11cba7f7b2fb85e4f9c071d16a2cd73aeb17a64b7219fa9",
+      "bytes": 5723
+    },
+    {
+      "path": "17-contracts-test_medicare_source_extract.log",
+      "sha256": "60bf69a7fabdcdf52a5eaacec7785227f06811004ccc24820aae427de84547e2",
+      "bytes": 3687
+    },
+    {
+      "path": "18-contracts-test_workflow_contracts.log",
+      "sha256": "ac0836b038d50a8318b706457c76a9e5e346792a613a909926108908c7f307e8",
+      "bytes": 2129
+    },
+    {
+      "path": "19-contracts-test_distribution.log",
+      "sha256": "dfa6b68fca3eba132fcde1a6c60ee42b16fa8f5de64b661c3dc6974542491b23",
+      "bytes": 2090
+    },
+    {
+      "path": "20-contracts-test_medallion_python.log",
+      "sha256": "c3135672618d4540b618f333c97bc81d8043d79016ef366295fc6d4d93334439",
+      "bytes": 2385
+    },
+    {
+      "path": "21-contracts-rust-parity.log",
+      "sha256": "d132329ce94623190a31de16a20bea518719f9df01bb4392ec26ce7d38991a6a",
+      "bytes": 4449
+    },
+    {
+      "path": "22-contracts-indoor-parity.log",
+      "sha256": "06ea464a066e85fee040386a165421ea3386cd7c9be9a3046ac37e87c24c8545",
+      "bytes": 4956
+    },
+    {
+      "path": "24-contracts-medallion-cli.log",
+      "sha256": "1b3a17e0ccc83f43c0b9b43433aa16f3c6b8f320f35fc2f75e048d44bcbaca29",
+      "bytes": 1238
+    },
+    {
+      "path": "23-contracts-outcomes-parity.log",
+      "sha256": "4f368ae9060862890f2e861a69a77361bd643a0748077c0c73b11050ab5a5972",
+      "bytes": 6808
+    },
+    {
+      "path": "25-contracts-python-medallion-cli.log",
+      "sha256": "cc55dfad1c0e705f6abfe7ba75191d849e913230cc5c9a0ab9344273af65ed28",
+      "bytes": 1354
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "eb64daf8b48c315c78fe884d7487e2a5af78143ea897ed24e1ee0d9a0bf6fa00",
+      "bytes": 30481
+    },
+    {
+      "path": "qualified-indoor-contracts.json",
+      "sha256": "c5135bb3feee263142bc143dd740287018b00fefd3d6cebd18cc236b93440dff",
+      "bytes": 23448
+    },
+    {
+      "path": "qualified-medallion-cli.json",
+      "sha256": "c814a08d8ea320846df3587115630440404dbcbcdae694df05d5898df28164ab",
+      "bytes": 8822
+    },
+    {
+      "path": "qualified-outcomes-contracts.json",
+      "sha256": "f4d0ce6a876a9b6ad1f17cd2ac384d3cb3cf0a754dfbe5f6aec9e58bffa1b9c6",
+      "bytes": 19634
+    },
+    {
+      "path": "qualified-python-medallion-cli.json",
+      "sha256": "cc1d91a58d6392e058caf5e7032614847b304028d39488ea9ce9129744ffde9f",
+      "bytes": 11386
+    },
+    {
+      "path": "verification-receipt.json",
+      "sha256": "b500c14ea0dc81a35aa3d2ef7aa2c6814ad1da8936700b88b83fb278444045a5",
+      "bytes": 9923
+    }
+  ],
+  "scope": "Retained build package integrity and contract evidence replay; not a new build, independent two-build attestation, or native execution"
+}

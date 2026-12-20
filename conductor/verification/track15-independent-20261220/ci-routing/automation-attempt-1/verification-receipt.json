@@ -1,0 +1,99 @@
+{
+  "artifacts": [
+    {
+      "path": "00-automation-source-contract.log",
+      "sha256": "82bd8ae2e1f0e52d68c405f393c0e68d78125daff80fe4c04f97e94c7aaf2bc9"
+    },
+    {
+      "path": "maintenance-source-contract.json",
+      "sha256": "82bd8ae2e1f0e52d68c405f393c0e68d78125daff80fe4c04f97e94c7aaf2bc9"
+    },
+    {
+      "path": "01-automation-test_maintenance_contract.log",
+      "sha256": "b5d2ad5ffce088e0af7bda6eef056e8e1ea3950531f72b90f769bc870d2d3380"
+    },
+    {
+      "path": "02-automation-test_operational_acceptance.log",
+      "sha256": "7fa36a42e815221d14fecfbea9c1d2df231ad536dc32964054f0e0bafbc7e213"
+    },
+    {
+      "path": "03-automation-test_native_suite.log",
+      "sha256": "f524f933a7ab2eaf921db117c3adb9a5767a75682f4e742e8e855e8dd6b6ff71"
+    },
+    {
+      "path": "04-automation-test_native_evidence.log",
+      "sha256": "90a0207621c308f9be382bd58bc32072f71118bce65012d358469d6134824c9a"
+    },
+    {
+      "path": "05-automation-test_coverage_reconciliation.log",
+      "sha256": "5d11a611fb9485662284f6fba9548bac5a9fd9fa35b4afabaf3ad81c7202ffa6"
+    },
+    {
+      "path": "06-automation-test_verification_harness.log",
+      "sha256": "84466e34a1dac98659940180d86706f62eee791403f10e9d428a46eb7378689c"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "f3947e75d46598cb7a9dc7436171868aac89016592e07b410c641ffccc848db6"
+    }
+  ],
+  "checks": [
+    {
+      "evidence": "manifest.json",
+      "name": "source/identity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.07014433999984249,
+      "evidence": "00-automation-source-contract.log",
+      "name": "automation/source-contract",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.5625226960000873,
+      "evidence": "01-automation-test_maintenance_contract.log",
+      "name": "automation/test_maintenance_contract",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.14141702500000974,
+      "evidence": "02-automation-test_operational_acceptance.log",
+      "name": "automation/test_operational_acceptance",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.0389586259998396,
+      "evidence": "03-automation-test_native_suite.log",
+      "name": "automation/test_native_suite",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8375337350000791,
+      "evidence": "04-automation-test_native_evidence.log",
+      "name": "automation/test_native_evidence",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.20273095400011698,
+      "evidence": "05-automation-test_coverage_reconciliation.log",
+      "name": "automation/test_coverage_reconciliation",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 3.3256434730001274,
+      "evidence": "06-automation-test_verification_harness.log",
+      "name": "automation/test_verification_harness",
+      "result": "pass"
+    },
+    {
+      "name": "source/unchanged",
+      "reason": "source identity is unchanged",
+      "result": "pass"
+    }
+  ],
+  "generated_at": "2026-12-20T11:50:53.468757+00:00",
+  "repository": "edithatogo/digitalequity",
+  "result": "pass",
+  "revision": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+  "schema_version": 1
+}

@@ -1,0 +1,30 @@
+{
+  "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17360676437.zip",
+  "artifact_size_bytes": 16306,
+  "checked_file_count": 9,
+  "checked_step_count": 1,
+  "errors": [],
+  "evidence_integrity_verified": true,
+  "expected_artifact_sha256": "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+  "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "generated_at": "2026-12-20T11:46:37.000900+00:00",
+  "native_runtime_qualified": false,
+  "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+  "profile": "routing",
+  "publication_authorised": false,
+  "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+  "schema_version": "native-evidence-verification-1.0.0",
+  "scientific_admission_granted": false,
+  "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+  "source_acquisition": false,
+  "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+  "status": "verified",
+  "steps": [
+    {
+      "driver": "tests/test_native_routing.py",
+      "driver_sha256": "4c47c26469c599d3525eeb699a0f27f70ce0bb85acd3fdfadd9dba664ede0f94",
+      "evidence_class": "native_execution",
+      "name": "routing"
+    }
+  ]
+}

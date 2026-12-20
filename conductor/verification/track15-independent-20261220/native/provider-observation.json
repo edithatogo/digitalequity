@@ -1,0 +1,1252 @@
+{
+  "run": {
+    "id": 50601351417,
+    "event": "workflow_dispatch",
+    "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "head_branch": "codex/maintenance-repair-20261220",
+    "status": "completed",
+    "conclusion": "success",
+    "run_attempt": 1,
+    "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50601351417",
+    "updated_at": "2026-12-20T11:36:53Z"
+  },
+  "artifacts": [
+    {
+      "id": 17363266791,
+      "name": "native-indoor-50601351417-1",
+      "size_in_bytes": 44873,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17363266791",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17363266791/zip",
+      "expired": false,
+      "created_at": "2026-12-20T11:24:08Z",
+      "expires_at": "2027-01-03T11:24:07Z",
+      "updated_at": "2026-12-20T11:24:08Z",
+      "digest": "sha256:d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17362963353,
+      "name": "native-disaster-50601351417-1",
+      "size_in_bytes": 34205,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362963353",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362963353/zip",
+      "expired": false,
+      "created_at": "2026-12-20T11:29:36Z",
+      "expires_at": "2027-01-03T11:29:35Z",
+      "updated_at": "2026-12-20T11:29:36Z",
+      "digest": "sha256:d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17362764184,
+      "name": "native-outcomes-50601351417-1",
+      "size_in_bytes": 28065,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362764184",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362764184/zip",
+      "expired": false,
+      "created_at": "2026-12-20T11:36:48Z",
+      "expires_at": "2027-01-03T11:36:47Z",
+      "updated_at": "2026-12-20T11:36:48Z",
+      "digest": "sha256:8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17362167220,
+      "name": "native-corridor-50601351417-1",
+      "size_in_bytes": 31323,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362167220",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362167220/zip",
+      "expired": false,
+      "created_at": "2026-12-20T11:00:56Z",
+      "expires_at": "2027-01-03T11:00:55Z",
+      "updated_at": "2026-12-20T11:00:56Z",
+      "digest": "sha256:4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17362002214,
+      "name": "native-care-50601351417-1",
+      "size_in_bytes": 32870,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362002214",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17362002214/zip",
+      "expired": false,
+      "created_at": "2026-12-20T11:00:43Z",
+      "expires_at": "2027-01-03T11:00:42Z",
+      "updated_at": "2026-12-20T11:00:43Z",
+      "digest": "sha256:5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17360676437,
+      "name": "native-routing-50601351417-1",
+      "size_in_bytes": 16306,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17360676437",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17360676437/zip",
+      "expired": false,
+      "created_at": "2026-12-20T10:15:05Z",
+      "expires_at": "2027-01-03T10:15:05Z",
+      "updated_at": "2026-12-20T10:15:05Z",
+      "digest": "sha256:303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17359864352,
+      "name": "native-connectivity-50601351417-1",
+      "size_in_bytes": 27485,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17359864352",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17359864352/zip",
+      "expired": false,
+      "created_at": "2026-12-20T10:22:15Z",
+      "expires_at": "2027-01-03T10:22:13Z",
+      "updated_at": "2026-12-20T10:22:15Z",
+      "digest": "sha256:dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17357526617,
+      "name": "native-build-verification-50601351417-1",
+      "size_in_bytes": 47263,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17357526617",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17357526617/zip",
+      "expired": false,
+      "created_at": "2026-12-20T08:59:12Z",
+      "expires_at": "2027-01-03T08:59:11Z",
+      "updated_at": "2026-12-20T08:59:12Z",
+      "digest": "sha256:c299a5809ab8483029d9326bc755fdbda47d20e511a85d94760e5e008f3470c9",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17357332758,
+      "name": "native-binary-50601351417-1",
+      "size_in_bytes": 9693117,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17357332758",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17357332758/zip",
+      "expired": false,
+      "created_at": "2026-12-20T08:59:11Z",
+      "expires_at": "2026-12-23T08:59:09Z",
+      "updated_at": "2026-12-20T08:59:11Z",
+      "digest": "sha256:2a7cb09452c51d1b2a0eac5b4af2565acd03f10025b4d2772771b423398ef61e",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17357326893,
+      "name": "boundary-windows-2025-50601351417-1",
+      "size_in_bytes": 879,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17357326893",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17357326893/zip",
+      "expired": false,
+      "created_at": "2026-12-20T08:59:05Z",
+      "expires_at": "2027-01-03T08:59:04Z",
+      "updated_at": "2026-12-20T08:59:05Z",
+      "digest": "sha256:7eebf3165f2edafce54e6abb972d321ec60f3145b0b20a90ae9b5db1c83b8fe2",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    },
+    {
+      "id": 17356868375,
+      "name": "boundary-macos-15-intel-50601351417-1",
+      "size_in_bytes": 881,
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17356868375",
+      "archive_download_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/artifacts/17356868375/zip",
+      "expired": false,
+      "created_at": "2026-12-20T09:02:45Z",
+      "expires_at": "2027-01-03T09:02:43Z",
+      "updated_at": "2026-12-20T09:02:45Z",
+      "digest": "sha256:4ccc4e9a2ad8ceb0481ab35c894b2cedc4a13c96101a440c9dffe54a8112b2c7",
+      "workflow_run": {
+        "id": 50601351417,
+        "repository_id": 1497110892,
+        "head_repository_id": 1497110892,
+        "head_branch": "codex/maintenance-repair-20261220",
+        "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4"
+      }
+    }
+  ],
+  "jobs": [
+    {
+      "id": 156136791346,
+      "name": "build",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Provision existing build dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Qualify exact compiled source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Package contract-tested binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Retain tested binary for this workflow only",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Retain build verification including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19
+        }
+      ]
+    },
+    {
+      "id": 156136791576,
+      "name": "platform-boundary (macos-15-intel)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build the exact platform binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Qualify explicit unsupported-platform refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Retain observed platform boundary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 156136791583,
+      "name": "platform-boundary (windows-2025)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build the exact platform binary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Qualify explicit unsupported-platform refusal",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Retain observed platform boundary",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 156147594594,
+      "name": "linux (indoor)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 156147594598,
+      "name": "linux (corridor)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 156147594600,
+      "name": "linux (disaster)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 156147594605,
+      "name": "linux (routing)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 156147594615,
+      "name": "linux (connectivity)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 156147594621,
+      "name": "linux (outcomes)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    },
+    {
+      "id": 156147594627,
+      "name": "linux (care)",
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Check the pinned Python runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Provision existing system runtime families",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Check received binary identity",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Provision existing estimator and audit dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Pin and verify the actual native runtime",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Execute explicit synthetic producer family",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "Stage and verify native evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Retain native receipts including failures",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 24
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 25
+        }
+      ]
+    }
+  ],
+  "job_log_anchors": [
+    {
+      "job_id": 156136791346,
+      "lines": [
+        "2026-12-20T08:59:08.9964908Z {\"verified_build_receipt_sha256\": \"b197f0cb441c20fbb2b5e182b14f4418996a3ad03f5a32610e2d972cf3ccfda3\"}",
+        "2026-12-20T08:59:11.1876490Z SHA256 digest of uploaded artifact is 2a7cb09452c51d1b2a0eac5b4af2565acd03f10025b4d2772771b423398ef61e",
+        "2026-12-20T08:59:11.6208104Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17357332758",
+        "2026-12-20T08:59:12.3710175Z SHA256 digest of uploaded artifact is c299a5809ab8483029d9326bc755fdbda47d20e511a85d94760e5e008f3470c9",
+        "2026-12-20T08:59:12.7796547Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17357526617"
+      ]
+    },
+    {
+      "job_id": 156147594605,
+      "lines": [
+        "2026-12-20T10:14:12.2583057Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T10:15:05.0156221Z {\"profile\": \"routing\", \"step\": \"routing\", \"status\": \"passed\"}",
+        "2026-12-20T10:15:05.0460807Z {\"status\": \"passed\", \"profile\": \"routing\", \"steps\": 1}",
+        "2026-12-20T10:15:05.2116509Z {\"status\": \"complete\", \"profile\": \"routing\", \"files\": 9, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T10:15:05.7133407Z SHA256 digest of uploaded artifact is 303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+        "2026-12-20T10:15:06.0490626Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17360676437"
+      ]
+    },
+    {
+      "job_id": 156147594615,
+      "lines": [
+        "2026-12-20T10:13:57.8267819Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T10:16:24.3888819Z {\"profile\": \"connectivity\", \"step\": \"connectivity-import\", \"status\": \"passed\"}",
+        "2026-12-20T10:21:10.5496128Z {\"profile\": \"connectivity\", \"step\": \"connectivity-compare\", \"status\": \"passed\"}",
+        "2026-12-20T10:22:13.3728040Z {\"profile\": \"connectivity\", \"step\": \"connectivity-medallion\", \"status\": \"passed\"}",
+        "2026-12-20T10:22:13.4038007Z {\"status\": \"passed\", \"profile\": \"connectivity\", \"steps\": 3}",
+        "2026-12-20T10:22:13.5780605Z {\"status\": \"complete\", \"profile\": \"connectivity\", \"files\": 17, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T10:22:14.7354638Z SHA256 digest of uploaded artifact is dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+        "2026-12-20T10:22:15.2438087Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17359864352"
+      ]
+    },
+    {
+      "job_id": 156147594627,
+      "lines": [
+        "2026-12-20T10:49:27.0833051Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T10:50:44.8213012Z {\"profile\": \"care\", \"step\": \"care-import\", \"status\": \"passed\"}",
+        "2026-12-20T10:51:47.3458612Z {\"profile\": \"care\", \"step\": \"care-origins\", \"status\": \"passed\"}",
+        "2026-12-20T10:59:23.6742278Z {\"profile\": \"care\", \"step\": \"care-access\", \"status\": \"passed\"}",
+        "2026-12-20T10:59:38.6663270Z {\"profile\": \"care\", \"step\": \"care-report\", \"status\": \"passed\"}",
+        "2026-12-20T11:00:42.1815092Z {\"profile\": \"care\", \"step\": \"medallion\", \"status\": \"passed\"}",
+        "2026-12-20T11:00:42.2120742Z {\"status\": \"passed\", \"profile\": \"care\", \"steps\": 5}",
+        "2026-12-20T11:00:42.3837617Z {\"status\": \"complete\", \"profile\": \"care\", \"files\": 25, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T11:00:43.6039046Z SHA256 digest of uploaded artifact is 5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+        "2026-12-20T11:00:44.1084823Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17362002214"
+      ]
+    },
+    {
+      "job_id": 156147594598,
+      "lines": [
+        "2026-12-20T10:54:21.3151001Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T10:55:33.3115712Z {\"profile\": \"corridor\", \"step\": \"corridor-import\", \"status\": \"passed\"}",
+        "2026-12-20T10:59:34.2547918Z {\"profile\": \"corridor\", \"step\": \"corridor-analysis\", \"status\": \"passed\"}",
+        "2026-12-20T11:00:29.7352138Z {\"profile\": \"corridor\", \"step\": \"corridor-report\", \"status\": \"passed\"}",
+        "2026-12-20T11:00:55.3644416Z {\"profile\": \"corridor\", \"step\": \"medallion\", \"status\": \"passed\"}",
+        "2026-12-20T11:00:55.3914926Z {\"status\": \"passed\", \"profile\": \"corridor\", \"steps\": 4}",
+        "2026-12-20T11:00:55.5630275Z {\"status\": \"complete\", \"profile\": \"corridor\", \"files\": 21, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T11:00:56.3117084Z SHA256 digest of uploaded artifact is 4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+        "2026-12-20T11:00:56.7047514Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17362167220"
+      ]
+    },
+    {
+      "job_id": 156147594600,
+      "lines": [
+        "2026-12-20T11:16:11.7989419Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T11:18:05.5868341Z {\"profile\": \"disaster\", \"step\": \"hazard-import\", \"status\": \"passed\"}",
+        "2026-12-20T11:27:04.4250535Z {\"profile\": \"disaster\", \"step\": \"disaster-analysis\", \"status\": \"passed\"}",
+        "2026-12-20T11:28:41.1509263Z {\"profile\": \"disaster\", \"step\": \"disaster-report\", \"status\": \"passed\"}",
+        "2026-12-20T11:29:34.8647382Z {\"profile\": \"disaster\", \"step\": \"medallion\", \"status\": \"passed\"}",
+        "2026-12-20T11:29:34.8993506Z {\"status\": \"passed\", \"profile\": \"disaster\", \"steps\": 4}",
+        "2026-12-20T11:29:35.1468752Z {\"status\": \"complete\", \"profile\": \"disaster\", \"files\": 21, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T11:29:36.1425542Z SHA256 digest of uploaded artifact is d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+        "2026-12-20T11:29:36.5883650Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17362963353"
+      ]
+    },
+    {
+      "job_id": 156147594594,
+      "lines": [
+        "2026-12-20T11:16:34.3811956Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T11:18:54.7176838Z {\"profile\": \"indoor\", \"step\": \"indoor-import\", \"status\": \"passed\"}",
+        "2026-12-20T11:21:06.7322341Z {\"profile\": \"indoor\", \"step\": \"indoor-analysis\", \"status\": \"passed\"}",
+        "2026-12-20T11:21:06.9250523Z {\"profile\": \"indoor\", \"step\": \"indoor-report-preparation\", \"status\": \"passed\"}",
+        "2026-12-20T11:23:35.4039596Z {\"profile\": \"indoor\", \"step\": \"indoor-report\", \"status\": \"passed\"}",
+        "2026-12-20T11:24:06.6443757Z {\"profile\": \"indoor\", \"step\": \"medallion\", \"status\": \"passed\"}",
+        "2026-12-20T11:24:06.6756004Z {\"status\": \"passed\", \"profile\": \"indoor\", \"steps\": 5}",
+        "2026-12-20T11:24:06.8782304Z {\"status\": \"complete\", \"profile\": \"indoor\", \"files\": 25, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T11:24:08.2043093Z SHA256 digest of uploaded artifact is d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+        "2026-12-20T11:24:08.7252787Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17363266791"
+      ]
+    },
+    {
+      "job_id": 156147594621,
+      "lines": [
+        "2026-12-20T11:27:17.7436564Z {\"status\": \"pinned_and_runtime_verified\", \"runtime\": \"/__w/_temp/native-runtime/runtime.json\"}",
+        "2026-12-20T11:29:39.5097708Z {\"profile\": \"outcomes\", \"step\": \"outcomes-import\", \"status\": \"passed\"}",
+        "2026-12-20T11:32:30.5445538Z {\"profile\": \"outcomes\", \"step\": \"outcomes-analysis\", \"status\": \"passed\"}",
+        "2026-12-20T11:36:17.2255400Z {\"profile\": \"outcomes\", \"step\": \"outcomes-report\", \"status\": \"passed\"}",
+        "2026-12-20T11:36:46.9899364Z {\"profile\": \"outcomes\", \"step\": \"medallion\", \"status\": \"passed\"}",
+        "2026-12-20T11:36:47.0320378Z {\"status\": \"passed\", \"profile\": \"outcomes\", \"steps\": 4}",
+        "2026-12-20T11:36:47.2632414Z {\"status\": \"complete\", \"profile\": \"outcomes\", \"files\": 21, \"missing_required_files\": [], \"validation_errors\": []}",
+        "2026-12-20T11:36:48.2557831Z SHA256 digest of uploaded artifact is 8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+        "2026-12-20T11:36:48.7240087Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17362764184"
+      ]
+    },
+    {
+      "job_id": 156136791576,
+      "lines": [
+        "2026-12-20T09:02:43.5616960Z {\"status\": \"passed\", \"native_runtime_qualified\": false, \"scope\": \"Actual explicit unsupported-platform refusal; not native producer or medallion qualification\"}",
+        "2026-12-20T09:02:44.6953480Z SHA256 digest of uploaded artifact is 4ccc4e9a2ad8ceb0481ab35c894b2cedc4a13c96101a440c9dffe54a8112b2c7",
+        "2026-12-20T09:02:45.2348450Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17356868375"
+      ]
+    },
+    {
+      "job_id": 156136791583,
+      "lines": [
+        "2026-12-20T08:59:04.2434062Z {\"status\": \"passed\", \"native_runtime_qualified\": false, \"scope\": \"Actual explicit unsupported-platform refusal; not native producer or medallion qualification\"}\r",
+        "2026-12-20T08:59:04.8560704Z SHA256 digest of uploaded artifact is 7eebf3165f2edafce54e6abb972d321ec60f3145b0b20a90ae9b5db1c83b8fe2\r",
+        "2026-12-20T08:59:05.2402367Z Artifact download URL: https://github.com/edithatogo/digitalequity/actions/runs/50601351417/artifacts/17357326893\r"
+      ]
+    }
+  ]
+}

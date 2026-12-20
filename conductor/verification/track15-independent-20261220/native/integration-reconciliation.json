@@ -1,0 +1,517 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-20T11:53:57.107643+00:00",
+  "source_commit": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9",
+  "parent_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "scope": "Read-only reconciliation at the uncomposed verifier contribution; not an OpenGrep scan or integration acceptance",
+  "contribution_files": [
+    {
+      "path": "tools/verify_native_evidence.py",
+      "git_blob": "e34d227996ee4e614b06d0fab54115a54038cdaa",
+      "sha256": "985a7cfb609e02d88e3d8140faf39f9ae7a31dc0e2373eb4a54bb8bd1b6e9724"
+    },
+    {
+      "path": "tests/test_native_evidence_verification.py",
+      "git_blob": "569bf8ed34e7efa529180f6ff740389690ed3dac",
+      "sha256": "4bab64da164e3319cb978b94acff5d09c9484c42ed183efaae0165076d27a858"
+    },
+    {
+      "path": "docs/native-evidence-verification.md",
+      "git_blob": "8a7248c60fc8cd9fe5153c236db4df5710f704ab",
+      "sha256": "d1ef7b30bb50d79e7822d1cd3f9b34f2ddb952f01fd6598f9c1e5ed0c8fb6a6c"
+    }
+  ],
+  "tool_census": {
+    "rule": "tracked tools/**/*.py paths at exact contribution HEAD; compared with all declared OpenGrep files and SHA-256 values",
+    "actual_count": 100,
+    "declared_count": 99,
+    "missing_from_declared": [
+      "tools/verify_native_evidence.py"
+    ],
+    "declared_but_absent": [],
+    "hash_mismatches": [],
+    "actual_inventory": [
+      {
+        "path": "tools/abs_telehealth.py",
+        "sha256": "3faf49c95e47d9bd08a40afe2efebbd28cad3f93b9cbaea83a09f46044c56f53"
+      },
+      {
+        "path": "tools/acquire_descriptive_sources.py",
+        "sha256": "7599a0e61be0e45edff5e9ac5836c736bb4825b97999750ca165d9fd9b18de25"
+      },
+      {
+        "path": "tools/acquire_mbsp_inventory.py",
+        "sha256": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4"
+      },
+      {
+        "path": "tools/acquire_pr3_5_sources.py",
+        "sha256": "89184c87cf819b252fbabf0d1ee4b440a3502891244618f2620038683ded2f22"
+      },
+      {
+        "path": "tools/adii_lga.py",
+        "sha256": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1"
+      },
+      {
+        "path": "tools/aihw_mortality.py",
+        "sha256": "82f16ab28d444d9fa9dab1e136159b46b617246d2fbce221615950ed4826488c"
+      },
+      {
+        "path": "tools/audit_route_inventory.py",
+        "sha256": "1c0ce959d76dab53275e003e16715d095903cd828cf14ef4db6319e6b297b2e4"
+      },
+      {
+        "path": "tools/audit_vintages.py",
+        "sha256": "ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4d8e573bd171d593a8976070"
+      },
+      {
+        "path": "tools/bitre_support.py",
+        "sha256": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623"
+      },
+      {
+        "path": "tools/bootstrap_native_qualification.py",
+        "sha256": "58f104b446ea3cf420f73c5c11b124c6f6342738b0022c0f5fb51d3cba708707"
+      },
+      {
+        "path": "tools/cairns_travel_sources.py",
+        "sha256": "589f86a896830649998a83f06c7e8ec8d181db8a198bd274f9570a90738e3c26"
+      },
+      {
+        "path": "tools/calibration_holdout.py",
+        "sha256": "a917212195c0e68b6858154c42a11804f019505aa8bd312d03ca5d3d993eac7e"
+      },
+      {
+        "path": "tools/calibration_protocol.py",
+        "sha256": "75c3119c4bc18273ca491082b09a3990f3c57fca4d29538d816b9790a91f400a"
+      },
+      {
+        "path": "tools/carrier_map_support.py",
+        "sha256": "1700ce568d2063c72aa4c9dd97b2098a79a898f4a46a24169aa259e32da4220b"
+      },
+      {
+        "path": "tools/carrier_site_editions.py",
+        "sha256": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc"
+      },
+      {
+        "path": "tools/check_contracts.py",
+        "sha256": "3f73315fae1363dddf64eb4d7519c0f11033e20406ce485294fc2c27dcce441a"
+      },
+      {
+        "path": "tools/check_indoor_contracts.py",
+        "sha256": "2bc4c80e24613ce98daa506ecb993c7db37874b2dcd2a9fb35e46fc5fc6015ba"
+      },
+      {
+        "path": "tools/check_maintenance_contract.py",
+        "sha256": "fdc7d7384c56f5c8200f8ec315f29265ba1faeedd0335976819b914683e8d582"
+      },
+      {
+        "path": "tools/check_medallion.py",
+        "sha256": "951149ae3f8df8a9293946e9afaf0b0556fb27e94362335aa55963f8dfbd58f0"
+      },
+      {
+        "path": "tools/check_outcomes_contracts.py",
+        "sha256": "6199a91841d2e15b44d386438d8f211401100a1ddcca8d8f66646913f0cb3f33"
+      },
+      {
+        "path": "tools/check_runtime.py",
+        "sha256": "4b207b51a6c83c4fc45c6f109a593ceecbea94b648b5322bf77f84fd993a1bd3"
+      },
+      {
+        "path": "tools/check_rust_contracts.py",
+        "sha256": "bc75b308bc11ea2a789acda2f9fe7fde7749ae0541ec819e0a92048886da6a90"
+      },
+      {
+        "path": "tools/check_spatial_fixtures.py",
+        "sha256": "1393cb5ee4138cf3ed5fa443b432a2bbe3bd1f49e51ee6bf5590399d19fd5e87"
+      },
+      {
+        "path": "tools/coastal_support.py",
+        "sha256": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954"
+      },
+      {
+        "path": "tools/commissioning_sensitivity.py",
+        "sha256": "215ef9e0292e0002bb2de4a06de3c9bf5e781c788dbfe5d2ffb4ad5390fc14d2"
+      },
+      {
+        "path": "tools/coverage_reconciliation.py",
+        "sha256": "aaf98e9417c49b5eb097d2111058b627978545c7a8102e9bb4ef6ca3b87f5c0c"
+      },
+      {
+        "path": "tools/dea_water.py",
+        "sha256": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f"
+      },
+      {
+        "path": "tools/economic_support.py",
+        "sha256": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c"
+      },
+      {
+        "path": "tools/ed_activity.py",
+        "sha256": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7"
+      },
+      {
+        "path": "tools/edition_bytes.py",
+        "sha256": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
+      },
+      {
+        "path": "tools/equity_join_audit.py",
+        "sha256": "a21e538877243d0cfb0070d99894cc1e00cbc8d59223a3c55dbf71a586ee0133"
+      },
+      {
+        "path": "tools/fnq_traffic.py",
+        "sha256": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377"
+      },
+      {
+        "path": "tools/gp_billing.py",
+        "sha256": "6206c8cbb730af706236d00959c70783425cde055fe3d910b4b79d39b9ea79ed"
+      },
+      {
+        "path": "tools/gp_headcount_review.py",
+        "sha256": "fcb7e8b4210623f2a80c474bbedb2389b21856585f5a0e241b32ff94d027b67c"
+      },
+      {
+        "path": "tools/health_atlas_readiness.py",
+        "sha256": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962"
+      },
+      {
+        "path": "tools/health_descriptive.py",
+        "sha256": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+      },
+      {
+        "path": "tools/health_irsd_overlap.py",
+        "sha256": "71975166984c01c43cf102c382cc39268f66268fdb01bc6c9f8cfb4c79ade287"
+      },
+      {
+        "path": "tools/historical_source.py",
+        "sha256": "a18a3945ff5a3a483e34c6a115e36283fc86cffb8392ed44c247dbd4a4b3c717"
+      },
+      {
+        "path": "tools/indoor_fixture_raster.py",
+        "sha256": "5e9582ae8456fe63c957114b85d1c4ead59e1d73725593115a643fc515849939"
+      },
+      {
+        "path": "tools/intervention_history.py",
+        "sha256": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e"
+      },
+      {
+        "path": "tools/intervention_windows.py",
+        "sha256": "251c20c5acfcdc974b288928e332cb84f45836ccab5b1b182dc4af87b62aab7b"
+      },
+      {
+        "path": "tools/jasper_gfm.py",
+        "sha256": "5c203ba6f3def02bb64f13539dc4f9bc6f8420547bfe4368bf37b76c0c82217d"
+      },
+      {
+        "path": "tools/jasper_mesh.py",
+        "sha256": "788708e73645efccd63388d952e56acb577dfc21f1cfbed484858463d1021ee8"
+      },
+      {
+        "path": "tools/jasper_palmerston.py",
+        "sha256": "ba00a403b45ed2950edd35e6358dae15246b80e88f79dc3d85cd37aae161c7df"
+      },
+      {
+        "path": "tools/jasper_power.py",
+        "sha256": "83295cf3aa64b9075b6208d9d56fadd17b373b04eb341712a6f6ef17327ff9fd"
+      },
+      {
+        "path": "tools/jasper_restoration.py",
+        "sha256": "c303eb8f13022416af174703de16fc6c1955b3360d2630828cf98f9b33f85b15"
+      },
+      {
+        "path": "tools/jasper_road_window.py",
+        "sha256": "e49a747bca7725e523ac0d2fac326295fce5804e867717ca0875e2a062223624"
+      },
+      {
+        "path": "tools/jasper_sensitivity.py",
+        "sha256": "6da50356096f7a4c266267a355f9c922a13bef787232168ff3976a2d60eb0751"
+      },
+      {
+        "path": "tools/jasper_service_windows.py",
+        "sha256": "28f5bceb1fc9c3af20c9861f5330566ce5472c98a96d422780de9cb89a4f20d1"
+      },
+      {
+        "path": "tools/jasper_stage.py",
+        "sha256": "6517a12e3699441a48614a1c8a0ec421c36dc8e767e7730ebbc636d3aa343298"
+      },
+      {
+        "path": "tools/jasper_support.py",
+        "sha256": "15691d47af5b0fcdaf482bc13cf9e8de5f924a496c9affa380dbdf983a4e1223"
+      },
+      {
+        "path": "tools/jasper_water.py",
+        "sha256": "0294e4ff9a40e4573d6e72c0328d8463cf3ef828f7be0de8d0159371b8f1e849"
+      },
+      {
+        "path": "tools/licensed_facilities.py",
+        "sha256": "79aa68375b13ce370bd53409e4691e800d16034b712aaf29f5bee7e395556a76"
+      },
+      {
+        "path": "tools/mbs_enrolment_support.py",
+        "sha256": "b9364d65f11d6529293be4b2df4a9d5bec0163dd22086b3298f9f618f8b8da88"
+      },
+      {
+        "path": "tools/mbs_modality_support.py",
+        "sha256": "1c3f95c5e4da62913ca08b470c3356fddffa44fc6dae81e0a10acb17ca852ad5"
+      },
+      {
+        "path": "tools/mbsp_award_history.py",
+        "sha256": "00b51d3f2f17916e2c04bcae8376b603f4e95c6d2006c381460266b85cb68705"
+      },
+      {
+        "path": "tools/mbsp_funding_audit.py",
+        "sha256": "8218d65669d5a8ebd0c8a0ca3b870977a58d02e078129f52fa73b693900d27bb"
+      },
+      {
+        "path": "tools/mbsp_identity_review.py",
+        "sha256": "041d0a19d197b85ebe8b496beb157d109fe7f433534df6baecb1fbe4bf11051c"
+      },
+      {
+        "path": "tools/mbsp_parcel_review.py",
+        "sha256": "3229798e86d3cd594a107cf853239aac797e6fa512511256f9abf64eeb9cb092"
+      },
+      {
+        "path": "tools/medallion_python.py",
+        "sha256": "7dcf59ba908ac229346cfca42c3d1daf2f065e6a758bd12ea175f3131bbefa02"
+      },
+      {
+        "path": "tools/medicare_source_extract.py",
+        "sha256": "02d6af67b2ac261dcb1188b907e2dc3c28c71f6c662b9ea56f6f00552577f783"
+      },
+      {
+        "path": "tools/medicare_ucc.py",
+        "sha256": "7db75c5e6b65a943f1f602d007985f79877d81decfcc5d1c937b7e5c61610576"
+      },
+      {
+        "path": "tools/mobile_audit.py",
+        "sha256": "48319dfbff45670faf993e7b541112b02868cc3fd2e4cec7056a12bc7362c34b"
+      },
+      {
+        "path": "tools/mobile_audit_support.py",
+        "sha256": "a26d93d60838e8993ab477044f836fcfeadd3846b6adcf0f298b64e379df852f"
+      },
+      {
+        "path": "tools/mobile_pair_support.py",
+        "sha256": "6cf23034089661fc6068c5d83dff7c74bd2b053b0023645265ed5e2592264ba3"
+      },
+      {
+        "path": "tools/national_geography.py",
+        "sha256": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f"
+      },
+      {
+        "path": "tools/operating_observations.py",
+        "sha256": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63"
+      },
+      {
+        "path": "tools/operational_acceptance.py",
+        "sha256": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59"
+      },
+      {
+        "path": "tools/outcomes_estimator.py",
+        "sha256": "d72adb951ea22a676ab1afcee3ec682524f16c626f7738e68471dd86a3fa6963"
+      },
+      {
+        "path": "tools/outcomes_source_extract.py",
+        "sha256": "2c548d328b02bf53ad83d5df8cb5d285d162816d3c633d1dd5a38be4b041d93b"
+      },
+      {
+        "path": "tools/package_qualified_binary.py",
+        "sha256": "edd9e1880ffa419c8cfea80d6c66d0324e8c88307003f7584816c0ba1c4dd0fb"
+      },
+      {
+        "path": "tools/pharmacy_approvals.py",
+        "sha256": "2b4bc8b9571cca912442a7b8d775a6469a1a721af94127578bac7a03c0e8c742"
+      },
+      {
+        "path": "tools/phidu_atlas.py",
+        "sha256": "dc72dffcbf1af4cee4f1939ba685fa18bdd9be757528835299c0637ac1c0ca5e"
+      },
+      {
+        "path": "tools/phidu_mortality.py",
+        "sha256": "1a4ba6728d70220e244f4f82490858e4d1e77652df9726cc1ec3e8426fc35983"
+      },
+      {
+        "path": "tools/pin_runtime.py",
+        "sha256": "f5c411ee73d1e222742feaa1f6f952c9341754b848827e9a4450b5f61b834e6e"
+      },
+      {
+        "path": "tools/pph_costs.py",
+        "sha256": "53144b3d648036a6955ba3d0176f5f8b324f8f6e158f2927158a4005daaeb03a"
+      },
+      {
+        "path": "tools/pph_feasibility.py",
+        "sha256": "307903a1e64047b6d75980bd7fb58b4cbec6dbd106528aeae823d2c6af5ca4af"
+      },
+      {
+        "path": "tools/pph_history.py",
+        "sha256": "cb0b3330d9793724f430d1d3ca02f4535e9cc4492170db7be7d260918d0ec762"
+      },
+      {
+        "path": "tools/prepare_indoor_report_qualification.py",
+        "sha256": "03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649"
+      },
+      {
+        "path": "tools/priority_links.py",
+        "sha256": "3874b24b106ba63d203066d35355002b74fee2c36927294d28b200bb1aaeff83"
+      },
+      {
+        "path": "tools/publication_readiness.py",
+        "sha256": "34c5e2aefbea4e0443aa129b98e8b4059755837c8a0737651082c300259f2334"
+      },
+      {
+        "path": "tools/qld_snapshots.py",
+        "sha256": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264"
+      },
+      {
+        "path": "tools/qualify_indoor_analysis.py",
+        "sha256": "51777a9418c1a47c7b1b2e4d68fa65fc01acd04190460dbe1acde7b3b5393690"
+      },
+      {
+        "path": "tools/qualify_indoor_import.py",
+        "sha256": "8334831cca8d4fa4deaa170f91352aab063f3a1c4fe8fc8f9dd21487610ab0f1"
+      },
+      {
+        "path": "tools/qualify_indoor_report.py",
+        "sha256": "46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db"
+      },
+      {
+        "path": "tools/qualify_native_suite.py",
+        "sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f"
+      },
+      {
+        "path": "tools/qualify_platform_boundary.py",
+        "sha256": "a496d5ca72c9ba3074c1a4044694f8206207d6d24f3e3c8554b7021d4bb95296"
+      },
+      {
+        "path": "tools/regional_equity.py",
+        "sha256": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8"
+      },
+      {
+        "path": "tools/retain_native_evidence.py",
+        "sha256": "fd27b3dcdf62740f1c0b56d09f66395878577a12a6f00bce3d633594511628a6"
+      },
+      {
+        "path": "tools/rogs_gp.py",
+        "sha256": "42a1259f1eab4542ebedc043e2a5590d806278aa38a3e3b86159e59d574ec0ea"
+      },
+      {
+        "path": "tools/round_calendar_support.py",
+        "sha256": "f31f07ab198536e02d9f0ec36201e8b26ccbbb8bcbd23a323d2d0de9306c62d8"
+      },
+      {
+        "path": "tools/route_time_support.py",
+        "sha256": "b0687efdf47b80e4b51a165f786a337b0db1fe88914c45283141c401117a1230"
+      },
+      {
+        "path": "tools/school_primary_care.py",
+        "sha256": "d57c10607c89058b1cc8a906d98a65dac4e683cee33c9e577864fb0e667d421e"
+      },
+      {
+        "path": "tools/seifa_reconciliation.py",
+        "sha256": "e989c390729635556074602ea057a757c6e2cb58fd94d8e1e213ea3c6f4fb39d"
+      },
+      {
+        "path": "tools/source_readiness.py",
+        "sha256": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479"
+      },
+      {
+        "path": "tools/study_calendar.py",
+        "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
+      },
+      {
+        "path": "tools/track07_release.py",
+        "sha256": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2"
+      },
+      {
+        "path": "tools/verify.py",
+        "sha256": "6d83af063e5317d48ba1e60c4ef54845064b9deae0a31b5c0c833cf8776d65ff"
+      },
+      {
+        "path": "tools/verify_mbsp_inventory.py",
+        "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+      },
+      {
+        "path": "tools/verify_native_evidence.py",
+        "sha256": "985a7cfb609e02d88e3d8140faf39f9ae7a31dc0e2373eb4a54bb8bd1b6e9724"
+      }
+    ]
+  },
+  "explicit_test_registration": {
+    "registered": false,
+    "automation_inventory": [
+      {
+        "profile": "automation",
+        "file": "test_maintenance_contract.py"
+      },
+      {
+        "profile": "automation",
+        "file": "test_operational_acceptance.py"
+      },
+      {
+        "profile": "automation",
+        "file": "test_native_suite.py"
+      },
+      {
+        "profile": "automation",
+        "file": "test_native_evidence.py"
+      },
+      {
+        "profile": "automation",
+        "file": "test_coverage_reconciliation.py"
+      },
+      {
+        "profile": "automation",
+        "file": "test_verification_harness.py"
+      }
+    ],
+    "required_registration": "test(\"automation\", \"test_native_evidence_verification.py\")",
+    "owner": "existing PR67 integrator"
+  },
+  "work_package_ownership": {
+    "declared_contribution_paths": [],
+    "required_owner": "existing Track15 integrator in TRACK-15-PR-5; three contribution paths still need reservation during composition"
+  },
+  "current_source_bindings": [
+    {
+      "path": "conductor/verification/infrastructure-acceptance-20261220/source-binding.json",
+      "sha256": "24ec11c91881cc62411f90eb3ef01a0cc38057dd9124ab46bb486aedfc6456d4",
+      "keys": [
+        "schema_version",
+        "work_packages",
+        "prior_consumer_revision",
+        "prior_consumer_tree",
+        "preserved_receipts_sha256",
+        "current_source_sha256",
+        "added_checks",
+        "scope",
+        "scientific_acceptance",
+        "authorises_release",
+        "native_runtime_requalification_inferred"
+      ],
+      "contribution_paths_present": [],
+      "action": "Integrator refreshes current applicable source binding only; preserve historical and before editions"
+    },
+    {
+      "path": "conductor/verification/maintenance-repair-20261220/implementation.json",
+      "sha256": "e58225f0176e71effc367cc53ba5c321879f42031fd9b4bd3d911aab144f575d",
+      "keys": [
+        "schema_version",
+        "work_package",
+        "status",
+        "receiving_revision",
+        "prior_opengrep_adoption_revision",
+        "producer_revision",
+        "preserved_receipts_sha256",
+        "current_source_sha256",
+        "opengrep_declared_file_count",
+        "opengrep_reviewed_finding_count",
+        "original_failure",
+        "native_retention_failure",
+        "changes",
+        "acceptance_inferred"
+      ],
+      "contribution_paths_present": [],
+      "action": "Integrator refreshes current applicable source binding only; preserve historical and before editions"
+    }
+  ],
+  "shared_files_modified": false,
+  "receiving_commit_needed": true,
+  "note": "Actual tool census is100 at ef9f31f; rederive on the eventual composed source, because other contributions may change it."
+}

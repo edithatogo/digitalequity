@@ -1,0 +1,21 @@
+test_archive_links_cannot_become_executables (test_native_suite.NativeSuiteTests.test_archive_links_cannot_become_executables) ... ok
+test_audit_version_is_exact_and_other_profiles_do_not_require_it (test_native_suite.NativeSuiteTests.test_audit_version_is_exact_and_other_profiles_do_not_require_it) ... ok
+test_cached_download_must_match_reviewed_archive (test_native_suite.NativeSuiteTests.test_cached_download_must_match_reviewed_archive) ... ok
+test_connectivity_profile_uses_existing_standalone_cli_contracts (test_native_suite.NativeSuiteTests.test_connectivity_profile_uses_existing_standalone_cli_contracts) ... ok
+test_explicit_profiles_have_real_producer_dependencies (test_native_suite.NativeSuiteTests.test_explicit_profiles_have_real_producer_dependencies) ... ok
+test_fixed_report_scope_refuses_missing_or_broader_permissions (test_native_suite.NativeSuiteTests.test_fixed_report_scope_refuses_missing_or_broader_permissions) ... ok
+test_fixed_report_scope_uses_the_emitted_contract (test_native_suite.NativeSuiteTests.test_fixed_report_scope_uses_the_emitted_contract) ... ok
+test_indoor_analysis_receives_the_versioned_synthetic_template (test_native_suite.NativeSuiteTests.test_indoor_analysis_receives_the_versioned_synthetic_template) ... ok
+test_indoor_synthetic_factory_binds_fresh_inputs_from_the_seed (test_native_suite.NativeSuiteTests.test_indoor_synthetic_factory_binds_fresh_inputs_from_the_seed) ... ok
+test_isolated_loader_allows_only_explicit_project_siblings (test_native_suite.NativeSuiteTests.test_isolated_loader_allows_only_explicit_project_siblings) ... ok
+test_missing_audit_oracle_fails_before_any_output_or_native_execution (test_native_suite.NativeSuiteTests.test_missing_audit_oracle_fails_before_any_output_or_native_execution) ... ok
+test_native_workflow_is_scoped_read_only_and_uses_standard_runners (test_native_suite.NativeSuiteTests.test_native_workflow_is_scoped_read_only_and_uses_standard_runners) ... ok
+test_outputs_are_external_to_git (test_native_suite.NativeSuiteTests.test_outputs_are_external_to_git) ... ok
+test_platform_error_must_be_explicit_refusal_not_any_failure (test_native_suite.NativeSuiteTests.test_platform_error_must_be_explicit_refusal_not_any_failure) ... ok
+test_preparation_cannot_be_counted_as_native_execution (test_native_suite.NativeSuiteTests.test_preparation_cannot_be_counted_as_native_execution) ... ok
+test_zero_exit_without_passing_receipt_does_not_qualify (test_native_suite.NativeSuiteTests.test_zero_exit_without_passing_receipt_does_not_qualify) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.678s
+
+OK

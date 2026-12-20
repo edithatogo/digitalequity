@@ -1,0 +1,98 @@
+{
+  "observed_at": "2026-12-20 11:52:48 UTC",
+  "consumer": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOWTwZbK9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/edithatogo/digitalequity/git/refs/heads/main",
+    "object": {
+      "sha": "221369dba5d91396bc1950e50d7378754b9dec5f",
+      "type": "commit",
+      "url": "https://api.github.com/repos/edithatogo/digitalequity/git/commits/221369dba5d91396bc1950e50d7378754b9dec5f"
+    }
+  },
+  "receiver": {
+    "number": 67,
+    "url": "https://github.com/edithatogo/digitalequity/pull/67",
+    "head": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "base": "221369dba5d91396bc1950e50d7378754b9dec5f",
+    "state": "open",
+    "updated_at": "2026-12-20T11:44:20Z",
+    "github_test_merge_sha": "35e1a89b041757526c914a4135a55d6198a7c636",
+    "merged": false,
+    "merge_commit_kind": "provisional_pull_request_test_merge_not_received_merge"
+  },
+  "producer": {
+    "ref": "refs/heads/main",
+    "node_id": "REF_kwDOTo_Doa9yZWZzL2hlYWRzL21haW4",
+    "url": "https://api.github.com/repos/edithatogo/repository-standards/git/refs/heads/main",
+    "object": {
+      "sha": "52bbf40fb5fd6e00df5a60e9187c84686060342e",
+      "type": "commit",
+      "url": "https://api.github.com/repos/edithatogo/repository-standards/git/commits/52bbf40fb5fd6e00df5a60e9187c84686060342e"
+    }
+  },
+  "ci": {
+    "total_count": 4,
+    "runs": [
+      {
+        "id": 50620719250,
+        "name": "Standards automation",
+        "status": "queued",
+        "conclusion": null,
+        "event": "pull_request",
+        "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+        "head_branch": "codex/track15-ci-routing-20261220",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620719250",
+        "updated_at": "2026-12-20T11:44:06Z"
+      },
+      {
+        "id": 50620718948,
+        "name": "Foundation and gap analysis contracts",
+        "status": "queued",
+        "conclusion": null,
+        "event": "pull_request",
+        "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+        "head_branch": "codex/track15-ci-routing-20261220",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620718948",
+        "updated_at": "2026-12-20T11:44:06Z"
+      },
+      {
+        "id": 50620719310,
+        "name": "Repository maintenance",
+        "status": "queued",
+        "conclusion": null,
+        "event": "pull_request",
+        "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+        "head_branch": "codex/track15-ci-routing-20261220",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620719310",
+        "updated_at": "2026-12-20T11:44:06Z"
+      },
+      {
+        "id": 50620718969,
+        "name": "Outcome estimator numerical qualification",
+        "status": "queued",
+        "conclusion": null,
+        "event": "pull_request",
+        "head_sha": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+        "head_branch": "codex/track15-ci-routing-20261220",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50620718969",
+        "updated_at": "2026-12-20T11:44:06Z"
+      }
+    ]
+  },
+  "schedules": {
+    "total_count": 1,
+    "runs": [
+      {
+        "id": 50608365593,
+        "name": "Merge conflict reconciliation",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "event": "schedule",
+        "head_sha": "221369dba5d91396bc1950e50d7378754b9dec5f",
+        "html_url": "https://github.com/edithatogo/digitalequity/actions/runs/50608365593",
+        "updated_at": "2026-12-20T09:53:26Z"
+      }
+    ]
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "event": "workflow_dispatch",
+  "findings": [
+    "FileNotFoundError: [Errno 2] No such file or directory: '/tmp/digitalequity-track15-routing-replay3/verification.json'"
+  ],
+  "generated_at": "2026-12-20T11:51:13.403103+00:00",
+  "profiles": [],
+  "python": "3.15.1",
+  "reviewer": "producer_native_review independent agent",
+  "run_attempt": 1,
+  "run_id": 50601351417,
+  "schema_version": 1,
+  "source_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "status": "failed",
+  "verifier_commit": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9"
+}

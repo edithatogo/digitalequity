@@ -1,0 +1,43 @@
+[
+  {
+    "artifact_id": 17357332758,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17357526617,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17363266791,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17362167220,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17362002214,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17360676437,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17359864352,
+    "error_type": "HTTPError",
+    "errno": null
+  },
+  {
+    "artifact_id": 17362963353,
+    "bytes": 34205,
+    "sha256": "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+    "status": "verified_download"
+  }
+]

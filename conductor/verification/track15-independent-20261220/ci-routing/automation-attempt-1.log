@@ -1,0 +1,9 @@
+/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python -I -B tools/verify.py --profile automation --output-dir "/workspace/scratch/b80b9a4e4d02/evidence/ci-routing/automation-attempt-1"
+pass: automation/source-contract
+pass: automation/test_maintenance_contract
+pass: automation/test_operational_acceptance
+pass: automation/test_native_suite
+pass: automation/test_native_evidence
+pass: automation/test_coverage_reconciliation
+pass: automation/test_verification_harness
+{"result": "pass", "receipt": "/workspace/scratch/b80b9a4e4d02/evidence/ci-routing/automation-attempt-1/verification-receipt.json"}

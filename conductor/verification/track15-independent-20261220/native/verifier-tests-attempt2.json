@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "source_commit": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9",
+  "python_version": "Python 3.15.1",
+  "command": [
+    "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+    "-I",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_native_evidence_verification.py",
+    "-v"
+  ],
+  "log": "verifier-tests-attempt2.log",
+  "status": "passed",
+  "returncode": 0
+}

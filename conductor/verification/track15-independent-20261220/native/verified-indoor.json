@@ -1,0 +1,54 @@
+{
+  "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17363266791.zip",
+  "artifact_size_bytes": 44873,
+  "checked_file_count": 25,
+  "checked_step_count": 5,
+  "errors": [],
+  "evidence_integrity_verified": true,
+  "expected_artifact_sha256": "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+  "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "generated_at": "2026-12-20T11:46:50.545456+00:00",
+  "native_runtime_qualified": false,
+  "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+  "profile": "indoor",
+  "publication_authorised": false,
+  "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+  "schema_version": "native-evidence-verification-1.0.0",
+  "scientific_admission_granted": false,
+  "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+  "source_acquisition": false,
+  "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+  "status": "verified",
+  "steps": [
+    {
+      "driver": "tools/qualify_indoor_import.py",
+      "driver_sha256": "8334831cca8d4fa4deaa170f91352aab063f3a1c4fe8fc8f9dd21487610ab0f1",
+      "evidence_class": "native_execution",
+      "name": "indoor-import"
+    },
+    {
+      "driver": "tools/qualify_indoor_analysis.py",
+      "driver_sha256": "51777a9418c1a47c7b1b2e4d68fa65fc01acd04190460dbe1acde7b3b5393690",
+      "evidence_class": "native_execution",
+      "name": "indoor-analysis"
+    },
+    {
+      "driver": "tools/prepare_indoor_report_qualification.py",
+      "driver_sha256": "03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649",
+      "evidence_class": "fixture_preparation_only",
+      "name": "indoor-report-preparation"
+    },
+    {
+      "driver": "tools/qualify_indoor_report.py",
+      "driver_sha256": "46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db",
+      "evidence_class": "native_execution",
+      "name": "indoor-report"
+    },
+    {
+      "driver": "tests/qualify_medallion_producers.py",
+      "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+      "evidence_class": "native_execution",
+      "name": "medallion"
+    }
+  ]
+}

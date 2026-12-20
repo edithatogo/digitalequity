@@ -1,0 +1,48 @@
+{
+  "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362167220.zip",
+  "artifact_size_bytes": 31323,
+  "checked_file_count": 21,
+  "checked_step_count": 4,
+  "errors": [],
+  "evidence_integrity_verified": true,
+  "expected_artifact_sha256": "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+  "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "generated_at": "2026-12-20T11:46:50.252916+00:00",
+  "native_runtime_qualified": false,
+  "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+  "profile": "corridor",
+  "publication_authorised": false,
+  "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+  "schema_version": "native-evidence-verification-1.0.0",
+  "scientific_admission_granted": false,
+  "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+  "source_acquisition": false,
+  "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+  "status": "verified",
+  "steps": [
+    {
+      "driver": "tests/qualify_corridor_import.py",
+      "driver_sha256": "ef15a393e02a14c781ceef8b61a901c6bc49301083ee3722d97b0a249b3e64ac",
+      "evidence_class": "native_execution",
+      "name": "corridor-import"
+    },
+    {
+      "driver": "tests/qualify_corridor_analysis.py",
+      "driver_sha256": "f548cdfc00af66907c8a8161a083ba1da8a02db90af944839497064931034d0c",
+      "evidence_class": "native_execution",
+      "name": "corridor-analysis"
+    },
+    {
+      "driver": "tests/qualify_corridor_report.py",
+      "driver_sha256": "366c96db26859737a9cc6c65de81166e566ceb0b12567a6f8d4995666947903b",
+      "evidence_class": "native_execution",
+      "name": "corridor-report"
+    },
+    {
+      "driver": "tests/qualify_medallion_producers.py",
+      "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+      "evidence_class": "native_execution",
+      "name": "medallion"
+    }
+  ]
+}

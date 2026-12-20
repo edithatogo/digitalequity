@@ -1,0 +1,48 @@
+{
+  "artifact": "/workspace/scratch/b80b9a4e4d02/evidence/native/artifact-17362963353.zip",
+  "artifact_size_bytes": 34205,
+  "checked_file_count": 21,
+  "checked_step_count": 4,
+  "errors": [],
+  "evidence_integrity_verified": true,
+  "expected_artifact_sha256": "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+  "expected_compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "generated_at": "2026-12-20T11:46:50.391295+00:00",
+  "native_runtime_qualified": false,
+  "orchestrator_sha256": "79ed706f6726facec6ee0fcff9da16ee859e667d1467e51ce5547181c053f38f",
+  "profile": "disaster",
+  "publication_authorised": false,
+  "qualified_binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+  "schema_version": "native-evidence-verification-1.0.0",
+  "scientific_admission_granted": false,
+  "scope": "Integrity of retained native evidence only; producers are not rerun and acceptance is not upgraded",
+  "source_acquisition": false,
+  "source_repository": "/workspace/scratch/b80b9a4e4d02/compiled-source",
+  "status": "verified",
+  "steps": [
+    {
+      "driver": "tests/qualify_hazard_import.py",
+      "driver_sha256": "d66dd3c6930fd268ef2c62a4d540fd195d768cb8b9d386f4eb4759b2faf88fa2",
+      "evidence_class": "native_execution",
+      "name": "hazard-import"
+    },
+    {
+      "driver": "tests/qualify_disaster_analysis.py",
+      "driver_sha256": "e6ad28f0a2776d57e85499871bb2289b43146912d101cd5a4ac583b951747712",
+      "evidence_class": "native_execution",
+      "name": "disaster-analysis"
+    },
+    {
+      "driver": "tests/qualify_disaster_report.py",
+      "driver_sha256": "5ab972e06f3935ec3906e56e37bbede568ac06a1b346ee1753bf64a00baec524",
+      "evidence_class": "native_execution",
+      "name": "disaster-report"
+    },
+    {
+      "driver": "tests/qualify_medallion_producers.py",
+      "driver_sha256": "f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+      "evidence_class": "native_execution",
+      "name": "medallion"
+    }
+  ]
+}

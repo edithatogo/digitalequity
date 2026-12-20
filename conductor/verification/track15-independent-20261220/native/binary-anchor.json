@@ -1,0 +1,9 @@
+{
+  "archive_sha256": "2a7cb09452c51d1b2a0eac5b4af2565acd03f10025b4d2772771b423398ef61e",
+  "receipt_sha256": "b197f0cb441c20fbb2b5e182b14f4418996a3ad03f5a32610e2d972cf3ccfda3",
+  "binary_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+  "source_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+  "source_tree": "a0ad1fa8ebb8ced5ca88ef39a59e4b39e255b20a",
+  "member_count": 36,
+  "receipt_schema": "1.2.0"
+}

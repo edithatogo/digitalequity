@@ -1,0 +1,20 @@
+{
+  "source_revision": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+  "test_file": "test_workflow_contracts.py",
+  "test_sha256": "220af946978dd6d04176ef360c855b01e6629c668d266dc18b52b52f26e3a112",
+  "runner_sha256": "91e7d8da84b9111a8b3756b312cac3c10cfb130256fa63d2e36a10183daac719",
+  "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+  "command": [
+    "/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+    "-I",
+    "-B",
+    "-c",
+    "import pathlib, sys, unittest\nroot = pathlib.Path(sys.argv[1])\ntarget = root / 'tests' / sys.argv[2]\nif not target.is_file() or target.is_symlink():\n    raise SystemExit('required test file is missing or a symlink')\nsys.path[:0] = [str(root), str(root / 'tests')]\nsuite = unittest.defaultTestLoader.discover(str(root / 'tests'), pattern=target.name)\nif suite.countTestCases() == 0:\n    raise SystemExit('required test suite contains no checks')\nresult = unittest.TextTestRunner(verbosity=2).run(suite)\nif result.skipped or result.expectedFailures:\n    print('required suite did not execute every case: '\n          + str(len(result.skipped)) + ' skipped; '\n          + str(len(result.expectedFailures)) + ' expected failures', file=sys.stderr)\n    raise SystemExit(1)\nraise SystemExit(0 if result.wasSuccessful() else 1)\n",
+    "/workspace/scratch/b80b9a4e4d02/ci-candidate",
+    "test_workflow_contracts.py"
+  ],
+  "started_at": "2026-12-20T11:48:28.078940+00:00",
+  "state": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T11:49:06.111331+00:00"
+}

@@ -1,0 +1,14 @@
+{
+  "source_revision": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+  "command": [
+    "make",
+    "verify",
+    "VERIFY_PROFILES=automation",
+    "PYTHON=/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python",
+    "VERIFY_OUTPUT=/workspace/scratch/b80b9a4e4d02/evidence/ci-routing/automation-attempt-1"
+  ],
+  "started_at": "2026-12-20T11:50:53.364893+00:00",
+  "state": "completed",
+  "exit_code": 0,
+  "finished_at": "2026-12-20T11:51:01.039752+00:00"
+}

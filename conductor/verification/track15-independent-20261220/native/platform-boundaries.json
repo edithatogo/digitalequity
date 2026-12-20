@@ -1,0 +1,32 @@
+{
+  "observed_at": "2026-12-20T11:50:39.336373+00:00",
+  "scope": "Downloaded retained unsupported-platform receipts; not native execution qualification",
+  "results": [
+    {
+      "id": 17356868375,
+      "platform": "macos",
+      "sha": "4ccc4e9a2ad8ceb0481ab35c894b2cedc4a13c96101a440c9dffe54a8112b2c7",
+      "archive_sha256": "4ccc4e9a2ad8ceb0481ab35c894b2cedc4a13c96101a440c9dffe54a8112b2c7",
+      "archive_bytes": 881,
+      "entries": [
+        {
+          "path": "qualification.json",
+          "text": "{\n  \"binary\": {\n    \"path\": \"/Users/runner/work/digitalequity/digitalequity/target/debug/dhe\",\n    \"sha256\": \"2e176b14957a96019e091abc9901eb1a3b0049a2d89b5609397bbb648b89cf30\"\n  },\n  \"checks\": [\n    {\n      \"command\": [\n        \"/Users/runner/work/digitalequity/digitalequity/target/debug/dhe\",\n        \"offline-probe\"\n      ],\n      \"returncode\": 1,\n      \"status\": \"passed\",\n      \"stderr\": \"{\\\"error\\\":\\\"offline execution is qualified only on Linux x86_64; no silent unguarded fallback\\\",\\\"status\\\":\\\"failed\\\"}\\n\",\n      \"stdout\": \"\"\n    },\n    {\n      \"command\": [\n        \"/Users/runner/work/digitalequity/digitalequity/target/debug/dhe\",\n        \"contracts\",\n        \"validate\",\n        \"--fixture\",\n        \"minimal\"\n      ],\n      \"returncode\": 1,\n      \"status\": \"passed\",\n      \"stderr\": \"{\\\"error\\\":\\\"offline execution is qualified only on Linux x86_64; no silent unguarded fallback\\\",\\\"status\\\":\\\"failed\\\"}\\n\",\n      \"stdout\": \"\"\n    },\n    {\n      \"command\": [\n        \"/Users/runner/work/digitalequity/digitalequity/target/debug/dhe\",\n        \"--offline\",\n        \"medallion\",\n        \"snapshot\",\n        \"--inventory\",\n        \"/Users/runner/work/_temp/platform-boundary/unread-input.json\",\n        \"--expected-sha256\",\n        \"0000000000000000000000000000000000000000000000000000000000000000\",\n        \"--output\",\n        \"/Users/runner/work/_temp/platform-boundary/must-remain-absent.json\"\n      ],\n      \"returncode\": 1,\n      \"status\": \"passed\",\n      \"stderr\": \"{\\\"error\\\":\\\"offline execution is qualified only on Linux x86_64; no silent unguarded fallback\\\",\\\"status\\\":\\\"failed\\\"}\\n\",\n      \"stdout\": \"\"\n    }\n  ],\n  \"completed_at\": \"2026-12-20T09:02:43.559423+00:00\",\n  \"machine\": \"x86_64\",\n  \"native_runtime_qualified\": false,\n  \"operating_system\": \"Darwin\",\n  \"platform\": \"macOS-15.8.3-x86_64-i386-64bit-Mach-O\",\n  \"publication_authorised\": false,\n  \"schema_version\": \"platform-refusal-1.0.0\",\n  \"scientific_admission_granted\": false,\n  \"scope\": \"Actual explicit unsupported-platform refusal; not native producer or medallion qualification\",\n  \"source_commit\": \"21f34b3830e0fb3a25372481c75803498001fee4\",\n  \"started_at\": \"2026-12-20T09:02:43.415123+00:00\",\n  \"status\": \"passed\"\n}\n"
+        }
+      ]
+    },
+    {
+      "id": 17357326893,
+      "platform": "windows",
+      "sha": "7eebf3165f2edafce54e6abb972d321ec60f3145b0b20a90ae9b5db1c83b8fe2",
+      "archive_sha256": "7eebf3165f2edafce54e6abb972d321ec60f3145b0b20a90ae9b5db1c83b8fe2",
+      "archive_bytes": 879,
+      "entries": [
+        {
+          "path": "qualification.json",
+          "text": "{\r\n  \"binary\": {\r\n    \"path\": \"D:\\\\a\\\\digitalequity\\\\digitalequity\\\\target\\\\debug\\\\dhe.exe\",\r\n    \"sha256\": \"0f31ad4afc2513e82b24d7b537c73679756a173045aeb642bdea10a027080ad2\"\r\n  },\r\n  \"checks\": [\r\n    {\r\n      \"command\": [\r\n        \"D:\\\\a\\\\digitalequity\\\\digitalequity\\\\target\\\\debug\\\\dhe.exe\",\r\n        \"offline-probe\"\r\n      ],\r\n      \"returncode\": 1,\r\n      \"status\": \"passed\",\r\n      \"stderr\": \"{\\\"error\\\":\\\"offline execution is qualified only on Linux x86_64; no silent unguarded fallback\\\",\\\"status\\\":\\\"failed\\\"}\\n\",\r\n      \"stdout\": \"\"\r\n    },\r\n    {\r\n      \"command\": [\r\n        \"D:\\\\a\\\\digitalequity\\\\digitalequity\\\\target\\\\debug\\\\dhe.exe\",\r\n        \"contracts\",\r\n        \"validate\",\r\n        \"--fixture\",\r\n        \"minimal\"\r\n      ],\r\n      \"returncode\": 1,\r\n      \"status\": \"passed\",\r\n      \"stderr\": \"{\\\"error\\\":\\\"offline execution is qualified only on Linux x86_64; no silent unguarded fallback\\\",\\\"status\\\":\\\"failed\\\"}\\n\",\r\n      \"stdout\": \"\"\r\n    },\r\n    {\r\n      \"command\": [\r\n        \"D:\\\\a\\\\digitalequity\\\\digitalequity\\\\target\\\\debug\\\\dhe.exe\",\r\n        \"--offline\",\r\n        \"medallion\",\r\n        \"snapshot\",\r\n        \"--inventory\",\r\n        \"D:\\\\a\\\\_temp\\\\platform-boundary\\\\unread-input.json\",\r\n        \"--expected-sha256\",\r\n        \"0000000000000000000000000000000000000000000000000000000000000000\",\r\n        \"--output\",\r\n        \"D:\\\\a\\\\_temp\\\\platform-boundary\\\\must-remain-absent.json\"\r\n      ],\r\n      \"returncode\": 1,\r\n      \"status\": \"passed\",\r\n      \"stderr\": \"{\\\"error\\\":\\\"offline execution is qualified only on Linux x86_64; no silent unguarded fallback\\\",\\\"status\\\":\\\"failed\\\"}\\n\",\r\n      \"stdout\": \"\"\r\n    }\r\n  ],\r\n  \"completed_at\": \"2026-12-20T08:59:04.242537+00:00\",\r\n  \"machine\": \"AMD64\",\r\n  \"native_runtime_qualified\": false,\r\n  \"operating_system\": \"Windows\",\r\n  \"platform\": \"Windows-2025Server-10.0.26100-SP0\",\r\n  \"publication_authorised\": false,\r\n  \"schema_version\": \"platform-refusal-1.0.0\",\r\n  \"scientific_admission_granted\": false,\r\n  \"scope\": \"Actual explicit unsupported-platform refusal; not native producer or medallion qualification\",\r\n  \"source_commit\": \"21f34b3830e0fb3a25372481c75803498001fee4\",\r\n  \"started_at\": \"2026-12-20T08:59:04.204904+00:00\",\r\n  \"status\": \"passed\"\r\n}\r\n"
+        }
+      ]
+    }
+  ]
+}

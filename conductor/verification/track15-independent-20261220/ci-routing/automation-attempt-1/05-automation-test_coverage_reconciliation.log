@@ -1,0 +1,14 @@
+test_checks_da_states_without_equating_summary_denominators (test_coverage_reconciliation.ReconciliationTests.test_checks_da_states_without_equating_summary_denominators) ... ok
+test_equal_totals_cannot_hide_misplaced_or_stale_lines (test_coverage_reconciliation.ReconciliationTests.test_equal_totals_cannot_hide_misplaced_or_stale_lines) ... ok
+test_exact_hosted_artifact_and_single_member_are_required (test_coverage_reconciliation.ReconciliationTests.test_exact_hosted_artifact_and_single_member_are_required) ... ok
+test_impossible_native_summary_bounds_are_rejected (test_coverage_reconciliation.ReconciliationTests.test_impossible_native_summary_bounds_are_rejected) ... ok
+test_native_input_must_name_a_complete_single_record_per_real_source (test_coverage_reconciliation.ReconciliationTests.test_native_input_must_name_a_complete_single_record_per_real_source) ... ok
+test_original_provider_prefix_is_evidence_of_failure (test_coverage_reconciliation.ReconciliationTests.test_original_provider_prefix_is_evidence_of_failure) ... ok
+test_revision_processing_and_flagged_report_must_match (test_coverage_reconciliation.ReconciliationTests.test_revision_processing_and_flagged_report_must_match) ... ok
+test_same_states_do_not_establish_the_requested_flag (test_coverage_reconciliation.ReconciliationTests.test_same_states_do_not_establish_the_requested_flag) ... ok
+test_source_length_totals_or_duplicate_file_drift_fail (test_coverage_reconciliation.ReconciliationTests.test_source_length_totals_or_duplicate_file_drift_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.005s
+
+OK

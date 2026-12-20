@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-20 12:05:50 UTC",
+  "record_kind": "Parent-retained independent reviewer message",
+  "reviewer": "track15_acceptance_review",
+  "reviewed_receipt_sha256": "58eda1b758868448b0da505a64116564f6f67ed15b805301616c6e5e741d413e",
+  "result": "passed",
+  "correction_received": "The open PR67 provisional test-merge SHA is explicitly labelled github_test_merge_sha, with merged:false.",
+  "confirmed": [
+    "All nine requested requirements are reconciled with owners and next actions",
+    "Exact source, binary, profile totals and false acceptance flags are preserved",
+    "Both original coverage metrics and the original-artifact discrepancy are visible",
+    "Mutation remains bounded to three harness invariants",
+    "Full-history, event-skip, schedule, commissioning and receiving limitations remain open",
+    "No shared merge, controller activation or archive acceptance is inferred"
+  ],
+  "review_scope": "Read-only independent operating-acceptance and receipt-detail review; does not replace required hosted checks or authorise merging."
+}

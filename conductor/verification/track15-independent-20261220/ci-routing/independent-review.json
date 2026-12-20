@@ -1,0 +1,277 @@
+{
+  "schema_version": 1,
+  "reviewer": "independent ponytail audit agent",
+  "generated_at": "2026-12-20T11:52:36.651Z",
+  "scope": "Source audit and focused verification of PR73 CI trigger correction; no Track15 operating acceptance or merge approval.",
+  "repository": "edithatogo/digitalequity",
+  "candidate": {
+    "revision": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+    "tree": "143c61f8abffb5499ff55481cd989642382a93e7",
+    "parent": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "pr": "https://github.com/edithatogo/digitalequity/pull/73",
+    "files": [
+      {
+        "path": ".github/workflows/contracts.yml",
+        "before_blob": "0c37919d904d95f18faf4350a75d2e1dfb4c99d3",
+        "after_blob": "280e9e3fc8ffd8375091239ad81bd8632d1d2bbd"
+      },
+      {
+        "path": ".github/workflows/outcomes-estimator.yml",
+        "before_blob": "eb895446da2fc8f46440bbcd73f816a78056073a",
+        "after_blob": "2aebc472f4017d4fa51a1137cb0e6bacf5cdbfdf"
+      }
+    ],
+    "patch": "Add branches: [main] and tags: ['**'] under push in each file; all other bytes match parent.",
+    "local_source_clean_and_unchanged": true
+  },
+  "ownership": {
+    "receiving_pr": 67,
+    "receiving_revision": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "checked_work_packages_blob": "d4abc158e2e79640cabfa629b572fd9201a3c12b",
+    "target_path_owners": [],
+    "shared_files_edited": [],
+    "native_verifier_composition_owner": "existing receiving integrator",
+    "native_verifier_contribution": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9"
+  },
+  "source_compatibility": {
+    "infrastructure_binding_blob": "c307f4665e2823f3796cf6c2ffd031d6c74646ff",
+    "infrastructure_current_hash_keys": 32,
+    "maintenance_implementation_blob": "681f663898c0aea54172b64fa77ab40d190f03b1",
+    "maintenance_current_hash_keys": 24,
+    "target_paths_bound_in_either_current_map": false,
+    "test_inventory_unchanged": true,
+    "python_tool_census": 99,
+    "producer_revision": "cde1264b18dcac210b2325ede9e5531349e01285",
+    "producer_generated_workflow_paths": "standards-automation.yml and standards-events.yml; neither target is generated"
+  },
+  "audit": {
+    "rust_source_files_reviewed": 42,
+    "python_tools_reviewed": 99,
+    "workflow_files_reviewed": 8,
+    "python_top_level_functions_screened": 862,
+    "direct_cargo_dependencies_used": [
+      "anyhow",
+      "time",
+      "clap",
+      "csv",
+      "hex",
+      "jsonschema",
+      "libc",
+      "quick-xml",
+      "serde",
+      "serde_json",
+      "sha2",
+      "tempfile",
+      "statrs",
+      "rand",
+      "rand_chacha"
+    ],
+    "selected_redundancy": "Two feature-branch push workflow runs duplicate PR qualification.",
+    "duplicate_evidence": {
+      "contracts_push_run": 50600765543,
+      "contracts_pr_run": 50600769490,
+      "contracts_push_checkout": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "contracts_pr_checkout": "35e1a89b041757526c914a4135a55d6198a7c636",
+      "identical_tree": "a0ad1fa8ebb8ced5ca88ef39a59e4b39e255b20a",
+      "estimator_push_run": 50600765553,
+      "estimator_pr_run": 50600769590
+    },
+    "not_removed": [
+      "Direct Cargo dependencies have demonstrated uses.",
+      "Independent Python and Rust validators serve separate oracle roles.",
+      "Tiny duplicated guard/hash/invoke helpers do not justify added coupling.",
+      "Medallion wrapper enforces embedded-helper/interpreter identity, isolated invocation and before/after FileRef checks.",
+      "Native per-profile provisioning and evidence boundaries remain required.",
+      "Producer-owned reconciliation callers require owner reconciliation before removal."
+    ]
+  },
+  "local_verification": {
+    "python": "3.15.1",
+    "declared_dependencies": {
+      "PyYAML": "6.0.3",
+      "jsonschema": "4.26.0"
+    },
+    "routing": {
+      "existing_parser": "tests/test_workflow_contracts.py:WorkflowLoader",
+      "before": {
+        "revision": "21f34b3830e0fb3a25372481c75803498001fee4",
+        "checks": 20,
+        "failures": 8,
+        "exit_code": 1,
+        "expected": true,
+        "receipt": "before.json",
+        "sha256": "19c2f3ba4c75915c0c4a97972c1401ed92c1259646df3d31d452df43f6672ba8"
+      },
+      "after": {
+        "revision": "788eb7f31a09f813c8160dc1a0fbbdf881f0173a",
+        "checks": 20,
+        "failures": 0,
+        "exit_code": 0,
+        "receipt": "after.json",
+        "sha256": "2eb812d51342d311eb3da62707e392b2003ce5a7eb52b484639767793c71e2bc"
+      },
+      "scope": "Source routing and exact-byte assertions; not a simulated hosted run."
+    },
+    "tests": [
+      {
+        "suite": "test_workflow_contracts.py",
+        "count": 12,
+        "receipt": "test_workflow_contracts.py.json",
+        "sha256": "5f87b569f0f2c3bfc72a89f84d1c3ef2729b36cff6e71c9f744e91030cc58ecd"
+      },
+      {
+        "suite": "test_maintenance_contract.py",
+        "count": 47
+      },
+      {
+        "suite": "test_operational_acceptance.py",
+        "count": 6
+      },
+      {
+        "suite": "test_native_suite.py",
+        "count": 16
+      },
+      {
+        "suite": "test_native_evidence.py",
+        "count": 15
+      },
+      {
+        "suite": "test_coverage_reconciliation.py",
+        "count": 9
+      },
+      {
+        "suite": "test_verification_harness.py",
+        "count": 25
+      }
+    ],
+    "total_tests": 130,
+    "skipped_tests": 0,
+    "expected_failures": 0,
+    "automation": {
+      "command": "make verify VERIFY_PROFILES=automation PYTHON=/workspace/scratch/b80b9a4e4d02/digitalequity/.venv/bin/python VERIFY_OUTPUT=/workspace/scratch/b80b9a4e4d02/evidence/ci-routing/automation-attempt-1",
+      "exit_code": 0,
+      "check_records": 9,
+      "result": "pass",
+      "receipt": "automation-attempt-1/verification-receipt.json",
+      "sha256": "a5936fc0fba489f63900c135c501526bdb5441cf9117c295a8e4bef6829cd61b",
+      "manifest": "automation-attempt-1/manifest.json",
+      "manifest_sha256": "f3947e75d46598cb7a9dc7436171868aac89016592e07b410c641ffccc848db6"
+    }
+  },
+  "preserved_incomplete_attempts": [
+    {
+      "path": "routing-after-execution.json",
+      "reason": "Executor key changed before completion; after.json did not exist then. Superseded by new routing-after-attempt-2-execution.json without rewriting original."
+    },
+    {
+      "path": "test_maintenance_contract.py.json",
+      "reason": "Executor key changed before completion; empty log preserved. Subsequent original automation profile executes all47 maintenance tests."
+    }
+  ],
+  "hosted": {
+    "observed_at": "2026-12-20T11:52:36.651Z",
+    "pull_request": {
+      "workflow_runs": [
+        {
+          "id": 50620719250,
+          "name": "Standards automation",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 64,
+          "jobs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620719250/jobs",
+          "logs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620719250/logs",
+          "workflow_id": 458993732
+        },
+        {
+          "id": 50620718948,
+          "name": "Foundation and gap analysis contracts",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 303,
+          "jobs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620718948/jobs",
+          "logs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620718948/logs",
+          "workflow_id": 454472051
+        },
+        {
+          "id": 50620719310,
+          "name": "Repository maintenance",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 77,
+          "jobs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620719310/jobs",
+          "logs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620719310/logs",
+          "workflow_id": 458930804
+        },
+        {
+          "id": 50620718969,
+          "name": "Outcome estimator numerical qualification",
+          "status": "queued",
+          "conclusion": null,
+          "run_number": 194,
+          "jobs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620718969/jobs",
+          "logs_url": "https://api.github.com/repos/edithatogo/digitalequity/actions/runs/50620718969/logs",
+          "workflow_id": 455072326
+        }
+      ]
+    },
+    "push": {
+      "workflow_runs": []
+    },
+    "status": "Four pull_request workflows queued; no push workflows at observation. Existing conditional job skips are unchanged, not operating acceptance."
+  },
+  "workflow_push_inventory": [
+    {
+      "path": ".github/workflows/contracts.yml",
+      "branches": [
+        "main"
+      ],
+      "tags": [
+        "**"
+      ]
+    },
+    {
+      "path": ".github/workflows/merge-conflict-reconcile.yml",
+      "branches": [
+        "main"
+      ]
+    },
+    {
+      "path": ".github/workflows/native-qualification.yml",
+      "push": false
+    },
+    {
+      "path": ".github/workflows/operational-acceptance.yml",
+      "push": false
+    },
+    {
+      "path": ".github/workflows/outcomes-estimator.yml",
+      "branches": [
+        "main"
+      ],
+      "tags": [
+        "**"
+      ]
+    },
+    {
+      "path": ".github/workflows/repository-maintenance.yml",
+      "branches": [
+        "main"
+      ]
+    },
+    {
+      "path": ".github/workflows/standards-automation.yml",
+      "branches": [
+        "main"
+      ]
+    },
+    {
+      "path": ".github/workflows/standards-events.yml",
+      "push": false
+    }
+  ],
+  "evidence_branch_routing": "A new non-main branch based on this tree, with no open PR and no tag creation, matches no push trigger in these eight workflows. This is source-derived; no branch/PR was created for this check.",
+  "operating_boundary": "Non-main pushes without an open PR no longer run the two changed workflows automatically. PR, main, tag, merge_group and manual dispatch routes remain.",
+  "conclusion": "Source and focused local review pass. Existing receiving integrator owns final composition and merge after hosted required checks; retain PR73 draft until those pass. No new dependency, validator framework, storage platform, or orchestration layer introduced.",
+  "storage_note": "After verification, a zero-byte report write failed for lack of space. Removed only the task's completed pip-ci-cache (6.9MB) and uv-ci-cache (28KB); installed runtime and all verification evidence preserved. This report replaces the unsuccessful empty file."
+}
+
