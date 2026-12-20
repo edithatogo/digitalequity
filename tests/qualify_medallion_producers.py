@@ -28,6 +28,9 @@ GOLD_OPERATIONS = {"coverage-compare", "connectivity-report", "care-access", "ca
 EXPECTED_TABLES = {"care": {"care_access"}, "corridor": {"corridor_risk", "corridor_area_allocation"},
                    "disaster": {"isolation_scenario"}, "indoor": {"indoor_viability"},
                    "outcomes": {"outcome_panel", "exposure_panel", "event_study_estimate"}}
+REPORT_SCHEMAS = {"care": "track02-portable-report-1", "corridor": "track03-portable-report-1",
+                  "disaster": "track04-portable-report-1", "indoor": "track05-portable-report-1",
+                  "outcomes": "outcomes-report-1"}
 
 
 def read(path):
@@ -37,6 +40,32 @@ def read(path):
 def require(condition, detail):
     if not condition:
         raise AssertionError(detail)
+
+
+def assert_local_report_scope(family, manifest, report):
+    """Read each owned report contract without inventing optional scope fields."""
+    require(family in REPORT_SCHEMAS, "unknown report family")
+    require(report["schema_version"] == REPORT_SCHEMAS[family], "report scope contract changed")
+    rights = report["source_licences" if family == "outcomes" else "source_licence_report"]
+    require(rights["use_scope"] == "local_review"
+            and rights["output_licence_url"] is None
+            and rights["decision"] == "local_report_no_redistribution_permission"
+            and rights["publication_performed"] is False
+            and rights["geometry_included"] is False,
+            "local report gained publication or geometry rights")
+    parameters = manifest["parameters"]
+    if family in {"corridor", "disaster"}:
+        # These producers enforce local review internally and reject caller
+        # scope/licence options. Their emitted licence report is authoritative.
+        require("use_scope" not in parameters and "output_licence_url" not in parameters,
+                "fixed local report contract gained caller scope options")
+    else:
+        require(parameters["use_scope"] == "local_review" and parameters["output_licence_url"] is None,
+                "local report request gained publication rights")
+    if family != "outcomes":
+        require(report["geometry_included"] is False, "portable report gained geometry export")
+    if family != "care":
+        require(report["publication_performed"] is False, "report performed publication")
 
 
 def ref(path):
@@ -227,17 +256,18 @@ class Qualification:
                 if portable_path.is_file():
                     portable = read(portable_path)
                     require(run["report_manifest"] == portable, "portable report rights/manifest changed")
+                    report_metadata = portable
                     expected = [{"path": "report/" + item["path"], "sha256": item["sha256"], "layer": "gold"} for item in portable["files"]]
                 else:
                     require(self.args.family == "outcomes", "portable report manifest is missing")
-                    require(run["report_summary"] == read(path.parent / "report/summary.json"), "outcomes summary metadata changed")
+                    report_metadata = read(path.parent / "report/summary.json")
+                    require(run["report_summary"] == report_metadata, "outcomes summary metadata changed")
                     expected = [{"path": "report/" + name, "sha256": sha(path.parent / "report" / name), "layer": "gold"} for name in
                                 ("report.md", "report.html", "summary.json", "source-licences.json", "outcomes.csv", "estimates.csv")]
                 require(sorted(run["report_artifacts"], key=lambda item: item["path"]) == sorted(expected, key=lambda item: item["path"]),
                         "exact Gold report artifacts were not retained")
                 require(all(sha(path.parent / item["path"]) == item["sha256"] for item in expected), "report member changed")
-                require(manifest["parameters"]["use_scope"] == "local_review" and manifest["parameters"].get("output_licence_url") is None,
-                        "local report gained publication rights")
+                assert_local_report_scope(self.args.family, manifest, report_metadata)
         require(reports and EXPECTED_TABLES[self.args.family] <= tables, "selected producer family evidence is incomplete")
         return parents
 

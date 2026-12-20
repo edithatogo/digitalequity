@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import importlib.util
+import copy
 import json
 from pathlib import Path
 import subprocess
@@ -20,9 +21,49 @@ SPEC = importlib.util.spec_from_file_location("qualify_native_suite", ROOT / "to
 SUITE = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = SUITE
 SPEC.loader.exec_module(SUITE)
+MEDALLION_SPEC = importlib.util.spec_from_file_location("qualify_medallion_producers", ROOT / "tests/qualify_medallion_producers.py")
+MEDALLION = importlib.util.module_from_spec(MEDALLION_SPEC)
+MEDALLION_SPEC.loader.exec_module(MEDALLION)
 
 
 class NativeSuiteTests(unittest.TestCase):
+    @staticmethod
+    def fixed_report_scope(schema):
+        return {"schema_version": schema, "geometry_included": False, "publication_performed": False,
+                "source_licence_report": {"use_scope": "local_review", "output_licence_url": None,
+                    "decision": "local_report_no_redistribution_permission",
+                    "publication_performed": False, "geometry_included": False}}
+
+    def test_fixed_report_scope_uses_the_emitted_contract(self):
+        for family, schema in (("corridor", "track03-portable-report-1"), ("disaster", "track04-portable-report-1")):
+            with self.subTest(family=family):
+                report = self.fixed_report_scope(schema)
+                MEDALLION.assert_local_report_scope(family, {"parameters": {}}, report)
+                with self.assertRaisesRegex(AssertionError, "caller scope options"):
+                    MEDALLION.assert_local_report_scope(family, {"parameters": {"use_scope": "local_review"}}, report)
+
+    def test_fixed_report_scope_refuses_missing_or_broader_permissions(self):
+        for family, schema in (("corridor", "track03-portable-report-1"), ("disaster", "track04-portable-report-1")):
+            original = self.fixed_report_scope(schema)
+            for field, value in (("use_scope", "permitted_redistribution"),
+                                 ("output_licence_url", "https://creativecommons.org/publicdomain/zero/1.0/"),
+                                 ("decision", "permitted_for_declared_use"),
+                                 ("publication_performed", True), ("geometry_included", True)):
+                with self.subTest(family=family, field=field):
+                    changed = copy.deepcopy(original)
+                    changed["source_licence_report"][field] = value
+                    with self.assertRaises(AssertionError):
+                        MEDALLION.assert_local_report_scope(family, {"parameters": {}}, changed)
+                    del changed["source_licence_report"][field]
+                    with self.assertRaises(KeyError):
+                        MEDALLION.assert_local_report_scope(family, {"parameters": {}}, changed)
+            for field, value in (("schema_version", "unknown-report"), ("publication_performed", True),
+                                 ("geometry_included", True)):
+                changed = copy.deepcopy(original)
+                changed[field] = value
+                with self.assertRaises(AssertionError):
+                    MEDALLION.assert_local_report_scope(family, {"parameters": {}}, changed)
+
     def test_cached_download_must_match_reviewed_archive(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

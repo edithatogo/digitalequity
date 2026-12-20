@@ -2,8 +2,8 @@
 //! qualified estimator producer and its external design and validation artifacts.
 use crate::contracts::{rows, schema};
 pub use crate::indoor_contracts::{HASH_ALGORITHM, definition_bytes, definition_sha256};
+use crate::temporal;
 use anyhow::{Context, Result, ensure};
-use chrono::{DateTime, Duration, FixedOffset, NaiveDate};
 use serde_json::{Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -25,8 +25,8 @@ fn text<'a>(row: &'a Value, name: &str) -> &'a str {
 fn array<'a>(row: &'a Value, name: &str) -> &'a [Value] {
     row[name].as_array().map(Vec::as_slice).unwrap_or(&[])
 }
-fn instant(value: &str) -> Result<DateTime<FixedOffset>> {
-    Ok(DateTime::parse_from_rfc3339(value)?)
+fn instant(value: &str) -> Result<temporal::Instant> {
+    temporal::Instant::parse(value)
 }
 fn known(status: &Value) -> bool {
     status == "observed" || status == "estimated"
@@ -370,12 +370,12 @@ fn validate_outcomes(outcomes: &[Value]) -> Result<()> {
 
 #[derive(Clone)]
 struct EventInterval {
-    lower: DateTime<FixedOffset>,
-    upper: DateTime<FixedOffset>,
+    lower: temporal::Instant,
+    upper: temporal::Instant,
     precision: String,
 }
-fn day(value: &str) -> Result<DateTime<FixedOffset>> {
-    let date = NaiveDate::parse_from_str(value, "%Y-%m-%d")?;
+fn day(value: &str) -> Result<temporal::Instant> {
+    let date = temporal::parse_date(value)?;
     instant(&format!("{date}T00:00:00Z"))
 }
 fn intervention_interval(intervention: &Value) -> Result<Vec<EventInterval>> {
@@ -385,7 +385,7 @@ fn intervention_interval(intervention: &Value) -> Result<Vec<EventInterval>> {
             let lower = day(date)?;
             intervals.push(EventInterval {
                 lower,
-                upper: lower + Duration::days(1),
+                upper: lower.next_day().context("event day overflow")?,
                 precision: "day".into(),
             });
         }

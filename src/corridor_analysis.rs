@@ -1,11 +1,11 @@
 //! Bounded road-length, reported crash burden and modelled ground-access analysis.
 //! Exact geometry remains in DuckDB Spatial; directed routing remains in OSRM.
+use crate::temporal;
 use crate::{
     contracts, route,
     runtime::{Context, sha256_bytes, sql_literal},
 };
 use anyhow::{Context as _, Result, ensure};
-use chrono::{DateTime, NaiveDate};
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
@@ -115,12 +115,11 @@ fn graph_request(p: &Parameters) -> Result<route::ExistingGraphRequest> {
 
 fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
     ensure!(
-        DateTime::parse_from_rfc3339(&p.window_start)?
-            < DateTime::parse_from_rfc3339(&p.window_end)?,
+        temporal::Instant::parse(&p.window_start)? < temporal::Instant::parse(&p.window_end)?,
         "crash window must be a nonempty half-open interval"
     );
-    NaiveDate::parse_from_str(&p.coverage_reference_date, "%Y-%m-%d")?;
-    NaiveDate::parse_from_str(&p.capability_scenario_date, "%Y-%m-%d")?;
+    temporal::parse_date(&p.coverage_reference_date)?;
+    temporal::parse_date(&p.capability_scenario_date)?;
     unique(&p.required_host_ids, "required host IDs")?;
     unique(&p.required_technologies, "required technologies")?;
     ensure!(
@@ -205,7 +204,7 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
     let protocol = ctx.asset("protocol")?;
     let plan = contracts::read_json(&protocol.path)?;
     text(&plan, "protocol_id")?;
-    DateTime::parse_from_rfc3339(text(&plan, "created_at")?)?;
+    temporal::Instant::parse(text(&plan, "created_at")?)?;
     let scenarios = plan["scenarios"]
         .as_array()
         .context("protocol scenarios missing")?;
@@ -299,9 +298,8 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
             "required emergency capability is not documented"
         );
         let document_date =
-            DateTime::parse_from_rfc3339(text(review, "source_document_modified_at")?)?
-                .date_naive();
-        let scenario_date = NaiveDate::parse_from_str(&p.capability_scenario_date, "%Y-%m-%d")?;
+            temporal::Instant::parse(text(review, "source_document_modified_at")?)?.local_date();
+        let scenario_date = temporal::parse_date(&p.capability_scenario_date)?;
         ensure!(
             document_date <= scenario_date,
             "capability evidence postdates the declared scenario"
@@ -311,11 +309,10 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
             ("operational_valid_to", false),
         ] {
             if let Some(value) = review[key].as_str() {
-                let d = NaiveDate::parse_from_str(
+                let d = temporal::parse_date(
                     value
                         .get(..10)
                         .context("capability validity date requires YYYY-MM-DD")?,
-                    "%Y-%m-%d",
                 )?;
                 ensure!(
                     if lower {
@@ -329,7 +326,7 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
         }
         for (key, lower) in [("valid_from", true), ("valid_to", false)] {
             if let Some(value) = facility[key].as_str() {
-                let d = NaiveDate::parse_from_str(value, "%Y-%m-%d")?;
+                let d = temporal::parse_date(value)?;
                 ensure!(
                     if lower {
                         scenario_date >= d
@@ -696,8 +693,8 @@ struct CrashMatches {
 }
 
 fn match_crashes(ctx: &Context, p: &Parameters) -> Result<CrashMatches> {
-    let start = DateTime::parse_from_rfc3339(&p.window_start)?;
-    let end = DateTime::parse_from_rfc3339(&p.window_end)?;
+    let start = temporal::Instant::parse(&p.window_start)?;
+    let end = temporal::Instant::parse(&p.window_end)?;
     let mut eligible = Vec::new();
     let mut evidence = Vec::new();
     for crash in contracts::rows(&ctx.bundle, "crash_event") {
@@ -712,8 +709,8 @@ fn match_crashes(ctx: &Context, p: &Parameters) -> Result<CrashMatches> {
         } else if crash["observed_start"].is_null() || crash["observed_end"].is_null() {
             Some("unknown_event_interval")
         } else {
-            let a = DateTime::parse_from_rfc3339(text(crash, "observed_start")?)?;
-            let b = DateTime::parse_from_rfc3339(text(crash, "observed_end")?)?;
+            let a = temporal::Instant::parse(text(crash, "observed_start")?)?;
+            let b = temporal::Instant::parse(text(crash, "observed_end")?)?;
             if a < start || a >= end || b > end {
                 Some("source_interval_not_fully_within_window")
             } else if (crash["severity_class"] == "fatal"

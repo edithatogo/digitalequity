@@ -15,7 +15,8 @@
       "acceptance": [
         "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
         "PR 52 is received only after its full historical privacy gate and all applicable hosted checks pass. Its receiving main requires separate health, community and event-aware maintenance evidence.",
-        "Native required-check enforcement, original natural scheduled runs and controlled controller execution retain independent evidence; source, research and publication holds remain with their owners."
+        "Native required-check enforcement, original natural scheduled runs and controlled controller execution retain independent evidence; source, research and publication holds remain with their owners.",
+        "The incoming Chrono-to-Time replacement preserves the committed temporal contract cases and passes fresh integrated hosted/native qualification; older binary results remain separately bound."
       ],
       "context": [
         "AGENTS.md",
@@ -38,6 +39,8 @@
             ".github/workflows/repository-maintenance.yml",
             ".github/workflows/standards-automation.yml",
             ".github/workflows/standards-events.yml",
+            "Cargo.lock",
+            "Cargo.toml",
             "conductor/architecture-plan.json",
             "conductor/dependencies.json",
             "conductor/sources.json",
@@ -56,6 +59,29 @@
             "docs/repository-maintenance.md",
             "docs/required-checks.md",
             "docs/verification.md",
+            "src/care_access.rs",
+            "src/care_import.rs",
+            "src/connectivity_compare.rs",
+            "src/connectivity_import.rs",
+            "src/contracts.rs",
+            "src/corridor_analysis.rs",
+            "src/corridor_contracts.rs",
+            "src/corridor_import.rs",
+            "src/corridor_report.rs",
+            "src/disaster_analysis.rs",
+            "src/disaster_contracts.rs",
+            "src/disaster_report.rs",
+            "src/hazard_import.rs",
+            "src/indoor_contracts.rs",
+            "src/interventions.rs",
+            "src/lib.rs",
+            "src/outcomes_analysis.rs",
+            "src/outcomes_contracts.rs",
+            "src/outcomes_import.rs",
+            "src/outcomes_panel.rs",
+            "src/runtime.rs",
+            "src/temporal.rs",
+            "src/temporal_tests.rs",
             "tests/test_continuation_registry.py",
             "tests/test_maintenance_contract.py",
             "tests/test_operational_acceptance.py",
@@ -97,7 +123,7 @@
         }
       ],
       "exclusions": [
-        "No scientific inputs, research gates, dependencies or publication state are changed. The 20 December instruction authorises required-check enforcement and controlled local commissioning; persistent hosted execution retains its own runner gate.",
+        "Scientific inputs, research gates and publication state remain unchanged. The incoming Chrono-to-Time maintenance replacement has its own compatibility and native qualification gates. The 20 December instruction authorises required-check enforcement and controlled local commissioning; persistent hosted execution retains its own runner gate.",
         "Recorded receiving evidence covers its named historical component and revision, including failed health and community observations; it does not establish that the complete PR 52 continuation is on main.",
         "The Track 15 integrator owns shared Track 15 metadata. The medallion contributor retains its separate code and bounded qualification ownership under TRACK-15-PR-6."
       ]
@@ -142,7 +168,6 @@
             "conductor/verification/medallion-20261220/native-qualification.json",
             "docs/medallion.md",
             "docs/native-qualification.md",
-            "src/lib.rs",
             "src/main.rs",
             "src/medallion.rs",
             "src/medallion/python.rs",
@@ -185,6 +210,18 @@
           "path": "conductor/verification/medallion-20261220/implementation.json",
           "sha256": "18bf7e7d49d62c77bea433c05978260fe74d3dce6914f3a1652e30c21b46792c",
           "source_sha": "ead6c109063025e50dee1dfc970e3935de28ab2d"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-c850.json",
+          "sha256": "baac0ad63933033052e87cbba633760b602ac25e6d1bb62ac91af154918b1f96",
+          "source_sha": "338a134c6bda30dec3d05436a978cc53dda0b724"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-03dc.json",
+          "sha256": "2f89736ba59fffdf6441d885a078d363a0f4f60516a5db7d97aa5045406ee4ec",
+          "source_sha": "2ba114ae1fb18db2435841fd708ff942d255ee16"
         }
       ],
       "exclusions": [

@@ -6,16 +6,33 @@ producer-adoption and shared-runtime receipts byte-for-byte. Historical source
 is checked at its qualified receiving revision; every current file in the new
 closed inventory is checked against current bytes, without historical fallback.
 
-The Python adapter boundary suite passed 13cases. Its Rust metadata check and
-format check passed; both local code-generation attempts were killed during
-jsonschema compilation and remain failed. Actual Rust-to-Python CLI execution
-requires the hosted integrated binary and its own retained receipt.
+The [hosted software qualification](hosted-qualification-c850.json) passed all
+28 required contracts checks, including 13 adapter unit cases and seven actual
+Rust-to-Python CLI cases containing 20 decisions. It belongs to GitHub checkout
+338a134 and tree 15f34e, from feature head c850522. The independently captured
+build-receipt digest matched the downloaded package, and the existing package
+verifier accepted its complete source and receipt bindings. That verifier did
+not execute the binary; the hosted CLI tests and later native profiles did.
+Both earlier local code-generation attempts were killed during jsonschema
+compilation and remain recorded as failures. Later heads require their own
+receiving observations.
 
-A fresh Linux OSRM run passed eight native cases on the retained d977b5a binary.
-Care, corridor, disaster, indoor and outcomes have explicit native producer and
-medallion lineage profiles; each actual result remains separate. macOS and
-Windows jobs compile and test explicit unsupported-platform refusal. Such a
-refusal cannot qualify native execution on those systems.
+The [later integrated hosted qualification](hosted-qualification-03dc.json)
+passed the same 28 contracts checks on GitHub checkout 2ba114a / tree fc2405ca,
+including all 13 adapter unit cases and seven CLI cases / 20 decisions. Both
+platform builds and their three refusal cases also passed on that exact source.
+Its independently anchored package verification passed. Native-family results
+remain attached to their frozen binary; these later software checks do not
+relabel them or establish receiving-main acceptance.
+
+The newly received 338a134 Linux binary passed all eight OSRM native cases.
+The earlier d977b5a binary separately passed the complete outcomes workflow:
+25 import, 17 analysis and 27 report cases, followed by catalogue qualification.
+Those earlier-binary observations are not transferred to the new binary. Care,
+corridor, disaster, indoor and outcomes have explicit native producer and
+medallion lineage profiles; each actual result remains separate. Hosted macOS
+and Windows builds both passed three structured refusal cases on the initial
+feature source. Successful refusals do not qualify native spatial execution.
 
 [Operational evidence](../operational-acceptance-20261220/) retains the native
 main ruleset readback and the failed controlled controller attempt. The ruleset

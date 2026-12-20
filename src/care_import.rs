@@ -3,12 +3,12 @@
 //! MyHospitals coordinates have no qualified datum in this adapter. Canonical
 //! points come only from a reviewed identity mapping to a declared GDA2020
 //! QSpatial hospital footprint. They represent grounds, not entrances/readiness.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Context, require_self_contained_json_vector, sha256_bytes, sql_literal},
 };
 use anyhow::{Context as _, Result, bail, ensure};
-use chrono::{DateTime, NaiveDateTime};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
@@ -266,11 +266,10 @@ fn hospitals(source: &Value) -> Result<BTreeMap<String, Value>> {
         version["data_version"].as_u64().is_some_and(|v| v > 0),
         "source_schema_drift: data_version must be a positive integer"
     );
-    NaiveDateTime::parse_from_str(text(version, "date_uploaded")?, "%Y-%m-%dT%H:%M:%S%.f")
-        .context(
-            "source_schema_drift: date_uploaded must remain a naive dataset-upload timestamp",
-        )?;
-    DateTime::parse_from_rfc3339(text(version, "requested_time_stamp")?)
+    temporal::validate_naive_datetime(text(version, "date_uploaded")?).context(
+        "source_schema_drift: date_uploaded must remain a naive dataset-upload timestamp",
+    )?;
+    temporal::Instant::parse(text(version, "requested_time_stamp")?)
         .context("source_schema_drift: requested_time_stamp must have its source timezone")?;
     let native = if let Some(rows) = source["result"].as_array() {
         rows.clone()
@@ -418,7 +417,7 @@ fn locations(ctx: &Context) -> Result<BTreeMap<(String, String), Value>> {
                     "source_schema_drift: source dates must be integer milliseconds or null",
                 )?;
                 ensure!(
-                    DateTime::from_timestamp_millis(millis).is_some(),
+                    temporal::Instant::from_millis(millis).is_some(),
                     "source_schema_drift: source date outside representable range"
                 );
             }

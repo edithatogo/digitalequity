@@ -1,10 +1,10 @@
 //! Source-bounded modelled car access and explicit predicted-coverage concern.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Context, sha256_bytes, sql_literal},
 };
 use anyhow::{Context as _, Result, ensure};
-use chrono::NaiveDate;
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
 use std::{
@@ -242,12 +242,9 @@ fn hash_text(value: &str) -> bool {
             .all(|b| b.is_ascii_digit() || (b'a'..=b'f').contains(&b))
 }
 
-fn date(value: &str) -> Result<NaiveDate> {
-    let parsed = NaiveDate::parse_from_str(value, "%Y-%m-%d").context("invalid calendar date")?;
-    ensure!(
-        parsed.format("%Y-%m-%d").to_string() == value,
-        "date must be YYYY-MM-DD"
-    );
+fn date(value: &str) -> Result<temporal::Date> {
+    let parsed = temporal::parse_date(value).context("invalid calendar date")?;
+    ensure!(parsed.to_string() == value, "date must be YYYY-MM-DD");
     Ok(parsed)
 }
 
@@ -444,7 +441,7 @@ fn bind_protocol(ctx: &Context, p: &Parameters, settings: &Value) -> Result<Valu
     let created = document["created_at"]
         .as_str()
         .context("protocol created_at required")?;
-    chrono::DateTime::parse_from_rfc3339(created)
+    temporal::Instant::parse(created)
         .context("protocol created_at must be an RFC3339 timestamp")?;
     ensure!(!document["scope"].is_null(), "protocol scope required");
     let scenarios = document["scenarios"]
@@ -526,7 +523,7 @@ fn known_measure(row: &Value, field: &str, status: &str) -> Option<f64> {
 fn facility_exclusion(
     row: &Value,
     p: &Parameters,
-    as_of: NaiveDate,
+    as_of: temporal::Date,
 ) -> Result<Option<&'static str>> {
     facility_exclusion_for_policy(
         row,
@@ -541,7 +538,7 @@ fn facility_exclusion(
 pub(crate) fn facility_exclusion_for_policy(
     row: &Value,
     service_type: &str,
-    as_of: NaiveDate,
+    as_of: temporal::Date,
     opening_hours_policy: &str,
     freshness_max_days: Option<u64>,
 ) -> Result<Option<&'static str>> {
@@ -575,7 +572,7 @@ pub(crate) fn facility_exclusion_for_policy(
         let Some(d) = verified else {
             return Ok(Some("unknown_verification_date"));
         };
-        if (as_of - d).num_days() as u64 > limit {
+        if (as_of - d).whole_days() as u64 > limit {
             return Ok(Some("stale_verification"));
         }
     }
@@ -660,7 +657,7 @@ fn coverage_at_origins(
     ctx: &Context,
     origins: &[Origin],
     p: &Parameters,
-    as_of: NaiveDate,
+    as_of: temporal::Date,
 ) -> Result<(BTreeMap<String, CoverageDecision>, Value)> {
     let mut default_reason = "no_coverage_selection";
     let mut regime = "unknown";

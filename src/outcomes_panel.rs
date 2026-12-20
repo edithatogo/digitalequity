@@ -4,12 +4,12 @@
 //! The first adapter qualifies complete event inventories only for explicitly
 //! synthetic numerical experiments. Public treatment remains unevaluated until
 //! a source-specific inventory and operational evidence adapter is admitted.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Context, Job, sql_literal},
 };
 use anyhow::{Context as _, Result, ensure};
-use chrono::{DateTime, Duration, NaiveDate, Utc};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
@@ -69,18 +69,18 @@ fn text<'a>(v: &'a Value, key: &str) -> Result<&'a str> {
         .filter(|s| !s.is_empty())
         .with_context(|| format!("panel field missing: {key}"))
 }
-fn instant(s: &str) -> Result<DateTime<Utc>> {
-    Ok(DateTime::parse_from_rfc3339(s)
+fn instant(s: &str) -> Result<temporal::Instant> {
+    Ok(temporal::Instant::parse(s)
         .context("invalid panel instant")?
-        .with_timezone(&Utc))
+        .to_utc())
 }
-fn date_instant(s: &str) -> Result<DateTime<Utc>> {
-    let d = NaiveDate::parse_from_str(s, "%Y-%m-%d").context("invalid operational event date")?;
+fn date_instant(s: &str) -> Result<temporal::Instant> {
+    let d = temporal::parse_date(s).context("invalid operational event date")?;
     ensure!(d.to_string() == s, "event date is not canonical YYYY-MM-DD");
-    Ok(d.and_hms_opt(0, 0, 0).unwrap().and_utc())
+    Ok(temporal::Instant::midnight(d))
 }
-fn timestamp(t: DateTime<Utc>) -> String {
-    t.to_rfc3339_opts(chrono::SecondsFormat::Secs, true)
+fn timestamp(t: temporal::Instant) -> String {
+    t.utc_seconds()
 }
 
 /// Each rate and both companions must belong to the same published category.
@@ -332,8 +332,8 @@ fn outcome_provenance(
 
 #[derive(Clone)]
 struct Timing {
-    lower: DateTime<Utc>,
-    upper: DateTime<Utc>,
+    lower: temporal::Instant,
+    upper: temporal::Instant,
     precision: String,
     event: String,
 }
@@ -347,7 +347,7 @@ fn timing(row: &Value) -> Result<Option<Timing>> {
             let lower = date_instant(date)?;
             return Ok(Some(Timing {
                 lower,
-                upper: lower + Duration::days(1),
+                upper: lower.next_day().context("event day overflow")?,
                 precision: "day".into(),
                 event: event.into(),
             }));

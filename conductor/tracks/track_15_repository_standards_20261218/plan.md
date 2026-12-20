@@ -429,9 +429,11 @@ It does not create another integrator or mark the continuation received.
 - [!] Resolve historical privacy provenance and review the four synthetic
   coordinate matches through the existing exact review controls. Preserve
   all historical records and keep the scan enabled.
-- [!] Replace and qualify the unmaintained Chrono dependency. Compare Jiff
-  and Time against current parsing, serialization, UTC/date handling and
-  retained native contracts; do not ignore RUSTSEC-2026-0543.
+- [~] Qualify the incoming Chrono replacement at 04ffca9. The integration
+  branch now uses Time 0.3.55 through an explicit compatibility adapter and
+  retained date/timestamp reference cases. The frozen older native packages
+  do not qualify this changed producer code. Require a fresh integrated build
+  and independent native producer evidence; do not ignore RUSTSEC-2026-0543.
 - [!] Bind the ten independently reviewed static-analysis boundaries to
   exact native findings and a retained review reference before using the
   existing reviewed-findings contract. New or changed findings must still fail.
