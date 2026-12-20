@@ -3,7 +3,7 @@
   "track": "TRACK-12",
   "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
   "date": "2026-12-20",
-  "status": "implementation_pending_execution_and_review",
+  "status": "bounded_source_qualification_passed_empirical_validation_blocked",
   "admission": {
     "source_lock": "health-source-lock.json",
     "source_lock_sha256": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
@@ -51,12 +51,35 @@
     "limitation": "Executed by independent reviewer before workspace reset. Earlier interpreter startup failure was retained in the reviewer report; these results do not validate the changed source."
   },
   "new_software_tests": {
-    "status": "not_run",
-    "reason": "Workspace transport closed during first regression-test edit attempt. The staged patch attempt did not execute tests."
+    "status": "passed_author_execution",
+    "python": "3.15.1",
+    "restoration": 16,
+    "palmerston_regression": 6,
+    "red_test": {
+      "status": "observed_failure_before_fix",
+      "test": "test_health_recovery_keeps_asset_and_service_distinct",
+      "reason": "Source timezone was inferred as Australia/Brisbane",
+      "suite_tests": 16,
+      "failures": 1
+    },
+    "corrected_findings": [
+      "Unknown source timezone retained as null; calendar context explicitly labelled",
+      "Alternate PDF extraction rereads and verifies the locked edition"
+    ],
+    "limitation": "An additional author isolated rerun was interrupted by executor replacement. The independently completed isolated rerun below supersedes that incomplete attempt; the interruption is not counted as a test result."
   },
   "new_native_source_replay": {
-    "status": "not_run",
-    "reason": "Repeated workspace resets and transport disconnection; source bytes retained privately."
+    "status": "passed_author_execution",
+    "python": "3.15.1",
+    "native_tests": 2,
+    "cli_exit_code": 0,
+    "cli_stderr": "",
+    "source": "Verified Library version 0; both source byte counts and SHA-256 identities match the lock",
+    "source_timezone": null,
+    "first_service_at": null,
+    "programme_clock_origin": null,
+    "unsupported_metrics": "all null",
+    "empirical_validation_eligible": false
   },
   "held_sources": [
     "Cook consultant report: report-specific rights unresolved; reference only",
@@ -80,5 +103,82 @@
     "Time-specific population and displacement support",
     "Independent empirical validation and justified regional sensitivity"
   ],
-  "archival_eligible": false
+  "archival_eligible": false,
+  "implementation_commit": "e5a22f84b124caefa170e04b235b2f699762b4e1",
+  "implementation_files_sha256": {
+    "tools/jasper_restoration.py": "8cb394a788eda4a0f1ecf64f0b504ab5c125c26f4d97d6c9bc9d91836ed28a8a",
+    "tests/test_jasper_restoration.py": "b3877a8ce83519d258dd69e99e34febaf25bd3ec570fdb8a7f5b83f24da15613"
+  },
+  "source_package": {
+    "filename": "digitalequity-track12-jasper-health-sources-20261220.zip",
+    "version": 0,
+    "bytes": 3279189,
+    "sha256": "fe49caee162afcdc8a77980be89ee0d03f31eb1af86fe2a4f30e32c5dfa7b80d",
+    "raw_sources_in_git": false,
+    "errata": [
+      {
+        "file": "health-ledger.md",
+        "record": "H03",
+        "correction": "Physical PDF page 77 is Note 14, not Note 13. The report states storage suitability, not actual storage use.",
+        "affects_implementation": false,
+        "preserve_original_version": true
+      }
+    ]
+  },
+  "independent_review": {
+    "source_review": {
+      "status": "passed",
+      "reviewed_commit": "e438c864a7e6978af3f608b299f13332b7c5e10b",
+      "scope": "Eight-file source/scientific review and exact private bundle/lock reconciliation",
+      "blocking_findings": 0
+    },
+    "code_review": {
+      "status": "passed_after_fixes",
+      "reviewed_commit": "e5a22f84b124caefa170e04b235b2f699762b4e1",
+      "findings_resolved": 2,
+      "remaining_blocking_findings": 0
+    },
+    "reproduction": {
+      "status": "passed",
+      "checked_utc": "2026-12-20T11:50:32.938894+00:00",
+      "python": "Python 3.15.1",
+      "pdf_reader": "Poppler pdftotext 25.03.0",
+      "unit_tests": 16,
+      "native_tests": 2,
+      "cli_exit_code": 0,
+      "cli_stderr": "",
+      "cli_stdout_sha256": "7e0f1572ffd145a174b0ffc0f3de3fcb607c8bdb9ec96d2ff7c70d8fcbf0b173",
+      "code_and_lock_unchanged": true,
+      "source_identity_basis": "Only tools/jasper_restoration.py and tests/test_jasper_restoration.py modified; hashes match reviewed remote e5a22f84b124caefa170e04b235b2f699762b4e1 exactly. This was not a clean checkout of e5a22f84.",
+      "local_git_head": "e438c864a7e6978af3f608b299f13332b7c5e10b",
+      "reviewed_implementation": "e5a22f84b124caefa170e04b235b2f699762b4e1",
+      "earlier_attempts": [
+        {
+          "status": "not_started",
+          "reason": "exec-server transport disconnected"
+        },
+        {
+          "status": "not_started",
+          "reason": "executor key changed during session recovery"
+        }
+      ],
+      "author_and_independent_cli_match": true,
+      "followup_full_tree_comparison": {
+        "command": "git diff --exit-code e5a22f84b124caefa170e04b235b2f699762b4e1 --",
+        "exit_code": 0,
+        "limitation": "Comparison after execution; the recorded checkout identity during execution is unchanged."
+      }
+    }
+  },
+  "private_execution_evidence": {
+    "filename": "digitalequity-track12-jasper-verification-20261220.zip",
+    "bytes": 8910,
+    "sha256": "56a5b5e93fea7c088c1fb8680bbb52a8c6d202e3ab67cf9f75414393c65ae96d",
+    "contains": "Original independent receipt and logs, completed author source replay, earlier failed invocation and source-package errata",
+    "raw_sources_included": false
+  },
+  "hosted_receiving_checks": {
+    "status": "pending_at_handoff",
+    "independent_local_results_are_not_hosted_checks": true
+  }
 }

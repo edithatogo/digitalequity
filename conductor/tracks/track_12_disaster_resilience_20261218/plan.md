@@ -212,8 +212,12 @@ retrieval returned 403.
 - [x] Investigate primary alternatives. Retain Cook's earlier operational
   observation as reference-only; preserve forecast, ceremony and directory
   identity limitations. Prepare narrowly specified custodian requests.
-- [~] Extend the existing restoration tool and test file with a bounded
-  healthcare mode; execute its focused and native checks, review and fix.
+- [x] Extend the existing restoration tool and test file with a bounded
+  healthcare mode. Pass 16 regression and two native source checks, plus the
+  offline CLI, under Python 3.15.1. Independently reproduce identical output;
+  fix unknown source timezone and repeated-read verification findings.
+- [~] Receive the reviewed supplement through the existing integrator after
+  applicable hosted checks. This is source qualification, not PR-2/PR-3 acceptance.
 - [!] PR-2 still lacks matched provider/site episodes, continuous incident
   coverage, geolocated road segments and first/unrestricted restoration.
 - [!] PR-3 still lacks time-specific population, healthcare capability and

@@ -21,7 +21,8 @@ original bytes and the separately captured official catalogue record.
 These are observations about one named clinical service and different physical
 assets. The assessment-document date is not a clinical restoration date.
 Reporting-period support does not identify first service, continuous
-availability, every clinical capability or permanent restoration.
+availability, every clinical capability or permanent restoration. Source timezone
+is unknown; Queensland local-date context is labelled separately.
 
 Attribute the State of Queensland (Torres and Cape Hospital and Health Service),
 Annual Report 2023–2024. Original files and analytical output stay outside Git.
@@ -97,7 +98,21 @@ The original QRA CLI and output remain unchanged when the new flag is absent.
 The existing continuation profile already executes this test file; no harness
 or workflow modification is needed. Missing, changed or indirect source files
 and changed licence/clinical/timing qualifiers fail before a successful output.
-See [verification](qualification.json) for actual execution status.
+The author and independent reviewer each passed all 16 restoration tests,
+two native healthcare tests and the offline CLI under Python 3.15.1 and
+Poppler 25.03.0. Their CLI output bytes agree. The author also passed the six
+existing Palmerston regression tests. Both review findings are resolved:
+unknown source timezone remains null, and the alternate extraction checks the
+locked PDF again before decoding. See [verification](qualification.json) for
+source identity, retained failed attempts and hosted receiving status.
+
+The independent run used working files whose hashes match commit `e5a22f84`;
+local Git HEAD remained `e438c864`. A subsequent whole-tree comparison against
+`e5a22f84` was empty. The original receipt records this distinction. Raw logs are
+retained privately in `digitalequity-track12-jasper-verification-20261220.zip`.
+The source bundle's H03 ledger note number is corrected there to Note 14;
+storage suitability does not establish actual storage use. Source version 0
+remains intact.
 
 ## Narrow requests, prepared but not sent
 
