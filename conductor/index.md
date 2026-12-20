@@ -1,19 +1,20 @@
 # Project Context — Australian Digital Health Equity
 
-Status: **TRACK-00–06, source extensions, offline inventory verification and
-bounded Medicare source admission reviewed and archived**. Original source
+Status: **TRACK-00–06, TRACK-10, TRACK-14, source extensions, offline inventory
+verification and bounded Medicare source admission reviewed and archived**.
+Original source
 delivery was received through
 [PR #2](https://github.com/edithatogo/digitalequity/pull/2). Track02 delivery
 is recorded by PR #4–8. Track03 final receiving
 [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with
 successful receiving CI; its
 [dated delivery receipt](./verification/track-03-delivery-20261215.json)
-preserves exact identities. Status date: 18 December 2026, Australia/Brisbane.
+preserves exact identities. Status date: 20 December 2026, Australia/Brisbane.
 Tracks 07–15 are defined under the
-[continuation authority](./continuation-authorization-20261218.json); 08, 10
-and 12–15 are active. Tracks 07, 09 and 11 remain evidence-blocked. Tracks 12
-and 13 have begun source and protocol checks. Both still require empirical
-evidence.
+[continuation authority](./continuation-authorization-20261218.json). Tracks 08
+and 15 are active. Tracks 07, 09, 11, 12 and 13 remain evidence-blocked;
+completed source and protocol checks do not supply their missing empirical evidence.
+The [track registry](./tracks.md) retains the seven open tracks and their limits.
 
 ## Definition
 

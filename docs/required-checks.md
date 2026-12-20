@@ -18,6 +18,21 @@ active configuration only; no command in this document changes settings.
 ## Current receiving boundary
 
 On 20 December 2026, [PR #52](https://github.com/edithatogo/digitalequity/pull/52)
+was merged into main at `d550f352435fca5fd7614a823660be37f7aa496b`, preserving
+the reviewed `47f5fae` tree and both parents. All eleven enforced Actions-provider
+checks passed and the review conversation was resolved. Before reception,
+current-base enforcement was restored and independently checked; the required
+contexts, no-bypass policy and other protections were unchanged.
+
+The [package registry](../conductor/work-packages.json) now assigns the receiving
+follow-through to the existing PR-5 integrator. PR-5 remains held and PR-6 remains
+in review while full maintenance, current-source native execution and the
+original operating requirements are evaluated. A merge does not satisfy the
+full-history privacy, natural-schedule or controlled-controller gates.
+
+## Earlier receiving observation
+
+On 20 December 2026, [PR #52](https://github.com/edithatogo/digitalequity/pull/52)
 held the cumulative maintenance and medallion continuation at
 `742bfb5381011ccde018887455d9490dfbdbe786`, against main
 `f257b1e79e4634b9c8d93042a2c7187ef021fa46`. The historical privacy findings
@@ -26,10 +41,9 @@ not a statement that a later candidate has the same results.
 
 PR #58 delivered the medallion work into the PR #52 branch as
 `f4220dc726649fdd2cdb396f0862b1c709d30334`. That integration is distinct from
-delivery to `main`. The [package registry](../conductor/work-packages.json)
-retains PR #58 and its original branch as the medallion delivery boundary.
-PR-5 points to the actual PR #52 integrator and remains held. PR-6 remains in
-review; neither package claims complete receiving-main acceptance.
+delivery to `main`. The medallion continuation was subsequently associated with
+PR #64 before the broader PR #52 reception. These historical branch boundaries
+do not determine the status of the current receiving follow-through.
 
 The registry hashes the existing evidence files without rewriting them.
 Their source identities retain their recorded scope: PR #60 infrastructure

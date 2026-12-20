@@ -10,8 +10,8 @@
         "TRACK-15-PR-5"
       ],
       "integrator": "Track 15 integrator",
-      "branch": "codex/digital-equity-parallel-20261218",
-      "pull_request": 52,
+      "branch": "codex/receiving-acceptance-20261220",
+      "pull_request": 66,
       "acceptance": [
         "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
         "PR 52 is received only after its full historical privacy gate and all applicable hosted checks pass. Its receiving main requires separate health, community and event-aware maintenance evidence.",
@@ -41,8 +41,10 @@
             ".github/workflows/standards-events.yml",
             "Cargo.lock",
             "Cargo.toml",
+            "README.md",
             "conductor/architecture-plan.json",
             "conductor/dependencies.json",
+            "conductor/index.md",
             "conductor/sources.json",
             "conductor/stacked-prs.md",
             "conductor/tracks.md",
@@ -120,11 +122,17 @@
           "kind": "implementation",
           "path": "conductor/verification/maintenance-20261220/producer-forward-adoption.json",
           "sha256": "70131a4636801840927322de675b6de06e32e51377b985c2484a259496e36f75"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/receiving-main-d550f352.json",
+          "sha256": "b5a3381032a2905708fbc08eb5e9c0d45eb50acef08a1e2fd9bbd9659092c4a1",
+          "source_sha": "d550f352435fca5fd7614a823660be37f7aa496b"
         }
       ],
       "exclusions": [
         "Scientific inputs, research gates and publication state remain unchanged. The incoming Chrono-to-Time maintenance replacement has its own compatibility and native qualification gates. The 20 December instruction authorises required-check enforcement and controlled local commissioning; persistent hosted execution retains its own runner gate.",
-        "Recorded receiving evidence covers its named historical component and revision, including failed health and community observations; it does not establish that the complete PR 52 continuation is on main.",
+        "PR 52 was received on main at d550f352435fca5fd7614a823660be37f7aa496b with all eleven enforced checks passing. Earlier receiving evidence retains its named historical scope; the merge does not complete the separate full-maintenance, native, natural-schedule or controller acceptance gates.",
         "The Track 15 integrator owns shared Track 15 metadata. The medallion contributor retains its separate code and bounded qualification ownership under TRACK-15-PR-6."
       ]
     },
@@ -160,7 +168,6 @@
           "owner": "Track 15 medallion integrator",
           "paths": [
             ".github/workflows/native-qualification.yml",
-            "README.md",
             "conductor/verification/medallion-20261220/README.md",
             "conductor/verification/medallion-20261220/harness-extension.json",
             "conductor/verification/medallion-20261220/implementation.json",
@@ -237,8 +244,8 @@
         "No relocation or rewrite of historical raw assets, native runs or receipts; no automatic source acquisition or data publication.",
         "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or production dependencies. Existing versioned numerical-audit dependencies may be explicitly pinned and provisioned for native qualification.",
         "No automatic conversion of Python supplements into native-qualified runs and no Apache Iceberg deployment.",
-        "PR 58 was received into the PR 52 integration branch as f4220dc726649fdd2cdb396f0862b1c709d30334. This is not receiving-main acceptance and does not complete TRACK-15-PR-5.",
-        "Shared Track 15 metadata, continuation-registry checks and the producer catalogue entry transfer to the Track 15 integrator in TRACK-15-PR-5. The former medallion integrator remains the named contributor for its nonoverlapping implementation and preserved historical evidence."
+        "PR 58 was received into the PR 52 integration branch as f4220dc726649fdd2cdb396f0862b1c709d30334; PR 52 subsequently reached main at d550f352435fca5fd7614a823660be37f7aa496b. The historical native receipts retain their original source identities, and the merge does not complete TRACK-15-PR-5.",
+        "Shared Track 15 metadata, continuation-registry checks, the producer catalogue entry and current README status belong to the Track 15 integrator in TRACK-15-PR-5. The former medallion integrator remains the named contributor for its nonoverlapping implementation and preserved historical evidence."
       ]
     }
   ]
