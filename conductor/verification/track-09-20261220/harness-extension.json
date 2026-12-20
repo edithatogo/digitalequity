@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-09",
+  "checked_date": "2026-12-20",
+  "received_revision": "4017db5d2aaa30b5b49ec595481f04f6e5656480",
+  "reason": "Register the two bounded mortality test suites in the existing continuation profile. All other harness bytes and checks are unchanged.",
+  "prior_receipts_sha256": {
+    "conductor/verification/medallion-20261220/harness-extension.json": "6fed4b327efbb7b4c2b9610decc51bfdb7348245cac88ff7a94ded2b36e0b226"
+  },
+  "prior_driver_sha256": "16809ca6589ce71f42daf35f702bc82b8523a99cd967af3069eab356792a8eef",
+  "changed_driver_sha256": {
+    "tools/verify.py": "231a5bf361f86b7e226d57ff4aec74136a98cd1df807055a836422b7f3d2de19"
+  },
+  "new_test_files_sha256": {
+    "tests/test_phidu_mortality.py": "6bf7ec5322c871bf9cf8cb01bbe3630ba8b0c73658bf4c4c3c2bac3b51bfa628",
+    "tests/test_aihw_mortality.py": "c15a6ea835b0e2f49b39ed5514dd3ea8faafed5fab2a46be2b8c818f95736a78"
+  },
+  "added_test_suites": [
+    "test_phidu_mortality.py",
+    "test_aihw_mortality.py"
+  ],
+  "comparison": "Removing exactly one explicit registration line from the current driver reproduces every byte of the driver in the received ancestor. The prior qualification revision remains recorded in its original receipt; no claim is made that its pre-squash Git object is locally available.",
+  "historical_receipts_preserved": true,
+  "native_runtime_qualified": false,
+  "scientific_acceptance": false,
+  "authorises_release": false
+}

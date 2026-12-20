@@ -937,7 +937,7 @@ class PublicReceiptTests(unittest.TestCase):
                          + len(runs["not_exercised"]) + 1, suite["skipped"])
         self.assertEqual(len(runs["not_exercised"]), 3)
 
-    def test_medallion_extension_is_bound_to_current_source_files(self):
+    def test_medallion_extension_preserves_its_source_bindings(self):
         update = json.loads((BASE / "verification/followup-20261219/harness.json").read_bytes())
         extension = json.loads((BASE / "verification/medallion-20261220/harness-extension.json").read_bytes())
         self.assertEqual(extension["work_package"], "TRACK-15-PR-6")
@@ -949,7 +949,15 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(extension["prior_driver_sha256"], update["changed_driver_sha256"])
         self.assertEqual(set(extension["changed_driver_sha256"]), set(update["changed_driver_sha256"]))
         self.assertEqual(set(extension["new_inputs_sha256"]), {"tools/check_medallion.py"})
-        self.check_current_files(BASE.parent, extension["changed_driver_sha256"] | extension["new_inputs_sha256"])
+        forward = json.loads((BASE / "verification/track-09-20261220/harness-extension.json").read_bytes())
+        self.assertEqual(forward["prior_driver_sha256"], extension["changed_driver_sha256"]["tools/verify.py"])
+        historical = read_historical_source(BASE.parent, "tools/verify.py",
+                                            forward["prior_driver_sha256"],
+                                            revision=forward["received_revision"])
+        self.assertEqual(hashlib.sha256(historical).hexdigest(), forward["prior_driver_sha256"])
+        retained = {name: digest for name, digest in extension["changed_driver_sha256"].items()
+                    if name != "tools/verify.py"}
+        self.check_current_files(BASE.parent, retained | extension["new_inputs_sha256"])
         self.assertEqual(extension["added_check"], "contracts/medallion-cli")
         self.assertEqual(extension["added_harness_case"], "test_medallion_cli_requires_current_build_and_retained_receipt")
         qualified, repeated = extension["qualifications"]
@@ -961,6 +969,30 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertTrue(run["source_unchanged"])
         self.assertFalse(extension["native_runtime_qualified"] or extension["scientific_acceptance"]
                          or extension["authorises_release"])
+
+    def test_mortality_harness_extends_only_the_explicit_test_inventory(self):
+        forward = json.loads((BASE / "verification/track-09-20261220/harness-extension.json").read_bytes())
+        self.assertEqual(forward["work_package"], "TRACK-09")
+        self.assertEqual(forward["received_revision"], "4017db5d2aaa30b5b49ec595481f04f6e5656480")
+        self.assertEqual(set(forward["prior_receipts_sha256"]), {
+            "conductor/verification/medallion-20261220/harness-extension.json",
+        })
+        self.check_current_files(BASE.parent, forward["prior_receipts_sha256"])
+        self.assertEqual(set(forward["changed_driver_sha256"]), {"tools/verify.py"})
+        self.assertEqual(set(forward["new_test_files_sha256"]), {
+            "tests/test_phidu_mortality.py", "tests/test_aihw_mortality.py",
+        })
+        self.check_current_files(BASE.parent, forward["changed_driver_sha256"] | forward["new_test_files_sha256"])
+        historical = read_historical_source(BASE.parent, "tools/verify.py", forward["prior_driver_sha256"],
+                                            revision=forward["received_revision"])
+        current = (BASE.parent / "tools/verify.py").read_bytes()
+        added = b'    "test_phidu_mortality.py", "test_aihw_mortality.py",\n'
+        self.assertEqual(current.count(added), 1)
+        self.assertEqual(current.replace(added, b"", 1), historical)
+        self.assertEqual(forward["added_test_suites"], ["test_phidu_mortality.py", "test_aihw_mortality.py"])
+        self.assertTrue(forward["historical_receipts_preserved"])
+        self.assertFalse(forward["native_runtime_qualified"] or forward["scientific_acceptance"]
+                         or forward["authorises_release"])
 
     def test_current_producer_has_a_bounded_forward_adoption_record(self):
         forward_path = "verification/maintenance-20261220/producer-forward-adoption.json"

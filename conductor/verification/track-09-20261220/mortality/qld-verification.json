@@ -1,0 +1,54 @@
+{
+  "annual_panel": false,
+  "assertions": 3000,
+  "causal_identification": false,
+  "compared_groups": 234,
+  "fnq_areas": 14,
+  "fnq_statuses": {
+    "fractional_number_unresolved": 3,
+    "published_whole_number": 32,
+    "source_suppressed": 7
+  },
+  "fractional_native_areas": 3,
+  "native_areas": 78,
+  "native_qualification": false,
+  "negative_checks": {
+    "all_passed": true,
+    "cases": [
+      "changed_release_claim",
+      "disclosed_suppressed_measure",
+      "rounded_fractional_number",
+      "missing_native_area",
+      "changed_output_whitespace"
+    ],
+    "changed_byte_refusals": 5,
+    "semantic_refusals": 4
+  },
+  "openpyxl_imported": false,
+  "output_bytes": 85308,
+  "output_sha256": "bb1bbeebeea0d06779f89d1629dd0b2ca534575522228897f268f911d7fdcaf5",
+  "production_modules_imported": false,
+  "python_version": "3.15.1",
+  "release_authorised": false,
+  "result": "pass",
+  "scope": "qld",
+  "source_admitted": false,
+  "source_lock_sha256": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
+  "source_measure_cells": 1872,
+  "statuses": {
+    "fractional_number_unresolved": 7,
+    "published_whole_number": 181,
+    "source_suppressed": 46
+  },
+  "suppressed_significance_markers": {
+    "'..'": 46
+  },
+  "verification": "Independent ZIP/XML against every native named-area/sex field and all output metadata; complete frozen output bytes bound",
+  "verified_source_count": 4,
+  "verifier_sha256": "a1fac7d478269dfb1ba7f653e775d731df121aeea58e39616d9b6d7d0f49de44",
+  "workbook": {
+    "name": "phidu-qld.xlsx",
+    "sha256": "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731",
+    "size_bytes": 4903308
+  }
+}

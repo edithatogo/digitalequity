@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "licence.html",
+      "url": "https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content",
+      "bytes": 44196,
+      "sha256": "d8d9589919ced63fd9356a180ead74d27364c999ba2e20f1d5b42943c600ded1",
+      "attribution": "Based on Public Health Information Development Unit (PHIDU), Torrens University Australia material from: Social Health Atlas of Australia, Local Government Areas (online) 2026. Accessed 20 December 2026 [https://phidu.torrens.edu.au/social-health-atlases/data].",
+      "reference_period": "20 December 2026 captured policy",
+      "native_support": "PHIDU licence and attribution policy",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-NC-SA-3.0-AU",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "notes",
+      "path": "notes.pdf",
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/notes/phidu_data_sources_notes.pdf",
+      "bytes": 1659968,
+      "sha256": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd",
+      "attribution": "Based on Public Health Information Development Unit (PHIDU), Torrens University Australia material from: Social Health Atlas of Australia, Local Government Areas (online) 2026. Accessed 20 December 2026 [https://phidu.torrens.edu.au/social-health-atlases/data].",
+      "reference_period": "December 2026 edition",
+      "native_support": "Indicator definitions, dates, denominators and limitations",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-NC-SA-3.0-AU",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "qld",
+      "path": "phidu-qld.xlsx",
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/lga/phidu_data_lga_qld.xlsx",
+      "bytes": 4903308,
+      "sha256": "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731",
+      "attribution": "Based on Public Health Information Development Unit (PHIDU), Torrens University Australia material from: Social Health Atlas of Australia, Local Government Areas (online) 2026. Accessed 20 December 2026 [https://phidu.torrens.edu.au/social-health-atlases/data].",
+      "reference_period": "December 2026 edition; mortality window 2019 to 2023",
+      "native_support": "Queensland ASGS 2021 LGA",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-NC-SA-3.0-AU",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "aust",
+      "path": "phidu-aust.xlsx",
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/lga/phidu_data_lga_aust.xlsx",
+      "bytes": 23206219,
+      "sha256": "4f709689b1f1d44e65dbc81c7397d69629fbfb2cab26946a454ea3ede334f1ff",
+      "attribution": "Based on Public Health Information Development Unit (PHIDU), Torrens University Australia material from: Social Health Atlas of Australia, Local Government Areas (online) 2026. Accessed 20 December 2026 [https://phidu.torrens.edu.au/social-health-atlases/data].",
+      "reference_period": "December 2026 edition; mortality window 2019 to 2023",
+      "native_support": "Australia ASGS 2021 LGA",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-NC-SA-3.0-AU",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "review",
+      "path": "mortality-review.json",
+      "url": "local:conductor/verification/track-09-20261220/mortality/review.json",
+      "bytes": 3149,
+      "sha256": "887707f3baa23b4f04cd8b1c7a39d029d9790c31d852aeb53029aa99e7ee87c8",
+      "attribution": "Digital Equity technical review of PHIDU mortality source reproduction, 20 December 2026.",
+      "reference_period": "20 December 2026",
+      "native_support": "Technical review of publisher-native LGA mortality measures only",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Apache-2.0 project technical review; underlying data retain their separate terms",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

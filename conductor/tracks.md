@@ -71,7 +71,9 @@ estimate effects only when its evidence gates pass.
 - [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** —
   [specification and plan](./tracks/track_09_health_atlas_20261218/index.md).
   Regional and national descriptions accepted; facility/workforce source
-  admission blocked.
+  admission blocked. The [mortality supplements](../docs/mortality-sources.md)
+  pass bounded PHIDU and AIHW source reproduction. Native, scientific and
+  publication acceptance remain separate.
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** —
   [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
 - [!] **TRACK-12 — Observed disaster and emergency resilience extension** —

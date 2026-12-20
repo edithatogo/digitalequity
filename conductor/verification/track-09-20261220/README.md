@@ -5,6 +5,11 @@ includes avoidable mortality, but Track 09 omitted the AIHW deaths source from
 its explicit dependencies. This increment restores that ownership. It does not
 change the acceptance of the earlier PPH or Medicare descriptions.
 
+**Checkpoint scope:** The source-discovery sections below describe the earlier
+inspection state. The immutable discovery JSON remains unchanged. The later
+[execution section](#execution-after-workspace-recovery) records the completed
+bounded implementation and its separate outstanding acceptance requirements.
+
 ## Exact source available
 
 The [discovery receipt](mortality-discovery.json) binds the current Queensland
@@ -44,3 +49,29 @@ Sources: [PHIDU workbook](https://phidu.torrens.edu.au/current/data/sha-aust/lga
 [December notes](https://phidu.torrens.edu.au/current/data/sha-aust/notes/phidu_data_sources_notes.pdf),
 [licensing policy](https://phidu.torrens.edu.au/help-and-information/copyright-disclaimer/licensing-and-attribution-of-phidu-content),
 [AIHW deaths data](https://www.aihw.gov.au/reports/life-expectancy-deaths/deaths-in-australia/data).
+
+## Execution after workspace recovery
+
+The [PHIDU supplement](mortality/README.md) now reproduces the complete by-sex
+sheet for 78 Queensland LGAs and then 544 nationally, including the existing
+fourteen-LGA FNQ selection. Eleven synthetic tests passed. Independent XML
+readers checked all 1,872 Queensland and 13,056 national measure cells and the
+whole output bytes. The national count includes Queensland. Source fractions
+and disclosure markers remain intact.
+
+The [AIHW supplement](aihw-mortality/README.md) binds the acquired 18 June 2026
+workbook and its terms. Fifteen synthetic tests passed. Independent XML checks
+confirmed all 336 S6.3 measures and twelve 2024 comparisons with S6.1 in the
+same workbook. These are national annual descriptions, not local observations.
+
+Both readers passed independent review. Their exact-source results, code
+identities and refusal checks are retained in the linked qualification records.
+The [harness extension](harness-extension.json) binds the two added test suites
+to the exact received predecessor, retaining the earlier medallion qualification.
+Its [independent review](harness-review.json) confirms the byte-level transition
+and retained current-file checks.
+Raw sources, derived rows and runtime inventories remain external. The
+[execution guide](../../../docs/mortality-sources.md) explains replay and method
+boundaries. Native `dhe` qualification, intended-use scientific acceptance and
+release remain separate; the original facility, workforce and denominator
+requirements keep Track 09 open.

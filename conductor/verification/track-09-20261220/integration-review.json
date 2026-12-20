@@ -1,0 +1,112 @@
+{
+  "broad_tests_repeated": false,
+  "checked_date": "2026-12-20",
+  "checks": {
+    "active_track_statuses": {
+      "TRACK-07": "blocked",
+      "TRACK-08": "in_progress",
+      "TRACK-09": "blocked"
+    },
+    "additive_harness_transition_preserves_prior_driver_and_receipt_bytes": true,
+    "aihw_current_identity_checks_passed": 19,
+    "aihw_pre_review_verification_snapshot_explicitly_identified": true,
+    "all_original_expanded_document_lines_preserved": true,
+    "all_reviewed_file_identities_unchanged_at_finish": true,
+    "appended_source_evidence_hashes_matched": 9,
+    "architecture_change_limited_to_track09_mortality_evidence_and_scope": true,
+    "archived_tracks01_to06_and_track06_continuations_unchanged": true,
+    "changed_existing_files": 10,
+    "diff_check_passed": true,
+    "expanded_historical_document": "conductor/verification/track-09-20261220/README.md",
+    "harness_independent_review_current_identities_and_limits_verified": true,
+    "historical_verification_files": 409,
+    "historical_verification_files_byte_identical": 408,
+    "local_markdown_links_and_anchors_valid": 95,
+    "mortality_discovery_json_unchanged": true,
+    "new_files": 20,
+    "no_native_scientific_causal_or_release_acceptance_inferred": true,
+    "phidu_and_aihw_test_suites_registered_once_each": true,
+    "phidu_external_test_log_identities_matched": 3,
+    "phidu_qualification_cross_checks_passed": 35,
+    "phidu_verifier_delta_reviewed": "Parse verified BytesIO buffer; rename provenance flag to production_modules_imported=false. Root rerun receipts bind the new verifier SHA256 and Python3.15.1.",
+    "prior_source_continuation_updates_preserved": true,
+    "source_definitions_periods_standardisation_and_revision_distinctions_preserved": true,
+    "source_register_changed_ids": [
+      "SRC-G06-PHIDU",
+      "SRC-G06-AIHW-DEATHS"
+    ],
+    "synthetic_method_counts": {
+      "aihw": 15,
+      "phidu": 11
+    },
+    "track09_metadata_evidence_paths_valid": 14,
+    "track09_specification_unchanged": true
+  },
+  "evidence_scope": "Current working-tree files identified below; not an aggregate-profile or hosted-CI pass claim.",
+  "incremental_review": {
+    "changes": [
+      "conductor/verification/track-09-20261220/README.md",
+      "conductor/verification/track-09-20261220/harness-review.json"
+    ],
+    "focused_test_log_identity_matched": true,
+    "material_findings": [],
+    "other_files_unchanged": true,
+    "prior_reviewer_focused_tests_passed": 4,
+    "reviewed_harness_file_hashes_matched": 9,
+    "scope": "Only the two-line README link and copied completed harness review were added after the first integration snapshot.",
+    "tests_executed_by_this_increment": 0
+  },
+  "limitations": [
+    "The broader continuation and automation run is owned by the integrator; this read-only review does not certify its completion.",
+    "The AIHW producer/source review is the separately retained conductor-review.json; this review checks integration and exact identity coherence.",
+    "Source admission, native dhe qualification, scientific/community interpretation and release remain separate from bounded source reproduction.",
+    "The separate delivery-health reviewer owns the harness-transition focused test review; this receipt also confirms its exact additive driver and prior-receipt byte relationship."
+  ],
+  "prior_integration_review": {
+    "filename": "final-integration-review.json",
+    "preserved_unchanged": true,
+    "sha256": "483387252f43ba7961f7718b83500918ae79edaeae53e582e1e01f90fe57d41e"
+  },
+  "production_modules_imported_by_this_review": false,
+  "repository_files_edited": false,
+  "required_findings": [],
+  "result": "passed_no_material_findings",
+  "review_version": 2,
+  "reviewed_at_utc": "2026-12-20T02:28:36.607516+00:00",
+  "reviewed_base_revision": "4017db5d2aaa30b5b49ec595481f04f6e5656480",
+  "reviewed_file_manifest_sha256": "bcb8b8ec02b72d9bd599a343cdca3ab5c2c6f1c9ae7649e6451bae836d6ac2cf",
+  "reviewed_files_sha256": {
+    "conductor/architecture-plan.json": "d314d3089a8891d0071491e35bdb93b996d765056af562963300bd1ef3ec15b4",
+    "conductor/sources.json": "5caf85c8d6a06a66ebf1f3fde8a610490afb3350e886c91c1c89dd5b5656edb3",
+    "conductor/tracks.md": "fc0a62b0807b21477d6394553c240ef57dbc8a3202b22e01de9936ebf741e83c",
+    "conductor/tracks/track_09_health_atlas_20261218/index.md": "1c5f069e84f2436cae7386d78e4e455f3011af7c5aac3b17424222b4ee4e1d0b",
+    "conductor/tracks/track_09_health_atlas_20261218/metadata.json": "0fbf27b65d446a2a03357f690bb9d1baa81cb04b527ebc1b5cf8589fc1fc461e",
+    "conductor/tracks/track_09_health_atlas_20261218/plan.md": "5d13b60b45dc4814cf5cc6a55957d0b86be140bea039645d995e0180f296ee5e",
+    "conductor/verification/track-09-20261220/README.md": "db9e3279ef03c948e5c9a551a7e8561a3149ca82a66ec5af645f54345f31f49b",
+    "conductor/verification/track-09-20261220/aihw-mortality/README.md": "89d90d89ec2b8e6c48075b70653d2331c293ce1c225f006e01f040071fe52332",
+    "conductor/verification/track-09-20261220/aihw-mortality/conductor-review.json": "5bee784604ff377a6b61a86ae644f23591b5a88493328b9f1d3518e0c771a29a",
+    "conductor/verification/track-09-20261220/aihw-mortality/review.json": "d341c09152da279d865ec69042ea7613259d151b7d1fedb38c92e2664ee17324",
+    "conductor/verification/track-09-20261220/aihw-mortality/source-lock.json": "355fd1de92a6f69a5bed97384ffd70d3d5ea8ae0bccf02d9418a1ea24869c4cc",
+    "conductor/verification/track-09-20261220/aihw-mortality/verification.json": "72d539e68db9c0530085f977b558d09bbfc0a2749e5c1482dceac50a122470d8",
+    "conductor/verification/track-09-20261220/harness-extension.json": "316e6f560f8396de7948f21eab74a410f758582a9044985623dd1d849b7095b3",
+    "conductor/verification/track-09-20261220/harness-review.json": "9af81f1e02a1934c0242e39950ebe3e2e425661b55675408ec0211c8ed879f28",
+    "conductor/verification/track-09-20261220/mortality/README.md": "e4c5f79439b3638eb9a7bd6c5674596d02004c48656bce6cb74ce8632a419e0d",
+    "conductor/verification/track-09-20261220/mortality/aust-verification.json": "afe85f55890bdab52326bb0cbf52adbaa7c8b72a76d607fc793dce7336d54684",
+    "conductor/verification/track-09-20261220/mortality/qld-verification.json": "5e8a751896b24e06652979fd52eafbb00fc85fdd03ea1a4550bd86c40243899a",
+    "conductor/verification/track-09-20261220/mortality/qualification.json": "6606f38672914f0992d610edaff78d869dbc72431f1063641bc8e8ade70a6c2d",
+    "conductor/verification/track-09-20261220/mortality/review.json": "887707f3baa23b4f04cd8b1c7a39d029d9790c31d852aeb53029aa99e7ee87c8",
+    "conductor/verification/track-09-20261220/mortality/source-lock.json": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
+    "docs/health-descriptive.md": "e57b079104bd51540ef5ee6c7ea4261add509153f04ea16ad1dcb72def8b4e1c",
+    "docs/mortality-sources.md": "ac4ec1591cef4276164c4332dc6eb4bf2e221308a1f45d6a1410e8667d5698a0",
+    "tests/test_aihw_mortality.py": "c15a6ea835b0e2f49b39ed5514dd3ea8faafed5fab2a46be2b8c818f95736a78",
+    "tests/test_continuation_registry.py": "e107538e88542c48e4155413fa1b39600150b684f5c5527c4e2f4b5afdac5f35",
+    "tests/test_phidu_mortality.py": "6bf7ec5322c871bf9cf8cb01bbe3630ba8b0c73658bf4c4c3c2bac3b51bfa628",
+    "tests/verify_aihw_mortality.py": "c204f2fc086d52d64ca7c8b3cb1ee0cf9f078e11fa3d5d522837a6f95a1167f2",
+    "tests/verify_phidu_mortality.py": "a1fac7d478269dfb1ba7f653e775d731df121aeea58e39616d9b6d7d0f49de44",
+    "tools/aihw_mortality.py": "82f16ab28d444d9fa9dab1e136159b46b617246d2fbce221615950ed4826488c",
+    "tools/phidu_mortality.py": "1a4ba6728d70220e244f4f82490858e4d1e77652df9726cc1ec3e8426fc35983",
+    "tools/verify.py": "231a5bf361f86b7e226d57ff4aec74136a98cd1df807055a836422b7f3d2de19"
+  },
+  "schema_version": 1,
+  "scope": "Read-only final Track09 mortality integration review: documentation, acceptance ownership, source register, qualification references and historical evidence preservation."
+}
