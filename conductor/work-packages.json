@@ -11,7 +11,7 @@
       ],
       "integrator": "Track 15 integrator",
       "branch": "codex/maintenance-repair-20261220",
-      "pull_request": null,
+      "pull_request": 67,
       "acceptance": [
         "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
         "PR 52 and PR 66 are received with all applicable pull-request checks passing. The separate full-maintenance acceptance still requires full-history privacy review, repository health and event-aware receiving evidence.",
