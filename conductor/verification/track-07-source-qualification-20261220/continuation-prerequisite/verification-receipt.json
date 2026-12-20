@@ -1,0 +1,20 @@
+{
+  "artifacts": [
+    {
+      "path": "manifest.json",
+      "sha256": "0fe86bfbd7120e0191a5493c7cb3a8aae747bd3d173d4d8330422694b7fee6e7"
+    }
+  ],
+  "checks": [
+    {
+      "name": "harness/prerequisite",
+      "reason": "Command '['git', 'status', '--porcelain=v1', '-z', '--untracked-files=all']' timed out after 15 seconds",
+      "result": "fail"
+    }
+  ],
+  "generated_at": "2026-12-20T11:48:28.071624+00:00",
+  "repository": "edithatogo/digitalequity",
+  "result": "fail",
+  "revision": "unavailable",
+  "schema_version": 1
+}
