@@ -229,7 +229,7 @@ operational settings changed.
   Three unrelated misspellings still failed the Linux check. See the
   [runtime record](../../verification/continuation-20261219/shared-runtime.json).
 
-## Public evidence and verification follow-up, 19 December 2026
+## Phase 4 evidence and verification follow-up, 19 December 2026
 
 - [x] Reproduce three outstanding producer cases and 22 diagnostics.
   Verify caller identity, the model hold and receiving checks.
@@ -310,7 +310,7 @@ paths. Catalogue generation reads retained evidence and writes only its new
 external snapshot. Revert the new command and catalogue integration to roll
 back; original analytical commands and historical receipts remain intact.
 
-## Infrastructure follow-through — 20 December 2026
+## Phase 4 integration follow-through — 20 December 2026
 
 The existing work package owns these corrections; no new orchestration service
 or source-dependent research completion is introduced.
@@ -348,11 +348,63 @@ or source-dependent research completion is introduced.
   findings in PR #52 have been resolved through the existing review process.
   The scan remains enabled and no exception or history rewrite is introduced.
 
-The receiving audit on 20 December found no effective required checks and no
-natural maintenance schedule run. Those operating requirements remain open;
-repository settings and schedules are unchanged.
+The earlier receiving audit on 20 December found no effective required checks
+and no natural maintenance schedule run. The subsequent explicit operational
+instruction authorised the activation recorded below; the earlier audit and
+its immutable receipts retain their original observation.
 
-## Cumulative maintenance qualification — 20 December 2026
+## Phase 7 — TRACK-15-PR-6 — Explicit adapters and native qualification
+
+The four 20 December follow-ups extend the existing work packages. PR #58 is
+already received into PR #52 at f4220dc. The integration branch's conflicts were
+resolved at 742bfb5; its main reception still requires the privacy gate.
+
+- [x] Add explicit health-descriptive, regional-equity and source-readiness
+  Python adapters with fixed isolated invocation, retained inputs, output and
+  prerequisite closure. Keep original receipt qualifications separate.
+- [x] Register adapter unit and Rust-to-Python CLI checks in the existing
+  contracts harness, with independent source bindings and retained failures.
+- [x] Add seven explicit native profiles using existing producer drivers, pinned
+  OSRM/GDAL/PROJ/DuckDB/Python dependencies and synthetic inputs only. The
+  connectivity profile separately qualifies import, full comparison (including
+  map-date gaps) and the original native medallion path; it does not invent an
+  importer-to-report lineage between independent fixtures.
+- [x] Add standard public macOS and Windows compilation/refusal jobs without
+  weakening the Linux offline guard or promoting unsupported native execution.
+- [~] Complete actual native evidence for every producer family and receiving
+  source. The new Linux OSRM run passed eight tests; other families and hosted
+  integrated-source results are recorded separately as they complete.
+- [~] Receive the integrated infrastructure through its actual hosted checks;
+  source-only or synthetic qualification does not establish main delivery.
+
+## Phase 8 — TRACK-15-PR-5 — Operational acceptance follow-through
+
+- [x] Activate native ruleset 30015852 on main: eleven provider-bound required
+  checks, current-base enforcement, pull requests, resolved conversations,
+  deletion and force-push protection, and no bypass actors. Retain authenticated
+  configuration evidence independently of the public observer's visibility.
+- [x] Add a read-only collector for effective rules and actual first-attempt
+  scheduled workflow/job evidence, preserving missing or unobservable states.
+- [x] Repair work-package evidence schemas, shared writer reservations and
+  canonical phase context. Resolve the bounded commissioning packet using the
+  existing pinned central validator and controller.
+- [!] Complete controlled controller execution. The actual single attempt is
+  held because Codex app-server initialization failed on the managed read-only
+  filesystem before model execution. No fresh review completed. The compact
+  failure and charged attempt survived recovery, while the external temporary
+  checkpoint was lost; reconciliation is required before another invocation.
+  Hosted activation stays disabled.
+- [~] Observe the original natural schedules: Monday 21 December at 05:23 and
+  05:47 Brisbane. A manual run does not substitute for either natural event.
+- [~] Receive PR #52 into main only after its exact historical privacy findings
+  pass the existing central review and the enforced checks. Preserve the
+  original source, research and publication holds.
+
+See the [operational guide](../../../docs/operational-acceptance.md),
+[native profile guide](../../../docs/native-qualification.md) and
+[forward source binding](../../verification/infrastructure-acceptance-20261220/source-binding.json).
+
+## Phase 9 — TRACK-15-PR-5 — Cumulative maintenance qualification
 
 This continues TRACK-15-PR-5 on [PR #52](https://github.com/edithatogo/digitalequity/pull/52).
 The shared increment is [repository-standards PR #617](https://github.com/edithatogo/repository-standards/pull/617).
@@ -372,19 +424,26 @@ It does not create another integrator or mark the continuation received.
   All four AST comparisons and 51 affected tests pass; all 91 source files
   scan with zero analysis errors and ten retained findings.
 - [x] Reconcile the actual integration branch, source-bound historical evidence
-  and shared writer ownership. Prepare the exact unapplied required-check
-  proposal, including the distinct CodeQL provider identity.
+  and shared writer ownership. Retain the earlier required-check proposal,
+  including the separately proposed dependency-review and CodeQL contexts;
+  the active eleven-check ruleset has its own current evidence in Phase 8.
 - [~] Receive the producer, regenerate and review the complete consumer binding,
   qualify the combined source and observe receiving-main checks.
 - [!] Resolve historical privacy provenance and review the four synthetic
   coordinate matches through the existing exact review controls. Preserve
   all historical records and keep the scan enabled.
-- [!] Replace and qualify the unmaintained Chrono dependency. Compare Jiff
-  and Time against current parsing, serialization, UTC/date handling and
-  retained native contracts; do not ignore RUSTSEC-2026-0543.
+- [~] Qualify the incoming Chrono replacement at 04ffca9. The integration
+  branch now uses Time 0.3.55 through an explicit compatibility adapter and
+  retained date/timestamp reference cases. The integrated eaaf387 hosted build
+  passed all 28 contracts checks, including 271 Rust tests and the actual
+  Python-adapter CLI cases; both platform builds use the same source. The
+  frozen older native packages do not qualify this changed producer code.
+  Retain independent native producer evidence for the new binary; do not
+  ignore RUSTSEC-2026-0543.
 - [!] Bind the ten independently reviewed static-analysis boundaries to
   exact native findings and a retained review reference before using the
   existing reviewed-findings contract. New or changed findings must still fail.
-- [!] Qualify effective required checks and natural scheduled operation.
-  Provider settings remain excluded from this source package. Conductor
-  execution and automatic retry retain their separate commissioning gates.
+- [~] Retain effective required-check evidence from Phase 8 and qualify natural
+  scheduled operation separately. The earlier source-only proposal is not
+  an activation receipt. Controller execution and automatic retry retain
+  their separate commissioning gates.

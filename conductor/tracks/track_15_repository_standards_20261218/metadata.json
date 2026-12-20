@@ -19,7 +19,7 @@
     "T00: maintenance and additional-platform qualification"
   ],
   "planned_pr_count": 6,
-  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026). User explicitly requested the repository-standards deterministic and automation harness/CI-CD in digitalequity on 18 December 2026. Owner requested cumulative automation in repository-standards and adoption here on 18 December 2026. On 20 December 2026 the user requested proceeding with the recommendations, reusing existing dependencies where possible and completing infrastructure, including the medallion, first.",
+  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026). User explicitly requested the repository-standards deterministic and automation harness/CI-CD in digitalequity on 18 December 2026. Owner requested cumulative automation in repository-standards and adoption here on 18 December 2026. On 20 December 2026 the user requested proceeding with the recommendations, reusing existing dependencies where possible and completing infrastructure, including the medallion, first. The four explicit follow-ups authorise ordinary receipt of PR #52, explicit Python adapters, broader native qualification and controlled operational acceptance; existing source/research/publication holds remain separate.",
   "acceptance_criteria": [
     "No mutable third-party action references, Qodo, duplicate integrator or automated merge/security bypass.",
     "Existing contract and estimator CI continue to pass.",
@@ -39,9 +39,11 @@
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "Verify installation of the reviewed producer on main. Check the actual managed files, interpreter, local licence, health results and inherited defaults there. At 10f3ef6 the earlier producer was still installed and the licence and Markdown checks failed.",
-    "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt.",
-    "Complete receiving delivery of qualified TRACK-15-PR-6 in PR #58; resolve inherited workflow startup and integration gates. Software and synthetic native qualification passed. Preserve the eleven existing acceptance holds and historical receipts."
+    "Receive PR #52 into main after the exact historical privacy findings pass the central review and enforced receiving checks. Its conflicts are resolved at 742bfb5.",
+    "Complete hosted receiving qualification of explicit Python adapters and expanded native profiles. Three Python formats are supported; other supplemental families retain their existing qualification boundaries.",
+    "Retain actual successful Linux qualification for each producer family and platform-specific refusal evidence. macOS and Windows native execution remain unqualified without an enforced offline boundary.",
+    "Observe the original natural maintenance schedules. Required-check ruleset 30015852 is active with no bypass actors; public observation cannot independently see the bypass list.",
+    "Resolve the installed CLI read-only app-server initialization failure before completing the retained controlled controller attempt. Persistent hosted execution remains separately uncommissioned; do not reset the attempt budget."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",
@@ -73,5 +75,7 @@
   "initial_runtime_review": "verification/continuation-20261219/shared-runtime.json",
   "receiving_review": "verification/followup-20261219/receiving.json",
   "medallion_contract": "docs/medallion.md",
-  "medallion_qualification": "verification/medallion-20261220/README.md"
+  "medallion_qualification": "verification/medallion-20261220/README.md",
+  "operational_acceptance": "docs/operational-acceptance.md",
+  "native_qualification": "docs/native-qualification.md"
 }

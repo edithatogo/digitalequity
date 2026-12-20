@@ -111,7 +111,8 @@ def prepare(args):
             value["bind_validation_from_case"] = validation
         cases.append(value)
 
-    for kind in ["public", "synthetic", "incomplete", "nodata"]:
+    kinds = ["synthetic", "incomplete", "nodata"] if args.synthetic_only else ["public", "synthetic", "incomplete", "nodata"]
+    for kind in kinds:
         directory = getattr(args, kind + "_producer").resolve()
         manifest = read(directory / "manifest.json")
         if manifest["command"] != "dhe run indoor-scenarios --offline":
@@ -142,12 +143,12 @@ def prepare(args):
         entries[kind] = {"directory": directory, "manifest": manifest, "original": original,
                          "analysis": analysis, "validate": validate, "report": report}
 
-    public = entries["public"]
+    replay_kind = "synthetic" if args.synthetic_only else "public"
     payloads = ["report/"+name for name in ["report.md", "report.html", "area-results.csv", "summary.json", "source-licences.json", "manifest.json"]]
     payloads += ["local-map/"+name for name in ["map.html", "map-manifest.json", "area-support.parquet"]]
-    case("report-public-replay", copy.deepcopy(public["report"]),
+    case("report-"+replay_kind+"-replay", copy.deepcopy(entries[replay_kind]["report"]),
          rules=[{"op": "same_sha256_as", "file": path,
-                 "reference_file": "report-public/"+path} for path in payloads], validation="validate-public")
+                 "reference_file": "report-"+replay_kind+"/"+path} for path in payloads], validation="validate-"+replay_kind)
     synthetic = entries["synthetic"]
     injection = copy.deepcopy(synthetic["report"])
     title = '<svg onload=alert(1)>[click](javascript:alert(1)) & "quoted"'
@@ -210,7 +211,7 @@ def prepare(args):
               "post_cases": [{"kind": "tamper", "case": "report-synthetic", "artifact": "local-map/map.html"},
                              {"kind": "tamper", "case": "report-synthetic", "artifact": "report/summary.json"},
                              {"kind": "preexisting", "case": "report-synthetic"}],
-              "expected_result_basis": "Authored P3 synthetic rectangles and frozen complete public cohort; no population or loss expected answer is inferred from the candidate result."}
+              "expected_result_basis": ("Authored P3 synthetic rectangles only" if args.synthetic_only else "Authored P3 synthetic rectangles and frozen complete public cohort")+"; no population or loss expected answer is inferred from the candidate result."}
     save(work / "handoff.json", result)
     print(json.dumps({"handoff": str(work / "handoff.json"), "native_cases_prepared": len(cases),
                       "native_checks_executed": 0}, indent=2))
@@ -218,10 +219,14 @@ def prepare(args):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--synthetic-only", action="store_true", help="Qualify authored fixtures without acquiring or implying a public cohort.")
     for kind in ["public", "synthetic", "incomplete", "nodata"]:
-        parser.add_argument("--"+kind+"-producer", required=True, type=Path)
+        parser.add_argument("--"+kind+"-producer", required=kind != "public", type=Path)
     parser.add_argument("--output", required=True, type=Path)
-    prepare(parser.parse_args())
+    args = parser.parse_args()
+    if args.synthetic_only == bool(args.public_producer):
+        parser.error("Supply --public-producer or explicitly select --synthetic-only")
+    prepare(args)
 
 
 if __name__ == "__main__":

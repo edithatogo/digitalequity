@@ -4,7 +4,7 @@
   "packages": [
     {
       "id": "TRACK-15-PR-5",
-      "objective": "Qualify and reconcile the cumulative maintenance adoption",
+      "objective": "Qualify cumulative maintenance and controlled operational acceptance; integrate shared Track 15 infrastructure",
       "status": "held",
       "milestones": [
         "TRACK-15-PR-5"
@@ -15,7 +15,8 @@
       "acceptance": [
         "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
         "PR 52 is received only after its full historical privacy gate and all applicable hosted checks pass. Its receiving main requires separate health, community and event-aware maintenance evidence.",
-        "Effective required checks and natural scheduled execution retain separate operating acceptance. The proposed ruleset is documentation, not activation or automatic merge authority."
+        "Native required-check enforcement, original natural scheduled runs and controlled controller execution retain independent evidence; source, research and publication holds remain with their owners.",
+        "The incoming Chrono-to-Time replacement preserves the committed temporal contract cases and passes fresh integrated hosted/native qualification; older binary results remain separately bound."
       ],
       "context": [
         "AGENTS.md",
@@ -31,11 +32,15 @@
           "owner": "Track 15 integrator",
           "paths": [
             ".alint.yml",
+            ".github/operational-acceptance.json",
             ".github/repository-standards.json",
             ".github/required-checks.json",
+            ".github/workflows/operational-acceptance.yml",
             ".github/workflows/repository-maintenance.yml",
             ".github/workflows/standards-automation.yml",
             ".github/workflows/standards-events.yml",
+            "Cargo.lock",
+            "Cargo.toml",
             "conductor/architecture-plan.json",
             "conductor/dependencies.json",
             "conductor/sources.json",
@@ -45,20 +50,50 @@
             "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
             "conductor/tracks/track_15_repository_standards_20261218/plan.md",
             "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+            "conductor/verification/infrastructure-acceptance-20261220/",
             "conductor/verification/maintenance-20261220/producer-forward-adoption.json",
+            "conductor/verification/operational-acceptance-20261220/",
             "conductor/work-packages.json",
             "deny.toml",
+            "docs/operational-acceptance.md",
             "docs/repository-maintenance.md",
             "docs/required-checks.md",
             "docs/verification.md",
+            "src/care_access.rs",
+            "src/care_import.rs",
+            "src/connectivity_compare.rs",
+            "src/connectivity_import.rs",
+            "src/contracts.rs",
+            "src/corridor_analysis.rs",
+            "src/corridor_contracts.rs",
+            "src/corridor_import.rs",
+            "src/corridor_report.rs",
+            "src/disaster_analysis.rs",
+            "src/disaster_contracts.rs",
+            "src/disaster_report.rs",
+            "src/hazard_import.rs",
+            "src/indoor_contracts.rs",
+            "src/interventions.rs",
+            "src/lib.rs",
+            "src/outcomes_analysis.rs",
+            "src/outcomes_contracts.rs",
+            "src/outcomes_import.rs",
+            "src/outcomes_panel.rs",
+            "src/runtime.rs",
+            "src/temporal.rs",
+            "src/temporal_tests.rs",
             "tests/test_continuation_registry.py",
             "tests/test_maintenance_contract.py",
+            "tests/test_operational_acceptance.py",
+            "tests/test_verification_harness.py",
             "tests/test_workflow_contracts.py",
             "tools/check_maintenance_contract.py",
             "tools/jasper_service_windows.py",
             "tools/mbsp_award_history.py",
             "tools/mbsp_funding_audit.py",
-            "tools/round_calendar_support.py"
+            "tools/operational_acceptance.py",
+            "tools/round_calendar_support.py",
+            "tools/verify.py"
           ]
         }
       ],
@@ -88,25 +123,28 @@
         }
       ],
       "exclusions": [
-        "No changes to scientific inputs, provider settings, automatic merge authority or release state. This package proposes required checks but does not modify protections.",
+        "Scientific inputs, research gates and publication state remain unchanged. The incoming Chrono-to-Time maintenance replacement has its own compatibility and native qualification gates. The 20 December instruction authorises required-check enforcement and controlled local commissioning; persistent hosted execution retains its own runner gate.",
         "Recorded receiving evidence covers its named historical component and revision, including failed health and community observations; it does not establish that the complete PR 52 continuation is on main.",
         "The Track 15 integrator owns shared Track 15 metadata. The medallion contributor retains its separate code and bounded qualification ownership under TRACK-15-PR-6."
       ]
     },
     {
       "id": "TRACK-15-PR-6",
-      "objective": "Implement and qualify a frozen medallion reference catalogue using the existing source, canonical and native run contracts",
+      "objective": "Extend and qualify the frozen medallion catalogue with explicit Python receipt adapters and native producer-family checks",
       "status": "review",
       "milestones": [
         "TRACK-15-PR-6"
       ],
-      "integrator": "Track 15 integrator",
-      "branch": "codex/medallion-infrastructure-20261220",
-      "pull_request": 58,
+      "integrator": "Track 15 medallion integrator",
+      "branch": "codex/infrastructure-acceptance-20261220",
+      "pull_request": 64,
       "acceptance": [
         "Expected inventory and snapshot digests bind deterministic local evidence. Source, terms, dependencies, outputs and canonical lineage pass the existing validators.",
         "Artifact-level bronze, silver and gold preserve source rights, evidence class, feasibility and the native qualification boundary. Original assets and historical receipts remain unchanged.",
-        "Focused acceptance, existing harness and registry checks, and independent review pass with actual evidence. Hosted receiving delivery is recorded separately."
+        "Focused acceptance, existing harness and registry checks, and independent review pass with actual evidence. Hosted receiving delivery is recorded separately.",
+        "Explicit versioned Python adapters retain their supplement boundary. Actual OSRM and each other native producer family have separate receipts. Unsupported operating systems must refuse before output and remain unqualified.",
+        "The explicit connectivity profile reuses the existing importer, full comparison and native medallion drivers. Their independent fixtures and lineages remain separate, including date-gap coverage for the Time replacement.",
+        "Connectivity qualification explicitly installs the existing mpmath 1.3.0 numerical oracle with its reviewed wheel hash and refuses missing or wrong audit versions before creating outputs or invoking native producers."
       ],
       "context": [
         "AGENTS.md",
@@ -121,22 +159,34 @@
         {
           "owner": "Track 15 medallion integrator",
           "paths": [
-            "src/medallion.rs",
-            "src/lib.rs",
-            "src/main.rs",
-            "tools/verify.py",
-            "tools/check_medallion.py",
-            "tests/native_medallion.py",
-            "tests/test_verification_harness.py",
+            ".github/workflows/native-qualification.yml",
             "README.md",
-            "docs/medallion.md",
-            "conductor/verification/medallion-20261220/harness-extension.json",
             "conductor/verification/medallion-20261220/README.md",
+            "conductor/verification/medallion-20261220/harness-extension.json",
             "conductor/verification/medallion-20261220/implementation.json",
-            "conductor/verification/medallion-20261220/native-qualification.json",
             "conductor/verification/medallion-20261220/native-build.json",
+            "conductor/verification/medallion-20261220/native-evidence.json",
             "conductor/verification/medallion-20261220/native-initial-failure.json",
-            "conductor/verification/medallion-20261220/native-evidence.json"
+            "conductor/verification/medallion-20261220/native-qualification.json",
+            "docs/medallion.md",
+            "docs/native-qualification.md",
+            "requirements-native-audit.txt",
+            "src/main.rs",
+            "src/medallion.rs",
+            "src/medallion/python.rs",
+            "src/offline.rs",
+            "tests/native_medallion.py",
+            "tests/qualify_medallion_producers.py",
+            "tests/qualify_python_medallion.py",
+            "tests/test_medallion_python.py",
+            "tests/test_native_suite.py",
+            "tools/bootstrap_native_qualification.py",
+            "tools/check_medallion.py",
+            "tools/medallion_python.py",
+            "tools/prepare_indoor_report_qualification.py",
+            "tools/qualify_indoor_analysis.py",
+            "tools/qualify_native_suite.py",
+            "tools/qualify_platform_boundary.py"
           ]
         }
       ],
@@ -163,11 +213,29 @@
           "path": "conductor/verification/medallion-20261220/implementation.json",
           "sha256": "18bf7e7d49d62c77bea433c05978260fe74d3dce6914f3a1652e30c21b46792c",
           "source_sha": "ead6c109063025e50dee1dfc970e3935de28ab2d"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-c850.json",
+          "sha256": "baac0ad63933033052e87cbba633760b602ac25e6d1bb62ac91af154918b1f96",
+          "source_sha": "338a134c6bda30dec3d05436a978cc53dda0b724"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-03dc.json",
+          "sha256": "2f89736ba59fffdf6441d885a078d363a0f4f60516a5db7d97aa5045406ee4ec",
+          "source_sha": "2ba114ae1fb18db2435841fd708ff942d255ee16"
+        },
+        {
+          "kind": "execution",
+          "path": "conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json",
+          "sha256": "1a66af31d9294c9862647416ff8dc301adbcf5fca9cb0445356ef9201cbd490f",
+          "source_sha": "eaaf3875f121d1bc0a9ec71aa7575cfe6de88e13"
         }
       ],
       "exclusions": [
         "No relocation or rewrite of historical raw assets, native runs or receipts; no automatic source acquisition or data publication.",
-        "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or dependencies.",
+        "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or production dependencies. Existing versioned numerical-audit dependencies may be explicitly pinned and provisioned for native qualification.",
         "No automatic conversion of Python supplements into native-qualified runs and no Apache Iceberg deployment.",
         "PR 58 was received into the PR 52 integration branch as f4220dc726649fdd2cdb396f0862b1c709d30334. This is not receiving-main acceptance and does not complete TRACK-15-PR-5.",
         "Shared Track 15 metadata, continuation-registry checks and the producer catalogue entry transfer to the Track 15 integrator in TRACK-15-PR-5. The former medallion integrator remains the named contributor for its nonoverlapping implementation and preserved historical evidence."

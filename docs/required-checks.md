@@ -1,5 +1,15 @@
 # Required-check proposal
 
+## Current enforcement and this earlier proposal
+
+The active [Digital Equity main acceptance ruleset](https://github.com/edithatogo/digitalequity/rules/30015852)
+now enforces eleven provider-bound checks with no bypass actors. Its current
+configuration and protected merge evidence are recorded in
+[operational acceptance](operational-acceptance.md). The nine-context proposal
+below preserves its earlier observation at `742bfb5`; it was not the ruleset
+applied. Its dependency-review and CodeQL contexts remain proposed extensions,
+and it must not replace or weaken the stronger active configuration.
+
 The [machine-readable proposal](../.github/required-checks.json) describes
 protection for `main`. It is **not applied**. Its top-level `enabled` and
 `write_authorized` values are false. The nested ruleset shows the intended

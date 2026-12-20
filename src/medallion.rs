@@ -1,5 +1,7 @@
 //! Frozen references to existing Bronze sources and verified native Silver/Gold runs.
 //! Layer names classify artifacts; they confer no scientific or publication permission.
+mod python;
+
 use crate::{contracts, runtime};
 use anyhow::{Context as _, Result, bail, ensure};
 use runtime::{Asset, FileRef};
@@ -13,6 +15,7 @@ use std::{
 };
 
 const VERSION: &str = "1.0.0";
+const PYTHON_VERSION: &str = "1.1.0";
 const KIND: &str = "dhe-medallion-reference-catalogue";
 
 #[derive(Deserialize)]
@@ -21,6 +24,8 @@ struct Inventory {
     schema_version: String,
     sources: Vec<Asset>,
     runs: Vec<FileRef>,
+    #[serde(default)]
+    python: Option<Value>,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
@@ -681,14 +686,19 @@ fn link_runs(runs: &mut BTreeMap<String, Run>, bronze: &BTreeMap<String, Value>)
 }
 
 fn build(inventory_ref: &FileRef) -> Result<Value> {
-    let inventory: Inventory = serde_json::from_value(pinned_json(inventory_ref)?)?;
+    let document = pinned_json(inventory_ref)?;
+    let inventory: Inventory = serde_json::from_value(document.clone())?;
     ensure!(
-        inventory.schema_version == VERSION,
+        inventory.schema_version == VERSION || inventory.schema_version == PYTHON_VERSION,
         "unsupported medallion inventory version"
     );
     ensure!(
-        !inventory.sources.is_empty(),
-        "catalogue requires at least one acquired Bronze source"
+        inventory.schema_version != VERSION || document.get("python").is_none(),
+        "Python receipt configuration requires inventory version 1.1.0"
+    );
+    ensure!(
+        inventory.schema_version != PYTHON_VERSION || inventory.python.is_some(),
+        "inventory 1.1.0 requires explicit Python receipt configuration"
     );
     let base = inventory_ref
         .path
@@ -704,6 +714,19 @@ fn build(inventory_ref: &FileRef) -> Result<Value> {
         );
     }
     link_runs(&mut runs, &bronze)?;
+    let python = match &inventory.python {
+        Some(section) => Some(python::verify(section, inventory_ref)?),
+        None => None,
+    };
+    ensure!(
+        !bronze.is_empty()
+            || python.as_ref().is_some_and(|value| {
+                value["source_locks"]
+                    .as_array()
+                    .is_some_and(|locks| !locks.is_empty())
+            }),
+        "catalogue requires at least one acquired Bronze source"
+    );
     // Recheck mutable filesystem references before sealing the reference-only catalogue.
     runtime::verify_file(inventory_ref)?;
     for source in bronze.values() {
@@ -712,7 +735,7 @@ fn build(inventory_ref: &FileRef) -> Result<Value> {
             checked_ref(base, &file)?;
         }
     }
-    Ok(json!({
+    let mut catalogue = json!({
         "schema_version":VERSION, "kind":KIND, "inventory":inventory_ref,
         "contract_sha256":runtime::sha256_bytes(&serde_json::to_vec(contracts::schema())?),
         "table_catalogue_sha256":runtime::sha256_bytes(&serde_json::to_vec(contracts::catalogue())?),
@@ -725,7 +748,14 @@ fn build(inventory_ref: &FileRef) -> Result<Value> {
             "scientific_admission_granted":false, "publication_authorised":false,
             "python_supplement_producers":"not_registered_by_this_native_inventory"
         }
-    }))
+    });
+    if inventory.schema_version == PYTHON_VERSION {
+        catalogue["schema_version"] = json!(PYTHON_VERSION);
+        catalogue["python"] = python.unwrap_or(Value::Null);
+        catalogue["scope"]["python_supplement_producers"] =
+            json!("explicit_versioned_receipt_adapters_without_native_or_scientific_promotion");
+    }
+    Ok(catalogue)
 }
 
 fn output_path(output: &Path) -> Result<PathBuf> {
@@ -771,10 +801,20 @@ fn output_path(output: &Path) -> Result<PathBuf> {
 }
 
 fn summary(catalogue: &Value, file: &FileRef) -> Value {
-    json!({"status":"passed", "catalogue":file,
+    let mut result = json!({"status":"passed", "catalogue":file,
         "source_count":catalogue["sources"].as_array().map_or(0, Vec::len),
         "run_count":catalogue["runs"].as_array().map_or(0, Vec::len),
-        "publication_authorised":false, "scientific_admission_granted":false})
+        "publication_authorised":false, "scientific_admission_granted":false});
+    if catalogue["schema_version"] == PYTHON_VERSION {
+        result["python_run_count"] =
+            json!(catalogue["python"]["runs"].as_array().map_or(0, Vec::len));
+        result["python_source_lock_count"] = json!(
+            catalogue["python"]["source_locks"]
+                .as_array()
+                .map_or(0, Vec::len)
+        );
+    }
+    result
 }
 
 /// Build one immutable external reference catalogue. Existing objects are never copied or changed.
@@ -815,7 +855,8 @@ pub fn verify(catalogue: &Path, expected_sha256: &str) -> Result<Value> {
     )?;
     let retained = pinned_json(&file)?;
     ensure!(
-        retained["schema_version"] == VERSION && retained["kind"] == KIND,
+        (retained["schema_version"] == VERSION || retained["schema_version"] == PYTHON_VERSION)
+            && retained["kind"] == KIND,
         "unsupported catalogue"
     );
     let inventory: FileRef = serde_json::from_value(retained["inventory"].clone())?;

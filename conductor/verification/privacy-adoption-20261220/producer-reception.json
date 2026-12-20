@@ -1,0 +1,106 @@
+{
+  "schema_version": "1.0.0",
+  "status": "producer_received_consumer_receiving_open",
+  "scope": "Actual protected producer squash reception and exact source-tree equivalence. Fresh consumer receiving checks remain separate.",
+  "observed_at_utc": "2026-12-20T05:14:26.642Z",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 620,
+  "received_revision": "6a48e069ff09b6011cabe460ed0ffd876918c570",
+  "received_tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+  "received_parent": "700caf123209bfbdd0fe12458e6c0f9c14c92aee",
+  "reviewed_candidate_revision": "08501bdacc36d202770d164bb12458b1c7fcae9e",
+  "reviewed_candidate_tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+  "locally_qualified_revision": "dab3def9346e77d4713b6ae4f5db78b7fa624676",
+  "merged": true,
+  "merged_at_utc": "2026-12-20T05:10:42Z",
+  "required_checks": [
+    {
+      "name": "policy-gate",
+      "check_id": 156066575288,
+      "integration_id": 15368,
+      "head_revision": "08501bdacc36d202770d164bb12458b1c7fcae9e",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T04:45:52Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/50578632945/job/156066575288"
+    },
+    {
+      "name": "Analyze (actions)",
+      "check_id": 156077227977,
+      "integration_id": 15368,
+      "head_revision": "08501bdacc36d202770d164bb12458b1c7fcae9e",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T05:10:39Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/50578632856/job/156077227977"
+    },
+    {
+      "name": "Analyze (python)",
+      "check_id": 156077227967,
+      "integration_id": 15368,
+      "head_revision": "08501bdacc36d202770d164bb12458b1c7fcae9e",
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T05:07:06Z",
+      "details_url": "https://github.com/edithatogo/repository-standards/actions/runs/50578632856/job/156077227967"
+    }
+  ],
+  "protection": {
+    "ruleset_id": 29688322,
+    "enforcement": "active",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "strict_required_status_checks_policy": true,
+    "required_status_checks": [
+      {
+        "context": "policy-gate",
+        "integration_id": 15368
+      },
+      {
+        "context": "Analyze (actions)",
+        "integration_id": 15368
+      },
+      {
+        "context": "Analyze (python)",
+        "integration_id": 15368
+      }
+    ],
+    "required_linear_history": true,
+    "allowed_merge_methods": [
+      "squash"
+    ]
+  },
+  "source_urls": [
+    "https://api.github.com/repos/edithatogo/repository-standards/pulls/620",
+    "https://api.github.com/repos/edithatogo/repository-standards/git/commits/6a48e069ff09b6011cabe460ed0ffd876918c570",
+    "https://api.github.com/repos/edithatogo/repository-standards/commits/08501bdacc36d202770d164bb12458b1c7fcae9e/check-runs?per_page=100",
+    "https://api.github.com/repos/edithatogo/repository-standards/rulesets/29688322"
+  ],
+  "retained_evidence_packets": [
+    {
+      "filename": "digitalequity-producer37-delta-qualification-20261220.zip",
+      "content_id": "sha256:85246b60ac1234f5d51c9f3440b74cec56f21f1d13a0b493923dcd513bb3da30",
+      "library_file_id": "libfile_fde3_f-e843d926113881918d0692229e8ae4b0_605af75a60648191a02355f2b028b722"
+    },
+    {
+      "filename": "digitalequity-producer700-reconciliation-qualification-2026-12-20.zip",
+      "content_id": "sha256:026f471dd65e30c7d93e5c97ea239dcb25c71a789b6f35ab25cd3ab471c1c363",
+      "library_file_id": "libfile_fde3_f-1395c0dc0d9c81919d8dc090fbae91bf_605af75a60648191a02355f2b028b722"
+    },
+    {
+      "filename": "digitalequity-producer085-adoption-preparation-2026-12-20.zip",
+      "content_id": "sha256:3acc11614cb81a9f722181ca73340ddbc97b80b0cfc293efbea8e0a19e70ff5d",
+      "library_file_id": "libfile_fde3_f-f6124ccb48208191a73c07eca44da76c_605af75a60648191a02355f2b028b722"
+    }
+  ],
+  "boundaries": {
+    "earlier_qualification_revisions_relabelled": false,
+    "consumer_receiving_claimed": false,
+    "full_history_privacy_accepted": false,
+    "natural_schedule_accepted": false,
+    "controller_activated": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "original_49_test_log_reproduced": false
+  }
+}

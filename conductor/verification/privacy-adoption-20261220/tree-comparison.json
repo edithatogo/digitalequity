@@ -1,0 +1,214 @@
+{
+  "schema_version": "1.0.0",
+  "prior_revision": "be847c7a31467143878f53e5a84abc9181ef750c",
+  "revision": "6a48e069ff09b6011cabe460ed0ffd876918c570",
+  "prior_tree": "fd7b1a69c011de4f03e93bd71c7d435a80fa5397",
+  "tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+  "method": "Direct full Git-tree leaf comparison, including file modes; no merge-base approximation.",
+  "changed_leaves": {
+    ".github/workflows/ctw-privacy-qualification.yml": {
+      "prior": {
+        "git_blob": "5bc26676c708b3e0a14eeefbf3be5099dcd0eadd",
+        "mode": "100644",
+        "content_id": "sha256:41f22a666b4be15aa897b8f002b57442e28b8e43478c7839b0713b5b8a4991b3"
+      },
+      "current": {
+        "git_blob": "394c8e3d582754b07c884291c0ec5c8ead3165ed",
+        "mode": "100644",
+        "content_id": "sha256:e20c05429de369f91aeb61412ccb4320ff1911ddd8adb54aa2a9e1b6d560f08f"
+      }
+    },
+    ".github/workflows/digitalequity-privacy-qualification.yml": {
+      "prior": null,
+      "current": {
+        "git_blob": "231f6e0414d9b4807bf0c2bc44e8600c048a9327",
+        "mode": "100644",
+        "content_id": "sha256:d30ed7c30a6b3f9f5ce2fbd48dc9fdf991b70b0c7d568e136cf9f9da2dbe51a8"
+      }
+    },
+    ".github/workflows/rare-venomics-routing-privacy-qualification.yml": {
+      "prior": null,
+      "current": {
+        "git_blob": "6f88ed0947b428e4b8ac53aa42253bd900347835",
+        "mode": "100644",
+        "content_id": "sha256:53fa3b4926f50a72b44b64014f96e33fa4c553f648ed617767586ab5254af07e"
+      }
+    },
+    "conductor/tracks/privacy_secrets_rollout_20261110/evidence/digitalequity-source-review-20261220.json": {
+      "prior": null,
+      "current": {
+        "git_blob": "c1e0c70ee52bb613bdb6432abe63c9ff637845fb",
+        "mode": "100644",
+        "content_id": "sha256:e51e65bdc0d92491c57d138c6f28f7b062af3ecf9b94d53390ec86bee121a2a0"
+      }
+    },
+    "conductor/tracks/privacy_secrets_rollout_20261110/plan.md": {
+      "prior": {
+        "git_blob": "9c9947ce57ba2bdb6f6e97fede5df64e7446d8ae",
+        "mode": "100644",
+        "content_id": "sha256:28d81e18acc8f841652a32b305e46ed55ded322dc70308fa708b7143d02edea1"
+      },
+      "current": {
+        "git_blob": "abfc1d39b339229a9d30691de8fbb8b1c8fbcc2f",
+        "mode": "100644",
+        "content_id": "sha256:193c31acb4bca279b9e1517b510dfe706b286bb340da9b33522126ef13fc7d53"
+      }
+    },
+    "privacy/ctw-retained-verification-review.md": {
+      "prior": {
+        "git_blob": "1338456375cc39c060e977931c11abc472475ffb",
+        "mode": "100644",
+        "content_id": "sha256:1803fe0fdc68bd30c7eb4f393693e0829c446514f3845c8596d040689358538c"
+      },
+      "current": {
+        "git_blob": "e3aed6fc84b9e03899e8d14cbd5fefff4e247222",
+        "mode": "100644",
+        "content_id": "sha256:c6428e0c38d50825f4390e82a28cb50d35832769a90df57a4882d6a1281fc093"
+      }
+    },
+    "privacy/digitalequity-source-review.md": {
+      "prior": null,
+      "current": {
+        "git_blob": "ce734fa5e4d18e38062dd639e2192da027c86d09",
+        "mode": "100644",
+        "content_id": "sha256:f7b494735ab3134db493ef79dde1ab965c3ed5a6511aa11fc947a4f9c404fecd"
+      }
+    },
+    "privacy/rare-venomics-routing-review.md": {
+      "prior": null,
+      "current": {
+        "git_blob": "f85e6ffc1169e29bfc27ef082f40728f3aa166dd",
+        "mode": "100644",
+        "content_id": "sha256:5c102dde26156207e9afee421fb383453c01e6bde288a7189fc004ebfe9f5dc3"
+      }
+    },
+    "privacy/reviewed-findings.json": {
+      "prior": {
+        "git_blob": "89e96d5a0965eab5c6c024ef9d9849173d8fb5a8",
+        "mode": "100644",
+        "content_id": "sha256:361c4bad89cd43d9dc8afe5578a77cd7a4d784cafc3292a60dbf6ba2cb5c92e6"
+      },
+      "current": {
+        "git_blob": "909c0e9dd5960f5f2c31ec4f5f77bd486021b905",
+        "mode": "100644",
+        "content_id": "sha256:6c8a8893f152136d8005973736709436bda1bec227dc6082a674b9c78cbe7178"
+      }
+    },
+    "privacy/reviewed-findings.md": {
+      "prior": {
+        "git_blob": "6bcdbeb0bec4365b98232c00921522519bd35280",
+        "mode": "100644",
+        "content_id": "sha256:93da4310784aee422562d577f9afe68413ee5133961e63312847f4eff4be277e"
+      },
+      "current": {
+        "git_blob": "02554c0f6447314443f0abd5d8592858bb03eb19",
+        "mode": "100644",
+        "content_id": "sha256:d70045aa72fe9749645a80c5af99b3cd52659aabb022fdf52ac3b1c9208ce247"
+      }
+    },
+    "privacy/reviewed-merge-copies.json": {
+      "prior": null,
+      "current": {
+        "git_blob": "dbbb14f514f9b7611ea7d99d07ad2eacc61512d2",
+        "mode": "100644",
+        "content_id": "sha256:1e6576c4e0f455376c8f3bda27a2178bef01fd9befcef6b51082d246b56b52cc"
+      }
+    },
+    "scripts/secrets_scan.py": {
+      "prior": {
+        "git_blob": "4296ce4d3e47d7c83223095e445a0b76e4295c89",
+        "mode": "100644",
+        "content_id": "sha256:3db622845642bca4d72e06343ff69c7592fd87033351749b67860a8b55596eea"
+      },
+      "current": {
+        "git_blob": "186ac3f831671a3c5a04b9dcb6ac1d2b5d8db65e",
+        "mode": "100644",
+        "content_id": "sha256:67f84555823480d5b4aa20f33504bd55a707488d8b335786f7259fab030da207"
+      }
+    },
+    "tests/test_privacy_searchright_reviews.py": {
+      "prior": {
+        "git_blob": "8d8d1121666a442074499f62a93b82d234347391",
+        "mode": "100644",
+        "content_id": "sha256:fda22fbb3488422425fa3c015f2aa183320080d0b51acee11d6446e4b918307e"
+      },
+      "current": {
+        "git_blob": "6bf86f9771de11ae7078ea3036ff7cec4822c810",
+        "mode": "100644",
+        "content_id": "sha256:a55b749453bf6bb6e12e3c4ec19b9af628998b56715dd0975f7ff15d494f8168"
+      }
+    },
+    "tests/test_secrets_align_review.py": {
+      "prior": {
+        "git_blob": "26da2b3f62f2f2f22dc9da0135f35fc42d7231d3",
+        "mode": "100644",
+        "content_id": "sha256:b3881e1cf72573f4cff360664a4fa500918551ee47d070cb3b63f9dbfc766943"
+      },
+      "current": {
+        "git_blob": "1d0bd6cde8dde1bcd97411ed18c446334093e595",
+        "mode": "100644",
+        "content_id": "sha256:87d2c6ccd8ac78452a1dc3844c050ecc1f5e9f7a4f66078cfaaa5e61384eb9c9"
+      }
+    },
+    "tests/test_secrets_ctw_review.py": {
+      "prior": {
+        "git_blob": "504682ec765a5db6b99fffb05476721c1de6acc0",
+        "mode": "100644",
+        "content_id": "sha256:932638cdecdeb592bf65432ba416c5beb6f4020134208f4db3d8cfefd6925232"
+      },
+      "current": {
+        "git_blob": "ec51b01f94d50d65a30f5c4f0e327e84ba10943c",
+        "mode": "100644",
+        "content_id": "sha256:f54df4216c55a646da52193ac205742af0265da4b013c1fb447125591a24a0a7"
+      }
+    },
+    "tests/test_secrets_digitalequity_review.py": {
+      "prior": null,
+      "current": {
+        "git_blob": "1a652f45d756694d729e02c3af7cbb447a21c795",
+        "mode": "100644",
+        "content_id": "sha256:5540ed7e9e3156251ba39a53a3b4038e920107be26a92a7d814c38ca08560909"
+      }
+    },
+    "tests/test_secrets_merge_copies.py": {
+      "prior": null,
+      "current": {
+        "git_blob": "ec97154350101efea4e715181b1d57bae8487c30",
+        "mode": "100644",
+        "content_id": "sha256:8e2341aa703683cb61c1c34e0c8e75e92add02bbe2c4c56930e82bf05435ad36"
+      }
+    },
+    "tests/test_secrets_osf_reviews.py": {
+      "prior": {
+        "git_blob": "665de58ba169e1e5b3eb5bca5cd24fdaadd2f98d",
+        "mode": "100644",
+        "content_id": "sha256:08b5b17c7389799a45399a645d34fa1387a72a356c392527163b779015de0bb0"
+      },
+      "current": {
+        "git_blob": "60ac985107088891517a259b58830cb1559790cf",
+        "mode": "100644",
+        "content_id": "sha256:cdc7ddec7f9c1ce3bb9f42b2644951183d32edacd40d4728a59bbf37b0793d9c"
+      }
+    },
+    "tests/test_secrets_rare_venomics_routing_review.py": {
+      "prior": null,
+      "current": {
+        "git_blob": "a4ea70286c381ab373424389871f385ffa9ba694",
+        "mode": "100644",
+        "content_id": "sha256:45f63d7465c091db7e1fb1c5372e011d756d0b9d43e0b60c0bbdd92da4b5b7c1"
+      }
+    },
+    "tests/test_secrets_scan.py": {
+      "prior": {
+        "git_blob": "4fa24bf45c665b258aa88ae7294ec1803a4f3bfb",
+        "mode": "100644",
+        "content_id": "sha256:691b8b996586cf05ef9679e8f77772fc987a60108e48f2d8bc35b92aaf9f5a42"
+      },
+      "current": {
+        "git_blob": "9b3cf51f633ccf6f12d94cb4406406bb3072f6c0",
+        "mode": "100644",
+        "content_id": "sha256:194ec930df652e030027e5ab5f3731b85bebacaeeba28bcdd2c8c2456a11bf5d"
+      }
+    }
+  }
+}

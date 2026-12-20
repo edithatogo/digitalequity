@@ -36,6 +36,9 @@ RECONCILIATION_REFERENCE = (
     "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml"
     "@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
 )
+OPERATIONAL_CALLER = '.github/workflows/operational-acceptance.yml'
+OPERATIONAL_TEMPLATE_SHA256 = '22ef60a782345b4e76294fad0c0c554f8d99044b3a30abd5d4d6410eded35982'
+OPERATIONAL_INPUTS = {'.github/operational-acceptance.json': 'b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad', 'tools/operational_acceptance.py': 'e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59'}
 OBSERVATION = {
     "enabled": True,
     "mode": "read_only",
@@ -194,13 +197,21 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
                 managed = hashlib.sha256(normalized).hexdigest() == MANAGED_CALLERS[relative]
             if not managed:
                 failures.append(f"{relative}: managed caller drift or stale producer pin")
+        operational = False
+        if relative == OPERATIONAL_CALLER:
+            if (isinstance(expected_revision, str) and PIN.fullmatch(expected_revision)
+                    and "__PIN__" not in text and expected_revision in text):
+                normalized = text.replace(expected_revision, "__PIN__").encode()
+                operational = hashlib.sha256(normalized).hexdigest() == OPERATIONAL_TEMPLATE_SHA256
+            if not operational:
+                failures.append(f"{relative}: operational observer drift or stale producer pin")
         if not READ_ONLY.search(text):
             failures.append(f"{relative}: explicit contents-read default required")
         if re.search(r"^[ \t]*permissions:[ \t]*[^ \t\r\n#]", text, re.MULTILINE):
             failures.append(f"{relative}: inline permissions are outside this checker's admitted syntax")
         if not managed and re.search(r"^\s*(?:pull_request_target:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
             failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
-        if not managed and not reconciliation and re.search(r"^\s*workflow_run:", text, re.MULTILINE):
+        if not managed and not reconciliation and not operational and re.search(r"^\s*workflow_run:", text, re.MULTILINE):
             failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
         if not managed and re.search(r"^[ \t]*[A-Za-z_-]+:[ \t]*['\"]?(?:write|write-all)['\"]?[ \t]*(?:#.*)?$", text, re.MULTILINE):
             failures.append(f"{relative}: write permission is outside this adoption")
@@ -221,6 +232,15 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
             failures.append(f"{relative}: checkout credentials must not persist")
     for missing in sorted(set(MANAGED_CALLERS) - workflow_texts.keys()):
         failures.append(f"{missing}: managed caller missing")
+    if OPERATIONAL_CALLER not in workflow_texts:
+        failures.append(f"{OPERATIONAL_CALLER}: operational observer missing")
+    for name, expected in OPERATIONAL_INPUTS.items():
+        try:
+            _, hashes[name] = read_regular(root, name)
+            if hashes[name] != expected:
+                failures.append(f"{name}: operational input drift requires review")
+        except (OSError, ValueError) as exc:
+            failures.append(f"operational input unavailable: {exc}")
     if RECONCILIATION_CALLER not in workflow_texts:
         failures.append(f"{RECONCILIATION_CALLER}: reconciliation caller missing")
     if len(standards_calls) != 1:

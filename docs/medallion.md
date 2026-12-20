@@ -7,9 +7,15 @@ medallion completion first, reusing existing dependencies. Implementation,
 local qualification and receiving delivery are separate acceptance steps.
 The [executed evidence](../conductor/verification/medallion-20261220/README.md)
 records the hosted contract build and the same binary's native qualification.
-[PR #58](https://github.com/edithatogo/digitalequity/pull/58) carries the change;
-receiving delivery remains open while the inherited maintenance workflow
-startup failures are resolved.
+[PR #58](https://github.com/edithatogo/digitalequity/pull/58) is received into
+the [PR #52 integration](https://github.com/edithatogo/digitalequity/pull/52).
+The [PR #64 follow-through](https://github.com/edithatogo/digitalequity/pull/64)
+adds the explicit Python adapters and native qualification profiles. Its
+[current hosted software receipt](../conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json)
+qualifies the integrated Time build and adapters on the recorded CI source.
+Main reception still requires the central privacy adoption and the enforced
+receiving checks; native producer and operating-system acceptance retain
+their separate evidence.
 
 ## Purpose and storage boundary
 
@@ -34,11 +40,11 @@ Layer assignment applies to each artifact. A run can contain inherited source
 tables, intermediate tables and analytical results. The whole run is not
 promoted simply because one result is present.
 
-The bounded interface initially accepts native `dhe` source and run contracts.
-Python continuation receipts remain valid within their own documented scopes.
-They are not automatically converted into native-qualified runs or accepted
-as native manifests. A supplemental format requires an explicit adapter and
-its own acceptance checks.
+The native interface accepts `dhe` source and run contracts. Inventory `1.1.0`
+additionally registers three explicit, versioned Python continuation adapters
+described below. The original Python receipts, runtime declarations and
+qualification limits are retained. A Python supplement never becomes a native
+manifest through catalogue registration.
 
 ## Reused implementation
 
@@ -58,7 +64,7 @@ multi-engine snapshot management exceeds the immutable local workflow.
 
 ## Frozen inventory
 
-The inventory uses schema version `1.0.0` and contains `sources` and `runs`.
+The native inventory uses schema version `1.0.0` and contains `sources` and `runs`.
 At least one acquired source is required; `runs` may be empty for a bronze-only
 catalogue.
 `sources` contains existing `runtime::Asset` records: `role`, `path`, a complete
@@ -174,6 +180,118 @@ Both commands return a JSON summary containing `status`, the catalogue
 A passed command establishes the local catalogue checks described here.
 It does not grant the scientific, publication or receiving-platform acceptance
 decisions held by the existing tracks.
+
+## Explicit Python continuation adapters
+
+Inventory and catalogue `1.1.0` add a `python` section. Native-only `1.0.0`
+catalogue bytes and interpretation remain unchanged. A `1.0.0` inventory with
+a Python section is refused; `1.1.0` requires a nonempty explicit section.
+`sources` and `runs` retain the native contract and can be empty when the
+Python section supplies verified acquired source locks. The two evidence
+types are not merged or silently converted.
+
+| Adapter | Accepted retained evidence | Verification and retained boundary |
+| --- | --- | --- |
+| `health-descriptive/1` | `digitalequity.health-descriptive.v1`, FNQ and national execution receipts | Exact six outputs, original producer hash, explicit `pph`/`medicare` source roles and terms, and the registered FNQ prerequisite for national receipts. Published health observations are Silver; descriptive comparisons, changes, distributions and report are Gold. The source inventory remains supporting evidence. |
+| `regional-equity/1.0.0` | Regional-equity `1.0.0`, FNQ and national receipts | Exact six outputs, source-lock and source-validator identity, matching registered health receipt and observations, and the FNQ prerequisite for national receipts. SEIFA profiles are Silver; descriptive profiles, digital context, summary and report are Gold. Linkage exclusions remain supporting evidence. |
+| `source-readiness/1.0.0` | `1.0.0` offline preparation checks | Replays the existing source verifier and study-readiness rules against pinned source locks and optional protocol. Missing causal/economic gates remain missing. This is preparation evidence with no analytical layer. The original format does not record producer identity; the catalogue states that limit. |
+
+The adapters verify retained files and provenance. They do not repeat the
+original descriptive calculations or certify the historical execution
+environment. Historical Python versions stay in the original receipts.
+The current adapter itself uses the repository's pinned CPython `3.15.1`.
+`native_dhe_qualification`, `scientific_admission_granted` and
+`publication_authorised` remain false for every adapted run.
+
+The Python section has this shape (the descriptive example omits other
+registered ancestors for brevity):
+
+```json
+{
+  "schema_version": "1.1.0",
+  "sources": [],
+  "runs": [],
+  "python": {
+    "schema_version": "1.0.0",
+    "interpreter": {
+      "path": "/qualified/python/bin/python3.15",
+      "sha256": "<independently retained interpreter SHA-256>",
+      "version": "3.15.1"
+    },
+    "runs": [{
+      "id": "health-fnq",
+      "adapter": "health-descriptive/1",
+      "receipt": {"path": "/retained/health/fnq/receipt.json", "sha256": "<receipt SHA-256>"},
+      "source_lock": {"path": "/retained/source-lock.json", "sha256": "<lock SHA-256>"},
+      "source_root": "/retained/sources",
+      "source_ids": {"pph": "AIHW_PPH", "medicare": "AIHW_MEDICARE"},
+      "producer_files": {
+        "health_descriptive.py": {"path": "/retained/producers/health_descriptive.py", "sha256": "<original producer SHA-256>"}
+      },
+      "dependencies": []
+    }]
+  }
+}
+```
+
+Replace the bracketed text with independently retained lowercase SHA-256
+digests. Point `interpreter.path` to the regular interpreter executable, not a
+virtual-environment symlink. The native process checks its path, version and
+digest, then invokes only the embedded adapter with fixed arguments and
+Python isolated mode. The retained producer files are hashed as data and are
+never executed. Receipt-supplied commands and extra interpreter arguments are
+not supported. The existing kernel offline boundary applies to the child
+process, too; this change does not qualify an unsupported operating system.
+
+Every descriptive run requires a source lock and root. Locks use the existing
+`source_readiness.verify_sources` contract: exact bytes, source IDs, source
+support, terms references, permitted local use and explicit redistribution
+decisions. Redistribution holds are retained. Each locked asset is a Python
+Bronze reference with `native_analytical_admission: false`, never a fabricated
+`runtime::Asset`. All lock entries, including original terms files, are checked.
+
+An optional `output_root` locates an intact retained output directory when the
+receipt has been archived elsewhere; otherwise output paths resolve beside the
+receipt. For `regional-equity/1.0.0`, `producer_files` names
+`regional_equity.py` and `source_readiness.py`. For readiness, `study_protocol`
+is an optional pinned file reference. Unknown adapter fields are refused.
+`dependencies` is the exact set of registered parent run IDs, not an advisory
+list. Parent receipt, output, source and producer hashes must agree; missing,
+duplicate, conflicting or cyclic lineage is refused. Every referenced file is
+rechecked before the catalogue is sealed.
+
+The catalogue retains complete original receipts, source locks, source records,
+producer references, per-artifact layers and registered ancestry in `python`.
+The command summary adds `python_run_count` and `python_source_lock_count`;
+the existing `source_count` and `run_count` continue to count native records.
+
+For the bounded acceptance checks, run the Python unit suite and then the
+compiled CLI check using the existing dependency environment:
+
+```bash
+python -m unittest tests.test_medallion_python
+python tests/qualify_python_medallion.py \
+  --binary /qualified/dhe \
+  --receipt /external/python-medallion-qualification.json
+```
+
+These tests use clearly synthetic retained-format fixtures. A passed result
+qualifies the Rust-to-Python adapter path, not the real descriptive analyses.
+The CLI check records exact source and executable identities, successful and
+refused decisions, deterministic replay and unchanged input bytes. Existing
+source rights and scientific acceptance gates still apply before using real
+analytical outputs.
+
+### Receipt families outside this increment
+
+The continuation folders also contain acquisition summaries, review decisions,
+software qualification aggregates, MBSP/intervention inventory and historical
+evidence, and later track-specific hazard/support/calibration receipts. These
+are not interchangeable with the three contracts above. Control and review
+records stay in Conductor. MBSP/intervention and other producer families retain
+their owning validators and qualification limits until a separately reviewed
+adapter verifies their full retained source/output closure. An arbitrary
+Python-produced JSON document or a copied `passed` field is refused.
 
 ## Invariants and acceptance
 

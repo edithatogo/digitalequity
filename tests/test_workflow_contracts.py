@@ -74,6 +74,9 @@ class MaintenanceProfileTests(unittest.TestCase):
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
                                      "maintenance-results"},
+            "operational-acceptance": {"operational-acceptance"},
+            "native-qualification": {"native-binary", "native-build-verification",
+                                     "native-${{ matrix.profile }}", "boundary-${{ matrix.runner }}"},
             "standards-events": {"maintenance-event-label", "maintenance-event-observe-startup",
                                  "maintenance-event-startup"},
         }
@@ -93,7 +96,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                         self.assertNotIn(name, found.setdefault(path.stem, set()))
                         found[path.stem].add(name)
                         self.assertEqual(options["if-no-files-found"], "error")
-                        self.assertEqual(options["retention-days"], "3" if name == "qualified-dhe" else "14")
+                        self.assertEqual(options["retention-days"],
+                                         "3" if name in {"qualified-dhe", "native-binary"} else "14")
                         self.assertEqual(options.get("archive", "true"), "true")
                         self.assertEqual(options.get("include-hidden-files", "false"), "false")
                         self.assertEqual(options.get("overwrite", "false"), "false")
@@ -111,6 +115,8 @@ class MaintenanceProfileTests(unittest.TestCase):
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},
             "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
+            "operational-acceptance": {"observe"},
+            "native-qualification": {"build", "linux", "platform-boundary"},
         }
         observed = {}
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
@@ -124,14 +130,23 @@ class MaintenanceProfileTests(unittest.TestCase):
                     continue
                 with self.subTest(workflow=path.name, job=name):
                     observed.setdefault(path.stem, set()).add(name)
-                    self.assertEqual(len(uses), 1)
-                    setup = steps[uses[0]]
-                    self.assertRegex(setup["uses"], r"^actions/setup-python@[a-f0-9]{40}$")
-                    self.assertEqual(setup["with"]["python-version"], "3.15.1")
                     self.assertTrue(runs)
-                    self.assertEqual(runs[0], uses[0] + 1)
                     probe = steps[runs[0]]
-                    for step in (setup, probe):
+                    if (path.stem, name) == ("native-qualification", "linux"):
+                        self.assertEqual(uses, [])
+                        self.assertEqual(job["container"]["image"],
+                                         "python:3.15.1-slim-trixie@sha256:"
+                                         "b23bb42e5298783f81e7e6f09e1175f68eb46000a789b3ee272ac231c212c4cf")
+                        self.assertEqual(runs[0], 0)
+                        guarded = (probe,)
+                    else:
+                        self.assertEqual(len(uses), 1)
+                        setup = steps[uses[0]]
+                        self.assertRegex(setup["uses"], r"^actions/setup-python@[a-f0-9]{40}$")
+                        self.assertEqual(setup["with"]["python-version"], "3.15.1")
+                        self.assertEqual(runs[0], uses[0] + 1)
+                        guarded = (setup, probe)
+                    for step in guarded:
                         self.assertNotIn("if", step)
                         self.assertNotIn("continue-on-error", step)
                     self.assertEqual(probe["run"],
@@ -205,6 +220,26 @@ class MaintenanceProfileTests(unittest.TestCase):
         for milestone in package["milestones"]:
             for prerequisite in milestones[milestone]["requires"]:
                 self.assertEqual(milestones[prerequisite]["status"], "complete")
+
+    def test_work_package_evidence_and_shared_paths_are_unambiguous(self):
+        import hashlib
+        manifest = json.loads((verify.ROOT / "conductor/work-packages.json").read_bytes())
+        reservations = []
+        for package in manifest["packages"]:
+            for item in package["evidence"]:
+                self.assertIsInstance(item, dict)
+                self.assertTrue({"kind", "path", "sha256"} <= set(item))
+                self.assertTrue(set(item) <= {"kind", "path", "sha256", "source_sha"})
+                if "source_sha" in item:
+                    self.assertRegex(item["source_sha"], r"^[0-9a-f]{40}$")
+                self.assertIn(item["kind"], {"implementation", "execution", "acceptance", "receiving"})
+                self.assertEqual(hashlib.sha256((verify.ROOT / item["path"]).read_bytes()).hexdigest(), item["sha256"])
+            if package["status"] in {"active", "review", "held"}:
+                reservations += [(package["id"], path) for writer in package["writers"] for path in writer["paths"]]
+        for index, (owner, path) in enumerate(reservations):
+            for other, target in reservations[index + 1:]:
+                self.assertFalse(path == target or path.endswith("/") and target.startswith(path)
+                                 or target.endswith("/") and path.startswith(target), (owner, path, other, target))
 
     def test_managed_pins_require_review_in_renovate(self):
         rules = json.loads((verify.ROOT / "renovate.json").read_text())["packageRules"]

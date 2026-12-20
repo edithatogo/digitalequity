@@ -1,0 +1,57 @@
+{
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 64,
+  "head_sha": "c85052267e5b69b220322f2064d0e0dcef8ddfd8",
+  "code_commit": "338a134c6bda30dec3d05436a978cc53dda0b724",
+  "source_tree": "15f34e869bdeec8d5850ddbc001d249ba4d4b5a2",
+  "contracts_command_count": 26,
+  "contracts_receipt_check_count": 28,
+  "python_adapter_unit_tests": 13,
+  "python_adapter_cli_tests": 7,
+  "python_adapter_cli_decisions": 20,
+  "schema_version": 1,
+  "status": "hosted_software_and_package_verification_passed",
+  "scope": "Exact original feature CI merge. Later source and receiving main require separate observations.",
+  "contracts_run_url": "https://github.com/edithatogo/digitalequity/actions/runs/50568770619",
+  "platform_run_url": "https://github.com/edithatogo/digitalequity/actions/runs/50568770670",
+  "actual_hosted_cli_execution": true,
+  "binary_content_id": "sha256:224d5468267022b934001237fca1fb9ea3c3dcb5ccbb6ce38504a64550405db6",
+  "build_receipt_content_id": "sha256:70b06cc401e336cae1d88325727ac1b29b88f87785efa966232b5c56fcfe865b",
+  "independent_digest_source": "completed contracts job stdout, received before artifact download",
+  "job_log_content_id": "sha256:3c8df5db3b420cced86020dba3f17e2349b00f020b999f19c15a5bd27d14cfb1",
+  "package_verifier_exit_code": 0,
+  "package_verifier_executed_binary": false,
+  "platform_refusals": {
+    "windows": {
+      "status": "passed",
+      "check_count": 3,
+      "operating_system": "Windows",
+      "machine": "AMD64",
+      "native_runtime_qualified": false,
+      "actual_build": true,
+      "binary_content_id": "sha256:0ffbcc00a58b86c20926f11d258b9a943f9b7582169331a1cc87e35e0f9233bc",
+      "receipt_content_id": "sha256:750edf74ef23b71d74ed43c2e8336175eeedbdb49a7e60f8f3b1e474e213729f"
+    },
+    "macos": {
+      "status": "passed",
+      "check_count": 3,
+      "operating_system": "Darwin",
+      "machine": "x86_64",
+      "native_runtime_qualified": false,
+      "actual_build": true,
+      "binary_content_id": "sha256:eeeadce5028aa20bcc19663e4c0d6a62c4f03d45566be8c71f9a28d7ce4586e0",
+      "receipt_content_id": "sha256:0d250be3d7b9e6d0156a9da7090724a31b8e60442c82b7c05d772ab1b564586f"
+    }
+  },
+  "limits": {
+    "subsequent_head_qualified": false,
+    "consumer_received_on_main": false,
+    "native_spatial_platforms_qualified_by_build_job": false,
+    "python_supplements_promoted": false,
+    "scientific_source_admission": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "natural_schedule_acceptance": false,
+    "controller_activated": false
+  }
+}

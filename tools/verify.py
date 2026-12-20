@@ -38,6 +38,7 @@ CONTRACT_TESTS = (
     "test_indoor_report_oracles.py", "test_outcomes_contracts.py",
     "test_mbsp_inventory_acquisition.py", "test_mbsp_inventory_verification.py",
     "test_medicare_source_extract.py", "test_workflow_contracts.py", "test_distribution.py",
+    "test_medallion_python.py",
 )
 CONTINUATION_TESTS = (
     "test_source_readiness.py", "test_health_atlas_readiness.py", "test_intervention_history.py",
@@ -246,6 +247,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
             ("indoor-parity", "tools/check_indoor_contracts.py", ("--output", str(output / "qualified-indoor-contracts.json")), ("qualified-indoor-contracts.json",)),
             ("outcomes-parity", "tools/check_outcomes_contracts.py", ("--output", str(output / "qualified-outcomes-contracts.json")), ("qualified-outcomes-contracts.json",)),
             ("medallion-cli", "tools/check_medallion.py", ("--output", str(output / "qualified-medallion-cli.json")), ("qualified-medallion-cli.json",)),
+            ("python-medallion-cli", "tests/qualify_python_medallion.py", ("--receipt", str(output / "qualified-python-medallion-cli.json")), ("qualified-python-medallion-cli.json",)),
         ):
             checks.append(Check(f"contracts/{name}", (*python, str(root / script), *extra),
                                 ("contracts/rust-build", "contracts/python-dependencies"), (script,), outputs,
@@ -267,6 +269,8 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
                          "--output", str(output / "maintenance-source-contract.json")),
                          inputs=("tools/check_maintenance_contract.py",), outputs=("maintenance-source-contract.json",)),
                    test("automation", "test_maintenance_contract.py"),
+                   test("automation", "test_operational_acceptance.py"),
+                   test("automation", "test_native_suite.py"),
                    test("automation", "test_coverage_reconciliation.py"),
                    test("automation", "test_verification_harness.py")]
     return checks
