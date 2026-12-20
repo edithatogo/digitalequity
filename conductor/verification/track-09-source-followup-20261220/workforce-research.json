@@ -1,0 +1,144 @@
+{
+  "schema": "digitalequity.track09.workforce-source-research.v1",
+  "date": "2026-12-20",
+  "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "role": "Independent read-only source qualification; no repository edits or publication",
+  "acquisition_delivery": "Original HWD and PHIDU bytes were reported downloaded and hashed, then temporary directories disappeared after executor reset. These digest records document historical captures only; originals are not currently retained. Reacquire and independently verify before admission.",
+  "sources": [
+    {
+      "id": "NHWDS_METHODS",
+      "url": "https://hwd.health.gov.au/resources/information/methods-gp-headcount-and-workload.pdf",
+      "captured_bytes": 1274605,
+      "sha256": "965bc3e836f5937e434cad7bf0213053c13b2f2ad0d90041de0e288556c3cc6d",
+      "pinpoints": [
+        "PDF page 5: GP enumeration and workload definitions",
+        "PDF page 7: source differences and main-job geography",
+        "PDF pages 24-25: weekly survey-based FTE",
+        "PDF page 30: geography comparison"
+      ],
+      "findings": [
+        "Main-job-area NHWDS GP counts identify employment during the survey reference week, with main-job location first and practice then residence as fallbacks.",
+        "NHWDS GP FTE uses reported weekly hours divided by 40; MBS-derived GPFTE is a different measure, with a 40-hour, 46-week annual benchmark.",
+        "MBS-derived activity is attached to service location and can count one provider in multiple lower-level geographical categories; it can omit non-billing services such as some Aboriginal Medical Service or hospital work.",
+        "These methods do not resolve the separately documented RoGS 2024 one-person national-versus-state discrepancy."
+      ],
+      "rights": "HWD copyright terms; internal non-commercial source reference only; do not publish raw or reformatted tables."
+    },
+    {
+      "id": "NHWDS_METADATA",
+      "url": "https://hwd.health.gov.au/resources/information/nhwds.html",
+      "status": "Primary page read via web connector; original bytes not retained",
+      "findings": [
+        "NHWDS combines registration information and voluntary workforce surveys; employment is a separate survey variable.",
+        "The department applies non-response imputation and enhanced geocoding. Revised releases from 2013 onward can differ from original AIHW releases.",
+        "Renewal cycles differ by profession: nursing/midwifery in April-May, medical in August-September, allied health in October-November. Same labelled year is not a common observation date."
+      ]
+    },
+    {
+      "id": "HWD_MEDICAL_SUMMARY",
+      "url": "https://hwd.health.gov.au/resources/data/summary-mdcl.html",
+      "captured_bytes": 29131,
+      "sha256": "e74fe21b2c97b14b1885380c2bb0dbd342ac11a1ba73ff9faff155646175aef1",
+      "observed_reference_period": "2025 latest; five annual headcount columns 2021-2025",
+      "findings": [
+        "Published national practice groups and jurisdiction, remoteness and MMM tables distinguish employed headcount and total FTE.",
+        "State table includes an explicit Unknown geography category.",
+        "A search/open cached text rendition initially showed 2024, whereas the captured original HTML showed 2025. Freeze bytes and read source headings rather than trusting search snippets.",
+        "No individual facility staffing or appointment capacity follows."
+      ]
+    },
+    {
+      "id": "HWD_ALLPROFESSION_STATE",
+      "url": "https://hwd.health.gov.au/resources/data/summary-state.html",
+      "captured_bytes": 37086,
+      "sha256": "d910d19757f450b818350047e4c5c92f9888f644d2404db1078e5387956018d8",
+      "observed_reference_period": "2024",
+      "findings": [
+        "Eight jurisdiction tables, 15 profession rows plus source total per table; headcount, total FTE, age and hours separately published.",
+        "NP markers occur for count/FTE of Aboriginal and Torres Strait Islander health practitioners in Tasmania and ACT, and osteopaths in NT. Some other columns remain numeric; do not reconstruct withheld values.",
+        "This edition must not be silently joined to the 2025 medical summary."
+      ]
+    },
+    {
+      "id": "HWD_ALLPROFESSION_NATIONAL",
+      "url": "https://hwd.health.gov.au/resources/data/summary-all.html",
+      "status": "Primary page read via web connector; original bytes not retained",
+      "observed_reference_period": "2024 latest; headcount trend 2020-2024",
+      "findings": [
+        "National table can match the state-summary year without inventing a jurisdiction sum.",
+        "No native FNQ headcount/FTE table or specialty-by-FNQ table acquired."
+      ]
+    },
+    {
+      "id": "HWD_RIGHTS",
+      "url": "https://hwd.health.gov.au/using-our-website/copyright.html",
+      "captured_bytes": 22182,
+      "sha256": "e19072a9a64e6ea6fe9b7dc220f3a6587e714f08911c551f9e7c62cf46a5231d",
+      "findings": [
+        "Unaltered personal or internal organisational, non-commercial reproduction is permitted with notices.",
+        "No blanket Creative Commons licence exists on this notice; reformatting on another website requires express permission.",
+        "A public reusable clinical-capacity data release is not authorised by these terms."
+      ]
+    },
+    {
+      "id": "AIHW_NPHED_2024_25",
+      "url": "https://www.aihw.gov.au/getmedia/50e565bd-e72a-4d62-9c75-c58d1e32453d/AIHW-Hospital-resources-2024-25.xlsx",
+      "status": "HTTP 403; no workbook bytes or source values admitted",
+      "documentation": [
+        "https://www.aihw.gov.au/hospitals/topics/hospital-resources/workforce",
+        "https://www.aihw.gov.au/getcontentasset/4999d65c-8702-4264-bb21-69014ac5b897/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/hospital-resources-2024-25-appendix.pdf",
+        "https://www.aihw.gov.au/copyright"
+      ],
+      "findings": [
+        "Tables 3.1-3.4/S3.1 are a relevant published FTE extension; exact workbook and workbook-specific terms remain to be inspected.",
+        "Includes public-hospital services reported at establishment, LHN or state authority level; excludes visiting medical officers.",
+        "Appendix pages 2-3 and 6 explain differing reporting levels across jurisdictions. Do not turn a state or network total into facility staffing.",
+        "Table A.S1 is an establishment inventory; an administrative hospital count is not necessarily a physical-premises count.",
+        "AIHW website has a CC BY 4.0 default with third-party and document-specific exclusions. Do not infer workbook-specific rights before reading it.",
+        "Current private-hospital staffing completeness is unavailable: comprehensive PHEC data ended after 2016-17."
+      ]
+    },
+    {
+      "id": "PHIDU_NOTES_2026_12",
+      "url": "https://phidu.torrens.edu.au/current/data/sha-aust/notes/phidu_data_sources_notes.pdf",
+      "captured_bytes": 1659968,
+      "sha256": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd",
+      "findings": [
+        "Captured digest exactly matches existing Track09 mortality source lock.",
+        "Health workforce pages 136-137 describe 15 published groups, overlapping professions, 2023 NHWDS and 30 June 2023 ERP. These notes do not identify a workplace-versus-residence field or FTE.",
+        "No new explanation of fractional mortality numbers found; retain existing interpretation hold."
+      ]
+    },
+    {
+      "id": "PHIDU_GEOGRAPHY",
+      "url": "https://phidu.torrens.edu.au/help-and-information/help-guides-and-faq/geographical-structures",
+      "captured_bytes": 76175,
+      "sha256": "589efbf222f9fc6bc90a91b0a0fdef5c5f100c9a8768306594d08e35901b4bd5",
+      "findings": [
+        "General LGA correspondence limitations explicitly distinguish death data as more accurately geocoded.",
+        "Do not use the general postcode-to-LGA proportional-allocation caveat as proof explaining fractional mortality cells in the selected release."
+      ]
+    },
+    {
+      "id": "CHHHS_2025_26_ANNUAL_REPORT",
+      "url": "https://www.parliament.qld.gov.au/Work-of-the-Assembly/Tabled-Papers/docs/5826T1777/5826t1777.pdf",
+      "discovery_url": "https://www.cairns-hinterland.health.qld.gov.au/about-us/corporate-publications-and-reporting/annual-reports",
+      "status": "Official annual-report link found; HTTP403; no report bytes, staffing figures or terms admitted",
+      "findings": [
+        "Potential HHS-native regional workforce source; CHHHS is not the same support as six SA3s or fourteen selected FNQ LGAs.",
+        "Budgeted FTE, point-in-time MOHRI FTE and annual-average hospital FTE are distinct measures."
+      ]
+    }
+  ],
+  "recommendation": "Prefer an existing XLSX importer extension for the NPHED workforce tables when workbook bytes and terms are available. HWD summaries can support a strictly internal source-reference exercise but cannot by themselves satisfy the track's freely reusable inventory requirement. Do not create a new subsystem for unavailable data.",
+  "acceptance": {
+    "gp_headcount_discrepancy_resolved": false,
+    "fnq_workforce_fte_admitted": false,
+    "facility_capacity_established": false,
+    "phidu_fractional_mortality_resolved": false,
+    "track_archive_ready": false
+  },
+  "current_originals_retained": false,
+  "new_source_admitted": false,
+  "independent_reproduction_completed": false
+}
