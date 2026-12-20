@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify event-scale Jasper observations in one QRA draft, entirely offline."""
+"""Verify admitted Jasper event summaries and healthcare observations offline."""
 
 import argparse
 import hashlib
@@ -241,7 +241,8 @@ def summarise_health(parts):
         "scope": "Named Wujal Wujal healthcare service; original and temporary assets differ",
         "provider": "Torres and Cape Hospital and Health Service",
         "evidence_class": "reported_observations",
-        "timezone": "Australia/Brisbane",
+        "timezone": None,
+        "calendar_context": "Queensland local dates; source timezone unstated",
         "asset_ids": None,
         "original_asset": {
             "clinical_use": "reported_uninhabitable",

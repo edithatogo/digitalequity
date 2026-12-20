@@ -67,6 +67,8 @@ class RestorationTests(unittest.TestCase):
         self.assertIsNone(result["temporary_service"]["first_service_at"])
         self.assertIsNone(result["temporary_service"]["permanent_restoration_at"])
         self.assertIsNone(result["asset_ids"])
+        self.assertIsNone(result["timezone"])
+        self.assertEqual(result["calendar_context"], "Queensland local dates; source timezone unstated")
 
     def test_health_programme_claim_cannot_become_outage_duration(self):
         result = jr.summarise_health(HEALTH_EXAMPLE)
@@ -280,7 +282,9 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--health-source-root"]:
             self.assertIsNone(facts["temporary_service"]["first_service_at"])
             self.assertFalse(facts["empirical_validation_eligible"])
             self.assertTrue(all(v is None for v in facts["unsupported_metrics"].values()))
-            raw = (source / "tchhs-annual-report-2023-24.pdf").read_bytes()
+            report = next(item for item in jr.health_plan()["sources"]
+                          if item["id"] == "tchhs")
+            raw = jr.read_edition(source / report["path"], report["bytes"], report["sha256"])
             pages = jr.decode(raw, "-raw").decode().split("\f")
             # Alternate content order; separate PDFium source review is required for
             # reader independence. This check itself still uses Poppler.
