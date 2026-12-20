@@ -147,22 +147,6 @@ jobs:
           artifact-ids: ${{ needs.coverage.outputs.artifact-id || '0' }}
           digest-mismatch: error
           path: ${{ runner.temp }}/measured
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5
-        with:
-          files: ${{ runner.temp }}/measured/lcov.info
-          disable_search: true
-          use_oidc: true
-          version: v11.3.2
-          disable_safe_directory: true
-          disable_telem: true
-          cleanup: true
-          plugins: noop
-          slug: ${{ github.repository }}
-          disable_file_fixes: true
-          override_commit: ${{ github.sha }}
-          override_branch: main
-          flags: rust
-          fail_ci_if_error: true
 
   intake:
     if: github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main'
