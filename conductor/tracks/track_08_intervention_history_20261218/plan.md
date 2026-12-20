@@ -268,3 +268,18 @@ scenario follows from this match.
 This is a bounded correction to the existing v2 timing contract. It supplies no
 new first-service observations or outage admission and does not permit archival.
 See the [review and source refresh](../../verification/track-08-20261220/README.md).
+
+## Evidence acquisition follow-through — 20 December 2026
+
+This continuation extends PR-2 and PR-3. The Track 15 integrator retains shared
+registries and maintenance paths. The contributor owns only this track's plan,
+metadata, guidance and bounded source-review receipts.
+
+- [~] Reassess the 13 identities and five timing conflicts using additional
+  original records, preserving unknown states and competing observations.
+- [~] Refresh provider sources with the existing qualification tools and
+  evaluate further mobile, fixed broadband and satellite programme evidence.
+- [~] Prepare specific unsent information requests and a conservative
+  eligibility handover for Tracks 11 and 12.
+- [~] Complete independent review and targeted verification, then deliver a
+  focused draft to the existing integrator. Keep the track open.
