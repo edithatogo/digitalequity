@@ -2,15 +2,16 @@
 
 `make verify` runs the explicit software checks used by GitHub Actions and writes
 fresh evidence outside the checkout. The harness follows the
-[central conformance standard](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/docs/continuous-conformance-standard.md)
+[central conformance standard](https://github.com/edithatogo/repository-standards/blob/be847c7a31467143878f53e5a84abc9181ef750c/docs/continuous-conformance-standard.md)
 and uses its unchanged
-[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/schemas/verification-receipt.schema.json).
+[verification receipt schema](https://github.com/edithatogo/repository-standards/blob/be847c7a31467143878f53e5a84abc9181ef750c/schemas/verification-receipt.schema.json).
 The repository-specific driver preserves the existing scientific software test
 inventory, Rust pin and offline Cargo commands.
 
 ## Provision once, verify offline
 
-Use CPython 3.12.16 on Linux x86_64 for the qualified numerical environment and
+Use repo-local CPython 3.15.1 on Linux x86_64 for the qualified numerical
+environment and
 Rust 1.100.1. The continuation profile also needs Node.js 20 or newer on
 `PATH` for the browser CSV checker. The test uses built-in modules and
 synthetic data, with no package installation or source download.
@@ -18,7 +19,8 @@ synthetic data, with no package installation or source download.
 Provision dependencies before verification.
 
 ```sh
-python3 -m venv .venv
+python3.15 -m venv --copies .venv
+.venv/bin/python --version  # Must print Python 3.15.1
 .venv/bin/python -m pip install -r requirements-contracts.txt
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
 .venv/bin/python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
@@ -39,7 +41,7 @@ To choose a smaller scope or a specific fresh destination:
 make verify PYTHON=.venv/bin/python VERIFY_PROFILES=automation
 make verify PYTHON=.venv/bin/python VERIFY_PROFILES="automation continuation"
 make verify PYTHON=.venv/bin/python VERIFY_OUTPUT=/tmp/digitalequity-verification-new
-python3 -I -B tools/verify.py --profile contracts --output-dir /tmp/digitalequity-contracts-new
+.venv/bin/python -I -B tools/verify.py --profile contracts --output-dir /tmp/digitalequity-contracts-new
 ```
 
 The output directory must not already exist and must be outside the checkout.
@@ -48,17 +50,40 @@ creates a private temporary directory and prints the receipt location.
 
 ## Profiles and CI
 
-| Profile | Checks | Existing hosted job |
-|---|---|---|
-| `contracts` | Rust toolchain, formatting, locked/offline unit tests, Clippy and build, twelve Python suites including the maintenance workflow check, three Rust CLI parity checks | `contracts` |
-| `estimator` | Qualified dependency versions and the existing numerical, clustered-inference and invalid-design suite | `estimator` |
-| `continuation` | Source readiness, intervention history, health descriptors, regional equity, SEIFA reconciliation, native geography support, native ADII extracts and public release checks, using the workbook and native-DBF reader lock | `continuation-contracts` |
-| `automation` | Maintenance source bindings, their refusal tests and harness failure/evidence tests | `source-contract` |
+- **Profile** `contracts`
+  - **Checks** Rust toolchain, formatting, locked/offline unit tests, Clippy
+    and build, explicit Python suites including the maintenance workflow and
+    receipt-adapter checks, three Rust CLI parity checks and both offline
+    medallion CLI qualifications
+  - **Existing hosted job** `contracts`
+- **Profile** `estimator`
+  - **Checks** Qualified dependency versions and the existing numerical,
+    clustered-inference and invalid-design suite
+  - **Existing hosted job** `estimator`
+- **Profile** `continuation`
+  - **Checks** Source readiness, intervention history, health descriptors,
+    regional equity, SEIFA reconciliation, native geography support, native
+    ADII, public release checks, Medicare urgent-care records, exact overlap,
+    cohort calendars, Jasper scene coverage, calibration and review worklists
+  - **Existing hosted job** `continuation-contracts`
+- **Profile** `automation`
+  - **Checks** Maintenance source bindings, their refusal tests, operational
+    observation, native-profile boundaries and harness failure/evidence tests
+  - **Existing hosted job** `source-contract`
 
 Add new continuation suites to `CONTINUATION_TESTS` in `tools/verify.py`.
 The independent contracts workflow checks for duplicate YAML keys in the
 maintenance workflow and verifies that each required suite runs through the
 continuation profile once.
+
+The [follow-up inventory](../conductor/verification/followup-20261219/harness.json)
+adds 101 synthetic cases in nine suites. They exercise prediction
+editions, award history, funding denominators, GP billing, facilities,
+emergency department activity, road closure timing, electricity records
+and travel intervals. Check each suite count independently. The
+[public file replays](../conductor/verification/followup-20261219/replays.json)
+use separate releases outside Git. Passing the fixtures cannot replace
+the file checks or prove an independent comparison group.
 
 The three established workflows invoke these profiles. Checks run in a fixed
 profile order, independent of the order of requested profile names. An invalid
@@ -90,6 +115,22 @@ fails if source changes during the run. A local receipt is not a signed build
 attestation or evidence that GitHub executed the same source. Hosted check URLs
 and the received commit are recorded separately.
 
+Historical continuation receipts retain the source hashes recorded when their
+checks ran. The registry verifies those source and test bytes at the fixed Git
+revision that retained them; it still hashes scientific evidence and protocol
+files in the checkout. It does not execute historical code or use an earlier
+result to pass current tests. Current suites run independently in the same
+profile. The continuation job fetches full Git history so this check remains
+offline; an unavailable revision, unsafe path or mismatched digest fails.
+
+The health/IRSD overlap replay has a separate, narrowly pinned
+[helper compatibility record](../conductor/verification/continuation-20261218/description/source-helper-compatibility-20261220.json).
+It admits the reviewed source-readiness change because the functions imported
+by that replay are unchanged. Unknown helper revisions and changes to other
+dependencies still fail before observations are accessed. Fresh replay output
+records the actual helper digest and compatibility record. The comparison does
+not rerun the scientific analysis or alter its original results.
+
 ## Separate native and scientific qualification
 
 The native routing and runtime-review drivers and the GDAL-dependent synthetic
@@ -98,16 +139,58 @@ the pinned GDAL/PROJ/DuckDB/OSRM runtime described in the
 [foundation runtime guide](foundation-runtime.md). Broad test discovery would
 misclassify these drivers and is deliberately avoided.
 
+The [medallion catalogue](medallion.md) follows the same split. The contracts
+profile exercises its offline Bronze CLI with synthetic sources. The separate
+`tests/native_medallion.py` driver checks a genuine synthetic source-to-canonical
+table-to-analysis-to-report chain with the existing pinned DuckDB, spatial
+extension and GDAL runtime. It invokes the existing native manifest verifier;
+a passing Bronze CLI check alone is not Silver/Gold runtime qualification.
+
+The explicit Python receipt adapters have a separate Rust-to-isolated-Python
+CLI check in the contracts profile. It verifies retained provenance and
+complete declared lineage without rerunning the original descriptive producer.
+The [native profile guide](native-qualification.md) provides actual OSRM and
+five report-family qualification using the existing native drivers. Its platform
+jobs distinguish successful unsupported-platform refusal from native execution.
+
 Software verification does not acquire or publish research datasets, renew
 native-platform qualification, establish causal identification or select a code
 licence. Those requirements stay with their existing tracks and receipts.
+
+### Optional hazard and travel replay
+
+The regional [hazard checks](../conductor/verification/track-12-20261219/README.md)
+and [speed checks](../conductor/verification/track-13-20261219/bitre/README.md)
+replay retained public sources separately from routine CI. Use a fresh
+repo-local CPython 3.15.1 environment with wheel-only installs. The
+examples use a new directory beneath the ignored .venv directory and
+uv without automatic Python downloads. Leave any existing environment
+and active jobs unchanged.
+
+```sh
+uv venv --no-python-downloads --python .venv/bin/python .venv/hazards-3151
+export READER="$PWD/.venv/hazards-3151/bin/python"
+test "$("$READER" --version)" = "Python 3.15.1" || exit 1
+uv pip install --python "$READER" --only-binary :all: --require-hashes \
+  -r requirements-description.txt -r requirements-hazards.txt
+uv pip check --python "$READER"
+export PROJ_NETWORK=OFF OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+```
+
+Set INPUTS to an external directory of the exact public releases in the
+source locks. Use "$READER" for the native tests and offline tools. The
+gauge check also needs /dev/fd and Deflate64 in /usr/bin/unzip. A zero
+exit establishes only the selected replay. Compare each saved standard
+output with the corresponding output SHA-256 before relying on it. The
+database schema audit for the [Cairns diaries](calibration-protocol.md)
+has a separate MDB Tools dependency and does not require a GIS library.
 
 ## Updating the producer
 
 The producer pin and schema digest are in
 [`.github/repository-standards.json`](../.github/repository-standards.json).
 Review the received producer revision and use its
-[profile generator](https://github.com/edithatogo/repository-standards/blob/3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4/docs/cumulative-maintenance.md)
+[profile generator](https://github.com/edithatogo/repository-standards/blob/be847c7a31467143878f53e5a84abc9181ef750c/docs/cumulative-maintenance.md)
 to render both managed callers. Update the Rust audit and collector pins,
 manifest, documentation and reviewed hashes in `tools/check_maintenance_contract.py`
 together. Hash each generated file with SHA-256 after replacing the exact
@@ -119,3 +202,40 @@ Run the automation and contracts profiles and compare both managed files
 against the producer with `--check`. The [operating guide](repository-maintenance.md)
 describes evidence, permissions and commissioning. Revert the coherent
 integration commit for rollback and retain the earlier receipts.
+
+## Retained binary verification
+
+From a clean checkout, use the same revision, interpreter and binary that passed
+the contracts profile. Set `CHECKS` to its fresh verification directory and
+`PACKAGE` to an unused external path. Keep the whole verification directory,
+including its receipt, manifest, logs and parity outputs. Save the printed digest
+separately with the review evidence.
+
+```sh
+.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir \
+  "$PACKAGE" \
+  --indoor-receipt "$CHECKS/qualified-indoor-contracts.json"
+.venv/bin/python -I -B tools/package_qualified_binary.py --output-dir \
+  "$PACKAGE" \
+  --verify-sha256 "$RETAINED_DIGEST"
+```
+
+Assembly requires the complete passing contracts check inventory, successful
+recorded commands, unchanged clean source identities and every artifact digest.
+It reads this evidence from the parent directory of `--indoor-receipt`; the
+existing hosted caller supplies that directory. Failed, skipped, omitted,
+changed or indirect evidence prevents package creation.
+
+New schema `1.2.0` packages retain the complete verification directory. The
+second command reads the package without executing it and checks the retained
+digests, clean source identity, Cargo lock, binary, indoor parity and project
+licence. It also checks that every required contract result and artifact remains
+present. It rejects indirect or additional members. Original command arguments
+are checked during assembly; replay preserves their bound manifest while allowing
+the checkout and interpreter to move.
+
+Historical schema `1.1.0` packages retain their earlier identity and indoor parity
+checks. Replaying one does not add complete verification evidence or upgrade its
+recorded qualification. A separately retained digest establishes which package
+was reviewed; this binding is not an independent build attestation. Keep the
+platform and any spatial runtime evidence with the verification record.

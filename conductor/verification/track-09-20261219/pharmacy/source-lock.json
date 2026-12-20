@@ -1,0 +1,120 @@
+{
+  "schema_version": "1.0.0",
+  "accessed_utc": "2026-12-19",
+  "scope": "Public downloads. Local checks of published pharmacy cells only. No provider records or reconstructions.",
+  "source_pages": [
+    "https://www.pc.gov.au/ongoing/report-on-government-services/2018/data-downloads/",
+    "https://www.pc.gov.au/ongoing/report-on-government-services/health/primary-and-community-health/"
+  ],
+  "review": {
+    "terms": "The 2018 publication directs readers to the PC copyright policy and requests attribution for adaptations. The 2026 Part E imprint also specifies CC BY 4.0. Cite both editions and identify comparisons. No use of third-party inputs or emblems is authorised. No rights are inferred for the unpublished approvals database.",
+    "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+    "scope": "No eligibility decision for analytics or publication. This review checks displayed cell consistency only.",
+    "personal_reference_only": "The separate PBS terms last updated 6 July 2022 limit reproduction to personal reference with original notices intact. Consult only the retained original Table 13 for a same-date cross-check. No automatic ingest into the atlas, source numbers, derivatives or copies are released. © Commonwealth of Australia, Department of Health, Disability and Ageing."
+  },
+  "sources": [
+    {
+      "id": "terms",
+      "path": "rogs-terms.html",
+      "url": "https://www.pc.gov.au/copyright/",
+      "bytes": 101734,
+      "sha256": "4c870b960da87ceb842f22904ed87941077cf5313065a25a8ad21a69a29afd5a",
+      "reference_period": "Accessed 19 December 2026",
+      "native_support": "Attribution, exceptions and scope",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. © Commonwealth of Australia 2026.",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "Local technical review of the published compilation only. PC CC BY 4.0 excludes third-party content and emblems.",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "imprint_2026",
+      "path": "rogs-health.pdf",
+      "url": "https://assets.pc.gov.au/2026-02/rogs-2026-parte-overview-and-sections.pdf?VersionId=n1cjNpCZReupbaACsAvMC0.z6kNbwSlU",
+      "bytes": 9789409,
+      "sha256": "6160a310f7866362927b16515a9e653042661a902da87e34f4e2850d5edaaf5f",
+      "reference_period": "February 2026",
+      "native_support": "Part E imprint, section 10 availability indicator and restrictions",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. © Commonwealth of Australia 2026.",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "Local technical review of the published compilation only. PC CC BY 4.0 excludes third-party content and emblems.",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "current",
+      "path": "rogs.xlsx",
+      "url": "https://assets.pc.gov.au/2026-01/rogs-2026-parte-section10-primary-and-community-health-data-tables_0.xlsx?VersionId=dhbsbDjTKGQMTdhUt6hXYhyRTwePk28I",
+      "bytes": 1024226,
+      "sha256": "99c6ff08e0a48026b780370aa4d02a8edb36b1b11049dd6ce92087005481a36c",
+      "reference_period": "30 June 2017 to 2025",
+      "native_support": "2026 tables 10A.17 and 10A.18. Pharmacy counts by jurisdiction and MMM grouping",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2026. Productivity Commission, Canberra. © Commonwealth of Australia 2026.",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "Local technical review of the published compilation only. PC CC BY 4.0 excludes third-party content and emblems.",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "imprint_2018",
+      "path": "pharmacy/2018-prelim.pdf",
+      "url": "https://assets.pc.gov.au/ongoing/report-on-government-services/2018/data-downloads/rogs-2018-parta-approach-to-performance-reporting-preliminaries.pdf",
+      "bytes": 358748,
+      "sha256": "6262b1640f0f0a720a23b37bd2156476148ca7f36f467774baad8c35154326e6",
+      "reference_period": "23 January 2018",
+      "native_support": "Part A publication notice and attribution pp. 3–4",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2018. Productivity Commission, Canberra. © Commonwealth of Australia 2018.",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "Local technical review of the published compilation only. PC CC BY 4.0 excludes third-party content and emblems.",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "archive",
+      "path": "pharmacy/2018-chapter10-attachment.xlsx",
+      "url": "https://assets.pc.gov.au/ongoing/report-on-government-services/2018/data-downloads/rogs-2018-parte-chapter10-attachment.xlsx",
+      "bytes": 1096336,
+      "sha256": "c56e8c378b0cf4b88c862d820047a310e2b82bb9b314b8b1f07309b109c5e014",
+      "reference_period": "30 June 2017",
+      "native_support": "2018 table 10A.17. Pharmacy counts by jurisdiction and PhARIA grouping",
+      "attribution": "Source: based on Steering Committee for the Review of Government Service Provision data, Report on Government Services 2018. Productivity Commission, Canberra. © Commonwealth of Australia 2018.",
+      "rights": {
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "license": "Local technical review of the published compilation only. PC CC BY 4.0 excludes third-party content and emblems.",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "personal_reference_only": [
+    {
+      "url": "https://www.pbs.gov.au/statistics/expenditure-prescriptions/expenditure-prescriptions-report-1-july-2024-30-june-2025",
+      "edition": "2024–25 edition",
+      "path": "pbi.html",
+      "bytes": 22760,
+      "sha256": "383bedb3501ec87841b8184527a0b57c9c4b6d7e0a29569d62b2e03316003b81"
+    },
+    {
+      "url": "https://pbs.gov.au/statistics/expenditure-prescriptions/2024-2025/Expenditure-prescriptions-report-tables-2024-25.XLSX",
+      "edition": "Table 13, as at 30 June 2025",
+      "path": "pbs.xlsx",
+      "bytes": 468764,
+      "sha256": "147f4c5392e256d85beb3e47dfd8445085e5a8f0ecbbd330b535774d81aadf99"
+    },
+    {
+      "url": "https://www.pbs.gov.au/general/copyright",
+      "edition": "Copyright page, last updated 6 July 2022",
+      "path": "pbterms.html",
+      "bytes": 14948,
+      "sha256": "637097176af0a991d389a3dbf72dfcf194e8a71a08fe87cacd5dde667cf787c3"
+    }
+  ]
+}

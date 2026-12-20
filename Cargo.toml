@@ -2,13 +2,14 @@
 name = "dhe"
 version = "0.1.0"
 edition = "2024"
+license = "Apache-2.0"
 rust-version = "1.100"
 description = "Local, provenance-qualified digital health equity foundation"
 publish = false
 
 [dependencies]
 anyhow = "1"
-chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+time = { version = "0.3.55", default-features = false, features = ["std", "parsing", "formatting", "large-dates"] }
 clap = { version = "4", features = ["derive"] }
 csv = "1"
 hex = "0.4"

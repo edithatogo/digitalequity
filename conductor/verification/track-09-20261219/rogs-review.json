@@ -1,0 +1,15 @@
+{
+  "scope": "Offline consistency checks on the 2026 Report on Government Services (RoGS), calendar years 2020–24. No direct Medicare or individual inputs.",
+  "analytical_rights": "Local verification of published table identities and compatibility only. PC statement and Part E imprint license the report compilation under CC BY 4.0, excluding third-party content and emblems. Do not infer rights to unpublished MBS inputs, reproduce supplier material or export numeric estimates.",
+  "source_licence": "https://creativecommons.org/licenses/by/4.0/",
+  "employment_basis": "Part E, section 10 Key terms and Tables 10A.8, 10A.19 and 10A.62. Medicare service activity captures a defined subset. No employment census or inference about a consultation slot, physical presence or available capacity.",
+  "headcount_fte": "Table 10A.8 distinct GP headcount uses primary state by services and billing tie-break. Service-based GP FTE is a workload estimate at the service location (Table 10A.62 note d), using 40 hours for 46 weeks as the annual reference. It differs from service equivalents. Do not divide headcounts by FTE or sum across overlapping geographies.",
+  "denominator": "Use 30 June ERP for the same year, state and territory totals in 2A.1 and remoteness cells in 2A.3. The tables have different population vintages from 2022 (first preliminary and preliminary revised respectively). Test the rate per 100,000 against the corresponding denominator only.",
+  "reference_period": "2020–24 calendar years in all five tables. Claims for in-year services processed through three additional months. Frozen releases 29 January 2026 (2A) and 5 February 2026 (10A).",
+  "native_geography": "Published jurisdictions and Australia separately. ASGS remoteness structure for Table 10A.19 with 2021 edition population estimates. Numerators include Christmas and Cocos Islands under WA, Jervis Bay and Norfolk Island under NSW. Preserve publisher table country totals and their own denominators, without reconstructing either. No crosswalk to FNQ, SA3, LGA or MMM.",
+  "suppression": "Require structural absence markers jointly in FTE, rate and population under 10A.19 note a and 2A.3 note b. Keep a published numeric zero distinct. Never subtract cells from a total to recover a missing value.",
+  "completeness": "Only assess consistency of the published support. One national headcount discrepancy in 2024 prevents a complete headcount reconciliation. The COAG exemption guide sections 2–4 and 11 also preclude assuming that all MBS services represent private practices or that non-billed services are absent. No affected-site adjustments.",
+  "independent_scientific_review": "pending",
+  "native_qualification": false,
+  "release_authorised": false
+}

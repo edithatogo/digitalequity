@@ -1,0 +1,297 @@
+{
+  "schema_version": "1.0.0",
+  "verified_utc": "2026-12-19T04:05:45.943812+00:00",
+  "status": "technical_observation_support_only",
+  "frozen_commit": "88f06527bf72d223eb697b5ed99ae23eebeaa9a2",
+  "protocol_sha256": "6bb8b76afa3b247d3a28309a8f9ffaea6004309c5c516dff3ffa3814ec8cabc8",
+  "geography_lock_sha256": "42f186369edbfcbfbc68c6f4344a8b0e531fca430f32d0c5d967e76edea93c77",
+  "geographic_sources": 11,
+  "radar_sources": 30,
+  "upstream": {
+    "gfm_lock_sha256": "10fcf0fc01106d46e8ea1a661613d6b3ca56add460a371af3b03c53e3c702021",
+    "gfm_protocol_sha256": "5270a54217221b4e4ba8a8f37d89233850465fe8b0ba9bcf9efd93abc5796638",
+    "gfm_receipt_sha256": "2fda3baa67b2d76e3f08e93966a0503723f13370ac6a10ffb83ffa08344f0d8a",
+    "hub_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+    "track07_geography_fnq_sha256": "9a052abd406722dcbaeecb331a8f6e8c33b0ca1dc63bdd5d7dda5809219f749f",
+    "track07_public_releases_sha256": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+  },
+  "source_revision": "553e3c0bc2a2cc86b3243d69a15ee578553cf815",
+  "code_sha256": {
+    "tools/jasper_mesh.py": "788708e73645efccd63388d952e56acb577dfc21f1cfbed484858463d1021ee8",
+    "tools/jasper_support.py": "15691d47af5b0fcdaf482bc13cf9e8de5f924a496c9affa380dbdf983a4e1223",
+    "tools/jasper_gfm.py": "5c203ba6f3def02bb64f13539dc4f9bc6f8420547bfe4368bf37b76c0c82217d",
+    "tools/coastal_support.py": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/national_geography.py": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tests/test_jasper_support.py": "dcf0d535216ea8bbdc66b181af01792f3ac50a3f5566b6b0d48e994205aa1af1",
+    "tests/native_jasper_support.py": "475daa673be93ed4c3822527293cd3f58596780d421093d59674ab420c890e0c",
+    "tests/native_jasper_gfm.py": "6e1cd3b9d19836c176d09cdff8314888fa14b9036421be18713cf2acf02e3d52"
+  },
+  "runtime": {
+    "python": "3.15.1",
+    "os": "Darwin",
+    "architecture": "arm64",
+    "python_executable_sha256": "3717db37edbc1b46d46a979f0cdacb9d328c009e603ffa73a3261f2fe153e229",
+    "packages": {
+      "affine": "3.0.1",
+      "numpy": "2.5.5",
+      "pyshp": "2.3.1",
+      "openpyxl": "3.1.5",
+      "rasterio": "1.5.2",
+      "pyproj": "3.8.0",
+      "tifffile": "2026.12.12"
+    },
+    "gdal": "3.12.2",
+    "rasterio_proj": "9.8.1",
+    "pyproj_proj": "9.8.1",
+    "rasterio_proj_db_sha256": "6b8ddc8c2c5900ce9db1ead190212b36557aa7e4c80f891d656ce5daea5ca6f4",
+    "pyproj_proj_db_sha256": "bcc6d2ae8b36a0634d2e1479ac3f0fd7de58bb144bfc2d3987fbc6a8fbc4b734",
+    "proj_network": false,
+    "gdal_threads": 1
+  },
+  "commands": {
+    "controls": {
+      "command": ".venv/bin/python -IBS tests/test_jasper_support.py",
+      "seconds": 0.178,
+      "exit_code": 0,
+      "passed": 10
+    },
+    "missing_geo": {
+      "command": ".venv/bin/python -IBS tools/jasper_support.py --offline --geography-root \"$RADAR\" --radar-root \"$RADAR\"",
+      "seconds": 0.093,
+      "exit_code": 2,
+      "reason": "source file unavailable: abs_terms",
+      "empty_stdout": true
+    },
+    "missing_offline": {
+      "command": ".venv/bin/python -IBS tools/jasper_support.py --geography-root \"$GEO\" --radar-root \"$RADAR\"",
+      "seconds": 0.084,
+      "exit_code": 2,
+      "reason": "--offline",
+      "empty_stdout": true
+    },
+    "unqualified": {
+      "command": ".venv/bin/python -IBS tools/jasper_support.py --offline --geography-root \"$GEO\" --radar-root \"$RADAR\"",
+      "seconds": 0.849,
+      "exit_code": 2,
+      "reason": "shapefile",
+      "empty_stdout": true
+    },
+    "replay": {
+      "command": ".venv/bin/python -IB tools/jasper_support.py --offline --geography-root \"$GEO\" --radar-root \"$RADAR\"",
+      "seconds": 11.983,
+      "exit_code": 0,
+      "sha256": "b6c4b33c125fef200b0f9d00f89087c8bb35701dc698f930147507abafeaf564",
+      "bytes": 19103
+    },
+    "replay_again": {
+      "command": ".venv/bin/python -IB tools/jasper_support.py --offline --geography-root \"$GEO\" --radar-root \"$RADAR\"",
+      "seconds": 9.72,
+      "exit_code": 0,
+      "sha256": "b6c4b33c125fef200b0f9d00f89087c8bb35701dc698f930147507abafeaf564",
+      "bytes": 19103
+    },
+    "native": {
+      "command": ".venv/bin/python -IB tests/native_jasper_support.py --geography-root \"$GEO\" --radar-root \"$RADAR\"",
+      "exit_code": 0,
+      "seconds": 19.703,
+      "passed": 5
+    },
+    "ruff": {
+      "version": "0.17.4",
+      "target": "py315",
+      "line_length": 108,
+      "check": "passed",
+      "format": "passed"
+    }
+  },
+  "evidence_sha256": {
+    "red.log": "378cbfde533e96bf6fe13198b68180dbae4b55f3e5b4cbd3cb26146205fcdc3b",
+    "controls.stderr": "38eeff1237d74275801617a271eced659e08b1cad8069897d18e659ae40641d8",
+    "chord-red.log": "7bb0445ffcd5cdb162fe9019175eff638913adc381681a7ae19d2435b01f4896",
+    "mismatch.log": "684841d627a6c5482b57ac24dd5769ab6b525c3ce88fa9b7f8b737181b32f8b8",
+    "chord-green.log": "c27bf96ec359b145aa443df608ddfd0c394637cee059d34217f02d3121b2481a",
+    "first.json": "735a64421d20fd27bf3bc70e50b2487816f27c69be1cef8fc792b1ae09892860"
+  },
+  "corrected_result": "Tightening source segment spacing from 0.001 to 0.0002 degrees moved one excluded centre from datum disagreement to boundary guard. All six ordered block ledgers and all block summaries stayed identical. The revised disagreement mask matched both independent inverse checks.",
+  "denominators": {
+    "all": {
+      "blocks": 5085,
+      "persons_in_blocks": 285701
+    },
+    "torres_strait_islands": {
+      "blocks": 19,
+      "persons_in_blocks": 4132
+    },
+    "water": {
+      "blocks": 59,
+      "persons_in_blocks": 16
+    },
+    "water_and_zero": {
+      "blocks": 56,
+      "persons_in_blocks": 0
+    },
+    "zero": {
+      "blocks": 1558,
+      "persons_in_blocks": 0
+    }
+  },
+  "geometry": {
+    "crs": "EPSG:7844",
+    "multipart": 0,
+    "operations": [
+      "8450 + 17776",
+      "inverse 9690 + 17776"
+    ],
+    "rings": 5174,
+    "valid": 5085
+  },
+  "eligibility_sha256": {
+    "allow_advisory": "5cc45ad97a6555b8abd5695ff83f3da9446a0d4b1af18cc3ff04f9c28ca0ff50",
+    "primary": "76d4fe00ef242c2734dc7c5dc5f1ea8f5442edc5086af61c0c04bd9007ba452b",
+    "strong": "2dfab604f9d4c235d7579093531eaaae9fa227816c672c23127447c1d38a3fd9"
+  },
+  "spatial_sha256": {
+    "extra_cell": "f4f754683770e1e6fe222a34cd995eafd665d12f1f6a9f411bf4073e41c39bce",
+    "primary": "bde18acb7e7254c6303c70dd8e78c4b624370ca32e01031f714499d899a04dad"
+  },
+  "comparison": {
+    "extra_cell": {
+      "allow_advisory": {
+        "eligible": 346101,
+        "eligible_assigned": 275464,
+        "any_paired_blocks": 1038,
+        "whole_block_persons": 81501,
+        "ledger_sha256": "3c3c23841d918ff1fd5abbbdd8b50cae60d9ef21f06a0320a7ae2b601ed28ada"
+      },
+      "primary": {
+        "eligible": 189980,
+        "eligible_assigned": 152462,
+        "any_paired_blocks": 642,
+        "whole_block_persons": 54033,
+        "ledger_sha256": "9d9215dcb71b96bdbc41a55ffa50e8f3bb1a9efce1a3abc69769c84b7e8717dc"
+      },
+      "strong": {
+        "eligible": 171425,
+        "eligible_assigned": 135052,
+        "any_paired_blocks": 642,
+        "whole_block_persons": 54033,
+        "ledger_sha256": "531620e2c2a15996ea0035d0df446d278df72aed9c9fc8823fc74815a4af12f8"
+      }
+    },
+    "primary": {
+      "allow_advisory": {
+        "eligible": 346101,
+        "eligible_assigned": 311766,
+        "any_paired_blocks": 1477,
+        "whole_block_persons": 107863,
+        "ledger_sha256": "9ab539e72cffd7b3293cd30f08584bfee7421e3d5e3848cda4e57cb6d847e32b"
+      },
+      "primary": {
+        "eligible": 189980,
+        "eligible_assigned": 172519,
+        "any_paired_blocks": 865,
+        "whole_block_persons": 67885,
+        "ledger_sha256": "7dd789e64414bfabbc51e6d7ff5bef805e1cae155483ebd26ff21427e704d0c8"
+      },
+      "strong": {
+        "eligible": 171425,
+        "eligible_assigned": 154337,
+        "any_paired_blocks": 865,
+        "whole_block_persons": 67885,
+        "ledger_sha256": "78b9197587da4d69ef5a9aa74782c80c468615a7df613f7ffb91174ecde5fe54"
+      }
+    }
+  },
+  "primary": {
+    "centres": {
+      "assigned": 1093584,
+      "datum_disagreement": 3851,
+      "edge_guard": 85493,
+      "invalid_envelope": 0,
+      "no_owner": 305113,
+      "overlap": 0
+    },
+    "paired_centres": {
+      "assigned": 172519,
+      "datum_disagreement": 729,
+      "edge_guard": 15679,
+      "invalid_envelope": 0,
+      "no_owner": 1053,
+      "overlap": 0
+    },
+    "support": {
+      "all_assigned_paired": {
+        "blocks": 12,
+        "persons_in_blocks": 394
+      },
+      "invalid": {
+        "blocks": 0,
+        "persons_in_blocks": 0
+      },
+      "no_stable_centre": {
+        "blocks": 21,
+        "persons_in_blocks": 692
+      },
+      "none_paired": {
+        "blocks": 1072,
+        "persons_in_blocks": 70744
+      },
+      "outside": {
+        "blocks": 3127,
+        "persons_in_blocks": 146380
+      },
+      "some_paired": {
+        "blocks": 853,
+        "persons_in_blocks": 67491
+      }
+    }
+  },
+  "sa3_check": {
+    "30601": {
+      "blocks": 852,
+      "persons": 57675,
+      "any_paired_blocks": 441
+    },
+    "30602": {
+      "blocks": 1457,
+      "persons": 105439,
+      "any_paired_blocks": 418
+    },
+    "30603": {
+      "blocks": 821,
+      "persons": 35364,
+      "any_paired_blocks": 0
+    },
+    "30604": {
+      "blocks": 308,
+      "persons": 12237,
+      "any_paired_blocks": 0
+    },
+    "30605": {
+      "blocks": 756,
+      "persons": 42796,
+      "any_paired_blocks": 6
+    },
+    "31501": {
+      "blocks": 891,
+      "persons": 32190,
+      "any_paired_blocks": 0
+    }
+  },
+  "limits": {
+    "track_12_pr_2": "blocked",
+    "track_12_pr_3": "blocked",
+    "scientific_acceptance": null,
+    "independent_review": "pending",
+    "publication_authorised": false,
+    "population_exposed": null,
+    "population_coverage_rate": null,
+    "person_hours": null,
+    "reliability": null,
+    "causal_effect": null,
+    "interpretation": "Whole-block counts at the 2021 Census. No assignment of residents to the radar footprint, pixels or paired observations. The same public releases underlie both implementations."
+  }
+}

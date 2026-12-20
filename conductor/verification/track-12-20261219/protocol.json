@@ -1,0 +1,44 @@
+{
+  "protocol_id": "track12-jasper-stage-01",
+  "frozen_utc": "2026-12-19T02:41:19.083759+00:00",
+  "scope": "Retrospective technical analysis fixed before parsing gauge series. Existing Bureau accounts of peaks and the earlier Landsat gap were already known. No scientific or community review is implied.",
+  "upstream": {
+    "protocol": "conductor/verification/continuation-20261218/hazards/jasper/protocol.json",
+    "sha256": "18bd90fc69eeea9c568fb6ff674e16d883bf3e4db5a1c9fba70afe30f55dbf5e"
+  },
+  "source": "https://www.data.qld.gov.au/dataset/hydrology-archive-data",
+  "selection": "All station identifiers starting with 108, 109, 110 or 111 in the captured Queensland stream gauging station network list. These prefixes span the Daintree, Mossman, Barron and Mulgrave/Russell area. Keep sites without records. The inventory describes the release, not all historical stations or the entire FNQ region.",
+  "prefixes": [
+    "108",
+    "109",
+    "110",
+    "111"
+  ],
+  "timezone": "AEST (UTC+10)",
+  "event_local_inclusive": [
+    "2023-12-13",
+    "2023-12-18"
+  ],
+  "comparison_local_inclusive": [
+    "2023-11-11",
+    "2023-11-16"
+  ],
+  "primary": "At each site subtract the maximum of six daily stage maxima in the earlier window from the maximum of six in the event window. Use daily midnight-start records and require all six daily maxima in each window. Retain tied dates. Do not assume the earlier period was dry.",
+  "primary_quality_codes": [
+    1,
+    9,
+    10,
+    26
+  ],
+  "sensitivity_quality_codes": [
+    1,
+    9,
+    10,
+    20,
+    26
+  ],
+  "sensitivity": "Repeat allowing fair code 20. Never count estimates or unvalidated readings as good. With incomplete support, report coverage and reasons only. Require a named quality field for daily stage.",
+  "denominator": "Distinct listed station IDs. Count complete paired station windows under each rule. No pooling levels across gauge datums or observations across locations.",
+  "cross_check": "Cross-check source identity and calendar coverage. Where supported, compare to point-stage records and published Bureau or agency summaries by named station. Retain disagreements. Do not substitute other days or stations.",
+  "limits": "Gauge height in metres at the native station only. No geographic transformation from undocumented coordinates. No SAR or optical coverage reconstruction, inferred inundation, road status, network disruption, outage, access time, population, reliability or attributable effect."
+}

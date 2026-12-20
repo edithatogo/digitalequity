@@ -1,0 +1,101 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "book",
+      "path": "AIHW-PHE-229-report-supplementary-tables.xlsx",
+      "url": "https://www.aihw.gov.au/getContentAsset/40d40de4-2be0-43c3-a3fd-54b489b6589d/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-PHE-229-report-supplementary-tables.xlsx",
+      "bytes": 585021,
+      "sha256": "af10d71875bf39e350960fd92babd6287362ef2916425962ac053e5448f35045",
+      "attribution": "Based on Australian Institute of Health and Welfare material. Deaths in Australia, PHE 229 (2026), and METEOR PI 16 (740864). Accessed 20 December 2026.",
+      "reference_period": "1997-2024; release 18 June 2026",
+      "native_support": "Australia; published sex groups; Table S6.3",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-4.0; retain attribution and source-specific exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "metadata",
+      "path": "download-search-response.json",
+      "url": "https://www.aihw.gov.au/api/search/all-downloadable-resources",
+      "bytes": 4279,
+      "sha256": "80b619969a6cc9bf28a1430ab7c8b7384eb0916c61a3f1f3b45ff1f37b01a23e",
+      "attribution": "Based on Australian Institute of Health and Welfare material. Deaths in Australia, PHE 229 (2026), and METEOR PI 16 (740864). Accessed 20 December 2026.",
+      "reference_period": "18 June 2026 release; captured 20 December 2026",
+      "native_support": "Public report download metadata",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-4.0; retain attribution and source-specific exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "terms",
+      "path": "copyright.html",
+      "url": "https://www.aihw.gov.au/copyright",
+      "bytes": 111559,
+      "sha256": "08cfd61a5cd36d787b6f2b2cf0877f0722a79e9d1880dc06dd7615e7f50aaaf4",
+      "attribution": "Based on Australian Institute of Health and Welfare material. Deaths in Australia, PHE 229 (2026), and METEOR PI 16 (740864). Accessed 20 December 2026.",
+      "reference_period": "Captured 20 December 2026",
+      "native_support": "AIHW website copyright and attribution policy",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-4.0; retain attribution and source-specific exclusions",
+        "terms_source_id": "terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "definitions",
+      "path": "pi16.html",
+      "url": "https://meteor.aihw.gov.au/content/740864",
+      "bytes": 72988,
+      "sha256": "7efcb7f6a27e83b6a157ed054fcff9f73cf83283d684d356f6e4e13453205a90",
+      "attribution": "Based on Australian Institute of Health and Welfare material. Deaths in Australia, PHE 229 (2026), and METEOR PI 16 (740864). Accessed 20 December 2026.",
+      "reference_period": "National Healthcare Agreement PI 16, 2022; captured 20 December 2026",
+      "native_support": "Published mortality indicator definition, not analytical data",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-4.0; retain attribution and source-specific exclusions",
+        "terms_source_id": "definitions_terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "definitions_terms",
+      "path": "pi16-copyright.html",
+      "url": "https://meteor.aihw.gov.au/copyright",
+      "bytes": 35078,
+      "sha256": "229fca85f8e0a98719eef60516602c495e1faa28be4b1318b0f6a0e26f81c8ac",
+      "attribution": "Based on Australian Institute of Health and Welfare material. Deaths in Australia, PHE 229 (2026), and METEOR PI 16 (740864). Accessed 20 December 2026.",
+      "reference_period": "Captured 20 December 2026",
+      "native_support": "METEOR copyright and attribution policy",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "CC-BY-4.0; retain attribution and source-specific exclusions",
+        "terms_source_id": "definitions_terms",
+        "redistribution": "permitted_with_conditions"
+      }
+    },
+    {
+      "id": "review",
+      "path": "aihw-mortality-review.json",
+      "url": "local:conductor/verification/track-09-20261220/aihw-mortality/review.json",
+      "bytes": 5719,
+      "sha256": "d341c09152da279d865ec69042ea7613259d151b7d1fedb38c92e2664ee17324",
+      "attribution": "Digital Equity engineering review.",
+      "reference_period": "20 December 2026",
+      "native_support": "Technical review of the selected table and permitted local use",
+      "rights": {
+        "local_research_use": "permitted",
+        "license": "Apache-2.0",
+        "terms_source_id": "review",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

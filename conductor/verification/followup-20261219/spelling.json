@@ -1,0 +1,40 @@
+{
+  "utc": "2026-12-19T09:24:27Z",
+  "scope": "Exact source identifiers and literal licence version and regulator origin. Tracked inventory unchanged. No global word or path exclusion.",
+  "before_revision": "842c30a257b1c3488a4f77a29e08dfab59f7af5e",
+  "before_sha256": "5d9141549385da6fa8125839a70f576124559a88742bfed525a0bc01b1f7086f",
+  "after_sha256": "c8be76ec51dee73ef85eea59bc02f0564626450e0848f544909636e7793b7e2a",
+  "sources_sha256": {
+    "conductor/verification/track-09-20261219/licensed-facilities/source-lock.json": "e67c1e54c3572de596a6901d67a775011e5e9d60487c96343ea4d3bf4cf1247a",
+    "conductor/verification/track-11-20261219/funding-audit/source-lock.json": "658f79079fa4c2ce2863badfcc1b18eb47f62a5bbe5c1ba27fbbfed95d800694",
+    "conductor/verification/track-12-20261219/power/sources.json": "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383"
+  },
+  "native_tool": "typos-cli 1.36.2 on Linux x86_64",
+  "diagnostics": {
+    "before": 15,
+    "after": 0,
+    "files": 9
+  },
+  "positive_identifiers": [
+    "by_nd",
+    "AER_ERGON_RIN_2024"
+  ],
+  "checked_literals": [
+    "CC BY-NC-ND 3.0",
+    "https://www.aer.gov.au"
+  ],
+  "controls_detected": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "negative_design": "Four nearby misspellings, two isolated abbreviations, one longer key, one other label and an unrelated domain all remained reportable.",
+  "initial_log_sha256": "08d350d209f35a04939741caed3fca95ff76799a8fca19956370056d9a5c61a8",
+  "controls_sha256": "6d2e1f7b4b74eeb1841e2d2f867bcd6e1a5a79a2b7154a5b2d494b4a0687679b"
+}

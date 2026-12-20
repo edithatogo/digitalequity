@@ -5,8 +5,8 @@
 //! no individual outcomes, network identities or independent samples are made up.
 use crate::contracts;
 use crate::runtime::{Context, run_tool, sha256_bytes, sql_literal};
+use crate::temporal;
 use anyhow::{Context as _, Result, ensure};
-use chrono::{DateTime, NaiveDate};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::{collections::BTreeMap, fs};
@@ -55,12 +55,12 @@ struct Parameters {
 fn quarter_bounds(year: i32, quarter: u32) -> Result<(String, String)> {
     ensure!((2019..=2100).contains(&year), "unsupported source year");
     ensure!((1..=4).contains(&quarter), "quarter must be in 1..4");
-    let first = NaiveDate::from_ymd_opt(year, 1 + (quarter - 1) * 3, 1)
+    let first = temporal::date_from_ymd(year, 1 + (quarter - 1) * 3, 1)
         .context("invalid source quarter")?;
     let next = if quarter == 4 {
-        NaiveDate::from_ymd_opt(year + 1, 1, 1)
+        temporal::date_from_ymd(year + 1, 1, 1)
     } else {
-        NaiveDate::from_ymd_opt(year, 1 + quarter * 3, 1)
+        temporal::date_from_ymd(year, 1 + quarter * 3, 1)
     }
     .context("invalid source quarter end")?;
     Ok((format!("{first}T00:00:00Z"), format!("{next}T00:00:00Z")))
@@ -69,8 +69,8 @@ fn quarter_bounds(year: i32, quarter: u32) -> Result<(String, String)> {
 fn same_instant(value: &Value, expected: &str) -> bool {
     value
         .as_str()
-        .and_then(|s| DateTime::parse_from_rfc3339(s).ok())
-        == DateTime::parse_from_rfc3339(expected).ok()
+        .and_then(|s| temporal::Instant::parse(s).ok())
+        == temporal::Instant::parse(expected).ok()
 }
 
 fn validate_publisher_terms(receipt: &Value) -> Result<()> {

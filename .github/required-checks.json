@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "state": "proposed_not_applied",
+  "enabled": false,
+  "write_authorized": false,
+  "automatic_merge": false,
+  "observed_on": "2026-12-20",
+  "observed_source": {
+    "pull_request": 52,
+    "head_sha": "742bfb5381011ccde018887455d9490dfbdbe786",
+    "base_sha": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+    "checks_url": "https://api.github.com/repos/edithatogo/digitalequity/commits/742bfb5381011ccde018887455d9490dfbdbe786/check-runs?filter=all&per_page=100",
+    "unique_check_runs": 30,
+    "branch_protected": false,
+    "listed_rulesets": 0,
+    "direct_branch_protection_read": "integration_permission_denied",
+    "effective_enforcement_verified": false
+  },
+  "required_contexts": [
+    {
+      "context": "contracts",
+      "integration_id": 15368,
+      "qualification": "observed",
+      "producer": "Foundation and gap analysis contracts"
+    },
+    {
+      "context": "estimator",
+      "integration_id": 15368,
+      "qualification": "observed",
+      "producer": "Outcome estimator numerical qualification"
+    },
+    {
+      "context": "continuation-contracts",
+      "integration_id": 15368,
+      "qualification": "observed",
+      "producer": "Repository maintenance"
+    },
+    {
+      "context": "source-contract",
+      "integration_id": 15368,
+      "qualification": "observed",
+      "producer": "Repository maintenance"
+    },
+    {
+      "context": "rust-advisory / advisory-audit",
+      "integration_id": 15368,
+      "qualification": "observed",
+      "producer": "Repository maintenance"
+    },
+    {
+      "context": "privacy",
+      "integration_id": 15368,
+      "qualification": "observed_failed",
+      "producer": "Standards automation"
+    },
+    {
+      "context": "evidence",
+      "integration_id": 15368,
+      "qualification": "replacement_pending_qualification",
+      "producer": "Standards automation"
+    },
+    {
+      "context": "dependency-review",
+      "integration_id": 15368,
+      "qualification": "pending_qualification",
+      "producer": "Standards automation"
+    },
+    {
+      "context": "CodeQL",
+      "integration_id": 57789,
+      "qualification": "observed",
+      "producer": "Native GitHub CodeQL aggregation"
+    }
+  ],
+  "proposed_ruleset": {
+    "name": "digitalequity-main-verification",
+    "target": "branch",
+    "enforcement": "active",
+    "conditions": {
+      "ref_name": {
+        "include": [
+          "refs/heads/main"
+        ],
+        "exclude": []
+      }
+    },
+    "bypass_actors": [],
+    "rules": [
+      {
+        "type": "deletion"
+      },
+      {
+        "type": "non_fast_forward"
+      },
+      {
+        "type": "pull_request",
+        "parameters": {
+          "required_approving_review_count": 0,
+          "dismiss_stale_reviews_on_push": false,
+          "require_code_owner_review": false,
+          "require_last_push_approval": false,
+          "required_review_thread_resolution": true
+        }
+      },
+      {
+        "type": "required_status_checks",
+        "parameters": {
+          "strict_required_status_checks_policy": true,
+          "do_not_enforce_on_create": false,
+          "required_status_checks": [
+            {
+              "context": "contracts",
+              "integration_id": 15368
+            },
+            {
+              "context": "estimator",
+              "integration_id": 15368
+            },
+            {
+              "context": "continuation-contracts",
+              "integration_id": 15368
+            },
+            {
+              "context": "source-contract",
+              "integration_id": 15368
+            },
+            {
+              "context": "rust-advisory / advisory-audit",
+              "integration_id": 15368
+            },
+            {
+              "context": "privacy",
+              "integration_id": 15368
+            },
+            {
+              "context": "evidence",
+              "integration_id": 15368
+            },
+            {
+              "context": "dependency-review",
+              "integration_id": 15368
+            },
+            {
+              "context": "CodeQL",
+              "integration_id": 57789
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "preservation": {
+    "existing_stronger_controls": true,
+    "release_tag_policy": "separate_requirement",
+    "signed_commits_and_linear_history": "preserve_if_present",
+    "automatic_merge_policy": "unchanged_false",
+    "owner_recovery": "ordinary_revert_pull_request_with_required_checks; no_bypass_granted"
+  },
+  "activation_requirements": [
+    "Resolve the project workflow restriction against modifying protections through the existing owner authority; this file supplies no permission.",
+    "Qualify dependency-review and the strengthened event-aware evidence verdict on the exact reviewed source and record their provider identities.",
+    "Re-read existing protections and preserve all stronger controls; reconcile an existing applicable ruleset rather than stack conflicting rules.",
+    "Bind check evidence to the intended PR event, run, attempt, source and tested base; never select a duplicate by array order.",
+    "After any separately authorized activation, read back the effective rules and verify enforcement. Configuration alone is not operational acceptance."
+  ],
+  "documentation": "docs/required-checks.md"
+}

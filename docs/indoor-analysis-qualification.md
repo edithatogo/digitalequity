@@ -79,16 +79,21 @@ cannot silently override the frozen file.
 
 The producer inventories these analysis artifacts:
 
-| Artifact | Purpose |
-| --- | --- |
-| `indoor-protocol.json` | Exact original frozen protocol bytes |
-| `indoor-cohort-receipt.json` | Exact original population receipt bytes |
-| `indoor-native-selection.json` | Original native cohort selection receipt, when supplied |
-| `indoor-p2-selection-domain.json` | Bound P2 selection domain and completeness |
-| `indoor-p2-admission.json` | Bound P2 admission decisions |
-| `indoor-allocation-audit.json` | Native cell geometry, union units, source identities, allocations, target summaries and conservation |
-| `indoor-analysis.json` | Definitions, model evaluations, native context and scientific projection |
-| `indoor_viability.parquet` | Canonical result rows, with explicit missingness and no calibrated score |
+Artifact — Purpose
+
+- `indoor-protocol.json` — Exact original frozen protocol bytes
+- `indoor-cohort-receipt.json` — Exact original population receipt bytes
+- `indoor-native-selection.json` — Original native cohort selection receipt,
+  when supplied
+- `indoor-p2-selection-domain.json` — Bound P2 selection domain and
+  completeness
+- `indoor-p2-admission.json` — Bound P2 admission decisions
+- `indoor-allocation-audit.json` — Native cell geometry, union units, source
+  identities, allocations, target summaries and conservation
+- `indoor-analysis.json` — Definitions, model evaluations, native context and
+  scientific projection
+- `indoor_viability.parquet` — Canonical result rows, with explicit missingness
+  and no calibrated score
 
 The scientific projection includes every canonical result-row field except
 `run_id`, along with the complete resolved definition envelope, allocation
@@ -104,7 +109,7 @@ new output directory and never builds the application or acquires sources.
 For example:
 
 ```bash
-python3 tools/qualify_indoor_analysis.py \
+.venv/bin/python tools/qualify_indoor_analysis.py \
   --work-dir /tmp/digitalequity-qualification/p3/UNIQUE_RUN \
   --binary /absolute/path/to/immutable/dhe \
   --runtime /absolute/path/to/runtime-indoor.local.json \

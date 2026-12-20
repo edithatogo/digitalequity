@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "dataset": "traffic-census-for-the-queensland-state-declared-road-network",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue",
+      "path": "census.json",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=traffic-census-for-the-queensland-state-declared-road-network",
+      "bytes": 56096,
+      "sha256": "405f0cb9800eda73260959fbccdee8060c412caf790ab3cfb3955a91c1781c27",
+      "attribution": "© State of Queensland, Department of Transport and Main Roads, Traffic census for the Queensland state-declared road network",
+      "reference_period": "Catalogue metadata modified 2026-08-06T02:24:34.627456",
+      "native_support": "Dataset licence, attribution and resource identities",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "series",
+      "path": "aadt_2015_2025.xlsx",
+      "url": "https://www.data.qld.gov.au/dataset/5d74e022-a302-4f40-a594-f1840c92f671/resource/b856deab-ab20-48f1-85c6-2715e3a1d42c/download/aadt_2015_2025.xlsx",
+      "bytes": 29436850,
+      "sha256": "cf179095da22fda496ab3cd412f5612817a7d307fff52b6f0b547556ceb07719",
+      "attribution": "© State of Queensland, Department of Transport and Main Roads, Traffic census for the Queensland state-declared road network",
+      "reference_period": "Resource metadata last_modified 2026-08-06T02:26:19.902689 as published",
+      "native_support": "2015–2025 traffic estimates by TMR segment, year and travel direction. Analysis restricted to District 403 and 2023–2025.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "annual",
+      "path": "aadt_2025.xlsx",
+      "url": "https://www.data.qld.gov.au/dataset/5d74e022-a302-4f40-a594-f1840c92f671/resource/dd96f1cd-f7ee-4c00-b5bc-2eb4f0b16952/download/aadt_2025.xlsx",
+      "bytes": 2849645,
+      "sha256": "c26147a10892ba126ded490c2f7e037e2664bae4a7422feae0f2ff5c06e4bc6a",
+      "attribution": "© State of Queensland, Department of Transport and Main Roads, Traffic census for the Queensland state-declared road network",
+      "reference_period": "Resource metadata last_modified 2026-08-06T02:26:19.896691 as published",
+      "native_support": "2025 only, independent publication in the same source family, used for release consistency only",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

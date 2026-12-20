@@ -1,0 +1,62 @@
+{
+  "repository": "edithatogo/digitalequity",
+  "pull_request": 64,
+  "head_sha": "03dc72868de0337fcdcba17c5b34bd194ab3c075",
+  "code_commit": "2ba114ae1fb18db2435841fd708ff942d255ee16",
+  "source_tree": "fc2405ca2dde36b37e9f31020d34ff99bf021bb0",
+  "contracts_command_count": 26,
+  "contracts_receipt_check_count": 28,
+  "python_adapter_unit_tests": 13,
+  "python_adapter_cli_tests": 7,
+  "python_adapter_cli_decisions": 20,
+  "schema_version": 1,
+  "status": "hosted_software_and_package_verification_passed",
+  "scope": "Exact integrated feature CI merge. Frozen native-family evidence and subsequent receiving-main observations retain separate source identities.",
+  "contracts_run_url": "https://github.com/edithatogo/digitalequity/actions/runs/50569682304",
+  "platform_run_url": "https://github.com/edithatogo/digitalequity/actions/runs/50569682302",
+  "actual_hosted_cli_execution": true,
+  "binary_content_id": "sha256:51ae888c67c3f2770c778771a498bb5d5dae9bcda5d48728d462fde4fee8c487",
+  "build_receipt_content_id": "sha256:6dc4a5105d0f3f692dde6f206b71980d9ee1749c84e8107fef18a8eb020c0232",
+  "independent_digest_source": "completed contracts job stdout, received before artifact download",
+  "job_log_content_id": "sha256:7387b7e9ecb8b176f77a4ed69326d83dd594d2bcd13a3f1db1189ff5d93817cb",
+  "package_verifier_exit_code": 0,
+  "package_verifier_executed_binary": false,
+  "platform_refusals": {
+    "macos": {
+      "status": "verified",
+      "operating_system": "Darwin",
+      "machine": "x86_64",
+      "native_runtime_qualified": false,
+      "actual_build": true,
+      "check_count": 3,
+      "publication_boundary_unit_tests": 1,
+      "job_id": 156040086482,
+      "binary_content_id": "sha256:013f11f83888d9f095875996e681fb9744616d2d306c42ef753fd82c472b572a",
+      "receipt_content_id": "sha256:65afb544bfbfb00494826bd23b4e84eadd9a389a7abf03af50c265910f1ce178"
+    },
+    "windows": {
+      "status": "verified",
+      "operating_system": "Windows",
+      "machine": "AMD64",
+      "native_runtime_qualified": false,
+      "actual_build": true,
+      "check_count": 3,
+      "publication_boundary_unit_tests": 1,
+      "job_id": 156040086773,
+      "binary_content_id": "sha256:a72c538f7007a7b21662d3cb032299aae48108ec32aa327e861c295b55562cc1",
+      "receipt_content_id": "sha256:7af4fa19f1d4df4f23fbfaceeb79a812cc0f08a1851480808d4f95525378cd5f"
+    }
+  },
+  "limits": {
+    "subsequent_head_qualified": false,
+    "consumer_received_on_main": false,
+    "native_spatial_platforms_qualified_by_build_job": false,
+    "python_supplements_promoted": false,
+    "scientific_source_admission": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false,
+    "natural_schedule_acceptance": false,
+    "controller_activated": false
+  },
+  "python_adapter_cli_receipt_content_id": "sha256:b6f17f82fecc89aad96f89115168e05155f84a9d390686cac9e422115f536c11"
+}

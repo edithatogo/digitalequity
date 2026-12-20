@@ -1,0 +1,56 @@
+{
+  "candidate_id": "AIHW-HWE97-20261126",
+  "assessed": "2026-12-19",
+  "assessment": "Retrospective engineering review of the published tables and technical notes. No independent scientific or release decision.",
+  "scope": "Fraction of Medicare GP attendances bulk billed by service month from November 2025 through October 2026. Use each published geography and demographic margin separately.",
+  "gates": {
+    "analytical_rights": [
+      "cc",
+      "review"
+    ],
+    "indicator_definition": [
+      "notes",
+      "review"
+    ],
+    "denominator": [
+      "notes",
+      "review"
+    ],
+    "reference_period": [
+      "landing",
+      "notes",
+      "review"
+    ],
+    "native_geography": [
+      "abs_lga",
+      "abs_terms",
+      "notes",
+      "review"
+    ],
+    "allocation_basis": [
+      "notes",
+      "review"
+    ],
+    "suppression": [
+      "notes",
+      "review"
+    ],
+    "rate_standardisation": [
+      "notes",
+      "review"
+    ]
+  },
+  "evidence": {
+    "origin": "The Australian Institute of Health and Welfare (AIHW) extracted MBS claims from the Department of Health, Disability and Ageing Enterprise Data Warehouse. Service coverage changes with the Schedule. This source excludes some GP care, including services funded directly by state or territory programmes.",
+    "indicator": "Technical notes, dashboard measures. Numerator = bulk-billed GP attendances. Denominator = all GP attendances in the measure in the same month and stratum. Read the supplied fraction. The workbook has no total GP attendance count for use as a denominator. Never recover one by inversion.",
+    "units": "Monthly service share between zero and one. No age standardisation, smoothing, service count, benefits, enrolment, patient prevalence or per-capita rate. Table 3 can have fractional allocations. Never round these into people.",
+    "time": "The report header records 26 November 2026. The earlier resource listing date and later page footer do not date the data. The latest three service months are preliminary. Earlier months remain revisable. The observation window begins with the November 2025 incentive expansion. No policy effect is measured.",
+    "residence": "Technical notes, Postcodes. Patient residence proxy uses the enrolment postcode at processing, choosing the postcode with most GP attendances in a month. Population shares at the 2021 Census allocate postcode totals to 2021 LGAs. A mailing address can differ from residence. Missing postcode allocations can contribute to higher geographies alone. NT post office boxes especially limit local coverage. Do not sum.",
+    "dimension": "The national and jurisdictional SEIFA margins use 2021 IRSD ranked postcodes. They do not classify people by personal disadvantage. Age and SEIFA are separate margins. No local cross-tabulation or inferred household attributes.",
+    "inventory": "ABS allocation file, LGA_2021_AUST. Exclude special-purpose records and non-spatial codes. Technical notes describe 547 LGAs. Table 3 supplies 546. Retain AIHW labels and codes. Christmas and Cocos Islands appear under WA in the workbook and Other Territories in the ABS file. No state reassignment or imputation.",
+    "disclosure": "Technical notes, suppression. Confidentiality and low monthly volume below 50 GP attendances can lead to withholding. Store n.p. as unavailable with no specific cause. Do not reconstruct gaps, compare residuals, derive small cells or plot trends. The 30 percent suppressed-month condition concerns source charts. It is not a new 12-month imputation rule.",
+    "uncertainty": "No cell-level confidence intervals supplied here. Revisions, suppressed support, changing service mix, monthly calendar effects and postcode allocation limit comparisons.",
+    "boundary": "The Services Australia 91800 and 91891 cells have processing months and require their own allocation and suppression rules. The AIHW definition supplies neither those rules nor a denominator for individual items. No join, clinic attribution, supply, service availability, access probability or capacity estimate.",
+    "rights": "Local public research only. Based on Australian Institute of Health and Welfare material. AIHW HWE 97, Medicare bulk billing of GP attendances, monthly data. Selected months from Tables 1 to 3, unavailable cells labelled. Source geography check uses Australian Bureau of Statistics, ASGS Edition 3, LGA 2021, © Commonwealth of Australia. CC BY 4.0 for each under publisher terms. Retain notices and source links. Exclude marks, logos, third-party and separately licensed material. No endorsement or onward release."
+  }
+}

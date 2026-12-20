@@ -11,6 +11,13 @@
       "requires": [
         "TRACK-15-PR-4"
       ]
+    },
+    {
+      "id": "TRACK-15-PR-6",
+      "status": "in_progress",
+      "requires": [
+        "TRACK-15-PR-4"
+      ]
     }
   ]
 }

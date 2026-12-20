@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0.0",
+  "checked_date": "2026-12-20",
+  "status": "bounded_producer_adoption_checked",
+  "scope": "Adopt the published merged producer with matching retained components and policy inputs, unchanged managed-caller rendering, and focused privacy qualification. This record does not establish an identical transitive producer tree or hosted receiving success.",
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+    "revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+    "prior_tree": "393996fb3cd97b5a33c73cfa68e1c2ba6f30dca2",
+    "tree": "f90c91f654406742d6a30f1dbaed4d81f28daf16",
+    "url": "https://github.com/edithatogo/repository-standards/commit/3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+    "retained_components_sha256": {
+      "universal-health": {
+        ".github/actions/universal-health/action.yml": "b459e0c94781a811daaa751656aa6385473826648f751c43bf7363c002d50897",
+        ".github/actions/universal-health/install.sh": "3aaab00a07cb87129a24a558feaaddda24f32197b3f55a399c36fcd8e9829045",
+        ".github/actions/universal-health/check.sh": "0c3b8cad0e0c8dbe4eeb68034efd8b9e7800d1e922996c9b57302d34e50565c1",
+        ".github/actions/universal-health/yamllint.lock": "e7b8defddc98fee84674be043b4fb023d0f61a71b629994adafddbd22b5111b8",
+        "scripts/health_spelling_inventory.py": "00e6da1301c07638eab96f3f49376777d6bfed40b5140188de960eb11db568e8",
+        "scripts/health_immutable_markdown.py": "5275fe1a9fba6378936aa86e2cf786f97e783909cadfc5e7427d0caf8799df7b"
+      },
+      "community-standards": {
+        ".github/actions/community-standards/action.yml": "e02ab7cd2d430bbe7a92210e619563c10665a3e2f6e61fe8ee43f74fb8f18756",
+        "scripts/check_community_standards.py": "73d111159beefe4ff9276d8617fd474c6972c462d1e7cc984c95c7b01fe5e04e"
+      },
+      "privacy-secrets": {
+        ".github/actions/privacy-secrets/action.yml": "e5b004e75c29426fedd39056eea942200665d9834342b689f5a1a6e34f0f5dd2",
+        "privacy/install.sh": "267e84c0eab043b786b4ad9b3bb1ab14196890cc7b10b9e2e7b4f878ffab1532",
+        "privacy/requirements.in": "6ea2f6d01c8d6db58de21bc696a417da333a6718fab129a1c74dbbc8ba11b7fd",
+        "privacy/requirements.lock": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
+        "privacy/build-requirements.lock": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
+        "scripts/build_privacy_guard_wheels.py": "79cbe78689391f3b6569dd973d5816a0d907b102d8505dc2dd8a40f1a74c025e",
+        "scripts/privacy_guard.py": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
+        "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+      },
+      "reusable-merge-conflict-reconcile": {
+        ".github/workflows/reusable-merge-conflict-reconcile.yml": "742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653",
+        "scripts/merge_conflict_github.py": "118c20246cbeb681338a05a8f9a7cff73c523fd622426e2634d49b6ff739bc86",
+        "scripts/merge_conflict_controller.py": "8678216aa43f630232aebe611ad3c916df0d7d161bd6eac32d95fdab0682218a"
+      },
+      "reusable-conductor-cycle": {
+        ".github/workflows/reusable-conductor-cycle.yml": "e4f8802f0f09118e31efc859b23b65a48fca7d72c86348fd30208113ef9e2059",
+        "scripts/conductor_cycle_workflow.py": "7e7ed5dba6cfee7959fe3d3faba2acf4456f53efab3ddac5cda0bbeac010c520",
+        "scripts/conductor_cycle_runtime.py": "f1fd1e9e7e3d88fded3409d21b481051e87a83c5fd6881ccce7b5ccd2978adf5",
+        "scripts/conductor_cycle.py": "62c727ed3844459ddfcd7c7127b8dfe5195e99b27a0eb9b5f9432bd7954b6864"
+      }
+    },
+    "retained_policy_sha256": {
+      "profiles/cumulative-maintenance.json": "2be7d729be641f87009bddeb2cb6e044c742ff7f1afc7adbee737ad178bdebad",
+      "scripts/maintenance_profile.py": "b07b44a3a6167a8b268b086b2e1c8c0fc5c7c8ff3e9995b0c5041ebeeba61387",
+      "scripts/maintenance_mutation.py": "1027f86cd8d3347869df88d96b7c53d18f240c35ddd0962047453456ec755311",
+      "managed-files/maintenance/standards-events.yml.in": "6ec3fd72bdb7cb91c272b6b9d3ee6809991f34422e7403ceecf3580e941ea88c",
+      "managed-files/maintenance/standards-automation.yml.in": "ce934b36cd1dbd1229b8c39bc8576e8ccd1c6ad7b0f7cb0dcdb19c67969d3804",
+      "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
+      "security/offline-ai/provision/sources.json": "d945d49f3e763d56d88c1b749227e1417aba6febfad41cb57b413af299833385"
+    },
+    "unchanged_git_blobs": {
+      ".github/actions/cargo-lock-sbom/action.yml": {
+        "git_blob": "53e7c54fb2abd46896af25ea78f49ecfa68529d8",
+        "mode": "100644"
+      },
+      ".github/actions/community-standards/action.yml": {
+        "git_blob": "f52635c0a9f1140e22603a52f77adcbe9768e51c",
+        "mode": "100644"
+      },
+      ".github/actions/grype-scan/action.yml": {
+        "git_blob": "a0766d315b490ff5a193fe417bda72b502ccc468",
+        "mode": "100644"
+      },
+      ".github/actions/privacy-secrets/action.yml": {
+        "git_blob": "d409f096125b6bd2edb882c5801ada18cfd08216",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/action.yml": {
+        "git_blob": "a90ae0e58b59fca945c10b26943bb7fcf45f92c2",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/check.sh": {
+        "git_blob": "618a0a6b400fc36d8f31521971083acb1eb8b924",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/install.sh": {
+        "git_blob": "1874a31e0fc7e293fb7fd7ce3adb70f0da24d609",
+        "mode": "100644"
+      },
+      ".github/actions/universal-health/yamllint.lock": {
+        "git_blob": "228e39876c53dcfef2df37c617cede3e47e8e0f5",
+        "mode": "100644"
+      },
+      ".github/workflows/reusable-conductor-cycle.yml": {
+        "git_blob": "4ff8ab947c2db64d5639cc753206c2d7f918c28c",
+        "mode": "100644"
+      },
+      ".github/workflows/reusable-merge-conflict-reconcile.yml": {
+        "git_blob": "d63877df190fcf1fc0ab3e91d91c70144d552582",
+        "mode": "100644"
+      },
+      ".github/workflows/reusable-opengrep-sast.yml": {
+        "git_blob": "af70a4ea79e45d325a93e5bc72f492eef0591203",
+        "mode": "100644"
+      },
+      ".github/workflows/rust-audit.yml": {
+        "git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+        "mode": "100644"
+      },
+      ".github/workflows/rust-dependency-policy.yml": {
+        "git_blob": "ede42b88eff076301621b9082309b5fdcf84f5ce",
+        "mode": "100644"
+      },
+      "managed-files/maintenance/standards-automation.yml.in": {
+        "git_blob": "a9f2dde6bb4da78b269093630891428fe36867e4",
+        "mode": "100644"
+      },
+      "managed-files/maintenance/standards-events.yml.in": {
+        "git_blob": "1a6e24c70064ecdbce0903fbd7c8997d4a24c58a",
+        "mode": "100644"
+      },
+      "privacy/build-requirements.lock": {
+        "git_blob": "f16eb5c6fd196ff1fe65544069a7fe3c9104b996",
+        "mode": "100644"
+      },
+      "privacy/install.sh": {
+        "git_blob": "f3a1b082dc51ebda2e515679e112c05a6f0089f4",
+        "mode": "100644"
+      },
+      "privacy/requirements.in": {
+        "git_blob": "07eb3c071b5a3c08c9a0b32e7335e942a1bbfc4d",
+        "mode": "100644"
+      },
+      "privacy/requirements.lock": {
+        "git_blob": "1868b111cda3a4730cbe4b9805e82bb4916d992a",
+        "mode": "100644"
+      },
+      "profiles/cumulative-maintenance.json": {
+        "git_blob": "ea2cd057589a09a20f18f1ce1876957ca4752e3a",
+        "mode": "100644"
+      },
+      "schemas/verification-receipt.schema.json": {
+        "git_blob": "730561b4ffd2ab8790905f76b648eefcfc8c328f",
+        "mode": "100644"
+      },
+      "scripts/build_privacy_guard_wheels.py": {
+        "git_blob": "5e551c2ca962ac11ee7c8b5ce633d874960b4882",
+        "mode": "100644"
+      },
+      "scripts/check_community_standards.py": {
+        "git_blob": "258d5c81d0bb6d8572a620bcb847b34cf948293f",
+        "mode": "100644"
+      },
+      "scripts/conductor_cycle.py": {
+        "git_blob": "94b1cadb61aa1c456162f3e0068567fb4b3dbc0d",
+        "mode": "100644"
+      },
+      "scripts/conductor_cycle_runtime.py": {
+        "git_blob": "3bedadd22a4c8c7da5b3564406ae56b4177f3435",
+        "mode": "100644"
+      },
+      "scripts/conductor_cycle_workflow.py": {
+        "git_blob": "c9d73bb26b6c3bcd52599729e871aa108f1b7b30",
+        "mode": "100644"
+      },
+      "scripts/health_immutable_markdown.py": {
+        "git_blob": "2c3273dae582bf7625e67fee1e0419cf54f31655",
+        "mode": "100644"
+      },
+      "scripts/health_spelling_inventory.py": {
+        "git_blob": "ed49fc6214e8658c545f7d053872596afc1a5b8c",
+        "mode": "100644"
+      },
+      "scripts/maintenance_mutation.py": {
+        "git_blob": "0884f6fe897d37105930df3755411f50368ffb43",
+        "mode": "100644"
+      },
+      "scripts/maintenance_profile.py": {
+        "git_blob": "e19638ca76cef22756184a279e5990e25355ae2a",
+        "mode": "100644"
+      },
+      "scripts/merge_conflict_controller.py": {
+        "git_blob": "e26d873deda3b52894edc944393b3a1334efdf2d",
+        "mode": "100644"
+      },
+      "scripts/merge_conflict_github.py": {
+        "git_blob": "4075cbd6d8c8f4e372374df78a1ab8ed4b2d4326",
+        "mode": "100644"
+      },
+      "scripts/privacy_guard.py": {
+        "git_blob": "1d79bef061ddc4ceaca759c51168e27d846fec71",
+        "mode": "100755"
+      },
+      "scripts/privacy_scan.py": {
+        "git_blob": "da378a796a7d0a1dbe217c14cf35250383f494a6",
+        "mode": "100755"
+      },
+      "scripts/public_ci_failure_intake.py": {
+        "git_blob": "949cbf0f10af47c049da098540925490e6d9e53a",
+        "mode": "100644"
+      },
+      "security/offline-ai/provision/sources.json": {
+        "git_blob": "5be4a98a88ed363a014a9824f867c9a705e157ba",
+        "mode": "100644"
+      }
+    },
+    "comparison_method": "Compare complete Git trees by path, blob identity and mode. The 23 recorded component files, seven recorded policy inputs and six additional execution roots match. The attached direct-tree comparison retains all 33 changed or added leaves; it is not a merge-base diff.",
+    "privacy_delta": {
+      "scanner_path": "scripts/secrets_scan.py",
+      "registry_limit_bytes": {
+        "prior": 229376,
+        "current": 237568
+      },
+      "scanner_change": "Only the maximum reviewed-registry byte limit changes; exact finding identity matching is unchanged.",
+      "registry_path": "privacy/reviewed-findings.json",
+      "registry_entries": {
+        "prior": 299,
+        "current": 304,
+        "added": 5,
+        "removed": 0,
+        "modified": 0
+      },
+      "added_evidence_repository": "edithatogo/osf-cli-go",
+      "matching_identity": [
+        "commit",
+        "path",
+        "rule_id",
+        "line",
+        "value_sha256"
+      ],
+      "digitalequity_findings_adjudicated": false
+    },
+    "changed_code_not_qualified_by_this_record": [
+      "scripts/local_ai_pr_review.py",
+      "scripts/maintenance_rollout.py",
+      "scripts/maintenance_state.py",
+      "scripts/maintenance_upgrade.py",
+      "scripts/merge_conflict_remote_transaction.py",
+      "scripts/research_evidence.py"
+    ]
+  },
+  "consumer": {
+    "pin_input_revision": "91eb29925745c6620417b8a3faf62ccdae7fe796",
+    "current_inputs_sha256": {
+      ".github/repository-standards.json": "1e3baef7506916ec86fd579fb4fda07fd10e25b5da9fd59eefb9bb19677e1566",
+      ".github/workflows/repository-maintenance.yml": "0dbccc410e3ee051a627baf3e150de442902419d808bf4dab2db98847596e594",
+      ".github/workflows/standards-automation.yml": "9d44eb350746c8c2af5a347f08d43b3c766aa41e0d05f28dbf6144e0a3912e2d",
+      ".github/workflows/standards-events.yml": "c94a7d8b9f1a7c125f5d09e1a8a46e75c2b7d224307342ddfb5776b8eacb6090"
+    },
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 3
+    },
+    "normalised_managed_callers_sha256": {
+      ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
+      ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
+    },
+    "render_evidence": "consumer-render.json",
+    "render_scope": "The existing merged-producer generator reproduced the managed pair with only the revision changed. The attached earlier four-file pin-only comparison predates PR60; current_inputs_sha256 additionally binds PR60 maintenance checkout fetch-depth: 0 for offline historical-source verification.",
+    "additional_maintenance_change": "Only continuation-contracts checkout adds fetch-depth: 0; credentials remain unpersisted.",
+    "controller_config_sha256": "62081721ed6f850e76bc34d6f5f6daca40d014407bae6c19c5bcc64e7d68b302",
+    "controller_enabled": false
+  },
+  "preserved_receipts_sha256": {
+    "conductor/verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+    "conductor/verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647"
+  },
+  "prior_catalogue_review_sha256": "f7650a7734596a61abeaa933ee4ddb3d1adffdcc5fb53636065f604cf60c6672",
+  "prior_catalogue_digest_encoding": "UTF-8 JSON, sort_keys=True, separators=(comma,colon), ensure_ascii=False; exclude prior_reviews only.",
+  "qualifications": {
+    "privacy_evidence": "producer-privacy.json",
+    "privacy_modules": [
+      "test_privacy_guard",
+      "test_secrets_scan",
+      "test_secrets_osf_reviews"
+    ],
+    "python": "3.15.1",
+    "tests_run": 63,
+    "passed": 62,
+    "skipped": 1,
+    "failures": 0,
+    "errors": 0,
+    "native_scanner_synthetic_integration": "Gitleaks 8.30.1 from its checksum-verified release ran against synthetic local repositories.",
+    "not_run": "Actual Digital Equity history privacy adjudication and the optional OSF public-source canary. Changed inactive hosted producer paths and the full producer suite were not qualified by this exercise."
+  },
+  "evidence_sha256": {
+    "tree-comparison.json": "53a6a4dfb6443d173a70e145daec8983a16681ed613850bb381f106bc8e1afdb",
+    "consumer-render.json": "9c4da7c125bccb19879877482a9244c29873b52aa919de97b044cb4416786807",
+    "producer-privacy.json": "a6d55111aa2afa31a6af0673d253a1908564dfb51c39abcbc9e369795a19cbd8",
+    "producer-privacy.log": "cf1c6dfc7abf83afcae69a4bdd498143ed10f6a2c9effbdd798fce85b4ee5ae2"
+  },
+  "limits": {
+    "full_producer_tree_equivalence": false,
+    "startup_failure_cause_established": false,
+    "hosted_receiving_qualified": false,
+    "controller_activated": false,
+    "privacy_findings_adjudicated": false,
+    "native_runtime_qualified": false,
+    "scientific_acceptance": false,
+    "authorises_release": false
+  }
+}

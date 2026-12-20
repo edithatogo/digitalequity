@@ -1,0 +1,26 @@
+{
+  "new_inputs_sha256": {
+    ".github/repository-standards.json": "1e3baef7506916ec86fd579fb4fda07fd10e25b5da9fd59eefb9bb19677e1566",
+    ".github/workflows/repository-maintenance.yml": "ba72f0fa24ef20d0be1edb4a1ea5d5f06921baa98874008af69d218d92f40034",
+    ".github/workflows/standards-automation.yml": "9d44eb350746c8c2af5a347f08d43b3c766aa41e0d05f28dbf6144e0a3912e2d",
+    ".github/workflows/standards-events.yml": "c94a7d8b9f1a7c125f5d09e1a8a46e75c2b7d224307342ddfb5776b8eacb6090"
+  },
+  "normalised_sha256": {
+    ".github/workflows/standards-automation.yml": "8ca28e5dd529ed2a571b31b0378c1468e860bd25645ffb443111bb171c8badcb",
+    ".github/workflows/standards-events.yml": "f0068469f20ffc563076dc6169ac52ab79a9c83b45dd31f8708b4862d3e607ed"
+  },
+  "prior_revision": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+  "replaced_inputs_sha256": {
+    ".github/repository-standards.json": "a97d97611419999a194c8ce8c1732cb4389356181a54befdf16f736479a67a5c",
+    ".github/workflows/repository-maintenance.yml": "9adc00f7b21f69992d4b49e6b870a2d9a10a6c53cf1ad4af7cd65415daa544c6",
+    ".github/workflows/standards-automation.yml": "2638644e5a103b526526ce9432d87711773c65c5c4057903a7c6649cf193f170",
+    ".github/workflows/standards-events.yml": "0b9e722bd056c5df25ff431cf078c64c9776c9b916ae50e2bab3288583d3a640"
+  },
+  "replacement_counts": {
+    ".github/repository-standards.json": 1,
+    ".github/workflows/repository-maintenance.yml": 2,
+    ".github/workflows/standards-automation.yml": 18,
+    ".github/workflows/standards-events.yml": 3
+  },
+  "revision": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+}

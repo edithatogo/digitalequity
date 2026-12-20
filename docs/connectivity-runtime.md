@@ -13,10 +13,14 @@ hashes. The source and terms ancestry must still be available when replaying a
 derived bundle. A detached derived JSON file is not a complete dependency.
 
 ```sh
-target/release/dhe --runtime runtime.local.json --offline connectivity import --job /absolute/import-job.json --output /absolute/new/import
-target/release/dhe --runtime runtime.local.json --offline connectivity compare --job /absolute/compare-job.json --output /absolute/new/comparison
-target/release/dhe --runtime runtime.local.json --offline connectivity report --job /absolute/report-job.json --output /absolute/new/report-run
-target/release/dhe --runtime runtime.local.json --offline manifest verify --input /absolute/new/report-run/manifest.json
+target/release/dhe --runtime runtime.local.json --offline connectivity import \
+  --job /absolute/import-job.json --output /absolute/new/import
+target/release/dhe --runtime runtime.local.json --offline connectivity compare \
+  --job /absolute/compare-job.json --output /absolute/new/comparison
+target/release/dhe --runtime runtime.local.json --offline connectivity report \
+  --job /absolute/report-job.json --output /absolute/new/report-run
+target/release/dhe --runtime runtime.local.json --offline manifest verify \
+  --input /absolute/new/report-run/manifest.json
 ```
 
 The aliases require operations `connectivity-import`, `coverage-compare` and
@@ -29,13 +33,16 @@ outside accepted output directories.
 The project-authored first-import fixture can run from the repository root:
 
 ```sh
-target/release/dhe --runtime runtime.local.json --offline connectivity import --job fixtures/connectivity-import/job.json --output /absolute/new/synthetic-import
+target/release/dhe --runtime runtime.local.json --offline connectivity import \
+  --job fixtures/connectivity-import/job.json --output \
+  /absolute/new/synthetic-import
 ```
 
 Named row validation is also available:
 
 ```sh
-target/release/dhe contracts validate --contract connectivity_observation --input /absolute/observation-rows.json
+target/release/dhe contracts validate --contract connectivity_observation \
+  --input /absolute/observation-rows.json
 target/release/dhe contracts validate --contract coverage_discrepancy --input /absolute/discrepancy-rows.json
 ```
 
@@ -72,15 +79,19 @@ extent rather than trusting an unverified centroid, and applies the qualified
 WGS84-ensemble to GDA2020 transformation. Selecting an SA2 does not clip the mean
 into an SA2-specific measurement or improve its native resolution.
 
-| Source field | Canonical treatment |
-|---|---|
-| `avg_u_kbps`, `avg_d_kbps` | Divide by 1,000 for Mbps; retain original names and units |
-| `avg_lat_ms` | `source_latency_ms`; no assertion that it is verified RTT |
-| `avg_lat_down_ms`, `avg_lat_up_ms` | Separate loaded download/upload latency measures |
-| No verified RTT field | `rtt_ms=null`, `rtt_status=unknown` |
-| `tests`, `devices` | Source counts for that tile; not independent people |
-| No carrier, RAT, setting or independence metadata | Explicit null/unknown fields |
-| Quarterly period | Inclusive first day, exclusive first day of the next quarter; individual times remain unavailable |
+Source field — Canonical treatment
+
+- `avg_u_kbps`, `avg_d_kbps` — Divide by 1,000 for Mbps; retain original names
+  and units
+- `avg_lat_ms` — `source_latency_ms`; no assertion that it is verified RTT
+- `avg_lat_down_ms`, `avg_lat_up_ms` — Separate loaded download/upload latency
+  measures
+- **No verified RTT field** — `rtt_ms=null`, `rtt_status=unknown`
+- `tests`, `devices` — Source counts for that tile; not independent people
+- **No carrier, RAT, setting or independence metadata** — Explicit null/unknown
+  fields
+- **Quarterly period** — Inclusive first day, exclusive first day of the next
+  quarter; individual times remain unavailable
 
 The first public qualification pins the 2025 Q1 S3 object, its version ID and
 SHA-256, the publisher README revision, and an immutable bundle containing that
@@ -95,12 +106,19 @@ triple, end-exclusive time interval, measurement setting, network identity,
 metrics and scenarios. `fixtures/connectivity/` defines the row semantics;
 `tests/qualify_connectivity_compare.py` contains complete executable job examples.
 
-| Metric | Denominator and interpretation |
-|---|---|
-| `observed_test_failure_fraction` | Failures / jointly evaluable individual tests inside matched predicted-covered support; unknown tests are counted separately |
-| `mean_tile_threshold_flag` | One original published-mean support; 1 fails the declared mean scenario, 0 meets it, null is unknown |
-| `population_weighted_screening_exposure` | Flagged population / evaluable population, using complete nonoverlapping Mesh Block support; unknown population remains in the total |
-| `audit_nonalignment_length` | Native surveyed road length in metres with a separately admitted aligned/nonaligned/unknown category; no fabricated throughput |
+Metric — Denominator and interpretation
+
+- `observed_test_failure_fraction` — Failures / jointly evaluable individual
+  tests inside matched predicted-covered support; unknown tests are counted
+  separately
+- `mean_tile_threshold_flag` — One original published-mean support; 1 fails the
+  declared mean scenario, 0 meets it, null is unknown
+- `population_weighted_screening_exposure` — Flagged population / evaluable
+  population, using complete nonoverlapping Mesh Block support; unknown
+  population remains in the total
+- `audit_nonalignment_length` — Native surveyed road length in metres with a
+  separately admitted aligned/nonaligned/unknown category; no fabricated
+  throughput
 
 Individual fractions require a coverage map. A non-agnostic comparison also
 requires explicit, compatible network/host/footprint/RAT identities. Unknown
@@ -189,13 +207,17 @@ Any declared redistribution, including a numeric-only CSV, applies the same
 source conditions. Geometry additionally requires an explicit redistribution
 purpose. The current qualified compatibility cases are deliberately bounded:
 
-| Admitted source licence | Export requirement |
-|---|---|
-| CC0 1.0 with permitted redistribution | One of the explicitly qualified output licences |
-| CC BY 2.5 AU, 3.0 AU or 4.0 with permitted redistribution | Retain attribution; cannot relabel as CC0 |
-| CC BY-SA 4.0 with permitted redistribution | Same output licence |
-| CC BY-NC-SA 4.0 with permitted/conditional redistribution | Explicit noncommercial research and same output licence |
-| Unknown/prohibited redistribution or an unqualified licence combination | No export approval; a local report can retain the unresolved conditions |
+Admitted source licence — Export requirement
+
+- **CC0 1.0 with permitted redistribution** — One of the explicitly qualified
+  output licences
+- **CC BY 2.5 AU, 3.0 AU or 4.0 with permitted redistribution** — Retain
+  attribution; cannot relabel as CC0
+- **CC BY-SA 4.0 with permitted redistribution** — Same output licence
+- **CC BY-NC-SA 4.0 with permitted/conditional redistribution** — Explicit
+  noncommercial research and same output licence
+- **Unknown/prohibited redistribution or an unqualified licence combination** —
+  No export approval; a local report can retain the unresolved conditions
 
 An exporter cannot resolve additional permissions by changing a metadata label.
 ODbL, no-derivatives and unfamiliar licence combinations need a separately
@@ -213,10 +235,18 @@ and owned contract oracles. It does not requalify a native GIS runtime. The nati
 drivers exercise the pinned executable and actual DuckDB/GDAL/PROJ boundaries:
 
 ```sh
-python3 tests/qualify_connectivity_geometry.py --binary target/release/dhe --runtime runtime.local.json --output /absolute/new/geometry-checks
-python3 tests/qualify_connectivity_import.py --binary target/release/dhe --runtime runtime.local.json --output /absolute/new/import-checks
-python3 tests/qualify_connectivity_compare.py --binary target/release/dhe --runtime runtime.local.json --work-dir /absolute/new/comparison-checks
-python3 tests/qualify_connectivity_report.py --binary target/release/dhe --runtime runtime.local.json --output /absolute/new/report-checks
+.venv/bin/python tests/qualify_connectivity_geometry.py \
+  --binary target/release/dhe \
+  --runtime runtime.local.json --output /absolute/new/geometry-checks
+.venv/bin/python tests/qualify_connectivity_import.py \
+  --binary target/release/dhe \
+  --runtime runtime.local.json --output /absolute/new/import-checks
+.venv/bin/python tests/qualify_connectivity_compare.py \
+  --binary target/release/dhe \
+  --runtime runtime.local.json --work-dir /absolute/new/comparison-checks
+.venv/bin/python tests/qualify_connectivity_report.py \
+  --binary target/release/dhe \
+  --runtime runtime.local.json --output /absolute/new/report-checks
 ```
 
 Real-source importer checks additionally take `--real-source-dir` and

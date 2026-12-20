@@ -1,0 +1,83 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_at_utc": "2026-12-20T02:21:48.997257+00:00",
+  "scope": "Read-only Conductor review of the bounded AIHW PHE229 Table S6.3 mortality supplement",
+  "reviewer_role": "independent read-only subagent; separate from implementation writer",
+  "result": "passed_no_material_findings",
+  "reviewed_sha256": {
+    "tools/aihw_mortality.py": "82f16ab28d444d9fa9dab1e136159b46b617246d2fbce221615950ed4826488c",
+    "tests/test_aihw_mortality.py": "c15a6ea835b0e2f49b39ed5514dd3ea8faafed5fab2a46be2b8c818f95736a78",
+    "tests/verify_aihw_mortality.py": "c204f2fc086d52d64ca7c8b3cb1ee0cf9f078e11fa3d5d522837a6f95a1167f2",
+    "conductor/verification/track-09-20261220/aihw-mortality/source-lock.json": "355fd1de92a6f69a5bed97384ffd70d3d5ea8ae0bccf02d9418a1ea24869c4cc",
+    "conductor/verification/track-09-20261220/aihw-mortality/review.json": "d341c09152da279d865ec69042ea7613259d151b7d1fedb38c92e2664ee17324",
+    "conductor/verification/track-09-20261220/aihw-mortality/README.md": "89d90d89ec2b8e6c48075b70653d2331c293ce1c225f006e01f040071fe52332",
+    "conductor/verification/track-09-20261220/aihw-mortality/verification.json": "e41fe6ae528c2536a3082881834669cf5f7c76d1b5bd04c738d3d1a136368771",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+    "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e"
+  },
+  "source_findings": {
+    "table": "Table S6.3",
+    "geography": "Australia",
+    "registration_years": "1997-2024",
+    "population": "Under 75; PI 16 C91.0 restriction to ages 0-44 retained",
+    "measure_distinctions": [
+      "death_count",
+      "percent_of_under75_deaths",
+      "crude_rate_per_100000",
+      "direct_asr_per_100000"
+    ],
+    "standard_population": "Australian ERP at 30 June 2001",
+    "revision_status": {
+      "through_2021": "final",
+      "2022": "revised",
+      "2023_2024": "preliminary"
+    },
+    "source_terms_and_definitions_byte_bound": true,
+    "no_acquisition_in_computation": true
+  },
+  "verification": {
+    "python": "3.15.1",
+    "openpyxl": "3.1.5",
+    "focused_tests": 15,
+    "focused_tests_passed": 15,
+    "fresh_source_replay_passed": true,
+    "independent_ooxml_passed": true,
+    "observations": 84,
+    "measure_cells": 336,
+    "same_workbook_comparison_cells": 12,
+    "cause_data_revision_counts": {
+      "final": 75,
+      "revised": 3,
+      "preliminary": 6
+    },
+    "output_bytes": 51073,
+    "output_sha256": "9f7bf5089ea5a7281463c1c895e4c6e88be2438533855da76a385bb9b392c053",
+    "reviewed_code_unchanged_during_execution": true,
+    "writer_refusal_receipt_inspected": true,
+    "writer_refusal_receipt_sha256": "1f4311929025b3d0b5965634642a3ee996cb625d1837a228d05007ccd03e8d03",
+    "retained_external_evidence": {
+      "review-execution.json": {
+        "bytes": 3848,
+        "sha256": "8ba18c6c8199422f505c1254a15a18c75ca767827921f99269d4eb685468a219",
+        "retained_outside_git": true
+      },
+      "independent-source-inspection.json": {
+        "bytes": 2928,
+        "sha256": "cf6849206986f1358d4c354c9991a4165a9add266a07c5d75a3a99ee17586083",
+        "retained_outside_git": true
+      }
+    }
+  },
+  "findings": [],
+  "fixes_required": [],
+  "limits": [
+    "This review covers the bounded engineering supplement, not full Track 09 completion.",
+    "The second reader is computationally independent, not a separate source of mortality ascertainment.",
+    "National direct rates remain separate from PHIDU indirect LGA rates and pooled windows.",
+    "Denominator counts, confidence intervals, local panel and causal effect remain null.",
+    "Native-platform qualification, scientific acceptance and onward-release acceptance are not conferred."
+  ],
+  "repository_changes_by_reviewer": false
+}

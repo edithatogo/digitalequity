@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "Offline aggregate resource support only. No geometries or reissue of raw material.",
+  "use": "Commonwealth indicative registers. Same program, shared lineage. Use licenseInfo in each iteminfo response. Exclude marks and separately identified third-party material. Aggregate and compare the supplied attributes under CC BY 4.0 with attribution. No endorsement or reliability assurance.",
+  "mapping": "stage and combined denote scope only. Local prior and current filename prefixes do not imply source order or revision.",
+  "capture": "Public HTTPS GET. Repeated count, IDs and attributes. UTC retrieval day does not date upgrades.",
+  "verification_commit": "db4fb8547dce83e033433ede532fad63f35903f0",
+  "verification_sha256": {
+    "track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "track-11-20261219/feasibility.json": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6"
+  },
+  "sources": [
+    {
+      "id": "by4",
+      "path": "by4.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "reference_period": "2026-12-19 capture",
+      "native_support": "Licence only",
+      "attribution": "Creative Commons",
+      "rights": {
+        "terms_source_id": "by4",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International legal code",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-layer",
+      "path": "prior-layer.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0?f=json",
+      "bytes": 9661,
+      "sha256": "400a6349bd2ee1af2b3039d840f04fe0e8c19264e6bcd70ab4a37e72838260f0",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon layer metadata",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-terms",
+      "path": "prior-terms.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/iteminfo?f=json",
+      "bytes": 3685,
+      "sha256": "75410b5c5b441aa8d25cc257bbc10b5bed7924f7cf4da3c74b908d861860957d",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon layer metadata",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-layer",
+      "path": "layer.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0?f=json",
+      "bytes": 13437,
+      "sha256": "5fd4ccd6e9877fe953617ec8196fb8866652a09b78af100814be553320df0123",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point layer metadata",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-terms",
+      "path": "terms.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/iteminfo?f=json",
+      "bytes": 3565,
+      "sha256": "67130a907ad25d5c89f7815c014789a71638e0e654ccb4d69c87bfacaa75c76d",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point layer metadata",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-count",
+      "path": "prior-count.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+      "bytes": 12,
+      "sha256": "92862fbb68741cd873426be03d32fedda57f22d826c19167003aac4587bd51a6",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon QLD attributes or completeness check",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-ids",
+      "path": "prior-ids.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+      "bytes": 339,
+      "sha256": "c774222a5784c831e2362285c861ac14c766cf9c4768aa30d4abc91955740fae",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon QLD attributes or completeness check",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-records",
+      "path": "prior-records.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CMBSP_ID%2CLocation%2CGrantee%2CState%2CLocal_Government_Area%2CUpgrade_Type%2CSite_Status%2CBackup_Power_Capcity_after_upgrade__Hours_&returnGeometry=false&orderByFields=OBJECTID&resultRecordCount=2000&f=json",
+      "bytes": 22637,
+      "sha256": "3404469cd2b339564e688605e1a9c47e0a3e8c4776d75125d7cc8cd9cab23bc8",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon QLD attributes or completeness check",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-again",
+      "path": "prior-again.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CMBSP_ID%2CLocation%2CGrantee%2CState%2CLocal_Government_Area%2CUpgrade_Type%2CSite_Status%2CBackup_Power_Capcity_after_upgrade__Hours_&returnGeometry=false&orderByFields=OBJECTID&resultRecordCount=2000&f=json",
+      "bytes": 22637,
+      "sha256": "3404469cd2b339564e688605e1a9c47e0a3e8c4776d75125d7cc8cd9cab23bc8",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon QLD attributes or completeness check",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-ids-after",
+      "path": "prior-ids-after.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+      "bytes": 339,
+      "sha256": "c774222a5784c831e2362285c861ac14c766cf9c4768aa30d4abc91955740fae",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon QLD attributes or completeness check",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stage-count-after",
+      "path": "prior-count-after.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program_MNHP/MapServer/0/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+      "bytes": 12,
+      "sha256": "92862fbb68741cd873426be03d32fedda57f22d826c19167003aac4587bd51a6",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP R1 Stage 1 polygon QLD attributes or completeness check",
+      "attribution": "Department of Infrastructure, Transport, Regional Development, Communications and the Arts",
+      "rights": {
+        "terms_source_id": "stage-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-count",
+      "path": "current-count.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+      "bytes": 13,
+      "sha256": "ed2dfd78e2bf48d3a88612c144f3d50a47c25b2f1f1cf944c6e335251be9d827",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point QLD attributes or completeness check",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-ids",
+      "path": "current-ids.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+      "bytes": 1056,
+      "sha256": "dd268d3a80d37422b41e26c395e012bf006110a0fea172eec5644f2b29b1a895",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point QLD attributes or completeness check",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-records",
+      "path": "current-records.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CRound%2CMNHP_ID%2CLocation%2CGrantee%2CState%2CLocal_Government_Area%2CUpgrade_Type%2CSite_Status%2CBackup_Power_Capcity_after_upgrade&returnGeometry=false&orderByFields=OBJECTID&resultRecordCount=2000&f=json",
+      "bytes": 71771,
+      "sha256": "d8b04eb2f61e6808417862a713c1512f24ddc198387a374a160b0e52021abacf",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point QLD attributes or completeness check",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-again",
+      "path": "current-again.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/query?where=State%3D%27QLD%27&outFields=OBJECTID%2CRound%2CMNHP_ID%2CLocation%2CGrantee%2CState%2CLocal_Government_Area%2CUpgrade_Type%2CSite_Status%2CBackup_Power_Capcity_after_upgrade&returnGeometry=false&orderByFields=OBJECTID&resultRecordCount=2000&f=json",
+      "bytes": 71771,
+      "sha256": "d8b04eb2f61e6808417862a713c1512f24ddc198387a374a160b0e52021abacf",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point QLD attributes or completeness check",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-ids-after",
+      "path": "current-ids-after.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/query?where=State%3D%27QLD%27&returnIdsOnly=true&f=json",
+      "bytes": 1056,
+      "sha256": "dd268d3a80d37422b41e26c395e012bf006110a0fea172eec5644f2b29b1a895",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point QLD attributes or completeness check",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "combined-count-after",
+      "path": "current-count-after.json",
+      "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Network_Hardening_Program/MapServer/0/query?where=State%3D%27QLD%27&returnCountOnly=true&f=json",
+      "bytes": 13,
+      "sha256": "ed2dfd78e2bf48d3a88612c144f3d50a47c25b2f1f1cf944c6e335251be9d827",
+      "reference_period": "2026-12-19 UTC retrieval, effective date unknown",
+      "native_support": "MNHP combined point QLD attributes or completeness check",
+      "attribution": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+      "rights": {
+        "terms_source_id": "combined-terms",
+        "local_research_use": "permitted",
+        "license": "CC BY 4.0 International",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

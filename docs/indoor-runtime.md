@@ -30,12 +30,26 @@ the actual frozen jobs and their hashes; do not substitute these names into a
 different dataset or rewrite a completed producer. `--job` is an alias for
 `--manifest`. Each command rejects a manifest with a different operation.
 
-| Stage | Principal output | Acceptance meaning |
-| --- | --- | --- |
-| Import | Building and terrain GeoParquet; original-asset, selection and raster-cell receipts | Admitted local bytes, geometry, values and source conditions are reproducible |
-| Scenarios | Ordinary `indoor_viability` Parquet; model evaluation and native population-allocation audit | Declared scenario calculations conserve source support and retain missingness |
-| Validate | `validation/indoor-validation.json` and independent native recomputation | Actual producer identity, geometry, population and model integrity pass |
-| Report | Six aggregate files under `report/`; a separate local map and GeoParquet under `local-map/` | Reported values and statuses bind to the accepted producers and original protocol |
+- **Stage** Import
+  - **Principal output** Building and terrain GeoParquet; original-asset,
+    selection and raster-cell receipts
+  - **Acceptance meaning** Admitted local bytes, geometry, values and source
+    conditions are reproducible
+- **Stage** Scenarios
+  - **Principal output** Ordinary `indoor_viability` Parquet; model evaluation
+    and native population-allocation audit
+  - **Acceptance meaning** Declared scenario calculations conserve source
+    support and retain missingness
+- **Stage** Validate
+  - **Principal output** `validation/indoor-validation.json` and independent
+    native recomputation
+  - **Acceptance meaning** Actual producer identity, geometry, population and
+    model integrity pass
+- **Stage** Report
+  - **Principal output** Six aggregate files under `report/`; a separate local
+    map and GeoParquet under `local-map/`
+  - **Acceptance meaning** Reported values and statuses bind to the accepted
+    producers and original protocol
 
 ## Inputs and model boundaries
 

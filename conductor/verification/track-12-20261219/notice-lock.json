@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "copyright",
+      "path": "qld-terms.html",
+      "url": "https://www.qld.gov.au/legal/copyright/",
+      "bytes": 183865,
+      "sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73",
+      "attribution": "© The State of Queensland",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "Terms referenced directly by all three statements. Only State text used, excluding third-party content, protected marks and imagery.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99398",
+      "path": "99398.html",
+      "url": "https://statements.qld.gov.au/statements/99398",
+      "bytes": 37247,
+      "sha256": "313d8a4bb32a6024dfe6e9898376f22e57cddd5bf1378e5422d32348b7d9162a",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "Published AEST 2023-12-22",
+      "native_support": "Historical closure status and kilometre statement, with inconsistent Buchan/Buchans spelling in the source.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99463",
+      "path": "99463.html",
+      "url": "https://statements.qld.gov.au/statements/99463",
+      "bytes": 42540,
+      "sha256": "bc70bc44dfd86006c626620f05e4a3e8fb2a3516febb4bc10d3618736fd592ca",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "Published AEST 2024-01-10",
+      "native_support": "Planned reopening. Different endpoints from the later status update.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "99525",
+      "path": "99525.html",
+      "url": "https://statements.qld.gov.au/statements/99525",
+      "bytes": 47182,
+      "sha256": "c69e14315d7cb3af1535e870c9ebb297d1b59043ef9e46263eb93d741ea2bc74",
+      "attribution": "© The State of Queensland, Ministerial Media Statements",
+      "reference_period": "Published AEST 2024-01-20",
+      "native_support": "Reported reopening with single-lane controls.",
+      "rights": {
+        "license": "CC-BY-4.0 for State text subject to stated exceptions",
+        "terms_source_id": "copyright",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

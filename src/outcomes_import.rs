@@ -2,12 +2,12 @@
 //!
 //! The pinned Python helper only decodes and selects original ZIP records. This
 //! module admits source metadata, units, dates, suppression and native keys.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Asset, Context, run_tool, sha256_file},
 };
 use anyhow::{Context as _, Result, bail, ensure};
-use chrono::NaiveDate;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::{
@@ -166,8 +166,8 @@ fn period(label: &str) -> Result<(i32, String, String)> {
         (2017..=2023).contains(&year) && end == (year + 1) % 100,
         "AIHW financial-year label is outside the qualified release"
     );
-    let start = NaiveDate::from_ymd_opt(year, 7, 1).unwrap();
-    let end = NaiveDate::from_ymd_opt(year + 1, 7, 1).unwrap();
+    let start = temporal::date_from_ymd(year, 7, 1).unwrap();
+    let end = temporal::date_from_ymd(year + 1, 7, 1).unwrap();
     Ok((
         year,
         format!("{start}T00:00:00Z"),

@@ -2,15 +2,24 @@
 
 ## Purpose and inherited scope
 
-This track implements the outstanding substantive requirements below; it does not rewrite the acceptance boundaries of archived Tracks 00–06.
+This track implements the outstanding substantive requirements below; it does
+not rewrite the acceptance boundaries of archived Tracks 00–06.
 
 - T00: maintenance and additional-platform qualification
+
+On 20 December 2026 the user requested infrastructure and medallion completion
+first, reusing existing dependencies. The bounded medallion catalogue below
+extends this track. Source admission remains with the owning source tracks;
+archived qualifications and the open cumulative-maintenance gates retain their
+original scope.
 
 ## Dependencies
 
 May proceed independently of analytical tracks.
 
-Source IDs refer to the [source register](../../sources.json). Each acquired release additionally needs exact bytes, source-specific terms and an admission receipt. A catalogue entry alone is insufficient.
+Source IDs refer to the [source register](../../sources.json). Each acquired
+release additionally needs exact bytes, source-specific terms and an admission
+receipt. A catalogue entry alone is insufficient.
 
 - `DUCKDB_SPATIAL`
 - `GEOPARQUET11`
@@ -21,11 +30,14 @@ Source IDs refer to the [source register](../../sources.json). Each acquired rel
 
 ### Standards integration
 
-Pin applicable edithatogo/repository-standards reusable workflows to an exact reviewed SHA, least permissions, and retain the existing numerical/contract CI.
+Pin applicable edithatogo/repository-standards reusable workflows to an exact
+reviewed SHA, least permissions, and retain the existing numerical/contract CI.
 
 ### Continuation checks
 
-Validate new adapters, track dependencies, receipts and source-contract invariants without downloading real data or invoking paid compute during routine CI.
+Validate new adapters, track dependencies, receipts and source-contract
+invariants without downloading real data or invoking paid compute during
+routine CI.
 
 ### Deterministic harness and CI observation
 
@@ -48,16 +60,69 @@ gated by their central qualification and deployment controls.
 
 ### Distribution
 
-Document reproducible artifact/replay routes and Linux qualification; other operating systems require actual native tests. Code licensing is an explicit owner decision; do not invent a license.
+Document reproducible artifact/replay routes and Linux qualification; other
+operating systems require actual native tests. Code licensing is an explicit
+owner decision; do not invent a license.
+
+### Medallion catalogue
+
+TRACK-15-PR-6 provides a deterministic local reference catalogue over retained
+source assets, canonical tables and analytical results. It depends on the
+accepted TRACK-15-PR-4 verification harness and proceeds independently of
+PR-5's scheduled-maintenance acceptance. See the
+[inventory, command and layer contract](../../../docs/medallion.md).
+
+Must:
+
+- Pin a versioned inventory and its expected digest; accept existing native
+  source assets and manifest references using their current contracts.
+- Reuse source/terms, canonical-schema and native manifest verification.
+  Resolve the complete retained lineage before admitting derived artifacts.
+- Assign bronze, silver or gold per artifact, preserving source rights,
+  geography, evidence class, feasibility and report-export decisions.
+- Produce and verify a deterministic, immutable catalogue outside Git without
+  moving raw files, rewriting historical receipts or replacing existing output.
+- Reject altered or absent evidence, conflicting identities and unsupported
+  paths or formats; preserve failure as failure.
+- Integrate focused synthetic acceptance and registry checks with the existing
+  harness. Record local verification and receiving delivery separately.
+
+Should retain a readable source-to-result view and exact rollback instructions.
+The explicit 20 December follow-up requires versioned Python supplemental
+adapters for supported producer receipts, retaining their existing evidence
+boundaries. Inventory version 1.1.0 adds health-descriptive, regional-equity and
+source-readiness adapters; native inventory 1.0.0 retains its meaning. Other
+receipt families require their own format and provenance qualification.
+This increment requires no new dependencies or shared database service. Apache Iceberg remains
+deferred pending a concrete concurrency or snapshot-management requirement.
+
+### Explicit operational follow-through
+
+The owner authorised ordinary reception of PR #52, broader native qualification,
+effective required-check enforcement, natural scheduled evidence and controlled
+controller activation. Reuse the existing producer, Conductor runtime and free
+standard public runners. Keep each gate independent. A refused unsupported OS
+is not an admitted native execution platform; an unavailable model runtime is
+not a completed controller cycle. Preserve source, research and publication
+holds with their owning tracks.
 
 ## Acceptance criteria
 
-- No mutable third-party action references, Qodo, duplicate integrator or automated merge/security bypass.
+- No mutable third-party action references, Qodo, duplicate integrator or
+  automated merge/security bypass.
 - Existing contract and estimator CI continue to pass.
 - Required checks and exact PR head are observed before merge.
-- Dependency/community controls requiring unavailable owner choices are recorded honestly.
+- Dependency/community controls requiring unavailable owner choices are
+  recorded honestly.
+- Medallion registration does not confer scientific acceptance, native-runtime
+  renewal, permission to redistribute or authority to publish.
 
 ## Execution and limits
 
-Acquisition is separate from offline analysis. Prefer freely accessible, legally reusable primary sources; controlled-access options remain optional where independent work can proceed. Raw public snapshots and derived data stay outside Git; only compact qualification receipts enter version control. Use fresh output directories, source hashes, native geography and explicit unknown/suppressed states. No new spend, credentials, publication or operational clinical claims.
-
+Acquisition is separate from offline analysis. Prefer freely accessible,
+legally reusable primary sources; controlled-access options remain optional
+where independent work can proceed. Raw public snapshots and derived data stay
+outside Git; only compact qualification receipts enter version control. Use
+fresh output directories, source hashes, native geography and explicit
+unknown/suppressed states. No new spend, credentials, publication or
+operational clinical claims.

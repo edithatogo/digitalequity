@@ -30,6 +30,9 @@ enum Commands {
     Contracts(ContractCommand),
     #[command(subcommand)]
     Manifest(ManifestCommand),
+    /// Catalogue retained source and run artifacts without relocating them.
+    #[command(subcommand)]
+    Medallion(MedallionCommand),
     /// Execute a reviewed local job in a new immutable output directory.
     Run {
         #[arg(long)]
@@ -95,6 +98,25 @@ enum ManifestCommand {
     Verify {
         #[arg(long)]
         input: Option<PathBuf>,
+    },
+}
+#[derive(Subcommand)]
+enum MedallionCommand {
+    /// Freeze an exact, reviewed inventory as a new external reference catalogue.
+    Snapshot {
+        #[arg(long)]
+        inventory: PathBuf,
+        #[arg(long)]
+        expected_sha256: String,
+        #[arg(long)]
+        output: PathBuf,
+    },
+    /// Revalidate retained bytes, producer manifests and the complete catalogue.
+    Verify {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        expected_sha256: String,
     },
 }
 #[derive(Subcommand)]
@@ -299,10 +321,16 @@ fn run(job_path: &Path, output: &Path, runtime: &Path, expected: Option<&str>) -
     publish_no_replace(&staging, output)?;
     Ok(report)
 }
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn publish_no_replace(source: &Path, target: &Path) -> Result<()> {
     use std::{ffi::CString, os::unix::ffi::OsStrExt};
     let a = CString::new(source.as_os_str().as_bytes())?;
     let b = CString::new(target.as_os_str().as_bytes())?;
+    // Neither platform permits an existing empty directory to be replaced.
+    // SAFETY: both strings remain valid for the duration of the atomic rename.
+    #[cfg(target_os = "macos")]
+    let rc = unsafe { libc::renamex_np(a.as_ptr(), b.as_ptr(), libc::RENAME_EXCL) };
+    #[cfg(target_os = "linux")]
     let rc = unsafe {
         libc::renameat2(
             libc::AT_FDCWD,
@@ -318,6 +346,10 @@ fn publish_no_replace(source: &Path, target: &Path) -> Result<()> {
         std::io::Error::last_os_error()
     );
     Ok(())
+}
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn publish_no_replace(_source: &Path, _target: &Path) -> Result<()> {
+    bail!("atomic immutable publication is not qualified on this platform")
 }
 fn verify_manifest(input: &Path) -> Result<Value> {
     runtime::verify_manifest(input)
@@ -409,6 +441,20 @@ fn main_result() -> Result<Value> {
                 Ok(
                     json!({"status":"passed","environment":config.environment(),"offline_enforcement":"kernel seccomp"}),
                 )
+            }
+        }
+        Commands::Medallion(command) => {
+            ensure!(cli.offline, "--offline is required");
+            match command {
+                MedallionCommand::Snapshot {
+                    inventory,
+                    expected_sha256,
+                    output,
+                } => dhe::medallion::snapshot(&inventory, &expected_sha256, &output),
+                MedallionCommand::Verify {
+                    input,
+                    expected_sha256,
+                } => dhe::medallion::verify(&input, &expected_sha256),
             }
         }
         Commands::OfflineProbe => {
@@ -521,5 +567,41 @@ fn main() {
             eprintln!("{}", json!({"status":"failed","error":format!("{e:#}")}));
             std::process::exit(1);
         }
+    }
+}
+
+#[cfg(test)]
+mod publication_tests {
+    use super::*;
+
+    #[test]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
+    fn publication_preserves_existing_empty_directory_and_staged_file() {
+        let parent = tempfile::tempdir().unwrap();
+        let source = parent.path().join("stage");
+        let target = parent.path().join("existing");
+        fs::create_dir(&source).unwrap();
+        fs::write(source.join("result"), b"first").unwrap();
+        fs::create_dir(&target).unwrap();
+        assert!(publish_no_replace(&source, &target).is_err());
+        assert_eq!(fs::read_dir(&target).unwrap().count(), 0);
+        assert!(source.join("result").is_file());
+        let output = parent.path().join("new");
+        publish_no_replace(&source, &output).unwrap();
+        assert_eq!(fs::read(output.join("result")).unwrap(), b"first");
+        assert!(!source.exists());
+    }
+
+    #[test]
+    #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+    fn unqualified_publication_preserves_source_and_absent_target() {
+        let parent = tempfile::tempdir().unwrap();
+        let source = parent.path().join("stage");
+        let target = parent.path().join("new");
+        fs::create_dir(&source).unwrap();
+        fs::write(source.join("result"), b"first").unwrap();
+        assert!(publish_no_replace(&source, &target).is_err());
+        assert_eq!(fs::read(source.join("result")).unwrap(), b"first");
+        assert!(!target.exists());
     }
 }

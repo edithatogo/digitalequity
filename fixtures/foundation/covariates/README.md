@@ -6,7 +6,8 @@ runtime-produced dependency paths; the qualification driver fills them with
 actual canonical area bundle paths and hashes.
 
 ```sh
-python tests/qualify_pr3_5.py --through-pr 4 --output /absolute/new/qualification-directory
+.venv/bin/python tests/qualify_pr3_5.py --through-pr 4 \
+  --output /absolute/new/qualification-directory
 ```
 
 Production entry: `dhe --offline import abs-covariates --job <job.json>
@@ -15,12 +16,22 @@ terms and an eligible receipt. `native_geography` must equal the declared type
 and `ASGS2021`, for example `MB:ASGS2021`. The receipt must identify the 2021
 reference. This mapping rejects an inferred 2026 population or SEIFA release.
 
-| Dataset parameter | Native mapping | Output |
-|---|---|---|
-| `mesh_block_counts` | Explicit workbook sheets; code Field1, dwellings Field4, persons Field5 | Usual-resident `population.source_count`, dwelling covariate |
-| `gcp` | 2021 state SA2 DataPack ZIP; G01, G18, G20A/B, G27B | Source population and nominated count/fraction covariates |
-| `seifa` | SA2 workbook Table2: score Field4, national decile Field7, state decile Field12; exclusions Table6 | IRSD score and two distinct classification identifiers |
-| `allocate_population` | Observed 2021 source population plus area crosswalk dependencies | Fractional population estimates and uncovered-population diagnostics |
+- **Dataset parameter** `mesh_block_counts`
+  - **Native mapping** Explicit workbook sheets; code Field1, dwellings Field4,
+    persons Field5
+  - **Output** Usual-resident `population.source_count`, dwelling covariate
+- **Dataset parameter** `gcp`
+  - **Native mapping** 2021 state SA2 DataPack ZIP; G01, G18, G20A/B, G27B
+  - **Output** Source population and nominated count/fraction covariates
+- **Dataset parameter** `seifa`
+  - **Native mapping** SA2 workbook Table2: score Field4, national decile
+    Field7, state decile Field12; exclusions Table6
+  - **Output** IRSD score and two distinct classification identifiers
+- **Dataset parameter** `allocate_population`
+  - **Native mapping** Observed 2021 source population plus area crosswalk
+    dependencies
+  - **Output** Fractional population estimates and uncovered-population
+    diagnostics
 
 Workbook reads use native GDAL with `HEADERS=DISABLE` and `FIELD_TYPES=STRING`.
 Code selection and explicit column mappings avoid importing title/footer cells.

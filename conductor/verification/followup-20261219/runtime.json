@@ -1,0 +1,199 @@
+{
+  "track": "TRACK-15-PR-5",
+  "checked_utc": "2026-12-19T09:20:02Z",
+  "revision": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+  "git_tree": "393996fb3cd97b5a33c73cfa68e1c2ba6f30dca2",
+  "url": "https://github.com/edithatogo/repository-standards/commit/fa0459bdd4882524b30e5510ecb757f4cece66cd",
+  "source_pr": "https://github.com/edithatogo/repository-standards/pull/606",
+  "prior_revision": "d2c7f70c26f13110f89aa67030642f3c70c82a6f",
+  "prior_qualification_sha256": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+  "scope": "Verified public branch only. Prior functional evidence is retained for unchanged inputs at its original revision. The health installer was run separately on Linux. No central deployment, automatic merge or activation.",
+  "python": "3.15.1",
+  "components": {
+    "universal-health": {
+      ".github/actions/universal-health/action.yml": "b459e0c94781a811daaa751656aa6385473826648f751c43bf7363c002d50897",
+      ".github/actions/universal-health/install.sh": "3aaab00a07cb87129a24a558feaaddda24f32197b3f55a399c36fcd8e9829045",
+      ".github/actions/universal-health/check.sh": "0c3b8cad0e0c8dbe4eeb68034efd8b9e7800d1e922996c9b57302d34e50565c1",
+      ".github/actions/universal-health/yamllint.lock": "e7b8defddc98fee84674be043b4fb023d0f61a71b629994adafddbd22b5111b8",
+      "scripts/health_spelling_inventory.py": "00e6da1301c07638eab96f3f49376777d6bfed40b5140188de960eb11db568e8",
+      "scripts/health_immutable_markdown.py": "5275fe1a9fba6378936aa86e2cf786f97e783909cadfc5e7427d0caf8799df7b"
+    },
+    "community-standards": {
+      ".github/actions/community-standards/action.yml": "e02ab7cd2d430bbe7a92210e619563c10665a3e2f6e61fe8ee43f74fb8f18756",
+      "scripts/check_community_standards.py": "73d111159beefe4ff9276d8617fd474c6972c462d1e7cc984c95c7b01fe5e04e"
+    },
+    "privacy-secrets": {
+      ".github/actions/privacy-secrets/action.yml": "e5b004e75c29426fedd39056eea942200665d9834342b689f5a1a6e34f0f5dd2",
+      "privacy/install.sh": "267e84c0eab043b786b4ad9b3bb1ab14196890cc7b10b9e2e7b4f878ffab1532",
+      "privacy/requirements.in": "6ea2f6d01c8d6db58de21bc696a417da333a6718fab129a1c74dbbc8ba11b7fd",
+      "privacy/requirements.lock": "ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
+      "privacy/build-requirements.lock": "ce050323fbcce580de7c1bf25e4ac88833aaec79789cbeeb8460ee037d523cef",
+      "scripts/build_privacy_guard_wheels.py": "79cbe78689391f3b6569dd973d5816a0d907b102d8505dc2dd8a40f1a74c025e",
+      "scripts/privacy_guard.py": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
+      "scripts/privacy_scan.py": "de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+    },
+    "reusable-merge-conflict-reconcile": {
+      ".github/workflows/reusable-merge-conflict-reconcile.yml": "742ec8df3eca6ccb9685eab3995240d61cd003f0597d277c05e56e9ebff90653",
+      "scripts/merge_conflict_github.py": "118c20246cbeb681338a05a8f9a7cff73c523fd622426e2634d49b6ff739bc86",
+      "scripts/merge_conflict_controller.py": "8678216aa43f630232aebe611ad3c916df0d7d161bd6eac32d95fdab0682218a"
+    },
+    "reusable-conductor-cycle": {
+      ".github/workflows/reusable-conductor-cycle.yml": "e4f8802f0f09118e31efc859b23b65a48fca7d72c86348fd30208113ef9e2059",
+      "scripts/conductor_cycle_workflow.py": "7e7ed5dba6cfee7959fe3d3faba2acf4456f53efab3ddac5cda0bbeac010c520",
+      "scripts/conductor_cycle_runtime.py": "f1fd1e9e7e3d88fded3409d21b481051e87a83c5fd6881ccce7b5ccd2978adf5",
+      "scripts/conductor_cycle.py": "62c727ed3844459ddfcd7c7127b8dfe5195e99b27a0eb9b5f9432bd7954b6864"
+    }
+  },
+  "policy_sha256": {
+    "profiles/cumulative-maintenance.json": "2be7d729be641f87009bddeb2cb6e044c742ff7f1afc7adbee737ad178bdebad",
+    "scripts/maintenance_profile.py": "b07b44a3a6167a8b268b086b2e1c8c0fc5c7c8ff3e9995b0c5041ebeeba61387",
+    "scripts/maintenance_mutation.py": "1027f86cd8d3347869df88d96b7c53d18f240c35ddd0962047453456ec755311",
+    "managed-files/maintenance/standards-events.yml.in": "6ec3fd72bdb7cb91c272b6b9d3ee6809991f34422e7403ceecf3580e941ea88c",
+    "managed-files/maintenance/standards-automation.yml.in": "ce934b36cd1dbd1229b8c39bc8576e8ccd1c6ad7b0f7cb0dcdb19c67969d3804",
+    "schemas/verification-receipt.schema.json": "ec2b6902a68328527b1d65e008a98874ca4103015a7535fda989a173b60d6c2e",
+    "security/offline-ai/provision/sources.json": "d945d49f3e763d56d88c1b749227e1417aba6febfad41cb57b413af299833385"
+  },
+  "changed_component_files": [
+    ".github/actions/universal-health/install.sh"
+  ],
+  "consumer": {
+    "replaced_inputs_sha256": {
+      ".github/repository-standards.json": "a97d97611419999a194c8ce8c1732cb4389356181a54befdf16f736479a67a5c",
+      ".github/workflows/repository-maintenance.yml": "9adc00f7b21f69992d4b49e6b870a2d9a10a6c53cf1ad4af7cd65415daa544c6",
+      ".github/workflows/standards-automation.yml": "2638644e5a103b526526ce9432d87711773c65c5c4057903a7c6649cf193f170",
+      ".github/workflows/standards-events.yml": "0b9e722bd056c5df25ff431cf078c64c9776c9b916ae50e2bab3288583d3a640"
+    },
+    "rendered_sha256": {
+      ".github/workflows/standards-automation.yml": "2638644e5a103b526526ce9432d87711773c65c5c4057903a7c6649cf193f170",
+      ".github/workflows/standards-events.yml": "0b9e722bd056c5df25ff431cf078c64c9776c9b916ae50e2bab3288583d3a640"
+    },
+    "rust_audit_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+    "checked_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 3
+    },
+    "method": "Generated both managed files into a fresh directory. Restoring the old 40-character revision reproduces all four earlier file hashes. Other tracked inputs retain their prior hashes or a documented harness change."
+  },
+  "lint": {
+    "before": 22,
+    "prior_diagnostics_sha256": "608c28018b3aebab5a9c29fee635b7a1c0c23221c710c476ba090754fb3c744b",
+    "classification": {
+      "job_context_properties": 20,
+      "custom_runner_label": 1,
+      "disabled_benchmark": 1
+    },
+    "baseline": "The retained qualification used actionlint 1.7.11. A separate command line reproduction on macOS with 1.7.12 yielded the same 22 diagnostics.",
+    "tool": "kjanat/actionlint 1.17.1",
+    "shellcheck": "0.11.0",
+    "release": "https://github.com/kjanat/actionlint/releases/tag/v1.17.1",
+    "job_context": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context",
+    "workflows_tree": "f6ad18b53c34c6a05cd89fd0a08f5e6a0eae3456",
+    "identity_properties": {
+      "workflow_sha": 8,
+      "workflow_ref": 4,
+      "workflow_repository": 4,
+      "workflow_file_path": 4
+    },
+    "runner_labels": [
+      "ai-security-offline-apple",
+      "conductor-cycle"
+    ],
+    "ignored_diagnostics": [],
+    "active_benchmark_jobs": [
+      "validation-only"
+    ],
+    "held_job_sha256": "80d9ec6b97b36cc58bc0ead635d3fc1d6c822a8dbabcc90af41bc12b235b473c",
+    "config_sha256": "5933efedd20ddaf7b186397b2808d7defa68ccfd185968e276f8563a22ac628f",
+    "platforms": {
+      "darwin_arm64": {
+        "archive_sha256": "c19eed4942963cf37dd058dd5ad3871ad2c655062234de539cabc8405ad27342",
+        "diagnostics_by_workflow_count": {
+          "11": 0,
+          "17": 0,
+          "75": 0
+        },
+        "rejected_mutations": [
+          "workflow_sha",
+          "workflow_repository",
+          "workflow_file_path",
+          "workflow_ref",
+          "conductor-cycle"
+        ],
+        "mutation_results_sha256": "480962397d673f33916d4c8d16b5870c80e6ea5128cda77e62a003e2a9501987"
+      },
+      "linux_amd64": {
+        "archive_sha256": "6bfe0f49f0e108b9b23732baf7de63bfa4d89174fa40f9cb98feb9676df3318f",
+        "diagnostics_by_workflow_count": {
+          "11": 0,
+          "17": 0,
+          "75": 0
+        },
+        "rejected_mutations": [
+          "workflow_sha",
+          "workflow_repository",
+          "workflow_file_path",
+          "workflow_ref",
+          "conductor-cycle"
+        ],
+        "mutation_results_sha256": "480962397d673f33916d4c8d16b5870c80e6ea5128cda77e62a003e2a9501987"
+      }
+    },
+    "unchanged_workflow_replay": "6fad72fe828063b1d9d07e7bdc1efdd569dfe164",
+    "note": "Original eleven, seventeen changed and all seventy-five workflows. The full collection passed again on the final revision. Reused the focused runs and five single-change refusals on identical workflow and configuration bytes. The benchmark job is byte-preserved in an inert, digest-checked fixture."
+  },
+  "preflight": {
+    "base": "6a94ce63acd0443ac19aada53ba8cd2c8f16b602",
+    "paths": 73,
+    "checks": {
+      "clean_stdlib_tests": "21/21 isolated test module(s) passed",
+      "blob_pin_integrity": "17/17 blob-pin/integrity check(s) passed",
+      "workflow_hygiene": "27/27 workflow hygiene check(s) passed",
+      "conductor_coherence": "4/4 Conductor coherence check(s) passed",
+      "compileall_and_diff": "4/4 compileall/diff check(s) passed"
+    },
+    "observed_limit": "timed out after 120.0s",
+    "result": "pass",
+    "review": "The module previously took longer than 120 seconds. Repeated the complete preflight with a 600 second subprocess allowance and the same checks.",
+    "isolated_cycle_cases": 115,
+    "isolated_cycle_duration_s": 214.2611,
+    "sha256": "eee92107c0a56cf9548b04dfdf0664111a9399b561d27b671ab2923b5828eb52"
+  },
+  "path_review": {
+    "changed_files": [
+      ".github/actions/cargo-lock-sbom/action.yml",
+      ".github/actions/grype-scan/action.yml"
+    ],
+    "initial": {
+      "app": "github-advanced-security",
+      "conclusion": "failure",
+      "count": 2,
+      "details_url": "https://github.com/edithatogo/repository-standards/runs/155722209903",
+      "head_sha": "6fad72fe828063b1d9d07e7bdc1efdd569dfe164",
+      "id": 155722209903,
+      "name": "zizmor",
+      "path": "https://api.github.com/repos/edithatogo/repository-standards/check-runs/155722209903/annotations",
+      "status": "completed",
+      "title": "2 new alerts including 2 errors"
+    },
+    "corrected": {
+      "app": "github-advanced-security",
+      "conclusion": "success",
+      "count": 0,
+      "details_url": "https://github.com/edithatogo/repository-standards/runs/155727919164",
+      "head_sha": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+      "id": 155727919164,
+      "name": "zizmor",
+      "status": "completed",
+      "title": "No new alerts in code changed by this pull request"
+    },
+    "before": "Two composite setup steps changed the job search path. Both new subcases failed on the prior definitions.",
+    "correction": "Each action creates a private interpreter and invokes it directly in its own step. The fixture runs the actual shell with a local probe, verifies isolated Python and failed version checks, and preserves the original search path.",
+    "macos_focused_cases": 78,
+    "linux_profile_cases": 20
+  },
+  "deployed": false,
+  "controller_activated": false,
+  "authorises_release": false
+}

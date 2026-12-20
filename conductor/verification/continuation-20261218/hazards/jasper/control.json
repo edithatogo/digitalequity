@@ -1,0 +1,15 @@
+{
+  "protocol_id": "track12-jasper-01-technical-control",
+  "parent_sha256": "18bd90fc69eeea9c568fb6ff674e16d883bf3e4db5a1c9fba70afe30f55dbf5e",
+  "frozen_utc": "2026-12-18T12:51:56.344930+00:00",
+  "reason": "Primary search returned zero event items. This secondary control was specified after the primary result and before reading any control items. It cannot replace the empty event search.",
+  "post_local_inclusive": [
+    "2023-12-19",
+    "2023-12-26"
+  ],
+  "prior_local_inclusive": [
+    "2023-11-17",
+    "2023-11-24"
+  ],
+  "rationale": "Next eight complete local days for a technical comparison including the two Landsat platforms. Same parent selection, 32-day pairing and refusal rules. No event, recovery or impact inference."
+}

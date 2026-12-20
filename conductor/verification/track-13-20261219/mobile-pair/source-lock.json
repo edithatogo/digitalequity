@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "retrieved_utc": "2026-12-19",
+  "scope": "Public aggregate histograms and methodological references only. No individual test results, site assignments, measurements for fitting or release.",
+  "sources": [
+    {
+      "id": "terms", "path": "terms.html", "bytes": 55903, "sha256": "b5f356c0203e4911683a6a1a7596703aaa850a299fa445d175d657ec9f365c08",
+      "url": "https://www.rtr.at/TKP/service/rtr-nettest/help/legal_aspects/netztest_3rd_party_open_data.en.html",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "CC BY 4.0 scope and third-party exceptions",
+      "attribution": "RTR-GmbH, RTR-NetTest",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "Publisher notices and technical references only. No republication.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "cc", "path": "by4.html", "bytes": 49542, "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Measurement licence terms",
+      "attribution": "Creative Commons",
+      "rights": {"terms_source_id": "cc", "local_research_use": "permitted", "license": "CC BY 4.0 legal code, reference only.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "privacy", "path": "privacy.html", "bytes": 50039, "sha256": "2a1829cab5a3cabe4a9f70f165fb4dbb5632b00a6e661e90f5b1a9f2878bf608",
+      "url": "https://www.rtr.at/TKP/service/rtr-nettest/toc/netztestterms.en.html",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Current policy index only. No evidence of study-specific consent or withdrawal review.",
+      "attribution": "RTR-GmbH, RTR-NetTest",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "Publisher notices and technical references only. No republication.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "definition", "path": "ping.html", "bytes": 50725, "sha256": "2d08eceec8b0f1fb0d880bc92b5248399b8b2a747fa42e78736fef132e4c9d08",
+      "url": "https://www.rtr.at/TKP/service/rtr-nettest/help/test_result/netztestfaq_testergebnis_0300.en.html",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Two-way latency and server distance sensitivity",
+      "attribution": "RTR-GmbH, RTR-NetTest",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "Publisher notices and technical references only. No republication.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "method", "path": "method.html", "bytes": 50940, "sha256": "507d021e4177bddbb307f542f28b0d66ac83018100ef402c671c9697eef357ce",
+      "url": "https://www.rtr.at/TKP/service/rtr-nettest/help/technology/netztestfaq_technik_0100.en.html",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "RTR-NetTest test phases",
+      "attribution": "RTR-GmbH, RTR-NetTest",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "Publisher notices and technical references only. No republication.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "server-license", "path": "rmbt-LICENSE", "bytes": 11344, "sha256": "6523fc0e74e4774f105b0ee86a8187952337db6231f1a1817316174e241344ff",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/rmbt-server/682a27c614fd2208b63752c78d6d69d3bea43409/LICENSE.txt",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "RMBT licence",
+      "attribution": "RTR-NetTest Team, RMBT server project",
+      "rights": {"terms_source_id": "server-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "specification", "path": "rmbt-spec.md", "bytes": 28655, "sha256": "d4d5ff93f5efcaf27212d229040629607ce3afe5a2bb97ba9c288e8b1f62fdfe",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/rmbt-server/682a27c614fd2208b63752c78d6d69d3bea43409/RMBT_specification.md",
+      "reference_period": "RMBT 1.1.1, 2024-10-15",
+      "native_support": "Phases 3 and 6. TCP ping and interpolated upload estimate. Historical client versions unknown.",
+      "attribution": "RTR-NetTest Team, RMBT server project",
+      "rights": {"terms_source_id": "server-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "stats-license", "path": "rtr-LICENSE", "bytes": 11357, "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/open-rmbt-statistics/6c5f3f98f7ebe5e117e7f9140fc47b6e682dd96b/LICENSE",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "RTR statistics licence",
+      "attribution": "RTR-GmbH and open-rmbt-statistics contributors",
+      "rights": {"terms_source_id": "stats-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "api", "path": "OpenTestController.java", "bytes": 106690, "sha256": "7b8c586dfab457af5bc45b1710090044711ef4305e0fdf65d02a08fecf95bda0",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/open-rmbt-statistics/6c5f3f98f7ebe5e117e7f9140fc47b6e682dd96b/src/main/java/at/rtr/rmbt/controller/OpenTestController.java",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Histogram request fields and units",
+      "attribution": "RTR-GmbH and open-rmbt-statistics contributors",
+      "rights": {"terms_source_id": "stats-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "query", "path": "QueryParser.java", "bytes": 35445, "sha256": "df7c54b842ca0718d985e4a3cebbcc4c22034c138b6640c36d135cbc314e332a",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/open-rmbt-statistics/6c5f3f98f7ebe5e117e7f9140fc47b6e682dd96b/src/main/java/at/rtr/rmbt/utils/QueryParser.java",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Date and numeric comparisons, technology group and default exclusions",
+      "attribution": "RTR-GmbH and open-rmbt-statistics contributors",
+      "rights": {"terms_source_id": "stats-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "service", "path": "OpenTestServiceImpl.java", "bytes": 34747, "sha256": "56ef4e866ee688ba340449aa6930bb7ab7768d6f1c7abd3671c6c93fc2df52b7",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/open-rmbt-statistics/6c5f3f98f7ebe5e117e7f9140fc47b6e682dd96b/src/main/java/at/rtr/rmbt/service/impl/OpenTestServiceImpl.java",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Ping median conversion, hour rounding and low-resolution grouping",
+      "attribution": "RTR-GmbH and open-rmbt-statistics contributors",
+      "rights": {"terms_source_id": "stats-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "bins", "path": "HistogramRepositoryImpl.java", "bytes": 8923, "sha256": "98ac34b3ca672163dc01c5cae768dfa78b12c374e6b003e350e51421259bdbcf",
+      "url": "https://raw.githubusercontent.com/rtr-nettest/open-rmbt-statistics/6c5f3f98f7ebe5e117e7f9140fc47b6e682dd96b/src/main/java/at/rtr/rmbt/repository/impl/HistogramRepositoryImpl.java",
+      "reference_period": "Retained 2026-12-19",
+      "native_support": "Positive metric filter, count(*) and overflow bin",
+      "attribution": "RTR-GmbH and open-rmbt-statistics contributors",
+      "rights": {"terms_source_id": "stats-license", "local_research_use": "permitted", "license": "Apache-2.0", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t4g-1", "path": "t4g-1.json", "bytes": 6084, "sha256": "d7294455c83978c0fd4cd18bb9bf30023f1bbfbb1a3c5da59636e6f54bec415a",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=4G&measurement=ping&upload_kbit=%3E1",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "4G, upload floor 1 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t4g-3000", "path": "t4g-3000.json", "bytes": 6084, "sha256": "95fc29620aadc3f6ac0ad41207c55e3d69e5d551193bfc92c5b9d5336ef7b4f1",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=4G&measurement=ping&upload_kbit=%3E3000",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "4G, upload floor 3000 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t4g-5000", "path": "t4g-5000.json", "bytes": 6084, "sha256": "515b010b0938ab8a83f74dd6a3fb558e06e9e70c4e0a2fb08346ebc63e8a860f",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=4G&measurement=ping&upload_kbit=%3E5000",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "4G, upload floor 5000 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t4g-10000", "path": "t4g-10000.json", "bytes": 6084, "sha256": "515b010b0938ab8a83f74dd6a3fb558e06e9e70c4e0a2fb08346ebc63e8a860f",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=4G&measurement=ping&upload_kbit=%3E10000",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "4G, upload floor 10000 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t5g-1", "path": "t5g-1.json", "bytes": 6084, "sha256": "8f7e04baaa65552adef0d31c5220a17ab56f608511a859a1ad8404428bd211e0",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=5G&measurement=ping&upload_kbit=%3E1",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "5G, upload floor 1 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t5g-3000", "path": "t5g-3000.json", "bytes": 6084, "sha256": "8f7e04baaa65552adef0d31c5220a17ab56f608511a859a1ad8404428bd211e0",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=5G&measurement=ping&upload_kbit=%3E3000",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "5G, upload floor 3000 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t5g-5000", "path": "t5g-5000.json", "bytes": 6084, "sha256": "95fc29620aadc3f6ac0ad41207c55e3d69e5d551193bfc92c5b9d5336ef7b4f1",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=5G&measurement=ping&upload_kbit=%3E5000",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "5G, upload floor 5000 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    },
+    {
+      "id": "t5g-10000", "path": "t5g-10000.json", "bytes": 6084, "sha256": "c2ce5e8c174816385a70a486e1178a29cbbdfdd12a92fe6bbc913cc30d882e1e",
+      "url": "https://data.netztest.at/opendata/opentests/histogram?lat=%3E-18&lat=%3C-11&long=%3E138&long=%3C147&time=%3E1609459200000&time=%3C1767225600000&cat_technology=5G&measurement=ping&upload_kbit=%3E10000",
+      "reference_period": "Requested UTC bounds 2021-01-01 to 2026-01-01",
+      "native_support": "5G, upload floor 10000 kbit/s. Two resolutions of one positive server median ping histogram in ms.",
+      "attribution": "RTR-GmbH, RTR-NetTest Open Data, CC BY 4.0. Geographic, technology, time and upload selection by this project.",
+      "rights": {"terms_source_id": "terms", "local_research_use": "permitted", "license": "RTR-NetTest results under CC BY 4.0. No additional third-party fields requested.", "redistribution": "not_assessed"}
+    }
+  ]
+}

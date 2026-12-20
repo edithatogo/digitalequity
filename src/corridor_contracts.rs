@@ -5,8 +5,8 @@
 //! operations; this boundary prevents impossible or internally inconsistent
 //! canonical results from being admitted as valid evidence.
 use crate::contracts::rows;
+use crate::temporal;
 use anyhow::{Context as _, Result, ensure};
-use chrono::{DateTime, NaiveDate, Utc};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -25,8 +25,8 @@ fn number(row: &Value, field: &str) -> f64 {
     row[field].as_f64().expect("schema-validated number")
 }
 
-fn instant(value: &str) -> Result<DateTime<Utc>> {
-    Ok(DateTime::parse_from_rfc3339(value)?.with_timezone(&Utc))
+fn instant(value: &str) -> Result<temporal::Instant> {
+    Ok(temporal::Instant::parse(value)?.to_utc())
 }
 
 fn close(left: f64, right: f64, tolerance: f64) -> bool {
@@ -60,7 +60,7 @@ fn in_run(id: &str, row: &Value, sources: &Index<'_>, runs: &Index<'_>) -> Resul
     Ok(())
 }
 
-fn event_interval(row: &Value) -> Result<Option<(DateTime<Utc>, DateTime<Utc>)>> {
+fn event_interval(row: &Value) -> Result<Option<(temporal::Instant, temporal::Instant)>> {
     let (Some(start), Some(end)) = (row["observed_start"].as_str(), row["observed_end"].as_str())
     else {
         return Ok(None);
@@ -83,17 +83,17 @@ fn check_event(row: &Value, sources: &Index<'_>, runs: &Index<'_>) -> Result<()>
             } else {
                 (period.parse::<i32>()?, 1)
             };
-            let first = NaiveDate::from_ymd_opt(year, month, 1)
+            let first = temporal::date_from_ymd(year, month, 1)
                 .context("invalid crash calendar support")?;
             let next = if basis.starts_with("calendar_month_") && month < 12 {
-                NaiveDate::from_ymd_opt(year, month + 1, 1)
+                temporal::date_from_ymd(year, month + 1, 1)
             } else {
-                NaiveDate::from_ymd_opt(year + 1, 1, 1)
+                temporal::date_from_ymd(year + 1, 1, 1)
             }
             .context("invalid crash next calendar boundary")?;
             ensure!(
-                start == first.and_hms_opt(0, 0, 0).unwrap().and_utc()
-                    && end == next.and_hms_opt(0, 0, 0).unwrap().and_utc(),
+                start == temporal::Instant::midnight(first)
+                    && end == temporal::Instant::midnight(next),
                 "calendar crash interval invents an incident date"
             );
         } else if basis == "source_timestamp" {
@@ -111,12 +111,10 @@ fn check_event(row: &Value, sources: &Index<'_>, runs: &Index<'_>) -> Result<()>
             ("hospitalised_completeness", "hospitalised_reporting_cutoff"),
         ] {
             if row[status] == "within_reporting_window" {
-                let boundary = NaiveDate::parse_from_str(text(row, cutoff), "%Y-%m-%d")?
-                    .succ_opt()
-                    .context("completeness date overflow")?
-                    .and_hms_opt(0, 0, 0)
-                    .unwrap()
-                    .and_utc();
+                let boundary = temporal::Instant::midnight(
+                    temporal::next_date(temporal::parse_date(text(row, cutoff))?)
+                        .context("completeness date overflow")?,
+                );
                 ensure!(
                     if start == end {
                         start < boundary

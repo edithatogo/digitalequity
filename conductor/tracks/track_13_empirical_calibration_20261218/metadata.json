@@ -2,9 +2,9 @@
   "track_id": "track_13_empirical_calibration_20261218",
   "display_id": "TRACK-13",
   "type": "feature",
-  "status": "new",
+  "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Empirical indoor, connectivity and travel calibration",
   "repositories": [
     "."
@@ -24,7 +24,18 @@
     "SRC-G05-ITU2109",
     "SRC-G05-ELVIS",
     "SRC-G05-OSM-BUILDINGS",
-    "OSRM_LOCAL"
+    "OSRM_LOCAL",
+    "BITRE_HEAVY_SPEEDS",
+    "TMR_CAIRNS_2014",
+    "TMR_CAIRNS_2022",
+    "RTR_MOBILE_AGGREGATES",
+    "BCC_CORRIDOR_TIMES",
+    "QLD_TMR_PRIORITY_LINKS",
+    "DESRAIL_DEPOSITS",
+    "QLD_SEGMENT_STUDY",
+    "UNSW_NATURALISTIC_DRIVING",
+    "TRANSLINK_CNS_PRODUCTS",
+    "UMLAUT_MOBILE_AU_2026"
   ],
   "follow_on_ids": [
     "T05-F01",
@@ -41,15 +52,26 @@
     "Calibration requires holdout evidence and produces null validated scores when unavailable."
   ],
   "active_slices": [],
-  "completed_slices": [],
+  "completed_slices": [
+    "TRACK-13-PR-1"
+  ],
   "blocked_slices": [
     "TRACK-13-PR-2",
     "TRACK-13-PR-3"
   ],
   "remaining_work": [
-    "Specify paired indoor/outdoor measurements, verified upload/RTT, carrier/device/time metadata, reference travel observations, rights/consent and independent holdouts.",
-    "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated.",
-    "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
+    "Verify permission and source-specific eligibility before admitting any public measurement packet.",
+    "Obtain eligible same-episode indoor/outdoor pairs or instrumented reference trips. Neither heavy-vehicle speed aggregates nor household diaries qualify. The two Brisbane series repeat all 216 overlapping peak times. The Kuranda report describes measurement and simulation without a holdout of independent trips.",
+    "Replace the fictional exercise with eligible reference data before fitting. Freeze a real baseline, training plan and independent spatial and temporal holdouts. Assess residuals, cluster support, uncertainty and leakage without reusing outcomes for tuning.",
+    "Obtain independent journey and device keys. Keep the conflicting interval, repeated vehicles, duplicate deposits and threshold scenarios out of independent validation."
   ],
-  "verification_directory": null
+  "verification_directory": "verification/continuation-20261218/calibration/",
+  "supplementary_evidence": "verification/track-13-20261219/",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "holdout_review": "verification/track-13-20261219/holdout/verification.json",
+  "followup_public_checks": [
+    "verification/track-13-20261219/desrail/verification.json",
+    "verification/track-13-20261219/journeys/verification.json",
+    "verification/track-13-20261219/priority-links/verification.json"
+  ]
 }

@@ -1,0 +1,53 @@
+{
+  "catalogue_time_utc": "2026-12-19T08:15:43Z",
+  "scope": "Local structural and evidence support checks on public files only. The AER copyright notice preserves third-party rights. No redistribution of workbooks, reports, network records, joins or maps.",
+  "dates": "Publication month or date from the item title, metadata or publisher link. Undated HTML identified by save time and digest.",
+  "sources": {
+    "report": {
+      "label": "AER landing page for the Ergon Energy 2023–24 Annual Reporting RIN",
+      "url": "https://www.aer.gov.au/documents/ergon-energy-2023-24-annual-reporting-rin-templates",
+      "saved_utc": "2026-12-19T07:57:02Z",
+      "bytes": 70935,
+      "sha256": "6f342aa328cfab29176452a4413d65bcfd68b6d2148dd9793dab7e354e38d6af"
+    },
+    "rin": {
+      "label": "Ergon Energy Annual Reporting RIN Response 2023–24, public consolidated workbook dated 31 October 2024",
+      "url": "https://www.aer.gov.au/system/files/2024-11/Ergon%20Energy%202023-24%20-%20Annual%20Reporting%20-%20RIN%20response%20-%20Consolidated%20-%2031%20October%202024%20-%20PUBLIC%2817475185.1%29.xlsx",
+      "saved_utc": "2026-12-19T07:57:02Z",
+      "bytes": 1274648,
+      "sha256": "ed0ec16640a3f2066ab470b0993f40f2e7b72d37883c7562a419addb4fbba3ad"
+    },
+    "copyright": {
+      "label": "AER disclaimer and copyright, third-party reservation",
+      "url": "https://www.aer.gov.au/about/policies/disclaimer-copyright",
+      "saved_utc": "2026-12-19T08:12:00Z",
+      "bytes": 78273,
+      "sha256": "46d970b8f3b803f6acda2ba52cd3fd77aae7e9f8443abc3afd5b4c2687682a90"
+    },
+    "att3": {
+      "label": "Ergon Energy, October 2024, Jasper attachment 3. Use of polygons to identify affected areas and assets",
+      "url": "https://www.aer.gov.au/system/files/2024-12/Ergon%20Energy%20-%20Attachment%203%20-%20Use%20of%20polygons%20to%20identify%20affected%20areas%20and%20assets%20-%20October%202024.pdf",
+      "saved_utc": "2026-12-19T08:12:01Z",
+      "bytes": 120968,
+      "sha256": "90f01279c2d2208804e2cb6e9f977e4011c04603a536dbf394c173e2f91e7684"
+    },
+    "poly": {
+      "label": "AER attachment 3 landing page",
+      "url": "https://www.aer.gov.au/documents/ergon-energy-attachment-3-use-polygons-identify-affected-areas-and-assets-october-2024",
+      "saved_utc": "2026-12-19T07:57:02Z",
+      "bytes": 72797,
+      "sha256": "0e66cd44591739bf387c94902d6712b51b89a55121246a83db04b84c24601328"
+    },
+    "ergon": {
+      "label": "Ergon Energy, October 2024, Jasper pass-through application, section 5.3, physical page 26",
+      "url": "https://www.aer.gov.au/system/files/2024-12/Ergon%20Energy%20-%20Cost%20Pass%20Through%20Application%20-%20Tropical%20Cyclone%20Jasper%20-%20October%202024.pdf",
+      "saved_utc": "2026-12-19T08:12:01Z",
+      "bytes": 15451654,
+      "sha256": "db4dee2e05d065e5895b31f2001308643ae7f207b215a81a60047248c543912f"
+    }
+  },
+  "unlocked_reference": {
+    "url": "https://www.ergon.com.au/network/news/2024/ergon-energy-supports-cyclone-recovery-at-wujal-wujal",
+    "reading": "Ergon Energy, 20 February 2024, Wujal Wujal. Individual properties required repairs before reconnection and work continued after the general supply milestone. Public page read via search provider. The direct request returned HTTP 403. No byte-dependent inference."
+  }
+}

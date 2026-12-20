@@ -26,7 +26,10 @@ unique record has one whole zoom16 source tile; the import promotes Polygon to
 MultiPolygon and records the qualified WGS84-ensemble operation. It does not
 clip, subdivide or replace tiles with points.
 
-| Quadkey suffix | Download Mbps | Upload Mbps | Source latency ms | Loaded download ms | Loaded upload ms | Tests | Devices |
+Suffix identifies the quadkey. Down and up are in Mbps. Source, loaded download
+(DL) and loaded upload (UL) are latencies in milliseconds.
+
+| Suffix | Down | Up | Source | Loaded DL | Loaded UL | Tests | Devices |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | `1302` | 10 | 5 | 100 | 800 | 900 | 2 | 1 |
 | `1303` | 9 | 4.999 | 101 | unknown | 1000 | 2 | 1 |
@@ -65,7 +68,7 @@ empirical-support interpretation. It never becomes a no-coverage observation.
 Run from the repository root after the local native runtime is qualified:
 
 ```sh
-python tests/qualify_connectivity_import.py \
+.venv/bin/python tests/qualify_connectivity_import.py \
   --binary target/debug/dhe \
   --runtime runtime.local.json \
   --output /absolute/new/qualification-directory

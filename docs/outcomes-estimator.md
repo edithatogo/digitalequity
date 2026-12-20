@@ -62,7 +62,13 @@ is a sample restriction under the spillover sensitivity, not a new geography.
 
 ## JSON input and output
 
-Invoke `python -I -B tools/outcomes_estimator.py --input input.json --output output.json`.
+Run the estimator from the repository root.
+
+```sh
+.venv/bin/python -I -B tools/outcomes_estimator.py \
+  --input input.json --output output.json
+```
+
 Without the corresponding argument, the bridge reads stdin or writes stdout.
 `--version` returns the bridge schema and pinned estimator version. Exit zero
 means a complete JSON result was written; exit two reports a validation or
@@ -72,14 +78,16 @@ successful complete result. Callers must check the exit status.
 Input has exactly `schema_version`, `rows` and `options`.
 `schema_version` is `outcomes-estimator-1`. Every row has exactly these fields:
 
-| Field | Required representation |
-| --- | --- |
-| `unit_id` | Nonnegative integer, identifying the original panel unit |
-| `time` | Nonnegative consecutive integer period index |
-| `cohort` | Positive first-treatment period, or zero for study-window untreated |
-| `value` | Finite observed outcome in the design's unchanged units |
-| `cluster_id` | Nonnegative integer assignment cluster; constant within unit; a cluster has one cohort |
-| `weight` | Finite positive sampling weight; constant within unit |
+Field — Required representation
+
+- `unit_id` — Nonnegative integer, identifying the original panel unit
+- `time` — Nonnegative consecutive integer period index
+- `cohort` — Positive first-treatment period, or zero for study-window
+  untreated
+- `value` — Finite observed outcome in the design's unchanged units
+- `cluster_id` — Nonnegative integer assignment cluster; constant within unit;
+  a cluster has one cohort
+- `weight` — Finite positive sampling weight; constant within unit
 
 Integers must be exactly representable within `2^53-1`. Unknown columns,
 duplicate unit/period keys, null/nonfinite values, time gaps, changing unit
@@ -177,11 +185,11 @@ observations as untreated controls.
 ## Runtime pinning and offline replay
 
 [requirements-outcomes.txt](../requirements-outcomes.txt) pins the complete
-21-package dependency closure to exact CPython 3.12 / Linux x86_64 wheel hashes.
-Qualification used CPython **3.12.16**, ModernDiD **0.4.1**, NumPy **2.3.5**,
-SciPy **1.17.0** and pandas **2.2.3**. Other platforms or changed runtimes require
-a new qualification and compatible wheel lock; package versions alone are not
-an integrity check.
+19-package dependency closure for CPython **3.15.1**, ModernDiD **0.4.1**,
+NumPy **2.5.5**, SciPy **1.18.1** and pandas **3.1.2**. Require binary wheels
+and exact hashes. The macOS arm64 replay passed all 14 numerical checks.
+Linux x86_64 has the same resolved versions and requires its own execution.
+Resolve both targets again and run the qualification suite after any change.
 
 Provisioning is a separate bounded acquisition step. Create an isolated venv
 without system site packages and with a physical interpreter copy: the shared
@@ -190,11 +198,11 @@ interpreter and lose the venv. Acquire the declared wheels, then install with
 hash verification. Once the wheels exist locally, the install is offline:
 
 ```sh
-python3.12 -m venv --copies /path/to/estimator-venv
-uv pip install --python /path/to/estimator-venv/bin/python \
+python3.15 -m venv --copies .venv
+uv pip install --python .venv/bin/python \
   --no-index --find-links /path/to/qualified/wheels \
-  --require-hashes -r requirements-outcomes.txt
-/path/to/estimator-venv/bin/python -I -B tests/qualify_outcomes_estimator.py \
+  --only-binary=:all: --require-hashes -r requirements-outcomes.txt
+.venv/bin/python -I -B tests/qualify_outcomes_estimator.py \
   --receipt /path/to/qualification.json \
   --write-fixtures /path/to/synthetic-fixtures
 ```

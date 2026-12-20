@@ -1,0 +1,55 @@
+# Keep the native file inventory. Match only the named tokens or their
+# literal syntax. New paths, prose, numbers and unrelated words stay checked.
+[default]
+extend-ignore-identifiers-re = [
+    '^dhe_[0-9a-f]{64}$',
+    '^OSM_CAIRNS_RAW_[0-9a-f]{16}$',
+    '^mbsp_qld_all_funded_20261216_6ba99c38$',
+    '^ba40d86545a48191850f4e6119fbe441_605af75a60648191a02355f2b028b722$',
+    '^(ba3dcd4|cace2a6|e232ded)$',
+]
+extend-ignore-re = [
+    # Locked audit licence label and exact regulator origin in the reader.
+    '\bCC BY-NC-ND 3\.0\b',
+    '"https://www\.aer\.gov\.au"',
+    # Published MNHP field alias, including the provider's spelling.
+    '"Backup Power Capcity after upgrade \(Hours\)"',
+    # Creative Commons NoDerivatives, Conductor slice and OSM node references.
+    '\bBY-ND(?:4\.0)?\b',
+    '\b00-Pn\b',
+    '<nd ref=',
+    'b"nd"',
+    # Ordered pairs in a resampling example.
+    'AA,AB,BA,BB',
+    # Byte corruption and escaped Unicode test fixtures.
+    'b"abd"',
+    'Caf\\u00e9',
+    # Two boundary masks and the type names in schema fixtures.
+    'na, ba, qa',
+    'ba \| bb',
+    'upstream,typ\b',
+    'upstream_asset_type=typ\b',
+    '\{typ\}',
+    'key, typ in',
+    '" shs"',
+]
+
+[default.extend-identifiers]
+# Exact regulator source key and Creative Commons reference ID.
+AER_ERGON_RIN_2024 = "AER_ERGON_RIN_2024"
+by_nd = "by_nd"
+# Queensland historical cadastre field names, as published by the layer.
+cover_typ = "cover_typ"
+parcel_typ = "parcel_typ"
+# Exact field names of the combined and Stage 1 MNHP layers.
+Backup_Power_Capcity_after_upgrade = "Backup_Power_Capcity_after_upgrade"
+Backup_Power_Capcity_after_upgrade__Hours_ = "Backup_Power_Capcity_after_upgrade__Hours_"
+# Australian Energy Regulator, Australian Height Datum, Other Territories
+# and State High School. Identifiers are case sensitive.
+AER = "AER"
+AHD = "AHD"
+OT = "OT"
+SHS = "SHS"
+w_ba = "w_ba"
+bounded_public_aggregate_keeps_odbl_nd_and_source_omissions = "bounded_public_aggregate_keeps_odbl_nd_and_source_omissions"
+test_terrain_unknown_metadata_is_not_flat_or_ahd = "test_terrain_unknown_metadata_is_not_flat_or_ahd"

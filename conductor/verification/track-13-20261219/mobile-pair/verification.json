@@ -1,0 +1,71 @@
+{
+  "scope": "TRACK-13 PR 2 evidence screening, 19 December 2026",
+  "question": "Can northern Queensland mobile upload and round-trip summaries provide matched indoor and outdoor observations for calibration?",
+  "reviewed_commit": "f592ed9c0f3324c6a4c2434bc463ffd5ef134cec",
+  "input": "Retain the 20 exact files named in source-lock.json outside Git under SRC. Do not refresh changing publisher responses to clear a failed check.",
+  "source_lock_sha256": "186d91c5b15ae854e31d057b0fd54a63495d118d8ea5bd02f007df63846e2787",
+  "code_sha256": {
+    "tools/mobile_pair_support.py": "6cf23034089661fc6068c5d83dff7c74bd2b053b0023645265ed5e2592264ba3",
+    "tools/calibration_protocol.py": "75c3119c4bc18273ca491082b09a3990f3c57fca4d29538d816b9790a91f400a",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tests/test_mobile_pair_support.py": "6bd9fcd0795f4d51ac13985aa5ca424f2f3582324d499047587df22ecc1346de",
+    "conductor/verification/track-13-20261219/mobile-pair/check-histograms.jq": "399feb6374a9f99f8bace731209866b364a7109adbe3041529349360f0b61b93"
+  },
+  "selection": {
+    "attribution": "RTR-GmbH, RTR-NetTest Open Data. Measurement results under CC BY 4.0. Local filtering and structural checks by this project. No individual test results retrieved. No redistribution decision for external sources or derived databases.",
+    "space": "Client coordinate filter from 138 to 147 E and 11 to 18 S. This rectangle overlaps Far North Queensland and includes offshore areas. There is no administrative, building or remoteness assignment. Location accuracy and coordinate vintage are unknown.",
+    "time": "Requested 2021-01-01 and 2026-01-01 at midnight UTC. The published parser uses strict date comparisons and the service rounds the filters down to the hour. No claim of complete calendar coverage or a single transaction across requests.",
+    "filters": "Separate 4G and 5G ping views at upload floors of 1, 3000, 5000 and 10000 kbit/s. The first selects positive integer uploads. The other three match the illustrative upload levels in docs/indoor-validation-report.md, lines 188–192. The bins lack complete individual results, the attempt denominator and subscriber totals.",
+    "excluded": "Country filter probes returned empty bodies or timed out. Neither these responses nor a narrower exploratory rectangle entered the review set. None establishes an absence of service."
+  },
+  "primary_evidence": {
+    "locator_key": "IDs below refer to source-lock.json. The published code describes semantics. The service build and historical client versions are unverified.",
+    "specification": "RMBT 1.1.1, phases 3 and 6, lines 138–144 and 209–246. Server-side TCP round-trip medians and an interpolated parallel uplink rate are distinct phases. The published ping concept is round trip. Neither an individual probe clock nor a direct payload and duration can be checked here.",
+    "api": "Histogram fields, OpenTestController lines 1284–1323 and 1374–1381. Time uses UTC. Upload uses kbit/s. Median server ping uses ms.",
+    "query": "QueryParser lines 194–249, 286–300, 340–374, 426–431, 608–615 and 641–644. Numeric comparisons include equality. Default selection excludes implausible tests and requests finished tests. A technology group cannot establish retail or underlying carrier.",
+    "service": "OpenTestServiceImpl lines 254–290 and 360–388. The ping distribution is conditional on the upload predicate. Grouping ten fine bins produces one regular coarse bin.",
+    "bins": "HistogramRepositoryImpl lines 27–67 and 128–156. Positive metric values and joined row counts only. A non-empty open tail starts at 300 ms. Do not substitute 300 ms, impute a tail mean or split a bin crossing a threshold.",
+    "definition": "RTR documents sensitivity to server distance. Test endpoints are absent from these responses. No inference about latency to an Australian clinical service.",
+    "privacy": "Public policy and licence notices do not document study-specific governance, withdrawal review or a prospective holdout allocation."
+  },
+  "commands_zsh": [
+    "test \"$(.venv/bin/python --version)\" = \"Python 3.15.1\" || exit 1",
+    "R=conductor/verification/track-13-20261219/mobile-pair",
+    ".venv/bin/python -IB tests/test_mobile_pair_support.py",
+    ".venv/bin/python -IB tools/mobile_pair_support.py --offline --source-root \"$SRC\"",
+    "jq -r '.sources[] | \"\\(.sha256)  \\(.path)\"' \"$R/source-lock.json\" | (cd \"$SRC\" && shasum -a 256 -c -)",
+    "jq -es -f \"$R/check-histograms.jq\" \"$SRC\"/t{4,5}g-{1,3000,5000,10000}.json"
+  ],
+  "checks": {
+    "CPython": "3.15.1",
+    "jq": "1.7.1-apple",
+    "focused_tests_passed": 11,
+    "identical_fresh_runs": 2,
+    "stdout_bytes": 1367,
+    "stdout_sha256": "c3a6340d035ed2f374c191da05a06ae64c47e06d0d9c9813571401ed9acb9fc4",
+    "independent_shasum_matches": 20,
+    "independent_jq": "Both resolutions agree in every view. Within each technology, higher floors never add mass in any fine bin. Reversing the four 4G inputs failed as expected.",
+    "cli_refusals_exit_2_empty_stdout_without_paths": {
+      "same_size_substitutions": 20,
+      "file_symlinks": 20,
+      "different_real_view_in_place_of_expected_view": 1,
+      "missing_file": 1,
+      "root_symlink": 1,
+      "missing_offline_flag": 1
+    },
+    "review_fixes": "Initial test failed on the missing module. The first implementation exposed a faulty fixture that moved two fine cells inside the same 30 ms group. The corrected test crosses groups. Same-group changes require the source digest. Review added locked URL checks and explicit attribution, query period, area and denominator limits."
+  },
+  "decision": {
+    "finding": "Eight conditional distributions contain five distinct count vectors. Both technologies have aggregate support. Each view contains an open upper tail. The floors overlap. Equal vectors cannot establish identical tests, and different vectors cannot establish independence.",
+    "evidence_status": "aggregate_only",
+    "paired_observations": null,
+    "reason": "Missing matched positions, building, instrument, retail operator, host, clock, endpoint, direct transfer counters, sampling clusters, consent review and prospectively separate holdouts.",
+    "fit_authorised": false,
+    "assessment_status": "scenario_only",
+    "calibrated_score": null,
+    "heldout_accuracy": null,
+    "baseline_comparison": null,
+    "release_authorised": false,
+    "track_13_pr_2_and_3": "blocked"
+  }
+}

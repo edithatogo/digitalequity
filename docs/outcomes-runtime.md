@@ -23,10 +23,14 @@ Jobs bind `operation`, `assets`, `parameters` and `dependencies`. File
 references contain local paths and exact byte hashes. Use new output paths:
 
 ```sh
-dhe --runtime runtime.json --offline outcomes import --manifest import-job.json --output import-output
-dhe --runtime runtime.json --offline outcomes panel --manifest panel-job.json --output panel-output
-dhe --runtime runtime.json --offline outcomes estimate --manifest estimate-job.json --design frozen-design.json --output estimate-output
-dhe --runtime runtime.json --offline outcomes report --manifest report-job.json --output report-output
+dhe --runtime runtime.json --offline outcomes import --manifest \
+  import-job.json --output import-output
+dhe --runtime runtime.json --offline outcomes panel --manifest panel-job.json \
+  --output panel-output
+dhe --runtime runtime.json --offline outcomes estimate --manifest \
+  estimate-job.json --design frozen-design.json --output estimate-output
+dhe --runtime runtime.json --offline outcomes report --manifest \
+  report-job.json --output report-output
 ```
 
 The importer admits the exact AIHW HPF76 release at native ASGS2021 SA3
@@ -57,9 +61,16 @@ children inherit the offline guard; Python additionally uses `-I -B`.
 Native drivers require the qualified binary/runtime and fresh work folders:
 
 ```sh
-python tests/qualify_outcomes_import.py --binary /absolute/dhe --runtime /absolute/runtime.json --work /absolute/import-checks
-python tests/qualify_outcomes_analysis.py --binary /absolute/dhe --runtime /absolute/runtime.json --work /absolute/analysis-checks
-python tests/qualify_outcomes_report.py --binary /absolute/dhe --runtime /absolute/runtime.json --analysis-work /absolute/analysis-checks --work /absolute/report-checks
+.venv/bin/python tests/qualify_outcomes_import.py \
+  --binary /absolute/dhe --runtime \
+  /absolute/runtime.json --work /absolute/import-checks
+.venv/bin/python tests/qualify_outcomes_analysis.py \
+  --binary /absolute/dhe --runtime \
+  /absolute/runtime.json --work /absolute/analysis-checks
+.venv/bin/python tests/qualify_outcomes_report.py \
+  --binary /absolute/dhe --runtime \
+  /absolute/runtime.json --analysis-work /absolute/analysis-checks --work \
+  /absolute/report-checks
 ```
 
 The import driver optionally accepts `--public-job` and `--public-panel-job`;

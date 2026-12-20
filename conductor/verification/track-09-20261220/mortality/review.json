@@ -1,0 +1,49 @@
+{
+  "schema": "digitalequity.phidu-mortality-review.v1",
+  "reviewed_date": "2026-12-20",
+  "scope": "Reproduction of published by-sex mortality measures at native LGA support. No pooled, annualised or causal analysis.",
+  "period": "2019 to 2023",
+  "workbook_edition": "December 2026",
+  "geography": "ASGS 2021 LGA of usual residence",
+  "source_sheet": "Avoidable_mortality_by_sex",
+  "sexes": [
+    "males",
+    "females",
+    "persons"
+  ],
+  "age_range": "0 to 74 years",
+  "indicator_definition": "PHIDU potentially avoidable deaths, referencing AIHW METEOR 740864; acute lymphoid/lymphoblastic leukaemia has a 0-to-44 age exception.",
+  "numerator": "Publisher Number for the complete 2019–2023 observation window. Fractional values remain exactly as published with unresolved interpretation.",
+  "denominator": "Age-specific population within 0–74; mean ABS estimated resident population at 30 June 2019 through 30 June 2023. No numerical denominator is reconstructed.",
+  "rate": "Publisher average annual indirectly age-standardised rate per 100000; Australian standard. Rates and ratios are not pooled or compared as causal effects.",
+  "uncertainty": "Preserve published rate and SDR confidence bounds and source significance; no independent confidence intervals or tests are fitted.",
+  "release_status": {
+    "final": [
+      2019,
+      2020,
+      2021
+    ],
+    "preliminary": [
+      2022,
+      2023
+    ]
+  },
+  "suppression": "Numbers 1–4 are withheld in the mortality key. Retain # and linked .. fields as suppressed. The national Sandstone persons block has a blank significance cell and six withheld numeric measures. Published zero and five remain valid. No subtraction, interpolation or reconstruction.",
+  "fractional_numbers": "Preserve fractional source numbers without rounding. Seven Queensland native-LGA sex groups include fractions (Carpentaria, Cook and Lockhart River); Cook contributes three in the existing FNQ selection. Nationally 58 cells across 20 native LGAs contain fractions. Their individual-death-count interpretation remains unresolved.",
+  "support": "Reuse the previously independently checked publisher code/name inventory and existing fourteen-LGA FNQ selection. Exclude unknown addresses and uncoded comparator rows. This selection is not an HHS or community boundary.",
+  "licence": "CC-BY-NC-SA-3.0-AU",
+  "local_noncommercial_research": "permitted_with_attribution_and_applicable_share_alike_conditions",
+  "terms_capture": "The current captured licensing HTML is separately pinned; earlier terms and workforce/ED receipts remain unchanged.",
+  "source_admitted": false,
+  "native_qualification": false,
+  "annual_panel": false,
+  "causal_identification": false,
+  "release_authorised": false,
+  "limits": [
+    "This is a Python tabular supplement, not a qualified dhe native source.",
+    "No annual values are inferred from the five-year window.",
+    "Selected cause tables are outside this adapter.",
+    "Fractional source numbers are not rounded into individual deaths.",
+    "Scientific and First Nations community interpretation and release require their own review."
+  ]
+}

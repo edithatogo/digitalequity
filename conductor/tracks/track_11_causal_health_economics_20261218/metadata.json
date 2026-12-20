@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Evidence-gated causal and health economic studies",
   "repositories": [
     "."
@@ -19,7 +19,14 @@
     "METHOD-G06-SA",
     "INFRA_MBSP_LAYER",
     "SRC-G06-AIHW-PPH",
-    "AIHW_MBS_LOCAL"
+    "AIHW_MBS_LOCAL",
+    "AIHW_HWE_108",
+    "MBSP_ACTIVATION_RECORDS",
+    "INFRA_MNHP",
+    "MBSP_EVALUATION",
+    "INFRA_MBSP_PROGRAMME",
+    "QLD_MBSP_2016_ESTIMATES",
+    "QLD_MBSP_2017_DELIVERY"
   ],
   "follow_on_ids": [
     "T06-F01",
@@ -44,13 +51,21 @@
     "TRACK-11-PR-3"
   ],
   "remaining_work": [
-    "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study.",
-    "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced."
+    "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. The round screen rules out nine of 24 conditional activation years. It does not give a local treatment date. Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified.",
+    "Verify intervention resource use, local marginal costs, utility mapping and joint uncertainty for an identified effect. HWE 108 aggregate expenditure is descriptive only. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
+    "Reconcile source denominators for Rounds 3 and 5. Do not equate a shortlisted location with an untreated control or double count shared investment."
   ],
   "verification_directory": "verification/continuation-20261218/readiness/",
   "unresolved_source_dependencies": [
-    "Resource quantities",
-    "Unit costs with price year",
-    "Outcome/utility mapping"
+    "Intervention resource quantities",
+    "Intervention-specific marginal unit costs and price year",
+    "Outcome and utility mapping"
+  ],
+  "source_review": "verification/track-11-20261219/",
+  "integration_review": "verification/continuation-20261219/evidence-review.json",
+  "economic_review": "verification/track-11-20261219/economic-support/verification.json",
+  "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+  "followup_public_checks": [
+    "verification/track-11-20261219/funding-audit/verification.json"
   ]
 }

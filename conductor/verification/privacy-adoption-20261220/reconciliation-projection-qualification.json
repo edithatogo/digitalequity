@@ -1,0 +1,69 @@
+{
+  "schema_version": "1.0.0",
+  "status": "passed",
+  "scope": "Unchanged native scanner on the seven scratch evidence files and an invented neighboring unreviewed credential fixture. This is not a consumer receiving-range scan.",
+  "producer_tested_revision": "dab3def9346e77d4713b6ae4f5db78b7fa624676",
+  "published_equivalent_candidate": "08501bdacc36d202770d164bb12458b1c7fcae9e",
+  "producer_tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+  "python_version": "3.15.1",
+  "gitleaks_version": "8.30.1",
+  "gitleaks_content_id": "sha256:88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+  "scanner_content_id": "sha256:67f84555823480d5b4aa20f33504bd55a707488d8b335786f7259fab030da207",
+  "inputs": [
+    {
+      "file": "expected-trusted-scanner-closure.json",
+      "bytes": 8216,
+      "content_id": "sha256:5bbaf7f27daa8d78af2798fcacbbfc0056ef739067b30efb9289d75d0a54353b"
+    },
+    {
+      "file": "producer37-delta-qualification.json",
+      "bytes": 9067,
+      "content_id": "sha256:3cd8fb24ec8b068edd069ab19a9087b687e3b6d4be74422a1ac1c13030665d5b"
+    },
+    {
+      "file": "producer700-adoption-delta.json",
+      "bytes": 6557,
+      "content_id": "sha256:5fd18d972d3a2dc4f90effec1ed22026272f3f2e82168dba16eab6cc9688930c"
+    },
+    {
+      "file": "producer700-candidate-qualification.json",
+      "bytes": 4970,
+      "content_id": "sha256:303b45dcb29512d0a22e3f3e998ad68a2dcd314e017099f006e96ef626a8064e"
+    },
+    {
+      "file": "producer700-delta-preflight.json",
+      "bytes": 5498,
+      "content_id": "sha256:b3e67b868a9622417c09a46041b90d2292a583314d4c1e4c5dcc340cdc95b174"
+    },
+    {
+      "file": "producer700-independent-review.json",
+      "bytes": 4506,
+      "content_id": "sha256:6a47ee62ebd798e6ac779b0eaceded7a3925c818ed54f835aa9fcc7b696d59a3"
+    },
+    {
+      "file": "published-candidate-identity.json",
+      "bytes": 555,
+      "content_id": "sha256:0f281045e8f760dc93e35bbb8b569268c2d463a852024f4db64f187259d84122"
+    }
+  ],
+  "cases": {
+    "prepared_evidence_only": {
+      "exit_code": 0,
+      "detected": 0,
+      "reviewed": 0,
+      "blocking": 0
+    },
+    "unreviewed_neighbor": {
+      "exit_code": 1,
+      "detected": 1,
+      "reviewed": 0,
+      "blocking": 1
+    }
+  },
+  "scanner_exceptions_added": false,
+  "raw_matches_published": false,
+  "original_receipts_modified": false,
+  "source_files_or_configuration_changed": false,
+  "producer_received_on_main": false,
+  "consumer_receiving_claimed": false
+}

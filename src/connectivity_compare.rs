@@ -5,8 +5,8 @@
 //! quantiles; a tile mean never becomes a set of individual test outcomes.
 use crate::contracts;
 use crate::runtime::{Context, sha256_bytes, sql_literal};
+use crate::temporal;
 use anyhow::{Context as _, Result, bail, ensure};
-use chrono::{DateTime, NaiveDate};
 use rand::{Rng, SeedableRng};
 use rand_chacha::ChaCha12Rng;
 use serde::{Deserialize, Serialize};
@@ -202,10 +202,10 @@ fn count(row: &mut Map<String, Value>, field: &str, value: Option<usize>) {
     );
 }
 
-fn utc(value: &str) -> Result<DateTime<chrono::FixedOffset>> {
-    let parsed = DateTime::parse_from_rfc3339(value).context("invalid UTC instant")?;
+fn utc(value: &str) -> Result<temporal::Instant> {
+    let parsed = temporal::Instant::parse(value).context("invalid UTC instant")?;
     ensure!(
-        parsed.offset().local_minus_utc() == 0 && value.ends_with('Z'),
+        parsed.offset_seconds() == 0 && value.ends_with('Z'),
         "comparison times must use UTC Z"
     );
     Ok(parsed)
@@ -293,8 +293,7 @@ fn validate_parameters(p: &Parameters) -> Result<()> {
             ["carrier_legacy", "acma_2026"].contains(&c.coverage_regime.as_str()),
             "coverage regime must be documented, not unknown"
         );
-        NaiveDate::parse_from_str(&c.map_reference_date, "%Y-%m-%d")
-            .context("invalid map reference date")?;
+        temporal::parse_date(&c.map_reference_date).context("invalid map reference date")?;
         ensure!(!c.model_id.trim().is_empty(), "map model is required");
     }
     ensure!(
@@ -614,10 +613,7 @@ fn support_reason(row: &Value, p: &Parameters, s: &Scenario) -> Result<Option<&'
         return Ok(Some("time_mismatch"));
     }
     if let Some(c) = &p.coverage {
-        let date = NaiveDate::parse_from_str(&c.map_reference_date, "%Y-%m-%d")?
-            .and_hms_opt(0, 0, 0)
-            .unwrap()
-            .and_utc();
+        let date = temporal::Instant::midnight(temporal::parse_date(&c.map_reference_date)?);
         let gap = (start.timestamp() - date.timestamp())
             .abs()
             .max((end.timestamp() - date.timestamp()).abs());

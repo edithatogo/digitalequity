@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "checked_date": "2026-12-20",
+  "status": "compatible_imported_helpers_verified",
+  "scope": "Source-code compatibility for the health/IRSD overlap replay only. The new mobile catalogue CLI is separately tested; no scientific data replay or new output qualification is claimed here.",
+  "audit": {
+    "path": "description/join-audit-20261219.json",
+    "sha256": "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54"
+  },
+  "dependency": "track07_release.py",
+  "historical": {
+    "revision": "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367",
+    "git_blob": "d40be6673a41204444df95ca9504a5d8b9eced91",
+    "sha256": "e6f742efa41f63b6b7837c7a07e0a48432b33f452dc32c89075eb8cb8a4a0a3f"
+  },
+  "compatible": {
+    "revision": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+    "git_blob": "ae60e7fec80261e25e0e375ad62a8a86a63d7d5f",
+    "sha256": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2"
+  },
+  "comparison": {
+    "python": "3.15.1",
+    "changed_functions": [
+      "main"
+    ],
+    "changed_module_docstring": true,
+    "unused_added_functions": [
+      "catalogue_inputs",
+      "check_mobile_source",
+      "verify_mobile"
+    ],
+    "unused_added_assignments": [
+      "MOBILE_FILES"
+    ],
+    "remaining_module_ast_equal": true,
+    "ast_normalization": "ast.parse; omit the module docstring, top-level main/catalogue_inputs/check_mobile_source/verify_mobile functions and the top-level MOBILE_FILES assignment; ast.dump(include_attributes=False)",
+    "remaining_module_ast_sha256": "27f9450e24cd5dd1d18b3da86aeb1604f0a4af6712501420dd268a48ebfb9080",
+    "unchanged_export_source_sha256": {
+      "EVIDENCE": "a813a523f76e2c23fb4b08d51a08a4974c092a94f74ba8a9df673b5bf1fa9d8f",
+      "check_file": "953962bb4d98ad63f55f08187e7e07deb7968a1e90ccb634cddd519afaa163b9",
+      "inventory": "08d8afe645327cf033d16a31c4ae05b74feadd801f7813431d3f3d7b676b1c82"
+    },
+    "unchanged_existing_function_source_sha256": {
+      "git_blob": "4b0f179fca0010ea20b51d9ad566d3eec5472e918248b5acaa136e0532c70acc",
+      "producer": "611a0bc9627d5a7aa928d2f24713c1dd74f8e9be8e114175cb5b69bfcb70621f",
+      "check_seifa": "fdee93f22e3757a497918dc409426270edf6d340c31fbf5f5ed1bbb9bdc0be81",
+      "check_manifest": "9ce29152fbe0874a8a4a8ebd6f9198a77bf3aa7c72b3dc7095ef72f74f8bed16",
+      "inventory": "08d8afe645327cf033d16a31c4ae05b74feadd801f7813431d3f3d7b676b1c82",
+      "check_file": "953962bb4d98ad63f55f08187e7e07deb7968a1e90ccb634cddd519afaa163b9",
+      "check_crosswalk": "3ba9743596e355d483e680921e99e8d992db5cb233db2f10261649ed5af0abe0",
+      "verify": "9c2a1c6a96ed1d3fde465401bcfcaf6b76a443f262d0900a9fe27f0201b2793c"
+    },
+    "added_definitions_have_no_decorators_or_default_expressions": true
+  },
+  "imported_closure": {
+    "equity_join_audit.py": [
+      "EVIDENCE",
+      "check_file",
+      "inventory"
+    ]
+  },
+  "runtime_admission": "Only the exact compatible full release-reader digest is admitted through this independently pinned receipt. The existing source-helper compatibility receipt remains independently pinned. Every other dependency retains its historical full-file digest.",
+  "scientific_replay_performed": false,
+  "historical_results_modified": false,
+  "source_admission_changed": false
+}

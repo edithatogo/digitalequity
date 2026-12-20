@@ -3,8 +3,8 @@
 //! This boundary checks evidence consistency. It does not reconstruct serving
 //! links, perform overlay, route on a graph, or validate failure assumptions.
 use crate::contracts::rows;
+use crate::temporal;
 use anyhow::{Context as _, Result, ensure};
-use chrono::{DateTime, Utc};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet};
 
@@ -18,8 +18,8 @@ fn array<'a>(row: &'a Value, field: &str) -> &'a [Value] {
     row[field].as_array().expect("schema-validated array")
 }
 
-fn instant(value: &str) -> Result<DateTime<Utc>> {
-    Ok(DateTime::parse_from_rfc3339(value)?.with_timezone(&Utc))
+fn instant(value: &str) -> Result<temporal::Instant> {
+    Ok(temporal::Instant::parse(value)?.to_utc())
 }
 
 fn close(left: f64, right: f64) -> bool {
@@ -136,8 +136,7 @@ fn check_outage(row: &Value, bundle: &Value) -> Result<()> {
         let start = instant(text(row, "start_at"))?;
         let end = instant(text(row, "end_at"))?;
         ensure!(start < end, "empty or negative outage interval");
-        let seconds = (end - start)
-            .num_microseconds()
+        let seconds = i64::try_from((end - start).whole_microseconds())
             .context("outage interval overflow")? as f64
             / 1_000_000.0;
         ensure!(
@@ -152,11 +151,11 @@ fn check_outage(row: &Value, bundle: &Value) -> Result<()> {
                 let raw = row[raw]
                     .as_str()
                     .context("retained UTC offset lacks a raw endpoint")?;
-                let parsed = DateTime::parse_from_rfc3339(raw)?;
+                let parsed = temporal::Instant::parse(raw)?;
                 ensure!(
-                    parsed.with_timezone(&Utc) == endpoint
-                        && (parsed.format("%:z").to_string() == offset
-                            || (offset == "Z" && parsed.offset().local_minus_utc() == 0)),
+                    parsed.to_utc() == endpoint
+                        && (parsed.offset_text() == offset
+                            || (offset == "Z" && parsed.offset_seconds() == 0)),
                     "source outage offset or endpoint differs from canonical UTC time"
                 );
             }
@@ -348,7 +347,8 @@ fn check_isolation(row: &Value, bundle: &Value, origins: &Index<'_>) -> Result<(
         scenario_start < scenario_end,
         "empty or reversed scenario interval"
     );
-    let scenario_duration_s = (scenario_end - scenario_start).to_std()?.as_secs_f64();
+    let scenario_duration_s =
+        std::time::Duration::try_from(scenario_end - scenario_start)?.as_secs_f64();
     let mut mass = 0.0;
     let mut missing = 0_u64;
     for id in array(row, "origin_ids") {

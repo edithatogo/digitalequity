@@ -1,0 +1,70 @@
+{
+  "archived_terms_bytes_reproduced": false,
+  "attribution": "Based on Australian Institute of Health and Welfare material. Australian Bureau of Statistics, SEIFA 2021.",
+  "causal_effect": null,
+  "command": ".venv/bin/python -I -B tools/health_irsd_overlap.py --offline --aihw <aihw> --abs <abs>",
+  "copyright_page_accessed": "2026-12-18",
+  "copyright_sha256": "68ff75f44071ec5acd67aa1858c2976b872af6fdec07678ca6ae264bf2c080fd",
+  "copyright_url": "https://www.aihw.gov.au/copyright",
+  "digital_health_association": null,
+  "inputs": {
+    "medicare": {
+      "archive_sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "archive_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "prior_terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4"
+    },
+    "pph": {
+      "archive_sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "archive_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "prior_terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5"
+    }
+  },
+  "new_source_admission": false,
+  "python": "3.15.1",
+  "receipt_sha256": {
+    "description/fnq-execution.json": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1",
+    "description/join-audit-20261219.json": "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54",
+    "description/national-execution.json": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70",
+    "health/fnq-execution.json": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288",
+    "health/national-execution.json": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9",
+    "review/final-profile-review.json": "77516c0e124c0d90e66894c46eef31212566f9e71548dba9e4940de25a574d09"
+  },
+  "schema_version": "0.1.0",
+  "scope": "Missingness cross-check of the accepted ASGS2021 profiles. Counts are outcome-area pairs. No rates reconstructed or digital exposures assigned.",
+  "scopes": {
+    "fnq": {
+      "both_available": 24,
+      "both_missing": 0,
+      "health_missing": 0,
+      "health_observations": 5782,
+      "health_seifa_sha256": "832c07b22a0a5f4ce441adaca066a2ef232d0e657501ba9a52f9685f82957934",
+      "irsd_missing": 0,
+      "native_sa3s": 6,
+      "observations_sha256": "72e9cfb730fdaba871ccee4067c0d1cd5dee430417cad61ed9eef7055a9b9883",
+      "prior_bounds": [
+        24,
+        24
+      ],
+      "profile_cells": 24,
+      "seifa_sha256": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9"
+    },
+    "national": {
+      "both_available": 1317,
+      "both_missing": 8,
+      "health_missing": 43,
+      "health_observations": 292922,
+      "health_seifa_sha256": "71b6370413eb2b62cd6d6e669782e2373b95f8ac3ece55112b10ee9d5603c9dd",
+      "irsd_missing": 8,
+      "native_sa3s": 340,
+      "observations_sha256": "b9b5da2964566058488be3c3d3ce4874883bb87c1e8d4e5c98609145fd74be2b",
+      "prior_bounds": [
+        1309,
+        1317
+      ],
+      "profile_cells": 1360,
+      "seifa_sha256": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b"
+    }
+  },
+  "status": "exact_observation_and_profile_hashes_matched",
+  "tool_sha256": "58a1de11cf92d7e31029263464ab8895fd6e1d66b629ebbb9a9c3468bb8ff45d"
+}

@@ -1,0 +1,83 @@
+{
+  "absence": "unknown",
+  "annual_inventory_month_day": "01-31",
+  "cofunding_as_at_2020": "2020-06-30",
+  "first_retail_service": null,
+  "five_places": {
+    "anchored": 9,
+    "candidate_also_before_completion_month": 0,
+    "candidate_before_july_2019": 4,
+    "consistent_with_telstra_precision": 6,
+    "discordant_before_first_match": 1,
+    "discordant_by_year": {
+      "2021": 7,
+      "2023": 6
+    },
+    "discordant_site_editions": 13,
+    "earlier": 0,
+    "first_inventory_year": {
+      "2020": 7,
+      "2022": 1,
+      "2025": 1
+    },
+    "sites": 17,
+    "sites_with_same_id_in_other_carrier_that_year": 1,
+    "without_anchor": 8
+  },
+  "four_places_sensitivity_only": {
+    "anchored": 13,
+    "candidate_also_before_completion_month": 0,
+    "candidate_before_july_2019": 5,
+    "consistent_with_telstra_precision": 7,
+    "discordant_before_first_match": 7,
+    "discordant_by_year": {
+      "2020": 2,
+      "2021": 8,
+      "2022": 2,
+      "2024": 2,
+      "2025": 2,
+      "2026": 2
+    },
+    "discordant_site_editions": 18,
+    "earlier": 0,
+    "first_inventory_year": {
+      "2020": 8,
+      "2021": 1,
+      "2022": 1,
+      "2023": 2,
+      "2025": 1
+    },
+    "sites": 17,
+    "sites_with_same_id_in_other_carrier_that_year": 2,
+    "without_anchor": 4
+  },
+  "geodetic_equivalence_established": false,
+  "inventory_count": 18,
+  "inventory_rows": 175380,
+  "manifest_sha256": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+  "matching_basis": "published_numeric_attributes_only",
+  "scope": "carrier_deployment_inventory_only",
+  "treatment_admitted": false,
+  "two_optus_cases_five_places": {
+    "anchored": 2,
+    "candidate_also_before_completion_month": 0,
+    "candidate_before_july_2019": 0,
+    "consistent_with_telstra_precision": 0,
+    "discordant_before_first_match": 1,
+    "discordant_by_year": {
+      "2021": 1
+    },
+    "discordant_site_editions": 1,
+    "earlier": 0,
+    "first_inventory_year": {
+      "2020": 1,
+      "2022": 1
+    },
+    "sites": 2,
+    "sites_with_same_id_in_other_carrier_that_year": 1,
+    "without_anchor": 0
+  },
+  "wrong_year_excluded": {
+    "Telstra-2021": 20
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "scope": "TRACK-13 PR-2 and PR-3. Public version and method check. No travel observations admitted.",
+  "checked_utc": "2026-12-19T08:04:38.980849+00:00",
+  "attribution": "Corry, Burdett, Dendle and Kozan (2026), DesRail simulation evidence, Zenodo. Concept DOI 10.5281/zenodo.23308675. Both records declare CC BY 4.0. DataCite cross-checks the metadata, not the observations.",
+  "access": "Public Zenodo API and DataCite metadata, two author notes and the scripts ZIP. No third-party transit data, vehicle positions, individual identifiers, timetable snapshots, inner Brisbane data archives or simulation outputs retrieved. Source code inspected without import or execution.",
+  "sources": [
+    {
+      "path": "z23308676.json",
+      "url": "https://zenodo.org/api/records/23308676",
+      "bytes": 8790,
+      "sha256": "5c58711308af2f90ee4f2d5a186281bd6cc0307b1c2582cce62a3187d1fe576e",
+      "role": "Public Zenodo version metadata"
+    },
+    {
+      "path": "d23308676.json",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.23308676",
+      "bytes": 12663,
+      "sha256": "472408db65f0439a213388cb92b0acae6f3c3beec5c65cdf4087cecd65a6ed88",
+      "role": "Public DataCite DOI metadata"
+    },
+    {
+      "path": "z23967385.json",
+      "url": "https://zenodo.org/api/records/23967385",
+      "bytes": 9630,
+      "sha256": "520e6180d6f6ff278dcefecc21650d2845da2d3b38d5e1d60307bc59d4a4b70e",
+      "role": "Public Zenodo version metadata"
+    },
+    {
+      "path": "d23967385.json",
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.23967385",
+      "bytes": 13360,
+      "sha256": "63282231211b0e400e35d8d6eb75ae5bcccc23c124b34d5086d4dd2ae4a87edd",
+      "role": "Public DataCite DOI metadata"
+    },
+    {
+      "path": "README.md",
+      "url": "https://zenodo.org/api/records/23967385/files/README.md/content",
+      "bytes": 2327,
+      "sha256": "d9032e02059f1f7879a956594ac78791379ec79965e74077cc703e474c3d8e2a",
+      "role": "November publication method documentation or scripts, inspected as text only"
+    },
+    {
+      "path": "REPLICATION.md",
+      "url": "https://zenodo.org/api/records/23967385/files/REPLICATION.md/content",
+      "bytes": 4116,
+      "sha256": "92a945773fea4e33962307eff2fcb5aa4a61e2df9d32fa85c991bb64fdb55c80",
+      "role": "November publication method documentation or scripts, inspected as text only"
+    },
+    {
+      "path": "desrail-simpat-2026-11_scripts.zip",
+      "url": "https://zenodo.org/api/records/23967385/files/desrail-simpat-2026-11_scripts.zip/content",
+      "bytes": 307079,
+      "sha256": "5a93ebf5093d18d34923c134c899f23990e447a6a821382eb25b1b3b885d6ce5",
+      "role": "November publication method documentation or scripts, inspected as text only"
+    }
+  ],
+  "script_member_sha256": {
+    "desrail-simpat-scripts/experiments/gtfs/distil_gtfs_rt.py": "ce62e80c6436381189b754be1f27ab6940b90030790fc137f4225135f7dbf0e0",
+    "desrail-simpat-scripts/experiments/gtfs/split_stop_events_by_day.py": "41d563b0cc97a5340ba4c27c4f23ff535704e6bf4da04aca3e2029db93d962d9"
+  },
+  "checks": {
+    "reader": "jq-1.7.1-apple on macOS. Verify all input lengths and SHA-256 independently before invoking. The jq check relies on that binding.",
+    "reader_sha256": "2734838abfb2018750e80f5e714f102d118b20ae3e8de81819e427f7fe7e51a6",
+    "command": "jq -esS -f conductor/verification/track-13-20261219/desrail/check-lineage.jq \"$SRC/z23308676.json\" \"$SRC/d23308676.json\" \"$SRC/z23967385.json\" \"$SRC/d23967385.json\"",
+    "stdout_sha256": "c68a33199b4a3bce1b6ab90d6350b997dc04e9260e348bb3e5ada91ce052b3cf",
+    "primary_docs": "Repo-local Python 3.15.1, standard library. Sizes and publisher MD5 checksums agree for the three downloaded items. The scripts ZIP passes CRC checks. Member hashes identify the two reviewed texts. Publisher descriptors alone cannot verify absent file bytes.",
+    "negative_tests": "Fourteen disposable metadata changes returned nonzero with no stdout. They modified concept, title, issue date, record ID, rights presence and identity, concept relation, duplicate archive, archive checksum, archive size, missing archive, absent checksum, size type and date in two matching filenames.",
+    "review_fix": "Two equally named files could both declare malformed sizes. A failing test reproduced this. Require positive integer sizes and the exact three capture names with their calendar dates, then rerun the full set."
+  },
+  "result": {
+    "deposit_families": 1,
+    "matching_archive_descriptors": 8,
+    "shared_raw_capture_descriptors": 3,
+    "shared_schedule_descriptors": 1,
+    "verified_journey_count": null
+  },
+  "methods_review": [
+    "The October and November publications share the same eight archive descriptors, including three capture days and one static schedule. The November version adds replication materials. Do not count two samples from the two DOIs.",
+    "REPLICATION.md describes urban rail in inner Brisbane, with 9 and 10 September 2026 as training and test days. This does not establish a separate geography, a road journey reference, or an Australian emergency travel comparison.",
+    "distil_gtfs_rt.py lines 4–8 describe a nonzero uncertainty flag. Lines 22–58 compute the maximum stop sequence separately from the last update by trip ID and stop sequence. Lines 147–158 emit that update and a separate flag for passing a stop. No check here requires publication after passage.",
+    "A possible counterexample is a prediction issued before arrival followed by a vehicle position beyond the stop but no revised trip update. The passage flag could be true with a stale prediction. Its occurrence in the actual archive is unknown.",
+    "split_stop_events_by_day.py lines 9–16 describe recovering the rule after seeing the files. Lines 21–42 choose a Brisbane day for each stop using arrival or fallback departure. Midnight can split one journey between days. No cross-day leak count has been inferred.",
+    "The GTFS Realtime specification allows predictions and retrospective updates. Recorded positions and last published estimates do not establish verified stop crossings. The observed study label cannot supply the missing timing, consent, path or block independence evidence.",
+    "Keep fields for measured reference journeys, fit and validation unqualified. No independent empirical validation, scientific acceptance or archival clearance."
+  ],
+  "specification": "https://gtfs.org/documentation/realtime/reference/#message-tripupdate",
+  "fit_authorised": false,
+  "heldout_accuracy": null,
+  "baseline_comparison": null
+}

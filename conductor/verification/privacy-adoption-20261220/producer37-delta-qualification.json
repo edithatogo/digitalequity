@@ -1,0 +1,234 @@
+{
+  "boundaries": {
+    "consumer_received": false,
+    "controller_activated": false,
+    "full_history_schedule_acceptance": false,
+    "hosted_checks_claimed": false,
+    "old_runtime_requalified": false,
+    "original_49_test_log_recovered": false,
+    "producer_main_received": false,
+    "publication_authorized": false,
+    "scientific_admission": false
+  },
+  "canary_extraction": {
+    "note": "The initial runner summary did not capture the aggregate JSON printed after the unittest progress prefix. This receipt parses that retained line; the original test receipt and log remain unchanged.",
+    "record_count": 1,
+    "source": "producer37-affected-controls.log"
+  },
+  "candidate_revision": "37b52c0d972f06a467690a593172e2c7cb579569",
+  "candidate_tree": "84d937d37cd02d7c687fa8eab9d7a625700c994c",
+  "changed_files": [
+    {
+      "after_blob": "92eb9389191592d5f27fadb0c23d498c666bed62",
+      "after_content_id": "sha256:7fa3dd099191f23ec1742dc9c68333903d443ef4b54a9191a0a24c6f85f16cb5",
+      "before_blob": "b53c667a4028ed021ffc78dcafed517efaffd80a",
+      "before_content_id": "sha256:c04f0b77fb9d567a340e80bb7d7a17847d4e5f65391ee23d4a8ca86fe0d91348",
+      "path": "privacy/reviewed-findings.md"
+    },
+    {
+      "after_blob": "6bf86f9771de11ae7078ea3036ff7cec4822c810",
+      "after_content_id": "sha256:a55b749453bf6bb6e12e3c4ec19b9af628998b56715dd0975f7ff15d494f8168",
+      "before_blob": "8d8d1121666a442074499f62a93b82d234347391",
+      "before_content_id": "sha256:fda22fbb3488422425fa3c015f2aa183320080d0b51acee11d6446e4b918307e",
+      "path": "tests/test_privacy_searchright_reviews.py"
+    }
+  ],
+  "consumer_candidate_preserved": {
+    "changed": false,
+    "revision": "91a9a5c660e4124037bf5eccc5937ddf301dea3a"
+  },
+  "native_source_canary": {
+    "base_revision": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+    "consumer_receiving_claimed": false,
+    "detected_finding_count": 4,
+    "finding_count": 0,
+    "original_runtime_log_reproduced": false,
+    "repository": "edithatogo/digitalequity",
+    "reviewed_nonsecret_count": 4,
+    "runtime_requalified": false,
+    "scope": "isolated_native_merge_of_pinned_source_and_base",
+    "source_revision": "742bfb5381011ccde018887455d9490dfbdbe786",
+    "tested_merge": "c03f03ea25a8b1b9eaf31937c5604e89fa8a7f9c"
+  },
+  "observed_completion_utc": "2026-12-20T02:56:14Z",
+  "parent_revision": "7a18d39cfc17e1eefe1ef401dd86ba6905166bcf",
+  "parent_tree": "0e7c5f198e1ab3e96d7756bde40117d5e848acce",
+  "preflight": {
+    "base_revision": "7a18d39cfc17e1eefe1ef401dd86ba6905166bcf",
+    "checks": [
+      {
+        "applicable": true,
+        "name": "clean_stdlib_tests",
+        "status": "pass"
+      },
+      {
+        "applicable": false,
+        "name": "blob_pin_integrity",
+        "status": "not_applicable"
+      },
+      {
+        "applicable": false,
+        "name": "workflow_hygiene",
+        "status": "not_applicable"
+      },
+      {
+        "applicable": false,
+        "name": "conductor_coherence",
+        "status": "not_applicable"
+      },
+      {
+        "applicable": true,
+        "name": "compileall_and_diff",
+        "status": "pass"
+      }
+    ],
+    "mode": "changed-only",
+    "receipt": {
+      "bytes": 3151,
+      "content_id": "sha256:59bc83e4c2007cc13dda7b8357582584afa448511ed01eec1b4959ad7fed0422",
+      "file": "producer37-delta-preflight.json"
+    },
+    "status": "pass"
+  },
+  "prior_candidate_qualification": {
+    "bytes": 2880,
+    "content_id": "sha256:b5265218f25660f236f65e5d851af6a8ba89eb2bcb0de33039bff53b36db9eb1",
+    "file": "producer-main-reconciliation-qualification.json"
+  },
+  "production_scanner_or_privacy_registry_changed": false,
+  "qualification_scope": "Exact two-file follow-up delta, direct scanner callers, merge-copy mechanism boundaries and the pinned Digital Equity source canary. Prior whole-increment qualification remains bound to its original candidate.",
+  "repository": "edithatogo/repository-standards",
+  "review": {
+    "additional_fixture_repairs_required": false,
+    "blocking_findings": [],
+    "other_direct_callers": [
+      {
+        "isolation": "DapaneSyntheticTenantBehaviorTests inherits RepositoryCase",
+        "module": "test_privacy_dapane_numeric"
+      },
+      {
+        "isolation": "WorkflowDigestGitleaksTests inherits RepositoryCase",
+        "module": "test_pelican_workflow_digest_review"
+      },
+      {
+        "isolation": "NativeProvenanceReviewTests inherits RepositoryCase",
+        "module": "test_privacy_rare_venomics_native_review"
+      },
+      {
+        "isolation": "Pure exact-match helper tests; no repository scan or merge-copy-registry override",
+        "module": "test_template_review_receipt"
+      }
+    ],
+    "registry_documentation": {
+      "documented_values_match": true,
+      "registered_findings": 310,
+      "registry_bytes": 238796
+    },
+    "searchright_fixture": {
+      "binding": "TRUSTED_MERGE_COPIES patched for each SearchRightGitleaksTests instance",
+      "cleanup": "unittest.enterContext restores the producer registry after the test",
+      "temporary_registry": "schema_version 1 with empty copies array",
+      "test_expectations_unchanged": true
+    }
+  },
+  "schema_version": 1,
+  "source_clean_before_after": true,
+  "source_edits_performed": false,
+  "source_files": [
+    {
+      "content_id": "sha256:7fa3dd099191f23ec1742dc9c68333903d443ef4b54a9191a0a24c6f85f16cb5",
+      "path": "privacy/reviewed-findings.md",
+      "unchanged_from_reviewed_parent": false
+    },
+    {
+      "content_id": "sha256:67f84555823480d5b4aa20f33504bd55a707488d8b335786f7259fab030da207",
+      "path": "scripts/secrets_scan.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:65c968b51a7137c430b1efda0f6caf043947527646933080d0de54620fbb3b4e",
+      "path": "privacy/reviewed-findings.json",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:1e6576c4e0f455376c8f3bda27a2178bef01fd9befcef6b51082d246b56b52cc",
+      "path": "privacy/reviewed-merge-copies.json",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1",
+      "path": "privacy/requirements.lock",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:194ec930df652e030027e5ab5f3731b85bebacaeeba28bcdd2c8c2456a11bf5d",
+      "path": "tests/test_secrets_scan.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:a55b749453bf6bb6e12e3c4ec19b9af628998b56715dd0975f7ff15d494f8168",
+      "path": "tests/test_privacy_searchright_reviews.py",
+      "unchanged_from_reviewed_parent": false
+    },
+    {
+      "content_id": "sha256:24866765654fa00df32e62a1ba0e71b0f7a4c2cabd21bc03d6e8423d83c9caee",
+      "path": "tests/test_privacy_dapane_numeric.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:dcab3c6b57eed57e33965f1d9e67748dc8198ae653c94f75147e43117bacf199",
+      "path": "tests/test_pelican_workflow_digest_review.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:6090bf6d00a911b073d75409a154435e55b1f72d47351a40d9d1b5e7ac30567d",
+      "path": "tests/test_privacy_rare_venomics_native_review.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:36f9fe774ba47cebd40c20bbdbe6e4133525be92c4855836a9cb0392d7e1e0a6",
+      "path": "tests/test_template_review_receipt.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:8e2341aa703683cb61c1c34e0c8e75e92add02bbe2c4c56930e82bf05435ad36",
+      "path": "tests/test_secrets_merge_copies.py",
+      "unchanged_from_reviewed_parent": true
+    },
+    {
+      "content_id": "sha256:5540ed7e9e3156251ba39a53a3b4038e920107be26a92a7d814c38ca08560909",
+      "path": "tests/test_secrets_digitalequity_review.py",
+      "unchanged_from_reviewed_parent": true
+    }
+  ],
+  "status": "qualified_delta",
+  "tests": {
+    "errors": 0,
+    "failures": 0,
+    "gitleaks_content_id": "sha256:88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "log": {
+      "bytes": 8439,
+      "content_id": "sha256:5bf80c25e10f984ac1159a38f2419a0766683c778a3dbfe1e5ae1d24b01eb5f2",
+      "file": "producer37-affected-controls.log"
+    },
+    "merge_copy_control_tests": 13,
+    "modules": [
+      "test_privacy_searchright_reviews",
+      "test_privacy_dapane_numeric",
+      "test_pelican_workflow_digest_review",
+      "test_privacy_rare_venomics_native_review",
+      "test_template_review_receipt",
+      "test_secrets_merge_copies",
+      "test_secrets_digitalequity_review"
+    ],
+    "passed": 42,
+    "receipt": {
+      "bytes": 1115,
+      "content_id": "sha256:4ba38d5c3cb42b16b49f063235ad909ab0f63b851190fbd2277759556bee6cce",
+      "file": "producer37-affected-controls.json"
+    },
+    "runtime": "CPython 3.15.1 with the existing hash-locked full privacy environment and verified Gitleaks 8.30.1",
+    "skips": 0,
+    "total": 42
+  }
+}

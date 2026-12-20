@@ -1,0 +1,139 @@
+{
+  "checked_utc": "2026-12-19",
+  "track": "TRACK-15-PR-5",
+  "scope": "Receiving-main Rust coverage paths and distinct line states only",
+  "configuration": {
+    "pull_request": "https://github.com/edithatogo/digitalequity/pull/47",
+    "checked_head": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+    "merged_revision": "3989e7e07441adf4c98ae8e098d28bcf691a7389",
+    "merged_at": "2026-12-18T10:40:20Z",
+    "sha256": "e08ae34f7d76e4c21dc9f23bd0e23e51a156da4483f6a2548ac6d8e57c4f0250",
+    "exact_head_workflows": [
+      {
+        "conclusion": "success",
+        "event": "pull_request",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277436381,
+        "name": "Outcome estimator numerical qualification",
+        "run_attempt": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "event": "pull_request",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277436801,
+        "name": "Repository maintenance",
+        "run_attempt": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "event": "pull_request",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277436480,
+        "name": "Foundation and gap analysis contracts",
+        "run_attempt": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "event": "pull_request",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277436940,
+        "name": "Standards automation",
+        "run_attempt": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "event": "dynamic",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277432478,
+        "name": "PR #47",
+        "run_attempt": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277403962,
+        "name": "Outcome estimator numerical qualification",
+        "run_attempt": 1,
+        "status": "completed"
+      },
+      {
+        "conclusion": "success",
+        "event": "push",
+        "head_sha": "cf9703abddb9c5a6fecf27e4d0d41f586b58de46",
+        "id": 50277403857,
+        "name": "Foundation and gap analysis contracts",
+        "run_attempt": 1,
+        "status": "completed"
+      }
+    ],
+    "job_rollup": {
+      "SUCCESS": 18,
+      "SKIPPED": 12
+    }
+  },
+  "baseline": {
+    "main_revision": "a20c7cdd39c154da32a0b79d31ebf9937f4f0a78",
+    "processed_paths": 38,
+    "exact_git_matches": 0,
+    "report_sha256": "1ad086c766b8eb96c4d4093461ad873edd43b869ff3bb07e8010575de5948e43",
+    "corrected_line_states_unchanged": true,
+    "source_git_diff_empty": true,
+    "lcov_digest_unchanged": true
+  },
+  "receiving_push": {
+    "url": "https://github.com/edithatogo/digitalequity/actions/runs/50421821915",
+    "revision": "de285f668205f41033173e531672ba2e865532c0",
+    "attempt": 1,
+    "result": "success",
+    "jobs": {
+      "coverage": 155573752338,
+      "codecov": 155574396651
+    },
+    "uploader": "Codecov CLI v11.3.2 on GitHub Actions",
+    "artifact": {
+      "name": "rust-lcov-50421821915-1",
+      "id": 17281654654,
+      "size_in_bytes": 99887,
+      "digest": "sha256:00d5e9d4cc3b611e9ddcff1891a8e81542c196e83936ade7cc4f57f12d4baf82"
+    },
+    "commit_report": "https://api.codecov.io/api/v2/github/edithatogo/repos/digitalequity/commits/de285f668205f41033173e531672ba2e865532c0/",
+    "rust_report": "https://api.codecov.io/api/v2/github/edithatogo/repos/digitalequity/report/?sha=de285f668205f41033173e531672ba2e865532c0&flag=rust",
+    "patch_status": "success",
+    "project_status_inferred": false
+  },
+  "matched": {
+    "artifact_sha256": "00d5e9d4cc3b611e9ddcff1891a8e81542c196e83936ade7cc4f57f12d4baf82",
+    "commit_report_sha256": "14bd67658b4805c1fb725c2419fea1543dc8c241d1d00add03d3969435658461",
+    "files": 38,
+    "hits": 9062,
+    "lcov_sha256": "34ec7dba31f371263517326b19a26024afcfcf7d541b34aca042a45fef0826d7",
+    "lines": 28227,
+    "measured_sources_sha256": "688f4cda7284b092ce6e8e155c696d0c2bc1e8854990f42e01a9ec6308d01b56",
+    "misses": 19165,
+    "native_lf": 28759,
+    "native_lh": 9176,
+    "partials": 0,
+    "revision": "de285f668205f41033173e531672ba2e865532c0",
+    "rust_report_sha256": "3c70b8df190160bf733739cd8b078e4cb0e421b934f8a01b5d5ad5f87269c232",
+    "scope": "measured Rust paths and line states only",
+    "sessions": 1
+  },
+  "review": {
+    "revision": "f9e9b2907d7d1ddfc502c27f5b7bc47a3e2570a5",
+    "runtime": "CPython 3.15.1",
+    "tests_passed": 9,
+    "inputs": {
+      "tools/coverage_reconciliation.py": "aaf98e9417c49b5eb097d2111058b627978545c7a8102e9bb4ef6ca3b87f5c0c",
+      "tests/test_coverage_reconciliation.py": "545868ae85870ead90d5ac47a042464e8126ed3ca22d6988cbe24e34d7defd39"
+    },
+    "independent_review": "Replayed against the frozen GitHub artifact and public provider responses. Unfiltered report substitution failed under the independently frozen Rust report hash. Impossible LCOV summaries also failed.",
+    "limits": "src/lib.rs is unmeasured. LLVM LF and LH are separate counters. The receiving push predates this new shared Python producer. No schedule, project threshold, new producer or estate-wide claim."
+  }
+}

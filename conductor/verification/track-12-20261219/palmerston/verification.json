@@ -1,0 +1,236 @@
+{
+  "track": "TRACK-12-PR-2. Paired corridor-level reports only.",
+  "reviewed_commit": "13f422113353c8ba7dfccddfe1051ba5a73badd4",
+  "checked_utc": "2026-12-19T08:18:04.488766+00:00",
+  "input_sha256": {
+    "tools/jasper_palmerston.py": "ba00a403b45ed2950edd35e6358dae15246b80e88f79dc3d85cd37aae161c7df",
+    "tools/jasper_road_window.py": "e49a747bca7725e523ac0d2fac326295fce5804e867717ca0875e2a062223624",
+    "tools/fnq_traffic.py": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tests/test_jasper_palmerston.py": "8c88966c940efb6aec391962162080cfc3aeceedf745cc787008f51293a30c60",
+    "conductor/verification/track-12-20261219/palmerston/palmerston-lock.json": "ce7d3f8b31df39dff57f7c950b928c10818e7f70635a91f1fc308b437ed51f2a"
+  },
+  "inputs": "Use only the eleven exact files named in palmerston-lock.json under SRC, outside Git. Reported dates use Queensland civil time.",
+  "attribution": "© The State of Queensland and Queensland Reconstruction Authority under CC BY 4.0, subject to published exclusions. This review extracts facts from public State text. No images, branding or underlying vehicle observations are used.",
+  "checks": {
+    "offline_command": ".venv/bin/python -IB tools/jasper_palmerston.py --offline --source-root \"$SRC\"",
+    "unit_command": ".venv/bin/python -IB tests/test_jasper_palmerston.py",
+    "python": "3.15.1",
+    "negative_cases_macos": 33,
+    "negative_controls": "Omit, flip the first byte and substitute a symlink in turn for each of eleven inputs in a disposable directory. All returned exit 2 with the intended error and no stdout.",
+    "negative_receipt_sha256": "e1b6eec7713b068b468deea32eeb8e4887b77a62489a258a6fffa198380a97a6",
+    "lint": "ruff 0.17.4 check --no-cache tools/jasper_palmerston.py tests/test_jasper_palmerston.py passed",
+    "prior_platforms": {
+      "reviewed_commit": "0f1122eaa42317da7956b85137e3243a2c6e29b1",
+      "checked_utc": "2026-12-19T08:02:46.488762+00:00",
+      "macos_stdout_sha256": "6c8380851eade675dc7df45e6e6af0bfea68d4dd5d154521a8bd95ed45c27f35",
+      "linux_x86_64_stdout_sha256": "6c8380851eade675dc7df45e6e6af0bfea68d4dd5d154521a8bd95ed45c27f35",
+      "linux_replay": "Integrator replay via Apple Container and Rosetta, Ubuntu 26.04.",
+      "unit_cases_each": 5
+    },
+    "macos_stdout_sha256": "beb445319613060dd350a5fccfe0d874bd7ab485b3f378d97d7941cb36497dfa",
+    "unit_cases_macos": 6,
+    "prior_evidence": "The earlier Linux result covers the prior commit only. Input refusals are reused from that release because the source locks and the pre-parse validation code are unchanged. This cross-review replay covers the updated macOS selector and output."
+  },
+  "review": [
+    "Added failing cases first. The first full replay found unrelated QRA footer body fields. A new fixture reproduced this. Restrict the reader to the unique main element and reject duplicate fields there.",
+    "Follow-up negative checks exposed two insufficient phrase guards. Require the buried extent in context and the Palmerston subject for the February forecast. Expanded both regular expression flag aliases reported by Ruff.",
+    "The 9 February headline sounds retrospective. Its dated body forecasts reopening the following day. The 12 February QRA case confirms the event on 10 February, permits all traffic on one lane and identifies the solution as temporary.",
+    "Plan page 14 corroborates the 19 km closure, a permit-dependent alternative for some heavy traffic and the single-lane opening date. The case describes 16 km buried. The scopes need not coincide. Do not subtract or equate them.",
+    "QRA opens with a claim of less than five weeks after burial. Its starting date and relationship to the earlier closures are unresolved. The 8 January works start and 10 February temporary opening are 33 calendar days apart. That interval cannot be assigned to the burial clock. The two closure reports precede that opening by 50 and 38 calendar days. None measures or bounds uninterrupted closure. The May 2026 announcement supplies a reported function by date without dating first full service.",
+    "Cross-review added a regression for the ambiguous QRA clock and a modified timing phrase. The replay preserves every previous field while adding the construction gap and an explicitly unknown clock start.",
+    "Public accounts of this recovery come from the same program. They cannot be treated as independent provider logs. No chainage-to-population match, interruption duration, all-route failure, continuous travel recovery or exposure estimate follows.",
+    "Engineering review only. PR-2 and PR-3 remain open pending matched observations and time-specific population support."
+  ],
+  "result": {
+    "closed_publications": [
+      "2023-12-22",
+      "2024-01-03"
+    ],
+    "construction_start": "2024-01-08",
+    "construction_to_open_days": 33,
+    "corridor": "Palmerston Highway",
+    "evidence_groups": 1,
+    "forecast_publications": [
+      "2024-01-10",
+      "2024-01-20",
+      "2024-02-09"
+    ],
+    "incident": "ex-Tropical Cyclone Jasper",
+    "inventory_sha256": "ce7d3f8b31df39dff57f7c950b928c10818e7f70635a91f1fc308b437ed51f2a",
+    "observed_opening_report": "2024-02-12",
+    "publication_to_open_days": [
+      50,
+      38
+    ],
+    "route_function_report": "2026-05-27",
+    "sections_km": {
+      "described_as_buried": 16,
+      "reported_closed": 19
+    },
+    "temporary_limits": "Crawford’s Lookout to Junction Road",
+    "temporary_open": "2024-02-10",
+    "temporary_status": "Single lane open to all traffic including heavy vehicles",
+    "unresolved": {
+      "closure_onset": null,
+      "common_chainages": null,
+      "duration_hours": null,
+      "first_access": null,
+      "full_restoration_date": null,
+      "lost_person_hours": null,
+      "lost_vehicle_km": null,
+      "network_reliability": null,
+      "qra_five_week_clock_start": null,
+      "stable_event_id": null,
+      "uninterrupted_closure": null
+    }
+  },
+  "literature_review_only": {
+    "status": "Public context outside the executable lock. No raw text, maps or row-level observations retained in Git. No alternate licence inferred.",
+    "sources": [
+      {
+        "path": "geo.pdf",
+        "url": "https://geomechanics.org.au/papers/reconnaissance-report-on-geotechnical-damage-caused-by-tropical-cyclone-jasper-in-december-2023/?download=pdf",
+        "bytes": 10312065,
+        "sha256": "b1708e085250c8ae987ac3e177ad35b8f2676726ef0bbcd83335b6a68f58343a",
+        "role": "Sugawara, Lester and Sundaram, Australian Geomechanics 59(2), June 2024, doi:10.56295/AGJ5923. Queensland TMR authors. Article page numbers are 74 higher than PDF indexes starting at one."
+      },
+      {
+        "path": "terms.html",
+        "url": "https://geomechanics.org.au/australian-geomechanics-journal/editorial-policy/",
+        "bytes": 100091,
+        "sha256": "aac13d2680794a169b277222bbac9bb21e109dc91be4c98613433693a6a53e47",
+        "role": "AGJ authors retain copyright. Field report used for bibliographic and factual checks only."
+      },
+      {
+        "path": "pal9",
+        "url": "https://www.tmr.qld.gov.au/_/media/aboutus/newsmedia/2025/ms---cyclone-damaged-site-repaired-on-palmerston-highway.pdf?extension=pdf&hash=4CC785065495A31D115CE59412476985&rev=ebc4565534f344beae2768fd55476092&sc_lang=en&size=139737",
+        "bytes": 139737,
+        "sha256": "c008ec51ed623b1c7b13c1636be489b3592c723fddc3c81fcbfe576013d14e09",
+        "role": "Queensland TMR media statement, 17 December 2025. The TMR copyright page was visible via the public web index but HTTP 403 at the direct CLI request. This PDF is excluded from executable source admission."
+      },
+      {
+        "path": "detour.html",
+        "url": "https://www.qra.qld.gov.au/news-case-studies/case-studies/no-stone-or-boulder-left-unturned-clear-highway",
+        "bytes": 53871,
+        "sha256": "0898e429cdb5f729d90a4e4f098480f1e02c51436631659dd3343332f9bb9b29",
+        "role": "© The State of Queensland (Queensland Reconstruction Authority), 19 March 2024, CC BY 4.0 subject to exclusions. Case on the alternate Captain Cook Highway route."
+      }
+    ],
+    "rulings": [
+      "Field report p. 85 dates the first reported failure to 16 December 2023. It links a road closure to risk of falling debris and describes another failure nearby. This does not time the start of the entire 19 km closure or confirm the same limits.",
+      "The field report p. 92 still describes Palmerston recovery as ongoing at writing. Its June publication cannot override the dated QRA account of temporary reopening. The TMR December 2025 bulletin distinguishes two lanes at reduced speed at one site from pending work at another. Neither is proof of complete corridor recovery.",
+      "Captain Cook Highway pp. 81 and 83 give 17 December to 20 January, a gap of 34 calendar days. The Douglas Shire meeting attachment on PDF page 30 reports 38 days. The start clock, limits and access classes are unresolved. Do not overwrite either source or turn the first damage, inspection or cyclone date into onset.",
+      "The QRA detour via Mareeba and Mount Molloy requires time-specific support. Field report p. 86 records Mossman Mount Molloy closure on 15 December and restricted access on 21 December. A named bypass cannot be assumed open for the whole disruption.",
+      "Different accesses also appear on Gillies Range Road p. 84, closed 16 December and publicly reopened 18 December, and Shiptons Flat Road pp. 88–89, closed 15 December and reopened 1 January with lane and load restrictions. These dates are local reports, with no exact shared service clock or independent event assignments."
+    ],
+    "council_comparator": "https://douglas.qld.gov.au/download/council_meetings/meeting_agendas/6.9-Local-Disaster-Management-Plan.pdf#page=30",
+    "council_limit": "Web-indexed text only. The direct request returned HTTP 403. No byte lock or admission.",
+    "tmr_terms": "https://www.tmr.qld.gov.au/Help/Copyright"
+  },
+  "passage_checks": {
+    "method": "Independent readers of the same PDF. Poppler pdftotext 26.12.0 -raw and MuPDF mutool 1.24.9 draw -F txt. For geoN use page N of geo.pdf. For qra14 use page 14 of pal4. For pal9 use the entire document. Join whitespace-separated tokens with one space, slice by zero-based Unicode character offset and count, then hash UTF-8. Poppler reported font weight warnings. Whole AGJ pages sometimes differ because adjacent words are concatenated. Only the listed passages matched exactly and uniquely in both readers.",
+    "passages": {
+      "geo7": [
+        {
+          "offset": 586,
+          "characters": 52,
+          "mu_offset": 596,
+          "sha256": "ac60aab93953ead02a5e917dd4ca12331d012bea49189ee2a8ba36a14ef5c54f"
+        }
+      ],
+      "geo9": [
+        {
+          "offset": 1014,
+          "characters": 39,
+          "mu_offset": 1031,
+          "sha256": "077a78a86717ef66982cd694098b3c1c0c646ea6a1edbb48517cfbbc5a5234fa"
+        }
+      ],
+      "geo10": [
+        {
+          "offset": 1931,
+          "characters": 39,
+          "mu_offset": 1959,
+          "sha256": "71ecf4f3bb8335a3d9e30896ee37e10983f9febdac1d9725493cdf30e265c5ae"
+        },
+        {
+          "offset": 2385,
+          "characters": 71,
+          "mu_offset": 2425,
+          "sha256": "68725a56050fabb75f1f0534689fbcf23b68cdd989083ff7e81a8834d64dfa0e"
+        }
+      ],
+      "geo11": [
+        {
+          "offset": 847,
+          "characters": 124,
+          "mu_offset": 847,
+          "sha256": "0143041881a3fcf60850d72d62c10b736872221977a6d5afcaa036738ae83ff1"
+        },
+        {
+          "offset": 1222,
+          "characters": 63,
+          "mu_offset": 1222,
+          "sha256": "738b02bd187ee92e8b75804beaa732c52c0efc72caa883d70652b71520237c11"
+        }
+      ],
+      "geo12": [
+        {
+          "offset": 1217,
+          "characters": 60,
+          "mu_offset": 1226,
+          "sha256": "425a9ddf86a940b022e45e33b5d1d6fd798b33019df11152aebbc5c319c9a318"
+        },
+        {
+          "offset": 1460,
+          "characters": 74,
+          "mu_offset": 1469,
+          "sha256": "544c10f77ecd38a2096e8e27bcb9d264df81bd31db81c441d9eb30ac09fa161f"
+        }
+      ],
+      "geo14": [
+        {
+          "offset": 1633,
+          "characters": 49,
+          "mu_offset": 1633,
+          "sha256": "ac0d59827c46d64159d951a6c03e60ad02b75751f8674480f0fa45a651200b4b"
+        }
+      ],
+      "geo15": [
+        {
+          "offset": 541,
+          "characters": 103,
+          "mu_offset": 544,
+          "sha256": "1f34b5934ae18349f39e30fc6a0ee6b78589dec720c4318d73900bf2a326c470"
+        }
+      ],
+      "geo18": [
+        {
+          "offset": 2253,
+          "characters": 55,
+          "mu_offset": 2286,
+          "sha256": "d712713ec5096c7cb1e9664fcb49e7f3ca7e72275a8e0d2c32b176306e6ee0b4"
+        }
+      ],
+      "qra14": [
+        {
+          "offset": 0,
+          "characters": 2258,
+          "mu_offset": 0,
+          "sha256": "1f8805dca1453d13e204d50569444f3d1672625635958d9628b5dc391db1978b"
+        }
+      ],
+      "pal9": [
+        {
+          "offset": 0,
+          "characters": 3365,
+          "mu_offset": 0,
+          "sha256": "59bc000a6262ed564d4220471d27c251f43eb13754685412252de50460e0b4e9"
+        }
+      ]
+    }
+  }
+}

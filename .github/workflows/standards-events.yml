@@ -3,7 +3,7 @@ name: Maintenance events
 on:
   issues:
     types: [opened, edited, reopened]
-  workflow_run: # Wakeup only. No upstream artifacts, logs or consumer checkout.
+  workflow_run:  # zizmor: ignore[dangerous-triggers] Reviewed pinned producer only; no triggering-run code execution, artifacts or logs; exact public main-run identity; startup writer disabled.
     workflows: ["Foundation and gap analysis contracts", "Outcome estimator numerical qualification"]
     types: [completed]
     branches: [main]
@@ -30,17 +30,31 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Add missing taxonomy labels to the triggering issue only
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE: ${{ github.event.issue.number }}
         run: |
           set -euo pipefail
+          umask 077
           [[ "$ISSUE" =~ ^[1-9][0-9]*$ ]]
-          python3 -B scripts/issue_label_triage.py --repo "$GITHUB_REPOSITORY" --issue "$ISSUE" --apply \
-            --json-out "$RUNNER_TEMP/labels.json" --markdown-out "$RUNNER_TEMP/labels.md"
+          python -B scripts/maintenance_event_receipt.py --job label --pin cde1264b18dcac210b2325ede9e5531349e01285 \
+            --output "$RUNNER_TEMP/maintenance-event-label.json"
+      - name: Retain bounded label evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintenance-event-label-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/maintenance-event-label.json
+          retention-days: 14
+          if-no-files-found: error
 
   observe-startup:
     if: >-
@@ -59,14 +73,31 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Observe the exact reviewed workflow and native attempt
         env:
           GH_TOKEN: ${{ github.token }}
           TARGET_RUN_ID: ${{ github.event.workflow_run.id }}
           TARGET_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
-        run: python3 -B scripts/maintenance_startup.py
+        run: |
+          set -euo pipefail
+          umask 077
+          python -B scripts/maintenance_event_receipt.py --job observe-startup --pin cde1264b18dcac210b2325ede9e5531349e01285 \
+            --output "$RUNNER_TEMP/maintenance-event-observe-startup.json"
+      - name: Retain bounded startup observation
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintenance-event-observe-startup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/maintenance-event-observe-startup.json
+          retention-days: 14
+          if-no-files-found: error
 
   startup:
     if: >-
@@ -86,12 +117,29 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Revalidate the current workflow and enforce one startup retry
         env:
           GH_TOKEN: ${{ github.token }}
           RETRY_ENABLED: ${{ vars.MAINTENANCE_CI_RETRY_ENABLED }}
           TARGET_RUN_ID: ${{ github.event.workflow_run.id }}
           TARGET_WORKFLOW_ID: ${{ github.event.workflow_run.workflow_id }}
-        run: python3 -B scripts/maintenance_startup.py
+        run: |
+          set -euo pipefail
+          umask 077
+          python -B scripts/maintenance_event_receipt.py --job startup --pin cde1264b18dcac210b2325ede9e5531349e01285 \
+            --output "$RUNNER_TEMP/maintenance-event-startup.json"
+      - name: Retain bounded startup retry evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: maintenance-event-startup-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/maintenance-event-startup.json
+          retention-days: 14
+          if-no-files-found: error

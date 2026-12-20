@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "producer_repository": "edithatogo/repository-standards",
+  "candidate_revision": "7a18d39cfc17e1eefe1ef401dd86ba6905166bcf",
+  "tested_local_revision": "5bd75dad7c951db14ab854593e195d99a169792a",
+  "source_tree": "0e7c5f198e1ab3e96d7756bde40117d5e848acce",
+  "reconciled_main": "21c97b2d69c622dde35599423f75c673e9c6e96d",
+  "original_candidate": "53992160d3259a39c793f26a0e6c3deee51fe632",
+  "source_clean_after": true,
+  "python_version": "3.15.1",
+  "gitleaks_version": "8.30.1",
+  "secrets_regression": {
+    "cases": 96,
+    "passed": 92,
+    "skipped": 4,
+    "failures": 0,
+    "errors": 0,
+    "exit_code": 0,
+    "duration_seconds": 217.133,
+    "skipped_reason": "Exact Align, CTW, OSF and rare-venomics source canaries were not requested; their synthetic controls executed.",
+    "log_filename": "secrets-main-reconciliation.log",
+    "log_sha256": "b8570b7d413a2fb21c87f53baac6ca210c4c465b04c4e78b892fa922dbbe41dc"
+  },
+  "preflight": {
+    "status": "pass",
+    "duration_seconds": 37.2575,
+    "categories_passed": 5,
+    "isolated_modules_passed": 5,
+    "integrity_checks_passed": 17,
+    "receipt_filename": "producer-preflight-main-reconciliation.json",
+    "receipt_sha256": "2c796566186c14cf9aafa549b4ba7ab62cf0c5f567fb0a49aa0e80c61a1f85f7"
+  },
+  "native_source_canary": {
+    "base_revision": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+    "consumer_receiving_claimed": false,
+    "detected_finding_count": 4,
+    "finding_count": 0,
+    "original_runtime_log_reproduced": false,
+    "repository": "edithatogo/digitalequity",
+    "reviewed_nonsecret_count": 4,
+    "runtime_requalified": false,
+    "scope": "isolated_native_merge_of_pinned_source_and_base",
+    "source_revision": "742bfb5381011ccde018887455d9490dfbdbe786",
+    "tested_merge": "e044481988708a341b7a2f2bdb6e6c14777a9f66"
+  },
+  "source_files_content_id": {
+    "scripts/secrets_scan.py": "sha256:67f84555823480d5b4aa20f33504bd55a707488d8b335786f7259fab030da207",
+    "privacy/reviewed-findings.json": "sha256:65c968b51a7137c430b1efda0f6caf043947527646933080d0de54620fbb3b4e",
+    "privacy/reviewed-merge-copies.json": "sha256:1e6576c4e0f455376c8f3bda27a2178bef01fd9befcef6b51082d246b56b52cc",
+    "tests/test_secrets_digitalequity_review.py": "sha256:5540ed7e9e3156251ba39a53a3b4038e920107be26a92a7d814c38ca08560909",
+    "tests/test_secrets_merge_copies.py": "sha256:8e2341aa703683cb61c1c34e0c8e75e92add02bbe2c4c56930e82bf05435ad36",
+    "tests/test_secrets_scan.py": "sha256:194ec930df652e030027e5ab5f3731b85bebacaeeba28bcdd2c8c2456a11bf5d",
+    "tests/test_secrets_rare_venomics_routing_review.py": "sha256:45f63d7465c091db7e1fb1c5372e011d756d0b9d43e0b60c0bbdd92da4b5b7c1"
+  },
+  "producer_received_on_main": false,
+  "consumer_receiving_qualified": false,
+  "historical_runtime_log_reproduced": false,
+  "native_runtime_requalified": false,
+  "scientific_acceptance": false,
+  "publication_authorised": false,
+  "retained_original_receipt": {
+    "filename": "producer-main-reconciliation-qualification.json",
+    "content_id": "sha256:b5265218f25660f236f65e5d851af6a8ba89eb2bcb0de33039bff53b36db9eb1",
+    "serialization": "JSON indent=2, ensure_ascii=True, preserved key order, one trailing LF",
+    "projection": "Only source_files_sha256 is renamed source_files_content_id and its digest values gain the explicit sha256: prefix. The original receipt remains unchanged outside Git."
+  }
+}

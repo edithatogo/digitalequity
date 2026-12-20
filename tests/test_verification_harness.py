@@ -4,11 +4,11 @@ import contextlib
 import hashlib
 import io
 import json
-from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from pathlib import Path
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,7 +135,7 @@ class VerificationHarnessTests(unittest.TestCase):
         for name in ("test_empty.py", "test_missing.py"):
             with self.subTest(name=name):
                 result = subprocess.run([sys.executable, "-I", "-B", "-c", verify.TEST_RUNNER,
-                                         str(self.root), name], capture_output=True)
+                                         str(self.root), name], capture_output=True, check=False)
                 self.assertNotEqual(result.returncode, 0)
 
     def test_skipped_or_expected_failure_test_cannot_pass(self):
@@ -148,7 +148,7 @@ class VerificationHarnessTests(unittest.TestCase):
                 f"    @{decoration}\n    def test_required(self):\n        {statement}\n")
             with self.subTest(decoration=decoration):
                 result = subprocess.run([sys.executable, "-I", "-B", "-c", verify.TEST_RUNNER,
-                                         str(self.root), "test_incomplete.py"], capture_output=True)
+                                         str(self.root), "test_incomplete.py"], capture_output=True, check=False)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertIn(b"did not execute every case", result.stderr)
 
@@ -157,6 +157,46 @@ class VerificationHarnessTests(unittest.TestCase):
         check = verify.plan(self.root, self.output, ("continuation",))[0]
         results, _, _ = self.run_checks([check], verify.run_command)
         self.assertEqual(results[0]["result"], "fail")
+
+    def test_public_support_uses_only_offline_fixtures_in_continuation(self):
+        names = ("audit_vintages", "mbsp_award_history", "mbsp_funding_audit", "gp_billing",
+                 "licensed_facilities", "ed_activity", "jasper_palmerston", "jasper_power",
+                 "priority_links")
+        checks = verify.plan(ROOT, self.output, ("continuation",))
+        for name in names:
+            with self.subTest(module=name):
+                filename = f"test_{name}.py"
+                matches = [c for c in checks if c.name == f"continuation/test_{name}"]
+                self.assertEqual(len(matches), 1)
+                case = matches[0]
+                self.assertTrue((ROOT / "tests" / filename).is_file())
+                self.assertEqual(case.inputs, (f"tests/{filename}",))
+                self.assertEqual(case.command[-1], filename)
+                self.assertEqual(case.dependencies, ("continuation/python-dependencies",)
+                                 if name == "gp_billing" else ())
+        self.assertFalse(any(arg.startswith(("--source", "--input", "--online"))
+                             for check in checks for arg in check.command))
+
+    def test_medallion_cli_requires_current_build_and_retained_receipt(self):
+        checks = verify.plan(ROOT, self.output, ("contracts",))
+        matching = [check for check in checks if check.name == "contracts/medallion-cli"]
+        self.assertEqual(len(matching), 1)
+        check = matching[0]
+        self.assertEqual(check.dependencies, ("contracts/rust-build", "contracts/python-dependencies"))
+        self.assertEqual(check.outputs, ("qualified-medallion-cli.json",))
+        self.assertEqual(dict(check.environment)["DHE_BINARY"], str(ROOT / "target/debug/dhe"))
+        self.assertIn(str(ROOT / "tools/check_medallion.py"), check.command)
+
+    def test_python_medallion_cli_requires_current_build_and_its_own_receipt(self):
+        checks = verify.plan(ROOT, self.output, ("contracts",))
+        matching = [check for check in checks if check.name == "contracts/python-medallion-cli"]
+        self.assertEqual(len(matching), 1)
+        check = matching[0]
+        self.assertEqual(check.dependencies, ("contracts/rust-build", "contracts/python-dependencies"))
+        self.assertEqual(check.outputs, ("qualified-python-medallion-cli.json",))
+        self.assertEqual(dict(check.environment)["DHE_BINARY"], str(ROOT / "target/debug/dhe"))
+        self.assertIn(str(ROOT / "tests/qualify_python_medallion.py"), check.command)
+        self.assertIn("--receipt", check.command)
 
     def test_profile_and_check_order_is_canonical(self):
         profiles = verify.selected_profiles(["automation", "contracts", "automation"])

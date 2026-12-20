@@ -1,0 +1,143 @@
+{
+  "assigned_site_periods": 0,
+  "calendar_convention": "First-service financial year as candidate cohort. Base g-a-1, earlier contrast g-a-2. Anticipation a in annual periods.",
+  "calendar_scope": "Only sites with a first-service upper bound.",
+  "causal_blockers": [
+    "operational_timing",
+    "comparison_support",
+    "independent_clusters",
+    "pre_intervention_outcomes",
+    "outcome_comparability",
+    "positivity",
+    "spillovers_and_reversals",
+    "reviewed_estimand",
+    "reviewed_design"
+  ],
+  "decision": "not_estimable",
+  "descriptive_pairs_only": {
+    "fnq": 24,
+    "national": 1317
+  },
+  "economic_blockers": [
+    "identified_effects",
+    "resource_quantities",
+    "unit_costs_and_price_year",
+    "perspective_and_horizon",
+    "discounting",
+    "outcome_utility_mapping",
+    "joint_uncertainty",
+    "reviewed_economic_protocol"
+  ],
+  "effect": null,
+  "eligible_control_areas": 0,
+  "fit_authorised": false,
+  "icer": null,
+  "inputs_sha256": {
+    "conductor/protocols/continuation-20261218-study-readiness.json": "9271707b6a92d197da7e648bb95c8fc4b3f1cb2234c9201023edb80f4964ae21",
+    "conductor/verification/continuation-20261218/description/health-irsd-overlap.json": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4",
+    "conductor/verification/continuation-20261218/readiness/execution.json": "932bc028df189d958e440c0a688ea8c9463136aaf93b3b9c2f724e156969d40d",
+    "conductor/verification/track-08-20261218/intervention-windows.json": "4b5288c90aa8c85f7009edde42f8727af3023c568d237241668adfe1da703a11"
+  },
+  "limits": [
+    "An upper bound alone cannot locate first service within a financial year.",
+    "No eligible control areas. Unresolved sites cannot establish untreated comparisons.",
+    "Latest SA3 outcome and IRSD pairs do not establish balanced longitudinal observations, independent clusters or exposure to a site.",
+    "Calendar sensitivity only. No assignment, protocol freeze, estimator run or economic valuation."
+  ],
+  "matched_sites": 17,
+  "no_usable_bound": 5,
+  "panels": {
+    "medicare": {
+      "anticipation_0": {
+        "assigned_cohort": null,
+        "candidate_base_by_onset": {},
+        "latest_panel_start_for_precontrast": "2016-17",
+        "latest_panel_start_for_production": "2015-16",
+        "possible_onset_years": [],
+        "with_base": [],
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [],
+        "with_production_pre_periods": []
+      },
+      "anticipation_1": {
+        "assigned_cohort": null,
+        "candidate_base_by_onset": {},
+        "latest_panel_start_for_precontrast": "2015-16",
+        "latest_panel_start_for_production": "2014-15",
+        "possible_onset_years": [],
+        "with_base": [],
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [],
+        "with_production_pre_periods": []
+      },
+      "years": [
+        "2023-24",
+        "2024-25"
+      ]
+    },
+    "pph": {
+      "anticipation_0": {
+        "assigned_cohort": null,
+        "candidate_base_by_onset": {
+          "2018-19": "2017-18"
+        },
+        "latest_panel_start_for_precontrast": "2016-17",
+        "latest_panel_start_for_production": "2015-16",
+        "possible_onset_years": [
+          "2017-18",
+          "2018-19"
+        ],
+        "with_base": [
+          "2018-19"
+        ],
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [
+          "2017-18",
+          "2018-19"
+        ],
+        "with_production_pre_periods": []
+      },
+      "anticipation_1": {
+        "assigned_cohort": null,
+        "candidate_base_by_onset": {},
+        "latest_panel_start_for_precontrast": "2015-16",
+        "latest_panel_start_for_production": "2014-15",
+        "possible_onset_years": [
+          "2017-18",
+          "2018-19"
+        ],
+        "with_base": [],
+        "with_earlier_precontrast": [],
+        "with_production_period_support": [],
+        "with_production_post_periods": [
+          "2017-18",
+          "2018-19"
+        ],
+        "with_production_pre_periods": []
+      },
+      "years": [
+        "2017-18",
+        "2018-19",
+        "2019-20",
+        "2020-21",
+        "2021-22",
+        "2022-23",
+        "2023-24"
+      ]
+    }
+  },
+  "precontrast_calendar_possible": false,
+  "production_calendar_possible": false,
+  "production_minimum_clean_pre": 3,
+  "production_minimum_post_including_cohort": 2,
+  "python": "3.15.1",
+  "qaly_gain": null,
+  "schema_version": "0.1.0-draft",
+  "study_id": "fnq-mobile-intervention-health-economics-v1",
+  "tool_sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4",
+  "upper_bound_only": 12,
+  "upper_exclusive": "2019-07-01"
+}

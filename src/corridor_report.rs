@@ -1,4 +1,5 @@
 //! Local aggregate reporting for exact, protocol-bound corridor producers.
+use crate::temporal;
 use crate::{
     connectivity_report::{cell, clean_text, csv_cell, source_licence_report},
     contracts,
@@ -683,7 +684,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         "corridor protocol bytes differ from receipt"
     );
     let protocol_id = text(&protocol, "protocol_id")?;
-    chrono::DateTime::parse_from_rfc3339(text(&protocol, "created_at")?)?;
+    temporal::Instant::parse(text(&protocol, "created_at")?)?;
     let scenarios = protocol["scenarios"]
         .as_array()
         .context("corridor protocol has no scenarios")?;

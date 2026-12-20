@@ -1,0 +1,46 @@
+{
+  "sources": {
+    "crosswalk.json": {
+      "bytes": 3941,
+      "requested_utc": "2026-12-19T05:05:53Z",
+      "sha256": "5cc913a183336bc3663b079b8749fdb9be6fda1b943cf37c87f85cbc69d3f212",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-management-key-corridor-monthly-performance-report-routes"
+    },
+    "metadata.csv": {
+      "bytes": 1133,
+      "requested_utc": "2026-12-19T05:04:29Z",
+      "sha256": "43ddd18d4e6936ddc3a8a60086b5275ccc27f3db31a120552f38d20e99e0b828",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-management-key-corridor-monthly-performance-report/attachments/traffic_management_key_corridor_monthly_performance_report_metadata_2024_03_14_csv"
+    },
+    "new-rows.csv": {
+      "bytes": 87187,
+      "requested_utc": "2026-12-19T05:04:50Z",
+      "sha256": "c12a7ed0b95c23a624568f2d11b454c0ffe6932fa8a57a1597c805f55967a158",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-management-key-corridor-monthly-performance-report/exports/csv?order_by=index&delimiter=%2C&with_bom=false"
+    },
+    "newer.json": {
+      "bytes": 6770,
+      "requested_utc": "2026-12-19T05:04:28Z",
+      "sha256": "be631da1c19a1ad040bc55b7f6f05fe4451e771a9b01e7db94939ce00f086c08",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-management-key-corridor-monthly-performance-report"
+    },
+    "old-rows.csv": {
+      "bytes": 75695,
+      "requested_utc": "2026-12-19T05:04:28Z",
+      "sha256": "dcdbdb7e4115a4e794dbeecd5aa2a0b7ab91b5e652228a13695a3e525e8bd6af",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-corridors-average-peak-travel-times/exports/csv?order_by=id&delimiter=%2C&with_bom=false"
+    },
+    "older.json": {
+      "bytes": 3401,
+      "requested_utc": "2026-12-19T05:04:27Z",
+      "sha256": "fe6c0a859bedfafd16c1ec21376e08c2fbd0dc7baca07198658a4c2954c93bc3",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-corridors-average-peak-travel-times"
+    },
+    "reference.csv": {
+      "bytes": 1970,
+      "requested_utc": "2026-12-19T05:05:57Z",
+      "sha256": "11b680a0d32ce3536a42d4622c1d23803b11a2e239a8f2b46c1dd98cb289d1df",
+      "url": "https://data.brisbane.qld.gov.au/api/explore/v2.1/catalog/datasets/traffic-management-key-corridor-monthly-performance-report-routes/exports/csv?order_by=site_id&delimiter=%2C&with_bom=false"
+    }
+  }
+}

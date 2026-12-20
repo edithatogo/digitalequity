@@ -1,0 +1,133 @@
+{
+  "schema_version": "track05-public-protocol-1",
+  "protocol_id": "track05-native-qualification-seed-v1",
+  "hash_algorithm": "dhe-typed-json-f64-v1",
+  "fixture_kind": "authored_synthetic_template",
+  "execution_claim": false,
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "source_acquisition": false,
+  "seed_provenance": {
+    "historical_authored_job_content_id": "sha256:8956a4de5aa176b6e3f0d0f8a61bcd3ee0cfacf10e0c4a31ec182b85974531a4",
+    "historical_authored_protocol_content_id": "sha256:33839b0a3c2762282eaa674f10df678fded1eb62fe927ae686f9772985dc7e3e",
+    "historical_qualification_transferred": false,
+    "derivation": "Retain the authored model/allocation policy and non-estimable endpoint alternatives; omit historical source inventories, producer paths, results and bound source/cohort hashes."
+  },
+  "indoor_contracts_template": {
+    "version": "0.1.0",
+    "network_scopes": [
+      {
+        "definition": {
+          "aggregation_rule": "not_assessed",
+          "members": [],
+          "retail_wholesale_eligibility": "unknown",
+          "scope_status": "not_assessed",
+          "scope_version": "indoor-pilot-unassessed-v1"
+        },
+        "network_scope_id": "indoor-scope:6b64ef7d3252cc3f2d2d9b1b970dfc9b87d0f943fa89688cae58db27ca40db9c"
+      }
+    ],
+    "scenarios": [
+      {
+        "definition": {
+          "assumptions": [
+            "Authored synthetic qualification; not empirical evidence."
+          ],
+          "attenuation_statistic": "P10_to_P90_model_nonexceedance_loss_not_a_confidence_interval",
+          "exposure_definition": null,
+          "feature_source_hashes": [],
+          "metric_definition_version": "indoor-entry-loss-support-v1",
+          "metric_kind": "attenuation_scenario",
+          "model_kind": "itu_p2109_entry_loss",
+          "model_parameters": {
+            "angle_basis": "stipulated_not_derived_from_terrain_or_serving_cell",
+            "building_height_usage": "source_context_only",
+            "exposure_predicate": null,
+            "facade_elevation_angle_degrees": 0,
+            "frequency_ghz": 0.7,
+            "material_basis": "explicit_uniform_envelope_scenario",
+            "material_class": "traditional",
+            "nonexceedance_probabilities": {
+              "lower": 0.1,
+              "upper": 0.9
+            },
+            "numerical_tolerance": {
+              "area_absolute_m2": 1e-06,
+              "area_relative": 1e-08,
+              "minimum_positive_area_drop_m2": 0,
+              "population_absolute_persons": 1e-06,
+              "population_relative": 1e-08
+            },
+            "parameter_version": "indoor-entry-loss-scenarios-v1",
+            "population_allocation": {
+              "cohort_receipt_sha256": "__SYNTHETIC_COHORT_RECEIPT_SHA256__",
+              "height_weighting": "none",
+              "incomplete_source_domain_policy": "retain_unallocated_population",
+              "method": "mb_uniform_area_to_footprint_union",
+              "overlap_policy": "native_union_preserve_all_source_ids",
+              "residential_assumption": "all_selected_footprints_assumed_residential_for_scenario",
+              "selection_receipt_sha256": "__P2_SELECTION_DOMAIN_SHA256__"
+            },
+            "reference": {
+              "coefficient_set": "itu-p2109-2-table1",
+              "edition": "2023-08",
+              "pdf_sha256": "2843570ac56c17eeda3b1db664683a8d8520cb6dbe6f3d657a70e61f36f09281",
+              "recommendation": "ITU-R P.2109-2"
+            },
+            "terrain_usage": "context_only"
+          },
+          "model_version": "itu-p2109-2-202308-project-scenarios-v1",
+          "network_scope_id": "indoor-scope:6b64ef7d3252cc3f2d2d9b1b970dfc9b87d0f943fa89688cae58db27ca40db9c",
+          "outdoor_evidence_kind": "none",
+          "period_end": "2026-12-16T00:00:00Z",
+          "period_start": "2026-12-15T00:00:00Z",
+          "scenario_id": "areal",
+          "weight_method": "mb_uniform_area_to_footprint_union"
+        },
+        "scenario_manifest_sha256": "__BOUND_SCENARIO_SHA256__:areal"
+      }
+    ],
+    "validation_receipts": []
+  },
+  "illustrative_endpoint_sensitivities": [
+    {
+      "assessment_status": "not_estimable",
+      "clinical_universality_claim": false,
+      "matched_sample_count": 0,
+      "maximum_rtt_ms": 150,
+      "minimum_upload_mbps": 3,
+      "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+      "scenario_id": "illustrative_3mbps_150ms"
+    },
+    {
+      "assessment_status": "not_estimable",
+      "clinical_universality_claim": false,
+      "matched_sample_count": 0,
+      "maximum_rtt_ms": 100,
+      "minimum_upload_mbps": 5,
+      "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+      "scenario_id": "illustrative_5mbps_100ms"
+    },
+    {
+      "assessment_status": "not_estimable",
+      "clinical_universality_claim": false,
+      "matched_sample_count": 0,
+      "maximum_rtt_ms": 50,
+      "minimum_upload_mbps": 10,
+      "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+      "scenario_id": "illustrative_10mbps_50ms"
+    }
+  ],
+  "claim_limits": [
+    "No measured or calibrated indoor viability score.",
+    "No numeric received power inferred from ordinal coverage.",
+    "No geographical ranking where material/frequency assumptions are identical.",
+    "No known serving transmitter, exact roof elevation, facade angle or line of sight inferred from terrain/height.",
+    "Entry-loss model quantiles are not confidence intervals or clinical performance thresholds.",
+    "Population allocations and assumed residential support are conditional estimates, not observed occupants."
+  ],
+  "native_context_dependencies": [],
+  "native_context_limits": [
+    "Authored synthetic cohort; no empirical health or rural inference."
+  ]
+}

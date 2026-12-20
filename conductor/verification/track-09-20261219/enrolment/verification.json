@@ -1,0 +1,79 @@
+{
+  "schema": "digitalequity.medicare-enrolment-review.v1",
+  "checked_utc": "2026-12-19T05:39:25.613620+00:00",
+  "implementation": "b40c5e40e0f6c45c47281cdbbe8087379f38b102",
+  "code_sha256": {
+    "tools/mbs_enrolment_support.py": "b9364d65f11d6529293be4b2df4a9d5bec0163dd22086b3298f9f618f8b8da88",
+    "tests/verify_mbs_enrolment.py": "66bdc3112fe7f46405e8d4df93000fc71a0ae09070ab00ef9f72df75ee0d15e9",
+    "tests/test_mbs_enrolment_support.py": "fc7a4c1abc1bee1bb7866380e78ea42c96a1059946bbca7caee1cc23ca29aa51",
+    "tools/mbs_modality_support.py": "1c3f95c5e4da62913ca08b470c3356fddffa44fc6dae81e0a10acb17ca852ad5",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/health_atlas_readiness.py": "bb6dc92b5ad30e7e68010959680f077db625a06535fbbfb5e10e9a98e8c10962",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "conductor/verification/track-09-20261219/mbs-modality/source-lock.json": "131ccc1e69772a88216f8cae448fb35704d2527e34da68538e647b6bb7d2f627",
+    "conductor/verification/track-09-20261219/enrolment/source-lock.json": "2610163aca9ac4370cd77551c5b2ef3b55ef4e73e221762860d682a8645e0e4b",
+    "conductor/verification/track-09-20261219/enrolment/comparison-lock.json": "c4fd27acbdf444f1ab91ab1a0954acf9a811e384144c766737ee5a3599ebde25"
+  },
+  "stage": "TRACK-09-PR-3",
+  "status": "verified_population_field_with_linkage_unresolved",
+  "public_inputs": {
+    "new_months": 12,
+    "earlier_june_controls": 2,
+    "annual_reports": 1,
+    "historical_method_notes": 1,
+    "retained_catalogues": 1,
+    "prior_service_report_sha256": "9598752b26a6937c01cc3ddb0ab0dfbea0ba2b7a75354ebc24d6298ecd112342"
+  },
+  "review": {
+    "candidate": "Use the published Total eligible persons row when checking State and month availability. Never infer it from card counts.",
+    "decision": "A row is available for each observed State and processing month. Its denominator compatibility remains unproven. One snapshot covers both items. A missing category or date must block replay.",
+    "annual": "Table 3 of the Services Australia 2025–26 report agrees with national persons and cards at the published precision in June 2024, 2025 and 2026. This comparison checks field meaning with the same publisher. It cannot establish State allocation.",
+    "historical": "The June 2021 reproduction of Services Australia notes uses the patient address at claim, processing month and enrolment at month end. It predates the retained flat files. A card can include multiple people and people can be listed more than once. Cross-State assignment and the 2026 item publication rules are not specified.",
+    "counterexample": "Subtracting people on multiple cards from card entries does not reproduce the field in any of the 96 State-months. It is ruled out as a reconstruction. No missing counts were recovered.",
+    "remaining": [
+      "allocation_basis",
+      "denominator",
+      "suppression"
+    ],
+    "links_are_keys_only": true,
+    "independent_population_source": false,
+    "population_rate": null,
+    "provider_geography": null,
+    "regional_estimate": null
+  },
+  "checks": {
+    "matching_state_months": 96,
+    "rounded_national_comparisons": 6,
+    "multiple_card_shortcut_disagreements": 96,
+    "release_specific_linkage": false,
+    "item_cells": 192,
+    "separate_sqlite_3_54_0_matched": 96,
+    "same_bytes_each_platform": true,
+    "fixtures_each_platform": 9,
+    "altered_inputs_rejected": 17,
+    "symlink_rejected": true,
+    "cli_refusals": [
+      "different item replay",
+      "different population replay",
+      "existing output"
+    ]
+  },
+  "toolchain": {
+    "python": "3.15.1",
+    "macos_arm64_poppler": "26.12.0",
+    "linux_x86_64_poppler": "26.01.0",
+    "ruff": "0.17.4"
+  },
+  "commands": [
+    ".venv/bin/python -B -m unittest discover -s tests -p test_mbs_enrolment_support.py",
+    ".venv/bin/python -IB tools/mbs_enrolment_support.py --offline --source-root $ENROLMENT --item-report $ITEM_REPORT --output $NEW_REPORT",
+    ".venv/bin/python -IB tests/verify_mbs_enrolment.py --source-root $ENROLMENT --report $NEW_REPORT"
+  ],
+  "local_files": "Use the external root with catalogue.json, enrolment-YYYY-MM.csv, annual-2025-26.pdf and uqsupport.raw. Keep the qualified item output and new report outside Git.",
+  "output_sha256": "aafa61f00a7f22855e7eafc5f1ab427257b599ce3488fb428a050cb9237ef30e",
+  "source_admitted": false,
+  "scientific_acceptance": false,
+  "release_authorised": false
+}

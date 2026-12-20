@@ -1,0 +1,119 @@
+{
+  "reviewed_date": "2026-12-19",
+  "base": "fcd3fe988cd5aa0b3033d50ad8fa3c7263064755",
+  "integration_base": "8d66ce839312b1c6f7ce8150e4b7230d2922ef21",
+  "producer": "3721c1809d832e05bf3eef9d36bcc07aed810a6f",
+  "scope": "Formatting applicability only. Each selection needs an unchanged historical record, an existing formatting diagnostic and a literal path and hash. Every link, spelling and other control remains in scope.",
+  "read_only_review_sha256": "61bdbfd6d042a2a9b156c08617788ae663a60be58058e973203f95e715f89dbf",
+  "reviewed_paths": 186,
+  "retained_unchanged": 78,
+  "retained_and_still_linted": [
+    "conductor/archive/track_06_inventory_verification_20261216/index.md",
+    "conductor/archive/track_06_inventory_verification_20261216/spec.md",
+    "conductor/archive/track_06_medicare_admission_20261216/index.md",
+    "conductor/archive/track_06_medicare_admission_20261216/plan.md",
+    "conductor/archive/track_06_medicare_admission_20261216/spec.md",
+    "conductor/archive/track_10_digital_health_description_20261218/index.md",
+    "conductor/archive/track_14_reproducible_research_20261218/index.md",
+    "docs/reviews/track-06-inventory-verification.md",
+    "docs/reviews/track-06-medicare.md",
+    "docs/reviews/xml-dependency-20261215.md"
+  ],
+  "format_only_exact_sha256": {
+    ".github/health-immutable-markdown.json": "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
+  },
+  "selected_files": 68,
+  "reasons": {
+    "approved_review": "Dated architecture assessment, unchanged from the reviewed Track 00 import d02cfe1. See conductor/architecture-approval.json and history/README.md. No assertion of byte equality with the pre-import bundle.",
+    "archived_records": "The parent metadata explicitly records archived status. Preserve the accepted scope, completion, review and follow-on record.",
+    "versioned_contract": "Versioned 0.1.0 contract package from an archived track. README defines the accepted physical or format boundary. Changes require an explicitly reviewed new edition.",
+    "archived_reviews": "Delivered review of archived work, including the dated XML correction. Preserve the original finding, implementation disposition and independent review record.",
+    "archived_completion": "Final completion record of a closed and archived track, delivered without later changes.",
+    "qualified_artifacts": "Exact file SHA-256 retained as part of a completed, archived qualification or design. Preserve that reviewed edition and issue new instructions separately.",
+    "public_mobile_space": "Published Space README. Exact Git blob and length at the immutable Hub revision in the publication receipt. Local record only, no live Hub query."
+  },
+  "selection": {
+    "approved_review": [
+      "conductor/architecture-review.md"
+    ],
+    "archived_records": [
+      "conductor/archive/track_00_foundation_20261214/index.md",
+      "conductor/archive/track_00_foundation_20261214/plan.md",
+      "conductor/archive/track_00_foundation_20261214/spec.md",
+      "conductor/archive/track_01_coverage_discrepancy_20261214/follow-ons.md",
+      "conductor/archive/track_01_coverage_discrepancy_20261214/index.md",
+      "conductor/archive/track_01_coverage_discrepancy_20261214/plan.md",
+      "conductor/archive/track_01_coverage_discrepancy_20261214/spec.md",
+      "conductor/archive/track_02_care_access_20261214/follow-ons.md",
+      "conductor/archive/track_02_care_access_20261214/index.md",
+      "conductor/archive/track_02_care_access_20261214/plan.md",
+      "conductor/archive/track_02_care_access_20261214/spec.md",
+      "conductor/archive/track_03_emergency_corridors_20261214/follow-ons.md",
+      "conductor/archive/track_03_emergency_corridors_20261214/index.md",
+      "conductor/archive/track_03_emergency_corridors_20261214/plan.md",
+      "conductor/archive/track_03_emergency_corridors_20261214/spec.md",
+      "conductor/archive/track_04_disaster_continuity_20261214/follow-ons.md",
+      "conductor/archive/track_04_disaster_continuity_20261214/index.md",
+      "conductor/archive/track_04_disaster_continuity_20261214/plan.md",
+      "conductor/archive/track_04_disaster_continuity_20261214/spec.md",
+      "conductor/archive/track_05_indoor_reception_20261214/follow-ons.md",
+      "conductor/archive/track_05_indoor_reception_20261214/index.md",
+      "conductor/archive/track_05_indoor_reception_20261214/plan.md",
+      "conductor/archive/track_05_indoor_reception_20261214/spec.md",
+      "conductor/archive/track_06_intervention_outcomes_20261214/follow-ons.md",
+      "conductor/archive/track_06_intervention_outcomes_20261214/index.md",
+      "conductor/archive/track_06_intervention_outcomes_20261214/plan.md",
+      "conductor/archive/track_06_intervention_outcomes_20261214/spec.md",
+      "conductor/archive/track_06_inventory_verification_20261216/plan.md",
+      "conductor/archive/track_06_source_extensions_20261216/index.md",
+      "conductor/archive/track_06_source_extensions_20261216/plan.md",
+      "conductor/archive/track_06_source_extensions_20261216/spec.md",
+      "conductor/archive/track_10_digital_health_description_20261218/plan.md",
+      "conductor/archive/track_10_digital_health_description_20261218/spec.md",
+      "conductor/archive/track_14_reproducible_research_20261218/plan.md",
+      "conductor/archive/track_14_reproducible_research_20261218/spec.md"
+    ],
+    "versioned_contract": [
+      "contracts/0.1.0/README.md",
+      "contracts/track-01/0.1.0/README.md",
+      "contracts/track-02/0.1.0/README.md",
+      "contracts/track-03/0.1.0/README.md",
+      "contracts/track-04/0.1.0/README.md",
+      "contracts/track-05/0.1.0/README.md",
+      "contracts/track-06/0.1.0/README.md"
+    ],
+    "archived_reviews": [
+      "docs/reviews/track-00-archive-review.md",
+      "docs/reviews/track-00.md",
+      "docs/reviews/track-01-archive-review.md",
+      "docs/reviews/track-01.md",
+      "docs/reviews/track-02-archive-review.md",
+      "docs/reviews/track-03-archive-review.md",
+      "docs/reviews/track-04-archive-review.md",
+      "docs/reviews/track-05-archive-review.md",
+      "docs/reviews/track-05-implementation-review.md",
+      "docs/reviews/track-06-archive-review.md",
+      "docs/reviews/track-06-source-categories.md",
+      "docs/reviews/track-06-sources-archive-review.md"
+    ],
+    "archived_completion": [
+      "docs/track-00-completion.md",
+      "docs/track-01-completion.md",
+      "docs/track-02-completion.md",
+      "docs/track-03-completion.md",
+      "docs/track-04-completion.md",
+      "docs/track-05-completion.md",
+      "docs/track-06-completion.md"
+    ],
+    "qualified_artifacts": [
+      "docs/indoor-validation-report.md",
+      "docs/mbsp-inventory.md",
+      "docs/medicare-outcomes.md",
+      "docs/outcomes-design.md",
+      "fixtures/corridor/README.md"
+    ],
+    "public_mobile_space": [
+      "tools/mobile-audit/README.md"
+    ]
+  }
+}

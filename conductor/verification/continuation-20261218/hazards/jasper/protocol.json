@@ -1,0 +1,29 @@
+{
+  "protocol_id": "track12-jasper-01",
+  "frozen_utc": "2026-12-18T12:51:25.529422+00:00",
+  "source_id": "DEA_WATER_LANDSAT",
+  "collection": "ga_ls_wo_3",
+  "selection_bbox_wgs84": [
+    145.65,
+    -17.05,
+    145.85,
+    -16.8
+  ],
+  "selection": "Cairns area rectangle including sea and inland terrain. Not an administrative boundary. Select native pixel centres inside half-open west and south inclusive bounds.",
+  "event_source": "https://www.bom.gov.au/climate/current/season/tropics/archive/202404.summary.shtml",
+  "event_rationale": "Bureau of Meteorology 2023–24 northern wet season review reports 13–18 December rainfall with Jasper. The period represents a regional hazard window. No local flood or road status is assigned.",
+  "timezone": "Australia/Brisbane",
+  "event_local_inclusive": [
+    "2023-12-13",
+    "2023-12-18"
+  ],
+  "comparison_local_inclusive": [
+    "2023-11-11",
+    "2023-11-16"
+  ],
+  "offset_days": 32,
+  "comparison_rationale": "Two nominal 16-day repeat cycles before the event. Comparison conditions are not assumed dry.",
+  "inclusion": "All final tier-one Landsat 8 or 9 water items in each time and bounding-box search. Pair by platform, path, row and local date 32 days apart. No cloud-based selection, substitution or pooling. Require unique pairs and report unpaired and excluded scenes.",
+  "support": "Match exact 30 m grid cells without resampling in a shared native CRS. Show missing and uncertain support separately for each date. Cross-classify wet and dry only where both observations are clear. Refuse fractions at zero common valid support.",
+  "limits": "Technical availability only. No land area, hazard attribution, population, outage, access or causal inference."
+}

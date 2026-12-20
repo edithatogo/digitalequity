@@ -1,0 +1,258 @@
+{
+  "schema": "1.0.0",
+  "track": "TRACK-08-PR-2",
+  "checked_utc": "2026-12-19T06:57:53.322399+00:00",
+  "scope": "Two of four early signal reports. Test location consistency using two preselected candidate IDs. No transmitter attribution, population linkage or service inference.",
+  "input_sha256": {
+    "tools/mbsp_parcel_review.py": "3229798e86d3cd594a107cf853239aac797e6fa512511256f9abf64eeb9cb092",
+    "tools/intervention_history.py": "8feaad763aba0a43d00d9e230e64e32f0d612c786f2ea3b23da0072f80ec176c",
+    "tools/acquire_mbsp_inventory.py": "4571860e553d67f53b09cbdab455d3597bea2203b7e5647430b0acc5ad0c86b4",
+    "tools/carrier_site_editions.py": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc",
+    "tools/verify_mbsp_inventory.py": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313",
+    "tools/coastal_support.py": "3a81c5cfd3e0441e54aa4017d3f28f4b79ca247bda74d9967a348458f4194954",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tests/test_mbsp_parcel_review.py": "c3fedd29d67f1b49544ac1bc845db5f98bd6675836d2ec00544250be57d826e7",
+    "conductor/verification/track-08-20261219/carrier-editions/sources.json": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+    "conductor/verification/track-08-20261219/parcels/source-lock.json": "4d621a939c22ec9de22f504a9f09541e0a0b18883de581a009a4a77083482fde",
+    "conductor/verification/track-08-20261219/commissioning/sources.json": "641c2eef4cbcf5741e4c6dbf54ee944bd071e659f2f70483383015f9ba55cc71",
+    "conductor/verification/track-08-20261219/commissioning/verification.json": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef",
+    "conductor/verification/track-08-20261219/reconciliation.json": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164",
+    "conductor/verification/track-08-20261219/carrier-editions/qualification.json": "35a5e3bc508e0dcf3831a0de22abd4bf0b478af87ed36a4bc8ff718e2744046d",
+    "conductor/verification/track-12-20261219/service-windows/source-lock.json": "d94123053b666cd1f53441fbbd1385fa6ba71a2f9cbe89445da2a183cbca41eb",
+    "requirements-hazards.txt": "32bb2eb0f0dfd8b7e588b9a496f737c5136f9bceab7ff694ec1a66f382ea0589"
+  },
+  "candidates": {
+    "Injinoo": {
+      "number_source": "OzTowers Round 2. Proximity only.",
+      "planning": "Council 27 March 2018, 5.3 pp. 5–6 gives Lot 114 SP273363. The 2020 resolution names Lot 114. New Mapoon 114 SP273365 tests the same number on a different plan.",
+      "RFNSA": "4876007"
+    },
+    "Wonga Beach": {
+      "number_source": "Douglas Shire application 108, physical p. 56, report dated 23 July 2018. Proposed only.",
+      "planning": "Physical p. 4 gives Lot 1 RP706308. The proposal and adjacent Lot 2 appear on the application plans. Public indexed text was available. The original PDF returned 403, so no approved drawing, source hash or as-built identity is asserted.",
+      "RFNSA": "4873021"
+    }
+  },
+  "excluded_context": [
+    {
+      "source": "Northern Peninsula Area Regional Council",
+      "locator": "21 January 2020, item 5.0, pp. 3–4, resolution 5.0 - 210120",
+      "url": "https://www.nparc.qld.gov.au/files/assets/public/v/1/our-council/documents/council-meetings/2020/npa_regional_council_meeting__minutes_of_concil_orindary_meeting_tuesday_21st_january_2020__injinoo_injinoo.pdf",
+      "bytes": 644796,
+      "sha256": "669385c5388fff120d22904a24fb054078d77d89acd46c8f8fc2ff52818a3f2c",
+      "accessed": "2026-12-19",
+      "review": "The minutes describe plans to start construction and an in-principle change to the foundation footprint for Lot 114. The initial account has no reliable start date. The lot number alone lacks the survey plan and funded ID.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Parole Board Queensland",
+      "locator": "24 June 2020 account of a September 2019 visit, Northern Peninsula Area passage",
+      "url": "https://pbq.qld.gov.au/visiting-with-community-justice-groups/",
+      "bytes": 92956,
+      "sha256": "f2541578f296e13a58e2219de5eb57ed3c4bd3191e669f35a49811865fd3a403",
+      "accessed": "2026-12-19",
+      "review": "Local reception at the Injinoo lookout. No measured footprint, site or first-use date. This does not establish the source of the earlier observation or prove lack of service elsewhere.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Parole Board Queensland",
+      "locator": "Annual report 2019–20, PDF page 21",
+      "url": "https://pbq.qld.gov.au/wp-content/uploads/2020/10/Parole-Board-Queensland-Annual-Report-2019%E2%80%9320.pdf",
+      "bytes": 739133,
+      "sha256": "548b0244ebb46e9b3141f26a1676f771375685a9ff463bd930e393626f7ac992",
+      "accessed": "2026-12-19",
+      "review": "Same lookout account. Count once. Only the public communications context was considered.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "OzTowers",
+      "locator": "Round 2, Injinoo row and caveat after table, accessed 19 December 2026",
+      "url": "https://oztowers.com.au/BlackSpot/Round2",
+      "bytes": 67871,
+      "sha256": "733079a9247d3ec99493576c135bc22291443aab6fb90fcc90cf1c78320bc08e",
+      "accessed": "2026-12-19",
+      "review": "The site number is a proximity suggestion. Use as a candidate for the separate annual lookup only.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Australian Government",
+      "locator": "Disclosure log for 2021–22, entry dated 12 May 2022",
+      "url": "https://www.infrastructure.gov.au/about-us/freedom-information/freedom-information-disclosure-log/freedom-information-disclosure-log-2021-22",
+      "bytes": 694362,
+      "sha256": "0b51fee24522f54c0d2a4bababfc7c9393670b7634e320b07566f5090f9cae06",
+      "accessed": "2026-12-19",
+      "review": "The linked FOI 22-183 title identifies the Killcare tower. Exclude from direct regional evidence. No claim of a complete reading of scanned pages.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Northern Peninsula Area Regional Council",
+      "locator": "Communications page, undated service description",
+      "url": "https://www.nparc.qld.gov.au/Our-services/Communication-and-media",
+      "bytes": 93609,
+      "sha256": "1ff76d3a1a200d3644ef46f6dac100c648ac181735e905e9741697b4c9e31563",
+      "accessed": "2026-12-19",
+      "review": "A general statement about reception supplies no historical start date.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Newsport",
+      "locator": "June 2024 Wonga Beach maintenance coverage",
+      "url": "https://archive.newsport.com.au/2024/june/telstra-moves-to-spruce-up-wonga-beach-site-after-backlash-from-local-residents/",
+      "bytes": 22625,
+      "sha256": "a66ec7939bd5f488da517e9bead1a1099265993050927217520fcbd4d453588b",
+      "accessed": "2026-12-19",
+      "review": "An infrastructure property is insufficient to link the funded asset.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Newsport",
+      "locator": "June 2016 funding priority report",
+      "url": "https://archive.newsport.com.au/2016/june/election-result-holds-key-to-mobile-phone-coverage/",
+      "bytes": 24786,
+      "sha256": "4cd8fd8ba28569994ae7f6fbc6c795bbd983c2e6c7565009761a5fc5504df416",
+      "accessed": "2026-12-19",
+      "review": "Priority areas only. No operational status or first use.",
+      "analysis_admitted": false
+    },
+    {
+      "source": "Mapping the Digital Gap",
+      "locator": "2023 Wujal Wujal community update, physical pages 13 and 55",
+      "url": "https://www.admscentre.org.au/files/mtdg/Wujal%20Wujal%20Community%20Update%20Report%202023.pdf",
+      "bytes": 5810378,
+      "sha256": "fb339bec8fa39f5d0a5aa1cf7239f994f334f4d6d82763e39545a9f909b3cf0d",
+      "accessed": "2026-12-19",
+      "review": "Describes Ayton and school equipment separately several years later. Same report as the prior service review. No resolution of the negative observation.",
+      "analysis_admitted": false
+    }
+  ],
+  "rights": "Planning and narrative sources supply review leads only. No redistribution, no raw text or owner records. State parcel licence in source lock. Commonwealth and ACCC reuse decisions remain those of the original qualifications.",
+  "method": [
+    "Use the 258-state selection behind the 31 regional rows. Check four historical parcel histories using counts, IDs and full polygons. Test full calendar windows for planning, the June 2019 observation, the later resolution where applicable and completion. Edit times are separate from registration or service dates.",
+    "Project GDA94 boundaries to MGA94 zones 54 or 55. Test WGS84 positions with the inverse EPSG operations 1150 and 9688, using offline pyproj. Both list 3 m accuracy. This is not a maximum error bound. The four half-unit perturbations at five decimal places are sensitivity tests only.",
+    "Re-read the 18 annual ACCC site files with the existing release checks. Require carrier, number, funding round, correct year and at least one technology. Check singleton numeric matches among all Queensland projects and carrier locations. Use the 31 January inventory date. Never infer service from the June 2020 funding field."
+  ],
+  "checks": {
+    "command": "PROJ_NETWORK=OFF \"$PY\" -IB tools/mbsp_parcel_review.py --offline --source-root \"$INPUTS\" --carrier-root \"$CARRIER\"",
+    "python": "3.15.1",
+    "pyproj": "3.8.0",
+    "platforms": [
+      "macOS",
+      "Linux x86_64"
+    ],
+    "tests_per_platform": 9,
+    "macos_sha256": "4773634933f03d52b5c5be3dfb9be91b573de9e51834d901db189c3796131800",
+    "linux_sha256": "4773634933f03d52b5c5be3dfb9be91b573de9e51834d901db189c3796131800",
+    "refusals_per_platform": 49,
+    "challenges": "Flip one byte and omit each of 14 state files and nine MBSP files in separate runs. Also link the state layer and test an empty and a linked carrier directory. Every run exited 2 with empty stdout.",
+    "alternate": "Separate macOS implementation used EPSG pipeline inversion, angular winding, projected complex distances and a direct CSV lookup. All 2,580 centre tests, 40 corners and 18 year-by-candidate checks agreed. It shares the original data and PROJ library.",
+    "state_projects": 258,
+    "year_errors_excluded": "20 out-of-year Telstra records in 2021",
+    "receipt_sha256": "3f28fc3c04f634c193afa1579e5685926c854e019c75debd501c16081b5fee3e"
+  },
+  "results": {
+    "Injinoo": {
+      "inventory": {
+        "first_service": null,
+        "five_decimal_places": [],
+        "four_decimal_places": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "inventory_years": [
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "observation_attributed": false
+      },
+      "grid_epsg": 28354,
+      "all_revisions": [
+        1,
+        1
+      ],
+      "selected_revisions": [
+        1,
+        1
+      ],
+      "proposed_site_compatible": {
+        "1150": true,
+        "9688": false
+      },
+      "positive_corners_of_four": {
+        "1150": 3,
+        "9688": 0
+      },
+      "alternative_positive_points": 0
+    },
+    "Wonga Beach": {
+      "inventory": {
+        "first_service": null,
+        "five_decimal_places": [
+          2020,
+          2022,
+          2024,
+          2025,
+          2026
+        ],
+        "four_decimal_places": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "inventory_years": [
+          2020,
+          2021,
+          2022,
+          2023,
+          2024,
+          2025,
+          2026
+        ],
+        "observation_attributed": false
+      },
+      "grid_epsg": 28355,
+      "all_revisions": [
+        10,
+        9
+      ],
+      "selected_revisions": [
+        2,
+        1
+      ],
+      "proposed_site_compatible": {
+        "1150": true,
+        "9688": true
+      },
+      "positive_corners_of_four": {
+        "1150": 4,
+        "9688": 4
+      },
+      "alternative_positive_points": 0
+    }
+  },
+  "review_fixes": [
+    "Use the full Queensland source count for uniqueness. The execution count of 31 refers to a regional selection.",
+    "Use each parcel's own grid zone. Bind both inverse operations rather than accepting the installed default.",
+    "Preserve the wrong-plan and adjacent-lot comparisons, the coarser precision result and all prior timing conflicts.",
+    "Treat the two accounts of reception as one visit. The initial council text does not date the actual start of construction."
+  ],
+  "independent_first_service_evidence": false,
+  "observations_changed": 0,
+  "new_controls": 0,
+  "first_service": null,
+  "authorises_release": false,
+  "scientific_acceptance": false
+}

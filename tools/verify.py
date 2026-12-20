@@ -1,4 +1,4 @@
-#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Run the explicit software checks locally and in CI, retaining failed evidence.
 
 Provision dependencies before invoking this command. It never downloads them.
@@ -10,12 +10,9 @@ Binary packaging also remains a separate post-validation operation.
 from __future__ import annotations
 
 import argparse
-from dataclasses import dataclass
-from datetime import datetime, timezone
 import hashlib
 import json
 import os
-from pathlib import Path
 import platform
 import re
 import selectors
@@ -26,7 +23,9 @@ import sys
 import tempfile
 import time
 import tomllib
-
+from dataclasses import dataclass
+from datetime import UTC, datetime
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ("contracts", "estimator", "continuation", "automation")
@@ -38,14 +37,33 @@ CONTRACT_TESTS = (
     "test_corridor_contracts.py", "test_disaster_contracts.py", "test_indoor_contracts.py",
     "test_indoor_report_oracles.py", "test_outcomes_contracts.py",
     "test_mbsp_inventory_acquisition.py", "test_mbsp_inventory_verification.py",
-    "test_medicare_source_extract.py", "test_workflow_contracts.py",
+    "test_medicare_source_extract.py", "test_workflow_contracts.py", "test_distribution.py",
+    "test_medallion_python.py",
 )
 CONTINUATION_TESTS = (
     "test_source_readiness.py", "test_health_atlas_readiness.py", "test_intervention_history.py",
     "test_health_descriptive.py", "test_regional_equity.py",
     "test_seifa_reconciliation.py", "test_national_geography.py", "test_adii_lga.py",
-    "test_track07_release.py", "test_mobile_audit.py", "test_audit_vintages.py",
-    "test_mobile_audit_support.py", "test_audit_route_inventory.py", "test_carrier_map_support.py",
+    "test_track07_release.py", "test_equity_join_audit.py", "test_publication_readiness.py",
+    "test_dea_water.py", "test_calibration_protocol.py", "test_calibration_holdout.py", "test_intervention_windows.py",
+    "test_operating_observations.py", "test_pph_feasibility.py",
+    "test_mobile_audit.py", "test_medicare_ucc.py",
+    "test_pharmacy_approvals.py", "test_gp_headcount_review.py", "test_mbsp_identity_review.py",
+    "test_carrier_site_editions.py", "test_carrier_map_support.py", "test_mbsp_parcel_review.py",
+    "test_mbs_modality_support.py", "test_mbs_enrolment_support.py",
+    "test_round_calendar_support.py", "test_commissioning_sensitivity.py",
+    "test_economic_support.py", "test_route_time_support.py",
+    "test_health_irsd_overlap.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_abs_telehealth.py",
+    "test_phidu_mortality.py", "test_aihw_mortality.py",
+    "test_workforce_verification.py", "test_school_primary_care.py", "test_study_calendar.py",
+    "test_jasper_water.py", "test_cairns_travel_sources.py", "test_public_area_snapshots.py",
+    "test_jasper_restoration.py", "test_jasper_support.py", "test_jasper_service_windows.py",
+    "test_jasper_gfm.py", "test_jasper_sensitivity.py", "test_jasper_stage.py", "test_coastal_support.py", "test_fnq_traffic.py",
+    "test_bitre_support.py", "test_mobile_pair_support.py",
+    "test_mobile_audit_support.py", "test_audit_route_inventory.py", "test_audit_vintages.py",
+    "test_mbsp_award_history.py", "test_mbsp_funding_audit.py", "test_gp_billing.py",
+    "test_licensed_facilities.py", "test_ed_activity.py", "test_jasper_palmerston.py",
+    "test_jasper_power.py", "test_priority_links.py", "test_continuation_registry.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
@@ -180,6 +198,8 @@ def plan(root: Path, output: Path, profiles: tuple[str, ...]) -> list[Check]:
 
     def locked_python(profile: str, requirements: str) -> Check:
         code = """import importlib.metadata, pathlib, re, sys
+if sys.version_info[:3] != (3, 15, 1):
+    raise SystemExit('Python 3.15.1 is required')
 count = 0
 for line in pathlib.Path(sys.argv[1]).read_text().splitlines():
     match = re.match(r'^([A-Za-z0-9_.-]+)==([^ \\\\]+)', line)
@@ -215,6 +235,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
         for name, args in (
             ("rust-format", ("fmt", "--all", "--", "--check")),
             ("rust-tests", ("test", "--locked", "--offline", "--lib")),
+            ("rust-publication", ("test", "--locked", "--offline", "--bin", "dhe", "publication_tests")),
             ("rust-clippy", ("clippy", "--locked", "--offline", "--all-targets", "--", "-D", "warnings")),
             ("rust-build", ("build", "--locked", "--offline")),
         ):
@@ -225,6 +246,8 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
             ("rust-parity", "tools/check_rust_contracts.py", (), ()),
             ("indoor-parity", "tools/check_indoor_contracts.py", ("--output", str(output / "qualified-indoor-contracts.json")), ("qualified-indoor-contracts.json",)),
             ("outcomes-parity", "tools/check_outcomes_contracts.py", ("--output", str(output / "qualified-outcomes-contracts.json")), ("qualified-outcomes-contracts.json",)),
+            ("medallion-cli", "tools/check_medallion.py", ("--output", str(output / "qualified-medallion-cli.json")), ("qualified-medallion-cli.json",)),
+            ("python-medallion-cli", "tests/qualify_python_medallion.py", ("--receipt", str(output / "qualified-python-medallion-cli.json")), ("qualified-python-medallion-cli.json",)),
         ):
             checks.append(Check(f"contracts/{name}", (*python, str(root / script), *extra),
                                 ("contracts/rust-build", "contracts/python-dependencies"), (script,), outputs,
@@ -239,12 +262,16 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
         checks.append(locked_python("continuation", "requirements-description.txt"))
         checks += [test("continuation", name, ("continuation/python-dependencies",) if name in
                         ("test_health_descriptive.py", "test_regional_equity.py", "test_seifa_reconciliation.py",
-                         "test_national_geography.py") else ()) for name in CONTINUATION_TESTS]
+                         "test_national_geography.py", "test_phidu_atlas.py", "test_rogs_gp.py", "test_gp_billing.py",
+                         "test_abs_telehealth.py", "test_workforce_verification.py", "test_pph_feasibility.py") else ()) for name in CONTINUATION_TESTS]
     if "automation" in profiles:
         checks += [Check("automation/source-contract", (*python, str(root / "tools/check_maintenance_contract.py"),
                          "--output", str(output / "maintenance-source-contract.json")),
                          inputs=("tools/check_maintenance_contract.py",), outputs=("maintenance-source-contract.json",)),
                    test("automation", "test_maintenance_contract.py"),
+                   test("automation", "test_operational_acceptance.py"),
+                   test("automation", "test_native_suite.py"),
+                   test("automation", "test_coverage_reconciliation.py"),
                    test("automation", "test_verification_harness.py")]
     return checks
 
@@ -343,7 +370,7 @@ def run_checks(root: Path, output: Path, checks: list[Check], runner=run_command
 
 
 def verify(root: Path, output: Path, profiles: tuple[str, ...]) -> dict:
-    started = datetime.now(timezone.utc).isoformat()
+    started = datetime.now(UTC).isoformat()
     before = after = None
     records, commands, artifacts = [], [], []
     try:

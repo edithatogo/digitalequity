@@ -1,0 +1,30 @@
+{
+  "candidate_id": "AIHW-PHE229-S6.3-20260618",
+  "assessed": "2026-12-20",
+  "assessment": "Engineering review of a captured published table, its definitions and publisher terms. Independent software verification is recorded separately; no scientific or publication acceptance is inferred.",
+  "scope": "Published Australian potentially avoidable mortality by sex and registration year, 1997 through 2024, from Table S6.3 of the 18 June 2026 Deaths in Australia supplementary workbook.",
+  "gates": {
+    "analytical_rights": {"status": "passed", "evidence_ids": ["review", "definitions_terms"]},
+    "indicator_definition": {"status": "passed", "evidence_ids": ["review", "definitions"]},
+    "denominator": {"status": "passed", "evidence_ids": ["review", "definitions"]},
+    "reference_period": {"status": "passed", "evidence_ids": ["review", "metadata"]},
+    "native_geography": {"status": "passed", "evidence_ids": ["review"]},
+    "allocation_basis": {"status": "passed", "evidence_ids": ["review"]},
+    "suppression": {"status": "passed", "evidence_ids": ["review"]},
+    "rate_standardisation": {"status": "passed", "evidence_ids": ["review", "definitions"]}
+  },
+  "evidence": {
+    "provenance": "The captured public download listing identifies the exact PHE 229 workbook and release date, 18 June 2026. Contents B5:B7 and the S6.3 title agree. The workbook identifies the AIHW National Mortality Database, assembled from registry and coronial data with ABS cause coding. This is not a new independent ascertainment of deaths.",
+    "selection": "Table S6.3, rows 6 through 33, columns B:E, G:J and L:O. Each row has one registration year; the three published sex groups are Males, Females and Persons. Retain four measures per group: number, percentage, crude rate and directly age-standardised rate. Other causes, ranked lists, priority-population tables and local geography are outside this adapter.",
+    "indicator": "S6.3 note 4 refers to National Healthcare Agreement PI 16, METEOR 740864. The population is people aged under 75. The published classification includes the C91.0 acute lymphoid/lymphoblastic leukaemia exception restricted to ages 0 to 44. Read the aggregate; do not classify individual deaths or infer missing cause cells.",
+    "denominators": "S6.3 note 5 defines percentage as a share of all deaths of people aged under 75, not a share of potentially avoidable deaths. Note 6 uses annual 30 June estimated resident population for crude rates, expressed per 100,000. The selected table does not supply population or all-death denominator counts. Do not recover them by dividing rounded values.",
+    "standardisation": "S6.3 note 6 explicitly uses direct standardisation to the Australian estimated resident population at 30 June 2001. These rates are not interchangeable with PHIDU's indirectly standardised LGA rates or five-year observation windows. No weighted average, rescaling, new denominator, confidence interval or regional aggregate is calculated.",
+    "time": "All 28 rows in this captured series use registration year. Notes 1 and 3 distinguish that axis from occurrence year and the ABS received/processed reference-year presentation used before the 2022 data release. Historical values in the current table can differ from earlier editions. No splicing or inferred event date is allowed.",
+    "revisions": "S6.3 note 1: 2021 and earlier use final cause data; 2022 uses revised data; 2023 and 2024 use preliminary data. Revised and preliminary values may change. Note 2 cautions comparisons involving those years. These rules belong to this edition; PHIDU's separate captured release has different revision statuses.",
+    "geography": "This is the national Australia table. It contains no SA3, LGA, FNQ, provider or facility identifier. The reader does not allocate deaths to local areas or equate registration with provider/service location. The metadata's disaggregation possibilities do not create columns absent from S6.3.",
+    "disclosure": "All 336 selected S6.3 measure cells are numeric in the exact captured edition. Preserve the published values only. Any blank, formula, withholding marker or invalid numeric value in this selected rectangle is a refusal, not a zero or an imputation. S6.2 and S6.4 describe exclusions of small and sex-identifying cause groups; those tables are not imported. No residual or sex subtraction is performed.",
+    "rights": "The captured AIHW and METEOR copyright pages permit copying and adaptation under CC BY 4.0 with attribution, excluding marks, logos, third-party material and material with separate terms. No separate licence or restriction was found in workbook cell text. This review covers the selected published statistical cells and their methodological metadata, not excluded artwork or underlying unit records. Local research use is permitted with source attribution; downstream release requires its own review.",
+    "attribution": "Based on Australian Institute of Health and Welfare material: Deaths in Australia, supplementary Table S6.3, released 18 June 2026; AIHW National Mortality Database. Accessed 20 December 2026. Definitions: AIHW METEOR, National Healthcare Agreement PI 16, item 740864. No AIHW endorsement is implied.",
+    "limits": "National descriptive extraction only. No causal effect, intervention attribution, local panel, service capacity, clinical benefit or publication acceptance. Registered deaths, residence, service location and intervention timing remain different concepts. The lack of cell-level confidence intervals is not evidence of zero uncertainty. Final cause coding does not guarantee that historical population estimates or future editions can never change."
+  }
+}

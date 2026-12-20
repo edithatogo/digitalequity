@@ -1,0 +1,18 @@
+{
+  "prior_revision": "6a48e069ff09b6011cabe460ed0ffd876918c570",
+  "revision": "cde1264b18dcac210b2325ede9e5531349e01285",
+  "prior_tree": "4b8d65f87197bb269799821376d1eaf2521ccdc4",
+  "tree": "74ebd4fb1aec65d9e5b24fdad3cba79ba8e88392",
+  "reviewed_candidate_revision": "01bfbc018c893b84c68e8b6f37e1349d93bc40b5",
+  "reviewed_local_revision": "8a6bf9a7f12e857cc97a77a4c2c4ea6adfb121e6",
+  "changed_leaves": [
+    "docs/cumulative-maintenance.md",
+    "managed-files/maintenance/standards-automation.yml.in",
+    "profiles/cumulative-maintenance.json",
+    "scripts/maintenance_profile.py",
+    "tests/test_maintenance_profile.py"
+  ],
+  "bound_input_count": 39,
+  "unchanged_scanner_closure_count": 8,
+  "scope": "Exact adoption input and scanner-closure identity comparison; no broader native, scientific or hosted acceptance."
+}

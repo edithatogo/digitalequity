@@ -1,0 +1,240 @@
+{
+  "schema_version": "1.0.0",
+  "scope": "TRACK-08-PR-2, proposed lot consistency screen only. No owner, subscriber or address fields requested.",
+  "programme": {
+    "sha256": "d59a74d2e8e8528c0ee57850c365f2fe42f001124fc9fb9b9429628f87c79d47",
+    "directory": "fnq",
+    "features_sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+    "publisher": "The Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts (DITRDCSA)",
+    "url": "https://spatial.infrastructure.gov.au/server/rest/services/Mobile_Black_Spot_Program_Funded/MapServer/1/iteminfo?f=json",
+    "license": "CC-BY-4.0",
+    "attribution": "Existing complete Queensland inventory check. Record the local-use decision and require its verified files for replay.",
+    "redistribution": "not_assessed"
+  },
+  "sources": [
+    {
+      "id": "lots-desc",
+      "path": "lots-desc.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/info/iteminfo?f=json",
+      "bytes": 3477,
+      "sha256": "ab9e90c4793d9a071473a1edb7607addc94e4e1fbb989b531cce7c408dc72b94",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:44:43Z",
+      "native_support": "State terms and scope. Edit dates are not registration dates.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "lots-layer",
+      "path": "lots-layer.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30?f=json",
+      "bytes": 15470,
+      "sha256": "5382a448ecdaf19533dc81b8ea6bd45e5518a96b369e8e2490a9eab3caca5e9a",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:44:42Z",
+      "native_support": "Layer 30 All parcels. GDA94 source and time fields.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "parcount",
+      "path": "parcount.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?where=lotplan%20%3D%20%27114SP273363%27&returnCountOnly=true&f=json",
+      "bytes": 11,
+      "sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:45:09Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "parids",
+      "path": "parids.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?where=lotplan%20%3D%20%27114SP273363%27&returnIdsOnly=true&f=json",
+      "bytes": 54,
+      "sha256": "8060a76ee0e44c1ffe0944eeac2a21989e9e5419ccef5eca338f4c91bb7dbd77",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:45:09Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "parcells",
+      "path": "parcells.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?where=lotplan%20%3D%20%27114SP273363%27&outFields=objectid%2Clot%2Cplan%2Clotplan%2Clocality%2Cparcel_typ%2Ccover_typ%2Cacc_code%2Clot_area%2Cdate_st%2Cdate_end%2Cis_current&returnGeometry=true&outSR=4283&orderByFields=objectid&f=json",
+      "bytes": 1833,
+      "sha256": "d77759ae3bdfb3009b577ac9d860a6ccaf0493acd64471c9131f038d836bd8c3",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:45:10Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "npcount",
+      "path": "npcount.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?returnCountOnly=true&f=json&where=lotplan%20%3D%20%27114SP273365%27",
+      "bytes": 11,
+      "sha256": "6aea6dfe6561984cdc5c54ead84d47d2cf29e48253ae282aef237404adad4661",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:48:45Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "npids",
+      "path": "npids.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?returnIdsOnly=true&f=json&where=lotplan%20%3D%20%27114SP273365%27",
+      "bytes": 54,
+      "sha256": "43540eff72dda0abe038a28cca2b05c2f38eca99ebcc90c3becc988deb478f0c",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:48:45Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "npcells",
+      "path": "npcells.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?where=lotplan%20%3D%20%27114SP273365%27&outFields=objectid%2Clot%2Cplan%2Clotplan%2Clocality%2Cparcel_typ%2Ccover_typ%2Cacc_code%2Clot_area%2Cdate_st%2Cdate_end%2Cis_current&returnGeometry=true&outSR=4283&orderByFields=objectid&f=json",
+      "bytes": 1670,
+      "sha256": "9cd42433840ff98dda2cdb3defda28835e09c187c1a23bc1f08b21ea70868570",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:48:45Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "wpcount",
+      "path": "wpcount.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?returnCountOnly=true&f=json&where=lotplan%20%3D%20%271RP706308%27",
+      "bytes": 12,
+      "sha256": "4c9caa2c9fbb5e5f0099ac08ff7a74fd9c6711d307d1e88705cb791b157d3404",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:45:55Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "wpids",
+      "path": "wpids.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?returnIdsOnly=true&f=json&where=lotplan%20%3D%20%271RP706308%27",
+      "bytes": 136,
+      "sha256": "633e5ee64f858cad6492f9286697d73f446dc840378df5e087040600c92fbb01",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:45:56Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "wpcells",
+      "path": "wpcells.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?where=lotplan%20%3D%20%271RP706308%27&outFields=objectid%2Clot%2Cplan%2Clotplan%2Clocality%2Cparcel_typ%2Ccover_typ%2Cacc_code%2Clot_area%2Cdate_st%2Cdate_end%2Cis_current&returnGeometry=true&outSR=4283&orderByFields=objectid&f=json",
+      "bytes": 7053,
+      "sha256": "1aece31f8823b0138ed14697ec14ac472caec45b6616564fc559638750f0faf0",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:45:56Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "w2count",
+      "path": "w2count.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?returnCountOnly=true&f=json&where=lotplan%20%3D%20%272RP706308%27",
+      "bytes": 11,
+      "sha256": "77225c1b889e1a23d33f5e7724a89deba869a0b481aff9fe90736b56532d0542",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:48:44Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "w2ids",
+      "path": "w2ids.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?returnIdsOnly=true&f=json&where=lotplan%20%3D%20%272RP706308%27",
+      "bytes": 127,
+      "sha256": "58cefe5de99188f6cec0d3c09d3ddb5fdcb2e0b82d75c21424f1f101adf854bb",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:48:44Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "w2cells",
+      "path": "w2cells.json",
+      "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/PlanningCadastre/LandParcelPropertyFramework_TimeAware/FeatureServer/30/query?where=lotplan%20%3D%20%272RP706308%27&outFields=objectid%2Clot%2Cplan%2Clotplan%2Clocality%2Cparcel_typ%2Ccover_typ%2Cacc_code%2Clot_area%2Cdate_st%2Cdate_end%2Cis_current&returnGeometry=true&outSR=4283&orderByFields=objectid&f=json",
+      "bytes": 5747,
+      "sha256": "ac2d94971ec3a1000e2dde7542933ffca404985c6ea278dfc37836288a77211c",
+      "attribution": "© State of Queensland (Department of Natural Resources and Mines, Manufacturing and Regional and Rural Development) 2026",
+      "reference_period": "Time-aware archive, retrieved 2026-12-19T06:48:45Z",
+      "native_support": "Historical lot-plan query. Counts, object IDs and base parcel revisions checked together.",
+      "rights": {
+        "license": "CC BY 4.0, State parcel data",
+        "terms_source_id": "lots-desc",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ]
+}

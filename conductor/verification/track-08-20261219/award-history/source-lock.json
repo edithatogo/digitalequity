@@ -1,0 +1,123 @@
+{
+  "format": "mbsp-funded-lists-v1",
+  "catalogued_utc": "2026-12-19",
+  "source": "Commonwealth of Australia, Department of Infrastructure, Transport, Regional Development, Communications, Sport and the Arts. Mobile Black Spot Program.",
+  "rights": "Limited local public research and checking. Departmental copyright notice in timing/infra-terms.html. No blanket redistribution licence assumed for attachments. No original source tables or individual rows included.",
+  "sources": [
+    {
+      "path": "program.html",
+      "label": "MBSP rollout update and downloadable award lists",
+      "kind": "html",
+      "url": "https://www.infrastructure.gov.au/media-communications/phone/mobile-services-and-coverage/mobile-black-spot-program",
+      "captured_utc": "2026-12-19T07:45:30Z",
+      "edition_date": "2026-11-30",
+      "date_basis": "Activation update as at this date. Download list as captured.",
+      "bytes": 673602,
+      "sha256": "d98dbeb466ff06a535a25263312aa3febc32117590a9ef07b16e4db24355a8c5"
+    },
+    {
+      "path": "r1.xlsx",
+      "label": "Round 1",
+      "kind": "xlsx",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile_black_spot_program_round_1_funded_base_stations.xlsx",
+      "captured_utc": "2026-12-19T07:46:25Z",
+      "edition_date": "2020-05-15",
+      "date_basis": "OOXML modified date. Publication date uncertain. Single sheet, data begin at row 4.",
+      "bytes": 171769,
+      "sha256": "e81ef544a1caca61e97930322bb522e1d5c686b309b7d2e300fa49d44dd5519a",
+      "records": 499
+    },
+    {
+      "path": "r2.xlsx",
+      "label": "Round 2",
+      "kind": "xlsx",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile_black_spot_program_round_2_funded_base_stations.xlsx",
+      "captured_utc": "2026-12-19T07:46:25Z",
+      "edition_date": "2020-05-15",
+      "date_basis": "OOXML modified date. Publication date uncertain. Single sheet, data begin at row 4.",
+      "bytes": 154304,
+      "sha256": "762f99303df5882afe8a0bf6aee423da963055a9c5d0686c1cb820c1b6b9c53a",
+      "records": 266
+    },
+    {
+      "path": "r3.xlsx",
+      "label": "Round 3",
+      "kind": "xlsx",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile_black_spot_program_pl_round_funded_base_stations.xlsx",
+      "captured_utc": "2026-12-19T07:46:26Z",
+      "edition_date": "2020-05-15",
+      "date_basis": "OOXML modified date. Publication date uncertain. Single sheet, data begin at row 4.",
+      "bytes": 143637,
+      "sha256": "c16cd6cdba964e6879842735107080d5a9dc545534fa743071b7e77d8395e6dc",
+      "records": 102
+    },
+    {
+      "path": "r4.xlsx",
+      "label": "Round 4",
+      "kind": "xlsx",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile_black_spot_program_round_4_funded_base_stations.xlsx",
+      "captured_utc": "2026-12-19T07:46:26Z",
+      "edition_date": "2020-05-15",
+      "date_basis": "OOXML modified date. Publication date uncertain. Single sheet, data begin at row 4.",
+      "bytes": 149643,
+      "sha256": "42130013bdd5f593b02c5eb7e6c51df0db44c638b7aba2aec851835c0f955635",
+      "records": 180
+    },
+    {
+      "path": "r5.xlsx",
+      "label": "Round 5",
+      "kind": "xlsx",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/mobile-black-spot-program-round5-funded-base-stations.xlsx",
+      "captured_utc": "2026-12-19T07:46:26Z",
+      "edition_date": "2020-06-26",
+      "date_basis": "OOXML modified date. Publication date uncertain. Single sheet, data begin at row 4.",
+      "bytes": 152458,
+      "sha256": "31577f1b8be07a0463501cee7f1ce22e15653d8c26224369d2f2825bff3832b0",
+      "records": 182
+    },
+    {
+      "path": "r5a.xlsx",
+      "label": "Round 5A",
+      "kind": "xlsx",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/mobile-black-spot-program-round-5-funded-base-stations.xlsx",
+      "captured_utc": "2026-12-19T07:46:27Z",
+      "edition_date": "2021-06-29",
+      "date_basis": "OOXML modified date. Publication date uncertain. Single sheet, data begin at row 4.",
+      "bytes": 144616,
+      "sha256": "aaad63cf0f24a4908e21ca65bceea1cb426656baed32ac852ae78f52b2e711aa",
+      "records": 67
+    }
+  ],
+  "previous": [
+    {
+      "catalogue": "../catalogue.json",
+      "sha256": "858163ea242fa2583c98af43955ecc9e084489338301f3d2149489aa4d8dca9d",
+      "selection": [
+        "fnqroc.pdf",
+        "infra-terms.html",
+        "national/features_before.json",
+        "national/terms.json",
+        "fnq/features_before.json",
+        "fnq/terms.json"
+      ]
+    },
+    {
+      "catalogue": "../identity/sources.json",
+      "sha256": "7f02c24d3f898afd4fa01db71052d27b9057d3f7c3d4ce6fe2fd407fe0db7383",
+      "selection": [
+        "senate.pdf",
+        "faq.html"
+      ],
+      "locators": "Document 37, Attachment D, physical pages 314–321. Queensland entries in two separately sorted lists. FAQ questions 9 and 10."
+    }
+  ],
+  "carrier_editions": {
+    "catalogue": "../carrier-editions/sources.json",
+    "sha256": "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0",
+    "selection": "Australian Competition and Consumer Commission. Mobile sites, Optus and Telstra 2020–2026, all 14 CSVs including v2 in 2020 and 2021. Annual January snapshots, funding as at June in 2020. CC BY 2.5 Australia. Programme metadata and terms under CC BY 4.0. Compare numerical positions and identifiers only. The two RFNSA records may have different coordinates, carriers, funding rounds and radio configurations.",
+    "references": [
+      "rkr.json",
+      "terms.json"
+    ]
+  }
+}

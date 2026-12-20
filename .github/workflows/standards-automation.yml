@@ -28,19 +28,40 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           path: standards
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Verify the generated callers, dependency pin and instructions
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = "edithatogo/digitalequity"
-          python3 -I standards/scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4 --check project
+          python -I standards/scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin cde1264b18dcac210b2325ede9e5531349e01285 --check project
           git -C project ls-files --stage | awk '$1 == 160000 {print $4 "@" $2}' | diff -u <(echo 'skills/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633') -
           test -s project/AGENTS.md
           test -s project/conductor/index.md
           test -s project/conductor/workflow.md
           test -s project/.github/copilot-instructions.md
+
+  dependency-review:
+    if: github.event_name == 'pull_request' || github.event_name == 'merge_group'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      # Compare the event base/head through GitHub's dependency graph.
+      # No project checkout, credential persistence or PR comments.
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec
+        with:
+          fail-on-severity: low
+          fail-on-scopes: runtime, development, unknown
+          comment-summary-in-pr: never
+          show-openssf-scorecard: false
+          retry-on-snapshot-warnings: true
+          retry-on-snapshot-warnings-timeout: 60
 
   lock-inventory:
     runs-on: ubuntu-24.04
@@ -49,7 +70,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      - uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@cde1264b18dcac210b2325ede9e5531349e01285
         with:
           lockfile: Cargo.lock
           name: ${{ github.repository }}
@@ -60,7 +81,7 @@ jobs:
           path: ${{ runner.temp }}/resolved.cdx.json
           retention-days: 14
           if-no-files-found: error
-      - uses: edithatogo/repository-standards/.github/actions/grype-scan@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      - uses: edithatogo/repository-standards/.github/actions/grype-scan@cde1264b18dcac210b2325ede9e5531349e01285
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
           sbom: ${{ runner.temp }}/resolved.cdx.json
@@ -78,7 +99,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
           submodules: false
-      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@cde1264b18dcac210b2325ede9e5531349e01285
         with:
           profile: repository
           mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'full' || 'auto' }}
@@ -157,11 +178,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.15.3'
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        id: runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Inspect PRs without running PR code
         env:
           GH_TOKEN: ${{ github.token }}
@@ -173,9 +197,9 @@ jobs:
             --json number,isDraft,isCrossRepository,baseRefName,baseRefOid,headRefOid,labels,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup \
             | head -c 4194305 > "$RUNNER_TEMP/prs.json"
           python scripts/pr_integration_plan.py --input "$RUNNER_TEMP/prs.json" --output "$RUNNER_TEMP/reports/pr.json" \
-            --repository "$GITHUB_REPOSITORY" --default-branch main --revision 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4 --summary "$GITHUB_STEP_SUMMARY"
+            --repository "$GITHUB_REPOSITORY" --default-branch main --revision cde1264b18dcac210b2325ede9e5531349e01285 --summary "$GITHUB_STEP_SUMMARY"
       - name: Assess open issues
-        if: always()
+        if: always() && steps.runtime.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -184,7 +208,7 @@ jobs:
           jq '{counts, issues: [.issues[] | {number, action, matched_labels, missing_labels}]}' \
             "$RUNNER_TEMP/issues.json" > "$RUNNER_TEMP/reports/issues.json"
       - name: Audit inactive branches without pruning
-        if: always()
+        if: always() && steps.runtime.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -203,17 +227,17 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
-      standards_revision: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      standards_revision: cde1264b18dcac210b2325ede9e5531349e01285
 
   conductor:
     if: >-
       github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
-      standards-ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      standards-ref: cde1264b18dcac210b2325ede9e5531349e01285
       mode: ${{ vars.CONDUCTOR_CYCLE_ENABLED == 'true' && 'run' || 'plan' }}
 
   mutation:
@@ -227,12 +251,14 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           path: standards
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: '3.12.16'
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Run reviewed mutation cases in disposable directories
         run: |
           python -m pip install -r project/requirements-contracts.txt
@@ -256,10 +282,11 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - uses: edithatogo/repository-standards/.github/actions/universal-health@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@cde1264b18dcac210b2325ede9e5531349e01285
         with:
           reviewed-gitlink: 'skills/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
           reviewed-gitlink-alias: '.agents/plugins/conductor'
+          reviewed-immutable-markdown: '.github/health-immutable-markdown.json'
 
   community:
     if: >-
@@ -268,7 +295,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: edithatogo/repository-standards/.github/actions/community-standards@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+      - uses: edithatogo/repository-standards/.github/actions/community-standards@cde1264b18dcac210b2325ede9e5531349e01285
 
   alint:
     if: >-
@@ -298,15 +325,16 @@ jobs:
     if: >-
       github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
       source_path: tools
+      reviewed_findings: '.github/opengrep-reviewed-findings.json'
 
   dependency-policy:
     if: >-
       github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: edithatogo/repository-standards/.github/workflows/rust-dependency-policy.yml@3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+    uses: edithatogo/repository-standards/.github/workflows/rust-dependency-policy.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
       rust-version: '1.100.1'
 
@@ -353,20 +381,25 @@ jobs:
 
   evidence:
     if: always()
-    needs: [policy, lock-inventory, privacy, coverage, codecov, intake, conflicts, conductor, mutation, universal-health, community, alint, opengrep, dependency-policy, zizmor, scorecard]
+    needs: [policy, dependency-review, lock-inventory, privacy, coverage, codecov, intake, conflicts, conductor, mutation, universal-health, community, alint, opengrep, dependency-policy, zizmor, scorecard]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.15.1'
+      - name: Verify the Digital Equity runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Preserve each reported result including skipped jobs
         env:
           JOB_RESULTS: ${{ toJSON(needs) }}
         run: |
-          python3 -I scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin 3c4fbc7aeff40f7bb790bb3ebb4133242bba46c4 --receipt > "$RUNNER_TEMP/profile.json"
+          python -I scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin cde1264b18dcac210b2325ede9e5531349e01285 --receipt > "$RUNNER_TEMP/profile.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

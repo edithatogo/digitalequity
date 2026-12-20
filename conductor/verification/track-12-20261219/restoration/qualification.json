@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19T03:53:19.977672+00:00",
+  "status": "verified_draft_event_aggregates_only",
+  "scientific_acceptance": "unavailable",
+  "TRACK_08_PR_3": "blocked",
+  "TRACK_12_PR_2": "blocked",
+  "source_revision": "357adade9832b14caf6dbd4d89fd935f4e731a77",
+  "runtime": {
+    "python": "3.15.1",
+    "system": "Darwin",
+    "architecture": "arm64",
+    "poppler": "pdftotext version 26.12.0",
+    "ruff": "ruff 0.17.4"
+  },
+  "code_sha256": {
+    "tools/jasper_restoration.py": "c303eb8f13022416af174703de16fc6c1955b3360d2630828cf98f9b33f85b15",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tests/test_jasper_restoration.py": "d5b3dd7f00fce858331f142de14be7651984da61ae901d91f8651cb43fa03182"
+  },
+  "source_lock_sha256": "63dcc013f7f37208c27ff035f265fe6d8a27d2d3f8cd4ff31a0797b03e231461",
+  "calendar_sha256": "18bd90fc69eeea9c568fb6ff674e16d883bf3e4db5a1c9fba70afe30f55dbf5e",
+  "excluded_catalogue_sha256": "8218f073cdc620b1d370f27b973860a8799897462ec91462ec3fd6c4b96dd451",
+  "output_sha256": "1ac65e001768e5b91912019c020d33964a3b5547eff4d4b92e1a4f7531f72570",
+  "output_bytes": 2197,
+  "software_checks": [
+    {
+      "command": ".venv/bin/python -IBS tests/test_jasper_restoration.py",
+      "passed": 12
+    },
+    {
+      "command": ".venv/bin/python -IBS tests/test_jasper_restoration.py --source-root \"$INPUTS\"",
+      "passed": 2
+    },
+    {
+      "command": "ruff check --target-version py315 --no-cache tools/jasper_restoration.py tests/test_jasper_restoration.py",
+      "passed": true
+    },
+    {
+      "command": "ruff format --check --target-version py315 --no-cache --line-length 108 tools/jasper_restoration.py tests/test_jasper_restoration.py",
+      "passed": true
+    }
+  ],
+  "replays": [
+    ".venv/bin/python -IBS tools/jasper_restoration.py --offline --source-root \"$INPUTS\"",
+    ".venv/bin/python -IB tools/jasper_restoration.py --offline --source-root \"$INPUTS\""
+  ],
+  "byte_identical": true,
+  "cli_refusals": [
+    {
+      "case": "offline_required",
+      "exit_code": 2,
+      "empty_stdout": true,
+      "diagnostic": "--offline"
+    },
+    {
+      "case": "missing_pdf",
+      "exit_code": 2,
+      "empty_stdout": true,
+      "diagnostic": "source file unavailable: qra"
+    },
+    {
+      "case": "extra_source",
+      "exit_code": 2,
+      "empty_stdout": true,
+      "diagnostic": "unrecognized arguments"
+    }
+  ],
+  "scope": "One QRA document, two URLs, twelve page regions and one earlier Landsat comparison window. The legal code is checked separately. Both reading orders use Poppler. The alternative read and direct visual checks verify interpretation of the same edition.",
+  "diagnostics": "Poppler 26.12.0 emitted the known Invalid Font Weight warning. Only that warning is allowed. Passage hashes and native numerical checks passed.",
+  "review_status": "Separate integration review identified two issues. The corrected replay and diagnostic refusal checks pass. No site-level restoration outcome was admitted.",
+  "evidence": {
+    "additional_flood_customers_following_week": 10000,
+    "approx_households_without_power": 50000,
+    "causal_effect": null,
+    "electricity_customers_at_peak": 40000,
+    "electricity_customers_during_cyclone": 40000,
+    "infographic": {
+      "as_of": "2024-05-20",
+      "homes_without_power": 40000,
+      "people_losing_mobile_access": 30000
+    },
+    "landsat_comparison_window": {
+      "comparison_local_inclusive": [
+        "2023-11-11",
+        "2023-11-16"
+      ],
+      "comparison_outages": null,
+      "event_local_inclusive": [
+        "2023-12-13",
+        "2023-12-18"
+      ],
+      "landfall_date": "2023-12-13",
+      "supply_bound_after_event_window": true,
+      "timezone": "Australia/Brisbane"
+    },
+    "mobile_users_offline_upper_bound": 30000,
+    "person_hours": null,
+    "population_denominator": null,
+    "power_or_backhaul_dependency": null,
+    "power_supply": {
+      "cohort": "all affected electricity customers as reported",
+      "duration_hours": null,
+      "grid_restored_at": null,
+      "method": "network_or_generation",
+      "reported_by": "2023-12-24",
+      "reported_interval_start": null,
+      "reported_within_days": 10
+    },
+    "provider_outage": null,
+    "reliability": null,
+    "scenario_validation_eligible": false,
+    "scope": "Jasper event summary in a QRA consultation draft, no local allocation",
+    "site_link": null,
+    "telecom_restored_at": null,
+    "unique_electricity_customers": null,
+    "validation_gaps": [
+      "Provider interval, time zone and network scope",
+      "Verified asset identity and observation coverage",
+      "Supported population and restoration history"
+    ]
+  },
+  "supersedes": {
+    "revision": "02a675e8c109d222072c8958434f7e676e0693ad",
+    "receipt_sha256": "2f470db3c63e35e67bec00aa12f5b34d9341296feed1687835953ed8a246f092",
+    "output_sha256": "8aedbe5bc1713bca30c07b8fd17a2e5dcb4e7b46719145a96cca89706f7821c5",
+    "change": "Name the Landsat comparison window and check all reader diagnostics. The observations are unchanged."
+  }
+}

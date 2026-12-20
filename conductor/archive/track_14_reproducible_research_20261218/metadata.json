@@ -1,0 +1,49 @@
+{
+  "track_id": "track_14_reproducible_research_20261218",
+  "display_id": "TRACK-14",
+  "type": "feature",
+  "status": "archived",
+  "created_at": "2026-12-18",
+  "updated_at": "2026-12-18",
+  "description": "Research reporting and reproducibility",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-10"
+  ],
+  "source_dependencies": [
+    "ADII_DASHBOARD",
+    "ABS_SEIFA2021",
+    "AIHW_MBS_LOCAL",
+    "SRC-G06-AIHW-PPH",
+    "ABS_SEIFA_SA3_2021",
+    "ADII_2025"
+  ],
+  "follow_on_ids": [
+    "T04-F08",
+    "T05-F04",
+    "T06-F05"
+  ],
+  "planned_pr_count": 3,
+  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "acceptance_criteria": [
+    "A clean replay can regenerate local outputs from exact permitted input bytes.",
+    "Public repository contains only code, small synthetic fixtures and compact receipts; real assets remain external.",
+    "All claims trace to executed output or are explicitly labeled planned/unavailable."
+  ],
+  "active_slices": [],
+  "completed_slices": [
+    "TRACK-14-PR-1",
+    "TRACK-14-PR-2",
+    "TRACK-14-PR-3"
+  ],
+  "blocked_slices": [],
+  "remaining_work": [],
+  "verification_directory": "verification/continuation-20261218/reporting/",
+  "archived_at": "2026-12-18",
+  "execution_status": "completed",
+  "limitations": [
+    "Scientific, community, disclosure, rights and release decisions remain pending. No release, DOI or submission authorised."
+  ]
+}

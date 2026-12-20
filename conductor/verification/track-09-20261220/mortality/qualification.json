@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-20",
+  "scope": "Bounded source reproduction and software qualification; original Track09 acceptance remains open.",
+  "reviewed_base_revision": "4017db5d2aaa30b5b49ec595481f04f6e5656480",
+  "qualification": "passed",
+  "software": {
+    "python": "3.15.1",
+    "openpyxl": "3.1.5",
+    "focused_tests_passed": 11,
+    "green_log_sha256": "0b4a5ac93f11f564af1f55926817ecb789a1af7d75b85eee481988d376a00f29",
+    "initial_missing_implementation_log_sha256": "590af19cc7fb789d16cf80e1679ef153fc08113c7cdbb4640179cc54ded9e0ab",
+    "suppressed_significance_regression_log_sha256": "e60c4878474eef49d549d5761ddfa48a7f16efb3a94db515a2d1f35d2a6129c3"
+  },
+  "files_sha256": {
+    "tools/phidu_mortality.py": "1a4ba6728d70220e244f4f82490858e4d1e77652df9726cc1ec3e8426fc35983",
+    "tests/test_phidu_mortality.py": "6bf7ec5322c871bf9cf8cb01bbe3630ba8b0c73658bf4c4c3c2bac3b51bfa628",
+    "tests/verify_phidu_mortality.py": "a1fac7d478269dfb1ba7f653e775d731df121aeea58e39616d9b6d7d0f49de44",
+    "tools/phidu_atlas.py": "dc72dffcbf1af4cee4f1939ba685fa18bdd9be757528835299c0637ac1c0ca5e",
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+    "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+    "conductor/verification/track-09-20261220/mortality/source-lock.json": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
+    "conductor/verification/track-09-20261220/mortality/review.json": "887707f3baa23b4f04cd8b1c7a39d029d9790c31d852aeb53029aa99e7ee87c8"
+  },
+  "independent_source_checks": {
+    "qld": {
+      "receipt": "qld-verification.json",
+      "sha256": "5e8a751896b24e06652979fd52eafbb00fc85fdd03ea1a4550bd86c40243899a",
+      "native_areas": 78,
+      "source_measure_cells": 1872,
+      "assertions": 3000,
+      "negative_checks": {
+        "all_passed": true,
+        "cases": [
+          "changed_release_claim",
+          "disclosed_suppressed_measure",
+          "rounded_fractional_number",
+          "missing_native_area",
+          "changed_output_whitespace"
+        ],
+        "changed_byte_refusals": 5,
+        "semantic_refusals": 4
+      },
+      "output_sha256": "bb1bbeebeea0d06779f89d1629dd0b2ca534575522228897f268f911d7fdcaf5"
+    },
+    "aust": {
+      "receipt": "aust-verification.json",
+      "sha256": "afe85f55890bdab52326bb0cbf52adbaa7c8b72a76d607fc793dce7336d54684",
+      "native_areas": 544,
+      "source_measure_cells": 13056,
+      "assertions": 20555,
+      "negative_checks": {
+        "all_passed": true,
+        "cases": [
+          "changed_release_claim",
+          "disclosed_suppressed_measure",
+          "rounded_fractional_number",
+          "missing_native_area",
+          "changed_output_whitespace"
+        ],
+        "changed_byte_refusals": 5,
+        "semantic_refusals": 4
+      },
+      "output_sha256": "85d2a2ed5bf3d22abd6c42eefef3a1200ffb8824f7ca22c96d89323e3a15c9a5"
+    }
+  },
+  "review": {
+    "required_findings_remaining": 0,
+    "source_disclosure_fix": "Accept the published blank national significance marker while withholding all six numeric linked fields and retaining original markers.",
+    "verifier_snapshot_fix": "Parse the exact verified workbook buffer instead of reopening the source pathname.",
+    "verifier_provenance": "Standard-library ZIP/XML with no production imports or openpyxl; complete output bytes and every field checked."
+  },
+  "source_admitted": false,
+  "native_qualification": false,
+  "annual_panel": false,
+  "causal_identification": false,
+  "release_authorised": false,
+  "track_archive_eligible": false,
+  "raw_sources_or_derived_rows_in_git": false
+}

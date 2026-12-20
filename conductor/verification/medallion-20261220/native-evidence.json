@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "edithatogo/digitalequity",
+  "scope": "Bounded synthetic native connectivity-to-medallion qualification; not empirical or programme-wide native acceptance.",
+  "status": "passed",
+  "copied_evidence": [
+    {
+      "path": "conductor/verification/medallion-20261220/native-qualification.json",
+      "sha256": "0e64da608cc1e348b6e1c1db5f67d900d038d82ec630f8d30b1b8cc16e837186",
+      "size_bytes": 2418
+    },
+    {
+      "path": "conductor/verification/medallion-20261220/native-build.json",
+      "sha256": "ff4d76e0e4cad50ffc3ab7d62f2799143bb05be7774884729debb75c5a10eaa9",
+      "size_bytes": 1562
+    },
+    {
+      "path": "conductor/verification/medallion-20261220/native-initial-failure.json",
+      "sha256": "b675bb8d541a4df40ba91ad6e028f254bfc7e94730069a8061fdf44c7e109530",
+      "size_bytes": 735
+    }
+  ],
+  "source_bindings": [
+    {
+      "path": "tests/native_medallion.py",
+      "sha256": "873c9c8cc9335fa8011dc3eb26df45a93a06d6a50cfe31b2170e4063bb5db474"
+    },
+    {
+      "path": "src/medallion.rs",
+      "sha256": "89cf89e652116ce1642ada366a8afea63f1e41bd9bd270760eaeb6bf9d1fd67b"
+    },
+    {
+      "path": "src/main.rs",
+      "sha256": "a669a151ef09e231a44f3160bd32c7e089c1f5ae83149e2539416e64fbdb9f27"
+    },
+    {
+      "path": "src/lib.rs",
+      "sha256": "3d47da5a92741e9cb32522bb1f6081f97f78d3ed365478fdc9fc3c23960eb761"
+    }
+  ],
+  "source_binding_note": "Rust production files match the common qualified tree. The corrected Python driver is bound separately by exact SHA-256 and retains the original fixture failure.",
+  "qualified_tree": "8b25b4cdf8185fa5776b0fbfbf62b4218fdf7ccd",
+  "source_tree_map": [
+    {
+      "role": "clean_local_build",
+      "commit": "76f0e935910dc6d8f3fd475af1eefd0dd08ce005",
+      "tree": "8b25b4cdf8185fa5776b0fbfbf62b4218fdf7ccd",
+      "verification": "local Git object"
+    },
+    {
+      "role": "hosted_pull_request_head",
+      "commit": "ead6c109063025e50dee1dfc970e3935de28ab2d",
+      "tree": "8b25b4cdf8185fa5776b0fbfbf62b4218fdf7ccd",
+      "verification": "local Git object"
+    },
+    {
+      "role": "hosted_synthetic_merge_build",
+      "commit": "a0fac0e7eab570cd5679e385442e98383b1f8912",
+      "tree": "8b25b4cdf8185fa5776b0fbfbf62b4218fdf7ccd",
+      "verification": "GitHub commit API and retained build receipt"
+    }
+  ],
+  "hosted_workflow": {
+    "run_id": 50559027765,
+    "run_attempt": 1,
+    "url": "https://github.com/edithatogo/digitalequity/actions/runs/50559027765",
+    "archives": [
+      {
+        "artifact_id": 17337854345,
+        "name": "qualified-dhe-50559027765-1",
+        "sha256": "b444120169f79c2ef6f3ea1f8c17b1b4e13ee646cec54a976dd62f730596d48e",
+        "local_archive_digest_verified": true
+      },
+      {
+        "artifact_id": 17338062928,
+        "name": "verification-contracts-50559027765-1",
+        "sha256": "9e73da968e23eb087d3ae4237070581a9ea1eb368e8061ae1cffb3382157992d",
+        "local_archive_digest_verified": true
+      }
+    ]
+  },
+  "successful_qualifications": {
+    "local_binary": {
+      "status": "passed",
+      "receipt_sha256": "63e9b03d2801967a6bdbb5c051fde575d9f4aeeb11439120fd20378f24cb485d",
+      "binary_sha256": "4ff9cb171139aeed6e477dc2db1c484b5e9757bbb0b61efb5a2c6ee10ecc871b",
+      "driver_sha256": "873c9c8cc9335fa8011dc3eb26df45a93a06d6a50cfe31b2170e4063bb5db474",
+      "runtime_sha256": "e817f7be11ebc10c47efdf77dd6bda3efbe0235aa6d1d90df7ef2611d79b67b8",
+      "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+      "inventory_sha256": "1fa34ed5a7f5afe9f196a9f9be18f23ce8a9d5f45f0304f8b9e50cf2ac6de1fb",
+      "catalogue_sha256": "fe5b1eac0b7c7ba21e9828e26e418da25f115a8c332f5535a04b482e246b185c",
+      "checks_passed": 8,
+      "medallion_cli_invocations": 8,
+      "acquired_source_count": 4,
+      "native_run_count": 6,
+      "unchanged_retained_files": 72
+    },
+    "hosted_binary": {
+      "status": "passed",
+      "receipt_sha256": "0e64da608cc1e348b6e1c1db5f67d900d038d82ec630f8d30b1b8cc16e837186",
+      "binary_sha256": "5adfaf24405e9916e5aca2f424da7335288faea6285221ac309e89526385f9f6",
+      "driver_sha256": "873c9c8cc9335fa8011dc3eb26df45a93a06d6a50cfe31b2170e4063bb5db474",
+      "runtime_sha256": "e817f7be11ebc10c47efdf77dd6bda3efbe0235aa6d1d90df7ef2611d79b67b8",
+      "python": "3.15.1 (main, Oct 21 2026, 17:48:50) [Clang 23.1.3 ]",
+      "inventory_sha256": "4cf33685f82773a2fe16953020f3943d5dc1633f6cfeb3f2a6a133378d76bd23",
+      "catalogue_sha256": "e3628cb4ac8fe42f13c97f2396d56e0527f5cb098187f68acb8538be64c79e72",
+      "checks_passed": 8,
+      "medallion_cli_invocations": 8,
+      "acquired_source_count": 4,
+      "native_run_count": 6,
+      "unchanged_retained_files": 72
+    }
+  },
+  "acceptance_cases": [
+    "real_native_comparison_and_local_report",
+    "native_layers_lineage_rights_and_quality",
+    "pinned_snapshot_verification_and_deterministic_replay",
+    "missing_registered_ancestor_refused",
+    "changed_source_bytes_refused",
+    "changed_inventory_bytes_refused",
+    "existing_catalogue_preserved",
+    "all_successful_native_outputs_remain_unchanged"
+  ],
+  "independent_numerical_oracle": {
+    "metric": "population_weighted_screening_exposure",
+    "numerator": 100,
+    "evaluated_denominator": 400,
+    "unknown_denominator": 100,
+    "total_denominator": 500,
+    "value": 0.25,
+    "absolute_tolerance": 1e-06
+  },
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "remaining_scope": [
+    "Empirical study acceptance",
+    "Other native producer families",
+    "Other operating systems",
+    "OSRM qualification",
+    "Source redistribution permissions"
+  ]
+}

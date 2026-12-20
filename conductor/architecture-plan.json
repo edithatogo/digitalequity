@@ -421,7 +421,11 @@
         "CARRIER_TIER_MAPS",
         "ABS_SEIFA_SA3_2021",
         "ABS_TERMS",
-        "ADII_2025"
+        "ADII_2025",
+        "AUDIT_PLANNED_ROADS",
+        "ACCC_MIR_DATA",
+        "ACCC_MIR",
+        "AUDIT_PUBLIC_VIEWER"
       ],
       "depends_on": [
         "TRACK-00",
@@ -454,7 +458,18 @@
         "TELSTRA_OUTAGE_REGISTER",
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
-        "FNQROC_MOBILE_2019"
+        "FNQROC_MOBILE_2019",
+        "INFRA_FOI_24_436",
+        "INFRA_FOI_24_258",
+        "QLD_JASPER_RECOVERY",
+        "INFRA_MBSP_R4",
+        "TCICA_CONNECTIVITY",
+        "QLD_LOCALITY_NAMES",
+        "MTDG_WUJAL_SERIES",
+        "ACCC_MIR_DATA",
+        "QLD_CADASTRE_HISTORY",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "depends_on": [
         "TRACK-00",
@@ -486,12 +501,25 @@
         "AIHW_MYHOSPITALS",
         "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
         "SRC-G06-AIHW-PPH",
+        "SRC-G06-AIHW-DEATHS",
         "AIHW_MBS_LOCAL",
         "AIHW_MBS_GEOGRAPHY",
         "NHWDS",
         "NHWDS_LICENSE",
         "OSM_ROADS",
-        "NHSD_FHIR"
+        "NHSD_FHIR",
+        "SRC-G06-PHIDU",
+        "PC_ROGS_GP_2026",
+        "ABS_PATIENT_EXPERIENCES_2024_25",
+        "QLD_SCHOOL_PRIMARY_CARE",
+        "PC_ROGS_PHARMACY",
+        "PBS_APPROVALS_2025",
+        "HWD_GP_CALENDAR",
+        "SA_MBS_ITEM_STATE",
+        "AIHW_HWE_97",
+        "QLD_PRIVATE_FACILITIES",
+        "AU_DECLARED_HOSPITALS",
+        "QLD_ED_QUARTERS"
       ],
       "depends_on": [
         "TRACK-02",
@@ -504,16 +532,21 @@
         "T06-F05"
       ],
       "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
-      "continuation_evidence": "verification/continuation-20261218/health/"
+      "continuation_evidence": "verification/continuation-20261218/health/",
+      "mortality_evidence": [
+        "verification/track-09-20261220/mortality/qualification.json",
+        "verification/track-09-20261220/aihw-mortality/verification.json"
+      ],
+      "mortality_scope": "Bounded PHIDU by-sex LGA and AIHW national S6.3 reproduction reviewed; original facility/workforce, native, scientific and publication acceptance remain open."
     },
     {
       "id": "TRACK-10",
       "conductor_track_id": "track_10_digital_health_description_20261218",
       "title": "Regional and national descriptive digital health equity",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
+      "status": "completed",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
       "pr_ids": [
         "TRACK-10-PR-1",
         "TRACK-10-PR-2",
@@ -539,7 +572,12 @@
         "T06-F04"
       ],
       "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
-      "continuation_evidence": "verification/continuation-20261218/description/"
+      "continuation_evidence": "verification/continuation-20261218/description/",
+      "lifecycle_status": "archived",
+      "archived": true,
+      "archive_review_status": "passed",
+      "archive_review": "archive/track_10_digital_health_description_20261218/plan.md",
+      "archive_index": "archive/track_10_digital_health_description_20261218/index.md"
     },
     {
       "id": "TRACK-11",
@@ -559,7 +597,14 @@
         "METHOD-G06-SA",
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
-        "AIHW_MBS_LOCAL"
+        "AIHW_MBS_LOCAL",
+        "AIHW_HWE_108",
+        "MBSP_ACTIVATION_RECORDS",
+        "INFRA_MNHP",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "depends_on": [
         "TRACK-08",
@@ -584,8 +629,8 @@
       "id": "TRACK-12",
       "conductor_track_id": "track_12_disaster_resilience_20261218",
       "title": "Observed disaster and emergency resilience extension",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "blocked",
+      "metadata_status": "blocked",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "pr_ids": [
@@ -602,7 +647,19 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "QLD_JASPER_RECOVERY",
+        "QLD_HYDRO_ARCHIVE",
+        "CEMS_GFM_3_1",
+        "QLD_TRAFFIC_CENSUS",
+        "QLD_JASPER_HIGHWAY",
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_LICENSE",
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024",
+        "TELSTRA_RTIRC_2024"
       ],
       "depends_on": [
         "TRACK-03",
@@ -622,14 +679,15 @@
         "T04-F07",
         "T04-F08"
       ],
-      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work."
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/hazards/"
     },
     {
       "id": "TRACK-13",
       "conductor_track_id": "track_13_empirical_calibration_20261218",
       "title": "Empirical indoor, connectivity and travel calibration",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "blocked",
+      "metadata_status": "blocked",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "pr_ids": [
@@ -644,7 +702,18 @@
         "SRC-G05-ITU2109",
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
-        "OSRM_LOCAL"
+        "OSRM_LOCAL",
+        "BITRE_HEAVY_SPEEDS",
+        "TMR_CAIRNS_2014",
+        "TMR_CAIRNS_2022",
+        "RTR_MOBILE_AGGREGATES",
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "depends_on": [
         "TRACK-01",
@@ -661,16 +730,17 @@
         "T05-F04",
         "T03: denser/adaptive route sampling"
       ],
-      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work."
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "continuation_evidence": "verification/continuation-20261218/calibration/"
     },
     {
       "id": "TRACK-14",
       "conductor_track_id": "track_14_reproducible_research_20261218",
       "title": "Research reporting and reproducibility",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
-      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
-      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
+      "status": "completed",
+      "metadata_status": "archived",
+      "spec_path": "archive/track_14_reproducible_research_20261218/spec.md",
+      "plan_path": "archive/track_14_reproducible_research_20261218/plan.md",
       "pr_ids": [
         "TRACK-14-PR-1",
         "TRACK-14-PR-2",
@@ -693,7 +763,12 @@
         "T06-F05"
       ],
       "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
-      "continuation_evidence": "verification/continuation-20261218/reporting/"
+      "continuation_evidence": "verification/continuation-20261218/reporting/",
+      "lifecycle_status": "archived",
+      "archived": true,
+      "archive_review_status": "passed",
+      "archive_review": "archive/track_14_reproducible_research_20261218/plan.md",
+      "archive_index": "archive/track_14_reproducible_research_20261218/index.md"
     },
     {
       "id": "TRACK-15",
@@ -708,7 +783,8 @@
         "TRACK-15-PR-2",
         "TRACK-15-PR-3",
         "TRACK-15-PR-4",
-        "TRACK-15-PR-5"
+        "TRACK-15-PR-5",
+        "TRACK-15-PR-6"
       ],
       "source_ids": [
         "DUCKDB_SPATIAL",
@@ -719,7 +795,7 @@
       "follow_on_ids": [
         "T00: maintenance and additional-platform qualification"
       ],
-      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work. The 20 December 2026 infrastructure priority adds a frozen medallion reference catalogue without changing historical data or PR-5 acceptance.",
       "continuation_evidence": "verification/continuation-20261218/maintenance/"
     }
   ],
@@ -1634,13 +1710,21 @@
         "CARRIER_TIER_MAPS",
         "ABS_SEIFA_SA3_2021",
         "ABS_TERMS",
-        "ADII_2025"
+        "ADII_2025",
+        "AUDIT_PLANNED_ROADS",
+        "ACCC_MIR_DATA",
+        "ACCC_MIR",
+        "AUDIT_PUBLIC_VIEWER"
       ],
       "plan_path": "tracks/track_07_national_sources_20261218/plan.md",
       "spec_path": "tracks/track_07_national_sources_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_07_national_sources_20261218/spec.md",
       "verification": "verification/continuation-20261218/sources/",
-      "acceptance_note": "Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. The September CSV has 7,180 records. The survey frame, comparison editions, feedback definitions, use terms and a permitted standard-compatible carrier extract remain outstanding."
+      "acceptance_note": "Native ASGS2021 parents and counts verified. Both public releases verified. ADII 2024 covers 545 provider areas with four withheld cells. Both acquisitions of the audit CSV match. Its 7,180 case records lack a surveyed road denominator. Resolve permitted use, category definitions and the conflicting prediction and feedback fields. A matched carrier extract with verified tiers and rights is still required.",
+      "supplementary_verification": "verification/track-07-20261219/carrier-maps/qualification.json",
+      "followup_evidence": [
+        "verification/track-07-20261219/vintages/verification.json"
+      ]
     },
     {
       "id": "TRACK-08-PR-1",
@@ -1684,13 +1768,28 @@
         "TELSTRA_OUTAGE_REGISTER",
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
-        "FNQROC_MOBILE_2019"
+        "FNQROC_MOBILE_2019",
+        "INFRA_FOI_24_436",
+        "INFRA_FOI_24_258",
+        "INFRA_MBSP_R4",
+        "TCICA_CONNECTIVITY",
+        "QLD_LOCALITY_NAMES",
+        "ACCC_MIR_DATA",
+        "QLD_CADASTRE_HISTORY",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
-      "verification": "verification/track-08-20261218/",
-      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding."
+      "verification": "verification/track-08-20261219/",
+      "acceptance_note": "Thirty FNQROC claims plus one permission-blocked Telstra candidate are retained. Seventeen reviewed exact inventory matches yield 12 operational upper bounds and five unknown onsets; 13 identities remain unresolved. No admitted first-service intervals or eligible controls. Permitted timing sources, lifecycle evidence and complete relevant network support remain outstanding. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open. Later annual records match the two proposed IDs at different precisions. The Injinoo parcel result changes by coordinate operation.",
+      "supplementary_verification": "verification/track-08-20261219/identity/qualification.json",
+      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+      "followup_evidence": [
+        "verification/track-08-20261219/award-history/verification.json",
+        "verification/followup-20261219/queensland-selection.json"
+      ]
     },
     {
       "id": "TRACK-08-PR-3",
@@ -1708,13 +1807,16 @@
         "TELSTRA_OUTAGE_REGISTER",
         "TPG_OUTAGE_REGISTER",
         "ACMA_OUTAGE_REGISTER_RULES",
-        "FNQROC_MOBILE_2019"
+        "FNQROC_MOBILE_2019",
+        "QLD_JASPER_RECOVERY",
+        "MTDG_WUJAL_SERIES"
       ],
       "plan_path": "tracks/track_08_intervention_history_20261218/plan.md",
       "spec_path": "tracks/track_08_intervention_history_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_08_intervention_history_20261218/spec.md",
       "verification": "verification/track-08-20261218/",
-      "acceptance_note": "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview."
+      "acceptance_note": "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview.",
+      "supplementary_verification": "verification/track-12-20261219/restoration/qualification.json"
     },
     {
       "id": "TRACK-09-PR-1",
@@ -1790,13 +1892,31 @@
         "NHWDS",
         "NHWDS_LICENSE",
         "OSM_ROADS",
-        "NHSD_FHIR"
+        "NHSD_FHIR",
+        "SRC-G06-PHIDU",
+        "PC_ROGS_GP_2026",
+        "ABS_PATIENT_EXPERIENCES_2024_25",
+        "QLD_SCHOOL_PRIMARY_CARE",
+        "PC_ROGS_PHARMACY",
+        "PBS_APPROVALS_2025",
+        "HWD_GP_CALENDAR",
+        "SA_MBS_ITEM_STATE",
+        "AIHW_HWE_97",
+        "QLD_PRIVATE_FACILITIES",
+        "AU_DECLARED_HOSPITALS",
+        "QLD_ED_QUARTERS"
       ],
       "plan_path": "tracks/track_09_health_atlas_20261218/plan.md",
       "spec_path": "tracks/track_09_health_atlas_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_09_health_atlas_20261218/spec.md",
-      "verification": "verification/track-09-20261218/",
-      "acceptance_note": "Preparation gate implemented and focused tests passed; no new source release or native admission. Complete facility inventories, workforce denominators, modality-specific utilisation, PHIDU and further outcomes remain evidence-blocked."
+      "verification": "verification/track-09-20261219/",
+      "acceptance_note": "Candidate facilities, workforce, school and service sources checked. The 2024 jurisdiction headcount sum falls short of the national figure by one. Duplicated assignments alone cannot explain this direction. The 96 enrolment keys give no validated service rate. Capacity, premises, allocation and suppression rules remain unresolved.",
+      "supplementary_verification": "verification/track-09-20261219/headcount/verification.json",
+      "followup_evidence": [
+        "verification/track-09-20261219/gp-billing/verification.json",
+        "verification/track-09-20261219/licensed-facilities/verification.json",
+        "verification/track-09-20261219/ed-activity/verification.json"
+      ]
     },
     {
       "id": "TRACK-10-PR-1",
@@ -1818,9 +1938,9 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
       "acceptance_note": "24 profiles over six FNQ SA3s; digital context remains Queensland/Australia only. Exact source identities and clinical measure denominators are preserved.",
       "bounded_contract_dependencies": [
@@ -1848,9 +1968,9 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
       "acceptance_note": "1,360 profiles across 340 SA3s; 43 source-missing health cells remain blank. Digital context has 44 scores at eleven published aggregate geographies. All joins and source arithmetic were independently reviewed.",
       "required_receipts": [
@@ -1862,7 +1982,7 @@
       "id": "TRACK-10-PR-3",
       "track_id": "TRACK-10",
       "title": "Compatible joins",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-10-PR-2"
       ],
@@ -1877,11 +1997,11 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_10_digital_health_description_20261218/plan.md",
-      "spec_path": "tracks/track_10_digital_health_description_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_10_digital_health_description_20261218/spec.md",
+      "plan_path": "archive/track_10_digital_health_description_20261218/plan.md",
+      "spec_path": "archive/track_10_digital_health_description_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_10_digital_health_description_20261218/spec.md",
       "verification": "verification/continuation-20261218/description/",
-      "acceptance_note": "Exact ASGS2021 health/SEIFA joins preserve both names for three reviewed ABS truncations. No finer digital exposure, complete spatial-access denominator, linked digital-health association or composite score is available."
+      "acceptance_note": "Verified 24 of 24 regional and 1,317 of 1,360 national health and IRSD pairs. All 102 equal area labels fail the geography test. No local digital association, community ranking or complete population accessibility claim. Spatial requirements remain with Tracks 07 and 09 and the Track 02 follow-ons."
     },
     {
       "id": "TRACK-11-PR-1",
@@ -1899,7 +2019,8 @@
         "METHOD-G06-SA",
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
-        "AIHW_MBS_LOCAL"
+        "AIHW_MBS_LOCAL",
+        "MBSP_ACTIVATION_RECORDS"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
@@ -1921,13 +2042,24 @@
         "METHOD-G06-SA",
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
-        "AIHW_MBS_LOCAL"
+        "AIHW_MBS_LOCAL",
+        "MBSP_ACTIVATION_RECORDS",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME",
+        "QLD_MBSP_2016_ESTIMATES",
+        "QLD_MBSP_2017_DELIVERY"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
-      "verification": "verification/continuation-20261218/readiness/",
-      "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study."
+      "verification": "verification/track-11-20261219/round-calendar/verification.json",
+      "acceptance_note": "Require verified onsets/history, complete untreated/not-yet-treated inventory, independent clusters, pre-period alignment, overlap, spillover/reversal evidence and reviewed estimand/design. Existing ModernDiD computation remains available without an identified public study. Varying attribution of four early signals leaves 13 to 15 compatible site-years with zero anticipation and eight to ten with one year. No onset or service area was identified.",
+      "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
+      "supplementary_verification": "verification/continuation-20261218/readiness/",
+      "followup_evidence": [
+        "verification/track-11-20261219/funding-audit/verification.json",
+        "verification/followup-20261219/queensland-selection.json"
+      ]
     },
     {
       "id": "TRACK-11-PR-3",
@@ -1943,19 +2075,28 @@
         "METHOD-G06-SA",
         "INFRA_MBSP_LAYER",
         "SRC-G06-AIHW-PPH",
-        "AIHW_MBS_LOCAL"
+        "AIHW_MBS_LOCAL",
+        "AIHW_HWE_108",
+        "INFRA_MNHP",
+        "MBSP_EVALUATION",
+        "INFRA_MBSP_PROGRAMME"
       ],
       "plan_path": "tracks/track_11_causal_health_economics_20261218/plan.md",
       "spec_path": "tracks/track_11_causal_health_economics_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_11_causal_health_economics_20261218/spec.md",
-      "verification": "verification/continuation-20261218/readiness/",
-      "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced."
+      "verification": "verification/track-11-20261219/economic-support/verification.json",
+      "acceptance_note": "No identified effects, sourced resource quantities, selected/admitted unit-cost or utility datasets, perspective/horizon/discounting protocol or joint uncertainty model are established. No empirical ICER or QALY result is produced. Nine of 31 regional sites match both Stage 1 registers. Their common lineage and post-upgrade ratings supply no incremental local costs or effect.",
+      "economic_review": "verification/track-11-20261219/economic-support/verification.json",
+      "supplementary_verification": "verification/continuation-20261218/readiness/",
+      "followup_evidence": [
+        "verification/track-11-20261219/funding-audit/verification.json"
+      ]
     },
     {
       "id": "TRACK-12-PR-1",
       "track_id": "TRACK-12",
       "title": "Hazard extension",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [],
       "track_dependencies": [
         "TRACK-03",
@@ -1973,13 +2114,15 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "QLD_HYDRO_ARCHIVE",
+        "CEMS_GFM_3_1"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Freely reusable flood/hazard products require exact release admission, temporal and nodata handling, spatial/native qualification and supported regional population. Defining this track does not implement those adapters."
+      "verification": "verification/track-12-20261219/",
+      "acceptance_note": "The paired river and radar windows and a separate projected coastal scenario passed native checks on both replay platforms. This slice covers hazard observations and scenario support only."
     },
     {
       "id": "TRACK-12-PR-2",
@@ -1999,13 +2142,24 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "QLD_JASPER_RECOVERY",
+        "QLD_TRAFFIC_CENSUS",
+        "QLD_JASPER_HIGHWAY",
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024",
+        "TELSTRA_RTIRC_2024"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Complete permitted outage/closure histories, compatible asset identity, observation coverage, restoration and power/backhaul topology are not available. A provider webpage preview does not qualify validation."
+      "verification": "verification/track-12-20261219/",
+      "acceptance_note": "Two reports support a closure on the same named corridor. The controlled reopening on 20 January is verified by date. Aggregate electricity and reported communications milestones remain separate. No continuous incident history, precise segments, asset topology or provider recovery series.",
+      "followup_evidence": [
+        "verification/track-12-20261219/palmerston/verification.json",
+        "verification/track-12-20261219/power/verification.json"
+      ]
     },
     {
       "id": "TRACK-12-PR-3",
@@ -2025,19 +2179,32 @@
         "BITRE_ARDD",
         "OPTUS_OUTAGE_REGISTER",
         "INFRA_MNHP",
-        "QLD_EMERGENCY_FACILITIES"
+        "QLD_EMERGENCY_FACILITIES",
+        "ABS_ASGS2021",
+        "ABS_COUNTS2021",
+        "ABS_LICENSE",
+        "CEMS_GFM_3_1",
+        "MTDG_WUJAL_SERIES",
+        "QLD_PALMERSTON_REOPENING",
+        "AER_ERGON_RIN_2024"
       ],
       "plan_path": "tracks/track_12_disaster_resilience_20261218/plan.md",
       "spec_path": "tracks/track_12_disaster_resilience_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_12_disaster_resilience_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Existing exposure/scenario workflows remain accepted. Empirical reliability/person-hours and corridor denominators require the sources above and compatible facilities/population support."
+      "verification": "verification/track-12-20261219/sensitivity/qualification.json",
+      "acceptance_note": "Both boundary rules, all three radar quality screens and both neighbourhood sizes were checked on the same 5,085 blocks. Paired centres establish observation opportunities only. Population exposure, person-hours and service reliability remain unknown.",
+      "supplementary_verification": "verification/track-12-20261219/support/qualification.json",
+      "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json",
+      "followup_evidence": [
+        "verification/track-12-20261219/palmerston/verification.json",
+        "verification/track-12-20261219/power/verification.json"
+      ]
     },
     {
       "id": "TRACK-13-PR-1",
       "track_id": "TRACK-13",
       "title": "Evidence protocol",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [],
       "track_dependencies": [
         "TRACK-01",
@@ -2059,8 +2226,8 @@
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Specify paired indoor/outdoor measurements, verified upload/RTT, carrier/device/time metadata, reference travel observations, rights/consent and independent holdouts."
+      "verification": "verification/continuation-20261218/calibration/",
+      "acceptance_note": "Evidence protocol independently reviewed. Synthetic data exercise protocol integrity only. Field evidence and validation remain blocked."
     },
     {
       "id": "TRACK-13-PR-2",
@@ -2078,13 +2245,31 @@
         "SRC-G05-ITU2109",
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
-        "OSRM_LOCAL"
+        "OSRM_LOCAL",
+        "BITRE_HEAVY_SPEEDS",
+        "TMR_CAIRNS_2014",
+        "TMR_CAIRNS_2022",
+        "RTR_MOBILE_AGGREGATES",
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "No admitted paired indoor/outdoor or reference-travel dataset supports calibration. Current building/terrain/entry-loss scenarios remain explicitly uncalibrated."
+      "verification": "verification/track-13-20261219/",
+      "acceptance_note": "BITRE profiles use overlapping road identifiers. Cairns survey diaries lack eligible instrumented journeys. No mobile pair, fit or validated score admitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
+      "holdout_review": "verification/track-13-20261219/holdout/verification.json",
+      "followup_evidence": [
+        "verification/track-13-20261219/priority-links/verification.json",
+        "verification/track-13-20261219/desrail/verification.json",
+        "verification/track-13-20261219/journeys/verification.json",
+        "verification/track-13-20261219/mobile-benchmark/verification.json"
+      ]
     },
     {
       "id": "TRACK-13-PR-3",
@@ -2102,13 +2287,29 @@
         "SRC-G05-ITU2109",
         "SRC-G05-ELVIS",
         "SRC-G05-OSM-BUILDINGS",
-        "OSRM_LOCAL"
+        "OSRM_LOCAL",
+        "BITRE_HEAVY_SPEEDS",
+        "RTR_MOBILE_AGGREGATES",
+        "BCC_CORRIDOR_TIMES",
+        "QLD_TMR_PRIORITY_LINKS",
+        "DESRAIL_DEPOSITS",
+        "QLD_SEGMENT_STUDY",
+        "UNSW_NATURALISTIC_DRIVING",
+        "TRANSLINK_CNS_PRODUCTS",
+        "UMLAUT_MOBILE_AU_2026"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_13_empirical_calibration_20261218/spec.md",
-      "verification": null,
-      "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted."
+      "verification": "verification/track-13-20261219/holdout/verification.json",
+      "acceptance_note": "Require spatial/temporal holdouts, residual and uncertainty assessment, sample independence and leakage checks. No validated service score is emitted. The fictional travel model fails the remote-stratum diagnostic despite lower overall error. The two public summaries are ineligible for training or scoring.",
+      "holdout_review": "verification/track-13-20261219/holdout/verification.json",
+      "followup_evidence": [
+        "verification/track-13-20261219/priority-links/verification.json",
+        "verification/track-13-20261219/desrail/verification.json",
+        "verification/track-13-20261219/journeys/verification.json",
+        "verification/track-13-20261219/mobile-benchmark/verification.json"
+      ]
     },
     {
       "id": "TRACK-14-PR-1",
@@ -2127,9 +2328,9 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
-      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "plan_path": "archive/track_14_reproducible_research_20261218/plan.md",
+      "spec_path": "archive/track_14_reproducible_research_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_14_reproducible_research_20261218/spec.md",
       "verification": "verification/continuation-20261218/reporting/",
       "acceptance_note": "68 external input/output/evidence files packaged with byte/hash manifest and verified ZIP integrity; source and final v3 analysis receipts retained. The 42,059,680-byte evidence package and manifest were saved privately in Library. No repository source snapshot or public dataset release."
     },
@@ -2150,9 +2351,9 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
-      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "plan_path": "archive/track_14_reproducible_research_20261218/plan.md",
+      "spec_path": "archive/track_14_reproducible_research_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_14_reproducible_research_20261218/spec.md",
       "verification": "verification/continuation-20261218/reporting/",
       "acceptance_note": "Current report separates source years, geography, denominators, suppression, missing local digital support, source rights and the population discrepancy. Causal/economic results remain unavailable."
     },
@@ -2160,7 +2361,7 @@
       "id": "TRACK-14-PR-3",
       "track_id": "TRACK-14",
       "title": "Publication readiness",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-14-PR-2"
       ],
@@ -2173,11 +2374,11 @@
         "ABS_SEIFA_SA3_2021",
         "ADII_2025"
       ],
-      "plan_path": "tracks/track_14_reproducible_research_20261218/plan.md",
-      "spec_path": "tracks/track_14_reproducible_research_20261218/spec.md",
-      "inputs_outputs_reference": "tracks/track_14_reproducible_research_20261218/spec.md",
+      "plan_path": "archive/track_14_reproducible_research_20261218/plan.md",
+      "spec_path": "archive/track_14_reproducible_research_20261218/spec.md",
+      "inputs_outputs_reference": "archive/track_14_reproducible_research_20261218/spec.md",
       "verification": "verification/continuation-20261218/reporting/",
-      "acceptance_note": "Scientific and relevant community interpretation, disclosure review, code licence decision and publication-specific rights remain outstanding. No manuscript submission, DOI minting or public data upload has occurred."
+      "acceptance_note": "Reproduced the frozen disclosure and review worklist with the exact native overlap and explicit non-estimability. Scientific, community, disclosure, rights and release decisions remain pending. No release, DOI or submission authorised."
     },
     {
       "id": "TRACK-15-PR-1",
@@ -2221,7 +2422,7 @@
       "id": "TRACK-15-PR-3",
       "track_id": "TRACK-15",
       "title": "Distribution",
-      "status": "planned",
+      "status": "completed",
       "depends_on": [
         "TRACK-15-PR-2"
       ],
@@ -2235,7 +2436,7 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "verification/continuation-20261218/maintenance/",
-      "acceptance_note": "Replay routes are documented. Native Rust/GDAL/PROJ/DuckDB/OSRM execution and other platforms need their own qualification; full community defaults, required-check enforcement and owner code-licence choice remain open."
+      "acceptance_note": "Linux x86_64 build 6c5538e matched the separately logged receipt hash and passed independent parity and artifact checks. Other platforms and full spatial runtime remain unqualified."
     },
     {
       "id": "TRACK-15-PR-4",
@@ -2271,7 +2472,33 @@
       "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
       "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
       "verification": "docs/repository-maintenance.md",
-      "acceptance_note": "Review generated callers, native results and receiving checks separately. Configuration cannot authorize protected writes or scientific acceptance."
+      "acceptance_note": "Two generated callers, 12 jobs and five shared components verified on the feature revision. The Codecov mapping passed on main. Recheck adoption, community defaults and effective rules on the receiving revision and observe scheduled execution. The three producer tests have passing evidence. All 22 diagnostics were resolved. The pinned head has two cancelled engine cases with passes on adjacent revisions only. No receiving deployment inferred.",
+      "runtime_review": "verification/continuation-20261219/shared-runtime.json",
+      "followup_evidence": [
+        "verification/followup-20261219/runtime.json",
+        "verification/followup-20261219/producer-tests.json",
+        "verification/followup-20261219/spelling.json",
+        "verification/followup-20261219/receiving.json"
+      ]
+    },
+    {
+      "id": "TRACK-15-PR-6",
+      "track_id": "TRACK-15",
+      "title": "Medallion catalogue and lineage verification",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-15-PR-4"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "DUCKDB_SPATIAL",
+        "GEOPARQUET11"
+      ],
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
+      "verification": "docs/medallion.md",
+      "acceptance_note": "In progress under the 20 December 2026 user instruction to complete infrastructure and medallion first using existing dependencies. Verify immutable source-to-result catalogue lineage, source rights, native qualification and deterministic replay. Implementation, local checks, independent review and receiving delivery remain separate. PR-5 and the existing eleven acceptance holds are unchanged."
     }
   ],
   "repository": "edithatogo/digitalequity",

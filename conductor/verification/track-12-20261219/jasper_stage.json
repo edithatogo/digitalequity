@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "checked_utc": "2026-12-19T03:21:33.363909+00:00",
+  "track_scope": "TRACK-12-PR-1 station-level hazard support",
+  "acquisition": "Anonymous public HTTPS GET, separate from offline replay. No raw inputs in Git.",
+  "command": ".venv/bin/python -IB tools/jasper_stage.py --offline --source-root \"$INPUTS\"",
+  "output_sha256": "4803f3eff0c527802c68cb827f3d673043276b0553a780cf30b3c5484a16f474",
+  "versions": {
+    "python": "3.15.1",
+    "unzip": "Info-ZIP 6.00 (Apple), /usr/bin/unzip -p using Deflate64"
+  },
+  "code_sha256": {
+    "tools/source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "tools/dea_water.py": "4c11f0839000b369eee3179ca28d4d19107e206ff6cdf1d589368e0143e9e81f",
+    "tools/qld_snapshots.py": "d400c22540d15c38a564bec9bccc0cf8c0fb3cec4cc75393ab3810c024998264",
+    "tools/jasper_stage.py": "6517a12e3699441a48614a1c8a0ec421c36dc8e767e7730ebbc636d3aa343298",
+    "tests/test_jasper_stage.py": "12d56b182ec779540666e50b3417cfe6bde3bc3a05d3b7ca9a62890d260006c9",
+    "tests/native_jasper_stage.py": "60e2b781f74aa03acfee8ef3360bd187e50f93f883a22686b814e70e309b0630"
+  },
+  "tests": [
+    {
+      "command": ".venv/bin/python -IB tests/test_jasper_stage.py",
+      "passed": 7
+    },
+    {
+      "command": ".venv/bin/python -IB tests/native_jasper_stage.py --source-root \"$INPUTS\"",
+      "passed": 2
+    }
+  ],
+  "review_and_fixes": [
+    "Pinned the dates, quality rules and selection before archive parsing. The initial unit run failed on the missing implementation. The archive uses Deflate64, unsupported by Python zipfile and the host bsdtar. Read only reviewed members via Info-ZIP with size and CRC checks.",
+    "Fixed header handling in the independent test reader. Checked all 252 dates and their quality codes, matched maxima to raw point records for every supported six-day window under each rule. Both extractions share the archive decoder and source.",
+    "Ruff 0.17.4 review followed by targeted unit and native checks. Output remained byte-identical."
+  ],
+  "evidence": {
+    "days_per_station": 12,
+    "flood_area": null,
+    "listed_stations": 21,
+    "protocol_sha256": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7",
+    "reliability": null,
+    "road_status": null,
+    "service_disruption": null,
+    "source_lock_sha256": "988f160ab2e4b041ca4a6d53c5cf9044ffc630291fa8785823b951f033b491e9",
+    "summary": {
+      "primary": {
+        "equal": 0,
+        "higher": 12,
+        "incomplete_stations": 9,
+        "lower": 0,
+        "paired_stations": 12,
+        "point_check_windows": 24,
+        "point_disagreements": 0
+      },
+      "sensitivity": {
+        "equal": 0,
+        "higher": 16,
+        "incomplete_stations": 5,
+        "lower": 0,
+        "paired_stations": 16,
+        "point_check_windows": 32,
+        "point_disagreements": 0
+      }
+    },
+    "units": "millimetres of gauge height at each station",
+    "verified_csv_members": 42,
+    "primary_daily_maxima_codes": {
+      "10_good": 180,
+      "20_fair": 48,
+      "60_estimate": 12,
+      "255_blank_absent_from_codebook": 12
+    },
+    "named_location_comparison": {
+      "source": "https://www.bom.gov.au/qld/flood/brochures/barron/barron.shtml",
+      "accessed": "2026-12-19",
+      "basis": "Bureau of Meteorology, Barron River Flood Warning System, flood history December 2023. Public web text inspected. Direct request received HTTP 403. No local snapshot or claimed datum match.",
+      "report_date": "2023-12-17",
+      "reported_local": {
+        "Myola": {
+          "height_m": 14.09,
+          "time": "17:00"
+        },
+        "Mareeba": {
+          "height_m": 11.63,
+          "time": "16:36"
+        }
+      },
+      "archive": {
+        "110001D": {
+          "peak_mm": 14175,
+          "first_peak_aest": "2023-12-17T17:40:00+10:00",
+          "peak_records": 4
+        },
+        "110002A": {
+          "peak_mm": 11559,
+          "first_peak_aest": "2023-12-17T17:00:00+10:00",
+          "peak_records": 1
+        }
+      },
+      "disposition": "Peak dates agree at named locations. Heights and times differ. Gauge co-identity, datum and revision history are unresolved. Keep each source as published."
+    },
+    "exclusions_by_station": {
+      "fair_only": 4,
+      "estimated_days_present": 4,
+      "blank_both_windows": 1
+    }
+  },
+  "limits": [
+    "Stage differences compare heights at each individual gauge. They do not measure flood depth, validate a radar cell or establish any road, network, population or service consequence.",
+    "The captured open network roster omits closed gauges. Prefixes 108 to 111 were retained as specified. No transformation of coordinates with unspecified datum, spatial interpolation, pooled height or dry-period assumption."
+  ],
+  "independent_review": "pending"
+}

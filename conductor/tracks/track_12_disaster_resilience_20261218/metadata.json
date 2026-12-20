@@ -2,9 +2,9 @@
   "track_id": "track_12_disaster_resilience_20261218",
   "display_id": "TRACK-12",
   "type": "feature",
-  "status": "new",
+  "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-18",
+  "updated_at": "2026-12-19",
   "description": "Observed disaster and emergency resilience extension",
   "repositories": [
     "."
@@ -25,7 +25,19 @@
     "BITRE_ARDD",
     "OPTUS_OUTAGE_REGISTER",
     "INFRA_MNHP",
-    "QLD_EMERGENCY_FACILITIES"
+    "QLD_EMERGENCY_FACILITIES",
+    "QLD_JASPER_RECOVERY",
+    "QLD_HYDRO_ARCHIVE",
+    "CEMS_GFM_3_1",
+    "QLD_TRAFFIC_CENSUS",
+    "QLD_JASPER_HIGHWAY",
+    "ABS_ASGS2021",
+    "ABS_COUNTS2021",
+    "ABS_LICENSE",
+    "MTDG_WUJAL_SERIES",
+    "QLD_PALMERSTON_REOPENING",
+    "AER_ERGON_RIN_2024",
+    "TELSTRA_RTIRC_2024"
   ],
   "follow_on_ids": [
     "T03: vehicle-km denominators and corridor sensitivity",
@@ -46,15 +58,27 @@
     "Emergency capability is source-backed; no operational dispatch or emergency-call guarantees."
   ],
   "active_slices": [],
-  "completed_slices": [],
+  "completed_slices": [
+    "TRACK-12-PR-1"
+  ],
   "blocked_slices": [
     "TRACK-12-PR-2",
     "TRACK-12-PR-3"
   ],
   "remaining_work": [
-    "Freely reusable flood/hazard products require exact release admission, temporal and nodata handling, spatial/native qualification and supported regional population. Defining this track does not implement those adapters.",
-    "Complete permitted outage/closure histories, compatible asset identity, observation coverage, restoration and power/backhaul topology are not available. A provider webpage preview does not qualify validation.",
-    "Existing exposure/scenario workflows remain accepted. Empirical reliability/person-hours and corridor denominators require the sources above and compatible facilities/population support."
+    "The two closure reports and 20 January controlled reopening support a named corridor. PR-2 still needs dated road segments, asset and incident identity, continuous observation, full restoration, provider histories and power or backhaul evidence. The field report gives milestones only.",
+    "PR-3 has complete whole-block accounting and radar sensitivity. Link observed PR-2 incidents, closures and recovery with time-specific population, transport continuity and island status before estimating impacts.",
+    "Obtain event-specific coverage and site recovery records. Avoid using electricity exclusions, construction intervals or counts from another storm as recovery times."
   ],
-  "verification_directory": null
+  "verification_directory": "verification/continuation-20261218/hazards/",
+  "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
+  "supplementary_review": "verification/continuation-20261219/native-replays.json",
+  "supplementary_evidence": "verification/track-12-20261219/",
+  "support_review": "verification/track-12-20261219/support/qualification.json",
+  "sensitivity_review": "verification/track-12-20261219/sensitivity/qualification.json",
+  "road_review": "verification/track-12-20261219/road-window/verification.json",
+  "followup_public_checks": [
+    "verification/track-12-20261219/palmerston/verification.json",
+    "verification/track-12-20261219/power/verification.json"
+  ]
 }

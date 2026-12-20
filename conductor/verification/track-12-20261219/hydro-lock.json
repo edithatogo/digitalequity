@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-19",
+  "dataset": "hydrology-archive-data",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue",
+      "path": "hydro.json",
+      "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=hydrology-archive-data",
+      "bytes": 48490,
+      "sha256": "3c8f78cb64a49898d351cfea610ab728a65b0e3c8d04376904389332116ac51d",
+      "attribution": "© State of Queensland, Department of Local Government, Water and Volunteers, Queensland Water Monitoring Hydrology Data",
+      "reference_period": "Catalogue metadata modified 2026-11-25T05:45:09.552604",
+      "native_support": "Dataset licence, attribution and resource identities",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "guide",
+      "path": "WRM_WM_Hydrology_Archive_Data_Information_Sheet.pdf",
+      "url": "https://water-monitoring.information.qld.gov.au/state_hydrology_archive/WRM_WM_Hydrology_Archive_Data_Information_Sheet.pdf",
+      "bytes": 794809,
+      "sha256": "b9299106307ea9296d3c098b8c7c8e7c4970bde9bdc870c85a3aa562b4dd3d86",
+      "attribution": "© State of Queensland, Department of Local Government, Water and Volunteers, Queensland Water Monitoring Hydrology Data",
+      "reference_period": "Resource metadata last_modified 2025-08-20T03:51:21.907727 as published",
+      "native_support": "Hydrology Archive Data Information Sheet. Extract semantics, stage units and time zone.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "stations",
+      "path": "stream-gauging-station-network.csv",
+      "url": "https://www.data.qld.gov.au/dataset/aa2fc591-0a8f-4a9e-8c3a-22e2a2f69efb/resource/90d70cd5-ead5-4728-9743-15bd34d71222/download/stream-gauging-station-network.csv",
+      "bytes": 28140,
+      "sha256": "30a73ad0d7a742915a55e0a32d1fab4efa1e764d3ec9a58a3c65966bb0f52e0d",
+      "attribution": "© State of Queensland, Department of Local Government, Water and Volunteers, Queensland Water Monitoring Hydrology Data",
+      "reference_period": "Resource metadata last_modified 2026-04-22T03:50:09.300346 as published",
+      "native_support": "Stream monitoring network list, native station IDs only.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "quality",
+      "path": "wrm_wm_da_quality.csv",
+      "url": "https://www.data.qld.gov.au/dataset/aa2fc591-0a8f-4a9e-8c3a-22e2a2f69efb/resource/40de33fb-6efc-4251-b234-e9b0255b4bb3/download/wrm_wm_da_quality.csv",
+      "bytes": 1497,
+      "sha256": "133f3b85acba740f0f879d3d4fcc71a789f17a69dcc04d92cd1f5fd35982d41d",
+      "attribution": "© State of Queensland, Department of Local Government, Water and Volunteers, Queensland Water Monitoring Hydrology Data",
+      "reference_period": "Resource metadata last_modified 2026-11-25T05:44:11.885214 as published",
+      "native_support": "Quality code definitions.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "surface",
+      "path": "WRM_WM_SDVR_OPEN.zip",
+      "url": "https://water-monitoring.information.qld.gov.au/state_hydrology_archive/WRM_WM_SDVR_OPEN.zip",
+      "bytes": 984260672,
+      "sha256": "8b9c58c22ebfec50b3007082977795aff71662264364858ab8bf0fb9c00f17cf",
+      "attribution": "© State of Queensland, Department of Local Government, Water and Volunteers, Queensland Water Monitoring Hydrology Data",
+      "reference_period": "Resource metadata last_modified 2026-04-22T23:33:14.543434 as published",
+      "native_support": "Open gauging stations. Daily stage maxima and point stage at named gauge in metres.",
+      "rights": {
+        "license": "CC-BY-4.0",
+        "terms_source_id": "catalogue",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "protocol_sha256": "169cfed6a241298d61c15731d57d9c6cd157119fe9441c799f2264c33e6e5ad7"
+}

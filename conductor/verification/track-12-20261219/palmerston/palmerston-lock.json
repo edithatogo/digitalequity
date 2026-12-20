@@ -1,0 +1,181 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "id": "terms",
+      "path": "ccby.html",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode.en",
+      "bytes": 49542,
+      "sha256": "d86513515c844d8ce02f00930137a703da585ca5062f6386701dd9fc2a4bdf7e",
+      "attribution": "Creative Commons",
+      "reference_period": "Accessed 2026-12-19",
+      "native_support": "CC BY 4.0 legal code",
+      "rights": {
+        "license": "Creative Commons public legal code, reference only",
+        "terms_source_id": "terms",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "qra-rights",
+      "path": "pal5",
+      "url": "https://www.qra.qld.gov.au/access-information/copyright",
+      "reference_period": "2026-12-19",
+      "native_support": "QRA website copyright and exceptions",
+      "attribution": "© The State of Queensland (Queensland Reconstruction Authority) 2022",
+      "sha256": "36d5a89794b68f82c6b48dff704b07fa80f2d292db29dc450b09b97454c40782",
+      "bytes": 43604,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "state-rights",
+      "path": "pal6",
+      "url": "https://www.qld.gov.au/legal/copyright/",
+      "reference_period": "2026-12-19",
+      "native_support": "State website copyright and exceptions",
+      "attribution": "© The State of Queensland 2026",
+      "sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73",
+      "bytes": 183865,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "99398",
+      "path": "pal10",
+      "url": "https://statements.qld.gov.au/statements/99398",
+      "reference_period": "2023-12-22",
+      "native_support": "Reported closure and extent",
+      "attribution": "© The State of Queensland",
+      "sha256": "4446d57f23a2aefdeef2101ae3a5513eedf78ef2952cef61ec4b7f820e7b7b8d",
+      "bytes": 37152,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "state-rights"
+      }
+    },
+    {
+      "id": "99437",
+      "path": "pal11",
+      "url": "https://statements.qld.gov.au/statements/99437",
+      "reference_period": "2024-01-03",
+      "native_support": "Reported closure and extent",
+      "attribution": "© The State of Queensland",
+      "sha256": "bbbd1bb3ecab7e8e3386b2ff1e4cc0589fb7f905e26e1ead295b27fbcea161a3",
+      "bytes": 43987,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "state-rights"
+      }
+    },
+    {
+      "id": "99463",
+      "path": "pal12",
+      "url": "https://statements.qld.gov.au/statements/99463",
+      "reference_period": "2024-01-10",
+      "native_support": "Construction and forecast",
+      "attribution": "© The State of Queensland",
+      "sha256": "24ccaa198f001b64188faca1f2e4c25bbaa6e8775ff31f3150208ea1beb1f08b",
+      "bytes": 42445,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "state-rights"
+      }
+    },
+    {
+      "id": "99525",
+      "path": "pal7",
+      "url": "https://statements.qld.gov.au/statements/99525",
+      "reference_period": "2024-01-20",
+      "native_support": "Construction and forecast",
+      "attribution": "© The State of Queensland",
+      "sha256": "56e95d4d8484aaf0db17718b6681f6f6b1fd91f6e908d5d53fe3dee432b14a57",
+      "bytes": 47087,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "state-rights"
+      }
+    },
+    {
+      "id": "99681",
+      "path": "pal1",
+      "url": "https://statements.qld.gov.au/statements/99681",
+      "reference_period": "2024-02-09",
+      "native_support": "Forecast and start of construction",
+      "attribution": "© The State of Queensland",
+      "sha256": "30577f9750380c5146fc1765e6722708e4873d7c7eaa18971e87d5332ef34bb9",
+      "bytes": 41591,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "state-rights"
+      }
+    },
+    {
+      "id": "qra-case",
+      "path": "pal0",
+      "url": "https://www.qra.qld.gov.au/news-case-studies/case-studies/palmerston-highways-post-cyclone-road-recovery-finds-fast-lane",
+      "reference_period": "2024-02-12",
+      "native_support": "Named section, single-lane opening and limitations",
+      "attribution": "© The State of Queensland (Queensland Reconstruction Authority)",
+      "sha256": "6ad8342e4666be61a336ebbd1018ab2db660dd4bc5bd90c878a90242b65d646b",
+      "bytes": 50136,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "qra-rights"
+      }
+    },
+    {
+      "id": "qra-plan",
+      "path": "pal4",
+      "url": "https://www.qra.qld.gov.au/sites/default/files/2025-02/2023-24_State_Recovery_and_Resilience_Plan.pdf",
+      "reference_period": "2024-06",
+      "native_support": "2023–24 State Recovery and Resilience Plan, PDF pages 2 and 14",
+      "attribution": "© The State of Queensland (Queensland Reconstruction Authority) June 2024",
+      "sha256": "800aab46f5826f01d8f425cad8013cbee0257d045d458d71b28c6127b0df89c5",
+      "bytes": 8636896,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "terms"
+      }
+    },
+    {
+      "id": "105163",
+      "path": "pal2",
+      "url": "https://statements.qld.gov.au/statements/105163",
+      "reference_period": "2026-05-27",
+      "native_support": "Published reconstruction completion and reported route function",
+      "attribution": "© The State of Queensland",
+      "sha256": "0b547e654983e48ef865f2545d4060522f611026355191788b9bf25f36b97514",
+      "bytes": 52322,
+      "rights": {
+        "license": "CC BY 4.0, State-authored text only",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed",
+        "terms_source_id": "state-rights"
+      }
+    }
+  ]
+}

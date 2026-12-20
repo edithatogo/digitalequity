@@ -23,9 +23,11 @@ READ_ONLY = re.compile(r"^permissions:\s*\n[ \t]+contents:[ \t]+read[ \t]*$", re
 FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
+IMMUTABLE_MARKDOWN = ".github/health-immutable-markdown.json"
+IMMUTABLE_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
 MANAGED_CALLERS = {
-    ".github/workflows/standards-automation.yml": "b53d028c51ac03e561a6a3c6ad07852ba98908e99d3bc4147a0fa0fa00eddfae",
-    ".github/workflows/standards-events.yml": "8afdb502f4168c4df5ce07bc3116fac306317020cc72483d417ed7d8412bd527"
+    ".github/workflows/standards-automation.yml": "fc085481ba10e2bc109fae7509ddd2ab787bbef8860a2ee5a646117c0f12a92c",
+    ".github/workflows/standards-events.yml": "a6a217609838e90e7691901b230a3264d9dc097718866a2a19fbcf44fab859d8"
 }
 # Independently deployed by PR #55; the cumulative profile does not generate it.
 RECONCILIATION_CALLER = ".github/workflows/merge-conflict-reconcile.yml"
@@ -34,6 +36,9 @@ RECONCILIATION_REFERENCE = (
     "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml"
     "@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
 )
+OPERATIONAL_CALLER = '.github/workflows/operational-acceptance.yml'
+OPERATIONAL_TEMPLATE_SHA256 = '22ef60a782345b4e76294fad0c0c554f8d99044b3a30abd5d4d6410eded35982'
+OPERATIONAL_INPUTS = {'.github/operational-acceptance.json': 'b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad', 'tools/operational_acceptance.py': 'e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59'}
 OBSERVATION = {
     "enabled": True,
     "mode": "read_only",
@@ -147,6 +152,22 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
     except (OSError, ValueError, KeyError, TypeError) as exc:
         failures.append(f"maintenance configuration invalid: {exc}")
 
+    # Only the independently reviewed inventory can select historical bytes.
+    # The producer also checks the Git index before the formatting step.
+    try:
+        contents, digest = read_regular(root, IMMUTABLE_MARKDOWN)
+        hashes[IMMUTABLE_MARKDOWN] = digest
+        if digest != IMMUTABLE_MARKDOWN_SHA256:
+            failures.append("unreviewed immutable Markdown declaration")
+        else:
+            for entry in json.loads(contents)["files"]:
+                name = entry["path"]
+                _, hashes[name] = read_regular(root, name)
+                if hashes[name] != entry["sha256"]:
+                    failures.append(f"reviewed Markdown changed: {name}")
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        failures.append(f"immutable Markdown declaration invalid: {exc}")
+
     workflow_dir = root / ".github/workflows"
     workflows = sorted(set(workflow_dir.glob("*.yml")) | set(workflow_dir.glob("*.yaml")))
     if not workflows:
@@ -176,13 +197,21 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
                 managed = hashlib.sha256(normalized).hexdigest() == MANAGED_CALLERS[relative]
             if not managed:
                 failures.append(f"{relative}: managed caller drift or stale producer pin")
+        operational = False
+        if relative == OPERATIONAL_CALLER:
+            if (isinstance(expected_revision, str) and PIN.fullmatch(expected_revision)
+                    and "__PIN__" not in text and expected_revision in text):
+                normalized = text.replace(expected_revision, "__PIN__").encode()
+                operational = hashlib.sha256(normalized).hexdigest() == OPERATIONAL_TEMPLATE_SHA256
+            if not operational:
+                failures.append(f"{relative}: operational observer drift or stale producer pin")
         if not READ_ONLY.search(text):
             failures.append(f"{relative}: explicit contents-read default required")
         if re.search(r"^[ \t]*permissions:[ \t]*[^ \t\r\n#]", text, re.MULTILINE):
             failures.append(f"{relative}: inline permissions are outside this checker's admitted syntax")
         if not managed and re.search(r"^\s*(?:pull_request_target:|secrets:\s*inherit\s*$)", text, re.MULTILINE):
             failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
-        if not managed and not reconciliation and re.search(r"^\s*workflow_run:", text, re.MULTILINE):
+        if not managed and not reconciliation and not operational and re.search(r"^\s*workflow_run:", text, re.MULTILINE):
             failures.append(f"{relative}: unadmitted privileged trigger or inherited secrets")
         if not managed and re.search(r"^[ \t]*[A-Za-z_-]+:[ \t]*['\"]?(?:write|write-all)['\"]?[ \t]*(?:#.*)?$", text, re.MULTILINE):
             failures.append(f"{relative}: write permission is outside this adoption")
@@ -203,6 +232,15 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
             failures.append(f"{relative}: checkout credentials must not persist")
     for missing in sorted(set(MANAGED_CALLERS) - workflow_texts.keys()):
         failures.append(f"{missing}: managed caller missing")
+    if OPERATIONAL_CALLER not in workflow_texts:
+        failures.append(f"{OPERATIONAL_CALLER}: operational observer missing")
+    for name, expected in OPERATIONAL_INPUTS.items():
+        try:
+            _, hashes[name] = read_regular(root, name)
+            if hashes[name] != expected:
+                failures.append(f"{name}: operational input drift requires review")
+        except (OSError, ValueError) as exc:
+            failures.append(f"operational input unavailable: {exc}")
     if RECONCILIATION_CALLER not in workflow_texts:
         failures.append(f"{RECONCILIATION_CALLER}: reconciliation caller missing")
     if len(standards_calls) != 1:
@@ -250,7 +288,8 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
         "failures": failures,
         "open_gates": {
             "repository_licence": "present_not_legally_assessed" if licence_paths else "owner_decision_required",
-            "full_community_gate": "pending_licence_and_effective_defaults_qualification",
+            "full_community_gate": ("effective_defaults_not_observed_by_this_check" if licence_paths
+                                    else "pending_licence_and_effective_defaults_qualification"),
             "required_check_enforcement": "not_observed_by_this_check",
             "native_spatial_runtime": "separate_qualification_required",
             "hosted_execution": "not_established_by_source_check",

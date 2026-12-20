@@ -29,17 +29,20 @@ differences fail; no generic prefix or fuzzy matching is used.
 
 ## Provision and acquire
 
-Use Python 3.12 and Poppler's `pdftotext`, separately provisioned before offline
-analysis. Install the exact workbook-reader wheels:
+Use the repository's Python 3.15.1 environment. The original PDF extraction
+also requires Poppler's `pdftotext`. Check the interpreter and install the
+locked workbook reader before offline analysis.
 
 ```sh
-python -m pip install --only-binary=:all: --require-hashes -r requirements-description.txt
+.venv/bin/python -I -B --version
+uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes \
+  -r requirements-description.txt
 ```
 
 Explicit online preparation can reacquire the three exact ABS/ADII files:
 
 ```sh
-python -I -B tools/acquire_descriptive_sources.py \
+.venv/bin/python -I -B tools/acquire_descriptive_sources.py \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --output ../descriptive-sources
 ```
@@ -59,14 +62,14 @@ successful receipt's SHA-256. The example paths below are outside the checkout;
 the hash placeholders must be replaced by the reviewed receipt identities.
 
 ```sh
-python -I -B tools/regional_equity.py --offline \
+.venv/bin/python -I -B tools/regional_equity.py --offline \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --source-root ../descriptive-sources --scope fnq \
   --health-receipt ../health-fnq/receipt.json \
   --expected-health-sha256 REVIEWED_FNQ_HEALTH_RECEIPT_SHA256 \
   --output ../equity-fnq
 
-python -I -B tools/regional_equity.py --offline \
+.venv/bin/python -I -B tools/regional_equity.py --offline \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --source-root ../descriptive-sources --scope national \
   --health-receipt ../health-national/receipt.json \
@@ -116,12 +119,69 @@ collection. Its revised affordability measure is not compared with earlier
 releases. Figure 1 has no confidence intervals; differences computed from its
 rounded displayed values may differ from unrounded publisher calculations.
 
-The [separate dashboard extract](track-07-digital-inclusion.md) provides native LGA estimates. Its map IDs lack a verified ABS vintage, so the SA3 profiles remain unchanged.
+The [separate dashboard extract](track-07-digital-inclusion.md) provides native
+LGA estimates. Its map IDs lack a verified ABS vintage, so the SA3 profiles
+remain unchanged.
+
+## Which observations can be compared?
+
+The [offline audit](../tools/equity_join_audit.py) checks four tables from the
+[two public releases](track-07-digital-inclusion.md#public-data) against their
+published file identities. Keep the snapshots outside Git and separate by
+licence. Only the following files are read from those snapshots.
+
+| Root | Relative paths for each of `fnq` and `national` |
+| --- | --- |
+| ABS | `seifa/<scope>/seifa_profiles.csv` |
+| ADII | `<scope>/adii_lga.csv` |
+
+The 19 December replay used the reviewed release reader that verifies SEIFA
+entries against the regional and national source receipts. All four public
+file digests and both support tables matched. The original
+[join audit](../conductor/verification/continuation-20261218/description/join-audit.json)
+and [overlap receipt](../conductor/verification/continuation-20261218/description/health-irsd-overlap.json)
+remain fixed for their existing consumers. Only the reader, implementation
+and receipt references changed in the new editions.
+
+Use physical directories without symlinks. The command checks FNQ before
+Australia and compares the result with the [retained audit](../conductor/verification/continuation-20261218/description/join-audit-20261219.json).
+
+```sh
+.venv/bin/python -I -B tools/equity_join_audit.py --offline \
+  --abs ../abs-snapshot --adii ../adii-snapshot | \
+  cmp - conductor/verification/continuation-20261218/description/join-audit-20261219.json
+```
+
+The [profile replay](../conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json)
+reproduced the original observation and profile hashes. All 24 FNQ pairs had
+both values. Nationally, all eight cells without an IRSD share fell among
+the 43 missing health cells. Another 35 lacked health data alone. Both values
+were available for **1,317 of 1,360** outcome and area pairs. Each area
+contributes four outcomes. The earlier summary-only bounds remain in the
+[join audit](../conductor/verification/continuation-20261218/description/join-audit-20261219.json).
+
+Run the producer and an independent raw-cell reader against the same frozen
+inputs. The AIHW copyright page captured for replay differs from earlier
+snapshots. The underlying archives matched and no new rights are inferred.
+
+```sh
+.venv/bin/python -I -B tools/health_irsd_overlap.py --offline --abs "$ABS" \
+  --aihw "$AIHW" | \
+  cmp - conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json
+.venv/bin/python -I -B tests/verify_health_irsd_overlap.py --offline --abs \
+  "$ABS" --aihw "$AIHW"
+```
+
+Nationally, 102 SA3 labels also appear verbatim among dashboard LGA labels.
+The provider units have no confirmed ABS vintage or SA3 population support.
+None qualifies as a geographic match. The dashboard's four disputed cells
+remain blank. Keep its estimates and the report's aggregate scores in
+separate panels. The audit estimates no digital association or effect.
 
 ## Causal and economic readiness
 
 ```sh
-python -I -B tools/source_readiness.py --offline \
+.venv/bin/python -I -B tools/source_readiness.py --offline \
   --source-lock conductor/protocols/continuation-20261218-source-lock.json \
   --source-root ../descriptive-sources \
   --study-protocol conductor/protocols/continuation-20261218-study-readiness.json

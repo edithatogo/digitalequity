@@ -1,4 +1,5 @@
 //! Shared row contracts plus the production bundle envelope. No network resolvers.
+use crate::temporal;
 use anyhow::{Context, Result, ensure};
 use serde::de::{self, MapAccess, SeqAccess, Visitor};
 use serde::{Deserialize, Deserializer};
@@ -425,11 +426,10 @@ pub fn validate(bundle: &Value) -> Result<()> {
                     // timestamped. Text ordering loses subsecond/offset meaning.
                     let increasing =
                         if schema()["$defs"][name]["properties"][start]["format"] == "date" {
-                            chrono::NaiveDate::parse_from_str(b, "%Y-%m-%d")?
-                                > chrono::NaiveDate::parse_from_str(a, "%Y-%m-%d")?
+                            temporal::parse_date(b)? > temporal::parse_date(a)?
                         } else {
-                            let first = chrono::DateTime::parse_from_rfc3339(a)?;
-                            let last = chrono::DateTime::parse_from_rfc3339(b)?;
+                            let first = temporal::Instant::parse(a)?;
+                            let last = temporal::Instant::parse(b)?;
                             if start == "observed_start"
                                 && name == "crash_event"
                                 && row["time_basis"] == "source_timestamp"

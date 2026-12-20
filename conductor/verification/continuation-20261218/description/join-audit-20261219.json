@@ -1,0 +1,80 @@
+{
+  "causal_effect": null,
+  "census_year": 2021,
+  "dashboard_lock_sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+  "dashboard_wave": 2024,
+  "dependencies_sha256": {
+    "adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+    "regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+    "source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5",
+    "track07_release.py": "e6f742efa41f63b6b7837c7a07e0a48432b33f452dc32c89075eb8cb8a4a0a3f"
+  },
+  "geography": "ASGS2021_SA3",
+  "health_cells_per_sa3": 4,
+  "health_evidence": "retained_independent_review_missing_locations_unknown",
+  "health_rows_replayed": false,
+  "input_sha256": {
+    "abs/seifa/fnq/seifa_profiles.csv": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+    "abs/seifa/national/seifa_profiles.csv": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+    "adii/fnq/adii_lga.csv": "4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a",
+    "adii/national/adii_lga.csv": "7b0f7f59c3a87759b1c48066cf31af89c332e1d47b753a993d06d459a1dd6281",
+    "description/fnq-execution.json": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1",
+    "description/national-execution.json": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70",
+    "health/fnq-execution.json": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288",
+    "health/national-execution.json": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9",
+    "review/final-profile-review.json": "77516c0e124c0d90e66894c46eef31212566f9e71548dba9e4940de25a574d09",
+    "sources/track07-adii-fnq.json": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+    "sources/track07-adii-national.json": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da",
+    "sources/track07-public-releases.json": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+  },
+  "medicare": "2024-25_crude_attendance_rates_per_100_publisher_ERP",
+  "python": "3.15.1",
+  "schema_version": "0.1.0",
+  "scopes": {
+    "fnq": {
+      "digital_disposition": "separate_provider_LGA_vintage_not_supplied_no_native_SA3_denominator",
+      "digital_health_association": null,
+      "digital_health_pairs": 0,
+      "health_irsd_pair_bounds": [
+        24,
+        24
+      ],
+      "health_profile_cells": 24,
+      "lga_metric_cells": 56,
+      "native_sa3s": 6,
+      "provider_lgas": 14,
+      "sa3_without_scored_support": 0,
+      "same_label_different_support_sa3s": 0,
+      "scored_residents": 284295,
+      "separate_figure_1_context_cells": 8,
+      "source_missing_health_cells": 0,
+      "unscored_residents": 1713,
+      "withheld_lga_cells": 0
+    },
+    "national": {
+      "digital_disposition": "separate_provider_LGA_vintage_not_supplied_no_native_SA3_denominator",
+      "digital_health_association": null,
+      "digital_health_pairs": 0,
+      "health_irsd_pair_bounds": [
+        1309,
+        1317
+      ],
+      "health_profile_cells": 1360,
+      "lga_metric_cells": 2180,
+      "native_sa3s": 340,
+      "provider_lgas": 545,
+      "sa3_without_scored_support": 2,
+      "same_label_different_support_sa3s": 102,
+      "scored_residents": 25249743,
+      "separate_figure_1_context_cells": 44,
+      "source_missing_health_cells": 43,
+      "unscored_residents": 119973,
+      "withheld_lga_cells": 4
+    }
+  },
+  "spatial_access_denominator_verified": false,
+  "status": "support_audited",
+  "subgroup": "All persons",
+  "tool_sha256": "a21e538877243d0cfb0070d99894cc1e00cbc8d59223a3c55dbf71a586ee0133",
+  "total_pph": "2023-24_publisher_standardised_rate_per_100000"
+}

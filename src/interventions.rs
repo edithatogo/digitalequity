@@ -1,7 +1,7 @@
 //! MBSP funded sites with separately evidenced event dates.
 use crate::runtime::{Context, require_self_contained_json_vector, run_tool, sql_literal};
+use crate::temporal;
 use anyhow::{Context as _, Result, bail, ensure};
-use chrono::{Datelike, Months, NaiveDate};
 use serde_json::{Map, Value, json};
 use std::{
     collections::{BTreeMap, BTreeSet},
@@ -15,23 +15,26 @@ fn optional<'a>(r: &'a Value, field: &str) -> Option<&'a str> {
 fn required<'a>(r: &'a Value, field: &str) -> Result<&'a str> {
     optional(r, field).with_context(|| format!("MBSP requires {field}"))
 }
-fn exact_date(value: &str) -> Result<NaiveDate> {
-    let date = NaiveDate::parse_from_str(value, "%Y-%m-%d").context("invalid exact event date")?;
+fn exact_date(value: &str) -> Result<temporal::Date> {
+    let date = temporal::parse_date(value).context("invalid exact event date")?;
     ensure!(date.to_string() == value, "exact date must use YYYY-MM-DD");
     Ok(date)
 }
-fn month_interval(year: i32, month: u32) -> Result<(NaiveDate, NaiveDate)> {
+fn month_interval(year: i32, month: u32) -> Result<(temporal::Date, temporal::Date)> {
     ensure!((1..=9998).contains(&year), "event year out of range");
-    let start = NaiveDate::from_ymd_opt(year, month, 1).context("invalid event month")?;
-    let end = start
-        .checked_add_months(Months::new(1))
-        .context("invalid next month")?;
+    let start = temporal::date_from_ymd(year, month, 1).context("invalid event month")?;
+    let end = if month == 12 {
+        temporal::date_from_ymd(year + 1, 1, 1)
+    } else {
+        temporal::date_from_ymd(year, month + 1, 1)
+    }
+    .context("invalid next month")?;
     Ok((start, end))
 }
 fn completion_month(raw: Option<&str>) -> Option<Value> {
     let raw = raw?;
-    let parsed = NaiveDate::parse_from_str(&format!("01 {raw}"), "%d %b, %Y").ok()?;
-    let (start, end) = month_interval(parsed.year(), parsed.month()).ok()?;
+    let parsed = temporal::completion_month(raw).ok()?;
+    let (start, end) = month_interval(parsed.year(), parsed.month() as u32).ok()?;
     Some(json!({"start":start.to_string(),"end":end.to_string(),"date_precision":"month"}))
 }
 

@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "repository": "edithatogo/repository-standards",
+  "pull_request": 621,
+  "url": "https://github.com/edithatogo/repository-standards/pull/621",
+  "merged": true,
+  "merged_at_utc": "2026-12-20T06:32:00Z",
+  "received_revision": "cde1264b18dcac210b2325ede9e5531349e01285",
+  "received_tree": "74ebd4fb1aec65d9e5b24fdad3cba79ba8e88392",
+  "received_parent": "6a48e069ff09b6011cabe460ed0ffd876918c570",
+  "reviewed_candidate_revision": "01bfbc018c893b84c68e8b6f37e1349d93bc40b5",
+  "reviewed_candidate_tree": "74ebd4fb1aec65d9e5b24fdad3cba79ba8e88392",
+  "tested_local_revision": "8a6bf9a7f12e857cc97a77a4c2c4ea6adfb121e6",
+  "tested_local_tree": "74ebd4fb1aec65d9e5b24fdad3cba79ba8e88392",
+  "required_checks": [
+    {
+      "name": "Analyze (actions)",
+      "id": 156102993029,
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "head_revision": "01bfbc018c893b84c68e8b6f37e1349d93bc40b5",
+      "started_at": "2026-12-20T06:30:15Z",
+      "completed_at": "2026-12-20T06:30:25Z",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/50588186851/job/156102993029"
+    },
+    {
+      "name": "Analyze (python)",
+      "id": 156102992961,
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "head_revision": "01bfbc018c893b84c68e8b6f37e1349d93bc40b5",
+      "started_at": "2026-12-20T06:30:15Z",
+      "completed_at": "2026-12-20T06:31:57Z",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/50588186851/job/156102992961"
+    },
+    {
+      "name": "policy-gate",
+      "id": 156096027413,
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "head_revision": "01bfbc018c893b84c68e8b6f37e1349d93bc40b5",
+      "started_at": "2026-12-20T06:18:51Z",
+      "completed_at": "2026-12-20T06:21:47Z",
+      "url": "https://github.com/edithatogo/repository-standards/actions/runs/50588186845/job/156096027413"
+    }
+  ],
+  "protection": {
+    "ruleset_id": 29688322,
+    "enforcement": "active",
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "strict_required_status_checks_policy": true,
+    "required_linear_history": true,
+    "allowed_merge_methods": [
+      "squash"
+    ],
+    "required_status_checks": [
+      {
+        "context": "policy-gate",
+        "integration_id": 15368
+      },
+      {
+        "context": "Analyze (actions)",
+        "integration_id": 15368
+      },
+      {
+        "context": "Analyze (python)",
+        "integration_id": 15368
+      }
+    ]
+  },
+  "main_readback": {
+    "name": "main",
+    "sha": "cde1264b18dcac210b2325ede9e5531349e01285",
+    "protected": true
+  },
+  "receipt_basis": "Live authenticated GitHub PR, check-run, ruleset, Git commit and main-branch observations; candidate check identities are preserved exactly.",
+  "auto_merge_was_enabled": true,
+  "root_merge_request_performed": false,
+  "boundaries": {
+    "consumer_received_on_main": false,
+    "consumer_static_scan_passed": false,
+    "natural_schedule_accepted": false,
+    "controller_activated": false,
+    "native_runtime_qualified": false,
+    "scientific_acceptance": false,
+    "publication_authorised": false
+  }
+}
