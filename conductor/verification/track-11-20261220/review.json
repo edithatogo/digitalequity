@@ -1,0 +1,280 @@
+{
+  "schema_version": 1,
+  "review_id": "track-11-preparatory-review-20261220",
+  "date_local": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "reviewer_role": "Independent read-only subagent, separate from the statistical and economic protocol writers",
+  "accepted_base_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "reviewed_protocol_blobs": {
+    "docs/track-11-statistical-analysis-plan.md": "2fde131f4196a0ac8b3b8da975ec8601ce2c7fb1",
+    "conductor/protocols/track-11-conditional-sap-20261220.json": "69bedc77a8c3abcdba18f308c2e6ae786dadc23b",
+    "docs/track-11-health-economic-protocol.md": "a905e6c93c8399525eaf499a9d5604d25f64c778",
+    "conductor/protocols/track-11-conditional-economics-20261220.json": "f5638055d70f806eb40548000d1c1d889b888c42"
+  },
+  "reviewed_calendar_blob": "8e5b2a7a562c660c130ab94deaae7a7ae8453c8f",
+  "scope": "Conditional statistical/economic preparation, exact source and existing-code reconciliation, focused existing helper tests, and independent aggregate-calendar arithmetic. The reviewer did not run an empirical estimator or approve an identified scientific design.",
+  "result": "passed_conditional_preparatory_scope",
+  "unresolved_blocking_findings": [],
+  "resolved_findings": [
+    {
+      "id": "T11-R1",
+      "severity": "low",
+      "location": "docs/track-11-statistical-analysis-plan.md: Primary method references",
+      "finding": "The Rambachan-Roth DOI had an unmatched inline-code delimiter.",
+      "resolution": "Corrected in final Markdown blob 2fde131f4196a0ac8b3b8da975ec8601ce2c7fb1; exact delta independently rechecked.",
+      "detected_by": "Root and independent reviewer"
+    },
+    {
+      "id": "T11-R2",
+      "severity": "low",
+      "location": "Economic protocol IHACPA source metadata in Markdown and JSON",
+      "finding": "Initial inspected metadata named 16 March 2026 as the current update; current official page states 9 October 2026. Publication remains 11 March 2026.",
+      "resolution": "Both final artifacts use 9 October; JSON preserves the initial-view correction. No empirical price was admitted.",
+      "source": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27"
+    },
+    {
+      "id": "T11-R3",
+      "severity": "low",
+      "location": "Economic protocol rejected library candidates",
+      "finding": "The initial pyhero and Kairos screening statements lacked exact inspected source revisions.",
+      "resolution": "Pinned README revisions and blob identities added. Reviewer independently fetched both pinned blobs and confirmed the stated scope and limits."
+    },
+    {
+      "id": "T11-R4",
+      "severity": "low",
+      "location": "Economic protocol minimum calculation section",
+      "finding": "Initial prose could imply all net monetary benefit requires QALYs, whereas the JSON allowed explicitly declared effect units.",
+      "resolution": "Both surfaces now require an accepted compatible effect unit and threshold; QALY-based thresholds additionally require admitted QALYs. No threshold is selected."
+    }
+  ],
+  "statistical_review": {
+    "production_files": [
+      "src/outcomes_analysis.rs",
+      "tools/outcomes_estimator.py",
+      "requirements-outcomes.txt",
+      "contracts/track-06/0.1.0/README.md",
+      "docs/outcomes-sources.md"
+    ],
+    "production_semantics_confirmed": {
+      "minimum_independent_clusters": 20,
+      "minimum_treated_clusters_per_cohort": 5,
+      "minimum_control_clusters_per_relevant_post_period": 5,
+      "minimum_clean_pre_periods": 3,
+      "minimum_post_periods_including_onset": 2,
+      "bootstrap_iteration_range": [
+        199,
+        10000
+      ],
+      "proposed_iterations_within_range": true,
+      "package": "moderndid 0.4.1",
+      "python": "3.15.1",
+      "covariates": "intercept only",
+      "base_period": "universal",
+      "balanced_panel": true,
+      "unit_weights": "fixed positive within unit",
+      "assignment_cluster_crossing_cohorts": "refused"
+    },
+    "source_semantics_confirmed": [
+      "Six native historical FNQ areas cannot satisfy the 20-cluster production floor.",
+      "HPF50 calendar support does not admit a native historical outcome importer or a local treatment cohort.",
+      "Positive reports, funding/completion and national activation dates do not identify local first service.",
+      "Outcome editions and mortality windows remain separate; unknown exposure is not an untreated comparison.",
+      "Unconditional trends, selective rollout, interference, missingness and scientific review remain substantive requirements.",
+      "Calendar checks and estimator software qualification do not identify an empirical causal effect."
+    ]
+  },
+  "economic_review": {
+    "primary_source_checks": [
+      {
+        "url": "https://pbac.pbs.gov.au/section-3a/3a-1-overview-and-rationale-of-economic-evaluation.html",
+        "checked": "September 2016; health-system remit, conceptual decision diagram, 5% annual cost/outcome discount option with 3.5% and 0% sensitivities. The protocol correctly does not mandate this medicine-specific guidance for telecom investment."
+      },
+      {
+        "url": "https://www.treasury.qld.gov.au/files/paf-cost-benefit-analysis.pdf",
+        "checked": "August 2024; PDF page 2 CC BY 4.0; business-as-usual comparator and Appendix B.3 justified project-specific discount rates with consistent real/nominal valuation."
+      },
+      {
+        "url": "https://www9.health.gov.au/mbs/fullDisplay.cfm?criteria=91800&q=91800&qt=item&type=item",
+        "checked": "Fee edition 1 July 2026; item-specific eligible GP video attendance, distinct from aggregate GP service counts. No numerical fee adopted."
+      },
+      {
+        "url": "https://euroqol.org/information-and-support/resources/value-sets/",
+        "checked": "Australian 3L Viney 2011, 5L Norman 2023 and Y-3L Pan 2025 catalogue identities agree. No instrument tariff, health profile or outcome mapping admitted."
+      },
+      {
+        "url": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27",
+        "checked": "Publication 11 March 2026, current page update 9 October 2026. Funding-price reference is not a demonstrated local marginal saving."
+      }
+    ],
+    "library_checks": [
+      {
+        "repository": "edithatogo/voiage",
+        "revision": "d1ce48feee46b71f7c5025a47b25090919bd93c9",
+        "path": "pyproject.toml",
+        "blob_sha": "0596fcc0d3bef8ebfc790ebe1fb94a7ae2ffd032",
+        "finding": "Apache-2.0 and Python >=3.15.2,<3.16 confirmed. No installation or numerical qualification in digitalequity."
+      },
+      {
+        "repository": "edithatogo/pyhero",
+        "revision": "2b17302dd0d2eb8bdc9a63bea3aac8df56a5429b",
+        "path": "README.md",
+        "blob_sha": "f9856f8fddc149ad91d77a29214521d78c0242c1",
+        "finding": "Alpha/not-production-ready status and unresolved Python-port licence confirmed."
+      },
+      {
+        "repository": "edithatogo/kairos",
+        "revision": "f6ec87fba2d95da4e5fc6fca7d69107fda1cf22d",
+        "path": "README.md",
+        "blob_sha": "8ef024b4801cc9e2d2613f5f48834dd4bd0fb12f",
+        "finding": "Neutral simulation mechanisms and application-owned economic valuation confirmed; no DES/ABM requirement established for this decision."
+      }
+    ],
+    "interpretation_checks": [
+      "The proposed restricted full-project resource perspective is explicitly conditional and distinct from a complete societal evaluation.",
+      "The follow-up horizon is not assumed to support lifetime effects or a whole-life investment decision.",
+      "Hardening labels, national grants and average hospital spending remain descriptive; no incremental resource or marginal price is inferred.",
+      "Health effects and utility mapping remain separate; changes in admissions are not automatically health gains.",
+      "Net benefit, CEAC and VOI require appropriate effect units, threshold units and a justified joint uncertainty interpretation.",
+      "The conceptual Mermaid decision tree assigns no probability and does not invent clinical model states.",
+      "Source web inspection is explicitly distinguished from byte acquisition and empirical source admission."
+    ]
+  },
+  "existing_helper_verification": {
+    "files_sha256": {
+      "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+      "tools/economic_support.py": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c"
+    },
+    "material_findings": [],
+    "readiness": "Passed evidence identity checks permit independent scientific review only. Both result families preserve null causal effect, ICER and QALY fields; unresolved causal gates block economic eligibility.",
+    "economic_support": "The public path preserves all eight blockers and absent effect/cost/utility outputs; the fictional path is explicitly scoped, rejects external inputs and is not an empirical model.",
+    "execution": {
+      "python": "3.15.1",
+      "runtime": ".venv/bin/python",
+      "version_probe": "Python 3.15.1",
+      "commands": [
+        {
+          "argv": [
+            ".venv/bin/python",
+            "-I",
+            "-B",
+            "tests/test_source_readiness.py"
+          ],
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            ".venv/bin/python",
+            "-I",
+            "-B",
+            "tests/test_economic_support.py"
+          ],
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "exit_code": 0
+        }
+      ],
+      "test_files_sha256": {
+        "tests/test_source_readiness.py": "75d4a06ec01551955f5b3603e0ee164e52726bff1516db81e844cb3b6c597b79",
+        "tests/test_economic_support.py": "505b37774784f85ed1e0ee801f1c056b35b4bce595e6c521f35f3a326beb9e8a"
+      },
+      "producer_file_identities_unchanged_after_tests": true,
+      "scope": "Independent focused synthetic software tests and read-only SHA256 checks. No actual public source replay, native qualification or scientific acceptance performed.",
+      "initial_environment_failure": "Read-only local reads initially failed before process creation during executor transport disconnection. After reconnection the exact required interpreter version was verified and both focused suites completed."
+    }
+  },
+  "calendar_verification": {
+    "method": "Separate per-site/date-bound enumeration of all 16 source-attribution subsets, not the reported closed-form round-count formulas.",
+    "actual": {
+      "hpf50_zero_anticipation": [
+        "2015-16",
+        "2016-17"
+      ],
+      "hpf50_one_year_anticipation": [
+        "2016-17"
+      ],
+      "subsets": 16,
+      "distinct_round_profiles": 9,
+      "zero": {
+        "sites": [
+          8,
+          12
+        ],
+        "compatible": [
+          13,
+          15
+        ],
+        "partial": [
+          8,
+          10
+        ]
+      },
+      "one": {
+        "sites": [
+          8,
+          12
+        ],
+        "compatible": [
+          8,
+          10
+        ],
+        "partial": [
+          3,
+          5
+        ]
+      }
+    },
+    "exact_agreement": true,
+    "repository_code_executed": false,
+    "source_byte_replay": false,
+    "native_qualification": false
+  },
+  "document_boundary_checks": {
+    "relative_links_checked": 11,
+    "relative_links_resolved": true,
+    "causal_gates": 9,
+    "unresolved_causal_gates": 9,
+    "economic_gates": 8,
+    "unresolved_economic_gates": 8,
+    "sap_numerical_results_all_null": true,
+    "economic_numerical_results_all_null": true,
+    "sap_scientific_approval": false,
+    "economic_scientific_approval": false,
+    "sap_execution_authorized": false,
+    "economic_execution_authorized": false,
+    "independent_reviews_are_preparation_only": true
+  },
+  "execution_limits": {
+    "new_protocol_files_executed_by_python": false,
+    "new_model_or_estimator_run": false,
+    "mermaid_rendered": false,
+    "mermaid_scope": "Textual structure and interpretation inspected; no visual-rendering claim.",
+    "public_source_bytes_replayed": false,
+    "native_runtime_qualified": false,
+    "independent_scientific_design_accepted": false,
+    "full_make_verify_completion_verified_by_this_reviewer": false,
+    "environment_disruption": "The 32 focused cases completed before the executor reset. The later root-owned broad continuation run was interrupted; its full completion and local receipt retention are not inferred.",
+    "source_paths_written_by_reviewer": false,
+    "receipt_delivery": "Git blob contribution only. Root/integrator composes the receiving branch."
+  },
+  "independence_limits": "This review independently assesses the other agents' protocols and existing source/helpers. The reviewer authored the separate upstream-reconciliation.json receipt; it is not represented as independently self-reviewed here.",
+  "acceptance": {
+    "conditional_preparation_reviewed": true,
+    "causal_gate_count": 9,
+    "economic_gate_count": 8,
+    "empirical_gates_passed": 0,
+    "scientific_hold_retained": true,
+    "track_complete": false,
+    "effect": null,
+    "incremental_cost": null,
+    "qaly_gain": null,
+    "icer": null,
+    "net_monetary_benefit": null,
+    "voi": null
+  }
+}

@@ -1,0 +1,180 @@
+{
+  "schema_version": 1,
+  "evidence_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "accepted_source_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "contribution_scope": "Conditional protocol and evidence preparation. Existing estimator, admission helpers, dependencies and scientific gates are unchanged.",
+  "focused_independent_tests": {
+    "files_sha256": {
+      "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+      "tools/economic_support.py": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c"
+    },
+    "material_findings": [],
+    "readiness": "Passed evidence identity checks permit independent scientific review only. Both result families preserve null causal effect, ICER and QALY fields; unresolved causal gates block economic eligibility.",
+    "economic_support": "The public path preserves all eight blockers and absent effect/cost/utility outputs; the fictional path is explicitly scoped, rejects external inputs and is not an empirical model.",
+    "execution": {
+      "python": "3.15.1",
+      "runtime": ".venv/bin/python",
+      "version_probe": "Python 3.15.1",
+      "commands": [
+        {
+          "argv": [
+            ".venv/bin/python",
+            "-I",
+            "-B",
+            "tests/test_source_readiness.py"
+          ],
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            ".venv/bin/python",
+            "-I",
+            "-B",
+            "tests/test_economic_support.py"
+          ],
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "exit_code": 0
+        }
+      ],
+      "test_files_sha256": {
+        "tests/test_source_readiness.py": "75d4a06ec01551955f5b3603e0ee164e52726bff1516db81e844cb3b6c597b79",
+        "tests/test_economic_support.py": "505b37774784f85ed1e0ee801f1c056b35b4bce595e6c521f35f3a326beb9e8a"
+      },
+      "producer_file_identities_unchanged_after_tests": true,
+      "scope": "Independent focused synthetic software tests and read-only SHA256 checks. No actual public source replay, native qualification or scientific acceptance performed.",
+      "initial_environment_failure": "Read-only local reads initially failed before process creation during executor transport disconnection. After reconnection the exact required interpreter version was verified and both focused suites completed."
+    }
+  },
+  "conditional_calendar": {
+    "receipt": "conductor/verification/track-11-20261220/calendar-crosscheck.json",
+    "git_blob_sha": "8e5b2a7a562c660c130ab94deaae7a7ae8453c8f",
+    "author_check": "Executed V8 enumeration of accepted receipt arithmetic.",
+    "independent_check": "Reviewer used per-site dates and national round lower bounds; all 16 subsets and nine profiles agreed.",
+    "new_source_replay": false,
+    "empirical_effect_calculation": false,
+    "native_runtime_qualification": false
+  },
+  "continuation_attempt": {
+    "command": "make verify VERIFY_PROFILES=continuation VERIFY_OUTPUT=<fresh external directory>",
+    "python_version_observed": "3.15.1",
+    "observed_check_passes": [
+      "continuation/python-dependencies",
+      "continuation/test_source_readiness",
+      "continuation/test_health_atlas_readiness",
+      "continuation/test_intervention_history",
+      "continuation/test_health_descriptive",
+      "continuation/test_regional_equity",
+      "continuation/test_seifa_reconciliation",
+      "continuation/test_national_geography",
+      "continuation/test_adii_lga",
+      "continuation/test_track07_release",
+      "continuation/test_equity_join_audit",
+      "continuation/test_publication_readiness",
+      "continuation/test_dea_water",
+      "continuation/test_calibration_protocol",
+      "continuation/test_calibration_holdout",
+      "continuation/test_intervention_windows",
+      "continuation/test_operating_observations",
+      "continuation/test_pph_feasibility",
+      "continuation/test_mobile_audit",
+      "continuation/test_medicare_ucc",
+      "continuation/test_pharmacy_approvals",
+      "continuation/test_gp_headcount_review",
+      "continuation/test_mbsp_identity_review",
+      "continuation/test_carrier_site_editions",
+      "continuation/test_carrier_map_support",
+      "continuation/test_mbsp_parcel_review",
+      "continuation/test_mbs_modality_support",
+      "continuation/test_mbs_enrolment_support",
+      "continuation/test_round_calendar_support",
+      "continuation/test_commissioning_sensitivity",
+      "continuation/test_economic_support"
+    ],
+    "observed_check_pass_count": 31,
+    "observed_test_suite_pass_count": 30,
+    "status": "interrupted_completion_unverified",
+    "failure": "Executor transport disconnected; executor key changed during session recovery.",
+    "process_exit_status": null,
+    "final_receipt_recovered": false,
+    "full_profile_pass": false,
+    "record_basis": "Captured command output in this task. The executor reset removed the local output directory; unavailable files are not reconstructed as original receipts."
+  },
+  "retained_attempt_dispositions": [
+    {
+      "stage": "initial source clone",
+      "status": "failed",
+      "reason": "TLS certificate chain was not trusted by the default Git certificate configuration.",
+      "resolution": "Later clone succeeded using the existing platform CA bundle with certificate verification enabled."
+    },
+    {
+      "stage": "initial isolated local clone",
+      "status": "failed",
+      "reason": "Workspace volume had no space.",
+      "resolution": "An isolated checkout was prepared on the available file volume; unrelated files were left unchanged."
+    },
+    {
+      "stage": "first runtime recovery",
+      "status": "failed_then_recovered",
+      "reason": "An older venv executable reported the correct version but its removed base standard library could not import encodings.",
+      "resolution": "A retained complete CPython 3.15.1 installation created a physical repo-local venv and passed version/import probes."
+    },
+    {
+      "stage": "continuation verification",
+      "status": "interrupted",
+      "reason": "Full executor reset prevented completion and recovery of the final verification receipt.",
+      "resolution": "Preserve observed partial checks separately from completed independent focused tests."
+    },
+    {
+      "stage": "later runtime provisioning",
+      "status": "python_installed_dependencies_unavailable",
+      "reason": "Exact Python 3.15.1 installed successfully; wheel-only installation could not resolve PyYAML 6.0.3 for that interpreter.",
+      "resolution": "No interpreter or package pin was weakened. A subsequent executor interruption left other provisioning and history-fetch attempts unverified."
+    }
+  ],
+  "current_readiness_input": {
+    "path": "conductor/protocols/track-11-study-readiness-20261220.json",
+    "git_blob_sha": "fe5f105a44f5de6a668cfdb074cdd6fbdb4a6f23",
+    "expected_causal_blockers": 9,
+    "expected_economic_blockers": 8,
+    "passed_gates": 0,
+    "validation": "JSON parsed, gate names/statuses reconciled against the reviewed protocols and existing reader; fresh CLI execution is pending.",
+    "cli_execution_claimed": false,
+    "independent_review": "Separate causal reviewer checked the actual existing reader, exact gate names/statuses and all 18 reconciled receipt paths; compatibility and scientific holds passed."
+  },
+  "native_estimator_execution": false,
+  "economic_model_execution": false,
+  "mermaid_rendering_claimed": false,
+  "new_public_source_bytes_acquired": false,
+  "source_candidate_status": "Primary webpages and exact library revisions inspected; no new empirical input admitted.",
+  "scientific_hold_retained": true,
+  "empirical_results": {
+    "causal_effect": null,
+    "incremental_cost": null,
+    "incremental_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "net_monetary_benefit": null,
+    "ceac": null,
+    "value_of_information": null
+  },
+  "receiving": {
+    "contribution_branch": "codex/track11-evidence-preparation-20261220",
+    "existing_integrator_pr": 67,
+    "shared_registry_composition": "pending_existing_integrator",
+    "hosted_checks_for_composed_source": "pending",
+    "merged": false
+  },
+  "reconciliation_review": {
+    "git_blob_sha": "e263266fdbeb5d266c0d25b4dad628ca578775e9",
+    "status": "passed_after_two_wording_corrections",
+    "limits": "Independent source/path/content review; no new digest recomputation or test execution claimed."
+  }
+}
