@@ -1,5 +1,6 @@
 //! Local orchestration, native-engine boundaries, immutable receipts and outputs.
 use crate::contracts;
+use crate::temporal;
 use anyhow::{Context as _, Result, ensure};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -1022,7 +1023,7 @@ impl Context {
         // Invocation directories do not identify the source of this binary.
         // Cargo binds this revision at build time; dirty builds are explicit.
         let commit = env!("DHE_BUILD_COMMIT");
-        let created = chrono::Utc::now().to_rfc3339_opts(chrono::SecondsFormat::Secs, true);
+        let created = temporal::Instant::now().utc_seconds();
         let absent = json!({"threshold":null,"comparison":null,"evidence_status":"absent"});
         let licences=self.input_sources.values().map(|s|json!({"source_release_id":s["source_release_id"],"analysis_eligibility":s["analysis_eligibility"],"reuse_status":s["reuse_status"],"redistribution_status":s["redistribution_status"],"attribution":s["attribution"]})).collect::<Vec<_>>();
         let mut parameters = self.job.parameters.clone();

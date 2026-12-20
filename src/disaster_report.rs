@@ -1,6 +1,7 @@
 //! Local aggregate reports for protocol-bound disaster scenarios.
 //! Raw event locations, origin evidence and dependency topology stay outside
 //! the portable aggregate directory. No redistribution permission is inferred.
+use crate::temporal;
 use crate::{
     connectivity_report::{cell, clean_text, csv_cell, source_licence_report},
     contracts,
@@ -1065,7 +1066,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
         "protocol bytes differ from receipt"
     );
     let protocol_id = text(&protocol, "protocol_id")?;
-    chrono::DateTime::parse_from_rfc3339(text(&protocol, "created_at")?)?;
+    temporal::Instant::parse(text(&protocol, "created_at")?)?;
     let mut declared = BTreeMap::new();
     for scenario in protocol["scenarios"]
         .as_array()

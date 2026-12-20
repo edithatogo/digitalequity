@@ -1,11 +1,11 @@
 //! Native hazard exposure and explicitly conditional infrastructure loss.
 //! No source footprint is an observed outage or a clinical-readiness claim.
+use crate::temporal;
 use crate::{
     care_access, contracts,
     runtime::{Context, sha256_bytes, sha256_file, sql_literal},
 };
 use anyhow::{Context as _, Result, ensure};
-use chrono::{DateTime, NaiveDate, Utc};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
 use std::{
@@ -48,8 +48,8 @@ fn text<'a>(v: &'a Value, key: &str) -> Result<&'a str> {
         .filter(|s| !s.trim().is_empty())
         .with_context(|| format!("required {key}"))
 }
-fn stamp(v: &str) -> Result<DateTime<Utc>> {
-    Ok(DateTime::parse_from_rfc3339(v)?.with_timezone(&Utc))
+fn stamp(v: &str) -> Result<temporal::Instant> {
+    Ok(temporal::Instant::parse(v)?.to_utc())
 }
 fn known(v: &Value, key: &str, status: &str) -> Option<f64> {
     matches!(v[status].as_str(), Some("observed" | "estimated"))
@@ -316,7 +316,7 @@ fn validate_request(ctx: &Context, p: &Parameters) -> Result<Value> {
         ["reported_status", "verified_24h"].contains(&p.opening_hours_policy.as_str()),
         "invalid opening-hours policy"
     );
-    NaiveDate::parse_from_str(&p.capability_scenario_date, "%Y-%m-%d")?;
+    temporal::parse_date(&p.capability_scenario_date)?;
     let all_synthetic = contracts::rows(&ctx.bundle, "source_release")
         .iter()
         .all(|r| r["access_status"] == "synthetic");
@@ -686,7 +686,8 @@ fn assumptions(ctx: &Context, p: &Parameters, edges: &[Value]) -> Result<Option<
         );
         ensure!(
             b.grid_outage_duration_s
-                <= (stamp(&p.scenario_end)? - stamp(&p.scenario_start)?).num_milliseconds() as f64
+                <= (stamp(&p.scenario_end)? - stamp(&p.scenario_start)?).whole_milliseconds()
+                    as f64
                     / 1000.0,
             "grid duration exceeds scenario window"
         );
@@ -1167,7 +1168,7 @@ fn route_for_origin(
     let mut durations = Vec::new();
     let mut has_unknown = false;
     let mut reachable = false;
-    let as_of = NaiveDate::parse_from_str(&p.capability_scenario_date, "%Y-%m-%d")?;
+    let as_of = temporal::parse_date(&p.capability_scenario_date)?;
     for f in &p.facility_versions {
         let facility = contracts::rows(&ctx.bundle, "facility")
             .iter()

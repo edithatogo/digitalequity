@@ -4,12 +4,12 @@
 //! UTC boundaries encode calendar support, not occurrence instants. Unlocated
 //! records remain in the complete, nonspatial admission audit; they do not become
 //! (0,0), fabricated area codes or omitted evidence of the selected cohort.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Context, sha256_bytes, sql_literal},
 };
 use anyhow::{Context as _, Result, bail, ensure};
-use chrono::{Datelike, NaiveDate};
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 use std::{
@@ -136,8 +136,8 @@ struct NativeFieldInfo {
 }
 
 struct CalendarSupport {
-    start: NaiveDate,
-    end: NaiveDate,
+    start: temporal::Date,
+    end: temporal::Date,
     period_type: &'static str,
     precision: &'static str,
     basis: &'static str,
@@ -358,11 +358,11 @@ fn calendar_support(record: &Value, year: i32) -> Result<CalendarSupport> {
                 .context("unqualified month label")
         })
         .transpose()?;
-    let start = NaiveDate::from_ymd_opt(year, month.unwrap_or(1), 1)
+    let start = temporal::date_from_ymd(year, month.unwrap_or(1), 1)
         .context("invalid source calendar year/month")?;
     let end = match month {
-        Some(month) if month < 12 => NaiveDate::from_ymd_opt(year, month + 1, 1),
-        _ => NaiveDate::from_ymd_opt(year + 1, 1, 1),
+        Some(month) if month < 12 => temporal::date_from_ymd(year, month + 1, 1),
+        _ => temporal::date_from_ymd(year + 1, 1, 1),
     }
     .context("invalid source calendar end")?;
     Ok(CalendarSupport {
@@ -384,8 +384,8 @@ fn calendar_support(record: &Value, year: i32) -> Result<CalendarSupport> {
 }
 
 fn completeness(support: &CalendarSupport, cutoff: &str) -> Result<&'static str> {
-    let cutoff = NaiveDate::parse_from_str(cutoff, "%Y-%m-%d")?;
-    let exclusive_end = cutoff.succ_opt().context("invalid reporting cutoff")?;
+    let cutoff = temporal::parse_date(cutoff)?;
+    let exclusive_end = temporal::next_date(cutoff).context("invalid reporting cutoff")?;
     Ok(if support.end <= exclusive_end {
         "within_reporting_window"
     } else if support.start >= exclusive_end {
@@ -549,7 +549,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
                 json!(format!(
                     "{:04}-{:02}-{:02}T00:00:00Z",
                     support.start.year(),
-                    support.start.month(),
+                    support.start.month() as u32,
                     support.start.day()
                 )),
             ),
@@ -558,7 +558,7 @@ pub fn run(ctx: &mut Context) -> Result<Value> {
                 json!(format!(
                     "{:04}-{:02}-{:02}T00:00:00Z",
                     support.end.year(),
-                    support.end.month(),
+                    support.end.month() as u32,
                     support.end.day()
                 )),
             ),

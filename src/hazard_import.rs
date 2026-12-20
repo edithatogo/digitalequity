@@ -4,12 +4,12 @@
 //! and source UTC dates do not establish active-fire or outage duration. Every
 //! input feature survives in the admission audit, including invalid geometry
 //! and reversed dates. Only valid, ordered-date features enter GeoParquet.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Context, run_tool, sha256_bytes, sql_literal},
 };
 use anyhow::{Context as _, Result, bail, ensure};
-use chrono::{DateTime, SecondsFormat, Utc};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::{
@@ -264,13 +264,13 @@ fn interval(a: &Value) -> (Option<String>, Option<String>, &'static str) {
         return (None, None, "unknown_interval");
     };
     let (Some(start_dt), Some(end_dt)) = (
-        DateTime::<Utc>::from_timestamp_millis(start),
-        DateTime::<Utc>::from_timestamp_millis(end),
+        temporal::Instant::from_millis(start),
+        temporal::Instant::from_millis(end),
     ) else {
         return (None, None, "invalid_interval");
     };
-    let start_text = start_dt.to_rfc3339_opts(SecondsFormat::AutoSi, true);
-    let end_text = end_dt.to_rfc3339_opts(SecondsFormat::AutoSi, true);
+    let start_text = start_dt.utc_auto();
+    let end_text = end_dt.utc_auto();
     // Equal date-valued timestamps cannot establish a positive duration or an
     // exact instant when source operational precision is unknown.
     let status = if end <= start {

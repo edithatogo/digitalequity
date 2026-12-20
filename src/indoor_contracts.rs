@@ -1,5 +1,6 @@
 //! Track05 contracts: explicit scenario support, never an RF or calibration engine.
 use crate::contracts::{rows, schema};
+use crate::temporal;
 use anyhow::{Context, Result, ensure};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
@@ -19,8 +20,8 @@ fn array<'a>(value: &'a Value, key: &str) -> &'a [Value] {
 fn close(a: f64, b: f64) -> bool {
     a.is_finite() && b.is_finite() && (a - b).abs() <= 1e-8_f64.max(a.abs().max(b.abs()) * 1e-12)
 }
-fn instant(value: &str) -> Result<chrono::DateTime<chrono::FixedOffset>> {
-    Ok(chrono::DateTime::parse_from_rfc3339(value)?)
+fn instant(value: &str) -> Result<temporal::Instant> {
+    temporal::Instant::parse(value)
 }
 
 /// Versioned, cross-language hash encoding; not JSON serialization or RFC8785.

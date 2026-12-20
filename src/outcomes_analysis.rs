@@ -1,5 +1,6 @@
 //! Prespecified panel eligibility and an isolated, pinned established estimator.
 //! No difference-in-differences estimator is implemented in Rust here.
+use crate::temporal;
 use crate::{
     contracts,
     runtime::{Context, FileRef, run_tool, sha256_file},
@@ -153,8 +154,8 @@ pub(crate) struct Assessment {
     pub missingness: Vec<Value>,
     pub estimation_periods: Vec<Period>,
 }
-fn stamp(value: &str) -> Result<chrono::DateTime<chrono::FixedOffset>> {
-    Ok(chrono::DateTime::parse_from_rfc3339(value)?)
+fn stamp(value: &str) -> Result<temporal::Instant> {
+    temporal::Instant::parse(value)
 }
 fn text<'a>(v: &'a Value, field: &str) -> &'a str {
     v[field].as_str().unwrap_or("")
@@ -251,7 +252,7 @@ pub(crate) fn validate_design(d: &Design) -> Result<()> {
     for (i, p) in d.periods.iter().enumerate() {
         let start = stamp(&p.start)?;
         let end = stamp(&p.end)?;
-        let days = (end - start).num_days();
+        let days = (end - start).whole_days();
         ensure!(
             matches!(days, 365 | 366),
             "outcome design periods must be annual"
