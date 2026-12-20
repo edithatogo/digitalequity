@@ -202,3 +202,26 @@ retrieval returned 403.
   PR-3 requires matched transport and population exposure.
 
 [Verification files](./index.md#evidence-follow-up)
+
+
+## Healthcare recovery evidence — 20 December 2026
+
+- [x] Acquire the exact TCHHS 2023–24 report and verify its source-specific
+  licence. Separate the damaged original asset, temporary care delivery,
+  financial-year support and the unanchored 60-day programme claim.
+- [x] Investigate primary alternatives. Retain Cook's earlier operational
+  observation as reference-only; preserve forecast, ceremony and directory
+  identity limitations. Prepare narrowly specified custodian requests.
+- [~] Extend the existing restoration tool and test file with a bounded
+  healthcare mode; execute its focused and native checks, review and fix.
+- [!] PR-2 still lacks matched provider/site episodes, continuous incident
+  coverage, geolocated road segments and first/unrestricted restoration.
+- [!] PR-3 still lacks time-specific population, healthcare capability and
+  travel support. Independent empirical validation and resilience estimates
+  remain unavailable.
+
+See the [source reconciliation and requests](../../verification/track-12-20261220/README.md)
+and [actual verification state](../../verification/track-12-20261220/qualification.json).
+The new evidence does not change archived receipts or the native conditional
+model. Shared Conductor metadata and maintenance paths remain with the existing
+integrator; this contribution updates Track 12 local records only.

@@ -36,12 +36,86 @@ EXAMPLE = {
 }
 
 
+HEALTH_EXAMPLE = {
+    "rights": "Fictional health report licensed under CC BY 4.0 International",
+    "service": "Jasper left the Wujal Wujal Primary Health Care Centre (PHCC) "
+               "uninhabitable. Care moved to a temporary modular clinic.",
+    "delivery": "The year ending 30 June 2024 included December 2023 disruption "
+                "and opening a temporary health facility within 42 days.",
+    "asset": "Valuers used a QBuild report dated 22 February 2024. "
+             "The Wujal Wujal specialised health care asset is currently suitable "
+             "for use as a storage facility.",
+}
+
+
 def page(*words):
     body = "".join(f'<word xMin="{x}" yMin="{y}">{t}</word>' for x, y, t in words)
     return ET.fromstring(f'<page width="595.276" height="841.89">{body}</page>')
 
 
 class RestorationTests(unittest.TestCase):
+
+    def test_health_recovery_keeps_asset_and_service_distinct(self):
+        result = jr.summarise_health(HEALTH_EXAMPLE)
+        self.assertEqual(result["original_asset"]["clinical_use"], "reported_uninhabitable")
+        self.assertEqual(result["original_asset"]["reported_suitability"], "storage")
+        self.assertIsNone(result["original_asset"]["suitability_observed_at"])
+        self.assertEqual(result["referenced_assessment"]["document_date"], "2024-02-22")
+        self.assertFalse(result["referenced_assessment"]["original_bytes_admitted"])
+        self.assertTrue(result["temporary_service"]["care_delivery_reported"])
+        self.assertEqual(result["temporary_service"]["reporting_period_end"], "2024-06-30")
+        self.assertIsNone(result["temporary_service"]["first_service_at"])
+        self.assertIsNone(result["temporary_service"]["permanent_restoration_at"])
+        self.assertIsNone(result["asset_ids"])
+
+    def test_health_programme_claim_cannot_become_outage_duration(self):
+        result = jr.summarise_health(HEALTH_EXAMPLE)
+        self.assertEqual(result["programme_claim"]["reported_within_days"], 42)
+        self.assertIsNone(result["programme_claim"]["clock_origin"])
+        self.assertTrue(all(value is None for value in result["unsupported_metrics"].values()))
+        self.assertFalse(result["empirical_validation_eligible"])
+        self.assertIsNone(result["population_support"])
+        self.assertIsNone(result["travel_support"])
+
+    def test_health_requires_reviewed_cohort_time_and_qualifiers(self):
+        for field, old, new in (
+            ("rights", "CC BY", "CC BY-ND"),
+            ("service", "Jasper", "Other storm"),
+            ("service", "Wujal Wujal", "Other locality"),
+            ("service", "uninhabitable", "usable"),
+            ("service", "temporary modular", "permanent"),
+            ("delivery", "30 June 2024", "30 June 2025"),
+            ("delivery", "December 2023", "December 2022"),
+            ("delivery", "opening", "planning"),
+            ("delivery", "within 42 days", "after 42 days"),
+            ("delivery", "within 42 days", "within 42 days and opening a temporary "
+             "health facility within 43 days"),
+            ("asset", "QBuild report dated", "clinic restored on"),
+            ("asset", "22 February 2024", "30 February 2024"),
+            ("asset", "storage facility", "clinical facility"),
+        ):
+            with self.subTest(field=field, old=old), self.assertRaises(ValueError):
+                jr.summarise_health(HEALTH_EXAMPLE | {
+                    field: HEALTH_EXAMPLE[field].replace(old, new)
+                })
+        for parts in ({}, HEALTH_EXAMPLE | {"cook_reference": "opened in April"}):
+            with self.assertRaises(ValueError):
+                jr.summarise_health(parts)
+
+    def test_health_sources_and_lock_required_before_decoding(self):
+        self.assertEqual({s["id"] for s in jr.health_plan()["sources"]},
+                         {"tchhs", "catalogue"})
+        with tempfile.TemporaryDirectory() as folder, patch.object(jr.subprocess, "run") as reader:
+            with self.assertRaises(ValueError):
+                jr.replay_health(Path(folder))
+            altered = Path(folder) / "health.json"
+            altered.write_bytes(jr.HEALTH_LOCK_PATH.read_bytes().replace(
+                b"2023-24", b"2024-25"
+            ))
+            with patch.object(jr, "HEALTH_LOCK_PATH", altered), self.assertRaises(ValueError):
+                jr.health_plan()
+            reader.assert_not_called()
+
     def test_separate_units_cohorts_and_qualifiers(self):
         report = jr.summarise(EXAMPLE, CALENDAR)
         self.assertEqual(report["mobile_users_offline_upper_bound"], 13000)
@@ -187,7 +261,46 @@ class RestorationTests(unittest.TestCase):
                     jr.extract(b"fictional", {})
 
 
-if __name__ == "__main__" and sys.argv[1:2] == ["--source-root"]:
+
+if __name__ == "__main__" and sys.argv[1:2] == ["--health-source-root"]:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Replay the admitted healthcare edition")
+    parser.add_argument("--health-source-root", required=True, type=Path)
+    source = parser.parse_args().health_source_root
+
+    class NativeHealthReplay(unittest.TestCase):
+        def test_report_period_and_reference_date_do_not_supply_an_outage_clock(self):
+            result = jr.replay_health(source)
+            facts = result["evidence"]
+            self.assertEqual(facts["programme_claim"]["reported_within_days"], 60)
+            self.assertEqual(facts["temporary_service"]["reporting_period_end"], "2024-06-30")
+            self.assertEqual(facts["referenced_assessment"]["document_date"], "2024-02-22")
+            self.assertIsNone(facts["programme_claim"]["clock_origin"])
+            self.assertIsNone(facts["temporary_service"]["first_service_at"])
+            self.assertFalse(facts["empirical_validation_eligible"])
+            self.assertTrue(all(v is None for v in facts["unsupported_metrics"].values()))
+            raw = (source / "tchhs-annual-report-2023-24.pdf").read_bytes()
+            pages = jr.decode(raw, "-raw").decode().split("\f")
+            # Alternate content order; separate PDFium source review is required for
+            # reader independence. This check itself still uses Poppler.
+            self.assertIn("uninhabitable", pages[9])
+            self.assertIn("within 60 days", " ".join(pages[53].split()))
+            self.assertIn("QBuild report dated 22 February 2024",
+                          " ".join(pages[76].split()))
+
+        def test_reference_only_and_missing_catalogue_cannot_supply_inputs(self):
+            with tempfile.TemporaryDirectory() as folder, patch.object(jr.subprocess, "run") as reader:
+                root = Path(folder)
+                (root / "tchhs-annual-report-2023-24.pdf").write_bytes(
+                    (source / "tchhs-annual-report-2023-24.pdf").read_bytes()
+                )
+                with self.assertRaisesRegex(ValueError, "unavailable: catalogue"):
+                    jr.replay_health(root)
+                reader.assert_not_called()
+
+    unittest.main(argv=[sys.argv[0]], defaultTest="NativeHealthReplay")
+elif __name__ == "__main__" and sys.argv[1:2] == ["--source-root"]:
     import argparse
 
     parser = argparse.ArgumentParser(description="Check the retained QRA edition using PDF content order")

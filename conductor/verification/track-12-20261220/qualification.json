@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-12",
+  "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "date": "2026-12-20",
+  "status": "implementation_pending_execution_and_review",
+  "admission": {
+    "source_lock": "health-source-lock.json",
+    "source_lock_sha256": "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62",
+    "primary_source_count": 1,
+    "catalogue_records_counted_as_independent_observations": 0,
+    "raw_sources_in_git": false,
+    "clinical_source_scope": "Institutional reporting-period evidence of displacement and temporary care; no continuous incident series."
+  },
+  "independent_source_reading": {
+    "status": "passed_in_tool_record",
+    "checked_utc": "2026-12-20T11:35:54.356547+00:00",
+    "readers": [
+      "Poppler 25.03.0",
+      "PDFium via pypdfium2 5.13.0"
+    ],
+    "python_for_separate_reader": "3.12.16",
+    "selected_anchors": 11,
+    "pdf_pages": 6,
+    "annual_report_pages": [
+      2,
+      10,
+      54,
+      77
+    ],
+    "cook_reference_pages": [
+      7,
+      31
+    ],
+    "poppler_exit_codes": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "poppler_diagnostics": [],
+    "limitation": "The original independent-reader receipt was written outside Git after the durable source bundle was saved, then a runtime interruption prevented its bundle update. This is a tool-record summary, not the original receipt or project-runtime qualification."
+  },
+  "baseline_tests": {
+    "status": "passed_before_change",
+    "python": "3.15.1",
+    "restoration": 12,
+    "palmerston": 6,
+    "limitation": "Executed by independent reviewer before workspace reset. Earlier interpreter startup failure was retained in the reviewer report; these results do not validate the changed source."
+  },
+  "new_software_tests": {
+    "status": "not_run",
+    "reason": "Workspace transport closed during first regression-test edit attempt. The staged patch attempt did not execute tests."
+  },
+  "new_native_source_replay": {
+    "status": "not_run",
+    "reason": "Repeated workspace resets and transport disconnection; source bytes retained privately."
+  },
+  "held_sources": [
+    "Cook consultant report: report-specific rights unresolved; reference only",
+    "IGEM current final: browser verified; native acquisition returned HTML",
+    "Wujal planning records: original URLs unavailable",
+    "Douglas timeline: reuse permission unresolved",
+    "Provider and historical facility/segment records unavailable"
+  ],
+  "empirical_validation": {
+    "status": "blocked",
+    "matched_validation_pairs": 0,
+    "denominator_scope": "New healthcare source slice only; not a census of all disaster records",
+    "independent_event_observations": false,
+    "sensitivity_estimates": null,
+    "person_hours": null,
+    "regional_resilience": null
+  },
+  "remaining_acceptance": [
+    "Matched provider and asset histories with zoned incident/recovery intervals and complete observation",
+    "Geolocated closure/reopening histories and time-specific route/facility capability",
+    "Time-specific population and displacement support",
+    "Independent empirical validation and justified regional sensitivity"
+  ],
+  "archival_eligible": false
+}

@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "description": "Observed disaster and emergency resilience extension",
   "repositories": [
     "."
@@ -68,7 +68,8 @@
   "remaining_work": [
     "The two closure reports and 20 January controlled reopening support a named corridor. PR-2 still needs dated road segments, asset and incident identity, continuous observation, full restoration, provider histories and power or backhaul evidence. The field report gives milestones only.",
     "PR-3 has complete whole-block accounting and radar sensitivity. Link observed PR-2 incidents, closures and recovery with time-specific population, transport continuity and island status before estimating impacts.",
-    "Obtain event-specific coverage and site recovery records. Avoid using electricity exclusions, construction intervals or counts from another storm as recovery times."
+    "Obtain event-specific coverage and site recovery records. Avoid using electricity exclusions, construction intervals or counts from another storm as recovery times.",
+    "Qualify the bounded healthcare source mode. Retain unknown first service, unanchored programme timing and report-specific rights holds; obtain matched service/capability, population and route histories before empirical validation."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",
   "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
@@ -80,5 +81,6 @@
   "followup_public_checks": [
     "verification/track-12-20261219/palmerston/verification.json",
     "verification/track-12-20261219/power/verification.json"
-  ]
+  ],
+  "healthcare_evidence": "verification/track-12-20261220/qualification.json"
 }

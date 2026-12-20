@@ -202,12 +202,113 @@ def replay(root):
     }
 
 
+HEALTH_LOCK_PATH = ROOT / "conductor/verification/track-12-20261220/health-source-lock.json"
+HEALTH_LOCK_SHA = "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62"
+
+
+def health_plan():
+    """Admit this report's own licence; reference-only recovery leads stay outside."""
+    return strict_json(JsonSnapshot(read_edition(
+        HEALTH_LOCK_PATH, 2957, HEALTH_LOCK_SHA
+    )))
+
+
+def summarise_health(parts):
+    """Keep facility damage, temporary care and an unanchored programme claim separate."""
+    if set(parts) != {"rights", "service", "delivery", "asset"}:
+        raise ValueError("incomplete or unreviewed healthcare passages")
+    one(r"CC BY\)? 4\.0 International", parts["rights"])
+    for pattern in (
+        r"\bJasper\b", r"\bWujal Wujal Primary Health Care Centre \(PHCC\)",
+        r"\buninhabitable\b", r"\btemporary modular clinic\b",
+    ):
+        one(pattern, parts["service"])
+    one(r"\byear ending 30 June 2024\b", parts["delivery"])
+    one(r"\bDecember 2023\b", parts["delivery"])
+    reported_days = int(one(
+        r"\bopening a temporary health facility within ([1-9][0-9]*) days\b",
+        parts["delivery"],
+    ))
+    assessment_day, assessment_year = one(
+        r"\bQBuild report dated ([0-9]{1,2}) February ([0-9]{4})\b", parts["asset"]
+    )
+    assessment = date(int(assessment_year), 2, int(assessment_day))
+    if not date(2023, 12, 1) <= assessment <= date(2024, 6, 30):
+        raise ValueError("assessment document outside reviewed reporting period")
+    one(r"\bhealth care asset is currently suitable for use as a storage facility\b",
+        parts["asset"])
+    return {
+        "scope": "Named Wujal Wujal healthcare service; original and temporary assets differ",
+        "provider": "Torres and Cape Hospital and Health Service",
+        "evidence_class": "reported_observations",
+        "timezone": "Australia/Brisbane",
+        "asset_ids": None,
+        "original_asset": {
+            "clinical_use": "reported_uninhabitable",
+            "event_context_month": "2023-12",
+            "reported_suitability": "storage",
+            "suitability_observed_at": None,
+            "clinical_restoration_at": None,
+        },
+        "referenced_assessment": {
+            "document_date": assessment.isoformat(),
+            "original_bytes_admitted": False,
+        },
+        "temporary_service": {
+            "care_delivery_reported": True,
+            "reporting_period_end": "2024-06-30",
+            "time_basis": "annual_report_period_not_first_service_timestamp",
+            "first_service_at": None,
+            "permanent_restoration_at": None,
+            "service_specific_capacity": None,
+        },
+        "programme_claim": {
+            "reported_within_days": reported_days,
+            "clock_origin": None,
+        },
+        "population_support": None,
+        "travel_support": None,
+        "empirical_validation_eligible": False,
+        "unsupported_metrics": dict.fromkeys((
+            "interruption_hours", "healthcare_accessibility_loss", "person_hours",
+            "recovery_rate", "redundancy", "regional_resilience",
+            "telecom_restoration_at", "network_reliability",
+        )),
+    }
+
+
+def replay_health(root):
+    """Reuse checked editions and the existing PDF reader, without QRA inputs."""
+    lock = health_plan()
+    verified = verify_sources(lock, root)
+    source = next(item for item in lock["sources"] if item["id"] == "tchhs")
+    raw = read_edition(root / source["path"], source["bytes"], source["sha256"])
+    parts = {}
+    for name, page in lock["pages"].items():
+        content = decode(raw, "-layout", "-f", str(page), "-l", str(page))
+        if content.count(b"\f") != 1:
+            raise ValueError("incomplete healthcare PDF page")
+        parts[name] = " ".join(content.decode("utf-8").split())
+    return {
+        "mode": "jasper_healthcare_source_check",
+        "lock_sha256": HEALTH_LOCK_SHA,
+        "sources": verified,
+        "attribution": source["attribution"],
+        "licence": source["rights"]["license"],
+        "evidence": summarise_health(parts),
+    }
+
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--source-root", type=Path, required=True)
+    parser.add_argument("--health-recovery", action="store_true",
+                        help="Check the admitted healthcare report; no outage-duration inference")
     args = parser.parse_args()
     try:
-        print(json.dumps(replay(args.source_root), indent=2, sort_keys=True, allow_nan=False))
+        replay_mode = replay_health if args.health_recovery else replay
+        print(json.dumps(replay_mode(args.source_root), indent=2, sort_keys=True, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))
