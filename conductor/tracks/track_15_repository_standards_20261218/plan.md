@@ -261,3 +261,43 @@ operational settings changed.
   from the natural schedule. No settings or activation changes.
 
 [Verification files](./index.md#evidence-follow-up)
+
+## Phase 6 — TRACK-15-PR-6 — Medallion catalogue
+
+Prerequisite: TRACK-15-PR-4. This bounded infrastructure increment is
+independent of the still-open PR-5 cumulative-maintenance acceptance.
+
+Authority: on 20 December 2026 the user requested proceeding with the
+recommendations, using existing dependencies where possible and completing
+infrastructure, including the medallion, first. The existing eleven scientific,
+source and operating acceptance holds are preserved.
+
+Inputs: a frozen `1.0.0` inventory of native `runtime::Asset` source records and
+`runtime::FileRef` producing manifests, each with its exact identity and retained
+local ancestors. Output: a new immutable reference catalogue outside Git.
+The [medallion guide](../../../docs/medallion.md) specifies the layer boundary,
+verification commands, compatibility and rollback.
+
+- [x] Inspect the existing source-to-canonical-to-report flow and specify the
+  bounded contract using existing source, native manifest and Parquet machinery.
+- [~] Implement deterministic snapshot and verification commands with frozen
+  inventory identities, source/terms checks and complete native run lineage.
+- [ ] Verify artifact-level bronze/silver/gold assignment and preserve rights,
+  qualification, evidence class, feasibility and report boundaries.
+- [ ] Execute focused positive and failure cases for complete replay, changed
+  or missing evidence, conflicting identities, held rights, paths and outputs.
+- [ ] Run the affected standard harness and registry checks; retain actual
+  commands, revisions, outcomes and independent review findings.
+- [ ] Apply verified fixes and record bounded implementation acceptance.
+  Observe receiving delivery separately before reporting repository completion.
+
+### Acceptance state — 20 December 2026
+
+**In progress.** The contract and work package are recorded. Implementation,
+test execution, independent review and hosted receiving evidence are not
+established by this plan. No new source or scientific result is admitted.
+
+Compatibility: preserve existing canonical contracts and absolute source/run
+paths. Catalogue generation reads retained evidence and writes only its new
+external snapshot. Revert the new command and catalogue integration to roll
+back; original analytical commands and historical receipts remain intact.

@@ -244,6 +244,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
             ("rust-parity", "tools/check_rust_contracts.py", (), ()),
             ("indoor-parity", "tools/check_indoor_contracts.py", ("--output", str(output / "qualified-indoor-contracts.json")), ("qualified-indoor-contracts.json",)),
             ("outcomes-parity", "tools/check_outcomes_contracts.py", ("--output", str(output / "qualified-outcomes-contracts.json")), ("qualified-outcomes-contracts.json",)),
+            ("medallion-cli", "tools/check_medallion.py", ("--output", str(output / "qualified-medallion-cli.json")), ("qualified-medallion-cli.json",)),
         ):
             checks.append(Check(f"contracts/{name}", (*python, str(root / script), *extra),
                                 ("contracts/rust-build", "contracts/python-dependencies"), (script,), outputs,

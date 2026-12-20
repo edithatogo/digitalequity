@@ -24,6 +24,7 @@ pub mod indoor_import;
 pub mod indoor_report;
 pub mod indoor_validate;
 pub mod interventions;
+pub mod medallion;
 pub mod medicare_import;
 pub mod offline;
 pub mod outcomes_analysis;

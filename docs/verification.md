@@ -53,7 +53,7 @@ creates a private temporary directory and prints the receipt location.
 - **Profile** `contracts`
   - **Checks** Rust toolchain, formatting, locked/offline unit tests, Clippy
     and build, thirteen Python suites including the maintenance workflow check,
-    three Rust CLI parity checks
+    three Rust CLI parity checks and the offline medallion CLI qualification
   - **Existing hosted job** `contracts`
 - **Profile** `estimator`
   - **Checks** Qualified dependency versions and the existing numerical,
@@ -121,6 +121,13 @@ spatial fixture driver retain their existing explicit entry points. They need
 the pinned GDAL/PROJ/DuckDB/OSRM runtime described in the
 [foundation runtime guide](foundation-runtime.md). Broad test discovery would
 misclassify these drivers and is deliberately avoided.
+
+The [medallion catalogue](medallion.md) follows the same split. The contracts
+profile exercises its offline Bronze CLI with synthetic sources. The separate
+`tests/native_medallion.py` driver checks a genuine synthetic source-to-canonical
+table-to-analysis-to-report chain with the existing pinned DuckDB, spatial
+extension and GDAL runtime. It invokes the existing native manifest verifier;
+a passing Bronze CLI check alone is not Silver/Gold runtime qualification.
 
 Software verification does not acquire or publish research datasets, renew
 native-platform qualification, establish causal identification or select a code

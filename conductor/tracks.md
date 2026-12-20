@@ -83,6 +83,9 @@ estimate effects only when its evidence gates pass.
 - [~] **TRACK-15 — Repository standards, cumulative maintenance and
   distribution automation** —
   [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
+  The 20 December infrastructure priority adds PR-6 for the
+  [medallion catalogue](../docs/medallion.md), using existing source and native
+  run contracts. PR-5 remains open with its original operating requirements.
 
 ## Verified continuation results
 

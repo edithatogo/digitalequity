@@ -7,6 +7,12 @@ not rewrite the acceptance boundaries of archived Tracks 00–06.
 
 - T00: maintenance and additional-platform qualification
 
+On 20 December 2026 the user requested infrastructure and medallion completion
+first, reusing existing dependencies. The bounded medallion catalogue below
+extends this track. Source admission remains with the owning source tracks;
+archived qualifications and the open cumulative-maintenance gates retain their
+original scope.
+
 ## Dependencies
 
 May proceed independently of analytical tracks.
@@ -58,6 +64,35 @@ Document reproducible artifact/replay routes and Linux qualification; other
 operating systems require actual native tests. Code licensing is an explicit
 owner decision; do not invent a license.
 
+### Medallion catalogue
+
+TRACK-15-PR-6 provides a deterministic local reference catalogue over retained
+source assets, canonical tables and analytical results. It depends on the
+accepted TRACK-15-PR-4 verification harness and proceeds independently of
+PR-5's scheduled-maintenance acceptance. See the
+[inventory, command and layer contract](../../../docs/medallion.md).
+
+Must:
+
+- Pin a versioned inventory and its expected digest; accept existing native
+  source assets and manifest references using their current contracts.
+- Reuse source/terms, canonical-schema and native manifest verification.
+  Resolve the complete retained lineage before admitting derived artifacts.
+- Assign bronze, silver or gold per artifact, preserving source rights,
+  geography, evidence class, feasibility and report-export decisions.
+- Produce and verify a deterministic, immutable catalogue outside Git without
+  moving raw files, rewriting historical receipts or replacing existing output.
+- Reject altered or absent evidence, conflicting identities and unsupported
+  paths or formats; preserve failure as failure.
+- Integrate focused synthetic acceptance and registry checks with the existing
+  harness. Record local verification and receiving delivery separately.
+
+Should retain a readable source-to-result view and exact rollback instructions.
+Could add a separately qualified Python supplemental adapter when its producer
+receipts and evidence boundaries are explicitly supported. This increment
+requires no new dependencies or shared database service. Apache Iceberg remains
+deferred pending a concrete concurrency or snapshot-management requirement.
+
 ## Acceptance criteria
 
 - No mutable third-party action references, Qodo, duplicate integrator or
@@ -66,6 +101,8 @@ owner decision; do not invent a license.
 - Required checks and exact PR head are observed before merge.
 - Dependency/community controls requiring unavailable owner choices are
   recorded honestly.
+- Medallion registration does not confer scientific acceptance, native-runtime
+  renewal, permission to redistribute or authority to publish.
 
 ## Execution and limits
 

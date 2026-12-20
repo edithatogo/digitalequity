@@ -89,6 +89,12 @@ original job and source/terms receipts. Report commands add inspectable Markdown
 CSV and other module-specific outputs. Historical releases and results are
 preserved when sources, methods or runtime versions change.
 
+The [medallion catalogue](docs/medallion.md) records retained source files as
+Bronze, canonical native tables as Silver and analytical artifacts as Gold.
+It verifies their original receipts and complete native lineage without moving
+files or changing their rights and scientific status. Snapshot and replay run
+through the same offline CLI and existing manifest verifier.
+
 ## Get started
 
 The qualified execution platform is **Linux x86_64 with seccomp support**. Rust
