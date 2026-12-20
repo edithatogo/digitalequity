@@ -43,9 +43,13 @@ outage-free observation denominator.
 The October 2026 RCP edition provides mobile, fixed-wireless and satellite
 programme leads. Its completion quarters and forecasts retain their
 administrative meaning. The departmental 2015–16 annual report supports
-national Sky Muster service availability from 29 April 2016, with an explicit
-CC BY 3.0 AU text licence and exceptions. Its national scope does not identify
-a local exposure. Ordinary original-PDF acquisition returned 403.
+a national programme milestone: Sky Muster service availability in regional
+and remote areas from 29 April 2016, with an explicit CC BY 3.0 AU text licence
+and exceptions. Its prescribed attribution and non-endorsement notice is
+identified in the request document. This milestone does not identify a local
+exposure. Ordinary original-PDF acquisition returned 403. The Queensland funding and
+copyright HTML captures were recovered, hash-verified and retained in a
+separate private checkpoint; they establish no new service interval.
 
 These sources extend the reviewed acquisition queue. They have not been
 inserted into an analytically admitted ledger: original capture, source rights,
@@ -68,19 +72,27 @@ The workspace repeatedly disconnected and cleared temporary paths. Original
 failed attempts remain distinguished from later reacquisition. The durable
 provider checkpoint contains original bodies and prior execution summaries;
 final local qualifier outputs generated after that checkpoint require recovery
-or replay if the workspace did not preserve them. A source hash alone does not
+or independent replay; that work is distinct from recovery of the input archive. A source hash alone does not
 claim retained original bytes.
 
 ## Verification and receiving boundary
 
 The existing provider qualifiers executed under verified Python 3.15.1.
-Separate local attempts to run the intervention-history and intervention-window
-regressions were interrupted by the executor disconnect; no passing result is
-claimed for those attempts. Existing hosted checks at this candidate's exact
-head must supply their own results before reception.
+The initial local intervention-history and intervention-window regression
+attempts were interrupted by executor disconnection. After reconnection, the
+existing suites passed all 62 and nine tests respectively under Python 3.15.1.
+The receipt preserves those earlier failures and the tested source identities;
+production code and tests are unchanged by this contribution. Existing hosted
+checks at the receiving candidate must supply their own results before reception.
 
-Independent scientific review covers source interpretation, contradictory
-identities, timing and downstream eligibility. Record its findings and fixes in
-the receipt. The integrator owns shared-registry reconciliation, applicable
+Independent reviewers checked the 13-case register, the five-conflict package
+and the additional programme interpretation. They found no blocking defect in
+the conservative adjudication. Four minor corrections were incorporated: the
+additional Musgrave cadastral discrepancy, the satellite milestone's regional
+and remote scope, the annual-report attribution requirement, and explicit
+unknown-versus-false semantics in the provider receipt. The timing-package
+archive's three member hashes were independently reproduced. These reviews do
+not reproduce historical spatial calculations or grant source admission.
+See the [independent review record](./review.md) for scope and limitations. The integrator owns shared-registry reconciliation, applicable
 hosted gates and any eventual reception. The track remains open until its
 original source and scientific requirements are met.

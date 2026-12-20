@@ -1,5 +1,35 @@
 # Track 08 remaining acceptance evidence
 
+## Evidence follow-through — 20 December 2026
+
+The [current review](../conductor/verification/track-08-20261220/evidence-followthrough/README.md)
+retains **13 unresolved serving-asset identities, five timing conflicts, zero
+admitted first-service intervals and zero eligible untreated comparisons**.
+Independent review found no blocking defect in that conservative interpretation.
+The specific requests below are prepared in
+[the unsent request register](./track-08-information-requests.md).
+
+| Gate | New evidence or completed work | Exact outstanding input |
+| --- | --- | --- |
+| Historical identity | All 13 cases reviewed; Whyanbeel and Musgrave proposal/parcel/RFNSA conflicts preserved | FNQROC KMZ and table-to-feature crosswalk; authorised label corrections; dated as-built operator/technology identity |
+| First public service | All five timing conflicts independently reviewed; Wonga's separate pre-existing structure retained as a competing explanation | Asset-specific public-service records for Injinoo, Lake Barrine, Wonga Beach, Weipa and Ayton, with footprint and timezone/precision |
+| Further programmes | October 2026 RCP mobile/fixed/satellite leads and the Sky Muster programme milestone reviewed | Retained permitted originals, resource-specific rights and native spatial/temporal qualification; no inferred local exposure from completion or national milestones |
+| Provider quality | Vodafone seven-row defects reproduced; Optus remains 5/318; current raw NBN HTML/CSV agree on 44 unique references | Vodafone zones/chronology; complete Optus export; NBN's two duration discrepancies, invalid publication year and eight ambiguous representations; obtainable Vocus export |
+| Rights and observation coverage | Research copy, analytical use and publication remain separate; thresholded current registers distinguished from Jasper 2023 | Provider permission, historical observation windows, service/asset links, geographic scope and independently supported intended release |
+| Receiving verification | Identity/timing/programme peer reviews completed; minor findings incorporated; recovered local suites pass 62 and nine tests | Hosted checks must be received on the candidate; recover/replay provider outputs generated after the durable checkpoint |
+
+The earlier 43-record NBN assessment below is a historical capture. The current
+44-record refresh does not overwrite it or prove completeness. Neither a
+complete HTTP body nor HTML/CSV membership agreement establishes a continuous
+observation denominator.
+
+The earlier twelve operational upper bounds remain one-sided observations.
+No new eligible exposure, comparison history or outage validation input is
+admitted. No information request was sent. The existing integrator retains
+shared registry and receiving ownership; the track remains open.
+
+## Historical acceptance register — 18 December 2026
+
 **18 December 2026 — keep the track active.** The timing and outage qualification
 contracts are implemented and reviewed. The [plan](../conductor/tracks/track_08_intervention_history_20261218/plan.md)
 still has unmet source and scientific requirements. The original specification

@@ -40,7 +40,7 @@
     "T04-F02"
   ],
   "planned_pr_count": 3,
-  "implementation_authorization": "User explicitly requested conductor-implement for Track08, blocker resolution, conductor-review, fixes and archive after acceptance on 18 December 2026. Existing source and scientific acceptance rules remain authoritative.",
+  "implementation_authorization": "User requested Ponytail full, conductor-implement and conductor-review on 20 December 2026, prioritising evidence acquisition/adjudication and delivery to the existing integrator. No competing merges, premature archival or unauthorised communications. Source and scientific acceptance gates remain authoritative.",
   "acceptance_criteria": [
     "Funding and Complete labels never become actual commissioning dates.",
     "Interval timing remains an interval and uncertain controls remain unknown.",
@@ -59,7 +59,10 @@
   "remaining_work": [
     "Confirm 13 regional identities and validate first-service intervals. Keep five timing conflicts explicit. The 19 documented on-air dates are outside the regional selection. A programme withdrawal does not demonstrate service reversal. Nine of the 17 matched sites agree with a carrier inventory at five decimal places. This adds no earlier operational bound. Proposals and programme records cannot identify a specific transmitter in the June survey. All five disagreements remain open. For Injinoo and Wonga Beach, obtain dated evidence linking a first public service to a specific asset. The site numbers refer to later inventories.",
     "Vodafone full CSV response acquired twice: seven records, seven missing timezone labels, four unzoned duration disagreements and one publication-before-outage. Source qualification and refusal checks pass; analytical-use permission, independently supported register completeness, compatible asset links and observation coverage remain unresolved. Optus remains a five-of-318 preview. The Jasper field report gives service milestones only. Seek dated provider logs and asset identities before inferring first return or continuity.",
-    "Reconcile the 124 award-only and 56 inventory-only IDs before selecting comparison sites. Require dated service evidence even for the shared Cape Tribulation site."
+    "Reconcile the 124 award-only and 56 inventory-only IDs before selecting comparison sites. Require dated service evidence even for the shared Cape Tribulation site.",
+    "The 20 December follow-through independently reviewed all 13 identity cases and five timing conflicts; none is resolved as a serving asset or first-service interval. Obtain the original FNQROC KMZ/table-to-feature crosswalk, authoritative as-built identifiers and permitted dated public-service records.",
+    "NBN raw HTML/CSV agree on 44 unique references; two duration discrepancies, one invalid publication year and eight ambiguous duration representations remain review issues. Additional programme sources remain an acquisition queue, not admitted area exposure. The source-specific information requests are unsent.",
+    "The initial local regression attempts were interrupted by executor disconnection; after reconnection the existing 62 intervention-history and nine intervention-window tests passed under Python 3.15.1. Receive applicable checks on the actual candidate and recover/replay final provider outputs generated after the durable original-body checkpoint."
   ],
   "verification_directory": "verification/track-08-20261218/",
   "source_review": "verification/track-08-20261219/",
@@ -70,6 +73,9 @@
   "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
   "parcel_review": "verification/track-08-20261219/parcels/verification.json",
   "followup_public_checks": [
-    "verification/track-08-20261219/award-history/verification.json"
-  ]
+    "verification/track-08-20261219/award-history/verification.json",
+    "verification/track-08-20261220/evidence-followthrough/receipt.json"
+  ],
+  "evidence_followthrough_review": "verification/track-08-20261220/evidence-followthrough/review.md",
+  "information_requests": "docs/track-08-information-requests.md"
 }

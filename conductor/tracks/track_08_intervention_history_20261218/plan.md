@@ -275,11 +275,28 @@ This continuation extends PR-2 and PR-3. The Track 15 integrator retains shared
 registries and maintenance paths. The contributor owns only this track's plan,
 metadata, guidance and bounded source-review receipts.
 
-- [~] Reassess the 13 identities and five timing conflicts using additional
-  original records, preserving unknown states and competing observations.
-- [~] Refresh provider sources with the existing qualification tools and
-  evaluate further mobile, fixed broadband and satellite programme evidence.
-- [~] Prepare specific unsent information requests and a conservative
-  eligibility handover for Tracks 11 and 12.
-- [~] Complete independent review and targeted verification, then deliver a
-  focused draft to the existing integrator. Keep the track open.
+- [x] Reassess the 13 identities and five timing conflicts using additional
+  original records. Preserve all unresolved identities, competing assets and
+  unknown exposure states; no new first-service interval was established.
+- [x] Refresh provider sources with the existing qualification tools. Preserve
+  the private original-body checkpoint and distinguish final outputs produced
+  after it. Review additional mobile, fixed and satellite programme leads.
+- [x] Prepare [specific unsent information requests](../../../docs/track-08-information-requests.md)
+  and a conservative eligibility handover for Tracks 11 and 12.
+- [x] Independently review the identity, timing and programme interpretations.
+  Incorporate the four minor findings and retain the verification limits in the
+  [review record](../../verification/track-08-20261220/evidence-followthrough/review.md).
+- [x] After the interrupted attempts, execute the existing intervention-history
+  and intervention-window regressions under Python 3.15.1: 62 and nine tests
+  passed. Preserve the initial failures and unchanged code/test identities.
+- [!] The integrator must receive applicable hosted checks on the actual
+  candidate; local targeted tests do not replace those gates.
+- [!] Recover or replay the final provider qualifier outputs from the durable
+  input checkpoint. Prior execution is not proof of final-output retention.
+- [!] Retain all 13 identity discrepancies and five timing conflicts until
+  permitted asset-specific evidence resolves them. No unknown comparison is
+  untreated, and no provider dataset acquired analytical admission.
+
+See the [follow-through receipt](../../verification/track-08-20261220/evidence-followthrough/README.md).
+The track remains in progress. Deliver this contribution to the existing
+integrator without merging, archiving or sending the information requests.

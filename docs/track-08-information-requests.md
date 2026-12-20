@@ -54,8 +54,12 @@ network. Confirm the permitted research use of the original attachment.
 For Musgrave, request a certified as-built crosswalk for Telstra site 369560.
 The [2024 planning response][musgrave] has RFNSA 4892002 in its report and most
 drawings, but 0822132 on signage drawings. Ask which identifiers apply and retain
-the contradictory originals. The drawings' construction status does not prove
-service, and their copying restrictions require specific permission.
+the contradictory originals. Reconcile Lot 1 SP314593 with the older drawing
+reference "1 PLAN 730465", including cadastral revision history, validity dates
+and the authoritative as-built parcel. Establish whether the difference is a
+superseded plan, drafting error or location change; do not assume an answer.
+The drawings' construction status does not prove service, and their copying
+restrictions require specific permission.
 
 For Whyanbeel, ask Douglas and Optus to reconcile proposed RFNSA 4873019,
 site B1438, the application parcel and the conflicting council-index entries.
@@ -175,11 +179,24 @@ variation/removal histories, not just the latest status.
 
 Ask NBN Co for historical ready-for-service, ready-to-connect and activation
 records at their native footprint/asset level. The [2015–16 departmental annual
-report][annual] records national Sky Muster availability from 29 April 2016.
-That programme milestone supplies no household activation, regional coverage
+report][annual] records a national programme milestone: Sky Muster service
+availability in regional and remote areas from 29 April 2016. That milestone
+supplies no household activation, regional coverage
 denominator or individual-site identity. Retain its CC BY 3.0 AU text licence
 and exceptions; the original PDF still needs a retained capture for ledger
-admission after the ordinary download returned 403.
+admission after the ordinary download returned 403. The source-use record below
+identifies its attribution and non-endorsement requirements.
+
+### Annual-report attribution and licence notice
+
+Source: Licensed from the Commonwealth of Australia under a Creative Commons
+Attribution 3.0 Australia Licence.
+
+No Commonwealth endorsement of this contribution is implied. The full prescribed
+attribution and non-endorsement notice is on physical page 2 of the
+[annual report][annual]; retain that notice with any subsequently admitted copy.
+The [CC BY 3.0 AU licence](https://creativecommons.org/licenses/by/3.0/au/)
+and the report's exclusions apply to the relevant material.
 
 ## Downstream handover
 

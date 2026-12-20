@@ -44,10 +44,16 @@
         "url": "https://www.infrastructure.gov.au/sites/default/files/ar_2015_16_web_full.pdf",
         "revision": "Department of Communications and the Arts annual report 2015-16",
         "locator": "physical pages 2 and 35; printed pages ii and 25",
-        "interpretation": "National Sky Muster availability from 2016-04-29; no individual site or household exposure",
+        "interpretation": "National programme milestone: Sky Muster service availability in regional and remote areas from 2016-04-29; no individual site or household exposure",
         "rights": "CC BY 3.0 AU text with stated exceptions; not CC BY 4.0",
         "original_capture_status": "ordinary GET returned HTTP 403",
-        "sha256": null
+        "sha256": null,
+        "attribution": {
+          "source": "Commonwealth of Australia, Department of Communications and the Arts annual report 2015-16",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0/au/",
+          "prescribed_attribution_and_non_endorsement_notice": "Physical page 2; retain the prescribed notice with any subsequently admitted copy",
+          "commonwealth_endorsement_claimed": false
+        }
       },
       {
         "url": "https://www.infrastructure.gov.au/sites/default/files/documents/regional-connectivity-program-rcp-rounds-1-to-3-rollout-update-regional-october-2026.pdf",
@@ -64,8 +70,11 @@
         "interpretation": "Funding and planned macro, small-cell and microwave interventions remain distinct",
         "rights_url": "https://www.qld.gov.au/legal/copyright",
         "rights": "Linked CC BY 4.0 terms, with exceptions; no new admitted ledger claim",
-        "original_capture_status": "local capture observed before disconnect; no durable digest receipt retained",
-        "sha256": null
+        "original_capture_status": "Recovered original body and HTTP/digest receipt; verified against digest; retained in private programme checkpoint",
+        "sha256": "06ea4bf12ca4e3356358008f75d2df9e7db0b51696a12c3f67d07b4ea7ab7051",
+        "byte_count": 37109,
+        "retrieved_at": "2026-12-20T11:35:27.935005+00:00",
+        "rights_capture_sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73"
       }
     ]
   },
@@ -106,11 +115,11 @@
       "analytical_admission": false
     },
     "final_output_preservation": "Fresh qualifier outputs executed after durable checkpoint; recover or replay if ephemeral originals vanished. No final-output persistence claim.",
-    "independent_register_completeness": false,
-    "compatible_asset_links": false,
     "observation_denominator_established": false,
     "reporting_scope": "Relevant outages resolved from 2026-03-31, including earlier starts extending beyond that date; no Jasper-2023 observation coverage inferred",
-    "reporting_source": "https://www.acma.gov.au/industry-rules-outage-registers"
+    "reporting_source": "https://www.acma.gov.au/industry-rules-outage-registers",
+    "independent_register_completeness_established": false,
+    "compatible_asset_links_established": false
   },
   "private_deliverables": [
     {
@@ -119,8 +128,9 @@
       "original_source_bytes_retained": false
     },
     {
-      "filename": "track08-identity-requests.md",
-      "sha256": "aa3ad7abc20b174bd0b3cafec63c53b7bf4856e0e9293fbb5678dd7b2a059841"
+      "filename": "track08-identity-information-requests.md",
+      "sha256": "aa3ad7abc20b174bd0b3cafec63c53b7bf4856e0e9293fbb5678dd7b2a059841",
+      "review_addendum": "The public request document adds the independently identified Musgrave cadastral discrepancy; the private original remains unchanged."
     },
     {
       "filename": "digitalequity-track08-service-date-context-20261220.zip",
@@ -136,6 +146,14 @@
       "checkpoint_version": 0,
       "reacquired_original_bodies": 9,
       "final_qualifier_outputs_included": false
+    },
+    {
+      "filename": "digitalequity-track08-programme-captures-20261220.zip",
+      "sha256": "6024a352390686d6049d865e2e41f2f9388870ec7e141410d6eb5d0703df6c7e",
+      "byte_count": 82319,
+      "checkpoint_version": 0,
+      "source_bodies": 3,
+      "interpretation": "Original HTML/rights captures and failed PDF attempts; acquisition queue only"
     }
   ],
   "verification": {
@@ -144,23 +162,128 @@
         "command": ".venv/bin/python -I -B tests/test_intervention_history.py -q",
         "status": "interrupted_executor_disconnected",
         "exit_code": null,
-        "passed": null
+        "passed": null,
+        "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+        "attempts_preserved": "Original invocation and recovery attempts did not return a test result"
       },
       {
         "command": ".venv/bin/python -I -B tests/test_intervention_windows.py -q",
         "status": "interrupted_executor_disconnected",
         "exit_code": null,
-        "passed": null
+        "passed": null,
+        "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+        "attempts_preserved": "Original invocation and recovery attempts did not return a test result"
       }
     ],
     "independent_review": {
-      "status": "pending"
+      "status": "completed_for_conservative_evidence_and_requests",
+      "reviewed_candidate": "8d207aa4ef7e39346170a18eb149199723b476b6",
+      "review_record": "review.md",
+      "identity_review": {
+        "reviewer": "service_dates",
+        "case_count": 13,
+        "programmatic_register_checks_passed": 5,
+        "primary_source_contradictions_reopened": [
+          "Whyanbeel",
+          "Musgrave"
+        ],
+        "blocking_findings": 0,
+        "low_findings": 1
+      },
+      "timing_review": {
+        "reviewer": "track08_inventory",
+        "conflict_count": 5,
+        "archive_member_hashes_verified": 3,
+        "blocking_findings": 0,
+        "source_bytes_independently_rehashed": false
+      },
+      "programme_review": {
+        "reviewer": "outage_evidence",
+        "independent_of_root_programme_analysis": true,
+        "blocking_findings": 0,
+        "low_findings": 3,
+        "provider_assessment_scope": "Consistency with own earlier results only; not independent provider replay"
+      },
+      "fixes_applied": [
+        "Musgrave Lot 1 SP314593 versus older 1 PLAN 730465 remains unresolved and explicitly requested",
+        "Satellite service availability limited to the source's regional and remote programme scope",
+        "Annual-report prescribed attribution/non-endorsement notice and licence linked",
+        "Provider unknown properties labelled as not established, not proven false"
+      ],
+      "historical_spatial_calculations_reproduced": false,
+      "analytical_admission_endorsed": false,
+      "provider_review": {
+        "reviewer": "track08_inventory",
+        "status": "bounded_primary_source_and_receipt_review_completed",
+        "reviewed_candidate": "8d207aa4ef7e39346170a18eb149199723b476b6",
+        "original_web_entries_rechecked": [
+          "ACM000000000163",
+          "ACM000000000156",
+          "ACM000000000122"
+        ],
+        "findings": "The two cited NBN endpoint/duration discrepancies and invalid publication year are present in the original web source; candidate uncertainty/admission limits are consistent.",
+        "raw_44_reference_membership_independently_reproduced": false,
+        "archive_member_check_completed": false,
+        "existing_qualifier_replay_completed": false,
+        "replay_blocker": "Executor disconnected before archive inspection returned output; no replay pass is claimed",
+        "runtime_and_producer_identity_rechecked": true
+      }
     },
     "hosted_checks": {
-      "status": "pending_exact_candidate_head"
+      "status": "pending_before_final_candidate",
+      "prior_candidate": "8d207aa4ef7e39346170a18eb149199723b476b6",
+      "observed_runs": [
+        {
+          "id": 50620419185,
+          "name": "Outcome estimator numerical qualification",
+          "status": "pending",
+          "conclusion": null
+        },
+        {
+          "id": 50620419314,
+          "name": "Foundation and gap analysis contracts",
+          "status": "pending",
+          "conclusion": null
+        }
+      ],
+      "final_candidate_pass_claimed": false
     },
     "scientific_acceptance": false,
-    "whole_track_complete": false
+    "whole_track_complete": false,
+    "local_regression_recovery": {
+      "status": "passed_after_reconnection",
+      "runtime": "Python 3.15.1",
+      "tested_checkout": "221369dba5d91396bc1950e50d7378754b9dec5f",
+      "production_changes_in_contribution": false,
+      "tests": [
+        {
+          "command": ".venv/bin/python -I -B tests/test_intervention_history.py -q",
+          "test_count": 62,
+          "exit_code": 0,
+          "status": "passed",
+          "test_git_blob": "4dc1c070b1fdce276941adf302f08377494eeac3",
+          "producer_git_blob": "df539033b7f0895d0e762982a816dd6e10aa3675"
+        },
+        {
+          "command": ".venv/bin/python -I -B tests/test_intervention_windows.py -q",
+          "test_count": 9,
+          "exit_code": 0,
+          "status": "passed",
+          "test_git_blob": "0569b8724fb04e3fb85151fc239c0c5ab1f3f216",
+          "producer_git_blob": "f3327d23e5854eb6d35f8fe5e485d2c7016c9be0"
+        }
+      ],
+      "candidate_source_binding": "Unchanged code/test identities; receiving candidate checks remain separate",
+      "prior_interrupted_attempts_preserved": true
+    },
+    "document_consistency": {
+      "relative_markdown_links_checked": 52,
+      "broken_relative_links": 0,
+      "identity_request_rows": 13,
+      "json_roundtrip": "passed",
+      "eligibility_counts_and_track_state": "unchanged",
+      "scope": "Document/metadata consistency only; not a substitute for Python regressions or independent source replay"
+    }
   },
   "remaining_acceptance": [
     "Acquire the FNQROC KMZ and original table-to-feature correction/crosswalk.",
@@ -168,6 +291,6 @@
     "Capture and qualify additional programme sources without turning completion, forecasts or national availability into area exposure.",
     "Obtain provider rights, corrected or explained timestamps, historical observation denominators and compatible asset links.",
     "Recover or replay final provider outputs; retain fresh source/result receipts.",
-    "Complete independent review and exact-head applicable regression/hosted checks; hand over to the existing integrator."
+    "Complete the existing applicable regression and hosted checks on the receiving candidate; retain final provider outputs. Independent contextual review is complete but does not establish scientific acceptance."
   ]
 }
