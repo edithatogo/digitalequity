@@ -2,13 +2,15 @@ name: Operational acceptance observation
 
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [Repository maintenance, Standards automation]
-    types: [completed]
+  schedule:
+    # Monday 07:17 Brisbane. Only the two original schedules are evidence.
+    - cron: '17 21 * * 0'
 
 permissions:
   contents: read
   actions: read
+
+cache-mode: none
 
 concurrency:
   group: operational-acceptance-observation
@@ -18,10 +20,9 @@ jobs:
   observe:
     if: >-
       github.repository == 'edithatogo/digitalequity' &&
-      ((github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') ||
-       (github.event_name == 'workflow_run' && github.event.workflow_run.event == 'schedule' &&
-        github.event.workflow_run.head_branch == 'main' &&
-        github.event.workflow_run.head_repository.id == 1497110892))
+      github.repository_id == '1497110892' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

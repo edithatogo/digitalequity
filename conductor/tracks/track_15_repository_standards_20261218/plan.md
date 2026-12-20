@@ -421,7 +421,8 @@ and its separately bound runtime inventories. This qualification covers syntheti
 Linux x86_64 execution only. The newer seven-profile orchestrator was not executed;
 original failed and interrupted attempts remain retained. Current receiving-binary
 qualification, macOS/Windows native execution, controller activation, natural
-schedules and scientific/publication acceptance remain separate. Track 15 remains open.
+schedules and scientific/publication acceptance remain separate. Track 15
+remains open.
 
 ## Phase 8 — TRACK-15-PR-5 — Operational acceptance follow-through
 
@@ -442,9 +443,10 @@ schedules and scientific/publication acceptance remain separate. Track 15 remain
   Hosted activation stays disabled.
 - [~] Observe the original natural schedules: Monday 21 December at 05:23 and
   05:47 Brisbane. A manual run does not substitute for either natural event.
-- [~] Receive PR #52 into main only after its exact historical privacy findings
-  pass the existing central review and the enforced checks. Preserve the
-  original source, research and publication holds.
+- [x] Receive PR #52 into main with all eleven enforced checks passing. The
+  separate full-history privacy review remains held in Phase 9; the successful
+  pull-request range check does not close it. Preserve the original source,
+  research and publication holds.
 
 See the [operational guide](../../../docs/operational-acceptance.md),
 [native profile guide](../../../docs/native-qualification.md) and
@@ -489,7 +491,8 @@ It does not create another integrator or mark the continuation received.
 - [~] Bind the ten independently reviewed static-analysis boundaries through
   the existing exact reviewed-findings contract and PR #621's generated input.
   A complete local offline scan at e80d936 covered 98 Python files, returned ten
-  matching full-finding fingerprints and zero analysis errors, with actual exit 1.
+  matching full-finding fingerprints and zero analysis errors, with actual
+  exit 1.
   Producer PR #621 was received on protected main at `cde1264b18dcac210b2325ede9e5531349e01285`;
   the [forward adoption](../../verification/opengrep-adoption-20261220/adoption.json)
   binds its generated caller and the declaration's independent review reference
@@ -500,3 +503,33 @@ It does not create another integrator or mark the continuation received.
   scheduled operation separately. The earlier source-only proposal is not
   an activation receipt. Controller execution and automatic retry retain
   their separate commissioning gates.
+
+## Phase 10 — TRACK-15-PR-5 — Receiving maintenance repairs
+
+PR #66 reached main at `221369dba5d91396bc1950e50d7378754b9dec5f` with
+the unchanged reviewed tree, nineteen successful checks and twelve event skips.
+All eleven enforced contexts passed, no review threads remained, and its branch
+was pruned. The [receiving record](../../verification/maintenance-repair-20261220/receiving-main-221369d.json)
+preserves that result. This phase continues the existing held package.
+
+- [x] Diagnose the original full-maintenance attempt `50594617061`. Actionlint
+  passed; Markdown formatting, Zizmor and privacy failed. Preserve that attempt.
+- [x] Reformat current guides and retain all seventy exact historical Markdown
+  editions. Preserve the original sixty-eight-entry inventory in an explicit
+  forward edition record. Spelling and link scans retain their full scope.
+- [x] Replace the operational observer's `workflow_run` trigger with its own
+  Monday 07:17 Brisbane schedule and manual observation, restricted to this
+  repository's main branch. Preserve both original acceptance schedules and
+  require their original run identities; the observation does not qualify itself.
+- [~] Repair native evidence transport. Routing and connectivity computation on
+  `d550f352` passed, but the routing artifact omitted its runtime inventories and
+  logs. Stage one explicit evidence directory and fail if its required success
+  evidence is incomplete. Keep the original partial artifact visible.
+- [~] Run focused regression checks, the current full static-analysis census,
+  independent review and fresh hosted checks before receiving the repair.
+- [!] Admit only independently reviewed, exact historical privacy identities
+  through the pinned central registry. The four synthetic coordinate spans and
+  full-history findings remain blocking until the producer change is received
+  and the actual scan passes.
+- [~] Complete each producer family's fresh native qualification and retain its
+  complete evidence. Controller, natural-schedule and research gates remain open.

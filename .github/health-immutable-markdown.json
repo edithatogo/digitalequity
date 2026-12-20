@@ -146,6 +146,14 @@
       "sha256": "5cd8e13440c7710da611e3b7d8f13631c6ea7da47d61c58ebfd07299895cf9b1"
     },
     {
+      "path": "conductor/verification/medallion-20261220/README.md",
+      "sha256": "12f4480821b4b1374e8d9409ac59e0840a6253bf2309267abf60765eb4897c26"
+    },
+    {
+      "path": "conductor/verification/track-09-20261220/aihw-mortality/README.md",
+      "sha256": "89d90d89ec2b8e6c48075b70653d2331c293ce1c225f006e01f040071fe52332"
+    },
+    {
       "path": "contracts/0.1.0/README.md",
       "sha256": "3d5b21618e516cd8d3aeaed2ac0815c9ca3d0b7d5f9b676973b642b06841d076"
     },
