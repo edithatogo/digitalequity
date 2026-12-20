@@ -36,6 +36,75 @@
       "exclusions": [
         "No changes to scientific inputs, workflow authority, dependencies, provider settings or release state."
       ]
+    },
+    {
+      "id": "TRACK-15-PR-6",
+      "objective": "Implement and qualify a frozen medallion reference catalogue using the existing source, canonical and native run contracts",
+      "status": "review",
+      "milestones": [
+        "TRACK-15-PR-6"
+      ],
+      "integrator": "Track 15 medallion integrator",
+      "branch": "codex/medallion-infrastructure-20261220",
+      "pull_request": 58,
+      "acceptance": [
+        "Expected inventory and snapshot digests bind deterministic local evidence. Source, terms, dependencies, outputs and canonical lineage pass the existing validators.",
+        "Artifact-level bronze, silver and gold preserve source rights, evidence class, feasibility and the native qualification boundary. Original assets and historical receipts remain unchanged.",
+        "Focused acceptance, existing harness and registry checks, and independent review pass with actual evidence. Hosted receiving delivery is recorded separately."
+      ],
+      "context": [
+        "AGENTS.md",
+        "docs/medallion.md",
+        "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+        "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+        "conductor/architecture-plan.json",
+        "src/runtime.rs",
+        "src/contracts.rs"
+      ],
+      "writers": [
+        {
+          "owner": "Track 15 medallion integrator",
+          "paths": [
+            "src/medallion.rs",
+            "src/lib.rs",
+            "src/main.rs",
+            "tools/verify.py",
+            "tools/check_medallion.py",
+            "tests/native_medallion.py",
+            "tests/test_verification_harness.py",
+            "README.md",
+            "docs/medallion.md",
+            "docs/verification.md",
+            "conductor/tracks/track_15_repository_standards_20261218/spec.md",
+            "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+            "conductor/tracks/track_15_repository_standards_20261218/index.md",
+            "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
+            "conductor/architecture-plan.json",
+            "conductor/stacked-prs.md",
+            "conductor/dependencies.json",
+            "conductor/work-packages.json",
+            "conductor/tracks.md",
+            "tests/test_continuation_registry.py",
+            "conductor/verification/medallion-20261220/harness-extension.json",
+            "conductor/verification/medallion-20261220/README.md",
+            "conductor/verification/medallion-20261220/implementation.json",
+            "conductor/verification/medallion-20261220/native-qualification.json",
+            "conductor/verification/medallion-20261220/native-build.json",
+            "conductor/verification/medallion-20261220/native-initial-failure.json",
+            "conductor/verification/medallion-20261220/native-evidence.json"
+          ]
+        }
+      ],
+      "evidence": [
+        "conductor/verification/medallion-20261220/README.md",
+        "conductor/verification/medallion-20261220/harness-extension.json",
+        "conductor/verification/medallion-20261220/native-evidence.json"
+      ],
+      "exclusions": [
+        "No relocation or rewrite of historical raw assets, native runs or receipts; no automatic source acquisition or data publication.",
+        "No change to scientific gates, source rights, PR-5 acceptance, provider settings, workflow authority or dependencies.",
+        "No automatic conversion of Python supplements into native-qualified runs and no Apache Iceberg deployment."
+      ]
     }
   ]
 }

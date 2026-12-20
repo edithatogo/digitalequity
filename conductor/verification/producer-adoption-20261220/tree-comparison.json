@@ -1,0 +1,256 @@
+{
+  "old_commit": "fa0459bdd4882524b30e5510ecb757f4cece66cd",
+  "old_tree": "393996fb3cd97b5a33c73cfa68e1c2ba6f30dca2",
+  "new_commit": "3723466f0686592669a08f1d5f0df8f0b5e0cfa0",
+  "new_tree": "f90c91f654406742d6a30f1dbaed4d81f28daf16",
+  "old_leaf_count": 2153,
+  "new_leaf_count": 2158,
+  "changed_leaves": [
+    {
+      "path": ".github/workflows/conflict-transaction-qualification.yml",
+      "old": "4ee12afea0f9ae43e7137080cb6f744896d7b7d7",
+      "new": "b2e5721030c9d967c9a5b5fcd603a925efd0184d",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": ".github/workflows/osf-privacy-qualification.yml",
+      "new": "b1ae26c7f5c0daabebf8c3e6e149d901d8225dae",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/frontier_03_managed_remediation_20261113/plan.md",
+      "old": "32798bcd64a0c1718ba822a70b56c0e8d959d5fe",
+      "new": "f3cdbc7a027debbe0fdd4d88dc9874b986975070",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/frontier_03_managed_remediation_20261113/remote-transaction-canary-20261203.md",
+      "old": "5f98d41bbcc58cc5ea2da25dee27275030fb3c63",
+      "new": "165275f2f7f6c5b06fad24e4f0d2fe15f28f7ea6",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/frontier_03_managed_remediation_20261113/upgrade-handoff-20261219.md",
+      "new": "302c1fb1e207344cedfc1071c9a0a872cb8ba024",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/frontier_04_verification_harness_20261113/performance-engineering-20261219.md",
+      "old": "27f1fefc6ea0f31aba73c70ad27408b071324e31",
+      "new": "390ef4f5fcada8edd8f6052b66a2d76f11c8638e",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/frontier_06_agent_assurance_20261113/plan.md",
+      "old": "93226a812577a4a9df0feb13f7c4ebec11c71c17",
+      "new": "811f6430c3d929b4ea2e74856c660fe3413443a7",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/offline_ai_security_rollout_20261111/plan.md",
+      "old": "252295a7a85e20fe54746021e16cbf5d3b418296",
+      "new": "79ca5170ed5f044e858c3d91eec4dd02fde58d09",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/privacy_secrets_rollout_20261110/evidence/osf-public-source-review-20261219.json",
+      "new": "a0c4ac4fc9a4ce983d93021190e9564dd00b8f9f",
+      "new_mode": "100644"
+    },
+    {
+      "path": "conductor/tracks/privacy_secrets_rollout_20261110/plan.md",
+      "old": "d4a589ff304b5d73256c889aec1614ecc2b5ccf4",
+      "new": "adab77c74cc221c8e1c02b3818b125ad93c43ff8",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "docs/cumulative-maintenance.md",
+      "old": "09b495c98dca29397f02042615ba6aeed8179ea9",
+      "new": "ec5b2b07378b0ca35e75a32f5383a7063c798d22",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "docs/local-ai-pr-review-standard.md",
+      "old": "0dbb0a48fe4bb94f8abc529e41734ed6017d0adf",
+      "new": "223ae08543d76dcbc9bad5f210b1c641479114c5",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "docs/merge-conflict-automation.md",
+      "old": "b09160e897f586a489e72a67e56daa18415ed32d",
+      "new": "b1dc9c172daec572e243824fe56abf245a5abbf7",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "docs/performance-measurement-adapter.md",
+      "old": "1ae45c1fdad461d3d3ead9f501889ddb33b6cdb3",
+      "new": "b08e876ed9c14635c97d6ade07e620180cc7f5a8",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "privacy/osf-cli-reviewed-findings.md",
+      "new": "896ef9cda40bb480968a04ebab34f60279efe352",
+      "new_mode": "100644"
+    },
+    {
+      "path": "privacy/reviewed-findings.json",
+      "old": "996186c0c162e640465afa02f8e009a33505fe69",
+      "new": "96cb54f2793f15c1edfe460e662a683cbdd3a55d",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "privacy/reviewed-findings.md",
+      "old": "69a2ef61460ecc004946fd9c01828df7f74a0795",
+      "new": "152ca353e179f348948f8c0aff2838cb94b3f6e1",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/local_ai_pr_review.py",
+      "old": "7ce5b834c8cc531ec34d70303f27ca6ccddc4a55",
+      "new": "85eb492f2c0849cf47c973754618ceb1235f885f",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/maintenance_rollout.py",
+      "old": "58b459acbc0dfcfcdb112250881034f020fa1c2a",
+      "new": "68884b1aa89fe6180d5bd9d887b5a9f004af25f4",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/maintenance_state.py",
+      "old": "aa3f7c7e5c0c35d9437541ad095913b4456760e6",
+      "new": "2dc41fc45af02b0f51a0e4770dc563a793931420",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/maintenance_upgrade.py",
+      "old": "2199fcb5583090e4daddaaccb4290810b658cd2f",
+      "new": "b2d2a036871a333e5cc090636b8458b982a54d4c",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/merge_conflict_remote_transaction.py",
+      "old": "4e0747e370153e4e13f7410121c12bb9a526e149",
+      "new": "bbb7893bd888cc5bbdcb97f4ba0af60da8e59c41",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/research_evidence.py",
+      "old": "1e34f268d174e4f73624dcb72f3f3c8a5b299ca2",
+      "new": "1496481f9ade33d3f4d44450e02ff1949cfa620a",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "scripts/secrets_scan.py",
+      "old": "a313cc454b302b9f0852711c2860cc34505b890e",
+      "new": "4296ce4d3e47d7c83223095e445a0b76e4295c89",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "security/offline-ai/.opengrep/archive-local-flows.json",
+      "old": "d2d06d4e45e3452e7dfb59297796b9bcc24df6fa",
+      "new": "c6e3ebb33c568101f8c24ba2adb7f206f62358c7",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_local_ai_pr_review.py",
+      "old": "25bf124cd8d14e7d1a293c96b5e00ffa66546c42",
+      "new": "5f0401ade88b688005e190d454bf00bb5acddeec",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_maintenance_end_to_end.py",
+      "old": "f93003c5b2383b400fb203a42c1b534e4ea928db",
+      "new": "584e53beb37048cc0be21bfa54abe0c5fe8d7618",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_maintenance_rollout.py",
+      "old": "bbd777455df3e46c9631ce347baed35aac12ebd7",
+      "new": "749362f74b3411ef7f445207958e75296a9eb10a",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_maintenance_upgrade.py",
+      "old": "3c592ac24a0b3bf8262d9f5094b9338c0bacb916",
+      "new": "842d28db1be30e432c1ef38bdb20a25d17f85014",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_merge_conflict_remote_transaction.py",
+      "old": "fcf3fcd440fdf597ade327c720a5d5fc3874ff07",
+      "new": "0f6daae718013c456b9d67599601c38a39e2504f",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_merge_conflict_remote_workflow_scope.py",
+      "old": "5f64f1d83d28c3310abf8abf57cd8722e3b08a3d",
+      "new": "ca040db7ef5059b930b19f7b512537aba8d7917f",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_research_evidence.py",
+      "old": "168838aef03e5107e5d19a1427fb9db9e06a9c6a",
+      "new": "9277c3a3bbce331a1d16b84a182ce357de803eda",
+      "old_mode": "100644",
+      "new_mode": "100644"
+    },
+    {
+      "path": "tests/test_secrets_osf_reviews.py",
+      "new": "665de58ba169e1e5b3eb5bca5cd24fdaadd2f98d",
+      "new_mode": "100644"
+    }
+  ],
+  "qualified_paths": [
+    ".github/actions/universal-health/action.yml",
+    ".github/actions/universal-health/check.sh",
+    ".github/actions/universal-health/install.sh",
+    ".github/actions/universal-health/yamllint.lock",
+    "scripts/health_immutable_markdown.py",
+    "scripts/health_spelling_inventory.py",
+    ".github/actions/community-standards/action.yml",
+    "scripts/check_community_standards.py",
+    ".github/actions/privacy-secrets/action.yml",
+    "privacy/build-requirements.lock",
+    "privacy/install.sh",
+    "privacy/requirements.in",
+    "privacy/requirements.lock",
+    "scripts/build_privacy_guard_wheels.py",
+    "scripts/privacy_guard.py",
+    "scripts/privacy_scan.py",
+    ".github/workflows/reusable-merge-conflict-reconcile.yml",
+    "scripts/merge_conflict_controller.py",
+    "scripts/merge_conflict_github.py",
+    ".github/workflows/reusable-conductor-cycle.yml",
+    "scripts/conductor_cycle.py",
+    "scripts/conductor_cycle_runtime.py",
+    "scripts/conductor_cycle_workflow.py"
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.1.0",
+  "code_licence": "Apache-2.0",
+  "licence_sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+  "parity_sha256": "dcdfb78ec9c91bec4c906b5b5a3b199990e526d1896a599c110491ccceff09df",
+  "purpose": "Contract-tested Rust binary for separately pinned offline native qualification.",
+  "code_commit": "a0fac0e7eab570cd5679e385442e98383b1f8912",
+  "source_tree": "8b25b4cdf8185fa5776b0fbfbf62b4218fdf7ccd",
+  "build_source_dirty": false,
+  "binary": "dhe",
+  "binary_sha256": "5adfaf24405e9916e5aca2f424da7335288faea6285221ac309e89526385f9f6",
+  "cargo_lock_sha256": "114dabafc76a147d31aef7736bf8082949b363609cdd659b9924b6ea98c2ca11",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "platform": "Linux x86_64",
+  "workflow_run_id": "50559027765",
+  "workflow_run_attempt": "1",
+  "build_environment": {
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0"
+  },
+  "gates": [
+    "cargo fmt --all -- --check",
+    "cargo test --locked --offline --lib",
+    "cargo clippy --locked --offline --all-targets -- -D warnings",
+    "cargo build --locked --offline",
+    "independent Python contracts and Rust CLI parity"
+  ],
+  "native_runtime_qualification": "separate required gate; not established by this artifact"
+}

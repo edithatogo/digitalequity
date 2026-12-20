@@ -777,7 +777,8 @@
         "TRACK-15-PR-2",
         "TRACK-15-PR-3",
         "TRACK-15-PR-4",
-        "TRACK-15-PR-5"
+        "TRACK-15-PR-5",
+        "TRACK-15-PR-6"
       ],
       "source_ids": [
         "DUCKDB_SPATIAL",
@@ -788,7 +789,7 @@
       "follow_on_ids": [
         "T00: maintenance and additional-platform qualification"
       ],
-      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work.",
+      "scope_note": "Continuation contracts only; historical archived qualifications remain unchanged. See plan for executed bounds and remaining work. The 20 December 2026 infrastructure priority adds a frozen medallion reference catalogue without changing historical data or PR-5 acceptance.",
       "continuation_evidence": "verification/continuation-20261218/maintenance/"
     }
   ],
@@ -2473,6 +2474,25 @@
         "verification/followup-20261219/spelling.json",
         "verification/followup-20261219/receiving.json"
       ]
+    },
+    {
+      "id": "TRACK-15-PR-6",
+      "track_id": "TRACK-15",
+      "title": "Medallion catalogue and lineage verification",
+      "status": "in_progress",
+      "depends_on": [
+        "TRACK-15-PR-4"
+      ],
+      "track_dependencies": [],
+      "source_ids": [
+        "DUCKDB_SPATIAL",
+        "GEOPARQUET11"
+      ],
+      "plan_path": "tracks/track_15_repository_standards_20261218/plan.md",
+      "spec_path": "tracks/track_15_repository_standards_20261218/spec.md",
+      "inputs_outputs_reference": "tracks/track_15_repository_standards_20261218/spec.md",
+      "verification": "docs/medallion.md",
+      "acceptance_note": "In progress under the 20 December 2026 user instruction to complete infrastructure and medallion first using existing dependencies. Verify immutable source-to-result catalogue lineage, source rights, native qualification and deterministic replay. Implementation, local checks, independent review and receiving delivery remain separate. PR-5 and the existing eleven acceptance holds are unchanged."
     }
   ],
   "repository": "edithatogo/digitalequity",

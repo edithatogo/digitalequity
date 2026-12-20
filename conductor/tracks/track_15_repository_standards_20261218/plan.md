@@ -262,6 +262,54 @@ operational settings changed.
 
 [Verification files](./index.md#evidence-follow-up)
 
+## Phase 6 — TRACK-15-PR-6 — Medallion catalogue
+
+Prerequisite: TRACK-15-PR-4. This bounded infrastructure increment is
+independent of the still-open PR-5 cumulative-maintenance acceptance.
+
+Authority: on 20 December 2026 the user requested proceeding with the
+recommendations, using existing dependencies where possible and completing
+infrastructure, including the medallion, first. The existing eleven scientific,
+source and operating acceptance holds are preserved.
+
+Inputs: a frozen `1.0.0` inventory of native `runtime::Asset` source records and
+`runtime::FileRef` producing manifests, each with its exact identity and retained
+local ancestors. Output: a new immutable reference catalogue outside Git.
+The [medallion guide](../../../docs/medallion.md) specifies the layer boundary,
+verification commands, compatibility and rollback.
+
+- [x] Inspect the existing source-to-canonical-to-report flow and specify the
+  bounded contract using existing source, native manifest and Parquet machinery.
+- [x] Implement deterministic snapshot and verification commands with frozen
+  inventory identities, source/terms checks and complete native run lineage.
+- [x] Verify artifact-level bronze/silver/gold assignment and preserve rights,
+  qualification, evidence class, feasibility and report boundaries.
+- [x] Execute focused positive and failure cases for complete replay, changed
+  or missing evidence, conflicting identities, held rights, paths and outputs.
+- [x] Run the affected standard harness and registry checks; retain actual
+  commands, revisions, outcomes and independent review findings.
+- [x] Apply verified fixes and record bounded implementation acceptance.
+- [~] Observe receiving delivery separately before reporting repository
+  completion. PR #58 incorporates the existing PR #60 distribution and
+  producer repairs; inherited maintenance and standards startup failures
+  require separate receiving evidence.
+
+### Acceptance state — 20 December 2026
+
+**Implementation qualified; receiving delivery in progress.** The
+[executed evidence](../../verification/medallion-20261220/README.md) records
+26 passing hosted contract checks, 72 passing estimator/continuation/automation
+checks under CPython 3.15.1, independent review and eight native cases on the
+exact hosted binary. Four synthetic source assets, six native producing runs
+and 72 unchanged retained files establish the bounded catalogue qualification.
+The source, scientific and publication holds remain unchanged. Failed attempts
+remain recorded with their causes and successful replacements.
+
+Compatibility: preserve existing canonical contracts and absolute source/run
+paths. Catalogue generation reads retained evidence and writes only its new
+external snapshot. Revert the new command and catalogue integration to roll
+back; original analytical commands and historical receipts remain intact.
+
 ## Infrastructure follow-through — 20 December 2026
 
 The existing work package owns these corrections; no new orchestration service
@@ -279,8 +327,8 @@ or source-dependent research completion is introduced.
   receipt bytes in the current checkout. Admit the one independently reviewed
   helper transition through a separate compatibility record; preserve the
   original audit and results.
-- [x] Replace the upstream revision that GitHub Actions could not resolve with
-  published merge 3723466. Compare all 23 retained runtime files and seven
+- [x] Adopt published producer merge 3723466 after the previous receiving
+  workflows failed before creating jobs. Compare all 23 retained runtime files and seven
   policy inputs, regenerate both managed callers and preserve their normalized
   hashes. Retain the old receipts and the separate privacy findings.
 - [x] Require complete contracts evidence before retaining a new binary:

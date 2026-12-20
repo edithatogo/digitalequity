@@ -30,6 +30,9 @@ enum Commands {
     Contracts(ContractCommand),
     #[command(subcommand)]
     Manifest(ManifestCommand),
+    /// Catalogue retained source and run artifacts without relocating them.
+    #[command(subcommand)]
+    Medallion(MedallionCommand),
     /// Execute a reviewed local job in a new immutable output directory.
     Run {
         #[arg(long)]
@@ -95,6 +98,25 @@ enum ManifestCommand {
     Verify {
         #[arg(long)]
         input: Option<PathBuf>,
+    },
+}
+#[derive(Subcommand)]
+enum MedallionCommand {
+    /// Freeze an exact, reviewed inventory as a new external reference catalogue.
+    Snapshot {
+        #[arg(long)]
+        inventory: PathBuf,
+        #[arg(long)]
+        expected_sha256: String,
+        #[arg(long)]
+        output: PathBuf,
+    },
+    /// Revalidate retained bytes, producer manifests and the complete catalogue.
+    Verify {
+        #[arg(long)]
+        input: PathBuf,
+        #[arg(long)]
+        expected_sha256: String,
     },
 }
 #[derive(Subcommand)]
@@ -414,6 +436,20 @@ fn main_result() -> Result<Value> {
                 Ok(
                     json!({"status":"passed","environment":config.environment(),"offline_enforcement":"kernel seccomp"}),
                 )
+            }
+        }
+        Commands::Medallion(command) => {
+            ensure!(cli.offline, "--offline is required");
+            match command {
+                MedallionCommand::Snapshot {
+                    inventory,
+                    expected_sha256,
+                    output,
+                } => dhe::medallion::snapshot(&inventory, &expected_sha256, &output),
+                MedallionCommand::Verify {
+                    input,
+                    expected_sha256,
+                } => dhe::medallion::verify(&input, &expected_sha256),
             }
         }
         Commands::OfflineProbe => {

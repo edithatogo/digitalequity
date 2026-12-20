@@ -6,8 +6,9 @@ Track 15 adopts the applicable deterministic harness and automation from
 The [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
-The 20 December integration replaces an unresolvable PR-history pin with the
-published producer merge. The 23 recorded runtime files and seven policy inputs
+The 20 December integration adopts the published producer merge after the
+earlier receiving workflows failed before creating jobs. The available evidence
+does not establish the specific startup cause. The 23 recorded runtime files and seven policy inputs
 match, and regenerating both managed callers changes only the revision. This is
 a bounded component comparison, not an assertion that the producer trees are
 identical. The existing Digital Equity privacy findings still require evidence

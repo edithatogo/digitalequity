@@ -4,7 +4,7 @@
   "type": "chore",
   "status": "in_progress",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "description": "Repository standards and distribution automation",
   "repositories": [
     "."
@@ -18,16 +18,18 @@
   "follow_on_ids": [
     "T00: maintenance and additional-platform qualification"
   ],
-  "planned_pr_count": 5,
-  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026). User explicitly requested the repository-standards deterministic and automation harness/CI-CD in digitalequity on 18 December 2026. Owner requested cumulative automation in repository-standards and adoption here on 18 December 2026.",
+  "planned_pr_count": 6,
+  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026). User explicitly requested the repository-standards deterministic and automation harness/CI-CD in digitalequity on 18 December 2026. Owner requested cumulative automation in repository-standards and adoption here on 18 December 2026. On 20 December 2026 the user requested proceeding with the recommendations, reusing existing dependencies where possible and completing infrastructure, including the medallion, first.",
   "acceptance_criteria": [
     "No mutable third-party action references, Qodo, duplicate integrator or automated merge/security bypass.",
     "Existing contract and estimator CI continue to pass.",
     "Required checks and exact PR head are observed before merge.",
-    "Dependency/community controls requiring unavailable owner choices are recorded honestly."
+    "Dependency/community controls requiring unavailable owner choices are recorded honestly.",
+    "Medallion snapshots reuse source and native run contracts, preserve complete lineage and rights, and do not confer scientific acceptance, publication authority or native-runtime renewal."
   ],
   "active_slices": [
-    "TRACK-15-PR-5"
+    "TRACK-15-PR-5",
+    "TRACK-15-PR-6"
   ],
   "completed_slices": [
     "TRACK-15-PR-1",
@@ -38,7 +40,8 @@
   "blocked_slices": [],
   "remaining_work": [
     "Verify installation of the reviewed producer on main. Check the actual managed files, interpreter, local licence, health results and inherited defaults there. At 10f3ef6 the earlier producer was still installed and the licence and Markdown checks failed.",
-    "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt."
+    "Observe natural scheduled execution and effective required checks. The public read found no scheduled runs, protection or required contexts. No change to repository settings is authorised by this receipt.",
+    "Complete receiving delivery of qualified TRACK-15-PR-6 in PR #58; resolve inherited workflow startup and integration gates. Software and synthetic native qualification passed. Preserve the eleven existing acceptance holds and historical receipts."
   ],
   "verification_directory": "verification/continuation-20261218/maintenance/",
   "harness_qualification": "verification/repository-harness-20261218/hosted-qualification.json",
@@ -68,5 +71,7 @@
   "distribution_evidence": "verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json",
   "runtime_review": "verification/followup-20261219/runtime.json",
   "initial_runtime_review": "verification/continuation-20261219/shared-runtime.json",
-  "receiving_review": "verification/followup-20261219/receiving.json"
+  "receiving_review": "verification/followup-20261219/receiving.json",
+  "medallion_contract": "docs/medallion.md",
+  "medallion_qualification": "verification/medallion-20261220/README.md"
 }
