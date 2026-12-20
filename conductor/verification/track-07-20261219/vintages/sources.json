@@ -1,0 +1,152 @@
+{
+  "authority": "Australian Government infrastructure department. Audit performed by Accenture Australia.",
+  "rights": "Limited local source checks. The site notice distinguishes CC-marked material and exceptions. No specific licence for republication of these cases or carrier layers established. No raw or derived row redistribution.",
+  "catalogued_utc": "2026-12-19T08:11:01Z",
+  "edition_basis": "Publisher month for CSV and methodology. Retrieval and SHA-256 identify HTML snapshots. Local save times are not release times.",
+  "assets": {
+    "index": {
+      "label": "National Audit of Mobile Coverage. Links to the public viewer",
+      "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage",
+      "sha256": "de0826ef1c32c110e48b4b7926b5d3f838f79548c9b1ef3d54d1dc063f8eb49f",
+      "bytes": 660855,
+      "saved_utc": "2026-12-19T08:04:37Z"
+    },
+    "alignment": {
+      "label": "Non-alignments, table and September attachment",
+      "url": "https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments",
+      "sha256": "4815ddf89d71184b9460e6b4ffb9aa8da8eb63efb337e2669d000d3ff89a01c1",
+      "bytes": 658612,
+      "saved_utc": "2026-12-19T08:04:37Z"
+    },
+    "method": {
+      "label": "Audit methodology, October 2025, Table 2 and preceding explanation",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national-audit-of-mobile-coverage-methodology-fact-sheet-october2025.pdf",
+      "sha256": "c13d742111bed142a4080eb8191455651c689ac548e26ae8d1d62d2e8f3b51a1",
+      "bytes": 939075,
+      "saved_utc": "2026-12-19T08:04:37Z"
+    },
+    "csv": {
+      "label": "Non-alignment cases, September 2026",
+      "url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+      "sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+      "bytes": 2573417,
+      "saved_utc": "2026-12-19T08:04:37Z"
+    },
+    "copyright": {
+      "label": "Department copyright, CC logo condition and exceptions",
+      "url": "https://www.infrastructure.gov.au/copyright",
+      "sha256": "37f9448d69d00d3b90463b7291817238fa8b9c27bfab0d8867d3dbc8ce2a859f",
+      "bytes": 657002,
+      "saved_utc": "2026-12-19T08:04:37Z"
+    },
+    "maps.html": {
+      "label": "Viewer landing HTML only. The dynamic contents are not in these bytes",
+      "url": "https://d1zckiwudrcznp.cloudfront.net/",
+      "sha256": "a16d5b5aa891dd5e4974303c9a88ceaed43f4550c64f6d6c232e02a7bedc226d",
+      "bytes": 3413,
+      "saved_utc": "2026-12-19T08:05:08Z"
+    }
+  },
+  "csv_published": "2026-09-18",
+  "guide_map_publication": "2024-01-31",
+  "department_map_publication": "2025-11-12",
+  "map_publication_deadline": "2026-06-30",
+  "deadline_source": "ACMA_MAP_STANDARD",
+  "viewer": {
+    "url": "https://d1zckiwudrcznp.cloudfront.net/",
+    "observed_utc": "2026-12-19T08:06:20Z",
+    "method": "Manual reading of the public Audit Roads map, information tabs and change log, 08:05 to 08:07 UTC. The recorded observations below identify a screen state. No map data, tiles or script extraction. HTML digest alone cannot verify dynamic content.",
+    "operator_maps": {
+      "year_1": "ACCC RKR 2025",
+      "year_2_and_3": "ACMA-standard maps provided by operators. Panel says July 2026."
+    },
+    "nonalignment_tab": "Still describes the 31 January 2024 RKR publication. No CSV row to edition key supplied.",
+    "road_modes": "Outdoor and external high-gain scenarios are simulations based on drive measurements.",
+    "migration_logged": "2026-12-02",
+    "source": "Info on map and methodology. Mobile network operators coverage data, Non-aligned road segments data, Audit roads data, Change log by Year 1, Year 2 and Year 3.",
+    "windows_meaning": "Selected collection month ranges mentioned in the change log. Inclusive, with gaps allowed. The same calendar month may be listed in multiple audit years. Publication events do not establish complete road visits, location overlap, row membership or reprocessing.",
+    "collection_windows": [
+      {
+        "year": 1,
+        "log_date": "2026-10-05",
+        "months": [
+          "2024-09",
+          "2026-03"
+        ],
+        "scope": "Australia Post"
+      },
+      {
+        "year": 1,
+        "log_date": "2026-10-05",
+        "months": [
+          "2025-04",
+          "2026-07"
+        ],
+        "scope": "REC012"
+      },
+      {
+        "year": 2,
+        "log_date": "2026-04-07",
+        "months": [
+          "2025-12",
+          "2025-12"
+        ],
+        "scope": "Main"
+      },
+      {
+        "year": 2,
+        "log_date": "2026-05-08",
+        "months": [
+          "2026-01",
+          "2026-01"
+        ],
+        "scope": "Main"
+      },
+      {
+        "year": 2,
+        "log_date": "2026-06-06",
+        "months": [
+          "2026-02",
+          "2026-02"
+        ],
+        "scope": "Main"
+      },
+      {
+        "year": 2,
+        "log_date": "2026-08-07",
+        "months": [
+          "2026-03",
+          "2026-05"
+        ],
+        "scope": "Main roads"
+      },
+      {
+        "year": 2,
+        "log_date": "2026-10-05",
+        "months": [
+          "2026-05",
+          "2026-08"
+        ],
+        "scope": "Main"
+      },
+      {
+        "year": 2,
+        "log_date": "2026-11-20",
+        "months": [
+          "2026-08",
+          "2026-09"
+        ],
+        "scope": "Main"
+      },
+      {
+        "year": 3,
+        "log_date": "2026-11-20",
+        "months": [
+          "2026-07",
+          "2026-09"
+        ],
+        "scope": "Main, first two batches"
+      }
+    ]
+  }
+}

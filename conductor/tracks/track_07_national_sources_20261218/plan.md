@@ -104,8 +104,20 @@ Keep this track open for those two sources. Independent descriptive work may use
 - [x] Publish and check the public source catalogue and local browser checker at immutable Hub revisions.
 - [x] Bind SEIFA outputs to the regional and national execution receipts and check both release manifests.
 - [x] Add offline inventory checks and synthetic fixtures to the continuation profile in `f5c7e1715937`.
-- [!] Verify the audit file, resolve its permitted uses and validate both mobile sources before final review and archive.
+- [!] Resolve permitted uses and validate both mobile sources before final review and archive.
 
 The [review](../../../docs/reviews/track-07-mobile.md) and
 [updated evidence](../../verification/continuation-20261218/sources/track07-mobile-review.json) supplement the earlier decisions.
-No mobile observations or model geometries were admitted. Both row counts remain unknown.
+No mobile observations or model geometries were admitted. Analysis row counts remain unknown.
+
+## September file and public catalogue, 20 December 2026
+
+- [x] Check the September edition against independent inventories and publish its file identity.
+- [x] Verify both [file structure](../../verification/continuation-20261218/sources/track07-september-structure.json)
+  and [comparison evidence](../../verification/track-07-20261219/vintages/verification.json)
+  against their pinned inputs. Reuse the existing checks from the parallel review.
+- [x] Verify all five [public catalogue files](../../verification/continuation-20261218/sources/track07-mobile-catalogue.json)
+  after publication. Test changed identities, unsupported rights and extra local payloads.
+- [!] Obtain definitions for the three contradictory feedback records, the complete
+  survey frame, row-specific prediction editions and use terms. Obtain and qualify
+  the authorised carrier extract. Keep TRACK-07-PR-3 open for these and the final review.

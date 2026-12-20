@@ -44,7 +44,7 @@ CONTINUATION_TESTS = (
     "test_source_readiness.py", "test_health_atlas_readiness.py", "test_intervention_history.py",
     "test_health_descriptive.py", "test_regional_equity.py",
     "test_seifa_reconciliation.py", "test_national_geography.py", "test_adii_lga.py",
-    "test_track07_release.py", "test_mobile_audit.py",
+    "test_track07_release.py", "test_mobile_audit.py", "test_audit_vintages.py",
 )
 # Isolation is retained, with only this checkout and its explicit test directory
 # added to import search paths. An absent/empty suite must not produce a pass.
