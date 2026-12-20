@@ -41,6 +41,8 @@ class MaintenanceContractTests(unittest.TestCase):
             target = self.root / relative
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes((source / relative).read_bytes())
+        observer = ".github/workflows/merge-conflict-reconcile.yml"
+        (self.root / observer).write_bytes((source / observer).read_bytes())
         for relative in current["maintenance_profile"]["template_sha256"]:
             data = (source / relative).read_text()
             (self.root / relative).write_text(data.replace(current["upstream"]["revision"], self.pin))
@@ -237,6 +239,39 @@ class HarnessAdoptionTests(unittest.TestCase):
         result = inspect(self.root, [])
         self.assertEqual(result["status"], "pass", result)
         self.assertIn("tools/standards/verification-receipt.schema.json", result["source_sha256"])
+
+    def test_reconciliation_caller_is_required(self):
+        (self.root / ".github/workflows/merge-conflict-reconcile.yml").unlink()
+        self.assert_rejected("reconciliation caller missing")
+
+    def test_reconciliation_caller_changes_require_review(self):
+        path = self.root / ".github/workflows/merge-conflict-reconcile.yml"
+        original = path.read_text()
+        pin = "3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
+        changes = (
+            original + "\n",
+            original.replace("workflow_run:", "pull_request_target:"),
+            original.replace("contents: read", "contents: write"),
+            original.replace("pull-requests: read", "pull-requests: write"),
+            original.replace(pin, "a" * 40),
+            original.replace("standards_revision: " + pin, "standards_revision: " + "a" * 40),
+            original.replace("    with:", "    secrets: inherit\n    with:"),
+        )
+        for index, content in enumerate(changes):
+            with self.subTest(case=index):
+                path.write_text(content)
+                self.assert_rejected("reconciliation caller drift")
+        path.write_text(original.replace("contents: read", "contents: write"))
+        self.assert_rejected("write permission")
+        path.write_text(original.replace("    with:", "    secrets: inherit\n    with:"))
+        self.assert_rejected("privileged trigger or inherited secrets")
+
+    def test_reconciliation_authority_does_not_follow_copied_bytes(self):
+        path = self.root / ".github/workflows/merge-conflict-reconcile.yml"
+        copied = self.root / ".github/workflows/duplicate-observer.yml"
+        copied.write_bytes(path.read_bytes())
+        self.assert_rejected("duplicate-observer.yml: unadmitted privileged trigger")
+        self.assert_rejected("duplicate-observer.yml: unreviewed repository-standards component")
 
     def test_missing_or_rewritten_authority_is_refused(self):
         path = self.root / ".github/workflows/standards-events.yml"
