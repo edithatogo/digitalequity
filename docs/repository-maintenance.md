@@ -1,15 +1,24 @@
 # Repository maintenance adoption
 
 Track 15 adopts the applicable deterministic harness and automation from
-edithatogo/repository-standards. The current local consumer adoption pins
-[6a48e069ff09b6011cabe460ed0ffd876918c570](https://github.com/edithatogo/repository-standards/tree/6a48e069ff09b6011cabe460ed0ffd876918c570),
-received through protected squash [producer PR #620](https://github.com/edithatogo/repository-standards/pull/620)
-on 20 December 2026. Its tree exactly matches the reviewed 08501bd candidate.
-The [producer reception record](../conductor/verification/privacy-adoption-20261220/producer-reception.json)
+edithatogo/repository-standards. The current consumer adoption pins
+[cde1264b18dcac210b2325ede9e5531349e01285](https://github.com/edithatogo/repository-standards/tree/cde1264b18dcac210b2325ede9e5531349e01285),
+received through protected [producer PR #621](https://github.com/edithatogo/repository-standards/pull/621)
+on 20 December 2026. The [forward adoption](../conductor/verification/opengrep-adoption-20261220/adoption.json)
+binds its exact reviewed-findings input and retained producer components.
+[Consumer PR #52](https://github.com/edithatogo/digitalequity/pull/52) reached main
+at `d550f352435fca5fd7614a823660be37f7aa496b`; full receiving maintenance and
+native qualification have separate execution records. The
+[adoption manifest](../.github/repository-standards.json) binds the shared
+components, copied verification schema and consumer command.
+
+The preceding [producer PR #620](https://github.com/edithatogo/repository-standards/pull/620)
+was received at `6a48e069ff09b6011cabe460ed0ffd876918c570`, with the exact
+reviewed 08501bd candidate tree. Its retained
+[producer reception record](../conductor/verification/privacy-adoption-20261220/producer-reception.json)
 binds the three successful required Actions-provider checks and the active,
-strict, no-bypass rule. Fresh consumer receiving checks and main delivery remain
-open. The [adoption manifest](../.github/repository-standards.json) binds the
-shared components, copied verification schema and consumer command.
+strict, no-bypass rule. That dated observation is preserved independently of
+the subsequent producer and consumer reception.
 
 The earlier 20 December integration adopted producer 3723466 after receiving
 workflows failed before creating jobs. Its retained review compared 23 runtime

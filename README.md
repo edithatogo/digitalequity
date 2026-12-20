@@ -20,7 +20,7 @@ who need to inspect the data, assumptions and limits behind an analytical result
 Provider predictions, measurements, modelled scenarios and unknown values remain
 distinct throughout the workflow.
 
-**Status, 18 December 2026:** six-area FNQ analysis has been executed before
+**Status, 20 December 2026:** six-area FNQ analysis has been executed before
 national descriptive analysis across 340 published SA3s. Tracks 10 and 14 are
 archived for the native
 comparison and the disclosure worklist. Seven tracks remain open. The
@@ -43,7 +43,7 @@ qualified bounded workflows; broader empirical claims require their own evidence
 | [Causal and economic readiness](conductor/verification/continuation-20261218/readiness/execution.json) | Executed checks report missing evidence and null estimates | Actual timing, comparison support, reviewed design, costs and utilities remain required |
 | [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and active required checks on main | Natural scheduled execution, controlled controller activation and additional native platforms retain separate acceptance gates |
 
-The [remaining work](conductor/tracks.md) includes six active tracks and three
+The [remaining work](conductor/tracks.md) includes two active tracks and five
 blocked by evidence. See the [review worklist](conductor/verification/continuation-20261218/reporting/claim-review.json)
 for claim limits and the [implementation queue](conductor/stacked-prs.md) for dependencies.
 

@@ -13,17 +13,30 @@
 The native medallion catalogue and its synthetic Linux qualification were
 received from [PR #58](https://github.com/edithatogo/digitalequity/pull/58) into
 [PR #52](https://github.com/edithatogo/digitalequity/pull/52) at
-`f4220dc726649fdd2cdb396f0862b1c709d30334`. Receiving PR #52 into main remains
-pending its required checks. The current PR-6 continuation adds explicit
+`f4220dc726649fdd2cdb396f0862b1c709d30334`. PR #52 was received into main on
+20 December at `d550f352435fca5fd7614a823660be37f7aa496b` through an ordinary
+merge preserving both parents and the reviewed tree. All eleven enforced checks
+passed and the finished integration branch was pruned. The PR-6 continuation adds
+explicit
 Python receipt adapters and separate native producer-family qualification;
 its historical catalogue receipts retain their original scope.
 
 The eleven required checks are now enforced by the active main ruleset with
-no bypass actors. PR-5's receiving, community and natural scheduled-run
-requirements remain separate. The controlled controller attempt is held after
+no bypass actors. Current-base enforcement was restored and independently
+verified before the merge. PR-5's full receiving maintenance, community and
+natural scheduled-run requirements remain separate. The controlled controller
+attempt is held after
 its existing CLI failed to initialise on the managed read-only filesystem.
 The [acceptance plan](./plan.md) and [operational evidence](../../../docs/operational-acceptance.md)
 record these boundaries without changing scientific source gates.
+
+The [receiving record](../../verification/infrastructure-acceptance-20261220/receiving-main-d550f352.json)
+binds the merge, complete PR check inventory, ruleset observation and pruning.
+
+Fresh execution on the received source is recorded by the
+[native qualification run](https://github.com/edithatogo/digitalequity/actions/runs/50594581046)
+and [full maintenance run](https://github.com/edithatogo/digitalequity/actions/runs/50594617061).
+Their manual dispatch does not count as either original natural schedule.
 
 - [Executed medallion qualification](../../verification/medallion-20261220/README.md)
 
