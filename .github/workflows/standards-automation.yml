@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 6a48e069ff09b6011cabe460ed0ffd876918c570
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           path: standards
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           test "$GITHUB_REPOSITORY" = "edithatogo/digitalequity"
-          python -I standards/scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin 6a48e069ff09b6011cabe460ed0ffd876918c570 --check project
+          python -I standards/scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin cde1264b18dcac210b2325ede9e5531349e01285 --check project
           git -C project ls-files --stage | awk '$1 == 160000 {print $4 "@" $2}' | diff -u <(echo 'skills/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633') -
           test -s project/AGENTS.md
           test -s project/conductor/index.md
@@ -70,7 +70,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@6a48e069ff09b6011cabe460ed0ffd876918c570
+      - uses: edithatogo/repository-standards/.github/actions/cargo-lock-sbom@cde1264b18dcac210b2325ede9e5531349e01285
         with:
           lockfile: Cargo.lock
           name: ${{ github.repository }}
@@ -81,7 +81,7 @@ jobs:
           path: ${{ runner.temp }}/resolved.cdx.json
           retention-days: 14
           if-no-files-found: error
-      - uses: edithatogo/repository-standards/.github/actions/grype-scan@6a48e069ff09b6011cabe460ed0ffd876918c570
+      - uses: edithatogo/repository-standards/.github/actions/grype-scan@cde1264b18dcac210b2325ede9e5531349e01285
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         with:
           sbom: ${{ runner.temp }}/resolved.cdx.json
@@ -99,7 +99,7 @@ jobs:
           persist-credentials: false
           fetch-depth: 0
           submodules: false
-      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@6a48e069ff09b6011cabe460ed0ffd876918c570
+      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@cde1264b18dcac210b2325ede9e5531349e01285
         with:
           profile: repository
           mode: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && 'full' || 'auto' }}
@@ -178,7 +178,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 6a48e069ff09b6011cabe460ed0ffd876918c570
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -197,7 +197,7 @@ jobs:
             --json number,isDraft,isCrossRepository,baseRefName,baseRefOid,headRefOid,labels,reviewDecision,mergeable,mergeStateStatus,statusCheckRollup \
             | head -c 4194305 > "$RUNNER_TEMP/prs.json"
           python scripts/pr_integration_plan.py --input "$RUNNER_TEMP/prs.json" --output "$RUNNER_TEMP/reports/pr.json" \
-            --repository "$GITHUB_REPOSITORY" --default-branch main --revision 6a48e069ff09b6011cabe460ed0ffd876918c570 --summary "$GITHUB_STEP_SUMMARY"
+            --repository "$GITHUB_REPOSITORY" --default-branch main --revision cde1264b18dcac210b2325ede9e5531349e01285 --summary "$GITHUB_STEP_SUMMARY"
       - name: Assess open issues
         if: always() && steps.runtime.outcome == 'success'
         env:
@@ -227,17 +227,17 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
-    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@6a48e069ff09b6011cabe460ed0ffd876918c570
+    uses: edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
-      standards_revision: 6a48e069ff09b6011cabe460ed0ffd876918c570
+      standards_revision: cde1264b18dcac210b2325ede9e5531349e01285
 
   conductor:
     if: >-
       github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@6a48e069ff09b6011cabe460ed0ffd876918c570
+    uses: edithatogo/repository-standards/.github/workflows/reusable-conductor-cycle.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
-      standards-ref: 6a48e069ff09b6011cabe460ed0ffd876918c570
+      standards-ref: cde1264b18dcac210b2325ede9e5531349e01285
       mode: ${{ vars.CONDUCTOR_CYCLE_ENABLED == 'true' && 'run' || 'plan' }}
 
   mutation:
@@ -251,7 +251,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 6a48e069ff09b6011cabe460ed0ffd876918c570
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           path: standards
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
@@ -282,7 +282,7 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - uses: edithatogo/repository-standards/.github/actions/universal-health@6a48e069ff09b6011cabe460ed0ffd876918c570
+      - uses: edithatogo/repository-standards/.github/actions/universal-health@cde1264b18dcac210b2325ede9e5531349e01285
         with:
           reviewed-gitlink: 'skills/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
           reviewed-gitlink-alias: '.agents/plugins/conductor'
@@ -295,7 +295,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: edithatogo/repository-standards/.github/actions/community-standards@6a48e069ff09b6011cabe460ed0ffd876918c570
+      - uses: edithatogo/repository-standards/.github/actions/community-standards@cde1264b18dcac210b2325ede9e5531349e01285
 
   alint:
     if: >-
@@ -325,15 +325,16 @@ jobs:
     if: >-
       github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@6a48e069ff09b6011cabe460ed0ffd876918c570
+    uses: edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
       source_path: tools
+      reviewed_findings: '.github/opengrep-reviewed-findings.json'
 
   dependency-policy:
     if: >-
       github.repository == 'edithatogo/digitalequity' && github.ref == 'refs/heads/main' &&
       (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch')
-    uses: edithatogo/repository-standards/.github/workflows/rust-dependency-policy.yml@6a48e069ff09b6011cabe460ed0ffd876918c570
+    uses: edithatogo/repository-standards/.github/workflows/rust-dependency-policy.yml@cde1264b18dcac210b2325ede9e5531349e01285
     with:
       rust-version: '1.100.1'
 
@@ -387,7 +388,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: 6a48e069ff09b6011cabe460ed0ffd876918c570
+          ref: cde1264b18dcac210b2325ede9e5531349e01285
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -398,7 +399,7 @@ jobs:
         env:
           JOB_RESULTS: ${{ toJSON(needs) }}
         run: |
-          python -I scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin 6a48e069ff09b6011cabe460ed0ffd876918c570 --receipt > "$RUNNER_TEMP/profile.json"
+          python -I scripts/maintenance_profile.py --repo "$GITHUB_REPOSITORY" --pin cde1264b18dcac210b2325ede9e5531349e01285 --receipt > "$RUNNER_TEMP/profile.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: always()
         with:

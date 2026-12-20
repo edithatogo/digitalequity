@@ -1,0 +1,1802 @@
+{
+  "schema_version": "native-qualification-public-record-1.0.0",
+  "status": "passed",
+  "updated_at": "2026-12-20T06:29:03.042378+00:00",
+  "compiled_ci_source": {
+    "commit": "eaaf3875f121d1bc0a9ec71aa7575cfe6de88e13",
+    "tree": "93f0768102dcd3f72dbeac804d13446c7bf9cbd1",
+    "published_head": "8655079b5b7ec411b3a3112ab07518837abc767e",
+    "retained_source_bundle": {
+      "file_name": "digitalequity-pr64-eaaf387-qualified-source-2026-12-20.bundle",
+      "library_file_id": "libfile_fde3_f-4ea9203475f0819191ca8d230faf82d7_605af75a60648191a02355f2b028b722",
+      "version": 0,
+      "size_bytes": 4435144,
+      "content_id": "sha256:219408cfec8d2b0eff64ab40525b09c51f0437f4f6120265c33143dea8168a73"
+    }
+  },
+  "binary_content_id": "sha256:521cfe8d17c8076b2bde3172c5c1ed14a8a471290e397b8db1e3fd81d0f8ff12",
+  "build_receipt_content_id": "sha256:b76a6586d03fe33499f70870c266bbbfcbbf133af3e63e492c8f8fd7b2cfeaf2",
+  "source_binding": {
+    "six_profile_orchestrator": {
+      "source_path": "tools/qualify_native_suite.py",
+      "content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3"
+    },
+    "generic_medallion_driver": {
+      "source_path": "tests/qualify_medallion_producers.py",
+      "content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b"
+    },
+    "connectivity_mode": "Three independently invoked existing standalone drivers from the untouched compiled CI checkout; each creates its own evidence lineage. The native_medallion driver creates its own connectivity-to-report-to-catalogue chain.",
+    "connectivity_drivers": [
+      {
+        "step": "connectivity-import",
+        "source_path": "tests/qualify_connectivity_import.py",
+        "content_id": "sha256:612ced75d8b61ca28247239a0a2d0415af7d6e01ae42a6f323198b1ea30290f5"
+      },
+      {
+        "step": "connectivity-compare",
+        "source_path": "tests/qualify_connectivity_compare.py",
+        "content_id": "sha256:c9a4488d044352d94083f0a074c2f6216e89613612aef35643707ed2f3966980"
+      },
+      {
+        "step": "connectivity-medallion",
+        "source_path": "tests/native_medallion.py",
+        "content_id": "sha256:873c9c8cc9335fa8011dc3eb26df45a93a06d6a50cfe31b2170e4063bb5db474"
+      }
+    ],
+    "new_seven_profile_orchestrator_native_execution_performed": false,
+    "new_seven_profile_source_qualification": "Reviewed separately at 61a0a17; no native execution claim for that newer orchestrator."
+  },
+  "runtime_inventories": [
+    {
+      "content_id": "sha256:2268a8137fe6bb9f386bc7be0a243b6040e2867a472126244eb24573fc70c3e1",
+      "offline_manifest_verified": true,
+      "role": "Initial runtime used by the passed routing profile and first failed connectivity import attempt",
+      "known_missing_required_tool": "projinfo"
+    },
+    {
+      "content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+      "offline_manifest_verified": true,
+      "role": "Distinct supplemented runtime for the new connectivity attempt and remaining profiles",
+      "delta": "Added the already required PROJ 9.6.0 CLI only; 166 original pins rehashed unchanged, zero added native libraries",
+      "supplement_receipt_content_id": "sha256:d0fdd17c4c3ed25b55dd002beeac6588f01e990a8d3c8aaa9a947146887d0727"
+    }
+  ],
+  "runtime_checkpoint": {
+    "file_name": "digitalequity-native-runtime-eaaf387-checkpoint-2026-12-20.zip",
+    "library_file_id": "libfile_fde3_f-47d6776efb748191a0f372b32eb1b3b5_605af75a60648191a02355f2b028b722",
+    "version": 1,
+    "size_bytes": 734004,
+    "content_id": "sha256:43568f739c4b6ed3834065047ad2ab0ad4e82621396320023f0cde5227c2153d"
+  },
+  "profiles": {
+    "routing": {
+      "status": "passed",
+      "runtime_content_id": "sha256:2268a8137fe6bb9f386bc7be0a243b6040e2867a472126244eb24573fc70c3e1",
+      "started_at": "2026-12-20T04:23:04.239345+00:00",
+      "completed_at": "2026-12-20T04:24:38.229713+00:00",
+      "tests_run": 8,
+      "failures": 0,
+      "errors": 0,
+      "receipt_content_id": "sha256:8948a20811db2d1da3fb7f4a0da881d74eac079999af977105a7f96b218e79c0",
+      "acceptance_receipt_content_id": "sha256:63f7f92c2924b412b04ce897a7afb74030c31363041038dc8de33f37ae57901b",
+      "driver_content_id": "sha256:4c47c26469c599d3525eeb699a0f27f70ce0bb85acd3fdfadd9dba664ede0f94",
+      "tested_steps": [
+        "actual offline OSRM and Rust CLI routing",
+        "physical canonical outputs",
+        "closure, restriction and one-way behavior",
+        "repeatability",
+        "source tamper, invalid closure and undeclared helper refusal"
+      ],
+      "checkpoint": {
+        "file_name": "digitalequity-native-routing-eaaf387-checkpoint-2026-12-20.zip",
+        "library_file_id": "libfile_fde3_f-69e7133d5ea08191b1561867189e81ad_605af75a60648191a02355f2b028b722",
+        "version": 0,
+        "size_bytes": 9729108,
+        "content_id": "sha256:5b847e2db27b463a4007f36c59461ec7e80d53c7153a0643047bb0f4b0aabd70"
+      },
+      "completed_steps": [
+        "routing"
+      ],
+      "stages": [
+        {
+          "step": "routing",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/test_native_routing.py",
+          "driver_content_id": "sha256:4c47c26469c599d3525eeb699a0f27f70ce0bb85acd3fdfadd9dba664ede0f94",
+          "receipt_content_id": "sha256:63f7f92c2924b412b04ce897a7afb74030c31363041038dc8de33f37ae57901b",
+          "counts": {
+            "tests_run": 8,
+            "failures": 0,
+            "errors": 0
+          },
+          "tested_cases": []
+        }
+      ],
+      "receipt_state": "closed",
+      "orchestrator_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3"
+    },
+    "connectivity": {
+      "status": "passed",
+      "separate_lineages": true,
+      "attempts": [
+        {
+          "status": "failed",
+          "runtime_content_id": "sha256:2268a8137fe6bb9f386bc7be0a243b6040e2867a472126244eb24573fc70c3e1",
+          "started_at": "2026-12-20T04:25:32.241779+00:00",
+          "completed_at": "2026-12-20T04:25:42.738858+00:00",
+          "completed_steps": [],
+          "passed_case_count": 0,
+          "reason": "The restored local runtime lacked the required pinned projinfo tool; the importer stopped on its first accepted synthetic candidate. No Time assertion failure is inferred.",
+          "receipt_content_id": "sha256:61b54d0f66b6f4870971ed53bccd812aa28786cc69106791010cfa3035df2e39",
+          "supervisor_content_id": "sha256:cf726bab28f12e6dde89d250620a5886442cd24f1d97cb2935a2aab679f59347",
+          "checkpoint": {
+            "file_name": "digitalequity-native-connectivity-eaaf387-runtime-gap-2026-12-20.zip",
+            "library_file_id": "libfile_fde3_f-3e2fa340737081919297d8e79ec6c275_605af75a60648191a02355f2b028b722",
+            "version": 0,
+            "size_bytes": 9433334,
+            "content_id": "sha256:1a0b3584b29749ff3fa79eabf91feffb5bb18b3212564b4f4aad58c241e2e63d"
+          }
+        },
+        {
+          "status": "failed",
+          "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+          "completed_steps": [
+            "connectivity-import"
+          ],
+          "receipt_content_id": "sha256:cecf2e4b752b7c51af92dcc19778209470d604c5c37b24c279275bb85de764ec",
+          "checkpoint": {
+            "file_name": "digitalequity-native-connectivity-eaaf387-checkpoint-2026-12-20.zip",
+            "library_file_id": "libfile_fde3_f-715a4842e4288191bd6243c03f1a3f0e_605af75a60648191a02355f2b028b722",
+            "version": 1,
+            "content_id": "sha256:247b2308718de7e537cc97b06a3ff386daf0882ef91218112e83133665f7a90a",
+            "size_bytes": 20511513
+          },
+          "stages": [
+            {
+              "step": "connectivity-import",
+              "status": "passed",
+              "evidence_class": "native_execution",
+              "source_path": "tests/qualify_connectivity_import.py",
+              "driver_content_id": "sha256:612ced75d8b61ca28247239a0a2d0415af7d6e01ae42a6f323198b1ea30290f5",
+              "receipt_content_id": "sha256:0ead27367dd715740c12f906d11882557e8a58b3d49c02a25d6de6050de9d33f",
+              "counts": {
+                "checks_passed": 37,
+                "recorded_checks": 37
+              },
+              "tested_cases": [
+                "three_unique_and_one_duplicate",
+                "decimal_kbps_conversion_and_observed_zero",
+                "source_latency_rtt_and_loaded_metrics_remain_distinct",
+                "half_open_quarter_without_invented_test_times",
+                "quarter_four_rolls_to_next_calendar_year",
+                "unknown_network_setting_and_marginal_support",
+                "counts_do_not_invent_independent_support_or_accuracy",
+                "actual_geoparquet_and_whole_tile_geometry",
+                "identical_input_replay_is_deterministic",
+                "source_order_does_not_change_normalized_scientific_rows",
+                "schema-drift",
+                "schema_drift_preserves_accepted_release",
+                "extra-source-column",
+                "conflicting-duplicate",
+                "negative-speed",
+                "device-count-invalid",
+                "invalid-quadkey",
+                "null-source-geometry",
+                "point-source-geometry",
+                "three-dimensional-source",
+                "centroid-mismatch",
+                "distant-centroid-cannot-hide-tile",
+                "selection_uses_polygons_when_centroids_are_missing",
+                "missing_measures_are_unknown_not_zero",
+                "observed_zero_is_retained",
+                "unobserved_support_is_unknown_not_zero_coverage",
+                "missing-asset",
+                "missing-receipt",
+                "raw-hash-mismatch",
+                "terms-hash-mismatch",
+                "rights-unavailable",
+                "wrong-quarter",
+                "invalid-quarter",
+                "wrong-source-crs",
+                "mixed-vintage-selection",
+                "bounded-limit",
+                "accepted_output_survives_all_failed_candidates"
+              ]
+            },
+            {
+              "step": "connectivity-compare",
+              "status": "failed",
+              "evidence_class": "native_execution",
+              "source_path": "tests/qualify_connectivity_compare.py",
+              "driver_content_id": "sha256:c9a4488d044352d94083f0a074c2f6216e89613612aef35643707ed2f3966980",
+              "stdout_content_id": "sha256:c300cfa7ed6c60a7d1141c8282338f1b7cbcd54907da732aac8ebed0cca4d779",
+              "stderr_content_id": "sha256:6b969c8225aeb53a5214cea19448a6acdfb96faed9026a556839e57fc3e5499a",
+              "completed_observations_before_failure": 23,
+              "last_completed_case": "native_classification_and_covariate_context",
+              "full_driver_qualification": false
+            }
+          ],
+          "started_at": "2026-12-20T04:29:25.763233+00:00",
+          "completed_at": "2026-12-20T04:40:43.104565+00:00",
+          "supervisor_content_id": "sha256:19705a7a97240f20b83ea227dbbb2272de0bf68cfd2629652cd5fa93e570e9f8",
+          "reason": "Full comparison stopped at its existing independent numerical audit because mpmath1.3.0 was absent from the driver environment. Earlier importer37 remains passed; medallion was not started by this failed attempt. No Time assertion failure is inferred."
+        }
+      ],
+      "joined_importer_comparison_report_lineage_claimed": false,
+      "completed_steps": [
+        "connectivity-import",
+        "connectivity-compare",
+        "connectivity-medallion"
+      ],
+      "continuation": {
+        "status": "passed",
+        "started_at": "2026-12-20T05:11:47.204835+00:00",
+        "completed_at": "2026-12-20T05:22:20.363893+00:00",
+        "receipt_content_id": "sha256:319fdedfe94ab6791a3ef67e9a6ad1ad1b92811b9f79d77d95bfe5117a6abd82",
+        "supervisor_content_id": "sha256:bf927c3f7cbca2142f7c4cae87a36b5478bec557d767b66a6c903c9d55577d51",
+        "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+        "native_python_package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+        "audit_readiness_content_id": "sha256:11460653cad71098ccfedd8a90190819ee0445e608b3f0177ea41bfa894c7708",
+        "stages": [
+          {
+            "step": "connectivity-compare",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/qualify_connectivity_compare.py",
+            "driver_content_id": "sha256:c9a4488d044352d94083f0a074c2f6216e89613612aef35643707ed2f3966980",
+            "receipt_content_id": "sha256:5b925ed323f2b641a9da1441ac5b0a6bc3260238cdc8b5b24663127a7acb1d5f",
+            "counts": {
+              "case_count": 27,
+              "recorded_cases": 27
+            },
+            "tested_cases": [
+              "four_tests_and_independent_cluster_oracle",
+              "identical_job_replay_and_physical_geoparquet",
+              "source_permutation_preserves_semantics",
+              "two_tests_one_cluster",
+              "cluster_labels_do_not_override_unknown_independence",
+              "unknown_only_cluster_does_not_pass_evaluable_minimum",
+              "unknown-carrier",
+              "wrong-rat",
+              "wrong-setting",
+              "wrong-time",
+              "incompatible-latency",
+              "regime_is_metadata_not_publication_date",
+              "actual-map-identity-retained-model_id",
+              "actual-map-identity-retained-map_reference_date",
+              "predeclared_time_sensitivity",
+              "coarse-support-rejected",
+              "map-free-individual-rate-rejected",
+              "population_mass_and_native_tile_mean_separation",
+              "conflicting_overlap_is_unknown",
+              "partial-population-support-rejected",
+              "unknown-population-count-rejected",
+              "whole_tile_period_is_not_reaggregated",
+              "native_classification_and_covariate_context",
+              "audit_independent_geodesic_length_oracle",
+              "audit_unknown_length_is_retained",
+              "audit-missing-category",
+              "audit-duplicate-category"
+            ]
+          },
+          {
+            "step": "connectivity-medallion",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/native_medallion.py",
+            "driver_content_id": "sha256:873c9c8cc9335fa8011dc3eb26df45a93a06d6a50cfe31b2170e4063bb5db474",
+            "receipt_content_id": "sha256:e10808bd5b7021211454d4a926e81a94750a7532cc186da086be63b3f2c975a7",
+            "counts": {
+              "checks_passed": 8,
+              "recorded_checks": 8
+            },
+            "tested_cases": [
+              "real_native_comparison_and_local_report",
+              "native_layers_lineage_rights_and_quality",
+              "pinned_snapshot_verification_and_deterministic_replay",
+              "missing_registered_ancestor_refused",
+              "changed_source_bytes_refused",
+              "changed_inventory_bytes_refused",
+              "existing_catalogue_preserved",
+              "all_successful_native_outputs_remain_unchanged"
+            ]
+          }
+        ],
+        "checkpoint": {
+          "file_name": "digitalequity-native-connectivity-eaaf387-recovery-d-checkpoint-2026-12-20.zip",
+          "library_file_id": "libfile_fde3_f-fa685fb26b6c8191a34891f356fc9079_605af75a60648191a02355f2b028b722",
+          "version": 1,
+          "size_bytes": 30303273,
+          "content_id": "sha256:4ad8b2d582192b3425172f6deb1d960966b9f3ca8d76b8ba1d59b1cdae7d88ae"
+        },
+        "native_medallion_source_count": 4,
+        "native_medallion_run_count": 6,
+        "retained_file_count": 72,
+        "new_seven_profile_orchestrator_executed": false
+      },
+      "qualification_scope": "Three separately invoked original native drivers: importer37 retained from the earlier b94 attempt, full comparison27 and medallion8 under the explicit restored audit continuation. The medallion suite creates its own four-source/six-run comparison/report/catalogue chain; no joined importer-to-comparison-to-report lineage is claimed.",
+      "historical_partial_continuation": {
+        "status": "partial",
+        "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+        "stages": [
+          {
+            "step": "connectivity-compare",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/qualify_connectivity_compare.py",
+            "driver_content_id": "sha256:c9a4488d044352d94083f0a074c2f6216e89613612aef35643707ed2f3966980",
+            "receipt_content_id": "sha256:5b925ed323f2b641a9da1441ac5b0a6bc3260238cdc8b5b24663127a7acb1d5f",
+            "counts": {
+              "case_count": 27,
+              "recorded_cases": 27
+            },
+            "tested_cases": [
+              "four_tests_and_independent_cluster_oracle",
+              "identical_job_replay_and_physical_geoparquet",
+              "source_permutation_preserves_semantics",
+              "two_tests_one_cluster",
+              "cluster_labels_do_not_override_unknown_independence",
+              "unknown_only_cluster_does_not_pass_evaluable_minimum",
+              "unknown-carrier",
+              "wrong-rat",
+              "wrong-setting",
+              "wrong-time",
+              "incompatible-latency",
+              "regime_is_metadata_not_publication_date",
+              "actual-map-identity-retained-model_id",
+              "actual-map-identity-retained-map_reference_date",
+              "predeclared_time_sensitivity",
+              "coarse-support-rejected",
+              "map-free-individual-rate-rejected",
+              "population_mass_and_native_tile_mean_separation",
+              "conflicting_overlap_is_unknown",
+              "partial-population-support-rejected",
+              "unknown-population-count-rejected",
+              "whole_tile_period_is_not_reaggregated",
+              "native_classification_and_covariate_context",
+              "audit_independent_geodesic_length_oracle",
+              "audit_unknown_length_is_retained",
+              "audit-missing-category",
+              "audit-duplicate-category"
+            ]
+          }
+        ],
+        "completed_stages": [
+          "connectivity-compare"
+        ],
+        "pending_stages": [
+          "connectivity-medallion"
+        ],
+        "environment": {
+          "audit_environment_archive": {
+            "content_id": "sha256:4d2d573902c0a0e789ab6b656179eb58ccd4961427de943b87efca0e80485ba3",
+            "library_file_id": "libfile_fde3_f-60a477439e048191bb24791c53de9e12_605af75a60648191a02355f2b028b722"
+          },
+          "audit_package_closure": {
+            "path": "/mnt/data/digitalequity-native-qualification-time-20261220c/audit-driver-preparation-recovery-d/audit-package-closure.json",
+            "sha256": "ba47bc39569fea119b5ed6ce2e468063971bd64a27523060ef4030d287ffa365"
+          },
+          "audit_readiness": {
+            "path": "/mnt/data/digitalequity-native-qualification-time-20261220c/audit-driver-preparation-recovery-d/audit-environment-receipt.json",
+            "sha256": "11460653cad71098ccfedd8a90190819ee0445e608b3f0177ea41bfa894c7708"
+          },
+          "native_environment_archive": {
+            "content_id": "sha256:8653eaa9e6b84c6d5311ac18694ddb4d2e3aa8d386338dadf414d3e514e0abd5",
+            "library_file_id": "libfile_fde3_f-1dcb827f67088191a4668460a8fdfca7_605af75a60648191a02355f2b028b722"
+          },
+          "native_package_closure": {
+            "path": "/mnt/data/digitalequity-native-qualification-time-20261220c/python-recovery-d/current-package-closure.json",
+            "sha256": "eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c"
+          },
+          "native_readiness": {
+            "path": "/mnt/data/digitalequity-native-qualification-time-20261220c/python-recovery-d/readiness.json",
+            "sha256": "c5299f5e2aadc9848fdaa17cb565451ac1ee6a42e9d5221a17a7ead26baa1291"
+          }
+        },
+        "supervisor_content_id": "sha256:bf927c3f7cbca2142f7c4cae87a36b5478bec557d767b66a6c903c9d55577d51",
+        "collector_content_id": "sha256:ce1f865be13e868b6a57f75da8144e98c2ca4d290df77b74f67b1e18a4ddddd3",
+        "receipt_content_id": "sha256:4db35e817db56506e4863fd0d6205957666d3c17f21ab04a60198ed501ca2f21",
+        "checkpoint": {
+          "file_name": "digitalequity-native-connectivity-eaaf387-recovery-d-checkpoint-2026-12-20.zip",
+          "library_file_id": "libfile_fde3_f-fa685fb26b6c8191a34891f356fc9079_605af75a60648191a02355f2b028b722",
+          "version": 0,
+          "content_id": "sha256:4775e12483bec29bd8ff8fc16ac768e7347e803d278ea2b45a5a0186666c6cc0",
+          "size_bytes": 11268125
+        }
+      }
+    },
+    "outcomes": {
+      "status": "passed",
+      "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+      "started_at": "2026-12-20T05:34:18.772275+00:00",
+      "completed_at": "2026-12-20T05:48:26.140923+00:00",
+      "completed_steps": [
+        "outcomes-import",
+        "outcomes-analysis",
+        "outcomes-report",
+        "medallion"
+      ],
+      "stages": [
+        {
+          "step": "outcomes-import",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_outcomes_import.py",
+          "driver_content_id": "sha256:1222fc9c08296bd2cf8df51649d0c975417e396deba49d66ee182000cb49a9e7",
+          "receipt_content_id": "sha256:a63fc86d3a21facba2af89b7740d2b1f1ef131d8d4d87512741e19c46b8d1cb2",
+          "counts": {
+            "passed": 25,
+            "recorded_cases": 25
+          },
+          "tested_cases": [
+            "baseline",
+            "baseline_repeat",
+            "blank_without_flag",
+            "negative_count",
+            "fractional_count",
+            "bad_period",
+            "bad_flag",
+            "duplicate_measure",
+            "changed_geography",
+            "suppressed_numerator_visible_rate",
+            "known_complete_inventory",
+            "unknown_panel_asset_role",
+            "nonspatial_area_import",
+            "nonspatial_area_cannot_be_control",
+            "missing_inventory",
+            "false_absence_rejected",
+            "regime_substitution_rejected",
+            "unlocated_import",
+            "unlocated_event_remains_unknown",
+            "later_interval_import",
+            "later_interval_count_is_bounded",
+            "funded_only_import",
+            "funded_only_panel",
+            "uncertain_cross_boundary_import",
+            "uncertain_cross_boundary_panel"
+          ]
+        },
+        {
+          "step": "outcomes-analysis",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_outcomes_analysis.py",
+          "driver_content_id": "sha256:5f0d85ecf2b2e6213265f615eceb2beee8fd8f7ffbb3aeca60e285b2619ed39d",
+          "receipt_content_id": "sha256:07e5c36d8c30afd5269ca8acc25ff5d33b740baec208a470a0472ebe26860f9f",
+          "counts": {
+            "independent_group_time_values": 18,
+            "passed": 17,
+            "recorded_cases": 17
+          },
+          "tested_cases": [
+            "production-panel",
+            "baseline",
+            "baseline-replay",
+            "insufficient-pre",
+            "insufficient-post",
+            "no-controls",
+            "too-few-clusters",
+            "arithmetic-not-production",
+            "not-yet-treated",
+            "bootstrap",
+            "bootstrap-replay",
+            "unknown-inventory-panel",
+            "unknown-inventory",
+            "wrong-design-hash",
+            "wrong-design-cli",
+            "registration-mismatch",
+            "offline-required"
+          ]
+        },
+        {
+          "step": "outcomes-report",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_outcomes_report.py",
+          "driver_content_id": "sha256:6918d687597b7d2a73fb6fe04e764b2b6c14a0863c31c5d3208e86d4545ad828",
+          "receipt_content_id": "sha256:e26808f3bebe324af9d509abcceba33aba280acbe76de9a374b80d38379c2b6b",
+          "counts": {
+            "passed": 27,
+            "recorded_cases": 27
+          },
+          "tested_cases": [
+            "synthetic-baseline",
+            "synthetic-replay",
+            "bootstrap-report",
+            "not-yet-treated-report",
+            "anticipation-one-analysis",
+            "anticipation-one-report",
+            "nonestimable",
+            "narrowed-periods",
+            "narrowed-units",
+            "unmatched-subgroup-analysis",
+            "unmatched-subgroup-report",
+            "passive-html",
+            "missing-direct-dependency",
+            "unselected-analysis-dependency",
+            "wrong-analysis-binding",
+            "wrong-producer",
+            "missing-analysis-binding",
+            "unknown-report-option",
+            "literal-panel",
+            "literal-analysis",
+            "literal-csv",
+            "rehashed-count-tamper",
+            "rehashed-sensitivity-cohort-count99",
+            "rehashed-sensitivity-cohort-count-within-bound",
+            "rehashed-sensitivity-inference-options",
+            "rehashed-sensitivity-duplicate-event",
+            "rehashed-sensitivity-cohort-weight"
+          ]
+        },
+        {
+          "step": "medallion",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_medallion_producers.py",
+          "driver_content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "receipt_content_id": "sha256:eb88b61f69cb266b9aa9a723fbd186166f02fc369b7f0934de4bb6feda4cf1e7",
+          "counts": {
+            "source_count": 3,
+            "run_count": 3,
+            "source_only_bundle_count": 1,
+            "retained_file_count": 35,
+            "recorded_checks": 7,
+            "recorded_cli_calls": 8
+          },
+          "tested_cases": [
+            "native_family_bronze_silver_gold_and_lineage",
+            "pinned_verification_and_deterministic_replay",
+            "missing_native_ancestor_refused",
+            "changed_gold_artifact_refused",
+            "changed_inventory_refused",
+            "existing_catalogue_refused",
+            "successful_native_sources_and_outputs_unchanged"
+          ]
+        }
+      ],
+      "receipt_content_id": "sha256:f12903673cb2e69bd0fecc449228c224b478489ea6fdab83714bec2889b3f698",
+      "receipt_state": "closed",
+      "orchestrator_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+      "launcher_content_id": "sha256:e5a6f27e1f1d8dc8d64f496ed88dbcf4ead355c162792ee558152ec229888d38",
+      "launcher_execution_content_id": "sha256:5bc3562d7aa86e8ff81525c93c4c63b91502dd9384c479fb9d77daa1e69da1ee",
+      "collector_content_id": "sha256:743d3559b375d5d6ee31d04d221ad9dca00ac048cbaf9d7c072cee289657af6c",
+      "final_environment_recheck_passed": true,
+      "environment_recovery": {
+        "readiness_content_id": "sha256:c5299f5e2aadc9848fdaa17cb565451ac1ee6a42e9d5221a17a7ead26baa1291",
+        "package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+        "complete_environment_archive": {
+          "content_id": "sha256:8653eaa9e6b84c6d5311ac18694ddb4d2e3aa8d386338dadf414d3e514e0abd5",
+          "library_file_id": "libfile_fde3_f-1dcb827f67088191a4668460a8fdfca7_605af75a60648191a02355f2b028b722"
+        }
+      },
+      "checkpoint": {
+        "file_name": "digitalequity-native-outcomes-eaaf387-recovery-d-checkpoint-2026-12-20.zip",
+        "library_file_id": "libfile_fde3_f-c35b7c86ca248191baae7366aeebd03b_605af75a60648191a02355f2b028b722",
+        "version": 2,
+        "size_bytes": 14999339,
+        "content_id": "sha256:0a11f2250f174c8a136535f079050fb0db5791a3f8acf480a5520d22eb83572b"
+      },
+      "scope": "Exact-source synthetic Linux x86_64 software qualification; live incomplete stage files are excluded.",
+      "new_seven_profile_orchestrator_executed": false
+    },
+    "disaster": {
+      "status": "passed",
+      "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+      "started_at": "2026-12-20T05:52:45.141973+00:00",
+      "completed_steps": [
+        "hazard-import",
+        "disaster-analysis",
+        "disaster-report",
+        "medallion"
+      ],
+      "stages": [
+        {
+          "step": "hazard-import",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_hazard_import.py",
+          "driver_content_id": "sha256:d66dd3c6930fd268ef2c62a4d540fd195d768cb8b9d386f4eb4759b2faf88fa2",
+          "receipt_content_id": "sha256:f85b6f89aab30fe2c6e91c9eb8e95c00b10d7759e1abb45f5ab992862ef2bebd",
+          "counts": {
+            "checks_passed": 44,
+            "recorded_cases": 44
+          },
+          "tested_cases": [
+            "complete_six_feature_audit_three_admitted_three_exclusions",
+            "feature_proxy_ids_and_three_fire_types_preserved",
+            "historical_extent_does_not_create_failure_probability_or_precision",
+            "source_utc_epochs_unknown_precision_and_unswapped_reverse_interval",
+            "all_16_properties_and_reported_zero_survive",
+            "native_geoparquet_control_proves_actual_gda94_transform",
+            "projected_control_rejects_crs_relabelling",
+            "typed_crs_operation_and_source_terms_close_in_verified_manifest",
+            "same_input_replay_identical_canonical_rows_and_parquet",
+            "distinct_feature_ids_not_deduplicated_by_overlap",
+            "input_order_preserves_semantic_rows_and_feature_identity",
+            "capture_string_and_unknown_method_do_not_fabricate_precision",
+            "missing_source_time_excluded_without_epoch_zero",
+            "equal_source_dates_preserved_without_inventing_duration_or_instant",
+            "future_dates_not_silently_admitted_as_historical_extent",
+            "unclosed_ring_not_silently_repaired_by_native_reader",
+            "third_ordinate_not_dropped_to_force_xy",
+            "out_of_area_coordinates_not_transformed_or_relocated",
+            "empty_canonical_output_retains_all_audit_rows_without_claiming_transform",
+            "duplicate-objectid",
+            "duplicate-globalid",
+            "missing-attribute",
+            "extra-attribute",
+            "fractional-epoch",
+            "negative-area",
+            "unsupported-native-crs",
+            "unknown-fire-category",
+            "nonqualified-incident-id",
+            "wrong-custodian",
+            "truncated-response",
+            "date-dictionary-drift",
+            "missing-date-width",
+            "wrong-date-width",
+            "duplicate-dictionary-field",
+            "new-response-shape",
+            "wrong-layer",
+            "count-mismatch",
+            "ballpark-substitution",
+            "identity-relabel",
+            "missing-grid-substitution",
+            "false-operation-accuracy",
+            "unqualified-operation-evidence",
+            "false-receipt-crs",
+            "rejected_candidates_leave_accepted_output_unchanged"
+          ]
+        },
+        {
+          "step": "disaster-analysis",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_disaster_analysis.py",
+          "driver_content_id": "sha256:e6ad28f0a2776d57e85499871bb2289b43146912d101cd5a4ac583b951747712",
+          "receipt_content_id": "sha256:f13497cebd927634d2b388cb23a80a08e701e1b757e544e5efa48039ddab420b",
+          "counts": {
+            "checks_passed": 46,
+            "recorded_checks": 46
+          },
+          "tested_cases": [
+            "known_100people_75mobile_35ground_35joint",
+            "exact_replay_physical_GeoParquet_and_manifest",
+            "native_site_intersection_and_shared_RAN_not_two_independent_failures",
+            "unknown_Y_serving_link_bounds40to75_joint0to35",
+            "exposure75_is_not_an_outage75",
+            "sixteen_hours_grid_twelve_backup_gives300_person_hours",
+            "eight_hour_grid_twelve_hour_backup_preserves_mobile",
+            "backup_duration_preserves_unknown_baseline_loss_bounds",
+            "incomplete_backhaul_is_not_proven_failed",
+            "already_unreachable_baseline_is_not_new_ground_loss",
+            "unknown_baseline_plus_disrupted_failure_remains_bounded",
+            "no_topology_emits_empty_native_dependency_GeoParquet",
+            "explicit_unknown_host_bindings_without_topology_remain_unknown",
+            "direct-origin-failure-no-links",
+            "direct-origin-failure-incomplete",
+            "protocol-mismatch",
+            "conditional-empty-hosts",
+            "host-set-mismatch",
+            "silent-missing-host-bindings",
+            "uncovered-service-node",
+            "unversioned-service-binding",
+            "unknown_host_binding_cannot_coexist_with_definite_mobile_loss",
+            "unknown-host-with-backup",
+            "static-route-improvement",
+            "invalid-window",
+            "unknown-facility-version",
+            "mixed-backup-failures",
+            "backup-all-of",
+            "backup-unbacked-branch",
+            "backup-nonleaf-target",
+            "exposure-with-failure",
+            "backup_alternative_cannot_substitute_for_required_failed_RAN",
+            "within_group_backup_alternative_satisfies_power_requirement",
+            "cyclic",
+            "serving_asset_context_does_not_mix_origin_hazard_membership",
+            "overlapping20_and30_of40_are_union30to40_not50",
+            "vulnerability_mismatched_period_is_unavailable",
+            "missing_population_does_not_become_zero_or_known_total",
+            "missing_population_does_not_make_unassessed_methods_applicable",
+            "conditional_loss_can_leave_route_change_method_unassessed",
+            "row_permutation_preserves_scientific_projection",
+            "native_OSRM_closure_1200to2400_seconds_preserves_static_monotonicity",
+            "reject-mismatched-native-origin",
+            "both_native_origin_modes_bind_exact_population_point_and_destination",
+            "reject-changed-helper",
+            "reject-changed-tool-pin"
+          ]
+        },
+        {
+          "step": "disaster-report",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_disaster_report.py",
+          "driver_content_id": "sha256:5ab972e06f3935ec3906e56e37bbede568ac06a1b346ee1753bf64a00baec524",
+          "receipt_content_id": "sha256:88c95ed0dd936d576003bef8fe929443148974f16b48b421671d586bf053c803",
+          "counts": {
+            "checks_passed": 21,
+            "recorded_checks": 21
+          },
+          "tested_cases": [
+            "independent_new_loss_75_35_35_conserves_100",
+            "incomplete_link_retains_40_75_and_0_35",
+            "exposure_does_not_assign_service_failure",
+            "exposure_markdown_and_csv_preserve_bounds_and_not_applicable",
+            "shared_backup_window_has_300_conditional_person_hours",
+            "exact_protocol_privacy_source_rights_and_local_map",
+            "exact_report_and_map_replay",
+            "overlapping_vulnerability_union_is_30_40_not_50",
+            "shuffled_producer_retains_sorted_scientific_metrics",
+            "absent-baseline-rejected",
+            "duplicate-producer-rejected",
+            "missing-protocol-rejected",
+            "different-protocol-rejected",
+            "geometry-export-option-rejected",
+            "overlapping-strata-sum-option-rejected",
+            "unverified-scientific-upgrade-rejected",
+            "rights-upgrade-option-rejected",
+            "authored-canonical-bundle-is-not-analysis",
+            "tampered-origin-evidence-rejected",
+            "missing_population_preserves_partial_mass_only",
+            "csv_distinguishes_unknown_mass_from_unassessed_duration"
+          ]
+        },
+        {
+          "step": "medallion",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_medallion_producers.py",
+          "driver_content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "receipt_content_id": "sha256:b7a222c626b62924e4c61161be9e17ad6504c1f6e2309fc374ec2170bfa59fc1",
+          "counts": {
+            "source_count": 10,
+            "run_count": 8,
+            "source_only_bundle_count": 1,
+            "retained_file_count": 93,
+            "recorded_checks": 7,
+            "recorded_cli_calls": 8
+          },
+          "tested_cases": [
+            "native_family_bronze_silver_gold_and_lineage",
+            "pinned_verification_and_deterministic_replay",
+            "missing_native_ancestor_refused",
+            "changed_gold_artifact_refused",
+            "changed_inventory_refused",
+            "existing_catalogue_refused",
+            "successful_native_sources_and_outputs_unchanged"
+          ]
+        }
+      ],
+      "receipt_content_id": "sha256:85b3a0b1c9755ecc81ade40e7890c4c86c1bb856df67a9ee319e84bb7fd2e7ef",
+      "receipt_state": "closed",
+      "orchestrator_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+      "launcher_content_id": "sha256:e5a6f27e1f1d8dc8d64f496ed88dbcf4ead355c162792ee558152ec229888d38",
+      "launcher_execution_content_id": "sha256:9f33c5cf52af524d60b57e658fa809f49300a6d35585a9a5be5a2c92de2a69be",
+      "collector_content_id": "sha256:743d3559b375d5d6ee31d04d221ad9dca00ac048cbaf9d7c072cee289657af6c",
+      "final_environment_recheck_passed": true,
+      "environment_recovery": {
+        "readiness_content_id": "sha256:c5299f5e2aadc9848fdaa17cb565451ac1ee6a42e9d5221a17a7ead26baa1291",
+        "package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+        "complete_environment_archive": {
+          "content_id": "sha256:8653eaa9e6b84c6d5311ac18694ddb4d2e3aa8d386338dadf414d3e514e0abd5",
+          "library_file_id": "libfile_fde3_f-1dcb827f67088191a4668460a8fdfca7_605af75a60648191a02355f2b028b722"
+        }
+      },
+      "checkpoint": {
+        "file_name": "digitalequity-native-disaster-eaaf387-recovery-d-checkpoint-2026-12-20.zip",
+        "library_file_id": "libfile_fde3_f-70df9a37494c819193248a25c19cd5a5_605af75a60648191a02355f2b028b722",
+        "version": 2,
+        "size_bytes": 13564172,
+        "content_id": "sha256:c2c1562db0515b432f3b46a35b170b70916202a4d62a65fbdfc32871be4f0163"
+      },
+      "scope": "Exact-source synthetic Linux x86_64 software qualification; live incomplete stage files are excluded.",
+      "new_seven_profile_orchestrator_executed": false,
+      "completed_at": "2026-12-20T06:10:51.235912+00:00"
+    },
+    "indoor": {
+      "status": "passed",
+      "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+      "completed_steps": [
+        "indoor-import",
+        "indoor-analysis",
+        "indoor-report-preparation",
+        "indoor-report",
+        "medallion"
+      ],
+      "stages": [
+        {
+          "step": "indoor-import",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tools/qualify_indoor_import.py",
+          "driver_content_id": "sha256:8334831cca8d4fa4deaa170f91352aab063f3a1c4fe8fc8f9dd21487610ab0f1",
+          "receipt_content_id": "sha256:0ed40fd146d2c164340175a3a2cc2ebca5e0a7df7ac42bee0803d1d58c811eed",
+          "counts": {
+            "checks_passed": 25,
+            "recorded_cases": 25
+          },
+          "tested_cases": [
+            "accepted-known-fixture",
+            "raster-nodata",
+            "raster-internal_mask",
+            "raster-nan",
+            "raster-unknown_crs",
+            "raster-rgb",
+            "subset-byte-tamper",
+            "index-record-tamper",
+            "index-parent-tamper",
+            "duplicate-index",
+            "omitted-selection",
+            "parent-byte-tamper",
+            "vrt-wrapper",
+            "decompression-bound",
+            "raster-pixel-bound",
+            "unknown-building-crs",
+            "operation-substitution",
+            "empty-buildings",
+            "zero-selected",
+            "unqualified-height-sentinel",
+            "ambient-sidecar",
+            "corrupt-crc",
+            "zero-measures",
+            "invalid-selected-only",
+            "known-fixture-replay"
+          ]
+        },
+        {
+          "step": "indoor-analysis",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tools/qualify_indoor_analysis.py",
+          "driver_content_id": "sha256:51777a9418c1a47c7b1b2e4d68fa65fc01acd04190460dbe1acde7b3b5393690",
+          "receipt_content_id": "sha256:de6ce9ff8112c0d23fb2697b2f52fc5d782c3326f4a9b4f1ba48f29ab3a5e5c4",
+          "counts": {
+            "recorded_cases": 30,
+            "recorded_checks": 4
+          },
+          "tested_cases": [
+            "synthetic-import",
+            "synthetic-import-manifest",
+            "synthetic-crosswalk",
+            "synthetic-crosswalk-manifest",
+            "synthetic",
+            "synthetic-manifest",
+            "synthetic-replay",
+            "synthetic-replay-manifest",
+            "frequency-below-domain",
+            "probability-endpoint",
+            "unknown-material",
+            "wrong-model-reference",
+            "ordinal-dbm",
+            "omitted-zero-cohort",
+            "height-weighting",
+            "wrong-p2-manifest",
+            "frozen-policy-drift",
+            "protocol-negative-zero",
+            "protocol-integer-overflow",
+            "overlap-gap-crosswalk",
+            "overlap-gap-crosswalk-manifest",
+            "overlap-cancelled-by-gap",
+            "incomplete-import",
+            "incomplete-import-manifest",
+            "incomplete-source-domain",
+            "incomplete-source-domain-manifest",
+            "nodata-import",
+            "nodata-import-manifest",
+            "nodata-context",
+            "nodata-context-manifest",
+            "synthetic-native-known-answers",
+            "synthetic-deterministic-replay",
+            "unlocated-source-retains-conditional-unknowns",
+            "native-nodata-retained-without-rf-inference"
+          ],
+          "started_at": "2026-12-20T06:18:08.780043+00:00",
+          "completed_at": "2026-12-20T06:21:37.949760+00:00"
+        },
+        {
+          "step": "indoor-report-preparation",
+          "status": "passed",
+          "evidence_class": "fixture_preparation_only",
+          "source_path": "tools/prepare_indoor_report_qualification.py",
+          "driver_content_id": "sha256:03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649",
+          "receipt_content_id": "sha256:1174b31672525e9a75b03076be50928f68d9f2ce3544c01b9a2d0a6daafaea98",
+          "counts": {
+            "prepared_native_cases": 21,
+            "prepared_post_cases": 3
+          },
+          "tested_cases": [],
+          "started_at": "2026-12-20T06:22:11.134911+00:00",
+          "completed_at": "2026-12-20T06:22:11.335422+00:00",
+          "native_execution_claimed": false
+        },
+        {
+          "step": "indoor-report",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tools/qualify_indoor_report.py",
+          "driver_content_id": "sha256:46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db",
+          "receipt_content_id": "sha256:058803e3944745e01c3cbbd22e8b02ece56421a27845903068f61a5f648ee8d7",
+          "counts": {
+            "executed_case_count": 24,
+            "recorded_checks": 24
+          },
+          "tested_cases": [
+            "validate-synthetic",
+            "report-synthetic",
+            "validate-incomplete",
+            "report-incomplete",
+            "validate-nodata",
+            "report-nodata",
+            "report-synthetic-replay",
+            "report-literal-title",
+            "report-stipulated-comparison",
+            "reject-duplicate-producer",
+            "reject-wrong-operation",
+            "reject-empirical-upgrade",
+            "reject-baseline",
+            "reject-redistribution",
+            "reject-output-licence",
+            "reject-geometry-export",
+            "reject-wrong-validator",
+            "reject-tampered-indoor-allocation-audit",
+            "reject-tampered-indoor-analysis",
+            "reject-tampered-indoor-protocol",
+            "reject-tampered-indoor-cohort-receipt",
+            "reject-tampered-local-map-map-html",
+            "reject-tampered-report-summary-json",
+            "reject-preexisting-report-synthetic"
+          ],
+          "started_at": "2026-12-20T06:22:51.151762+00:00",
+          "completed_at": "2026-12-20T06:27:03.532995+00:00"
+        },
+        {
+          "step": "medallion",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_medallion_producers.py",
+          "driver_content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "receipt_content_id": "sha256:917cf60a691362b8b0d339db8a95c7c4bc680da572fd0f3ae41bef618b1572d9",
+          "counts": {
+            "source_count": 5,
+            "run_count": 5,
+            "source_only_bundle_count": 1,
+            "retained_file_count": 60,
+            "recorded_checks": 7,
+            "recorded_cli_calls": 8
+          },
+          "tested_cases": [
+            "native_family_bronze_silver_gold_and_lineage",
+            "pinned_verification_and_deterministic_replay",
+            "missing_native_ancestor_refused",
+            "changed_gold_artifact_refused",
+            "changed_inventory_refused",
+            "existing_catalogue_refused",
+            "successful_native_sources_and_outputs_unchanged"
+          ],
+          "started_at": "2026-12-20T06:27:33.836593+00:00",
+          "completed_at": "2026-12-20T06:28:23.350150+00:00"
+        }
+      ],
+      "retained_importer_receipt_content_id": "sha256:0ed40fd146d2c164340175a3a2cc2ebca5e0a7df7ac42bee0803d1d58c811eed",
+      "retained_importer_executed_by_continuation": false,
+      "prior_failed_attempt": {
+        "status": "failed",
+        "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+        "started_at": "2026-12-20T05:56:39.468209+00:00",
+        "completed_steps": [
+          "indoor-import"
+        ],
+        "stages": [
+          {
+            "step": "indoor-import",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tools/qualify_indoor_import.py",
+            "driver_content_id": "sha256:8334831cca8d4fa4deaa170f91352aab063f3a1c4fe8fc8f9dd21487610ab0f1",
+            "receipt_content_id": "sha256:0ed40fd146d2c164340175a3a2cc2ebca5e0a7df7ac42bee0803d1d58c811eed",
+            "counts": {
+              "checks_passed": 25,
+              "recorded_cases": 25
+            },
+            "tested_cases": [
+              "accepted-known-fixture",
+              "raster-nodata",
+              "raster-internal_mask",
+              "raster-nan",
+              "raster-unknown_crs",
+              "raster-rgb",
+              "subset-byte-tamper",
+              "index-record-tamper",
+              "index-parent-tamper",
+              "duplicate-index",
+              "omitted-selection",
+              "parent-byte-tamper",
+              "vrt-wrapper",
+              "decompression-bound",
+              "raster-pixel-bound",
+              "unknown-building-crs",
+              "operation-substitution",
+              "empty-buildings",
+              "zero-selected",
+              "unqualified-height-sentinel",
+              "ambient-sidecar",
+              "corrupt-crc",
+              "zero-measures",
+              "invalid-selected-only",
+              "known-fixture-replay"
+            ]
+          }
+        ],
+        "receipt_content_id": "sha256:0abde2ea3126e75a9a83a305381723df9260515fba78b9dfeab8961fc7916769",
+        "receipt_state": "closed_failed_attempt",
+        "orchestrator_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+        "launcher_content_id": "sha256:e5a6f27e1f1d8dc8d64f496ed88dbcf4ead355c162792ee558152ec229888d38",
+        "launcher_execution_content_id": "sha256:13bcde8b5a3ddd716d9a4f09b57fdb924261373833f3c53c6fb0371f91fccc9a",
+        "collector_content_id": "sha256:743d3559b375d5d6ee31d04d221ad9dca00ac048cbaf9d7c072cee289657af6c",
+        "final_environment_recheck_passed": false,
+        "environment_recovery": {
+          "readiness_content_id": "sha256:c5299f5e2aadc9848fdaa17cb565451ac1ee6a42e9d5221a17a7ead26baa1291",
+          "package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+          "complete_environment_archive": {
+            "content_id": "sha256:8653eaa9e6b84c6d5311ac18694ddb4d2e3aa8d386338dadf414d3e514e0abd5",
+            "library_file_id": "libfile_fde3_f-1dcb827f67088191a4668460a8fdfca7_605af75a60648191a02355f2b028b722"
+          }
+        },
+        "checkpoint": {
+          "file_name": "digitalequity-native-indoor-eaaf387-recovery-d-checkpoint-2026-12-20.zip",
+          "library_file_id": "libfile_fde3_f-da0e0a73c36c81918e3f2fe1089fd452_605af75a60648191a02355f2b028b722",
+          "version": 1,
+          "size_bytes": 1061808,
+          "content_id": "sha256:04f5051c4acd9c80fdf6dd737c6394091d2e50633118317dc2fc0708cdf3f33d"
+        },
+        "scope": "Exact-source synthetic Linux x86_64 software qualification; live incomplete stage files are excluded.",
+        "new_seven_profile_orchestrator_executed": false,
+        "pending_recovery": {
+          "status": "prepared_with_native_completion_pending",
+          "fixture_source_commit": "6993f38db9772254de6e57cc17f1c38b4c678be5",
+          "fixture_source_tree": "ea847fd06456bc60a99300331eddedec3f8d17ca",
+          "supervisor_content_id": "sha256:85c33707288fd2dbd674ebecc8dd037834fe33f9c4a0bdca702f63ad010cef3e",
+          "retained_importer_executed_by_continuation": false,
+          "original_failed_attempt_is_completed_qualification": false,
+          "new_seven_profile_orchestrator_executed": false,
+          "stages_remaining_in_saved_qualification": [
+            "indoor-analysis",
+            "indoor-report-preparation",
+            "indoor-report",
+            "medallion"
+          ],
+          "preparation_native_engine_executed": false,
+          "preparation_packet": {
+            "file_name": "digitalequity-indoor-seed-6993f38-eaaf387-continuation-preparation-2026-12-20.zip",
+            "library_file_id": "libfile_fde3_f-65a41bbd1c4481918e5f98e787a9d9d2_605af75a60648191a02355f2b028b722",
+            "version": 0,
+            "size_bytes": 433906,
+            "content_id": "sha256:6c66ac4c85c91a02d0a1d4a50597748722d2854d2d8d1977cf182fe238186aa2"
+          },
+          "scope": "The reviewed seed is bound separately to the unchanged EA inner drivers. The replacement analysis has started, but no completed continuation stage is accepted in this saved snapshot."
+        },
+        "failure_reason": "The original orchestrator omitted the public-template argument required by the unchanged synthetic analysis factory; importer25 passed, analysis did not qualify."
+      },
+      "continuation": {
+        "status": "passed",
+        "started_at": "2026-12-20T06:18:08.738891+00:00",
+        "last_completed_stage_recorded_at": "2026-12-20T06:28:24.372778+00:00",
+        "receipt_content_id": "sha256:9e283c06a29a2da419e14ffa06be54ec1271cea96347888391db85317f731af2",
+        "completed_stages": [
+          "indoor-analysis",
+          "indoor-report-preparation",
+          "indoor-report",
+          "medallion"
+        ],
+        "pending_stages": [],
+        "supervisor_content_id": "sha256:85c33707288fd2dbd674ebecc8dd037834fe33f9c4a0bdca702f63ad010cef3e",
+        "collector_content_id": "sha256:6cbaff663209e048ac544ca167762961cb65e2708e1d77110a6c01175cfb6315",
+        "environment_checker_content_id": "sha256:e5a6f27e1f1d8dc8d64f496ed88dbcf4ead355c162792ee558152ec229888d38",
+        "native_python_package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+        "checkpoint": {
+          "file_name": "digitalequity-native-indoor-eaaf387-seed-6993f38-checkpoint-2026-12-20.zip",
+          "library_file_id": "libfile_fde3_f-1f19a75fbc108191863f92ee7b9d65c5_605af75a60648191a02355f2b028b722",
+          "version": 3,
+          "size_bytes": 4334088,
+          "content_id": "sha256:bd31079a6fec71a40bc8d8539e3c2136429d537267f23a2470cf5836703accae"
+        },
+        "stages": [
+          {
+            "step": "indoor-analysis",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tools/qualify_indoor_analysis.py",
+            "driver_content_id": "sha256:51777a9418c1a47c7b1b2e4d68fa65fc01acd04190460dbe1acde7b3b5393690",
+            "receipt_content_id": "sha256:de6ce9ff8112c0d23fb2697b2f52fc5d782c3326f4a9b4f1ba48f29ab3a5e5c4",
+            "counts": {
+              "recorded_cases": 30,
+              "recorded_checks": 4
+            },
+            "tested_cases": [
+              "synthetic-import",
+              "synthetic-import-manifest",
+              "synthetic-crosswalk",
+              "synthetic-crosswalk-manifest",
+              "synthetic",
+              "synthetic-manifest",
+              "synthetic-replay",
+              "synthetic-replay-manifest",
+              "frequency-below-domain",
+              "probability-endpoint",
+              "unknown-material",
+              "wrong-model-reference",
+              "ordinal-dbm",
+              "omitted-zero-cohort",
+              "height-weighting",
+              "wrong-p2-manifest",
+              "frozen-policy-drift",
+              "protocol-negative-zero",
+              "protocol-integer-overflow",
+              "overlap-gap-crosswalk",
+              "overlap-gap-crosswalk-manifest",
+              "overlap-cancelled-by-gap",
+              "incomplete-import",
+              "incomplete-import-manifest",
+              "incomplete-source-domain",
+              "incomplete-source-domain-manifest",
+              "nodata-import",
+              "nodata-import-manifest",
+              "nodata-context",
+              "nodata-context-manifest",
+              "synthetic-native-known-answers",
+              "synthetic-deterministic-replay",
+              "unlocated-source-retains-conditional-unknowns",
+              "native-nodata-retained-without-rf-inference"
+            ],
+            "started_at": "2026-12-20T06:18:08.780043+00:00",
+            "completed_at": "2026-12-20T06:21:37.949760+00:00"
+          },
+          {
+            "step": "indoor-report-preparation",
+            "status": "passed",
+            "evidence_class": "fixture_preparation_only",
+            "source_path": "tools/prepare_indoor_report_qualification.py",
+            "driver_content_id": "sha256:03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649",
+            "receipt_content_id": "sha256:1174b31672525e9a75b03076be50928f68d9f2ce3544c01b9a2d0a6daafaea98",
+            "counts": {
+              "prepared_native_cases": 21,
+              "prepared_post_cases": 3
+            },
+            "tested_cases": [],
+            "started_at": "2026-12-20T06:22:11.134911+00:00",
+            "completed_at": "2026-12-20T06:22:11.335422+00:00",
+            "native_execution_claimed": false
+          },
+          {
+            "step": "indoor-report",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tools/qualify_indoor_report.py",
+            "driver_content_id": "sha256:46fa7012b42731eaf62dfe7c42d2b753f2a90f40cd8e60036655c0b5279d81db",
+            "receipt_content_id": "sha256:058803e3944745e01c3cbbd22e8b02ece56421a27845903068f61a5f648ee8d7",
+            "counts": {
+              "executed_case_count": 24,
+              "recorded_checks": 24
+            },
+            "tested_cases": [
+              "validate-synthetic",
+              "report-synthetic",
+              "validate-incomplete",
+              "report-incomplete",
+              "validate-nodata",
+              "report-nodata",
+              "report-synthetic-replay",
+              "report-literal-title",
+              "report-stipulated-comparison",
+              "reject-duplicate-producer",
+              "reject-wrong-operation",
+              "reject-empirical-upgrade",
+              "reject-baseline",
+              "reject-redistribution",
+              "reject-output-licence",
+              "reject-geometry-export",
+              "reject-wrong-validator",
+              "reject-tampered-indoor-allocation-audit",
+              "reject-tampered-indoor-analysis",
+              "reject-tampered-indoor-protocol",
+              "reject-tampered-indoor-cohort-receipt",
+              "reject-tampered-local-map-map-html",
+              "reject-tampered-report-summary-json",
+              "reject-preexisting-report-synthetic"
+            ],
+            "started_at": "2026-12-20T06:22:51.151762+00:00",
+            "completed_at": "2026-12-20T06:27:03.532995+00:00"
+          },
+          {
+            "step": "medallion",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/qualify_medallion_producers.py",
+            "driver_content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+            "receipt_content_id": "sha256:917cf60a691362b8b0d339db8a95c7c4bc680da572fd0f3ae41bef618b1572d9",
+            "counts": {
+              "source_count": 5,
+              "run_count": 5,
+              "source_only_bundle_count": 1,
+              "retained_file_count": 60,
+              "recorded_checks": 7,
+              "recorded_cli_calls": 8
+            },
+            "tested_cases": [
+              "native_family_bronze_silver_gold_and_lineage",
+              "pinned_verification_and_deterministic_replay",
+              "missing_native_ancestor_refused",
+              "changed_gold_artifact_refused",
+              "changed_inventory_refused",
+              "existing_catalogue_refused",
+              "successful_native_sources_and_outputs_unchanged"
+            ],
+            "started_at": "2026-12-20T06:27:33.836593+00:00",
+            "completed_at": "2026-12-20T06:28:23.350150+00:00"
+          }
+        ]
+      },
+      "fixture_source": {
+        "commit": "6993f38db9772254de6e57cc17f1c38b4c678be5",
+        "tree": "ea847fd06456bc60a99300331eddedec3f8d17ca",
+        "binding_content_id": "sha256:0cb53e034fca80b404e4a0a3a3735046fe95058e8f52027dfe2acdbedc736b39",
+        "source_files": [
+          {
+            "path": "/workspace/scratch/digitalequity-20261220/native-qualification-time/fixtures/indoor/native-qualification-job.json",
+            "content_id": "sha256:532567d5ee135f8b291f1a8c05e281a1063481d279aea4a6cdb2ef4f4d496c3f"
+          },
+          {
+            "path": "/workspace/scratch/digitalequity-20261220/native-qualification-time/fixtures/indoor/native-qualification-protocol.json",
+            "content_id": "sha256:299e154e774adb5c3e9030ece9b5e132304f02af3ec11a06bc74f12108021fe5"
+          }
+        ],
+        "bound_files": [
+          {
+            "path": "/mnt/data/digitalequity-native-qualification-time-20261220c/indoor-seed-6993f38/job-template.json",
+            "content_id": "sha256:ea8c0e28fc3e605fee4d7009a51c0f187215b88c2816b2238786c7a6c572b021"
+          },
+          {
+            "path": "/mnt/data/digitalequity-native-qualification-time-20261220c/indoor-seed-6993f38/protocol.json",
+            "content_id": "sha256:299e154e774adb5c3e9030ece9b5e132304f02af3ec11a06bc74f12108021fe5"
+          }
+        ],
+        "preparation_packet": {
+          "library_file_id": "libfile_fde3_f-65a41bbd1c4481918e5f98e787a9d9d2_605af75a60648191a02355f2b028b722",
+          "version": 0,
+          "content_id": "sha256:6c66ac4c85c91a02d0a1d4a50597748722d2854d2d8d1977cf182fe238186aa2"
+        }
+      },
+      "qualification_scope": "Retained independent importer25 plus unchanged EA analysis, preparation, report and medallion drivers with the separately reviewed synthetic6993 seed. Preparation is not native evidence; the original failed runner attempt remains retained.",
+      "new_seven_profile_orchestrator_executed": false,
+      "scientific_admission_granted": false,
+      "publication_authorised": false
+    },
+    "care": {
+      "status": "passed",
+      "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+      "started_at": "2026-12-20T04:32:44.463409+00:00",
+      "completed_steps": [
+        "care-import",
+        "care-origins",
+        "care-access",
+        "care-report",
+        "medallion"
+      ],
+      "stages": [
+        {
+          "step": "care-import",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_care_import.py",
+          "driver_content_id": "sha256:3e0a48ed752049a22517ad63de12ecae6f1158a3228d11a73d673a55011c1503",
+          "receipt_content_id": "sha256:de0539bd70939b55d469933550965a949408ab1c10ac4a0d768ad81ed6ec1e7f",
+          "counts": {
+            "case_count": 39,
+            "recorded_cases": 39
+          },
+          "tested_cases": [
+            "bounded_selection_and_raw_exclusions",
+            "no_readiness_hours_accuracy_or_verification_invention",
+            "stable_hospital_identity_with_explicit_source_location",
+            "native_projected_rectangle_centre_known_answer",
+            "complete_three_source_and_terms_closure",
+            "identical_replay_is_deterministic",
+            "undeclared_raw_datum_cannot_create_geometry",
+            "located_closed_rows_are_retained_historical",
+            "colocated_reporting_units_keep_distinct_identities",
+            "official_alias_requires_embedded_hashed_evidence",
+            "location_revision_changes_version_not_identity",
+            "normalised-alias-bytes",
+            "wrong-alias-statement",
+            "foreign-alias-page",
+            "string-closed",
+            "extra-hospital-field",
+            "duplicate-hospital-id",
+            "nonhospital-unit",
+            "wrong-name-map",
+            "wrong-location-id",
+            "duplicate-map",
+            "fuzzy-map",
+            "no-alias-proof",
+            "duplicate-location",
+            "wrong-crs",
+            "truncated-source",
+            "null-polygon",
+            "three-dimensional",
+            "invalid-polygon",
+            "nonhospital-footprint",
+            "wrong-mapping-input-hash",
+            "invented-api-datum",
+            "missing-selected",
+            "duplicate-selected",
+            "missing-map-asset",
+            "raw-hash-mismatch",
+            "wrong-receipt-crs",
+            "licence-unavailable",
+            "failed_candidates_preserve_accepted_output"
+          ]
+        },
+        {
+          "step": "care-origins",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_care_origins.py",
+          "driver_content_id": "sha256:836373e2f06a1b561e20612e78d6c049a564ad177e4fa6a3780270be40fad129",
+          "receipt_content_id": "sha256:d846e6892e47fd358645c76a6eff81fad7ba1b8c2a53e47001b7b5dd3ae49aaf",
+          "counts": {
+            "recorded_checks": 10
+          },
+          "tested_cases": [
+            "point_on_surface_inside_native_support",
+            "centroid_outside_multipart_area_is_disclosed",
+            "pinned_origin_repeat_identical",
+            "wrong-vintage",
+            "wrong-basis",
+            "unsupported-method",
+            "suppression_survives_representative_origin",
+            "native_osrm_uses_exact_canonical_origin",
+            "unknown-origin-rejected",
+            "handoff_manifest_closure_verified"
+          ]
+        }
+      ],
+      "receipt_content_id": "sha256:75bb7facef37da8935e7ba68f461d53952c14fc6712a1e13b2d3708ab7fb65b9",
+      "receipt_state": "archived_partial_observation",
+      "checkpoint": {
+        "file_name": "digitalequity-native-care-eaaf387-checkpoint-2026-12-20.zip",
+        "library_file_id": "libfile_fde3_f-c0985343151481918ca7914fec416d76_605af75a60648191a02355f2b028b722",
+        "version": 1,
+        "content_id": "sha256:5c43f668155d3fed4fb6f9008ede96cff2ba8836d891b61cde2bd1e3aaa8e067",
+        "size_bytes": 19535968
+      },
+      "orchestrator_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+      "interruption": "The execution host was lost during the later care-access stage. Only the closed import39 and origins10 stages above are retained as passed. Access, report and catalogue require the fresh continuation receipts.",
+      "interrupted_continuation": {
+        "status": "incomplete_unknown_exit",
+        "observed_passing_cases": 29,
+        "completed_driver_qualification": false,
+        "last_observed_case": "zero_weight_targets_are_unallocated",
+        "cause": "unknown",
+        "receipt_content_id": "sha256:a58a850e4db645e0de9f3d3f2b6fbd845d7726f0348acc223db296d76d427527",
+        "snapshot": {
+          "file_name": "digitalequity-native-care-eaaf387-recovery-d-interrupted-2026-12-20.zip",
+          "library_file_id": "libfile_fde3_f-825e2ff32ed081918f17728d83b7f11a_605af75a60648191a02355f2b028b722",
+          "version": 0,
+          "size_bytes": 12335616,
+          "content_id": "sha256:627e38be47462fd7ecc5c2b72a8988cec60d4a4f03b92b744b620bd9f613bb4a"
+        }
+      },
+      "continuation": {
+        "status": "passed",
+        "started_at": "2026-12-20T05:38:06.578990+00:00",
+        "last_completed_stage_recorded_at": "2026-12-20T05:56:01.263343+00:00",
+        "receipt_content_id": "sha256:f76cb37bf87087d63decff6fe61b6453710fa9e2dab043c43243c9c9524c9d96",
+        "completed_stages": [
+          "care-access",
+          "care-report",
+          "medallion"
+        ],
+        "pending_stages": [],
+        "stages": [
+          {
+            "step": "care-access",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/qualify_care_access.py",
+            "driver_content_id": "sha256:1c06cc0637a539093016129c75fa1b7eb623dc415b9055ca116b48507a10b745",
+            "receipt_content_id": "sha256:52a48dde579bfa9d03ef9cccafaedf111d5b512ba592e06bfe1c769e64bbdb43",
+            "counts": {
+              "checks_passed": 34,
+              "recorded_checks": 34
+            },
+            "tested_cases": [
+              "known_120_person_30_minute_partition",
+              "same_support_30_60_monotonic_comparison",
+              "native_context_preserves_suppression_and_modality",
+              "exact_replay_and_physical_geoparquet",
+              "facility_order_preserves_scientific_result",
+              "absent-coverage-remains-unknown",
+              "legacy-is-not-an-acma-tier",
+              "conflicting-point-tiers",
+              "different-tiers-on-exact-shared-boundary",
+              "duplicate_tier_support_conserves_population",
+              "moderate_sensitivity_is_explicit",
+              "strict_1800_1801_3600_3601_boundaries",
+              "unreachable_is_not_unknown_zero_or_infinite_time",
+              "missing-competitor",
+              "excessive-snap",
+              "unknown-snap",
+              "route_graph_profile_and_scenario_are_exact",
+              "new-facility-version-cannot-reuse-old-route",
+              "exclude-closed",
+              "exclude-expired",
+              "exclude-future",
+              "exclude-hours_unknown",
+              "snapshot_status_is_admitted_only_as_reported",
+              "unknown-verification-excluded-by-freshness",
+              "stale-facility-excluded",
+              "colocated_gp_and_pharmacy_remain_distinct",
+              "missing_population_never_becomes_zero",
+              "crosswalk_60_40_and_uncovered_mass",
+              "zero_weight_targets_are_unallocated",
+              "coarse_context_is_not_an_exact_area_observation",
+              "future_map_is_not_current_predicted_evidence",
+              "protocol-settings-mismatch",
+              "protocol-checksum-mismatch",
+              "nullable-network-field-must-be-explicit"
+            ],
+            "started_at": "2026-12-20T05:38:06.636729+00:00",
+            "completed_at": "2026-12-20T05:50:40.631316+00:00"
+          },
+          {
+            "step": "care-report",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/qualify_care_report.py",
+            "driver_content_id": "sha256:5b35a16278c645100c33094586bc2f34840e36eaedc9063e01e8c7da31e90cb2",
+            "receipt_content_id": "sha256:7f885015322d0ef3ac0606cfa2ffc4510768951c9590143c4f13941b1e128482",
+            "counts": {
+              "checks_passed": 2,
+              "recorded_checks": 2
+            },
+            "tested_cases": [
+              "computed_access_handoff_binds_method_inputs_and_threshold_comparison",
+              "computed_report_exact_replay_and_all_hashes"
+            ],
+            "started_at": "2026-12-20T05:52:45.039445+00:00",
+            "completed_at": "2026-12-20T05:53:09.174724+00:00"
+          },
+          {
+            "step": "medallion",
+            "status": "passed",
+            "evidence_class": "native_execution",
+            "source_path": "tests/qualify_medallion_producers.py",
+            "driver_content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+            "receipt_content_id": "sha256:b38124e9e89c0d22729e0b92c967ba53388ea4a098d635a96e9ad964b7220ff1",
+            "counts": {
+              "source_count": 12,
+              "run_count": 13,
+              "source_only_bundle_count": 1,
+              "retained_file_count": 104,
+              "recorded_checks": 7,
+              "recorded_cli_calls": 8
+            },
+            "tested_cases": [
+              "native_family_bronze_silver_gold_and_lineage",
+              "pinned_verification_and_deterministic_replay",
+              "missing_native_ancestor_refused",
+              "changed_gold_artifact_refused",
+              "changed_inventory_refused",
+              "existing_catalogue_refused",
+              "successful_native_sources_and_outputs_unchanged"
+            ],
+            "started_at": "2026-12-20T05:54:18.094889+00:00",
+            "completed_at": "2026-12-20T05:56:00.438389+00:00"
+          }
+        ],
+        "supervisor_content_id": "sha256:459b46a0c7eebb67fd5773355291cf9fbc9c7a92956c2c7073eb99669b1ba565",
+        "collector_content_id": "sha256:f22a3099d976592496f44e1f29c6beeb0ed9001f2f7daab440c6233e0501f581",
+        "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+        "native_python_package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+        "checkpoint": {
+          "file_name": "digitalequity-native-care-eaaf387-retry1-checkpoint-2026-12-20.zip",
+          "library_file_id": "libfile_fde3_f-2248b806bf808191b0280d9eea1a0caa_605af75a60648191a02355f2b028b722",
+          "version": 2,
+          "size_bytes": 13249697,
+          "content_id": "sha256:96ee9475d597c1612cabc73d2a7e5860930ba25c22c28a332c23535fa7ba161d"
+        },
+        "retained_original_stages": [
+          "care-import",
+          "care-origins"
+        ],
+        "prior_interrupted_attempt": {
+          "archive_content_id": "sha256:627e38be47462fd7ecc5c2b72a8988cec60d4a4f03b92b744b620bd9f613bb4a",
+          "interruption_receipt_content_id": "sha256:a58a850e4db645e0de9f3d3f2b6fbd845d7726f0348acc223db296d76d427527",
+          "library_file_id": "libfile_fde3_f-825e2ff32ed081918f17728d83b7f11a_605af75a60648191a02355f2b028b722",
+          "prior_attempt_is_completed_qualification": false,
+          "status": "incomplete_unknown_exit"
+        },
+        "new_seven_profile_orchestrator_executed": false
+      },
+      "qualification_scope": "Independent importer39/origins10 receipts plus the exact frozen-driver access/report/catalogue continuation; original failed/interrupted attempts remain separately retained."
+    },
+    "corridor": {
+      "status": "passed",
+      "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+      "started_at": "2026-12-20T06:02:03.126019+00:00",
+      "completed_steps": [
+        "corridor-import",
+        "corridor-analysis",
+        "corridor-report",
+        "medallion"
+      ],
+      "stages": [
+        {
+          "step": "corridor-import",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_corridor_import.py",
+          "driver_content_id": "sha256:ef15a393e02a14c781ceef8b61a901c6bc49301083ee3722d97b0a249b3e64ac",
+          "receipt_content_id": "sha256:5b717c2cd9b23ad32c84229824d2c10397cbe95056d5153b104a4509e17fddde",
+          "counts": {
+            "case_count": 41,
+            "recorded_cases": 41
+          },
+          "tested_cases": [
+            "two_locations_one_raw_missing_record_and_52_fields_retained",
+            "opaque_zero_prefixed_ids_and_exact_counts",
+            "half_open_months_do_not_invent_incident_day_or_timezone",
+            "cutoff_is_not_finality_and_names_are_not_area_codes",
+            "native_geoparquet_declared_gda2020_points",
+            "offline_manifest_closes_raw_terms_and_admission",
+            "identical_input_replay_is_deterministic",
+            "four_record_fixture_has_two_locations_and_two_explicit_exclusions",
+            "missing_count_remains_unknown_while_other_measure_survives",
+            "distinct_crashes_at_identical_coordinates_are_not_deduplicated",
+            "missing_month_keeps_year_support",
+            "inclusive_reporting_cutoffs_and_beyond_window_are_distinct",
+            "bigint_counts_do_not_round_through_double",
+            "unpaired-coordinate",
+            "nonfinite-coordinate",
+            "out-of-range-coordinate",
+            "zero-coordinate-placeholder",
+            "duplicate-crash-id",
+            "extra-raw-field",
+            "missing-raw-field",
+            "numeric-native-text",
+            "negative-unqualified-sentinel",
+            "fractional-count",
+            "bigint-overflow",
+            "casualty-total-contradiction",
+            "unrecognised-severity",
+            "invalid-month",
+            "record-outside-filter-year",
+            "record-outside-filter-lga",
+            "truncated-page",
+            "estimated-total",
+            "noninitial-page",
+            "api-failure",
+            "wrong-dictionary-type",
+            "duplicate-dictionary-field",
+            "wrong-resource",
+            "parameter-filter-disagreement",
+            "raw-hash-mismatch",
+            "source-not-admissible",
+            "unsupported-extra-parameter",
+            "all_failed_candidates_leave_accepted_artifacts_unchanged"
+          ]
+        },
+        {
+          "step": "corridor-analysis",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_corridor_analysis.py",
+          "driver_content_id": "sha256:f548cdfc00af66907c8a8161a083ba1da8a02db90af944839497064931034d0c",
+          "receipt_content_id": "sha256:f1007d8fecf8b8d48042ea1a3e1ee1709b40ed6f797b6d1bd7c8527fe4be8af4",
+          "counts": {
+            "checks_passed": 23,
+            "recorded_checks": 23
+          },
+          "tested_cases": [
+            "independent_2_3_5km_routes_hosts_crashes_and_reverse_alias",
+            "exact_replay_and_actual_metric_geoparquet",
+            "declared_65minute_sensitivity",
+            "split_conserves_1plus2km_and_single_boundary_crash",
+            "two_hosts_one_documented_ran_not_independent_paths",
+            "missing-host_cannot_become_complete_negative",
+            "missing-technology_cannot_become_complete_negative",
+            "outside_extent_is_unknown_even_with_negative_feature",
+            "endpoint_touch_below_absolute_tolerance_is_unknown",
+            "area_union_detects_overlap_hidden_by_equal_gap",
+            "wrong-map-date",
+            "invalid-window",
+            "unknown-facility-version",
+            "protocol-settings-mismatch",
+            "constant-route-rejects-nonsynthetic-source",
+            "closed-facility",
+            "non-emergency-capability",
+            "equidistant_parallel_roads_leave_crash_unmatched",
+            "two_crashes_two_million_vehiclekm_gives_one_rate",
+            "traffic-unknown_preserves_burden_but_no_rate",
+            "traffic-zero_preserves_burden_but_no_rate",
+            "input_order_preserves_sorted_scientific_hash",
+            "native_geometric_crossing_without_node_is_unreachable"
+          ]
+        },
+        {
+          "step": "corridor-report",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_corridor_report.py",
+          "driver_content_id": "sha256:366c96db26859737a9cc6c65de81166e566ceb0b12567a6f8d4995666947903b",
+          "receipt_content_id": "sha256:c0ff0728fd11b177d18fca481f78118ff0319965b607cbe9cb2bce4947b620c8",
+          "counts": {
+            "checks_passed": 17,
+            "recorded_checks": 17
+          },
+          "tested_cases": [
+            "independent_ten_kilometre_counts_and_30_60_sensitivity",
+            "exact_protocol_retains_different_input_identities",
+            "unknown_exposure_source_time_and_separate_crash_access",
+            "portable_privacy_source_terms_and_interpretation",
+            "exact_replay_preserves_every_portable_hash",
+            "subset_report_discloses_unreported_frozen_scenario",
+            "discarded-road-invalid-native-geometry-rejected",
+            "discarded-road-conflicting-identity-rejected",
+            "absent-baseline-rejected",
+            "duplicate-selected-analysis-rejected",
+            "authored-canonical-source-is-not-qualified-analysis",
+            "raw-geometry-option-rejected",
+            "rights-upgrade-option-rejected",
+            "missing-protocol-rejected",
+            "different-protocol-hash-rejected",
+            "nonzero_ambiguous_unmatched_counts_visible_without_ids",
+            "canonical_producer_lineage_and_artifact_hashes_verified"
+          ]
+        },
+        {
+          "step": "medallion",
+          "status": "passed",
+          "evidence_class": "native_execution",
+          "source_path": "tests/qualify_medallion_producers.py",
+          "driver_content_id": "sha256:f28d6bb9d81fa8569918ca4deafb4f1012997acb093de450de77b97568febe1b",
+          "receipt_content_id": "sha256:9aab051d004ddb4110c19112a4ddaa5ec9ad2e2a82385acc46c42cc638ea8895",
+          "counts": {
+            "source_count": 10,
+            "run_count": 5,
+            "source_only_bundle_count": 2,
+            "retained_file_count": 73,
+            "recorded_checks": 7,
+            "recorded_cli_calls": 8
+          },
+          "tested_cases": [
+            "native_family_bronze_silver_gold_and_lineage",
+            "pinned_verification_and_deterministic_replay",
+            "missing_native_ancestor_refused",
+            "changed_gold_artifact_refused",
+            "changed_inventory_refused",
+            "existing_catalogue_refused",
+            "successful_native_sources_and_outputs_unchanged"
+          ]
+        }
+      ],
+      "receipt_content_id": "sha256:4a326c6965b0b197f7078437551bf00aa95ef1b0e3532551656dc2dc4ca31a64",
+      "receipt_state": "closed",
+      "orchestrator_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+      "launcher_content_id": "sha256:e5a6f27e1f1d8dc8d64f496ed88dbcf4ead355c162792ee558152ec229888d38",
+      "launcher_execution_content_id": "sha256:e403a9f06d7d53b51cb0691d659eeb3e1bf740dbfc7b494bbdcecd94d2e5e092",
+      "collector_content_id": "sha256:743d3559b375d5d6ee31d04d221ad9dca00ac048cbaf9d7c072cee289657af6c",
+      "final_environment_recheck_passed": true,
+      "environment_recovery": {
+        "readiness_content_id": "sha256:c5299f5e2aadc9848fdaa17cb565451ac1ee6a42e9d5221a17a7ead26baa1291",
+        "package_closure_content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+        "complete_environment_archive": {
+          "content_id": "sha256:8653eaa9e6b84c6d5311ac18694ddb4d2e3aa8d386338dadf414d3e514e0abd5",
+          "library_file_id": "libfile_fde3_f-1dcb827f67088191a4668460a8fdfca7_605af75a60648191a02355f2b028b722"
+        }
+      },
+      "checkpoint": {
+        "file_name": "digitalequity-native-corridor-eaaf387-recovery-d-checkpoint-2026-12-20.zip",
+        "library_file_id": "libfile_fde3_f-3d14daa8611c8191bb9e804078771d53_605af75a60648191a02355f2b028b722",
+        "version": 2,
+        "size_bytes": 12126806,
+        "content_id": "sha256:7b4b915fe5d2b30113a54a3ef8ffb42e69fd30a4239c941d87ba496de1b80162"
+      },
+      "scope": "Exact-source synthetic Linux x86_64 software qualification; live incomplete stage files are excluded.",
+      "new_seven_profile_orchestrator_executed": false,
+      "completed_at": "2026-12-20T06:14:54.555435+00:00"
+    }
+  },
+  "limits": {
+    "native_qualification_complete": true,
+    "synthetic_linux_x86_64_only": true,
+    "scientific_admission_granted": false,
+    "publication_authorised": false,
+    "source_acquisition": false,
+    "macos_or_windows_native_runtime_qualified": false,
+    "non_linux_scope": "Actual platform builds and explicit unsupported-platform refusals are separately retained; refusal success does not qualify native execution.",
+    "operational_acceptance": "Required-check enforcement, natural scheduled evidence and controlled activation remain separate gates.",
+    "historical_results_transferred": false,
+    "original_receipts_and_failed_attempts_preserved": true
+  },
+  "restored_environment": {
+    "status": "native_pins_and_python_versions_verified",
+    "runtime_content_id": "sha256:b94c17990b0d3c17d4eb56603d195d08603652c39ab3b7ef0e502dad5a996ade",
+    "native_distinct_pins_identical": 167,
+    "native_pin_entries": 168,
+    "readiness": {
+      "content_id": "sha256:c5299f5e2aadc9848fdaa17cb565451ac1ee6a42e9d5221a17a7ead26baa1291",
+      "size_bytes": 3979
+    },
+    "native_package_closure": {
+      "content_id": "sha256:eed254109f8fcd58a70d5b2fce5646e6cb54bfb328a7af5989fa274e00ed103c",
+      "size_bytes": 1412357
+    },
+    "historical_package_closure_content_id": "sha256:4557dd772f71a18449304c613b76d87cd47bbc70f61802bf1a5732a5fe4ff2ea",
+    "historical_python_files": 8651,
+    "byte_identical_python_files": 8646,
+    "changed_installation_record_files": [
+      "jsonschema-4.26.0.dist-info/RECORD",
+      "numpy-2.5.5.dist-info/RECORD",
+      "pyproj-3.8.0.dist-info/RECORD",
+      "rasterio-1.5.2.dist-info/RECORD",
+      "tifffile-2026.12.12.dist-info/RECORD"
+    ],
+    "package_versions_identical": 35,
+    "implementation_files_changed": false,
+    "audit_readiness": {
+      "content_id": "sha256:11460653cad71098ccfedd8a90190819ee0445e608b3f0177ea41bfa894c7708",
+      "size_bytes": 5169
+    },
+    "audit_dependency": "mpmath==1.3.0; separate driver environment; existing authored numerical oracle",
+    "archives": [
+      {
+        "file_name": "digitalequity-native-python3151-recovery-d-2026-12-20.tar.gz",
+        "library_file_id": "libfile_fde3_f-1dcb827f67088191a4668460a8fdfca7_605af75a60648191a02355f2b028b722",
+        "version": 0,
+        "content_id": "sha256:8653eaa9e6b84c6d5311ac18694ddb4d2e3aa8d386338dadf414d3e514e0abd5",
+        "size_bytes": 291682132
+      },
+      {
+        "file_name": "digitalequity-native-audit-python3151-recovery-d-2026-12-20.tar.gz",
+        "library_file_id": "libfile_fde3_f-60a477439e048191bb24791c53de9e12_605af75a60648191a02355f2b028b722",
+        "version": 0,
+        "content_id": "sha256:4d2d573902c0a0e789ab6b656179eb58ccd4961427de943b87efca0e80485ba3",
+        "size_bytes": 41345434
+      }
+    ],
+    "scope": "Recovery readiness does not transfer or complete any native producer qualification."
+  },
+  "continuation_control": {
+    "controller_content_id": "sha256:bf927c3f7cbca2142f7c4cae87a36b5478bec557d767b66a6c903c9d55577d51",
+    "original_six_profile_plan_and_loader_content_id": "sha256:22d50a31fd9f47f7b3b8d1a3e66a83aafd9436133eb641fda3eaecbf14420bd3",
+    "new_seven_profile_orchestrator_executed": false,
+    "preparation_packet": {
+      "file_name": "digitalequity-native-continuation-recovery-d-preparation-2026-12-20.zip",
+      "library_file_id": "libfile_fde3_f-0699d7ba4750819195f1e5b11c793a13_605af75a60648191a02355f2b028b722",
+      "version": 0,
+      "content_id": "sha256:a8c148db9e6ac1643df0ddc3f1cb7cfe3123a6f6c1a93dfe89c9ba22c31c0f1c"
+    },
+    "independent_review": {
+      "file_name": "digitalequity-frozen-native-recovery-d-supervisor-independent-review-2026-12-20.json",
+      "library_file_id": "libfile_fde3_f-f33d12363d7c8191bfe465ae1399ebd3_605af75a60648191a02355f2b028b722",
+      "version": 0,
+      "content_id": "sha256:99b39e6d366933d51fca34c7cf0ba5e1b40eb31409b71213d02e0424151e16f9"
+    }
+  },
+  "independent_routing_review": {
+    "file_name": "digitalequity-time-routing-and-supervisor-independent-review-2026-12-20.json",
+    "library_file_id": "libfile_fde3_f-fee6bb2340888191a899c924bfe54c5c_605af75a60648191a02355f2b028b722",
+    "version": 0,
+    "content_id": "sha256:9590feae255239bc4391da0cc40fbd574a7d253ace7f18f0700c6e3a195b4f41"
+  },
+  "progress_basis": "Only immutable saved closed-stage checkpoints are accepted; pending qualification may be running.",
+  "summary_generator_content_id": "sha256:bfcca9e0aa2da228db4d1e24b29ed376539c2b2be51a5ba88c35f0019e67ca70",
+  "previous_public_record_content_id": "sha256:bbc10480acb89d3c9f07658e357b9fb84be000f46bae227b54f39ddb460b3aec",
+  "prepared_recovery_summary_source": "The separately saved preparation packet and observed unchanged controller invocation; no closed-stage status is inferred from preparation.",
+  "closed_checkpoint_record_before_preparation_summary_content_id": "sha256:c6b45733c21e0622b3ee2b74e78e6db4717535943944876402aa18e2bd60879d"
+}

@@ -1,0 +1,50 @@
+{
+  "fixture_kind": "authored_synthetic_template",
+  "execution_claim": false,
+  "operation": "indoor-scenarios",
+  "assets": [
+    {
+      "role": "protocol",
+      "path": "fixtures/indoor/native-qualification-protocol.json"
+    }
+  ],
+  "parameters": {
+    "context_mode": "native_geography_context_only_no_downscaling",
+    "crosswalk_reference_period": "2021",
+    "crosswalk_weight_basis": "area",
+    "date_precision": "day",
+    "illustrative_endpoint_sensitivities": [
+      {
+        "assessment_status": "not_estimable",
+        "clinical_universality_claim": false,
+        "matched_sample_count": 0,
+        "maximum_rtt_ms": 150,
+        "minimum_upload_mbps": 3,
+        "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+        "scenario_id": "illustrative_3mbps_150ms"
+      },
+      {
+        "assessment_status": "not_estimable",
+        "clinical_universality_claim": false,
+        "matched_sample_count": 0,
+        "maximum_rtt_ms": 100,
+        "minimum_upload_mbps": 5,
+        "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+        "scenario_id": "illustrative_5mbps_100ms"
+      },
+      {
+        "assessment_status": "not_estimable",
+        "clinical_universality_claim": false,
+        "matched_sample_count": 0,
+        "maximum_rtt_ms": 50,
+        "minimum_upload_mbps": 10,
+        "reason": "no_matched_indoor_upload_and_verified_RTT_observations",
+        "scenario_id": "illustrative_10mbps_50ms"
+      }
+    ],
+    "period_type": "day",
+    "population_basis": "population_estimate",
+    "population_concept": "usual_resident_persons_area_allocated",
+    "reference_period": "2021-08-10"
+  }
+}

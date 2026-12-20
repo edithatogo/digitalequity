@@ -41,6 +41,19 @@ hash. The connectivity profile checks that exact version before creating
 output directories or invoking a producer. Its receipt records the observed
 audit version alongside the native binary and runtime identities.
 
+The indoor analysis driver also requires a template for its synthetic matrix.
+The profile supplies the versioned
+[synthetic job seed](../fixtures/indoor/native-qualification-job.json) and
+[protocol seed](../fixtures/indoor/native-qualification-protocol.json) through
+its existing `--public-template` argument; it never supplies `--public-p2`.
+These small fixtures retain the previously authored model/allocation policy and
+non-estimable endpoint alternatives. They contain no historical source inventory,
+producer path, result or calibration receipt. The driver authors fresh sources,
+executes the actual import/crosswalk, and binds their new hashes before analysis.
+Historical qualifications are not transferred. The seed provenance records the
+original authored input content IDs, and the unchanged independent numerical
+oracle remains `fixtures/indoor/entry-loss-oracles.json`.
+
 For care, corridor, disaster, indoor and outcomes,
 `tests/qualify_medallion_producers.py` follows recorded producer dependencies,
 verifies exact asset/terms bytes, and registers

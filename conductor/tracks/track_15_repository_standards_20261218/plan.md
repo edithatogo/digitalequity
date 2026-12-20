@@ -369,13 +369,27 @@ resolved at 742bfb5; its main reception still requires the privacy gate.
   connectivity profile separately qualifies import, full comparison (including
   map-date gaps) and the original native medallion path; it does not invent an
   importer-to-report lineage between independent fixtures.
+  The indoor plan now supplies the reviewed authored synthetic template to the
+  existing analysis driver. A changed receiving binary still requires its own
+  native evidence; the earlier missing-template failure is retained separately.
 - [x] Add standard public macOS and Windows compilation/refusal jobs without
   weakening the Linux offline guard or promoting unsupported native execution.
 - [~] Complete actual native evidence for every producer family and receiving
-  source. The new Linux OSRM run passed eight tests; other families and hosted
-  integrated-source results are recorded separately as they complete.
+  source. All seven families passed on the frozen Linux source identified below;
+  qualification of a changed receiving binary remains separate.
 - [~] Receive the integrated infrastructure through its actual hosted checks;
   source-only or synthetic qualification does not establish main delivery.
+
+### Native status on 20 December 2026
+
+The [retained native qualification record](../../verification/infrastructure-acceptance-20261220/native-qualification-eaaf387.json)
+records seven passed families on frozen source `eaaf3875f121d1bc0a9ec71aa7575cfe6de88e13`,
+binary `521cfe8d17c8076b2bde3172c5c1ed14a8a471290e397b8db1e3fd81d0f8ff12`,
+and its separately bound runtime inventories. This qualification covers synthetic
+Linux x86_64 execution only. The newer seven-profile orchestrator was not executed;
+original failed and interrupted attempts remain retained. Current receiving-binary
+qualification, macOS/Windows native execution, controller activation, natural
+schedules and scientific/publication acceptance remain separate. Track 15 remains open.
 
 ## Phase 8 — TRACK-15-PR-5 — Operational acceptance follow-through
 
@@ -440,9 +454,16 @@ It does not create another integrator or mark the continuation received.
   frozen older native packages do not qualify this changed producer code.
   Retain independent native producer evidence for the new binary; do not
   ignore RUSTSEC-2026-0543.
-- [!] Bind the ten independently reviewed static-analysis boundaries to
-  exact native findings and a retained review reference before using the
-  existing reviewed-findings contract. New or changed findings must still fail.
+- [~] Bind the ten independently reviewed static-analysis boundaries through
+  the existing exact reviewed-findings contract and PR #621's generated input.
+  A complete local offline scan at e80d936 covered 98 Python files, returned ten
+  matching full-finding fingerprints and zero analysis errors, with actual exit 1.
+  Producer PR #621 was received on protected main at `cde1264b18dcac210b2325ede9e5531349e01285`;
+  the [forward adoption](../../verification/opengrep-adoption-20261220/adoption.json)
+  binds its generated caller and the declaration's independent review reference
+  and complete current source census. The final combined source still requires
+  a fresh complete scan and actual consumer hosted acceptance.
+  New or changed findings must still fail.
 - [~] Retain effective required-check evidence from Phase 8 and qualify natural
   scheduled operation separately. The earlier source-only proposal is not
   an activation receipt. Controller execution and automatic retry retain

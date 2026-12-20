@@ -26,7 +26,7 @@ HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
 IMMUTABLE_MARKDOWN = ".github/health-immutable-markdown.json"
 IMMUTABLE_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
 MANAGED_CALLERS = {
-    ".github/workflows/standards-automation.yml": "3b92695e0f3b42c1d13b93256697bbc460c9da281ff725b48d8de083098fc3f4",
+    ".github/workflows/standards-automation.yml": "fc085481ba10e2bc109fae7509ddd2ab787bbef8860a2ee5a646117c0f12a92c",
     ".github/workflows/standards-events.yml": "a6a217609838e90e7691901b230a3264d9dc097718866a2a19fbcf44fab859d8"
 }
 # Independently deployed by PR #55; the cumulative profile does not generate it.

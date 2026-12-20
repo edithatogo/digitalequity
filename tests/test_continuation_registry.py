@@ -14,6 +14,33 @@ from tools.historical_source import BASELINE, SOURCE_CONFIGS, SOURCE_PREFIXES, r
 BASE = Path(__file__).resolve().parents[1] / "conductor"
 INFRASTRUCTURE_BASELINE = "742bfb5381011ccde018887455d9490dfbdbe786"
 MAINTENANCE_BASELINE = "4017db5d2aaa30b5b49ec595481f04f6e5656480"
+PRIVACY_ADOPTION_BASELINE = "2c9ec7299cf1c1add4d9ff16bfed2dffd54caaf8"
+PRIVACY_ADOPTION_CATALOGUE_SHA256 = "1ef441741e7bac57a2374ccba25e32329614d90749c7f3535e9262137f3d1e22"
+OPENGREP_REVIEW_URL = "https://github.com/edithatogo/digitalequity/pull/52#issuecomment-7879229377"
+# Fixed from the independent review, not from the mutable consumer declaration.
+# Retained review JSON SHA-256: b3a18cfb3adceecd1c68990f42342f943dca90d7424e1bc4d93a04f065f03f77
+OPENGREP_REVIEWED_FINDINGS = {
+    ("tools/check_indoor_contracts.py",
+     "296a3bb6189c86418ae7c5e4549dcf64900debae9bc702650de5d58de7c9d2c6"),
+    ("tools/check_indoor_contracts.py",
+     "243933e4f07275cabba3b2ace2a51b4f85bbd33b3a616cfb6f99d9baeb5fb378"),
+    ("tools/check_medallion.py",
+     "0bf0562d79a9a60d94616fe345acdb0c441ecb094d4d4da10265dad714d2c187"),
+    ("tools/check_outcomes_contracts.py",
+     "5c9588c9df8571aa16c57c98b300d270f0b2717e1a439965877dcf24b973bf1e"),
+    ("tools/check_outcomes_contracts.py",
+     "e3cd7e3ea1f9c885bb24bb7e9b8624aeda79d064cb90f64c96acbe2b731e52f7"),
+    ("tools/check_runtime.py",
+     "c91754235dc759739fc06b4b7fcc90586bfd40bccad4c7fa907e3dd99bfbe7a9"),
+    ("tools/check_rust_contracts.py",
+     "119ccb8f9192fd357d5ace141572847ead7c08fb39114c5b123b1823d2fe626c"),
+    ("tools/pin_runtime.py",
+     "b461141558fe7d305ed5224b85525a6025a56091379afbf70fe30ad30d46f776"),
+    ("tools/qualify_indoor_import.py",
+     "98556a32b6b2673a804ffcf6f3be0121de8aebc15b44116eecfd513029565c32"),
+    ("tools/track07_release.py",
+     "d27c38dac55080d980d20a0f2410aece57d3c67a83f6462c3ae5cf26bdb82caf"),
+}
 
 
 class HistoricalSourceTests(unittest.TestCase):
@@ -34,11 +61,15 @@ class HistoricalSourceTests(unittest.TestCase):
         self.adoption.parent.mkdir()
         self.original_adoption = b'{"producer": "original"}\n'
         self.adoption.write_bytes(self.original_adoption)
+        self.catalogue = self.root / "conductor/sources.json"
+        self.original_catalogue = b'{"sources": [{"revision": "original"}]}\n'
+        self.catalogue.write_bytes(self.original_catalogue)
         self.immutable_inputs = (
             ".github/health-immutable-markdown.json",
             ".github/repository-standards.json.backup",
             ".github/copilot-instructions.md",
             "conductor/protocols/protocol.json",
+            "conductor/sources.json.backup",
         )
         for name in self.immutable_inputs:
             path = self.root / name
@@ -50,6 +81,7 @@ class HistoricalSourceTests(unittest.TestCase):
         self.expected = hashlib.sha256(self.original).hexdigest()
         self.source.write_text("updated source\n")
         self.adoption.write_text('{"producer": "updated"}\n')
+        self.catalogue.write_text('{"sources": [{"revision": "updated"}]}\n')
         self.commit()
 
     def git(self, *args):
@@ -73,6 +105,10 @@ class HistoricalSourceTests(unittest.TestCase):
         self.assertEqual(self.read(path=".github/repository-standards.json", expected=expected),
                          self.original_adoption)
         self.assertEqual(self.adoption.read_text(), '{"producer": "updated"}\n')
+        expected_catalogue = hashlib.sha256(self.original_catalogue).hexdigest()
+        self.assertEqual(self.read(path="conductor/sources.json", expected=expected_catalogue),
+                         self.original_catalogue)
+        self.assertEqual(self.catalogue.read_text(), '{"sources": [{"revision": "updated"}]}\n')
 
     def test_other_configuration_and_immutable_inputs_remain_current_byte_checked(self):
         for name in self.immutable_inputs:
@@ -989,6 +1025,8 @@ class PublicReceiptTests(unittest.TestCase):
             ".github/workflows/native-qualification.yml", ".github/workflows/operational-acceptance.yml",
             ".github/operational-acceptance.json", "conductor/work-packages.json",
             "requirements-native-audit.txt",
+            "fixtures/indoor/native-qualification-job.json",
+            "fixtures/indoor/native-qualification-protocol.json",
         })
         self.check_current_files(BASE.parent, record["current_source_sha256"])
         self.assertEqual(record["added_checks"], [
@@ -1428,17 +1466,20 @@ class PublicReceiptTests(unittest.TestCase):
         expected_pins = {**prior["consumer"]["pin_occurrences"], ".github/workflows/operational-acceptance.yml": 1}
         self.assertEqual(consumer["pin_occurrences"], expected_pins)
         self.assertEqual(set(consumer["current_inputs_sha256"]), set(expected_pins))
-        self.check_current_files(BASE.parent, consumer["current_inputs_sha256"])
+        privacy_inputs = {
+            name: read_historical_source(BASE.parent, name, digest, PRIVACY_ADOPTION_BASELINE)
+            for name, digest in consumer["current_inputs_sha256"].items()
+        }
         for name, count in expected_pins.items():
-            raw = (BASE.parent / name).read_bytes()
+            raw = privacy_inputs[name]
             self.assertEqual(raw.count(pin.encode()), count)
             self.assertNotIn(producer["prior_revision"].encode(), raw)
-        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+        setup = json.loads(privacy_inputs[".github/repository-standards.json"])
         self.assertEqual(setup["upstream"]["revision"], pin)
         self.assertEqual(consumer["normalised_managed_callers_sha256"], prior["consumer"]["normalised_managed_callers_sha256"])
         self.assertEqual(consumer["normalised_managed_callers_sha256"], setup["maintenance_profile"]["template_sha256"])
         for name, digest in consumer["normalised_workflows_sha256"].items():
-            raw = (BASE.parent / name).read_bytes().replace(pin.encode(), b"__PIN__")
+            raw = privacy_inputs[name].replace(pin.encode(), b"__PIN__")
             self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
         self.check_current_files(BASE.parent, consumer["independent_conflict_observer_sha256"])
         self.assertEqual(consumer["independent_conflict_observer_revision"], "3723466f0686592669a08f1d5f0df8f0b5e0cfa0")
@@ -1460,7 +1501,10 @@ class PublicReceiptTests(unittest.TestCase):
             env={**os.environ, "GIT_NO_LAZY_FETCH": "1", "GIT_NO_REPLACE_OBJECTS": "1"}, stderr=subprocess.PIPE, timeout=15)
         self.assertEqual(hashlib.sha256(catalogue).hexdigest(), record["history"]["catalogue_sha256"])
         old, = [row for row in json.loads(catalogue)["sources"] if row["id"] == "REPOSITORY_STANDARDS_PINNED"]
-        installed, = [row for row in json.loads((BASE / "sources.json").read_bytes())["sources"]
+        privacy_catalogue = read_historical_source(
+            BASE.parent, "conductor/sources.json", PRIVACY_ADOPTION_CATALOGUE_SHA256,
+            PRIVACY_ADOPTION_BASELINE)
+        installed, = [row for row in json.loads(privacy_catalogue)["sources"]
                       if row["id"] == "REPOSITORY_STANDARDS_PINNED"]
         preserved = {key: value for key, value in old.items() if key != "prior_reviews"}
         canonical = json.dumps(preserved, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
@@ -1472,6 +1516,181 @@ class PublicReceiptTests(unittest.TestCase):
                          producer["unchanged_bound_inputs"][".github/workflows/rust-audit.yml"]["current"]["git_blob"])
         self.assertEqual(installed["qualification_evidence"], relative)
         self.assertEqual(installed["source_contract_evidence"], relative)
+        self.assertEqual(installed["availability_status"], record["status"])
+        self.assertEqual(installed["continuation_updates"][:-1], old["continuation_updates"])
+        update = installed["continuation_updates"][-1]
+        self.assertEqual(set(update["evidence_sha256"]), {relative})
+        self.check_current_files(BASE, update["evidence_sha256"])
+        self.assertIs(update["authorises_release"], False)
+
+    def test_opengrep_declaration_retains_exact_independent_review(self):
+        data = json.loads((BASE.parent / ".github/opengrep-reviewed-findings.json").read_bytes())
+        self.assertEqual(len(data["findings"]), len(OPENGREP_REVIEWED_FINDINGS))
+        self.assertEqual({(row["path"], row["finding_sha256"]) for row in data["findings"]},
+                         OPENGREP_REVIEWED_FINDINGS)
+        self.assertEqual({row["review_url"] for row in data["findings"]}, {OPENGREP_REVIEW_URL})
+
+    def test_opengrep_forward_adoption_binds_current_source_and_exact_reviews(self):
+        relative = "verification/opengrep-adoption-20261220/adoption.json"
+        folder = BASE / "verification/opengrep-adoption-20261220"
+        record = json.loads((BASE / relative).read_bytes())
+        self.assertEqual(record["schema_version"], "1.0.0")
+        self.assertEqual(record["status"], "received_producer_source_bindings_checked_consumer_receiving_open")
+        history = record["history"]
+        self.assertEqual(history["consumer_revision"], PRIVACY_ADOPTION_BASELINE)
+        self.assertEqual(history["catalogue_sha256"], PRIVACY_ADOPTION_CATALOGUE_SHA256)
+        self.assertEqual(history["adoption_path"], "verification/privacy-adoption-20261220/adoption.json")
+        self.assertEqual(history["adoption_sha256"],
+                         "d8ef6e245a4276798343c7bbfcc1b6724778511bffb4b8d414dd90081438cfc3")
+        self.check_current_files(BASE, {history["adoption_path"]: history["adoption_sha256"]})
+        self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
+        self.check_current_files(BASE.parent, record["preserved_source_anchors_sha256"])
+        self.check_current_files(folder, record["evidence_sha256"])
+        prior = json.loads((BASE / history["adoption_path"]).read_bytes())
+        producer, consumer = record["producer"], record["consumer"]
+        self.assertEqual(producer["prior_revision"], prior["producer"]["revision"])
+        self.assertEqual(producer["prior_tree"], prior["producer"]["tree"])
+        pin = producer["revision"]
+        self.assertRegex(pin, r"^[0-9a-f]{40}$")
+        self.assertNotEqual(pin, producer["prior_revision"])
+        self.assertEqual(producer["pull_request"], "https://github.com/edithatogo/repository-standards/pull/621")
+        changed = {"scripts/maintenance_profile.py", "profiles/cumulative-maintenance.json",
+                   "managed-files/maintenance/standards-automation.yml.in"}
+        self.assertEqual(set(producer["changed_bound_inputs"]), changed)
+        old_inputs = prior["producer"]["unchanged_bound_inputs"]
+        self.assertEqual(set(producer["unchanged_bound_inputs"]), set(old_inputs) - changed)
+        self.assertEqual(len(producer["unchanged_bound_inputs"]), 36)
+        for name, pair in (producer["unchanged_bound_inputs"] | producer["changed_bound_inputs"]).items():
+            self.assertEqual(pair["prior"], old_inputs[name]["current"])
+            self.assertEqual(pair["current"]["mode"], pair["prior"]["mode"])
+            self.assertRegex(pair["current"]["git_blob"], r"^[0-9a-f]{40}$")
+            self.assertRegex(pair["current"]["content_id"], r"^sha256:[0-9a-f]{64}$")
+            if name in changed:
+                self.assertNotEqual(pair["prior"], pair["current"])
+            else:
+                self.assertEqual(pair["prior"], pair["current"])
+        closure = producer["trusted_scanner_closure"]
+        self.assertEqual(set(closure), set(prior["producer"]["trusted_scanner_closure"]))
+        self.assertEqual(len(closure), 8)
+        for name, pair in closure.items():
+            self.assertEqual(pair["prior"], prior["producer"]["trusted_scanner_closure"][name]["current"])
+            self.assertEqual(pair["prior"], pair["current"])
+        reception = json.loads((folder / "producer-reception.json").read_bytes())
+        self.assertEqual(reception["pull_request"], 621)
+        self.assertEqual((reception["received_revision"], reception["received_tree"]), (pin, producer["tree"]))
+        self.assertTrue(reception["merged"])
+        self.assertEqual(reception["reviewed_candidate_revision"], "01bfbc018c893b84c68e8b6f37e1349d93bc40b5")
+        self.assertEqual(reception["reviewed_candidate_tree"], producer["tree"])
+        self.assertEqual({item["name"] for item in reception["required_checks"]},
+                         {"policy-gate", "Analyze (actions)", "Analyze (python)"})
+        for item in reception["required_checks"]:
+            self.assertEqual((item["integration_id"], item["status"], item["conclusion"]),
+                             (15368, "completed", "success"))
+            self.assertEqual(item["head_revision"], reception["reviewed_candidate_revision"])
+        self.assertEqual(reception["protection"]["bypass_actors"], [])
+        self.assertEqual(reception["protection"]["enforcement"], "active")
+        self.assertTrue(reception["protection"]["strict_required_status_checks_policy"])
+        comparison = json.loads((folder / "tree-comparison.json").read_bytes())
+        self.assertEqual((comparison["prior_revision"], comparison["revision"]),
+                         (producer["prior_revision"], pin))
+        self.assertEqual((comparison["prior_tree"], comparison["tree"]),
+                         (producer["prior_tree"], producer["tree"]))
+        self.assertEqual(set(comparison["changed_leaves"]), changed | {
+            "docs/cumulative-maintenance.md", "tests/test_maintenance_profile.py",
+        })
+        self.assertEqual(comparison["bound_input_count"], 39)
+        self.assertEqual(comparison["unchanged_scanner_closure_count"], 8)
+        self.assertEqual(consumer["pin_occurrences"], prior["consumer"]["pin_occurrences"])
+        self.assertEqual(set(consumer["current_inputs_sha256"]), set(consumer["pin_occurrences"]))
+        self.check_current_files(BASE.parent, consumer["current_inputs_sha256"])
+        for name, count in consumer["pin_occurrences"].items():
+            raw = (BASE.parent / name).read_bytes()
+            self.assertEqual(raw.count(pin.encode()), count)
+            self.assertNotIn(producer["prior_revision"].encode(), raw)
+        setup = json.loads((BASE.parent / ".github/repository-standards.json").read_bytes())
+        self.assertEqual(setup["upstream"]["revision"], pin)
+        self.assertEqual(setup["maintenance_profile"]["template_sha256"],
+                         consumer["normalised_managed_callers_sha256"])
+        from tools import check_maintenance_contract
+        self.assertEqual(consumer["normalised_managed_callers_sha256"],
+                         check_maintenance_contract.MANAGED_CALLERS)
+        self.assertEqual(set(consumer["normalised_workflows_sha256"]),
+                         set(prior["consumer"]["normalised_workflows_sha256"]))
+        for name, digest in prior["consumer"]["normalised_workflows_sha256"].items():
+            if name != ".github/workflows/standards-automation.yml":
+                self.assertEqual(consumer["normalised_workflows_sha256"][name], digest)
+        for name, digest in consumer["normalised_workflows_sha256"].items():
+            raw = (BASE.parent / name).read_bytes().replace(pin.encode(), b"__PIN__")
+            self.assertEqual(hashlib.sha256(raw).hexdigest(), digest)
+        self.assertEqual(set(consumer["checker_inputs_sha256"]),
+                         {"tools/check_maintenance_contract.py", "tools/historical_source.py"})
+        self.check_current_files(BASE.parent, consumer["checker_inputs_sha256"])
+        automation = (BASE.parent / ".github/workflows/standards-automation.yml").read_text()
+        self.assertEqual(automation.count("reviewed_findings: '.github/opengrep-reviewed-findings.json'"), 1)
+        declaration = consumer["reviewed_findings_declaration"]
+        self.assertEqual(declaration["path"], ".github/opengrep-reviewed-findings.json")
+        self.check_current_files(BASE.parent, {declaration["path"]: declaration["sha256"]})
+        data = json.loads((BASE.parent / declaration["path"]).read_bytes())
+        self.assertEqual(set(data), {"schema_version", "engine_version", "source_path", "files", "findings"})
+        self.assertEqual((data["schema_version"], data["engine_version"], data["source_path"]), (1, "1.33.1", "tools"))
+        expected_files = []
+        tracked = subprocess.check_output(["git", "ls-files", "-s", "-z", "--", "tools"], cwd=BASE.parent)
+        for entry in tracked.split(b"\0"):
+            if not entry:
+                continue
+            metadata, raw_name = entry.split(b"\t", 1)
+            mode, _, stage = metadata.split()
+            name = raw_name.decode("utf-8")
+            if not name.endswith(".py"):
+                continue
+            self.assertIn(mode, (b"100644", b"100755"))
+            self.assertEqual(stage, b"0")
+            self.assertFalse((BASE.parent / name).is_symlink())
+            expected_files.append({"path": name, "sha256": hashlib.sha256((BASE.parent / name).read_bytes()).hexdigest()})
+        self.assertEqual(data["files"], sorted(expected_files, key=lambda row: row["path"]))
+        self.assertEqual(declaration["declared_file_count"], len(expected_files))
+        self.assertEqual(len(data["findings"]), 10)
+        self.assertEqual(declaration["finding_count"], 10)
+        review_url = OPENGREP_REVIEW_URL
+        self.assertEqual(declaration["independent_review_url"], review_url)
+        self.assertEqual({row["path"] for row in data["findings"]}, set(consumer["reviewed_source_sha256"]))
+        self.assertEqual(len(consumer["reviewed_source_sha256"]), 8)
+        self.check_current_files(BASE.parent, consumer["reviewed_source_sha256"])
+        for name, digest in consumer["reviewed_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest, PRIVACY_ADOPTION_BASELINE)
+        for row in data["findings"]:
+            self.assertEqual(set(row), {"path", "finding_sha256", "reason", "review_url"})
+            self.assertEqual(row["review_url"], review_url)
+            self.assertRegex(row["finding_sha256"], r"^[0-9a-f]{64}$")
+            self.assertGreater(len(row["reason"]), 30)
+        self.assertEqual({(row["path"], row["finding_sha256"]) for row in data["findings"]},
+                         OPENGREP_REVIEWED_FINDINGS)
+        self.assertEqual(consumer["controller_config_sha256"], prior["consumer"]["controller_config_sha256"])
+        self.check_current_files(BASE.parent, {"conductor/cycle.json": consumer["controller_config_sha256"]})
+        self.assertIs(consumer["controller_enabled"], False)
+        self.assertEqual(set(record["limits"]), {
+            "producer_received_on_main", "consumer_received_on_main", "canonical_hosted_scan_pass",
+            "final_source_offline_scan_pass_inferred", "full_history_audit_passed", "natural_schedule_accepted",
+            "controller_activated", "native_runtime_qualified", "scientific_acceptance", "publication_authorised",
+        })
+        self.assertIs(record["limits"]["producer_received_on_main"], True)
+        self.assertTrue(all(value is False for key, value in record["limits"].items()
+                            if key != "producer_received_on_main"))
+        catalogue = read_historical_source(BASE.parent, "conductor/sources.json",
+                                           history["catalogue_sha256"], PRIVACY_ADOPTION_BASELINE)
+        old, = [row for row in json.loads(catalogue)["sources"] if row["id"] == "REPOSITORY_STANDARDS_PINNED"]
+        installed, = [row for row in json.loads((BASE / "sources.json").read_bytes())["sources"]
+                      if row["id"] == "REPOSITORY_STANDARDS_PINNED"]
+        self.assertEqual(
+            [row for row in json.loads(catalogue)["sources"] if row["id"] != "REPOSITORY_STANDARDS_PINNED"],
+            [row for row in json.loads((BASE / "sources.json").read_bytes())["sources"]
+             if row["id"] != "REPOSITORY_STANDARDS_PINNED"])
+        preserved = {key: value for key, value in old.items() if key != "prior_reviews"}
+        canonical = json.dumps(preserved, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        self.assertEqual(hashlib.sha256(canonical).hexdigest(), history["prior_catalogue_entry_sha256"])
+        self.assertEqual(installed["prior_reviews"], [*old["prior_reviews"], preserved])
+        self.assertEqual((installed["repository_revision"], installed["url"]), (pin, producer["url"]))
+        self.assertEqual((installed["qualification_evidence"], installed["source_contract_evidence"]), (relative, relative))
         self.assertEqual(installed["availability_status"], record["status"])
         self.assertEqual(installed["continuation_updates"][:-1], old["continuation_updates"])
         update = installed["continuation_updates"][-1]

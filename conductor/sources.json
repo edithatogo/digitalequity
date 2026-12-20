@@ -439,8 +439,8 @@
       "access": "Public report and linked data release",
       "license": "Resolve each data.gov.au asset's license; do not apply a blanket CC BY 4.0 label",
       "cadence": "Annual snapshots referenced to 31 January; report published 22 September 2026",
-      "spatial_unit": "Carrier/RAT coverage polygons and mobile sites, 2018\u20132026",
-      "limitations": "January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus\u2013TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.",
+      "spatial_unit": "Carrier/RAT coverage polygons and mobile sites, 2018–2026",
+      "limitations": "January 2026 maps are not standardized under the June 2026 publication regime. Report describes Optus–TPG MOCN sharing: retain host network and sharing/failure-domain group; MNO labels cannot establish independent redundancy. The bounded PR6 example is January 2025 and must not be labelled 2026.",
       "reviewed_date": "2026-12-15",
       "verification_scope": "Report remains a primary interpretive reference. This slice acquired a separate January 2025 mirror, not the report 2026 analytical release.",
       "track_ids": [
@@ -924,7 +924,7 @@
     },
     {
       "id": "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
-      "title": "Queensland QSpatial Infrastructure areas \u2014 hospital footprints",
+      "title": "Queensland QSpatial Infrastructure areas — hospital footprints",
       "url": "https://spatial-gis.information.qld.gov.au/arcgis/rest/services/Structure/PhysicalInfrastructure/FeatureServer/220",
       "access": "Public unauthenticated ArcGIS REST layer and bounded query response",
       "license": "Creative Commons Attribution4.0 International (resource-specific); reuse and redistribution permitted with source attribution and modification notice.",
@@ -932,7 +932,7 @@
       "spatial_unit": "Five generalised hospital-ground polygons, native and response GDA2020/EPSG:7844; actual PFI/UFI feature identities retained",
       "limitations": "Generalised topographic infrastructure, as-needed updates. PFI persists through edits; UFI identifies a part. Attribute_date/feature_date concern source data/imagery, not facility verification; Operational is an infrastructure attribute, not clinical readiness. Upper_scale is map scale, not accuracy. Source dimension_m2 may differ from recomputed geometry area (Atherton does); neither establishes patient-service area. A derived point-on-surface is a modelled site point, not an entrance. Only the explicitly selected five footprints are qualified. Source field dates do not establish current clinical availability; accuracy and facility verification remain unknown.",
       "reviewed_date": "2026-12-15",
-      "verification_scope": "One 7,942-byte bounded response, five valid 2D polygons. Native EPSG:7844\u21929473 point-on-surface\u21927844 modelling qualified, with all five derived points inside their source footprints. Four exact-name joins and one explicit official Mossman alias; no fuzzy or proximity matching. Eighteen source/identity checks precede native adapter qualification.",
+      "verification_scope": "One 7,942-byte bounded response, five valid 2D polygons. Native EPSG:7844→9473 point-on-surface→7844 modelling qualified, with all five derived points inside their source footprints. Four exact-name joins and one explicit official Mossman alias; no fuzzy or proximity matching. Eighteen source/identity checks precede native adapter qualification.",
       "track_ids": [
         "TRACK-02"
       ],
@@ -1071,13 +1071,13 @@
     },
     {
       "id": "MBS_GPNRA",
-      "title": "Medicare GP Non-Referred Attendance statistics, September2026\u201327",
+      "title": "Medicare GP Non-Referred Attendance statistics, September2026–27",
       "url": "https://www.health.gov.au/resources/publications/medicare-statistics-gp-non-referred-attendance-statistics?language=en",
       "access": "Public Excel download linked from publisher",
       "license": "Resource-specific terms must be inspected; no blanket permission assumed",
       "cadence": "Quarterly and annual; published16Nov2026",
       "spatial_unit": "Landing lists PHN, SA3, SEIFA and primary-care service type dimensions",
-      "limitations": "Joint modality \u00d7 geography \u00d7 time cross-tab not established by listing these dimensions; source workbook schema is a required admission gate.",
+      "limitations": "Joint modality × geography × time cross-tab not established by listing these dimensions; source workbook schema is a required admission gate.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
@@ -1087,7 +1087,7 @@
     },
     {
       "id": "MBS_SERVICE_TYPE",
-      "title": "Medicare Primary Care Service Type statistics, September2026\u201327",
+      "title": "Medicare Primary Care Service Type statistics, September2026–27",
       "url": "https://www.health.gov.au/resources/publications/medicare-statistics-primary-care-service-type-statistics?language=en",
       "access": "Public Excel download linked from publisher",
       "license": "Resource-specific terms must be inspected",
@@ -1609,7 +1609,7 @@
       "access": "Open-source backend designed for local route/table use",
       "license": "Pin upstream software license separately from OSM data license",
       "cadence": "Versioned software API; pin release/profile and OSM snapshot",
-      "spatial_unit": "Origin\u2013destination route/table travel times and paths",
+      "spatial_unit": "Origin–destination route/table travel times and paths",
       "limitations": "No native isochrone service in reviewed API. Durations in seconds; distances in metres; unreachable cells can be null. No silent fallback_speed or public demo-router dependency.",
       "reviewed_date": "2026-12-15",
       "verification_scope": "Official native OSRM v26.6.5 extraction, partition, customization and Node addon; synthetic direction/turn/closure/snap known answers and one bounded real OSM route. Track 02 adds a bounded Brinsmead/Cairns road network with 192 retained restrictions and four real origin-to-hospital routes under each of the separately pinned routability and duration profiles; modelled hospital-ground points are not entrances.",
@@ -1637,7 +1637,7 @@
       "license": "Exact layer 1 iteminfo explicitly grants CC BY 4.0; scoped to this asset, without changing the broader catalogue or other programme assets",
       "cadence": "Quarterly and programme milestones; 2015-current",
       "spatial_unit": "National site points; EPSG:4326; stated suitable scale 1:500,000",
-      "limitations": "Current MBSP programme membership is not a historical or complete mobile-network inventory. Separate requests are not transactional. Generic Complete status and Completion_Date are not activation evidence; all 258 commissioned/service-start dates remain null and no operator IDs are inferred. Two sites fall within Cairns\u2013South SA3 and 256 outside the selected pair; LGA labels do not determine SA3 assignment. Publisher suitability at 1:500,000 and coordinate-operation uncertainty of at least 3 m do not establish source positional accuracy; WGS84 ensemble epoch remains unknown.",
+      "limitations": "Current MBSP programme membership is not a historical or complete mobile-network inventory. Separate requests are not transactional. Generic Complete status and Completion_Date are not activation evidence; all 258 commissioned/service-start dates remain null and no operator IDs are inferred. Two sites fall within Cairns–South SA3 and 256 outside the selected pair; LGA labels do not determine SA3 assignment. Publisher suitability at 1:500,000 and coordinate-operation uncertainty of at least 3 m do not establish source positional accuracy; WGS84 ensemble epoch remains unknown.",
       "reviewed_date": "2026-12-16",
       "verification_scope": "Complete State=QLD membership at the recorded retrieval: before/after count, OBJECTID and MBSP_ID agreement; native import of all 258 points; independent assignment agreement for the selected Cairns SA3 pair. Original five-site qualification remains historical. No activation evidence acquired.",
       "track_ids": [
@@ -2003,7 +2003,7 @@
     },
     {
       "id": "GA_FIRE_HISTORY",
-      "title": "GA Historical Bushfire Extents 2020\u201325 \u2014 bounded Queensland source cohort",
+      "title": "GA Historical Bushfire Extents 2020–25 — bounded Queensland source cohort",
       "url": "https://www.arcgis.com/sharing/rest/content/items/8f7e2ae98cdd40feacfc06e001615243/info/metadata/metadata.xml?format=default&output=html",
       "access": "Original public EsriJSON response acquired and admitted for the exact bounded Queensland query; whole source features retained",
       "license": "CC-BY-4.0",
@@ -2429,7 +2429,7 @@
           "track_ids": [
             "TRACK-09"
           ],
-          "use": "Reproduce the published by-sex mortality measures at native LGA support for one 2019\u20132023 window.",
+          "use": "Reproduce the published by-sex mortality measures at native LGA support for one 2019–2023 window.",
           "limitations": "Retain fractional numbers as unresolved and all suppression, confidence bounds and indirect rate semantics. No annual local panel, reconstructed cells, regional aggregate, causal estimate or release follows.",
           "evidence_sha256": {
             "verification/track-09-20261220/mortality/source-lock.json": "9e8f0b12021817655b4c381f72ab8e9268398cefbd1ca41b73e2d1c8cc4d7f66",
@@ -2465,7 +2465,7 @@
       "license": "CC BY-NC-SA 3.0 AU",
       "cadence": "Indicator-specific periods; observed notes identify PPH availability gaps",
       "spatial_unit": "IARE, PHN, inequality/remoteness groups; some Queensland IAREs combined",
-      "limitations": "Observed p73 retains PPH 2017/18\u20132020/21 while 2019/20\u20132022/23 unavailable. Recheck actual selected release. Counts and some regional products suppressed; no verified ILOC outcome series.",
+      "limitations": "Observed p73 retains PPH 2017/18–2020/21 while 2019/20–2022/23 unavailable. Recheck actual selected release. Counts and some regional products suppressed; no verified ILOC outcome series.",
       "reviewed_date": "2026-12-14",
       "verification_scope": "Primary source documentation/metadata; analytical asset bytes not acquired",
       "track_ids": [
@@ -2474,13 +2474,13 @@
     },
     {
       "id": "SRC-G06-AIHW-PPH",
-      "title": "AIHW PPH by small geographic areas 2017\u201318 to 2023\u201324",
+      "title": "AIHW PPH by small geographic areas 2017–18 to 2023–24",
       "url": "https://www.aihw.gov.au/reports/primary-health-care/potentially-preventable-hospitalisations-2017-2024/data",
       "access": "Original official HPF76 CSV ZIP acquired and admitted for two native Cairns SA3 areas.",
       "license": "AIHW default CC BY 4.0, subject to separate resource-specific terms",
-      "cadence": "Annual outcomes 2017/18\u20132023/24; report released 25 February 2026",
+      "cadence": "Annual outcomes 2017/18–2023/24; report released 25 February 2026",
       "spatial_unit": "SA3, PHN, Remoteness Areas and SEIFA IRSD groups",
-      "limitations": "No fine-area relabeling. Counts 1\u20134 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.",
+      "limitations": "No fine-area relabeling. Counts 1–4 or cohort population <300 suppressed; rates <20 events or population <2,500 suppressed, plus consequential suppression. Exact source rules are in the report's suppression-and-non-published-results technical note.",
       "reviewed_date": "2026-12-16",
       "verification_scope": "The same exact source release supports five separately selected, overlapping PPH categories for two Cairns SA3s and seven years: 210 canonical rows across five imports and 14 rates per category. Original Total PPH admission remains historical. The combined 258-site inventory replay retains 14 unknown exposures per category and zero causal estimates.",
       "track_ids": [
@@ -2560,7 +2560,7 @@
           "track_ids": [
             "TRACK-09"
           ],
-          "use": "Reproduce the national potentially avoidable mortality S6.3 measures for registration years 1997\u20132024, separately by sex.",
+          "use": "Reproduce the national potentially avoidable mortality S6.3 measures for registration years 1997–2024, separately by sex.",
           "limitations": "Counts, percentages, crude rates and directly standardised rates stay separate. Preserve source revision states. This national table supplies no local observations, local comparison group or causal estimate.",
           "evidence_sha256": {
             "verification/track-09-20261220/aihw-mortality/source-lock.json": "355fd1de92a6f69a5bed97384ffd70d3d5ea8ae0bccf02d9418a1ea24869c4cc",
@@ -2811,7 +2811,7 @@
         "bytes": 4946520,
         "sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
         "url": "https://digitalinclusionindex.org.au/wp-content/uploads/2025/10/ADII-Report-2025_V6-Remediated.pdf",
-        "attribution": "Thomas et al. (2025), Measuring Australia\u2019s Digital Divide: 2025 Australian Digital Inclusion Index. RMIT, Swinburne and Telstra. DOI 10.60836/mtsq-at22",
+        "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index. RMIT, Swinburne and Telstra. DOI 10.60836/mtsq-at22",
         "reference_period": "2024 collection, published2025",
         "native_support": "Figure1 p12, small-area estimates at state/national/capital/rest support",
         "rights": {
@@ -2893,23 +2893,23 @@
     {
       "id": "REPOSITORY_STANDARDS_PINNED",
       "title": "Digital Equity maintenance producer and shared runtime",
-      "url": "https://github.com/edithatogo/repository-standards/commit/6a48e069ff09b6011cabe460ed0ffd876918c570",
+      "url": "https://github.com/edithatogo/repository-standards/commit/cde1264b18dcac210b2325ede9e5531349e01285",
       "access": "Public received producer commit; current source bindings checked; fresh consumer receiving checks pending",
       "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
       "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
       "spatial_unit": "Not applicable: repository automation source",
       "limitations": "Adopt the actually received protected producer revision after preserving the received maintenance catalogue, both earlier adoption receipts and complete source anchors. Bind the exact eight-file scanner closure and 39 retained runtime inputs, regenerate the existing managed callers, and retain the distinct 7a, 37 and 085 qualifications. Fresh consumer receiving checks remain open.",
       "reviewed_date": "2026-12-20",
-      "verification_scope": "Preserve the be847 maintenance review at consumer 4017db5 and both earlier receipts; bind received main 6a48 and its exact eight-file scanner closure, retaining the original 7a, 37 and 085 qualification identities and complete source anchors.",
+      "verification_scope": "Current producer/caller identity and exact reviewed-finding declaration; receiving hosted and final-source scan acceptance remain separate.",
       "track_ids": [
         "TRACK-15"
       ],
       "availability_status": "received_producer_source_bindings_checked_consumer_receiving_open",
-      "repository_revision": "6a48e069ff09b6011cabe460ed0ffd876918c570",
+      "repository_revision": "cde1264b18dcac210b2325ede9e5531349e01285",
       "component": ".github/workflows/rust-audit.yml",
       "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
-      "qualification_evidence": "verification/privacy-adoption-20261220/adoption.json",
-      "source_contract_evidence": "verification/privacy-adoption-20261220/adoption.json",
+      "qualification_evidence": "verification/opengrep-adoption-20261220/adoption.json",
+      "source_contract_evidence": "verification/opengrep-adoption-20261220/adoption.json",
       "repository_licence_decision": "Apache-2.0 for project-owned code",
       "new_licence_assigned": false,
       "continuation_updates": [
@@ -2974,6 +2974,21 @@
           "limitations": "Adopt the actually received protected producer revision after preserving the received maintenance catalogue, both earlier adoption receipts and complete source anchors. Bind the exact eight-file scanner closure and 39 retained runtime inputs, regenerate the existing managed callers, and retain the distinct 7a, 37 and 085 qualifications. Fresh consumer receiving checks remain open.",
           "evidence_sha256": {
             "verification/privacy-adoption-20261220/adoption.json": "d8ef6e245a4276798343c7bbfcc1b6724778511bffb4b8d414dd90081438cfc3"
+          },
+          "authorises_release": false
+        },
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "slices": [
+            "TRACK-15-PR-5"
+          ],
+          "use": "Receive PR621 forwarding of the existing exact OpenGrep reviewed-findings input; preserve the complete prior privacy adoption and its qualifications.",
+          "limitations": "The current declaration binds all tracked Python files and ten reviewed full-finding fingerprints. New or changed native findings fail; fresh final-source offline and actual hosted reception remain separate.",
+          "evidence_sha256": {
+            "verification/opengrep-adoption-20261220/adoption.json": "43a37c8c470255bfb81ba4e026626e5d590e5f25c6b083b0730f2343da828245"
           },
           "authorises_release": false
         }
@@ -3201,6 +3216,95 @@
               "authorises_release": false
             }
           ]
+        },
+        {
+          "id": "REPOSITORY_STANDARDS_PINNED",
+          "title": "Digital Equity maintenance producer and shared runtime",
+          "url": "https://github.com/edithatogo/repository-standards/commit/6a48e069ff09b6011cabe460ed0ffd876918c570",
+          "access": "Public received producer commit; current source bindings checked; fresh consumer receiving checks pending",
+          "license": "Project-owned code is Apache-2.0. External source material and third-party dependencies retain their own terms.",
+          "cadence": "Immutable reviewed revision; future changes require a new reviewed pin",
+          "spatial_unit": "Not applicable: repository automation source",
+          "limitations": "Adopt the actually received protected producer revision after preserving the received maintenance catalogue, both earlier adoption receipts and complete source anchors. Bind the exact eight-file scanner closure and 39 retained runtime inputs, regenerate the existing managed callers, and retain the distinct 7a, 37 and 085 qualifications. Fresh consumer receiving checks remain open.",
+          "reviewed_date": "2026-12-20",
+          "verification_scope": "Preserve the be847 maintenance review at consumer 4017db5 and both earlier receipts; bind received main 6a48 and its exact eight-file scanner closure, retaining the original 7a, 37 and 085 qualification identities and complete source anchors.",
+          "track_ids": [
+            "TRACK-15"
+          ],
+          "availability_status": "received_producer_source_bindings_checked_consumer_receiving_open",
+          "repository_revision": "6a48e069ff09b6011cabe460ed0ffd876918c570",
+          "component": ".github/workflows/rust-audit.yml",
+          "component_git_blob": "060b44fdc3a2bb47daa2c6e4ad43045ef1ec3459",
+          "qualification_evidence": "verification/privacy-adoption-20261220/adoption.json",
+          "source_contract_evidence": "verification/privacy-adoption-20261220/adoption.json",
+          "repository_licence_decision": "Apache-2.0 for project-owned code",
+          "new_licence_assigned": false,
+          "continuation_updates": [
+            {
+              "reviewed_date": "2026-12-19",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Compare all five shared components and policy inputs, rerender the pair, test the new Linux installer and preserve earlier results under their own revision.",
+              "limitations": "A public feature branch and separate main check. No installation of this producer on main, natural scheduled run, required-check enforcement or deployment is established.",
+              "evidence_sha256": {
+                "verification/continuation-20261219/shared-runtime.json": "05541877a62da6de76ee2de8c9e8493d5d7ee90f2157e3fd8abf7de9d32816b8",
+                "verification/continuation-20261219/receiving-codecov.json": "d5f6383c4469ea9be943ce113709d280105ab4ab24b3b129204979ab2c4c7901",
+                "verification/continuation-20261219/markdown-review.json": "8b38cf24e4e375add7b702ef6d4995fc24b8be52f0feb19aab093d8c4a660122",
+                "verification/followup-20261219/runtime.json": "d2d5952970cdbc380acb6f9ca7f2ab825b908a764e17368c6b655493fadfd647",
+                "verification/followup-20261219/receiving.json": "f54e02304b52bab0b17ab4a2e82a2a7ea296a5b78979a4e5bd5670b88d65194d"
+              },
+              "authorises_release": false
+            },
+            {
+              "reviewed_date": "2026-12-20",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Preserve 23 recorded component files and seven policy inputs, compare six additional execution roots, rerender both managed callers and run focused privacy tests on CPython 3.15.1. Retain prior reviews and findings without adjudication.",
+              "limitations": "Bounded producer adoption only. Complete producer trees differ; changed inactive hosted paths are unqualified. Controller remains disabled. Existing privacy findings, effective required checks, natural schedules, native runtime and scientific acceptance remain separate. Workflow startup cause and hosted receiving success are not established by this record.",
+              "evidence_sha256": {
+                "verification/producer-adoption-20261220/adoption.json": "f515afc2172d95f740672bb20c6dab3b79ace0d566f68de0922c41c98b88dfaa"
+              },
+              "authorises_release": false
+            },
+            {
+              "reviewed_date": "2026-12-20",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Preserve the historical 372 review at consumer 742bfb and all its receipts. Compare retained runtime and policy inputs, separately bind the changed generator/templates, new event receipt wrapper and unchanged execution roots, and bind both regenerated callers. Receiving execution and operational acceptance remain open.",
+              "limitations": "Bind the received producer to current consumer source and the unchanged historical adoption chain. Generator and template changes and the new event receipt runtime are recorded separately from retained runtime components. This is not consumer receiving-main, hosted event, natural schedule, privacy adjudication, native-runtime or scientific acceptance.",
+              "evidence_sha256": {
+                "verification/maintenance-20261220/producer-forward-adoption.json": "70131a4636801840927322de675b6de06e32e51377b985c2484a259496e36f75"
+              },
+              "authorises_release": false
+            },
+            {
+              "reviewed_date": "2026-12-20",
+              "track_ids": [
+                "TRACK-15"
+              ],
+              "slices": [
+                "TRACK-15-PR-5"
+              ],
+              "use": "Preserve the be847 maintenance review at consumer 4017db5 and both earlier receipts; bind received main 6a48 and its exact eight-file scanner closure, retaining the original 7a, 37 and 085 qualification identities and complete source anchors.",
+              "limitations": "Adopt the actually received protected producer revision after preserving the received maintenance catalogue, both earlier adoption receipts and complete source anchors. Bind the exact eight-file scanner closure and 39 retained runtime inputs, regenerate the existing managed callers, and retain the distinct 7a, 37 and 085 qualifications. Fresh consumer receiving checks remain open.",
+              "evidence_sha256": {
+                "verification/privacy-adoption-20261220/adoption.json": "d8ef6e245a4276798343c7bbfcc1b6724778511bffb4b8d414dd90081438cfc3"
+              },
+              "authorises_release": false
+            }
+          ]
         }
       ]
     },
@@ -3331,7 +3435,7 @@
       "url": "https://www.abs.gov.au/statistics/health/health-services/patient-experiences/2024-25/DC9_PEX_2425_THS_T25_to_26.xlsx",
       "access": "Official public release reviewed locally",
       "license": "CC BY 4.0 for the identified ABS aggregates",
-      "cadence": "2024\u201325",
+      "cadence": "2024–25",
       "spatial_unit": "Published population groups",
       "limitations": "Self-report and uncertainty flags cannot establish facility capacity.",
       "reviewed_date": "2026-12-19",
@@ -3401,7 +3505,7 @@
       "url": "https://www.aihw.gov.au/getContentAsset/cbb14877-45bf-431e-8ed9-de527cbb0b56/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HWE-108-Data-tables-Cost-of-potentially-preventable-hospitalisations-in-Australia-2014-15-to-2023-24.xlsx",
       "access": "Official public release reviewed locally",
       "license": "AIHW terms and third-party exclusions as catalogued. Local audit only.",
-      "cadence": "2014\u201315 to 2023\u201324, 2023\u201324 dollars",
+      "cadence": "2014–15 to 2023–24, 2023–24 dollars",
       "spatial_unit": "Published hospital expenditure aggregates",
       "limitations": "Suppressed counts remain unknown. No marginal local cost, intervention quantity or utility.",
       "reviewed_date": "2026-12-19",
@@ -3656,7 +3760,7 @@
     },
     {
       "id": "TMR_CAIRNS_2014",
-      "title": "Household Travel Survey\u2014Cairns Region 2014",
+      "title": "Household Travel Survey—Cairns Region 2014",
       "url": "https://www.data.qld.gov.au/dataset/2014-cairns-region-household-travel-survey/resource/024265f2-669d-460b-9372-21c6b35bd52b",
       "access": "Official public release reviewed locally",
       "license": "https://creativecommons.org/licenses/by/3.0/au/",
@@ -4043,7 +4147,7 @@
       "url": "https://archive.budget.gov.au/2018-19/ministerial-statements/2018-19-regional-ministerial-budget-statement.pdf",
       "access": "Official public release reviewed locally",
       "license": "Commonwealth of Australia. Budget statement CC BY 3.0 AU. Departmental annual report links to CC BY 4.0 International. Retain the attribution and exclusions in the source lock.",
-      "cadence": "2018\u201319 Budget and 2017\u201318 departmental annual report",
+      "cadence": "2018–19 Budget and 2017–18 departmental annual report",
       "spatial_unit": "National round. Dates retain their day or month precision.",
       "limitations": "Conditional on correct round identity, common definitions and complete reporting. These are not first-service dates for the communities.",
       "reviewed_date": "2026-12-19",
@@ -4430,7 +4534,7 @@
     },
     {
       "id": "AER_ERGON_RIN_2024",
-      "title": "Ergon Energy 2023\u201324 annual reporting schedules",
+      "title": "Ergon Energy 2023–24 annual reporting schedules",
       "url": "https://www.aer.gov.au/documents/ergon-energy-2023-24-annual-reporting-rin-templates",
       "access": "Public document or metadata review",
       "license": "AER notice preserves third-party rights. Local structural check only.",
@@ -4507,7 +4611,7 @@
       "url": "https://www.data.qld.gov.au/api/3/action/package_show?id=travel-times-for-key-priority-routes-2022",
       "access": "Public document or metadata review",
       "license": "State of Queensland Department of Transport and Main Roads, CC BY 4.0. No data redistributed.",
-      "cadence": "2022\u201323 series, 19 available monthly files",
+      "cadence": "2022–23 series, 19 available monthly files",
       "spatial_unit": "Link and interval end",
       "limitations": "A conflicting interval cannot be pooled. Aggregate links do not establish independent journeys.",
       "reviewed_date": "2026-12-19",
@@ -4547,7 +4651,7 @@
       "spatial_unit": "Capture archive metadata",
       "limitations": "Both releases share captures. Schedule and prediction files cannot verify realised journeys.",
       "reviewed_date": "2026-12-19",
-      "verification_scope": "Compare both records with DataCite metadata and the authors\u2019 notes.",
+      "verification_scope": "Compare both records with DataCite metadata and the authors’ notes.",
       "availability_status": "scoped_public_evidence_only",
       "track_ids": [
         "TRACK-13"
@@ -4562,7 +4666,7 @@
             "TRACK-13-PR-2",
             "TRACK-13-PR-3"
           ],
-          "use": "Compare both records with DataCite metadata and the authors\u2019 notes.",
+          "use": "Compare both records with DataCite metadata and the authors’ notes.",
           "limitations": "Both releases share captures. Schedule and prediction files cannot verify realised journeys.",
           "evidence_sha256": {
             "verification/track-13-20261219/desrail/verification.json": "8e60bcf8a2a9bc5f256e7c982f22ff62b48385138fcb2819c99af2fb0040c552"
@@ -4948,7 +5052,7 @@
       "unknown_exposures_per_category": 14,
       "causal_estimates": 0
     },
-    "scope": "Accepted source-extension qualification from PRs #32 and #33. This register reconciliation adds no source acquisition, native replay or causal result. Broader T06-F01\u2013F05 remain open."
+    "scope": "Accepted source-extension qualification from PRs #32 and #33. This register reconciliation adds no source acquisition, native replay or causal result. Broader T06-F01–F05 remain open."
   },
   "track_06_medicare_source_admission": {
     "reviewed_date": "2026-12-16",

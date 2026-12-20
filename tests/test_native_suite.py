@@ -13,6 +13,7 @@ from unittest import mock
 from types import SimpleNamespace
 import io
 import tarfile
+from contextlib import chdir
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import bootstrap_native_qualification as BOOTSTRAP
@@ -207,6 +208,77 @@ class NativeSuiteTests(unittest.TestCase):
         report = next(step for step in steps if step.name == "indoor-report")
         self.assertIn(str(preparation.receipt), report.arguments)
         self.assertIn("--execute", report.arguments)
+
+    def test_indoor_analysis_receives_the_versioned_synthetic_template(self):
+        steps = SUITE.plan("indoor", Path("/q"), "/dhe", "/r", "a", "b")
+        analysis = next(step for step in steps if step.name == "indoor-analysis")
+        self.assertIn("--public-template", analysis.arguments)
+        template = Path(analysis.arguments[analysis.arguments.index("--public-template") + 1])
+        self.assertEqual(template, ROOT / "fixtures/indoor/native-qualification-job.json")
+        self.assertTrue(template.is_file())
+        self.assertNotIn("--public-p2", analysis.arguments)
+        job = json.loads(template.read_text())
+        self.assertEqual(job["fixture_kind"], "authored_synthetic_template")
+        self.assertFalse(job["execution_claim"])
+        protocol = json.loads((ROOT / job["assets"][0]["path"]).read_text())
+        self.assertFalse(protocol["execution_claim"])
+        self.assertFalse(protocol["scientific_admission_granted"])
+        self.assertFalse(protocol["publication_authorised"])
+        self.assertFalse(protocol["source_acquisition"])
+        self.assertEqual(protocol["indoor_contracts_template"]["validation_receipts"], [])
+        self.assertEqual(protocol["native_context_dependencies"], [])
+        for value in (job, protocol):
+            text = json.dumps(value)
+            for forbidden in ("/tmp/", "/workspace/", "/mnt/", "libfile_", "source_inventory"):
+                self.assertNotIn(forbidden, text)
+
+    def test_indoor_synthetic_factory_binds_fresh_inputs_from_the_seed(self):
+        # Exercise the existing driver's real factory without invoking a native engine.
+        spec = importlib.util.spec_from_file_location("indoor_analysis_seed_test", ROOT / "tools/qualify_indoor_analysis.py")
+        driver = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(driver)
+        with tempfile.TemporaryDirectory() as directory, chdir(ROOT):
+            work = Path(directory)
+            (work / "sources").mkdir()
+            p2, population = work / "p2", work / "population"
+            p2.mkdir()
+            population.mkdir()
+            write = lambda path, value: path.write_text(json.dumps(value))
+            source = {"source_release_id": "authored_shape_fixture", "sha256": "a" * 64}
+            write(p2 / "manifest.json", {"fixture_kind": "synthetic_shape_only"})
+            write(population / "manifest.json", {"fixture_kind": "synthetic_shape_only"})
+            write(p2 / "bundle.json", {"tables": {"source_release": {"rows": [source]},
+                "terrain_tile": {"rows": [{"asset_sha256": "b" * 64}]}}})
+            write(population / "bundle.json", {"tables": {"source_release": {"rows": []}}})
+            write(p2 / "selection-domain.json", {"source_asset_sha256": "c" * 64,
+                "method": "authored_fixture", "bbox_xy": [0, 0, 1, 1], "native_crs": "EPSG:7844"})
+            write(p2 / "admission.json", {"counts": {"selected_records": 1}})
+            cohort = work / "cohort.json"
+            write(cohort, {"fixture_kind": "synthetic_shape_only"})
+            q = SimpleNamespace(work=work, args=SimpleNamespace(
+                public_template=ROOT / "fixtures/indoor/native-qualification-job.json"))
+            job, protocol = driver.synthetic_job(q, p2, population, cohort, {"SA1_fixture": ["MB_fixture"]})
+            self.assertEqual(job["operation"], "indoor-scenarios")
+            self.assertEqual(job["dependencies"], [driver.reference(population / "bundle.json"), driver.reference(p2 / "bundle.json")])
+            self.assertEqual(job["parameters"]["cohort_receipt"], driver.reference(cohort))
+            block = job["parameters"]["indoor_contracts"]
+            oracle = json.loads((ROOT / "fixtures/indoor/entry-loss-oracles.json").read_text())
+            self.assertEqual(len(block["scenarios"]), len(oracle["model_cases"]) + 5)
+            self.assertEqual(block["validation_receipts"], [])
+            self.assertEqual(block["network_scopes"][0]["definition"]["members"], [])
+            for scenario in block["scenarios"]:
+                definition = scenario["definition"]
+                self.assertEqual(definition["feature_source_hashes"], [source])
+                allocation = definition["model_parameters"]["population_allocation"]
+                self.assertEqual(allocation["cohort_receipt_sha256"], driver.sha(cohort))
+                self.assertEqual(allocation["selection_receipt_sha256"], driver.sha(p2 / "selection-domain.json"))
+                self.assertEqual(scenario["scenario_manifest_sha256"], driver.ORACLE.fingerprint(definition))
+            self.assertNotIn("__", json.dumps(block))
+            self.assertEqual(protocol["native_context_dependencies"], [])
+            for endpoint in protocol["illustrative_endpoint_sensitivities"]:
+                self.assertEqual(endpoint["assessment_status"], "not_estimable")
+                self.assertEqual(endpoint["matched_sample_count"], 0)
+                self.assertFalse(endpoint["clinical_universality_claim"])
 
     def test_zero_exit_without_passing_receipt_does_not_qualify(self):
         with tempfile.TemporaryDirectory() as directory:

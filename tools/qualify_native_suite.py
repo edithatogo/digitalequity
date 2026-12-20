@@ -104,7 +104,8 @@ def plan(profile, output, binary, runtime, commit, binary_sha):
     elif profile == "indoor":
         add("indoor-import", "tools/qualify_indoor_import.py", "--work-dir", extra=("--expected-commit", commit))
         analysis = add("indoor-analysis", "tools/qualify_indoor_analysis.py", "--work-dir",
-                       extra=("--identity-label", "synthetic_native_suite"), receipt="receipt.json")
+                       extra=("--identity-label", "synthetic_native_suite", "--public-template",
+                              ROOT / "fixtures/indoor/native-qualification-job.json"), receipt="receipt.json")
         preparation = output / "indoor-report-preparation"
         add("indoor-report-preparation", "tools/prepare_indoor_report_qualification.py", native=False,
             extra=("--synthetic-only", "--output", preparation,

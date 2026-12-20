@@ -299,6 +299,28 @@ independent review identified their intended boundaries, but an exact native
 finding disposition with a retained review reference remains a separate step.
 No rule or path is excluded to manufacture a passing scan.
 
+The subsequent [exact declaration](../.github/opengrep-reviewed-findings.json)
+retains all tracked Python inputs under `tools`, the ten complete native-finding
+fingerprints and the [independent applicability review](https://github.com/edithatogo/digitalequity/pull/52#issuecomment-7879229377).
+The existing reviewed-findings contract requires the complete current file census
+and rejects new, changed, missing or stale findings and source bindings. Its
+generated caller input is owned by
+[producer PR #621](https://github.com/edithatogo/repository-standards/pull/621).
+The [forward adoption record](../conductor/verification/opengrep-adoption-20261220/adoption.json)
+binds protected producer reception at `cde1264b18dcac210b2325ede9e5531349e01285`,
+the regenerated callers and this consumer's complete declaration. The earlier
+privacy adoption retains its original producer, source and qualification identities.
+
+A separate local offline scan at e80d936 covered all 98 Python files using the
+complete 151-rule public pack snapshot and the pinned OpenGrep 1.33.1 executable.
+It returned ten exact reviewed finding fingerprints, zero analysis errors and
+actual exit 1. Rules were acquired separately without repository inputs; scanner
+execution denied Internet sockets and closed inherited descriptors. That result
+is scoped to its identified source and local-rule invocation. It neither qualifies
+later source edits nor substitutes for the canonical hosted receiving checks.
+The final combined source requires a fresh complete scan, and main reception,
+full health/community execution and natural schedules keep their own gates.
+
 The generated workflow's Zizmor trigger disposition covers only the reviewed
 pinned producer and current public main-run identity. It consumes no
 triggering-run executable code, logs or artifacts. The observer is read-only;
