@@ -1,0 +1,122 @@
+{
+  "format": "track08_capture_chronology_review_v1",
+  "date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "base_revision": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+  "reviewed_files": {
+    "tools/intervention_history.py": "3f04712206ef06a01b1d1e90084cb3e50940c8025e2bf7761857f39c9f2e7e3e",
+    "tests/test_intervention_history.py": "32d02536086f88ec7d7bc6e881a402c2ff0380be5f2efc8cea29f9fbe8379279"
+  },
+  "finding": {
+    "severity": "P2",
+    "status": "fixed",
+    "description": "Actual operational and lifecycle observations wholly after their own source capture could be admitted by the v2 timing adjudicator."
+  },
+  "behavior": {
+    "actual_observation_kinds": [
+      "operational_interval",
+      "operational_by",
+      "observed_not_operational",
+      "service_withdrawal",
+      "service_restoration",
+      "technology_reversal"
+    ],
+    "calendar_limit": "Date of own source UTC capture plus 14 hours, without assigning an observation timezone",
+    "coarse_overlapping_intervals": "original bounds preserved",
+    "future_forecasts": "retained without operational bounds",
+    "initial_publication_date": "not substituted for capture of a revised source",
+    "schema_changed": false
+  },
+  "regressions": {
+    "command": [
+      "python3",
+      "-B",
+      "tests/test_intervention_history.py"
+    ],
+    "before_fix": {
+      "tests": 62,
+      "failed_assertions": 8,
+      "exit_code": 1,
+      "retained_log_sha256": "16bbf335180d8070cf1bee70452da9afefcffe8717017e63d1d5807147157217"
+    },
+    "after_fix": {
+      "tests": 62,
+      "failures": 0,
+      "exit_code": 0,
+      "retained_log_sha256": "6210fa20afc0ba22e9659a9cb0a016380733ecca64ec58f56eea8f0efcae829f"
+    }
+  },
+  "independent_review": {
+    "scope": "code, focused fixtures, and PR52 helper consumers/digest references",
+    "required_findings_remaining": 0,
+    "focused_tests_passed": 62,
+    "python": "3.12.16",
+    "pr52_full_combined_tree_executed": false
+  },
+  "software_verification": {
+    "profiles": [
+      "continuation",
+      "automation"
+    ],
+    "result": "pass",
+    "checks_passed": 20,
+    "checks_failed": 0,
+    "checks_skipped": 0,
+    "tests_passed": 323,
+    "suite_counts": {
+      "01-continuation-test_source_readiness.log": 20,
+      "02-continuation-test_health_atlas_readiness.log": 12,
+      "03-continuation-test_intervention_history.log": 62,
+      "04-continuation-test_health_descriptive.log": 20,
+      "05-continuation-test_regional_equity.log": 22,
+      "06-continuation-test_seifa_reconciliation.log": 16,
+      "07-continuation-test_national_geography.log": 21,
+      "08-continuation-test_adii_lga.log": 31,
+      "09-continuation-test_track07_release.log": 16,
+      "10-continuation-test_mobile_audit.log": 11,
+      "11-continuation-test_audit_vintages.log": 10,
+      "12-continuation-test_mobile_audit_support.log": 5,
+      "13-continuation-test_audit_route_inventory.log": 6,
+      "14-continuation-test_carrier_map_support.log": 9,
+      "16-automation-test_maintenance_contract.log": 40,
+      "17-automation-test_verification_harness.log": 22
+    },
+    "receipt_sha256": "2534b275b999609018c3b53a5fd581afc4ba79f0e95e1d45630165bcdc505a51",
+    "manifest_sha256": "6ccd84b1928311e5c93d5e41bdd94d78b64cc8b6ba1beef3a29fe21140edd50b",
+    "source_before": {
+      "dirty": true,
+      "head_tree": "ab11cbf556c77eb247e852afcee5024ef254917e",
+      "index_sha256": "ff64902e45d011171e53cbe37ebca1dbd0d73128b2c2ec679ede7f5e1f2f7b6d",
+      "inventoried_paths": 694,
+      "revision": "f257b1e79e4634b9c8d93042a2c7187ef021fa46",
+      "scope": "tracked and nonignored untracked files; symlink bytes and gitlink identities; ignored research data and runtime excluded",
+      "status_sha256": "338d0fbe046d00b25e7f6d3191f2db79368cecab544025c6e34d83f9f0bb1e22",
+      "untracked_paths": 0,
+      "working_files_sha256": "9df4b3b934e2b06d3fc94f95abb9068b64c9abe0149e05cbd9b8188eb23d364c"
+    },
+    "source_unchanged": true,
+    "qualification_scope": "Working-tree Python software verification; final documentation and remote receiving checks are separate."
+  },
+  "source_refresh": {
+    "record": "source-refresh.json",
+    "new_first_service_observations_admitted": 0,
+    "new_outage_records_admitted": 0
+  },
+  "archive_eligible": false,
+  "limitations": [
+    "No existing real-source timing error was established by this review.",
+    "Historical source receipts and frozen outputs remain unchanged.",
+    "Legacy v1 replay has no source capture-time contract and is not upgraded by this v2 correction.",
+    "Native-platform and scientific qualification are not asserted.",
+    "Newer Track08 source reconciliation remains on PR52 at its separately recorded head."
+  ],
+  "independent_cli": {
+    "invocations": 5,
+    "assertions_passed": 36,
+    "actual_future_and_impossible_local_date_refused_without_output": true,
+    "forecast_and_coarse_overlap_preserved": true,
+    "source_unchanged": true,
+    "receipt_sha256": "577e4a904e0c0cca688dc291253595ff68505c49cdd34ff76d87e33a9a53788e",
+    "scope": "Synthetic inputs only; no new real-source admission"
+  }
+}

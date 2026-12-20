@@ -65,3 +65,18 @@ The user authorised implementation, blocker resolution, review, fixes and then a
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools are explicit supplements, not an alternative orchestration stack. Roll back by reverting the source commit and retaining the immutable original evidence. A failed source must not erase successful independent work.
+
+## Capture chronology review — 20 December 2026
+
+- [x] Refuse actual observations whose entire date interval begins after the
+  possible local date of their own source capture. Preserve forecasts, coarse
+  intervals overlapping capture and the distinction between capture and initial
+  publication dates.
+- [x] Run the focused regressions and applicable software verification, retain
+  the original failure, and independently review the fix.
+- [x] Recheck available source corrections and record the remaining acceptance
+  limits without replacing the newer evidence work already on PR #52.
+
+This is a bounded correction to the existing v2 timing contract. It supplies no
+new first-service observations or outage admission and does not permit archival.
+See the [review and source refresh](../../verification/track-08-20261220/README.md).
