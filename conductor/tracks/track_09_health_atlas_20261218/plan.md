@@ -210,3 +210,30 @@ establish operating capacity.
   fall one short of the national total. Do not impute the difference.
 
 [Verification files](./index.md#evidence-follow-up)
+
+## Inherited mortality outcome, 20 December 2026
+
+The Tracks 01–09 review identified that T06-F02 explicitly carries avoidable
+mortality forward, but this track's source dependency list omitted it. The
+accepted PPH and Medicare slices keep their original scope and evidence.
+
+- [x] Restore `SRC-G06-AIHW-DEATHS` to the owning track, source register and
+  architecture plan, with the original native-support and suppression limits.
+- [x] Identify and inspect the mortality sheets in the exact previously locked
+  PHIDU Queensland workbook and its matching December notes. Preserve the
+  [discovery checkpoint](../../verification/track-09-20261220/mortality-discovery.json).
+- [~] Complete a mortality-specific review and supplemental source lock. The
+  newly captured licence HTML differs from the historical bytes; the existing
+  workforce and ED review does not qualify mortality methods.
+- [ ] Implement and independently verify the descriptive source contract.
+  Complete coded-area and fractional-number checks, preserve linked
+  suppression and uncertainty, and qualify FNQ before any national extension.
+- [!] The separately advertised AIHW workbook has not been acquired. Metadata
+  and a narrative report do not qualify a workbook reader.
+- [!] A national or overlapping multi-year table cannot close the annual local
+  mortality or causal-identification gate. Preserve this requirement until a
+  permitted source and a defensible design support it.
+
+The workspace disconnected during source inspection. No mortality adapter,
+actual-source output, national replay or full-track archive is claimed by this
+checkpoint. The existing facility, workforce and denominator holds remain.
