@@ -1,7 +1,9 @@
 # TRACK-08 information requests
 
 Prepared 20 December 2026; acquisition update 21 December 2026.
-**Drafts only; none has been sent.**
+**Closed — unsent (22 December 2026).** No requests have been sent, and no
+emails will be sent without explicit user consent. Track 08 and Track 11 work
+continues using public data and independent agent review only.
 
 These requests extend the existing timing and outage work packages. Ask for
 existing records and their provenance. A provider's response must be reviewed

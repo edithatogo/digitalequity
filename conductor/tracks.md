@@ -67,7 +67,8 @@ estimate effects only when its evidence gates pass.
 - [~] **TRACK-08 — Telecom intervention histories and operational evidence** —
   [specification and plan](./tracks/track_08_intervention_history_20261218/index.md).
   Inventory-bound timing contract reviewed; source and outage acceptance remain
-  open.
+  open. Unsent external requests closed 22 December; public data and agent
+  review only.
 - [!] **TRACK-09 — Healthcare services, workforce and utilisation atlas** —
   [specification and plan](./tracks/track_09_health_atlas_20261218/index.md).
   Regional and national descriptions accepted; facility/workforce source
@@ -76,6 +77,8 @@ estimate effects only when its evidence gates pass.
   publication acceptance remain separate.
 - [!] **TRACK-11 — Evidence-gated causal and health economic studies** —
   [specification and plan](./tracks/track_11_causal_health_economics_20261218/index.md).
+  22 December public-data agent review: 5 passable, 5 partial/scenario-only,
+  7 blocked. Empirical hold retained.
 - [!] **TRACK-12 — Observed disaster and emergency resilience extension** —
   [specification and plan](./tracks/track_12_disaster_resilience_20261218/index.md).
   Hazard checks complete. Matched outage histories and empirical resilience

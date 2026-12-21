@@ -324,3 +324,12 @@ Evidence: [source intake and qualification receipts](../../verification/track-08
 Revert the new code/documentation commit if required while preserving all prior
 immutable source receipts. The incumbent integrator retains shared metadata
 and merge ownership; the track remains `in_progress`.
+
+## External outreach close-out — 22 December 2026
+
+- [x] Close out the unsent custodian request drafts in
+  [track-08-information-requests.md](../../../docs/track-08-information-requests.md).
+  Zero emails were sent. No external outreach occurs without explicit user
+  consent.
+- [!] Further Track 08 and Track 11 work uses public data and independent
+  agent review only. Existing identity, timing and outage blockers remain open.
