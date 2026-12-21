@@ -1823,7 +1823,11 @@ class PublicReceiptTests(unittest.TestCase):
         track13 = b'    "test_cci_measurements.py", "test_gotrack_measurements.py",\n'
         self.assertEqual(current_driver.count(track13), 1)
         self.assertEqual(current_driver.count(added), 1)
-        self.assertEqual(current_driver.replace(track13, b"", 1).replace(added, b"", 1),
+        track12_new = b'    "test_jasper_restoration.py", "test_outage_validation.py", "test_jasper_support.py", "test_jasper_service_windows.py",\n'
+        track12_prior = b'    "test_jasper_restoration.py", "test_jasper_support.py", "test_jasper_service_windows.py",\n'
+        self.assertEqual(current_driver.count(track12_new), 1)
+        self.assertEqual(current_driver.replace(track12_new, track12_prior, 1)
+                         .replace(track13, b"", 1).replace(added, b"", 1),
                          receiving_driver)
         policy = json.loads((BASE.parent / ".github/operational-acceptance.json").read_bytes())
         self.assertEqual([row["id"] for row in policy["scheduled_workflows"]], [458930804, 458993732])

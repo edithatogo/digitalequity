@@ -201,7 +201,7 @@
     },
     {
       "path": "tools/jasper_restoration.py",
-      "sha256": "c303eb8f13022416af174703de16fc6c1955b3360d2630828cf98f9b33f85b15"
+      "sha256": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed"
     },
     {
       "path": "tools/jasper_road_window.py",
@@ -290,6 +290,10 @@
     {
       "path": "tools/operational_acceptance.py",
       "sha256": "e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59"
+    },
+    {
+      "path": "tools/outage_validation.py",
+      "sha256": "cec10350d7bad16e85bfac7e695b76093f0b2d15fe5cea7a39f19e6b112c0650"
     },
     {
       "path": "tools/outcomes_estimator.py",
@@ -409,7 +413,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "b7d9f9e923e48f519427c45920300da0cc2ade4eb5b50f1b8e9097436ef15cce"
+      "sha256": "d9ee1d87f484a65f1ce13f364beef5986cfc83833e38cc36ff31b7baf9c93725"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
