@@ -268,3 +268,39 @@ scenario follows from this match.
 This is a bounded correction to the existing v2 timing contract. It supplies no
 new first-service observations or outage admission and does not permit archival.
 See the [review and source refresh](../../verification/track-08-20261220/README.md).
+
+## Evidence acquisition follow-through — 20 December 2026
+
+This continuation extends PR-2 and PR-3. The Track 15 integrator retains shared
+registries and maintenance paths. The contributor owns only this track's plan,
+metadata, guidance and bounded source-review receipts.
+
+- [x] Reassess the 13 identities and five timing conflicts using additional
+  original records. Preserve all unresolved identities, competing assets and
+  unknown exposure states; no new first-service interval was established.
+- [x] Refresh provider sources with the existing qualification tools. Preserve
+  the private original-body checkpoint and distinguish final outputs produced
+  after it. Review additional mobile, fixed and satellite programme leads.
+- [x] Prepare [specific unsent information requests](../../../docs/track-08-information-requests.md)
+  and a conservative eligibility handover for Tracks 11 and 12.
+- [x] Independently review the identity, timing and programme interpretations.
+  Incorporate the four minor findings and retain the verification limits in the
+  [review record](../../verification/track-08-20261220/evidence-followthrough/review.md).
+- [x] After the interrupted attempts, execute the existing intervention-history
+  and intervention-window regressions under Python 3.15.1: 62 and nine tests
+  passed. Re-run both on candidate a98e4d27 and pass all 50 registry tests after
+  provisioning full Git history. Retain interrupted, ENOSPC and shallow-history
+  failures alongside the 121 passing tests.
+- [!] The integrator must receive applicable hosted checks on the actual
+  candidate; local targeted tests do not replace those gates.
+- [x] Independently verify all nine retained provider source bodies, replay the
+  existing Vodafone and Optus qualifiers, and reproduce NBN membership and
+  review flags. Save new outputs separately; distinguish the retained NBN
+  HTML edition from the later producer observation. Preserve original failures.
+- [!] Retain all 13 identity discrepancies and five timing conflicts until
+  permitted asset-specific evidence resolves them. No unknown comparison is
+  untreated, and no provider dataset acquired analytical admission.
+
+See the [follow-through receipt](../../verification/track-08-20261220/evidence-followthrough/README.md).
+The track remains in progress. Deliver this contribution to the existing
+integrator without merging, archiving or sending the information requests.

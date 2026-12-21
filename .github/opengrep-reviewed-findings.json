@@ -73,7 +73,7 @@
     },
     {
       "path": "tools/check_maintenance_contract.py",
-      "sha256": "a365377a4752238364c11a1fe733f4c2a8c250dbb098148e9f618e36b3e1186d"
+      "sha256": "fdc7d7384c56f5c8200f8ec315f29265ba1faeedd0335976819b914683e8d582"
     },
     {
       "path": "tools/check_medallion.py",
@@ -153,7 +153,7 @@
     },
     {
       "path": "tools/historical_source.py",
-      "sha256": "9c23371675e662f64a4c121b41c33c4d5fbd06550ac99215f0200a430e3bbe5f"
+      "sha256": "a18a3945ff5a3a483e34c6a115e36283fc86cffb8392ed44c247dbd4a4b3c717"
     },
     {
       "path": "tools/indoor_fixture_raster.py",
@@ -356,6 +356,10 @@
       "sha256": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8"
     },
     {
+      "path": "tools/retain_native_evidence.py",
+      "sha256": "fd27b3dcdf62740f1c0b56d09f66395878577a12a6f00bce3d633594511628a6"
+    },
+    {
       "path": "tools/rogs_gp.py",
       "sha256": "42a1259f1eab4542ebedc043e2a5590d806278aa38a3e3b86159e59d574ec0ea"
     },
@@ -389,7 +393,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378"
+      "sha256": "6d83af063e5317d48ba1e60c4ef54845064b9deae0a31b5c0c833cf8776d65ff"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

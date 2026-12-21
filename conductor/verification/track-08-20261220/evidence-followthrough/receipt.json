@@ -1,0 +1,456 @@
+{
+  "format": "track08_evidence_followthrough_v1",
+  "reviewed_on": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "owning_slices": [
+    "TRACK-08-PR-2",
+    "TRACK-08-PR-3"
+  ],
+  "ownership": {
+    "contributor": "Track 08 evidence contributor",
+    "integrator": "Existing Digital Equity integrator",
+    "shared_registry_owner": "Track 15 integrator",
+    "excluded_pull_request": 67,
+    "issue69_agent_started": false
+  },
+  "historical_acceptance_preserved": {
+    "survey_observations": 30,
+    "regional_inventory_sites": 31,
+    "exact_regional_matches": 17,
+    "operational_upper_bounds": 12,
+    "unresolved_identity_cases": 13,
+    "timing_conflicts": 5,
+    "admitted_first_service_intervals": 0,
+    "eligible_untreated_comparisons": 0
+  },
+  "this_pass": {
+    "identity_cases_reviewed": 13,
+    "timing_cases_reviewed": 5,
+    "new_verified_historical_asset_links": 0,
+    "new_site_first_service_intervals": 0,
+    "new_eligible_treated_histories": 0,
+    "new_eligible_comparison_histories": 0,
+    "new_outage_analytical_admissions": 0,
+    "provider_communications_sent": 0,
+    "track_status": "in_progress",
+    "causal_readiness": "not_estimable"
+  },
+  "programme_extension": {
+    "status": "reviewed_acquisition_queue_only",
+    "ledger_admitted": false,
+    "sources": [
+      {
+        "url": "https://www.infrastructure.gov.au/sites/default/files/ar_2015_16_web_full.pdf",
+        "revision": "Department of Communications and the Arts annual report 2015-16",
+        "locator": "physical pages 2 and 35; printed pages ii and 25",
+        "interpretation": "National programme milestone: Sky Muster service availability in regional and remote areas from 2016-04-29; no individual site or household exposure",
+        "rights": "CC BY 3.0 AU text with stated exceptions; not CC BY 4.0",
+        "original_capture_status": "ordinary GET returned HTTP 403",
+        "sha256": null,
+        "attribution": {
+          "source": "Commonwealth of Australia, Department of Communications and the Arts annual report 2015-16",
+          "licence_url": "https://creativecommons.org/licenses/by/3.0/au/",
+          "prescribed_attribution_and_non_endorsement_notice": "Physical page 2; retain the prescribed notice with any subsequently admitted copy",
+          "commonwealth_endorsement_claimed": false
+        }
+      },
+      {
+        "url": "https://www.infrastructure.gov.au/sites/default/files/documents/regional-connectivity-program-rcp-rounds-1-to-3-rollout-update-regional-october-2026.pdf",
+        "revision": "October 2026; landing page published 2026-10-27",
+        "locator": "physical pages 2, 53, 67 and 68",
+        "interpretation": "Mobile, fixed-wireless and satellite programme status and forecasts; no inferred public-service onset",
+        "rights": "resource-specific analytical permission not established",
+        "original_capture_status": "no durable completed acquisition established",
+        "sha256": null
+      },
+      {
+        "url": "https://statements.qld.gov.au/statements/82381",
+        "revision": "2017-08-23",
+        "interpretation": "Funding and planned macro, small-cell and microwave interventions remain distinct",
+        "rights_url": "https://www.qld.gov.au/legal/copyright",
+        "rights": "Linked CC BY 4.0 terms, with exceptions; no new admitted ledger claim",
+        "original_capture_status": "Recovered original body and HTTP/digest receipt; verified against digest; retained in private programme checkpoint",
+        "sha256": "06ea4bf12ca4e3356358008f75d2df9e7db0b51696a12c3f67d07b4ea7ab7051",
+        "byte_count": 37109,
+        "retrieved_at": "2026-12-20T11:35:27.935005+00:00",
+        "rights_capture_sha256": "4240d81b4f4b6b04d886799fae7cdc9083cc719a01a5946f6478400cea8f8b73"
+      }
+    ]
+  },
+  "provider_refresh": {
+    "source_code_git_blob": "df539033b7f0895d0e762982a816dd6e10aa3675",
+    "source_code_path": "tools/intervention_history.py",
+    "python_version": "3.15.1",
+    "vodafone": {
+      "records": 7,
+      "missing_timezone": 7,
+      "duration_disagreements_against_unzoned_clocks": 4,
+      "publication_precedes_outage": 1,
+      "qualified_records": 0,
+      "csv_sha256": "20ac9eb64ae331100a1522e7bd342889d385a7da578258cc752ac3da9d513aa9",
+      "manifest_sha256": "79b5a99f8333b0a9b30120468ac1d3e25f75c9464e1eb29cb2e666eaa87cb60b"
+    },
+    "optus": {
+      "observed_records": 5,
+      "displayed_total": 318,
+      "analytical_admission": false,
+      "html_sha256": "9c962b25c290ae4b2a25f621e7f52f19e1301a406715424163b05b3ae73edf30"
+    },
+    "nbn": {
+      "csv_unique_references": 44,
+      "html_unique_references": 44,
+      "membership_agrees": true,
+      "duration_disagreements": 2,
+      "invalid_publication_dates": 1,
+      "ambiguous_duration_representations": 8,
+      "rows_requiring_review": 11,
+      "analytical_admission": false,
+      "csv_sha256": "821720d2703b3e04d98e610313bae177e4bb2b4fc509628d03cff6486aaf7b7f",
+      "html_sha256": "2e8e0316c0357f6cdf3a7a8c15d80973ae0fbaf2b6a98ab8ca8b495a4e1bc9c4",
+      "diagnostics_sha256": "3d0e2b0ac9a2d4ffc4bf477a0c35516f85a17909ef7ffd09d29b5a18b7f77415",
+      "observation_editions": {
+        "original_producer_later_observation": {
+          "html_sha256": "2e8e0316c0357f6cdf3a7a8c15d80973ae0fbaf2b6a98ab8ca8b495a4e1bc9c4",
+          "original_body_in_checkpoint_v0": false,
+          "final_outputs_retained": false,
+          "status": "Historical producer observation preserved; not the independent replay input"
+        },
+        "retained_checkpoint_independently_replayed": {
+          "html_sha256": "752461225f32c0cc6961632529802616e265f0f40d66eecd5ae3ee7701dce678",
+          "html_byte_count": 491416,
+          "csv_sha256": "821720d2703b3e04d98e610313bae177e4bb2b4fc509628d03cff6486aaf7b7f",
+          "csv_byte_count": 70442,
+          "html_unique_references": 44,
+          "csv_unique_references": 44,
+          "membership_agrees": true
+        }
+      }
+    },
+    "vocus": {
+      "status": "landing and published CSV ordinary GET returned 403",
+      "analytical_admission": false
+    },
+    "final_output_preservation": "Original producer outputs after checkpoint v0 were not recovered. A separate independent replay from the retained checkpoint completed and its new manifest/results were saved privately; both evidence chains remain distinct.",
+    "observation_denominator_established": false,
+    "reporting_scope": "Relevant outages resolved from 2026-03-31, including earlier starts extending beyond that date; no Jasper-2023 observation coverage inferred",
+    "reporting_source": "https://www.acma.gov.au/industry-rules-outage-registers",
+    "independent_register_completeness_established": false,
+    "compatible_asset_links_established": false,
+    "independent_replay": {
+      "status": "passed_source_integrity_and_quality_reproduction",
+      "python_version": "3.15.1",
+      "producer_git_blob": "df539033b7f0895d0e762982a816dd6e10aa3675",
+      "archive_member_paths_checked": 13,
+      "duplicate_member_paths": 0,
+      "source_body_hashes_and_sizes_verified": 9,
+      "vodafone": {
+        "exit_code": 0,
+        "records": 7,
+        "records_missing_timezone": 7,
+        "start_and_end_utc": null,
+        "duration_disagreements": 4,
+        "publication_before_outage": 1,
+        "qualified_records": 0,
+        "manifest_sha256": "ed816af071c08375a5436dd0517ae3c1a85399e45c0ee1eab586f835bc25460c",
+        "qualification_sha256": "009e8c47162f092b18a5624f4cbb69c987d50a3d01f9f5a6fbed25329be51177"
+      },
+      "optus": {
+        "exit_code": 0,
+        "observed_records": 5,
+        "displayed_total": 318,
+        "preview_sha256": "6c4f5480e980b0173d2e2a906c4d81e09243a3453aa2fdd850e569b00e1417d6"
+      },
+      "nbn": {
+        "html_unique_references": 44,
+        "csv_unique_references": 44,
+        "membership_agrees": true,
+        "rows_requiring_review": 11,
+        "duration_disagreements": 2,
+        "invalid_publication_dates": 1,
+        "ambiguous_duration_representations": 8,
+        "diagnostics_sha256": "71fab4b2604b9ed487e076a84280f2108278a35a07b2c1d4b94baa79b8678150"
+      },
+      "analytical_eligibility": "not_estimable",
+      "independent_review_summary_sha256": "3169ee979a5081dbe716636ef21310a83888a41e05993bc034a06970d7fdfc1f"
+    }
+  },
+  "private_deliverables": [
+    {
+      "filename": "track08-identity-adjudication.json",
+      "sha256": "3afcc9adb9d8185de9dfc7c413e9bf260b7d1c417550bd8f06bad3e12c0e3b99",
+      "original_source_bytes_retained": false
+    },
+    {
+      "filename": "track08-identity-information-requests.md",
+      "sha256": "aa3ad7abc20b174bd0b3cafec63c53b7bf4856e0e9293fbb5678dd7b2a059841",
+      "review_addendum": "The public request document adds the independently identified Musgrave cadastral discrepancy; the private original remains unchanged."
+    },
+    {
+      "filename": "digitalequity-track08-service-date-context-20261220.zip",
+      "sha256": "3c4aecbeb1aa343013f4ac4281a951e2a2b64253c2668ddef1bfda321037a623",
+      "byte_count": 5210,
+      "original_source_bytes_retained": false,
+      "pdf_pinpoint_checks": 11
+    },
+    {
+      "filename": "digitalequity-track08-outage-evidence-20261220.zip",
+      "sha256": "b4a18a80cd37bab255bc21e64b2f5a73509e893db7b433f69f10540ab5ece95c",
+      "byte_count": 245978,
+      "checkpoint_version": 0,
+      "reacquired_original_bodies": 9,
+      "final_qualifier_outputs_included": false
+    },
+    {
+      "filename": "digitalequity-track08-programme-captures-20261220.zip",
+      "sha256": "6024a352390686d6049d865e2e41f2f9388870ec7e141410d6eb5d0703df6c7e",
+      "byte_count": 82319,
+      "checkpoint_version": 0,
+      "source_bodies": 3,
+      "interpretation": "Original HTML/rights captures and failed PDF attempts; acquisition queue only"
+    },
+    {
+      "filename": "digitalequity-track08-independent-provider-replay-20261220.zip",
+      "sha256": "dc68bcd1588d12613bfe0058ed13d8994ff43427791506a11873bbbca9c5cba7",
+      "byte_count": 14879,
+      "checkpoint_version": 0,
+      "original_source_payloads": "Retained in the earlier outage checkpoint; appendix contains new replay manifest, outputs and integrity review",
+      "library_creation": "succeeded",
+      "local_library_xattrs": "Attempt failed with ENOSPC after Library creation; durable Library version remains available"
+    },
+    {
+      "filename": "digitalequity-track08-candidate-verification-20261220.zip",
+      "sha256": "7663f56675675069163e08f4af6a6775e2254f2d9362c3af25cc8ee2f585b9a0",
+      "byte_count": 19660,
+      "checkpoint_version": 1,
+      "scope": "Exact candidate 62+9 passes, original missing-history registry failure and successful full-history 50-test replay, with complete logs",
+      "prior_version": {
+        "version": 0,
+        "sha256": "efe292d8ec646c32b15220dd199455e3641a43af5b44d5ec4a9c49ed7c6bd072",
+        "byte_count": 17252,
+        "retained_in_latest_archive": true
+      }
+    }
+  ],
+  "verification": {
+    "local_regression_attempts": [
+      {
+        "command": ".venv/bin/python -I -B tests/test_intervention_history.py -q",
+        "status": "interrupted_executor_disconnected",
+        "exit_code": null,
+        "passed": null,
+        "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+        "attempts_preserved": "Original invocation and recovery attempts did not return a test result"
+      },
+      {
+        "command": ".venv/bin/python -I -B tests/test_intervention_windows.py -q",
+        "status": "interrupted_executor_disconnected",
+        "exit_code": null,
+        "passed": null,
+        "error": "exec-server transport disconnected; failed to resume exec-server session: recovery timed out after 45s",
+        "attempts_preserved": "Original invocation and recovery attempts did not return a test result"
+      }
+    ],
+    "independent_review": {
+      "status": "completed_for_conservative_evidence_and_requests",
+      "reviewed_candidate": "8d207aa4ef7e39346170a18eb149199723b476b6",
+      "review_record": "review.md",
+      "identity_review": {
+        "reviewer": "service_dates",
+        "case_count": 13,
+        "programmatic_register_checks_passed": 5,
+        "primary_source_contradictions_reopened": [
+          "Whyanbeel",
+          "Musgrave"
+        ],
+        "blocking_findings": 0,
+        "low_findings": 1
+      },
+      "timing_review": {
+        "reviewer": "track08_inventory",
+        "conflict_count": 5,
+        "archive_member_hashes_verified": 3,
+        "blocking_findings": 0,
+        "source_bytes_independently_rehashed": false
+      },
+      "programme_review": {
+        "reviewer": "outage_evidence",
+        "independent_of_root_programme_analysis": true,
+        "blocking_findings": 0,
+        "low_findings": 3,
+        "provider_assessment_scope": "Consistency with own earlier results only; not independent provider replay"
+      },
+      "fixes_applied": [
+        "Musgrave Lot 1 SP314593 versus older 1 PLAN 730465 remains unresolved and explicitly requested",
+        "Satellite service availability limited to the source's regional and remote programme scope",
+        "Annual-report prescribed attribution/non-endorsement notice and licence linked",
+        "Provider unknown properties labelled as not established, not proven false"
+      ],
+      "historical_spatial_calculations_reproduced": false,
+      "analytical_admission_endorsed": false,
+      "provider_review": {
+        "reviewer": "track08_inventory",
+        "status": "bounded_primary_source_and_receipt_review_completed",
+        "reviewed_candidate": "8d207aa4ef7e39346170a18eb149199723b476b6",
+        "original_web_entries_rechecked": [
+          "ACM000000000163",
+          "ACM000000000156",
+          "ACM000000000122"
+        ],
+        "findings": "The two cited NBN endpoint/duration discrepancies and invalid publication year are present in the original web source; candidate uncertainty/admission limits are consistent.",
+        "raw_44_reference_membership_independently_reproduced": false,
+        "archive_member_check_completed": false,
+        "existing_qualifier_replay_completed": false,
+        "replay_blocker": "Executor disconnected before archive inspection returned output; no replay pass is claimed",
+        "runtime_and_producer_identity_rechecked": true,
+        "independent_replay_followup": {
+          "status": "completed_after_reconnection",
+          "archive_member_check_completed": true,
+          "existing_qualifier_replay_completed": true,
+          "raw_44_reference_membership_independently_reproduced": true,
+          "source_edition": "Retained checkpoint HTML 752461225f32c0cc6961632529802616e265f0f40d66eecd5ae3ee7701dce678",
+          "original_interrupted_attempt_preserved": true,
+          "analytical_admission_endorsed": false
+        }
+      },
+      "final_documentary_review": {
+        "reviewer": "service_dates",
+        "candidate": "a98e4d27c94a06665472ccbca3f87a218a89213f",
+        "files_reviewed": 8,
+        "parsed_document_invariants_passed": 12,
+        "blocking_findings": 0,
+        "low_findings": 1,
+        "fix": "Complete the source's prescribed annual-report non-endorsement sentence",
+        "producer_and_test_blobs_independently_compared": 4,
+        "source_identity_binding": "All four unchanged between base and candidate",
+        "provider_amendment_scope": "Earlier interrupted replay remains historical; independent appendix is added separately"
+      }
+    },
+    "hosted_checks": {
+      "status": "queued_on_reviewed_candidate",
+      "candidate": "a98e4d27c94a06665472ccbca3f87a218a89213f",
+      "event": "pull_request",
+      "observed_runs": [
+        {
+          "id": 50621392868,
+          "name": "Repository maintenance",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50621392901,
+          "name": "Standards automation",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50621392529,
+          "name": "Foundation and gap analysis contracts",
+          "status": "queued",
+          "conclusion": null
+        },
+        {
+          "id": 50621392499,
+          "name": "Outcome estimator numerical qualification",
+          "status": "queued",
+          "conclusion": null
+        }
+      ],
+      "final_candidate_pass_claimed": false
+    },
+    "scientific_acceptance": false,
+    "whole_track_complete": false,
+    "local_regression_recovery": {
+      "status": "passed_after_reconnection",
+      "runtime": "Python 3.15.1",
+      "tested_checkout": "221369dba5d91396bc1950e50d7378754b9dec5f",
+      "production_changes_in_contribution": false,
+      "tests": [
+        {
+          "command": ".venv/bin/python -I -B tests/test_intervention_history.py -q",
+          "test_count": 62,
+          "exit_code": 0,
+          "status": "passed",
+          "test_git_blob": "4dc1c070b1fdce276941adf302f08377494eeac3",
+          "producer_git_blob": "df539033b7f0895d0e762982a816dd6e10aa3675"
+        },
+        {
+          "command": ".venv/bin/python -I -B tests/test_intervention_windows.py -q",
+          "test_count": 9,
+          "exit_code": 0,
+          "status": "passed",
+          "test_git_blob": "0569b8724fb04e3fb85151fc239c0c5ab1f3f216",
+          "producer_git_blob": "f3327d23e5854eb6d35f8fe5e485d2c7016c9be0"
+        }
+      ],
+      "candidate_source_binding": "Unchanged code/test identities; receiving candidate checks remain separate",
+      "prior_interrupted_attempts_preserved": true
+    },
+    "document_consistency": {
+      "relative_markdown_links_checked": 52,
+      "broken_relative_links": 0,
+      "identity_request_rows": 13,
+      "json_roundtrip": "passed",
+      "eligibility_counts_and_track_state": "unchanged",
+      "scope": "Document/metadata consistency only; not a substitute for Python regressions or independent source replay"
+    },
+    "candidate_local_checks": {
+      "candidate": "a98e4d27c94a06665472ccbca3f87a218a89213f",
+      "runtime": "Python 3.15.1",
+      "runner": "Existing tools.verify.TEST_RUNNER; rejects empty/skipped/expected-failure suites",
+      "tests": [
+        {
+          "suite": "test_intervention_history.py",
+          "test_count": 62,
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "suite": "test_intervention_windows.py",
+          "test_count": 9,
+          "status": "passed",
+          "exit_code": 0
+        },
+        {
+          "suite": "test_continuation_registry.py",
+          "test_count": 50,
+          "status": "failed_missing_historical_git_objects",
+          "exit_code": 1,
+          "subtest_errors": 291,
+          "first_missing_commit_example": "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367"
+        }
+      ],
+      "initial_output_preparation_failure": "ENOSPC on workspace; task-owned tmpfs output used without changing permissions",
+      "retained_archive_sha256": "efe292d8ec646c32b15220dd199455e3641a43af5b44d5ec4a9c49ed7c6bd072",
+      "full_history_recovery": {
+        "status": "passed",
+        "suite": "test_continuation_registry.py",
+        "test_count": 50,
+        "exit_code": 0,
+        "full_git_history": true,
+        "started_at": "2026-12-20T11:55:24.003841+00:00",
+        "finished_at": "2026-12-20T11:55:35.543207+00:00",
+        "log_sha256": "51db65af30c7b1478945af766a40d187389c1734eedab2619ea0aa520889957d",
+        "initial_missing_history_failure_preserved": true
+      },
+      "final_disposition": "62 intervention-history, nine intervention-window and 50 full-history registry tests passed; original interrupted/ENOSPC/shallow-history attempts retained.",
+      "retained_final_archive_sha256": "7663f56675675069163e08f4af6a6775e2254f2d9362c3af25cc8ee2f585b9a0",
+      "retained_final_archive_version": 1
+    }
+  },
+  "remaining_acceptance": [
+    "Acquire the FNQROC KMZ and original table-to-feature correction/crosswalk.",
+    "Resolve all thirteen serving-asset identities and five timing conflicts with permitted asset-specific records.",
+    "Capture and qualify additional programme sources without turning completion, forecasts or national availability into area exposure.",
+    "Obtain provider rights, corrected or explained timestamps, historical observation denominators and compatible asset links.",
+    "Receive applicable hosted checks on the actual receiving candidate. All 121 targeted local tests and independent source-quality replay are retained; these do not establish scientific acceptance or recover the original producer outputs."
+  ],
+  "receiving_handover": {
+    "pull_request": 74,
+    "url": "https://github.com/edithatogo/digitalequity/pull/74",
+    "draft": true,
+    "shared_registry_owner_unchanged": true,
+    "merge_performed": false,
+    "track_archived": false
+  }
+}

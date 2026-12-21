@@ -2,6 +2,8 @@ name: Foundation and gap analysis contracts
 
 on:
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
   merge_group:
   workflow_dispatch:
