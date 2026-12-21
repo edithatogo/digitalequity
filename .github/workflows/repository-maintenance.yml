@@ -26,7 +26,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6; existing qualified caller pin
         with:
-          python-version: '3.15.3'
+          python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Install the existing receipt-schema validator
@@ -52,7 +52,7 @@ jobs:
           fetch-depth: 0  # Verify historical receipt sources at their retained Git revision.
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6; existing qualified caller pin
         with:
-          python-version: '3.15.3'
+          python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Install locked workbook reader
@@ -98,7 +98,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
-          python-version: '3.15.3'
+          python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Observe current branch and pull-request checks

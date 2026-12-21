@@ -34,7 +34,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
-          python-version: '3.15.3'
+          python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Provision existing build dependencies
@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 120
     # Official CPython 3.15.1 on Debian 13, exact Linux amd64 image.
     container:
-      image: python:3.15.3-slim-trixie@sha256:82b100fe5a2c095d1a0fa420414f8a0aff2703543f886fa20938c1b75aceeb20
+      image: python:3.15.1-slim-trixie@sha256:b23bb42e5298783f81e7e6f09e1175f68eb46000a789b3ee272ac231c212c4cf
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -168,7 +168,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
-          python-version: '3.15.3'
+          python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Build the exact platform binary
