@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: cde1264b18dcac210b2325ede9e5531349e01285
+          ref: 036e7a41c3b437d37973a541292497adc603835a
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -45,7 +45,7 @@ jobs:
           set -euo pipefail
           umask 077
           [[ "$ISSUE" =~ ^[1-9][0-9]*$ ]]
-          python -B scripts/maintenance_event_receipt.py --job label --pin cde1264b18dcac210b2325ede9e5531349e01285 \
+          python -B scripts/maintenance_event_receipt.py --job label --pin 036e7a41c3b437d37973a541292497adc603835a \
             --output "$RUNNER_TEMP/maintenance-event-label.json"
       - name: Retain bounded label evidence
         if: always()
@@ -73,7 +73,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: cde1264b18dcac210b2325ede9e5531349e01285
+          ref: 036e7a41c3b437d37973a541292497adc603835a
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -88,7 +88,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python -B scripts/maintenance_event_receipt.py --job observe-startup --pin cde1264b18dcac210b2325ede9e5531349e01285 \
+          python -B scripts/maintenance_event_receipt.py --job observe-startup --pin 036e7a41c3b437d37973a541292497adc603835a \
             --output "$RUNNER_TEMP/maintenance-event-observe-startup.json"
       - name: Retain bounded startup observation
         if: always()
@@ -117,7 +117,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: edithatogo/repository-standards
-          ref: cde1264b18dcac210b2325ede9e5531349e01285
+          ref: 036e7a41c3b437d37973a541292497adc603835a
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
@@ -133,7 +133,7 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python -B scripts/maintenance_event_receipt.py --job startup --pin cde1264b18dcac210b2325ede9e5531349e01285 \
+          python -B scripts/maintenance_event_receipt.py --job startup --pin 036e7a41c3b437d37973a541292497adc603835a \
             --output "$RUNNER_TEMP/maintenance-event-startup.json"
       - name: Retain bounded startup retry evidence
         if: always()

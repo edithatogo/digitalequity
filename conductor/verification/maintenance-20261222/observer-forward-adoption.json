@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "status": "received_producer_source_bindings_checked_consumer_receiving_open",
+  "history": {
+    "consumer_revision": "e730c55a7f76bdd30e4b7aef4375a949fe04c0b7",
+    "catalogue_sha256": "0bc174ab3ea4561b64f22acb7e4545b660cd2d90c82c4fb70e71ac215ed979ab",
+    "adoption_path": "conductor/verification/opengrep-adoption-20261220/adoption.json",
+    "adoption_sha256": "43a37c8c470255bfb81ba4e026626e5d590e5f25c6b083b0730f2343da828245",
+    "prior_current_binding_sha256": "58e1d3dacf0c27b75446593d48a91be4e5d61039ea41a09f9f91b381498ce7da",
+    "preserved_infrastructure_receipt_sha256": "66b985f7e508af1568375a5c74d15d660773a7b0eb8bf59a673d0f1c699ef204"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "cde1264b18dcac210b2325ede9e5531349e01285",
+    "revision": "036e7a41c3b437d37973a541292497adc603835a",
+    "tree": "d67f3d20dd622e4767ad07237efaf5e57be4645c",
+    "security_predecessor": "c73d0554edf65c0ef3a56c8c583d83c7c4697ab3",
+    "security_pr": 647,
+    "identity_pr": 650,
+    "received_on_main": true,
+    "receiving_checks": [
+      {
+        "name": "reconcile / reconcile",
+        "id": 157191697063,
+        "conclusion": "success"
+      },
+      {
+        "name": "policy-coverage",
+        "id": 157191482132,
+        "conclusion": "success"
+      },
+      {
+        "name": "recover",
+        "id": 157190235978,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "observe-public-tests",
+        "id": 157190224443,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "reconcile / reconcile",
+        "id": 157190156927,
+        "conclusion": "success"
+      },
+      {
+        "name": "observe",
+        "id": 157190154057,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "snapshot-canary",
+        "id": 157190150774,
+        "conclusion": "success"
+      },
+      {
+        "name": "attest",
+        "id": 157190050679,
+        "conclusion": "success"
+      },
+      {
+        "name": "Analyze (actions)",
+        "id": 157189953907,
+        "conclusion": "success"
+      },
+      {
+        "name": "Analyze (rust)",
+        "id": 157189953835,
+        "conclusion": "success"
+      },
+      {
+        "name": "Analyze (python)",
+        "id": 157189953834,
+        "conclusion": "success"
+      },
+      {
+        "name": "Analyze (javascript-typescript)",
+        "id": 157189953294,
+        "conclusion": "success"
+      },
+      {
+        "name": "dependency-review",
+        "id": 157189951335,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "python / dependency-audit",
+        "id": 157189951100,
+        "conclusion": "skipped"
+      },
+      {
+        "name": "skill-updates",
+        "id": 157189949731,
+        "conclusion": "success"
+      },
+      {
+        "name": "conductor",
+        "id": 157189949549,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (docs)",
+        "id": 157189948943,
+        "conclusion": "success"
+      },
+      {
+        "name": "python / quality",
+        "id": 157189948816,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (latex)",
+        "id": 157189948756,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (typst)",
+        "id": 157189948753,
+        "conclusion": "success"
+      },
+      {
+        "name": "Shared Typst workflow qualification / build",
+        "id": 157189948724,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (data)",
+        "id": 157189948592,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (rust)",
+        "id": 157189948586,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (node)",
+        "id": 157189948544,
+        "conclusion": "success"
+      },
+      {
+        "name": "reconcile / reconcile",
+        "id": 157189948388,
+        "conclusion": "success"
+      },
+      {
+        "name": "Native starter (python)",
+        "id": 157189948374,
+        "conclusion": "success"
+      },
+      {
+        "name": "Shell script warnings",
+        "id": 157189948312,
+        "conclusion": "success"
+      },
+      {
+        "name": "policy-gate",
+        "id": 157189947981,
+        "conclusion": "success"
+      },
+      {
+        "name": "privacy-and-secrets",
+        "id": 157189947935,
+        "conclusion": "success"
+      },
+      {
+        "name": "analysis",
+        "id": 157189947912,
+        "conclusion": "success"
+      },
+      {
+        "name": "community-standards",
+        "id": 157189947637,
+        "conclusion": "success"
+      },
+      {
+        "name": "zizmor",
+        "id": 157189947322,
+        "conclusion": "success"
+      },
+      {
+        "name": "plan",
+        "id": 157189947137,
+        "conclusion": "success"
+      }
+    ],
+    "workflow_identities": {
+      ".github/workflows/contracts.yml": {
+        "id": 454472051,
+        "git_blob": "87a3895270192ebdc2240cc84568aec44d87e68d"
+      },
+      ".github/workflows/outcomes-estimator.yml": {
+        "id": 455072326,
+        "git_blob": "faeeda0a531d6e7b30c79cde29941d00dcaf3ca6"
+      }
+    },
+    "startup_retry_qualified": false,
+    "bound_input_count": 39,
+    "scanner_closure_count": 8,
+    "changed_bindings": [
+      {
+        "group": "bound",
+        "path": "managed-files/maintenance/standards-events.yml.in",
+        "prior": "8766a9c543d2097466d0b7ac61d9ff637842d79e",
+        "current": "42436fe7460ecb08084c740165a2590fd1ee0eff"
+      },
+      {
+        "group": "bound",
+        "path": "managed-files/maintenance/standards-automation.yml.in",
+        "prior": "4d21657cfa37b5bfbd76b378eacf92c649a5a5d2",
+        "current": "a8c09a4e7c2ea1788531b079cc7428c513f2cf92"
+      },
+      {
+        "group": "bound",
+        "path": "profiles/cumulative-maintenance.json",
+        "prior": "8921eb90ef5b4b5b0c2c9ae86ac96600944215ee",
+        "current": "d8659ddc0ae8c143a9f203e83b7d4e0aac021a2a"
+      },
+      {
+        "group": "bound",
+        "path": "scripts/maintenance_profile.py",
+        "prior": "ff55089afb25886e61627e979c4d3ff9b64962b8",
+        "current": "b4ad4f3c6706ade6f5c501359f9b2fa5de8807f5"
+      },
+      {
+        "group": "scanner",
+        "path": "privacy/reviewed-findings.json",
+        "prior": "909c0e9dd5960f5f2c31ec4f5f77bd486021b905",
+        "current": "d5ba7723b427d29f67e9e4f9b30cbb7c72c9c389"
+      }
+    ],
+    "prior_reviewed_findings_count": 311,
+    "current_reviewed_findings_count": 349,
+    "prior_reviewed_findings_preserved": true
+  },
+  "consumer": {
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6,
+      ".github/workflows/operational-acceptance.yml": 1
+    },
+    "prior_sha256": {
+      ".github/repository-standards.json": "640a623dab714c76ba051b831aa060e171dfba8dabe18ec54967ba39475aeed0",
+      ".github/workflows/repository-maintenance.yml": "99c0c9de92c38999e60fc7fd71ba14216a62e17e20bf5a8e39ce6159dd52e0ce",
+      ".github/workflows/standards-automation.yml": "9386418c70fba7ad3e091fed9128ff9c30aa524ce63dac3fbbcaabe689d5484d",
+      ".github/workflows/standards-events.yml": "620467dab0552793b2f81ade6cd5b88c0dfb75dcfed8c5716e737a9a074186dd",
+      ".github/workflows/operational-acceptance.yml": "d807edc0b2535523b9007fd53c4d4632c570acb375973f0c420664234af33ef9"
+    },
+    "candidate_sha256": {
+      ".github/repository-standards.json": "6dccd89610d18d843e7fc44056b0afd922fd8998106bbac3aa6a5b59d6bb2522",
+      ".github/workflows/repository-maintenance.yml": "0a24894670559211b32cec5e85b6c04541946660f3ee5414f7fd567fb155e33c",
+      ".github/workflows/standards-automation.yml": "067686400cd2cd87c10e1926b4e688e21212d5e63621ab853e1611004dedacd9",
+      ".github/workflows/standards-events.yml": "023169dca591b491d568d1f3b7a5faa72e1c0e36369336251c325ce98d8d1524",
+      ".github/workflows/operational-acceptance.yml": "7be16d376c643ffae522edd1b608600e3d81d62b8977b4b57e3698447fcc60d7"
+    },
+    "normalised_workflows_sha256": {
+      ".github/workflows/repository-maintenance.yml": "0e36681e078ebc897ff0c5d6c21a1dfa86f9cb3e066c7fca150cc6ee77a2ea10",
+      ".github/workflows/standards-automation.yml": "8a302741ca346ddd162d3696a58979e1bae771b01629673ee739aa77e4143955",
+      ".github/workflows/standards-events.yml": "a6a217609838e90e7691901b230a3264d9dc097718866a2a19fbcf44fab859d8",
+      ".github/workflows/operational-acceptance.yml": "bc3e3e5c15f75b4917caaaa321e2a81635606d5f02e98c29226f1a1f071a15d7"
+    },
+    "prior_checker_sha256": "fdc7d7384c56f5c8200f8ec315f29265ba1faeedd0335976819b914683e8d582",
+    "candidate_checker_sha256": "569aca296ea9fecfedcbc353f468a666574b0f38a8f549928891ab6d5be0ff62",
+    "prior_declaration_sha256": "19c026571091d440a8e8564d0628506fdaf7c8793ae5c2dfc8dde40e9d3b5bea",
+    "candidate_declaration_sha256": "36b00d42dec28a4a446a0dea56fe8dd8c800129cb36a7b237dcdeb173a7593d3",
+    "render_method": "Exact legacy template and profile substitutions, independently compared with allowed source changes; canonical producer --check required in hosted verification."
+  },
+  "limits": {
+    "consumer_received_on_main": false,
+    "canonical_consumer_checks_passed": false,
+    "full_privacy_accepted": false,
+    "natural_schedule_accepted": false,
+    "native_runtime_qualified": false,
+    "controller_activated": false,
+    "automatic_retry_enabled": false,
+    "scientific_acceptance": false,
+    "authorises_release": false
+  }
+}
