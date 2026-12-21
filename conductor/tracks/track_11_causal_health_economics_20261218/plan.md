@@ -264,3 +264,20 @@ limits. Existing source helpers and estimators are unchanged.
 All nine causal and eight economic scientific gates remain unresolved;
 TRACK-11-PR-2 and TRACK-11-PR-3 stay blocked with no empirical effect, QALY,
 ICER or value-of-information estimate.
+
+## Public-data agent review and outreach close-out — 22 December 2026
+
+- [x] Close out unsent external custodian requests (`emails_sent: 0`). Further
+  work uses public data and independent agent review only unless the user
+  explicitly consents to outreach.
+- [x] Complete two-agent read-only public-data audit (Public Data Scout and
+  Independent Scientific Reviewer), recorded in
+  [public-data-agent-review.json](../../verification/track-11-20261222/public-data-agent-review.json).
+  Across the 17 gates: 5 are passable via public data plus agent review
+  (national clusters, outcome comparability, descriptive estimand, perspective
+  and horizon, discounting), 5 are partial or scenario-only, and 7 remain
+  blocked under public-data-only.
+- [!] Preserve `causal.status=not_estimable`, `economic.status=not_estimable`,
+  and null effect, QALY and ICER outputs. Recommended next public-data step:
+  `PR-2a` (national AIHW HPF76 SA3 suppression audit, IHACPA NEP26
+  scenario-only threshold framing, and agent-reviewed governance freeze).

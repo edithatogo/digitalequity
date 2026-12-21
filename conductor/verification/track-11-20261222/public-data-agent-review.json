@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-11",
+  "review_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "baseline_revision": "91767bf6eb757dab5e0a1f199a5c595f655ebc4f",
+  "issue_reference": "https://github.com/edithatogo/digitalequity/issues/84",
+  "external_outreach_policy": {
+    "closed_unsent": true,
+    "emails_sent": 0,
+    "explicit_user_consent_required": true,
+    "review_mode": "independent_agents_only"
+  },
+  "agent_review": {
+    "discovery_role": "Public Data Scout (read-only)",
+    "review_role": "Independent Scientific Reviewer (fresh context, read-only)",
+    "note": "Web discovery and agent review do not constitute source-byte admission or scientific acceptance of empirical estimates."
+  },
+  "public_sources_checked": [
+    {
+      "id": "AIHW_HPF76_NATIONAL_SA3",
+      "status": "http_200_accessible",
+      "license": "CC BY 4.0",
+      "scope": "National SA3s (~340), PHNs, Remoteness Areas, SEIFA; 2017-18 to 2023-24",
+      "formats": "XLSX and zipped CSV (JS-rendered download links)",
+      "limitations": "Suppression for rounded counts 1-4 or ERP < 300; rates < 20 events or ERP < 2500."
+    },
+    {
+      "id": "IHACPA_NEP26",
+      "status": "http_200_accessible",
+      "license": "Commonwealth public determination",
+      "scope": "2026-27 AUD NEP ($7,418/NWAU) and AR-DRG V12.0 NHCDC cost weights",
+      "limitations": "Average inpatient funding benchmark; not local marginal opportunity cost."
+    },
+    {
+      "id": "AUSTENDER_OCDS_API",
+      "status": "http_200_accessible",
+      "license": "CC BY 3.0 AU",
+      "scope": "Procurement Contract Notices from Jan 2013 onward (no auth)",
+      "limitations": "Procurement contracts only; excludes competitive grant rounds."
+    },
+    {
+      "id": "AIHW_ABDS",
+      "status": "http_200_accessible",
+      "license": "CC BY 4.0",
+      "scope": "Disease/injury disability weights (YLD/DALY)",
+      "limitations": "Not preference-based EQ-5D-5L QALY utility weights."
+    },
+    {
+      "id": "PBAC_S3A1_AND_QLD_PAF",
+      "status": "public_guidance",
+      "scope": "PBAC 5% real (health primary); QLD Treasury PAF 7% real (infrastructure sensitivity)",
+      "limitations": "Policy reference rates; requires protocol freeze with cross-rate sensitivity."
+    },
+    {
+      "id": "INFRA_MBSP_LAYER_NATIONAL",
+      "status": "http_403_automated_fetch",
+      "limitations": "Not bypassed; national count and Completion_Date null rate unverified via automated fetch."
+    },
+    {
+      "id": "GRANTCONNECT",
+      "status": "http_403_automated_fetch",
+      "license": "CC BY 3.0 AU",
+      "limitations": "Not bypassed; Commonwealth grants only, excludes carrier and state co-funding."
+    },
+    {
+      "id": "ACMA_RRL_BULK",
+      "status": "spa_download_route",
+      "limitations": "Bulk spectra_rrl.zip behind #/data-download; regulatory dates do not prove commercial switch-on."
+    },
+    {
+      "id": "OPENCELLID",
+      "status": "http_200_limited_window",
+      "license": "CC BY-SA 4.0",
+      "limitations": "Rolling 18-month bulk CSV window; sparse in remote SA3s; late bound only."
+    },
+    {
+      "id": "BEACONDB",
+      "status": "http_200_unsuitable",
+      "license": "CC0 intended",
+      "limitations": "Obfuscated; no historical created timestamp export."
+    },
+    {
+      "id": "NORMAN_2023_EQ5D5L",
+      "status": "registration_required",
+      "limitations": "EuroQol non-commercial registration required; redistribution prohibited; needs individual profiles."
+    }
+  ],
+  "gate_summary": {
+    "passable_public_plus_agent": 5,
+    "partial_scenario_only": 5,
+    "blocked_public_only": 7,
+    "total": 17,
+    "passable_gates": [
+      "independent_clusters",
+      "outcome_comparability",
+      "reviewed_estimand",
+      "perspective_and_horizon",
+      "discounting"
+    ],
+    "partial_gates": [
+      "comparison_support",
+      "pre_intervention_outcomes",
+      "unit_costs_and_price_year",
+      "joint_uncertainty",
+      "reviewed_economic_protocol"
+    ],
+    "blocked_gates": [
+      "operational_timing",
+      "positivity",
+      "spillovers_and_reversals",
+      "reviewed_design",
+      "identified_effects",
+      "resource_quantities",
+      "outcome_utility_mapping"
+    ]
+  },
+  "scientific_status": {
+    "causal": "not_estimable",
+    "economic": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "incremental_cost": null,
+    "qaly_gain": null,
+    "icer": null,
+    "blocked_slices": [
+      "TRACK-11-PR-2",
+      "TRACK-11-PR-3"
+    ]
+  },
+  "recommended_next_increment": {
+    "id": "TRACK-11-PR-2a",
+    "scope": "National HPF76 SA3 suppression/feasibility audit, NEP26 scenario-only threshold framing, and agent-reviewed freeze of governance gates (reviewed_estimand, perspective_and_horizon, discounting) while preserving empirical causal/ICER holds."
+  }
+}

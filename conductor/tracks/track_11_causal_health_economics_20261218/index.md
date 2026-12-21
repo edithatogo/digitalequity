@@ -22,6 +22,7 @@
 - [Health economic protocol and decision tree](../../../docs/track-11-health-economic-protocol.md)
 - [Current readiness input](../../protocols/track-11-study-readiness-20261220.json)
 - [21 December protected receiving receipt](../../verification/track-11-20261221/receiving-main.json)
+- [22 December public-data agent review](../../verification/track-11-20261222/public-data-agent-review.json)
 
 Both empirical studies remain on scientific hold. Technical preparation review
 does not close the nine causal or eight economic evidence requirements.
