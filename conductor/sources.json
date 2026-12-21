@@ -4888,6 +4888,78 @@
           "authorises_release": false
         }
       ]
+    },
+    {
+      "id": "CCI_OTA_SRSRAN",
+      "title": "CCI 5G srsRAN controlled indoor radio measurements",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/tree/3d9a7854ab1c161081b4a19e3b50072df3179cd0",
+      "access": "Seven original source files and complete published Git tree acquired; raw measurement bytes remain outside Git.",
+      "license": "Repository GPL-3.0; dataset-specific licence applicability and redistribution scope unqualified.",
+      "cadence": "Pinned source Git revision; original collection timestamps unverified.",
+      "spatial_unit": "Controlled indoor testbed; no independently confirmed FNQ geography or paired outside support.",
+      "limitations": "Byte-identical logs under conflicting scenario labels; feet/metres contradiction; no verified RTT, precise counters, outside measurements, independent holdouts or dataset-specific redistribution rights.",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "Qualify original file and tree identities, RSSI worksheet and bounded iperf traces without model fitting.",
+      "availability_status": "acquired_measurements_held",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Screen original 5G trial identity, time and rights before considering independent calibration.",
+          "limitations": "Unresolved units, physical context, paired outside reference, device independence and holdout.",
+          "evidence_sha256": {
+            "verification/track-13-20261220/cci-source-lock.json": "acca4ddf2489d5890c9e66837d79e1ed7c01a44586d167e5800dffca1a5dd493",
+            "verification/track-13-20261220/cci-qualification.json": "e6853e51ac242b21eb450e56392403261c1cd3070ce53c7827f45fff728ee534",
+            "verification/track-13-20261220/review.md": "c40658797ce4b560fb16a60a3dfd9ddf62ed309d9e199033df96b3135192e6df"
+          },
+          "authorises_release": false
+        }
+      ]
+    },
+    {
+      "id": "UCI_GOTRACK_354",
+      "title": "UCI GoTrack original GPS trajectory observations",
+      "url": "https://archive.ics.uci.edu/dataset/354/gps+trajectories",
+      "access": "Original ZIP/RAR source and two CSV members acquired and retained outside Git.",
+      "license": "UCI catalogue CC BY 4.0; separate research governance and any broader participant permission review remain outstanding.",
+      "cadence": "Source collection September 2014–January 2016; pinned DOI 10.24432/C54S5Z.",
+      "spatial_unit": "Aracaju, Brazil, point-location fixes; journey origins/ends and positional accuracy not established.",
+      "limitations": "Documented time units contradict numerical summaries; repeated and overlapping journeys, unqualified departure/arrival endpoints and no compatible FNQ routing support.",
+      "reviewed_date": "2026-12-20",
+      "verification_scope": "Original archive, source timestamps, duplicate-content and independence screening only, no real-source model fit.",
+      "availability_status": "acquired_measurements_held",
+      "track_ids": [
+        "TRACK-13"
+      ],
+      "continuation_updates": [
+        {
+          "reviewed_date": "2026-12-20",
+          "track_ids": [
+            "TRACK-13"
+          ],
+          "slices": [
+            "TRACK-13-PR-2",
+            "TRACK-13-PR-3"
+          ],
+          "use": "Qualify original trajectories and dependence without unit repair, identifying device disclosure or FNQ model validation.",
+          "limitations": "Source units, independence, geodetic accuracy, journey endpoints and spatial/temporal holdout unresolved.",
+          "evidence_sha256": {
+            "verification/track-13-20261220/gotrack-source-admission.json": "e504cdef7fb1788bb33439b3013cd1e879a1775364fe36784459ac699e32f305",
+            "verification/track-13-20261220/gotrack-qualification.json": "5c3f039112a10ca98f707c5d8971f89be17d2df28700e98e42126564cea6616f",
+            "verification/track-13-20261220/review.md": "c40658797ce4b560fb16a60a3dfd9ddf62ed309d9e199033df96b3135192e6df"
+          },
+          "authorises_release": false
+        }
+      ]
     }
   ],
   "analytical_assets_acquired_definition": "Historical Track 00/01 direct input-file count only, retained for continuity; not a current cumulative original-download count. Seven ABS/MMM files, five bounded ACCC/RRL/MBSP files, one bounded OSM extract and one complete Ookla mobile-quarter object; excludes profiles, terms, metadata, synthetic fixtures and quarantined inputs.",

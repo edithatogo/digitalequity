@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "description": "Empirical indoor, connectivity and travel calibration",
   "repositories": [
     "."
@@ -35,7 +35,9 @@
     "QLD_SEGMENT_STUDY",
     "UNSW_NATURALISTIC_DRIVING",
     "TRANSLINK_CNS_PRODUCTS",
-    "UMLAUT_MOBILE_AU_2026"
+    "UMLAUT_MOBILE_AU_2026",
+    "CCI_OTA_SRSRAN",
+    "UCI_GOTRACK_354"
   ],
   "follow_on_ids": [
     "T05-F01",
@@ -45,7 +47,7 @@
     "T03: denser/adaptive route sampling"
   ],
   "planned_pr_count": 3,
-  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
   "acceptance_criteria": [
     "Building structure is never substituted for measured materials or entry loss.",
     "Crowdsourced tile means are not independent devices or population prevalence.",
@@ -63,7 +65,9 @@
     "Verify permission and source-specific eligibility before admitting any public measurement packet.",
     "Obtain eligible same-episode indoor/outdoor pairs or instrumented reference trips. Neither heavy-vehicle speed aggregates nor household diaries qualify. The two Brisbane series repeat all 216 overlapping peak times. The Kuranda report describes measurement and simulation without a holdout of independent trips.",
     "Replace the fictional exercise with eligible reference data before fitting. Freeze a real baseline, training plan and independent spatial and temporal holdouts. Assess residuals, cluster support, uncertainty and leakage without reusing outcomes for tuning.",
-    "Obtain independent journey and device keys. Keep the conflicting interval, repeated vehicles, duplicate deposits and threshold scenarios out of independent validation."
+    "Obtain independent journey and device keys. Keep the conflicting interval, repeated vehicles, duplicate deposits and threshold scenarios out of independent validation.",
+    "Reconcile source-specific rights, conflicting CCI contexts and units, and GoTrack time units/reference endpoints before considering their acquired observations for analytical admission. Neither source provides a qualified current-model holdout.",
+    "Receive the reviewed 20 December source-qualification contribution through the existing integrator, register the two test files in the shared continuation inventory and complete composed-tree receiving verification. Keep the track blocked pending actual empirical calibration and validation."
   ],
   "verification_directory": "verification/continuation-20261218/calibration/",
   "supplementary_evidence": "verification/track-13-20261219/",
@@ -73,5 +77,7 @@
     "verification/track-13-20261219/desrail/verification.json",
     "verification/track-13-20261219/journeys/verification.json",
     "verification/track-13-20261219/priority-links/verification.json"
-  ]
+  ],
+  "measurement_qualification": "verification/track-13-20261220/README.md",
+  "measurement_review": "verification/track-13-20261220/review.md"
 }

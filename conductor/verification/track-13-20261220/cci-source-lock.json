@@ -1,0 +1,71 @@
+{
+  "repository": "CCI-NextG-Testbed/OTA_dataset_5G_srsRAN",
+  "revision": "3d9a7854ab1c161081b4a19e3b50072df3179cd0",
+  "materialization_runtime": "3.15.1",
+  "materialization": "Exact connector text encoded UTF-8; original Git blob identity verified, CRLF preserved.",
+  "files": [
+    {
+      "name": "cci_usrp_rssi_data_organized.csv",
+      "bytes": 6285,
+      "git_sha": "e0d2a853420ef5961a84eae71b7d5cb346139452",
+      "sha256": "9f5fea70ee5516163ef57979e283509d11ac68360947ac79fcf2edfb45c3a8d3",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/usrp_rssi_data_organized.csv",
+      "source_path": "usrp_rssi_data_organized.csv"
+    },
+    {
+      "name": "cci_README.md",
+      "bytes": 8237,
+      "git_sha": "48af7e1ee844a81eb083048b16b11dfed0244ce9",
+      "sha256": "0f541c840b30c6829ec7110940a6e57edc81f3053e92a19021633279024540e1",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/README.md",
+      "source_path": "README.md"
+    },
+    {
+      "name": "cci_LICENSE",
+      "bytes": 35149,
+      "git_sha": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/LICENSE",
+      "source_path": "LICENSE"
+    },
+    {
+      "name": "cci_B210_1_1_20ft_DL.csv",
+      "bytes": 3610,
+      "git_sha": "e018abb0d02fdbcf5af269f4d6113bfbb67a3a67",
+      "sha256": "cf57e2b5ca6413d6ec28af3ab5feeff31d88446070c7b1cd4880114b23728ecb",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/B210/DL/S1/B210_1_1_20ft_DL.csv",
+      "source_path": "B210/DL/S1/B210_1_1_20ft_DL.csv"
+    },
+    {
+      "name": "cci_B210_1_1_20ft_UL.csv",
+      "bytes": 6374,
+      "git_sha": "2a46866a7cf7b8432b26f74ba4eab003c97d7ca9",
+      "sha256": "db97ed23e44a478a76170bb61cced01fe047c212552ee082f7fb6b2a005fd44d",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/B210/UL/S1/B210_1_1_20ft_UL.csv",
+      "source_path": "B210/UL/S1/B210_1_1_20ft_UL.csv"
+    },
+    {
+      "name": "cci_B210_1_2_20ft_UL.csv",
+      "bytes": 6381,
+      "git_sha": "beca49b475a984a0b138e795155e2efba7eaa937",
+      "sha256": "20261b84810a1620af6ce3eb96d6acfb9d8032d148ebfdee74ab468e8f04b09e",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/B210/UL/S1/B210_1_2_20ft_UL.csv",
+      "source_path": "B210/UL/S1/B210_1_2_20ft_UL.csv"
+    },
+    {
+      "name": "cci_N310_4_3_60ft_UL.csv",
+      "bytes": 6381,
+      "git_sha": "beca49b475a984a0b138e795155e2efba7eaa937",
+      "sha256": "20261b84810a1620af6ce3eb96d6acfb9d8032d148ebfdee74ab468e8f04b09e",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/N310/UL/S4/n310_4_3_60ft_UL.csv",
+      "source_path": "N310/UL/S4/n310_4_3_60ft_UL.csv"
+    }
+  ],
+  "tree": {
+    "name": "cci_tree.json",
+    "bytes": 103432,
+    "sha256": "1cd4abec38399b621196101604b96116de91ae132409c46c34ca5635560771aa",
+    "url": "https://api.github.com/repos/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/git/trees/3d9a7854ab1c161081b4a19e3b50072df3179cd0?recursive=1",
+    "scope": "Complete original connector response content; not a separately inferred file listing"
+  }
+}
