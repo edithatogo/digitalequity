@@ -1,8 +1,7 @@
 # Australian digital health equity
 
 A reproducible, offline research toolkit for examining digital connectivity,
-disadvantage and access to healthcare across Australia, beginning with Far North
-Queensland.
+disadvantage and access to healthcare across Australia.
 
 [![Contracts](https://github.com/edithatogo/digitalequity/actions/workflows/contracts.yml/badge.svg?branch=main)](https://github.com/edithatogo/digitalequity/actions/workflows/contracts.yml)
 [![Outcome estimator](https://github.com/edithatogo/digitalequity/actions/workflows/outcomes-estimator.yml/badge.svg?branch=main)](https://github.com/edithatogo/digitalequity/actions/workflows/outcomes-estimator.yml)
@@ -14,18 +13,15 @@ Queensland.
 
 ## Findings, scope and evidence status
 
-The published **Far North SA3 (ASGS 2021 code 31501)** potentially
-preventable hospitalisation (PPH) rate is **5,781 per 100,000** in 2023–24,
-compared with **2,617 nationally**. In 2024–25, its GP attendance rate is **355.36 per 100 people**,
-compared with **614.81 nationally**. Cairns North's PPH rate is below the
-national benchmark. These are **descriptive comparisons**, with different
-source years and rate standardisation; they do not show that connectivity
-caused any healthcare outcome.
+The published national potentially preventable hospitalisation (PPH) rate
+is **2,617 per 100,000** in 2023–24, and the national GP attendance rate is
+**614.81 per 100 people** in 2024–25. These are descriptive benchmarks from
+different source years and rate standardisation; they do not establish a
+causal relationship between connectivity and healthcare outcomes.
 
-The initial FNQ region comprises six ASGS2021 SA3s, **not** the Cairns and
-Hinterland HHS boundary. The national health description spans 340 published
-SA3s. Its unreconciled **52,913-person** difference between area-summed and
-published national populations is retained, not silently corrected. Source
+The national health description spans 340 published SA3s. Its unreconciled
+**52,913-person** difference between area-summed and published national
+populations is retained, not silently corrected. Source
 support, suppression, denominator and geography vintage remain attached to
 results. See [health description](docs/health-descriptive.md),
 [digital inclusion](docs/track-07-digital-inclusion.md) and
