@@ -1,0 +1,28 @@
+{
+  "observations": [
+    {
+      "artifact_id": 17360476842,
+      "head_sha": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "lcov_sha256": "62a331e86947ca9466139d077b484fd2ade3be3c4c8101460bd160c674c66811",
+      "run_id": 50600769877,
+      "zip": "rust-lcov-50600769877-1.zip",
+      "zip_sha256": "beb704edfa2cdce5f703b673bc5a6b02aba4cf268f4e4fd9d7a0d16f6441b3b4"
+    },
+    {
+      "artifact_id": 17440744488,
+      "head_sha": "9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee",
+      "lcov_sha256": "62a331e86947ca9466139d077b484fd2ade3be3c4c8101460bd160c674c66811",
+      "run_id": 50810578693,
+      "zip": "rust-lcov-50810578693-1.zip",
+      "zip_sha256": "c7bd483e79bed242fe7b5e92aee58e74e53f2729141fc693419022d03e27a082"
+    },
+    {
+      "artifact_id": 17443946714,
+      "head_sha": "8489ff38f9ad4c7e3076c9825372b54837d39bbd",
+      "lcov_sha256": "62a331e86947ca9466139d077b484fd2ade3be3c4c8101460bd160c674c66811",
+      "run_id": 50815165836,
+      "zip": "rust-lcov-50815165836-1.zip",
+      "zip_sha256": "d39551475fe422920661a4343350fb546fbd8b153da7feb0bee990d5ee4df073"
+    }
+  ]
+}

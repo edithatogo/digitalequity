@@ -1056,7 +1056,26 @@ class PublicReceiptTests(unittest.TestCase):
             "fixtures/indoor/native-qualification-job.json",
             "fixtures/indoor/native-qualification-protocol.json",
         })
-        self.check_current_files(BASE.parent, record["current_source_sha256"])
+        # The infrastructure source-binding receipt records its original source edition.
+        # The later Track 12 extension changes only these two live files; bind both
+        # historical inputs to actual Git ancestry and the new bytes to the forward receipt.
+        evolved = {"tools/verify.py", "tests/test_continuation_registry.py"}
+        self.assertTrue(evolved.issubset(record["current_source_sha256"]))
+        self.check_current_files(BASE.parent, {
+            name: digest for name, digest in record["current_source_sha256"].items()
+            if name not in evolved
+        })
+        forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
+        self.assertTrue(evolved.issubset(forward["current_source_sha256"]))
+        self.check_current_files(BASE.parent, {
+            name: forward["current_source_sha256"][name] for name in evolved
+        })
+        for name in sorted(evolved):
+            original = read_historical_source(
+                BASE.parent, name, record["current_source_sha256"][name],
+                revision="878a32d998321336619497d9bdc2b24b3b7db093")
+            self.assertEqual(hashlib.sha256(original).hexdigest(),
+                             record["current_source_sha256"][name])
         self.assertEqual(record["added_checks"], [
             "contracts/test_medallion_python", "contracts/python-medallion-cli",
             "automation/test_operational_acceptance", "automation/test_native_suite",
@@ -1823,7 +1842,11 @@ class PublicReceiptTests(unittest.TestCase):
         track13 = b'    "test_cci_measurements.py", "test_gotrack_measurements.py",\n'
         self.assertEqual(current_driver.count(track13), 1)
         self.assertEqual(current_driver.count(added), 1)
-        self.assertEqual(current_driver.replace(track13, b"", 1).replace(added, b"", 1),
+        track12_new = b'    "test_jasper_restoration.py", "test_outage_validation.py", "test_jasper_support.py", "test_jasper_service_windows.py",\n'
+        track12_prior = b'    "test_jasper_restoration.py", "test_jasper_support.py", "test_jasper_service_windows.py",\n'
+        self.assertEqual(current_driver.count(track12_new), 1)
+        self.assertEqual(current_driver.replace(track12_new, track12_prior, 1)
+                         .replace(track13, b"", 1).replace(added, b"", 1),
                          receiving_driver)
         policy = json.loads((BASE.parent / ".github/operational-acceptance.json").read_bytes())
         self.assertEqual([row["id"] for row in policy["scheduled_workflows"]], [458930804, 458993732])

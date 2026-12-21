@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-20",
+  "scope": "Wujal Wujal healthcare displacement and temporary service in the TCHHS 2023-24 report. No continuous outage or first-service estimate.",
+  "sources": [
+    {
+      "id": "tchhs",
+      "path": "tchhs-annual-report-2023-24.pdf",
+      "url": "https://www.publications.qld.gov.au/dataset/0ec4720e-1db9-4429-b8a3-6efa7be38b95/resource/730531f2-f255-4920-888b-b738104df2c8/download/tchhs-annual-report-2023-24.pdf",
+      "sha256": "18c350ba53a34fbea9577e3554cc5bad75a1d9f66ccf4fa94afa4073a3333a39",
+      "bytes": 1638050,
+      "captured_utc": "2026-12-20T11:34:16.100577+00:00",
+      "attribution": "The State of Queensland (Torres and Cape Hospital and Health Service), Annual Report 2023-2024.",
+      "reference_period": "2023-24 financial year ending 30 June 2024; referenced QBuild report dated 22 February 2024 is not an admitted source.",
+      "native_support": "Named Wujal Wujal clinical service, original building and temporary replacement. No geolocated asset crosswalk, scheduled capacity or patient cohort.",
+      "rights": {
+        "license": "CC BY 4.0 International, declared on PDF page 2. Preserve attribution; no images or third-party materials selected.",
+        "terms_source_id": "tchhs",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    },
+    {
+      "id": "catalogue",
+      "path": "tchhs-resource.html",
+      "url": "https://www.publications.qld.gov.au/dataset/torres-cape-hhs-annual-reports/resource/730531f2-f255-4920-888b-b738104df2c8",
+      "sha256": "f4f7774c4ecc0c1be8d344e12efcf70f532b22a742b9c3e8563ece19c4ec25f9",
+      "bytes": 25337,
+      "captured_utc": "2026-12-20T11:34:16.101425+00:00",
+      "attribution": "Queensland Government Publications Portal",
+      "reference_period": "Catalogue entry for TCHHS Annual Report 2023-2024, captured 20 December 2026.",
+      "native_support": "Publication provenance and corroborating licence metadata only; not a second event observation.",
+      "rights": {
+        "license": "Public catalogue metadata for source and rights verification; the annual report has its own CC BY 4.0 declaration.",
+        "terms_source_id": "tchhs",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "pages": {
+    "rights": 2,
+    "service": 10,
+    "delivery": 54,
+    "asset": 77
+  },
+  "page_numbering": "One-based physical PDF pages.",
+  "exclusions": [
+    "Cook Shire consultant review remains private reference-only pending report-specific rights; its 19 April 2024 statement is not admitted to analytical bounds.",
+    "QBuild report referenced by the annual report has not been acquired.",
+    "IGEM final PDF was readable on the web but native retrieval returned HTML; not admitted.",
+    "Forecasts, ceremony dates, current directories and current population counts are not source inputs."
+  ]
+}

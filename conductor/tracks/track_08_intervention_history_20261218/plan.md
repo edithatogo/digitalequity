@@ -304,3 +304,23 @@ metadata, guidance and bounded source-review receipts.
 See the [follow-through receipt](../../verification/track-08-20261220/evidence-followthrough/README.md).
 The track remains in progress. Deliver this contribution to the existing
 integrator without merging, archiving or sending the information requests.
+
+## Original FNQROC spatial attachment intake — 21 December 2026
+
+- [x] Recover the exact author-linked `FNQROC_MobileCoverage_Final.kmz`; retain
+  original bytes and HTTP receipt outside Git. Map and report denominators
+  remain distinct, with no implicit test-to-site assignments.
+- [x] Implement a narrowly scoped offline exact-edition replay verifier and
+  synthetic refusals using the existing file-edition helper, with author tests
+  and original-source execution. Wire tests through the existing explicit
+  continuation suite without modifying shared Track 15 infrastructure.
+- [!] Independent source and software review, hosted Python 3.15.1 execution,
+  original author crosswalks and attachment-specific rights are outstanding.
+- [!] Validate all 13 remaining identities and five first-service conflicts
+  with dated asset-specific evidence. Missing outage timezones, denominator,
+  service/network links and analytical rights still block PR-3 acceptance.
+
+Evidence: [source intake and qualification receipts](../../verification/track-08-20261221/README.md).
+Revert the new code/documentation commit if required while preserving all prior
+immutable source receipts. The incumbent integrator retains shared metadata
+and merge ownership; the track remains `in_progress`.

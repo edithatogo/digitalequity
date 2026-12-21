@@ -202,3 +202,50 @@ retrieval returned 403.
   PR-3 requires matched transport and population exposure.
 
 [Verification files](./index.md#evidence-follow-up)
+
+
+## Healthcare recovery evidence — 20 December 2026
+
+- [x] Acquire the exact TCHHS 2023–24 report and verify its source-specific
+  licence. Separate the damaged original asset, temporary care delivery,
+  financial-year support and the unanchored 60-day programme claim.
+- [x] Investigate primary alternatives. Retain Cook's earlier operational
+  observation as reference-only; preserve forecast, ceremony and directory
+  identity limitations. Prepare narrowly specified custodian requests.
+- [x] Extend the existing restoration tool and test file with a bounded
+  healthcare mode. Pass 16 regression and two native source checks, plus the
+  offline CLI, under Python 3.15.1. Independently reproduce identical output;
+  fix unknown source timezone and repeated-read verification findings.
+- [~] Receive the reviewed supplement through the existing integrator after
+  applicable hosted checks. This is source qualification, not PR-2/PR-3 acceptance.
+- [!] PR-2 still lacks matched provider/site episodes, continuous incident
+  coverage, geolocated road segments and first/unrestricted restoration.
+- [!] PR-3 still lacks time-specific population, healthcare capability and
+  travel support. Independent empirical validation and resilience estimates
+  remain unavailable.
+
+See the [source reconciliation and requests](../../verification/track-12-20261220/README.md)
+and [actual verification state](../../verification/track-12-20261220/qualification.json).
+The new evidence does not change archived receipts or the native conditional
+model. Shared Conductor metadata and maintenance paths remain with the existing
+integrator; this contribution updates Track 12 local records only.
+
+## Asset-disposition follow-through — 21 December 2026
+
+- [x] Acquire and locally qualify the original TCHHS 2024–25 annual report as a separate edition.
+  Preserve the reported Council notice, rebuilding restriction, accounting
+  write-off and helipad use as different observations. Do not infer a clinical
+  restoration date, cadastral match or outage duration.
+- [x] Extend the existing offline restoration tool with a bounded asset mode.
+  Pass 20 unit tests, two native asset tests and the two prior healthcare tests
+  under Python 3.15.1. The prior healthcare CLI output is byte-identical.
+  Two software readers agree on 11 source anchors; this is not peer review.
+- [!] Obtain independent review and reproduction of this local increment
+  through the incumbent reviewer/integrator. It has no receiving commit or
+  hosted CI result. See the [qualification](../../verification/track-12-20261221/qualification.json).
+- [!] Preserve PR #72 at its incumbent candidate while the registry owner
+  diagnoses the binding failure. Historical registry and source-binding
+  receipts are outside this contribution's write scope. The existing CodeQL
+  finding and receiving checks also retain their own unresolved gates.
+- [!] Keep PR-2/PR-3 and regional resilience acceptance blocked. A later asset
+  disposition is not a matched clinical, telecom, population or road history.

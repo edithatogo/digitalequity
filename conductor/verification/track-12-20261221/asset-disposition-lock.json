@@ -1,0 +1,39 @@
+{
+  "schema_version": "1.0.0",
+  "access_date": "2026-12-21",
+  "scope": "Separate TCHHS 2024-25 edition: reported original-site disposition and helipad exception; no clinical restoration or resolved spatial match.",
+  "sources": [
+    {
+      "id": "tchhs2025",
+      "path": "tchhs-annual-report-2024-25.pdf",
+      "url": "https://www.publications.qld.gov.au/ckan-publications-attachments-prod/resources/57a9b2e4-f325-44a8-a594-64f463197859/tchhs-annual-report-2024-25.pdf?ETag=a69ddebf4ed64fcd4e232cec7e9ff93a",
+      "sha256": "9e5a81e0330b9308bd6a1451995f50f4e32f2ff4fc1267a489b4e1a78b238074",
+      "bytes": 1809998,
+      "captured_utc": "2026-12-21T04:57:11.308033+00:00",
+      "attribution": "The State of Queensland (Torres and Cape Hospital and Health Service), Annual Report 2024-2025.",
+      "reference_period": "Financial year ending 30 June 2025; submission letter dated 2 September 2025; reported Council advice 16 May 2025 is not the legal effective date.",
+      "native_support": "Named Wujal Wujal PHCC and housing site, nine reported damaged built assets, and a separately described helipad. No resolved cadastral identity, individual asset inventory or continuous clinical capability.",
+      "rights": {
+        "license": "CC BY 4.0 International, declared on physical PDF page 2. Preserve attribution; no images or third-party material selected.",
+        "terms_source_id": "tchhs2025",
+        "local_research_use": "permitted",
+        "redistribution": "not_assessed"
+      }
+    }
+  ],
+  "pages": {
+    "rights": 2,
+    "submission": 4,
+    "period": 50,
+    "asset": 73
+  },
+  "page_numbering": "One-based physical PDF pages. Asset statement is Note 13 on page 73.",
+  "passages_sha256": "7698b645feb9e199b20532fa510313f2a7b8fc398ec412c21471a220ded7d4f2",
+  "exclusions": [
+    "The original Council notice, zoning instrument and exact legal effective date were not acquired.",
+    "SP263792 is retained as printed; no cadastral lot, feature, asset or geometry is inferred.",
+    "Nine damaged built assets does not mean nine clinics or nine independently observed outages.",
+    "Accounting write-off and the undated helipad statement do not date clinical or telecommunications restoration.",
+    "The 2023-24 source lock and earlier qualification remain separate immutable editions."
+  ]
+}
