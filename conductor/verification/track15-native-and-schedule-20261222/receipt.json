@@ -1,0 +1,185 @@
+{
+  "schema_version": 1,
+  "kind": "bounded_track15_evidence_reconciliation",
+  "observed_date_brisbane": "2026-12-22",
+  "repository": "edithatogo/digitalequity",
+  "scope": "Read-only independent verification of previously executed synthetic native qualification and first natural maintenance events. Does not promote scientific, publication, current-binary or controller acceptance.",
+  "native": {
+    "run_id": 50601351417,
+    "event": "workflow_dispatch",
+    "attempt": 1,
+    "tested_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "tested_tree": "a0ad1fa8ebb8ced5ca88ef39a59e4b39e255b20a",
+    "receiving_pr": 67,
+    "receiving_commit": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+    "receiving_tree_match": {
+      "method": "Compared complete nontruncated GitHub recursive tree blob and gitlink path/identity maps; zero differences.",
+      "passed": true
+    },
+    "observed_main": "f30d9fe38baeaaf44245898152183e250381b704",
+    "observed_main_matches_tested_tree": false,
+    "observed_main_native_related_changes": [
+      "tests/native_audit_vintages.py",
+      "tools/verify.py"
+    ],
+    "qualification_scope": "Linux x86_64 synthetic execution only; current receiving revision needs separately bound evidence.",
+    "binary": {
+      "artifact_id": 17357332758,
+      "zip_sha256": "2a7cb09452c51d1b2a0eac5b4af2565acd03f10025b4d2772771b423398ef61e",
+      "dhe_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "runtime_sha256": "f30e2f4ee826bacb0214d770a0b77d55fb5f305c32cf5cf1eae1e55071520ddc"
+    },
+    "build": {
+      "artifact_id": 17357526617,
+      "zip_sha256": "c299a5809ab8483029d9326bc755fdbda47d20e511a85d94760e5e008f3470c9",
+      "checks_passed": 28,
+      "artifact_hashes_verified": 31
+    },
+    "profiles": [
+      {
+        "profile": "routing",
+        "artifact_id": 17360676437,
+        "zip_sha256": "303421f65120f2048bb4d5ee026fc7256abc37e1cbe905aa11aa894726b0c2f0",
+        "files_verified": 9,
+        "required_files_verified": 9,
+        "producer_steps": 1,
+        "medallion_checks": null,
+        "synthetic_source_count": null,
+        "synthetic_run_count": null
+      },
+      {
+        "profile": "care",
+        "artifact_id": 17362002214,
+        "zip_sha256": "5088c9ef1ac14fc643a8fb97806e8da0449ec848d2847cab4d62d611e48ddc97",
+        "files_verified": 25,
+        "required_files_verified": 25,
+        "producer_steps": 5,
+        "medallion_checks": 7,
+        "synthetic_source_count": 12,
+        "synthetic_run_count": 13
+      },
+      {
+        "profile": "connectivity",
+        "artifact_id": 17359864352,
+        "zip_sha256": "dba6889e6435f0fb8556a156e3e81f88f5c1a983102c9b4274947b85bed660e0",
+        "files_verified": 17,
+        "required_files_verified": 17,
+        "producer_steps": 3,
+        "medallion_checks": 8,
+        "synthetic_source_count": 4,
+        "synthetic_run_count": 6
+      },
+      {
+        "profile": "corridor",
+        "artifact_id": 17362167220,
+        "zip_sha256": "4ef8d9150bba159df5076701ac4cfefec4ac32c167e3be90eb105f6059f2ef95",
+        "files_verified": 21,
+        "required_files_verified": 21,
+        "producer_steps": 4,
+        "medallion_checks": 7,
+        "synthetic_source_count": 10,
+        "synthetic_run_count": 5
+      },
+      {
+        "profile": "disaster",
+        "artifact_id": 17362963353,
+        "zip_sha256": "d8443c093d3cbde6380021ea9a707de7177e4dd10b9d16770fc06facbd6f64ff",
+        "files_verified": 21,
+        "required_files_verified": 21,
+        "producer_steps": 4,
+        "medallion_checks": 7,
+        "synthetic_source_count": 10,
+        "synthetic_run_count": 8
+      },
+      {
+        "profile": "indoor",
+        "artifact_id": 17363266791,
+        "zip_sha256": "d27e6caabfbc41948917323aa63956a0c0a7c2ec797ecc550a68c59e4c8d424d",
+        "files_verified": 25,
+        "required_files_verified": 25,
+        "producer_steps": 5,
+        "medallion_checks": 7,
+        "synthetic_source_count": 5,
+        "synthetic_run_count": 5
+      },
+      {
+        "profile": "outcomes",
+        "artifact_id": 17362764184,
+        "zip_sha256": "8da46660d6c7f12c6953bc08b976565b4e4850d18f56ce96a0fdd5403636778f",
+        "files_verified": 21,
+        "required_files_verified": 21,
+        "producer_steps": 4,
+        "medallion_checks": 7,
+        "synthetic_source_count": 3,
+        "synthetic_run_count": 3
+      }
+    ],
+    "summary": {
+      "profiles_passed": 7,
+      "required_evidence_files_verified": 139,
+      "producer_steps_passed": 26,
+      "medallion_checks_passed": 43,
+      "previous_incomplete_routing_artifact_id": 17354910908,
+      "previous_incomplete_routing_artifact_remains_incomplete": true,
+      "platform_boundaries_observed": "macOS and Windows refusal jobs passed; no native execution qualification inferred."
+    },
+    "verification": "Recomputed original ZIP SHA-256 against GitHub artifact metadata; rejected duplicate member names; verified complete inventories and every member hash and byte count; matched qualification and retained receipt bytes, compiled commit, binary and runtime hashes, successful upstream and producer statuses, all medallion check results, and false source acquisition, scientific admission and publication flags. Recomputed executable hash without executing it. No raw artifacts or path-bearing logs copied into Git."
+  },
+  "operational": {
+    "ruleset": {
+      "id": 30015852,
+      "readback_commit": "f30d9fe38baeaaf44245898152183e250381b704",
+      "active": true,
+      "main_protected": true,
+      "bypass_actors": [],
+      "required_contexts": 11,
+      "strict_current_base": true,
+      "review_thread_resolution": true
+    },
+    "observer": {
+      "run_id": 50700554821,
+      "artifact_id": 17396018289,
+      "zip_sha256": "9b28949f7a0387a7cb5abf08af9d48a733c3fb50b6302d15184f403f2ef6327f",
+      "collection_status": "completed",
+      "acceptance_status": "hold",
+      "historical_ruleset_reason": "bypass_configuration_unobservable",
+      "note": "Separate later readback observed an empty bypass list; original observer receipt stays unchanged."
+    },
+    "scheduled_maintenance": {
+      "run_id": 50689537702,
+      "commit": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+      "event": "schedule",
+      "attempt": 1,
+      "conclusion": "success",
+      "jobs_passed": 4,
+      "observer_status": "pass"
+    },
+    "scheduled_standards": {
+      "run_id": 50690804293,
+      "commit": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+      "event": "schedule",
+      "attempt": 1,
+      "conclusion": "failure",
+      "observer_status": "hold",
+      "failed_job_groups": [
+        "privacy",
+        "evidence"
+      ],
+      "profile_artifact_id": 17392440891,
+      "profile_zip_sha256": "5c85e2a789ca7ae5bf57e0cbf87cd00a9ad560088b2f843e9aca008c0a98aa0e",
+      "all_passed": false,
+      "unexpected_skips": []
+    },
+    "controller_status": "held; separate native cycle receipt required"
+  },
+  "remaining": [
+    "Qualify current source and complete evidence on the actual receiving revision using existing native dispatch and standard free public runner.",
+    "Resolve full-history privacy findings through the existing independent review and producer adoption lane, then obtain successful original natural schedule and complete aggregate evidence.",
+    "Preserve controller commissioning hold until a qualified isolated runtime and durable checkpoint reconciliation exist.",
+    "Keep empirical sources, research and publication gates unchanged."
+  ],
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "source_acquisition": false,
+  "track_15_status": "in_progress"
+}
