@@ -199,3 +199,33 @@ validated score.
   disjoint spatial and temporal checks. No fitted score is available.
 
 [Verification files](./index.md#evidence-follow-up)
+
+## Received software and separate scientific holds, 21 December 2026
+
+- [x] Existing source-qualification candidate and shared source/harness bindings were
+  received through [PR #80](https://github.com/edithatogo/digitalequity/pull/80)
+  at `df4abf699d7f664cf42db54e735809519f65e44b`. This exact main commit
+  has tree `a5fdd7f6083569438da9862dc051ef974aebad74`; all 25
+  composed source, test, receipt and current-binding paths are present.
+- [x] `test_cci_measurements.py` and `test_gotrack_measurements.py`
+  entered the explicit continuation inventory. The 101-tool current OpenGrep
+  declaration retains the previous 99 tool entries and ten reviewed findings.
+  The preceding failed continuation receipt remains historical evidence.
+- [x] All twelve named pull-request required contexts passed and the actual
+  receiving-main contracts, estimator, maintenance, standards, conflict and
+  CodeQL push/dynamic workflows succeeded at the exact receiving commit.
+- [!] Separate maintenance event observer refusals
+  [50811987756](https://github.com/edithatogo/digitalequity/actions/runs/50811987756)
+  and [50812254561](https://github.com/edithatogo/digitalequity/actions/runs/50812254561)
+  are retained as operational Track 15 failures: the older centrally pinned
+  producer did not recognise the two later approved workflow Git blobs.
+  The producer-side reviewed correction reached
+  [Repository Standards PR #645](https://github.com/edithatogo/repository-standards/pull/645)
+  at `650cc11c63207b29dd4f3e674f4bc7ffd3c80826`; actual consumer
+  adoption and future event qualification remain with the Track 15 integrator.
+- [!] **Scientific PR-2 and PR-3 remain blocked** for source rights and
+  identities, paired outside/mobile or properly instrumented reference trips,
+  independent devices/journeys, prespecified spatial and temporal holdouts,
+  actual training, uncertainty and separately reviewed validation. Neither
+  source has been analytically admitted. No measured accuracy, prediction,
+  fit, publication eligibility or archive acceptance is claimed.
