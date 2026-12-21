@@ -7,6 +7,9 @@ extend-ignore-identifiers-re = [
     '^mbsp_qld_all_funded_20261216_6ba99c38$',
     '^ba40d86545a48191850f4e6119fbe441_605af75a60648191a02355f2b028b722$',
     '^(ba3dcd4|cace2a6|e232ded)$',
+    '^2ba114a$',
+    '^3d14daa8611c8191bb9e804078771d53_605af75a60648191a02355f2b028b722$',
+    '^0699d7ba4750819195f1e5b11c793a13_605af75a60648191a02355f2b028b722$',
 ]
 extend-ignore-re = [
     # Locked audit licence label and exact regulator origin in the reader.

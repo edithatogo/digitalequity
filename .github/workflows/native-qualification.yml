@@ -29,10 +29,10 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -50,7 +50,7 @@ jobs:
           --output-dir "$RUNNER_TEMP/native-binary"
           --indoor-receipt "$RUNNER_TEMP/native-contracts/qualified-indoor-contracts.json"
       - name: Retain tested binary for this workflow only
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: native-binary-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/native-binary/
@@ -58,7 +58,7 @@ jobs:
           retention-days: 3
       - name: Retain build verification including failures
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: native-build-verification-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/native-contracts/
@@ -88,10 +88,10 @@ jobs:
         run: |
           apt-get update
           apt-get install --yes --no-install-recommends ca-certificates git gdal-bin proj-bin python3-gdal gzip libtbb12
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
         with:
           name: native-binary-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/native-binary
@@ -104,11 +104,13 @@ jobs:
           python -m pip install --only-binary=:all: --require-hashes -r requirements-outcomes.txt
           python -m pip install --only-binary=:all: --require-hashes -r requirements-native-audit.txt
       - name: Pin and verify the actual native runtime
+        id: native-bootstrap
         run: >-
           python -I -B tools/bootstrap_native_qualification.py
           --binary "$RUNNER_TEMP/native-binary/dhe"
           --output "$RUNNER_TEMP/native-runtime"
       - name: Execute explicit synthetic producer family
+        id: native-producers
         env:
           NATIVE_PROFILE: ${{ matrix.profile }}
         run: >-
@@ -119,19 +121,28 @@ jobs:
           --expected-commit "$GITHUB_SHA"
           --output "$RUNNER_TEMP/native-profile"
           --evidence-copy-dir "$RUNNER_TEMP/native-receipts"
+      - name: Stage and verify native evidence
+        id: native-evidence
+        if: always()
+        env:
+          NATIVE_PROFILE: ${{ matrix.profile }}
+          BOOTSTRAP_OUTCOME: ${{ steps.native-bootstrap.outcome }}
+          NATIVE_OUTCOME: ${{ steps.native-producers.outcome }}
+        run: |
+          native_evidence="$RUNNER_TEMP/native-evidence"
+          printf 'directory=%s\n' "$native_evidence" >> "$GITHUB_OUTPUT"
+          python -I -B tools/retain_native_evidence.py \
+            --source-root "$RUNNER_TEMP" \
+            --output "$native_evidence" \
+            --profile "$NATIVE_PROFILE" \
+            --bootstrap-outcome "$BOOTSTRAP_OUTCOME" \
+            --native-outcome "$NATIVE_OUTCOME"
       - name: Retain native receipts including failures
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: native-${{ matrix.profile }}-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/native-receipts/
-            ${{ runner.temp }}/native-runtime/bootstrap-receipt.json
-            ${{ runner.temp }}/native-runtime/runtime-verification.json
-            ${{ runner.temp }}/native-runtime/runtime.json
-            ${{ runner.temp }}/native-profile/qualification.json
-            ${{ runner.temp }}/native-profile/*.stdout
-            ${{ runner.temp }}/native-profile/*.stderr
+          path: ${{ steps.native-evidence.outputs.directory }}
           if-no-files-found: error
           retention-days: 14
 
@@ -152,10 +163,10 @@ jobs:
       CARGO_PROFILE_DEV_DEBUG: '0'
       CARGO_PROFILE_TEST_DEBUG: '0'
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -171,7 +182,7 @@ jobs:
           python -I -c 'import os,pathlib,subprocess,sys; suffix=".exe" if sys.platform=="win32" else ""; subprocess.run([sys.executable,"-I","-B","tools/qualify_platform_boundary.py","--binary",str(pathlib.Path("target/debug/dhe"+suffix).resolve()),"--source-commit",os.environ["GITHUB_SHA"],"--output",str(pathlib.Path(os.environ["RUNNER_TEMP"])/"platform-boundary")],check=True)'
       - name: Retain observed platform boundary
         if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: boundary-${{ matrix.runner }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/platform-boundary/

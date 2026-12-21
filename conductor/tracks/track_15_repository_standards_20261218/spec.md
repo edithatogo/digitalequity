@@ -93,8 +93,9 @@ adapters for supported producer receipts, retaining their existing evidence
 boundaries. Inventory version 1.1.0 adds health-descriptive, regional-equity and
 source-readiness adapters; native inventory 1.0.0 retains its meaning. Other
 receipt families require their own format and provenance qualification.
-This increment requires no new dependencies or shared database service. Apache Iceberg remains
-deferred pending a concrete concurrency or snapshot-management requirement.
+This increment requires no new dependencies or shared database service.
+Apache Iceberg remains deferred pending a concrete concurrency or
+snapshot-management requirement.
 
 ### Explicit operational follow-through
 

@@ -38,6 +38,14 @@ Fresh execution on the received source is recorded by the
 and [full maintenance run](https://github.com/edithatogo/digitalequity/actions/runs/50594617061).
 Their manual dispatch does not count as either original natural schedule.
 
+PR #66 is received at `221369dba5d91396bc1950e50d7378754b9dec5f`; all eleven
+enforced checks passed and its branch was pruned. The
+[receiving maintenance repairs](../../verification/maintenance-repair-20261220/implementation.json)
+continue PR-5 after the full manual attempt exposed Markdown, Zizmor and privacy
+failures. Native routing computation also exposed incomplete artifact retention.
+The current repairs preserve the original failures, evidence editions and
+separate acceptance gates.
+
 - [Executed medallion qualification](../../verification/medallion-20261220/README.md)
 
 ## Evidence follow-up

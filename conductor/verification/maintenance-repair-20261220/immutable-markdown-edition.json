@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "kind": "immutable_markdown_inventory_edition",
+  "origin_revision": "d550f352435fca5fd7614a823660be37f7aa496b",
+  "prior": {
+    "path": ".github/health-immutable-markdown.json",
+    "snapshot_path": "conductor/verification/maintenance-repair-20261220/immutable-markdown-before.json",
+    "sha256": "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654",
+    "file_count": 68
+  },
+  "current": {
+    "path": ".github/health-immutable-markdown.json",
+    "sha256": "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba",
+    "file_count": 70
+  },
+  "added_exact_editions": [
+    {
+      "path": "conductor/verification/medallion-20261220/README.md",
+      "sha256": "12f4480821b4b1374e8d9409ac59e0840a6253bf2309267abf60765eb4897c26"
+    },
+    {
+      "path": "conductor/verification/track-09-20261220/aihw-mortality/README.md",
+      "sha256": "89d90d89ec2b8e6c48075b70653d2331c293ce1c225f006e01f040071fe52332"
+    }
+  ],
+  "prior_entries_unchanged": true,
+  "original_evidence_bytes_unchanged": true,
+  "scope": "Markdown formatting only; spelling and link scans retain these files.",
+  "scientific_acceptance": false,
+  "publication_authorised": false
+}
