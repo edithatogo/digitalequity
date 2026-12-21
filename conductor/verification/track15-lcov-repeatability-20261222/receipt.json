@@ -1,0 +1,38 @@
+{
+  "acceptance": "bounded diagnostic complete, Track 15 still in progress",
+  "archive_bytes": {
+    "read_only_originals": true,
+    "uploaded_to_repository": false
+  },
+  "finding": {
+    "branch_coverage": "unavailable",
+    "excess_lf": 542,
+    "excess_lh": 118,
+    "mapping_cause": "unconfirmed",
+    "native_lf": 29797,
+    "native_lh": 9921,
+    "physical_da_hit": 9803,
+    "physical_da_total": 29255,
+    "same_input_json": "not retained"
+  },
+  "guards": {
+    "consumer_coverage_parser_changed": false,
+    "controller_changed": false,
+    "scheduled_jobs_or_actions_dispatched": false,
+    "scientific_admission": false,
+    "thresholds_changed": false
+  },
+  "local_verification": {
+    "authentic_original_archives": 3,
+    "failed_tests": 0,
+    "files_with_summary_disagreement": 37,
+    "focused_tests": 7,
+    "measured_files": 41,
+    "python": "3.13.5",
+    "skipped_tests": 0
+  },
+  "next_evidence": "Original matching LLVM profile, instrumented object map, exporter identities and exact JSON line regions; no inferred reconstruction.",
+  "schema_version": 1,
+  "scope": "TRACK-15 retained LCOV diagnostics only",
+  "source": "three independently completed GitHub Actions runs"
+}
