@@ -2,6 +2,8 @@ name: Outcome estimator numerical qualification
 
 on:
   push:
+    branches: [main]
+    tags: ['**']
   pull_request:
   merge_group:
   workflow_dispatch:

@@ -10,11 +10,11 @@
         "TRACK-15-PR-5"
       ],
       "integrator": "Track 15 integrator",
-      "branch": "codex/receiving-acceptance-20261220",
-      "pull_request": 66,
+      "branch": "codex/maintenance-repair-20261220",
+      "pull_request": 67,
       "acceptance": [
         "Pinned managed files match the producer. Local checks and independent review pass for the exact candidate; dated historical results retain their original source identities.",
-        "PR 52 is received only after its full historical privacy gate and all applicable hosted checks pass. Its receiving main requires separate health, community and event-aware maintenance evidence.",
+        "PR 52 and PR 66 are received with all applicable pull-request checks passing. The separate full-maintenance acceptance still requires full-history privacy review, repository health and event-aware receiving evidence.",
         "Native required-check enforcement, original natural scheduled runs and controlled controller execution retain independent evidence; source, research and publication holds remain with their owners.",
         "The incoming Chrono-to-Time replacement preserves the committed temporal contract cases and passes fresh integrated hosted/native qualification; older binary results remain separately bound."
       ],
@@ -32,13 +32,18 @@
           "owner": "Track 15 integrator",
           "paths": [
             ".alint.yml",
+            ".github/health-immutable-markdown.json",
+            ".github/opengrep-reviewed-findings.json",
             ".github/operational-acceptance.json",
             ".github/repository-standards.json",
             ".github/required-checks.json",
+            ".github/workflows/merge-conflict-reconcile.yml",
+            ".github/workflows/native-qualification.yml",
             ".github/workflows/operational-acceptance.yml",
             ".github/workflows/repository-maintenance.yml",
             ".github/workflows/standards-automation.yml",
             ".github/workflows/standards-events.yml",
+            ".typos.toml",
             "Cargo.lock",
             "Cargo.toml",
             "README.md",
@@ -48,18 +53,24 @@
             "conductor/sources.json",
             "conductor/stacked-prs.md",
             "conductor/tracks.md",
+            "conductor/tracks/track_07_national_sources_20261218/plan.md",
             "conductor/tracks/track_15_repository_standards_20261218/index.md",
             "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
             "conductor/tracks/track_15_repository_standards_20261218/plan.md",
             "conductor/tracks/track_15_repository_standards_20261218/spec.md",
             "conductor/verification/infrastructure-acceptance-20261220/",
             "conductor/verification/maintenance-20261220/producer-forward-adoption.json",
+            "conductor/verification/maintenance-repair-20261220/",
             "conductor/verification/operational-acceptance-20261220/",
             "conductor/work-packages.json",
             "deny.toml",
+            "docs/medallion.md",
+            "docs/mortality-sources.md",
+            "docs/native-qualification.md",
             "docs/operational-acceptance.md",
             "docs/repository-maintenance.md",
             "docs/required-checks.md",
+            "docs/track-07-digital-inclusion.md",
             "docs/verification.md",
             "src/care_access.rs",
             "src/care_import.rs",
@@ -86,14 +97,17 @@
             "src/temporal_tests.rs",
             "tests/test_continuation_registry.py",
             "tests/test_maintenance_contract.py",
+            "tests/test_native_evidence.py",
             "tests/test_operational_acceptance.py",
             "tests/test_verification_harness.py",
             "tests/test_workflow_contracts.py",
             "tools/check_maintenance_contract.py",
+            "tools/historical_source.py",
             "tools/jasper_service_windows.py",
             "tools/mbsp_award_history.py",
             "tools/mbsp_funding_audit.py",
             "tools/operational_acceptance.py",
+            "tools/retain_native_evidence.py",
             "tools/round_calendar_support.py",
             "tools/verify.py"
           ]
@@ -128,12 +142,19 @@
           "path": "conductor/verification/infrastructure-acceptance-20261220/receiving-main-d550f352.json",
           "sha256": "b5a3381032a2905708fbc08eb5e9c0d45eb50acef08a1e2fd9bbd9659092c4a1",
           "source_sha": "d550f352435fca5fd7614a823660be37f7aa496b"
+        },
+        {
+          "kind": "receiving",
+          "path": "conductor/verification/maintenance-repair-20261220/receiving-main-221369d.json",
+          "sha256": "bb227dfb140d687f2872d8d9a6fd06556a7ab6c9bf1447eb92a6c0a6c08d8b39",
+          "source_sha": "221369dba5d91396bc1950e50d7378754b9dec5f"
         }
       ],
       "exclusions": [
         "Scientific inputs, research gates and publication state remain unchanged. The incoming Chrono-to-Time maintenance replacement has its own compatibility and native qualification gates. The 20 December instruction authorises required-check enforcement and controlled local commissioning; persistent hosted execution retains its own runner gate.",
         "PR 52 was received on main at d550f352435fca5fd7614a823660be37f7aa496b with all eleven enforced checks passing. Earlier receiving evidence retains its named historical scope; the merge does not complete the separate full-maintenance, native, natural-schedule or controller acceptance gates.",
-        "The Track 15 integrator owns shared Track 15 metadata. The medallion contributor retains its separate code and bounded qualification ownership under TRACK-15-PR-6."
+        "The Track 15 integrator owns shared Track 15 metadata. The medallion contributor retains its separate code and bounded qualification ownership under TRACK-15-PR-6.",
+        "The maintenance repair owns native evidence transport and formatting of current guides; native producer implementations and historical qualification records retain the separate PR-6 ownership and acceptance boundary. The controller remains disabled and its charged attempt is unchanged."
       ]
     },
     {
@@ -167,7 +188,6 @@
         {
           "owner": "Track 15 medallion integrator",
           "paths": [
-            ".github/workflows/native-qualification.yml",
             "conductor/verification/medallion-20261220/README.md",
             "conductor/verification/medallion-20261220/harness-extension.json",
             "conductor/verification/medallion-20261220/implementation.json",
@@ -175,8 +195,6 @@
             "conductor/verification/medallion-20261220/native-evidence.json",
             "conductor/verification/medallion-20261220/native-initial-failure.json",
             "conductor/verification/medallion-20261220/native-qualification.json",
-            "docs/medallion.md",
-            "docs/native-qualification.md",
             "requirements-native-audit.txt",
             "src/main.rs",
             "src/medallion.rs",

@@ -24,20 +24,29 @@ FORBIDDEN_TRACKED_ROOTS = {"data", "artifacts", "outputs", "secrets"}
 HARNESS_SCHEMA = "tools/standards/verification-receipt.schema.json"
 HARNESS_PROFILES = ["automation", "contracts", "continuation", "estimator"]
 IMMUTABLE_MARKDOWN = ".github/health-immutable-markdown.json"
-IMMUTABLE_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
+IMMUTABLE_MARKDOWN_SHA256 = "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba"
+# Preserve the first declaration as an exact edition, without admitting general
+# historical fallback for either the current inventory or retained evidence.
+PRIOR_MARKDOWN_INVENTORY = "conductor/verification/maintenance-repair-20261220/immutable-markdown-before.json"
+PRIOR_MARKDOWN_SHA256 = "a082343ad42173b248bc8dd15824e5a7e39c688b4453769225df115acc010654"
+MARKDOWN_EDITION_INPUTS = {
+    PRIOR_MARKDOWN_INVENTORY: PRIOR_MARKDOWN_SHA256,
+    "conductor/verification/maintenance-repair-20261220/immutable-markdown-edition.json":
+        "fbaffdfd231f2569d78bb0d3cd0783db3b36f0df6408c5c721046c0ed77ce061",
+}
 MANAGED_CALLERS = {
     ".github/workflows/standards-automation.yml": "fc085481ba10e2bc109fae7509ddd2ab787bbef8860a2ee5a646117c0f12a92c",
     ".github/workflows/standards-events.yml": "a6a217609838e90e7691901b230a3264d9dc097718866a2a19fbcf44fab859d8"
 }
 # Independently deployed by PR #55; the cumulative profile does not generate it.
 RECONCILIATION_CALLER = ".github/workflows/merge-conflict-reconcile.yml"
-RECONCILIATION_SHA256 = "a9a327a3b32404045d4ac34b1b4635461ccaf8cbc6e00a46e815c44bb3f37f54"
+RECONCILIATION_SHA256 = "70fe0ab5d073cb44ed14e5c009cfd348a8484f4fd3a349e6ef1572c9e90dfcab"
 RECONCILIATION_REFERENCE = (
     "edithatogo/repository-standards/.github/workflows/reusable-merge-conflict-reconcile.yml"
     "@3723466f0686592669a08f1d5f0df8f0b5e0cfa0"
 )
 OPERATIONAL_CALLER = '.github/workflows/operational-acceptance.yml'
-OPERATIONAL_TEMPLATE_SHA256 = '22ef60a782345b4e76294fad0c0c554f8d99044b3a30abd5d4d6410eded35982'
+OPERATIONAL_TEMPLATE_SHA256 = 'bc3e3e5c15f75b4917caaaa321e2a81635606d5f02e98c29226f1a1f071a15d7'
 OPERATIONAL_INPUTS = {'.github/operational-acceptance.json': 'b4ea9a57e45b0c2671406e8f95e656b28ab8be5d6bb504d967ff04bb00ee74ad', 'tools/operational_acceptance.py': 'e7bf5788582682f3c481a2e23e40a8253de2706fe86ea40567e01ccd7f66ca59'}
 OBSERVATION = {
     "enabled": True,
@@ -154,6 +163,13 @@ def inspect(root: Path, tracked_paths: list[str] | None = None) -> dict:
 
     # Only the independently reviewed inventory can select historical bytes.
     # The producer also checks the Git index before the formatting step.
+    for name, expected in MARKDOWN_EDITION_INPUTS.items():
+        try:
+            _, hashes[name] = read_regular(root, name)
+            if hashes[name] != expected:
+                failures.append(f"immutable Markdown edition changed: {name}")
+        except (OSError, ValueError) as exc:
+            failures.append(f"immutable Markdown edition unavailable: {exc}")
     try:
         contents, digest = read_regular(root, IMMUTABLE_MARKDOWN)
         hashes[IMMUTABLE_MARKDOWN] = digest

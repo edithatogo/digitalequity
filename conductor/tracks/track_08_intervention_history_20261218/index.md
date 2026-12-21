@@ -19,3 +19,10 @@
 - [Award turnover and carrier years](../../verification/track-08-20261219/award-history/verification.json)
 - [Queensland selection and delivery](../../verification/followup-20261219/queensland-selection.json)
 - [Independent source checks](../../verification/followup-20261219/public-checks.json)
+
+## Evidence acquisition follow-through — 20 December 2026
+
+- [Current receipt and remaining acceptance](../../verification/track-08-20261220/evidence-followthrough/README.md)
+- [Independent review and corrections](../../verification/track-08-20261220/evidence-followthrough/review.md)
+- [Specific unsent information requests](../../../docs/track-08-information-requests.md)
+- [Blocker register](../../../docs/track-08-blockers.md)
