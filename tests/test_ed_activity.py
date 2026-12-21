@@ -7,6 +7,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools import ed_activity as ed
+from tools import ed_feed_coverage as feed
 
 
 def table():
@@ -76,6 +77,58 @@ class ActivityTests(unittest.TestCase):
     def test_missing_source_blocks_replay(self):
         with self.assertRaisesRegex(ValueError, "source file unavailable"):
             ed.extract(ed.EVIDENCE)
+
+
+class FeedCoverageTests(unittest.TestCase):
+    def test_missing_feed_row_is_not_missing_emergency_service(self):
+        report = feed.compare(["00001", "00002"], [{"FacilityCode": "00001"}])
+        self.assertEqual(report["facilities"]["00002"], {
+            "service_directory_listed": True,
+            "wait_feed_row_present": False,
+            "reported_wait_minutes": None,
+            "current_operation": None,
+            "staffed_capacity": None,
+            "reported_treatment_spaces": None,
+            "treatment_spaces_updated_date": None,
+            "data_uploaded_timestamp": None,
+        })
+        self.assertFalse(report["source_admitted"])
+        self.assertFalse(report["release_authorised"])
+        self.assertIsNone(report["hhs_capacity"])
+
+    def test_present_row_does_not_establish_wait_or_current_operation(self):
+        report = feed.compare(["00001"], [{
+            "FacilityCode": "00001", "NumberOfTreatmentSpaces": 9,
+            "TreatmentSpacesUpdatedDate": "2024-08-15T00:00:00",
+            "DataUploadedTimestamp": "2025-01-09T14:00:00",
+        }])
+        item = report["facilities"]["00001"]
+        self.assertTrue(item["wait_feed_row_present"])
+        self.assertEqual(item["reported_treatment_spaces"], 9)
+        self.assertEqual(item["treatment_spaces_updated_date"], "2024-08-15T00:00:00")
+        self.assertEqual(item["data_uploaded_timestamp"], "2025-01-09T14:00:00")
+        self.assertIsNone(item["reported_wait_minutes"])
+        self.assertIsNone(item["current_operation"])
+        self.assertIsNone(item["staffed_capacity"])
+
+    def test_codes_remain_exact_text_with_leading_zeroes(self):
+        report = feed.compare(["00001", "00010"], [{"FacilityCode": "00010"}])
+        self.assertFalse(report["facilities"]["00001"]["wait_feed_row_present"])
+        self.assertTrue(report["facilities"]["00010"]["wait_feed_row_present"])
+        for bad in (1, "1", "0001", "００００１", "00001 "):
+            with self.subTest(code=bad), self.assertRaises(ValueError):
+                feed.compare([bad], [])
+            with self.subTest(feed_code=bad), self.assertRaises(ValueError):
+                feed.compare(["00001"], [{"FacilityCode": bad}])
+
+    def test_duplicate_rows_and_unqualified_space_values_refused(self):
+        with self.assertRaisesRegex(ValueError, "duplicate"):
+            feed.compare(["00001"], [{"FacilityCode": "00001"}] * 2)
+        for spaces in (True, -1, "9", 9.5):
+            with self.subTest(spaces=spaces), self.assertRaises(ValueError):
+                feed.compare(["00001"], [{"FacilityCode": "00001", "NumberOfTreatmentSpaces": spaces}])
+        with self.assertRaises(ValueError):
+            feed.compare(["00001"], [{"FacilityCode": "00001", "TreatmentSpacesUpdatedDate": 20240815}])
 
 
 if __name__ == "__main__":
