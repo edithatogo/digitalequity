@@ -1,0 +1,66 @@
+{
+  "acceptance": "bounded diagnostic complete, Track 15 still in progress",
+  "archive_bytes": {
+    "read_only_originals": true,
+    "uploaded_to_repository": false
+  },
+  "finding": {
+    "branch_coverage": "unavailable",
+    "excess_lf": 542,
+    "excess_lh": 118,
+    "mapping_cause": "unconfirmed",
+    "native_lf": 29797,
+    "native_lh": 9921,
+    "physical_da_hit": 9803,
+    "physical_da_total": 29255,
+    "same_input_json": "not retained"
+  },
+  "guards": {
+    "automatic_pr_checks_retained": true,
+    "consumer_coverage_parser_changed": false,
+    "controller_changed": false,
+    "manual_workflow_dispatch": false,
+    "new_permanent_workflow": false,
+    "scientific_admission": false,
+    "thresholds_changed": false
+  },
+  "hosted_qualification": {
+    "authentic_original_archives_replayed": 3,
+    "branch_coverage": null,
+    "cause": "unconfirmed",
+    "event": "push",
+    "focused_tests_failed": 0,
+    "focused_tests_passed": 7,
+    "focused_tests_skipped": 0,
+    "head_sha": "74f161630f44e906524cfec8cacc4c03862b93b9",
+    "job_id": 156971402326,
+    "native_summary": {
+      "LF": 29797,
+      "LH": 9921
+    },
+    "physical_da": {
+      "hits": 9803,
+      "lines": 29255
+    },
+    "python": "3.15.1",
+    "run_attempt": 1,
+    "run_id": 50857836774,
+    "runtime_guard": "version_info[:3] == (3, 15, 1)",
+    "status": "success",
+    "workflow_temporary": "removed from final receiving tree"
+  },
+  "local_verification": {
+    "authentic_original_archives": 3,
+    "failed_tests": 0,
+    "files_with_summary_disagreement": 37,
+    "focused_tests": 7,
+    "measured_files": 41,
+    "purpose": "historical independent preliminary run; hosted 3.15.1 result controls qualification",
+    "python": "3.13.5",
+    "skipped_tests": 0
+  },
+  "next_evidence": "Original matching LLVM profile, instrumented object map, exporter identities and exact JSON line regions; no inferred reconstruction.",
+  "schema_version": 1,
+  "scope": "TRACK-15 retained LCOV diagnostics only",
+  "source": "three independently completed GitHub Actions runs"
+}
