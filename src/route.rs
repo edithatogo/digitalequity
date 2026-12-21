@@ -67,21 +67,15 @@ fn checked_xy(point: [f64; 2]) -> Result<[f64; 2]> {
     Ok(point)
 }
 
-fn attributes(
-    event: &BytesStart<'_>,
-    reader: &Reader<BufReader<fs::File>>,
-) -> Result<BTreeMap<String, String>> {
+fn attributes(event: &BytesStart<'_>) -> Result<BTreeMap<String, String>> {
     event
         .attributes()
         .map(|a| {
             let a = a?;
             Ok((
-                std::str::from_utf8(a.key.as_ref())?.to_owned(),
-                a.decoded_and_normalized_value(
-                    quick_xml::XmlVersion::Implicit1_0,
-                    reader.decoder(),
-                )?
-                .into_owned(),
+                a.key.as_ref().to_owned(),
+                a.normalized_value(quick_xml::XmlVersion::Implicit1_0)?
+                    .into_owned(),
             ))
         })
         .collect()
@@ -115,7 +109,7 @@ fn read_network(path: &Path) -> Result<Network> {
         match reader.read_event_into(&mut buffer)? {
             Event::Start(ref e) | Event::Empty(ref e) => {
                 let tag = e.name();
-                let attrs = attributes(e, &reader)?;
+                let attrs = attributes(e)?;
                 let get = |key: &str| {
                     attrs
                         .get(key)
@@ -123,11 +117,11 @@ fn read_network(path: &Path) -> Result<Network> {
                         .with_context(|| format!("OSM element lacks {key}"))
                 };
                 match tag.as_ref() {
-                    b"osm" => {
+                    "osm" => {
                         ensure!(!has_root, "multiple OSM roots");
                         has_root = true;
                     }
-                    b"node" => {
+                    "node" => {
                         let id = identifier(get("id")?)?;
                         let xy = checked_xy([get("lon")?.parse()?, get("lat")?.parse()?])?;
                         ensure!(
@@ -135,7 +129,7 @@ fn read_network(path: &Path) -> Result<Network> {
                             "duplicate OSM node ID"
                         );
                     }
-                    b"way" => {
+                    "way" => {
                         ensure!(way.is_none(), "nested OSM ways are invalid");
                         let id = identifier(get("id")?)?;
                         ensure!(way_ids.insert(id.clone()), "duplicate OSM way ID");
@@ -144,15 +138,15 @@ fn read_network(path: &Path) -> Result<Network> {
                             ..Way::default()
                         });
                     }
-                    b"nd" => {
+                    "nd" => {
                         if let Some(w) = &mut way {
                             w.nodes.push(identifier(get("ref")?)?);
                         }
                     }
-                    b"relation" => {
+                    "relation" => {
                         relation = true;
                     }
-                    b"tag" => {
+                    "tag" => {
                         let key = get("k")?;
                         let value = get("v")?;
                         if let Some(w) = &mut way {
@@ -167,7 +161,7 @@ fn read_network(path: &Path) -> Result<Network> {
                     _ => {}
                 }
             }
-            Event::End(ref e) if e.name().as_ref() == b"way" => {
+            Event::End(ref e) if e.name().as_ref() == "way" => {
                 let w = way.take().context("unmatched OSM way end")?;
                 ensure!(
                     w.nodes.len() >= 2,
@@ -175,7 +169,7 @@ fn read_network(path: &Path) -> Result<Network> {
                 );
                 network.ways.push(w);
             }
-            Event::End(ref e) if e.name().as_ref() == b"relation" => {
+            Event::End(ref e) if e.name().as_ref() == "relation" => {
                 relation = false;
             }
             Event::DocType(_) => {
@@ -1330,6 +1324,21 @@ mod tests {
         assert!(checked_xy([f64::INFINITY, -17.0]).is_err());
         assert!(identifier("102; os.execute('x')").is_err());
         assert!(identifier("-1").is_err());
+    }
+
+    #[test]
+    fn escaped_attribute_values_round_trip_without_unknown_entities() {
+        let source = include_str!("../fixtures/foundation/routing/network.osm");
+        let changed = source.replacen("Synthetic short west", "A &amp; B", 1);
+        let dir = tempfile::tempdir().unwrap();
+        let path = dir.path().join("escaped.osm");
+        fs::write(&path, &changed).unwrap();
+        let network = read_network(&path).unwrap();
+        assert_eq!(network.ways[0].tags["name"], "A & B");
+
+        // A malformed entity must not silently change the audited source name.
+        fs::write(&path, changed.replace("A &amp; B", "A &unknown; B")).unwrap();
+        assert!(read_network(&path).is_err());
     }
 
     #[test]

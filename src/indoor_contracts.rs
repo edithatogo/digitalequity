@@ -74,10 +74,7 @@ pub fn definition_bytes(definition: &Value) -> Result<Vec<u8>> {
 }
 
 pub fn definition_sha256(definition: &Value) -> Result<String> {
-    Ok(format!(
-        "{:x}",
-        Sha256::digest(definition_bytes(definition)?)
-    ))
+    Ok(hex::encode(Sha256::digest(definition_bytes(definition)?)))
 }
 
 /// Scope the lexical check to Indoor protocol/table envelopes, leaving historic
