@@ -14,9 +14,9 @@ Queensland.
 
 ## Findings, scope and evidence status
 
-The published Far North Queensland SA3 potentially preventable hospitalisation
-(PPH) rate is **5,781 per 100,000** in 2023–24, compared with **2,617
-nationally**. In 2024–25, its GP attendance rate is **355.36 per 100 people**,
+The published **Far North SA3 (ASGS 2021 code 31501)** potentially
+preventable hospitalisation (PPH) rate is **5,781 per 100,000** in 2023–24,
+compared with **2,617 nationally**. In 2024–25, its GP attendance rate is **355.36 per 100 people**,
 compared with **614.81 nationally**. Cairns North's PPH rate is below the
 national benchmark. These are **descriptive comparisons**, with different
 source years and rate standardisation; they do not show that connectivity
