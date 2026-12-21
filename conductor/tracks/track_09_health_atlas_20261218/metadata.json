@@ -49,7 +49,10 @@
     "Source ZIP hashes and original table/measure identities match accepted versions.",
     "Suppression propagates across derived values; no reconstructed small cells.",
     "Counts, crude rates and directly standardized rates are never mixed or summed.",
-    "Residence allocation is labeled and not treated as provider location."
+    "Residence allocation is labeled and not treated as provider location.",
+    "Facility completeness and capability require dated operating premises; organisation identity or registration alone does not establish service capacity.",
+    "Workforce headcount and FTE retain profession, specialty, reference period, employment basis and native geography; unresolved reconciliation and suppression remain explicit.",
+    "Track 11 inputs require source-specific intended-use eligibility; unsupported capacity and rates remain non-estimable."
   ],
   "active_slices": [],
   "completed_slices": [
@@ -63,7 +66,9 @@
     "Complete intended-use admission and native dhe qualification for mortality. The PHIDU by-sex and AIHW national S6.3 supplements now pass bounded source reproduction and independent review. Resolve the interpretation of fractional PHIDU numbers; national annual and pooled local observations do not establish an annual FNQ panel or causal identification.",
     "Verify facility identity, currency, completeness and service capability. Keep the unresolved 2024 GP headcount, FTE geography and suppression decisions separate.",
     "Verify the published enrolment field against an explicit denominator rule for this release. Resolve State allocation, multiple-card geography and item suppression. Two service items match the State labels and 96 month-end snapshots. No regional or provider allocation follows.",
-    "Verify the 82 name and address candidates against dated operating records. Preserve withheld GP series and distinguish recorded activity from available capacity."
+    "Verify the 82 name and address candidates against dated operating records. Preserve withheld GP series and distinguish recorded activity from available capacity.",
+    "Acquire and retain current original AIHW OSR organisation/workforce and hospital resources workbooks, inspect source-specific terms, and independently reproduce permitted values. Preserve unresolved OSR 2021-22 and hospital 2024-25 nurse-FTE cross-page discrepancies. Current research supplies no newly admitted values.",
+    "Qualify hospital and Aboriginal Community Controlled Health Service operating premises alongside general practices, pharmacies and urgent care. Keep organisation membership, administrative addresses, services, employed staff, appointment capacity and utilisation distinct. State/national organisation aggregates cannot be relabelled as FNQ sites or SA3 observations."
   ],
   "verification_directory": "verification/continuation-20261218/health/",
   "preparation_evidence": "verification/track-09-20261218/",

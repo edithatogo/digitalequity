@@ -13,9 +13,9 @@ import subprocess
 
 BASELINE = "16ef3a2cde1cbaf4607c7c2dfd6d331d72d9d367"
 SOURCE_PREFIXES = ("src/", "tools/", "tests/", ".github/workflows/")
-# The active adoption manifest and source catalogue evolve with reviewed
-# producer updates. Receipts and immutable declarations remain outside this scope.
-SOURCE_CONFIGS = (".github/repository-standards.json", "conductor/sources.json")
+# The active adoption manifest, source catalogue and exact spelling policy evolve
+# through review. Receipts and other configuration remain outside this scope.
+SOURCE_CONFIGS = (".github/repository-standards.json", "conductor/sources.json", ".typos.toml")
 
 
 def read_historical_source(root, relative_path, expected_sha256, revision=BASELINE):

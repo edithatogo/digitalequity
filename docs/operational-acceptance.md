@@ -48,10 +48,19 @@ merge evidence; a source configuration file alone does not.
 
 The existing schedules are unchanged:
 
-| Workflow | UTC cron | Next occurrence from the 20 December assessment |
-| --- | --- | --- |
-| Repository maintenance | `23 19 * * 0` | Monday 21 December 2026, 05:23 Brisbane |
-| Standards automation | `47 19 * * 0` | Monday 21 December 2026, 05:47 Brisbane |
+- **Workflow:** Repository maintenance
+
+  **UTC cron:** `23 19 * * 0`
+
+  **Next occurrence from the 20 December assessment:** Monday 21 December 2026,
+  05:23 Brisbane
+
+- **Workflow:** Standards automation
+
+  **UTC cron:** `47 19 * * 0`
+
+  **Next occurrence from the 20 December assessment:** Monday 21 December 2026,
+  05:47 Brisbane
 
 Both workflows were active and the public schedule-run inventory contained zero
 runs at the assessment. GitHub can delay scheduled work; the expected time is
@@ -60,12 +69,16 @@ not an execution receipt. Its
 describes the default-branch and timing semantics.
 
 [Operational acceptance observation](../.github/workflows/operational-acceptance.yml)
-collects evidence after either existing maintenance workflow completes with an
-original `schedule` event. Manual dispatch can request another observation; it
-cannot supply scheduled-run evidence. The observer runs on the existing public
-Ubuntu runner with contents/actions read access, Python 3.15.1 and the pinned
-standards HTTP client. It does not dispatch, retry, comment, merge or change
-settings. Both original schedules and managed workflows remain unchanged.
+uses its own weekly observation schedule, `17 21 * * 0` (Monday, 07:17 Brisbane),
+and manual dispatch on this repository's main branch. It reads the two original
+maintenance workflows' run identities and events. Its own scheduled run is not
+acceptance evidence; only qualifying original `schedule` runs can supply that
+evidence. Delayed or incomplete original runs remain held. Manual dispatch can
+retry observation and collection; it cannot supply scheduled-run evidence. The
+observer runs on the existing public Ubuntu runner with contents/actions read
+access, Python 3.15.1 and the pinned standards HTTP client. It does not dispatch,
+retry, comment, merge or change settings on the original workflows. Both
+original schedules and managed workflows remain unchanged.
 
 [The collector](../tools/operational_acceptance.py) retains server-reported
 repository, run, attempt, event, source and job metadata. It requires a complete

@@ -136,8 +136,9 @@ ID together were unique within these bytes.
 The [release notes](https://www.infrastructure.gov.au/media-communications/regional-communications-programs/better-connectivity-plan-regional-and-rural-australia/national-audit-mobile-coverage/national-audit-mobile-coverage-mobile-coverage-non-alignments)
 define a missing-coverage case in relation to a positive prediction.
 The [comparison checks](../conductor/verification/track-07-20261219/vintages/verification.json)
-found three such records where the prediction field reports no operator claim. Keep that inconsistency
-visible. The geometry check covers syntax and ring closure only. Confirm
+found three such records where the prediction field reports no operator claim.
+Keep that inconsistency visible. The geometry check covers syntax and ring
+closure only. Confirm
 the native road frame, category meanings, comparator and
 [usage terms](https://www.infrastructure.gov.au/copyright) before analysis.
 No coverage percentage can be derived from this case file alone.
