@@ -1,6 +1,7 @@
 # TRACK-08 information requests
 
-Prepared 20 December 2026. **Drafts only; none has been sent.**
+Prepared 20 December 2026; acquisition update 21 December 2026.
+**Drafts only; none has been sent.**
 
 These requests extend the existing timing and outage work packages. Ask for
 existing records and their provenance. A provider's response must be reviewed
@@ -23,12 +24,36 @@ A missing value, untested site or absent register entry must remain unknown.
 
 ## FNQROC and the original survey author
 
-Please provide the original `FNQROC_MobileCoverage_Final.kmz` named on physical
-page 30 of the [2019 report][fnqroc], including the driven routes, test locations,
-3G/4G observations and programme-site layers. Please supply the Table 1-to-feature
-crosswalk, timestamps and timezone, observation protocol, tested provider and
-technology, serving-cell or other retained asset identifiers, corrections and
-version history. Explain the 30 table rows versus the executive summary's 31.
+The original `FNQROC_MobileCoverage_Final.kmz` has now been acquired from the
+[FNQROC spatial-data link][fnqroc-kmz] on its [official landing page][fnqroc-landing].
+The 21 December capture and bounded inspection are recorded in the
+[KMZ intake receipt](../conductor/verification/track-08-20261221/README.md).
+Please confirm the attachment's intended edition, completeness and relationship
+to physical page 30 of the [2019 report][fnqroc]. A repeat copy is needed only if
+the retained edition is incomplete or superseded.
+
+Please supply the authoritative Table 1-to-feature crosswalk, timestamps and
+timezone, observation protocol, tested provider and technology, serving-cell or
+other retained asset identifiers, corrections and version history. The attachment
+contains no native timestamps or identified serving cells. Retain the report's
+June 2019 table observation period separately from its June/July survey context
+and August document/HTTP metadata.
+
+Please reconcile the 32 programme markers with the 30 table rows and the
+executive summary's 31. An explicit label comparison identifies additional
+Abergowie and Archer River markers; it is an analyst comparison awaiting the
+author's confirmation. Explain the 323 network-performance map points versus
+316 reported result locations, including the 16 desktop locations. Of those
+323 map points, 322 have a generic label and one has no name. Provide stable
+test IDs and the point-to-result crosswalk; do not infer that spatially distinct
+markers represent additional independent tests.
+
+Please distinguish driven observations from the desktop exclusions and the
+3G/4G desktop black-spot layers. Confirm the validity and precision of programme
+markers and the applicable boundary edition. The attachment contains legacy
+LGA_CODE11 fields. Confirm attachment-specific research-copy, analytical-use
+and publication rights, including third-party components; the report's own
+noncommercial permission must not silently be extended to the KMZ.
 
 Please reconcile each original label below. Preserve original spellings,
 operators and rounds alongside any correction, with the source for the
@@ -110,8 +135,9 @@ a standby-power specification is not observed endurance or availability.
 
 ### Weipa: Telstra and the Commonwealth programme custodian
 
-Identify the exact Priority Locations asset underlying the December 2019
-completion entry and the positive June 2019 observation. Reconcile the July,
+Confirm whether Priority Locations candidate MBSPPL-QLD-34, recorded with
+source LGA Napranum in the verified current inventory, is the asset underlying
+the December 2019 completion entry and the positive June 2019 observation. Reconcile the July,
 September and November 2019 national announcements using original asset IDs,
 technology and public-service records. Preserve local-government and locality
 changes; do not guess an identifier from the town name.
@@ -214,6 +240,8 @@ It does not establish the missing December 2023 Jasper history. Request
 separate historical records; deduplicate shared incidents only after their
 provider-specific identities and service scopes have been demonstrated.
 
+[fnqroc-kmz]: https://www.fnqroc.qld.gov.au/files/media/original/004/997/100/e9f/FNQROC_MobileCoverage_Final.kmz
+[fnqroc-landing]: https://www.fnqroc.qld.gov.au/Our-role
 [fnqroc]: https://www.fnqroc.qld.gov.au/files/media/original/004/996/ee8/c8c/190815_FNQROC017_Report_Final_V2.1.pdf
 [musgrave]: https://www.cook.qld.gov.au/wp-content/uploads/2025/10/DA4673-IR-response.pdf
 [wonga-nbn]: https://douglas.qld.gov.au/download/planning-services/development_applications/Application_48_2.pdf
