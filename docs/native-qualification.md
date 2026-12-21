@@ -14,15 +14,62 @@ provisions the reviewed runtime and executes the existing producer drivers.
 A successful receipt requires actual CLI execution and passing producer receipts;
 fixture preparation alone cannot qualify a native path.
 
-| Profile | Executed producer evidence | Catalogue evidence |
-| --- | --- | --- |
-| `routing` | Eight existing OSRM routing tests: native costs, directions, turn restrictions, closures, snap failures and declared profile helpers | Routing is a producer qualification; no report catalogue is implied |
-| `connectivity` | Independent importer and comparison suites, then the existing native comparison/report chain | Four acquired synthetic sources, six actual native producing runs and the local report catalogue |
-| `care` | Source import, origins, computed access and the matching computed report | Source closure, all producing ancestors and local care-report members |
-| `corridor` | Crash import, native corridor analysis and its report handoff | Canonical risk/allocation tables, source-only dependencies and report members |
-| `disaster` | Hazard import, native continuity analysis and its report handoff | Native isolation scenarios, ancestry and report members |
-| `indoor` | Building/raster import, scenarios and synthetic report preparation/execution | Uncalibrated synthetic viability and all local report members |
-| `outcomes` | Source import, actual synthetic estimation and local reporting | Outcome/exposure panels, actual estimate producer and Gold report members |
+- **Profile:** `routing`
+
+  **Executed producer evidence:** Eight existing OSRM routing tests: native
+  costs, directions, turn restrictions, closures, snap failures and declared
+  profile helpers
+
+  **Catalogue evidence:** Routing is a producer qualification; no report
+  catalogue is implied
+
+- **Profile:** `connectivity`
+
+  **Executed producer evidence:** Independent importer and comparison suites,
+  then the existing native comparison/report chain
+
+  **Catalogue evidence:** Four acquired synthetic sources, six actual native
+  producing runs and the local report catalogue
+
+- **Profile:** `care`
+
+  **Executed producer evidence:** Source import, origins, computed access and
+  the matching computed report
+
+  **Catalogue evidence:** Source closure, all producing ancestors and local
+  care-report members
+
+- **Profile:** `corridor`
+
+  **Executed producer evidence:** Crash import, native corridor analysis and its
+  report handoff
+
+  **Catalogue evidence:** Canonical risk/allocation tables, source-only
+  dependencies and report members
+
+- **Profile:** `disaster`
+
+  **Executed producer evidence:** Hazard import, native continuity analysis and
+  its report handoff
+
+  **Catalogue evidence:** Native isolation scenarios, ancestry and report
+  members
+
+- **Profile:** `indoor`
+
+  **Executed producer evidence:** Building/raster import, scenarios and
+  synthetic report preparation/execution
+
+  **Catalogue evidence:** Uncalibrated synthetic viability and all local report
+  members
+
+- **Profile:** `outcomes`
+
+  **Executed producer evidence:** Source import, actual synthetic estimation and
+  local reporting
+
+  **Catalogue evidence:** Outcome/exposure panels, actual estimate producer and
+  Gold report members
 
 The connectivity profile runs `tests/qualify_connectivity_import.py`,
 `tests/qualify_connectivity_compare.py` and `tests/native_medallion.py` in separate
@@ -141,3 +188,19 @@ working files. Hosted qualification retains these receipts for 14 days and the
 contract-tested binary for three days. Runtime identities and native source/
 output working directories remain outside Git. No raw research source or
 empirical derived table is uploaded by this workflow.
+
+## Retaining hosted evidence
+
+The final Linux step uses [the retention helper](../tools/retain_native_evidence.py)
+to copy runtime JSON, profile receipts and stdout/stderr into one fresh directory.
+The uploader receives that single container-resolved path. Its `inventory.json`
+records every retained file's size and checksum, the required file list, missing
+files and the actual bootstrap and producer step outcomes. Successful retention
+requires consistent runtime, binary, receipt and log identities. Incomplete or
+failed attempts retain their available files and inventory and return a failure.
+
+The first `d550f352` routing calculation passed, but artifact `17354910908`
+retained only its three receipt files. Six declared runtime, qualification and
+log files were absent. That original artifact remains incomplete; a later
+successful retention run must supply its own evidence. The helper preserves
+producer receipts and does not upgrade native or scientific acceptance.

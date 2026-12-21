@@ -30,3 +30,13 @@
 Both bounded readers have passed source comparisons and independent review.
 Full Track 09 admission, scientific, native and publication requirements remain
 open; the historical discovery checkpoint retains its original observations.
+
+## Facility and workforce source follow-up, 20 December 2026
+
+- [Source findings and Track 11 handover](../../verification/track-09-source-followup-20261220/README.md)
+- [Candidate sources and discrepancies](../../verification/track-09-source-followup-20261220/source-review.json)
+- [Workforce research and capture records](../../verification/track-09-source-followup-20261220/workforce-research.json)
+- [Independent review and limits](../../verification/track-09-source-followup-20261220/review.md)
+
+This follow-up admits no new data. Original acquisition, current operating
+premises, workforce qualification and native receiving remain open.

@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "pull_request": 66,
+  "url": "https://github.com/edithatogo/digitalequity/pull/66",
+  "reviewed_head": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+  "received_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "received_tree": "b21588d76a5d3e06879d110bf10ff3d9140a84ca",
+  "parents": [
+    "d550f352435fca5fd7614a823660be37f7aa496b"
+  ],
+  "merged_at": "2026-12-20T07:52:19Z",
+  "reception_verified_at": "2026-12-20T07:59:42Z",
+  "merge_method": "squash",
+  "reviewed_tree_unchanged": true,
+  "checks": [
+    {
+      "id": 156127691037,
+      "name": "evidence",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:52:16Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156127691037"
+    },
+    {
+      "id": 156127607826,
+      "name": "codecov",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:49:44Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156127607826"
+    },
+    {
+      "id": 156125743130,
+      "name": "CodeQL",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 57789,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:42:52Z",
+      "url": "https://github.com/edithatogo/digitalequity/runs/156125743130"
+    },
+    {
+      "id": 156124930764,
+      "name": "opengrep",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930764"
+    },
+    {
+      "id": 156124930611,
+      "name": "dependency-policy",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930611"
+    },
+    {
+      "id": 156124930498,
+      "name": "alint",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930498"
+    },
+    {
+      "id": 156124930462,
+      "name": "universal-health",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930462"
+    },
+    {
+      "id": 156124930393,
+      "name": "scorecard",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930393"
+    },
+    {
+      "id": 156124930244,
+      "name": "conductor",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930244"
+    },
+    {
+      "id": 156124930186,
+      "name": "community",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930186"
+    },
+    {
+      "id": 156124930094,
+      "name": "conflicts",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:52Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124930094"
+    },
+    {
+      "id": 156124929928,
+      "name": "zizmor",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929928"
+    },
+    {
+      "id": 156124929907,
+      "name": "intake",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:39:53Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929907"
+    },
+    {
+      "id": 156124929253,
+      "name": "lock-inventory",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:50:02Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929253"
+    },
+    {
+      "id": 156124929236,
+      "name": "mutation",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:50:03Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929236"
+    },
+    {
+      "id": 156124929194,
+      "name": "privacy",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:49:58Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929194"
+    },
+    {
+      "id": 156124929056,
+      "name": "dependency-review",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:49:12Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929056"
+    },
+    {
+      "id": 156124929045,
+      "name": "policy",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:48:39Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929045"
+    },
+    {
+      "id": 156124928875,
+      "name": "coverage",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:49:44Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124928875"
+    },
+    {
+      "id": 156119597692,
+      "name": "contracts",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:44:39Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564445/job/156119597692"
+    },
+    {
+      "id": 156119570199,
+      "name": "estimator",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:41:57Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564407/job/156119570199"
+    },
+    {
+      "id": 156119488730,
+      "name": "estimator",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:42:48Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568607/job/156119488730"
+    },
+    {
+      "id": 156119461732,
+      "name": "contracts",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:42:38Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568559/job/156119461732"
+    },
+    {
+      "id": 156119348809,
+      "name": "ci-observation",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "skipped",
+      "completed_at": "2026-12-20T07:19:33Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119348809"
+    },
+    {
+      "id": 156119347861,
+      "name": "source-contract",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:42:32Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119347861"
+    },
+    {
+      "id": 156119347695,
+      "name": "rust-advisory / advisory-audit",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:41:22Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119347695"
+    },
+    {
+      "id": 156119347480,
+      "name": "continuation-contracts",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:42:59Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119347480"
+    },
+    {
+      "id": 156118707363,
+      "name": "Analyze (python)",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:43:33Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564530/job/156118707363"
+    },
+    {
+      "id": 156118707361,
+      "name": "Analyze (rust)",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:47:50Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564530/job/156118707361"
+    },
+    {
+      "id": 156118707349,
+      "name": "Analyze (javascript-typescript)",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:43:32Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564530/job/156118707349"
+    },
+    {
+      "id": 156118707065,
+      "name": "Analyze (actions)",
+      "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+      "integration_id": 15368,
+      "status": "completed",
+      "conclusion": "success",
+      "completed_at": "2026-12-20T07:42:59Z",
+      "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564530/job/156118707065"
+    }
+  ],
+  "required_checks": [
+    {
+      "context": "contracts",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156119597692,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:44:39Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564445/job/156119597692"
+        },
+        {
+          "id": 156119461732,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:42:38Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568559/job/156119461732"
+        }
+      ]
+    },
+    {
+      "context": "continuation-contracts",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156119347480,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:42:59Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119347480"
+        }
+      ]
+    },
+    {
+      "context": "estimator",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156119570199,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:41:57Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595564407/job/156119570199"
+        },
+        {
+          "id": 156119488730,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:42:48Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568607/job/156119488730"
+        }
+      ]
+    },
+    {
+      "context": "source-contract",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156119347861,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:42:32Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119347861"
+        }
+      ]
+    },
+    {
+      "context": "rust-advisory / advisory-audit",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156119347695,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:41:22Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568811/job/156119347695"
+        }
+      ]
+    },
+    {
+      "context": "policy",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156124929045,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:48:39Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929045"
+        }
+      ]
+    },
+    {
+      "context": "lock-inventory",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156124929253,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:50:02Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929253"
+        }
+      ]
+    },
+    {
+      "context": "privacy",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156124929194,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:49:58Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929194"
+        }
+      ]
+    },
+    {
+      "context": "coverage",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156124928875,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:49:44Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124928875"
+        }
+      ]
+    },
+    {
+      "context": "mutation",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156124929236,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:50:03Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156124929236"
+        }
+      ]
+    },
+    {
+      "context": "evidence",
+      "integration_id": 15368,
+      "checks": [
+        {
+          "id": 156127691037,
+          "head_sha": "cd1669dd57dac950b17a813b80a47bbcf087bc85",
+          "completed_at": "2026-12-20T07:52:16Z",
+          "url": "https://github.com/edithatogo/digitalequity/actions/runs/50595568883/job/156127691037"
+        }
+      ]
+    }
+  ],
+  "ruleset": {
+    "id": 30015852,
+    "enforcement": "active",
+    "bypass_actors": [],
+    "strict_required_status_checks_policy": true,
+    "required_review_thread_resolution": true
+  },
+  "review_threads": [],
+  "branch_pruned": true,
+  "branch_inventory": [
+    "main"
+  ],
+  "acceptance_inferred": {
+    "full_history_privacy": false,
+    "native_runtime": false,
+    "natural_schedule": false,
+    "controller_activation": false,
+    "scientific_acceptance": false,
+    "publication": false
+  }
+}

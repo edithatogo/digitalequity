@@ -12,7 +12,10 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tools"), str(ROOT)]
-from check_maintenance_contract import OPERATIONAL_CALLER, OPERATIONAL_INPUTS, inspect, read_regular
+from check_maintenance_contract import (
+    IMMUTABLE_MARKDOWN, MARKDOWN_EDITION_INPUTS, OPERATIONAL_CALLER,
+    OPERATIONAL_INPUTS, PRIOR_MARKDOWN_INVENTORY, inspect, read_regular,
+)
 from package_qualified_binary import validate_parity
 from tests.test_distribution import parity_fixture
 
@@ -26,7 +29,7 @@ def copy_formatting_evidence(root):
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / entry["path"]).read_bytes())
 
-    for name in OPERATIONAL_INPUTS:
+    for name in (*OPERATIONAL_INPUTS, *MARKDOWN_EDITION_INPUTS):
         target = root / name
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_bytes((ROOT / name).read_bytes())
@@ -265,7 +268,7 @@ class HarnessAdoptionTests(unittest.TestCase):
     def test_formatting_scope_cannot_expand_to_active_files(self):
         path = self.root / ".github/health-immutable-markdown.json"
         data = json.loads(path.read_bytes())
-        self.assertEqual(len(data["files"]), 68)
+        self.assertEqual(len(data["files"]), 70)
         active = "conductor/workflow.md"
         data["files"].append({"path": active, "sha256": hashlib.sha256((ROOT / active).read_bytes()).hexdigest()})
         path.write_text(json.dumps(data))
@@ -280,6 +283,39 @@ class HarnessAdoptionTests(unittest.TestCase):
         self.assert_rejected("reviewed Markdown changed")
         path.unlink()
         self.assert_rejected(entry["path"])
+
+    def test_markdown_edition_preserves_all_previous_entries(self):
+        prior = json.loads((self.root / PRIOR_MARKDOWN_INVENTORY).read_bytes())["files"]
+        current = json.loads((self.root / IMMUTABLE_MARKDOWN).read_bytes())["files"]
+        self.assertEqual(len(prior), 68)
+        self.assertTrue(all(entry in current for entry in prior))
+        additions = [entry for entry in current if entry not in prior]
+        self.assertEqual({entry["path"] for entry in additions}, {
+            "conductor/verification/medallion-20261220/README.md",
+            "conductor/verification/track-09-20261220/aihw-mortality/README.md",
+        })
+        edition = next(name for name in MARKDOWN_EDITION_INPUTS if name != PRIOR_MARKDOWN_INVENTORY)
+        record = json.loads((self.root / edition).read_bytes())
+        self.assertEqual(record["added_exact_editions"], additions)
+        self.assertEqual(record["prior"]["sha256"], MARKDOWN_EDITION_INPUTS[PRIOR_MARKDOWN_INVENTORY])
+        self.assertEqual(record["current"]["sha256"],
+                         hashlib.sha256((self.root / IMMUTABLE_MARKDOWN).read_bytes()).hexdigest())
+        self.assertTrue(record["prior_entries_unchanged"])
+        self.assertTrue(record["original_evidence_bytes_unchanged"])
+
+    def test_markdown_edition_drift_missing_files_and_symlinks_are_refused(self):
+        for name in MARKDOWN_EDITION_INPUTS:
+            with self.subTest(file=name):
+                path = self.root / name
+                original = path.read_bytes()
+                path.write_bytes(original + b"\n")
+                self.assert_rejected("immutable Markdown edition changed")
+                path.unlink()
+                self.assert_rejected("immutable Markdown edition unavailable")
+                path.symlink_to(ROOT / name)
+                self.assert_rejected("symlink not admitted")
+                path.unlink()
+                path.write_bytes(original)
 
     def test_reconciliation_caller_is_required(self):
         (self.root / ".github/workflows/merge-conflict-reconcile.yml").unlink()
@@ -319,11 +355,13 @@ class HarnessAdoptionTests(unittest.TestCase):
         original = path.read_text()
         for changed in (
             original + "\n",
-            original.replace("workflow_run:", "pull_request_target:"),
+            original.replace("  schedule:", "  workflow_run:"),
             original.replace("actions: read", "actions: write"),
-            original.replace("workflow_run.event == 'schedule'", "workflow_run.event != 'schedule'"),
-            original.replace("head_branch == 'main'", "head_branch != 'main'"),
-            original.replace("head_repository.id == 1497110892", "head_repository.id != 1497110892"),
+            original.replace("event_name == 'schedule'", "event_name != 'schedule'"),
+            original.replace("github.ref == 'refs/heads/main'", "github.ref != 'refs/heads/main'"),
+            original.replace("repository_id == '1497110892'", "repository_id != '1497110892'"),
+            original.replace("cache-mode: none", "cache-mode: write"),
+            original.replace("17 21 * * 0", "* * * * *"),
             original.replace("persist-credentials: false", "persist-credentials: true"),
         ):
             with self.subTest(changed=changed != original):
@@ -333,9 +371,10 @@ class HarnessAdoptionTests(unittest.TestCase):
         path.unlink()
         self.assert_rejected("operational observer missing")
 
-    def test_operational_authority_does_not_follow_copied_bytes(self):
+    def test_operational_source_does_not_admit_a_privileged_copy(self):
         path = self.root / OPERATIONAL_CALLER
-        (self.root / ".github/workflows/copied-observation.yml").write_bytes(path.read_bytes())
+        copied = path.read_text().replace("  schedule:", "  workflow_run:")
+        (self.root / ".github/workflows/copied-observation.yml").write_text(copied)
         self.assert_rejected("copied-observation.yml: unadmitted privileged trigger")
 
     def test_changed_operational_policy_or_collector_requires_review(self):

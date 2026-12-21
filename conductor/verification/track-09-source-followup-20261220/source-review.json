@@ -1,0 +1,153 @@
+{
+  "kind": "source-research-only",
+  "date": "2026-12-20",
+  "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "work_package": "TRACK-09-PR-3",
+  "status": "blocked",
+  "new_source_admitted": false,
+  "new_values_independently_reproduced": false,
+  "new_facility_rows": 0,
+  "new_workforce_rows": 0,
+  "new_track_11_inputs": 0,
+  "archive_ready": false,
+  "current_originals_retained": false,
+  "rights_status": "Source-specific workbook rights remain unverified; no raw data or derived tables are included.",
+  "source_register_integration": "Candidate discovery only. The existing integrator owns canonical source-register changes. Local candidate labels are not admitted source IDs.",
+  "candidates": [
+    {
+      "candidate": "AIHW OSR 2024-25",
+      "primary_report": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/about",
+      "report_updated": "2026-05-21",
+      "quality_statement": "https://meteor.aihw.gov.au/content/814688",
+      "reference_period": "2024-07-01/2025-06-30",
+      "current_data_landing": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/data",
+      "current_workbook_urls": null,
+      "workforce_methods": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/osr-staff-fte",
+      "vacancies": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/osr-vacancies-fte",
+      "participation_and_exclusions": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/technical-notes/interpreting-osr-data",
+      "organisation_counts": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/osr-organisations",
+      "collection": "https://www.aihw.gov.au/about-our-data/our-data-collections/online-services-report-osr",
+      "rights": "https://www.aihw.gov.au/copyright",
+      "observational_unit": "reporting organisation; may contain multiple sites",
+      "geography": "organisation main-site jurisdiction/remoteness, not each outlet or patient residence",
+      "proposed_use": "bounded original-table descriptive reproduction after acquisition, rights review and independent verification",
+      "held_uses": [
+        "verified premises inventory",
+        "site staffing",
+        "FNQ access",
+        "appointment capacity",
+        "unique national patients"
+      ],
+      "acquisition": "Current workbook links unresolved; archived binary acquisition failed; no workbook originals retained.",
+      "client_definitions": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/technical-notes"
+    },
+    {
+      "candidate": "QAIHC membership",
+      "url": "https://qaihc.com.au/our-member-services/",
+      "rights_url": "https://qaihc.com.au/terms-conditions/",
+      "status": "held",
+      "reason": "Membership is not premises or staffing. Terms limit copying, adaptation and third-party distribution; no open-atlas admission."
+    },
+    {
+      "candidate": "HealthInfoNet service directory",
+      "url": "https://healthinfonet.ecu.edu.au/key-resources/health-professionals/health-workers/map-of-aboriginal-and-islander-healthmedical-services/",
+      "status": "held",
+      "reason": "Secondary catalogue licence label does not complete primary rights verification. No verified premises completeness, currency or staffing."
+    },
+    {
+      "candidate": "ACCHS Medicare directions",
+      "url": "https://www.health.gov.au/topics/aboriginal-and-torres-strait-islander-health/primary-care/medicare-and-medicines",
+      "status": "held",
+      "reason": "Administrative billing direction only; not an operating-site inventory."
+    },
+    {
+      "candidate": "Queensland pharmacy business register",
+      "url": "https://www.pboc.qld.gov.au/pharmacy-business-register",
+      "status": "held",
+      "reason": "Licence and address evidence requires effective-date, transfer, closure, completeness and rights qualification before operating-premises use."
+    },
+    {
+      "candidate": "GA HealthDirect legacy service",
+      "url": "https://services.ga.gov.au/gis/rest/services/National_HealthDirect_Health_Facilities/MapServer",
+      "status": "already_registered_deprecated",
+      "reason": "Reuse the existing deprecated-source record; no new adapter or current-availability claim.",
+      "scheduled_decommissioning_date": "2026-11-30"
+    }
+  ],
+  "historical_locators": {
+    "edition": "2025-01-29 archived; not the current 2024-25 release",
+    "archive_page": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/archived-content",
+    "urls": [
+      "https://www.aihw.gov.au/getmedia/915734a3-0b38-4869-9732-f2bd4c53e4a4/aihw-IHW-227-OSR-tables-organisational-profile-29012025-archived.XLSX",
+      "https://www.aihw.gov.au/getmedia/09f9f723-d040-4b3d-9960-6a736660677b/aihw-IHW-227-OSR-tables-workforce-29012025-archived.XLSX",
+      "https://www.aihw.gov.au/getmedia/c1ac0e99-eb09-450f-84fb-697c5a51b877/aihw-IHW-227-OSR-tables-workforce-machine-readable-29012025-archived.XLSX"
+    ],
+    "bytes_acquired": false
+  },
+  "unresolved_primary_text_conflicts": [
+    {
+      "source": "OSR 2021-22 primary health care organisation count",
+      "first": {
+        "url": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/osr-organisations",
+        "location": "Figure 1 summary",
+        "observed_value": 221
+      },
+      "second": {
+        "url": "https://www.aihw.gov.au/reports/indigenous-australians/indigenous-primary-health-care-results-osr-nkpi/contents/technical-notes/interpreting-osr-data",
+        "location": "Table 4 reported organisations; Table 6 repeats denominator",
+        "observed_value": 211
+      },
+      "resolution": "unresolved pending original workbook and definition/correction review",
+      "admitted_value": null
+    },
+    {
+      "source": "AIHW hospital workforce 2024-25 nurse FTE",
+      "url": "https://www.aihw.gov.au/hospitals/topics/hospital-resources/workforce",
+      "first": {
+        "location": "chart description",
+        "observed_value": 194659
+      },
+      "second": {
+        "location": "public hospitals narrative",
+        "observed_value": 202000
+      },
+      "resolution": "unresolved pending original workbook and definition/correction review",
+      "admitted_value": null
+    }
+  ],
+  "existing_holds_unchanged": [
+    "RoGS 2024 GP state-sum versus national one-person discrepancy",
+    "Medicare monthly item allocation, suppression and enrolment-denominator compatibility",
+    "PHIDU fractional mortality interpretation",
+    "operating premises, service availability, staffing and appointment capacity",
+    "native geography and dhe qualification",
+    "Track 11 causal eligibility"
+  ],
+  "contract_observation": {
+    "base_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+    "files": [
+      "contracts/0.1.0/schema.json",
+      "contracts/track-06/0.1.0/schema.json"
+    ],
+    "fields": [
+      "$defs.workforce_area.properties.area_type.enum",
+      "$defs.service_use_area.properties.area_type.enum",
+      "$defs.outcome_panel.properties.area_type.enum"
+    ],
+    "state_or_national_enum_present": false,
+    "decision": "Keep new state/national aggregates as bounded supplemental descriptions until a truthful mapping is reviewed. Do not relabel geography."
+  },
+  "acquisition_limits": [
+    "Ordinary original workbook acquisition returned HTTP 403; no access controls were bypassed.",
+    "The browser connector lacked originating context; fallback browser runtime disconnected.",
+    "Temporary HWD/PHIDU captures were lost during executor resets; historical digest observations are preserved separately."
+  ],
+  "evidence_requirements": [
+    "Retained exact original bytes and release-bound terms",
+    "Workbook notes, units, suppression and reference-period inspection",
+    "Independent original-cell comparison before adapter admission",
+    "Rights-qualified current premises identities with verified services and coverage",
+    "Geographically attributable workforce headcount/FTE with source-specific denominator",
+    "Native manifest/Parquet/report qualification and Track 11 receiving review"
+  ]
+}
