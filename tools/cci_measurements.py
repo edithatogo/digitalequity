@@ -222,4 +222,3 @@ if __name__ == "__main__":
         print(json.dumps(replay(args.source_root), sort_keys=True, indent=2, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, csv.Error):
         parser.error("invalid or incomplete frozen CCI measurement evidence")
-
