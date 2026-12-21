@@ -7,7 +7,7 @@ use crate::contracts;
 use crate::runtime::{Context, sha256_bytes, sql_literal};
 use crate::temporal;
 use anyhow::{Context as _, Result, bail, ensure};
-use rand::{Rng, SeedableRng};
+use rand::{RngExt, SeedableRng};
 use rand_chacha::ChaCha12Rng;
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
