@@ -33,7 +33,7 @@
     },
     {
       "path": "tools/audit_vintages.py",
-      "sha256": "ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4d8e573bd171d593a8976070"
+      "sha256": "42fc49642757a5901e913e01e8f18297dbb4304a14a6a269ac923798bccc6ca2"
     },
     {
       "path": "tools/bitre_support.py",
@@ -265,7 +265,7 @@
     },
     {
       "path": "tools/mobile_audit_support.py",
-      "sha256": "a26d93d60838e8993ab477044f836fcfeadd3846b6adcf0f298b64e379df852f"
+      "sha256": "a529f296a0cd8fc5d9d8d212bc2c9c8cfb8876d875ce3a715967a70072f41843"
     },
     {
       "path": "tools/mobile_pair_support.py",
