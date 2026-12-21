@@ -2,11 +2,15 @@
 """Synthetic controls. No network or public rows in the default suite."""
 
 import csv
+import hashlib
+import json
+import subprocess
 import io
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 if not __package__:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -78,6 +82,36 @@ class VintageTests(unittest.TestCase):
         self.assertEqual(out["feedback_contradictions"], 1)
         self.assertEqual(out["same_geometry"]["prediction_disagreements"], 0)
 
+    def test_feedback_or_details_cannot_hide_candidate_support_disagreement(self):
+        for field, value in ((8, "Coverage not found"), (9, "different feedback detail")):
+            with self.subTest(field=field):
+                positive = record()
+                positive[field] = value
+                out = self.check(positive, record(2, predicts=False))
+                self.assertEqual(out["joint"], {"groups": 2, "prediction_disagreements": 0})
+                self.assertEqual(out["joint_without_feedback"],
+                                 {"groups": 1, "prediction_disagreements": 1})
+                self.assertEqual(out["feedback_contradictions"], 0)
+                self.assertIsNone(out["independent_observations"])
+                self.assertIsNone(out["map_version_for_rows"])
+                self.assertFalse(out["analytical_admission"])
+                self.assertNotIn(value, str(out))
+
+    def test_candidate_support_keeps_operator_geography_and_visit_distinct(self):
+        alternatives = [record(2, predicts=False, day=5),
+                        record(2, predicts=False, batch="202602-b1"),
+                        record(2, predicts=False, tile=2),
+                        record(2, predicts=False, lon=147)]
+        for field, value in ((3, "TPG"), (4, "NSW"), (5, "another synthetic area")):
+            other = record(2, predicts=False)
+            other[field] = value
+            alternatives.append(other)
+        for other in alternatives:
+            with self.subTest(other=other):
+                out = self.check(record(), other)
+                self.assertEqual(out["joint_without_feedback"],
+                                 {"groups": 2, "prediction_disagreements": 0})
+
     def test_overlapping_months_include_both_endpoints(self):
         notes = screen.record()
         self.assertEqual(screen.years("2025-12", notes), {1, 2})
@@ -112,6 +146,66 @@ class VintageTests(unittest.TestCase):
                 screen.record(bad)
             with self.assertRaises((OSError, ValueError)):
                 screen.replay(Path(tmp))
+
+
+class SingleCsvReplayTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.path = Path(self.tmp.name) / "source.csv"
+        self.raw = sample(record())
+        self.path.write_bytes(self.raw)
+        self.digest = hashlib.sha256(self.raw).hexdigest()
+        self.notes = {
+            "assets": {"csv": {"bytes": len(self.raw), "sha256": self.digest}},
+            "csv_published": "2026-09-18",
+            "map_publication_deadline": "2026-06-30",
+            "viewer": {"migration_logged": "2026-12-02", "collection_windows": []},
+        }
+
+    def replay(self, path=None, *, notes=None, pinned=None):
+        with patch.object(screen, "record", return_value=self.notes if notes is None else notes), \
+                patch.object(screen.mobile_audit, "SEPTEMBER_SHA256", pinned or self.digest):
+            return screen.replay_csv(self.path if path is None else path)
+
+    def test_standalone_csv_matches_reused_diagnostic_without_promoting_science(self):
+        out = self.replay()
+        self.assertEqual(out["records"], 1)
+        self.assertEqual(out["joint_without_feedback"], {"groups": 1, "prediction_disagreements": 0})
+        self.assertIs(out["analytical_admission"], False)
+        self.assertIsNone(out["complete_survey_frame"])
+        self.assertIsNone(out["map_version_for_rows"])
+        self.assertIs(out["redistribution"], False)
+        self.assertNotIn("test only", json.dumps(out))
+
+    def test_byte_mutation_missing_symlink_and_wrong_size_fail_closed(self):
+        self.path.write_bytes(self.raw.replace(b"Optus", b"Telst"))
+        with self.assertRaisesRegex(ValueError, "edition"):
+            self.replay()
+        self.path.write_bytes(self.raw)
+        linked = Path(self.tmp.name) / "linked.csv"
+        linked.symlink_to(self.path)
+        with self.assertRaises(ValueError):
+            self.replay(linked)
+        with self.assertRaises(ValueError):
+            self.replay(Path(self.tmp.name) / "missing.csv")
+        bad = {**self.notes, "assets": {"csv": {"bytes": len(self.raw) + 1, "sha256": self.digest}}}
+        with self.assertRaisesRegex(ValueError, "edition"):
+            self.replay(notes=bad)
+
+    def test_reject_ledger_that_disagrees_with_independent_source_fingerprint(self):
+        with self.assertRaisesRegex(ValueError, "fingerprint"):
+            self.replay(pinned="0" * 64)
+
+    def test_cli_rejects_ambiguous_missing_and_nonmatching_sources(self):
+        script = Path(screen.__file__)
+        for args in (("--offline",), ("--offline", "--csv", str(self.path), "--sources", "."),
+                     ("--offline", "--csv", str(self.path))):
+            with self.subTest(args=args):
+                p = subprocess.run([sys.executable, "-B", str(script), *args],
+                                   cwd=script.parents[1], capture_output=True, timeout=10)
+                self.assertEqual(p.returncode, 2)
+                self.assertFalse(p.stdout)
 
 
 if __name__ == "__main__":

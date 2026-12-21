@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/digitalequity",
+  "track": "TRACK-07",
+  "work_package": "TRACK-07-PR-3",
+  "baseline_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "implementation_commit": "1e35095480c44f95912c62078b0d7c61883ebc04",
+  "source_sha256": {
+    "tests/native_audit_vintages.py": "e05f0e6a8f775b59b6b1cbc0a490b3660589f5fbd89aa1ac79eb51dbe5b68d4b",
+    "tests/test_audit_vintages.py": "fa2262f3b8bd5388f1c408264a9e860e455fb26224cc5f9d413492fe3645461d",
+    "tests/test_mobile_audit_support.py": "d47a7da7285dbc8cb578790e9a5b8b020f298a787698b2d62f84f0d68a3171a8",
+    "tests/test_track07_release.py": "fe9e91edeb3018ff0e86c6864a725e3054825de5c420daaba021f03005f5534c",
+    "tools/audit_vintages.py": "563dd863dcbb1bcb4a468cb0cf013ac1378c92a469da161a670d6cfad6678757",
+    "tools/mobile_audit_support.py": "59474d851a3a4ebc092cd04e9cc9444aeaf0fe06ba7d5d21752613ed548ecab3"
+  },
+  "implementation_status": "independently_verified_bounded_corrections",
+  "scientific_acceptance": false,
+  "track_archive_allowed": false,
+  "python": "3.15.1",
+  "tdd": [
+    {
+      "suite": "tests/test_mobile_audit_support.py",
+      "tests": 6,
+      "red": {
+        "exit_code": 1,
+        "subtest_errors": 3,
+        "reason": "empty selection rejected despite independently supplied nonempty classified frame"
+      },
+      "green": {
+        "exit_code": 0,
+        "tests_passed": 6
+      },
+      "red_tool_chunk": "a492d8",
+      "green_tool_chunk": "ffc501"
+    },
+    {
+      "suite": "tests/test_audit_vintages.py",
+      "tests": 12,
+      "red": {
+        "exit_code": 1,
+        "subtest_errors": 9,
+        "reason": "joint_without_feedback diagnostic absent"
+      },
+      "green": {
+        "exit_code": 0,
+        "tests_passed": 12
+      },
+      "red_tool_chunk": "a492d8",
+      "green_tool_chunk": "ffc501"
+    },
+    {
+      "suite": "tests/test_track07_release.py",
+      "tests": 16,
+      "red": {
+        "exit_code": 1,
+        "failures": 1,
+        "reason": "historical source digest checked against current modified code"
+      },
+      "green": {
+        "exit_code": 0,
+        "tests_passed": 16
+      },
+      "red_tool_chunk": "a7c951",
+      "green_tool_chunk": "3804be"
+    }
+  ],
+  "independent_review": {
+    "static_status": "passed_no_blocking_findings",
+    "reviewed_commit": "1e35095480c44f95912c62078b0d7c61883ebc04",
+    "execution_status": "passed",
+    "tool_chunk": "1b054f",
+    "exit_code": 0,
+    "python": "3.15.1",
+    "sqlite": "3.53.1",
+    "script": "independent-controls.executed.py",
+    "script_role": "Exact stdin script retained from reviewer; ROOT records the historical execution path. Review and adjust only that path for a new receiving execution.",
+    "command": "/workspace/scratch/045658caebe4/digitalequity/.venv/bin/python -I -B - .",
+    "checkout_head": "221369dba5d91396bc1950e50d7378754b9dec5f",
+    "working_source_identity": "Six source files separately hashed; identical before and after execution; content matches reviewed remote checkpoint",
+    "controls": {
+      "invalid_support_inputs_refused": 10,
+      "frame_permutations": 6,
+      "synthetic_records": 8,
+      "candidate_support_groups": 6,
+      "prediction_disagreements": 1,
+      "independent_sqlite_groups": 6,
+      "independent_sqlite_disagreements": 1,
+      "historical_conditional_groups": 8,
+      "historical_conditional_disagreements": 0,
+      "row_order_invariance": true,
+      "annotation_invariance": true,
+      "source_unchanged": true
+    },
+    "real_source_replay": false,
+    "scientific_acceptance": false
+  },
+  "continuation": {
+    "status": "failed_shared_source_bound_declaration",
+    "exit_code": 1,
+    "checks_total": 68,
+    "checks_passed": 67,
+    "checks_failed": 1,
+    "command": ".venv/bin/python -I -B tools/verify.py --profile continuation --output-dir /workspace/scratch/045658caebe4/evidence/continuation-retry-20261220",
+    "tool_chunk": "03429c",
+    "failed_check": "continuation/test_continuation_registry",
+    "failed_test": "PublicReceiptTests.test_opengrep_forward_adoption_binds_current_source_and_exact_reviews",
+    "reason": "Existing shared .github/opengrep-reviewed-findings.json file inventory binds the previous hashes of modified tools/audit_vintages.py and tools/mobile_audit_support.py",
+    "gate_waived": false,
+    "shared_metadata_edited": false,
+    "owner": "existing_integrator",
+    "required_action": "Refresh actual source-bound Opengrep scan/review declaration and its owning receipt using the existing process; retain findings and protections; re-run the shared registry and applicable receiving profile",
+    "raw_verification_receipt": "continuation-retry/verification-receipt.json",
+    "raw_manifest": "continuation-retry/manifest.json",
+    "failure_log": "continuation-retry/65-continuation-test_continuation_registry.log",
+    "required_shared_artifacts": [
+      ".github/opengrep-reviewed-findings.json",
+      "conductor/verification/opengrep-adoption-20261220/adoption.json",
+      "conductor/sources.json"
+    ],
+    "current_tracked_tools_py_count": 98,
+    "fresh_native_scan_executed": false,
+    "qualified_producer": "cde1264b18dcac210b2325ede9e5531349e01285"
+  },
+  "failed_attempts": [
+    {
+      "stage": "initial_python_setup",
+      "result": "standard_library_missing"
+    },
+    {
+      "stage": "initial_fixture",
+      "result": "One draft test used incorrect CSV indices; corrected to feedback index8/details index9 before the retained red run."
+    },
+    {
+      "stage": "provisioning",
+      "result": "workspace_full_and_repeated_executor_disconnects"
+    },
+    {
+      "stage": "independent_fixture_write",
+      "result": "failed_after_executor_disconnect_no_execution"
+    },
+    {
+      "stage": "independent_temporary_interpreter",
+      "exit_code": 127,
+      "result": "No such file or directory; no Python command started"
+    },
+    {
+      "stage": "full_dependency_provision",
+      "result": "No binary PyYAML wheel for pinned runtime with only-binary; subsequent build attempt interrupted"
+    },
+    {
+      "stage": "continuation_dependencies",
+      "result": "Existing openpyxl3.1.5,et-xmlfile2.0.0,pyshp2.3.1 installed successfully for later continuation attempt"
+    }
+  ],
+  "original_audit": {
+    "records": 7180,
+    "record_interpretation": "logical_csv_records_not_independently_qualified_observations",
+    "bytes": 2573417,
+    "sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+    "identity_basis": "retained independent acquisition and structural receipts",
+    "reacquired_this_increment": false,
+    "http_attempt": {
+      "status": 403,
+      "exit_code": 22,
+      "usable_bytes": false
+    },
+    "complete_survey_frame": null,
+    "independent_observations": null,
+    "analytical_rows": null,
+    "row_prediction_edition": null,
+    "analytical_admission": false
+  },
+  "owner_rights": {
+    "revision": "00990459dce7341eaf716e2245a7b7996e1b6147",
+    "path": "rights.json",
+    "sha256": "bb8e652cd4e01de2a2eaef74ff855c5c1ec16f4c7a9c5ca44aad23329ff9184c",
+    "authority": "project_owner_confirmation",
+    "local_research_use": "permitted",
+    "conditional_exact_csv_mirror": "owner_authorised",
+    "original_publisher_terms_evidenced": false,
+    "carrier_geometry_included": false,
+    "raw_csv_in_current_hf_catalogue": false
+  },
+  "denominators": {
+    "fnq_sa3": [
+      "30601",
+      "30602",
+      "30603",
+      "30604",
+      "30605",
+      "31501"
+    ],
+    "hf_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+    "fnq": {
+      "meshblock_persons": 285701,
+      "seifa_persons": 286008,
+      "seifa_irsd_scored": 284295,
+      "seifa_unscored": 1713,
+      "difference": 307,
+      "cause": null,
+      "allocated": false,
+      "meshblock_special_purpose_persons": 0
+    },
+    "national": {
+      "meshblock_spatial": 25365506,
+      "meshblock_special": 52916,
+      "meshblock_total": 25418422,
+      "seifa_spatial": 25369716,
+      "seifa_unallocated": 52913,
+      "seifa_total": 25422629,
+      "spatial_difference": 4210,
+      "total_difference": 4207,
+      "cause": null,
+      "residual_allocated": false
+    },
+    "independent_review_method": "GitHub receipts and immutable HF derived tables; JavaScript arithmetic; not fresh original workbook/native replay",
+    "surveyed_metres": null,
+    "covered_population": null,
+    "covered_area": null
+  },
+  "carrier": {
+    "compatible_geometry_acquired": false,
+    "analytical_admission": false,
+    "verified_request_contact": "agencyliaison@tpgtelecom.com.au",
+    "eligibility_confirmed": false,
+    "no_cost_supply_confirmed": false,
+    "redistribution_permission_confirmed": false
+  },
+  "native_real_source_qualification": {
+    "status": "blocked",
+    "reason": "exact raw audit replay inputs, complete observed survey frame, comparator metadata and permitted compatible carrier layers not held"
+  },
+  "integration": {
+    "merged": false,
+    "shared_metadata_edited": false,
+    "track_archived": false,
+    "external_requests_sent": false,
+    "publication_of_raw_sources": false,
+    "required_owner": "existing_integrator",
+    "open_related_prs": [
+      67,
+      70
+    ],
+    "current_main_observed_at_handoff": "221369dba5d91396bc1950e50d7378754b9dec5f"
+  },
+  "continuation_attempts": [
+    {
+      "status": "blocked_prerequisite",
+      "exit_code": 1,
+      "tool_chunk": "ef0dda",
+      "command": ".venv/bin/python -I -B tools/verify.py --profile continuation --output-dir /workspace/scratch/045658caebe4/evidence/continuation-final-20261220",
+      "receipt": "/workspace/scratch/045658caebe4/evidence/continuation-final-20261220/verification-receipt.json",
+      "note": "Source inventory failed before any continuation test command; no test failure or successful full-profile claim.",
+      "check": "harness/prerequisite",
+      "reason": "Command '['git', 'status', '--porcelain=v1', '-z', '--untracked-files=all']' timed out after 15 seconds",
+      "commands_executed": 0,
+      "revision": "unavailable",
+      "independent_receipt_read_chunks": [
+        "e56da4",
+        "0b01f4"
+      ]
+    }
+  ],
+  "independent_source_review": {
+    "audit_and_denominators": "reviewed_against_exact_baseline_and_immutable_HF_outputs",
+    "carriers": "reviewed_against_authoritative_carrier_pages_and_standard",
+    "material_document_corrections_applied": [
+      "Distinguish special-purpose classification from absent geometry",
+      "Limit public-body extraction eligibility to management or coordination of emergency responses"
+    ],
+    "requests_sent": false
+  }
+}
