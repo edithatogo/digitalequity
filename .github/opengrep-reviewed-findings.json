@@ -124,6 +124,10 @@
       "sha256": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7"
     },
     {
+      "path": "tools/ed_feed_coverage.py",
+      "sha256": "a8717e56b997c482d7bc2b8573e17ca95ae4f2411fdc22707d9a7466682bc292"
+    },
+    {
       "path": "tools/edition_bytes.py",
       "sha256": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
     },

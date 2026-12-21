@@ -18,7 +18,7 @@
   },
   "current_source_sha256": {
     ".github/health-immutable-markdown.json": "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba",
-    ".github/opengrep-reviewed-findings.json": "270b1410c3c20cd64b4f9d453654e0b4ad13ab85661f97922e6c12fdf5a14791",
+    ".github/opengrep-reviewed-findings.json": "0916daf883c7ad1c61981b909ffc45096b56f5c17983e0cdef85435a00a01087",
     ".github/workflows/merge-conflict-reconcile.yml": "70fe0ab5d073cb44ed14e5c009cfd348a8484f4fd3a349e6ef1572c9e90dfcab",
     ".github/workflows/native-qualification.yml": "0f324f6976cf685eec0127a75bacbf0a90136599e7db4d375bfa94461f8c8d59",
     ".github/workflows/operational-acceptance.yml": "d807edc0b2535523b9007fd53c4d4632c570acb375973f0c420664234af33ef9",
@@ -44,7 +44,7 @@
     "tools/cci_measurements.py": "83f8f6db646e255ef307ee05910966e80f687cc5b9d668d2992fab547a2baaa1",
     "tools/gotrack_measurements.py": "7f789eb094571c662b5b0a5ed547f977d077c0419b824d6e6d8bd9ca47b62333"
   },
-  "opengrep_declared_file_count": 102,
+  "opengrep_declared_file_count": 103,
   "opengrep_reviewed_finding_count": 10,
   "original_failure": {
     "run_id": 50594617061,
