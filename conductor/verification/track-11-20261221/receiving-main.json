@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-11",
+  "receipt_date": "2026-12-21",
+  "timezone": "Australia/Brisbane",
+  "scope": "Technical reception of the reviewed conditional preparation only; no empirical study acceptance.",
+  "accepted_source_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "reviewed_candidate_commit": "69fa2dc9f927e0ceab65c62c0ffe33625691a7d0",
+  "pull_request": {
+    "number": 79,
+    "url": "https://github.com/edithatogo/digitalequity/pull/79",
+    "head_commit": "3e23e83dfa794f69bd9faf39f68531e3d7b0deee",
+    "changed_file_count": 13,
+    "merged": true,
+    "merged_at_utc": "2026-12-21T13:24:50Z"
+  },
+  "receiving": {
+    "commit": "9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee",
+    "tree": "ef28f7ced9cade29586cad7d3444e00f3a511b82",
+    "parent": "b9948ed6a791588675c418e4de89a2c0c73df60f",
+    "ruleset_id": 30015852,
+    "required_checks": {
+      "contracts": "success",
+      "continuation-contracts": "success",
+      "estimator": "success",
+      "source-contract": "success",
+      "rust-advisory / advisory-audit": "success",
+      "policy": "success",
+      "lock-inventory": "success",
+      "privacy": "success",
+      "coverage": "success",
+      "mutation": "success",
+      "evidence": "success"
+    },
+    "required_check_count": 11
+  },
+  "review": {
+    "code_review": "completed_no_findings",
+    "security_review": "completed",
+    "unresolved_review_threads": 0
+  },
+  "scientific_status": {
+    "track": "blocked",
+    "completed_slices": [
+      "TRACK-11-PR-1"
+    ],
+    "blocked_slices": [
+      "TRACK-11-PR-2",
+      "TRACK-11-PR-3"
+    ],
+    "causal_unresolved": 9,
+    "economic_unresolved": 8,
+    "causal": "not_estimable",
+    "economic": "not_estimable",
+    "empirical_design_approved": false,
+    "economic_model_approved": false,
+    "causal_effect": null,
+    "incremental_cost": null,
+    "qaly_gain": null,
+    "icer": null
+  },
+  "newer_evidence": {
+    "track13_receiving_commit": "df4abf699d7f664cf42db54e735809519f65e44b",
+    "track13_scope": "radio and trajectory source qualification, no admitted intervention dates, independent health comparisons or economic effects",
+    "track08_original_kmz_pr": 78,
+    "track08_admission": "open; no local first-service or counterfactual promoted"
+  },
+  "separate_maintenance_observations": {
+    "owner": "TRACK-15",
+    "required_for_track11_receiving": false,
+    "failed_runs": [
+      50810723280,
+      50811013943
+    ],
+    "status": "failed; retained by incumbent owner, not waived"
+  },
+  "evidence_links": [
+    "https://github.com/edithatogo/digitalequity/pull/79#issuecomment-7913579980",
+    "https://github.com/edithatogo/digitalequity/pull/67#issuecomment-7913596124"
+  ],
+  "limitations": [
+    "Historical 20 December interrupted attempt remains unchanged and is not reclassified as passed.",
+    "Protected software-check success is not scientific identification.",
+    "No intervention onsets, untreated sample, independent historical outcome panel, project marginal costs or utility observations are admitted."
+  ]
+}
