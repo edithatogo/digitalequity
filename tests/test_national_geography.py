@@ -4,6 +4,7 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import national_geography as geo
@@ -131,6 +132,20 @@ class NativeGeographyTests(unittest.TestCase):
     def test_geography_vintage_cannot_be_inferred_from_column_position(self):
         with self.assertRaises(ValueError):
             geo.check_fields(["MB_CODE16", "SA1_CODE16"], ("MB_CODE21", "SA1_CODE21"))
+
+    def test_runtime_admits_only_the_exact_reviewed_dependency_pair(self):
+        for reader, workbook, permitted in (("3.2.0", "3.1.5", True),
+                                            ("2.3.1", "3.1.5", False),
+                                            ("3.2.1", "3.1.5", False),
+                                            ("3.2.0", "3.1.6", False)):
+            packages = {"pyshp": reader, "openpyxl": workbook}
+            with self.subTest(packages=packages), patch.object(
+                    geo.importlib.metadata, "version", side_effect=packages.__getitem__):
+                if permitted:
+                    self.assertEqual(geo.runtime_identity()["packages"], packages)
+                else:
+                    with self.assertRaisesRegex(ValueError, "reviewed pyshp/openpyxl"):
+                        geo.runtime_identity()
 
     def test_regional_receipt_and_outputs_are_bound(self):
         with tempfile.TemporaryDirectory() as tmp:

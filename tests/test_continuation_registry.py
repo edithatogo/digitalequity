@@ -71,6 +71,9 @@ class HistoricalSourceTests(unittest.TestCase):
         self.spelling_policy = self.root / ".typos.toml"
         self.original_spelling_policy = b"[default]\nextend-ignore-identifiers-re = []\n"
         self.spelling_policy.write_bytes(self.original_spelling_policy)
+        self.requirements = self.root / "requirements-description.txt"
+        self.original_requirements = b"pyshp==2.3.1\n"
+        self.requirements.write_bytes(self.original_requirements)
         self.immutable_inputs = (
             ".github/health-immutable-markdown.json",
             ".github/repository-standards.json.backup",
@@ -80,6 +83,8 @@ class HistoricalSourceTests(unittest.TestCase):
             ".typos.toml.backup",
             "config/.typos.toml",
             ".markdownlint-cli2.jsonc",
+            "requirements-description.txt.backup",
+            "config/requirements-description.txt",
         )
         for name in self.immutable_inputs:
             path = self.root / name
@@ -93,6 +98,7 @@ class HistoricalSourceTests(unittest.TestCase):
         self.adoption.write_text('{"producer": "updated"}\n')
         self.catalogue.write_text('{"sources": [{"revision": "updated"}]}\n')
         self.spelling_policy.write_text("[default]\nextend-ignore-identifiers-re = ['^fixture$']\n")
+        self.requirements.write_text("pyshp==3.2.0\n")
         self.commit()
 
     def git(self, *args):
@@ -134,7 +140,8 @@ class HistoricalSourceTests(unittest.TestCase):
 
     def test_exact_spelling_policy_history_cannot_qualify_current_policy(self):
         self.assertEqual(SOURCE_CONFIGS, (
-            ".github/repository-standards.json", "conductor/sources.json", ".typos.toml"))
+            ".github/repository-standards.json", "conductor/sources.json", ".typos.toml",
+            "requirements-description.txt"))
         expected = hashlib.sha256(self.original_spelling_policy).hexdigest()
         current = self.spelling_policy.read_bytes()
         self.assertEqual(self.read(path=".typos.toml", expected=expected), self.original_spelling_policy)
@@ -143,6 +150,18 @@ class HistoricalSourceTests(unittest.TestCase):
             self.read(path=".typos.toml", expected="0" * 64)
         with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):
             PublicReceiptTests().check_current_files(self.root, {".typos.toml": expected})
+
+    def test_exact_dependency_history_cannot_qualify_current_requirements(self):
+        expected = hashlib.sha256(self.original_requirements).hexdigest()
+        current = self.requirements.read_bytes()
+        self.assertEqual(self.read(path="requirements-description.txt", expected=expected),
+                         self.original_requirements)
+        self.assertEqual(self.requirements.read_bytes(), current)
+        self.assertNotEqual(hashlib.sha256(current).hexdigest(), expected)
+        with self.assertRaisesRegex(ValueError, "differs from its recorded SHA-256"):
+            self.read(path="requirements-description.txt", expected="0" * 64)
+        with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):
+            PublicReceiptTests().check_current_files(self.root, {"requirements-description.txt": expected})
 
     def test_current_source_binding_does_not_fall_back_to_historical_bytes(self):
         with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):

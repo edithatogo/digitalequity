@@ -169,7 +169,7 @@
     },
     {
       "path": "tools/historical_source.py",
-      "sha256": "a18a3945ff5a3a483e34c6a115e36283fc86cffb8392ed44c247dbd4a4b3c717"
+      "sha256": "2798a5481d488d2dc4ae8376cf4eb14c5a5f0d25bb9bb3e7f12e5f6e00538ed2"
     },
     {
       "path": "tools/indoor_fixture_raster.py",
@@ -281,7 +281,7 @@
     },
     {
       "path": "tools/national_geography.py",
-      "sha256": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f"
+      "sha256": "d3cb44a42752be378c183bf64607ed3ce944c8066bc1935cdc3814a016533aa6"
     },
     {
       "path": "tools/operating_observations.py",
