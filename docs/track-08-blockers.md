@@ -1,5 +1,44 @@
 # Track 08 remaining acceptance evidence
 
+## Original spatial attachment acquired — 21 December 2026
+
+The original FNQROC KMZ is now retained with its official landing page and the
+same V2.1 report edition used by the prior qualification. The
+[bounded intake receipt](../conductor/verification/track-08-20261221/README.md)
+closes the attachment-acquisition gap. Independent intake review,
+attachment-specific rights, survey-to-asset links and operational timing remain
+open. This is source preparation; no exposure is newly admitted.
+
+The KMZ contains 32 programme markers, 323 network-performance points and
+33 time-series points. It supplies no native timestamps or serving-cell IDs.
+The report's table has 30 programme rows; its summary mentions 31. Its reported
+316 network-performance locations include 16 desktop locations. Retain those
+counts separately and request the author's crosswalk. Native marker labels
+preserve the disputed spellings, operator and round assertions; the airport
+marker says Telstra while the table marks Optus.
+
+The existing inventory tools successfully reacquired and verified the
+258-row Queensland edition, with 31 rows in the fixed regional selection.
+The feature bytes match the earlier qualified edition. Existing report parsing
+reproduced all 30 rows and their reviewed fingerprint. Thirteen targeted
+operational-observation regression tests passed under Python 3.15.1.
+Author validation is complete; the new attachment still requires the incumbent
+reviewer's independent source intake review.
+
+**The 13 serving-asset discrepancies and five timing conflicts remain open.**
+The existing 17 regional matches and 12 one-sided operational upper bounds are
+unchanged. Zero first-service intervals, additional treated histories or
+untreated comparisons are admitted. The
+[unsent requests](./track-08-information-requests.md) now ask for the missing
+crosswalks, corrections and rights rather than another copy of the acquired file.
+
+PR #74 was received at `b9948ed6a791588675c418e4de89a2c0c73df60f`.
+All four final-head pull-request workflows and four receiving push workflows
+succeeded. Two separate Maintenance events `workflow_run` executions failed
+`observe-startup`; those failures are recorded for the existing Track 15
+integrator and are not described as successful checks. Scientific track
+acceptance remains open.
+
 ## Evidence follow-through — 20 December 2026
 
 The [current review](../conductor/verification/track-08-20261220/evidence-followthrough/README.md)
