@@ -281,7 +281,7 @@
     },
     {
       "path": "tools/national_geography.py",
-      "sha256": "dd728e4155753e757224d3085380751b16b555e8e7d99f3a60d4e051330df93f"
+      "sha256": "d3cb44a42752be378c183bf64607ed3ce944c8066bc1935cdc3814a016533aa6"
     },
     {
       "path": "tools/operating_observations.py",
