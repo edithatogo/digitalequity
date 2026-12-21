@@ -92,7 +92,7 @@ def source_identities():
 
 def runtime_identity():
     packages = {name: importlib.metadata.version(name) for name in ('pyshp', 'openpyxl')}
-    if packages != {'pyshp': '2.3.1', 'openpyxl': '3.1.5'}:
+    if packages != {'pyshp': '3.2.0', 'openpyxl': '3.1.5'}:
         raise ValueError('analysis requires the reviewed pyshp/openpyxl versions')
     return {'python_version': platform.python_version(),
             'python_implementation': platform.python_implementation(),
