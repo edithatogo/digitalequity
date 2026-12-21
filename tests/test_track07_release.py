@@ -11,6 +11,7 @@ from pathlib import Path
 
 from tools import track07_release as release
 from tools import mobile_audit
+from tools.historical_source import read_historical_source
 from tools.source_readiness import strict_json, sha256
 
 
@@ -144,7 +145,13 @@ class MobileCatalogueTests(unittest.TestCase):
         comparison = strict_json(root / "conductor/verification/track-07-20261219/vintages/verification.json")
         for inputs in (self.receipt["checks"]["inputs"], comparison["reviewed_inputs_sha256"]):
             for path, digest in inputs.items():
-                self.assertEqual(sha256(root / path), digest, path)
+                if path.startswith(("tools/", "tests/")):
+                    # These receipts qualify historical source. Current code has
+                    # its own tests; changing it must not rewrite earlier evidence.
+                    read_historical_source(root, path, digest,
+                                           "221369dba5d91396bc1950e50d7378754b9dec5f")
+                else:
+                    self.assertEqual(sha256(root / path), digest, path)
         diagnostics = comparison["technical_diagnostics"]
         self.assertEqual(diagnostics["records"], result["records"])
         self.assertEqual(diagnostics["feedback_contradictions"], 3)
