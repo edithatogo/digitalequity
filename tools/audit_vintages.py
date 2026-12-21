@@ -113,13 +113,28 @@ def replay(root):
     return diagnose(editions["csv"], notes)
 
 
+def replay_csv(path):
+    """Diagnose one locked September CSV without replaying other historical snapshots.
+
+    The result is only a structural diagnostic, not a licence, map edition,
+    independent observation count, complete road frame or source admission.
+    """
+    notes = record()
+    item = notes["assets"]["csv"]
+    if item["sha256"] != mobile_audit.SEPTEMBER_SHA256:
+        raise ValueError("chronology differs from the independent CSV fingerprint")
+    return diagnose(read_edition(path, item["bytes"], item["sha256"]), notes)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.add_argument("--sources", type=Path, required=True)
+    origin = parser.add_mutually_exclusive_group(required=True)
+    origin.add_argument("--sources", type=Path, help="complete original historical source bundle")
+    origin.add_argument("--csv", type=Path, help="individually pinned September 2026 CSV")
     args = parser.parse_args()
     try:
-        result = replay(args.sources)
+        result = replay(args.sources) if args.sources is not None else replay_csv(args.csv)
     except (OSError, ValueError, csv.Error):
         parser.error("public edition failed identity or structure checks")
     print(json.dumps(result, indent=2, sort_keys=True))
