@@ -50,6 +50,15 @@ effect. See the [design and interpretation guide](docs/outcomes-design.md) and
 The [medallion catalogue](docs/medallion.md) indexes the existing immutable
 offline workflow. It does not move original data or grant publication rights.
 
+**Received on main (20 December 2026):** the native catalogue, Python adapters
+and integrated continuation arrived through [PR #58](https://github.com/edithatogo/digitalequity/pull/58),
+[PR #64](https://github.com/edithatogo/digitalequity/pull/64) and
+[PR #52](https://github.com/edithatogo/digitalequity/pull/52).
+The medallion guide preserves its original, receipt-bound qualification note;
+its historical pending-integration wording does not describe current delivery.
+Neither software reception nor a passing CI result establishes empirical,
+rights, full privacy-history, scheduled-controller or publication acceptance.
+
 | Layer | Contents | Gate |
 | --- | --- | --- |
 | **Bronze** | Retained original source bytes and exact source/terms receipts | Acquisition, rights and eligibility remain separate decisions |
