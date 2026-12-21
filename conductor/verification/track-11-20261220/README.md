@@ -101,34 +101,34 @@ make verify VERIFY_PROFILES=continuation \
 ```
 
 The current input must retain nine causal and eight economic blockers with
-`not_estimable` statuses and null effect, ICER and QALY fields. Its fresh CLI
-execution remains to be recorded; the new input is not claimed as a completed
-empirical replay. Any future passed gate additionally requires the existing
+`not_estimable` statuses and null effect, ICER and QALY fields. A separate
+21 December replay confirmed those held statuses. The original historical
+execution record remains intact; the [receiving receipt](../track-11-20261221/receiving-main.json)
+verifies protected integration, not empirical study acceptance. Any future passed gate additionally requires the existing
 source-lock and source-root checks plus independent scientific review.
 
 The calendar receipt contains its exact JavaScript enumeration. Its recorded
 execution used the isolated V8 tool runtime. Running that arithmetic does not
 replace source-byte reproduction or native scientific qualification.
 
-## Handoff to the existing integrator
+## Received technical preparation — 21 December 2026
 
-The contribution branch is
-`codex/track11-evidence-preparation-20261220`, based on the accepted main
-revision above. The existing integrator is receiving through
-[PR 67](https://github.com/edithatogo/digitalequity/pull/67).
+[PR #79](https://github.com/edithatogo/digitalequity/pull/79)
+merged the reviewed contribution into main as `9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee`,
+with tree `ef28f7ced9cade29586cad7d3444e00f3a511b82`. All eleven required receiving-main
+checks passed. The final PR head received code and security reviews. The
+original 13 reviewed file blobs and the unrelated main files were preserved.
+See the exact [receiving acceptance receipt](../track-11-20261221/receiving-main.json).
 
-1. Receive the exact additive contribution under Track 11's existing PR-2
-   and PR-3 preparation scope.
-2. Preserve Track 11's blocked status and the original historical receipts.
-   Shared work-package, source, dependency and master-track registries remain
-   under the current integrator's ownership.
-3. Run the current readiness input and the applicable composed continuation,
-   documentation and receiving checks with the declared runtime.
-4. Resolve any composition or validation findings without weakening scientific,
-   source-rights, runtime or review gates.
-5. Reopen empirical execution only after an actual source-bound design and
-   compatible economic inputs have independent scientific acceptance.
+A later standalone 21 December continuation run passed 68/68 checks and 832
+tests without skips. Its full evidence bundle remains privately retained;
+this does **not** rewrite the dated interrupted execution record above or
+establish scientific qualification. The separate Track-15 maintenance
+`observe-startup` failures are retained under that owner and are not among
+the eleven protected Track-11 receiving contexts.
 
-No shared harness, source registry, estimator, native producer, dependency pin
-or integration branch is changed by this contribution. No new integration
-workflow is created.
+Source-qualified Track-13 radio/trajectory observations and unmerged Track-08
+KMZ work do not establish accepted local exposure, counterfactual support,
+independent historical health outcomes or intervention costs. Preserve all
+nine causal and eight economic gate blockers, null estimates and the blocked
+Track-11 PR-2/PR-3 status. No study or data publication is authorised.
