@@ -18,7 +18,7 @@
   },
   "current_source_sha256": {
     ".github/health-immutable-markdown.json": "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba",
-    ".github/opengrep-reviewed-findings.json": "6f81bd8d123c1847ac8d7b6135d3dc47b22eacac1a7f6a7270a29d38fd853bc2",
+    ".github/opengrep-reviewed-findings.json": "d88ce04e53d6f1aec612dad273d793f5e820175569a780575bf58bc362f90132",
     ".github/workflows/merge-conflict-reconcile.yml": "70fe0ab5d073cb44ed14e5c009cfd348a8484f4fd3a349e6ef1572c9e90dfcab",
     ".github/workflows/native-qualification.yml": "0f324f6976cf685eec0127a75bacbf0a90136599e7db4d375bfa94461f8c8d59",
     ".github/workflows/operational-acceptance.yml": "d807edc0b2535523b9007fd53c4d4632c570acb375973f0c420664234af33ef9",
@@ -34,15 +34,17 @@
     "docs/operational-acceptance.md": "cf9923a1e442129f2a9b3c2cc7b5878e42abb0463c5e6c39685f4cd6be49fa22",
     "docs/repository-maintenance.md": "4d13436d068d39482ff447df811fc2b908ce8ba45322715e68c7e396876c602b",
     "docs/track-07-digital-inclusion.md": "40bd4f94cd7b13b4af58af6796fcd8692d341228d59d8f8919a725d9ec17ff70",
-    "tests/test_continuation_registry.py": "de6493ed4c7614e5e803c9f465d78d8039d017cc0743f197d55f5fa03cbe168b",
+    "tests/test_continuation_registry.py": "dce93edb01ccae27f73824375ed81f85dc806bf0e6cb950fb06bce1394778c60",
     "tests/test_maintenance_contract.py": "6cecb94fb048aa28cef60e297906f8a564487b555f18f53aad962bb13ef5a493",
     "tests/test_native_evidence.py": "a8bdb313f238b2018c30cb4d43696b561f54b4502c35bcaf4725873822c4d833",
     "tools/check_maintenance_contract.py": "fdc7d7384c56f5c8200f8ec315f29265ba1faeedd0335976819b914683e8d582",
     "tools/historical_source.py": "a18a3945ff5a3a483e34c6a115e36283fc86cffb8392ed44c247dbd4a4b3c717",
     "tools/retain_native_evidence.py": "fd27b3dcdf62740f1c0b56d09f66395878577a12a6f00bce3d633594511628a6",
-    "tools/verify.py": "6d83af063e5317d48ba1e60c4ef54845064b9deae0a31b5c0c833cf8776d65ff"
+    "tools/verify.py": "b7d9f9e923e48f519427c45920300da0cc2ade4eb5b50f1b8e9097436ef15cce",
+    "tools/cci_measurements.py": "83f8f6db646e255ef307ee05910966e80f687cc5b9d668d2992fab547a2baaa1",
+    "tools/gotrack_measurements.py": "7f789eb094571c662b5b0a5ed547f977d077c0419b824d6e6d8bd9ca47b62333"
   },
-  "opengrep_declared_file_count": 99,
+  "opengrep_declared_file_count": 101,
   "opengrep_reviewed_finding_count": 10,
   "original_failure": {
     "run_id": 50594617061,

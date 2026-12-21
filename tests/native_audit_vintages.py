@@ -35,6 +35,11 @@ class SeptemberReplay(unittest.TestCase):
                      "op, st, area, audit, feedback, details, y, m, d, batch")
             counts = self.db.execute(f"SELECT COUNT(*), SUM(n>1) FROM ({query})").fetchone()
             self.assertEqual(self.observed[name], dict(zip(("groups", "prediction_disagreements"), counts)))
+        query = ("SELECT COUNT(DISTINCT prediction) AS n FROM audit GROUP BY "
+                 "wkt, tile, op, st, area, y, m, d, batch")
+        counts = self.db.execute(f"SELECT COUNT(*), SUM(n>1) FROM ({query})").fetchone()
+        self.assertEqual(self.observed["joint_without_feedback"],
+                         dict(zip(("groups", "prediction_disagreements"), counts)))
         self.assertEqual(self.observed["tile_operator_multiple_shapes"], self.scalar(
             "SELECT COUNT(*) FROM (SELECT 1 FROM audit GROUP BY op, tile HAVING COUNT(DISTINCT wkt)>1)"))
         self.assertEqual(self.observed["excess_rows_ignoring_only_fid"], self.scalar(

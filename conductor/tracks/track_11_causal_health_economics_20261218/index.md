@@ -14,3 +14,14 @@
 
 - [Funding denominators](../../verification/track-11-20261219/funding-audit/verification.json)
 - [Queensland selection and delivery](../../verification/followup-20261219/queensland-selection.json)
+
+## Reviewed conditional preparation, 20 December 2026
+
+- [Preparation and execution record](../../verification/track-11-20261220/README.md)
+- [Statistical analysis plan](../../../docs/track-11-statistical-analysis-plan.md)
+- [Health economic protocol and decision tree](../../../docs/track-11-health-economic-protocol.md)
+- [Current readiness input](../../protocols/track-11-study-readiness-20261220.json)
+- [21 December protected receiving receipt](../../verification/track-11-20261221/receiving-main.json)
+
+Both empirical studies remain on scientific hold. Technical preparation review
+does not close the nine causal or eight economic evidence requirements.

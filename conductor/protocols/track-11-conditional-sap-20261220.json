@@ -1,0 +1,307 @@
+{
+  "format": "track-11-conditional-sap-v1",
+  "protocol_id": "track-11-conditional-sap-20261220-v1",
+  "date_local": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "accepted_source_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "status": "conditional_preparatory_freeze",
+  "technical_review_status": "passed_conditional_preparatory_scope",
+  "scientific_approval": false,
+  "prospective_preregistration_claim": false,
+  "outcomes_and_descriptive_analyses_previously_inspected": true,
+  "freeze_scope": "Admission rules and conditional analytical choices only; not a native admitted design or an identified empirical estimand.",
+  "empirical_execution_authorised": false,
+  "causal_status": "not_estimable",
+  "empirical_results": {
+    "assigned_cohort": null,
+    "causal_effect": null,
+    "standard_error": null,
+    "confidence_interval": null,
+    "incremental_cost": null,
+    "qaly_gain": null,
+    "icer": null,
+    "net_monetary_benefit": null,
+    "value_of_information": null
+  },
+  "causal_gates": {
+    "operational_timing": {
+      "status": "insufficient",
+      "reason": "No identified area-level first-service history; positive signals and national activations do not assign a local cohort.",
+      "evidence_receipts": [
+        "conductor/verification/track-08-20261219/commissioning/verification.json",
+        "conductor/verification/track-11-20261219/round-calendar/verification.json"
+      ]
+    },
+    "comparison_support": {
+      "status": "missing",
+      "reason": "No complete adjudicated public untreated/not-yet-treated service inventory or qualified empirical complete-inventory producer.",
+      "evidence_receipts": [
+        "docs/outcomes-sources.md"
+      ]
+    },
+    "independent_clusters": {
+      "status": "missing",
+      "reason": "Six native FNQ SA3 outcome units cannot meet the existing production floor of 20 independent clusters; service and assignment dependence remains unresolved.",
+      "evidence_receipts": [
+        "src/outcomes_analysis.rs",
+        "conductor/verification/track-11-20261219/feasibility.json"
+      ]
+    },
+    "pre_intervention_outcomes": {
+      "status": "insufficient",
+      "reason": "HPF50 has conditional calendar support only; no accepted cohort, comparison history or qualified native historical panel.",
+      "evidence_receipts": [
+        "conductor/verification/track-11-20261219/feasibility.json"
+      ]
+    },
+    "outcome_comparability": {
+      "status": "insufficient",
+      "reason": "Source editions have different geography and overlapping values; no pooled panel or accepted study-specific outcome mapping.",
+      "evidence_receipts": [
+        "conductor/verification/track-11-20261219/feasibility.json"
+      ]
+    },
+    "positivity": {
+      "status": "missing",
+      "reason": "Common support cannot be assessed without accepted treatment, comparison and assignment definitions.",
+      "evidence_receipts": []
+    },
+    "spillovers_and_reversals": {
+      "status": "missing",
+      "reason": "No evidence-backed area service footprint, interference map or complete reversal/restoration history.",
+      "evidence_receipts": [
+        "conductor/verification/continuation-20261219/dispositions.json"
+      ]
+    },
+    "reviewed_estimand": {
+      "status": "missing",
+      "reason": "A conditional candidate estimand is documented; no identified empirical target has received scientific approval.",
+      "evidence_receipts": []
+    },
+    "reviewed_design": {
+      "status": "missing",
+      "reason": "The preparatory protocol freezes admission rules only; no identified empirical design has received scientific approval.",
+      "evidence_receipts": []
+    }
+  },
+  "gate_status_preservation": {
+    "reference_protocol": "conductor/protocols/continuation-20261218-study-readiness.json",
+    "number_of_causal_gates": 9,
+    "passed": 0,
+    "insufficient": 3,
+    "missing": 6
+  },
+  "eligible_preparatory_work": [
+    "source_identity_and_rights_reconciliation",
+    "calendar_and_support_checks",
+    "conditional_protocol_and_review",
+    "existing_estimator_qualification_when_runtime_available"
+  ],
+  "dependency_semantics": "Use accepted bounded receipts; no requirement for whole upstream tracks to complete.",
+  "candidate_estimand": {
+    "family": "group_time_average_treatment_effect_on_treated_native_areas",
+    "notation": "ATT(g,t)",
+    "intervention": "Verified area-level mobile service intervention under an admitted asset/operator/technology/service scope",
+    "comparator": "Same native areas under absence of the specified intervention, identified by accepted comparison histories",
+    "outcome": "Candidate HPF50 published total PPH separation count; final primary outcome requires design amendment",
+    "effect_unit": "PPH separations per native SA3-year if the count candidate is admitted",
+    "interpretation_exclusions": [
+      "individual_adoption_effect",
+      "distinct_patient_risk",
+      "telehealth_adoption_effect",
+      "unmeasured_population_coverage_effect",
+      "automatic_cost_or_QALY_effect"
+    ],
+    "target_population_approved": false,
+    "final_primary_outcome_approved": false,
+    "final_exposure_rule_approved": false
+  },
+  "exposure_admission": {
+    "event_types_kept_distinct": [
+      "funding",
+      "award",
+      "nomination",
+      "construction",
+      "programme_completion",
+      "commissioning",
+      "first_public_service",
+      "observed_service",
+      "temporary_outage",
+      "restoration",
+      "withdrawal",
+      "reversal"
+    ],
+    "operational_interval": "Half-open source interval entirely within one native annual period",
+    "unresolved_exposure": "unknown",
+    "unknown_is_eligible_comparator": false,
+    "midpoint_imputation": false,
+    "national_activation_assigns_local_onset": false,
+    "point_in_area_assigns_population_exposure": false,
+    "treatment_shape": "absorbing_binary_only_for_existing_bridge",
+    "reversal_or_dose_change": "hold_for_separately_supported_and_qualified_design",
+    "primary_anticipation_years": 0,
+    "primary_anticipation_condition": "Evidence supports absence of earlier behavioural or service response",
+    "anticipation_sensitivity_years": [
+      1
+    ],
+    "onset_year_effect": "Observed partial-year availability; not a full-year effect or an imputed daily exposure",
+    "partial_year_proration": false
+  },
+  "support": {
+    "native_outcome_unit": "source-edition-specific SA3",
+    "current_historical_fnq_units": 6,
+    "minimum_independent_clusters": 20,
+    "minimum_treated_clusters_per_cohort": 5,
+    "minimum_eligible_control_clusters_per_post_period": 5,
+    "minimum_clean_pre_periods": 3,
+    "minimum_post_periods_including_onset": 2,
+    "minima_are_power_or_identification_proof": false,
+    "repeated_years_or_towers_create_independent_units": false,
+    "hpf50_years": [
+      "2012-13",
+      "2013-14",
+      "2014-15",
+      "2015-16",
+      "2016-17",
+      "2017-18"
+    ],
+    "hpf50_candidate_cohorts_zero_anticipation": [
+      "2015-16",
+      "2016-17"
+    ],
+    "hpf50_candidate_cohorts_one_year_anticipation": [
+      "2016-17"
+    ],
+    "assigned_cohorts": [],
+    "historical_calendar_extends_native_hpf76_importer": false
+  },
+  "comparisons": {
+    "primary_rule": "nevertreated",
+    "meaning": "Verified untreated throughout the exact frozen study window, not untreated for life",
+    "conditional_sensitivity": "notyettreated",
+    "sensitivity_requires_verified_pretreatment_and_anticipation_history": true,
+    "absent_funding_record_defines_control": false,
+    "shortlisted_location_defines_control": false,
+    "broader_comparison_area_selection": "Requires its own source, selection, support and interference review"
+  },
+  "outcomes_and_missingness": {
+    "editions_pooled": false,
+    "native_geography_preserved": true,
+    "outcome_types_pooled": false,
+    "suppressed_values_reconstructed": false,
+    "rounded_rates_used_to_infer_denominators": false,
+    "exposure_unknown_replaced_by_zero": false,
+    "balanced_panel_required": true,
+    "silent_unit_loss_permitted": false,
+    "restricted_panel_requires_reviewed_amendment": true,
+    "exclusion_reasons_retained": true
+  },
+  "estimator": {
+    "reuse": "tools/outcomes_estimator.py via src/outcomes_analysis.rs",
+    "package": "moderndid",
+    "qualified_package_version": "0.4.1",
+    "required_python_version": "3.15.1",
+    "entry_points": [
+      "att_gt",
+      "aggte"
+    ],
+    "est_method": "dr",
+    "covariates": [],
+    "xformla": "~1",
+    "parallel_trends_requirement": "unconditional for the current bridge",
+    "panel": true,
+    "allow_unbalanced_panel": false,
+    "base_period": "universal",
+    "base_period_rule": "g - anticipation - 1",
+    "primary_weighting": "equal_native_area_weights_for_conditional_count_estimand",
+    "alternative_weighting": "fixed_baseline_population_weights_only_after_separate_estimand_review",
+    "time_varying_weights_supported": false,
+    "inference": "multiplier_bootstrap",
+    "bootstrap_iterations": 9999,
+    "seed": 20261220,
+    "alpha": 0.05,
+    "cluster_definition_status": "unresolved",
+    "primary_inferential_family": "group_time_cells_for_one_admitted_primary_outcome",
+    "dynamic_aggregation": "secondary_cohort_weighted_event_time_with_separate_interval_family",
+    "separate_bands_claim_joint_coverage": false,
+    "additional_outcomes": "exploratory_unless_multiplicity_strategy_reviewed_before_fit",
+    "runtime_qualified_this_session": false,
+    "empirical_run_completed": false
+  },
+  "assumptions_requiring_evidence": [
+    "parallel_trends",
+    "selective_rollout",
+    "pandemic_and_billing",
+    "migration_and_workforce",
+    "affordability_and_fixed_broadband",
+    "spillovers",
+    "indigenous_governance",
+    "patient_residence"
+  ],
+  "sensitivities": {
+    "existing_required_kinds": [
+      "placebo_timing",
+      "outcome_lag",
+      "exposure_threshold",
+      "spillover_exclusion",
+      "geography",
+      "measurement_regime",
+      "standardisation"
+    ],
+    "unavailable_sensitivity_is_passing_check": false,
+    "calendar_sensitivity_is_effect_sensitivity": false,
+    "pretrend_nonsignificance_establishes_parallel_trends": false,
+    "anticipation_periods_are_clean_preperiods": false,
+    "missing_clustered_wald_remains_unavailable": true,
+    "parallel_trend_departure_method": "Established Rambachan-Roth implementation only after compatible estimates and complete covariance are admitted",
+    "restriction_family_and_range": "Require substantive review before any sensitivity fit",
+    "custom_estimator_added": false
+  },
+  "alternatives": {
+    "new_method_selected": false,
+    "interrupted_time_series": "No defensible identified interruption and concurrent-change model",
+    "regression_discontinuity": "No admitted running variable and assignment threshold",
+    "instrumental_variables": "No independent instrument and defensible exclusion restriction",
+    "synthetic_control": "No admitted donor pool and adequate comparable prehistory",
+    "reversible_treatment_method": "No complete observed treatment history",
+    "reason": "A method that returns a number cannot repair missing identification evidence"
+  },
+  "empirical_release_requirements": [
+    "Exact source and terms locks",
+    "Qualified native outcome import and empirical exposure producer",
+    "Frozen complete unit, cluster, period and weight inventories",
+    "Accepted estimand, outcome, exposure, comparator and interference decisions",
+    "Independent scientific review of the exact native design",
+    "Existing native eligibility and numerical qualification",
+    "Independent unchanged-support point-estimate and uncertainty crosscheck",
+    "All attempts, warnings, failures and corrections retained"
+  ],
+  "sources": [
+    {
+      "id": "METHOD-G06-CS",
+      "url": "https://arxiv.org/abs/1803.09015",
+      "doi": "10.1016/j.jeconom.2020.12.001",
+      "use": "group-time estimand and assumptions"
+    },
+    {
+      "id": "METHOD-G06-SA",
+      "url": "https://arxiv.org/abs/1804.05785",
+      "doi": "10.1016/j.jeconom.2020.09.006",
+      "use": "heterogeneous-treatment event-study interpretation"
+    },
+    {
+      "id": "METHOD-DID-AUTHOR-DOCUMENTATION",
+      "url": "https://bcallaway11.github.io/did/reference/att_gt",
+      "use": "method semantics only; not runtime qualification"
+    },
+    {
+      "id": "METHOD-RAMBACHAN-ROTH",
+      "url": "https://economics.mit.edu/research/publications/more-credible-approach-parallel-trends",
+      "doi": "10.1093/restud/rdad018",
+      "use": "candidate sensitivity method only; not admitted numerical execution"
+    }
+  ],
+  "verification_scope": "Document preparation and source/code inspection. No new local estimator run or native test pass asserted.",
+  "storage": "Original sources and derived research tables outside Git; compact permitted protocols and receipts only.",
+  "technical_review_scope": "Separate reviewing agent checked the accepted source receipts and production implementation; no empirical input admission, scientific approval or native runtime qualification."
+}
