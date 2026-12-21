@@ -64,6 +64,10 @@
       "sha256": "a02dae81bad49c9ba244f7c5d3230c638e517c888ee318867f9396e12ac268bc"
     },
     {
+      "path": "tools/cci_measurements.py",
+      "sha256": "83f8f6db646e255ef307ee05910966e80f687cc5b9d668d2992fab547a2baaa1"
+    },
+    {
       "path": "tools/check_contracts.py",
       "sha256": "3f73315fae1363dddf64eb4d7519c0f11033e20406ce485294fc2c27dcce441a"
     },
@@ -130,6 +134,10 @@
     {
       "path": "tools/fnq_traffic.py",
       "sha256": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377"
+    },
+    {
+      "path": "tools/gotrack_measurements.py",
+      "sha256": "7f789eb094571c662b5b0a5ed547f977d077c0419b824d6e6d8bd9ca47b62333"
     },
     {
       "path": "tools/gp_billing.py",
@@ -393,7 +401,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "6d83af063e5317d48ba1e60c4ef54845064b9deae0a31b5c0c833cf8776d65ff"
+      "sha256": "b7d9f9e923e48f519427c45920300da0cc2ade4eb5b50f1b8e9097436ef15cce"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

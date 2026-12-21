@@ -18,3 +18,12 @@
 - [Journey and vehicle counts](../../verification/track-13-20261219/priority-links/verification.json)
 - [Independent source checks](../../verification/followup-20261219/public-checks.json)
 - [Australian mobile benchmark](../../verification/track-13-20261219/mobile-benchmark/verification.json)
+
+## Original measurements, 20 December 2026
+
+- [Source qualification and remaining empirical blocks](../../verification/track-13-20261220/README.md)
+- [CCI acquisition lock](../../verification/track-13-20261220/cci-source-lock.json)
+- [GoTrack source admission](../../verification/track-13-20261220/gotrack-source-admission.json)
+- [Other source leads and rights](../../verification/track-13-20261220/source-screening.json)
+- [Executed verification](../../verification/track-13-20261220/verification.json)
+- [Independent review](../../verification/track-13-20261220/review.md)

@@ -713,7 +713,9 @@
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
         "TRANSLINK_CNS_PRODUCTS",
-        "UMLAUT_MOBILE_AU_2026"
+        "UMLAUT_MOBILE_AU_2026",
+        "CCI_OTA_SRSRAN",
+        "UCI_GOTRACK_354"
       ],
       "depends_on": [
         "TRACK-01",
@@ -2256,7 +2258,9 @@
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
         "TRANSLINK_CNS_PRODUCTS",
-        "UMLAUT_MOBILE_AU_2026"
+        "UMLAUT_MOBILE_AU_2026",
+        "CCI_OTA_SRSRAN",
+        "UCI_GOTRACK_354"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",
@@ -2296,7 +2300,9 @@
         "QLD_SEGMENT_STUDY",
         "UNSW_NATURALISTIC_DRIVING",
         "TRANSLINK_CNS_PRODUCTS",
-        "UMLAUT_MOBILE_AU_2026"
+        "UMLAUT_MOBILE_AU_2026",
+        "CCI_OTA_SRSRAN",
+        "UCI_GOTRACK_354"
       ],
       "plan_path": "tracks/track_13_empirical_calibration_20261218/plan.md",
       "spec_path": "tracks/track_13_empirical_calibration_20261218/spec.md",

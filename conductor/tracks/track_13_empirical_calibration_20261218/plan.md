@@ -69,6 +69,33 @@ Retain scenario-only scores until independent validation succeeds.
 holdouts, residual and uncertainty assessment, sample independence and leakage
 checks. No validated service score is emitted.
 
+## Measurement qualification continuation — 20 December 2026
+
+- [x] Acquire and qualify original indoor radio and GPS trajectory measurements,
+  including source rights, units, sampling, repeated releases and overlapping
+  observations. Keep the existing fit and validation refusals until relevant
+  independent measurements and holdouts are admitted.
+- [x] Reconcile the CCI inventory's repeated and conflicting trial labels, its
+  unresolved distance units and incomplete timing. Retain seven original files
+  and the complete source tree; do not count 361 paths as independent trials.
+- [x] Qualify the original GoTrack archive, methods and licence. Preserve the
+  documented duration-unit conflict, repeated trajectory contents and 55
+  same-device overlapping interval pairs; do not invent reference journeys.
+- [x] Run seven radio fixtures, eleven journey fixtures, two original-source
+  checks and forty existing calibration/holdout checks on CPython 3.15.1.
+- [!] Independent empirical acceptance remains blocked. No fitted model,
+  unseen holdout, prediction error or measured accuracy is available.
+
+See the [measurement report](../../verification/track-13-20261220/README.md),
+[source screening](../../verification/track-13-20261220/source-screening.json),
+[verification](../../verification/track-13-20261220/verification.json) and
+[independent review](../../verification/track-13-20261220/review.md).
+
+This contribution owns its source-specific tools, tests and dated Track 13
+receipts. The existing integration agent retains shared registry/source-register
+composition and receiving authority. No maintenance or other track paths are
+owned by this contribution.
+
 ## Compatibility and rollback
 
 Existing accepted contracts and archived receipts remain unchanged. New tools
