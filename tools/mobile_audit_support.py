@@ -52,6 +52,8 @@ def compare_support(selected: list[dict], frame: list[dict] | None = None) -> di
     if frame is None:
         return report
     observations = _index(frame, classified=True)
+    if cases and next(iter(cases))[0] != next(iter(observations))[0]:
+        raise ValueError("selected cases and survey frame must share a source release")
     outside = len(cases.keys() - observations.keys())
     unlisted = sum(label == "nonaligned" and key not in cases
                    for key, label in observations.items())
