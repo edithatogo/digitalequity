@@ -1,0 +1,15 @@
+# TRACK-15 operating acceptance — read-only observation, 22 December 2026
+
+**Not accepted.** This file is additive and belongs to the prior independent Track 15 receipt branch; it does not edit any current shared Conductor, workflow, source, policy, scanner or work-package file.
+
+- Current observed receiving main: `f30d9fe38baeaaf44245898152183e250381b704`; all five corresponding push workflows succeeded. That alone is not full-history or original-schedule acceptance.
+- Medallion code and Python adapters have received ordinary protected merges via PR #52 and PR #64. The seven original Linux native families passed on frozen `21f34b3830e0fb3a25372481c75803498001fee4`, but the actual receiving source/retention binding still needs its own run. macOS/Windows preserve refusal, not native execution qualification.
+- Full-history standards automation [schedule 50690804293](https://github.com/edithatogo/digitalequity/actions/runs/50690804293) failed privacy: 36 undisposed historical SHA/prose fingerprints, four apparent synthetic coordinate/PHONE_NUMBER matches in `fixtures/connectivity-import/source-rows.json` at lines 6, 19, 32 and 45; coverage was incomplete. The genuine natural repository-maintenance run 50689537702 succeeded.
+- [Repository-standards PR #632](https://github.com/edithatogo/repository-standards/pull/632) merged the exact history reviews at `9b9d3b56db9e56a948e882c7f34d131eae4609c5`, but the consumer still pins older `cde1264b18dcac210b2325ede9e5531349e01285`. The current producer tip is **not** an automatically qualified adoption target.
+- The original controller still has one charged attempt, zero repairs and **no recoverable authenticated checkpoint** in the inspected retained evidence. Do not reset, bypass, rewrite historical records or activate a substitute worker.
+- The prior reviewed three-file native archive verifier contribution (`ef9f31f`) remains absent from current main; composition and shared inventory changes belong to the existing Track 15 integrator.
+- The immutable LCOV diagnostic was independently received as [PR #87](https://github.com/edithatogo/digitalequity/pull/87). Native 9,921/29,797 and distinct DA 9,803/29,255 remain separate; source mapping cause unconfirmed and branch denominator unavailable.
+
+**Owner actions**: the incumbent PR-5 integrator must adopt only a reviewed producer revision, preserve current exact source hashes and historic receipts, reconcile four synthetic coordinates with original native controls, and obtain successful full-history/natural-schedule events. The PR-6 integrator must qualify the current receiving source and bind a complete seven-family native/medallion receipt; both must preserve unsupported-platform and rights refusals. Controller commissioning requires authentic state recovery or a supported reconciliation mechanism before any additional charge.
+
+Machine-readable evidence: [acceptance.json](./acceptance.json). The historical successful runs and the original failure are not rewritten by this observation.

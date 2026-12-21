@@ -1,0 +1,209 @@
+{
+  "schema_version": "track15-operational-handoff-1.0.0",
+  "observed_date": "2026-12-22",
+  "repository": "edithatogo/digitalequity",
+  "observed_main_sha": "f30d9fe38baeaaf44245898152183e250381b704",
+  "purpose": "Read-only post-receiving evidence; not Track 15 acceptance or a commissioning authority",
+  "track_status": "in_progress",
+  "current_work_packages": [
+    {
+      "id": "TRACK-15-PR-5",
+      "status": "held",
+      "owner": "Track 15 integrator"
+    },
+    {
+      "id": "TRACK-15-PR-6",
+      "status": "review",
+      "owner": "Track 15 medallion integrator"
+    }
+  ],
+  "confirmed_reception": [
+    {
+      "pr": 52,
+      "received_sha": "d550f352435fca5fd7614a823660be37f7aa496b",
+      "scope": "medallion and infrastructure integration"
+    },
+    {
+      "pr": 64,
+      "received_sha": "2c9ec7299cf1c1add4d9ff16bfed2dffd54caaf8",
+      "scope": "explicit medallion adapter/native infrastructure contribution"
+    },
+    {
+      "pr": 67,
+      "received_sha": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+      "scope": "native evidence retention and maintenance repairs"
+    },
+    {
+      "pr": 73,
+      "received_sha": "992e1046642026cc1f6ba5d66fc90bd9b44886dc",
+      "scope": "bounded CI event correction"
+    },
+    {
+      "pr": 87,
+      "received_sha": "f30d9fe38baeaaf44245898152183e250381b704",
+      "scope": "read-only LCOV comparison; does not fix exporter cause"
+    }
+  ],
+  "receiving_main_push_ci": {
+    "sha": "f30d9fe38baeaaf44245898152183e250381b704",
+    "observed_successful_workflows": [
+      "Foundation and gap analysis contracts",
+      "Outcome estimator numerical qualification",
+      "Repository maintenance",
+      "Standards automation",
+      "Merge conflict reconciliation"
+    ],
+    "scope": "ordinary receiving push, not an effective full-history or natural scheduled acceptance"
+  },
+  "gates": [
+    {
+      "id": "upstream-review-adoption",
+      "state": "held",
+      "consumer_pin": "cde1264b18dcac210b2325ede9e5531349e01285",
+      "producer_reviewed_merge": "9b9d3b56db9e56a948e882c7f34d131eae4609c5",
+      "producer_review_pr": 632,
+      "producer_tip_observed": "baf946315720466b73ad65e31ac86bef6691b38b",
+      "reason": "Reviewed 36 historical nonsecret identities are not included by the existing consumer pin; do not blindly adopt newest producer tip",
+      "owner": "Track 15 integrator"
+    },
+    {
+      "id": "full-history-privacy",
+      "state": "failed",
+      "original_schedule_run": 50690804293,
+      "original_schedule_source": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+      "failed_jobs": [
+        "privacy",
+        "evidence"
+      ],
+      "gitleaks": {
+        "detected": 40,
+        "previously_reviewed": 4,
+        "blocking": 36
+      },
+      "presidio": {
+        "blocking": 4,
+        "advisory": 179,
+        "files_selected": 1087,
+        "files_scanned": 1079,
+        "coverage_complete": false,
+        "fixture_path": "fixtures/connectivity-import/source-rows.json",
+        "lines": [
+          6,
+          19,
+          32,
+          45
+        ],
+        "entity": "PHONE_NUMBER"
+      },
+      "requirement": "Receive exact producer history disposition; independently assess and correct four synthetic-coordinate false positives without global suppression; run complete actual full-history assessment on eligible receiving source.",
+      "owner": "Track 15 integrator"
+    },
+    {
+      "id": "native-seven-profile",
+      "state": "passed_historical_only",
+      "run_id": 50601351417,
+      "attempt": 1,
+      "event": "workflow_dispatch",
+      "compiled_commit": "21f34b3830e0fb3a25372481c75803498001fee4",
+      "compiled_executable_sha256": "8815d6f7b437dba04583773186b2bd5cbf1a2de8a8a5d8ff38bbc1d42c307875",
+      "families": [
+        "routing",
+        "connectivity",
+        "care",
+        "corridor",
+        "disaster",
+        "indoor",
+        "outcomes"
+      ],
+      "artifact_payload_files": 139,
+      "execution_steps": 25,
+      "preparation_steps": 1,
+      "compared_to_main": "f30d9fe38baeaaf44245898152183e250381b704",
+      "rust_and_cargo_files_changed_between_compared_refs": false,
+      "native_workflow_changed": true,
+      "evidence_retention_implementation_changed": true,
+      "receiver_qualified": false,
+      "requirement": "Actual receiving-source native workflow_dispatch, original seven-family ZIP digest checks, fresh binary/source binding, verify separate macOS/Windows refusal.",
+      "owner": "Track 15 medallion integrator"
+    },
+    {
+      "id": "macos-windows",
+      "state": "native_execution_unqualified",
+      "evidence": "Historical artifacts show three unsupported-platform refusal tests each; refuse publication or production promotion.",
+      "owner": "Track 15 medallion integrator"
+    },
+    {
+      "id": "medallion",
+      "state": "software_received_operational_hold",
+      "receiving_prs": [
+        52,
+        64
+      ],
+      "inventory_native": "1.0.0",
+      "inventory_python": "1.1.0",
+      "reuse": "existing native and Python source/manifest rights and lineage validators",
+      "remaining": "receiving-source qualification, explicit synthetic/native acceptance and evidence-binding independent of scientific/research/publication holds",
+      "owner": "Track 15 medallion integrator"
+    },
+    {
+      "id": "original_schedules",
+      "state": "partial_failed",
+      "maintenance": {
+        "run_id": 50689537702,
+        "event": "schedule",
+        "attempt": 1,
+        "conclusion": "success"
+      },
+      "standards_automation": {
+        "run_id": 50690804293,
+        "event": "schedule",
+        "attempt": 1,
+        "conclusion": "failure"
+      },
+      "observer": {
+        "run_id": 50700554821,
+        "event": "schedule",
+        "conclusion": "success",
+        "qualifies_original_schedules": false
+      },
+      "requirement": "Success for both original first-attempt schedule events on eligible source, with actual job/artifact identities.",
+      "owner": "Track 15 integrator"
+    },
+    {
+      "id": "controller_commissioning",
+      "state": "held",
+      "original_attempts_charged": 1,
+      "repair_rounds": 0,
+      "actual_error": "failed to initialize in-process app-server client: Read-only file system (os error 30)",
+      "original_external_checkpoint_recovered": false,
+      "original_external_process_log_recovered": false,
+      "controller_enabled": false,
+      "persistent_hosted_switch_enabled": false,
+      "requirement": "Recover authentic checkpoint and reconcile original charge using supported mechanism and current bound CLI; do not reset, reconstruct, or activate without independent verified completion",
+      "owner": "Track 15 integrator"
+    },
+    {
+      "id": "uncomposed_native_evidence_verifier",
+      "state": "held",
+      "historical_contribution_commit": "ef9f31fdad8cf1fe5b4d478b6b0117ebe5bb2bc9",
+      "missing_on_observed_main": [
+        "tools/verify_native_evidence.py",
+        "tests/test_native_evidence_verification.py",
+        "docs/native-evidence-verification.md"
+      ],
+      "requirement": "Incumbent composes three reviewed files, reserves paths, registers test in tools/verify.py, regenerates current complete OpenGrep census, and runs receiving CI",
+      "owner": "Track 15 integrator"
+    }
+  ],
+  "retained_boundaries": {
+    "scientific_admission": false,
+    "source_rights_unqualified_for_new_use": true,
+    "publication_authorized": false,
+    "controller_state_reconstruction": false,
+    "checks_weakened": false,
+    "upstream_pin_changed": false,
+    "private_research_data_in_git": false
+  },
+  "final_state": "not_accepted",
+  "no_shared_writer_actions": true
+}
