@@ -1,27 +1,21 @@
 # Medallion catalogue
 
-**Status (22 December 2026): the native medallion catalogue and Python
-continuation adapters are received on `main`.** Software and synthetic native
-qualification passed on the recorded 20 December 2026 source. Source-specific
-scientific, rights, actual-runtime and operational acceptance remain separate.
-
+**Status: software and synthetic native qualification passed, 20 December 2026.**
 [TRACK-15-PR-6](../conductor/tracks/track_15_repository_standards_20261218/plan.md#phase-6--track-15-pr-6--medallion-catalogue)
-owns the shared infrastructure. The [executed evidence](../conductor/verification/medallion-20261220/README.md)
+owns the shared data infrastructure. The user requested infrastructure and
+medallion completion first, reusing existing dependencies. Implementation,
+local qualification and receiving delivery are separate acceptance steps.
+The [executed evidence](../conductor/verification/medallion-20261220/README.md)
 records the hosted contract build and the same binary's native qualification.
-[PR #58](https://github.com/edithatogo/digitalequity/pull/58) introduced the
-native catalogue; [PR #64](https://github.com/edithatogo/digitalequity/pull/64)
-added versioned Python adapters and native qualification profiles. The
-[PR #52 integration](https://github.com/edithatogo/digitalequity/pull/52)
-subsequently reached `main` at
-`d550f352435fca5fd7614a823660be37f7aa496b`.
-
-The [historical hosted software receipt](../conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json)
-qualifies its recorded CI revision, not every later revision or empirical
-source. Protected receiving checks and subsequent merges do not themselves
-establish full privacy-history acceptance, natural scheduled maintenance,
-controlled controller activation, real-world scientific admission or
-publication permission. See [repository maintenance](repository-maintenance.md)
-and [operational acceptance](operational-acceptance.md).
+[PR #58](https://github.com/edithatogo/digitalequity/pull/58) is received into
+the [PR #52 integration](https://github.com/edithatogo/digitalequity/pull/52).
+The [PR #64 follow-through](https://github.com/edithatogo/digitalequity/pull/64)
+adds the explicit Python adapters and native qualification profiles. Its
+[current hosted software receipt](../conductor/verification/infrastructure-acceptance-20261220/hosted-qualification-865.json)
+qualifies the integrated Time build and adapters on the recorded CI source.
+Main reception still requires the central privacy adoption and the enforced
+receiving checks; native producer and operating-system acceptance retain
+their separate evidence.
 
 ## Purpose and storage boundary
 
