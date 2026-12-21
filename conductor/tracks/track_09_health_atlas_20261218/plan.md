@@ -251,3 +251,24 @@ After recovery, both supplements and their actual-source replays completed as
 documented in the [mortality guide](../../../docs/mortality-sources.md). Its raw
 inputs and derived rows remain outside Git. The existing facility, workforce
 and denominator holds remain, so Track 09 is not eligible for archive.
+
+## Facility and workforce source follow-up, 20 December 2026
+
+- [x] Inspect latest main, existing adapters, source register, facility
+  contracts and open PR ownership before changing Track 09.
+- [x] Review primary OSR/ACCHS, hospital, HWD and regional workforce sources.
+  Preserve exact source pointers, rights limits, historical capture digests
+  and unresolved OSR and hospital-workforce source-text discrepancies.
+- [x] Clarify hospital and ACCHS coverage within existing facility acceptance.
+  Organisation identity is not premise identity; registration, employment,
+  capacity and utilisation remain distinct.
+- [!] Acquire and retain current original OSR and hospital workforce tables,
+  inspect embedded terms and independently reproduce source values.
+  Browser/executor failures prevented this; no new admission is claimed.
+- [!] Complete operating-premises, staffing, denominator and geography
+  qualification for the actual atlas and Track 11 uses.
+  Keep the existing GP, Medicare and PHIDU holds.
+- [!] Execute applicable native verification and receiving after original
+  sources and adapter changes exist. Keep PR-3 blocked and Track 09 open.
+
+[Source findings and integration handover](../../verification/track-09-source-followup-20261220/README.md)

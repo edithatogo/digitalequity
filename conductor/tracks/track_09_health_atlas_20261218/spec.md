@@ -60,9 +60,20 @@ independently of causal design. Include missingness and uncertainty limits.
 
 ### Facilities and workforce
 
-Admit freely reusable GP, pharmacy, urgent-care and workforce sources only with
-identity, currency, capability and completeness evidence; licensed NHSD access
-is optional and cannot block independent public outcome work.
+Admit freely reusable hospital, general-practice, Aboriginal Community
+Controlled Health Service, urgent-care, pharmacy and other relevant service
+inventories only with identity, currency, capability and completeness
+evidence. Licensed NHSD access is optional and cannot block independent
+public outcome work.
+
+Distinguish organisations, registered providers, administrative addresses,
+verified operating premises, available services, employed staff, appointment
+capacity and observed utilisation. Community control and membership are
+organisation attributes, not proof of a particular operating premise.
+Keep workforce profession, specialty, reference period, native geography,
+employment basis, headcount and FTE definitions explicit. Preserve unknown
+capacity and source-specific denominator, allocation and suppression holds.
+Service counts do not establish unique patients.
 
 ### Additional mortality outcomes
 
@@ -79,6 +90,13 @@ annual observations; do not interpolate them or reconstruct suppressed cells.
 - Suppression propagates across derived values; no reconstructed small cells.
 - Counts, crude rates and directly standardized rates are never mixed or summed.
 - Residence allocation is labeled and not treated as provider location.
+- Facility acceptance covers dated operating premises and verified services,
+  with documented coverage and missingness; registration alone is insufficient.
+- Workforce acceptance preserves employment, period, profession/specialty,
+  headcount/FTE and native-geography distinctions. Unresolved GP reconciliation
+  remains visible until source evidence resolves it.
+- Track 11 receives only inputs eligible for its specified use; unsupported
+  capacity, local rates and geographical allocations remain non-estimable.
 
 ## Execution and limits
 
