@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Verify event-scale Jasper observations in one QRA draft, entirely offline."""
+"""Verify admitted Jasper event summaries and healthcare observations offline."""
 
 import argparse
 import hashlib
@@ -202,12 +202,216 @@ def replay(root):
     }
 
 
+HEALTH_LOCK_PATH = ROOT / "conductor/verification/track-12-20261220/health-source-lock.json"
+HEALTH_LOCK_SHA = "2e457a29419bce9b13b089aabc730325c779d34315903891b140107df6521d62"
+
+
+def healthcare_source_lock():
+    """Read the reviewed source lock for the public TCHHS annual report."""
+    return strict_json(JsonSnapshot(read_edition(
+        HEALTH_LOCK_PATH, 2957, HEALTH_LOCK_SHA
+    )))
+
+
+def summarise_health(parts):
+    """Keep facility damage, temporary care and an unanchored programme claim separate."""
+    if set(parts) != {"rights", "service", "delivery", "asset"}:
+        raise ValueError("incomplete or unreviewed healthcare passages")
+    one(r"CC BY\)? 4\.0 International", parts["rights"])
+    for pattern in (
+        r"\bJasper\b", r"\bWujal Wujal Primary Health Care Centre \(PHCC\)",
+        r"\buninhabitable\b", r"\btemporary modular clinic\b",
+    ):
+        one(pattern, parts["service"])
+    one(r"\byear ending 30 June 2024\b", parts["delivery"])
+    one(r"\bDecember 2023\b", parts["delivery"])
+    reported_days = int(one(
+        r"\bopening a temporary health facility within ([1-9][0-9]*) days\b",
+        parts["delivery"],
+    ))
+    assessment_day, assessment_year = one(
+        r"\bQBuild report dated ([0-9]{1,2}) February ([0-9]{4})\b", parts["asset"]
+    )
+    assessment = date(int(assessment_year), 2, int(assessment_day))
+    if not date(2023, 12, 1) <= assessment <= date(2024, 6, 30):
+        raise ValueError("assessment document outside reviewed reporting period")
+    one(r"\bhealth care asset is currently suitable for use as a storage facility\b",
+        parts["asset"])
+    return {
+        "scope": "Named Wujal Wujal healthcare service; original and temporary assets differ",
+        "provider": "Torres and Cape Hospital and Health Service",
+        "evidence_class": "reported_observations",
+        "timezone": None,
+        "calendar_context": "Queensland local dates; source timezone unstated",
+        "asset_ids": None,
+        "original_asset": {
+            "clinical_use": "reported_uninhabitable",
+            "event_context_month": "2023-12",
+            "reported_suitability": "storage",
+            "suitability_observed_at": None,
+            "clinical_restoration_at": None,
+        },
+        "referenced_assessment": {
+            "document_date": assessment.isoformat(),
+            "original_bytes_admitted": False,
+        },
+        "temporary_service": {
+            "care_delivery_reported": True,
+            "reporting_period_end": "2024-06-30",
+            "time_basis": "annual_report_period_not_first_service_timestamp",
+            "first_service_at": None,
+            "permanent_restoration_at": None,
+            "service_specific_capacity": None,
+        },
+        "programme_claim": {
+            "reported_within_days": reported_days,
+            "clock_origin": None,
+        },
+        "population_support": None,
+        "travel_support": None,
+        "empirical_validation_eligible": False,
+        "unsupported_metrics": dict.fromkeys((
+            "interruption_hours", "healthcare_accessibility_loss", "person_hours",
+            "recovery_rate", "redundancy", "regional_resilience",
+            "telecom_restoration_at", "network_reliability",
+        )),
+    }
+
+
+def replay_health(root):
+    """Reuse checked editions and the existing PDF reader, without QRA inputs."""
+    lock = healthcare_source_lock()
+    verified = verify_sources(lock, root)
+    source = next(item for item in lock["sources"] if item["id"] == "tchhs")
+    raw = read_edition(root / source["path"], source["bytes"], source["sha256"])
+    parts = {}
+    for name, page in lock["pages"].items():
+        content = decode(raw, "-layout", "-f", str(page), "-l", str(page))
+        if content.count(b"\f") != 1:
+            raise ValueError("incomplete healthcare PDF page")
+        parts[name] = " ".join(content.decode("utf-8").split())
+    return {
+        "mode": "jasper_healthcare_source_check",
+        "lock_sha256": HEALTH_LOCK_SHA,
+        "sources": verified,
+        "attribution": source["attribution"],
+        "licence": source["rights"]["license"],
+        "evidence": summarise_health(parts),
+    }
+
+
+DISPOSITION_LOCK_PATH = ROOT / "conductor/verification/track-12-20261221/asset-disposition-lock.json"
+DISPOSITION_LOCK_SHA = "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd"
+
+
+def disposition_plan():
+    """Keep the later asset edition separate from the earlier care report."""
+    return strict_json(JsonSnapshot(read_edition(
+        DISPOSITION_LOCK_PATH, 2326, DISPOSITION_LOCK_SHA
+    )))
+
+
+def summarise_health_disposition(parts):
+    """A reported notice and accounting disposition do not date service recovery."""
+    if set(parts) != {"rights", "submission", "period", "asset"}:
+        raise ValueError("incomplete or unreviewed asset-disposition passages")
+    one(r"CC BY\)? 4\.0 International", parts["rights"])
+    one(r"\b2 September 2025\b", parts["submission"])
+    one(r"\bFor the year ending 30 June 2025\b", parts["period"])
+    asset = parts["asset"]
+    one(r"\bIn December 2023, Tropical Cyclone Jasper and subsequent flooding "
+        r"caused significant damage to all nine built assets located in Wujal Wujal\b", asset)
+    day_number, year = one(
+        r"\bOn the ([0-9]{1,2}) May ([0-9]{4}) Wujal Wujal Aboriginal Shire Council "
+        r"\(WWASC\) formally advised TCHHS\b", asset,
+    )
+    notice = date(int(year), 5, int(day_number))
+    if not date(2024, 7, 1) <= notice <= date(2025, 6, 30):
+        raise ValueError("notice outside the reviewed reporting period")
+    reference = one(r"\bit had re-zoned the PHCC and housing land lot (SP[0-9]{6}) "
+                    r"as an Environmental Management Area\b", asset)
+    one(r"\bTCHHS is no longer permitted to rebuild on this site\b", asset)
+    one(r"\bthe remaining carrying values of the associated assets were written-off in full\b", asset)
+    helipad_reference = one(r"\bThe Helipad located on lot (SP[0-9]{6}) remains in operational use\b", asset)
+    if reference != helipad_reference:
+        raise ValueError("reported site references disagree; no spatial match is inferred")
+    return {
+        "scope": "Reported Wujal Wujal PHCC and housing site disposition; separate helipad exception",
+        "evidence_class": "reported_asset_disposition",
+        "document_submission_date": "2025-09-02",
+        "reporting_period_end": "2025-06-30",
+        "timezone": None,
+        "damaged_built_assets_reported": 9,
+        "damage_context_month": "2023-12",
+        "site_reference_as_printed": reference,
+        "resolved_cadastral_identity": None,
+        "asset_ids": None,
+        "council_notice": {
+            "reported_communication_date": notice.isoformat(),
+            "rezoning_effective_date": None,
+            "original_instrument_admitted": False,
+        },
+        "rebuilding_reported_not_permitted": True,
+        "accounting": {
+            "associated_remaining_carrying_values_written_off": True,
+            "written_off_asset_count": None,
+            "write_off_date": None,
+        },
+        "helipad": {
+            "reported_in_operational_use": True,
+            "observed_at": None,
+            "continuous_availability": None,
+            "clinical_capacity": None,
+        },
+        "clinical_restoration_at": None,
+        "population_support": None,
+        "travel_support": None,
+        "empirical_validation_eligible": False,
+        "unsupported_metrics": dict.fromkeys((
+            "interruption_hours", "healthcare_accessibility_loss", "person_hours",
+            "recovery_rate", "redundancy", "regional_resilience",
+            "telecom_restoration_at", "network_reliability",
+        )),
+    }
+
+
+def replay_health_disposition(root):
+    """Read the locked later report through the existing offline source checks."""
+    lock = disposition_plan()
+    verified = verify_sources(lock, root)
+    source = next(item for item in lock["sources"] if item["id"] == "tchhs2025")
+    raw = read_edition(root / source["path"], source["bytes"], source["sha256"])
+    parts = {}
+    for name, page in lock["pages"].items():
+        content = decode(raw, "-layout", "-f", str(page), "-l", str(page))
+        if content.count(b"\f") != 1:
+            raise ValueError("incomplete asset-disposition PDF page")
+        parts[name] = " ".join(content.decode("utf-8").split())
+    check_passages(parts, lock["passages_sha256"])
+    return {
+        "mode": "jasper_healthcare_asset_disposition_check",
+        "lock_sha256": DISPOSITION_LOCK_SHA,
+        "sources": verified,
+        "attribution": source["attribution"],
+        "licence": source["rights"]["license"],
+        "evidence": summarise_health_disposition(parts),
+    }
+
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--source-root", type=Path, required=True)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--health-recovery", action="store_true",
+                      help="Check the admitted healthcare report; no outage-duration inference")
+    mode.add_argument("--health-disposition", action="store_true",
+                      help="Check the later asset report; no clinical-restoration inference")
     args = parser.parse_args()
     try:
-        print(json.dumps(replay(args.source_root), indent=2, sort_keys=True, allow_nan=False))
+        replay_mode = (replay_health_disposition if args.health_disposition else
+                       replay_health if args.health_recovery else replay)
+        print(json.dumps(replay_mode(args.source_root), indent=2, sort_keys=True, allow_nan=False))
     except (OSError, ValueError, KeyError, TypeError, ET.ParseError, subprocess.SubprocessError) as exc:
         parser.error(str(exc))

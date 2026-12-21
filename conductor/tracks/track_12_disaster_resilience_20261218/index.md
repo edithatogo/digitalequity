@@ -17,3 +17,13 @@
 - [Palmerston Highway timeline](../../verification/track-12-20261219/palmerston/verification.json)
 - [Electricity exclusions](../../verification/track-12-20261219/power/verification.json)
 - [Independent source checks](../../verification/followup-20261219/public-checks.json)
+
+## Healthcare recovery evidence — 20 December 2026
+
+- [Source reconciliation and narrow requests](../../verification/track-12-20261220/README.md)
+- [Verification and retained blockers](../../verification/track-12-20261220/qualification.json)
+
+## Original-site disposition — 21 December 2026
+
+- [Separate later edition and narrow follow-up](../../verification/track-12-20261221/README.md)
+- [Local qualification and pending independent review](../../verification/track-12-20261221/qualification.json)
