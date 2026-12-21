@@ -136,6 +136,10 @@
       "sha256": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377"
     },
     {
+      "path": "tools/fnqroc_kmz.py",
+      "sha256": "25b20c6dedabe32919377caefbee19623216b0cb61037958969af1efc1af3ac9"
+    },
+    {
       "path": "tools/gotrack_measurements.py",
       "sha256": "7f789eb094571c662b5b0a5ed547f977d077c0419b824d6e6d8bd9ca47b62333"
     },
