@@ -14,19 +14,31 @@ run identities and separately reported GitHub artifact digests.
 
 Download **the original ZIP artifacts** from the three linked GitHub runs to a
 private directory. Copy `artifact-manifest.json` alongside the archives; do
-not substitute newly generated coverage or repackage an archive. Then run:
+not substitute newly generated coverage or repackage an archive. From this
+source directory, use the **verified repository Python 3.15.1 interpreter**:
 
 ```sh
-python3 -I verify_lcov.py /private/directory/artifact-manifest.json
-python3 -I -m unittest discover -s tests -p 'test_*.py' -v
+python -I -c 'import sys; assert sys.version_info[:3] == (3, 15, 1)'
+python -I verify_lcov.py /private/directory/artifact-manifest.json
+python -I -m unittest discover -s tests -p 'test_*.py' -v
 ```
+
+This exact replay and all seven tests passed with Python **3.15.1** on the
+existing free public runner in [run 50857836774](https://github.com/edithatogo/digitalequity/actions/runs/50857836774),
+at head `74f161630f44e906524cfec8cacc4c03862b93b9`, attempt 1, job
+`156971402326`. The job used pinned checkout/setup-python actions and the
+standard read-only workflow token to retrieve the three unchanged GitHub ZIPs.
+Their payloads were never reuploaded. The earlier Python 3.13.5 local check is
+preserved as historical preparation, not substituted for this qualification.
+The temporary qualification workflow is excluded from the receiving source.
 
 The script accepts only the expected `lcov.info` member, checks every ZIP and
 payload SHA-256, rejects duplicate `DA` line numbers and source names, and
 reports **both** the source-native `LH/LF` summary and the unique physical
 `DA` lines. It does not equate them or modify Codecov warnings or thresholds.
-The standalone tests are local regression checks, not part of the repository's
-protected CI suite. Actual original-data replay ran offline and passed;
+The standalone tests are also local regression checks; their exact suite was
+qualified by the hosted run above. Existing protected checks remain separate.
+Actual original-data replay ran offline and passed;
 input ZIP payloads and private logs were not committed here.
 
 | Original measurement | Hit / total |
