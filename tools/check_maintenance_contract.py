@@ -35,7 +35,7 @@ MARKDOWN_EDITION_INPUTS = {
         "fbaffdfd231f2569d78bb0d3cd0783db3b36f0df6408c5c721046c0ed77ce061",
 }
 MANAGED_CALLERS = {
-    ".github/workflows/standards-automation.yml": "fc085481ba10e2bc109fae7509ddd2ab787bbef8860a2ee5a646117c0f12a92c",
+    ".github/workflows/standards-automation.yml": "8a302741ca346ddd162d3696a58979e1bae771b01629673ee739aa77e4143955",
     ".github/workflows/standards-events.yml": "a6a217609838e90e7691901b230a3264d9dc097718866a2a19fbcf44fab859d8"
 }
 # Independently deployed by PR #55; the cumulative profile does not generate it.

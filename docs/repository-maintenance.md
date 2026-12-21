@@ -1,11 +1,19 @@
 # Repository maintenance adoption
 
 Track 15 adopts the applicable deterministic harness and automation from
-edithatogo/repository-standards. The current consumer adoption pins
-[cde1264b18dcac210b2325ede9e5531349e01285](https://github.com/edithatogo/repository-standards/tree/cde1264b18dcac210b2325ede9e5531349e01285),
-received through protected [producer PR #621](https://github.com/edithatogo/repository-standards/pull/621)
-on 20 December 2026. The [forward adoption](../conductor/verification/opengrep-adoption-20261220/adoption.json)
-binds its exact reviewed-findings input and retained producer components.
+edithatogo/repository-standards. The current receiving candidate pins
+[036e7a41c3b437d37973a541292497adc603835a](https://github.com/edithatogo/repository-standards/tree/036e7a41c3b437d37973a541292497adc603835a).
+[Producer PR #647](https://github.com/edithatogo/repository-standards/pull/647) qualified the
+advisory revision and managed Cosign update.
+[Producer PR #650](https://github.com/edithatogo/repository-standards/pull/650) reconciles the two
+workflow identities after the consumer dependency upgrade.
+The [forward record](../conductor/verification/maintenance-20261222/observer-forward-adoption.json)
+retains the source bindings and remaining receiving requirements.
+Full privacy, native runtime and natural schedule acceptance remain separate.
+The prior [producer PR #621](https://github.com/edithatogo/repository-standards/pull/621)
+received `cde1264b18dcac210b2325ede9e5531349e01285` on 20 December 2026. Its
+[forward adoption](../conductor/verification/opengrep-adoption-20261220/adoption.json)
+preserves the reviewed historical producer components.
 [Consumer PR #52](https://github.com/edithatogo/digitalequity/pull/52) reached main
 at `d550f352435fca5fd7614a823660be37f7aa496b`; full receiving maintenance and
 native qualification have separate execution records. The
