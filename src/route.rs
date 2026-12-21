@@ -75,7 +75,7 @@ fn attributes(event: &BytesStart<'_>) -> Result<BTreeMap<String, String>> {
             Ok((
                 a.key.as_ref().to_owned(),
                 a.normalized_value(quick_xml::XmlVersion::Implicit1_0)?
-                .into_owned(),
+                    .into_owned(),
             ))
         })
         .collect()
@@ -1325,7 +1325,6 @@ mod tests {
         assert!(identifier("102; os.execute('x')").is_err());
         assert!(identifier("-1").is_err());
     }
-
 
     #[test]
     fn escaped_attribute_values_round_trip_without_unknown_entities() {
