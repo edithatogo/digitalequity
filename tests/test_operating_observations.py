@@ -8,6 +8,9 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# Include source-integrity refusals in the existing explicit continuation suite.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from test_fnqroc_kmz import BoundedSourceAcceptance
 from tools import operating_observations as obs
 
 
