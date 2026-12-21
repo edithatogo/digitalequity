@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this research software, please cite it using this metadata."
+title: "Australian digital health equity"
+type: software
+authors:
+  - family-names: "Mordaunt"
+    given-names: "Dylan A."
+repository-code: "https://github.com/edithatogo/digitalequity"
+license: "Apache-2.0"
