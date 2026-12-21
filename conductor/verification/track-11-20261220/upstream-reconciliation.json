@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "checked_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "accepted_repository_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "review_scope": "Independent read-only reconciliation of existing accepted bounded receipts and static review of the two existing preparation helpers. This is neither source re-acquisition nor empirical analysis.",
+  "receipts": {
+    "geography": {
+      "path": "conductor/verification/continuation-20261218/sources/track07-geography-national.json",
+      "sha256": "1d489b60d8255c5c64aca650d55c80f19979c0d5f8dbcaf55d3a089c75983055"
+    },
+    "adii": {
+      "path": "conductor/verification/continuation-20261218/sources/track07-adii-national.json",
+      "sha256": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da"
+    },
+    "audit": {
+      "path": "conductor/verification/track-07-20261219/vintages/verification.json",
+      "sha256": "a88c0e4d0d0d43fb95942eff43686ba391261af7f4c8c0692afb13047f155baa"
+    },
+    "carrier": {
+      "path": "conductor/verification/track-07-20261219/carrier-maps/qualification.json",
+      "sha256": "ce574f2ab23f4f48a23252d80bbe2e6ac78b31c64a0f314b28d33797a44e1785"
+    },
+    "roads": {
+      "path": "conductor/verification/track-07-20261219/routes/qualification.json",
+      "sha256": "5e87d2efce328f44bbef48a62f53e95930a442c10bba41cfce52f6cc7d4dcd2f"
+    },
+    "timing": {
+      "path": "conductor/verification/track-08-20261219/reconciliation.json",
+      "sha256": "d9db189a255a81d9166cdfa5aa74e200b71536fd3d21576a3a952a2d87f43164"
+    },
+    "refresh": {
+      "path": "conductor/verification/track-08-20261220/source-refresh.json",
+      "sha256": "6b5711be9f0baec83231dd6d9d35a16acd80f79313c9a82468849fa67b14c5a5"
+    },
+    "chronology": {
+      "path": "conductor/verification/track-08-20261220/chronology-review.json",
+      "sha256": "bd0f92376cc50dbfdbd2ee3ada1f12c6785513acf43792fc618ef0f2801a847a"
+    },
+    "health": {
+      "path": "conductor/verification/continuation-20261218/health/qualification.json",
+      "sha256": "b227289857da04a83e422dd93c17ae434aba0ce321bb1901d1b48525f178a016"
+    },
+    "phidu": {
+      "path": "conductor/verification/track-09-20261220/mortality/qualification.json",
+      "sha256": "6606f38672914f0992d610edaff78d869dbc72431f1063641bc8e8ade70a6c2d"
+    },
+    "mortality": {
+      "path": "conductor/verification/track-09-20261220/aihw-mortality/conductor-review.json",
+      "sha256": "5bee784604ff377a6b61a86ae644f23591b5a88493328b9f1d3518e0c771a29a"
+    },
+    "feasibility": {
+      "path": "conductor/verification/track-11-20261219/feasibility.json",
+      "sha256": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6"
+    },
+    "calendar": {
+      "path": "conductor/verification/track-11-20261219/round-calendar/verification.json",
+      "sha256": "9360982a9f6a70f907808268fd5e564b4f913a52410b1ca43eb566ecac078c6c"
+    },
+    "funding": {
+      "path": "conductor/verification/track-11-20261219/funding-audit/verification.json",
+      "sha256": "9a6aeb7db1c88448eae99fbe00e704b0d74167050b3683d8b1126921fb50c1eb"
+    },
+    "economic": {
+      "path": "conductor/verification/track-11-20261219/economic-support/verification.json",
+      "sha256": "26c1117f49f3b9e65bb9e3aae1c7bad8054f566686b14c21beb2861a44bb9e2d"
+    },
+    "disaster": {
+      "path": "conductor/verification/track-12-20261219/service-windows/verification.json",
+      "sha256": "eaaa21b8b496fa86947d0a657b5c9f6d2840d8bdbfa48fc24e59453f4b561852"
+    },
+    "mobile": {
+      "path": "conductor/verification/track-13-20261219/mobile-pair/verification.json",
+      "sha256": "8cdd0396723f65bb5973b7291492b7da631b9026ad8829b72a7b6e9ae1438ef6"
+    },
+    "travel": {
+      "path": "conductor/verification/track-13-20261219/route-times/verification.json",
+      "sha256": "b484e8e5c8cdd06c67f055741a6f1cc85c1d6663d36ca643f9f4df42c489e42a"
+    }
+  },
+  "upstream_usable_scope": {
+    "TRACK-07": {
+      "receipt_ids": [
+        "geography",
+        "adii",
+        "audit",
+        "carrier",
+        "roads"
+      ],
+      "permitted_preparation": "Retain native ASGS2021 parent relations and Census/SEIFA support; keep ADII estimates in provider geography. Inspect the September file identity and planned-route/carrier structures.",
+      "not_established": "The 7,180 audit records do not establish population, surveyed-road or independent-unit denominators. Surveyed roads, observation independence, row-specific prediction editions, compatible carrier tiers and intended analytical use remain unresolved. Planned routes do not establish surveyed distance; unobserved coverage remains unknown."
+    },
+    "TRACK-08": {
+      "receipt_ids": [
+        "timing",
+        "refresh",
+        "chronology"
+      ],
+      "permitted_preparation": "Use the reconciled funded inventory, disputed identity list, operational upper bounds and conditional calendar exclusions as evidence constraints.",
+      "not_established": "Seventeen of 30 regional claims match; 13 identities and five timing conflicts remain. Twelve positive reports provide upper bounds, not accepted first-service intervals. The 20 December refresh admits zero new first-service observations and zero new outage records. Funding, completion and absence of a flag do not establish treatment or an untreated comparator."
+    },
+    "TRACK-09": {
+      "receipt_ids": [
+        "health",
+        "phidu",
+        "mortality"
+      ],
+      "permitted_preparation": "Use already reproduced PPH and Medicare descriptions and source-specific missingness. New mortality supplements preserve published source definitions, support and revision status.",
+      "not_established": "Descriptive software qualification is not native dhe admission or causal comparability. PHIDU pooled 2019-2023 LGA indirect rates are not annual observations. AIHW national registration-year direct rates for 1997-2024 cannot supply local annual treatment/control outcomes or substitute for the PHIDU rates."
+    },
+    "TRACK-12": {
+      "receipt_ids": [
+        "disaster"
+      ],
+      "permitted_preparation": "Use source-linked hazard and service chronology constraints with explicit uncertainty and shared lineage.",
+      "not_established": "No verified matched asset, switch timestamp/timezone, continuous service, first/permanent restoration, interruption duration, exposure denominator or health outcome is established by the service-window supplement."
+    },
+    "TRACK-13": {
+      "receipt_ids": [
+        "mobile",
+        "travel"
+      ],
+      "permitted_preparation": "Use measurement-definition, repeated-source and holdout warnings when designing exposure measurement and future validation.",
+      "not_established": "Conditional aggregate mobile histograms are not paired indoor/outdoor episodes. Brisbane site-month peak summaries do not provide independent FNQ journeys. No empirically calibrated score, independent trip count or held-out accuracy is available."
+    }
+  },
+  "causal": {
+    "operational_timing": {
+      "receipt_ids": [
+        "timing",
+        "refresh",
+        "chronology",
+        "calendar"
+      ],
+      "supported_preparation": "Funded-site identity constraints, actual reports and conditional programme exclusions are available.",
+      "clearance_requires": "Admit source- and asset-bound first-service dates or intervals for the specified operator/technology, including observation coverage, temporary interruption, restoration and reversal histories; propagate interval uncertainty without assigning midpoint dates.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "insufficient",
+      "original_template_status": "insufficient"
+    },
+    "comparison_support": {
+      "receipt_ids": [
+        "timing",
+        "economic"
+      ],
+      "supported_preparation": "A complete funded selection is available for its declared scope; unflagged sites retain unknown histories.",
+      "clearance_requires": "Establish eligible never-treated or not-yet-treated comparison units from a separately reviewed observation frame, with complete technology-specific histories and no reclassification of unknown exposure as zero.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "independent_clusters": {
+      "receipt_ids": [
+        "geography",
+        "timing",
+        "mobile",
+        "travel"
+      ],
+      "supported_preparation": "Native geography exists and repeated-source/aggregate overlap is documented.",
+      "clearance_requires": "Freeze the assignment unit and inferential cluster from service geography/network dependencies; distinguish sites, areas, survey rows and repeated observations; assess enough independent treated and comparison clusters.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "pre_intervention_outcomes": {
+      "receipt_ids": [
+        "health",
+        "feasibility",
+        "calendar"
+      ],
+      "supported_preparation": "HPF50 alone has conditional calendar support for 2015-16 and 2016-17 without anticipation, or 2016-17 with one year. No cohort is assigned.",
+      "clearance_requires": "For each accepted onset and outcome edition, verify at least three clean pre-periods and two post-periods under the existing estimator contract, with explicit anticipation, partial-year rules and complete observation support.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "insufficient",
+      "original_template_status": "insufficient"
+    },
+    "outcome_comparability": {
+      "receipt_ids": [
+        "health",
+        "feasibility",
+        "phidu",
+        "mortality"
+      ],
+      "supported_preparation": "Source-conformed descriptions, original denominators, suppression, vintage differences and overlapping-release disagreements are retained.",
+      "clearance_requires": "Freeze one compatible outcome definition, geographic edition, denominator and source series for each estimand; independently reconcile revisions. Do not pool incompatible SA3 vintages, standardised rates, pooled LGA windows or national mortality into a local annual panel.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "insufficient",
+      "original_template_status": "insufficient"
+    },
+    "positivity": {
+      "receipt_ids": [
+        "timing",
+        "feasibility"
+      ],
+      "supported_preparation": "Potential calendar eligibility can be enumerated without assigning treatment.",
+      "clearance_requires": "Assess common support only after treatment/comparison histories, relevant pre-treatment characteristics and any covariates required by the selected design are accepted; document selection, exclusions, influential weights and resulting target population.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "spillovers_and_reversals": {
+      "receipt_ids": [
+        "carrier",
+        "timing",
+        "refresh",
+        "disaster",
+        "mobile"
+      ],
+      "supported_preparation": "Candidate propagation, service chronology and measurement limitations are documented.",
+      "clearance_requires": "Establish relevant service footprints, neighbouring exposure and network/shared-asset dependencies; review anticipation, spillovers, outages, restoration and withdrawal. Do not call an absorbing-treatment estimator on unsupported non-absorbing histories.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "reviewed_estimand": {
+      "receipt_ids": [
+        "feasibility",
+        "timing",
+        "health"
+      ],
+      "supported_preparation": "A conditional estimand can be drafted using existing methods and source constraints.",
+      "clearance_requires": "Obtain independent scientific acceptance of a concrete population, intervention/exposure, comparator, outcome, unit, time origin, horizon and aggregation using eligible actual inputs. A reviewed preparatory document alone does not pass this gate.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "reviewed_design": {
+      "receipt_ids": [
+        "feasibility",
+        "calendar",
+        "carrier",
+        "disaster"
+      ],
+      "supported_preparation": "A conditional statistical analysis plan and explicit refusal rules can be frozen before any effect calculation.",
+      "clearance_requires": "Review identification with actual inputs: assignment, selective rollout, overlap, trends, missingness, interference, reversals and sensitivity. Retain separate protocol-preparation and empirical-design acceptance. Documentation review is not identification.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    }
+  },
+  "economic": {
+    "identified_effects": {
+      "receipt_ids": [
+        "feasibility",
+        "economic"
+      ],
+      "supported_preparation": "Existing outputs explicitly retain absent causal effects.",
+      "clearance_requires": "Receive a scientifically accepted effect estimate for the decision problem, its target population and outcome definition, with dependence and uncertainty. Non-estimability is neither a null effect nor zero benefit.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "resource_quantities": {
+      "receipt_ids": [
+        "economic",
+        "disaster"
+      ],
+      "supported_preparation": "Nine regional funded sites match the related hardening registers; post-upgrade labels and aggregate hospital usage are descriptive.",
+      "clearance_requires": "Admit local arm-specific incremental quantities, baseline and replacement resources, operation/maintenance, time profiles and comparator use. Capacity labels, programme counts and aggregate episodes are not incremental resources.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "insufficient",
+      "original_template_status": "missing"
+    },
+    "unit_costs_and_price_year": {
+      "receipt_ids": [
+        "funding",
+        "economic",
+        "feasibility"
+      ],
+      "supported_preparation": "HWE108 describes average inpatient spending in 2023-24 Australian dollars; funding-scope and denominator inconsistencies are recorded.",
+      "clearance_requires": "Admit context-matched marginal unit prices or opportunity costs, currency, price year, units and conversion sources. Do not allocate national grants by site count or treat average inpatient spending or reimbursement as demonstrated marginal savings.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "insufficient",
+      "original_template_status": "missing"
+    },
+    "perspective_and_horizon": {
+      "receipt_ids": [
+        "economic"
+      ],
+      "supported_preparation": "Decision-maker perspectives and a non-extrapolated observation horizon can be specified conditionally.",
+      "clearance_requires": "Review the actual decision problem, comparator, cost/effect inclusion, decision maker and horizon against supported duration. A preparatory choice does not establish observed resource coverage or lifetime effects.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "discounting": {
+      "receipt_ids": [
+        "economic"
+      ],
+      "supported_preparation": "A conditional discounting policy can be documented after checking the applicable authority.",
+      "clearance_requires": "Select the current applicable guidance for the decision maker, specify real/nominal basis and timing, record the exact source version and review the policy. Never infer discount rates from a fictional arithmetic test.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "outcome_utility_mapping": {
+      "receipt_ids": [
+        "health",
+        "phidu",
+        "mortality",
+        "economic"
+      ],
+      "supported_preparation": "Observed service, admission and mortality descriptions retain their original units.",
+      "clearance_requires": "Admit preference-based utilities and valid outcome-to-health-state or quality-of-life mapping for the relevant population, duration and instrument/tariff rights. Counts, ADII/SEIFA scores, bed days or national mortality rates cannot be converted into QALYs by assumption.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "joint_uncertainty": {
+      "receipt_ids": [
+        "economic",
+        "mobile",
+        "travel"
+      ],
+      "supported_preparation": "Existing fictional joint-state arithmetic checks preserve within-state dependence but provide no empirical distributions.",
+      "clearance_requires": "Obtain a justified joint uncertainty specification for effects, quantities, costs and utilities, retaining source/cluster dependence and parameter uncertainty separately from heterogeneity. Run DSA/PSA and VOI only for admitted inputs and a supported decision model.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    },
+    "reviewed_economic_protocol": {
+      "receipt_ids": [
+        "economic",
+        "feasibility"
+      ],
+      "supported_preparation": "A conditional economic protocol, decision tree and model-selection boundary can be prepared.",
+      "clearance_requires": "Independently review the concrete decision problem, structural evidence, admitted inputs, uncertainty, sensitivity, reporting and double-counting controls. Do not treat a conditional protocol as a completed empirical model or mark this gate passed on documentation alone.",
+      "passed_by_this_review": false,
+      "reviewed_evidence_status": "missing",
+      "original_template_status": "missing"
+    }
+  },
+  "static_helper_review": {
+    "files_sha256": {
+      "tools/source_readiness.py": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479",
+      "tools/economic_support.py": "32e840b2ee6dabb862303f61f4320075a2acc3b622296e665075f3467f67126c"
+    },
+    "material_findings": [],
+    "readiness": "Passed evidence identity checks permit independent scientific review only. Both result families preserve null causal effect, ICER and QALY fields; unresolved causal gates block economic eligibility.",
+    "economic_support": "The public path preserves all eight blockers and absent effect/cost/utility outputs; the fictional path is explicitly scoped, rejects external inputs and is not an empirical model.",
+    "execution": {
+      "python": "3.15.1",
+      "runtime": ".venv/bin/python",
+      "version_probe": "Python 3.15.1",
+      "commands": [
+        {
+          "argv": [
+            ".venv/bin/python",
+            "-I",
+            "-B",
+            "tests/test_source_readiness.py"
+          ],
+          "tests": 20,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "exit_code": 0
+        },
+        {
+          "argv": [
+            ".venv/bin/python",
+            "-I",
+            "-B",
+            "tests/test_economic_support.py"
+          ],
+          "tests": 12,
+          "failures": 0,
+          "errors": 0,
+          "skips": 0,
+          "exit_code": 0
+        }
+      ],
+      "test_files_sha256": {
+        "tests/test_source_readiness.py": "75d4a06ec01551955f5b3603e0ee164e52726bff1516db81e844cb3b6c597b79",
+        "tests/test_economic_support.py": "505b37774784f85ed1e0ee801f1c056b35b4bce595e6c521f35f3a326beb9e8a"
+      },
+      "producer_file_identities_unchanged_after_tests": true,
+      "scope": "Independent focused synthetic software tests and read-only SHA256 checks. No actual public source replay, native qualification or scientific acceptance performed.",
+      "initial_environment_failure": "Read-only local reads initially failed before process creation during executor transport disconnection. After reconnection the exact required interpreter version was verified and both focused suites completed."
+    }
+  },
+  "ownership": {
+    "main_registered_integrator": "Track 15 integrator",
+    "current_integrator_pr": 67,
+    "current_integrator_branch": "codex/maintenance-repair-20261220",
+    "observed_integrator_head": "21f34b3830e0fb3a25372481c75803498001fee4",
+    "shared_paths_not_written": [
+      "conductor/work-packages.json",
+      "conductor/index.md",
+      "conductor/tracks.md",
+      "conductor/stacked-prs.md",
+      "conductor/sources.json",
+      "conductor/architecture-plan.json",
+      "tools/verify.py"
+    ],
+    "boundary": "This contribution adds only this receipt. Existing integrator owns shared composition, harness registration and reception."
+  },
+  "acceptance": {
+    "bounded_reconciliation": "completed",
+    "independent_preparation_may_proceed": true,
+    "all_upstream_tracks_required_complete": false,
+    "new_source_admission": false,
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_estimate": null,
+    "incremental_cost": null,
+    "incremental_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "net_monetary_benefit": null,
+    "probabilistic_cost_effectiveness": null,
+    "value_of_information": null,
+    "scientific_hold_retained": true,
+    "track_complete": false
+  },
+  "gate_status_basis": {
+    "original_template": "conductor/protocols/continuation-20261218-study-readiness.json",
+    "later_source_specific_receipts": [
+      "feasibility",
+      "economic"
+    ],
+    "interpretation": "reviewed_evidence_status reflects the 19 December feasibility/economic-support evidence, not a rewrite of the 18 December template. The later receipts classify resource_quantities and unit_costs_and_price_year as insufficient after examining actual aggregate spending and hardening records; the original template classified both as missing. Both states block empirical execution.",
+    "protocol_documents": "New conditional protocol preparation is reconciled separately. Its completion does not change the source-specific baseline to passed."
+  },
+  "independent_reconciliation_review": {
+    "status": "passed_after_two_wording_corrections",
+    "reviewer_role": "Separate causal reviewer; not the reconciliation author.",
+    "scope": "All 18 receipt paths and their substantive contents, existing reader compatibility and preservation of all scientific holds.",
+    "fixes": [
+      "Restrict the 7180-row denominator limitation to population, surveyed-road and independent-unit denominators.",
+      "Require covariates only where the selected design needs them; the existing intercept-only bridge remains unchanged."
+    ],
+    "limits": "No new recomputation of all receipt SHA-256 values and no rerun of the author's focused tests in this separate source review."
+  }
+}

@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-19",
+  "updated_at": "2026-12-20",
   "description": "Evidence-gated causal and health economic studies",
   "repositories": [
     "."
@@ -67,5 +67,22 @@
   "commissioning_review": "verification/track-08-20261219/commissioning/verification.json",
   "followup_public_checks": [
     "verification/track-11-20261219/funding-audit/verification.json"
-  ]
+  ],
+  "preparatory_continuation": {
+    "status": "reviewed_conditional_preparation",
+    "accepted_source_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+    "statistical_protocol": "conductor/protocols/track-11-conditional-sap-20261220.json",
+    "economic_protocol": "conductor/protocols/track-11-conditional-economics-20261220.json",
+    "current_readiness_input": "conductor/protocols/track-11-study-readiness-20261220.json",
+    "evidence_reconciliation": "conductor/verification/track-11-20261220/upstream-reconciliation.json",
+    "independent_review": "conductor/verification/track-11-20261220/review.json",
+    "execution_record": "conductor/verification/track-11-20261220/execution.json",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_gates_unresolved": 9,
+    "economic_gates_unresolved": 8,
+    "contribution_branch": "codex/track11-evidence-preparation-20261220",
+    "receiving_integrator_pull_request": 67,
+    "receiving_acceptance": "pending"
+  }
 }
