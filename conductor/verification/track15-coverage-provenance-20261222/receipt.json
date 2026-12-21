@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "kind": "track15_coverage_provenance_observation",
+  "observed_date_brisbane": "2026-12-22",
+  "source_issue": 90,
+  "work_package": "TRACK-15-PR-5",
+  "failed_run": {
+    "id": 50690804293,
+    "job_id": 156417419851,
+    "commit": "18a210007c084ed0e3a915f95b96efcc67b5a973",
+    "event": "schedule",
+    "attempt": 1,
+    "files_selected": 1087,
+    "files_scanned": 1079,
+    "coverage_complete": false,
+    "blocking_findings": 4,
+    "advisory_findings": 179,
+    "skipped_counts": {
+      "binary": 6,
+      "submodule": 1,
+      "symlink": 1
+    }
+  },
+  "observed_main": "508c646dc747d51d989f499230153d330d66173c",
+  "observed_main_push_workflows": {
+    "passed": 5,
+    "total": 5,
+    "scheduled_acceptance": false
+  },
+  "method": [
+    "Compare complete nontruncated recursive Git trees for the failed-run revision and observed main; all eight path, mode and object identities match.",
+    "Fetch six exact binary blobs in base64 from observed main; decode and recompute SHA-256 with independently checked empty-input and abc reference vectors; compare lengths, format signatures and the recorded source or history checksums.",
+    "Read original fixture descriptions and history provenance; verify literal relative symlink and declared gitlink origin, and confirm upstream pinned commit exists. Do not execute any retrieved file or follow an arbitrary link."
+  ],
+  "binary_objects": [
+    {
+      "path": "fixtures/connectivity-import/source.parquet",
+      "git_blob": "10ad1597bbd77701657fe26c4448a5c68a844dc6",
+      "size_bytes": 2707,
+      "sha256": "d6fe142bbc1eac8928ff8786003a479b593fe819ec98e04137d2e57706c31d55",
+      "reference": "fixtures/connectivity-import/job.json",
+      "declared_role": "synthetic_fixture",
+      "identity_matches_failed_run": true,
+      "checksum_matches_record": true,
+      "privacy_content_inspection": "outstanding"
+    },
+    {
+      "path": "fixtures/foundation/covariates/gcp-qld-sa2.zip",
+      "git_blob": "5be0a6108d32e48d302596d5b95d2e000d94883f",
+      "size_bytes": 1506,
+      "sha256": "d42e7c2ca1b39a3444335314e73f97fa13b53321baf1a8a4dfccbcd3d02527a4",
+      "reference": "fixtures/foundation/covariates/job-gcp.json",
+      "declared_role": "synthetic_fixture",
+      "identity_matches_failed_run": true,
+      "checksum_matches_record": true,
+      "privacy_content_inspection": "outstanding"
+    },
+    {
+      "path": "fixtures/foundation/covariates/mesh-block-counts.xlsx",
+      "git_blob": "bd494df909d38ca31aa222f2dbd6fff27fd2cbf5",
+      "size_bytes": 5056,
+      "sha256": "e80cd17092a6bfbff8d8b183d22a3fec2f4bcadec3744da22fb8363eb670d2f6",
+      "reference": "fixtures/foundation/covariates/job-mbcounts.json",
+      "declared_role": "synthetic_fixture",
+      "identity_matches_failed_run": true,
+      "checksum_matches_record": true,
+      "privacy_content_inspection": "outstanding"
+    },
+    {
+      "path": "fixtures/foundation/covariates/seifa-sa2.xlsx",
+      "git_blob": "d79499bc66bfb2f64b968a6695369e70de1fe04f",
+      "size_bytes": 5436,
+      "sha256": "2865b9467383336bfc6588403108d64debbe8f79688567b593b0cb1a54824ea4",
+      "reference": "fixtures/foundation/covariates/job-seifa.json",
+      "declared_role": "synthetic_fixture",
+      "identity_matches_failed_run": true,
+      "checksum_matches_record": true,
+      "privacy_content_inspection": "outstanding"
+    },
+    {
+      "path": "history/track00-local-history.bundle",
+      "git_blob": "20175c7ac98b549b78f721edece592d8e3365570",
+      "size_bytes": 440706,
+      "sha256": "198b4c5031e10dfaaf90a50aa1ad6c63694bf2066e0807dd65c9ce4a3ffad3eb",
+      "reference": "history/README.md",
+      "declared_role": "historical_git_bundle",
+      "identity_matches_failed_run": true,
+      "checksum_matches_record": true,
+      "privacy_content_inspection": "outstanding"
+    },
+    {
+      "path": "history/track01-local-history.bundle",
+      "git_blob": "b8b1ff077acdfaf35c2d681973b1112467da1311",
+      "size_bytes": 586134,
+      "sha256": "fb6228c8e235fdb0f200c8267431e6e2efd2e9c0d32ccabd7ac594163b7bcaa3",
+      "reference": "history/README.md",
+      "declared_role": "historical_git_bundle",
+      "identity_matches_failed_run": true,
+      "checksum_matches_record": true,
+      "privacy_content_inspection": "outstanding"
+    }
+  ],
+  "link_objects": [
+    {
+      "path": ".agents/plugins/conductor",
+      "mode": "120000",
+      "git_blob": "4ce8d5851bce78d4659de7ea2a897a9fbbaaca8a",
+      "literal_target": "../../skills/conductor",
+      "resolved_repository_path": "skills/conductor",
+      "identity_matches_failed_run": true
+    },
+    {
+      "path": "skills/conductor",
+      "mode": "160000",
+      "gitlink": "6e8f9a860bcdd6a2c423473c12e745200688c633",
+      "declared_origin": "https://github.com/gemini-cli-extensions/conductor.git",
+      "upstream_commit_observed": true,
+      "upstream_tree": "bee3ccd59de8666223ec5de58c702f4d34effca6",
+      "gitmodules_blob": "5d1971c6aedfdae429f9d22f75e80b7556a4de72",
+      "identity_matches_failed_run": true,
+      "submodule_content_inspection": "outstanding"
+    }
+  ],
+  "summary": {
+    "omitted_object_identities_reconciled": 8,
+    "binary_checksums_verified": 6,
+    "privacy_coverage_gaps_closed": 0,
+    "privacy_scan_reexecuted": false,
+    "scanner_configuration_changed": false,
+    "exceptions_added": false,
+    "coverage_complete": false,
+    "track_15_status": "in_progress"
+  },
+  "remaining": [
+    "Independently inspect the format-specific fixture contents, historical bundle contents and pinned submodule in the authorised privacy review lane.",
+    "Resolve four blocking privacy findings and retain actual full coverage observations; identity and declared synthetic provenance do not establish absence of private data.",
+    "Qualify and adopt the corrected upstream producer, run full maintenance on receiving main, and observe a successful original natural scheduled event."
+  ],
+  "limitations": "Read-only object identity and provenance verification, not a privacy content scan, full Git bundle restore, independent scientific qualification or new scanner exception. Earlier skipped items remain skipped in the original receipt. No raw bytes, matched privacy values or scan logs are committed."
+}
