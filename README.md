@@ -1,116 +1,80 @@
 # Australian digital health equity
 
-A research programme examining how digital connectivity, disadvantage and access
-to care vary across Australia, beginning with Far North Queensland. The local
-toolkit preserves source provenance across descriptive analysis, spatial methods,
-offline routing and reproducible reports.
+A reproducible, offline research toolkit for examining digital connectivity,
+disadvantage and access to healthcare across Australia, beginning with Far North
+Queensland.
 
-**Current finding:** the published Far North SA3 PPH rate is 5,781 per 100,000 in
-2023–24, compared with 2,617 nationally. Its 2024–25 GP attendance rate is 355.36
-per 100 people, compared with 614.81 nationally. Cairns North's PPH rate is below
-the national benchmark. These are descriptive differences, with different rate
-standardisation and source years; they do not identify a causal effect of
-connectivity. [Findings, denominators and limitations](docs/continuation-20261218.md).
+[![Contracts](https://github.com/edithatogo/digitalequity/actions/workflows/contracts.yml/badge.svg?branch=main)](https://github.com/edithatogo/digitalequity/actions/workflows/contracts.yml)
+[![Outcome estimator](https://github.com/edithatogo/digitalequity/actions/workflows/outcomes-estimator.yml/badge.svg?branch=main)](https://github.com/edithatogo/digitalequity/actions/workflows/outcomes-estimator.yml)
+[![Repository maintenance](https://github.com/edithatogo/digitalequity/actions/workflows/repository-maintenance.yml/badge.svg?branch=main)](https://github.com/edithatogo/digitalequity/actions/workflows/repository-maintenance.yml)
 
-**[See the findings](docs/continuation-20261218.md)** ·
-**[Explore the methods](docs/regional-equity.md)**
+**Start here:** [Findings and limitations](docs/continuation-20261218.md) ·
+[Methods and geography](docs/regional-equity.md) ·
+[Current work and blockers](conductor/tracks.md)
 
-The toolkit is intended for researchers, health service planners and developers
-who need to inspect the data, assumptions and limits behind an analytical result.
-Provider predictions, measurements, modelled scenarios and unknown values remain
-distinct throughout the workflow.
+## Findings, scope and evidence status
 
-**Status, 20 December 2026:** six-area FNQ analysis has been executed before
-national descriptive analysis across 340 published SA3s. Tracks 10 and 14 are
-archived for the native
-comparison and the disclosure worklist. Seven tracks remain open. The
-causal and health economic studies are `not_estimable` with explicit reasons;
-they do not block descriptive reporting. Tracks 00–06 and the
-[bounded source extensions](conductor/archive/track_06_source_extensions_20261216/index.md)
-retain their implemented, reviewed and archived contracts. The
-[archive](conductor/archive/index.md) retains their specifications, verification
-evidence and outstanding research/source requirements. Completion applies to the
-qualified bounded workflows; broader empirical claims require their own evidence.
+The published **Far North SA3 (ASGS 2021 code 31501)** potentially
+preventable hospitalisation (PPH) rate is **5,781 per 100,000** in 2023–24,
+compared with **2,617 nationally**. In 2024–25, its GP attendance rate is **355.36 per 100 people**,
+compared with **614.81 nationally**. Cairns North's PPH rate is below the
+national benchmark. These are **descriptive comparisons**, with different
+source years and rate standardisation; they do not show that connectivity
+caused any healthcare outcome.
 
-## Current research outputs
+The initial FNQ region comprises six ASGS2021 SA3s, **not** the Cairns and
+Hinterland HHS boundary. The national health description spans 340 published
+SA3s. Its unreconciled **52,913-person** difference between area-summed and
+published national populations is retained, not silently corrected. Source
+support, suppression, denominator and geography vintage remain attached to
+results. See [health description](docs/health-descriptive.md),
+[digital inclusion](docs/track-07-digital-inclusion.md) and
+[telecom intervention history](docs/intervention-history.md).
 
-| Stream | Executed work | Remaining evidence boundary |
+The implemented foundation and first six research modules (TRACK-00–06), plus
+descriptive and disclosure continuations (TRACK-10 and TRACK-14), have
+archived verification records. Later national-source, intervention,
+health-atlas, causal/economic, disaster, calibration and maintenance work
+retains independent acceptance gates in the
+[Conductor track registry](conductor/tracks.md). A software check or archived
+bounded implementation is **not** proof of source completeness, operational
+readiness or scientific validity.
+
+**Causal and health economic outputs are currently `not_estimable`.** Their
+evidence gates remain unmet; an empty effect table is not a null treatment
+effect. See the [design and interpretation guide](docs/outcomes-design.md) and
+[readiness evidence](conductor/verification/continuation-20261218/readiness/execution.json).
+
+## Architecture: Bronze → Silver → Gold
+
+The [medallion catalogue](docs/medallion.md) indexes the existing immutable
+offline workflow. It does not move original data or grant publication rights.
+
+| Layer | Contents | Gate |
 | --- | --- | --- |
-| [Health description](docs/health-descriptive.md) | 5,782 FNQ and 292,922 national source cells; PPH and GP/allied-health/specialist utilisation with published comparators | Service totals do not identify telehealth modality, clinical need or a causal effect |
-| [Health and deprivation](docs/regional-equity.md) | 24 FNQ and 1,360 national native-SA3 profiles; 43 national health cells remain missing | The population discrepancy remains explicit. Local digital estimates use a separate geography. |
-| [Geography and digital inclusion](docs/track-07-digital-inclusion.md) | [368,286 Census boundary records](https://huggingface.co/datasets/edithatogo/digitalequity-public-data) and [545 dashboard areas](https://huggingface.co/datasets/edithatogo/digitalequity-adii-2024) | Four digital scores withheld. Provider LGA identifiers cannot support a direct SA3 health join. |
-| [Telecom history](docs/intervention-history.md) | 31 regional and 1,338 national funded sites; 30 historical site observations | Programme completion is not commissioning; operational bounds do not establish treatment/control histories |
-| [Causal and economic readiness](conductor/verification/continuation-20261218/readiness/execution.json) | Executed checks report missing evidence and null estimates | Actual timing, comparison support, reviewed design, costs and utilities remain required |
-| [Repository maintenance](docs/repository-maintenance.md) | Pinned standards, coverage, mutation checks, CI observation and active required checks on main | Natural scheduled execution, controlled controller activation and additional native platforms retain separate acceptance gates |
+| **Bronze** | Retained original source bytes and exact source/terms receipts | Acquisition, rights and eligibility remain separate decisions |
+| **Silver** | Canonical Parquet/GeoParquet tables with native geography, missingness and provenance | Existing contracts and producing-manifest verification |
+| **Gold** | Verified analytical tables and report artifacts | Explicit scientific feasibility and permitted report use |
 
-The [remaining work](conductor/tracks.md) includes two active tracks and five
-blocked by evidence. See the [review worklist](conductor/verification/continuation-20261218/reporting/claim-review.json)
-for claim limits and the [implementation queue](conductor/stacked-prs.md) for dependencies.
+Snapshots and lineage verification use the existing `dhe` CLI, immutable
+manifests and source checks. Synthetic/native software qualification is
+documented; real producer, operating-system and publication acceptance are
+separate. Explicit Python continuation adapters preserve their original
+qualification boundaries. **No new database service or Apache Iceberg
+deployment is required** for the current single-writer immutable workflow.
 
-The regional definition contains six ASGS2021 SA3s and is not an HHS boundary.
-The national profile retains an unreconciled 52,913-person difference between
-summed area populations and the published national comparator. Raw sources and
-real derived tables remain outside Git; compact receipts and replay instructions
-are versioned. The [track registry](conductor/tracks.md) identifies unfinished work.
+Original research data and real derived tables stay **outside Git**. Local
+catalogues may reveal paths or source metadata and need access controls
+appropriate to those records. See [sources and permissions](conductor/sources.md).
 
-## Qualified modules
+## Install
 
-| Module | Available workflow | Current evidence boundary | Runtime guide |
-| --- | --- | --- | --- |
-| [00 · Foundation](docs/track-00-completion.md) | Source and terms validation, geographical crosswalks, population/context tables, coverage and infrastructure imports, directed routing | Selected source assets and a qualified Linux environment; national completeness is not established | [Foundation](docs/foundation-runtime.md) |
-| [01 · Connectivity](docs/track-01-completion.md) | Mobile-performance import, compatible coverage comparisons, uncertainty and attributable reports | The public pilot uses network-agnostic Ookla tile means; carrier identity, verified RTT and complete population exposure remain unavailable | [Connectivity](docs/connectivity-runtime.md) |
-| [02 · Care access](docs/track-02-completion.md) | Hospital import, population origins, travel-time/access scenarios and local reports | Bounded hospital baseline; service capability, clinical readiness and complete GP/pharmacy access are not established | [Care access](docs/care-runtime.md) |
-| [03 · Emergency corridors](docs/track-03-completion.md) | Crash-source import, road-corridor analysis, ground-care access and aggregate sensitivity reports | Selected sources and scenarios; outputs do not establish emergency-call reliability or operational dispatch safety | [Corridors](docs/corridor-runtime.md) |
-| [04 · Disaster continuity](docs/track-04-completion.md) | Historical-fire import, exposure analysis, conditional infrastructure scenarios and local reports | Exposure and conditional loss remain separate from observed outages and empirical resilience validation | [Disasters](docs/disaster-runtime.md) |
-| [05 · Indoor reception](docs/track-05-completion.md) | Building/terrain import, entry-loss and allocation scenarios, native validation and reports | Scenario estimates; calibrated service scores remain unavailable without suitable indoor measurements | [Indoor scenarios](docs/indoor-runtime.md) |
-| [06 · Health outcomes](docs/track-06-completion.md) | Five published potentially preventable hospitalisation (PPH) aggregates, exposure panels, staggered-adoption estimation, sensitivity analysis and verified reports | Estimator computation is qualified; the current public pilot is `not_estimable` and produces no causal effect | [Outcomes](docs/outcomes-runtime.md) |
+The qualified execution target is **Linux x86_64 with seccomp**. macOS and
+Windows are not qualified. Provision pinned native dependencies as described in
+the [foundation runtime guide](docs/foundation-runtime.md); Rust is pinned by
+[rust-toolchain.toml](rust-toolchain.toml).
 
-The additional [Medicare GP source import](docs/medicare-outcomes.md) maps published
-service counts and crude rates for two Cairns SA3s in 2023–24 and 2024–25. The
-[native qualification](conductor/verification/track-06-medicare/qualification.json)
-independently compares twelve source cells and eight imported observations. This
-source addition leaves the existing PPH result and interpretation unchanged.
-
-## How it works
-
-The `dhe` Rust CLI validates local inputs, enforces contracts and records the exact
-source, code and runtime identities used by a job. DuckDB Spatial, GDAL/PROJ and
-OSRM perform native spatial and routing operations. Outcome estimation uses an
-isolated, hash-pinned Python environment with ModernDiD.
-
-Source acquisition and runtime provisioning happen before analysis. Analytical
-commands require `--offline`; the qualified Linux runtime enforces the network
-boundary for the CLI and its child processes. Computation does not require a
-hosted GIS, public routing service or external LLM.
-
-Each successful run publishes a new immutable output directory containing the
-relevant Parquet/GeoParquet tables, canonical `bundle.json`, `manifest.json`, the
-original job and source/terms receipts. Report commands add inspectable Markdown,
-CSV and other module-specific outputs. Historical releases and results are
-preserved when sources, methods or runtime versions change.
-
-The [medallion catalogue](docs/medallion.md) records retained source files as
-Bronze, canonical native tables as Silver and analytical artifacts as Gold.
-It verifies their original receipts and complete native lineage without moving
-files or changing their rights and scientific status. Snapshot and replay run
-through the same offline CLI and existing manifest verifier.
-Explicit versioned adapters also register supported Python continuation receipts
-without promoting their qualification. The [native profile guide](docs/native-qualification.md)
-and [operational acceptance guide](docs/operational-acceptance.md) distinguish
-software checks, actual runtime execution and repository operating gates.
-
-## Get started
-
-The qualified execution platform is **Linux x86_64 with seccomp support**. Rust
-is
-pinned in [rust-toolchain.toml](rust-toolchain.toml); native component versions
-and
-installation requirements are in the [foundation runtime guide](docs/foundation-runtime.md).
-macOS and Windows execution have not been qualified.
-
-### Build and check the contracts
-
-From a machine with Git and a Rustup-managed toolchain:
+From a machine with Git and Rustup:
 
 ```sh
 git clone --recurse-submodules https://github.com/edithatogo/digitalequity.git
@@ -121,15 +85,13 @@ target/release/dhe --help
 target/release/dhe contracts validate --fixture minimal
 ```
 
-The contract fixture is synthetic and does not require downloaded research data.
-Fetching dependencies is a provisioning step; the subsequent build uses the
-lockfile and local cache.
+The fixture is synthetic. `cargo fetch` is a separate provisioning action;
+the subsequent build uses cached, locked dependencies.
 
-### Run a synthetic local job
+## Minimal offline usage
 
-First provision the native tools and create a reviewed `runtime.local.json` using
-the [runtime guide](docs/foundation-runtime.md#build-and-provision). From the
-repository root, validate that environment and run the included synthetic job:
+After provisioning the native tools and a reviewed `runtime.local.json` as
+described in the [runtime guide](docs/foundation-runtime.md#build-and-provision):
 
 ```sh
 target/release/dhe --runtime runtime.local.json --offline manifest verify
@@ -142,82 +104,55 @@ target/release/dhe --runtime runtime.local.json --offline \
   manifest verify --input ../dhe-runs/foundation-example/manifest.json
 ```
 
-Choose a new output directory for each run; existing outputs are never replaced.
-For analytical work, use the module guide above to prepare jobs with admitted
-local assets, exact source/terms hashes and verified dependency bundles. The
-[outcome guide](docs/outcomes-runtime.md) documents the additional Python runtime,
-frozen design and `outcomes import`, `panel`, `estimate` and `report` commands.
+Use a **new output directory** for each run. Each accepted run preserves the
+job, exact source and dependency identities, immutable Parquet/GeoParquet
+outputs and verification manifests. Analytical reports remain local unless
+rights and scientific publication conditions are separately satisfied.
 
-## Interpreting results
+For a module-specific job, see [foundation](docs/foundation-runtime.md),
+[connectivity](docs/connectivity-runtime.md),
+[care access](docs/care-runtime.md),
+[emergency corridors](docs/corridor-runtime.md),
+[disaster continuity](docs/disaster-runtime.md),
+[indoor reception](docs/indoor-runtime.md) or
+[health outcomes](docs/outcomes-runtime.md).
+The [medallion command guide](docs/medallion.md#commands) describes frozen
+catalogue snapshot and verify operations.
 
-Every result should be read with its population, period, native geography,
-denominator, evidence coverage and uncertainty. Missing or suppressed values do
-not become zero, and intersecting a coarse health dataset with smaller polygons
-does not create finer health observations.
-
-The current Cairns outcome qualification covers [five published PPH aggregates](docs/outcomes-categories.md),
-each with **14 annual rate observations** for the same two SA3s across 2017–18 to
-2023–24. The categories overlap and do not increase the number of independent
-study areas. All 14 exposure records in each report remain unknown: the admitted
-infrastructure evidence does not establish actual commissioning dates, complete
-treatment/control inventories or adequate independent comparisons. The pipeline
-therefore returns **`not_estimable`** with an empty effect table. This cannot be
-interpreted as a demonstrated null effect. See the
-[design and interpretation guide](docs/outcomes-design.md) and
-[remaining empirical prerequisites](conductor/archive/track_06_intervention_outcomes_20261214/follow-ons.md).
-
-Source-specific scientific and governance limits remain part of the result.
-Clinical benefit, service readiness and community acceptance are not established
-by software qualification. The [product guidelines](conductor/product-guidelines.md)
-explain the reporting and Aboriginal and Torres Strait Islander data-governance
-boundaries.
-
-## Data, provenance and licences
-
-The repository contains code, documentation, synthetic fixtures and compact
-verification evidence. Downloaded real source assets and real derived datasets
-remain outside Git. The [source register](conductor/sources.md) records acquisition
-routes, support, attribution and source-specific use/redistribution conditions.
-Source guides cover [PPH category admission](docs/outcomes-categories.md) and
-[Queensland MBSP inventory acquisition](docs/mbsp-inventory.md).
-A public download does not imply unrestricted reuse; local report generation does
-not itself grant publication rights.
-
-Project-owned code uses the [Apache License 2.0](LICENSE). This choice does
-not cover external code or schemas, manuscripts, research data, derived tables,
-documents or operational evidence. Preserve upstream notices and the
-[documented licensing policy](conductor/workflow.md#licences-and-attribution).
-
-## Development and evidence
-
-Changes follow the [project workflow](conductor/workflow.md) and
-[code style guidance](conductor/code_styleguides/general.md): define the affected
-contract, verify meaningful acceptance and refusal cases, record provenance and
-preserve historical receipts. Conductor is pinned as a development submodule;
-analytical execution does not depend on an AI agent.
+## Development and verification
 
 ```sh
 make verify
 ```
 
-See [verification](docs/verification.md) for dependency provisioning, focused
-profiles and the immutable receipts produced by this command. Local and hosted
-checks share the same explicit command inventory. The
-[maintenance automation](docs/repository-maintenance.md) checks for drift
-against the pinned
-producer and reports coverage, workflow failures and repository health.
-See the shared [accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md).
+[Verification guidance](docs/verification.md) explains the included
+contract, estimator, native and maintenance checks, their provisioning and
+retained receipts. [Project workflow](conductor/workflow.md),
+[architecture](conductor/architecture.md) and
+[Conductor work packages](conductor/work-packages.json) define ownership and
+acceptance. [Repository maintenance](docs/repository-maintenance.md) documents
+the pinned [central repository standards](https://github.com/edithatogo/repository-standards).
+CI successes do not substitute for native source, privacy, scientific or
+operational acceptance; do not weaken required checks to merge a change.
 
-[Contract CI](.github/workflows/contracts.yml),
-[estimator CI](.github/workflows/outcomes-estimator.yml) and
-[repository maintenance](.github/workflows/repository-maintenance.yml) check
-software, numerical behaviour and the descriptive source contracts. Complete
-native source/spatial/report qualification has separate
-[drivers](tests/) and [receipts](conductor/verification/); hosted CI does not replace
-those checks.
+## Security and support
 
-Further reading: [architecture](conductor/architecture.md),
-[canonical contracts](conductor/contracts.md),
-[track archive](conductor/archive/index.md),
-[Track 06 final review](docs/reviews/track-06-archive-review.md) and
-[active track registry](conductor/tracks.md).
+Use the inherited [security reporting policy](https://github.com/edithatogo/.github/blob/main/SECURITY.md)
+for a private vulnerability report. Do not place credentials, private
+clinical/workforce records, sensitive source data or exploit details in public
+issues or pull requests. [Support](https://github.com/edithatogo/.github/blob/main/SUPPORT.md),
+[contribution guidance](https://github.com/edithatogo/.github/blob/main/CONTRIBUTING.md)
+and [accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md)
+are maintained as account defaults.
+
+## Citation and rights
+
+For software citation, use [CITATION.cff](CITATION.cff). No DOI or publication
+status is claimed by this citation record.
+
+Project-authored code is licensed under
+[Apache-2.0](LICENSE). This does **not** grant rights to third-party software,
+source datasets, derived tables, documents, operational evidence or research
+results. Follow each source's acquisition and redistribution conditions in the
+[source register](conductor/sources.md) and
+[licence policy](conductor/workflow.md#licences-and-attribution).

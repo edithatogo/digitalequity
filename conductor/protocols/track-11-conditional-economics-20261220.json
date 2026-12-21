@@ -1,0 +1,275 @@
+{
+  "schema_version": "1.0.0",
+  "protocol_id": "track11-conditional-economics-20261220-v1",
+  "track_id": "TRACK-11",
+  "work_package_id": "TRACK-11-PR-3",
+  "created_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "baseline_commit": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "epistemic_status": "conditional_preparation",
+  "freeze_scope": "Source-selection, preparation and refusal rules only; not an activated empirical protocol.",
+  "independent_review_status": "passed_conditional_preparatory_scope",
+  "empirical_execution_authorized_by_this_document": false,
+  "scientific_status": "not_estimable",
+  "decision": {
+    "population": "Eligible FNQ service-area population defined by an accepted native-support causal design; unselected.",
+    "intervention": "Defined MBSP mobile-availability build or upgrade with verified operator, technology, operational history and spatial support.",
+    "comparator": "Contemporaneous service trajectory without that specific project, including other networks, maintenance and secular changes.",
+    "excluded_combination": "MNHP power hardening requires a separate exposure, outage history, comparison and resource decision.",
+    "estimand": "Inherit the independently accepted availability-policy estimand; do not reinterpret as individual telehealth uptake.",
+    "quantitative_health_states": [],
+    "probabilities_assigned": false
+  },
+  "economic_scope": {
+    "proposed_primary": "Health-focused full-project resource-cost analysis with health-related consequences; restricted perspective, not complete societal CBA.",
+    "supplementary": [
+      "Healthcare-system cost components",
+      "Public-sector payments and budget consequences"
+    ],
+    "reviewer_acceptance_required": true,
+    "include_network_resource_costs": true,
+    "count_grants_and_financed_resources_twice": false,
+    "horizon": {
+      "selected_start": null,
+      "selected_end": null,
+      "selected_years": null,
+      "selection_rule": "Fix common admissible causal follow-up before effect inspection.",
+      "extrapolation_authorized": false,
+      "whole_life_decision_available": false,
+      "longer_horizon_requires": [
+        "Asset life",
+        "Continued service and health effects",
+        "Replacements",
+        "Residual value"
+      ]
+    },
+    "currency": "AUD",
+    "selected_price_year": null,
+    "discounting": {
+      "selected_rate": null,
+      "selected_valuation_date": null,
+      "selected_within_period_timing": null,
+      "selected_real_or_nominal_basis": null,
+      "health_reference_option": {
+        "source": "PBAC_3A1_2016",
+        "base_rate": 0.05,
+        "sensitivity_rates": [
+          0.035,
+          0
+        ],
+        "applies_to": "Both costs and health outcomes beyond one year",
+        "status": "Method option, not selected or mandated for this telecom decision"
+      },
+      "investment_reference_option": {
+        "source": "QLD_PAF_CBA_2024",
+        "rule": "Project-justified rate with consistent real/nominal valuation",
+        "status": "Rate unselected"
+      }
+    },
+    "willingness_to_pay_thresholds": [],
+    "qaly_mapping_selected": false
+  },
+  "economic_gates": {
+    "identified_effects": {
+      "status": "missing",
+      "reason": "No independently accepted effect for this population, intervention, horizon and outcome scale."
+    },
+    "resource_quantities": {
+      "status": "insufficient",
+      "reason": "Funded-site labels and aggregate hospital quantities do not establish incremental project resource use."
+    },
+    "unit_costs_and_price_year": {
+      "status": "insufficient",
+      "reason": "HWE108 averages, NEP benchmarks and unmatched MBS prices do not establish local marginal project costs."
+    },
+    "perspective_and_horizon": {
+      "status": "missing",
+      "reason": "The proposed restricted perspective and horizon rule require scientific acceptance and exact follow-up."
+    },
+    "discounting": {
+      "status": "missing",
+      "reason": "Method options are inspected; the decision-specific rate, base date and timing remain unselected."
+    },
+    "outcome_utility_mapping": {
+      "status": "missing",
+      "reason": "No compatible health profiles, utility durations or validated mapping from aggregate outcomes."
+    },
+    "joint_uncertainty": {
+      "status": "missing",
+      "reason": "No accepted joint effect-resource-price-utility distribution or decision-uncertainty interpretation."
+    },
+    "reviewed_economic_protocol": {
+      "status": "missing",
+      "reason": "Preparation document exists; independent scientific acceptance and empirical activation are pending."
+    }
+  },
+  "existing_bounded_receipts": [
+    "conductor/verification/track-11-20261219/feasibility.json",
+    "conductor/verification/track-11-20261219/economic-support/verification.json",
+    "conductor/verification/track-11-20261219/funding-audit/verification.json"
+  ],
+  "methods_and_source_candidates": [
+    {
+      "id": "PBAC_3A1_2016",
+      "url": "https://pbac.pbs.gov.au/section-3a/3a-1-overview-and-rationale-of-economic-evaluation.html",
+      "version": "September 2016",
+      "locator": "3A.1.3-3A.1.5",
+      "use": "Decision diagram, health-reference perspective and discount options",
+      "rights": "Limited personal reference under PBS copyright; no blanket CC licence inferred.",
+      "terms_url": "https://www.pbs.gov.au/general/copyright",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false
+    },
+    {
+      "id": "PBAC_3A5_2016",
+      "url": "https://pbac.pbs.gov.au/section-3a/3a-5-health-outcomes.html",
+      "version": "September 2016",
+      "locator": "3A.5.1",
+      "use": "Utility relevance and mapping conditions",
+      "rights": "PBS copyright; source snapshot not redistributed.",
+      "terms_url": "https://www.pbs.gov.au/general/copyright",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false
+    },
+    {
+      "id": "PBAC_3A6_2016",
+      "url": "https://pbac.pbs.gov.au/section-3a/3a-6-health-care-resource-use-and-costs.html",
+      "version": "September 2016",
+      "locator": "3A.6.1",
+      "use": "Resource units, prices and transparent valuation",
+      "rights": "PBS copyright; source snapshot not redistributed.",
+      "terms_url": "https://www.pbs.gov.au/general/copyright",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false
+    },
+    {
+      "id": "QLD_PAF_CBA_2024",
+      "url": "https://www.treasury.qld.gov.au/files/paf-cost-benefit-analysis.pdf",
+      "version": "August 2024",
+      "locator": "PDF p2 licence; section 2.2.1 p6; Appendix B section 3 p33",
+      "use": "Business-as-usual comparator and project-specific discount-rate methodology",
+      "rights": "CC BY 4.0 as stated in the PDF",
+      "attribution": "State of Queensland (Queensland Treasury), 2024 Project Assessment Framework",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false
+    },
+    {
+      "id": "IHACPA_NEP_2026_27",
+      "url": "https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27",
+      "version": "Published 11 March 2026; page updated 9 October 2026",
+      "use": "Candidate funding-price benchmark only",
+      "reason_not_admitted": "No matched NWAUs, marginal healthcare resource quantities or local avoidable prices.",
+      "rights": "Not separately qualified for redistribution in this contribution.",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false,
+      "review_correction": "Independent recheck found current 9 October metadata; initial cached view showed 16 March. No numerical input admitted."
+    },
+    {
+      "id": "MBS_91800_20260701",
+      "url": "https://www9.health.gov.au/mbs/fullDisplay.cfm?criteria=91800&q=91800&qt=item&type=item",
+      "version": "Schedule fee updated 1 July 2026; current page inspected 20 December 2026",
+      "use": "Candidate item-specific service price",
+      "reason_not_admitted": "Current aggregate GP outcome does not identify item, modality, eligibility or incremental visits.",
+      "rights": "Not separately qualified for redistribution in this contribution.",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false
+    },
+    {
+      "id": "EUROQOL_AU_VALUESETS",
+      "url": "https://euroqol.org/information-and-support/resources/value-sets/",
+      "version": "Catalogue inspected 20 December 2026; Australia 3L Viney2011, 5L Norman2023, Y3L Pan2025",
+      "use": "Potential instrument-specific scoring algorithms",
+      "reason_not_admitted": "No compatible health-state profiles, duration or aggregate-outcome mapping; tariff is not an effect.",
+      "rights": "Instrument and tariff permissions require separate assessment.",
+      "acquisition_status": "web_inspected_only",
+      "empirical_input_admitted": false
+    }
+  ],
+  "source_byte_acquisition_claimed": false,
+  "calculation_rules": [
+    "A directly age-standardised rate multiplied by actual population is not an observed admission count.",
+    "No suppressed-cell reconstruction or transfer across incompatible outcome editions.",
+    "Retain intervention and comparator quantities, resource units, timing, original prices and price-year conversions.",
+    "Count a resource once; distinguish grant payments from resources they finance.",
+    "No automatic marginal saving from average expenditure, reimbursement price or reduced bed days.",
+    "A QALY requires health-state utility and duration or a validated compatible mapping.",
+    "Use ratios of expected increments only where interpretable; no mean of draw-wise ICERs.",
+    "Undefined ratios remain null, with dominance or trade-off interpretation based on signs.",
+    "Net monetary benefit requires an accepted effect unit and explicit compatible threshold; QALY-based thresholds additionally require admitted QALYs."
+  ],
+  "uncertainty_plan": {
+    "deterministic": "Evidence-based parameter limits and coherent scenarios for source, horizon, discounting, cost components and causal design.",
+    "probabilistic": "Same joint draw identity for both arms and all dependent effect, quantity, price and utility inputs.",
+    "missing_parameter_distribution": "Do not assign an arbitrary distribution.",
+    "seed": null,
+    "draws": null,
+    "convergence_tolerance": null,
+    "output_eligibility": {
+      "cost_effectiveness_plane": "Admitted compatible paired cost/effect draws with declared scale.",
+      "ceac": "Admitted net-benefit draws, declared threshold units and tie policy; distinguish posterior probabilities and bootstrap frequencies.",
+      "ceaf": "Expected-net-benefit-optimal strategy and its probability of optimality.",
+      "evpi": "Valid decision-uncertainty distribution and strategy set; expected maximum net benefit minus maximum expected net benefit.",
+      "evppi": "EVPI prerequisites plus defined parameter groups and conditional uncertainty model.",
+      "evsi": "EVPI prerequisites plus a specified study, sampling likelihood, posterior update and sample size.",
+      "enbs": "EVSI prerequisites plus study cost, implementation timing and supported population scaling."
+    }
+  },
+  "reuse": {
+    "current_tools": [
+      "tools/economic_support.py",
+      "Qualified ModernDiD bridge"
+    ],
+    "current_tool_limit": "Fixed fictional accounting and public-source audit do not constitute an empirical economic engine.",
+    "candidate": {
+      "repository": "edithatogo/voiage",
+      "commit": "d1ce48feee46b71f7c5025a47b25090919bd93c9",
+      "license": "Apache-2.0",
+      "scope": "Existing net-benefit, acceptability and VOI interfaces",
+      "status": "Not installed or qualified in digitalequity",
+      "runtime_conflict": "voiage requires Python >=3.15.2,<3.16; digitalequity declares 3.15.1"
+    },
+    "excluded_candidates": [
+      {
+        "repository": "edithatogo/pyhero",
+        "reason": "README states alpha, not production-ready, and unresolved licence.",
+        "commit": "2b17302dd0d2eb8bdc9a63bea3aac8df56a5429b",
+        "inspected_path": "README.md",
+        "blob_sha": "f9856f8fddc149ad91d77a29214521d78c0242c1",
+        "source_url": "https://github.com/edithatogo/pyhero/blob/2b17302dd0d2eb8bdc9a63bea3aac8df56a5429b/README.md"
+      },
+      {
+        "repository": "edithatogo/kairos",
+        "reason": "No DES/ABM requirement established; library owns neutral simulation rather than application valuation.",
+        "commit": "f6ec87fba2d95da4e5fc6fca7d69107fda1cf22d",
+        "inspected_path": "README.md",
+        "blob_sha": "8ef024b4801cc9e2d2613f5f48834dd4bd0fb12f",
+        "source_url": "https://github.com/edithatogo/kairos/blob/f6ec87fba2d95da4e5fc6fca7d69107fda1cf22d/README.md"
+      }
+    ],
+    "new_dependency_added": false,
+    "custom_estimator_or_engine_added": false
+  },
+  "empirical_outputs": {
+    "incremental_cost": null,
+    "incremental_effect": null,
+    "incremental_qalys": null,
+    "icer": null,
+    "net_monetary_benefit": null,
+    "ceac": null,
+    "evpi": null,
+    "evppi": null,
+    "evsi": null,
+    "enbs": null
+  },
+  "activation_requires": [
+    "All required causal and economic evidence separately accepted.",
+    "Exact decision, perspective, horizon, prices, utility mapping and uncertainty model.",
+    "Immutable source lock with bytes and terms; reviewed extraction and compatibility.",
+    "Independent scientific approval; final protocol amendment frozen before effects are interpreted.",
+    "Qualified existing library, native runtime and independent numerical checks.",
+    "Separate publication and governance permission."
+  ],
+  "supersedes_historical_receipts": false,
+  "independent_review_scope": "Agent-led source, method and internal-consistency review only; no scientific identification, empirical protocol acceptance or native model qualification.",
+  "scientific_protocol_acceptance": false
+}
