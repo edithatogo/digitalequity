@@ -124,6 +124,10 @@
       "sha256": "29ba85292718ab045db9a626fa49098d99bd9d6da69ed900c6dc7626bafae6f7"
     },
     {
+      "path": "tools/ed_feed_coverage.py",
+      "sha256": "a8717e56b997c482d7bc2b8573e17ca95ae4f2411fdc22707d9a7466682bc292"
+    },
+    {
       "path": "tools/edition_bytes.py",
       "sha256": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f"
     },
@@ -134,6 +138,10 @@
     {
       "path": "tools/fnq_traffic.py",
       "sha256": "57789edb3cf691846545884bcdaaba6f204363952a2a37b1a0220112dbbb3377"
+    },
+    {
+      "path": "tools/fnqroc_kmz.py",
+      "sha256": "25b20c6dedabe32919377caefbee19623216b0cb61037958969af1efc1af3ac9"
     },
     {
       "path": "tools/gotrack_measurements.py",
