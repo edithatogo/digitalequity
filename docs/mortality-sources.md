@@ -5,15 +5,57 @@ supplements reproduce published source measures and retain their different
 geographies, periods and statistical definitions. Their outputs stay outside
 Git and the routine CI artifacts.
 
-| Property | PHIDU LGA supplement | AIHW national supplement |
-| --- | --- | --- |
-| Source | December 2026 Social Health Atlas, by-sex mortality sheet | June 2026 Deaths in Australia workbook, Table S6.3 |
-| Observation support | Native ASGS 2021 LGA of usual residence | Australia, by sex and registration year |
-| Time | One 2019–2023 observation window | Published annual observations, 1997–2024 |
-| Rates | Average annual, indirectly age-standardised rates and SDRs | Separate crude rates and directly age-standardised rates |
-| Standardisation | Publisher Australian standard and mean 2019–2023 ERP basis | Direct standardisation to the 30 June 2001 Australian ERP |
-| Revision state | 2019–2021 final; 2022–2023 preliminary, as stated by this release | Through 2021 final; 2022 revised; 2023–2024 preliminary |
-| Source terms | CC BY-NC-SA 3.0 Australia; retain PHIDU attribution and conditions | Source-specific AIHW copyright review in its locked supplement |
+- **Property:** Source
+
+  **PHIDU LGA supplement:** December 2026 Social Health Atlas, by-sex mortality
+  sheet
+
+  **AIHW national supplement:** June 2026 Deaths in Australia workbook, Table
+  S6.3
+
+- **Property:** Observation support
+
+  **PHIDU LGA supplement:** Native ASGS 2021 LGA of usual residence
+
+  **AIHW national supplement:** Australia, by sex and registration year
+
+- **Property:** Time
+
+  **PHIDU LGA supplement:** One 2019–2023 observation window
+
+  **AIHW national supplement:** Published annual observations, 1997–2024
+
+- **Property:** Rates
+
+  **PHIDU LGA supplement:** Average annual, indirectly age-standardised rates
+  and SDRs
+
+  **AIHW national supplement:** Separate crude rates and directly
+  age-standardised rates
+
+- **Property:** Standardisation
+
+  **PHIDU LGA supplement:** Publisher Australian standard and mean 2019–2023 ERP
+  basis
+
+  **AIHW national supplement:** Direct standardisation to the 30 June 2001
+  Australian ERP
+
+- **Property:** Revision state
+
+  **PHIDU LGA supplement:** 2019–2021 final; 2022–2023 preliminary, as stated by
+  this release
+
+  **AIHW national supplement:** Through 2021 final; 2022 revised; 2023–2024
+  preliminary
+
+- **Property:** Source terms
+
+  **PHIDU LGA supplement:** CC BY-NC-SA 3.0 Australia; retain PHIDU attribution
+  and conditions
+
+  **AIHW national supplement:** Source-specific AIHW copyright review in its
+  locked supplement
 
 The two rate series retain different standardisation and time support. Do not
 pool them, interpret their differences as treatment effects, or turn the PHIDU
@@ -117,11 +159,13 @@ PHIDU checks, run each scope after generating its output:
 ```sh
 .venv/bin/python -I -B tests/verify_phidu_mortality.py --scope qld \
   --source-root "$INPUTS" \
-  --source-lock conductor/verification/track-09-20261220/mortality/source-lock.json \
+  --source-lock \
+    conductor/verification/track-09-20261220/mortality/source-lock.json \
   --output "$OUTPUTS/phidu-qld.json" --report "$OUTPUTS/qld-verification.json"
 .venv/bin/python -I -B tests/verify_phidu_mortality.py --scope aust \
   --source-root "$INPUTS" \
-  --source-lock conductor/verification/track-09-20261220/mortality/source-lock.json \
+  --source-lock \
+    conductor/verification/track-09-20261220/mortality/source-lock.json \
   --output "$OUTPUTS/phidu-aust.json" --report "$OUTPUTS/aust-verification.json"
 ```
 

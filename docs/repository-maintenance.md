@@ -393,7 +393,6 @@ and estimator jobs. Those historical bytes remain unchanged. The harness
 increment records its own source and receiving evidence under
 [repository-harness-20261218](../conductor/verification/repository-harness-20261218/).
 
-
 ## Operational follow-through — 20 December 2026
 
 The owner authorised the remaining infrastructure and operational gates.
@@ -415,3 +414,26 @@ holds remain with their owning tracks.
 existing engines and standard free public runners. Explicit Python medallion
 adapters retain their supplement qualification; native family and operating
 system results are separately observed.
+
+### Receiving maintenance repairs
+
+[PR #66](https://github.com/edithatogo/digitalequity/pull/66) reached main at
+`221369dba5d91396bc1950e50d7378754b9dec5f` with all eleven enforced checks passing.
+Its reviewed tree was preserved and its branch pruned. The original full manual
+maintenance attempt at `d550f352` separately failed privacy, Markdown formatting
+and Zizmor. Its successful pull-request range scan does not close the historical
+privacy gate.
+
+The [repair record](../conductor/verification/maintenance-repair-20261220/implementation.json)
+binds the current maintenance changes. Current guides are reformatted; the
+original sixty-eight-entry immutable Markdown declaration is retained unchanged
+alongside an explicit edition adding two exact historical evidence READMEs.
+Spelling and link checks retain those files. The operational observer uses its
+own weekly schedule and manual collection, preserving the original schedules.
+Native evidence is staged and checked before a single-directory upload.
+
+Privacy review remains central and exact: historical commit/path/line/value
+identities and synthetic fixture blob/entity/span/value identities require a
+reviewed producer revision and an actual passing scan. No consumer exclusion,
+history rewrite or qualification of missing historical runtime evidence is
+implied by these repairs.

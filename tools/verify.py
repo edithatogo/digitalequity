@@ -271,6 +271,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
                    test("automation", "test_maintenance_contract.py"),
                    test("automation", "test_operational_acceptance.py"),
                    test("automation", "test_native_suite.py"),
+                   test("automation", "test_native_evidence.py"),
                    test("automation", "test_coverage_reconciliation.py"),
                    test("automation", "test_verification_harness.py")]
     return checks
