@@ -1,0 +1,155 @@
+{
+  "format": "track-11-calendar-crosscheck-v1",
+  "date_local": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "accepted_source_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "execution": {
+    "engine": "functions.exec isolated V8 JavaScript",
+    "performed": true,
+    "repository_code_executed": false,
+    "qualified_python_used": false,
+    "native_qualification": false,
+    "source_byte_replay": false
+  },
+  "scope": "Independent enumeration of published aggregate receipt arithmetic only. No new source admission, treatment assignment or empirical result.",
+  "reference_receipts": [
+    {
+      "path": "conductor/verification/track-11-20261219/feasibility.json",
+      "git_blob_sha": "2b83a8a08f344b9b73738a4ed0641ba36720d95b",
+      "sha256_recorded_by_accepted_disposition": "a658d20c160a950ddbadd911b9d4e2b44434c19b55cd9b5d990513cfd83ec9c6"
+    },
+    {
+      "path": "conductor/verification/track-08-20261219/commissioning/verification.json",
+      "git_blob_sha": "f47ccb6a318c45522a4e55c84f0827b1ec515245",
+      "sha256_recorded_by_accepted_disposition": "6df731a080c4a3b955b551feaabfa1e731d334d8fa903ad2615ae1fc169236ef"
+    }
+  ],
+  "input_assumptions": {
+    "calendar": {
+      "financial_year_start": 2012,
+      "financial_year_count": 6,
+      "minimum_clean_pre": 3,
+      "minimum_post_including_onset": 2,
+      "anticipation_years": [
+        0,
+        1
+      ]
+    },
+    "fixed_positive_reports": {
+      "round_1": 5,
+      "round_2": 3
+    },
+    "contested_positive_reports": {
+      "round_2": 2,
+      "round_3": 2
+    },
+    "all_subsets_included": true,
+    "first_national_activation_by_round": {
+      "round_1": "2015-12, month precision",
+      "round_2": "2017-03-08, day precision",
+      "round_3": "2018-06, month precision"
+    },
+    "conditional_on": [
+      "correct funded-round identity",
+      "national first-activation reporting includes all round activations",
+      "consistent activation definition",
+      "eight fixed reports retained for this arithmetic only"
+    ],
+    "limitations": [
+      "Even fixed reports can reflect other equipment",
+      "No first-service date or area-level exposure follows",
+      "Subsets are scenarios, not probabilities"
+    ]
+  },
+  "algorithm": [
+    "Enumerate zero-based onset positions i; require i minus anticipation at least 3 and 6 minus i at least 2.",
+    "Enumerate all 16 bit masks for two contested Round 2 and two contested Round 3 reports.",
+    "For zero anticipation, examine both 2015-16 and 2016-17. Round 2 is excluded in the first year and Round 3 in both years.",
+    "For one-year anticipation, examine only 2016-17; exclude Round 3.",
+    "Partial-year-only compatible pairs comprise Round 1 in 2015-16 and Round 2 in 2016-17.",
+    "Aggregate minima, maxima and distinct round-count profiles; retain no empirical estimates."
+  ],
+  "actual": {
+    "hpf50_zero_anticipation": [
+      "2015-16",
+      "2016-17"
+    ],
+    "hpf50_one_year_anticipation": [
+      "2016-17"
+    ],
+    "subsets": 16,
+    "distinct_round_profiles": 9,
+    "zero": {
+      "sites": [
+        8,
+        12
+      ],
+      "compatible": [
+        13,
+        15
+      ],
+      "partial": [
+        8,
+        10
+      ]
+    },
+    "one": {
+      "sites": [
+        8,
+        12
+      ],
+      "compatible": [
+        8,
+        10
+      ],
+      "partial": [
+        3,
+        5
+      ]
+    }
+  },
+  "reference_expected": {
+    "hpf50_zero_anticipation": [
+      "2015-16",
+      "2016-17"
+    ],
+    "hpf50_one_year_anticipation": [
+      "2016-17"
+    ],
+    "subsets": 16,
+    "distinct_round_profiles": 9,
+    "zero": {
+      "sites": [
+        8,
+        12
+      ],
+      "compatible": [
+        13,
+        15
+      ],
+      "partial": [
+        8,
+        10
+      ]
+    },
+    "one": {
+      "sites": [
+        8,
+        12
+      ],
+      "compatible": [
+        8,
+        10
+      ],
+      "partial": [
+        3,
+        5
+      ]
+    }
+  },
+  "exact_match_to_reference": true,
+  "source_code": "const years = Array.from({length: 6}, (_, i) => 2012 + i);\nconst cohorts = anticipation => years\n  .filter((_, i) => i - anticipation >= 3 && years.length - i >= 2)\n  .map(y => `${y}-${String(y + 1).slice(-2)}`);\nconst profiles = Array.from({length: 16}, (_, mask) => {\n  const round2 = (mask & 1 ? 1 : 0) + (mask & 2 ? 1 : 0);\n  const round3 = (mask & 4 ? 1 : 0) + (mask & 8 ? 1 : 0);\n  const sites = 8 + round2 + round3;\n  return {\n    mask, sites, round1: 5, round2: 3 + round2, round3,\n    zero: {tested: 2 * sites, excluded: 3 + round2 + 2 * round3,\n           compatible: 13 + round2, partial: 8 + round2},\n    one: {tested: sites, excluded: round3,\n          compatible: 8 + round2, partial: 3 + round2}\n  };\n});\nconst bounds = select => [\n  Math.min(...profiles.map(select)), Math.max(...profiles.map(select))\n];\nconst result = {\n  hpf50_zero_anticipation: cohorts(0),\n  hpf50_one_year_anticipation: cohorts(1),\n  subsets: profiles.length,\n  distinct_round_profiles: new Set(\n    profiles.map(x => [x.round1, x.round2, x.round3].join(\",\"))\n  ).size,\n  zero: {sites: bounds(x => x.sites),\n         compatible: bounds(x => x.zero.compatible),\n         partial: bounds(x => x.zero.partial)},\n  one: {sites: bounds(x => x.sites),\n        compatible: bounds(x => x.one.compatible),\n        partial: bounds(x => x.one.partial)}\n};",
+  "empirical_effect": null,
+  "assigned_cohort": null,
+  "scientific_hold_unchanged": true
+}

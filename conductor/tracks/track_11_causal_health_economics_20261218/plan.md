@@ -203,3 +203,64 @@ identification unresolved. No estimates or economic extrapolation.
   and uncertainty. Effects, ICERs and QALYs remain unestimated.
 
 [Verification files](./index.md#evidence-follow-up)
+
+## Reviewed conditional preparation — 20 December 2026
+
+This continuation uses accepted bounded receipts from Tracks 07, 08, 09, 12
+and 13. It does not require unrelated upstream work to finish. The nine causal
+and eight economic requirements remain scientific acceptance gates.
+
+- [x] Reconcile 18 accepted receipt identities, source-specific support and
+  the actual native estimator constraints. Six historical FNQ SA3 units do
+  not meet the current 20-cluster floor; site counts and repeated years do
+  not create independent units.
+- [x] Freeze the reviewed conditional statistical analysis plan and economic
+  preparation protocol. Include the decision tree, uncertainty workflow,
+  estimation and model-selection boundaries, source candidate dispositions,
+  sensitivity requirements and explicit activation conditions.
+- [x] Independently verify the existing readiness and economic refusal
+  helpers: 20 and 12 tests passed under Python 3.15.1. Independently
+  enumerate all 16 attribution subsets and nine round profiles. These checks
+  confer neither empirical design acceptance nor a new native qualification.
+- [x] Resolve the four preparatory review findings: DOI formatting, IHACPA
+  update metadata, immutable rejected-library references and effect-unit
+  requirements for net monetary benefit.
+- [x] Prepare the additive contribution and reproducibility commands for
+  the existing integrator. Shared registries, harness composition and
+  receiving acceptance remain with that owner.
+- [!] The full continuation verification was interrupted by executor loss.
+  Completed individual observations are retained separately; no full-profile
+  pass is claimed. A later provisioning attempt could not obtain a compatible
+  PyYAML wheel and was not substituted with another Python version.
+- [x] Integrator: receive the exact contribution, reconcile shared status
+  under existing ownership and perform the applicable composed checks.
+  [PR #79](https://github.com/edithatogo/digitalequity/pull/79) received the
+  original 13 paths; see the [bounded receiving receipt](../../verification/track-11-20261221/receiving-main.json).
+- [!] Empirical design, effects, incremental costs, QALYs, ICERs, net monetary
+  benefit and value of information require admissible evidence and separate
+  scientific acceptance. Conditional preparation does not complete this track.
+
+[Preparation, evidence and replay](../../verification/track-11-20261220/README.md)
+retains the protocols, independent reviews, source identities and execution
+limits. Existing source helpers and estimators are unchanged.
+
+## Protected technical reception — 21 December 2026
+
+- [x] [PR #79](https://github.com/edithatogo/digitalequity/pull/79)
+  protected-squash merged as `9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee`,
+  tree `ef28f7ced9cade29586cad7d3444e00f3a511b82`. The reviewed 13 source blobs and the
+  intervening main files were preserved without conflict or force push.
+- [x] Verify all eleven required contexts on the actual receiving-main SHA;
+  record those checks and the finished code/security reviews in the
+  [receiving receipt](../../verification/track-11-20261221/receiving-main.json).
+- [!] Independent Track-15 `observe-startup` maintenance checks failed on
+  receiving main. Their retained failures belong to the existing maintenance
+  owner and are not Track-11 required receiving checks.
+- [!] Subsequently received Track-13 radio/trajectory diagnostics and pending
+  Track-08 KMZ qualification cannot supply local first-service dates, untreated
+  comparison histories, independent outcome panels or observed marginal costs.
+
+**Result:** Conditional causal/economic preparation is technically received.
+All nine causal and eight economic scientific gates remain unresolved;
+TRACK-11-PR-2 and TRACK-11-PR-3 stay blocked with no empirical effect, QALY,
+ICER or value-of-information estimate.

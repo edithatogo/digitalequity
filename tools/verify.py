@@ -46,6 +46,7 @@ CONTINUATION_TESTS = (
     "test_seifa_reconciliation.py", "test_national_geography.py", "test_adii_lga.py",
     "test_track07_release.py", "test_equity_join_audit.py", "test_publication_readiness.py",
     "test_dea_water.py", "test_calibration_protocol.py", "test_calibration_holdout.py", "test_intervention_windows.py",
+    "test_cci_measurements.py", "test_gotrack_measurements.py",
     "test_operating_observations.py", "test_pph_feasibility.py",
     "test_mobile_audit.py", "test_medicare_ucc.py",
     "test_pharmacy_approvals.py", "test_gp_headcount_review.py", "test_mbsp_identity_review.py",

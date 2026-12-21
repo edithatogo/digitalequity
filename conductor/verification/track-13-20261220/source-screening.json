@@ -1,0 +1,113 @@
+{
+  "schema_version": "1.0.0",
+  "screened_on": "2026-12-20",
+  "time_zone": "Australia/Brisbane",
+  "sources": [
+    {
+      "source_id": "CCI_OTA_SRSRAN",
+      "repository_id": "CCI-NextG-Testbed/OTA_dataset_5G_srsRAN",
+      "url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN",
+      "revision": "3d9a7854ab1c161081b4a19e3b50072df3179cd0",
+      "metadata_url": "https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/blob/3d9a7854ab1c161081b4a19e3b50072df3179cd0/README.md",
+      "acquisition": "Seven original files and complete Git tree acquired; see cci-source-lock.json.",
+      "rights": "Root LICENSE is GPL-3.0. Separate dataset-specific licence scope is unstated. Inspection retained; broader data use and redistribution held.",
+      "eligibility": "Held: conflicting identities for duplicate bytes, incomplete timing, no paired outside reference and no disjoint holdouts."
+    },
+    {
+      "source_id": "HF_BERLIN_V2X",
+      "repository_id": "rodrihgh/BerlinV2X",
+      "uri": "hf://datasets/rodrihgh/BerlinV2X",
+      "url": "https://huggingface.co/datasets/rodrihgh/BerlinV2X",
+      "revision": "3b3b01d4b52fa3f17a872715d252d80da4ed3068",
+      "metadata_url": "https://huggingface.co/datasets/rodrihgh/BerlinV2X/blob/3b3b01d4b52fa3f17a872715d252d80da4ed3068/README.md",
+      "external_measurement_url": "https://ieee-dataport.org/open-access/berlin-v2x",
+      "acquisition": "Metadata only. HF repository contains .gitattributes and README.md; no measurement bytes acquired.",
+      "rights": "HF card declares cc0-1.0. External IEEE measurement-file terms and third-party side-information rights were not verified.",
+      "eligibility": "No admitted observation packet. Do not transfer the HF card licence assertion to externally linked files."
+    },
+    {
+      "source_id": "NUWINS_NONCONTIGUOUS_US_5G",
+      "repository_id": "NUWiNS/sigmetrics26-exploring-the-5g-digital-divide-in-the-non-contiguous-us-leo-satellites-to-the-rescue",
+      "url": "https://github.com/NUWiNS/sigmetrics26-exploring-the-5g-digital-divide-in-the-non-contiguous-us-leo-satellites-to-the-rescue",
+      "revision": "b5f330d508e08e8e1fcd2300529a45f1bbb3231d",
+      "metadata_url": "https://github.com/NUWiNS/sigmetrics26-exploring-the-5g-digital-divide-in-the-non-contiguous-us-leo-satellites-to-the-rescue/tree/b5f330d508e08e8e1fcd2300529a45f1bbb3231d",
+      "licence_url": "https://github.com/NUWiNS/sigmetrics26-exploring-the-5g-digital-divide-in-the-non-contiguous-us-leo-satellites-to-the-rescue/blob/b5f330d508e08e8e1fcd2300529a45f1bbb3231d/LICENSE-DATA",
+      "releases": [
+        "alaska_road_test_202406.processed.tar.gz",
+        "hawaii_road_test_202408.processed.tar.gz",
+        "la_to_omaha_road_test_202411.processed.tar.gz"
+      ],
+      "acquisition": "Metadata and LICENSE-DATA inspected. All three archives are Git LFS pointers; no archive payload acquired.",
+      "rights": "Explicit CC-BY-4.0 licence applies to everything under datasets/. Measurement admission and downstream-use review remain pending.",
+      "eligibility": "No admitted observations. Foreign road measurements do not establish FNQ or paired indoor/outdoor validation."
+    },
+    {
+      "source_id": "COVERAGE_CS_KAU",
+      "repository_id": "zenodo.22681162",
+      "url": "https://zenodo.org/records/22681162",
+      "revision": "10.5281/zenodo.22681162",
+      "concept_doi": "10.5281/zenodo.22681161",
+      "metadata_url": "https://www.nature.com/articles/s41597-026-08929-y",
+      "acquisition": "Primary paper methods and exact DataCite registration metadata acquired. Zenodo metadata GETs and both declared archive HEADs returned HTTP403; original measurement archives not acquired.",
+      "rights": "Exact publisher-supplied DataCite registration declares CC-BY-4.0. Archive file-specific notices remain uninspected.",
+      "eligibility": "Potential physical-measurement source. Karlstad April-June 2024 indoor multi-RAT campaign; matched outside reference and service upload/RTT pairs not established.",
+      "admission_receipt": "zenodo-admission.json"
+    },
+    {
+      "source_id": "SANTIAGO_NBIOT_PROPAGATION",
+      "repository_id": "losttcat/Dataset-NB-IoT-Urban-Propagation-Santiago",
+      "url": "https://github.com/losttcat/Dataset-NB-IoT-Urban-Propagation-Santiago",
+      "revision": null,
+      "metadata_url": "https://github.com/losttcat/Dataset-NB-IoT-Urban-Propagation-Santiago/blob/main/README.md",
+      "inspected_readme_git_blob": "7e0204f148a58628d4e53a5e684a9b147b4f1030",
+      "acquisition": "Metadata only. README and root inventory inspected; no measurement files acquired; commit revision not pinned.",
+      "rights": "No root LICENSE identified in inspected inventory; held pending rights and exact release admission.",
+      "eligibility": "Source-declared 39 sites, five heights and 101 repeated samples per site-height do not establish independent validation support."
+    },
+    {
+      "source_id": "UCI_GOTRACK_354",
+      "url": "https://archive.ics.uci.edu/dataset/354/gps+trajectories",
+      "revision": "10.24432/C54S5Z; exact archive/member hashes in gotrack-source-admission.json",
+      "acquisition": "Original observations, methods and terms acquired.",
+      "rights": "Publisher CC BY 4.0; attribution retained. Source-specific project consent/waiver review remains unqualified.",
+      "eligibility": "Held for duration-unit contradiction, unresolved actual journey endpoints, positional accuracy and dependence, incompatible current FNQ routing support and absent disjoint holdout.",
+      "admission_receipt": "gotrack-source-admission.json"
+    },
+    {
+      "source_id": "HF_PORTO_TAXI",
+      "repository_id": "kraina/porto_taxi",
+      "url": "https://huggingface.co/datasets/kraina/porto_taxi",
+      "revision": "95945511816b4195375bf3e89e146a00a03e275b",
+      "metadata_url": "https://huggingface.co/datasets/kraina/porto_taxi/blob/95945511816b4195375bf3e89e146a00a03e275b/README.md",
+      "loader_url": "https://huggingface.co/datasets/kraina/porto_taxi/blob/95945511816b4195375bf3e89e146a00a03e275b/porto_taxi.py",
+      "acquisition": "Metadata and loader inspected; no trajectory bytes acquired.",
+      "rights": "Card declares CC BY 4.0; exact original-source reconciliation not completed.",
+      "eligibility": "Mirror describes filtering, preprocessing and spatial benchmark splits. No independent FNQ holdout established."
+    },
+    {
+      "source_id": "TFNSW_HISTORIC_ROADS_TTDS",
+      "url": "https://opendata.prod.transport.nsw.gov.au/data/dataset/historic-roads-travel-time-data-ttds",
+      "publisher_source_url": "https://opendata.transport.nsw.gov.au/dataset/historic-roads-travel-time-data-ttds",
+      "acquisition": "Government search metadata only; direct web open failed. Download resources labelled Login to download. No observation bytes acquired.",
+      "rights": "Measurement-file terms not acquired.",
+      "eligibility": "Catalogue describes commercial-vehicle GPS data for four weeks in 2016 and September-October 2017. No authenticated access or new credentials attempted."
+    },
+    {
+      "source_id": "QUT_BRISBANE_BLUETOOTH_OD",
+      "url": "https://researchdata.edu.au/bluetooth-origin-destination-od/1702434",
+      "doi": "10.25912/RDF_1620191847255",
+      "acquisition": "Catalogue metadata read; no matrix payloads acquired. DOI destination not separately fetched.",
+      "rights": "Metadata licence text says BY-NC-ND 3.0; linked licence points to BY-NC-ND 4.0. Discrepancy unresolved.",
+      "eligibility": "415 aggregate Brisbane OD matrices for 2015-2016; SA2 identifiers replaced by numbers 1-20. No individually timed reference journeys."
+    }
+  ],
+  "model_fitted": false,
+  "empirical_validation_completed": false,
+  "receipt_provenance": {
+    "original_screening_sha256": "c6de8b1fcabcb06469b84c037dcf73d0259118490603660d8d2f02e27588876b",
+    "amendments": [
+      "Added existing journey-source dispositions.",
+      "Updated Coverage@CS-KAU with exact DataCite rights metadata and retained HTTP403 attempts."
+    ]
+  }
+}

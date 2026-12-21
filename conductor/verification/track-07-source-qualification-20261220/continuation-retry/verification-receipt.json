@@ -1,0 +1,685 @@
+{
+  "artifacts": [
+    {
+      "path": "00-continuation-python-dependencies.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "01-continuation-test_source_readiness.log",
+      "sha256": "71ffcd059c2fa5f723dbdf765df82b4f5f33069832cb68968e1edefdeccadc1b"
+    },
+    {
+      "path": "02-continuation-test_health_atlas_readiness.log",
+      "sha256": "3a05c5ddc5d47e5532b0e019d5b2c49f41b90e1c115e6f9b456ece5bee321004"
+    },
+    {
+      "path": "03-continuation-test_intervention_history.log",
+      "sha256": "79f56d3b6b695c5cf75f2a382a7d8f5de16578b20178a2f378214a88cd090cf2"
+    },
+    {
+      "path": "04-continuation-test_health_descriptive.log",
+      "sha256": "03d197714b1eeb619cd3df91c3fd960299bfb17fba1a11b235d83604709e2db9"
+    },
+    {
+      "path": "05-continuation-test_regional_equity.log",
+      "sha256": "acc691f263471fcf2f74ef84c20861b7ab0beb4c5972eb11c4826c90cf4bdc2a"
+    },
+    {
+      "path": "06-continuation-test_seifa_reconciliation.log",
+      "sha256": "8a6c73aba3757a760a143e022973411138649fcd7588adb34f18b82be5d73888"
+    },
+    {
+      "path": "07-continuation-test_national_geography.log",
+      "sha256": "0871358548f6a7f3c84c6d7f14db132da007d2f9335f0a71fdd0772c617a9172"
+    },
+    {
+      "path": "08-continuation-test_adii_lga.log",
+      "sha256": "43c5325e61d843bcceb78039869be3b68ec31c1fa68e673c870392f68fa118e7"
+    },
+    {
+      "path": "09-continuation-test_track07_release.log",
+      "sha256": "dc69fbdca400daec9e2bba4707275c118b4fd203b2ffb8aba81651eca5119562"
+    },
+    {
+      "path": "10-continuation-test_equity_join_audit.log",
+      "sha256": "8cb0aae5d0572cd69bb04ba7c6b6b6aeb413e194096ea8368b4f561b4bfc68a5"
+    },
+    {
+      "path": "11-continuation-test_publication_readiness.log",
+      "sha256": "e2c78b5b11ee3b596ec7acd3923931daf1301de5570d759908c259dc71c0da50"
+    },
+    {
+      "path": "12-continuation-test_dea_water.log",
+      "sha256": "d907b00c603d021eb458f33a073a5c7c20a32d52d6a5be377efca1410c348d4e"
+    },
+    {
+      "path": "13-continuation-test_calibration_protocol.log",
+      "sha256": "4c9c551ef9cb76ead8e651a60b1d2ac1a0caa2256061dd0aa125a069b6ae350e"
+    },
+    {
+      "path": "14-continuation-test_calibration_holdout.log",
+      "sha256": "89178fb3ed0c0d6870c0354a300cf9104d00314a974dd8d3b1e97a81dcee787f"
+    },
+    {
+      "path": "15-continuation-test_intervention_windows.log",
+      "sha256": "38a1e9cf9d6b0c3a0aca9ef8e1964144fba93a2b7b4a672f1eda83018aaed852"
+    },
+    {
+      "path": "16-continuation-test_operating_observations.log",
+      "sha256": "c9061ff3a68f504e505b0ba0473317a297c51e7fff33245489306d5bdba65480"
+    },
+    {
+      "path": "17-continuation-test_pph_feasibility.log",
+      "sha256": "c5d6ff9d0f92a9b7bc1363bae2c242fd42ef1102e10a059a42a38ad1ab944793"
+    },
+    {
+      "path": "18-continuation-test_mobile_audit.log",
+      "sha256": "6788737d6b23a963a29616395780a88e19e9f175796689f44a98b9851731d41c"
+    },
+    {
+      "path": "19-continuation-test_medicare_ucc.log",
+      "sha256": "512301056e0dce2bf40f0493183dea0de3b3c12ae6b888837d9a4033b4dd5bac"
+    },
+    {
+      "path": "20-continuation-test_pharmacy_approvals.log",
+      "sha256": "591a8125aec54c1cd87c6470c8cb8caabc87ee85fa5fc3bebf76fd4570b7c33f"
+    },
+    {
+      "path": "21-continuation-test_gp_headcount_review.log",
+      "sha256": "a3289b617f5490561e919edb1ec6dacd2788024566e5caa6d64156096ce9c5aa"
+    },
+    {
+      "path": "22-continuation-test_mbsp_identity_review.log",
+      "sha256": "770fc2f84e087b916ecff0071d92a4f78cd8c7a565c5e291a9c1f91ec64b2a7a"
+    },
+    {
+      "path": "23-continuation-test_carrier_site_editions.log",
+      "sha256": "5f19958de557e849419d819007a5dd07a68ee8bd5f525d0ac5680025f68fd1e7"
+    },
+    {
+      "path": "24-continuation-test_carrier_map_support.log",
+      "sha256": "70ca11795c8eb6a7a01f5911653f147448d3b8430608b5ae467e077dee13e5d0"
+    },
+    {
+      "path": "25-continuation-test_mbsp_parcel_review.log",
+      "sha256": "ea87e783c84941c5f606b5219dc0708278568b3244bf4006657fb7d4c2e6452b"
+    },
+    {
+      "path": "26-continuation-test_mbs_modality_support.log",
+      "sha256": "713838417886aad71833882d3b6bf2804a5e5873bd19141e3d67473776b449d9"
+    },
+    {
+      "path": "27-continuation-test_mbs_enrolment_support.log",
+      "sha256": "ca918b99e01fc4bb26b429fc2874f82bd03ebe28541ce0ddfa36ffd169b9b553"
+    },
+    {
+      "path": "28-continuation-test_round_calendar_support.log",
+      "sha256": "8a346049cd99537cf09f27f4c909151eb99a5a31ef0c7af35f61850b9b67158b"
+    },
+    {
+      "path": "29-continuation-test_commissioning_sensitivity.log",
+      "sha256": "972be692a33a24933085e650730dc464678acb2bb73a43c13a91998094aaf961"
+    },
+    {
+      "path": "30-continuation-test_economic_support.log",
+      "sha256": "4e187983e2ffa4b6b6989a0dba3b28daba65c3f8442b6a39d7cf818ba3e17d82"
+    },
+    {
+      "path": "31-continuation-test_route_time_support.log",
+      "sha256": "88902110f331abdb3f6bf5cc37d844ffbf9fc8c88af0b2ebec6b651cf6a1d656"
+    },
+    {
+      "path": "32-continuation-test_health_irsd_overlap.log",
+      "sha256": "ac410f37d2a3f0da1be3a83118f6feb43c04ae72daf84b03e0d2288daa19a4ab"
+    },
+    {
+      "path": "33-continuation-test_phidu_atlas.log",
+      "sha256": "4bd35972d9539f07dab39246c92b524611585a9e1525d7dbd51be04c57232c7e"
+    },
+    {
+      "path": "34-continuation-test_rogs_gp.log",
+      "sha256": "59bc53e372ed93503e546e1fe30c4968e388e7571fa9101a7a81f2667b91f4df"
+    },
+    {
+      "path": "35-continuation-test_abs_telehealth.log",
+      "sha256": "a152edd6fa09c2d890a0c00191031e44ce1db22071e5df21d7cf51b07c10bc6b"
+    },
+    {
+      "path": "36-continuation-test_phidu_mortality.log",
+      "sha256": "a15062897e1ae6eebc7f665a0e9defb36cb6c52c8236738e89eeb211ce438675"
+    },
+    {
+      "path": "37-continuation-test_aihw_mortality.log",
+      "sha256": "24d503585e8a50217b27cdd46c54762efc70b9ce7ce3f34c5a3161470a022bb1"
+    },
+    {
+      "path": "38-continuation-test_workforce_verification.log",
+      "sha256": "bcfdc32f09ac9b8466be3f8f51aa025b9e58731bb2649f29095373e7a3eeac86"
+    },
+    {
+      "path": "39-continuation-test_school_primary_care.log",
+      "sha256": "ae0c4dc9e6cd41c716bce9716db943086e4c44767300e6524e6535ea91167e23"
+    },
+    {
+      "path": "40-continuation-test_study_calendar.log",
+      "sha256": "01345ca06d1efb7ca68ca1dad51da887867879f6ed5b2bd74a991a9c83c7eb32"
+    },
+    {
+      "path": "41-continuation-test_jasper_water.log",
+      "sha256": "fa13d792e00d9f0c691195b2c447e045b3e142d42dfb08d9867ce01e24e08026"
+    },
+    {
+      "path": "42-continuation-test_cairns_travel_sources.log",
+      "sha256": "c170f8431853574cb36e2aae5af78021141e8189b676633bce2034bbf399f0ef"
+    },
+    {
+      "path": "43-continuation-test_public_area_snapshots.log",
+      "sha256": "23d953cbd5c1e42dda32b4d190fcf5c03cbf2eee08479bffb753f28f85262333"
+    },
+    {
+      "path": "44-continuation-test_jasper_restoration.log",
+      "sha256": "bae5365a67104b6e392142bbecd9a84400d751373c72075fda1de97801a093f3"
+    },
+    {
+      "path": "45-continuation-test_jasper_support.log",
+      "sha256": "2f1d2b7be2643d2e19a1dd30c6a6327a81cc6f31eda67db1418416747b716ba3"
+    },
+    {
+      "path": "46-continuation-test_jasper_service_windows.log",
+      "sha256": "1a925c688454af74e38d8a21138a0a29dc8651a5638fb937f89117ce6c2c3893"
+    },
+    {
+      "path": "47-continuation-test_jasper_gfm.log",
+      "sha256": "128c84d875f31a81f70db4965d1b5acd760f1287303fbe36a856b993110509fc"
+    },
+    {
+      "path": "48-continuation-test_jasper_sensitivity.log",
+      "sha256": "f0072a66e27307a9317420493e61e9ccf4a6d41fac5828093b72ffd92046fe57"
+    },
+    {
+      "path": "49-continuation-test_jasper_stage.log",
+      "sha256": "4c1f1f9290378e6aa00c816b96899bd4e0382503bee7fbed15e4900f4ea34c64"
+    },
+    {
+      "path": "50-continuation-test_coastal_support.log",
+      "sha256": "2f70d473e44ee09a2e23071326dc9f02d16abd3f048ac36a18d33f9cf034f6d0"
+    },
+    {
+      "path": "51-continuation-test_fnq_traffic.log",
+      "sha256": "df9ff10c252fb57d1d1c869ff43190d5072f4246b0568d7936403bb33a6396e2"
+    },
+    {
+      "path": "52-continuation-test_bitre_support.log",
+      "sha256": "a9cd6191d9b593c5a1f97daf8e06c16f795234ad81aabed33fdc20128fe36321"
+    },
+    {
+      "path": "53-continuation-test_mobile_pair_support.log",
+      "sha256": "77f29a4f317139334018dc615ce319f3f2102f968219a51669d451c37bbaa35a"
+    },
+    {
+      "path": "54-continuation-test_mobile_audit_support.log",
+      "sha256": "a32530e71def80303b1d8e1d7c121989b4d6337ffdbd7ca9492bb4412f795279"
+    },
+    {
+      "path": "55-continuation-test_audit_route_inventory.log",
+      "sha256": "b6ae052c7c3117e0cce02359b61dc2b666daf0e37a6b8488b27d6d1ff570df7f"
+    },
+    {
+      "path": "56-continuation-test_audit_vintages.log",
+      "sha256": "86a70dbfa9090766109d4fe447fc2e1097c758a402f47238f2d9d393a02f9f5a"
+    },
+    {
+      "path": "57-continuation-test_mbsp_award_history.log",
+      "sha256": "2bcf8fb1d5a25d94d661e82ea1bc3eb812250aac173455bf048d2c784630d813"
+    },
+    {
+      "path": "58-continuation-test_mbsp_funding_audit.log",
+      "sha256": "49aa521cfec22fb45ab2e0e88609c92fbbf991e6f80b71b62eb241320654509c"
+    },
+    {
+      "path": "59-continuation-test_gp_billing.log",
+      "sha256": "a392ea4cd531af68ff6c6db5bd74e7961810aaae89a88dca0d06f1fffc22144e"
+    },
+    {
+      "path": "60-continuation-test_licensed_facilities.log",
+      "sha256": "cb5f89538e8d1f07bd3101f4a0ac4d19498c68f36fbe1b2992616874021800c2"
+    },
+    {
+      "path": "61-continuation-test_ed_activity.log",
+      "sha256": "f8389b13bfd6c336f5a2314a2ce427ce95b79853625348fe8e2b73a7855a72e8"
+    },
+    {
+      "path": "62-continuation-test_jasper_palmerston.log",
+      "sha256": "330a96c63cf73a7b440d8366eaf34a50f9755b65abe539afada7644680e03464"
+    },
+    {
+      "path": "63-continuation-test_jasper_power.log",
+      "sha256": "83406f0ad9ad7e4d94369d2ea2b72b058f6818729bcf95a52f8f4a781c35db9e"
+    },
+    {
+      "path": "64-continuation-test_priority_links.log",
+      "sha256": "12e7fcafa077dc4df056caabf3b6e2fbb8cf9a50e5b7e2bc2216a3a227e1fe24"
+    },
+    {
+      "path": "65-continuation-test_continuation_registry.log",
+      "sha256": "f9a083fe6601b135056db7ba3bbf64fe7919cdfe831271b633fd11811daf5e10"
+    },
+    {
+      "path": "manifest.json",
+      "sha256": "5b7a69955cf10fe91a520e753ef74d948c6f08c974378ffe9ed3a1fddf51d169"
+    }
+  ],
+  "checks": [
+    {
+      "evidence": "manifest.json",
+      "name": "source/identity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1563993899999332,
+      "evidence": "00-continuation-python-dependencies.log",
+      "name": "continuation/python-dependencies",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.0313839870000265,
+      "evidence": "01-continuation-test_source_readiness.log",
+      "name": "continuation/test_source_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.7135977299999468,
+      "evidence": "02-continuation-test_health_atlas_readiness.log",
+      "name": "continuation/test_health_atlas_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3834553220001453,
+      "evidence": "03-continuation-test_intervention_history.log",
+      "name": "continuation/test_intervention_history",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.45647561400005543,
+      "evidence": "04-continuation-test_health_descriptive.log",
+      "name": "continuation/test_health_descriptive",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.42297107700005654,
+      "evidence": "05-continuation-test_regional_equity.log",
+      "name": "continuation/test_regional_equity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.20403893799993966,
+      "evidence": "06-continuation-test_seifa_reconciliation.log",
+      "name": "continuation/test_seifa_reconciliation",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.3524988570000005,
+      "evidence": "07-continuation-test_national_geography.log",
+      "name": "continuation/test_national_geography",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.945281138999917,
+      "evidence": "08-continuation-test_adii_lga.log",
+      "name": "continuation/test_adii_lga",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6724056569998993,
+      "evidence": "09-continuation-test_track07_release.log",
+      "name": "continuation/test_track07_release",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5375739679998333,
+      "evidence": "10-continuation-test_equity_join_audit.log",
+      "name": "continuation/test_equity_join_audit",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.16769749100012632,
+      "evidence": "11-continuation-test_publication_readiness.log",
+      "name": "continuation/test_publication_readiness",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.37659711800006335,
+      "evidence": "12-continuation-test_dea_water.log",
+      "name": "continuation/test_dea_water",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 6.612197430999913,
+      "evidence": "13-continuation-test_calibration_protocol.log",
+      "name": "continuation/test_calibration_protocol",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.00979075500004,
+      "evidence": "14-continuation-test_calibration_holdout.log",
+      "name": "continuation/test_calibration_holdout",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.45148442599997907,
+      "evidence": "15-continuation-test_intervention_windows.log",
+      "name": "continuation/test_intervention_windows",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.37842641699990054,
+      "evidence": "16-continuation-test_operating_observations.log",
+      "name": "continuation/test_operating_observations",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.4364304120001634,
+      "evidence": "17-continuation-test_pph_feasibility.log",
+      "name": "continuation/test_pph_feasibility",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3953348029999688,
+      "evidence": "18-continuation-test_mobile_audit.log",
+      "name": "continuation/test_mobile_audit",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2071533669998189,
+      "evidence": "19-continuation-test_medicare_ucc.log",
+      "name": "continuation/test_medicare_ucc",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5481004939999821,
+      "evidence": "20-continuation-test_pharmacy_approvals.log",
+      "name": "continuation/test_pharmacy_approvals",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.9186390239999582,
+      "evidence": "21-continuation-test_gp_headcount_review.log",
+      "name": "continuation/test_gp_headcount_review",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2991338410001845,
+      "evidence": "22-continuation-test_mbsp_identity_review.log",
+      "name": "continuation/test_mbsp_identity_review",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3715379350001058,
+      "evidence": "23-continuation-test_carrier_site_editions.log",
+      "name": "continuation/test_carrier_site_editions",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.4124183250000897,
+      "evidence": "24-continuation-test_carrier_map_support.log",
+      "name": "continuation/test_carrier_map_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.24523945400005687,
+      "evidence": "25-continuation-test_mbsp_parcel_review.log",
+      "name": "continuation/test_mbsp_parcel_review",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.41737114300008216,
+      "evidence": "26-continuation-test_mbs_modality_support.log",
+      "name": "continuation/test_mbs_modality_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.30307276999997157,
+      "evidence": "27-continuation-test_mbs_enrolment_support.log",
+      "name": "continuation/test_mbs_enrolment_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.0923678770000151,
+      "evidence": "28-continuation-test_round_calendar_support.log",
+      "name": "continuation/test_round_calendar_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8318788340000083,
+      "evidence": "29-continuation-test_commissioning_sensitivity.log",
+      "name": "continuation/test_commissioning_sensitivity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 1.114410879999923,
+      "evidence": "30-continuation-test_economic_support.log",
+      "name": "continuation/test_economic_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6012343410000085,
+      "evidence": "31-continuation-test_route_time_support.log",
+      "name": "continuation/test_route_time_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8986468099999456,
+      "evidence": "32-continuation-test_health_irsd_overlap.log",
+      "name": "continuation/test_health_irsd_overlap",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.8616992519998803,
+      "evidence": "33-continuation-test_phidu_atlas.log",
+      "name": "continuation/test_phidu_atlas",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6336368979998497,
+      "evidence": "34-continuation-test_rogs_gp.log",
+      "name": "continuation/test_rogs_gp",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3700947570000608,
+      "evidence": "35-continuation-test_abs_telehealth.log",
+      "name": "continuation/test_abs_telehealth",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5586174540001139,
+      "evidence": "36-continuation-test_phidu_mortality.log",
+      "name": "continuation/test_phidu_mortality",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6861552210000355,
+      "evidence": "37-continuation-test_aihw_mortality.log",
+      "name": "continuation/test_aihw_mortality",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.39835586399999556,
+      "evidence": "38-continuation-test_workforce_verification.log",
+      "name": "continuation/test_workforce_verification",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.4378223660000913,
+      "evidence": "39-continuation-test_school_primary_care.log",
+      "name": "continuation/test_school_primary_care",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.24548428699995384,
+      "evidence": "40-continuation-test_study_calendar.log",
+      "name": "continuation/test_study_calendar",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.11472290000006069,
+      "evidence": "41-continuation-test_jasper_water.log",
+      "name": "continuation/test_jasper_water",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.22897067000008064,
+      "evidence": "42-continuation-test_cairns_travel_sources.log",
+      "name": "continuation/test_cairns_travel_sources",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.15973367599985977,
+      "evidence": "43-continuation-test_public_area_snapshots.log",
+      "name": "continuation/test_public_area_snapshots",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2637693310000486,
+      "evidence": "44-continuation-test_jasper_restoration.log",
+      "name": "continuation/test_jasper_restoration",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1527411330000632,
+      "evidence": "45-continuation-test_jasper_support.log",
+      "name": "continuation/test_jasper_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.27542794100008905,
+      "evidence": "46-continuation-test_jasper_service_windows.log",
+      "name": "continuation/test_jasper_service_windows",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.10570671100003892,
+      "evidence": "47-continuation-test_jasper_gfm.log",
+      "name": "continuation/test_jasper_gfm",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.5335827070000505,
+      "evidence": "48-continuation-test_jasper_sensitivity.log",
+      "name": "continuation/test_jasper_sensitivity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.19244309200007592,
+      "evidence": "49-continuation-test_jasper_stage.log",
+      "name": "continuation/test_jasper_stage",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3598394709999866,
+      "evidence": "50-continuation-test_coastal_support.log",
+      "name": "continuation/test_coastal_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1353832469999361,
+      "evidence": "51-continuation-test_fnq_traffic.log",
+      "name": "continuation/test_fnq_traffic",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.12085362000016175,
+      "evidence": "52-continuation-test_bitre_support.log",
+      "name": "continuation/test_bitre_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2123853240000244,
+      "evidence": "53-continuation-test_mobile_pair_support.log",
+      "name": "continuation/test_mobile_pair_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.09627945400006865,
+      "evidence": "54-continuation-test_mobile_audit_support.log",
+      "name": "continuation/test_mobile_audit_support",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.9304512450000857,
+      "evidence": "55-continuation-test_audit_route_inventory.log",
+      "name": "continuation/test_audit_route_inventory",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.18647908100001587,
+      "evidence": "56-continuation-test_audit_vintages.log",
+      "name": "continuation/test_audit_vintages",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.46673885699988205,
+      "evidence": "57-continuation-test_mbsp_award_history.log",
+      "name": "continuation/test_mbsp_award_history",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.4576807830001144,
+      "evidence": "58-continuation-test_mbsp_funding_audit.log",
+      "name": "continuation/test_mbsp_funding_audit",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.6402784199999587,
+      "evidence": "59-continuation-test_gp_billing.log",
+      "name": "continuation/test_gp_billing",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.3042798890000995,
+      "evidence": "60-continuation-test_licensed_facilities.log",
+      "name": "continuation/test_licensed_facilities",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.2483623800001169,
+      "evidence": "61-continuation-test_ed_activity.log",
+      "name": "continuation/test_ed_activity",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.44438442799992117,
+      "evidence": "62-continuation-test_jasper_palmerston.log",
+      "name": "continuation/test_jasper_palmerston",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.1968323529999907,
+      "evidence": "63-continuation-test_jasper_power.log",
+      "name": "continuation/test_jasper_power",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 0.31435603899990383,
+      "evidence": "64-continuation-test_priority_links.log",
+      "name": "continuation/test_priority_links",
+      "result": "pass"
+    },
+    {
+      "duration_seconds": 4.782172389000152,
+      "evidence": "65-continuation-test_continuation_registry.log",
+      "name": "continuation/test_continuation_registry",
+      "result": "fail"
+    },
+    {
+      "name": "source/unchanged",
+      "reason": "source identity is unchanged",
+      "result": "pass"
+    }
+  ],
+  "generated_at": "2026-12-20T11:50:55.685772+00:00",
+  "repository": "edithatogo/digitalequity",
+  "result": "fail",
+  "revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "schema_version": 1
+}

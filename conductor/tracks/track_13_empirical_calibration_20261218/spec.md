@@ -41,6 +41,16 @@ Additional public sources checked on 19 December 2026
 - `TRANSLINK_CNS_PRODUCTS`
 - `UMLAUT_MOBILE_AU_2026`
 
+Additional 20 December 2026 source qualifications, **acquired but not admitted**:
+
+- `CCI_OTA_SRSRAN`
+- `UCI_GOTRACK_354`
+
+These source releases are held because identity, timing, rights, relevance and
+independent validation support have not passed. Their original receipt and
+methodology are in the [Track 13 measurement report](../../verification/track-13-20261220/README.md).
+No calibrated score is authorised.
+
 ## Functional requirements
 
 ### Evidence protocol

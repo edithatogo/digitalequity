@@ -1723,10 +1723,25 @@ class PublicReceiptTests(unittest.TestCase):
         old, = [row for row in json.loads(catalogue)["sources"] if row["id"] == "REPOSITORY_STANDARDS_PINNED"]
         installed, = [row for row in json.loads((BASE / "sources.json").read_bytes())["sources"]
                       if row["id"] == "REPOSITORY_STANDARDS_PINNED"]
+        current_sources = json.loads((BASE / "sources.json").read_bytes())["sources"]
+        acquired_only = {"CCI_OTA_SRSRAN", "UCI_GOTRACK_354"}
+        old_sources = json.loads(catalogue)["sources"]
         self.assertEqual(
-            [row for row in json.loads(catalogue)["sources"] if row["id"] != "REPOSITORY_STANDARDS_PINNED"],
-            [row for row in json.loads((BASE / "sources.json").read_bytes())["sources"]
-             if row["id"] != "REPOSITORY_STANDARDS_PINNED"])
+            [row for row in old_sources if row["id"] != "REPOSITORY_STANDARDS_PINNED"],
+            [row for row in current_sources
+             if row["id"] not in acquired_only | {"REPOSITORY_STANDARDS_PINNED"}])
+        self.assertEqual(len(current_sources), len(old_sources) + 2)
+        added_sources = [row for row in current_sources if row["id"] in acquired_only]
+        self.assertEqual({row["id"] for row in added_sources}, acquired_only)
+        for row in added_sources:
+            self.assertEqual(row["availability_status"], "acquired_measurements_held")
+            self.assertEqual(row["track_ids"], ["TRACK-13"])
+            self.assertEqual(len(row["continuation_updates"]), 1)
+            update = row["continuation_updates"][0]
+            self.assertEqual(update["reviewed_date"], "2026-12-20")
+            self.assertEqual(update["slices"], ["TRACK-13-PR-2", "TRACK-13-PR-3"])
+            self.assertIs(update["authorises_release"], False)
+            self.check_files(BASE, update["evidence_sha256"])
         preserved = {key: value for key, value in old.items() if key != "prior_reviews"}
         canonical = json.dumps(preserved, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
         self.assertEqual(hashlib.sha256(canonical).hexdigest(), history["prior_catalogue_entry_sha256"])
@@ -1739,6 +1754,26 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(set(update["evidence_sha256"]), {relative})
         self.check_current_files(BASE, update["evidence_sha256"])
         self.assertIs(update["authorises_release"], False)
+
+    def test_track13_qualified_sources_remain_unfitted_and_unvalidated(self):
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        track, = [row for row in plan["tracks"] if row["id"] == "TRACK-13"]
+        metadata = json.loads((BASE / track["plan_path"]).with_name("metadata.json").read_bytes())
+        new_ids = {"CCI_OTA_SRSRAN", "UCI_GOTRACK_354"}
+        self.assertEqual(track["source_ids"], metadata["source_dependencies"])
+        self.assertTrue(new_ids.issubset(track["source_ids"]))
+        for part in plan["pull_request_slices"]:
+            if part["id"] in ("TRACK-13-PR-2", "TRACK-13-PR-3"):
+                self.assertEqual(part["status"], "blocked")
+                self.assertTrue(new_ids.issubset(part["source_ids"]))
+        directory = BASE / "verification/track-13-20261220"
+        cci = json.loads((directory / "cci-qualification.json").read_bytes())
+        gotrack = json.loads((directory / "gotrack-qualification.json").read_bytes())
+        self.assertFalse(cci["analytical_admission"] or cci["fit_authorised"])
+        self.assertFalse(gotrack["fit_authorised"] or gotrack["holdout_admitted"])
+        for result in (cci, gotrack):
+            self.assertIsNone(result["heldout_accuracy"])
+            self.assertIsNone(result["baseline_comparison"])
 
     def test_maintenance_repairs_bind_current_source_without_rewriting_evidence(self):
         folder = BASE / "verification/maintenance-repair-20261220"
@@ -1785,8 +1820,11 @@ class PublicReceiptTests(unittest.TestCase):
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
         added = b'                   test("automation", "test_native_evidence.py"),\n'
+        track13 = b'    "test_cci_measurements.py", "test_gotrack_measurements.py",\n'
+        self.assertEqual(current_driver.count(track13), 1)
         self.assertEqual(current_driver.count(added), 1)
-        self.assertEqual(current_driver.replace(added, b"", 1), receiving_driver)
+        self.assertEqual(current_driver.replace(track13, b"", 1).replace(added, b"", 1),
+                         receiving_driver)
         policy = json.loads((BASE.parent / ".github/operational-acceptance.json").read_bytes())
         self.assertEqual([row["id"] for row in policy["scheduled_workflows"]], [458930804, 458993732])
         self.assertEqual([row["cron"] for row in policy["scheduled_workflows"]],

@@ -1,0 +1,71 @@
+{
+  "assessment_status": "source_qualification_only",
+  "baseline_comparison": null,
+  "content_identity_scope": "unique recorded time and coordinate values; omits relabelled identifiers, not a proof of independence",
+  "coordinate_locations_shared_by_tracks": 2480,
+  "declared_devices": 28,
+  "devices_with_repeated_tracks": 17,
+  "fit_authorised": false,
+  "fix_gaps_seconds": {
+    "bus": {
+      "count": 4020,
+      "max": 1368,
+      "median": 11.0,
+      "min": 0
+    },
+    "car": {
+      "count": 13924,
+      "max": 626,
+      "median": 6.0,
+      "min": 3
+    }
+  },
+  "heldout_accuracy": null,
+  "holdout_admitted": false,
+  "independent_reference_journeys": null,
+  "limitations": [
+    "Recorded first and last GPS fixes are not verified journey departure and arrival.",
+    "Positional accuracy, CRS and source-specific consent or waiver remain unqualified.",
+    "Aracaju measurements are outside the current Far North Queensland routing support.",
+    "No spatial or temporal holdout is admitted; distinct labels do not establish independence.",
+    "The summaries and GPS rows share one observation family and are not separate validation samples."
+  ],
+  "measurement_content_sha256": "d2f0f85f1f104cf66f129af5f3879735f5d2fa14a46e7d2b2b2ba394e94b8c3e",
+  "nominal_sampling_seconds": {
+    "bus": 10,
+    "car": 5
+  },
+  "nonincreasing_native_order_steps": {
+    "decreasing": 0,
+    "equal": 2
+  },
+  "points": 18107,
+  "recorded_fix_interval_utc": [
+    "2014-09-13T10:24:32Z",
+    "2016-01-19T16:01:47Z"
+  ],
+  "repeated_fix_contents_ignoring_identifiers": 2836,
+  "repeated_fix_contents_within_track": 2,
+  "repeated_track_contents_ignoring_identifiers": 17,
+  "same_device_overlapping_track_pairs": 55,
+  "source_family": "UCI-GoTrack-354",
+  "source_timezone": "GMT-3 (fixed UTC-03:00, per UCI)",
+  "summary_time_units": {
+    "absolute_tolerance_km": "0.000001",
+    "correction_applied": false,
+    "declared_unit": "minutes",
+    "distance_unit": "km",
+    "documented_minutes_match_distance": 0,
+    "documented_minutes_shorter_than_fix_span": 153,
+    "inferred_unit": null,
+    "speed_unit": "km/h",
+    "unscaled_speed_time_matches_distance": 163
+  },
+  "track_modes": {
+    "bus": 76,
+    "car": 87
+  },
+  "tracks": 163,
+  "tracks_without_points": 0,
+  "zero_fix_span_tracks": 10
+}
