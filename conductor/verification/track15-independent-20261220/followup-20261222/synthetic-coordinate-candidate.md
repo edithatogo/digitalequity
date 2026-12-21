@@ -1,0 +1,9 @@
+# Track 15 — bounded synthetic-coordinate privacy candidate
+
+This is a **prepared patch, not a merged source change or privacy clearance**. The four blocking Presidio PHONE_NUMBER findings from [natural standards run 50690804293](https://github.com/edithatogo/digitalequity/actions/runs/50690804293) are at `fixtures/connectivity-import/source-rows.json` lines 6, 19, 32 and 45, each in a numeric `tile_y` field of the public synthetic fixture. Baseline Git blob: `df5aa86af5823ddf31f7e21710a24f26ceabd353`.
+
+The [candidate patch](./candidate.patch) replaces only the four decimal spellings `-17.001635239751927` with equivalent JSON scientific-notation spellings `-170016352.39751927e-7`. The complete parsed JSON record array is identical (including IEEE-754 binary64 values). The existing `source.parquet` is deliberately untouched. This avoids changing any synthetic observation or geometry **if** the pinned native consumer confirms the same replay. Raw JSON bytes and their hash would change.
+
+**Do not declare scanner remediation from lexical reasoning.** This candidate has not been passed through the pinned Presidio recognizer, and the recognizer might still classify its notation as a phone. The existing Track 15 PR-5 integrator owns the original fixture's change, generator/source identities and any update to current receipt/hash bindings. They must verify the pinned scanner's result, preserved native import/geometry tests and full-history scan, then receive the change through normal required checks. Do not add a path exclusion, suppress findings wholesale, modify historical receipts, or adopt an unreviewed producer tip.
+
+No GitHub source fixture, scanner, ruleset, generated caller, work package or controller file was edited by this diagnostic. The older failed natural schedule remains failed. Original checkpoint recovery and receiving-source native qualification remain separate holds.

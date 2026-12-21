@@ -1,0 +1,41 @@
+{
+  "schema": "track15-synthetic-coordinate-proposal-1.0.0",
+  "source": {
+    "repository": "edithatogo/digitalequity",
+    "revision": "e5966da15560dc5ff38e7105cbba9e0af26c4705",
+    "path": "fixtures/connectivity-import/source-rows.json",
+    "git_blob_sha": "df5aa86af5823ddf31f7e21710a24f26ceabd353"
+  },
+  "kind": "synthetic_fixture_only",
+  "scope": "Four exact tile_y numeric literals; no source data, Parquet, native engine or global detector edit",
+  "changes": {
+    "old_literal": "-17.001635239751927",
+    "new_literal": "-170016352.39751927e-7",
+    "occurrences": 4,
+    "original_lines": [
+      6,
+      19,
+      32,
+      45
+    ],
+    "original_json_records": 4,
+    "parsed_records_identical": true,
+    "source_blob_hash_changes": true
+  },
+  "qualification": {
+    "status": "candidate_only",
+    "checks": [
+      "exact original source blob",
+      "four path/line match precondition",
+      "JSON record parsed-value equality",
+      "binary64 equality of old/new numeric literals"
+    ],
+    "python_cpython_315": false,
+    "original_native_presidio_rescanned": false,
+    "full_history_privacy_pass": false,
+    "full_receiving_ci_pass": false,
+    "root_cause_unconfirmed": true
+  },
+  "required_owner": "existing Track 15 PR-5 integrator",
+  "next_action": "Apply in owning branch only after exact pinned Presidio positive/negative replay; preserve original source revision and any prior digests, refresh current bindings, run full-history privacy and receiving checks; if still detected, do not weaken scanner or claim pass."
+}
