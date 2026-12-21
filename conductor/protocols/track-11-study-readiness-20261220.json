@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0.0",
+  "study_id": "fnq-mobile-intervention-health-economics-v2-preparation",
+  "review_date": "2026-12-20",
+  "timezone": "Australia/Brisbane",
+  "baseline_revision": "221369dba5d91396bc1950e50d7378754b9dec5f",
+  "preparatory_protocols": [
+    "track-11-conditional-sap-20261220-v1",
+    "track11-conditional-economics-20261220-v1"
+  ],
+  "evidence_reconciliation": "conductor/verification/track-11-20261220/upstream-reconciliation.json",
+  "evidence_reconciliation_git_blob": "e263266fdbeb5d266c0d25b4dad628ca578775e9",
+  "empirical_design_accepted": false,
+  "conditional_preparation_only": true,
+  "causal": {
+    "operational_timing": {
+      "status": "insufficient",
+      "reason": "No identified area-level first-service history; positive signals and national activations do not assign a local cohort.",
+      "evidence": []
+    },
+    "comparison_support": {
+      "status": "missing",
+      "reason": "No complete adjudicated public untreated/not-yet-treated service inventory or qualified empirical complete-inventory producer.",
+      "evidence": []
+    },
+    "independent_clusters": {
+      "status": "missing",
+      "reason": "Six native FNQ SA3 outcome units cannot meet the existing production floor of 20 independent clusters; service and assignment dependence remains unresolved.",
+      "evidence": []
+    },
+    "pre_intervention_outcomes": {
+      "status": "insufficient",
+      "reason": "HPF50 has conditional calendar support only; no accepted cohort, comparison history or qualified native historical panel.",
+      "evidence": []
+    },
+    "outcome_comparability": {
+      "status": "insufficient",
+      "reason": "Source editions have different geography and overlapping values; no pooled panel or accepted study-specific outcome mapping.",
+      "evidence": []
+    },
+    "positivity": {
+      "status": "missing",
+      "reason": "Common support cannot be assessed without accepted treatment, comparison and assignment definitions.",
+      "evidence": []
+    },
+    "spillovers_and_reversals": {
+      "status": "missing",
+      "reason": "No evidence-backed area service footprint, interference map or complete reversal/restoration history.",
+      "evidence": []
+    },
+    "reviewed_estimand": {
+      "status": "missing",
+      "reason": "A conditional candidate estimand is documented; no identified empirical target has received scientific approval.",
+      "evidence": []
+    },
+    "reviewed_design": {
+      "status": "missing",
+      "reason": "The preparatory protocol freezes admission rules only; no identified empirical design has received scientific approval.",
+      "evidence": []
+    }
+  },
+  "economic": {
+    "identified_effects": {
+      "status": "missing",
+      "reason": "No independently accepted effect for this population, intervention, horizon and outcome scale.",
+      "evidence": []
+    },
+    "resource_quantities": {
+      "status": "insufficient",
+      "reason": "Funded-site labels and aggregate hospital quantities do not establish incremental project resource use.",
+      "evidence": []
+    },
+    "unit_costs_and_price_year": {
+      "status": "insufficient",
+      "reason": "HWE108 averages, NEP benchmarks and unmatched MBS prices do not establish local marginal project costs.",
+      "evidence": []
+    },
+    "perspective_and_horizon": {
+      "status": "missing",
+      "reason": "The proposed restricted perspective and horizon rule require scientific acceptance and exact follow-up.",
+      "evidence": []
+    },
+    "discounting": {
+      "status": "missing",
+      "reason": "Method options are inspected; the decision-specific rate, base date and timing remain unselected.",
+      "evidence": []
+    },
+    "outcome_utility_mapping": {
+      "status": "missing",
+      "reason": "No compatible health profiles, utility durations or validated mapping from aggregate outcomes.",
+      "evidence": []
+    },
+    "joint_uncertainty": {
+      "status": "missing",
+      "reason": "No accepted joint effect-resource-price-utility distribution or decision-uncertainty interpretation.",
+      "evidence": []
+    },
+    "reviewed_economic_protocol": {
+      "status": "missing",
+      "reason": "Preparation document exists; independent scientific acceptance and empirical activation are pending.",
+      "evidence": []
+    }
+  }
+}
