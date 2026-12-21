@@ -1,0 +1,70 @@
+test_public_queue_matches_owning_plans (test_continuation_registry.ContinuationRegistryTests.test_public_queue_matches_owning_plans) ... ok
+test_changed_digest_missing_file_and_mutable_revisions_are_refused (test_continuation_registry.HistoricalSourceTests.test_changed_digest_missing_file_and_mutable_revisions_are_refused) ... ok
+test_current_source_binding_does_not_fall_back_to_historical_bytes (test_continuation_registry.HistoricalSourceTests.test_current_source_binding_does_not_fall_back_to_historical_bytes) ... ok
+test_exact_adoption_configuration_can_evolve_after_its_recorded_review (test_continuation_registry.HistoricalSourceTests.test_exact_adoption_configuration_can_evolve_after_its_recorded_review) ... ok
+test_old_source_is_verified_without_executing_or_replacing_current_code (test_continuation_registry.HistoricalSourceTests.test_old_source_is_verified_without_executing_or_replacing_current_code) ... ok
+test_only_safe_regular_source_paths_can_use_history (test_continuation_registry.HistoricalSourceTests.test_only_safe_regular_source_paths_can_use_history) ... ok
+test_other_configuration_and_immutable_inputs_remain_current_byte_checked (test_continuation_registry.HistoricalSourceTests.test_other_configuration_and_immutable_inputs_remain_current_byte_checked) ... ok
+test_present_but_unrelated_commit_is_refused (test_continuation_registry.HistoricalSourceTests.test_present_but_unrelated_commit_is_refused) ... ok
+test_receipt_drift_cannot_be_excused_by_a_historical_copy (test_continuation_registry.HistoricalSourceTests.test_receipt_drift_cannot_be_excused_by_a_historical_copy) ... ok
+test_shallow_history_is_a_failure_instead_of_current_source_fallback (test_continuation_registry.HistoricalSourceTests.test_shallow_history_is_a_failure_instead_of_current_source_fallback) ... ok
+test_named_chain_is_distinct_from_road_traffic_and_recovery (test_continuation_registry.JasperRoadWindowTests.test_named_chain_is_distinct_from_road_traffic_and_recovery) ... ok
+test_no_promotion_from_nearby_place_forecast_or_later_publication (test_continuation_registry.JasperRoadWindowTests.test_no_promotion_from_nearby_place_forecast_or_later_publication) ... ok
+test_report_day_is_not_an_operational_timestamp (test_continuation_registry.JasperRoadWindowTests.test_report_day_is_not_an_operational_timestamp) ... ok
+test_audit_receipt_separates_verified_copy_from_analysis (test_continuation_registry.PublicReceiptTests.test_audit_receipt_separates_verified_copy_from_analysis) ... ok
+test_benchmark_map_label_does_not_establish_a_local_mobile_pair (test_continuation_registry.PublicReceiptTests.test_benchmark_map_label_does_not_establish_a_local_mobile_pair) ... ok
+test_calendar_exclusions_are_conditional_and_do_not_assign_exposure (test_continuation_registry.PublicReceiptTests.test_calendar_exclusions_are_conditional_and_do_not_assign_exposure) ... ok
+test_candidate_parcels_never_become_service_history (test_continuation_registry.PublicReceiptTests.test_candidate_parcels_never_become_service_history) ... ok
+test_continuation_source_entries_reach_the_right_work_package (test_continuation_registry.PublicReceiptTests.test_continuation_source_entries_reach_the_right_work_package) ... ok
+test_coverage_awards_and_costs_remain_unidentified (test_continuation_registry.PublicReceiptTests.test_coverage_awards_and_costs_remain_unidentified) ... ok
+test_disputed_attribution_never_promotes_a_calendar_match_to_treatment (test_continuation_registry.PublicReceiptTests.test_disputed_attribution_never_promotes_a_calendar_match_to_treatment) ... ok
+test_gp_shortfall_cannot_be_explained_by_duplicate_assignments_alone (test_continuation_registry.PublicReceiptTests.test_gp_shortfall_cannot_be_explained_by_duplicate_assignments_alone) ... ok
+test_hardening_ratings_cannot_supply_a_resource_or_service_effect (test_continuation_registry.PublicReceiptTests.test_hardening_ratings_cannot_supply_a_resource_or_service_effect) ... ok
+test_independent_challenges_do_not_promote_reported_counts (test_continuation_registry.PublicReceiptTests.test_independent_challenges_do_not_promote_reported_counts) ... ok
+test_infrastructure_extension_binds_current_adapters_and_operational_source (test_continuation_registry.PublicReceiptTests.test_infrastructure_extension_binds_current_adapters_and_operational_source) ... ok
+test_jasper_sensitivity_distinguishes_unsupported_blocks_from_no_change (test_continuation_registry.PublicReceiptTests.test_jasper_sensitivity_distinguishes_unsupported_blocks_from_no_change) ... ok
+test_lint_remediation_preserves_the_origin_checks_and_the_model_hold (test_continuation_registry.PublicReceiptTests.test_lint_remediation_preserves_the_origin_checks_and_the_model_hold) ... ok
+test_maintenance_producer_record_preserves_its_historical_source (test_continuation_registry.PublicReceiptTests.test_maintenance_producer_record_preserves_its_historical_source) ... ok
+test_medallion_extension_is_bound_to_its_receiving_source (test_continuation_registry.PublicReceiptTests.test_medallion_extension_is_bound_to_its_receiving_source) ... ok
+test_mortality_harness_extends_only_the_explicit_test_inventory (test_continuation_registry.PublicReceiptTests.test_mortality_harness_extends_only_the_explicit_test_inventory) ... ok
+test_native_replays_bind_the_code_and_preserve_missing_evidence (test_continuation_registry.PublicReceiptTests.test_native_replays_bind_the_code_and_preserve_missing_evidence) ... ok
+test_new_observations_cannot_be_promoted_to_impact_or_capacity (test_continuation_registry.PublicReceiptTests.test_new_observations_cannot_be_promoted_to_impact_or_capacity) ... ok
+test_opengrep_declaration_retains_exact_independent_review (test_continuation_registry.PublicReceiptTests.test_opengrep_declaration_retains_exact_independent_review) ... ok
+test_opengrep_forward_adoption_binds_current_source_and_exact_reviews (test_continuation_registry.PublicReceiptTests.test_opengrep_forward_adoption_binds_current_source_and_exact_reviews) ... FAIL
+test_population_snapshot_is_unique_across_item_categories_and_stays_unlinked (test_continuation_registry.PublicReceiptTests.test_population_snapshot_is_unique_across_item_categories_and_stays_unlinked) ... ok
+test_privacy_adoption_binds_received_source_and_preserves_qualified_history (test_continuation_registry.PublicReceiptTests.test_privacy_adoption_binds_received_source_and_preserves_qualified_history) ... ok
+test_producer_case_coverage_keeps_cancelled_jobs_and_mixed_revisions_visible (test_continuation_registry.PublicReceiptTests.test_producer_case_coverage_keeps_cancelled_jobs_and_mixed_revisions_visible) ... ok
+test_public_review_preserves_the_eleven_unmet_acceptance_decisions (test_continuation_registry.PublicReceiptTests.test_public_review_preserves_the_eleven_unmet_acceptance_decisions) ... ok
+test_public_road_replay_withholds_operational_claims (test_continuation_registry.PublicReceiptTests.test_public_road_replay_withholds_operational_claims) ... ok
+test_public_travel_inputs_cannot_inherit_the_fictional_holdout (test_continuation_registry.PublicReceiptTests.test_public_travel_inputs_cannot_inherit_the_fictional_holdout) ... ok
+test_receiving_evidence_cannot_be_inferred_from_software_qualification (test_continuation_registry.PublicReceiptTests.test_receiving_evidence_cannot_be_inferred_from_software_qualification) ... ok
+test_receiving_main_does_not_inherit_feature_branch_qualification (test_continuation_registry.PublicReceiptTests.test_receiving_main_does_not_inherit_feature_branch_qualification) ... ok
+test_recorded_verifiers_match_the_original_release_receipts (test_continuation_registry.PublicReceiptTests.test_recorded_verifiers_match_the_original_release_receipts) ... ok
+test_repeated_travel_measurements_are_not_holdouts (test_continuation_registry.PublicReceiptTests.test_repeated_travel_measurements_are_not_holdouts) ... ok
+test_republished_travel_times_cannot_validate_an_independent_holdout (test_continuation_registry.PublicReceiptTests.test_republished_travel_times_cannot_validate_an_independent_holdout) ... ok
+test_reviewed_public_replays_match_by_edition (test_continuation_registry.PublicReceiptTests.test_reviewed_public_replays_match_by_edition) ... ok
+test_roster_review_binds_rights_and_retains_campus_holds (test_continuation_registry.PublicReceiptTests.test_roster_review_binds_rights_and_retains_campus_holds) ... ok
+test_shared_runtime_is_pinned_to_the_qualified_files_and_scope (test_continuation_registry.PublicReceiptTests.test_shared_runtime_is_pinned_to_the_qualified_files_and_scope) ... ok
+test_state_claims_remain_separate_from_provider_geography_and_population_rates (test_continuation_registry.PublicReceiptTests.test_state_claims_remain_separate_from_provider_geography_and_population_rates) ... ok
+test_state_delivery_counts_identify_neither_switch_on_nor_comparison_sites (test_continuation_registry.PublicReceiptTests.test_state_delivery_counts_identify_neither_switch_on_nor_comparison_sites) ... ok
+test_supply_reports_and_exclusions_have_distinct_denominators (test_continuation_registry.PublicReceiptTests.test_supply_reports_and_exclusions_have_distinct_denominators) ... ok
+
+======================================================================
+FAIL: test_opengrep_forward_adoption_binds_current_source_and_exact_reviews (test_continuation_registry.PublicReceiptTests.test_opengrep_forward_adoption_binds_current_source_and_exact_reviews)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/045658caebe4/digitalequity/tests/test_continuation_registry.py", line 1650, in test_opengrep_forward_adoption_binds_current_source_and_exact_reviews
+    self.assertEqual(data["files"], sorted(expected_files, key=lambda row: row["path"]))
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: Lists differ: [{'pa[872 chars]6': 'ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4[10700 chars]13'}] != [{'pa[872 chars]6': '563dd863dcbb1bcb4a468cb0cf013ac1378c92a46[10700 chars]13'}]
+
+First differing element 7:
+{'pat[37 chars]6': 'ae89c7ce42d5c41f7d03b7f4bebac169634a3d4c4[20 chars]070'}
+{'pat[37 chars]6': '563dd863dcbb1bcb4a468cb0cf013ac1378c92a46[20 chars]757'}
+
+Diff is 12480 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 50 tests in 4.467s
+
+FAILED (failures=1)

@@ -27,3 +27,4 @@
 - [Other source leads and rights](../../verification/track-13-20261220/source-screening.json)
 - [Executed verification](../../verification/track-13-20261220/verification.json)
 - [Independent review](../../verification/track-13-20261220/review.md)
+- [Receiving-main software and independent science holds](./plan.md#received-software-and-separate-scientific-holds-21-december-2026)

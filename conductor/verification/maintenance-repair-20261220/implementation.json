@@ -18,7 +18,7 @@
   },
   "current_source_sha256": {
     ".github/health-immutable-markdown.json": "63c377a0d237a3d318cfdf214a0aedd507c57358acb98be6ac00380d054bc7ba",
-    ".github/opengrep-reviewed-findings.json": "f1c48db2e9dc8c091bcf393373ada5d0bf8597c6ba329b67e2ca1642cef1a16d",
+    ".github/opengrep-reviewed-findings.json": "d88ce04e53d6f1aec612dad273d793f5e820175569a780575bf58bc362f90132",
     ".github/workflows/merge-conflict-reconcile.yml": "70fe0ab5d073cb44ed14e5c009cfd348a8484f4fd3a349e6ef1572c9e90dfcab",
     ".github/workflows/native-qualification.yml": "0f324f6976cf685eec0127a75bacbf0a90136599e7db4d375bfa94461f8c8d59",
     ".github/workflows/operational-acceptance.yml": "d807edc0b2535523b9007fd53c4d4632c570acb375973f0c420664234af33ef9",

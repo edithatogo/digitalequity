@@ -31,8 +31,27 @@ class AuditSupportTests(unittest.TestCase):
         self.assertIsNone(result["outage_count"])
         self.assertFalse(result["analytical_admission"])
 
+    def test_zero_selected_cases_requires_independent_nonempty_support(self):
+        for category in ("aligned", "unknown", "nonaligned"):
+            with self.subTest(category=category):
+                result = compare_support([], [key() | {"category": category}])
+                self.assertEqual(result["selected_count"], 0)
+                self.assertEqual(result["outside_frame"], 0)
+                self.assertEqual(result["frame_counts"], {
+                    label: int(label == category) for label in ("aligned", "nonaligned", "unknown")
+                })
+                self.assertEqual(result["unlisted_nonaligned"], int(category == "nonaligned"))
+                self.assertEqual(result["status"], "support_disagreement" if category == "nonaligned"
+                                 else "consistent_keys_only")
+                self.assertIsNone(result["surveyed_metres"])
+                self.assertIsNone(result["outage_count"])
+                self.assertFalse(result["analytical_admission"])
+        for frame in (None, []):
+            with self.subTest(frame=frame), self.assertRaises(ValueError):
+                compare_support([], frame)
+
     def test_all_composite_keys_and_symmetric_disagreements(self):
-        for change in (key("r2"), key(release="edition-2"), key(support="provider-B")):
+        for change in (key("r2"), key(support="provider-B")):
             result = compare_support([key()], [change | {"category": "nonaligned"}])
             self.assertEqual(result["outside_frame"], 1)
             self.assertEqual(result["unlisted_nonaligned"], 1)
@@ -50,6 +69,18 @@ class AuditSupportTests(unittest.TestCase):
                 compare_support([key()], frame)
         with self.assertRaisesRegex(ValueError, "release"):
             compare_support([key(), key("r2", release="edition-2")])
+
+    def test_selected_and_survey_frame_must_share_the_same_source_release(self):
+        # Each input separately has one valid release; they cannot be combined.
+        selected = [key(record="r1", release="edition-2026-09")]
+        frame = [key(record="r1", release="edition-2026-10") | {"category": "nonaligned"}]
+        with self.assertRaisesRegex(ValueError, "release"):
+            compare_support(selected, frame)
+        # An empty selected set does not itself identify an edition.
+        result = compare_support([], frame)
+        self.assertEqual(result["status"], "support_disagreement")
+        self.assertEqual(result["unlisted_nonaligned"], 1)
+        self.assertFalse(result["analytical_admission"])
 
     def test_refuse_empty_malformed_duplicated_or_unmapped(self):
         row = key() | {"category": "nonaligned"}

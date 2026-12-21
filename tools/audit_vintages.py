@@ -44,6 +44,7 @@ def diagnose(raw, notes):
     meta = mobile_audit.check_structure(raw)
     rows = csv.DictReader(io.StringIO(raw.decode("utf-8-sig"), newline=""), strict=True)
     by_shape, by_tile, joint, shapes = (defaultdict(set) for _ in range(4))
+    without_feedback = defaultdict(set)
     non_id = set()
     export = date.fromisoformat(notes["csv_published"])
     deadline = date.fromisoformat(notes["map_publication_deadline"])
@@ -70,11 +71,18 @@ def diagnose(raw, notes):
         by_shape[common, row["WKT"]].add(prediction)
         by_tile[common, row["Tile Id"]].add(prediction)
         joint[common, row["WKT"], row["Tile Id"]].add(prediction)
+        # Feedback and audit labels must not partition candidate support before
+        # checking predictions. Neither this key nor the historical keys prove
+        # that records are repeated, independent or share a map edition.
+        support = (row["MNO"], row["State"], row["LGA"], stamp, batch,
+                   row["WKT"], row["Tile Id"])
+        without_feedback[support].add(prediction)
         shapes[row["MNO"], row["Tile Id"]].add(row["WKT"])
     return {
         "records": meta["records"],
         "same_geometry": conflicts(by_shape),
         "joint": conflicts(joint),
+        "joint_without_feedback": conflicts(without_feedback),
         "same_tile": conflicts(by_tile),
         "tile_operator_multiple_shapes": sum(len(group) > 1 for group in shapes.values()),
         "excess_rows_ignoring_only_fid": meta["records"] - len(non_id),
@@ -105,13 +113,28 @@ def replay(root):
     return diagnose(editions["csv"], notes)
 
 
+def replay_csv(path):
+    """Diagnose one locked September CSV without replaying other historical snapshots.
+
+    The result is only a structural diagnostic, not a licence, map edition,
+    independent observation count, complete road frame or source admission.
+    """
+    notes = record()
+    item = notes["assets"]["csv"]
+    if item["sha256"] != mobile_audit.SEPTEMBER_SHA256:
+        raise ValueError("chronology differs from the independent CSV fingerprint")
+    return diagnose(read_edition(path, item["bytes"], item["sha256"]), notes)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true", required=True)
-    parser.add_argument("--sources", type=Path, required=True)
+    origin = parser.add_mutually_exclusive_group(required=True)
+    origin.add_argument("--sources", type=Path, help="complete original historical source bundle")
+    origin.add_argument("--csv", type=Path, help="individually pinned September 2026 CSV")
     args = parser.parse_args()
     try:
-        result = replay(args.sources)
+        result = replay(args.sources) if args.sources is not None else replay_csv(args.csv)
     except (OSError, ValueError, csv.Error):
         parser.error("public edition failed identity or structure checks")
     print(json.dumps(result, indent=2, sort_keys=True))
