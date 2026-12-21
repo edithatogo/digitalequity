@@ -1,0 +1,34 @@
+{
+  "format": "track08_kmz_tool_qualification_v1",
+  "date": "2026-12-21",
+  "base_commit": "b9948ed6a791588675c418e4de89a2c0c73df60f",
+  "source_archive_sha256": "5c22101029698e0bdf0fe2fc38530c2d2a7e5323b1b4340d216de1b69897fc90",
+  "kml_member_sha256": "9000095cff04ce8e7a8e51bed005772c38f386d94e10fc221205d908ea3f9691",
+  "source_body_retained": "private Library only; never in Git or CI",
+  "code_sha256": "25b20c6dedabe32919377caefbee19623216b0cb61037958969af1efc1af3ac9",
+  "test_sha256": "80ded662000d1f6c477235d10c727cd99762f7b4aae72a962be3bca94723df71",
+  "original_replay_json_sha256": "35cdad5f80d48f6210adc5680ed866c129b6644d6821610e1d97d5b3214a04a8",
+  "author_execution": {
+    "runtime": "CPython 3.13.5 (local; not project-qualified runtime)",
+    "unit_test_methods_passed": 5,
+    "failures": 0,
+    "skips": 0,
+    "original_source_replay": "passed; 1254 placemarks, 8 groups, zero native timestamps",
+    "commands": [
+      "python -I -B tests/test_fnqroc_kmz.py",
+      "python -I -B tools/fnqroc_kmz.py --offline --source <external-original-kmz>"
+    ]
+  },
+  "qualified_project_runtime": "Python 3.15.1 hosted verification pending",
+  "independent_review": "pending incumbent Conductor reviewer",
+  "scientific_acceptance": false,
+  "source_use_rights": "unreviewed for attachment components",
+  "unresolved_identities": 13,
+  "timing_conflicts": 5,
+  "first_service_intervals": 0,
+  "eligible_untreated_controls": 0,
+  "analytical_admission": false,
+  "downstream_exposure": "unknown",
+  "integrator": "incumbent Digital Equity/Track 15 owner",
+  "rollback": "revert new code/documentation commit; preserve prior immutable evidence"
+}

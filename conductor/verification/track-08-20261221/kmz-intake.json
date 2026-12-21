@@ -1,0 +1,45 @@
+{
+  "format": "track08_kmz_intake_preparation_v1",
+  "date": "2026-12-21",
+  "receiving_commit": "b9948ed6a791588675c418e4de89a2c0c73df60f",
+  "source": {
+    "url": "https://www.fnqroc.qld.gov.au/files/media/original/004/997/100/e9f/FNQROC_MobileCoverage_Final.kmz",
+    "bytes": 1051528,
+    "sha256": "5c22101029698e0bdf0fe2fc38530c2d2a7e5323b1b4340d216de1b69897fc90",
+    "kml_sha256": "9000095cff04ce8e7a8e51bed005772c38f386d94e10fc221205d908ea3f9691",
+    "source_observation_timestamp": null,
+    "rights": "attachment-specific grant not established; private inspection only"
+  },
+  "counts": {
+    "placemarks": 1254,
+    "programme_markers": 32,
+    "network_performance_map_points": 323,
+    "time_series_map_points": 33,
+    "native_timestamp_elements": 0,
+    "unresolved_historical_identities": 13,
+    "timing_conflicts": 5,
+    "unchanged_regional_matches": 17,
+    "unchanged_operational_upper_bounds": 12,
+    "new_first_service_intervals": 0,
+    "new_eligible_exposures": 0,
+    "new_eligible_untreated_comparisons": 0
+  },
+  "verification": {
+    "runtime": "Python 3.15.1",
+    "existing_inventory_acquisition": "passed",
+    "existing_inventory_offline_verification": "passed",
+    "inventory_rows": 258,
+    "regional_selection_rows": 31,
+    "feature_bytes_equal_prior": true,
+    "table_rows": 30,
+    "table_sha256": "6755b3286841529861bffc47ee8891bc876cb73e7a5fab9812876a47cf4fffad",
+    "targeted_regression_tests": 13,
+    "failed_tests": 0,
+    "skipped_tests": 0,
+    "source_inspection": "passed",
+    "independent_new_source_review": "pending incumbent reviewer",
+    "production_code_changed": false
+  },
+  "analytical_admission": false,
+  "track_complete": false
+}
