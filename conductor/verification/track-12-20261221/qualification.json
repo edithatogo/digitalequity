@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "track": "TRACK-12",
+  "date": "2026-12-21",
+  "status": "local_source_qualification_passed_independent_review_and_reception_pending",
+  "base_pr_head": "8bce7fd679f7e0024b936c567179771852d98e2c",
+  "observed_main": "b9948ed6a791588675c418e4de89a2c0c73df60f",
+  "admission": {
+    "source_lock": "asset-disposition-lock.json",
+    "lock_sha256": "b6d8fa306015efe0ea94d01f0e5cc582e56045fc7644570cabd64cd4b82240fd",
+    "source_bytes": 1809998,
+    "source_sha256": "9e5a81e0330b9308bd6a1451995f50f4e32f2ff4fc1267a489b4e1a78b238074",
+    "source_physical_pages": 101,
+    "selected_physical_pages": [
+      2,
+      4,
+      50,
+      73
+    ],
+    "local_research_use": "permitted",
+    "redistribution": "not_assessed",
+    "original_council_instrument_admitted": false
+  },
+  "code_sha256": {
+    "tools/jasper_restoration.py": "71ffdc05a9a16555596760a238349a18fee73248f21e4a572326ab28156531ed",
+    "tests/test_jasper_restoration.py": "32db1195f6a11ba6b1dd132186306a318b86fa65de2f7cdcda7700976c4b8ea2"
+  },
+  "author_verification": {
+    "checked_utc": "2026-12-21T05:17:37.315500+00:00",
+    "python": "3.15.1",
+    "poppler": "25.03.0",
+    "unit_tests": 20,
+    "native_disposition_tests": 2,
+    "native_prior_healthcare_tests": 2,
+    "all_exit_codes": 0,
+    "disposition_cli_sha256": "76f83bbbd5b487ba4494cc1c06ed7fc3e5619cac2d3ec459b01cc7df469393e6",
+    "prior_healthcare_cli_sha256": "7e0f1572ffd145a174b0ffc0f3de3fcb607c8bdb9ec96d2ff7c70d8fcbf0b173",
+    "prior_healthcare_output_unchanged": true,
+    "palmerston_regression": {
+      "tests": 6,
+      "exit_code": 0,
+      "executed_on": "8bce7fd679f7e0024b936c567179771852d98e2c",
+      "code_and_dependencies_unchanged_by_increment": true
+    },
+    "logs_retained_privately": true,
+    "full_software_profiles_run": false
+  },
+  "reader_agreement": {
+    "author_run_engines": [
+      "Poppler 25.03.0",
+      "PDFium 153.0.7999.0 via pypdfium2 5.13.0"
+    ],
+    "anchors": 11,
+    "pages": 4,
+    "all_agree": true,
+    "independent_reviewer": false,
+    "independent_empirical_validation": false
+  },
+  "review": {
+    "author_source_and_code_review": "passed_after_reader_version_label_and_source_lock_name_corrections",
+    "independent_peer_review": "pending_incumbent_reviewer",
+    "independent_reproduction": "pending_incumbent_reviewer",
+    "prior_edition_review_not_carried_forward": true,
+    "codeql_triage": {
+      "alert_head": "8bce7fd679f7e0024b936c567179771852d98e2c",
+      "paths_inspected": [
+        14,
+        15,
+        17,
+        18
+      ],
+      "source": "health_plan() returns the fixed public annual-report source manifest",
+      "affected_output_fields": [
+        "attribution",
+        "sources[].native_support",
+        "sources[].redistribution",
+        "sources[].id"
+      ],
+      "upstream_model_commit": "ddc0325ff08acb437bfaf503904ab96360fb169a",
+      "author_assessment": "Name-heuristic false positive for the locked public-source contract; independent review and CodeQL confirmation pending",
+      "local_change": "Rename helper and its callers to healthcare_source_lock; output and checks unchanged",
+      "codeql_run": "not_run_cli_not_installed",
+      "alert_state": "open",
+      "suppression_or_dismissal": false
+    }
+  },
+  "retained_failed_attempts": [
+    {
+      "kind": "runtime_setup",
+      "result": "symlink-based venv provisioning failed; canonical existing Python 3.15.1 runtime then provisioned successfully",
+      "logs_preserved": true
+    },
+    {
+      "kind": "test_first_red_phase",
+      "result": "new disposition functions absent before implementation; failed output retained",
+      "logs_preserved": true
+    },
+    {
+      "kind": "IGEM_final_acquisition",
+      "result": "212-byte HTML response, not PDF; not admitted",
+      "response_sha256": "d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d"
+    }
+  ],
+  "receiving": {
+    "remote_pr": 72,
+    "remote_head_unchanged": "8bce7fd679f7e0024b936c567179771852d98e2c",
+    "local_increment_published": false,
+    "receiving_sha": null,
+    "hosted_ci_for_local_increment": null,
+    "current_remote_failures": [
+      {
+        "check": "continuation-contracts",
+        "job_id": 156448282926,
+        "failure": "continuation/test_continuation_registry",
+        "restoration_test": "passed",
+        "owner": "existing Track 15 registry integrator",
+        "diagnosis_in_this_increment": false
+      },
+      {
+        "check": "CodeQL",
+        "check_id": 156448484496,
+        "alert": "https://github.com/edithatogo/digitalequity/security/code-scanning/2",
+        "disposition": "unresolved; no suppression or dismissal"
+      }
+    ]
+  },
+  "scientific_acceptance": {
+    "PR_1": "previously_accepted_hazard_support_unchanged",
+    "PR_2": "blocked_matched_incidents_and_restoration",
+    "PR_3": "blocked_time_specific_population_services_and_travel",
+    "empirical_validation_eligible": false,
+    "regional_resilience_eligible": false,
+    "archive_eligible": false,
+    "new_empirical_effect_estimates": false,
+    "model_changes": false,
+    "unsupported_measures": [
+      "interruption_hours",
+      "healthcare_accessibility_loss",
+      "person_hours",
+      "recovery_rate",
+      "redundancy",
+      "regional_resilience",
+      "telecom_restoration_at",
+      "network_reliability"
+    ]
+  },
+  "preservation": {
+    "earlier_source_locks_and_receipts": "unchanged",
+    "shared_registry_and_source_bindings": "unchanged",
+    "verification_harness_and_workflows": "unchanged",
+    "shared_owner": "existing Track 15 integrator"
+  }
+}

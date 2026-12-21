@@ -229,3 +229,23 @@ and [actual verification state](../../verification/track-12-20261220/qualificati
 The new evidence does not change archived receipts or the native conditional
 model. Shared Conductor metadata and maintenance paths remain with the existing
 integrator; this contribution updates Track 12 local records only.
+
+## Asset-disposition follow-through — 21 December 2026
+
+- [x] Acquire and locally qualify the original TCHHS 2024–25 annual report as a separate edition.
+  Preserve the reported Council notice, rebuilding restriction, accounting
+  write-off and helipad use as different observations. Do not infer a clinical
+  restoration date, cadastral match or outage duration.
+- [x] Extend the existing offline restoration tool with a bounded asset mode.
+  Pass 20 unit tests, two native asset tests and the two prior healthcare tests
+  under Python 3.15.1. The prior healthcare CLI output is byte-identical.
+  Two software readers agree on 11 source anchors; this is not peer review.
+- [!] Obtain independent review and reproduction of this local increment
+  through the incumbent reviewer/integrator. It has no receiving commit or
+  hosted CI result. See the [qualification](../../verification/track-12-20261221/qualification.json).
+- [!] Preserve PR #72 at its incumbent candidate while the registry owner
+  diagnoses the binding failure. Historical registry and source-binding
+  receipts are outside this contribution's write scope. The existing CodeQL
+  finding and receiving checks also retain their own unresolved gates.
+- [!] Keep PR-2/PR-3 and regional resilience acceptance blocked. A later asset
+  disposition is not a matched clinical, telecom, population or road history.

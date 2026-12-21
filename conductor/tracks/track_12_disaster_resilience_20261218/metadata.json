@@ -4,7 +4,7 @@
   "type": "feature",
   "status": "blocked",
   "created_at": "2026-12-18",
-  "updated_at": "2026-12-20",
+  "updated_at": "2026-12-21",
   "description": "Observed disaster and emergency resilience extension",
   "repositories": [
     "."
@@ -51,7 +51,7 @@
     "T04-F08"
   ],
   "planned_pr_count": 3,
-  "implementation_authorization": "User authorised Tracks 07–15, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
+  "implementation_authorization": "User authorised Tracks 07\u201315, parallel 07/08/09 and standards; FNQ before national; descriptive analysis independent of causal feasibility (18 December 2026).",
   "acceptance_criteria": [
     "Missing topology or closure evidence stays unknown and does not become a reliability estimate.",
     "Raster nodata, all-water areas, islands and zero population have explicit handling.",
@@ -69,7 +69,8 @@
     "The two closure reports and 20 January controlled reopening support a named corridor. PR-2 still needs dated road segments, asset and incident identity, continuous observation, full restoration, provider histories and power or backhaul evidence. The field report gives milestones only.",
     "PR-3 has complete whole-block accounting and radar sensitivity. Link observed PR-2 incidents, closures and recovery with time-specific population, transport continuity and island status before estimating impacts.",
     "Obtain event-specific coverage and site recovery records. Avoid using electricity exclusions, construction intervals or counts from another storm as recovery times.",
-    "Receive the independently reproduced healthcare source supplement after applicable hosted checks. Retain unknown first service, unanchored programme timing and report-specific rights holds; obtain matched service/capability, population and route histories before empirical validation."
+    "Receive the independently reproduced healthcare source supplement after applicable hosted checks. Retain unknown first service, unanchored programme timing and report-specific rights holds; obtain matched service/capability, population and route histories before empirical validation.",
+    "The local 2024-25 asset-disposition supplement requires independent review and reproduction, incumbent integration and exact receiving CI. Obtain the original Council notice and zoning instrument, asset crosswalk and dated clinical/helipad histories; the reported 16 May 2025 advice and undated helipad use do not establish restoration or continuity."
   ],
   "verification_directory": "verification/continuation-20261218/hazards/",
   "public_receipt": "verification/continuation-20261218/hazards/qualification.json",
@@ -82,5 +83,6 @@
     "verification/track-12-20261219/palmerston/verification.json",
     "verification/track-12-20261219/power/verification.json"
   ],
-  "healthcare_evidence": "verification/track-12-20261220/qualification.json"
+  "healthcare_evidence": "verification/track-12-20261220/qualification.json",
+  "asset_disposition_evidence": "verification/track-12-20261221/qualification.json"
 }

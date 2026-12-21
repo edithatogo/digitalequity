@@ -47,6 +47,20 @@ HEALTH_EXAMPLE = {
              "for use as a storage facility.",
 }
 
+DISPOSITION_EXAMPLE = {
+    "rights": "Fictional report under CC BY 4.0 International",
+    "submission": "2 September 2025",
+    "period": "For the year ending 30 June 2025",
+    "asset": "In December 2023, Tropical Cyclone Jasper and subsequent flooding "
+             "caused significant damage to all nine built assets located in Wujal Wujal. "
+             "On the 17 May 2025 Wujal Wujal Aboriginal Shire Council (WWASC) formally "
+             "advised TCHHS it had re-zoned the PHCC and housing land lot SP123456 as "
+             "an Environmental Management Area. TCHHS is no longer permitted to rebuild "
+             "on this site. Consequently, the remaining carrying values of the associated "
+             "assets were written-off in full. The Helipad located on lot SP123456 remains "
+             "in operational use.",
+}
+
 
 def page(*words):
     body = "".join(f'<word xMin="{x}" yMin="{y}">{t}</word>' for x, y, t in words)
@@ -54,6 +68,64 @@ def page(*words):
 
 
 class RestorationTests(unittest.TestCase):
+
+    def test_disposition_keeps_notice_accounting_and_service_separate(self):
+        facts = jr.summarise_health_disposition(DISPOSITION_EXAMPLE)
+        self.assertEqual(facts["council_notice"]["reported_communication_date"], "2025-05-17")
+        self.assertIsNone(facts["council_notice"]["rezoning_effective_date"])
+        self.assertFalse(facts["council_notice"]["original_instrument_admitted"])
+        self.assertEqual(facts["damaged_built_assets_reported"], 9)
+        self.assertIsNone(facts["accounting"]["written_off_asset_count"])
+        self.assertIsNone(facts["accounting"]["write_off_date"])
+        self.assertTrue(facts["helipad"]["reported_in_operational_use"])
+        self.assertIsNone(facts["helipad"]["observed_at"])
+        self.assertIsNone(facts["helipad"]["continuous_availability"])
+        self.assertIsNone(facts["clinical_restoration_at"])
+        self.assertFalse(facts["empirical_validation_eligible"])
+
+    def test_disposition_does_not_resolve_geometry_or_service_from_plan_text(self):
+        facts = jr.summarise_health_disposition(DISPOSITION_EXAMPLE)
+        self.assertEqual(facts["site_reference_as_printed"], "SP123456")
+        self.assertIsNone(facts["resolved_cadastral_identity"])
+        self.assertIsNone(facts["asset_ids"])
+        self.assertIsNone(facts["timezone"])
+        self.assertEqual(facts["reporting_period_end"], "2025-06-30")
+        self.assertEqual(facts["document_submission_date"], "2025-09-02")
+        self.assertTrue(all(value is None for value in facts["unsupported_metrics"].values()))
+
+    def test_disposition_rejects_changed_cohorts_notices_and_asset_exceptions(self):
+        for field, old, new in (
+            ("rights", "CC BY", "CC BY-ND"),
+            ("period", "30 June 2025", "30 June 2026"),
+            ("submission", "2 September 2025", "2 September 2024"),
+            ("asset", "nine built assets", "nine clinics"),
+            ("asset", "December 2023", "December 2024"),
+            ("asset", "formally advised", "planned to advise"),
+            ("asset", "17 May 2025", "32 May 2025"),
+            ("asset", "17 May 2025", "17 May 2024"),
+            ("asset", "had re-zoned", "might re-zone"),
+            ("asset", "no longer permitted", "now permitted"),
+            ("asset", "written-off in full", "repaired in full"),
+            ("asset", "Helipad", "Clinic"),
+            ("asset", "remains in operational use", "awaits repair"),
+            ("asset", "Helipad located on lot SP123456", "Helipad located on lot SP654321"),
+        ):
+            with self.subTest(field=field, old=old), self.assertRaises(ValueError):
+                jr.summarise_health_disposition(DISPOSITION_EXAMPLE | {
+                    field: DISPOSITION_EXAMPLE[field].replace(old, new)
+                })
+        for parts in ({}, DISPOSITION_EXAMPLE | {"unreviewed": "extra"},
+                      DISPOSITION_EXAMPLE | {"asset": DISPOSITION_EXAMPLE["asset"] * 2}):
+            with self.assertRaises(ValueError):
+                jr.summarise_health_disposition(parts)
+
+    def test_disposition_requires_its_new_edition_before_any_pdf_decoding(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(jr.subprocess, "run") as reader:
+            root = Path(folder)
+            (root / "tchhs-annual-report-2024-25.pdf").write_bytes(b"unreviewed edition")
+            with self.assertRaises(ValueError):
+                jr.replay_health_disposition(root)
+            reader.assert_not_called()
 
     def test_health_recovery_keeps_asset_and_service_distinct(self):
         result = jr.summarise_health(HEALTH_EXAMPLE)
@@ -105,7 +177,7 @@ class RestorationTests(unittest.TestCase):
                 jr.summarise_health(parts)
 
     def test_health_sources_and_lock_required_before_decoding(self):
-        self.assertEqual({s["id"] for s in jr.health_plan()["sources"]},
+        self.assertEqual({s["id"] for s in jr.healthcare_source_lock()["sources"]},
                          {"tchhs", "catalogue"})
         with tempfile.TemporaryDirectory() as folder, patch.object(jr.subprocess, "run") as reader:
             with self.assertRaises(ValueError):
@@ -115,7 +187,7 @@ class RestorationTests(unittest.TestCase):
                 b"2023-24", b"2024-25"
             ))
             with patch.object(jr, "HEALTH_LOCK_PATH", altered), self.assertRaises(ValueError):
-                jr.health_plan()
+                jr.healthcare_source_lock()
             reader.assert_not_called()
 
     def test_separate_units_cohorts_and_qualifiers(self):
@@ -264,7 +336,39 @@ class RestorationTests(unittest.TestCase):
 
 
 
-if __name__ == "__main__" and sys.argv[1:2] == ["--health-source-root"]:
+if __name__ == "__main__" and sys.argv[1:2] == ["--disposition-source-root"]:
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Replay the later healthcare asset edition")
+    parser.add_argument("--disposition-source-root", required=True, type=Path)
+    source = parser.parse_args().disposition_source_root
+
+    class NativeDispositionReplay(unittest.TestCase):
+        def test_original_site_notice_does_not_become_clinical_restoration(self):
+            facts = jr.replay_health_disposition(source)["evidence"]
+            self.assertEqual(facts["council_notice"]["reported_communication_date"], "2025-05-16")
+            self.assertEqual(facts["site_reference_as_printed"], "SP263792")
+            self.assertEqual(facts["damaged_built_assets_reported"], 9)
+            self.assertTrue(facts["rebuilding_reported_not_permitted"])
+            self.assertTrue(facts["helipad"]["reported_in_operational_use"])
+            self.assertIsNone(facts["helipad"]["observed_at"])
+            self.assertIsNone(facts["clinical_restoration_at"])
+            self.assertFalse(facts["empirical_validation_eligible"])
+            self.assertTrue(all(v is None for v in facts["unsupported_metrics"].values()))
+
+        def test_cli_refuses_two_source_modes_before_replay(self):
+            result = jr.subprocess.run(
+                [sys.executable, "-I", "-B", str(jr.ROOT / "tools/jasper_restoration.py"),
+                 "--offline", "--source-root", str(source),
+                 "--health-recovery", "--health-disposition"],
+                capture_output=True, text=True, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(result.stdout, "")
+            self.assertIn("not allowed with argument", result.stderr)
+
+    unittest.main(argv=[sys.argv[0]], defaultTest="NativeDispositionReplay")
+elif __name__ == "__main__" and sys.argv[1:2] == ["--health-source-root"]:
     import argparse
 
     parser = argparse.ArgumentParser(description="Replay the admitted healthcare edition")
@@ -282,7 +386,7 @@ if __name__ == "__main__" and sys.argv[1:2] == ["--health-source-root"]:
             self.assertIsNone(facts["temporary_service"]["first_service_at"])
             self.assertFalse(facts["empirical_validation_eligible"])
             self.assertTrue(all(v is None for v in facts["unsupported_metrics"].values()))
-            report = next(item for item in jr.health_plan()["sources"]
+            report = next(item for item in jr.healthcare_source_lock()["sources"]
                           if item["id"] == "tchhs")
             raw = jr.read_edition(source / report["path"], report["bytes"], report["sha256"])
             pages = jr.decode(raw, "-raw").decode().split("\f")
