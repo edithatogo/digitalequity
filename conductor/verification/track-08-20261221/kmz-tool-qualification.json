@@ -6,7 +6,7 @@
   "kml_member_sha256": "9000095cff04ce8e7a8e51bed005772c38f386d94e10fc221205d908ea3f9691",
   "source_body_retained": "private Library only; never in Git or CI",
   "code_sha256": "25b20c6dedabe32919377caefbee19623216b0cb61037958969af1efc1af3ac9",
-  "test_sha256": "80ded662000d1f6c477235d10c727cd99762f7b4aae72a962be3bca94723df71",
+  "test_sha256": "69e2066df0867641536f0432be5483fd70804b24c6a6b92518e46fc357f292db",
   "original_replay_json_sha256": "35cdad5f80d48f6210adc5680ed866c129b6644d6821610e1d97d5b3214a04a8",
   "author_execution": {
     "runtime": "CPython 3.13.5 (local; not project-qualified runtime)",
@@ -30,5 +30,6 @@
   "analytical_admission": false,
   "downstream_exposure": "unknown",
   "integrator": "incumbent Digital Equity/Track 15 owner",
-  "rollback": "revert new code/documentation commit; preserve prior immutable evidence"
+  "rollback": "revert new code/documentation commit; preserve prior immutable evidence",
+  "test_style_correction_sha": "03be6629b70e761db14eb9578f7f5448ee0cddfe"
 }
