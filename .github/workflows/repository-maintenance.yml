@@ -18,13 +18,13 @@ concurrency:
 
 jobs:
   source-contract:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6; existing qualified caller pin
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7; existing qualified caller pin
         with:
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6; existing qualified caller pin
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7; existing qualified caller pin
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -43,14 +43,14 @@ jobs:
           retention-days: 14
 
   continuation-contracts:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6; existing qualified caller pin
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7; existing qualified caller pin
         with:
           persist-credentials: false
           fetch-depth: 0  # Verify historical receipt sources at their retained Git revision.
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6; existing qualified caller pin
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7; existing qualified caller pin
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
@@ -82,7 +82,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
        github.event_name == 'workflow_dispatch')
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
     timeout-minutes: 5
     permissions:
       contents: read
@@ -90,13 +90,13 @@ jobs:
       pull-requests: read
     steps:
       - name: Check out the reviewed standards collector
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: edithatogo/repository-standards
           ref: cde1264b18dcac210b2325ede9e5531349e01285
           path: standards
           persist-credentials: false
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1  # v6
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
         with:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
