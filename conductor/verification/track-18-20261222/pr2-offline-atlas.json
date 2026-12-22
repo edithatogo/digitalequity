@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-18",
+  "slice_id": "TRACK-18-PR-2",
+  "title": "Zero-server offline Australian Atlas and four-gate Platinum checklist",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_browser_node_python_parity_pmtiles_header_wcag_and_platinum_gates",
+  "python_version": "3.15.1",
+  "code_sha256": {
+    "frontier/australian_atlas.py": "2cb7369936cee813bc04d9054f88fe2c1c5a174070d083ca8b237646149a0800",
+    "tests/test_track18_australian_atlas.py": "17a5a00dc305a76cd22f95098d8ec2fad4557ef140c75c49971a11143a962874",
+    "tools/australian-atlas/index.html": "e9e61ea075c41769f7af6b35f1ecd6e2654a98981efa085544d2582b1cbf0d6d",
+    "tools/australian-atlas/atlas.mjs": "584a95e73759d209ef308e594593495a27c1d900549fd79c9cda146577db0a4a",
+    "tools/australian-atlas/page.mjs": "1f7d50d24d6a32309bf8b0cbb9eb12ba5077c67f89b8b17a1a72d6edc689285a",
+    "docs/platinum-readiness-checklist.md": "d4cda6ba35006ca70c019617eaa12122c736a1bd96cde3972c1bd07bfbe09ec8"
+  },
+  "platinum_gates_verified": [
+    "licence_separation",
+    "non_reconstructable_suppression",
+    "epistemic_badge",
+    "care_governance_receipt"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false,
+    "platinum_fourth_rust_tier_added": false,
+    "src_medallion_rs_modified": false,
+    "standalone_mchs_dependency": null
+  },
+  "epistemic_boundaries": {
+    "conceptual_boundary_only": true,
+    "causal_estimate_refused": true,
+    "suppressed_coerced_to_zero": false,
+    "secondary_suppression_reconstructability_checked": true,
+    "licence_separation_enforced": [
+      "CC BY 4.0",
+      "CC BY-NC-SA 4.0"
+    ],
+    "offline_csp_enforced": true,
+    "wcag_aa_aaa_contrast_verified": true,
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 6,
+    "node_python_parity_verified": true,
+    "pmtiles_v3_header_verified": true,
+    "zero_network_calls_verified": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Built-in browser preview uses a clearly labelled synthetic demonstration dataset (synthetic_demonstration=true, data_origin=synthetic_benchmark_not_empirical_au_data) and holds CARE ILOC strata until a signed custodian governance receipt is supplied.",
+    "Platinum remains a conceptual four-gate promotion boundary above Gold; src/medallion.rs stays strictly three-tier (Bronze/Silver/Gold).",
+    "Local PMTiles archives and derived SA3 bundles stay outside Git under user-supplied external directories."
+  ]
+}

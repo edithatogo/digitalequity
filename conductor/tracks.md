@@ -112,7 +112,7 @@ fourth Rust tier in `src/medallion.rs` yet).
   deprecated standalone `mchs` NWAU), executes `TRACK-11-PR-2a`, wires
   `voiage` (EVPI/EVPPI/ENBS, VOP, VOH, DCEA), and scopes Oct 2024 3G shutdown,
   HonestDiD/partial-ID, and `mars` digital-cliff discovery.
-- [~] **TRACK-18 — Epistemic visualisations and offline Australian atlas** —
+- [x] **TRACK-18 — Epistemic visualisations and offline Australian atlas** —
   [index](./tracks/track_18_visualisation_and_atlas_20261222/index.md).
   Five provenance-stamped static figures and a zero-server offline PMTiles /
   DuckDB-Wasm Atlas with the four-gate Platinum readiness checklist.
