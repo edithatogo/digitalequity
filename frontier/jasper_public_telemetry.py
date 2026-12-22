@@ -141,7 +141,8 @@ def parse_utc_timestamp(
             "expected UTC timestamp (offset +00:00 / Z)",
         )
     normalised = parsed.astimezone(UTC)
-    return normalised, normalised.strftime("%Y-%m-%dT%H:%M:%SZ")
+    fmt = "%Y-%m-%dT%H:%M:%S.%fZ" if normalised.microsecond else "%Y-%m-%dT%H:%M:%SZ"
+    return normalised, normalised.strftime(fmt)
 
 
 def parse_iso_date(value: Any) -> date:
@@ -254,7 +255,7 @@ def ingest_ioda(
             }
         )
 
-    canonical_rows.sort(key=lambda r: r["timestamp_utc"])
+    canonical_rows.sort(key=lambda r: datetime.fromisoformat(r["timestamp_utc"]))
     window_stats: dict[str, dict[str, Any]] = {}
     for win_name, (start, end) in windows.items():
         selected = [
@@ -362,7 +363,9 @@ def ingest_cloudflare_radar(
             }
         )
 
-    canonical_rows.sort(key=lambda r: (r["scope_key"], r["timestamp_utc"]))
+    canonical_rows.sort(
+        key=lambda r: (r["scope_key"], datetime.fromisoformat(r["timestamp_utc"]))
+    )
     parsed_annotations: list[dict[str, Any]] = []
     for note in annotations:
         require(isinstance(note, dict), "Cloudflare annotation must be an object")
@@ -516,7 +519,7 @@ def ingest_viirs_vnp46a2(
         )
         qf = row.get("mandatory_quality_flag")
         cloud = row.get("cloud_flag")
-        gap_days = row.get("gap_days", 0)
+        gap_days = row.get("gap_days")
         state, usable_rad = classify_viirs_cell(
             row.get("dnb_radiance_nw_cm2_sr"), qf, cloud, gap_days
         )
@@ -673,8 +676,15 @@ def ingest_bom_best_track(raw_csv: bytes) -> dict[str, Any]:
         )
 
     require(bool(canonical_rows), "BoM best-track CSV is empty")
-    canonical_rows.sort(key=lambda r: (r["cyclone_id"], r["timestamp_utc"]))
-    all_timestamps = [r["timestamp_utc"] for r in canonical_rows]
+    canonical_rows.sort(
+        key=lambda r: (r["cyclone_id"], datetime.fromisoformat(r["timestamp_utc"]))
+    )
+    first_fix = min(
+        canonical_rows, key=lambda r: datetime.fromisoformat(r["timestamp_utc"])
+    )
+    last_fix = max(
+        canonical_rows, key=lambda r: datetime.fromisoformat(r["timestamp_utc"])
+    )
     pressures = [
         r["central_pressure_hpa"]
         for r in canonical_rows
@@ -686,8 +696,8 @@ def ingest_bom_best_track(raw_csv: bytes) -> dict[str, Any]:
         "epistemic_class": "derived_descriptive",
         "cyclone_ids": sorted({r["cyclone_id"] for r in canonical_rows}),
         "fix_count": len(canonical_rows),
-        "first_fix_utc": min(all_timestamps),
-        "last_fix_utc": max(all_timestamps),
+        "first_fix_utc": first_fix["timestamp_utc"],
+        "last_fix_utc": last_fix["timestamp_utc"],
         "min_central_pressure_hpa": min(pressures) if pressures else None,
         "max_wind_kt": max(winds) if winds else None,
         "rows": canonical_rows,
@@ -754,7 +764,9 @@ def ingest_bom_gauge(raw_csv: bytes) -> dict[str, Any]:
         )
 
     require(bool(canonical_rows), "BoM gauge CSV is empty")
-    canonical_rows.sort(key=lambda r: (r["station_id"], r["timestamp_utc"]))
+    canonical_rows.sort(
+        key=lambda r: (r["station_id"], datetime.fromisoformat(r["timestamp_utc"]))
+    )
     good_stages = [
         r["stage_m"]
         for r in canonical_rows

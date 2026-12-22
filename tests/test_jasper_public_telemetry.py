@@ -287,6 +287,34 @@ class JasperPublicTelemetryTests(unittest.TestCase):
             out["paired_baseline_vs_jasper"]["mean_radiance_delta_direct_only"]
         )
 
+    def test_preserves_fractional_seconds_and_requires_viirs_gap_days(self) -> None:
+        subsec_ioda = _ioda_fixture()
+        subsec_ioda["records"].extend(
+            [
+                {"timestamp_utc": "2023-12-13T06:00:00.900Z", "value": 740},
+                {"timestamp_utc": "2023-12-13T06:00:00.100Z", "value": 745},
+            ]
+        )
+        out = telemetry.ingest_ioda(subsec_ioda, self.windows)
+        dec13_ts = [
+            r["timestamp_utc"]
+            for r in out["rows"]
+            if r["timestamp_utc"].startswith("2023-12-13T06:00:00")
+        ]
+        self.assertEqual(
+            dec13_ts,
+            [
+                "2023-12-13T06:00:00Z",
+                "2023-12-13T06:00:00.100000Z",
+                "2023-12-13T06:00:00.900000Z",
+            ],
+        )
+
+        missing_gap = _viirs_fixture()
+        del missing_gap["records"][0]["gap_days"]
+        with self.assertRaises(ValueError):
+            telemetry.ingest_viirs_vnp46a2(missing_gap, self.windows)
+
     def test_bom_best_track_and_gauge_normalise_utc_and_preserve_quality(self) -> None:
         track = telemetry.ingest_bom_best_track(_bom_track_csv())
         self.assertEqual(track["fix_count"], 3)
