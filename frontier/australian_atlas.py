@@ -74,6 +74,7 @@ ADMITTED_LICENCE_PARTITIONS: dict[str, str] = {
 ALLOWED_LICENCES = frozenset(ADMITTED_LICENCE_PARTITIONS)
 AUSTRALIAN_STATES = frozenset({"NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT", "ACT"})
 CARE_GEOGRAPHY_TYPES = frozenset({"ILOC", "IARE"})
+ALLOWED_GEOGRAPHY_TYPES = frozenset({"SA3", "ILOC", "IARE"})
 
 SA3_CODE_RE = re.compile(r"^[1-9]\d{4}\Z")
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}\Z")
@@ -445,7 +446,7 @@ def evaluate_platinum_checklist(
     partition_class_counts: dict[str, int] = {}
     status_counts = {"observed": 0, "suppressed": 0, "unknown": 0, "low_support": 0}
     epistemic_counts: dict[str, int] = {}
-    suppressed_by_state: dict[str, int] = {}
+    suppressed_by_stratum: dict[str, int] = {}
     published_totals = set(
         bundle["published_state_totals"]
         if isinstance(bundle.get("published_state_totals"), list)
@@ -468,6 +469,12 @@ def evaluate_platinum_checklist(
         require(
             isinstance(state, str) and state in AUSTRALIAN_STATES,
             f"Invalid Australian state/territory code: {state!r}.",
+        )
+
+        geo_type = row.get("geography_type", "SA3")
+        require(
+            isinstance(geo_type, str) and geo_type in ALLOWED_GEOGRAPHY_TYPES,
+            f"Unsupported geography_type for {sa3}: {geo_type!r}.",
         )
 
         vstatus = row.get("value_status")
@@ -520,7 +527,10 @@ def evaluate_platinum_checklist(
                 f"Suppressed/unknown SA3 {sa3} must keep null values (never zero-coerced).",
             )
             if vstatus == "suppressed":
-                suppressed_by_state[state] = suppressed_by_state.get(state, 0) + 1
+                stratum_key = f"{state}:{geo_type}"
+                suppressed_by_stratum[stratum_key] = (
+                    suppressed_by_stratum.get(stratum_key, 0) + 1
+                )
 
         licence = row.get("licence")
         require(
@@ -531,7 +541,6 @@ def evaluate_platinum_checklist(
         pclass = ADMITTED_LICENCE_PARTITIONS[licence]
         partition_class_counts[pclass] = partition_class_counts.get(pclass, 0) + 1
 
-        geo_type = row.get("geography_type", "SA3")
         if geo_type in CARE_GEOGRAPHY_TYPES:
             care_rows_count += 1
 
@@ -539,10 +548,13 @@ def evaluate_platinum_checklist(
     sorted_partition_classes = dict(sorted(partition_class_counts.items()))
     distinct_licences = list(sorted_licence_counts.keys())
 
+    reconstructable_strata = sorted(
+        stratum
+        for stratum, cnt in suppressed_by_stratum.items()
+        if cnt == 1 and stratum.split(":", 1)[0] in published_totals
+    )
     reconstructable_states = sorted(
-        st
-        for st, cnt in suppressed_by_state.items()
-        if cnt == 1 and st in published_totals
+        {stratum.split(":", 1)[0] for stratum in reconstructable_strata}
     )
 
     declared_licence = bundle.get("declared_bundle_licence")
@@ -602,13 +614,14 @@ def evaluate_platinum_checklist(
     }
     gate2 = {
         "gate": "non_reconstructable_suppression",
-        "passed": len(reconstructable_states) == 0,
+        "passed": len(reconstructable_strata) == 0,
         "reconstructable_states": reconstructable_states,
+        "reconstructable_strata": reconstructable_strata,
         "detail": (
             "No zero-coerced or single-cell reconstructable suppressions."
-            if not reconstructable_states
+            if not reconstructable_strata
             else "Reconstructable single-cell suppression in: "
-            + ", ".join(reconstructable_states)
+            + ", ".join(reconstructable_strata)
             + "."
         ),
     }
@@ -773,8 +786,32 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "source_family": "TARGET_17_CARE_DEMO",
             },
             {
+                "sa3_code": "31504",
+                "sa3_name": "Cape York (Synthetic CARE Demo)",
+                "state": "QLD",
+                "geography_type": "ILOC",
+                "value_status": "suppressed",
+                "epistemic_class": "suppressed",
+                "health_deficit": None,
+                "digital_gap": None,
+                "licence": "CC BY-NC-SA 3.0 AU",
+                "source_family": "TARGET_17_CARE_DEMO",
+            },
+            {
                 "sa3_code": "31502",
                 "sa3_name": "Outback - North (Synthetic)",
+                "state": "QLD",
+                "geography_type": "SA3",
+                "value_status": "suppressed",
+                "epistemic_class": "suppressed",
+                "health_deficit": None,
+                "digital_gap": None,
+                "licence": "CC BY 4.0",
+                "source_family": "ABS_AIHW_PUBLIC",
+            },
+            {
+                "sa3_code": "31503",
+                "sa3_name": "Outback - South (Synthetic)",
                 "state": "QLD",
                 "geography_type": "SA3",
                 "value_status": "suppressed",

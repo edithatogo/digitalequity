@@ -71,6 +71,7 @@
   ]);
 
   const CARE_GEOGRAPHY_TYPES = Object.freeze(["ILOC", "IARE"]);
+  const ALLOWED_GEOGRAPHY_TYPES = Object.freeze(["SA3", "ILOC", "IARE"]);
 
   const ACCESSIBLE_PALETTE = Object.freeze({
     pageBg: "#f2f6f5",
@@ -378,7 +379,7 @@
       low_support: 0,
     };
     const epistemicCounts = {};
-    const suppressedByState = {};
+    const suppressedByStratum = {};
     const stateHasPublishedTotal = new Set(
       Array.isArray(bundle.published_state_totals)
         ? bundle.published_state_totals
@@ -404,6 +405,14 @@
       requireCond(
         typeof state === "string" && AUSTRALIAN_STATES.includes(state),
         `Invalid Australian state/territory code: ${String(state)}.`,
+      );
+
+      const geoType =
+        row.geography_type === undefined ? "SA3" : row.geography_type;
+      requireCond(
+        typeof geoType === "string" &&
+          ALLOWED_GEOGRAPHY_TYPES.includes(geoType),
+        `Unsupported geography_type for ${sa3}: ${String(geoType)}.`,
       );
 
       const vstatus = row.value_status;
@@ -463,7 +472,9 @@
           );
         }
         if (vstatus === "suppressed") {
-          suppressedByState[state] = (suppressedByState[state] || 0) + 1;
+          const stratumKey = `${state}:${geoType}`;
+          suppressedByStratum[stratumKey] =
+            (suppressedByStratum[stratumKey] || 0) + 1;
         }
       }
 
@@ -480,7 +491,6 @@
       const pclass = ADMITTED_LICENCE_PARTITIONS[licence];
       partitionClassCounts[pclass] = (partitionClassCounts[pclass] || 0) + 1;
 
-      const geoType = row.geography_type || "SA3";
       if (CARE_GEOGRAPHY_TYPES.includes(geoType)) {
         careRowsCount += 1;
       }
@@ -490,12 +500,17 @@
     const sortedPartitionClasses = sortObjectKeys(partitionClassCounts);
     const distinctLicences = Object.keys(sortedLicenceCounts);
 
-    // Secondary suppression non-reconstructability check:
-    const reconstructableStates = Object.entries(suppressedByState)
+    // Secondary suppression non-reconstructability check within compatible
+    // (state, geography_type) strata so cross-scale cells (e.g. ILOC vs SA3)
+    // cannot mask an isolated suppressed cell.
+    const reconstructableStrata = Object.entries(suppressedByStratum)
       .filter(([, cnt]) => cnt === 1)
-      .map(([st]) => st)
-      .filter((st) => stateHasPublishedTotal.has(st))
+      .map(([stratum]) => stratum)
+      .filter((stratum) => stateHasPublishedTotal.has(stratum.split(":")[0]))
       .sort();
+    const reconstructableStates = Array.from(
+      new Set(reconstructableStrata.map((stratum) => stratum.split(":")[0])),
+    ).sort();
 
     const declaredLicence = bundle.declared_bundle_licence;
     let headerMatchesRecords = false;
@@ -539,12 +554,13 @@
     };
     const gate2 = {
       gate: "non_reconstructable_suppression",
-      passed: reconstructableStates.length === 0,
+      passed: reconstructableStrata.length === 0,
       reconstructable_states: reconstructableStates,
+      reconstructable_strata: reconstructableStrata,
       detail:
-        reconstructableStates.length === 0
+        reconstructableStrata.length === 0
           ? "No zero-coerced or single-cell reconstructable suppressions."
-          : `Reconstructable single-cell suppression in: ${reconstructableStates.join(", ")}.`,
+          : `Reconstructable single-cell suppression in: ${reconstructableStrata.join(", ")}.`,
     };
     const gate3 = {
       gate: "epistemic_badge",
@@ -710,8 +726,32 @@
           source_family: "TARGET_17_CARE_DEMO",
         },
         {
+          sa3_code: "31504",
+          sa3_name: "Cape York (Synthetic CARE Demo)",
+          state: "QLD",
+          geography_type: "ILOC",
+          value_status: "suppressed",
+          epistemic_class: "suppressed",
+          health_deficit: null,
+          digital_gap: null,
+          licence: "CC BY-NC-SA 3.0 AU",
+          source_family: "TARGET_17_CARE_DEMO",
+        },
+        {
           sa3_code: "31502",
           sa3_name: "Outback - North (Synthetic)",
+          state: "QLD",
+          geography_type: "SA3",
+          value_status: "suppressed",
+          epistemic_class: "suppressed",
+          health_deficit: null,
+          digital_gap: null,
+          licence: "CC BY 4.0",
+          source_family: "ABS_AIHW_PUBLIC",
+        },
+        {
+          sa3_code: "31503",
+          sa3_name: "Outback - South (Synthetic)",
           state: "QLD",
           geography_type: "SA3",
           value_status: "suppressed",
@@ -930,6 +970,7 @@
     ALLOWED_LICENCES,
     AUSTRALIAN_STATES,
     CARE_GEOGRAPHY_TYPES,
+    ALLOWED_GEOGRAPHY_TYPES,
     ACCESSIBLE_PALETTE,
     relativeLuminance,
     contrastRatio,

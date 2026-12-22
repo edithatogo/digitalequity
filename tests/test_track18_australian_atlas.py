@@ -61,8 +61,8 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             {
                 "ACMA RRL bespoke licence": 1,
                 "CC BY 2.5 AU": 1,
-                "CC BY 4.0": 7,
-                "CC BY-NC-SA 3.0 AU": 2,
+                "CC BY 4.0": 8,
+                "CC BY-NC-SA 3.0 AU": 3,
                 "CC BY-NC-SA 4.0": 1,
             },
         )
@@ -106,10 +106,11 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "never zero-coerced"):
             atlas.evaluate_platinum_checklist(bad_zero)
 
-        # Single isolated suppressed cell in a state with a published total fails Gate 2.
+        # Single isolated suppressed SA3 in QLD fails Gate 2 even when QLD has
+        # two suppressed ILOC rows (cross-scale cells cannot protect SA3 totals).
         reconstructable = json.loads(json.dumps(demo))
         reconstructable["records"] = [
-            r for r in reconstructable["records"] if r["sa3_code"] != "31502"
+            r for r in reconstructable["records"] if r["sa3_code"] != "31503"
         ]
         res_recon = atlas.evaluate_platinum_checklist(
             reconstructable,
@@ -120,7 +121,31 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         ]
         self.assertFalse(g2["passed"])
         self.assertEqual(g2["reconstructable_states"], ["QLD"])
+        self.assertEqual(g2["reconstructable_strata"], ["QLD:SA3"])
         self.assertFalse(res_recon["platinum_ready"])
+
+        # One suppressed ILOC + one suppressed SA3 in QLD must NOT count as
+        # complementary suppression for either stratum.
+        cross_scale = json.loads(json.dumps(demo))
+        cross_scale["records"] = [
+            r for r in cross_scale["records"] if r["sa3_code"] not in {"31503", "31504"}
+        ]
+        res_cross = atlas.evaluate_platinum_checklist(
+            cross_scale,
+            care_governance_receipt={"receipt_id": "r1", "signed_by": "s1"},
+        )
+        g2_cross = {g["gate"]: g for g in res_cross["gates"]}[
+            "non_reconstructable_suppression"
+        ]
+        self.assertFalse(g2_cross["passed"])
+        self.assertEqual(g2_cross["reconstructable_strata"], ["QLD:ILOC", "QLD:SA3"])
+        self.assertFalse(res_cross["platinum_ready"])
+
+        # Unsupported geography_type is refused.
+        bad_geo = json.loads(json.dumps(demo))
+        bad_geo["records"][0]["geography_type"] = "SA4"
+        with self.assertRaisesRegex(ValueError, "Unsupported geography_type"):
+            atlas.evaluate_platinum_checklist(bad_geo)
 
         # Relabelling mixed licence records as a single CC BY 4.0 bundle fails Gate 1.
         bad_licence = json.loads(json.dumps(demo))
@@ -233,6 +258,12 @@ class Track18AustralianAtlasTests(unittest.TestCase):
                 "const synthMismatch = mod.evaluatePlatinumChecklist(badSynth, {\n"
                 "  careGovernanceReceipt: { receipt_id: 'r1', signed_by: 's1' },\n"
                 "});\n"
+                "const crossScale = JSON.parse(JSON.stringify(demo));\n"
+                "crossScale.records = crossScale.records.filter((r) => r.sa3_code !== '31503' && r.sa3_code !== '31504');\n"
+                "const crossScaleCheck = mod.evaluatePlatinumChecklist(crossScale, {\n"
+                "  careGovernanceReceipt: { receipt_id: 'r1', signed_by: 's1' },\n"
+                "});\n"
+                "const crossScaleGate2 = crossScaleCheck.gates.find((g) => g.gate === 'non_reconstructable_suppression');\n"
                 "const contrastBody = mod.contrastRatio('#183036', '#f2f6f5');\n"
                 "// Simulate direct file:// classic script execution of atlas.js + page.js.\n"
                 "function makeEl(tag) {\n"
@@ -273,6 +304,8 @@ class Track18AustralianAtlasTests(unittest.TestCase):
                 "console.log(JSON.stringify({\n"
                 "  bundleReport, clearedReport, pmReport, svgHeld, svgGoverned,\n"
                 "  conflictRejected, synthMismatchReady: synthMismatch.platinum_ready,\n"
+                "  crossScaleReady: crossScaleCheck.platinum_ready,\n"
+                "  crossScaleStrata: crossScaleGate2.reconstructable_strata,\n"
                 "  contrastBody,\n"
                 "  vmSvgTag: vmSvgRoot ? vmSvgRoot.tagName : null,\n"
                 "  vmLicenceOptions, vmHasListeners,\n"
@@ -300,6 +333,8 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         self.assertEqual(js_out["pmReport"], py_pmtiles)
         self.assertTrue(js_out["conflictRejected"])
         self.assertFalse(js_out["synthMismatchReady"])
+        self.assertFalse(js_out["crossScaleReady"])
+        self.assertEqual(js_out["crossScaleStrata"], ["QLD:ILOC", "QLD:SA3"])
         self.assertIn("hatch-suppressed", js_out["svgHeld"])
         self.assertIn("hatch-unknown", js_out["svgHeld"])
         self.assertIn("hatch-low-support", js_out["svgHeld"])

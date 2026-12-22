@@ -30,9 +30,11 @@ when all four gates pass simultaneously:
    - `value_status` and `epistemic_class` must agree bidirectionally: a record
      cannot pair `epistemic_class = "suppressed"` (or `"unknown"`) with
      `value_status = "observed"` / `"low_support"`, or vice versa.
-   - When a state or territory total is published, no state may contain a
-     single isolated suppressed SA3 cell that could be reconstructed by
-     subtraction (secondary suppression required).
+   - When a state or territory total is published, no `(state, geography_type)`
+     stratum (`SA3`, `ILOC`, or `IARE`) may contain a single isolated suppressed
+     cell that could be reconstructed by subtraction — complementary suppression
+     must occur within the same geographic aggregation level (an `ILOC`
+     suppression cannot protect an isolated `SA3` cell).
 3. **Gate 3 — Epistemic Badge (`epistemic_badge`):**
    - Every record carries an explicit epistemic class (`observed`,
      `derived_descriptive`, `modelled_scenario`, `partial_id_bound`,
