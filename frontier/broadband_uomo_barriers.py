@@ -101,6 +101,10 @@ SUPPRESSED_TOKENS = frozenset({"np", "n.p.", "..", "*", "suppressed"})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 HTTPS_URL_RE = re.compile(r"^https://[^\s]+$")
 SAFE_SOURCE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+CARE_HELD_SUFFIX = "_care_held"
+SAFE_TABLE_ID_RE = re.compile(
+    rf"^[A-Za-z0-9][A-Za-z0-9._-]{{0,{127 + len(CARE_HELD_SUFFIX)}}}\Z"
+)
 QUARTER_RE = re.compile(r"^(20[12][0-9])-Q([1-4])$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -769,6 +773,9 @@ def ingest_abs_census_barriers_csv(
             "any_cell_not_applicable": any(
                 s == "not_applicable" for s in cell_statuses.values()
             ),
+            "care_governed_stratum": geo_type in CARE_GEOGRAPHIES,
+            "care_governance_receipt_required": geo_type in CARE_GEOGRAPHIES,
+            "care_public_promotion_hold": geo_type in CARE_GEOGRAPHIES,
             "epistemic_class": "derived_descriptive",
         }
 
@@ -924,7 +931,7 @@ def _validate_parquet_targets(
     for table_id, rows in sorted(tables.items()):
         require(
             isinstance(table_id, str)
-            and SAFE_SOURCE_ID_RE.fullmatch(table_id) is not None,
+            and SAFE_TABLE_ID_RE.fullmatch(table_id) is not None,
             f"unsafe parquet source identifier: {table_id!r}",
         )
         dest = (resolved_root / f"{table_id}.parquet").resolve()
@@ -938,7 +945,10 @@ def _validate_parquet_targets(
 
 
 def write_optional_parquet(
-    parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
+    parquet_dir: Path,
+    tables: dict[str, list[dict[str, Any]]],
+    *,
+    table_metadata: dict[str, dict[bytes, bytes]] | None = None,
 ) -> list[str]:
     """Export canonical tables to Parquet when pyarrow is available."""
     plan = _validate_parquet_targets(parquet_dir, tables)
@@ -947,7 +957,7 @@ def write_optional_parquet(
 
     parquet_dir.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
-    for _table_id, dest, rows in plan:
+    for table_id, dest, rows in plan:
         table = pa.Table.from_pylist(rows)
         metadata = dict(table.schema.metadata or {})
         metadata.update(
@@ -957,6 +967,8 @@ def write_optional_parquet(
                 b"digitalequity.erp_denominator_substituted": b"false",
             }
         )
+        if table_metadata and table_id in table_metadata:
+            metadata.update(table_metadata[table_id])
         pq.write_table(table.replace_schema_metadata(metadata), dest)
         written.append(str(dest))
     return written
@@ -995,21 +1007,26 @@ def replay_manifest(
         "overture_au_buildings": ingest_overture_au_comparison_json,
     }
 
-    seen_ids: set[str] = set()
-    canonical_tables: dict[str, list[dict[str, Any]]] = {}
-    family_summaries: dict[str, dict[str, Any]] = {}
-    source_receipts: list[dict[str, Any]] = []
-
+    declared_ids: set[str] = set()
     for entry in sources:
         require(isinstance(entry, dict), "source entry must be an object")
         sid = entry.get("id")
         require(
             isinstance(sid, str)
             and SAFE_SOURCE_ID_RE.fullmatch(sid) is not None
-            and sid not in seen_ids,
+            and sid not in declared_ids,
             f"unique safe single-component source id required: {sid!r}",
         )
-        seen_ids.add(sid)
+        declared_ids.add(sid)
+
+    reserved_table_ids: set[str] = set(declared_ids)
+    canonical_tables: dict[str, list[dict[str, Any]]] = {}
+    table_metadata: dict[str, dict[bytes, bytes]] = {}
+    family_summaries: dict[str, dict[str, Any]] = {}
+    source_receipts: list[dict[str, Any]] = []
+
+    for entry in sources:
+        sid = entry["id"]
         family = entry.get("family")
         require(family in ALLOWED_FAMILIES, f"unsupported source family: {family!r}")
         licence = entry.get("licence")
@@ -1037,7 +1054,33 @@ def replay_manifest(
         )
 
         rows, result = dispatch[family](raw)
-        canonical_tables[sid] = rows
+        if family == "abs_census_barriers":
+            non_care_rows = [r for r in rows if not r["care_governed_stratum"]]
+            care_held_rows = [r for r in rows if r["care_governed_stratum"]]
+            if non_care_rows:
+                canonical_tables[sid] = non_care_rows
+                table_metadata[sid] = {
+                    b"digitalequity.care_segregated": b"true",
+                    b"digitalequity.care_iloc_iare_rows_segregated": (
+                        str(len(care_held_rows)).encode()
+                    ),
+                    b"digitalequity.care_public_promotion_hold": b"false",
+                }
+            if care_held_rows:
+                care_tid = f"{sid}{CARE_HELD_SUFFIX}"
+                require(
+                    care_tid not in reserved_table_ids,
+                    f"CARE parquet table id collision: {care_tid!r}",
+                )
+                reserved_table_ids.add(care_tid)
+                canonical_tables[care_tid] = care_held_rows
+                table_metadata[care_tid] = {
+                    b"digitalequity.care_segregated": b"true",
+                    b"digitalequity.care_governance_receipt_required": b"true",
+                    b"digitalequity.care_public_promotion_hold": b"true",
+                }
+        else:
+            canonical_tables[sid] = rows
         family_summaries[sid] = result
         source_receipts.append(
             {
@@ -1055,7 +1098,9 @@ def replay_manifest(
 
     parquet_files: list[str] = []
     if parquet_dir is not None:
-        parquet_files = write_optional_parquet(parquet_dir, canonical_tables)
+        parquet_files = write_optional_parquet(
+            parquet_dir, canonical_tables, table_metadata=table_metadata
+        )
 
     return {
         "schema_version": SCHEMA_VERSION,

@@ -465,6 +465,170 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
                 with self.subTest(case=label), self.assertRaises(ValueError):
                     bub.replay_manifest(bad_path, root)
 
+    def test_abs_census_care_segregation_and_parquet_metadata(self) -> None:
+        import types
+        from unittest import mock
+
+        rows, summary = bub.ingest_abs_census_barriers_csv(
+            _synthetic_abs_barriers_csv()
+        )
+        non_care = [r for r in rows if not r["care_governed_stratum"]]
+        care_held = [r for r in rows if r["care_governed_stratum"]]
+        self.assertTrue(non_care)
+        self.assertTrue(care_held)
+        self.assertEqual(
+            summary["care_safeguards"]["iloc_iare_rows_segregated"], len(care_held)
+        )
+        for r in non_care:
+            self.assertFalse(r["care_governance_receipt_required"])
+            self.assertFalse(r["care_public_promotion_hold"])
+        for r in care_held:
+            self.assertTrue(r["care_governance_receipt_required"])
+            self.assertTrue(r["care_public_promotion_hold"])
+
+        captured: dict[str, tuple[list[dict], dict[bytes, bytes]]] = {}
+
+        class _FakeSchema:
+            def __init__(self, metadata: dict[bytes, bytes] | None = None) -> None:
+                self.metadata = dict(metadata or {})
+
+        class _FakeTable:
+            def __init__(
+                self, data: list[dict], metadata: dict[bytes, bytes] | None = None
+            ) -> None:
+                self.data = data
+                self.schema = _FakeSchema(metadata)
+
+            def replace_schema_metadata(
+                self, metadata: dict[bytes, bytes]
+            ) -> _FakeTable:
+                return _FakeTable(self.data, metadata)
+
+        fake_pa = types.ModuleType("pyarrow")
+        fake_pa.Table = types.SimpleNamespace(
+            from_pylist=lambda data: _FakeTable(list(data))
+        )
+        fake_pq = types.ModuleType("pyarrow.parquet")
+        fake_pq.write_table = lambda table, dest: captured.__setitem__(
+            Path(dest).name, (table.data, dict(table.schema.metadata))
+        )
+        fake_pa.parquet = fake_pq
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "external_sources"
+            pq_dir = Path(tmp) / "parquet"
+            t_rel, t_bytes, t_sha = _write_blob(
+                root, "terms/public_au_terms.txt", b"Archived public Australian terms\n"
+            )
+            p_rel, p_bytes, p_sha = _write_blob(
+                root, "abs/barriers.csv", _synthetic_abs_barriers_csv()
+            )
+            ov_rel, ov_bytes, ov_sha = _write_blob(
+                root, "overture/au.json", _synthetic_overture_json()
+            )
+            abs_entry = {
+                "id": "abs-census-2021-barriers",
+                "family": "abs_census_barriers",
+                "licence": "CC BY 4.0",
+                "path": p_rel,
+                "bytes": p_bytes,
+                "sha256": p_sha,
+                "terms_url": "https://www.data.gov.au/about",
+                "terms_path": t_rel,
+                "terms_bytes": t_bytes,
+                "terms_sha256": t_sha,
+            }
+            colliding_entry = {
+                "id": "abs-census-2021-barriers_care_held",
+                "family": "overture_au_buildings",
+                "licence": "CDLA-Permissive-2.0",
+                "path": ov_rel,
+                "bytes": ov_bytes,
+                "sha256": ov_sha,
+                "terms_url": "https://www.data.gov.au/about",
+                "terms_path": t_rel,
+                "terms_bytes": t_bytes,
+                "terms_sha256": t_sha,
+            }
+            manifest = {
+                "schema_version": 1,
+                "country_code": "AU",
+                "data_policy": "public_open_data_only",
+                "sources": [abs_entry],
+            }
+            manifest_path = Path(tmp) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+
+            with mock.patch.dict(
+                sys.modules, {"pyarrow": fake_pa, "pyarrow.parquet": fake_pq}
+            ):
+                bub.replay_manifest(manifest_path, root, parquet_dir=pq_dir)
+
+            self.assertEqual(
+                set(captured),
+                {
+                    "abs-census-2021-barriers.parquet",
+                    "abs-census-2021-barriers_care_held.parquet",
+                },
+            )
+            ord_rows, ord_meta = captured["abs-census-2021-barriers.parquet"]
+            held_rows, held_meta = captured[
+                "abs-census-2021-barriers_care_held.parquet"
+            ]
+            self.assertEqual(len(ord_rows), len(non_care))
+            self.assertEqual(len(held_rows), len(care_held))
+            self.assertFalse(any(r["care_governed_stratum"] for r in ord_rows))
+            self.assertTrue(all(r["care_public_promotion_hold"] for r in held_rows))
+            self.assertEqual(ord_meta[b"digitalequity.care_segregated"], b"true")
+            self.assertEqual(
+                ord_meta[b"digitalequity.care_iloc_iare_rows_segregated"],
+                str(len(care_held)).encode(),
+            )
+            self.assertEqual(
+                ord_meta[b"digitalequity.care_public_promotion_hold"], b"false"
+            )
+            self.assertEqual(held_meta[b"digitalequity.care_segregated"], b"true")
+            self.assertEqual(
+                held_meta[b"digitalequity.care_public_promotion_hold"], b"true"
+            )
+            self.assertEqual(
+                held_meta[b"digitalequity.care_governance_receipt_required"], b"true"
+            )
+
+            for order_name, entries in (
+                ("abs_first", [abs_entry, colliding_entry]),
+                ("colliding_first", [colliding_entry, abs_entry]),
+            ):
+                c_path = Path(tmp) / f"collision_{order_name}.json"
+                c_manifest = {**manifest, "sources": entries}
+                c_path.write_text(json.dumps(c_manifest), encoding="utf-8")
+                with (
+                    self.subTest(order=order_name),
+                    self.assertRaisesRegex(
+                        ValueError, "CARE parquet table id collision"
+                    ),
+                ):
+                    bub.replay_manifest(c_path, root)
+
+            long_id = "a" * 128
+            long_captured: dict[str, tuple[list[dict], dict[bytes, bytes]]] = {}
+            fake_pq.write_table = lambda table, dest: long_captured.__setitem__(
+                Path(dest).name, (table.data, dict(table.schema.metadata))
+            )
+            long_manifest_path = Path(tmp) / "long_id.json"
+            long_manifest_path.write_text(
+                json.dumps({**manifest, "sources": [{**abs_entry, "id": long_id}]}),
+                encoding="utf-8",
+            )
+            with mock.patch.dict(
+                sys.modules, {"pyarrow": fake_pa, "pyarrow.parquet": fake_pq}
+            ):
+                bub.replay_manifest(long_manifest_path, root, parquet_dir=pq_dir)
+            self.assertEqual(
+                set(long_captured),
+                {f"{long_id}.parquet", f"{long_id}_care_held.parquet"},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
