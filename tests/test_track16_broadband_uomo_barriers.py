@@ -465,6 +465,80 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
                 with self.subTest(case=label), self.assertRaises(ValueError):
                     bub.replay_manifest(bad_path, root)
 
+    def test_abs_census_care_segregation_and_parquet_metadata(self) -> None:
+        rows, summary = bub.ingest_abs_census_barriers_csv(
+            _synthetic_abs_barriers_csv()
+        )
+        non_care = [r for r in rows if not r["care_governed_stratum"]]
+        care_held = [r for r in rows if r["care_governed_stratum"]]
+        self.assertTrue(non_care)
+        self.assertTrue(care_held)
+        self.assertEqual(
+            summary["care_safeguards"]["iloc_iare_rows_segregated"], len(care_held)
+        )
+        for r in non_care:
+            self.assertFalse(r["care_governance_receipt_required"])
+            self.assertFalse(r["care_public_promotion_hold"])
+        for r in care_held:
+            self.assertTrue(r["care_governance_receipt_required"])
+            self.assertTrue(r["care_public_promotion_hold"])
+
+        try:
+            import pyarrow.parquet as pq
+        except ImportError:
+            return
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "external_sources"
+            pq_dir = Path(tmp) / "parquet"
+            t_rel, t_bytes, t_sha = _write_blob(
+                root, "terms/public_au_terms.txt", b"Archived public Australian terms\n"
+            )
+            p_rel, p_bytes, p_sha = _write_blob(
+                root, "abs/barriers.csv", _synthetic_abs_barriers_csv()
+            )
+            manifest = {
+                "schema_version": 1,
+                "country_code": "AU",
+                "data_policy": "public_open_data_only",
+                "sources": [
+                    {
+                        "id": "abs-census-2021-barriers",
+                        "family": "abs_census_barriers",
+                        "licence": "CC BY 4.0",
+                        "path": p_rel,
+                        "bytes": p_bytes,
+                        "sha256": p_sha,
+                        "terms_url": "https://www.data.gov.au/about",
+                        "terms_path": t_rel,
+                        "terms_bytes": t_bytes,
+                        "terms_sha256": t_sha,
+                    }
+                ],
+            }
+            manifest_path = Path(tmp) / "manifest.json"
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            bub.replay_manifest(manifest_path, root, parquet_dir=pq_dir)
+
+            ordinary = pq.read_table(pq_dir / "abs-census-2021-barriers.parquet")
+            held = pq.read_table(pq_dir / "abs-census-2021-barriers_care_held.parquet")
+            self.assertEqual(ordinary.num_rows, len(non_care))
+            self.assertEqual(held.num_rows, len(care_held))
+            self.assertFalse(any(ordinary.column("care_governed_stratum").to_pylist()))
+            self.assertTrue(all(held.column("care_public_promotion_hold").to_pylist()))
+            self.assertEqual(
+                ordinary.schema.metadata[b"digitalequity.care_public_promotion_hold"],
+                b"false",
+            )
+            self.assertEqual(
+                held.schema.metadata[b"digitalequity.care_public_promotion_hold"],
+                b"true",
+            )
+            self.assertEqual(
+                held.schema.metadata[b"digitalequity.care_governance_receipt_required"],
+                b"true",
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,8 +9,8 @@
   "verification_scope": "offline_contract_and_synthetic_replay",
   "python_version": "3.15.1",
   "code_sha256": {
-    "frontier/broadband_uomo_barriers.py": "e24409d41b53b2654c46ec84255018b967e060ffa32e8448fbd3413ba6bf7a23",
-    "tests/test_track16_broadband_uomo_barriers.py": "67fb80016652d7a58403ceb0a9f00f15ca130aa8e7c128b1d3c632bf705cb592"
+    "frontier/broadband_uomo_barriers.py": "256f7657ab5faf6fe507aca271ccc041e2bbb8408e00ed11f20102ba9ee1ae7a",
+    "tests/test_track16_broadband_uomo_barriers.py": "c2ef028eb1b30aca61325bf49d36c7d5f7eecff048e9345f8cd00229c85c33e6"
   },
   "families_supported": [
     "accc_mba",
@@ -41,7 +41,7 @@
     "care_governance_receipt_required_for_first_nations_promotion": true
   },
   "checks": {
-    "unittest_cases_passed": 6,
+    "unittest_cases_passed": 7,
     "ruff_check": "pass",
     "ruff_format": "pass",
     "typos": "pass"

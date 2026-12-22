@@ -769,6 +769,9 @@ def ingest_abs_census_barriers_csv(
             "any_cell_not_applicable": any(
                 s == "not_applicable" for s in cell_statuses.values()
             ),
+            "care_governed_stratum": geo_type in CARE_GEOGRAPHIES,
+            "care_governance_receipt_required": geo_type in CARE_GEOGRAPHIES,
+            "care_public_promotion_hold": geo_type in CARE_GEOGRAPHIES,
             "epistemic_class": "derived_descriptive",
         }
 
@@ -938,7 +941,10 @@ def _validate_parquet_targets(
 
 
 def write_optional_parquet(
-    parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
+    parquet_dir: Path,
+    tables: dict[str, list[dict[str, Any]]],
+    *,
+    table_metadata: dict[str, dict[bytes, bytes]] | None = None,
 ) -> list[str]:
     """Export canonical tables to Parquet when pyarrow is available."""
     plan = _validate_parquet_targets(parquet_dir, tables)
@@ -947,7 +953,7 @@ def write_optional_parquet(
 
     parquet_dir.mkdir(parents=True, exist_ok=True)
     written: list[str] = []
-    for _table_id, dest, rows in plan:
+    for table_id, dest, rows in plan:
         table = pa.Table.from_pylist(rows)
         metadata = dict(table.schema.metadata or {})
         metadata.update(
@@ -957,6 +963,8 @@ def write_optional_parquet(
                 b"digitalequity.erp_denominator_substituted": b"false",
             }
         )
+        if table_metadata and table_id in table_metadata:
+            metadata.update(table_metadata[table_id])
         pq.write_table(table.replace_schema_metadata(metadata), dest)
         written.append(str(dest))
     return written
@@ -997,6 +1005,7 @@ def replay_manifest(
 
     seen_ids: set[str] = set()
     canonical_tables: dict[str, list[dict[str, Any]]] = {}
+    table_metadata: dict[str, dict[bytes, bytes]] = {}
     family_summaries: dict[str, dict[str, Any]] = {}
     source_receipts: list[dict[str, Any]] = []
 
@@ -1037,7 +1046,32 @@ def replay_manifest(
         )
 
         rows, result = dispatch[family](raw)
-        canonical_tables[sid] = rows
+        if family == "abs_census_barriers":
+            non_care_rows = [r for r in rows if not r["care_governed_stratum"]]
+            care_held_rows = [r for r in rows if r["care_governed_stratum"]]
+            if non_care_rows:
+                canonical_tables[sid] = non_care_rows
+                table_metadata[sid] = {
+                    b"digitalequity.care_segregated": b"true",
+                    b"digitalequity.care_iloc_iare_rows_segregated": (
+                        str(len(care_held_rows)).encode()
+                    ),
+                    b"digitalequity.care_public_promotion_hold": b"false",
+                }
+            if care_held_rows:
+                care_tid = f"{sid}_care_held"
+                require(
+                    care_tid not in canonical_tables and care_tid not in seen_ids,
+                    f"CARE parquet table id collision: {care_tid!r}",
+                )
+                canonical_tables[care_tid] = care_held_rows
+                table_metadata[care_tid] = {
+                    b"digitalequity.care_segregated": b"true",
+                    b"digitalequity.care_governance_receipt_required": b"true",
+                    b"digitalequity.care_public_promotion_hold": b"true",
+                }
+        else:
+            canonical_tables[sid] = rows
         family_summaries[sid] = result
         source_receipts.append(
             {
@@ -1055,7 +1089,9 @@ def replay_manifest(
 
     parquet_files: list[str] = []
     if parquet_dir is not None:
-        parquet_files = write_optional_parquet(parquet_dir, canonical_tables)
+        parquet_files = write_optional_parquet(
+            parquet_dir, canonical_tables, table_metadata=table_metadata
+        )
 
     return {
         "schema_version": SCHEMA_VERSION,
