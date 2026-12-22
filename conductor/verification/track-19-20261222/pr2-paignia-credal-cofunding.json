@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-19",
+  "slice_id": "TRACK-19-PR-2",
+  "title": "paignia + UOGTO credal Nash and co-funding equilibrium",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_exact_rational_credal_nash_ce_and_uogto_jsonld",
+  "python_version": "3.15.1",
+  "provider_pins": {
+    "paignia_revision": "e3fdd712a8bb03d67b094038dc42eb5e3db07abd",
+    "paignia_version": "0.1.0",
+    "uogto_revision": "846d6c3fd31d4630a4da2a0295b9bcba8b345e49",
+    "uogto_version": "1.1.0",
+    "clarabel_method": "paignia/clarabel-correlated-equilibrium",
+    "clarabel_version": "1.0.0",
+    "clarabel_backend_version": "0.11.1"
+  },
+  "code_sha256": {
+    "frontier/paignia_credal_cofunding.py": "1e715994238ddbee3bbad9a43de38ad46d2a1d3acac9b4181cd51dd3e801aae6",
+    "tests/test_track19_paignia_cofunding.py": "bf9e8015c0805ab34282d41adfc229ea8e22f464eabf058b3d41bcdec57de95e",
+    "tests/verify_track19_paignia_uogto_interop.py": "abf1e012b9446337c6747c7d461b83368e682e0b0e1a3c430167d564ca6406cc",
+    "docs/track-19-paignia-cofunding.md": "1ea38dc38cd416349020438721c13f0ce34d1117f5cbde7ba86eb62da4ac9154"
+  },
+  "deterministic_replay_sha256": "89bec17c126a4bbd615d187c795008bf075278dec88f3f9046c035fa1f5b662f",
+  "games_verified": [
+    "commonwealth_state_cost_shifting",
+    "mbsp_uomo_coinvestment_disclosure"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false,
+    "platinum_fourth_rust_tier_added": false,
+    "src_medallion_rs_modified": false,
+    "standalone_mchs_dependency": null,
+    "point_arpu_opex_claimed": false
+  },
+  "epistemic_boundaries": {
+    "epistemic_class": "modelled_scenario",
+    "causal_estimate_refused": true,
+    "default_cli_synthetic_labelled": true,
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 4,
+    "interop_driver": "tests/verify_track19_paignia_uogto_interop.py",
+    "missing_dependency_fails_explicitly": true,
+    "zero_network_calls_verified": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass",
+    "dummy_module_rejected": true
+  },
+  "limitations": [
+    "Default CLI execution uses synthetic interval payoff hulls stamped synthetic_demonstration=true and point_arpu_opex_claimed=false.",
+    "Correlated-equilibrium solver uses exact 2x2 vertex enumeration rather than native Clarabel runtime.",
+    "Live UOGTO/paignia parity requires installing pinned sibling packages via tests/verify_track19_paignia_uogto_interop.py."
+  ]
+}

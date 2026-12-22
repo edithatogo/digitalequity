@@ -2777,7 +2777,7 @@
       "id": "TRACK-19-PR-2",
       "track_id": "TRACK-19",
       "title": "paignia + UOGTO credal Nash and co-funding equilibrium",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-17-PR-1"
       ],
@@ -2788,8 +2788,8 @@
       "plan_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md",
       "spec_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-19-20261222/pr2-paignia-credal-cofunding.json",
+      "acceptance_note": "Completed 22 December 2026: offline Australia MBSP/UOMO co-investment and Commonwealth-State cost-shifting games with exact rational credal Nash enclosure, CE vertex solver matching paignia diagnostics, UOGTO JSON-LD annotations, and modelled_scenario/CARE/TRACK-11 guardrails."
     },
     {
       "id": "TRACK-19-PR-3",

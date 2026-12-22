@@ -1,6 +1,6 @@
 # TRACK-19 — Plan
 
-Status: **in_progress** (Slice 1 `TRACK-19-PR-1` completed; Slices 2–3 queued).
+Status: **in_progress** (Slices 1–2 `TRACK-19-PR-1`/`PR-2` completed; Slice 3 queued).
 
 ## Slice 1 — `TRACK-19-PR-1`: `innovate` UOMO Paradox Diffusion (Wave 3)
 - [x] Build reproducible Polars/Arrow scenario pipeline using `innovate` for
@@ -13,9 +13,9 @@ Status: **in_progress** (Slice 1 `TRACK-19-PR-1` completed; Slices 2–3 queued)
   `conductor/verification/track-19-20261222/pr1-innovate-uomo-paradox.json`).
 
 ## Slice 2 — `TRACK-19-PR-2`: `paignia` Credal Nash & Cost-Shifting (Wave 3)
-- [ ] Encode MBSP/UOMO subsidy/disclosure and Commonwealth–State cost-shifting
+- [x] Encode MBSP/UOMO subsidy/disclosure and Commonwealth–State cost-shifting
   games using `paignia-core` / `paignia-solve` (and `UOGTO` terms).
-- [ ] Compute credal Nash payoff hull bounds for interval-bounded carrier costs
+- [x] Compute credal Nash payoff hull bounds for interval-bounded carrier costs
   and Clarabel correlated-equilibrium co-funding candidates.
 
 ## Slice 3 — `TRACK-19-PR-3`: `kairos` + `populate` FNQ Disaster Twin (Wave 3)
