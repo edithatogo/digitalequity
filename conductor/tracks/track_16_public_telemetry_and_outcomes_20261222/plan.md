@@ -1,6 +1,6 @@
 # TRACK-16 — Plan
 
-Status: **in_progress** (Wave 1: `TRACK-16-PR-1` completed; Wave 2: `TRACK-16-PR-2` completed).
+Status: **completed** (Wave 1: `TRACK-16-PR-1` completed; Wave 2: `TRACK-16-PR-2` and `TRACK-16-PR-3` completed).
 
 ## Slice 1 — `TRACK-16-PR-1`: Cyclone Jasper Public Telemetry (Wave 1)
 - [x] Add hash-locked offline ingestion helpers and synthetic tests for IODA,
@@ -19,10 +19,10 @@ Status: **in_progress** (Wave 1: `TRACK-16-PR-1` completed; Wave 2: `TRACK-16-PR
   Overture Maps Australia footprint comparison note.
 
 ## Slice 3 — `TRACK-16-PR-3`: Higher-Sensitivity Health & Equity Outcomes (Wave 2)
-- [ ] Ingest AIHW Regional Profiles of Mental Health (native SA3) and Services
+- [x] Ingest AIHW Regional Profiles of Mental Health (native SA3) and Services
   Australia monthly MBS video-vs-telephone item groups.
-- [ ] Ingest AIHW ABDS / Disease Expenditure / Atlas of Healthcare Variation
+- [x] Ingest AIHW ABDS / Disease Expenditure / Atlas of Healthcare Variation
   public reference tables (distinct from preference-based EQ-5D-5L utilities).
-- [ ] Ingest Productivity Commission Closing the Gap Target 17 public tables
+- [x] Ingest Productivity Commission Closing the Gap Target 17 public tables
   with structural CARE safeguards (`care_governance_receipt` hold for public
   community/strata promotion; zero external outreach).
