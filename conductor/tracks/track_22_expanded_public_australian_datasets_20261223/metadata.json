@@ -1,0 +1,37 @@
+{
+  "track_id": "track_22_expanded_public_australian_datasets_20261223",
+  "display_id": "TRACK-22",
+  "type": "data",
+  "status": "new",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23",
+  "description": "Ingest additional open public Australian datasets covering ACMA RRL/Radcomms spectrum snapshots, Ookla Open Data (non-commercial gated), ABS SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, Healthdirect NHSD, monthly MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED summaries.",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-16",
+    "TRACK-19"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "TRACK-23: Frontier econometric, spatial, and decision-analytic extensions"
+  ],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "Every dataset is publicly accessible, Australia-only, and ingested with zero external outreach (emails_sent = 0).",
+    "Non-commercial licensed data (Ookla CC BY-NC-SA 4.0) is quarantined behind the Platinum licence gate and never mixed into unrestricted outputs.",
+    "All sources carry documented licence, snapshot date, SHA-256 receipt, and native geography preservation (no silent SA1/ILOC/IARE flattening).",
+    "No restricted patient microdata, private carrier outage logs, or non-Australian datasets are admitted."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": []
+}

@@ -1,0 +1,38 @@
+{
+  "track_id": "track_21_rust_runtime_and_real_data_execution_20261223",
+  "display_id": "TRACK-21",
+  "type": "infrastructure",
+  "status": "new",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23",
+  "description": "Consolidate Python packaging (pyproject.toml + uv.lock), admit dhe::logging CLI flags and standards workflows via Track 15, execute real TRACK-16 public Australian archives through Bronze->Silver->Gold outside Git, and wire dhe::tabular (polars-core/polars-arrow) plus live PMTiles/DuckDB-Wasm.",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-15",
+    "TRACK-16",
+    "TRACK-18"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "TRACK-23: Frontier econometric, spatial, and decision-analytic extensions"
+  ],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "Python packaging consolidates all five requirements-*.txt files with hash-locked offline wheel installs and aligns Python toolchain versions across sibling repos.",
+    "Track 15 continuation-registry and hash-pin updates are reviewed explicitly before changing src/main.rs, tools/verify.py, or adding conductor-cycle.yml.",
+    "Real public AU archives remain stored outside Git with SHA-256 provenance receipts; TRACK-11 empirical holds (not_estimable) and CARE ILOC/IARE holds stay enforced.",
+    "dhe::tabular uses polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) and src/medallion.rs stays strictly 3-tier."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": []
+}

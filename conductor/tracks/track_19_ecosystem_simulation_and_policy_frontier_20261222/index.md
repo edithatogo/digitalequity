@@ -1,6 +1,6 @@
 # TRACK-19 — Ecosystem Simulation & UOMO Policy Frontier
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **completed** (all 3 slices verified 22 December 2026; public-data-first, Australia-only).
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

@@ -1,0 +1,44 @@
+# TRACK-20 — Plan
+
+Status: **new** (planned; non-destructive two-stage upstream cutover).
+
+No existing capability in `frontier/*.py` may be removed until its owning
+slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
+passing interop parity receipt verified).
+
+## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
+- [ ] **Stage A:** Confirm upstream PRs merged in `dapane` and `voiage`, pin
+  commit/tag SHAs, and record passing parity receipts comparing upstream outputs
+  against `frontier/dapane_adapter.py` and
+  `frontier/voiage_decision_analytics.py`.
+- [ ] **Stage B (gated on Stage A):** Rewire callers to consume `dapane` and
+  `voiage` directly; retire duplicated mirror logic while preserving thin AU
+  payer/SA3 config and zero standalone `mchs` dependency.
+
+## Slice 2 — `TRACK-20-PR-2`: `innovate`, `paignia` & `UOGTO` Upstream Cutover
+- [ ] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
+  `paignia-solve`/`paignia-io`, and `UOGTO`, pin SHAs, and record passing
+  parity receipts via `verify_track19_innovate_interop.py` and
+  `verify_track19_paignia_uogto_interop.py`.
+- [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
+  directly; retire duplicated mirror logic in
+  `frontier/uomo_paradox_diffusion.py` and
+  `frontier/paignia_credal_cofunding.py`.
+
+## Slice 3 — `TRACK-20-PR-3`: `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
+- [ ] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,
+  `mars-earth`, and `moderndid`, pin SHAs, and record passing parity receipts
+  against `frontier/kairos_populate_fnq_twin.py` and
+  `frontier/quasi_experimental_frontier.py`.
+- [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
+  directly; retire duplicated mirror logic while preserving `modelled_scenario`
+  tags and `TRACK-11` empirical holds.
+
+## Slice 4 — `TRACK-20-PR-4`: Shared Epistemic Publication & Governance Crate Extraction
+- [ ] **Stage A:** Confirm shared `edithatogo` epistemic publication and
+  governance crate/package published and pinned with passing parity receipts
+  for VSUP rendering, complementary suppression auditing, PMTiles v3 bounds
+  validation, and four-gate Platinum promotion checks.
+- [ ] **Stage B (gated on Stage A):** Consume the upstream crate and slim
+  `frontier/epistemic_figures.py` and `frontier/australian_atlas.py` to
+  AU-specific data bindings.

@@ -1,6 +1,6 @@
 # Roadmap and Public-Data Frontier — Australia
 
-Status date: **22 December 2026** (Australia/Brisbane).
+Status date: **23 December 2026** (Australia/Brisbane).
 Baseline revision: `51fdf87` (includes PRs #72–#99, #102).
 
 This roadmap reconciles completed and open work, records the Australia-only
@@ -147,6 +147,31 @@ contracts and sibling libraries, and preserve `TRACK-07`–`15` invariants.
    HonestDiD/partial-ID, `mars` digital-cliff knots), `TRACK-18-PR-2` (offline
    PMTiles/DuckDB-Wasm Atlas), and `TRACK-19-PR-1..3` (`innovate`, `paignia`,
    `kairos` + `populate`).
+
+All 11 frontier slices in `TRACK-16` through `TRACK-19` completed on
+22 December 2026 with verified receipts. The next phase executes in three
+additional waves (`TRACK-20`–`TRACK-23`):
+
+4. **Wave 4 (`TRACK-20` — Two-stage upstream cutover):** Move reusable logic
+   from `frontier/*.py` into owning sibling repos (`dapane`, `voiage`,
+   `innovate`, `paignia`, `UOGTO`, `kairos`, `populate`, `mars`, `moderndid`,
+   and a shared epistemic publication crate). **Non-destructive two-stage
+   rule:** current local capabilities **must only be removed after Stage A
+   confirms** the upstream PR is merged, its commit/tag SHA is pinned, and
+   interop parity receipts pass.
+5. **Wave 5 (`TRACK-21` & `TRACK-22` — Runtime maturity & expanded public AU
+   data):** Consolidate Python packaging (`pyproject.toml` + `uv.lock`), complete
+   Track 15 admission for `dhe::logging` CLI flags and `conductor-cycle.yml`,
+   execute real `TRACK-16` public AU archives outside Git, wire `dhe::tabular`
+   (`polars-core`/`polars-arrow`) and live PMTiles/DuckDB-Wasm, and ingest
+   expanded public AU datasets (ACMA RRL, licence-gated Ookla, SEIFA 2021
+   suite, ADII/GSS, NHWDS, NHSD, monthly MBS/PBS, SAIDI/SAIFI, DEA floods,
+   RFDS/QLD ED summaries).
+6. **Wave 6 (`TRACK-23` — Frontier methods):** `BYM2` spatial smoothing,
+   SII/RII/Kakwani/Oaxaca–Blinder equity decomposition, continuous-dose
+   staggered DiD with spatial spillovers and HonestDiD/Manski bounds, `N-k`
+   network percolation, and dynamic/minimax-regret VOI linking `paignia` credal
+   payoff hulls into `voiage` DCEA/VOI.
 
 ## 5. Deferred Roadmap Horizon
 

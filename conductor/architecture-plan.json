@@ -879,8 +879,8 @@
       "id": "TRACK-19",
       "conductor_track_id": "track_19_ecosystem_simulation_and_policy_frontier_20261222",
       "title": "Ecosystem simulation and UOMO policy frontier",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
       "plan_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md",
       "pr_ids": [
@@ -898,6 +898,102 @@
         "T05: household-level indoor/affordability care-seeking bridge"
       ],
       "scope_note": "Australia-only, modelled_scenario only. Wires innovate, paignia+UOGTO, and kairos+populate into dapane and voiage. Non-AU expansion deferred to conductor/roadmap.md."
+    },
+    {
+      "id": "TRACK-20",
+      "conductor_track_id": "track_20_upstream_ecosystem_cutover_20261223",
+      "title": "Upstream ecosystem cutover and non-destructive mirror retirement",
+      "status": "new",
+      "metadata_status": "new",
+      "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "pr_ids": [
+        "TRACK-20-PR-1",
+        "TRACK-20-PR-2",
+        "TRACK-20-PR-3",
+        "TRACK-20-PR-4"
+      ],
+      "source_ids": [],
+      "depends_on": [
+        "TRACK-17",
+        "TRACK-18",
+        "TRACK-19"
+      ],
+      "follow_on_ids": [
+        "TRACK-21: Rust-first runtime convergence and real public-data execution",
+        "TRACK-23: Frontier econometric, spatial, and decision-analytic extensions"
+      ],
+      "scope_note": "Australia-only, public-open-data-only. Strict two-stage cutover: Stage A (upstream PR merged, pinned SHA, passing parity receipt) must complete before Stage B retires any frontier/*.py mirror logic. No standalone mchs."
+    },
+    {
+      "id": "TRACK-21",
+      "conductor_track_id": "track_21_rust_runtime_and_real_data_execution_20261223",
+      "title": "Rust-first runtime convergence, packaging, and real public-data execution",
+      "status": "new",
+      "metadata_status": "new",
+      "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "pr_ids": [
+        "TRACK-21-PR-1",
+        "TRACK-21-PR-2",
+        "TRACK-21-PR-3"
+      ],
+      "source_ids": [],
+      "depends_on": [
+        "TRACK-15",
+        "TRACK-16",
+        "TRACK-18"
+      ],
+      "follow_on_ids": [
+        "TRACK-23: Frontier econometric, spatial, and decision-analytic extensions"
+      ],
+      "scope_note": "Australia-only, public-open-data-only. Keeps src/medallion.rs 3-tier; avoids polars-io/object_store quick-xml advisories; raw archives stay outside Git with SHA-256 receipts."
+    },
+    {
+      "id": "TRACK-22",
+      "conductor_track_id": "track_22_expanded_public_australian_datasets_20261223",
+      "title": "Expanded public Australian datasets (AU-only, zero outreach)",
+      "status": "new",
+      "metadata_status": "new",
+      "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "pr_ids": [
+        "TRACK-22-PR-1",
+        "TRACK-22-PR-2",
+        "TRACK-22-PR-3"
+      ],
+      "source_ids": [],
+      "depends_on": [
+        "TRACK-16",
+        "TRACK-19"
+      ],
+      "follow_on_ids": [
+        "TRACK-23: Frontier econometric, spatial, and decision-analytic extensions"
+      ],
+      "scope_note": "Australia-only, public-open-data-only, emails_sent = 0. Non-commercial Ookla CC BY-NC-SA 4.0 quarantined behind Platinum licence gate."
+    },
+    {
+      "id": "TRACK-23",
+      "conductor_track_id": "track_23_frontier_econometric_spatial_decision_methods_20261223",
+      "title": "Frontier econometric, spatial, and decision-analytic extensions",
+      "status": "new",
+      "metadata_status": "new",
+      "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "pr_ids": [
+        "TRACK-23-PR-1",
+        "TRACK-23-PR-2",
+        "TRACK-23-PR-3"
+      ],
+      "source_ids": [],
+      "depends_on": [
+        "TRACK-17",
+        "TRACK-19",
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "follow_on_ids": [],
+      "scope_note": "Australia-only, public-open-data-only. Preserves TRACK-11 empirical holds, CARE suppression guarantees, and dapane-only costing."
     }
   ],
   "pull_request_slices": [
@@ -2810,6 +2906,257 @@
       "inputs_outputs_reference": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
       "verification": "verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json",
       "acceptance_note": "Completed 22 December 2026: offline deterministic kairos + populate FNQ Cyclone Jasper disaster-cascade twin (pure-Python IPF population synthesis and DES/ABM cascade) streaming dapane-compatible usage events and voiage-compatible strategy matrices. All outputs modelled_scenario; TRACK-11 empirical holds preserved; standalone mchs deprecated; zero network I/O."
+    },
+    {
+      "id": "TRACK-20-PR-1",
+      "track_id": "TRACK-20",
+      "title": "Two-stage dapane & voiage upstream cutover",
+      "status": "new",
+      "depends_on": [
+        "TRACK-17-PR-1",
+        "TRACK-17-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-17"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in dapane (no standalone mchs) and voiage before Stage B retires frontier/dapane_adapter.py or frontier/voiage_decision_analytics.py mirrors."
+    },
+    {
+      "id": "TRACK-20-PR-2",
+      "track_id": "TRACK-20",
+      "title": "Two-stage innovate, paignia & UOGTO upstream cutover",
+      "status": "new",
+      "depends_on": [
+        "TRACK-19-PR-1",
+        "TRACK-19-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-19"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing interop parity receipts in innovate-core, paignia-solve/paignia-io, and UOGTO before Stage B retires frontier/uomo_paradox_diffusion.py or frontier/paignia_credal_cofunding.py mirrors."
+    },
+    {
+      "id": "TRACK-20-PR-3",
+      "track_id": "TRACK-20",
+      "title": "Two-stage kairos, populate, mars & moderndid upstream cutover",
+      "status": "new",
+      "depends_on": [
+        "TRACK-17-PR-3",
+        "TRACK-19-PR-3"
+      ],
+      "track_dependencies": [
+        "TRACK-17",
+        "TRACK-19"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in kairos, populate, mars-earth, and moderndid before Stage B retires frontier/kairos_populate_fnq_twin.py or frontier/quasi_experimental_frontier.py mirrors."
+    },
+    {
+      "id": "TRACK-20-PR-4",
+      "track_id": "TRACK-20",
+      "title": "Two-stage shared epistemic publication & governance crate extraction",
+      "status": "new",
+      "depends_on": [
+        "TRACK-18-PR-1",
+        "TRACK-18-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-18"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
+      "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Stage A must confirm the shared edithatogo epistemic publication/governance crate is published, pinned, and parity-verified before Stage B slims frontier/epistemic_figures.py and frontier/australian_atlas.py."
+    },
+    {
+      "id": "TRACK-21-PR-1",
+      "track_id": "TRACK-21",
+      "title": "Unified pyproject.toml + uv.lock and Track 15 hash-pin admission",
+      "status": "new",
+      "depends_on": [
+        "TRACK-15-PR-4"
+      ],
+      "track_dependencies": [
+        "TRACK-15"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Consolidate five requirements-*.txt files with hash-locked offline wheel installs and align Python toolchain; admit dhe::logging CLI flags, conductor-cycle.yml, and test_frontier_roadmap.py via reviewed Track 15 update."
+    },
+    {
+      "id": "TRACK-21-PR-2",
+      "track_id": "TRACK-21",
+      "title": "Real TRACK-16 public AU Bronze->Silver->Gold archive execution",
+      "status": "new",
+      "depends_on": [
+        "TRACK-16-PR-1",
+        "TRACK-16-PR-2",
+        "TRACK-16-PR-3"
+      ],
+      "track_dependencies": [
+        "TRACK-16"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Execute real public AU archives outside Git with SHA-256 receipts, preserving TRACK-11 empirical holds (not_estimable) and CARE ILOC/IARE promotion holds."
+    },
+    {
+      "id": "TRACK-21-PR-3",
+      "track_id": "TRACK-21",
+      "title": "Rust-first dhe::tabular pipeline and live PMTiles/DuckDB-Wasm Atlas",
+      "status": "new",
+      "depends_on": [
+        "TRACK-18-PR-2",
+        "TRACK-21-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-18"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
+      "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Wire polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) into Silver->Gold transforms and enable real PMTiles/DuckDB-Wasm offline queries; src/medallion.rs stays 3-tier."
+    },
+    {
+      "id": "TRACK-22-PR-1",
+      "track_id": "TRACK-22",
+      "title": "ACMA RRL/Radcomms snapshots and Ookla Open Data (non-commercial gated)",
+      "status": "new",
+      "depends_on": [
+        "TRACK-16-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-16"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Public AU spectrum and 3G decommissioning snapshots plus Ookla CC BY-NC-SA 4.0 tiles quarantined behind the Platinum non-commercial licence gate; emails_sent = 0."
+    },
+    {
+      "id": "TRACK-22-PR-2",
+      "track_id": "TRACK-22",
+      "title": "ABS SEIFA 2021 suite, ADII/GSS, NHWDS, NHSD and monthly MBS/PBS",
+      "status": "new",
+      "depends_on": [
+        "TRACK-16-PR-3"
+      ],
+      "track_dependencies": [
+        "TRACK-16"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Public AU socioeconomic, digital-ability, workforce, facility, and telehealth time-series tables preserving native geography and suppression rules."
+    },
+    {
+      "id": "TRACK-22-PR-3",
+      "track_id": "TRACK-22",
+      "title": "AER/Ergon/Powerlink SAIDI/SAIFI, DEA floods and RFDS/QLD ED summaries",
+      "status": "new",
+      "depends_on": [
+        "TRACK-16-PR-1",
+        "TRACK-19-PR-3"
+      ],
+      "track_dependencies": [
+        "TRACK-16",
+        "TRACK-19"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_22_expanded_public_australian_datasets_20261223/plan.md",
+      "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Public energy reliability, satellite flood extent, and ED/retrieval summaries grounding Cyclone Jasper twin calibration; emails_sent = 0."
+    },
+    {
+      "id": "TRACK-23-PR-1",
+      "track_id": "TRACK-23",
+      "title": "BYM2 spatial smoothing and SII/RII/Kakwani/Oaxaca-Blinder decomposition",
+      "status": "new",
+      "depends_on": [
+        "TRACK-21-PR-2",
+        "TRACK-22-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-21",
+        "TRACK-22"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "SA1->SA2->SA3->PHN hierarchical Bayes smoothing preserving complementary suppression without reconstruction, plus UOMO Paradox equity decompositions."
+    },
+    {
+      "id": "TRACK-23-PR-2",
+      "track_id": "TRACK-23",
+      "title": "Continuous-dose and staggered DiD with spatial spillovers and HonestDiD/Manski",
+      "status": "new",
+      "depends_on": [
+        "TRACK-17-PR-3",
+        "TRACK-22-PR-1",
+        "TRACK-22-PR-2"
+      ],
+      "track_dependencies": [
+        "TRACK-17",
+        "TRACK-22"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Oct 2024 3G shutdown RRL exposure analysis with spillover controls and Manski partial-ID bounds, strictly gated by TRACK-11 identification holds."
+    },
+    {
+      "id": "TRACK-23-PR-3",
+      "track_id": "TRACK-23",
+      "title": "N-k network percolation and dynamic/minimax-regret VOI",
+      "status": "new",
+      "depends_on": [
+        "TRACK-19-PR-2",
+        "TRACK-22-PR-3"
+      ],
+      "track_dependencies": [
+        "TRACK-19",
+        "TRACK-22"
+      ],
+      "source_ids": [],
+      "plan_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md",
+      "spec_path": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "inputs_outputs_reference": "tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/spec.md",
+      "verification": null,
+      "acceptance_note": "Cascading power/backhaul/MNHP-battery/road reliability plus multi-period EVSI and minimax-regret RDM linking paignia credal payoff hulls into voiage DCEA/VOI."
     }
   ],
   "repository": "edithatogo/digitalequity",

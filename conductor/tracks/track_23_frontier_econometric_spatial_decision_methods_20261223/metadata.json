@@ -1,0 +1,37 @@
+{
+  "track_id": "track_23_frontier_econometric_spatial_decision_methods_20261223",
+  "display_id": "TRACK-23",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23",
+  "description": "Add BYM2 spatial hierarchical Bayes smoothing and equity decompositions (SII/RII, Kakwani, Oaxaca-Blinder/Kitagawa), continuous-dose staggered DiD with spatial spillovers and HonestDiD/Manski bounds, and N-k network percolation plus dynamic/minimax-regret VOI linking paignia to voiage.",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-17",
+    "TRACK-19",
+    "TRACK-21",
+    "TRACK-22"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "BYM2 small-area smoothing preserves complementary suppression without reconstructing suppressed counts.",
+    "Continuous-dose and staggered DiD outputs remain gated by TRACK-11 identification holds and report HonestDiD / Manski partial-ID bounds whenever point identification fails.",
+    "Network percolation and dynamic/robust VOI outputs carry explicit modelled_scenario epistemic tags and deterministic seeds.",
+    "All analyses remain Australia-only, public-data-only, and route costing strictly through dapane (no standalone mchs)."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": []
+}
