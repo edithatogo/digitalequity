@@ -123,7 +123,10 @@ mod tests {
 
         let df = DataFrame::new_infer_height(vec![
             Column::new("sa3_code".into(), ["31501", "31502", "31503"]),
-            Column::new("rate_per_100k".into(), [Some(42.5_f64), None, Some(18.0_f64)]),
+            Column::new(
+                "rate_per_100k".into(),
+                [Some(42.5_f64), None, Some(18.0_f64)],
+            ),
             Column::new(
                 "suppression_status".into(),
                 [Some("observed"), Some("suppressed"), Some("observed")],
