@@ -2,7 +2,7 @@
   "track_id": "track_16_public_telemetry_and_outcomes_20261222",
   "display_id": "TRACK-16",
   "type": "feature",
-  "status": "in_progress",
+  "status": "completed",
   "created_at": "2026-12-22",
   "updated_at": "2026-12-22",
   "description": "Public Australian outage/power telemetry, broadband/UOMO context, compounding barriers, and higher-sensitivity health outcomes",
@@ -35,10 +35,9 @@
   "active_slices": [],
   "completed_slices": [
     "TRACK-16-PR-1",
-    "TRACK-16-PR-2"
+    "TRACK-16-PR-2",
+    "TRACK-16-PR-3"
   ],
   "blocked_slices": [],
-  "remaining_work": [
-    "TRACK-16-PR-3: AIHW Regional Profiles of Mental Health (SA3), Services Australia monthly MBS video-vs-phone telehealth item groups, AIHW ABDS/Disease Expenditure/Atlas of Healthcare Variation, and Productivity Commission Closing the Gap Target 17 with structural CARE safeguards."
-  ]
+  "remaining_work": []
 }

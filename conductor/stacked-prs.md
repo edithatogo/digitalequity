@@ -208,7 +208,7 @@ Australia-only, public-data-only, and start with `status: new`. Standalone
 | --- | --- | --- | --- |
 | TRACK-16-PR-1 | Cyclone Jasper public telemetry (IODA, Cloudflare Radar, VIIRS, BoM) | TRACK-12-PR-1 | completed; [receipt](./verification/track-16-20261222/pr1-jasper-telemetry.json) |
 | TRACK-16-PR-2 | ACCC MBA, NBN SIP, ACMA UOMO, ABS barriers, Overture AU | TRACK-07-PR-2 | completed; [receipt](./verification/track-16-20261222/pr2-broadband-uomo-barriers.json) |
-| TRACK-16-PR-3 | AIHW SA3 mental health, MBS video/phone, ABDS, Target 17 (CARE) | TRACK-09-PR-2 | new; [plan](./tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md) |
+| TRACK-16-PR-3 | AIHW SA3 mental health, MBS video/phone, ABDS, Target 17 (CARE) | TRACK-09-PR-2 | completed; [receipt](./verification/track-16-20261222/pr3-health-equity-outcomes.json) |
 | TRACK-17-PR-1 | `dapane` adapter (replacing fictional costing / deprecated `mchs`) + `TRACK-11-PR-2a` | TRACK-11-PR-1 | completed; [receipt](./verification/track-17-20261222/pr1-dapane-and-pr2a.json) |
 | TRACK-17-PR-2 | `voiage` Blocker-Bounty EVPI/EVPPI/ENBS, VOP, VOH, DCEA | TRACK-17-PR-1 | completed; [receipt](./verification/track-17-20261222/pr2-voiage-decision-analytics.json) |
 | TRACK-17-PR-3 | Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID, `mars` | TRACK-16-PR-3, TRACK-17-PR-1 | new; [plan](./tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md) |
