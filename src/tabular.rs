@@ -85,6 +85,7 @@ pub fn inspect_ipc(path: &Path) -> Result<TableSummary, TabularError> {
     let sha256 = sha256_file(path).map_err(|e| TabularError::Provenance(e.to_string()))?;
     let mut file = std::fs::File::open(path)?;
     let metadata = ipc_read::read_file_metadata(&mut file)?;
+    let schema = metadata.schema.clone();
     let reader = ipc_read::FileReader::new(file, metadata, None, None);
     let mut frames = Vec::new();
     for maybe_chunk in reader {
@@ -92,17 +93,30 @@ pub fn inspect_ipc(path: &Path) -> Result<TableSummary, TabularError> {
         let df = DataFrame::from(chunk);
         frames.push(df);
     }
-    let df = if frames.is_empty() {
-        DataFrame::empty()
+    let summary = if frames.is_empty() {
+        let columns = schema
+            .iter_values()
+            .map(|field| ColumnSummary {
+                name: field.name.to_string(),
+                dtype: DataType::from_arrow_field(field).to_string(),
+                null_count: 0,
+            })
+            .collect::<Vec<_>>();
+        TableSummary {
+            format: "ipc".to_owned(),
+            sha256,
+            row_count: 0,
+            column_count: columns.len(),
+            columns,
+        }
     } else {
         let mut iter = frames.into_iter();
         let mut acc = iter.next().unwrap();
         for next in iter {
             acc.vstack_mut(&next)?;
         }
-        acc
+        summarize_dataframe(&acc, "ipc", sha256)
     };
-    let summary = summarize_dataframe(&df, "ipc", sha256);
     tracing::info!(
         format = "ipc",
         rows = summary.row_count,
@@ -142,5 +156,25 @@ mod tests {
         assert_eq!(summary.row_count, 3);
         assert_eq!(summary.column_count, 3);
         assert_eq!(summary.columns[1].null_count, 1);
+    }
+
+    #[test]
+    fn schema_only_ipc_preserves_columns() {
+        let dir = tempfile::tempdir().unwrap();
+        let ipc_path = dir.path().join("empty_sa3.arrow");
+        let df = DataFrame::new_infer_height(vec![
+            Column::new("sa3_code".into(), Vec::<&str>::new()),
+            Column::new("rate_per_100k".into(), Vec::<Option<f64>>::new()),
+        ])
+        .unwrap();
+
+        let ipc_hash = write_ipc(&df, &ipc_path).unwrap();
+        let summary = inspect_ipc(&ipc_path).unwrap();
+        assert_eq!(summary.sha256, ipc_hash);
+        assert_eq!(summary.row_count, 0);
+        assert_eq!(summary.column_count, 2);
+        assert_eq!(summary.columns[0].name, "sa3_code");
+        assert_eq!(summary.columns[1].name, "rate_per_100k");
+        assert_eq!(summary.columns[1].null_count, 0);
     }
 }
