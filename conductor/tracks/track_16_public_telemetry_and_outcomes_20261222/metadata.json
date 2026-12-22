@@ -34,11 +34,11 @@
   ],
   "active_slices": [],
   "completed_slices": [
-    "TRACK-16-PR-1"
+    "TRACK-16-PR-1",
+    "TRACK-16-PR-2"
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "TRACK-16-PR-2: ACCC Measuring Broadband Australia archive, NBN SIP/footprints, ACMA UOMO/2 GHz MSS public records, ABS Census compounding barriers (VEHD, ASSNP, ENGP, STRD), and Overture Maps Australia building footprints.",
     "TRACK-16-PR-3: AIHW Regional Profiles of Mental Health (SA3), Services Australia monthly MBS video-vs-phone telehealth item groups, AIHW ABDS/Disease Expenditure/Atlas of Healthcare Variation, and Productivity Commission Closing the Gap Target 17 with structural CARE safeguards."
   ]
 }
