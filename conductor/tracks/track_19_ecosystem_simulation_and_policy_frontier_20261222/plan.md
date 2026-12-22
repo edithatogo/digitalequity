@@ -1,13 +1,16 @@
 # TRACK-19 — Plan
 
-Status: **new** (awaiting Wave 3 start).
+Status: **in_progress** (Slice 1 `TRACK-19-PR-1` completed; Slices 2–3 queued).
 
 ## Slice 1 — `TRACK-19-PR-1`: `innovate` UOMO Paradox Diffusion (Wave 3)
-- [ ] Build reproducible Polars/Arrow scenario pipeline using `innovate` for
+- [x] Build reproducible Polars/Arrow scenario pipeline using `innovate` for
   Australia's 3G → 4G/5G → NBN/LEO → UOMO D2D transition and telehealth
-  complementarity.
-- [ ] Attach `split_conformal` intervals and `modelled_scenario` epistemic
-  tags; verify deterministic replay.
+  complementarity (`frontier/uomo_paradox_diffusion.py`,
+  `docs/track-19-uomo-paradox.md`,
+  `tests/verify_track19_innovate_interop.py`).
+- [x] Attach `split_conformal` intervals and `modelled_scenario` epistemic
+  tags; verify deterministic replay (`tests/test_track19_uomo_paradox.py`,
+  `conductor/verification/track-19-20261222/pr1-innovate-uomo-paradox.json`).
 
 ## Slice 2 — `TRACK-19-PR-2`: `paignia` Credal Nash & Cost-Shifting (Wave 3)
 - [ ] Encode MBSP/UOMO subsidy/disclosure and Commonwealth–State cost-shifting

@@ -116,7 +116,7 @@ fourth Rust tier in `src/medallion.rs` yet).
   [index](./tracks/track_18_visualisation_and_atlas_20261222/index.md).
   Five provenance-stamped static figures and a zero-server offline PMTiles /
   DuckDB-Wasm Atlas with the four-gate Platinum readiness checklist.
-- [ ] **TRACK-19 — Ecosystem simulation and UOMO policy frontier** —
+- [~] **TRACK-19 — Ecosystem simulation and UOMO policy frontier** —
   [index](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/index.md).
   `innovate` (UOMO Paradox), `paignia` + `UOGTO` (credal Nash / correlated
   equilibrium), and `kairos` + `populate` (Cyclone Jasper twin streaming into
