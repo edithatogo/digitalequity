@@ -11,11 +11,13 @@ outcomes and earlier descriptive analyses have already been inspected. All nine
 causal requirements remain missing or insufficient. No cohort, causal effect,
 standard error, confidence interval or economic benefit is supplied.
 
-The companion [conditional protocol](../conductor/protocols/track-11-conditional-sap-20261220.json)
+The companion
+[conditional protocol](../conductor/protocols/track-11-conditional-sap-20261220.json)
 retains machine-readable decisions. The existing
 [readiness contract](../tools/source_readiness.py),
 [Track 06 contracts](../contracts/track-06/0.1.0/README.md) and
-[qualified estimator bridge](../tools/outcomes_estimator.py) remain authoritative.
+[qualified estimator bridge](../tools/outcomes_estimator.py) remain
+authoritative.
 A passing checklist permits independent scientific review; it does not identify
 an effect. A separate reviewing agent checked this preparatory plan against the
 accepted source receipts and production implementation. That technical review
@@ -36,7 +38,8 @@ telehealth use, population coverage or a particular technology unless those
 exposures are separately identified.
 
 The historical HPF50 count series is a calendar candidate. If subsequently
-admitted as the primary outcome, its unit is published PPH separations per native
+admitted as the primary outcome, its unit is published PPH separations per
+native
 SA3-year. It is neither a patient-level risk nor a count of distinct patients.
 Count effects cannot be divided by an unrelated population, multiplied by
 national average costs, or converted directly to QALYs.
@@ -48,25 +51,62 @@ exploratory analysis, not a replacement primary specification.
 
 ## 2. Current evidence and nine causal requirements
 
-The [historical feasibility receipt](../conductor/verification/track-11-20261219/feasibility.json)
-and [source interpretation](../conductor/verification/track-11-20261219/README.md)
+The
+[historical feasibility receipt](../conductor/verification/track-11-20261219/feasibility.json)
+and
+[source interpretation](../conductor/verification/track-11-20261219/README.md)
 support bounded calendar and source comparisons. The
 [commissioning sensitivity](../conductor/verification/track-08-20261219/commissioning/verification.json)
 preserves competing asset attribution.
 
-| Requirement | Current state | Required evidence before admission |
-| --- | --- | --- |
-| Operational timing | Insufficient | Asset, operator, technology and service identity; verified first-service or commissioning interval; continued operation and reversal history. |
-| Comparison support | Missing | Complete, source-backed service histories for the same study window and scope; absence from a funding list is insufficient. |
-| Independent clusters | Missing | An assignment and interference map of genuinely independent native outcome units; repeated years or towers cannot multiply units. |
-| Pre-intervention outcomes | Insufficient | Accepted cohorts aligned to at least three clean native pre-periods and two post-periods, including the onset period. |
-| Outcome comparability | Insufficient | One admitted definition, measure, subgroup, native geography and edition, or a separately qualified measurement bridge. |
-| Positivity | Missing | Treated and eligible comparison histories with defensible common support and no structural assignment separation. |
-| Spillovers and reversals | Missing | Service footprints, neighbouring exposure and withdrawal/restoration histories, with a reviewed interference rule. |
-| Reviewed estimand | Missing | Scientific review of the identified target population, intervention, comparator, outcome, weighting and interpretation. |
-| Reviewed design | Missing | Scientific review of assignment, assumptions, support, source admission and the exact frozen design passed to the native producer. |
+- **Requirement:** Operational timing
+  - **Current state:** Insufficient
+  - **Required evidence before admission:** Asset, operator, technology and
+    service identity; verified first-service or commissioning interval;
+    continued operation and reversal history.
+- **Requirement:** Comparison support
+  - **Current state:** Missing
+  - **Required evidence before admission:** Complete, source-backed service
+    histories for the same study window and scope; absence from a funding list
+    is insufficient.
+- **Requirement:** Independent clusters
+  - **Current state:** Missing
+  - **Required evidence before admission:** An assignment and interference map
+    of genuinely independent native outcome units; repeated years or towers
+    cannot multiply units.
+- **Requirement:** Pre-intervention outcomes
+  - **Current state:** Insufficient
+  - **Required evidence before admission:** Accepted cohorts aligned to at least
+    three clean native pre-periods and two post-periods, including the onset
+    period.
+- **Requirement:** Outcome comparability
+  - **Current state:** Insufficient
+  - **Required evidence before admission:** One admitted definition, measure,
+    subgroup, native geography and edition, or a separately qualified
+    measurement bridge.
+- **Requirement:** Positivity
+  - **Current state:** Missing
+  - **Required evidence before admission:** Treated and eligible comparison
+    histories with defensible common support and no structural assignment
+    separation.
+- **Requirement:** Spillovers and reversals
+  - **Current state:** Missing
+  - **Required evidence before admission:** Service footprints, neighbouring
+    exposure and withdrawal/restoration histories, with a reviewed interference
+    rule.
+- **Requirement:** Reviewed estimand
+  - **Current state:** Missing
+  - **Required evidence before admission:** Scientific review of the identified
+    target population, intervention, comparator, outcome, weighting and
+    interpretation.
+- **Requirement:** Reviewed design
+  - **Current state:** Missing
+  - **Required evidence before admission:** Scientific review of assignment,
+    assumptions, support, source admission and the exact frozen design passed to
+    the native producer.
 
-Accepted bounded receipts can satisfy their own evidential questions immediately.
+Accepted bounded receipts can satisfy their own evidential questions
+immediately.
 There is no requirement that every task in Tracks 07, 08, 09, 12 or 13 finish
 first. Conversely, completion of an upstream source check cannot confer a
 different scientific property.
@@ -132,7 +172,8 @@ eligible as a separately prespecified sensitivity only when their entire
 relevant untreated and anticipation histories are verified. Do not switch
 comparison rules because one produces significance or clears an empty cell.
 
-Current [public panel admission](outcomes-sources.md#exposure-panel-and-interpretation)
+Current
+[public panel admission](outcomes-sources.md#exposure-panel-and-interpretation)
 does not yet qualify a complete empirical treatment/control inventory. The
 existing complete-inventory producer has synthetic qualification only. Public
 inventory evidence and its native producer require independent qualification;
@@ -272,7 +313,8 @@ An admitted estimate must retain outcome units, geography, effect horizon,
 population weighting, uncertainty and source identity. It can enter an economic
 model only when the decision problem and resource or utility mapping are
 compatible. An area-level standardised rate is not a count of avoidable local
-admissions, and a PPH separation does not have an assumed QALY value. A reduction
+admissions, and a PPH separation does not have an assumed QALY value. A
+reduction
 in PPH separations is not automatically a health gain: changed access and
 ascertainment can also alter utilisation.
 

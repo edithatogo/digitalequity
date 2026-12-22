@@ -30,7 +30,8 @@ The existing 17 regional matches and 12 one-sided operational upper bounds are
 unchanged. Zero first-service intervals, additional treated histories or
 untreated comparisons are admitted. The
 [unsent requests](./track-08-information-requests.md) now ask for the missing
-crosswalks, corrections and rights rather than another copy of the acquired file.
+crosswalks, corrections and rights rather than another copy of the acquired
+file.
 
 PR #74 was received at `b9948ed6a791588675c418e4de89a2c0c73df60f`.
 All four final-head pull-request workflows and four receiving push workflows
@@ -41,21 +42,52 @@ acceptance remains open.
 
 ## Evidence follow-through — 20 December 2026
 
-The [current review](../conductor/verification/track-08-20261220/evidence-followthrough/README.md)
+The
+[current review](../conductor/verification/track-08-20261220/evidence-followthrough/README.md)
 retains **13 unresolved serving-asset identities, five timing conflicts, zero
 admitted first-service intervals and zero eligible untreated comparisons**.
 Independent review found no blocking defect in that conservative interpretation.
 The specific requests below are prepared in
 [the unsent request register](./track-08-information-requests.md).
 
-| Gate | New evidence or completed work | Exact outstanding input |
-| --- | --- | --- |
-| Historical identity | All 13 cases reviewed; Whyanbeel and Musgrave proposal/parcel/RFNSA conflicts preserved | FNQROC KMZ and table-to-feature crosswalk; authorised label corrections; dated as-built operator/technology identity |
-| First public service | All five timing conflicts independently reviewed; Wonga's separate pre-existing structure retained as a competing explanation | Asset-specific public-service records for Injinoo, Lake Barrine, Wonga Beach, Weipa and Ayton, with footprint and timezone/precision |
-| Further programmes | October 2026 RCP mobile/fixed/satellite leads and the Sky Muster programme milestone reviewed | Retained permitted originals, resource-specific rights and native spatial/temporal qualification; no inferred local exposure from completion or national milestones |
-| Provider quality | Vodafone seven-row defects reproduced; Optus remains 5/318; current raw NBN HTML/CSV agree on 44 unique references | Vodafone zones/chronology; complete Optus export; NBN's two duration discrepancies, invalid publication year and eight ambiguous representations; obtainable Vocus export |
-| Rights and observation coverage | Research copy, analytical use and publication remain separate; thresholded current registers distinguished from Jasper 2023 | Provider permission, historical observation windows, service/asset links, geographic scope and independently supported intended release |
-| Receiving verification | Identity/timing/programme peer reviews completed; minor findings incorporated; recovered candidate suites pass 62, nine and 50 tests | Hosted checks must be received; the full-history registry replay passes, and independent provider outputs are retained separately from the original lost outputs |
+- **Gate:** Historical identity
+  - **New evidence or completed work:** All 13 cases reviewed; Whyanbeel and
+    Musgrave proposal/parcel/RFNSA conflicts preserved
+  - **Exact outstanding input:** FNQROC KMZ and table-to-feature crosswalk;
+    authorised label corrections; dated as-built operator/technology identity
+- **Gate:** First public service
+  - **New evidence or completed work:** All five timing conflicts independently
+    reviewed; Wonga's separate pre-existing structure retained as a competing
+    explanation
+  - **Exact outstanding input:** Asset-specific public-service records for
+    Injinoo, Lake Barrine, Wonga Beach, Weipa and Ayton, with footprint and
+    timezone/precision
+- **Gate:** Further programmes
+  - **New evidence or completed work:** October 2026 RCP mobile/fixed/satellite
+    leads and the Sky Muster programme milestone reviewed
+  - **Exact outstanding input:** Retained permitted originals, resource-specific
+    rights and native spatial/temporal qualification; no inferred local exposure
+    from completion or national milestones
+- **Gate:** Provider quality
+  - **New evidence or completed work:** Vodafone seven-row defects reproduced;
+    Optus remains 5/318; current raw NBN HTML/CSV agree on 44 unique references
+  - **Exact outstanding input:** Vodafone zones/chronology; complete Optus
+    export; NBN's two duration discrepancies, invalid publication year and eight
+    ambiguous representations; obtainable Vocus export
+- **Gate:** Rights and observation coverage
+  - **New evidence or completed work:** Research copy, analytical use and
+    publication remain separate; thresholded current registers distinguished
+    from Jasper 2023
+  - **Exact outstanding input:** Provider permission, historical observation
+    windows, service/asset links, geographic scope and independently supported
+    intended release
+- **Gate:** Receiving verification
+  - **New evidence or completed work:** Identity/timing/programme peer reviews
+    completed; minor findings incorporated; recovered candidate suites pass 62,
+    nine and 50 tests
+  - **Exact outstanding input:** Hosted checks must be received; the
+    full-history registry replay passes, and independent provider outputs are
+    retained separately from the original lost outputs
 
 The earlier 43-record NBN assessment below is a historical capture. The current
 44-record refresh does not overwrite it or prove completeness. Neither a
@@ -69,10 +101,13 @@ shared registry and receiving ownership; the track remains open.
 
 ## Historical acceptance register — 18 December 2026
 
-**18 December 2026 — keep the track active.** The timing and outage qualification
-contracts are implemented and reviewed. The [plan](../conductor/tracks/track_08_intervention_history_20261218/plan.md)
+**18 December 2026 — keep the track active.** The timing and outage
+qualification
+contracts are implemented and reviewed. The
+[plan](../conductor/tracks/track_08_intervention_history_20261218/plan.md)
 still has unmet source and scientific requirements. The original specification
-is retained; code execution and refusal tests do not complete those requirements.
+is retained; code execution and refusal tests do not complete those
+requirements.
 
 ## Gates and concrete next inputs
 
@@ -114,7 +149,8 @@ is retained; code execution and refusal tests do not complete those requirements
 
 ## Investigated timing alternatives
 
-The [Telstra article](https://www.telstra.com.au/exchange/350-sites-on-air--and-more-to-come)
+The
+[Telstra article](https://www.telstra.com.au/exchange/350-sites-on-air--and-more-to-come)
 provides an Irvinebank candidate within 1 February–13 March 2018. Its original
 HTML and [terms](https://www.telstra.com.au/terms-of-use) are retained, but the
 intended analytical permission remains unreviewed. A separately reviewed FNQROC
@@ -131,13 +167,34 @@ remain unsuitable substitutes for first-service evidence.
 
 ## Investigated outage alternatives
 
-| Source | Observed result | Disposition |
-| --- | --- | --- |
-| [Vodafone](https://www.vodafone.com.au/network/status/outage-register) | Complete seven-record CSV bodies retained; all clocks unzoned, four duration discrepancies and one publication-before-outage; second response cached | Implemented offline qualifier; zero admitted records |
-| [Optus](https://www.optus.com.au/living-network/service-status/national-outage-register) | Five rendered cards of 318; a full export and resource-specific reuse permission were not established | Original bounded preview retained |
-| [Vocus](https://www.vocus.com.au/help-and-support/historical-outage-register) | Native zone labels visible, but the observed direct CSV request returned HTTP 403 and reusable terms were not established | Discovery lead only |
-| [Aussie Broadband export](https://abb.widen.net/content/rxaatsfryq/original/aussie-broadband-public-outage-register.csv) | One captured row, incomplete native context and unresolved analytical permission | No admitted source |
-| [NBN register](https://www.nbnco.com.au/utility/major-significant-local-outages-register) | Downloadable 43-row CSV; ten rows fail narrow duration/date checks and applicable terms do not establish intended analysis permission | Source assessment retained; no additional provider framework added |
+- **Source:**
+  [Vodafone](https://www.vodafone.com.au/network/status/outage-register)
+  - **Observed result:** Complete seven-record CSV bodies retained; all clocks
+    unzoned, four duration discrepancies and one publication-before-outage;
+    second response cached
+  - **Disposition:** Implemented offline qualifier; zero admitted records
+- **Source:**
+  [Optus](https://www.optus.com.au/living-network/service-status/national-outage-register)
+  - **Observed result:** Five rendered cards of 318; a full export and
+    resource-specific reuse permission were not established
+  - **Disposition:** Original bounded preview retained
+- **Source:**
+  [Vocus](https://www.vocus.com.au/help-and-support/historical-outage-register)
+  - **Observed result:** Native zone labels visible, but the observed direct CSV
+    request returned HTTP 403 and reusable terms were not established
+  - **Disposition:** Discovery lead only
+- **Source:**
+  [Aussie Broadband export](https://abb.widen.net/content/rxaatsfryq/original/aussie-broadband-public-outage-register.csv)
+  - **Observed result:** One captured row, incomplete native context and
+    unresolved analytical permission
+  - **Disposition:** No admitted source
+- **Source:**
+  [NBN register](https://www.nbnco.com.au/utility/major-significant-local-outages-register)
+  - **Observed result:** Downloadable 43-row CSV; ten rows fail narrow
+    duration/date checks and applicable terms do not establish intended analysis
+    permission
+  - **Disposition:** Source assessment retained; no additional provider
+    framework added
 
 These alternatives do not supply the missing independent event-to-asset links
 or observation denominator. A longer export alone would not establish empirical
@@ -160,6 +217,7 @@ source before a revised export can be qualified:
 5. Identify available asset/network links and observation coverage that could
    support the defined validation scope.
 
-No request has been sent. This document records the concrete unresolved evidence;
+No request has been sent. This document records the concrete unresolved
+evidence;
 it does not assume that user approval can create a provider's data or rights.
 All original source bytes and row-level derivatives remain outside Git and CI.

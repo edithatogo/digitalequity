@@ -11,12 +11,14 @@ Prerequisites: TRACK-03, TRACK-04, TRACK-07, TRACK-08, TRACK-09.
 Admit additional openly reusable flood/hazard products with extent, CRS,
 temporal coverage, nodata and source uncertainty.
 
-- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Define/check source, method and failure invariants with meaningful
+      fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
 - [x] Execute positive and negative acceptance checks; retain commands,
   input/code hashes and real-source limits.
 - [x] Extend event and baseline support beyond the single-scene check.
-- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Independently review, apply verified fixes and reconcile
+      registry/receipts.
 
 ### Current acceptance — 18 December 2026
 
@@ -63,7 +65,8 @@ geographic proximity.
 - [x] Match the closed stretch to the controlled reopening at corridor scale.
   Keep service observations and electricity counts at their published units.
 - [x] Replay the locked inputs on macOS and Linux. Retain methods and
-  source fingerprints in the [road check](../../verification/track-12-20261219/road-window/verification.json).
+  source fingerprints in the
+  [road check](../../verification/track-12-20261219/road-window/verification.json).
 - [x] Review the clock claims against the source dates and the two PDF
   readers. Preserve the earlier failed checks and limits below.
 - [!] Verify geolocated segments and incident coverage, first access,
@@ -132,9 +135,11 @@ retrieval returned 403.
 ### Integration review on 19 December 2026
 
 - [x] Preserve the 27 km named closure, the reopening forecast and the
-  confirmed reopening as distinct records. The [source review](../../verification/track-12-20261219/review.md)
+  confirmed reopening as distinct records. The
+  [source review](../../verification/track-12-20261219/review.md)
   prevents annual road volumes from becoming traffic lost.
-- [x] Check the [QRA draft](../../verification/track-12-20261219/restoration/README.md)
+- [x] Check the
+      [QRA draft](../../verification/track-12-20261219/restoration/README.md)
   once across its two addresses. Correct the comparison window label
   and enforce alternate reader diagnostics at `357adad`.
 - [!] PR-2 lacks a continuous, matched incident and restoration series.
@@ -145,11 +150,13 @@ retrieval returned 403.
 
 ### Regional observation support on 19 December 2026
 
-- [x] Freeze the [supplemental protocol](../../verification/track-12-20261219/support/protocol.json)
+- [x] Freeze the
+      [supplemental protocol](../../verification/track-12-20261219/support/protocol.json)
   before reading the geographic comparison. The earlier rectangle totals
   were known. Reconcile all 5,085 Mesh Blocks and 285,701 published usual
   residents. Keep water, zero-population and outside blocks in the ledger.
-- [x] Inspect the [six sensitivity checks](../../verification/track-12-20261219/support/README.md).
+- [x] Inspect the
+      [six sensitivity checks](../../verification/track-12-20261219/support/README.md).
   Under the primary rules, 865 blocks had a stable paired centre. With an
   additional boundary cell this fell to 642. All 19 Torres Strait Islands
   SA2 blocks were outside the rectangle. Independent review confirmed
@@ -161,7 +168,8 @@ retrieval returned 403.
 
 ### Fixed and mobile service observations on 19 December 2026
 
-- [x] Match the [technical passages](../../verification/track-12-20261219/service-windows/verification.json)
+- [x] Match the
+      [technical passages](../../verification/track-12-20261219/service-windows/verification.json)
   in both updates. Separate the December 2023 event, temporary fibre
   repair in March 2024, service reported during May 2024 fieldwork and
   publication in May 2025.
@@ -170,14 +178,16 @@ retrieval returned 403.
   Poppler produced identical results. MuPDF on macOS and PDFium on Linux
   independently located all 29 passages. The strict Linux MuPDF check
   failed on colour support and a damaged structure tree in the older
-  report. The [record](../../verification/continuation-20261219/native-replays.json)
+  report. The
+  [record](../../verification/continuation-20261219/native-replays.json)
   retains that failure separately.
 - [!] PR-2 still lacks matched provider logs and the first and permanent
   restoration times. PR-3 cannot infer continuity, exposure or reliability.
 
 ### Regional sensitivity on 19 December 2026
 
-- [x] Verify the [sensitivity comparison](../../verification/track-12-20261219/sensitivity/README.md)
+- [x] Verify the
+      [sensitivity comparison](../../verification/track-12-20261219/sensitivity/README.md)
   against the original pixel grid. For a single eligible centre,
   865 blocks had an observation opportunity. Requiring a complete
   two-by-two square reduced this to 427. The other 4,658 remain unknown
@@ -203,7 +213,6 @@ retrieval returned 403.
 
 [Verification files](./index.md#evidence-follow-up)
 
-
 ## Healthcare recovery evidence — 20 December 2026
 
 - [x] Acquire the exact TCHHS 2023–24 report and verify its source-specific
@@ -217,22 +226,26 @@ retrieval returned 403.
   offline CLI, under Python 3.15.1. Independently reproduce identical output;
   fix unknown source timezone and repeated-read verification findings.
 - [~] Receive the reviewed supplement through the existing integrator after
-  applicable hosted checks. This is source qualification, not PR-2/PR-3 acceptance.
+  applicable hosted checks. This is source qualification, not PR-2/PR-3
+  acceptance.
 - [!] PR-2 still lacks matched provider/site episodes, continuous incident
   coverage, geolocated road segments and first/unrestricted restoration.
 - [!] PR-3 still lacks time-specific population, healthcare capability and
   travel support. Independent empirical validation and resilience estimates
   remain unavailable.
 
-See the [source reconciliation and requests](../../verification/track-12-20261220/README.md)
-and [actual verification state](../../verification/track-12-20261220/qualification.json).
+See the
+[source reconciliation and requests](../../verification/track-12-20261220/README.md)
+and
+[actual verification state](../../verification/track-12-20261220/qualification.json).
 The new evidence does not change archived receipts or the native conditional
 model. Shared Conductor metadata and maintenance paths remain with the existing
 integrator; this contribution updates Track 12 local records only.
 
 ## Asset-disposition follow-through — 21 December 2026
 
-- [x] Acquire and locally qualify the original TCHHS 2024–25 annual report as a separate edition.
+- [x] Acquire and locally qualify the original TCHHS 2024–25 annual report as a
+      separate edition.
   Preserve the reported Council notice, rebuilding restriction, accounting
   write-off and helipad use as different observations. Do not infer a clinical
   restoration date, cadastral match or outage duration.
@@ -242,7 +255,8 @@ integrator; this contribution updates Track 12 local records only.
   Two software readers agree on 11 source anchors; this is not peer review.
 - [!] Obtain independent review and reproduction of this local increment
   through the incumbent reviewer/integrator. It has no receiving commit or
-  hosted CI result. See the [qualification](../../verification/track-12-20261221/qualification.json).
+  hosted CI result. See the
+  [qualification](../../verification/track-12-20261221/qualification.json).
 - [!] Preserve PR #72 at its incumbent candidate while the registry owner
   diagnoses the binding failure. Historical registry and source-binding
   receipts are outside this contribution's write scope. The existing CodeQL

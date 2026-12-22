@@ -1,6 +1,7 @@
 # TRACK-08 evidence follow-through — 20 December 2026
 
-**Track remains in progress. No new first-service interval, treated-area history,
+**Track remains in progress. No new first-service interval, treated-area
+history,
 untreated comparison or validated restoration history is admitted.**
 
 This contribution extends TRACK-08-PR-2 and PR-3 from main
@@ -15,7 +16,8 @@ All 13 historical identity cases were reassessed. Programme associations remain
 distinct from the asset that produced a survey observation. The additional
 Whyanbeel and Musgrave planning records contain proposed identifiers and
 conflicting records; neither supplies a verified as-built crosswalk. The
-original FNQROC KMZ and table-to-feature linkage are now explicit request targets.
+original FNQROC KMZ and table-to-feature linkage are now explicit request
+targets.
 
 All five timing conflicts remain open: Injinoo, Lake Barrine, Wonga Beach,
 Weipa and Ayton. A separate pre-existing Telstra structure described in a 2017
@@ -47,7 +49,8 @@ a national programme milestone: Sky Muster service availability in regional
 and remote areas from 29 April 2016, with an explicit CC BY 3.0 AU text licence
 and exceptions. Its prescribed attribution and non-endorsement notice is
 identified in the request document. This milestone does not identify a local
-exposure. Ordinary original-PDF acquisition returned 403. The Queensland funding and
+exposure. Ordinary original-PDF acquisition returned 403. The Queensland funding
+and
 copyright HTML captures were recovered, hash-verified and retained in a
 separate private checkpoint; they establish no new service interval.
 
@@ -71,12 +74,15 @@ was introduced.
 The workspace repeatedly disconnected and cleared temporary paths. Original
 failed attempts remain distinguished from later reacquisition. The durable
 provider checkpoint contains original bodies and prior execution summaries;
-final local qualifier outputs generated after that checkpoint were not recovered.
+final local qualifier outputs generated after that checkpoint were not
+recovered.
 A separate reviewer subsequently verified all nine retained source-body hashes
 and sizes, replayed the existing Vodafone and Optus tools, and reproduced the
 NBN membership and eleven review flags. The new manifest/results and review
-were saved in a separate private appendix. The retained NBN HTML digest begins `75246122`; the later producer observation
-has digest `2e8e0316` and is not in checkpoint version 0. The independent 44-record
+were saved in a separate private appendix. The retained NBN HTML digest begins
+`75246122`; the later producer observation
+has digest `2e8e0316` and is not in checkpoint version 0. The independent
+44-record
 result is bound to the retained edition. A source hash alone does not claim
 retained original bytes.
 
@@ -88,7 +94,8 @@ attempts were interrupted by executor disconnection. After reconnection, the
 existing suites passed all 62 and nine tests respectively under Python 3.15.1.
 The receipt preserves those earlier failures and the tested source identities;
 production code and tests are unchanged by this contribution. Existing hosted
-checks at the receiving candidate must supply their own results before reception.
+checks at the receiving candidate must supply their own results before
+reception.
 The 62+9 suites also passed on candidate `a98e4d27`. An added registry check
 reported missing historical Git objects in the shallow checkout. After the
 full history was obtained, all 50 registry tests passed. Both the original
@@ -103,12 +110,14 @@ and remote scope, the annual-report attribution requirement, and explicit
 unknown-versus-false semantics in the provider receipt. The timing-package
 archive's three member hashes were independently reproduced. These reviews do
 not reproduce historical spatial calculations or grant source admission.
-See the [independent review record](./review.md) for scope and limitations. The integrator owns shared-registry reconciliation, applicable
+See the [independent review record](./review.md) for scope and limitations. The
+integrator owns shared-registry reconciliation, applicable
 hosted gates and any eventual reception. The track remains open until its
 original source and scientific requirements are met.
 
 ## Integrator delivery
 
-[Draft PR 74](https://github.com/edithatogo/digitalequity/pull/74) is the focused
+[Draft PR 74](https://github.com/edithatogo/digitalequity/pull/74) is the
+focused
 receiving handover. Its changed paths are track-local documentation and compact
 receipts. Production code, tests, shared registries and workflows are unchanged.

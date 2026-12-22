@@ -14,8 +14,10 @@ against the source, identity, time, geography and rights contracts before use.
 For each response, request the original project and asset identifiers, operator,
 technology, coordinates with CRS and precision, native geographic scope, record
 edition, authoring organisation, observation period, publication and revision
-history. Ask for research-copy, analytical-use and derived-publication permission
-separately. Subscriber, device and identifiable customer records are unnecessary.
+history. Ask for research-copy, analytical-use and derived-publication
+permission
+separately. Subscriber, device and identifiable customer records are
+unnecessary.
 
 Distinguish funding award, planning approval, construction, engineering testing,
 commissioning, first unrestricted public service, observed operation, temporary
@@ -31,12 +33,14 @@ The original `FNQROC_MobileCoverage_Final.kmz` has now been acquired from the
 The 21 December capture and bounded inspection are recorded in the
 [KMZ intake receipt](../conductor/verification/track-08-20261221/README.md).
 Please confirm the attachment's intended edition, completeness and relationship
-to physical page 30 of the [2019 report][fnqroc]. A repeat copy is needed only if
+to physical page 30 of the [2019 report][fnqroc]. A repeat copy is needed only
+if
 the retained edition is incomplete or superseded.
 
 Please supply the authoritative Table 1-to-feature crosswalk, timestamps and
 timezone, observation protocol, tested provider and technology, serving-cell or
-other retained asset identifiers, corrections and version history. The attachment
+other retained asset identifiers, corrections and version history. The
+attachment
 contains no native timestamps or identified serving cells. Retain the report's
 June 2019 table observation period separately from its June/July survey context
 and August document/HTTP metadata.
@@ -62,25 +66,63 @@ operators and rounds alongside any correction, with the source for the
 correction. Do not substitute the current funded-site inventory for the measured
 network. Confirm the permitted research use of the original attachment.
 
-| Original label | Additional records requested from the relevant custodian |
-| --- | --- |
-| Cooktown | FNQROC, Telstra and Cook: link the observation to Hutchinson Street project MBSP2-QLD-036 or identify another serving asset. |
-| Eliot Falls | FNQROC, Telstra and the Commonwealth: reconcile the positive observation with the unbuilt Round 4 award MBSP4-QLD-011; identify any other installation. |
-| Musgrave River | FNQROC, Optus, Telstra and Cook: reconcile MBSP4-QLD-021 and the separate Yarraden alternative MBSP5-QLD-042 without assuming equivalence. |
-| Between Croydon and Georgetown | FNQROC, Telstra and relevant councils: supply the route-to-asset crosswalk for MBSP-QLD-037; retain the fixed region's boundary. |
-| Long Pocket | FNQROC, Telstra and Hinchinbrook: identify the intended site and explain the untested observation; do not classify it as nonoperational. |
-| Goldsborough | FNQROC, Telstra and Cairns: reconcile the label with MBSP-QLD-034 and the 20 February 2018 forecast; provide actual service records. |
-| Forsyth | FNQROC, Telstra and Etheridge: provide the authorised correction, if any, to Forsayth and MBSP-QLD-031; retain the distinct gazetted name. |
-| Speerwah | FNQROC, Telstra and Mareeba: supply the original feature and any documented correction to Speewah/MBSP-QLD-059. |
-| Daintree | FNQROC, Telstra, Optus and Douglas: identify the specific Priority Locations asset and measured operator; retain the original Round 3 heading. |
-| Bloomfield River | FNQROC, Telstra and the relevant councils: distinguish the Round 1 observation from the later school award MBSP4-QLD-002 and other facilities. |
-| Northern Peninsular Airport | FNQROC, Optus, Telstra and the Northern Peninsula Area council: reconcile the reported Optus observation with Telstra award MBSP4-QLD-023. |
-| Pawngilly | FNQROC, Telstra, Optus and the Commonwealth: reconcile the reported Telstra observation with Optus award MBSP2-QLD-054. |
-| Whyanbeel | FNQROC, Telstra, Optus and Douglas: reconcile the Telstra observation with Optus MBSP2-QLD-068 and the proposed B1438 installation. |
+- **Original label:** Cooktown
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and Cook: link the observation to Hutchinson Street project
+    MBSP2-QLD-036 or identify another serving asset.
+- **Original label:** Eliot Falls
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and the Commonwealth: reconcile the positive observation with the
+    unbuilt Round 4 award MBSP4-QLD-011; identify any other installation.
+- **Original label:** Musgrave River
+  - **Additional records requested from the relevant custodian:** FNQROC, Optus,
+    Telstra and Cook: reconcile MBSP4-QLD-021 and the separate Yarraden
+    alternative MBSP5-QLD-042 without assuming equivalence.
+- **Original label:** Between Croydon and Georgetown
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and relevant councils: supply the route-to-asset crosswalk for
+    MBSP-QLD-037; retain the fixed region's boundary.
+- **Original label:** Long Pocket
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and Hinchinbrook: identify the intended site and explain the
+    untested observation; do not classify it as nonoperational.
+- **Original label:** Goldsborough
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and Cairns: reconcile the label with MBSP-QLD-034 and the 20
+    February 2018 forecast; provide actual service records.
+- **Original label:** Forsyth
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and Etheridge: provide the authorised correction, if any, to
+    Forsayth and MBSP-QLD-031; retain the distinct gazetted name.
+- **Original label:** Speerwah
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and Mareeba: supply the original feature and any documented
+    correction to Speewah/MBSP-QLD-059.
+- **Original label:** Daintree
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra, Optus and Douglas: identify the specific Priority Locations asset
+    and measured operator; retain the original Round 3 heading.
+- **Original label:** Bloomfield River
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra and the relevant councils: distinguish the Round 1 observation from
+    the later school award MBSP4-QLD-002 and other facilities.
+- **Original label:** Northern Peninsular Airport
+  - **Additional records requested from the relevant custodian:** FNQROC, Optus,
+    Telstra and the Northern Peninsula Area council: reconcile the reported
+    Optus observation with Telstra award MBSP4-QLD-023.
+- **Original label:** Pawngilly
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra, Optus and the Commonwealth: reconcile the reported Telstra
+    observation with Optus award MBSP2-QLD-054.
+- **Original label:** Whyanbeel
+  - **Additional records requested from the relevant custodian:** FNQROC,
+    Telstra, Optus and Douglas: reconcile the Telstra observation with Optus
+    MBSP2-QLD-068 and the proposed B1438 installation.
 
 For Musgrave, request a certified as-built crosswalk for Telstra site 369560.
 The [2024 planning response][musgrave] has RFNSA 4892002 in its report and most
-drawings, but 0822132 on signage drawings. Ask which identifiers apply and retain
+drawings, but 0822132 on signage drawings. Ask which identifiers apply and
+retain
 the contradictory originals. Reconcile Lot 1 SP314593 with the older drawing
 reference "1 PLAN 730465", including cadastral revision history, validity dates
 and the authoritative as-built parcel. Establish whether the difference is a
@@ -139,7 +181,8 @@ a standby-power specification is not observed endurance or availability.
 
 Confirm whether Priority Locations candidate MBSPPL-QLD-34, recorded with
 source LGA Napranum in the verified current inventory, is the asset underlying
-the December 2019 completion entry and the positive June 2019 observation. Reconcile the July,
+the December 2019 completion entry and the positive June 2019 observation.
+Reconcile the July,
 September and November 2019 national announcements using original asset IDs,
 technology and public-service records. Preserve local-government and locality
 changes; do not guess an identifier from the town name.
@@ -165,7 +208,8 @@ values and revision provenance.
 Provide the intended release, coverage start/end, independent record count,
 threshold exclusions, revision/deletion policy and cached-export behaviour.
 Supply service/asset identities, geography and observation denominators for any
-proposed validation event. State analytical and redistribution rights separately.
+proposed validation event. State analytical and redistribution rights
+separately.
 
 ### NBN Co
 

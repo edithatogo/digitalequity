@@ -1,7 +1,8 @@
 # Parallel completion plan — 20 December 2026
 
 This owner-requested plan provides seven independent agent briefs for the
-remaining Digital Equity tracks. It supplements the [canonical registry](tracks.md),
+remaining Digital Equity tracks. It supplements the
+[canonical registry](tracks.md),
 [architecture plan](architecture-plan.json), [execution slices](stacked-prs.md)
 and [workflow](workflow.md); it does not replace their specifications, statuses,
 dependencies or acceptance gates. Status baseline: main at `221369d`.
@@ -73,10 +74,11 @@ Blocked or unavailable evidence is not a completed task.
 
 [Canonical plan](tracks/track_07_national_sources_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$conductor-implement` and `$conductor-review` to complete
-TRACK-07 in edithatogo/digitalequity. Read latest main, the owning specification,
+TRACK-07 in edithatogo/digitalequity. Read latest main, the owning
+specification,
 plan, source register and receipts; follow the execution and ownership rules
 above. Prioritise evidence acquisition over new infrastructure.
 
@@ -103,7 +105,7 @@ integrator. Leave the track blocked if source or analytical gates remain unmet.
 
 [Canonical plan](tracks/track_08_intervention_history_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$conductor-implement` and `$conductor-review` to complete
 TRACK-08 in edithatogo/digitalequity. Read latest main, the track specification,
@@ -138,7 +140,7 @@ after substantive timing and outage acceptance.
 
 [Canonical plan](tracks/track_09_health_atlas_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$conductor-implement` and `$conductor-review` to complete
 TRACK-09 in edithatogo/digitalequity. Read latest main, the specification, plan,
@@ -171,7 +173,7 @@ only after facility and workforce acceptance.
 
 [Canonical plan](tracks/track_11_causal_health_economics_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$conductor-implement` and `$conductor-review` to complete
 TRACK-11 in edithatogo/digitalequity. Read latest main, readiness and economic
@@ -195,7 +197,8 @@ Health economics:
 
 1. Resolve the eight economic evidence requirements: eligible effects,
    intervention costs, resource use, marginal prices, utilities and uncertainty.
-2. Define perspectives, comparators, horizons, discounting and decision problems.
+2. Define perspectives, comparators, horizons, discounting and decision
+   problems.
 3. Implement the minimum appropriate decision-analytic model using existing
    qualified health economic libraries; avoid a new modelling engine.
 4. Provide Mermaid decision trees and relevant state diagrams, deterministic
@@ -214,7 +217,7 @@ receipts to the integrator.
 
 [Canonical plan](tracks/track_12_disaster_resilience_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$conductor-implement` and `$conductor-review` to complete
 TRACK-12 in edithatogo/digitalequity. Read latest main, the specification,
@@ -248,10 +251,11 @@ validation and regional resilience evidence.
 
 [Canonical plan](tracks/track_13_empirical_calibration_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$conductor-implement` and `$conductor-review` to complete
-TRACK-13 in edithatogo/digitalequity. Read latest main, the calibration protocol,
+TRACK-13 in edithatogo/digitalequity. Read latest main, the calibration
+protocol,
 specification, plan, prior refusal evidence and Track 03 and 05 archives.
 Prioritise independent measurements and existing models.
 
@@ -265,7 +269,8 @@ Prioritise independent measurements and existing models.
 5. Calibrate only justified parameters using the simplest defensible existing
    modelling methods.
 6. Compare meaningful baselines; quantify calibration, discrimination where
-   applicable, prediction error, uncertainty and subgroup/geographic performance.
+   applicable, prediction error, uncertainty and subgroup/geographic
+   performance.
 7. Freeze model versions and independently evaluate held-out observations.
 
 Avoid new model frameworks, machine learning or routing engines unless simpler
@@ -280,7 +285,7 @@ and validation acceptance.
 
 [Canonical plan](tracks/track_15_repository_standards_20261218/plan.md)
 
-**Agent prompt**
+Agent prompt:
 
 Use `$ponytail full`, `$ponytail-audit`, `$conductor-implement` and
 `$conductor-review` to complete TRACK-15 in edithatogo/digitalequity.

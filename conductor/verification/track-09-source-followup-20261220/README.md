@@ -90,13 +90,25 @@ another release only after proving the definitions are linked.
 
 ### Other facility candidates
 
-| Candidate | Useful evidence | Admission limitation |
-| --- | --- | --- |
-| QAIHC directory | Organisation membership | Reuse restrictions; no operating-site or staffing evidence |
-| HealthInfoNet directory | Service discovery | Primary rights, premises, currency and completeness unqualified |
-| Medicare ACCHS directions | Administrative billing authority | No complete operating-site inventory |
-| Queensland pharmacy register | Licences and listed premises | Dates, transfers, closures, completeness and rights require qualification |
-| GA HealthDirect legacy | Historical directory | Already deprecated; notice specifies decommissioning on 30 November 2026 |
+- **Candidate:** QAIHC directory
+  - **Useful evidence:** Organisation membership
+  - **Admission limitation:** Reuse restrictions; no operating-site or staffing
+    evidence
+- **Candidate:** HealthInfoNet directory
+  - **Useful evidence:** Service discovery
+  - **Admission limitation:** Primary rights, premises, currency and
+    completeness unqualified
+- **Candidate:** Medicare ACCHS directions
+  - **Useful evidence:** Administrative billing authority
+  - **Admission limitation:** No complete operating-site inventory
+- **Candidate:** Queensland pharmacy register
+  - **Useful evidence:** Licences and listed premises
+  - **Admission limitation:** Dates, transfers, closures, completeness and
+    rights require qualification
+- **Candidate:** GA HealthDirect legacy
+  - **Useful evidence:** Historical directory
+  - **Admission limitation:** Already deprecated; notice specifies
+    decommissioning on 30 November 2026
 
 Exact primary and terms URLs are in
 [source-review.json](./source-review.json). No register rows were imported.
@@ -128,12 +140,18 @@ and validity. No new facility subsystem is warranted.
 
 ## Track 11 handover
 
-| Existing evidence | Handover boundary |
-| --- | --- |
-| Accepted regional/national PPH and Medicare slices | Descriptive inputs under their original geography, period and disclosure conditions; causal eligibility is separate |
-| PHIDU and AIHW mortality supplements | Bounded reproductions; annual FNQ panel, fractional-death interpretation and full native admission remain held |
-| UCC, school, licensing and approval checks | Programme/administrative evidence; no complete active-premises or staffed-capacity inventory |
-| New OSR/hospital candidates | Source pointers and methods only; no newly admitted observations or service-capacity inputs |
+- **Existing evidence:** Accepted regional/national PPH and Medicare slices
+  - **Handover boundary:** Descriptive inputs under their original geography,
+    period and disclosure conditions; causal eligibility is separate
+- **Existing evidence:** PHIDU and AIHW mortality supplements
+  - **Handover boundary:** Bounded reproductions; annual FNQ panel,
+    fractional-death interpretation and full native admission remain held
+- **Existing evidence:** UCC, school, licensing and approval checks
+  - **Handover boundary:** Programme/administrative evidence; no complete
+    active-premises or staffed-capacity inventory
+- **Existing evidence:** New OSR/hospital candidates
+  - **Handover boundary:** Source pointers and methods only; no newly admitted
+    observations or service-capacity inputs
 
 Track 11 requires its own exposure alignment, compatible geography/time,
 outcome definition, denominator and causal-design review. Unknown capacity
