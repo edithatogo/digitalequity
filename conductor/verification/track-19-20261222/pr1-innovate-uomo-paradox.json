@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-19",
+  "slice_id": "TRACK-19-PR-1",
+  "title": "innovate UOMO Paradox substitution and complementarity",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_deterministic_replay_norton_bass_ode_and_split_conformal",
+  "python_version": "3.15.1",
+  "provider_pins": {
+    "innovate_revision": "61dffae29d6aecb860e2fa6b663a60968f7b1067",
+    "innovate_contract_version": "0.7.0a1",
+    "standalone_mchs_deprecated": true,
+    "standalone_mchs_dependency": null
+  },
+  "code_sha256": {
+    "frontier/uomo_paradox_diffusion.py": "d79b66053a37754c6e6670019856c1f0e3ab6966121b81bf06a34e66ae829ffd",
+    "tests/test_track19_uomo_paradox.py": "ddabfa91659b9b4bd14a49e0b35193381a3b97e28aa7481c65e7ce16583eae8c",
+    "tests/verify_track19_innovate_interop.py": "a39c194305445edb9109f2f6b5637c14f0345f807336f247c35bf46cc7e7162c",
+    "docs/track-19-uomo-paradox.md": "00af3aba81bc6d48b8ef6f99b8ea936fd5803271809163fa825b1dfbc8c76cf8"
+  },
+  "components_verified": [
+    "norton_bass_4gen_successive_generations_and_signed_derivatives",
+    "multi_product_competitive_diffusion_ode",
+    "complementary_goods_indoor_affordability_ability_ode",
+    "uomo_paradox_3_scenario_comparison",
+    "split_conformal_track13_disjoint_block_holdout",
+    "polars_arrow_schema_and_innovate_request_export"
+  ],
+  "deterministic_replay_sha256": "f25ab54b17122e93da4fe5060ac0c6c7b9ab23e2a7f1bfc7a65db83b61d6bc9e",
+  "scenario_comparison": {
+    "baseline_horizon_gap": 0.303382,
+    "bundled_horizon_gap": 0.06138,
+    "cyclone_stress_horizon_gap": 0.491426,
+    "bundled_gap_reduction_vs_baseline": 0.242002,
+    "cyclone_stress_gap_widening_vs_baseline": 0.188044,
+    "paradox_demonstrated": true
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false,
+    "platinum_fourth_rust_tier_added": false,
+    "src_medallion_rs_modified": false,
+    "standalone_mchs_dependency": null
+  },
+  "epistemic_boundaries": {
+    "epistemic_class": "modelled_scenario",
+    "causal_estimate_refused": true,
+    "default_cli_synthetic_labelled": true,
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 5,
+    "innovate_interop_driver": "tests/verify_track19_innovate_interop.py",
+    "innovate_missing_dependency_fails_explicitly": true,
+    "zero_network_calls_verified": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Default CLI execution uses synthetic scenario parameters stamped synthetic_demonstration=true and data_origin=synthetic_benchmark_not_empirical_au_data.",
+    "All adoption trajectories and split-conformal intervals are tagged modelled_scenario and do not weaken TRACK-11 empirical holds.",
+    "Live Rust-native innovate + Polars parity requires installing pinned edithatogo/innovate and polars via tests/verify_track19_innovate_interop.py."
+  ]
+}

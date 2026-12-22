@@ -2,7 +2,7 @@
   "track_id": "track_19_ecosystem_simulation_and_policy_frontier_20261222",
   "display_id": "TRACK-19",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-22",
   "updated_at": "2026-12-22",
   "description": "Integrate innovate (UOMO Paradox substitution/complementarity), paignia+UOGTO (credal Nash co-investment and cost-shifting games), and kairos+populate (FNQ Cyclone Jasper twin feeding dapane and voiage)",
@@ -32,10 +32,11 @@
     "Non-Australian applications (including Aotearoa NZ trans-Tasman expansion) remain deferred to conductor/roadmap.md."
   ],
   "active_slices": [],
-  "completed_slices": [],
+  "completed_slices": [
+    "TRACK-19-PR-1"
+  ],
   "blocked_slices": [],
   "remaining_work": [
-    "TRACK-19-PR-1: innovate technology substitution & complementarity scenarios (3G -> 4G/5G -> NBN/LEO -> Dec 2027 UOMO Direct-to-Device) anchoring the Australian UOMO Paradox study.",
     "TRACK-19-PR-2: paignia (+ UOGTO) strategic models of MBSP/UOMO co-investment and Commonwealth-State cost-shifting with credal Nash payoff hull bounds and Clarabel correlated equilibrium.",
     "TRACK-19-PR-3: kairos (+ populate ABS synthetic Mesh Block populations) deterministic FNQ Cyclone Jasper disaster-cascade & care-seeking twin streaming into dapane and voiage."
   ]

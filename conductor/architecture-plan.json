@@ -879,8 +879,8 @@
       "id": "TRACK-19",
       "conductor_track_id": "track_19_ecosystem_simulation_and_policy_frontier_20261222",
       "title": "Ecosystem simulation and UOMO policy frontier",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
       "plan_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md",
       "pr_ids": [
@@ -2757,7 +2757,7 @@
       "id": "TRACK-19-PR-1",
       "track_id": "TRACK-19",
       "title": "innovate UOMO Paradox substitution and complementarity",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-16-PR-2",
         "TRACK-17-PR-1"
@@ -2770,8 +2770,8 @@
       "plan_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md",
       "spec_path": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-19-20261222/pr1-innovate-uomo-paradox.json",
+      "acceptance_note": "Completed 22 December 2026: offline Australia UOMO Paradox diffusion pipeline matching innovate (norton_bass, multi_product, complementary_goods, split_conformal) with Arrow/Polars schema, TRACK-13 holdout discipline, modelled_scenario tags, and explicit interop driver. TRACK-11 empirical holds preserved."
     },
     {
       "id": "TRACK-19-PR-2",

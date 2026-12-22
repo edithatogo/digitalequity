@@ -1,0 +1,335 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Offline verification tests for TRACK-19-PR-1 innovate UOMO Paradox diffusion."""
+
+from __future__ import annotations
+
+import json
+import math
+import socket
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from frontier import uomo_paradox_diffusion as uomo
+
+
+class Track19UomoParadoxTests(unittest.TestCase):
+    def test_norton_bass_exact_oracle_and_signed_derivatives(self) -> None:
+        # Exact 2-generation oracle from edithatogo/innovate tests/native/test_multi_generation.py.
+        params = {
+            "p1": 0.03,
+            "q1": 0.2,
+            "m1": 1000.0,
+            "p2": 0.02,
+            "q2": 0.3,
+            "m2": 1500.0,
+        }
+        times = [0.0, 3.0, 5.0, 7.0, 10.0, 15.0, 20.0]
+        res = uomo.predict_norton_bass(
+            times,
+            params,
+            n_generations=2,
+            launch_times=[0.0, 4.0],
+            variant="successive_generations",
+        )
+
+        def oracle(t: float) -> tuple[float, float]:
+            def frac(dt: float, p: float, q: float) -> float:
+                if dt <= 0.0:
+                    return 0.0
+                return (1.0 - math.exp(-(p + q) * dt)) / (
+                    1.0 + (q / p) * math.exp(-(p + q) * dt)
+                )
+
+            f1 = frac(t, 0.03, 0.2)
+            f2 = frac(t - 4.0, 0.02, 0.3)
+            return 1000.0 * f1 * (1.0 - f2), (1500.0 + 1000.0 * f1) * f2
+
+        for idx, t in enumerate(times):
+            exp1, exp2 = oracle(t)
+            self.assertAlmostEqual(res["rows"][idx][0], exp1, places=9)
+            self.assertAlmostEqual(res["rows"][idx][1], exp2, places=9)
+
+        # Signed derivatives match central finite differences and turn negative
+        # for generation 1 during cannibalization (never labelled gross incidence).
+        self.assertEqual(res["rate_semantics"], "signed_derivative_not_gross_incidence")
+        eps = 1e-5
+        for idx, t in enumerate(times):
+            if t in (7.0, 15.0, 20.0):
+                for gen in (0, 1):
+                    fd = (oracle(t + eps)[gen] - oracle(t - eps)[gen]) / (2.0 * eps)
+                    self.assertAlmostEqual(res["rates"][idx][gen], fd, places=6)
+        self.assertLess(res["rates"][-1][0], 0.0)
+
+        # Invalid Norton-Bass inputs are refused.
+        with self.assertRaisesRegex(ValueError, "non-decreasing"):
+            uomo.predict_norton_bass(
+                [0.0, 1.0], params, n_generations=2, launch_times=[4.0, 2.0]
+            )
+        with self.assertRaisesRegex(ValueError, "must be positive"):
+            uomo.predict_norton_bass(
+                [0.0, 1.0],
+                {**params, "m1": 0.0},
+                n_generations=2,
+                launch_times=[0.0, 4.0],
+            )
+
+    def test_complementary_goods_and_multi_product_odes(self) -> None:
+        times = [0.0, 1.0, 2.0, 4.0, 8.0]
+        cg_indep = uomo.predict_complementary_goods(
+            times,
+            {"k1": 0.15, "k2": 0.12, "c1": 0.0, "c2": 0.0},
+            initial_values=[0.3, 0.25],
+        )
+        cg_coupled = uomo.predict_complementary_goods(
+            times,
+            {"k1": 0.15, "k2": 0.12, "c1": 0.08, "c2": 0.09},
+            initial_values=[0.3, 0.25],
+        )
+        # Positive complementarity lifts both series strictly above independent logistic growth.
+        for idx in range(1, len(times)):
+            self.assertGreater(cg_coupled["rows"][idx][0], cg_indep["rows"][idx][0])
+            self.assertGreater(cg_coupled["rows"][idx][1], cg_indep["rows"][idx][1])
+
+        # Independent logistic ODE matches exact closed-form logistic solution.
+        for idx, t in enumerate(times):
+            exact_y1 = 1.0 / (1.0 + ((1.0 - 0.3) / 0.3) * math.exp(-0.15 * t))
+            self.assertAlmostEqual(cg_indep["rows"][idx][0], exact_y1, places=7)
+
+        # Multi-product competitive diffusion preserves finite bounded outputs and positive rates early.
+        mp = uomo.predict_multi_product(
+            times,
+            {
+                "p1": 0.04,
+                "p2": 0.03,
+                "q1": 0.22,
+                "q2": 0.18,
+                "m1": 0.8,
+                "m2": 0.6,
+                "alpha_1_2": 0.15,
+                "alpha_2_1": 0.12,
+            },
+            n_products=2,
+            initial_values=[0.2, 0.1],
+        )
+        self.assertEqual(len(mp["rows"]), len(times))
+        self.assertGreater(mp["rows"][-1][0], mp["rows"][0][0])
+        self.assertGreater(mp["rows"][-1][1], mp["rows"][0][1])
+
+    def test_split_conformal_exact_calibration_and_track13_holdout_invariance(
+        self,
+    ) -> None:
+        times = [float(i) for i in range(10)]
+        predicted = [0.5] * 10
+        # 6 calibration rows (abs residuals: 0.01..0.06) + 4 evaluation rows.
+        observed = [0.51, 0.48, 0.53, 0.46, 0.55, 0.44, 0.52, 0.49, 0.51, 0.50]
+        holdout = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0, 1.0, 1.0]
+        blocks = ["cal_A"] * 6 + ["eval_B"] * 4
+
+        res = uomo.calibrate_split_conformal(
+            time=times,
+            observed=observed,
+            predicted=predicted,
+            holdout=holdout,
+            confidence=0.8,
+            block_ids=blocks,
+        )
+        # ceil((6 + 1) * 0.8) = ceil(5.6) = 6 -> 6th sorted cal residual = 0.06.
+        self.assertEqual(res["metadata"]["method"], "split_conformal")
+        self.assertEqual(res["metadata"]["conformal_rank"], 6)
+        self.assertAlmostEqual(res["metadata"]["interval_half_width"], 0.06, places=9)
+        self.assertAlmostEqual(res["diagnostics"]["holdout_coverage"], 1.0, places=9)
+
+        # Perturbing evaluation rows wildly MUST NOT change interval half-width.
+        perturbed = list(observed)
+        perturbed[9] = 99.0
+        res_pert = uomo.calibrate_split_conformal(
+            time=times,
+            observed=perturbed,
+            predicted=predicted,
+            holdout=holdout,
+            confidence=0.8,
+            block_ids=blocks,
+        )
+        self.assertAlmostEqual(
+            res_pert["metadata"]["interval_half_width"], 0.06, places=9
+        )
+        self.assertAlmostEqual(
+            res_pert["diagnostics"]["holdout_coverage"], 0.75, places=9
+        )
+
+        # Too few calibration rows for requested confidence fails explicitly.
+        with self.assertRaisesRegex(ValueError, "too few calibration rows"):
+            uomo.calibrate_split_conformal(
+                time=times,
+                observed=observed,
+                predicted=predicted,
+                holdout=holdout,
+                confidence=0.95,
+            )
+
+        # Shared block between calibration and evaluation violates TRACK-13 holdout.
+        bad_blocks = ["cal_A"] * 5 + ["shared"] + ["shared"] + ["eval_B"] * 3
+        with self.assertRaisesRegex(ValueError, "TRACK-13 holdout violation"):
+            uomo.calibrate_split_conformal(
+                time=times,
+                observed=observed,
+                predicted=predicted,
+                holdout=holdout,
+                confidence=0.8,
+                block_ids=bad_blocks,
+            )
+
+    def test_uomo_paradox_scenarios_deterministic_replay_and_guardrails(self) -> None:
+        run1 = uomo.run_uomo_paradox_pipeline(seed=20261222, confidence=0.8)
+        run2 = uomo.run_uomo_paradox_pipeline(seed=20261222, confidence=0.8)
+        self.assertEqual(
+            run1["deterministic_replay_sha256"], run2["deterministic_replay_sha256"]
+        )
+        self.assertEqual(run1["trajectory_rows"], run2["trajectory_rows"])
+
+        # Epistemic & scope guardrails preserved.
+        self.assertEqual(run1["country_code"], "AU")
+        self.assertEqual(run1["epistemic_class"], "modelled_scenario")
+        self.assertTrue(run1["synthetic_demonstration"])
+        self.assertEqual(
+            run1["data_origin"], "synthetic_benchmark_not_empirical_au_data"
+        )
+        self.assertEqual(run1["emails_sent"], 0)
+        self.assertIsNone(run1["standalone_mchs_dependency"])
+        self.assertFalse(run1["platinum_storage_tier_in_rust"])
+        self.assertEqual(run1["track_11_causal_status"], "not_estimable")
+        self.assertEqual(run1["track_11_economic_status"], "not_estimable")
+        self.assertIsNone(run1["causal_effect"])
+        self.assertIsNone(run1["qaly_gain"])
+        self.assertIsNone(run1["icer"])
+
+        # Core UOMO Paradox result verified across scenarios without saturation clipping.
+        comp = run1["scenario_comparison"]
+        self.assertTrue(comp["paradox_demonstrated"])
+        self.assertGreater(comp["baseline_horizon_gap"], 0.15)
+        self.assertGreaterEqual(comp["bundled_horizon_gap"], 0.0)
+        self.assertLess(comp["bundled_horizon_gap"], comp["baseline_horizon_gap"])
+        self.assertGreater(
+            comp["cyclone_stress_horizon_gap"], comp["baseline_horizon_gap"]
+        )
+        for sc in run1["scenarios"].values():
+            for row in sc["complementary_goods"]["rows"]:
+                self.assertLess(row[0], 1.0)
+                self.assertLess(row[1], 1.0)
+
+        # Baseline outdoor emergency calling increases post-Dec 2027 UOMO launch.
+        base_sum = run1["scenario_summaries"]["baseline_uomo_outdoor_only"]
+        self.assertGreater(base_sum["emergency_outdoor_gain"], 0.05)
+
+        # Arrow schema aligns 1-to-1 with trajectory row columns.
+        expected_cols = [c["name"] for c in run1["arrow_schema"]]
+        self.assertEqual(list(run1["trajectory_rows"][0].keys()), expected_cols)
+        self.assertEqual(run1["trajectory_row_count"], 3 * 49)
+
+        # Refusals: non-AU country code, causal_estimate, CARE ILOC hold.
+        with self.assertRaisesRegex(ValueError, "Australia"):
+            uomo.run_uomo_paradox_pipeline(country_code="NZ")
+        with self.assertRaisesRegex(ValueError, "causal_estimate is refused"):
+            uomo.run_uomo_paradox_pipeline(epistemic_class="causal_estimate")
+
+        care_held = uomo.run_uomo_paradox_pipeline(
+            strata=[{"sa3_code": "31501", "geography_type": "ILOC"}]
+        )
+        self.assertTrue(care_held["governance"]["public_promotion_hold"])
+        self.assertEqual(care_held["governance"]["care_strata_count"], 1)
+
+        care_cleared = uomo.run_uomo_paradox_pipeline(
+            strata=[{"sa3_code": "31501", "geography_type": "ILOC"}],
+            care_governance_receipt={
+                "receipt_id": "care-syn-19-001",
+                "signed_by": "synthetic-governance-panel",
+            },
+        )
+        self.assertFalse(care_cleared["governance"]["public_promotion_hold"])
+
+    def test_offline_cli_zero_network_symlink_and_collision_refusal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            out_a = base / "uomo_a.json"
+            out_b = base / "uomo_b.json"
+            req_a = base / "innovate_requests.json"
+
+            with mock.patch.object(
+                socket,
+                "create_connection",
+                side_effect=AssertionError("network call forbidden"),
+            ):
+                rc_a = uomo.main(
+                    [
+                        "--offline",
+                        "--output",
+                        str(out_a),
+                        "--innovate-requests",
+                        str(req_a),
+                    ]
+                )
+                rc_b = uomo.main(["--offline", "--output", str(out_b)])
+
+            self.assertEqual(rc_a, 0)
+            self.assertEqual(rc_b, 0)
+            self.assertEqual(out_a.read_bytes(), out_b.read_bytes())
+
+            reqs = json.loads(req_a.read_text(encoding="utf-8"))
+            self.assertEqual(
+                reqs["provider_pins"]["innovate_revision"],
+                uomo.INNOVATE_PINNED_REVISION,
+            )
+            self.assertIn("baseline_uomo_outdoor_only", reqs["scenarios"])
+            self.assertEqual(
+                reqs["scenarios"]["baseline_uomo_outdoor_only"][
+                    "calibrate_prediction_intervals"
+                ]["operation"],
+                "calibrate_prediction_intervals",
+            )
+
+            # Colliding --output and --innovate-requests paths refused.
+            rc_collide = uomo.main(
+                [
+                    "--offline",
+                    "--output",
+                    str(out_a),
+                    "--innovate-requests",
+                    str(out_a),
+                ]
+            )
+            self.assertEqual(rc_collide, 2)
+
+            # Symlink output destination refused.
+            link = base / "symlink.json"
+            link.symlink_to(out_a)
+            rc_sym = uomo.main(["--offline", "--output", str(link)])
+            self.assertEqual(rc_sym, 2)
+
+        # Explicit interop driver fails non-zero when innovate/polars are absent
+        # under isolated python -I -S (no silent skip).
+        proc = subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "-S",
+                str(ROOT / "tests" / "verify_track19_innovate_interop.py"),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=15,
+        )
+        self.assertNotEqual(proc.returncode, 0)
+        self.assertIn("innovate", proc.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()
