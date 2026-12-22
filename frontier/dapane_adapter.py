@@ -20,7 +20,7 @@ import json
 import re
 from collections.abc import Callable
 from datetime import date
-from decimal import ROUND_HALF_EVEN, Decimal, InvalidOperation
+from decimal import ROUND_HALF_EVEN, Decimal
 from fractions import Fraction
 from typing import Any
 
@@ -170,19 +170,41 @@ def round_fraction_half_even(value: Fraction, scale: int = 2) -> str:
 
 def format_exact_fraction(value: Fraction) -> str:
     """Render an exact Fraction cleanly as decimal if terminating, else 'num/den'."""
+    if value == 0:
+        return "0"
+    sign = "-" if value < 0 else ""
+    num = abs(value.numerator)
     den = value.denominator
-    temp = den
-    while temp % 2 == 0:
-        temp //= 2
-    while temp % 5 == 0:
-        temp //= 5
-    if temp == 1:
-        try:
-            dec = Decimal(value.numerator) / Decimal(value.denominator)
-            return format(dec.normalize(), "f") if dec != 0 else "0"
-        except InvalidOperation:
-            pass
+    p2 = 0
+    while den % 2 == 0:
+        den //= 2
+        p2 += 1
+    p5 = 0
+    while den % 5 == 0:
+        den //= 5
+        p5 += 1
+    if den == 1:
+        scale = max(p2, p5)
+        scaled_num = num * (5 ** (scale - p5)) * (2 ** (scale - p2))
+        if scale == 0:
+            return f"{sign}{scaled_num}"
+        digits = str(scaled_num).rjust(scale + 1, "0")
+        int_part = digits[:-scale]
+        frac_part = digits[-scale:].rstrip("0")
+        if not frac_part:
+            return f"{sign}{int_part}"
+        return f"{sign}{int_part}.{frac_part}"
     return f"{value.numerator}/{value.denominator}"
+
+
+def _normalize_exact_json_value(value: Any, *, allow_zero: bool = True) -> Any:
+    """Validate an exact quantity and convert Decimal inputs to exact JSON strings."""
+    frac = parse_exact_fraction(value, allow_zero=allow_zero)
+    if isinstance(value, Decimal):
+        return format_exact_fraction(frac)
+    if isinstance(value, dict):
+        return {"numerator": value["numerator"], "denominator": value["denominator"]}
+    return value
 
 
 def _canonical_digest(payload: dict[str, Any]) -> str:
@@ -226,6 +248,7 @@ def build_dapane_core_request(
     require(isinstance(quotes, list) and bool(quotes), "at least one quote required")
     require(isinstance(usage, list) and bool(usage), "at least one usage row required")
 
+    normalized_quotes: list[dict[str, Any]] = []
     quote_ids: set[str] = set()
     for q in quotes:
         require(isinstance(q, dict), "quote must be an object")
@@ -243,14 +266,19 @@ def build_dapane_core_request(
             f"quote price_year mismatch: {qid}",
         )
         require(q.get("basis") == policy["basis"], f"quote basis mismatch: {qid}")
-        parse_exact_fraction(q.get("amount"), allow_zero=True)
-        parse_exact_fraction(q.get("per_quantity", "1"), allow_zero=False)
+        norm_q = dict(q)
+        norm_q["amount"] = _normalize_exact_json_value(q.get("amount"), allow_zero=True)
+        norm_q["per_quantity"] = _normalize_exact_json_value(
+            q.get("per_quantity", "1"), allow_zero=False
+        )
         vf = parse_iso_date(q.get("valid_from"))
         vt = parse_iso_date(q.get("valid_to"))
         kf = parse_iso_date(q.get("known_from"))
         require(vf < vt, f"quote valid_from must precede valid_to: {qid}")
         require(kf <= cutoff, f"quote known_from exceeds knowledge_cutoff: {qid}")
+        normalized_quotes.append(norm_q)
 
+    normalized_usage: list[dict[str, Any]] = []
     use_ids: set[str] = set()
     for row in usage:
         require(isinstance(row, dict), "usage row must be an object")
@@ -261,8 +289,12 @@ def build_dapane_core_request(
         )
         use_ids.add(uid)
         require(row.get("quote_id") in quote_ids, f"unknown quote_id on usage {uid}")
-        parse_exact_fraction(row.get("quantity"), allow_zero=True)
+        norm_row = dict(row)
+        norm_row["quantity"] = _normalize_exact_json_value(
+            row.get("quantity"), allow_zero=True
+        )
         parse_iso_date(row.get("service_date"))
+        normalized_usage.append(norm_row)
 
     req: dict[str, Any] = {
         "schema_version": SCHEMA_VERSION,
@@ -277,12 +309,30 @@ def build_dapane_core_request(
             "basis": policy["basis"],
             "rounding": {"scale": rounding["scale"], "mode": "half_even"},
         },
-        "quotes": quotes,
-        "usage": usage,
+        "quotes": normalized_quotes,
+        "usage": normalized_usage,
     }
     if allocations is not None:
         require(isinstance(allocations, list), "allocations must be a list")
-        req["allocations"] = allocations
+        normalized_allocs: list[dict[str, Any]] = []
+        for rule in allocations:
+            require(isinstance(rule, dict), "allocation rule must be an object")
+            shares = rule.get("shares")
+            require(
+                isinstance(shares, list) and bool(shares), "allocation shares required"
+            )
+            norm_shares: list[dict[str, Any]] = []
+            for entry in shares:
+                require(isinstance(entry, dict), "share entry must be an object")
+                norm_entry = dict(entry)
+                norm_entry["share"] = _normalize_exact_json_value(
+                    entry.get("share"), allow_zero=False
+                )
+                norm_shares.append(norm_entry)
+            norm_rule = dict(rule)
+            norm_rule["shares"] = norm_shares
+            normalized_allocs.append(norm_rule)
+        req["allocations"] = normalized_allocs
     return req
 
 
@@ -510,11 +560,35 @@ def evaluate_interval_schedule(interval_request: dict[str, Any]) -> dict[str, An
         isinstance(policy, dict) and policy.get("currency") == CURRENCY,
         "AUD policy required",
     )
+    require(
+        type(policy.get("price_year")) is int and 2000 <= policy["price_year"] <= 2100,
+        "invalid policy price_year",
+    )
+    require(
+        policy.get("perspective") in ALLOWED_PERSPECTIVES,
+        "unsupported economic perspective",
+    )
+    require(policy.get("basis") in ALLOWED_COST_BASES, "unsupported cost basis")
     scale = policy.get("rounding", {}).get("scale", 2)
     require(type(scale) is int and 0 <= scale <= 8, "invalid rounding scale")
     quotes = base.get("quotes")
     require(isinstance(quotes, list) and bool(quotes), "quotes required")
-    quote_map = {q["id"]: q for q in quotes}
+    normalized_quotes: list[dict[str, Any]] = []
+    quote_map: dict[str, dict[str, Any]] = {}
+    for q in quotes:
+        require(isinstance(q, dict), "quote must be an object")
+        qid = q.get("id")
+        require(
+            isinstance(qid, str) and bool(qid.strip()) and qid not in quote_map,
+            "unique quote id required",
+        )
+        norm_q = dict(q)
+        norm_q["amount"] = _normalize_exact_json_value(q.get("amount"), allow_zero=True)
+        norm_q["per_quantity"] = _normalize_exact_json_value(
+            q.get("per_quantity", "1"), allow_zero=False
+        )
+        normalized_quotes.append(norm_q)
+        quote_map[qid] = norm_q
 
     segments_out: list[dict[str, Any]] = []
     replay_usage: list[dict[str, Any]] = []
@@ -544,6 +618,18 @@ def evaluate_interval_schedule(interval_request: dict[str, Any]) -> dict[str, An
         for qid in qids:
             require(qid in quote_map, f"unknown quote_id {qid!r} in interval {iv_id}")
             q = quote_map[qid]
+            require(
+                q.get("currency") == policy["currency"],
+                f"quote currency mismatch for {qid}",
+            )
+            require(
+                q.get("price_year") == policy["price_year"],
+                f"quote price_year mismatch for {qid}",
+            )
+            require(
+                q.get("basis") == policy["basis"],
+                f"quote basis mismatch for {qid}",
+            )
             require(q.get("target") == iv.get("target"), f"target mismatch for {qid}")
             require(q.get("unit") == iv.get("unit"), f"unit mismatch for {qid}")
             vf = parse_iso_date(q["valid_from"])
@@ -639,7 +725,7 @@ def evaluate_interval_schedule(interval_request: dict[str, Any]) -> dict[str, An
             "run_id": base.get("run_id"),
             "knowledge_cutoff": base.get("knowledge_cutoff"),
             "policy": policy,
-            "quotes": quotes,
+            "quotes": normalized_quotes,
             "usage": replay_usage,
         },
         **DAPANE_ADAPTER_METADATA,
@@ -727,9 +813,19 @@ def evaluate_nwau_funding_view(
             isinstance(resource_cost_report, dict) and "totals" in resource_cost_report,
             "invalid resource_cost_report",
         )
+        basis = resource_cost_report["totals"].get("basis")
+        require(
+            basis in ALLOWED_COST_BASES,
+            f"resource_cost_report must declare basis in {sorted(ALLOWED_COST_BASES)}",
+        )
+        view_type = (
+            "economic_resource_opportunity_cost"
+            if basis == "economic_cost"
+            else "financial_expenditure_cost"
+        )
         views["resource_cost"] = {
-            "view_type": "economic_resource_opportunity_cost",
-            "basis": resource_cost_report["totals"].get("basis", "economic_cost"),
+            "view_type": view_type,
+            "basis": basis,
             "total_exact_aud": resource_cost_report["totals"]["exact"],
             "total_rounded_aud": resource_cost_report["totals"]["rounded"],
         }

@@ -2681,7 +2681,7 @@
       "id": "TRACK-17-PR-2",
       "track_id": "TRACK-17",
       "title": "voiage Blocker-Bounty EVPI/EVPPI/ENBS, VOP, VOH and DCEA",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-17-PR-1"
       ],
@@ -2692,8 +2692,8 @@
       "plan_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
       "spec_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-17-20261222/pr2-voiage-decision-analytics.json",
+      "acceptance_note": "Offline voiage-compatible Blocker-Bounty EVPI/EVPPI/EVSI/ENBS, Value of Perspective (State HHS / Commonwealth fiscal / Societal AU), Value of Heterogeneity (SA3/MMM/IRSD with CARE hold), and Atkinson/Kolm DCEA across the five Australian policy levers (frontier/voiage_decision_analytics.py) plus PR #105 dapane_adapter hardening verified on Python 3.15.1 and cross-checked against live voiage d92b78ad. All outputs carry modelled_scenario tags; TRACK-11 empirical holds remain not_estimable."
     },
     {
       "id": "TRACK-17-PR-3",
