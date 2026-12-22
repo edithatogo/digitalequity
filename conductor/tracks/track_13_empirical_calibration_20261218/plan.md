@@ -12,11 +12,13 @@ Specify paired indoor/outdoor upload and verified RTT, network/device/time
 context, reference travel observations and consent/rights without inventing
 measurements.
 
-- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Define/check source, method and failure invariants with meaningful
+      fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
 - [x] Execute positive and negative acceptance checks; retain commands,
   input/code hashes and real-source limits.
-- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Independently review, apply verified fixes and reconcile
+      registry/receipts.
 
 ### Current acceptance — 18 December 2026
 
@@ -127,10 +129,12 @@ validated score.
 
 ### Travel evidence review, 19 December 2026
 
-- [x] Verify 14,819 [heavy-vehicle rows](../../verification/track-13-20261219/bitre/README.md)
+- [x] Verify 14,819
+      [heavy-vehicle rows](../../verification/track-13-20261219/bitre/README.md)
   across 608 road identifiers. The hourly and monthly views share roads
   and year. Only 39 identifiers have complete profiles in both.
-- [x] Reacquire both [Cairns surveys](../../verification/track-13-20261219/cairns-surveys.json).
+- [x] Reacquire both
+      [Cairns surveys](../../verification/track-13-20261219/cairns-surveys.json).
   Verify the database fingerprints, 51 required field types and eight
   unweighted table sizes. Apply the acccaff review fixes to keep local
   paths out of errors and label the size metadata. Seven tests passed.
@@ -140,7 +144,8 @@ validated score.
 
 ### Integration review on 19 December 2026
 
-- [x] Verify the [excluded weekday queries](../../verification/track-13-20261219/bitre/weekday-exclusion.json)
+- [x] Verify the
+      [excluded weekday queries](../../verification/track-13-20261219/bitre/weekday-exclusion.json)
   separately from the released profiles. No weekday observations entered
   the comparison. Both platforms reproduced the source and output hashes.
 - [!] The two travel surveys and the speed profiles do not meet the
@@ -149,7 +154,8 @@ validated score.
 
 ### Mobile measurement review on 19 December 2026
 
-- [x] Check eight [RTR-NetTest views](../../verification/track-13-20261219/mobile-pair/verification.json)
+- [x] Check eight
+      [RTR-NetTest views](../../verification/track-13-20261219/mobile-pair/verification.json)
   across two technologies and four upload filters. An independent
   histogram check agreed. Eleven tests passed on each platform and the
   macOS and Linux reports matched byte for byte.
@@ -160,7 +166,8 @@ validated score.
 
 ### Trip independence checks on 19 December 2026
 
-- [x] Reconcile the [two Brisbane releases](../../verification/track-13-20261219/route-times/README.md).
+- [x] Reconcile the
+      [two Brisbane releases](../../verification/track-13-20261219/route-times/README.md).
   All 216 peak times repeat across 108 common numeric site-month keys.
   A separate decimal calculation reproduced 247 of 3,420 speed and time
   combinations incompatible with a constant route length under both
@@ -173,7 +180,8 @@ validated score.
 
 ### Training and holdout review on 19 December 2026
 
-- [x] Check the [training and validation exercise](../../verification/track-13-20261219/holdout/verification.json)
+- [x] Check the
+      [training and validation exercise](../../verification/track-13-20261219/holdout/verification.json)
   with twelve synthetic tests on each platform. The training receipt,
   held-out comparison and public refusals matched byte for byte.
 - [x] Retain the fictional failure. Mean absolute error fell from 50 to
@@ -202,7 +210,8 @@ validated score.
 
 ## Received software and separate scientific holds, 21 December 2026
 
-- [x] Existing source-qualification candidate and shared source/harness bindings were
+- [x] Existing source-qualification candidate and shared source/harness bindings
+      were
   received through [PR #80](https://github.com/edithatogo/digitalequity/pull/80)
   at `df4abf699d7f664cf42db54e735809519f65e44b`. This exact main commit
   has tree `a5fdd7f6083569438da9862dc051ef974aebad74`; all 25
@@ -216,7 +225,8 @@ validated score.
   CodeQL push/dynamic workflows succeeded at the exact receiving commit.
 - [!] Separate maintenance event observer refusals
   [50811987756](https://github.com/edithatogo/digitalequity/actions/runs/50811987756)
-  and [50812254561](https://github.com/edithatogo/digitalequity/actions/runs/50812254561)
+  and
+  [50812254561](https://github.com/edithatogo/digitalequity/actions/runs/50812254561)
   are retained as operational Track 15 failures: the older centrally pinned
   producer did not recognise the two later approved workflow Git blobs.
   The producer-side reviewed correction reached

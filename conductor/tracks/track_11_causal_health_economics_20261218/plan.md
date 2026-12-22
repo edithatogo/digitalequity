@@ -13,11 +13,13 @@ operational timing, untreated/not-yet-treated comparisons, independent
 clusters, pre-periods, comparable outcome definitions, positivity and estimand
 review.
 
-- [x] Define/check source, method and failure invariants with meaningful fixtures.
+- [x] Define/check source, method and failure invariants with meaningful
+      fixtures.
 - [x] Implement bounded source/analysis contract and explicit refusal states.
 - [x] Execute positive and negative acceptance checks; retain commands,
   input/code hashes and real-source limits.
-- [x] Independently review, apply verified fixes and reconcile registry/receipts.
+- [x] Independently review, apply verified fixes and reconcile
+      registry/receipts.
 
 ### Current acceptance — 18 December 2026
 
@@ -26,7 +28,8 @@ explicit missing/insufficient reasons; outputs remain null. Even all passed
 gates only permit independent scientific review. Descriptive analysis remains
 independent.
 
-Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
+Evidence:
+[current receipts](../../verification/continuation-20261218/readiness/).
 
 ### Evidence binding — 20 December 2026
 
@@ -35,7 +38,8 @@ Evidence: [current receipts](../../verification/continuation-20261218/readiness/
   unverified references, changed digests and the CLI path with synthetic inputs.
 
 The continuation profile passed 214 tests in ten suites on Python 3.12.16 at
-local implementation revision `a946aacc`. The retained missing/insufficient study
+local implementation revision `a946aacc`. The retained missing/insufficient
+study
 output matched the preceding helper byte for byte. Hosted receiving checks
 remain separate.
 
@@ -67,7 +71,8 @@ alignment, overlap, spillover/reversal evidence and reviewed estimand/design.
 Existing ModernDiD computation remains available without an identified public
 study.
 
-Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
+Evidence:
+[current receipts](../../verification/continuation-20261218/readiness/).
 
 ## TRACK-11-PR-3 — Health economics
 
@@ -92,7 +97,8 @@ effects, sourced resource quantities, selected/admitted unit-cost or utility
 datasets, perspective/horizon/discounting protocol or joint uncertainty model
 are established. No empirical ICER or QALY result is produced.
 
-Evidence: [current receipts](../../verification/continuation-20261218/readiness/).
+Evidence:
+[current receipts](../../verification/continuation-20261218/readiness/).
 
 ## Compatibility and rollback
 
@@ -126,7 +132,8 @@ identification unresolved. No estimates or economic extrapolation.
 
 - [x] Check each outcome edition in its own geography. Preserve the
   smallest correspondence weights and compare currency to cents after
-  the eb65908 fix. The [feasibility checks](../../verification/track-11-20261219/README.md)
+  the eb65908 fix. The
+  [feasibility checks](../../verification/track-11-20261219/README.md)
   passed 59 focused tests and independent enumeration of 400 missing-year
   and anticipation combinations. Substituted editions were rejected.
 - [x] HPF 50 alone provides enough calendar years. Without anticipation,
@@ -163,7 +170,8 @@ identification unresolved. No estimates or economic extrapolation.
   258 funded sites. An independent SQL join on the repeat capture
   reproduced nine matches among 31 regional sites, all within the 19
   from rounds 1 and 2. The other sites have unknown treatment histories.
-- [x] Check the [economic calculation](../../verification/track-11-20261219/economic-support/verification.json)
+- [x] Check the
+      [economic calculation](../../verification/track-11-20261219/economic-support/verification.json)
   with 12 fixtures on each platform. The two fictional outputs matched.
   The public outputs also matched, including all eight unresolved gates.
 - [!] Six lead-acid and three zinc-bromine labels identify upgrade
@@ -180,7 +188,8 @@ identification unresolved. No estimates or economic extrapolation.
   profiles. Each of the two Priority Locations is excluded in both
   candidate financial years. The two disputed Round 2 sites can add at
   most two compatible site-years between them.
-- [x] Verify [both calendars](../../verification/track-08-20261219/commissioning/verification.json)
+- [x] Verify
+      [both calendars](../../verification/track-08-20261219/commissioning/verification.json)
   by direct enumeration. Without anticipation, 13 to 15 site-years
   remain compatible, including eight to ten partial years. With one
   year of anticipation, eight to ten remain, including three to five
@@ -235,7 +244,8 @@ and eight economic requirements remain scientific acceptance gates.
 - [x] Integrator: receive the exact contribution, reconcile shared status
   under existing ownership and perform the applicable composed checks.
   [PR #79](https://github.com/edithatogo/digitalequity/pull/79) received the
-  original 13 paths; see the [bounded receiving receipt](../../verification/track-11-20261221/receiving-main.json).
+  original 13 paths; see the
+  [bounded receiving receipt](../../verification/track-11-20261221/receiving-main.json).
 - [!] Empirical design, effects, incremental costs, QALYs, ICERs, net monetary
   benefit and value of information require admissible evidence and separate
   scientific acceptance. Conditional preparation does not complete this track.
@@ -248,7 +258,8 @@ limits. Existing source helpers and estimators are unchanged.
 
 - [x] [PR #79](https://github.com/edithatogo/digitalequity/pull/79)
   protected-squash merged as `9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee`,
-  tree `ef28f7ced9cade29586cad7d3444e00f3a511b82`. The reviewed 13 source blobs and the
+  tree `ef28f7ced9cade29586cad7d3444e00f3a511b82`. The reviewed 13 source blobs
+  and the
   intervening main files were preserved without conflict or force push.
 - [x] Verify all eleven required contexts on the actual receiving-main SHA;
   record those checks and the finished code/security reviews in the

@@ -6,8 +6,10 @@ Version: `track11-conditional-economics-20261220-v1`. Evidence baseline:
 
 This document fixes the preparation, source-selection and refusal rules for
 TRACK-11-PR-3. It is not a scientifically accepted economic model. Independent
-preparation review passed; scientific protocol acceptance remains pending. It supplies no effects, probabilities, costs, utilities or
-willingness-to-pay threshold. The [machine-readable companion](../conductor/protocols/track-11-conditional-economics-20261220.json)
+preparation review passed; scientific protocol acceptance remains pending. It
+supplies no effects, probabilities, costs, utilities or
+willingness-to-pay threshold. The
+[machine-readable companion](../conductor/protocols/track-11-conditional-economics-20261220.json)
 retains all eight economic gates and null numerical outputs. An amendment
 record and independent review are required before activating an empirical
 analysis.
@@ -95,13 +97,15 @@ The PBAC September 2016 methods provide a possible health-reference option:
 with 3.5% and 0% sensitivity cases. Its preferred perspective concerns the
 healthcare system, and its remit is medicine reimbursement. Adopting this
 option for telecom research would be an explicit research choice, not a
-Queensland telecom investment requirement. [PBAC 3A.1, sections 3A.1.4–5](https://pbac.pbs.gov.au/section-3a/3a-1-overview-and-rationale-of-economic-evaluation.html)
+Queensland telecom investment requirement.
+[PBAC 3A.1, sections 3A.1.4–5](https://pbac.pbs.gov.au/section-3a/3a-1-overview-and-rationale-of-economic-evaluation.html)
 
 Queensland Treasury's August 2024 PAF guidance requires a project-justified
 discount rate and consistency between real or nominal values and rates.
 It also describes a business-as-usual comparator that can incur costs.
 The programme investment rate therefore remains unselected pending the
-decision problem and scientific review. [PAF, section 2.2.1 and Appendix B, section 3](https://www.treasury.qld.gov.au/files/paf-cost-benefit-analysis.pdf)
+decision problem and scientific review.
+[PAF, section 2.2.1 and Appendix B, section 3](https://www.treasury.qld.gov.au/files/paf-cost-benefit-analysis.pdf)
 
 A future executable protocol must specify the valuation date, within-period
 timing and treatment of costs incurred before activation. Do not combine
@@ -109,19 +113,51 @@ nominal future cash flows with a real discount rate or discount a value twice.
 
 ## Eight requirements and their current disposition
 
-| Requirement | Current status | Evidence needed to release the hold |
-| --- | --- | --- |
-| Identified effects | Missing | Reviewed causal design and independently checked effects on this population, time support and outcome scale. |
-| Resource quantities | Insufficient | Matched incremental equipment, installation, operating and healthcare resource use for both strategies; units, periods, missingness and source identities. |
-| Unit costs and price year | Insufficient | Compatible local opportunity or marginal resource prices, a declared AUD year and justified conversion. Separate reimbursement and budget values. |
-| Perspective and horizon | Missing | Reviewed decision-maker, included resources and populations, exact common follow-up and treatment of capital beyond that window. This document contains a proposal only. |
-| Discounting | Missing | Reviewed rate, rationale, base date, real/nominal basis and timing conventions. Published reference options alone do not pass the gate. |
-| Outcome–utility mapping | Missing | Compatible health-state or preference-based observations and duration, or an externally validated mapping with transportability evidence. |
-| Joint uncertainty | Missing | A defensible joint distribution or resampling design, paired arms, dependence structure and numerical-error diagnostics. |
-| Reviewed economic protocol | Missing | Independent scientific acceptance of the completed decision problem, model, source lock and uncertainty analysis. |
+- **Requirement:** Identified effects
+  - **Current status:** Missing
+  - **Evidence needed to release the hold:** Reviewed causal design and
+    independently checked effects on this population, time support and outcome
+    scale.
+- **Requirement:** Resource quantities
+  - **Current status:** Insufficient
+  - **Evidence needed to release the hold:** Matched incremental equipment,
+    installation, operating and healthcare resource use for both strategies;
+    units, periods, missingness and source identities.
+- **Requirement:** Unit costs and price year
+  - **Current status:** Insufficient
+  - **Evidence needed to release the hold:** Compatible local opportunity or
+    marginal resource prices, a declared AUD year and justified conversion.
+    Separate reimbursement and budget values.
+- **Requirement:** Perspective and horizon
+  - **Current status:** Missing
+  - **Evidence needed to release the hold:** Reviewed decision-maker, included
+    resources and populations, exact common follow-up and treatment of capital
+    beyond that window. This document contains a proposal only.
+- **Requirement:** Discounting
+  - **Current status:** Missing
+  - **Evidence needed to release the hold:** Reviewed rate, rationale, base
+    date, real/nominal basis and timing conventions. Published reference options
+    alone do not pass the gate.
+- **Requirement:** Outcome–utility mapping
+  - **Current status:** Missing
+  - **Evidence needed to release the hold:** Compatible health-state or
+    preference-based observations and duration, or an externally validated
+    mapping with transportability evidence.
+- **Requirement:** Joint uncertainty
+  - **Current status:** Missing
+  - **Evidence needed to release the hold:** A defensible joint distribution or
+    resampling design, paired arms, dependence structure and numerical-error
+    diagnostics.
+- **Requirement:** Reviewed economic protocol
+  - **Current status:** Missing
+  - **Evidence needed to release the hold:** Independent scientific acceptance
+    of the completed decision problem, model, source lock and uncertainty
+    analysis.
 
-The statuses follow the accepted [feasibility receipt](../conductor/verification/track-11-20261219/feasibility.json)
-and [economic support review](../conductor/verification/track-11-20261219/economic-support/verification.json).
+The statuses follow the accepted
+[feasibility receipt](../conductor/verification/track-11-20261219/feasibility.json)
+and
+[economic support review](../conductor/verification/track-11-20261219/economic-support/verification.json).
 The latter reconciles nine of 31 regional funded sites with Stage 1 hardening
 records. Post-upgrade ratings do not reveal baseline capacity, battery
 quantities or incremental cost. HWE 108 provides aggregate spending, but its
@@ -136,13 +172,44 @@ missing-value meaning and reviewer disposition. Reuse the existing source
 lock and admission functions. Web inspection below is source discovery,
 not byte acquisition or numerical admission.
 
-| Source inspected on 20 December 2026 | Admissible present use | Limit preventing an empirical input |
-| --- | --- | --- |
-| HWE 108 and matched MBSP/MNHP receipts already accepted in this repository | Descriptive spending and intervention identity audit. | National/state averages are not local marginal costs; resource changes and benefits are absent. |
-| [IHACPA NEP 2026–27](https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27), published 11 March 2026; page updated 9 October | Candidate funding-price and classification reference. | A price per NWAU is not a marginal saving per prevented PPH; neither matched NWAUs nor local avoidable costs are admitted. No NEP value enters this model. |
-| [MBS item 91800](https://www9.health.gov.au/mbs/fullDisplay.cfm?criteria=91800&q=91800&qt=item&type=item), fee edition 1 July 2026 | Candidate price for its precisely defined eligible video attendance, subject to source admission. | Aggregate GP service outcomes do not identify this item, modality, eligibility, actual charges or incremental visits. No item fee is multiplied by the current panel. |
-| [EuroQol value-set catalogue](https://euroqol.org/information-and-support/resources/value-sets/): Australia 3L Viney 2011, 5L Norman 2023 and Y-3L Pan 2025 | Identify potential version-specific scoring algorithms. | No corresponding patient health profiles, duration or validated mapping from aggregate PPH outcomes are admitted. No tariff is a treatment effect. |
-| [PBAC 3A.5](https://pbac.pbs.gov.au/section-3a/3a-5-health-outcomes.html) and [3A.6](https://pbac.pbs.gov.au/section-3a/3a-6-health-care-resource-use-and-costs.html), September 2016 | Methods for utility applicability, natural resource units, prices and transparent transformation. | Methods guidance supplies no project-specific quantities, utilities or costs. |
+- **Source inspected on 20 December 2026:** HWE 108 and matched MBSP/MNHP
+  receipts already accepted in this repository
+  - **Admissible present use:** Descriptive spending and intervention identity
+    audit.
+  - **Limit preventing an empirical input:** National/state averages are not
+    local marginal costs; resource changes and benefits are absent.
+- **Source inspected on 20 December 2026:**
+  [IHACPA NEP 2026–27](https://www.ihacpa.gov.au/resources/national-efficient-price-determination-2026-27),
+  published 11 March 2026; page updated 9 October
+  - **Admissible present use:** Candidate funding-price and classification
+    reference.
+  - **Limit preventing an empirical input:** A price per NWAU is not a marginal
+    saving per prevented PPH; neither matched NWAUs nor local avoidable costs
+    are admitted. No NEP value enters this model.
+- **Source inspected on 20 December 2026:**
+  [MBS item 91800](https://www9.health.gov.au/mbs/fullDisplay.cfm?criteria=91800&q=91800&qt=item&type=item),
+  fee edition 1 July 2026
+  - **Admissible present use:** Candidate price for its precisely defined
+    eligible video attendance, subject to source admission.
+  - **Limit preventing an empirical input:** Aggregate GP service outcomes do
+    not identify this item, modality, eligibility, actual charges or incremental
+    visits. No item fee is multiplied by the current panel.
+- **Source inspected on 20 December 2026:**
+  [EuroQol value-set catalogue](https://euroqol.org/information-and-support/resources/value-sets/):
+  Australia 3L Viney 2011, 5L Norman 2023 and Y-3L Pan 2025
+  - **Admissible present use:** Identify potential version-specific scoring
+    algorithms.
+  - **Limit preventing an empirical input:** No corresponding patient health
+    profiles, duration or validated mapping from aggregate PPH outcomes are
+    admitted. No tariff is a treatment effect.
+- **Source inspected on 20 December 2026:**
+  [PBAC 3A.5](https://pbac.pbs.gov.au/section-3a/3a-5-health-outcomes.html) and
+  [3A.6](https://pbac.pbs.gov.au/section-3a/3a-6-health-care-resource-use-and-costs.html),
+  September 2016
+  - **Admissible present use:** Methods for utility applicability, natural
+    resource units, prices and transparent transformation.
+  - **Limit preventing an empirical input:** Methods guidance supplies no
+    project-specific quantities, utilities or costs.
 
 The PBS copyright page permits limited personal reference and otherwise
 reserves rights; no blanket Creative Commons licence is inferred for PBAC
@@ -190,7 +257,8 @@ accounting checks. Its fixed fictional example is not an empirical modelling
 engine. Reuse the qualified ModernDiD bridge for eligible causal estimation.
 No additional estimator or model engine is introduced by this protocol.
 
-The reviewed library candidate is [voiage](https://github.com/edithatogo/voiage/tree/d1ce48feee46b71f7c5025a47b25090919bd93c9),
+The reviewed library candidate is
+[voiage](https://github.com/edithatogo/voiage/tree/d1ce48feee46b71f7c5025a47b25090919bd93c9),
 Apache-2.0, for conditional use of its existing net-benefit, acceptability and
 VOI functions. Its current Python package requires at least 3.15.2, whereas
 this repository declares 3.15.1. It is not installed or qualified here.
@@ -199,7 +267,8 @@ adoption. Do not copy its numerical algorithms into this repository.
 
 [pyhero at the inspected revision](https://github.com/edithatogo/pyhero/blob/2b17302dd0d2eb8bdc9a63bea3aac8df56a5429b/README.md)
 was screened out: its README calls it alpha and not production-ready
-and leaves licensing unresolved. [Kairos at the inspected revision](https://github.com/edithatogo/kairos/blob/f6ec87fba2d95da4e5fc6fca7d69107fda1cf22d/README.md)
+and leaves licensing unresolved.
+[Kairos at the inspected revision](https://github.com/edithatogo/kairos/blob/f6ec87fba2d95da4e5fc6fca7d69107fda1cf22d/README.md)
 supplies simulation mechanisms,
 with valuation assigned to the application; no DES or ABM requirement is
 established here. These are candidate assessments, not acceptance of any

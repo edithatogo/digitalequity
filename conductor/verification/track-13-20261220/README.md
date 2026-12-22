@@ -7,23 +7,35 @@ validated service score is reported. The existing scenario outputs retain their
 meaning. TRACK-13-PR-2 and PR-3 must remain open; this contribution is not an
 archival acceptance receipt.
 
-This work builds on the [calibration protocol](../../../docs/calibration-protocol.md),
-the [current track plan](../../tracks/track_13_empirical_calibration_20261218/plan.md)
+This work builds on the
+[calibration protocol](../../../docs/calibration-protocol.md),
+the
+[current track plan](../../tracks/track_13_empirical_calibration_20261218/plan.md)
 and the retained 19 December public-source refusals. Base code is pinned to
 `221369dba5d91396bc1950e50d7378754b9dec5f`. Archived Tracks 03 and 05 remain the
 owners of the routing and indoor scenario implementations.
 
 ## Acquired observations and qualification
 
-| Original source | Acquired support | Result |
-| --- | --- | --- |
-| [CCI indoor 5G experiments](https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/tree/3d9a7854ab1c161081b4a19e3b50072df3179cd0) | Seven original files: worksheet, methods, repository licence and four trial logs; complete Git tree separately acquired | Real radio measurements, held for unresolved identity, units, rights and model-input support |
-| [UCI GoTrack, DOI 10.24432/C54S5Z](https://archive.ics.uci.edu/dataset/354/gps+trajectories) | Original ZIP and RAR, both CSV members, catalogue, author thesis and licence snapshot | Real GPS measurements, held for reference-journey timing, independence and geographic compatibility |
+- **Original source:**
+  [CCI indoor 5G experiments](https://github.com/CCI-NextG-Testbed/OTA_dataset_5G_srsRAN/tree/3d9a7854ab1c161081b4a19e3b50072df3179cd0)
+  - **Acquired support:** Seven original files: worksheet, methods, repository
+    licence and four trial logs; complete Git tree separately acquired
+  - **Result:** Real radio measurements, held for unresolved identity, units,
+    rights and model-input support
+- **Original source:**
+  [UCI GoTrack, DOI 10.24432/C54S5Z](https://archive.ics.uci.edu/dataset/354/gps+trajectories)
+  - **Acquired support:** Original ZIP and RAR, both CSV members, catalogue,
+    author thesis and licence snapshot
+  - **Result:** Real GPS measurements, held for reference-journey timing,
+    independence and geographic compatibility
 
 ### CCI indoor radio measurements
 
-The [source lock](cci-source-lock.json) records revision, original paths, Git blob
-identities, sizes and SHA-256 digests. The [offline result](cci-qualification.json)
+The [source lock](cci-source-lock.json) records revision, original paths, Git
+blob
+identities, sizes and SHA-256 digests. The
+[offline result](cci-qualification.json)
 distinguishes the complete **metadata inventory** from the seven acquired files;
 it does not claim that all trial payloads were downloaded.
 
@@ -31,7 +43,8 @@ The original tree contains 361 trial paths but 347 different blob identities.
 Thirteen repeated-blob groups comprise twelve pairs and one triplet. Ten groups
 carry conflicting hardware, scenario, distance or direction labels. Two paths
 also disagree with their filename direction. Two separately acquired logs,
-labelled B210/S1/20ft and N310/S4/60ft, are byte-identical. Removing one repeated
+labelled B210/S1/20ft and N310/S4/60ft, are byte-identical. Removing one
+repeated
 file cannot establish which experimental context is correct. Distinct blobs
 are not counted as independent observations.
 
@@ -60,7 +73,8 @@ to an independently licensed dataset.
 
 ### GoTrack reference-journey candidate
 
-The [source admission receipt](gotrack-source-admission.json) records acquisition,
+The [source admission receipt](gotrack-source-admission.json) records
+acquisition,
 exact archive/member hashes, attribution and source methods. The original
 [author thesis](https://ri.ufs.br/bitstream/riufs/3384/1/MICHAEL_OLIVEIRA_CRUZ.pdf),
 printed pages 59–61 and 77, describes volunteer smartphone recording in Aracaju,
@@ -133,15 +147,27 @@ No propagation, entry-loss, coverage or routing implementation was replaced.
 The existing P.2109-2 implementation is `src/indoor_analysis.rs` at the base
 commit (Git blob `4da5e8a3080734f1309825b561d03e3c5364bb0a`); the existing
 Australia routing profile is `tools/routing_profiles/australia-car-duration.lua`
-(Git blob `c5b72f6a191773a4323a0f8bede00092961ab6a3`). These are code references,
+(Git blob `c5b72f6a191773a4323a0f8bede00092961ab6a3`). These are code
+references,
 not newly frozen fitted models or empirical acceptance claims.
 
-| Evaluation target | Missing observation support |
-| --- | --- |
-| Physical propagation / building entry loss | Verified radio configuration and units, compatible geometry and matched outside/inside power or loss; building and frequency/angle inputs; independence from model development |
-| Service upload / RTT and coverage | Same-episode indoor/outdoor service observations, known technology/device/time/position, measurement method, sampling and nonresponse; compatible coverage prediction edition |
-| Routing / travel duration | Independently timed and located departures/arrivals, verified units and route identity, compatible road-network edition and traffic context; independent journey/device/route families |
-| Any fitted parameter and validation claim | Admitted rights and methods, justified parameter, frozen baseline and protocol, sufficient independent calibration support and spatially and temporally disjoint unseen outcomes |
+- **Evaluation target:** Physical propagation / building entry loss
+  - **Missing observation support:** Verified radio configuration and units,
+    compatible geometry and matched outside/inside power or loss; building and
+    frequency/angle inputs; independence from model development
+- **Evaluation target:** Service upload / RTT and coverage
+  - **Missing observation support:** Same-episode indoor/outdoor service
+    observations, known technology/device/time/position, measurement method,
+    sampling and nonresponse; compatible coverage prediction edition
+- **Evaluation target:** Routing / travel duration
+  - **Missing observation support:** Independently timed and located
+    departures/arrivals, verified units and route identity, compatible
+    road-network edition and traffic context; independent journey/device/route
+    families
+- **Evaluation target:** Any fitted parameter and validation claim
+  - **Missing observation support:** Admitted rights and methods, justified
+    parameter, frozen baseline and protocol, sufficient independent calibration
+    support and spatially and temporally disjoint unseen outcomes
 
 The joint upload/RTT service contract is not imposed as a universal requirement
 for physical RF model evaluation. Conversely, an RSSI experiment cannot by
@@ -154,7 +180,8 @@ The existing protocol is prospective. Historical public observations are not
 intrinsically ineligible, but a retrospective study would need an explicitly
 reviewed protocol frozen before outcome inspection and an appropriate unseen
 holdout. Do not backdate that protocol or designate these already inspected
-outcomes as blind validation. Repeated file releases, devices, sites, overlapping
+outcomes as blind validation. Repeated file releases, devices, sites,
+overlapping
 journeys, spatial aliases and shared model-development sources must remain in
 one dependence family across any later partition. The source qualification
 here freezes byte identities, not a calibration/validation split.
@@ -162,7 +189,8 @@ here freezes byte identities, not a calibration/validation split.
 ## Implementation, replay and review
 
 The two small offline qualifiers reuse `edition_bytes.read_edition` and
-`calibration_protocol` checks. CSV parsing, exact decimal arithmetic, timestamps,
+`calibration_protocol` checks. CSV parsing, exact decimal arithmetic,
+timestamps,
 sets and pairwise checks within 163 tracks use the Python standard library.
 No new dependency, neural model, routing engine or modelling platform was added.
 The existing calibration and holdout modules are unchanged.
@@ -202,12 +230,14 @@ measurement release. Reacquisition must match the source-specific locked bytes.
 
 ## Receiving handover
 
-The existing integration owner retains PR #67, shared source-register composition,
+The existing integration owner retains PR #67, shared source-register
+composition,
 test-inventory registration and receiving verification. Add
 `test_cci_measurements.py` and `test_gotrack_measurements.py` to the existing
 `CONTINUATION_TESTS` inventory in `tools/verify.py`, reconcile its maintenance
 bindings and run the required receiving profile on the composed tree. Full
-receiving profiles have not been claimed here. Record CCI and GoTrack as acquired
+receiving profiles have not been claimed here. Record CCI and GoTrack as
+acquired
 but held; metadata-only candidates remain discovery leads. Do not overwrite
 other tracks' source-register or verification work.
 

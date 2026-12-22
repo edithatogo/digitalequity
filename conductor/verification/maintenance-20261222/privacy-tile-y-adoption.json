@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "status": "adopted_pending_hosted_dispatch",
+  "history": {
+    "prior_consumer_revision": "91767bf6eb757dab5e0a1f199a5c595f655ebc4f",
+    "prior_adoption_path": "conductor/verification/maintenance-20261222/observer-forward-adoption.json",
+    "prior_adoption_sha256": "120dfdfccfba23be150aa499312a3a0f3a64c2c2fe9b84b0ebb56857d274cc69",
+    "prior_catalogue_sha256": "cab0dc3ae192b2a9393a5bdeb1d2c7ed4992e774944d8ba1b245dddb11cfe7bc"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "prior_revision": "036e7a41c3b437d37973a541292497adc603835a",
+    "revision": "44a0142a952b3829d3a6fd3a3cad492c93413879",
+    "privacy_pr": 651,
+    "received_on_main": true,
+    "reviewed_privacy_findings_before": 260,
+    "reviewed_privacy_findings_after": 264
+  },
+  "consumer": {
+    "pin_occurrences": {
+      ".github/repository-standards.json": 1,
+      ".github/workflows/repository-maintenance.yml": 2,
+      ".github/workflows/standards-automation.yml": 18,
+      ".github/workflows/standards-events.yml": 6,
+      ".github/workflows/operational-acceptance.yml": 1
+    },
+    "prior_sha256": {
+      ".github/repository-standards.json": "6dccd89610d18d843e7fc44056b0afd922fd8998106bbac3aa6a5b59d6bb2522",
+      ".github/workflows/repository-maintenance.yml": "0a24894670559211b32cec5e85b6c04541946660f3ee5414f7fd567fb155e33c",
+      ".github/workflows/standards-automation.yml": "067686400cd2cd87c10e1926b4e688e21212d5e63621ab853e1611004dedacd9",
+      ".github/workflows/standards-events.yml": "023169dca591b491d568d1f3b7a5faa72e1c0e36369336251c325ce98d8d1524",
+      ".github/workflows/operational-acceptance.yml": "7be16d376c643ffae522edd1b608600e3d81d62b8977b4b57e3698447fcc60d7"
+    },
+    "candidate_sha256": {
+      ".github/repository-standards.json": "c8df957597d8b2a6e410095ffd9bcf764521986559698fc78000ca90208c4e48",
+      ".github/workflows/repository-maintenance.yml": "1b2da8c7eb072fb0c81fddf1b0ff85530c7f6130930e8f6b6a37b0feab74ae66",
+      ".github/workflows/standards-automation.yml": "0881f542e12292bf47d1311267ada50bc4a311e97fe1bdcef7c780dbbefe6d22",
+      ".github/workflows/standards-events.yml": "a20befe06da86fc739799bd057ba98f86888f493e05ec725f8d50b414325cbec",
+      ".github/workflows/operational-acceptance.yml": "d59ec5b145e382d1cc9dc30c227f8b9404dd485ca3c5fce93cfa08f30c6e8845"
+    },
+    "universal_health_markdown_files_fixed": 27
+  },
+  "limits": {
+    "natural_schedule_passed": false,
+    "scientific_acceptance": false,
+    "authorises_release": false
+  }
+}

@@ -8,7 +8,8 @@ receipts and the existing remote PR #72 candidate are unchanged.
 ## Separate admitted edition
 
 The [TCHHS Annual Report 2024–25][annual] declares CC BY 4.0 on physical PDF
-page 2. Its original 1,809,998 bytes, selected physical pages and exact extraction
+page 2. Its original 1,809,998 bytes, selected physical pages and exact
+extraction
 are bound in [asset-disposition-lock.json](asset-disposition-lock.json).
 Attribute the State of Queensland (Torres and Cape Hospital and Health Service),
 Annual Report 2024–2025. Original snapshots and analytical output remain
@@ -49,7 +50,8 @@ invalid or out-of-period dates, unsupported rebuilding and helipad statements,
 disagreeing site references, ambiguous passages and unreviewed PDF bytes.
 Two opt-in native tests check the actual edition and incompatible CLI modes.
 The two earlier native healthcare tests and CLI also pass. The six Palmerston
-tests passed on the exact PR baseline; their files and dependencies are unchanged.
+tests passed on the exact PR baseline; their files and dependencies are
+unchanged.
 See [qualification.json](qualification.json) for code identities and limits.
 
 Poppler 25.03.0 and PDFium 153.0.7999.0, accessed through pypdfium2 5.13.0,
@@ -65,15 +67,20 @@ healthcare replay it must also contain both files from the 20 December lock.
 
 ~~~sh
 .venv/bin/python -I -B tests/test_jasper_restoration.py
-.venv/bin/python -I -B tests/test_jasper_restoration.py --disposition-source-root "$INPUTS"
-.venv/bin/python -I -B tools/jasper_restoration.py --offline --health-disposition --source-root "$INPUTS"
-.venv/bin/python -I -B tests/test_jasper_restoration.py --health-source-root "$INPUTS"
-.venv/bin/python -I -B tools/jasper_restoration.py --offline --health-recovery --source-root "$INPUTS"
+.venv/bin/python -I -B tests/test_jasper_restoration.py \
+  --disposition-source-root "$INPUTS"
+.venv/bin/python -I -B tools/jasper_restoration.py --offline \
+  --health-disposition --source-root "$INPUTS"
+.venv/bin/python -I -B tests/test_jasper_restoration.py \
+  --health-source-root "$INPUTS"
+.venv/bin/python -I -B tools/jasper_restoration.py --offline \
+  --health-recovery --source-root "$INPUTS"
 ~~~
 
 ## Narrow additional requests, prepared but not sent
 
-1. **Wujal Wujal Council and TCHHS:** the existing Council communication reported
+1. **Wujal Wujal Council and TCHHS:** the existing Council communication
+   reported
    as 16 May 2025, its attachments, the zoning instrument and effective/revision
    dates. Request the complete lot/plan identifiers, approved geometry/CRS and
    the non-identifying crosswalk of the original PHCC, housing and helipad.
@@ -111,7 +118,8 @@ No new empirical estimate, effect sensitivity or archive eligibility is claimed.
 The previously qualified conditional model remains separate.
 
 Work is based on PR #72 head `8bce7fd679f7e0024b936c567179771852d98e2c`, whose
-parent integration includes current main `b9948ed6a791588675c418e4de89a2c0c73df60f`.
+parent integration includes current main
+`b9948ed6a791588675c418e4de89a2c0c73df60f`.
 That remote head still fails `continuation-contracts` at
 `continuation/test_continuation_registry`, despite passing the restoration
 test, and retains the CodeQL aggregate failure. The registry owner diagnoses
@@ -120,10 +128,12 @@ bindings nor rewrites historical receipts. The CodeQL alert remains unresolved.
 
 Read-only inspection of the alert's four displayed paths traced each source to
 `health_plan()` and public manifest attribution, support, redistribution or
-source-ID metadata. The [pinned CodeQL name heuristic][heuristic] treats a health
+source-ID metadata. The [pinned CodeQL name heuristic][heuristic] treats a
+health
 or care plan as private information, and the [Python source model][source-model]
 applies that heuristic to function names. This helper reads the fixed public
-annual-report source lock. It is renamed to `healthcare_source_lock()` to describe
+annual-report source lock. It is renamed to `healthcare_source_lock()` to
+describe
 that contract accurately. Data checks, output and logging remain unchanged;
 no CodeQL rule, sanitizer, suppression or dismissal is added. The four paths
 and their source metadata support a name-heuristic false-positive assessment,

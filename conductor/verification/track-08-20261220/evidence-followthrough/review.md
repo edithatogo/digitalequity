@@ -20,7 +20,8 @@ The service-date researcher independently reviewed the inventory researcher's
 13-case JSON and request register from Library. Five parsed-register checks
 passed: exact unique membership, unresolved identities and null timing,
 unknown exposure, no control/admission/upper-bound transfer, and explicit
-web-read status with null original-byte hashes for all six new discovery sources.
+web-read status with null original-byte hashes for all six new discovery
+sources.
 The native observations remain ten operational, two not operational and one
 untested within this unresolved subset.
 
@@ -39,7 +40,8 @@ of the service-date contextual archive. Its three member digests match the
 manifest. Archive SHA-256:
 `3c4aecbeb1aa343013f4ac4281a951e2a2b64253c2668ddef1bfda321037a623`.
 
-The five unique cases remain Injinoo, Lake Barrine, Wonga Beach, Weipa and Ayton.
+The five unique cases remain Injinoo, Lake Barrine, Wonga Beach, Weipa and
+Ayton.
 All have null first-service dates and operational intervals, with
 `unknown_not_untreated` comparison status. The administrative completion
 months are not operational onset estimates.
@@ -67,7 +69,8 @@ applied:
 1. The [2015–16 annual report][annual], physical page 35, supplies a national
    programme milestone for regional and remote Sky Muster availability from
    29 April 2016. It supplies no individual-site exposure.
-2. Physical page 2 identifies CC BY 3.0 AU, exceptions and prescribed attribution
+2. Physical page 2 identifies CC BY 3.0 AU, exceptions and prescribed
+   attribution
    and non-endorsement requirements. The request document now records and links
    these requirements.
 3. Unresolved provider completeness and asset linkage use explicit
@@ -77,7 +80,8 @@ applied:
 The [October 2026 RCP edition][rcp] was checked at physical pages 2, 53, 67 and
 68. Project completion quarters, forecasts and programme removal retain their
 administrative meanings. [Queensland statement 82381][ayton] separates macro,
-small-cell and backhaul proposals. Neither source establishes a new first-service
+small-cell and backhaul proposals. Neither source establishes a new
+first-service
 interval in this contribution.
 
 The [ACMA reporting guidance][acma] covers relevant outages resolved from
@@ -89,17 +93,21 @@ in multiple provider registers.
 
 The provider producer's self-consistency check is not an independent review of
 its own outputs. The private original-body checkpoint was recovered with its
-recorded digest. A separate reviewer independently checked the candidate receipt and the original
-NBN web entries 163, 156 and 122, confirming the two cited duration discrepancies
+recorded digest. A separate reviewer independently checked the candidate receipt
+and the original
+NBN web entries 163, 156 and 122, confirming the two cited duration
+discrepancies
 and invalid publication year. The reviewer verified Python 3.15.1 and the
 producer Git blob, then attempted archive inspection and replay. The executor
 disconnected before that inspection returned output. No independent replay or
-44-reference archived-byte membership pass is claimed. The original post-checkpoint producer outputs remain unrecovered.
+44-reference archived-byte membership pass is claimed. The original
+post-checkpoint producer outputs remain unrecovered.
 
 After reconnection, the independent reviewer verified all 13 archive member
 paths and all nine retained source-body hashes and sizes. Existing Vodafone
 and Optus commands completed successfully, reproducing their seven-row and
-five-of-318 results. NBN's retained HTML and CSV each contain 44 unique references
+five-of-318 results. NBN's retained HTML and CSV each contain 44 unique
+references
 with matching membership; the two duration disagreements, one invalid year and
 eight ambiguous representations were independently reproduced. A new manifest,
 complete results and review were saved as a separate private appendix.
@@ -107,11 +115,13 @@ complete results and review were saved as a separate private appendix.
 The retained NBN HTML SHA-256 is
 `752461225f32c0cc6961632529802616e265f0f40d66eecd5ae3ee7701dce678`.
 The later producer observation's `2e8e0316...` body is not in the checkpoint.
-The new replay verifies the retained edition; it does not recover or retroactively
+The new replay verifies the retained edition; it does not recover or
+retroactively
 retain the later original. Neither edition establishes analytical eligibility.
 
 No recorded response count proves event completeness, coverage without outages
-or a link to an individual mobile asset. Preserve missing timezones, contradictory
+or a link to an individual mobile asset. Preserve missing timezones,
+contradictory
 duration fields, source-native geography and unresolved analytical rights.
 
 ## Final documentary review
