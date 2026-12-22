@@ -10,8 +10,8 @@
   "python_version": "3.15.1",
   "code_sha256": {
     "frontier/__init__.py": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
-    "frontier/jasper_public_telemetry.py": "5d030283b3fe3c13b91032110f8912808f161e98c84f3c9e403193a5b6a5f26d",
-    "tests/test_jasper_public_telemetry.py": "372ad1e59e3ea3b2f7e70ccb963d175b4378dde4c38de5e213a814f0eb505d5e"
+    "frontier/jasper_public_telemetry.py": "0965009d3283160ac68c8a847a533b95c3edf57bc93a8ea9af7bdd395a7c867d",
+    "tests/test_jasper_public_telemetry.py": "006c15687dd3f30c540e60ebfddca9df29db218e2857eb82017890fcf6198408"
   },
   "families_supported": [
     "ioda",
@@ -40,7 +40,7 @@
     "care_governance_receipt_required_for_first_nations_promotion": true
   },
   "checks": {
-    "unittest_cases_passed": 10,
+    "unittest_cases_passed": 11,
     "ruff_check": "pass",
     "ruff_format": "pass",
     "typos": "pass"
