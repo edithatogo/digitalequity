@@ -19,9 +19,11 @@ extend-ignore-re = [
     '"Backup Power Capcity after upgrade \(Hours\)"',
     # Creative Commons NoDerivatives, Conductor slice and OSM node references.
     '\bBY-ND(?:4\.0)?\b',
+    '\bBY-NC-ND (?:3|4)\.0\b',
     '\b00-Pn\b',
     '<nd ref=',
     'b"nd"',
+    '"nd" =>',
     # Ordered pairs in a resampling example.
     'AA,AB,BA,BB',
     # Byte corruption and escaped Unicode test fixtures.
