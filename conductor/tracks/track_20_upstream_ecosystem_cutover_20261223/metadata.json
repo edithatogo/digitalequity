@@ -1,0 +1,40 @@
+{
+  "track_id": "track_20_upstream_ecosystem_cutover_20261223",
+  "display_id": "TRACK-20",
+  "type": "refactor",
+  "status": "new",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23",
+  "description": "Two-stage upstream cutover from local frontier/*.py mirrors into sibling edithatogo repos (dapane, voiage, innovate, paignia, UOGTO, kairos, populate, mars, moderndid, and shared epistemic publication crate). Existing capabilities are retired only after upstream merge, pinned SHA, and passing parity receipt.",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-17",
+    "TRACK-18",
+    "TRACK-19"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "TRACK-21: Rust-first runtime convergence and real public-data execution",
+    "TRACK-23: Frontier econometric, spatial, and decision-analytic extensions"
+  ],
+  "planned_pr_count": 4,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred",
+    "retirement_policy": "two_stage_upstream_confirmed_only"
+  },
+  "acceptance_criteria": [
+    "Every slice enforces a strict two-stage gate: Stage A (upstream PR merged, commit/tag SHA pinned, interop parity receipt passing) must pass before Stage B (mirror retirement) begins.",
+    "No existing capability in frontier/*.py is removed or disabled before its Stage A upstream confirmation receipt is recorded.",
+    "Standalone mchs remains deprecated; all costing and NWAU cutovers target dapane exclusively.",
+    "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": []
+}

@@ -121,6 +121,30 @@ fourth Rust tier in `src/medallion.rs` yet).
   `innovate` (UOMO Paradox), `paignia` + `UOGTO` (credal Nash / correlated
   equilibrium), and `kairos` + `populate` (Cyclone Jasper twin streaming into
   `dapane` and `voiage`).
+- [ ] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement** —
+  [index](./tracks/track_20_upstream_ecosystem_cutover_20261223/index.md).
+  Two-stage cutover of reusable logic from `frontier/*.py` into owning sibling
+  repos (`dapane`, `voiage`, `innovate`, `paignia`, `UOGTO`, `kairos`,
+  `populate`, `mars`, `moderndid`, and a shared epistemic publication crate).
+  Current capabilities are removed only after upstream merge, pinned SHA, and
+  passing parity receipt (Stage A).
+- [ ] **TRACK-21 — Rust-first runtime convergence, packaging, and real public-data execution** —
+  [index](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/index.md).
+  Unified `pyproject.toml` + `uv.lock`, reviewed Track 15 admission for
+  `dhe::logging` CLI flags and `conductor-cycle.yml`, real `TRACK-16` public
+  archive Bronze→Silver→Gold execution, `dhe::tabular` Arrow/Parquet wiring, and
+  live PMTiles/DuckDB-Wasm Atlas.
+- [ ] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)** —
+  [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md).
+  ACMA RRL/Radcomms snapshots, Ookla Open Data (non-commercial gated), ABS
+  SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly
+  MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED
+  summaries.
+- [ ] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions** —
+  [index](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/index.md).
+  `BYM2` spatial smoothing, SII/RII/Kakwani/Oaxaca–Blinder equity
+  decompositions, continuous-dose staggered DiD with spatial spillovers, `N-k`
+  network percolation, and dynamic/minimax-regret VOI.
 
 ## Verified continuation results
 

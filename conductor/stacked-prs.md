@@ -217,3 +217,27 @@ Australia-only, public-data-only, and start with `status: new`. Standalone
 | TRACK-19-PR-1 | `innovate` UOMO Paradox substitution and complementarity | TRACK-16-PR-2, TRACK-17-PR-1 | completed; [receipt](./verification/track-19-20261222/pr1-innovate-uomo-paradox.json) |
 | TRACK-19-PR-2 | `paignia` + `UOGTO` credal Nash and co-funding equilibrium | TRACK-17-PR-1 | completed; [receipt](./verification/track-19-20261222/pr2-paignia-credal-cofunding.json) |
 | TRACK-19-PR-3 | `kairos` + `populate` FNQ Cyclone Jasper twin -> `dapane`/`voiage` | TRACK-16-PR-1, TRACK-17-PR-2 | completed; [receipt](./verification/track-19-20261222/pr3-kairos-populate-fnq-twin.json) |
+
+## Planned upstream cutover, runtime maturity, and expanded frontier: Tracks 20–23
+
+Added 23 December 2026; see [roadmap.md](./roadmap.md). All slices are
+Australia-only, public-data-only, and start with `status: new`. Under
+`TRACK-20`, current capabilities in `frontier/*.py` **must only be removed
+after Stage A upstream confirmation** (merged PR, pinned SHA, and passing
+parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
+
+| Slice | Review contract | Prerequisites | Status and acceptance |
+| --- | --- | --- | --- |
+| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
+| TRACK-20-PR-2 | Two-stage `innovate`, `paignia` & `UOGTO` upstream cutover | TRACK-19-PR-1, TRACK-19-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
+| TRACK-20-PR-3 | Two-stage `kairos`, `populate`, `mars` & `moderndid` upstream cutover | TRACK-17-PR-3, TRACK-19-PR-3 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
+| TRACK-20-PR-4 | Two-stage shared epistemic publication & governance crate extraction | TRACK-18-PR-1, TRACK-18-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
+| TRACK-21-PR-1 | Unified `pyproject.toml` + `uv.lock` & Track 15 hash-pin admission | TRACK-15-PR-4 | new; [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |
+| TRACK-21-PR-2 | Real `TRACK-16` public AU Bronze→Silver→Gold archive execution | TRACK-16-PR-1, TRACK-16-PR-2, TRACK-16-PR-3 | new; [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |
+| TRACK-21-PR-3 | Rust-first `dhe::tabular` pipeline & live PMTiles/DuckDB-Wasm Atlas | TRACK-18-PR-2, TRACK-21-PR-2 | new; [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |
+| TRACK-22-PR-1 | ACMA RRL/Radcomms snapshots & Ookla Open Data (non-commercial gated) | TRACK-16-PR-2 | new; [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
+| TRACK-22-PR-2 | ABS SEIFA 2021 suite, ADII/GSS, NHWDS & monthly MBS/PBS | TRACK-16-PR-3 | new; [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
+| TRACK-22-PR-3 | AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents & RFDS/QLD ED summaries | TRACK-16-PR-1, TRACK-19-PR-3 | new; [plan](./tracks/track_22_expanded_public_australian_datasets_20261223/plan.md) |
+| TRACK-23-PR-1 | `BYM2` spatial smoothing & SII/RII/Kakwani/Oaxaca–Blinder decomposition | TRACK-21-PR-2, TRACK-22-PR-2 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
+| TRACK-23-PR-2 | Continuous-dose & staggered DiD with spatial spillovers & HonestDiD/Manski | TRACK-17-PR-3, TRACK-22-PR-1, TRACK-22-PR-2 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
+| TRACK-23-PR-3 | `N-k` network percolation & dynamic/minimax-regret VOI (`paignia`→`voiage`) | TRACK-19-PR-2, TRACK-22-PR-3 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |

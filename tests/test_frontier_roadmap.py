@@ -21,9 +21,9 @@ class FrontierRoadmapTests(unittest.TestCase):
         registry = (BASE / "tracks.md").read_text(encoding="utf-8")
         queue = (BASE / "stacked-prs.md").read_text(encoding="utf-8")
         roadmap = (BASE / "roadmap.md").read_text(encoding="utf-8")
-        for token in ("dapane", "mchs", "Platinum", "CARE", "TRACK-16", "TRACK-19"):
+        for token in ("dapane", "mchs", "Platinum", "CARE", "TRACK-16", "TRACK-19", "TRACK-20", "TRACK-23", "two-stage"):
             self.assertIn(token, roadmap)
-        for number in range(16, 20):
+        for number in range(16, 24):
             track = f"TRACK-{number:02}"
             with self.subTest(track=track):
                 (record,) = [item for item in plan["tracks"] if item["id"] == track]
@@ -67,6 +67,21 @@ class FrontierRoadmapTests(unittest.TestCase):
                         ref = part["verification"]
                         self.assertIsInstance(ref, str)
                         self.assertTrue((BASE / ref).is_file(), ref)
+
+
+    def test_track20_enforces_two_stage_upstream_confirmation_gate(self):
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        (record,) = [item for item in plan["tracks"] if item["id"] == "TRACK-20"]
+        track_dir = BASE / "tracks" / record["conductor_track_id"]
+        owner = json.loads((track_dir / "metadata.json").read_bytes())
+        self.assertEqual(
+            owner["scope_boundaries"]["retirement_policy"],
+            "two_stage_upstream_confirmed_only",
+        )
+        for name in ("spec.md", "plan.md"):
+            text = (track_dir / name).read_text(encoding="utf-8")
+            self.assertIn("Stage A", text)
+            self.assertIn("Stage B", text)
 
 
 if __name__ == "__main__":
