@@ -1,6 +1,6 @@
 # TRACK-16 — Public Australian Telemetry, Broadband & Health Outcomes
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (public-data-first, Australia-only; `TRACK-16-PR-1` completed).
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

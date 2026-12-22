@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-16",
+  "slice_id": "TRACK-16-PR-1",
+  "title": "Cyclone Jasper public telemetry (IODA, Cloudflare Radar, VIIRS VNP46A2, BoM)",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_and_synthetic_replay",
+  "python_version": "3.15.1",
+  "code_sha256": {
+    "frontier/__init__.py": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
+    "frontier/jasper_public_telemetry.py": "0965009d3283160ac68c8a847a533b95c3edf57bc93a8ea9af7bdd395a7c867d",
+    "tests/test_jasper_public_telemetry.py": "006c15687dd3f30c540e60ebfddca9df29db218e2857eb82017890fcf6198408"
+  },
+  "families_supported": [
+    "ioda",
+    "cloudflare_radar",
+    "viirs_vnp46a2",
+    "bom_best_track",
+    "bom_gauge"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false
+  },
+  "epistemic_boundaries": {
+    "telemetry_scope": "macroscopic_public_telemetry",
+    "epistemic_classes": [
+      "observed",
+      "derived_descriptive"
+    ],
+    "carrier_tower_outage_log": false,
+    "carrier_tower_attribution": null,
+    "causal_effect": null,
+    "service_restoration_verified": false,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 11,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Verifies offline hash-locked ingestion, UTC normalisation, VIIRS cloud/gap preservation, Australia-only bounds, and epistemic guardrails on synthetic snapshots.",
+    "External live capture of public snapshots remains outside Git under user-supplied external source roots.",
+    "Macroscopic regional/ASN telemetry and VIIRS nighttime lights never substitute for carrier cell-site outage logs (TRACK-08/TRACK-12)."
+  ]
+}
