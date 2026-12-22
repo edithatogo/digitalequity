@@ -127,11 +127,12 @@ def _no_symlink_destination(path: Path) -> Path:
     return path.resolve()
 
 
-def _parse_period_key(period: str) -> tuple[int, int]:
-    """Map YYYY-MM or YYYY-YY into an ordered (year, month) comparison key."""
+def _parse_period_interval(period: str) -> tuple[tuple[int, int], tuple[int, int]]:
+    """Map YYYY-MM or Australian FY YYYY-YY to inclusive (start_ym, end_ym)."""
     m = MONTH_PERIOD_RE.fullmatch(period)
     if m:
-        return int(m.group(1)), int(m.group(2))
+        ym = (int(m.group(1)), int(m.group(2)))
+        return ym, ym
     f = FY_PERIOD_RE.fullmatch(period)
     if f:
         start_year = int(f.group(1))
@@ -140,8 +141,22 @@ def _parse_period_key(period: str) -> tuple[int, int]:
             end_two == (start_year + 1) % 100,
             f"invalid Australian financial year period: {period!r}",
         )
-        return start_year + 1, 6
+        return (start_year, 7), (start_year + 1, 6)
     raise ValueError(f"unsupported period format (use YYYY-MM or YYYY-YY): {period!r}")
+
+
+def _classify_period(
+    period: str,
+    tpg_ym: tuple[int, int],
+    anchor_ym: tuple[int, int],
+) -> str:
+    """Classify a period interval against the Jan–Oct 2024 3G shutdown window."""
+    p_start, p_end = _parse_period_interval(period)
+    if p_end < tpg_ym:
+        return "clean_pre"
+    if p_start > anchor_ym:
+        return "post"
+    return "anticipation"
 
 
 def _validate_care_receipt(receipt: dict[str, Any] | None) -> bool:
@@ -181,13 +196,17 @@ def assess_3g_shutdown_feasibility(
     thresh = _finite_float(high_exposure_threshold, "high_exposure_threshold")
     require(0.0 < thresh < 1.0, "high_exposure_threshold must lie in (0, 1)")
 
-    tpg_key = _parse_period_key(TPG_3G_SHUTDOWN_MONTH)
-    anchor_key = _parse_period_key(SHUTDOWN_3G_ANCHOR_MONTH)
+    tpg_ym, _ = _parse_period_interval(TPG_3G_SHUTDOWN_MONTH)
+    _, anchor_ym = _parse_period_interval(SHUTDOWN_3G_ANCHOR_MONTH)
 
     seen_keys: set[tuple[str, str]] = set()
     sa3_exposure: dict[str, float] = {}
-    sa3_observed_periods: dict[str, set[tuple[int, int]]] = {}
-    period_keys: dict[str, tuple[int, int]] = {}
+    sa3_observed_pre: dict[str, set[str]] = {}
+    sa3_observed_post: dict[str, set[str]] = {}
+    sa3_any_observed: set[str] = set()
+    observed_clean_pre_periods: set[str] = set()
+    observed_post_periods: set[str] = set()
+    anticipation_periods_set: set[str] = set()
     status_counts = {s: 0 for s in sorted(ALLOWED_VALUE_STATUSES)}
     care_rows_present = 0
 
@@ -200,11 +219,12 @@ def assess_3g_shutdown_feasibility(
         )
         period = row.get("period")
         require(isinstance(period, str), f"period must be a string: {period!r}")
-        pkey = _parse_period_key(period)
+        pclass = _classify_period(period, tpg_ym, anchor_ym)
         row_key = (sa3, period)
         require(row_key not in seen_keys, f"duplicate (sa3_code, period): {row_key}")
         seen_keys.add(row_key)
-        period_keys[period] = pkey
+        if pclass == "anticipation":
+            anticipation_periods_set.add(period)
 
         exposure = _finite_float(row.get("exposure_intensity"), "exposure_intensity")
         require(
@@ -227,7 +247,13 @@ def assess_3g_shutdown_feasibility(
         val = row.get("outcome_value")
         if vstatus == "observed":
             _finite_float(val, f"outcome_value[{sa3},{period}]")
-            sa3_observed_periods.setdefault(sa3, set()).add(pkey)
+            sa3_any_observed.add(sa3)
+            if pclass == "clean_pre":
+                sa3_observed_pre.setdefault(sa3, set()).add(period)
+                observed_clean_pre_periods.add(period)
+            elif pclass == "post":
+                sa3_observed_post.setdefault(sa3, set()).add(period)
+                observed_post_periods.add(period)
         else:
             require(
                 val is None,
@@ -239,22 +265,25 @@ def assess_3g_shutdown_feasibility(
         if geo_type in CARE_GEOGRAPHY_TYPES:
             care_rows_present += 1
 
-    unsuppressed_sa3s = sorted(sa3_observed_periods)
-    high_exp_sa3s = [s for s in unsuppressed_sa3s if sa3_exposure[s] >= thresh]
-    low_exp_sa3s = [s for s in unsuppressed_sa3s if sa3_exposure[s] < thresh]
-    all_exposures = [sa3_exposure[s] for s in unsuppressed_sa3s]
+    qualifying_sa3s = sorted(
+        sa3
+        for sa3 in sa3_exposure
+        if len(sa3_observed_pre.get(sa3, ())) >= min_pre_periods
+        and len(sa3_observed_post.get(sa3, ())) >= min_post_periods
+    )
+    high_exp_sa3s = [s for s in qualifying_sa3s if sa3_exposure[s] >= thresh]
+    low_exp_sa3s = [s for s in qualifying_sa3s if sa3_exposure[s] < thresh]
+    all_exposures = [sa3_exposure[s] for s in qualifying_sa3s]
     exposure_spread = (
         round(max(all_exposures) - min(all_exposures), 6) if all_exposures else 0.0
     )
 
-    clean_pre_periods = sorted(p for p, k in period_keys.items() if k < tpg_key)
-    anticipation_periods = sorted(
-        p for p, k in period_keys.items() if tpg_key <= k <= anchor_key
-    )
-    post_periods = sorted(p for p, k in period_keys.items() if k > anchor_key)
+    clean_pre_periods = sorted(observed_clean_pre_periods)
+    anticipation_periods = sorted(anticipation_periods_set)
+    post_periods = sorted(observed_post_periods)
 
     checks = {
-        "independent_clusters_ok": len(unsuppressed_sa3s) >= min_clusters,
+        "independent_clusters_ok": len(qualifying_sa3s) >= min_clusters,
         "high_exposure_support_ok": len(high_exp_sa3s) >= min_treated,
         "low_exposure_support_ok": len(low_exp_sa3s) >= min_control,
         "clean_pre_periods_ok": len(clean_pre_periods) >= min_pre_periods,
@@ -264,26 +293,31 @@ def assess_3g_shutdown_feasibility(
     blockers: list[str] = []
     if not checks["independent_clusters_ok"]:
         blockers.append(
-            f"only {len(unsuppressed_sa3s)} unsuppressed SA3s (< {min_clusters})"
+            f"only {len(qualifying_sa3s)} longitudinally supported unsuppressed SA3s "
+            f"(< {min_clusters})"
         )
     if not checks["high_exposure_support_ok"]:
         blockers.append(
-            f"only {len(high_exp_sa3s)} high-exposure SA3s (< {min_treated})"
+            f"only {len(high_exp_sa3s)} longitudinally supported high-exposure SA3s "
+            f"(< {min_treated})"
         )
     if not checks["low_exposure_support_ok"]:
-        blockers.append(f"only {len(low_exp_sa3s)} low-exposure SA3s (< {min_control})")
+        blockers.append(
+            f"only {len(low_exp_sa3s)} longitudinally supported low-exposure SA3s "
+            f"(< {min_control})"
+        )
     if not checks["clean_pre_periods_ok"]:
         blockers.append(
-            f"only {len(clean_pre_periods)} clean pre-periods before "
+            f"only {len(clean_pre_periods)} observed clean pre-periods wholly before "
             f"{TPG_3G_SHUTDOWN_MONTH} (< {min_pre_periods})"
         )
     if not checks["post_periods_ok"]:
         blockers.append(
-            f"only {len(post_periods)} post-periods after "
+            f"only {len(post_periods)} observed post-periods wholly after "
             f"{SHUTDOWN_3G_ANCHOR_MONTH} (< {min_post_periods})"
         )
     if not checks["exposure_variation_ok"]:
-        blockers.append("exposure_intensity has zero variation across SA3s")
+        blockers.append("exposure_intensity has zero variation across qualifying SA3s")
 
     care_receipt_valid = _validate_care_receipt(care_governance_receipt)
     care_hold = care_rows_present > 0 and not care_receipt_valid
@@ -297,7 +331,8 @@ def assess_3g_shutdown_feasibility(
         "national_shutdown_anchor": SHUTDOWN_3G_ANCHOR_MONTH,
         "total_panel_rows": len(panel_rows),
         "total_sa3s": len(sa3_exposure),
-        "unsuppressed_sa3s": len(unsuppressed_sa3s),
+        "any_observed_sa3s": len(sa3_any_observed),
+        "unsuppressed_sa3s": len(qualifying_sa3s),
         "high_exposure_sa3s": len(high_exp_sa3s),
         "low_exposure_sa3s": len(low_exp_sa3s),
         "exposure_spread": exposure_spread,
@@ -332,12 +367,30 @@ def compute_honest_did_bounds(
     post_estimate: float,
     se_post: float,
     *,
+    se_pre: float | None = None,
     m_grid: tuple[float, ...] | list[float] = (0.0, 0.5, 1.0, 2.0),
     method: str = "relative_magnitudes",
     post_horizon: int = 1,
     alpha: float = 0.05,
 ) -> dict[str, Any]:
-    """Compute HonestDiD-style sensitivity bounds and exact breakdown M*."""
+    """Compute HonestDiD sensitivity bounds (Delta^RM and Delta^SD) and breakdown M*.
+
+    ``pre_estimates`` are ordered chronologically up to the omitted reference
+    period ``t = 0`` (where ``delta_0 = 0``).
+
+    - ``relative_magnitudes`` (Delta^RM): bounds post-treatment first-difference
+      trend violations by ``M * max_{s<0} |delta_{s+1} - delta_s|`` per period,
+      giving ``|delta_h| <= h * M * max_abs_pre_first_diff``.
+    - ``smoothness`` (Delta^SD, Rambachan & Roth 2023): bounds second
+      differences ``|(delta_{t+1} - delta_t) - (delta_t - delta_{t-1})| <= M``.
+      At ``M = 0`` this extrapolates the terminal pre-treatment slope
+      ``s_0 = 0 - pre_estimates[-1]`` linearly to ``h * s_0``, centring the
+      identified set at ``post_estimate - h * s_0 = post_estimate + h * pre_estimates[-1]``
+      with curvature half-width ``0.5 * h * (h + 1) * M``. Robust CIs propagate
+      pre-trend estimation uncertainty conservatively via Cauchy-Schwarz
+      (``se_effective = se_post + h * se_pre_used``), remaining valid under
+      arbitrary covariance with the shared reference period.
+    """
     require(
         method in ALLOWED_HONEST_METHODS, f"unsupported HonestDiD method: {method!r}"
     )
@@ -349,6 +402,10 @@ def compute_honest_did_bounds(
     post_val = _finite_float(post_estimate, "post_estimate")
     se = _finite_float(se_post, "se_post")
     require(se > 0.0, "se_post must be > 0")
+    se_pre_val: float | None = None
+    if se_pre is not None:
+        se_pre_val = _finite_float(se_pre, "se_pre")
+        require(se_pre_val >= 0.0, "se_pre must be >= 0")
     h = _positive_int(post_horizon, "post_horizon", 1)
     a = _finite_float(alpha, "alpha")
     require(0.0 < a < 0.5, "alpha must lie in (0, 0.5)")
@@ -360,15 +417,49 @@ def compute_honest_did_bounds(
 
     z = statistics.NormalDist().inv_cdf(1.0 - a / 2.0)
     max_abs_pre = max(abs(v) for v in pre_vals)
-    bias_scale = max_abs_pre if method == "relative_magnitudes" else float(h)
+    pre_path = [*pre_vals, 0.0]
+    pre_first_diffs = [pre_path[i + 1] - pre_path[i] for i in range(len(pre_path) - 1)]
+    max_abs_pre_first_diff = max(abs(d) for d in pre_first_diffs)
+    pre_second_diffs = [
+        pre_first_diffs[i + 1] - pre_first_diffs[i]
+        for i in range(len(pre_first_diffs) - 1)
+    ]
+    max_abs_pre_second_diff = max((abs(d2) for d2 in pre_second_diffs), default=0.0)
+    terminal_pre_slope = pre_first_diffs[-1]
+
+    if method == "relative_magnitudes":
+        linear_extrapolated_bias = 0.0
+        center = post_val
+        bias_scale = float(h) * max_abs_pre_first_diff
+        se_pre_used: float | None = None
+        se_pre_assumed = False
+        se_effective = se
+        inference_mode = "union_bound_post_se"
+    else:
+        linear_extrapolated_bias = float(h) * terminal_pre_slope
+        center = post_val - linear_extrapolated_bias
+        bias_scale = 0.5 * h * (h + 1)
+        if se_pre_val is None:
+            se_pre_used = se
+            se_pre_assumed = True
+        else:
+            se_pre_used = se_pre_val
+            se_pre_assumed = False
+        se_effective = se + h * se_pre_used
+        inference_mode = "conservative_cauchy_schwarz_union_bound"
 
     rows: list[dict[str, Any]] = []
     for m in ms:
         max_bias = m * bias_scale
-        lb = post_val - max_bias
-        ub = post_val + max_bias
-        ci_lb = lb - z * se
-        ci_ub = ub + z * se
+        lb = center - max_bias
+        ub = center + max_bias
+        ci_lb = lb - z * se_effective
+        ci_ub = ub + z * se_effective
+        pre_compatible = (
+            True
+            if method == "relative_magnitudes"
+            else m >= max_abs_pre_second_diff - 1e-12
+        )
         rows.append(
             {
                 "m": round(m, 6),
@@ -379,15 +470,18 @@ def compute_honest_did_bounds(
                 "ci_ub": round(ci_ub, 6),
                 "excludes_zero_id_set": lb > 0.0 or ub < 0.0,
                 "excludes_zero_ci": ci_lb > 0.0 or ci_ub < 0.0,
+                "pre_trend_compatible_plug_in": pre_compatible,
             }
         )
 
     if bias_scale == 0.0:
-        breakdown_m_id = None if post_val != 0.0 else 0.0
-        breakdown_m_ci = None if abs(post_val) > z * se else 0.0
+        breakdown_m_id = None if center != 0.0 else 0.0
+        breakdown_m_ci = None if abs(center) > z * se_effective else 0.0
     else:
-        breakdown_m_id = round(abs(post_val) / bias_scale, 6)
-        breakdown_m_ci = round(max(0.0, (abs(post_val) - z * se) / bias_scale), 6)
+        breakdown_m_id = round(abs(center) / bias_scale, 6)
+        breakdown_m_ci = round(
+            max(0.0, (abs(center) - z * se_effective) / bias_scale), 6
+        )
 
     max_row = max(rows, key=lambda r: r["m"])
     return {
@@ -395,13 +489,22 @@ def compute_honest_did_bounds(
         "analysis_type": "honest_did_sensitivity_bounds",
         "epistemic_class": "partial_id_bound",
         "method": method,
+        "inference_mode": inference_mode,
         "post_estimate": round(post_val, 6),
+        "adjusted_point_estimate": round(center, 6),
+        "linear_extrapolated_bias": round(linear_extrapolated_bias, 6),
+        "terminal_pre_slope": round(terminal_pre_slope, 6),
         "se_post": round(se, 6),
+        "se_pre_used": round(se_pre_used, 6) if se_pre_used is not None else None,
+        "se_pre_assumed_equal_to_se_post": se_pre_assumed,
+        "se_effective": round(se_effective, 6),
         "alpha": a,
         "z_critical": round(z, 6),
         "post_horizon": h,
         "bias_scale": round(bias_scale, 6),
         "max_abs_pre_estimate": round(max_abs_pre, 6),
+        "max_abs_pre_first_diff": round(max_abs_pre_first_diff, 6),
+        "max_abs_pre_second_diff": round(max_abs_pre_second_diff, 6),
         "breakdown_m_identified_set": breakdown_m_id,
         "breakdown_m_robust_ci": breakdown_m_ci,
         "max_m_summary": max_row,
@@ -564,21 +667,120 @@ def _solve_linear_system(matrix: list[list[float]], rhs: list[float]) -> list[fl
     return [aug[i][n] for i in range(n)]
 
 
-def _eval_term(term: dict[str, Any], x: dict[str, float]) -> float:
-    kind = term["type"]
+def _constant_term() -> dict[str, Any]:
+    return {
+        "kind": "constant",
+        "variable_idx": None,
+        "variable_name": None,
+        "knot_val": None,
+        "is_right_hinge": None,
+        "category": None,
+        "gcv_score": 0.0,
+        "rss_score": 0.0,
+        "parent1": None,
+        "parent2": None,
+    }
+
+
+def _hinge_term(
+    variable_idx: int,
+    variable_name: str,
+    knot_val: float,
+    is_right_hinge: bool,
+) -> dict[str, Any]:
+    return {
+        "kind": "hinge",
+        "variable_idx": variable_idx,
+        "variable_name": variable_name,
+        "knot_val": float(knot_val),
+        "is_right_hinge": is_right_hinge,
+        "category": None,
+        "gcv_score": 0.0,
+        "rss_score": 0.0,
+        "parent1": None,
+        "parent2": None,
+    }
+
+
+def _interaction_term(
+    parent1: dict[str, Any], parent2: dict[str, Any]
+) -> dict[str, Any]:
+    return {
+        "kind": "interaction",
+        "variable_idx": None,
+        "variable_name": None,
+        "knot_val": None,
+        "is_right_hinge": None,
+        "category": None,
+        "gcv_score": 0.0,
+        "rss_score": 0.0,
+        "parent1": parent1,
+        "parent2": parent2,
+    }
+
+
+def _resolve_term_feature(
+    term: dict[str, Any],
+    x: dict[str, float],
+    feature_names: list[str] | tuple[str, ...] | None = None,
+) -> float:
+    vname = term.get("variable_name")
+    if isinstance(vname, str) and vname in x:
+        return x[vname]
+    vidx = term.get("variable_idx")
+    if (
+        isinstance(vidx, int)
+        and not isinstance(vidx, bool)
+        and feature_names is not None
+        and 0 <= vidx < len(feature_names)
+    ):
+        return x[feature_names[vidx]]
+    raise ValueError(
+        f"basis term references unknown feature: variable_name={vname!r}, "
+        f"variable_idx={vidx!r}"
+    )
+
+
+def _eval_term(
+    term: dict[str, Any],
+    x: dict[str, float],
+    feature_names: list[str] | tuple[str, ...] | None = None,
+) -> float:
+    require(isinstance(term, dict), "basis term must be an object")
+    kind = term.get("kind")
+    require(
+        isinstance(kind, str) and bool(kind),
+        "basis term is missing a valid 'kind' field",
+    )
     if kind == "constant":
         return 1.0
     if kind == "hinge":
-        val = x[term["feature"]]
-        knot = term["knot"]
-        if term["direction"] == "right":
-            return max(0.0, val - knot)
-        return max(0.0, knot - val)
+        val = _resolve_term_feature(term, x, feature_names)
+        knot = _finite_float(term.get("knot_val"), "knot_val")
+        is_right = term.get("is_right_hinge")
+        require(
+            isinstance(is_right, bool), "hinge term requires boolean is_right_hinge"
+        )
+        out = max(0.0, val - knot) if is_right else max(0.0, knot - val)
+        if term.get("parent1") is not None:
+            out *= _eval_term(term["parent1"], x, feature_names)
+        return out
+    if kind == "linear":
+        out = _resolve_term_feature(term, x, feature_names)
+        if term.get("parent1") is not None:
+            out *= _eval_term(term["parent1"], x, feature_names)
+        return out
     if kind == "interaction":
-        left = _eval_term(term["left"], x)
-        right = _eval_term(term["right"], x)
-        return left * right
-    raise ValueError(f"unsupported basis term type: {kind!r}")
+        parent1 = term.get("parent1")
+        parent2 = term.get("parent2")
+        require(
+            isinstance(parent1, dict) and isinstance(parent2, dict),
+            "interaction basis term requires parent1 and parent2 objects",
+        )
+        return _eval_term(parent1, x, feature_names) * _eval_term(
+            parent2, x, feature_names
+        )
+    raise ValueError(f"unsupported basis term kind: {kind!r}")
 
 
 def _fit_ols_ridge(
@@ -586,10 +788,11 @@ def _fit_ols_ridge(
     y: list[float],
     terms: list[dict[str, Any]],
     ridge: float,
+    feature_names: tuple[str, ...],
 ) -> tuple[list[float], float]:
     n = len(y)
     p = len(terms)
-    design = [[_eval_term(t, row) for t in terms] for row in x_rows]
+    design = [[_eval_term(t, row, feature_names) for t in terms] for row in x_rows]
     xtx = [[0.0] * p for _ in range(p)]
     xty = [0.0] * p
     for i in range(n):
@@ -629,10 +832,10 @@ def _fit_mars_once(
     max_degree: int,
     ridge: float,
     penalty: float = 2.0,
-) -> tuple[list[dict[str, Any]], list[float], float]:
+) -> tuple[list[dict[str, Any]], list[float], float, float]:
     n = len(y)
-    terms: list[dict[str, Any]] = [{"type": "constant"}]
-    best_coeffs, best_rss = _fit_ols_ridge(x_rows, y, terms, ridge)
+    terms: list[dict[str, Any]] = [_constant_term()]
+    best_coeffs, best_rss = _fit_ols_ridge(x_rows, y, terms, ridge, feature_names)
 
     # Candidate interior quantile knots per feature.
     knots_by_feature: dict[str, list[float]] = {}
@@ -654,43 +857,30 @@ def _fit_mars_once(
         best_candidate: (
             tuple[float, list[dict[str, Any]], list[float], float] | None
         ) = None
-        for fname in feature_names:
+        for fidx, fname in enumerate(feature_names):
             for knot in knots_by_feature[fname]:
-                right_h = {
-                    "type": "hinge",
-                    "feature": fname,
-                    "knot": knot,
-                    "direction": "right",
-                }
-                left_h = {
-                    "type": "hinge",
-                    "feature": fname,
-                    "knot": knot,
-                    "direction": "left",
-                }
+                right_h = _hinge_term(fidx, fname, knot, True)
+                left_h = _hinge_term(fidx, fname, knot, False)
                 candidates: list[list[dict[str, Any]]] = [[right_h, left_h]]
                 if max_degree >= 2 and len(terms) > 1:
                     for parent in terms[1:]:
-                        if parent["type"] == "hinge" and parent["feature"] != fname:
+                        if (
+                            parent["kind"] == "hinge"
+                            and parent["variable_name"] != fname
+                        ):
                             candidates.append(
                                 [
-                                    {
-                                        "type": "interaction",
-                                        "left": parent,
-                                        "right": right_h,
-                                    },
-                                    {
-                                        "type": "interaction",
-                                        "left": parent,
-                                        "right": left_h,
-                                    },
+                                    _interaction_term(parent, right_h),
+                                    _interaction_term(parent, left_h),
                                 ]
                             )
                 for pair in candidates:
                     trial_terms = terms + pair
                     if len(trial_terms) > max_terms + 1:
                         continue
-                    coeffs, rss = _fit_ols_ridge(x_rows, y, trial_terms, ridge)
+                    coeffs, rss = _fit_ols_ridge(
+                        x_rows, y, trial_terms, ridge, feature_names
+                    )
                     if best_candidate is None or rss < best_candidate[0]:
                         best_candidate = (rss, trial_terms, coeffs, rss)
         if best_candidate is None or best_candidate[0] >= best_rss - 1e-9:
@@ -698,21 +888,26 @@ def _fit_mars_once(
         _, terms, best_coeffs, best_rss = best_candidate
 
     # Backward GCV pruning pass.
-    best_model = (terms, best_coeffs, _gcv_score(best_rss, n, len(terms), penalty))
+    best_model = (
+        terms,
+        best_coeffs,
+        _gcv_score(best_rss, n, len(terms), penalty),
+        best_rss,
+    )
     current_terms = terms[:]
     while len(current_terms) > 1:
-        best_drop: tuple[float, list[dict[str, Any]], list[float]] | None = None
+        best_drop: tuple[float, list[dict[str, Any]], list[float], float] | None = None
         for idx in range(1, len(current_terms)):
             reduced = current_terms[:idx] + current_terms[idx + 1 :]
-            coeffs, rss = _fit_ols_ridge(x_rows, y, reduced, ridge)
+            coeffs, rss = _fit_ols_ridge(x_rows, y, reduced, ridge, feature_names)
             gcv = _gcv_score(rss, n, len(reduced), penalty)
             if best_drop is None or gcv < best_drop[0]:
-                best_drop = (gcv, reduced, coeffs)
+                best_drop = (gcv, reduced, coeffs, rss)
         if best_drop is None:
             break
-        gcv, current_terms, coeffs = best_drop
+        gcv, current_terms, coeffs, rss = best_drop
         if gcv <= best_model[2]:
-            best_model = (current_terms, coeffs, gcv)
+            best_model = (current_terms, coeffs, gcv, rss)
     return best_model
 
 
@@ -720,11 +915,16 @@ def _extract_knots(terms: list[dict[str, Any]]) -> dict[str, list[float]]:
     knots: dict[str, set[float]] = {}
 
     def _visit(t: dict[str, Any]) -> None:
-        if t["type"] == "hinge":
-            knots.setdefault(t["feature"], set()).add(round(t["knot"], 6))
-        elif t["type"] == "interaction":
-            _visit(t["left"])
-            _visit(t["right"])
+        if t.get("kind") == "hinge":
+            vname = str(t["variable_name"])
+            knots.setdefault(vname, set()).add(round(float(t["knot_val"]), 6))
+            if t.get("parent1") is not None:
+                _visit(t["parent1"])
+        elif t.get("kind") == "interaction":
+            if t.get("parent1") is not None:
+                _visit(t["parent1"])
+            if t.get("parent2") is not None:
+                _visit(t["parent2"])
 
     for term in terms:
         _visit(term)
@@ -778,6 +978,7 @@ def fit_mars_digital_cliff(
     k_folds: int = 5,
     seed: int = 42,
     ridge: float = 1e-6,
+    penalty: float = 2.0,
 ) -> dict[str, Any]:
     """Fit a pure-Python MARS spline with K-fold CV to discover digital-cliff knots."""
     require(
@@ -792,6 +993,8 @@ def fit_mars_digital_cliff(
     require(k <= len(rows), "k_folds cannot exceed number of rows")
     r_val = _finite_float(ridge, "ridge")
     require(r_val > 0.0, "ridge must be > 0")
+    pen_val = _finite_float(penalty, "penalty")
+    require(pen_val >= 0.0, "penalty must be >= 0")
 
     x_rows: list[dict[str, float]] = []
     y_vals: list[float] = []
@@ -814,13 +1017,20 @@ def fit_mars_digital_cliff(
         tr_y = [y_vals[i] for i in range(len(rows)) if i not in val_idx]
         va_x = [x_rows[i] for i in range(len(rows)) if i in val_idx]
         va_y = [y_vals[i] for i in range(len(rows)) if i in val_idx]
-        f_terms, f_coeffs, _ = _fit_mars_once(
-            tr_x, tr_y, fnames, max_terms=max_terms, max_degree=max_degree, ridge=r_val
+        f_terms, f_coeffs, _, _ = _fit_mars_once(
+            tr_x,
+            tr_y,
+            fnames,
+            max_terms=max_terms,
+            max_degree=max_degree,
+            ridge=r_val,
+            penalty=pen_val,
         )
         sq_err = 0.0
         for row, yi in zip(va_x, va_y, strict=True):
             pred = sum(
-                f_coeffs[j] * _eval_term(f_terms[j], row) for j in range(len(f_terms))
+                f_coeffs[j] * _eval_term(f_terms[j], row, fnames)
+                for j in range(len(f_terms))
             )
             sq_err += (yi - pred) ** 2
         mars_rmses.append(math.sqrt(sq_err / max(1, len(va_y))))
@@ -828,12 +1038,19 @@ def fit_mars_digital_cliff(
             _linear_baseline_rmse(tr_x, tr_y, va_x, va_y, fnames, r_val)
         )
 
-    terms, coeffs, gcv = _fit_mars_once(
-        x_rows, y_vals, fnames, max_terms=max_terms, max_degree=max_degree, ridge=r_val
+    terms, coeffs, gcv, full_rss = _fit_mars_once(
+        x_rows,
+        y_vals,
+        fnames,
+        max_terms=max_terms,
+        max_degree=max_degree,
+        ridge=r_val,
+        penalty=pen_val,
     )
     knots = _extract_knots(terms)
     mean_mars_rmse = sum(mars_rmses) / len(mars_rmses)
     mean_lin_rmse = sum(linear_rmses) / len(linear_rmses)
+    full_mse = full_rss / max(1, len(rows))
 
     return {
         "schema_version": SCHEMA_VERSION,
@@ -841,8 +1058,19 @@ def fit_mars_digital_cliff(
         "epistemic_class": "modelled_scenario",
         "mars_pinned_revision": MARS_PINNED_REVISION,
         "params": {
-            "max_terms": max_terms,
             "max_degree": max_degree,
+            "penalty": pen_val,
+            "max_terms": max_terms,
+            "minspan_alpha": 0.0,
+            "endspan_alpha": 0.0,
+            "minspan": -1,
+            "endspan": -1,
+            "allow_linear": True,
+            "allow_missing": False,
+            "feature_importance_type": None,
+            "categorical_features": [],
+        },
+        "cv_config": {
             "k_folds": k,
             "seed": seed,
             "ridge": r_val,
@@ -851,6 +1079,11 @@ def fit_mars_digital_cliff(
         "feature_names": list(fnames),
         "basis_terms": terms,
         "coefficients": [round(c, 10) for c in coeffs],
+        "metrics": {
+            "rss": round(full_rss, 6),
+            "mse": round(full_mse, 6),
+            "gcv": round(gcv, 6),
+        },
         "discovered_knots": knots,
         "cv_metrics": {
             "mars_cv_rmse": round(mean_mars_rmse, 6),
@@ -870,16 +1103,21 @@ def export_mars_model_spec(fit_result: dict[str, Any]) -> dict[str, Any]:
     fnames = list(fit_result["feature_names"])
     return {
         "spec_version": MODEL_SPEC_VERSION,
+        "model_type": "Earth",
+        "module_version": None,
         "mars_pinned_revision": MARS_PINNED_REVISION,
         "epistemic_class": "modelled_scenario",
         "ecological_inference_caveat": True,
         "params": dict(fit_result["params"]),
+        "cv_config": dict(fit_result["cv_config"]),
         "feature_schema": {
             "n_features": len(fnames),
             "feature_names": fnames,
         },
         "basis_terms": fit_result["basis_terms"],
         "coefficients": fit_result["coefficients"],
+        "metrics": dict(fit_result["metrics"]),
+        "categorical_imputer": None,
         "discovered_knots": fit_result["discovered_knots"],
         "cv_metrics": fit_result["cv_metrics"],
         **_base_holds(),
@@ -897,6 +1135,11 @@ def predict_mars_model_spec(
     )
     for field in ("params", "feature_schema", "basis_terms", "coefficients"):
         require(field in spec, f"model spec missing required field: {field!r}")
+    require(isinstance(spec["params"], dict), "model spec 'params' must be an object")
+    require(
+        isinstance(spec["feature_schema"], dict),
+        "model spec 'feature_schema' must be an object",
+    )
     terms = spec["basis_terms"]
     coeffs = spec["coefficients"]
     require(
@@ -905,17 +1148,32 @@ def predict_mars_model_spec(
         and len(terms) == len(coeffs),
         "basis_terms and coefficients must be equal-length lists",
     )
+    for idx, term in enumerate(terms):
+        require(isinstance(term, dict), f"basis term at index {idx} must be an object")
+        kind = term.get("kind")
+        require(
+            isinstance(kind, str) and bool(kind),
+            f"basis term at index {idx} is missing a valid 'kind' field",
+        )
     fnames = spec["feature_schema"].get("feature_names")
     require(
         isinstance(fnames, list) and bool(fnames),
         "feature_schema.feature_names required",
     )
+    n_features = spec["feature_schema"].get("n_features")
+    if n_features is not None:
+        require(
+            isinstance(n_features, int)
+            and not isinstance(n_features, bool)
+            and n_features == len(fnames),
+            "feature_schema.n_features must equal len(feature_names)",
+        )
     preds: list[float] = []
     for row in rows:
         require(isinstance(row, dict), "prediction row must be an object")
         x = {f: _finite_float(row.get(f), f) for f in fnames}
         val = sum(
-            _finite_float(coeffs[j], "coefficient") * _eval_term(terms[j], x)
+            _finite_float(coeffs[j], "coefficient") * _eval_term(terms[j], x, fnames)
             for j in range(len(terms))
         )
         preds.append(val)
@@ -1025,7 +1283,9 @@ def run_frontier_bundle(
         hd["pre_estimates"],
         hd["post_estimate"],
         hd["se_post"],
+        se_pre=hd.get("se_pre"),
         method=hd.get("method", "relative_magnitudes"),
+        post_horizon=hd.get("post_horizon", 1),
     )
     mk = bundle["manski"]
     manski = compute_manski_bounds(

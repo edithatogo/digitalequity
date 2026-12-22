@@ -15,8 +15,8 @@
     "standalone_mchs_dependency": null
   },
   "code_sha256": {
-    "frontier/quasi_experimental_frontier.py": "5419c9bba8cd0734f3ff6f1d28d34c64b7310567ca0ad3ca3f03490f3af37f0a",
-    "tests/test_track17_quasi_experimental.py": "1deeff4759e740a53d7f713fe60ffe0323bac77a0dbf3c38806f0832572ff6ce",
+    "frontier/quasi_experimental_frontier.py": "02be0626e4f101436c25961ebad43bee38f7ba7ca4390a813e35e5fa9126701e",
+    "tests/test_track17_quasi_experimental.py": "f41b114cfd9e762c7ad6604360a4d488bca830c6541d14b78a2b21bc3bfe11f4",
     "docs/track-17-3g-shutdown-feasibility.md": "769b36fb6540bf70bc9489170c1c0882791062d895d7206cd77674e0823571a3"
   },
   "components_verified": [
@@ -50,7 +50,8 @@
     "care_governance_receipt_required_for_first_nations_promotion": true
   },
   "checks": {
-    "unittest_cases_passed": 7,
+    "unittest_cases_passed": 9,
+    "pymars_sibling_hydration_verified": true,
     "ruff_check": "pass",
     "ruff_format": "pass"
   },
