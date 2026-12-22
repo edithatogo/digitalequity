@@ -7,8 +7,17 @@ rust-version = "1.100"
 description = "Local, provenance-qualified digital health equity foundation"
 publish = false
 
+[features]
+default = []
+tabular = ["dep:polars-core", "dep:polars-arrow"]
+
 [dependencies]
 anyhow = "1"
+thiserror = "2.0.21"
+tracing = { version = "0.1.45", default-features = false, features = ["std", "attributes"] }
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt", "env-filter", "json", "std"] }
+polars-core = { version = "=0.55.2", optional = true, default-features = false, features = ["dtype-array", "dtype-struct"] }
+polars-arrow = { version = "=0.55.2", optional = true, default-features = false, features = ["io_ipc", "io_ipc_compression"] }
 time = { version = "0.3.55", default-features = false, features = ["std", "parsing", "formatting", "large-dates"] }
 clap = { version = "4", features = ["derive"] }
 csv = "1"
