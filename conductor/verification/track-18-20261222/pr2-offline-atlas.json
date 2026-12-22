@@ -9,12 +9,12 @@
   "verification_scope": "offline_browser_node_python_parity_pmtiles_header_wcag_and_platinum_gates",
   "python_version": "3.15.1",
   "code_sha256": {
-    "frontier/australian_atlas.py": "2cb7369936cee813bc04d9054f88fe2c1c5a174070d083ca8b237646149a0800",
-    "tests/test_track18_australian_atlas.py": "17a5a00dc305a76cd22f95098d8ec2fad4557ef140c75c49971a11143a962874",
-    "tools/australian-atlas/index.html": "e9e61ea075c41769f7af6b35f1ecd6e2654a98981efa085544d2582b1cbf0d6d",
-    "tools/australian-atlas/atlas.mjs": "584a95e73759d209ef308e594593495a27c1d900549fd79c9cda146577db0a4a",
-    "tools/australian-atlas/page.mjs": "1f7d50d24d6a32309bf8b0cbb9eb12ba5077c67f89b8b17a1a72d6edc689285a",
-    "docs/platinum-readiness-checklist.md": "d4cda6ba35006ca70c019617eaa12122c736a1bd96cde3972c1bd07bfbe09ec8"
+    "frontier/australian_atlas.py": "fe9b4b3a60eb6c21a491875dbfa6b35d84075cd4e99e6eb3238f8bce3f3e085c",
+    "tests/test_track18_australian_atlas.py": "41c38547ca7f787b4150d731a39e0d21e6a12a7b731e3248ce6a10c9a6add3e6",
+    "tools/australian-atlas/index.html": "60574be7e578c4c3d47fbcf93e2c2fc16d8a8b93e76b5c40a330a616dbe24503",
+    "tools/australian-atlas/atlas.js": "0c02dc39a758a4c63ee529c8944fc6825168d78449ae5a506a1ef724c4e2c52d",
+    "tools/australian-atlas/page.js": "4bb06c7264166c573d4656b77b3d7196420d024cf21ae389292dea9653802258",
+    "docs/platinum-readiness-checklist.md": "f7e5c823f19342d34260354453ed00e056860ec318d7161caaa9045a6a8ab116"
   },
   "platinum_gates_verified": [
     "licence_separation",
@@ -39,8 +39,17 @@
     "secondary_suppression_reconstructability_checked": true,
     "licence_separation_enforced": [
       "CC BY 4.0",
-      "CC BY-NC-SA 4.0"
+      "CC BY 3.0 AU",
+      "CC BY 3.0",
+      "CC BY 2.5 AU",
+      "CC0 1.0",
+      "CC BY-SA 4.0",
+      "CC BY-NC-SA 3.0 AU",
+      "CC BY-NC-SA 4.0",
+      "ACMA RRL bespoke licence"
     ],
+    "classic_file_protocol_scripts": true,
+    "dom_safe_svg_createElementNS": true,
     "offline_csp_enforced": true,
     "wcag_aa_aaa_contrast_verified": true,
     "track_11_causal_status": "not_estimable",

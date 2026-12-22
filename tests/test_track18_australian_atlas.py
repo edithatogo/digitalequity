@@ -41,11 +41,13 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         self.assertTrue(gates["licence_separation"]["passed"])
         self.assertTrue(gates["non_reconstructable_suppression"]["passed"])
         self.assertTrue(gates["epistemic_badge"]["passed"])
+        self.assertTrue(gates["epistemic_badge"]["synthetic_provenance_consistent"])
         self.assertFalse(gates["care_governance_receipt"]["passed"])
         self.assertTrue(gates["care_governance_receipt"]["public_promotion_hold"])
         self.assertFalse(checklist["platinum_ready"])
 
-        # Supplying a signed synthetic CARE receipt clears Gate 4.
+        # Supplying a signed synthetic CARE receipt clears Gate 4 and preserves
+        # exact admitted source-specific licence variants.
         cleared = atlas.inspect_atlas_bundle(
             raw,
             care_governance_receipt={
@@ -54,10 +56,20 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             },
         )
         self.assertTrue(cleared["platinum_checklist"]["platinum_ready"])
-        self.assertEqual(cleared["licence_partitions"]["CC BY 4.0"], 9)
-        self.assertEqual(cleared["licence_partitions"]["CC BY-NC-SA 4.0"], 3)
+        self.assertEqual(
+            cleared["licence_partitions"],
+            {
+                "ACMA RRL bespoke licence": 1,
+                "CC BY 2.5 AU": 1,
+                "CC BY 4.0": 7,
+                "CC BY-NC-SA 3.0 AU": 2,
+                "CC BY-NC-SA 4.0": 1,
+            },
+        )
 
-    def test_platinum_gate_refusals_suppression_licence_causal_and_care(self) -> None:
+    def test_platinum_gate_refusals_suppression_licence_provenance_and_care(
+        self,
+    ) -> None:
         demo = atlas.build_synthetic_demo_bundle()
 
         # Refuse causal_estimate while TRACK-11 holds remain active.
@@ -65,6 +77,25 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         bad_causal["records"][0]["epistemic_class"] = "causal_estimate"
         with self.assertRaisesRegex(ValueError, "causal_estimate is refused"):
             atlas.evaluate_platinum_checklist(bad_causal)
+
+        # Refuse conflicting value_status vs epistemic_class in both directions.
+        conflict_obs_supp = json.loads(json.dumps(demo))
+        conflict_obs_supp["records"][0]["epistemic_class"] = "suppressed"
+        with self.assertRaisesRegex(ValueError, "Conflicting value_status"):
+            atlas.evaluate_platinum_checklist(conflict_obs_supp)
+
+        conflict_obs_unk = json.loads(json.dumps(demo))
+        conflict_obs_unk["records"][0]["epistemic_class"] = "unknown"
+        with self.assertRaisesRegex(ValueError, "Conflicting value_status"):
+            atlas.evaluate_platinum_checklist(conflict_obs_unk)
+
+        conflict_supp_obs = json.loads(json.dumps(demo))
+        for rec in conflict_supp_obs["records"]:
+            if rec["value_status"] == "suppressed":
+                rec["epistemic_class"] = "derived_descriptive"
+                break
+        with self.assertRaisesRegex(ValueError, "Conflicting value_status"):
+            atlas.evaluate_platinum_checklist(conflict_supp_obs)
 
         # Refuse zero-coerced suppression.
         bad_zero = json.loads(json.dumps(demo))
@@ -91,7 +122,7 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         self.assertEqual(g2["reconstructable_states"], ["QLD"])
         self.assertFalse(res_recon["platinum_ready"])
 
-        # Relabelling CC BY-NC-SA 4.0 records as a CC BY 4.0 bundle fails Gate 1.
+        # Relabelling mixed licence records as a single CC BY 4.0 bundle fails Gate 1.
         bad_licence = json.loads(json.dumps(demo))
         bad_licence["declared_bundle_licence"] = "CC BY 4.0"
         res_lic = atlas.evaluate_platinum_checklist(
@@ -101,6 +132,29 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         g1 = {g["gate"]: g for g in res_lic["gates"]}["licence_separation"]
         self.assertFalse(g1["passed"])
         self.assertFalse(res_lic["platinum_ready"])
+
+        # Synthetic data_origin with synthetic_demonstration=False fails Gate 3.
+        bad_synth_false = json.loads(json.dumps(demo))
+        bad_synth_false["synthetic_demonstration"] = False
+        res_sf = atlas.evaluate_platinum_checklist(
+            bad_synth_false,
+            care_governance_receipt={"receipt_id": "r1", "signed_by": "s1"},
+        )
+        g3_sf = {g["gate"]: g for g in res_sf["gates"]}["epistemic_badge"]
+        self.assertFalse(g3_sf["passed"])
+        self.assertFalse(g3_sf["synthetic_provenance_consistent"])
+        self.assertFalse(res_sf["platinum_ready"])
+
+        # synthetic_demonstration=True with non-synthetic data_origin fails Gate 3.
+        bad_synth_origin = json.loads(json.dumps(demo))
+        bad_synth_origin["data_origin"] = "empirical_au_official_release"
+        res_so = atlas.evaluate_platinum_checklist(
+            bad_synth_origin,
+            care_governance_receipt={"receipt_id": "r1", "signed_by": "s1"},
+        )
+        g3_so = {g["gate"]: g for g in res_so["gates"]}["epistemic_badge"]
+        self.assertFalse(g3_so["passed"])
+        self.assertFalse(res_so["platinum_ready"])
 
         # Non-Australian country_code refused.
         non_au = json.loads(json.dumps(demo))
@@ -129,13 +183,18 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Invalid PMTiles magic"):
             atlas.inspect_pmtiles_header(b"NotPMTs" + hdr[7:])
 
-    def test_browser_mjs_matches_python_parity_under_node(self) -> None:
-        module_path = ROOT / "tools" / "australian-atlas" / "atlas.mjs"
+    def test_browser_js_matches_python_parity_and_classic_disk_execution(self) -> None:
+        atlas_js = ROOT / "tools" / "australian-atlas" / "atlas.js"
+        page_js = ROOT / "tools" / "australian-atlas" / "page.js"
         demo = atlas.build_synthetic_demo_bundle()
         demo_bytes = (json.dumps(demo, indent=2) + "\n").encode("utf-8")
         pmtiles_hdr = atlas.build_synthetic_pmtiles_header()
 
         py_bundle = atlas.inspect_atlas_bundle(demo_bytes)
+        py_cleared = atlas.inspect_atlas_bundle(
+            demo_bytes,
+            care_governance_receipt={"receipt_id": "care-001", "signed_by": "panel"},
+        )
         py_pmtiles = atlas.inspect_pmtiles_header(pmtiles_hdr)
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -147,25 +206,85 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             pmtiles_file.write_bytes(pmtiles_hdr)
             runner_script = (
                 "import { readFileSync } from 'node:fs';\n"
-                "import { pathToFileURL } from 'node:url';\n"
+                "import { createRequire } from 'node:module';\n"
+                "import vm from 'node:vm';\n"
                 "import { webcrypto } from 'node:crypto';\n"
                 "if (!globalThis.crypto) globalThis.crypto = webcrypto;\n"
-                "const mod = await import(pathToFileURL(process.argv[2]).href);\n"
-                "const bundleBytes = new Uint8Array(readFileSync(process.argv[3]));\n"
-                "const pmBytes = new Uint8Array(readFileSync(process.argv[4]));\n"
+                "const require = createRequire(import.meta.url);\n"
+                "const mod = require(process.argv[2]);\n"
+                "const bundleBytes = new Uint8Array(readFileSync(process.argv[4]));\n"
+                "const pmBytes = new Uint8Array(readFileSync(process.argv[5]));\n"
                 "const bundleReport = await mod.inspectAtlasBundle(bundleBytes);\n"
+                "const clearedReport = await mod.inspectAtlasBundle(bundleBytes, {\n"
+                "  careGovernanceReceipt: { receipt_id: 'care-001', signed_by: 'panel' },\n"
+                "});\n"
                 "const pmReport = await mod.inspectPmTilesHeader(pmBytes);\n"
                 "const demo = mod.buildSyntheticAustralianDemoBundle();\n"
-                "const svg = mod.renderAtlasSvg(demo.records, { synthetic: true });\n"
+                "const svgHeld = mod.renderAtlasSvg(demo.records, { synthetic: true, carePromotionHold: true });\n"
+                "const svgGoverned = mod.renderAtlasSvg(demo.records, { synthetic: true, carePromotionHold: false });\n"
+                "let conflictRejected = false;\n"
+                "try {\n"
+                "  const bad = JSON.parse(JSON.stringify(demo));\n"
+                "  bad.records[0].epistemic_class = 'suppressed';\n"
+                "  mod.evaluatePlatinumChecklist(bad);\n"
+                "} catch (e) { conflictRejected = String(e.message).includes('Conflicting value_status'); }\n"
+                "const badSynth = JSON.parse(JSON.stringify(demo));\n"
+                "badSynth.synthetic_demonstration = false;\n"
+                "const synthMismatch = mod.evaluatePlatinumChecklist(badSynth, {\n"
+                "  careGovernanceReceipt: { receipt_id: 'r1', signed_by: 's1' },\n"
+                "});\n"
                 "const contrastBody = mod.contrastRatio('#183036', '#f2f6f5');\n"
-                "console.log(JSON.stringify({ bundleReport, pmReport, svg, contrastBody }));\n"
+                "// Simulate direct file:// classic script execution of atlas.js + page.js.\n"
+                "function makeEl(tag) {\n"
+                "  return {\n"
+                "    tagName: tag, attrs: {}, children: [], textContent: '', value: 'ALL',\n"
+                "    files: [], disabled: false, listeners: {},\n"
+                "    setAttribute(k, v) { this.attrs[k] = String(v); },\n"
+                "    appendChild(c) { this.children.push(c); return c; },\n"
+                "    replaceChildren(...cs) { this.children = cs; },\n"
+                "    addEventListener(ev, fn) { this.listeners[ev] = fn; },\n"
+                "  };\n"
+                "}\n"
+                "const elems = {\n"
+                "  '#state-filter': makeEl('select'),\n"
+                "  '#licence-filter': makeEl('select'),\n"
+                "  '#atlas-svg': makeEl('div'),\n"
+                "  '#checklist-output': makeEl('pre'),\n"
+                "  '#bundle-file': makeEl('input'),\n"
+                "  '#bundle-status': makeEl('p'),\n"
+                "  '#pmtiles-file': makeEl('input'),\n"
+                "  '#pmtiles-status': makeEl('p'),\n"
+                "  '#pmtiles-output': makeEl('pre'),\n"
+                "};\n"
+                "const sandbox = {\n"
+                "  crypto: webcrypto, TextDecoder, Uint8Array, DataView,\n"
+                "  document: {\n"
+                "    querySelector: (sel) => elems[sel],\n"
+                "    createElement: (tag) => makeEl(tag),\n"
+                "    createElementNS: (_ns, tag) => makeEl(tag),\n"
+                "  },\n"
+                "};\n"
+                "sandbox.globalThis = sandbox;\n"
+                "vm.runInNewContext(readFileSync(process.argv[2], 'utf8'), sandbox);\n"
+                "vm.runInNewContext(readFileSync(process.argv[3], 'utf8'), sandbox);\n"
+                "const vmSvgRoot = elems['#atlas-svg'].children[0];\n"
+                "const vmLicenceOptions = elems['#licence-filter'].children.map((o) => o.value);\n"
+                "const vmHasListeners = Boolean(elems['#bundle-file'].listeners.change && elems['#pmtiles-file'].listeners.change);\n"
+                "console.log(JSON.stringify({\n"
+                "  bundleReport, clearedReport, pmReport, svgHeld, svgGoverned,\n"
+                "  conflictRejected, synthMismatchReady: synthMismatch.platinum_ready,\n"
+                "  contrastBody,\n"
+                "  vmSvgTag: vmSvgRoot ? vmSvgRoot.tagName : null,\n"
+                "  vmLicenceOptions, vmHasListeners,\n"
+                "}));\n"
             )
             runner_file.write_text(runner_script, encoding="utf-8")
             proc = subprocess.run(
                 [
                     "node",
                     str(runner_file),
-                    str(module_path),
+                    str(atlas_js),
+                    str(page_js),
                     str(bundle_file),
                     str(pmtiles_file),
                 ],
@@ -177,20 +296,33 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             js_out = json.loads(proc.stdout)
 
         self.assertEqual(js_out["bundleReport"], py_bundle)
+        self.assertEqual(js_out["clearedReport"], py_cleared)
         self.assertEqual(js_out["pmReport"], py_pmtiles)
-        self.assertIn("hatch-suppressed", js_out["svg"])
-        self.assertIn("hatch-unknown", js_out["svg"])
-        self.assertIn("hatch-low-support", js_out["svg"])
-        self.assertIn("CARE HOLD", js_out["svg"])
+        self.assertTrue(js_out["conflictRejected"])
+        self.assertFalse(js_out["synthMismatchReady"])
+        self.assertIn("hatch-suppressed", js_out["svgHeld"])
+        self.assertIn("hatch-unknown", js_out["svgHeld"])
+        self.assertIn("hatch-low-support", js_out["svgHeld"])
+        self.assertIn("CARE HOLD", js_out["svgHeld"])
+        self.assertNotIn("CARE GOVERNED", js_out["svgHeld"])
+        self.assertIn("CARE GOVERNED", js_out["svgGoverned"])
+        self.assertNotIn("CARE HOLD", js_out["svgGoverned"])
+        self.assertEqual(js_out["vmSvgTag"], "svg")
+        self.assertTrue(js_out["vmHasListeners"])
+        self.assertIn("CC BY-NC-SA 3.0 AU", js_out["vmLicenceOptions"])
+        self.assertIn("ACMA RRL bespoke licence", js_out["vmLicenceOptions"])
+        self.assertIn("CC BY 2.5 AU", js_out["vmLicenceOptions"])
         self.assertAlmostEqual(
             js_out["contrastBody"], atlas.contrast_ratio("#183036", "#f2f6f5"), places=2
         )
 
-    def test_static_html_offline_csp_wcag_contrast_and_three_tier_rust_medallion(
+    def test_static_html_offline_csp_classic_scripts_wcag_and_three_tier_rust(
         self,
     ) -> None:
         html_path = ROOT / "tools" / "australian-atlas" / "index.html"
+        page_path = ROOT / "tools" / "australian-atlas" / "page.js"
         html = html_path.read_text(encoding="utf-8")
+        page_src = page_path.read_text(encoding="utf-8")
 
         # Strict offline CSP & zero remote resource URLs.
         self.assertIn("default-src 'none'", html)
@@ -199,7 +331,19 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         self.assertIn("script-src 'self'", html)
         self.assertNotIn("http://", html)
         self.assertNotIn("https://", html)
+        # Classic non-module scripts so file:// opens without CORS errors.
+        self.assertNotIn('type="module"', html)
+        self.assertIn('<script defer src="./atlas.js"></script>', html)
+        self.assertIn('<script defer src="./page.js"></script>', html)
+        # No HTML/XML string parsing sinks in browser DOM controller.
+        self.assertNotIn("DOMParser", page_src)
+        self.assertNotIn("innerHTML", page_src)
+        self.assertIn("createElementNS", page_src)
+        # Exact admitted source licence variants preserved.
         self.assertIn("CC BY 4.0", html)
+        self.assertIn("CC BY 2.5 AU", html)
+        self.assertIn("ACMA RRL bespoke licence", html)
+        self.assertIn("CC BY-NC-SA 3.0 AU", html)
         self.assertIn("CC BY-NC-SA 4.0", html)
         self.assertIn("CARE", html)
 
@@ -214,16 +358,30 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         self.assertNotIn("Platinum", medallion_rs)
         self.assertNotIn("platinum", medallion_rs)
 
-    def test_offline_cli_zero_network_and_symlink_refusal(self) -> None:
+    def test_offline_cli_zero_network_bounded_pmtiles_read_and_symlink_refusal(
+        self,
+    ) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             base = Path(tmp).resolve()
             out_path = base / "atlas-report.json"
+            padded_pmtiles = base / "large-demo.pmtiles"
+            padded_pmtiles.write_bytes(
+                atlas.build_synthetic_pmtiles_header() + (b"\x00" * 65536)
+            )
 
             # Block any socket creation while invoking core logic in-process.
             with mock.patch.object(
                 socket, "create_connection", side_effect=AssertionError("no network")
             ):
-                rc = atlas.main(["--offline", "--output", str(out_path)])
+                rc = atlas.main(
+                    [
+                        "--offline",
+                        "--pmtiles",
+                        str(padded_pmtiles),
+                        "--output",
+                        str(out_path),
+                    ]
+                )
             self.assertEqual(rc, 0)
             payload = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertTrue(payload["offline"])
@@ -231,6 +389,11 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             self.assertFalse(payload["platinum_storage_tier_in_rust"])
             self.assertEqual(payload["emails_sent"], 0)
             self.assertEqual(payload["track_11_causal_status"], "not_estimable")
+            # Bounded 127-byte header read only (not the 65 KB+ file).
+            self.assertEqual(
+                payload["pmtiles_header_report"]["inspected_bytes"],
+                atlas.PMTILES_HEADER_BYTES,
+            )
 
             # Refuse symlink destination via isolated subprocess.
             real_target = base / "real.json"

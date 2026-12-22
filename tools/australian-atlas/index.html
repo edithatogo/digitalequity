@@ -26,7 +26,8 @@
     footer, .muted { font-size:.93rem; color:#2d4a50 }
     :focus-visible { outline:3px solid #b54b02; outline-offset:4px }
   </style>
-  <script type="module" src="./page.mjs"></script>
+  <script defer src="./atlas.js"></script>
+  <script defer src="./page.js"></script>
 </head>
 <body><main>
   <header>DIGITAL EQUITY &nbsp; / &nbsp; AUSTRALIA-ONLY &nbsp; / &nbsp; ZERO-SERVER OFFLINE ATLAS</header>
@@ -54,9 +55,12 @@
       <div>
         <label for="licence-filter">Licence Partition:</label>
         <select id="licence-filter">
-          <option value="ALL">All (separated)</option>
-          <option value="CC BY 4.0">CC BY 4.0 only</option>
-          <option value="CC BY-NC-SA 4.0">CC BY-NC-SA 4.0 only</option>
+          <option value="ALL">All (separated by exact licence)</option>
+          <option value="CC BY 4.0">CC BY 4.0</option>
+          <option value="CC BY 2.5 AU">CC BY 2.5 AU</option>
+          <option value="ACMA RRL bespoke licence">ACMA RRL bespoke licence</option>
+          <option value="CC BY-NC-SA 3.0 AU">CC BY-NC-SA 3.0 AU</option>
+          <option value="CC BY-NC-SA 4.0">CC BY-NC-SA 4.0</option>
         </select>
       </div>
     </div>
@@ -66,7 +70,7 @@
 
   <section aria-labelledby="bundle-heading">
     <h2 id="bundle-heading"><label for="bundle-file">Inspect a local SA3 Atlas JSON bundle</label></h2>
-    <p>Calculates SHA-256 locally, separates <code>CC BY 4.0</code> from <code>CC BY-NC-SA 4.0</code>, refuses <code>causal_estimate</code> or zero-coerced suppression, and evaluates the four-gate conceptual Platinum checklist.</p>
+    <p>Calculates SHA-256 locally, preserves exact source-specific licence variants (<code>CC BY 4.0</code>, <code>CC BY 2.5 AU</code>, <code>ACMA RRL bespoke licence</code>, <code>CC BY-NC-SA 3.0 AU</code>, <code>CC BY-NC-SA 4.0</code>), refuses <code>causal_estimate</code> or zero-coerced/conflicting suppression, and evaluates the four-gate conceptual Platinum checklist.</p>
     <input type="file" id="bundle-file" accept=".json,application/json">
     <div aria-live="polite">
       <p id="bundle-status" class="muted">Showing built-in synthetic AU demonstration bundle.</p>
@@ -85,7 +89,7 @@
   </section>
 
   <footer>
-    <p><strong>Licence separation:</strong> Commonwealth public datasets (ABS, AIHW, BoM, ACMA, ACCC) remain under <strong>CC BY 4.0</strong>. Third-party derived indexes (PHIDU, ADII) remain under <strong>CC BY-NC-SA 4.0</strong> and are never merged into CC BY 4.0 exports. First Nations <code>ILOC</code>/<code>IARE</code> strata carry a structural CARE governance hold requiring signed custodian receipts before public promotion. Zero external requests; <code>emails_sent = 0</code>.</p>
+    <p><strong>Licence separation:</strong> Exact admitted source licences from <code>conductor/sources.json</code> are preserved per record and never merged under a blanket header: ABS &amp; AIHW public releases (<strong>CC BY 4.0</strong>, with resource-specific <strong>CC BY 3.0</strong> notices retained where recorded), ACCC site inventory catalogue (<strong>CC BY 2.5 AU</strong>), ACMA RRL technical registers (<strong>ACMA RRL bespoke licence</strong>), PHIDU Social Health Atlas (<strong>CC BY-NC-SA 3.0 AU</strong>), and ADII (<strong>CC BY-NC-SA 4.0</strong>). First Nations <code>ILOC</code>/<code>IARE</code> strata carry a structural CARE governance hold requiring signed custodian receipts before public promotion. Zero external requests; <code>emails_sent = 0</code>.</p>
   </footer>
 </main></body>
 </html>

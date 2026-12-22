@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Offline Australian Digital Health Equity Atlas validator & Platinum checklist.
 
-Pure Python standard-library mirror of ``tools/australian-atlas/atlas.mjs`` for
+Pure Python standard-library mirror of ``tools/australian-atlas/atlas.js`` for
 ``TRACK-18-PR-2``. Provides:
 
 1. ``inspect_pmtiles_header`` & ``build_synthetic_pmtiles_header``: Offline
@@ -51,8 +51,27 @@ ALLOWED_EPISTEMIC_CLASSES = frozenset(
         "unknown",
     }
 )
+OBSERVED_VALUE_EPISTEMIC_CLASSES = frozenset(
+    {
+        "observed",
+        "derived_descriptive",
+        "modelled_scenario",
+        "partial_id_bound",
+    }
+)
 ALLOWED_VALUE_STATUSES = frozenset({"observed", "suppressed", "unknown", "low_support"})
-ALLOWED_LICENCES = frozenset({"CC BY 4.0", "CC BY-NC-SA 4.0"})
+ADMITTED_LICENCE_PARTITIONS: dict[str, str] = {
+    "CC BY 4.0": "cc_by_permissive",
+    "CC BY 3.0 AU": "cc_by_permissive",
+    "CC BY 3.0": "cc_by_permissive",
+    "CC BY 2.5 AU": "cc_by_permissive",
+    "CC0 1.0": "cc0_public_domain",
+    "CC BY-SA 4.0": "share_alike",
+    "CC BY-NC-SA 4.0": "non_commercial_share_alike",
+    "CC BY-NC-SA 3.0 AU": "non_commercial_share_alike",
+    "ACMA RRL bespoke licence": "bespoke_source_terms",
+}
+ALLOWED_LICENCES = frozenset(ADMITTED_LICENCE_PARTITIONS)
 AUSTRALIAN_STATES = frozenset({"NSW", "VIC", "QLD", "SA", "WA", "TAS", "NT", "ACT"})
 CARE_GEOGRAPHY_TYPES = frozenset({"ILOC", "IARE"})
 
@@ -230,6 +249,28 @@ def validate_care_receipt(receipt: dict[str, Any] | None) -> bool:
     )
 
 
+def _contains_synthetic_token(value: Any) -> bool:
+    return isinstance(value, str) and "synthetic" in value.lower()
+
+
+def has_synthetic_provenance(bundle: Any) -> bool:
+    if not isinstance(bundle, dict):
+        return False
+    if _contains_synthetic_token(
+        bundle.get("data_origin")
+    ) or _contains_synthetic_token(bundle.get("bundle_id")):
+        return True
+    records = bundle.get("records")
+    if isinstance(records, list):
+        for rec in records:
+            if isinstance(rec, dict) and (
+                _contains_synthetic_token(rec.get("sa3_name"))
+                or _contains_synthetic_token(rec.get("source_family"))
+            ):
+                return True
+    return False
+
+
 def build_synthetic_pmtiles_header(
     *,
     min_lon: float = 112.9,
@@ -400,7 +441,8 @@ def evaluate_platinum_checklist(
     )
 
     seen_sa3: set[str] = set()
-    licence_counts = {"CC BY 4.0": 0, "CC BY-NC-SA 4.0": 0}
+    licence_counts: dict[str, int] = {}
+    partition_class_counts: dict[str, int] = {}
     status_counts = {"observed": 0, "suppressed": 0, "unknown": 0, "low_support": 0}
     epistemic_counts: dict[str, int] = {}
     suppressed_by_state: dict[str, int] = {}
@@ -433,7 +475,35 @@ def evaluate_platinum_checklist(
             isinstance(vstatus, str) and vstatus in ALLOWED_VALUE_STATUSES,
             f"Invalid value_status for {sa3}: {vstatus!r}.",
         )
+
+        eclass = row.get("epistemic_class")
+        require(
+            eclass != "causal_estimate",
+            "causal_estimate is refused while TRACK-11 remains not_estimable.",
+        )
+        require(
+            isinstance(eclass, str) and eclass in ALLOWED_EPISTEMIC_CLASSES,
+            f"Unsupported epistemic_class for {sa3}: {eclass!r}.",
+        )
+
+        if vstatus == "suppressed" or eclass == "suppressed":
+            require(
+                vstatus == "suppressed" and eclass == "suppressed",
+                f"Conflicting value_status ({vstatus}) and epistemic_class ({eclass}) for {sa3}.",
+            )
+        elif vstatus == "unknown" or eclass == "unknown":
+            require(
+                vstatus == "unknown" and eclass == "unknown",
+                f"Conflicting value_status ({vstatus}) and epistemic_class ({eclass}) for {sa3}.",
+            )
+        else:
+            require(
+                eclass in OBSERVED_VALUE_EPISTEMIC_CLASSES,
+                f"Conflicting value_status ({vstatus}) and epistemic_class ({eclass}) for {sa3}.",
+            )
+
         status_counts[vstatus] += 1
+        epistemic_counts[eclass] = epistemic_counts.get(eclass, 0) + 1
 
         hd = row.get("health_deficit")
         dg = row.get("digital_gap")
@@ -452,27 +522,22 @@ def evaluate_platinum_checklist(
             if vstatus == "suppressed":
                 suppressed_by_state[state] = suppressed_by_state.get(state, 0) + 1
 
-        eclass = row.get("epistemic_class")
-        require(
-            eclass != "causal_estimate",
-            "causal_estimate is refused while TRACK-11 remains not_estimable.",
-        )
-        require(
-            isinstance(eclass, str) and eclass in ALLOWED_EPISTEMIC_CLASSES,
-            f"Unsupported epistemic_class for {sa3}: {eclass!r}.",
-        )
-        epistemic_counts[eclass] = epistemic_counts.get(eclass, 0) + 1
-
         licence = row.get("licence")
         require(
-            isinstance(licence, str) and licence in ALLOWED_LICENCES,
+            isinstance(licence, str) and licence in ADMITTED_LICENCE_PARTITIONS,
             f"Unsupported licence for {sa3}: {licence!r}.",
         )
-        licence_counts[licence] += 1
+        licence_counts[licence] = licence_counts.get(licence, 0) + 1
+        pclass = ADMITTED_LICENCE_PARTITIONS[licence]
+        partition_class_counts[pclass] = partition_class_counts.get(pclass, 0) + 1
 
         geo_type = row.get("geography_type", "SA3")
         if geo_type in CARE_GEOGRAPHY_TYPES:
             care_rows_count += 1
+
+    sorted_licence_counts = dict(sorted(licence_counts.items()))
+    sorted_partition_classes = dict(sorted(partition_class_counts.items()))
+    distinct_licences = list(sorted_licence_counts.keys())
 
     reconstructable_states = sorted(
         st
@@ -480,9 +545,35 @@ def evaluate_platinum_checklist(
         if cnt == 1 and st in published_totals
     )
 
-    licence_separated = bundle.get("licence_separation_enforced") is True and not (
-        licence_counts["CC BY-NC-SA 4.0"] > 0
-        and bundle.get("declared_bundle_licence") == "CC BY 4.0"
+    declared_licence = bundle.get("declared_bundle_licence")
+    if len(distinct_licences) > 1:
+        header_matches_records = declared_licence == "separated_by_record"
+    elif len(distinct_licences) == 1:
+        header_matches_records = declared_licence in (
+            "separated_by_record",
+            distinct_licences[0],
+        )
+    else:
+        header_matches_records = False
+    licence_separated = (
+        bundle.get("licence_separation_enforced") is True and header_matches_records
+    )
+
+    synthetic_flag = bundle.get("synthetic_demonstration")
+    synthetic_flag_valid = isinstance(synthetic_flag, bool)
+    raw_origin = bundle.get("data_origin")
+    data_origin = raw_origin.strip() if isinstance(raw_origin, str) else ""
+    data_origin_valid = bool(data_origin)
+    provenance_is_synthetic = has_synthetic_provenance(bundle)
+    origin_has_synthetic = _contains_synthetic_token(data_origin)
+    synthetic_provenance_consistent = (
+        synthetic_flag_valid
+        and data_origin_valid
+        and (
+            (synthetic_flag is True and origin_has_synthetic)
+            if provenance_is_synthetic
+            else (synthetic_flag is False or origin_has_synthetic)
+        )
     )
 
     effective_receipt = (
@@ -492,15 +583,21 @@ def evaluate_platinum_checklist(
     )
     care_receipt_valid = validate_care_receipt(effective_receipt)
     care_hold = care_rows_count > 0 and not care_receipt_valid
-    synthetic_flag = bundle.get("synthetic_demonstration")
 
     gate1 = {
         "gate": "licence_separation",
         "passed": licence_separated,
+        "distinct_licences": distinct_licences,
         "detail": (
-            "CC BY 4.0 and CC BY-NC-SA 4.0 strata separated."
-            if licence_counts["CC BY-NC-SA 4.0"] > 0
-            else "Single-licence CC BY 4.0 bundle verified."
+            (
+                "Exact source-specific licences separated ("
+                + ", ".join(distinct_licences)
+                + ")."
+                if len(distinct_licences) > 1
+                else f"Single-licence bundle verified ({distinct_licences[0]})."
+            )
+            if licence_separated
+            else "Declared bundle licence does not preserve exact source-specific licence separation."
         ),
     }
     gate2 = {
@@ -517,11 +614,16 @@ def evaluate_platinum_checklist(
     }
     gate3 = {
         "gate": "epistemic_badge",
-        "passed": isinstance(synthetic_flag, bool),
+        "passed": synthetic_provenance_consistent,
+        "synthetic_provenance_consistent": synthetic_provenance_consistent,
         "detail": (
-            "Epistemic classes verified; synthetic_demonstration=true stamped."
-            if synthetic_flag is True
-            else "Epistemic classes verified; TRACK-11 holds preserved."
+            "synthetic_demonstration flag contradicts bundle data_origin/provenance."
+            if not synthetic_provenance_consistent
+            else (
+                "Epistemic classes verified; synthetic_demonstration=true consistent with provenance."
+                if synthetic_flag is True
+                else "Epistemic classes verified; TRACK-11 holds preserved."
+            )
         ),
     }
     gate4 = {
@@ -551,7 +653,8 @@ def evaluate_platinum_checklist(
         "platinum_ready": all(g["passed"] for g in gates),
         "gates": gates,
         "record_count": len(records),
-        "licence_counts": licence_counts,
+        "licence_counts": sorted_licence_counts,
+        "licence_partition_classes": sorted_partition_classes,
         "value_status_counts": status_counts,
         "epistemic_class_counts": dict(sorted(epistemic_counts.items())),
         "suppressed_coerced_to_zero": False,
@@ -575,18 +678,12 @@ def inspect_atlas_bundle(
     checklist = evaluate_platinum_checklist(
         bundle, care_governance_receipt=care_governance_receipt
     )
-    records = bundle["records"]
     return {
         "sha256": hashlib.sha256(raw).hexdigest(),
         "bytes": len(raw),
         "bundle_id": str(bundle.get("bundle_id") or "unnamed-offline-bundle"),
         "data_origin": str(bundle.get("data_origin") or "user_supplied_offline_bundle"),
-        "licence_partitions": {
-            "CC BY 4.0": sum(1 for r in records if r["licence"] == "CC BY 4.0"),
-            "CC BY-NC-SA 4.0": sum(
-                1 for r in records if r["licence"] == "CC BY-NC-SA 4.0"
-            ),
-        },
+        "licence_partitions": dict(checklist["licence_counts"]),
         "platinum_checklist": checklist,
     }
 
@@ -624,8 +721,8 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "epistemic_class": "modelled_scenario",
                 "health_deficit": 0.81,
                 "digital_gap": 0.76,
-                "licence": "CC BY-NC-SA 4.0",
-                "source_family": "PHIDU_ADII_SCENARIO",
+                "licence": "CC BY-NC-SA 3.0 AU",
+                "source_family": "SRC_G06_PHIDU_SCENARIO",
             },
             {
                 "sa3_code": "20101",
@@ -636,8 +733,8 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "epistemic_class": "derived_descriptive",
                 "health_deficit": 0.41,
                 "digital_gap": 0.33,
-                "licence": "CC BY 4.0",
-                "source_family": "ABS_AIHW_PUBLIC",
+                "licence": "CC BY 2.5 AU",
+                "source_family": "ACCC_SITE_INVENTORY_CATALOGUE",
             },
             {
                 "sa3_code": "21501",
@@ -660,8 +757,8 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "epistemic_class": "derived_descriptive",
                 "health_deficit": 0.56,
                 "digital_gap": 0.49,
-                "licence": "CC BY 4.0",
-                "source_family": "ABS_AIHW_PUBLIC",
+                "licence": "ACMA RRL bespoke licence",
+                "source_family": "ACMA_RRL_TECHNICAL",
             },
             {
                 "sa3_code": "31501",
@@ -672,7 +769,7 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "epistemic_class": "suppressed",
                 "health_deficit": None,
                 "digital_gap": None,
-                "licence": "CC BY-NC-SA 4.0",
+                "licence": "CC BY-NC-SA 3.0 AU",
                 "source_family": "TARGET_17_CARE_DEMO",
             },
             {
@@ -697,7 +794,7 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "health_deficit": 0.62,
                 "digital_gap": 0.58,
                 "licence": "CC BY-NC-SA 4.0",
-                "source_family": "PHIDU_ADII_SCENARIO",
+                "source_family": "ADII_SCENARIO",
             },
             {
                 "sa3_code": "51001",
@@ -772,7 +869,8 @@ def main(argv: list[str] | None = None) -> int:
 
         if args.pmtiles is not None:
             pmtiles_path = _no_symlink_destination(args.pmtiles)
-            pmtiles_bytes = pmtiles_path.read_bytes()[:PMTILES_HEADER_BYTES]
+            with pmtiles_path.open("rb") as fh:
+                pmtiles_bytes = fh.read(PMTILES_HEADER_BYTES)
         else:
             pmtiles_bytes = build_synthetic_pmtiles_header()
 
