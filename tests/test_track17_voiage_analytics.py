@@ -1,0 +1,271 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Synthetic offline verification tests for TRACK-17-PR-2 (voiage VOI, VOP, VOH, DCEA)."""
+
+from __future__ import annotations
+
+import json
+import math
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from frontier import voiage_decision_analytics as vda
+
+
+class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
+    def test_blocker_bounty_ordering_and_mathematical_bounds(self) -> None:
+        scenario = vda.build_default_au_scenario(n_samples=256, seed=20261222)
+        bounty = vda.compute_blocker_bounty(
+            nb_matrix=scenario["nb_2d"],
+            strategy_names=scenario["strategy_names"],
+            parameter_samples=scenario["parameter_samples"],
+            gate_definitions=scenario["gate_definitions"],
+            population=scenario["population"],
+            time_horizon_years=scenario["time_horizon_years"],
+            discount_rate=0.05,
+        )
+        self.assertEqual(bounty["epistemic_class"], "modelled_scenario")
+        self.assertEqual(bounty["track_11_causal_status"], "not_estimable")
+        self.assertEqual(bounty["track_11_economic_status"], "not_estimable")
+        self.assertIsNone(bounty["causal_effect"])
+        self.assertIsNone(bounty["qaly_gain"])
+        self.assertIsNone(bounty["icer"])
+        self.assertIsNone(bounty["standalone_mchs_dependency"])
+        self.assertEqual(bounty["emails_sent"], 0)
+        self.assertGreater(bounty["evpi_per_decision_aud"], 0.0)
+        self.assertGreater(bounty["evpi_population_aud"], 0.0)
+
+        rows = bounty["blocker_bounty_table"]
+        self.assertEqual(len(rows), len(vda.UNMET_GATE_CATALOG))
+        ranks = [r["bounty_rank"] for r in rows]
+        self.assertEqual(ranks, list(range(1, len(rows) + 1)))
+
+        for i, row in enumerate(rows):
+            self.assertEqual(row["epistemic_class"], "modelled_scenario")
+            self.assertFalse(row["empirical_gate_resolved"])
+            self.assertGreaterEqual(row["evsi_per_decision_aud"], 0.0)
+            self.assertLessEqual(
+                row["evsi_per_decision_aud"], row["evppi_per_decision_aud"] + 1e-9
+            )
+            self.assertLessEqual(
+                row["evppi_per_decision_aud"], bounty["evpi_per_decision_aud"] + 1e-9
+            )
+            self.assertAlmostEqual(
+                row["enbs_aud"],
+                row["evsi_population_aud"] - row["study_cost_aud"],
+                places=1,
+            )
+            if i > 0:
+                self.assertGreaterEqual(
+                    rows[i - 1]["evppi_population_aud"], row["evppi_population_aud"]
+                )
+
+        # Higher discount rate (QLD PAF 7% vs PBAC 5% vs 0%) strictly reduces population EVPI
+        bounty_0 = vda.compute_blocker_bounty(
+            nb_matrix=scenario["nb_2d"],
+            strategy_names=scenario["strategy_names"],
+            parameter_samples=scenario["parameter_samples"],
+            gate_definitions=scenario["gate_definitions"],
+            population=scenario["population"],
+            time_horizon_years=scenario["time_horizon_years"],
+            discount_rate=0.0,
+        )
+        bounty_7 = vda.compute_blocker_bounty(
+            nb_matrix=scenario["nb_2d"],
+            strategy_names=scenario["strategy_names"],
+            parameter_samples=scenario["parameter_samples"],
+            gate_definitions=scenario["gate_definitions"],
+            population=scenario["population"],
+            time_horizon_years=scenario["time_horizon_years"],
+            discount_rate=0.07,
+        )
+        self.assertGreater(
+            bounty_0["evpi_population_aud"], bounty["evpi_population_aud"]
+        )
+        self.assertGreater(
+            bounty["evpi_population_aud"], bounty_7["evpi_population_aud"]
+        )
+
+    def test_value_of_perspective_regret_and_tie_policies(self) -> None:
+        # Exact 2-sample, 2-strategy, 2-perspective fixture matching voiage docstring example
+        values = [
+            [[10.0, 7.0], [8.0, 11.0]],
+            [[11.0, 8.0], [9.0, 10.0]],
+        ]
+        res = vda.compute_value_of_perspective(
+            net_benefits_3d=values,
+            strategy_names=["A", "B"],
+            perspectives=[
+                {"id": "state_hhs_healthcare", "label": "State HHS"},
+                {"id": "societal_australian", "label": "Societal"},
+            ],
+            reference_perspective="state_hhs_healthcare",
+        )
+        self.assertEqual(res["optimal_strategy_names"], ["A", "B"])
+        self.assertAlmostEqual(res["regret_matrix"][0][0], 0.0, places=9)
+        self.assertAlmostEqual(res["regret_matrix"][1][1], 0.0, places=9)
+        self.assertAlmostEqual(res["regret_matrix"][0][1], 2.0, places=9)
+        self.assertAlmostEqual(res["regret_matrix"][1][0], 3.0, places=9)
+        self.assertAlmostEqual(res["value"], 1.5, places=9)
+        self.assertEqual(res["pareto_strategy_names"], ["A", "B"])
+        self.assertEqual(len(res["directional_regret_rows"]), 4)
+
+        # Tie policy error rejects exact ties
+        tied = [[[10.0, 10.0], [10.0, 10.0]]]
+        with self.assertRaisesRegex(ValueError, "Tied|tied"):
+            vda.compute_value_of_perspective(
+                net_benefits_3d=tied,
+                strategy_names=["A", "B"],
+                perspectives=[{"id": "p1"}, {"id": "p2"}],
+                tie_policy="error",
+            )
+
+    def test_value_of_heterogeneity_decomposition_and_care_hold(self) -> None:
+        scenario = vda.build_default_au_scenario(n_samples=64)
+        voh = vda.compute_value_of_heterogeneity(
+            subgroups=scenario["voh_subgroups"],
+            states=scenario["voh_states"],
+        )
+        vals = voh["values"]
+        self.assertGreaterEqual(vals["static_voh"], 0.0)
+        self.assertGreaterEqual(vals["dynamic_voh"], 0.0)
+        self.assertGreaterEqual(vals["evpi_common"], 0.0)
+        self.assertGreaterEqual(vals["evpi_stratified"], 0.0)
+        self.assertGreaterEqual(vals["Pf"] + 1e-12, max(vals["Cf"], vals["P0"]))
+        self.assertGreaterEqual(min(vals["Cf"], vals["P0"]) + 1e-12, vals["C0"])
+        self.assertAlmostEqual(vals["static_voh"], vals["Cf"] - vals["C0"], places=9)
+        self.assertAlmostEqual(vals["dynamic_voh"], vals["Pf"] - vals["P0"], places=9)
+        self.assertFalse(voh["care_safeguards"]["first_nations_strata_present"])
+        self.assertFalse(voh["care_safeguards"]["public_promotion_hold"])
+
+        # CARE safeguard hold activates automatically when an ILOC/IARE stratum is included
+        care_subgroups = [dict(g) for g in scenario["voh_subgroups"]]
+        care_subgroups[-1]["geography_type"] = "ILOC"
+        voh_care_hold = vda.compute_value_of_heterogeneity(
+            subgroups=care_subgroups,
+            states=scenario["voh_states"],
+        )
+        self.assertTrue(
+            voh_care_hold["care_safeguards"]["first_nations_strata_present"]
+        )
+        self.assertTrue(voh_care_hold["care_safeguards"]["public_promotion_hold"])
+
+        voh_care_cleared = vda.compute_value_of_heterogeneity(
+            subgroups=care_subgroups,
+            states=scenario["voh_states"],
+            care_governance_receipt={
+                "receipt_id": "care-synthetic-001",
+                "signed_by": "synthetic-governance-committee",
+            },
+        )
+        self.assertFalse(voh_care_cleared["care_safeguards"]["public_promotion_hold"])
+
+    def test_dcea_atkinson_kolm_invariants_and_equity_efficiency_tradeoff(self) -> None:
+        strata = [
+            {"stratum_id": "S_DISADV", "population_share": 0.5},
+            {"stratum_id": "S_ADV", "population_share": 0.5},
+        ]
+        baseline = [50.0, 80.0]
+        # Pro-equity lever gains more in disadvantaged stratum; pro-metro lever gains more in advantaged
+        outcomes = {
+            "pro_equity_lever": [53.0, 80.0],
+            "pro_metro_lever": [50.0, 83.2],
+        }
+        dcea = vda.compute_dcea_atkinson_kolm(
+            strata=strata,
+            baseline_health=baseline,
+            strategy_outcomes=outcomes,
+            atkinson_epsilons=[0.0, 1.0, 5.0],
+            kolm_alphas=[0.0, 0.05, 0.25],
+        )
+        self.assertEqual(dcea["epistemic_class"], "modelled_scenario")
+        # Utilitarian (epsilon=0, alpha=0) prefers higher mean (pro_metro_lever: +1.6 vs +1.5)
+        self.assertEqual(
+            dcea["optimal_strategy_by_atkinson_epsilon"]["0.0"], "pro_metro_lever"
+        )
+        self.assertEqual(
+            dcea["optimal_strategy_by_kolm_alpha"]["0.0"], "pro_metro_lever"
+        )
+        # High inequality aversion flips preference to pro_equity_lever
+        self.assertEqual(
+            dcea["optimal_strategy_by_atkinson_epsilon"]["5.0"], "pro_equity_lever"
+        )
+        self.assertEqual(
+            dcea["optimal_strategy_by_kolm_alpha"]["0.25"], "pro_equity_lever"
+        )
+
+        # Quadrant check at eps=5.0: pro_equity is win_win, pro_metro is efficiency_gain_equity_loss
+        atk_5 = {
+            r["strategy"]: r
+            for r in dcea["atkinson_plane"]
+            if r["aversion_parameter"] == 5.0
+        }
+        self.assertEqual(atk_5["pro_equity_lever"]["quadrant"], "win_win")
+        self.assertEqual(
+            atk_5["pro_metro_lever"]["quadrant"], "efficiency_gain_equity_loss"
+        )
+
+        # Atkinson with epsilon > 0 rejects non-positive health outcomes
+        with self.assertRaisesRegex(ValueError, "strictly positive"):
+            vda.compute_dcea_atkinson_kolm(
+                strata=strata,
+                baseline_health=[0.0, 80.0],
+                strategy_outcomes={"a": [1.0, 80.0]},
+                atkinson_epsilons=[1.0],
+                kolm_alphas=[0.0],
+            )
+
+    def test_rejects_non_finite_and_boolean_inputs(self) -> None:
+        with self.assertRaisesRegex(ValueError, "finite"):
+            vda.compute_evpi([[math.nan, 1.0], [2.0, 3.0]])
+        with self.assertRaisesRegex(ValueError, "bool"):
+            vda.compute_evpi([[True, 1.0], [2.0, 3.0]])
+        with self.assertRaisesRegex(ValueError, "unsafe parquet table"):
+            vda.write_optional_parquet(
+                Path(tempfile.gettempdir()), {"../escape": [{"x": 1}]}
+            )
+
+    def test_offline_cli_default_au_scenario_deterministic_replay(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out1 = Path(tmp) / "run1.json"
+            out2 = Path(tmp) / "run2.json"
+            cmd_base = [
+                sys.executable,
+                str(ROOT / "frontier" / "voiage_decision_analytics.py"),
+                "--offline",
+                "--default-au-scenario",
+            ]
+            res1 = subprocess.run(
+                cmd_base + ["--output", str(out1)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            res2 = subprocess.run(
+                cmd_base + ["--output", str(out2)],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res1.returncode, 0, res1.stderr)
+            self.assertEqual(res2.returncode, 0, res2.stderr)
+            doc1 = json.loads(out1.read_text(encoding="utf-8"))
+            doc2 = json.loads(out2.read_text(encoding="utf-8"))
+            self.assertEqual(doc1["bundle_sha256"], doc2["bundle_sha256"])
+            self.assertEqual(doc1["slice_id"], "TRACK-17-PR-2")
+            self.assertEqual(doc1["epistemic_class"], "modelled_scenario")
+            self.assertEqual(doc1["track_11_causal_status"], "not_estimable")
+            self.assertEqual(
+                len(doc1["dcea_atkinson_kolm"]["strategy_summaries"]),
+                len(vda.POLICY_LEVERS_AU),
+            )
+
+
+if __name__ == "__main__":
+    unittest.main()

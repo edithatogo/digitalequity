@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-17",
+  "slice_id": "TRACK-17-PR-2",
+  "title": "voiage Blocker-Bounty EVPI/EVPPI/ENBS, VOP, VOH and Atkinson/Kolm DCEA",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_synthetic_replay_and_live_voiage_parity",
+  "python_version": "3.15.1",
+  "provider_pins": {
+    "voiage_revision": "d92b78ad10ce8ab36d08790b243c1ef77082a285",
+    "dapane_revision": "f1cc639b08679ebc7e35d81cf86df2cf7562295f",
+    "vop_contract_version": "1.1.0",
+    "standalone_mchs_deprecated": true,
+    "standalone_mchs_dependency": null
+  },
+  "code_sha256": {
+    "frontier/voiage_decision_analytics.py": "433e36ab26de743461479afa67a37fd43a9a1720d6ed0beaf3417fa4b4e294da",
+    "frontier/dapane_adapter.py": "38a7517b329bd1c8d6de71619e412b5ca9ed66718b6dc17f7a46f956a983fa8b",
+    "tests/test_track17_voiage_analytics.py": "0fe432ff629c37363ac49d8ca5c075a7ce7ae039b5cad98eb7d96f6ff1bb9eac",
+    "tests/test_track17_dapane_pr2a.py": "eaa054ef6c6e46f1a9cb9ffca652de4d52a35487d627ed4efa27ee1d7f5db4c5"
+  },
+  "components_verified": [
+    "blocker_bounty_evpi_evppi_evsi_enbs",
+    "value_of_perspective_au_payers",
+    "value_of_heterogeneity_sa3_mmm_irsd",
+    "dcea_atkinson_kolm_five_au_levers",
+    "arrow_parquet_interchange_with_epistemic_metadata",
+    "dapane_adapter_pr105_review_hardening"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false
+  },
+  "epistemic_boundaries": {
+    "epistemic_class": "modelled_scenario",
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 14,
+    "live_voiage_parity_checked": true,
+    "pyarrow_parquet_export_checked": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "All EVPI/EVPPI/EVSI/ENBS, VOP, VOH, and Atkinson/Kolm DCEA outputs are modelled_scenario calculations over bounded priors and never claim empirical ICERs, QALYs, or resolved TRACK-11 causal gates.",
+    "Arrow/Parquet interchange requires optional pyarrow in the local runtime; core offline CLI and unit checks operate with zero external runtime dependencies.",
+    "CARE structural hold blocks public promotion whenever ILOC/IARE strata are included without a signed care_governance_receipt; external outreach remains deferred to conductor/roadmap.md."
+  ]
+}

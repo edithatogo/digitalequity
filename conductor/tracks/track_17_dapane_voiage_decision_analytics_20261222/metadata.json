@@ -37,11 +37,11 @@
   ],
   "active_slices": [],
   "completed_slices": [
-    "TRACK-17-PR-1"
+    "TRACK-17-PR-1",
+    "TRACK-17-PR-2"
   ],
   "blocked_slices": [],
   "remaining_work": [
-    "TRACK-17-PR-2: Wire voiage for scenario-tagged EVPI/EVPPI/ENBS Blocker-Bounty over unmet Track 07-13 gates, value_of_perspective (State HHS / Commonwealth / Societal), value_of_heterogeneity, and Atkinson/Kolm DCEA.",
     "TRACK-17-PR-3: Public-data quasi-experimental & non-linear frontier — Oct 2024 Australian 3G shutdown national SA3 feasibility design, HonestDiD / Manski partial-identification bounds (plus reversible/continuous-dose DiD scoping), and mars non-linear digital-cliff knot discovery."
   ]
 }

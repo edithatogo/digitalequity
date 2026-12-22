@@ -1,6 +1,6 @@
 # TRACK-17 — Plan
 
-Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed).
+Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed; Wave 2: `TRACK-17-PR-2` completed).
 
 ## Slice 1 — `TRACK-17-PR-1`: `dapane` Adapter & `TRACK-11-PR-2a` (Wave 1)
 - [x] Pin and integrate `dapane` (including absorbed NWAU pricing; no
@@ -13,12 +13,12 @@ Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed).
 - [x] Verify `TRACK-11` empirical statuses remain `not_estimable`.
 
 ## Slice 2 — `TRACK-17-PR-2`: `voiage` VOI, VOP, VOH & DCEA (Wave 2)
-- [ ] Implement scenario-tagged EVPI/EVPPI/ENBS "Blocker Bounty" table ranking
+- [x] Implement scenario-tagged EVPI/EVPPI/ENBS "Blocker Bounty" table ranking
   unmet `TRACK-07`–`13` evidence gates via `voiage`.
-- [ ] Add `value_of_perspective` (State HHS / Commonwealth / Societal) and
+- [x] Add `value_of_perspective` (State HHS / Commonwealth / Societal) and
   `value_of_heterogeneity` (SA3/MMM/IRSD strata) scripts with Arrow/Parquet
   interchange.
-- [ ] Add Atkinson/Kolm DCEA scenario comparison across the five Australian
+- [x] Add Atkinson/Kolm DCEA scenario comparison across the five Australian
   policy levers with explicit `modelled_scenario` epistemic tags.
 
 ## Slice 3 — `TRACK-17-PR-3`: 3G Shutdown, Partial-ID & `mars` (Wave 3)

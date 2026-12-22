@@ -466,6 +466,55 @@ class Track17DapaneAndPr2aTests(unittest.TestCase):
                 with self.subTest(case=label), self.assertRaises(ValueError):
                     pr2a.replay_hpf76_manifest(m_path, root)
 
+    def test_dapane_adapter_hardening_decimal_precision_interval_and_cost_basis(
+        self,
+    ) -> None:
+        from decimal import Decimal
+        from fractions import Fraction
+
+        # 1. Exact rendering of >28-digit terminating fraction without precision loss
+        high_prec = Fraction(10**28 + 1, 10**28)
+        self.assertEqual(
+            dapane.format_exact_fraction(high_prec), "1." + ("0" * 27) + "1"
+        )
+
+        # 2. Decimal inputs in usage/quotes/allocations normalize before request hashing
+        req_dec = _shared_tower_request()
+        req_dec["quotes"][1]["amount"] = Decimal("120.00")
+        req_dec["usage"][1]["quantity"] = Decimal(25)
+        out_dec = dapane.evaluate_conserving_ledger(req_dec)
+        self.assertEqual(out_dec["totals"]["rounded"], "603000.00")
+        self.assertEqual(len(out_dec["request_sha256"]), 64)
+
+        # 3. Interval schedule rejects quote currency/price_year/basis mismatch
+        for field, bad_val in (
+            ("currency", "USD"),
+            ("price_year", 2025),
+            ("basis", "economic_cost"),
+        ):
+            bad_iv = _rate_boundary_interval_request()
+            bad_iv["request"]["quotes"][0][field] = bad_val
+            with self.subTest(mismatch=field), self.assertRaises(ValueError):
+                dapane.evaluate_interval_schedule(bad_iv)
+
+        # 4. Financial-basis ledger is labelled financial_expenditure_cost, not opportunity cost
+        fin_req = _shared_tower_request()
+        fin_req["policy"]["basis"] = "financial_cost"
+        for q in fin_req["quotes"]:
+            q["basis"] = "financial_cost"
+        fin_report = dapane.evaluate_conserving_ledger(fin_req)
+        nwau_fin = dapane.evaluate_nwau_funding_view(
+            activities=[
+                {"id": "fin-act-01", "service_date": "2026-08-15", "nwau": "1.0"}
+            ],
+            resource_cost_report=fin_report,
+        )
+        self.assertEqual(
+            nwau_fin["views"]["resource_cost"]["view_type"],
+            "financial_expenditure_cost",
+        )
+        self.assertEqual(nwau_fin["views"]["resource_cost"]["basis"], "financial_cost")
+
 
 if __name__ == "__main__":
     unittest.main()
