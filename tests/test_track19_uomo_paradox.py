@@ -257,7 +257,7 @@ class Track19UomoParadoxTests(unittest.TestCase):
 
     def test_offline_cli_zero_network_symlink_and_collision_refusal(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            base = Path(tmp)
+            base = Path(tmp).resolve()
             out_a = base / "uomo_a.json"
             out_b = base / "uomo_b.json"
             req_a = base / "innovate_requests.json"
@@ -313,6 +313,32 @@ class Track19UomoParadoxTests(unittest.TestCase):
             rc_sym = uomo.main(["--offline", "--output", str(link)])
             self.assertEqual(rc_sym, 2)
 
+            # Immediate parent directory symlink destination refused.
+            real_dir = base / "real_dir"
+            real_dir.mkdir()
+            parent_link = base / "symlink_dir"
+            parent_link.symlink_to(real_dir)
+            escaped = parent_link / "escaped.json"
+            rc_parent_sym = uomo.main(["--offline", "--output", str(escaped)])
+            self.assertEqual(rc_parent_sym, 2)
+            self.assertFalse((real_dir / "escaped.json").exists())
+
+            # Non-default confidence propagates consistently into CLI output.
+            out_90 = base / "uomo_90.json"
+            rc_90 = uomo.main(
+                ["--offline", "--output", str(out_90), "--confidence", "0.9"]
+            )
+            self.assertEqual(rc_90, 0)
+            bundle_90 = json.loads(out_90.read_text(encoding="utf-8"))
+            self.assertEqual(bundle_90["confidence"], 0.9)
+            self.assertEqual(
+                bundle_90["trajectory_rows"][0]["telehealth_interval_confidence"], 0.9
+            )
+            self.assertIn("telehealth_lower", bundle_90["trajectory_rows"][0])
+            self.assertIn("telehealth_upper", bundle_90["trajectory_rows"][0])
+            self.assertNotIn("telehealth_lower_80", bundle_90["trajectory_rows"][0])
+            self.assertNotIn("telehealth_upper_80", bundle_90["trajectory_rows"][0])
+
         # Explicit interop driver fails non-zero when innovate/polars are absent
         # under isolated python -I -S (no silent skip).
         proc = subprocess.run(
@@ -329,6 +355,100 @@ class Track19UomoParadoxTests(unittest.TestCase):
         )
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("innovate", proc.stderr)
+
+    def test_3g_shutdown_schedule_enforced_in_emergency_share(self) -> None:
+        run = uomo.run_uomo_paradox_pipeline(seed=20261222, confidence=0.8)
+        base = run["scenarios"]["baseline_uomo_outdoor_only"]
+        rows = base["trajectory_rows"]
+        nb_rows = base["norton_bass"]["rows"]
+
+        saw_interim = False
+        saw_post_shutdown = False
+        for idx, row in enumerate(rows):
+            t = row["time_year"]
+            g1, g2 = nb_rows[idx][0], nb_rows[idx][1]
+            if uomo.TPG_3G_CLOSURE_YEAR <= t < uomo.TELSTRA_OPTUS_3G_SHUTDOWN_YEAR:
+                saw_interim = True
+                expected = round(
+                    uomo._clamp01(
+                        0.55 + 0.35 * (g1 * uomo.TPG_3G_REMAINING_AVAILABILITY + g2)
+                    ),
+                    6,
+                )
+                self.assertEqual(row["emergency_outdoor_calling_share"], expected)
+            elif uomo.TELSTRA_OPTUS_3G_SHUTDOWN_YEAR <= t < uomo.UOMO_D2D_LAUNCH_YEAR:
+                saw_post_shutdown = True
+                if row["calendar_quarter"] == "2025-Q1":
+                    self.assertGreater(g1, 0.0)
+                expected = round(uomo._clamp01(0.55 + 0.35 * g2), 6)
+                self.assertEqual(row["emergency_outdoor_calling_share"], expected)
+
+        self.assertTrue(saw_interim)
+        self.assertTrue(saw_post_shutdown)
+
+    def test_multi_product_d2d_launch_gating_and_prelaunch_isolation(self) -> None:
+        base_cfg = uomo.default_uomo_scenario_configs()["baseline_uomo_outdoor_only"]
+        alt_cfg = json.loads(json.dumps(base_cfg))
+        alt_mp = alt_cfg["multi_product"]["parameters"]
+        alt_mp["p3"] = 0.09
+        alt_mp["q3"] = 0.65
+        alt_mp["m3"] = 0.60
+        alt_mp["alpha_1_3"] = 0.45
+        alt_mp["alpha_2_3"] = 0.35
+        alt_mp["alpha_3_1"] = 0.05
+        alt_mp["alpha_3_2"] = 0.02
+
+        base_res = uomo.run_uomo_paradox_scenario(base_cfg)
+        alt_res = uomo.run_uomo_paradox_scenario(alt_cfg)
+
+        prev_d2d = 0.0
+        saw_post_launch = False
+        for b_row, a_row in zip(
+            base_res["trajectory_rows"], alt_res["trajectory_rows"], strict=True
+        ):
+            t = b_row["time_year"]
+            if t < uomo.UOMO_D2D_LAUNCH_YEAR:
+                self.assertEqual(b_row["mp_uomo_d2d_outdoor"], 0.0)
+                self.assertEqual(a_row["mp_uomo_d2d_outdoor"], 0.0)
+                self.assertEqual(
+                    b_row["mp_terrestrial_4g_5g"], a_row["mp_terrestrial_4g_5g"]
+                )
+                self.assertEqual(
+                    b_row["mp_nbn_fw_leo_broadband"], a_row["mp_nbn_fw_leo_broadband"]
+                )
+            else:
+                saw_post_launch = True
+                self.assertGreater(b_row["mp_uomo_d2d_outdoor"], 0.0)
+                self.assertGreaterEqual(b_row["mp_uomo_d2d_outdoor"], prev_d2d)
+                prev_d2d = b_row["mp_uomo_d2d_outdoor"]
+
+        self.assertTrue(saw_post_launch)
+        mp_req = base_res["innovate_requests"]["multi_product"]
+        self.assertTrue(mp_req["launch_gated"])
+        self.assertEqual(
+            [p["phase"] for p in mp_req["phases"]],
+            ["pre_uomo_launch", "post_uomo_launch"],
+        )
+
+    def test_confidence_neutral_interval_labels_across_confidences(self) -> None:
+        run_80 = uomo.run_uomo_paradox_pipeline(seed=20261222, confidence=0.8)
+        run_90 = uomo.run_uomo_paradox_pipeline(seed=20261222, confidence=0.9)
+
+        schema_names = [col["name"] for col in run_90["arrow_schema"]]
+        self.assertIn("telehealth_interval_confidence", schema_names)
+        self.assertIn("telehealth_lower", schema_names)
+        self.assertIn("telehealth_upper", schema_names)
+        self.assertNotIn("telehealth_lower_80", schema_names)
+        self.assertNotIn("telehealth_upper_80", schema_names)
+
+        s80 = run_80["scenario_summaries"]["baseline_uomo_outdoor_only"]
+        s90 = run_90["scenario_summaries"]["baseline_uomo_outdoor_only"]
+        self.assertEqual(s80["split_conformal_confidence"], 0.8)
+        self.assertEqual(s90["split_conformal_confidence"], 0.9)
+        self.assertNotIn("split_conformal_half_width_80", s90)
+        self.assertGreaterEqual(
+            s90["split_conformal_half_width"], s80["split_conformal_half_width"]
+        )
 
 
 if __name__ == "__main__":

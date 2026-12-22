@@ -55,6 +55,7 @@ DEFAULT_SEED = 20261222
 # Policy timeline anchored to t = 0.0 at 2020-01-01 (years).
 TIMELINE_ORIGIN_YEAR = 2020
 TPG_3G_CLOSURE_YEAR = 3.92  # Dec 2023 (15 Dec 2023 gradual start)
+TPG_3G_REMAINING_AVAILABILITY = 0.80  # Post-TPG, pre-Telstra/Optus 3G availability
 TELSTRA_OPTUS_3G_SHUTDOWN_YEAR = 4.75  # Oct 2024
 UOMO_D2D_LAUNCH_YEAR = 7.92  # Dec 2027 (Universal Outdoor Mobile Obligation)
 
@@ -103,8 +104,13 @@ ARROW_TRAJECTORY_SCHEMA: tuple[dict[str, Any], ...] = (
         "nullable": False,
     },
     {"name": "uomo_paradox_gap", "arrow_type": "float64", "nullable": False},
-    {"name": "telehealth_lower_80", "arrow_type": "float64", "nullable": False},
-    {"name": "telehealth_upper_80", "arrow_type": "float64", "nullable": False},
+    {
+        "name": "telehealth_interval_confidence",
+        "arrow_type": "float64",
+        "nullable": False,
+    },
+    {"name": "telehealth_lower", "arrow_type": "float64", "nullable": False},
+    {"name": "telehealth_upper", "arrow_type": "float64", "nullable": False},
     {"name": "holdout_partition", "arrow_type": "utf8", "nullable": False},
 )
 
@@ -182,11 +188,19 @@ def _strict_json_loads(raw: bytes) -> Any:
 
 
 def _no_symlink_destination(path: Path) -> Path:
-    resolved_parent = path.parent
-    for ancestor in (path, *resolved_parent.parents):
-        if ancestor.is_symlink():
-            raise ValueError(f"refusing symlink path component: {ancestor}")
+    for component in (path, *path.parents):
+        if component.is_symlink():
+            raise ValueError(f"refusing symlink path component: {component}")
     return path
+
+
+def _active_legacy_3g_factor(time_year: float) -> float:
+    """Return active legacy 3G availability factor under Australia's shutdown schedule."""
+    if time_year < TPG_3G_CLOSURE_YEAR:
+        return 1.0
+    if time_year < TELSTRA_OPTUS_3G_SHUTDOWN_YEAR:
+        return TPG_3G_REMAINING_AVAILABILITY
+    return 0.0
 
 
 def validate_care_receipt(receipt: Any) -> bool:
@@ -625,7 +639,9 @@ def default_uomo_scenario_configs() -> dict[str, dict[str, Any]]:
     base_multi_product = {
         "n_products": 3,
         "initial_time": 0.0,
-        "initial_values": [0.46, 0.24, 0.01],
+        "initial_values": [0.46, 0.24, 0.0],
+        "d2d_launch_time": UOMO_D2D_LAUNCH_YEAR,
+        "d2d_launch_initial_value": 0.0,
         "parameters": {
             "p1": 0.04,
             "p2": 0.03,
@@ -722,6 +738,137 @@ def _clamp01(value: float) -> float:
     return max(0.0, min(1.0, value))
 
 
+def _run_launch_gated_multi_product(
+    time_grid: list[float], mp_cfg: dict[str, Any]
+) -> dict[str, Any]:
+    """Run ``multi_product`` with D2D adoption and competition gated on launch date."""
+    n_products = mp_cfg["n_products"]
+    require(n_products == 3, "UOMO launch-gated multi_product requires n_products == 3")
+    initial_time = _finite_float(mp_cfg.get("initial_time", 0.0), "initial_time")
+    d2d_launch_time = _finite_float(
+        mp_cfg.get("d2d_launch_time", UOMO_D2D_LAUNCH_YEAR), "d2d_launch_time"
+    )
+    d2d_launch_initial_value = _finite_float(
+        mp_cfg.get("d2d_launch_initial_value", 0.0), "d2d_launch_initial_value"
+    )
+    require(d2d_launch_time >= initial_time, "d2d_launch_time must be >= initial_time")
+    require(
+        d2d_launch_initial_value >= 0.0,
+        "d2d_launch_initial_value must be nonnegative",
+    )
+
+    init = mp_cfg["initial_values"]
+    require(
+        isinstance(init, list) and len(init) == 3,
+        "initial_values must have length 3 for launch-gated multi_product",
+    )
+    params = mp_cfg["parameters"]
+
+    if d2d_launch_time <= initial_time:
+        res = predict_multi_product(
+            time_grid,
+            params,
+            n_products=3,
+            initial_values=init,
+            initial_time=initial_time,
+        )
+        phase_req = {
+            "phase": "post_uomo_launch",
+            "model": "multi_product",
+            "parameters": res["parameters"],
+            "model_options": {
+                "n_products": 3,
+                "initial_time": res["initial_time"],
+                "initial_values": res["initial_values"],
+            },
+            "time": time_grid,
+        }
+        return {
+            **res,
+            "d2d_launch_time": d2d_launch_time,
+            "phases": [phase_req],
+        }
+
+    require(
+        _finite_float(init[2], "initial_values[2]") == 0.0,
+        "pre-launch D2D initial_values[2] must be 0.0 when d2d_launch_time > initial_time",
+    )
+    pre_times = [t for t in time_grid if t < d2d_launch_time]
+    post_times = [t for t in time_grid if t >= d2d_launch_time]
+
+    pre_param_keys = ("p1", "p2", "q1", "q2", "m1", "m2", "alpha_1_2", "alpha_2_1")
+    pre_params = {k: params[k] for k in pre_param_keys}
+    pre_grid = [*pre_times, d2d_launch_time]
+    pre_res = predict_multi_product(
+        pre_grid,
+        pre_params,
+        n_products=2,
+        initial_values=init[:2],
+        initial_time=initial_time,
+    )
+    phase_1_req = {
+        "phase": "pre_uomo_launch",
+        "model": "multi_product",
+        "parameters": pre_res["parameters"],
+        "model_options": {
+            "n_products": 2,
+            "initial_time": pre_res["initial_time"],
+            "initial_values": pre_res["initial_values"],
+        },
+        "time": pre_grid,
+    }
+    rows: list[list[float]] = [
+        [r[0], r[1], 0.0] for r in pre_res["rows"][: len(pre_times)]
+    ]
+    rates: list[list[float]] = [
+        [d[0], d[1], 0.0] for d in pre_res["rates"][: len(pre_times)]
+    ]
+    phases: list[dict[str, Any]] = [phase_1_req]
+
+    y1_launch, y2_launch = pre_res["rows"][-1]
+    if post_times:
+        post_init = [y1_launch, y2_launch, d2d_launch_initial_value]
+        post_res = predict_multi_product(
+            post_times,
+            params,
+            n_products=3,
+            initial_values=post_init,
+            initial_time=d2d_launch_time,
+        )
+        phases.append(
+            {
+                "phase": "post_uomo_launch",
+                "model": "multi_product",
+                "parameters": post_res["parameters"],
+                "model_options": {
+                    "n_products": 3,
+                    "initial_time": post_res["initial_time"],
+                    "initial_values": post_res["initial_values"],
+                },
+                "time": post_times,
+            }
+        )
+        rows.extend(post_res["rows"])
+        rates.extend(post_res["rates"])
+
+    return {
+        "model_key": "multi_product",
+        "model_name": "MultiProductDiffusionModel",
+        "n_products": 3,
+        "initial_time": initial_time,
+        "initial_values": [float(v) for v in init],
+        "d2d_launch_time": d2d_launch_time,
+        "parameters": {k: float(params[k]) for k in sorted(params)},
+        "time": time_grid,
+        "columns": ["prediction_1", "prediction_2", "prediction_3"],
+        "rate_columns": ["rate_1", "rate_2", "rate_3"],
+        "rows": rows,
+        "rates": rates,
+        "rate_semantics": "signed_derivative_not_gross_incidence",
+        "phases": phases,
+    }
+
+
 def run_uomo_paradox_scenario(
     config: dict[str, Any],
     *,
@@ -747,13 +894,7 @@ def run_uomo_paradox_scenario(
     )
 
     mp_cfg = config["multi_product"]
-    mp = predict_multi_product(
-        time_grid,
-        mp_cfg["parameters"],
-        n_products=mp_cfg["n_products"],
-        initial_values=mp_cfg["initial_values"],
-        initial_time=mp_cfg.get("initial_time", 0.0),
-    )
+    mp = _run_launch_gated_multi_product(time_grid, mp_cfg)
 
     cg_cfg = config["complementary_goods"]
     cg = predict_complementary_goods(
@@ -791,9 +932,10 @@ def run_uomo_paradox_scenario(
         g1, g2, g3, g4 = nb["rows"][idx]
         indoor_cap = _clamp01(cg["rows"][idx][0])
         afford_ability = _clamp01(cg["rows"][idx][1])
-        # Outdoor emergency calling benefits from terrestrial (4G/5G + legacy)
-        # AND strongly from post-Dec 2027 UOMO D2D coverage.
-        terrestrial_outdoor = _clamp01(0.55 + 0.35 * (g1 + g2))
+        # Outdoor emergency calling benefits from active terrestrial (4G/5G +
+        # shutdown-adjusted legacy 3G) AND strongly from post-Dec 2027 UOMO D2D.
+        active_g1 = g1 * _active_legacy_3g_factor(t)
+        terrestrial_outdoor = _clamp01(0.55 + 0.35 * (active_g1 + g2))
         uomo_post = 1.0 if t >= UOMO_D2D_LAUNCH_YEAR else 0.0
         d2d_boost = (
             uomo_post
@@ -869,8 +1011,11 @@ def run_uomo_paradox_scenario(
                 "emergency_outdoor_calling_share": emerg,
                 "indoor_video_telehealth_share": tele,
                 "uomo_paradox_gap": round(emerg - tele, 6),
-                "telehealth_lower_80": lo,
-                "telehealth_upper_80": hi,
+                "telehealth_interval_confidence": round(
+                    conformal["metadata"]["confidence"], 6
+                ),
+                "telehealth_lower": lo,
+                "telehealth_upper": hi,
                 "holdout_partition": "evaluation"
                 if holdout_mask[idx]
                 else "calibration",
@@ -915,7 +1060,8 @@ def run_uomo_paradox_scenario(
             ),
             "pre_uomo_paradox_gap": pre_row["uomo_paradox_gap"],
             "horizon_uomo_paradox_gap": end_row["uomo_paradox_gap"],
-            "split_conformal_half_width_80": round(
+            "split_conformal_confidence": round(conformal["metadata"]["confidence"], 6),
+            "split_conformal_half_width": round(
                 conformal["metadata"]["interval_half_width"], 6
             ),
             "split_conformal_holdout_coverage": round(
@@ -936,13 +1082,9 @@ def run_uomo_paradox_scenario(
             },
             "multi_product": {
                 "model": "multi_product",
-                "parameters": mp["parameters"],
-                "model_options": {
-                    "n_products": mp["n_products"],
-                    "initial_time": mp["initial_time"],
-                    "initial_values": mp["initial_values"],
-                },
-                "time": time_grid,
+                "launch_gated": True,
+                "d2d_launch_time": mp["d2d_launch_time"],
+                "phases": mp["phases"],
             },
             "complementary_goods": {
                 "model": "complementary_goods",

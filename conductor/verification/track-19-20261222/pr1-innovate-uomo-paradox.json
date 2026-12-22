@@ -15,10 +15,10 @@
     "standalone_mchs_dependency": null
   },
   "code_sha256": {
-    "frontier/uomo_paradox_diffusion.py": "d79b66053a37754c6e6670019856c1f0e3ab6966121b81bf06a34e66ae829ffd",
-    "tests/test_track19_uomo_paradox.py": "ddabfa91659b9b4bd14a49e0b35193381a3b97e28aa7481c65e7ce16583eae8c",
-    "tests/verify_track19_innovate_interop.py": "a39c194305445edb9109f2f6b5637c14f0345f807336f247c35bf46cc7e7162c",
-    "docs/track-19-uomo-paradox.md": "00af3aba81bc6d48b8ef6f99b8ea936fd5803271809163fa825b1dfbc8c76cf8"
+    "frontier/uomo_paradox_diffusion.py": "15c258cdbb91de856d9b24f95e90bcc34590a09340c7599bb95e501940649017",
+    "tests/test_track19_uomo_paradox.py": "511863e6f3af8167f352170d18106f2ca109adc2583f17606adea1191a5636d7",
+    "tests/verify_track19_innovate_interop.py": "f4e9902f47fecaa9d625459ab22bcdaba44d360a1af33d11691a395989f57ab8",
+    "docs/track-19-uomo-paradox.md": "a5220d98440a718cc0fc85190b44f1fbc68fa080c93c27192daee4caa72bd24d"
   },
   "components_verified": [
     "norton_bass_4gen_successive_generations_and_signed_derivatives",
@@ -28,13 +28,13 @@
     "split_conformal_track13_disjoint_block_holdout",
     "polars_arrow_schema_and_innovate_request_export"
   ],
-  "deterministic_replay_sha256": "f25ab54b17122e93da4fe5060ac0c6c7b9ab23e2a7f1bfc7a65db83b61d6bc9e",
+  "deterministic_replay_sha256": "6a4d0a08f7220a035ab4a8358b9d55d6009968a32f4245c9f5f4a551c6d033f9",
   "scenario_comparison": {
-    "baseline_horizon_gap": 0.303382,
-    "bundled_horizon_gap": 0.06138,
-    "cyclone_stress_horizon_gap": 0.491426,
+    "baseline_horizon_gap": 0.30302,
+    "bundled_horizon_gap": 0.061018,
+    "cyclone_stress_horizon_gap": 0.490943,
     "bundled_gap_reduction_vs_baseline": 0.242002,
-    "cyclone_stress_gap_widening_vs_baseline": 0.188044,
+    "cyclone_stress_gap_widening_vs_baseline": 0.187923,
     "paradox_demonstrated": true
   },
   "scope_boundaries": {
@@ -61,7 +61,7 @@
     "care_governance_receipt_required_for_first_nations_promotion": true
   },
   "checks": {
-    "unittest_cases_passed": 5,
+    "unittest_cases_passed": 8,
     "innovate_interop_driver": "tests/verify_track19_innovate_interop.py",
     "innovate_missing_dependency_fails_explicitly": true,
     "zero_network_calls_verified": true,

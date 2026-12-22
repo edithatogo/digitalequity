@@ -74,18 +74,49 @@ def verify_innovate_interoperability(
             f"complementary_goods parity mismatch: {cg_max_err} > 1e-5"
         )
 
-    # 3. Multi-product competitive ODE parity.
+    # 3. Launch-gated multi-product competitive ODE parity (2-phase handoff at launch).
     mp_req = reqs["multi_product"]
-    mp_pred = innovate.predict(
-        "multi_product",
-        pl.DataFrame({"time": mp_req["time"]}),
-        mp_req["parameters"],
-        model_options=mp_req["model_options"],
-    )
+    phases = mp_req["phases"]
     mp_max_err = 0.0
+    combined_rows: list[list[float]] = []
+    handoff_state: list[float] | None = None
+    for phase in phases:
+        mp_pred = innovate.predict(
+            phase["model"],
+            pl.DataFrame({"time": phase["time"]}),
+            phase["parameters"],
+            model_options=phase["model_options"],
+        )
+        if phase["phase"] == "pre_uomo_launch":
+            for idx in range(len(phase["time"]) - 1):
+                combined_rows.append(
+                    [
+                        float(mp_pred["prediction_1"][idx]),
+                        float(mp_pred["prediction_2"][idx]),
+                        0.0,
+                    ]
+                )
+            handoff_state = [
+                float(mp_pred["prediction_1"][-1]),
+                float(mp_pred["prediction_2"][-1]),
+            ]
+        else:
+            if handoff_state is not None:
+                init_vals = phase["model_options"]["initial_values"]
+                for col in range(2):
+                    err = abs(handoff_state[col] - float(init_vals[col]))
+                    mp_max_err = max(mp_max_err, err)
+            for idx in range(len(phase["time"])):
+                combined_rows.append(
+                    [
+                        float(mp_pred["prediction_1"][idx]),
+                        float(mp_pred["prediction_2"][idx]),
+                        float(mp_pred["prediction_3"][idx]),
+                    ]
+                )
     for idx, expected_row in enumerate(base["multi_product"]["rows"]):
         for col in range(3):
-            err = abs(float(mp_pred[f"prediction_{col + 1}"][idx]) - expected_row[col])
+            err = abs(combined_rows[idx][col] - expected_row[col])
             mp_max_err = max(mp_max_err, err)
     if mp_max_err > 1e-5:
         raise AssertionError(f"multi_product parity mismatch: {mp_max_err} > 1e-5")
@@ -111,6 +142,18 @@ def verify_innovate_interoperability(
         if reloaded.height != bundle["trajectory_row_count"]:
             raise AssertionError(
                 f"Arrow IPC row count mismatch: {reloaded.height} != {bundle['trajectory_row_count']}"
+            )
+        for col in (
+            "telehealth_interval_confidence",
+            "telehealth_lower",
+            "telehealth_upper",
+        ):
+            if col not in reloaded.columns:
+                raise AssertionError(f"Arrow IPC missing required column: {col}")
+        conf_vals = reloaded["telehealth_interval_confidence"].to_list()
+        if any(abs(float(v) - confidence) > 1e-6 for v in conf_vals):
+            raise AssertionError(
+                f"Arrow IPC telehealth_interval_confidence mismatch for {confidence}"
             )
 
     return {

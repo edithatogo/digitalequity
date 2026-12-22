@@ -33,10 +33,16 @@ Pinned sibling reference: `edithatogo/innovate` revision
      broadband substitution control.
    - Generation 4 (`t = 7.92`, Dec 2027): UOMO Direct-to-Device outdoor SMS/voice.
    Returns both active levels and exact analytical signed derivatives
-   (`signed_derivative_not_gross_incidence`).
+   (`signed_derivative_not_gross_incidence`). Active legacy 3G availability in
+   the emergency-calling share applies the Dec 2023 TPG / Oct 2024 Telstra+Optus
+   shutdown schedule (`1.0` before Dec 2023, `0.80` during Dec 2023–Oct 2024,
+   and `0.0` from Oct 2024 onward) without altering the raw Norton–Bass levels.
 2. **`multi_product`:**
    Competitive diffusion ODE coupling terrestrial 4G/5G, fixed wireless/LEO
-   broadband, and outdoor D2D (`p_i, q_i, m_i, alpha_i_j`).
+   broadband, and outdoor D2D (`p_i, q_i, m_i, alpha_i_j`). In UOMO scenarios,
+   it is launch-gated in two phases at Dec 2027: a 2-product pre-launch phase
+   with D2D inactive (`0.0`) and no D2D competitive terms, handing off cleanly
+   to a 3-product post-launch phase at `UOMO_D2D_LAUNCH_YEAR`.
 3. **`complementary_goods`:**
    Coupled diffusion ODE (`k1, k2, c1, c2`) linking indoor-capable broadband
    and household affordability/digital ability across three comparable
@@ -50,6 +56,9 @@ Pinned sibling reference: `edithatogo/innovate` revision
    (`holdout = 0.0`, block `cal_pre_uomo`) determine the conformal quantile
    `ceil((n_cal + 1) * confidence)`; post-Dec 2027 evaluation rows
    (`holdout = 1.0`, block `eval_post_uomo`) never influence interval width.
+  Exported Arrow/JSON interval fields are confidence-neutral
+  (`telehealth_interval_confidence`, `telehealth_lower`, `telehealth_upper`,
+  and summary `split_conformal_confidence` / `split_conformal_half_width`).
 
 ## Polars / Arrow Output & Live Interoperability Verification
 
