@@ -9,12 +9,15 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frontier import quasi_experimental_frontier as qef
+
+from tests import verify_track17_pymars_interop as pymars_interop
 
 EARTH_CONSTRUCTOR_PARAMS = frozenset(
     {
@@ -40,6 +43,15 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         self.assertEqual(res["epistemic_class"], "exploratory_feasibility")
         self.assertEqual(res["verdict"], "candidate_for_design_review")
         self.assertEqual(res["blockers"], [])
+        self.assertEqual(res["tpg_anticipation_start"], "2023-12")
+        self.assertNotIn("2023-12", res["clean_pre_periods"])
+        self.assertIn("2023-12", res["anticipation_window_periods"])
+        self.assertEqual(
+            res["shared_clean_pre_periods"],
+            ["2023-07", "2023-08", "2023-09", "2023-10", "2023-11"],
+        )
+        self.assertEqual(res["shared_post_periods"], ["2024-11", "2024-12"])
+        self.assertTrue(res["checks"]["shared_calendar_support_ok"])
         self.assertEqual(res["unsuppressed_sa3s"], 23)
         self.assertEqual(res["any_observed_sa3s"], 24)
         self.assertEqual(res["value_status_counts"]["suppressed"], 1)
@@ -86,6 +98,62 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         self.assertEqual(split_res["verdict"], "insufficient_support")
         self.assertEqual(split_res["unsuppressed_sa3s"], 0)
         self.assertFalse(split_res["checks"]["independent_clusters_ok"])
+
+    def test_3g_shutdown_excludes_december_2023_and_requires_shared_calendar(
+        self,
+    ) -> None:
+        # Only Oct–Dec 2023 pre-periods: Dec 2023 overlaps TPG's 15 Dec 2023 start,
+        # leaving only 2 clean pre-periods (< 3).
+        dec_rows = []
+        for i in range(24):
+            sa3 = f"{30300 + i}"
+            exp = 0.8 if i < 12 else 0.2
+            for p in ("2023-10", "2023-11", "2023-12", "2024-11", "2024-12"):
+                dec_rows.append(
+                    {
+                        "sa3_code": sa3,
+                        "period": p,
+                        "exposure_intensity": exp,
+                        "outcome_value": 10.0 + exp,
+                        "value_status": "observed",
+                    }
+                )
+        dec_res = qef.assess_3g_shutdown_feasibility(dec_rows)
+        self.assertEqual(dec_res["clean_pre_periods"], ["2023-10", "2023-11"])
+        self.assertEqual(dec_res["anticipation_window_periods"], ["2023-12"])
+        self.assertFalse(dec_res["checks"]["clean_pre_periods_ok"])
+        self.assertEqual(dec_res["verdict"], "insufficient_support")
+
+        # Disjoint calendar periods between high- and low-exposure SA3s:
+        # every cluster meets per-cluster pre/post counts, yet zero shared periods exist.
+        disjoint_rows = []
+        for i in range(24):
+            sa3 = f"{30400 + i}"
+            is_high = i < 12
+            exp = 0.8 if is_high else 0.2
+            periods = (
+                ("2023-06", "2023-07", "2023-08", "2024-11", "2024-12")
+                if is_high
+                else ("2023-09", "2023-10", "2023-11", "2025-01", "2025-02")
+            )
+            for p in periods:
+                disjoint_rows.append(
+                    {
+                        "sa3_code": sa3,
+                        "period": p,
+                        "exposure_intensity": exp,
+                        "outcome_value": 10.0 + exp,
+                        "value_status": "observed",
+                    }
+                )
+        disjoint_res = qef.assess_3g_shutdown_feasibility(disjoint_rows)
+        self.assertEqual(disjoint_res["unsuppressed_sa3s"], 24)
+        self.assertEqual(disjoint_res["shared_clean_pre_periods"], [])
+        self.assertEqual(disjoint_res["shared_post_periods"], [])
+        self.assertFalse(disjoint_res["checks"]["shared_calendar_support_ok"])
+        self.assertFalse(disjoint_res["checks"]["clean_pre_periods_ok"])
+        self.assertFalse(disjoint_res["checks"]["post_periods_ok"])
+        self.assertEqual(disjoint_res["verdict"], "insufficient_support")
 
     def test_3g_shutdown_classifies_financial_year_full_intervals(self) -> None:
         fy_periods = [
@@ -190,6 +258,14 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
             method="relative_magnitudes",
         )
         self.assertEqual(rm["epistemic_class"], "partial_id_bound")
+        self.assertEqual(
+            rm["inference_mode"], "conservative_bonferroni_simultaneous_bound"
+        )
+        self.assertTrue(rm["se_pre_assumed_equal_to_se_post"])
+        self.assertAlmostEqual(rm["se_pre_used"], 0.15, places=6)
+        self.assertGreater(
+            rm["max_abs_pre_first_diff_upper"], rm["max_abs_pre_first_diff"]
+        )
         self.assertEqual([r["m"] for r in rm["grid"]], [0.0, 0.5, 1.0, 2.0])
         self.assertEqual(rm["max_m_summary"]["m"], 2.0)
         self.assertAlmostEqual(rm["max_abs_pre_first_diff"], 0.3, places=6)
@@ -197,6 +273,44 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         self.assertAlmostEqual(rm["breakdown_m_identified_set"], 3.0, places=5)
         widths = [r["identified_set_ub"] - r["identified_set_lb"] for r in rm["grid"]]
         self.assertEqual(widths, sorted(widths))
+        ci_widths = [r["ci_ub"] - r["ci_lb"] for r in rm["grid"]]
+        self.assertEqual(ci_widths, sorted(ci_widths))
+
+        # Noisy zero pre-trend estimates with nonzero se_pre must still widen
+        # relative_magnitudes robust CIs and prevent spurious exclusion of zero.
+        noisy_zero_rm = qef.compute_honest_did_bounds(
+            pre_estimates=[0.0, 0.0, 0.0],
+            post_estimate=0.6,
+            se_post=0.1,
+            se_pre=0.25,
+            m_grid=(0.0, 0.5, 1.0),
+            method="relative_magnitudes",
+        )
+        self.assertEqual(noisy_zero_rm["max_abs_pre_first_diff"], 0.0)
+        self.assertGreater(noisy_zero_rm["max_abs_pre_first_diff_upper"], 0.0)
+        self.assertGreater(noisy_zero_rm["ci_bias_scale"], 0.0)
+        self.assertTrue(noisy_zero_rm["grid"][0]["excludes_zero_ci"])
+        self.assertFalse(noisy_zero_rm["grid"][2]["excludes_zero_ci"])
+        self.assertIsNotNone(noisy_zero_rm["breakdown_m_robust_ci"])
+        self.assertLess(noisy_zero_rm["breakdown_m_robust_ci"], 1.0)
+
+        # Explicit se_pre=0.0 yields conditional known-pre-trend bounds strictly
+        # narrower at m > 0 than positive se_pre.
+        known_pre_rm = qef.compute_honest_did_bounds(
+            pre_estimates=[-0.2, 0.1, -0.05],
+            post_estimate=0.9,
+            se_post=0.15,
+            se_pre=0.0,
+            m_grid=(0.0, 1.0),
+            method="relative_magnitudes",
+        )
+        self.assertEqual(
+            known_pre_rm["inference_mode"], "conditional_known_pre_trend_bound"
+        )
+        self.assertLess(
+            known_pre_rm["grid"][1]["ci_ub"] - known_pre_rm["grid"][1]["ci_lb"],
+            rm["grid"][2]["ci_ub"] - rm["grid"][2]["ci_lb"],
+        )
 
         # Delta^SD: pure linear differential pre-trend with zero true effect.
         # pre_path = [-1.0, -0.5, 0.0] => slope = +0.5 => h=1 linear bias = +0.5.
@@ -341,27 +455,22 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         inter_preds = qef.predict_mars_model_spec(inter_spec, sample_rows)
         self.assertEqual(len(inter_preds), len(sample_rows))
 
-        # If sibling edithatogo/mars pymars is available, verify direct hydration parity.
-        try:
-            import numpy as np
-            from pymars._model_spec import spec_to_model, validate_model_spec
-            from pymars.earth import Earth
-        except ImportError:
-            pass
-        else:
-            fnames = loaded["feature_schema"]["feature_names"]
-            x_mat = np.asarray(
-                [[row[f] for f in fnames] for row in sample_rows], dtype=float
-            )
-            for candidate_spec, expected_preds in (
-                (loaded, preds_a),
-                (inter_spec, inter_preds),
+    def test_pymars_interop_driver_fails_when_dependencies_missing(self) -> None:
+        # Missing pymars/numpy must remain an explicit failure (AGENTS.md),
+        # never a silently passing check.
+        with mock.patch.dict(
+            sys.modules,
+            {
+                "pymars": None,
+                "pymars._model_spec": None,
+                "pymars.earth": None,
+            },
+        ):
+            with self.assertRaisesRegex(
+                RuntimeError, "requires both 'numpy' and 'pymars'"
             ):
-                validate_model_spec(candidate_spec)
-                earth_model = spec_to_model(candidate_spec, Earth)
-                pymars_preds = earth_model.predict(x_mat).tolist()
-                for got, expected in zip(expected_preds, pymars_preds, strict=True):
-                    self.assertAlmostEqual(got, expected, places=9)
+                pymars_interop.verify_pymars_interoperability()
+            self.assertEqual(pymars_interop.main(), 1)
 
     def test_offline_cli_synthetic_labels_and_symlink_refusal(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

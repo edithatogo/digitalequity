@@ -5,23 +5,29 @@ No empirical causal effect, QALY, or ICER is produced or authorised.
 
 ## Event Timeline & Anticipation Window
 
-- **January 2024 (`2024-01`):** TPG Telecom 3G shutdown begins staggered
-  national exposure changes.
-- **January–October 2024:** Anticipation and device-upgrade window; do not
-  treat these months as clean pre-periods.
+- **15 December 2023 (`2023-12`):** TPG/Vodafone gradual 3G closure begins
+  staggered national exposure changes (per AMTA closure fact sheet).
+- **December 2023–October 2024:** Anticipation, gradual closure, and
+  device-upgrade exclusion window; do not treat these months (or financial
+  years `2023-24` and `2024-25` overlapping them) as clean pre- or post-periods.
 - **October 2024 (`2024-10`):** Telstra and Optus 3G shutdown anchor month.
 
 ## Panel Support Requirements (`~340` Australian SA3s)
 
-- **Independent clusters:** `>= 20` unsuppressed SA3s (`>= 5` high-exposure
-  and `>= 5` low-exposure).
-- **Period depth:** `>= 3` clean pre-periods strictly before `2024-01` and
-  `>= 2` post-periods strictly after `2024-10`.
+- **Independent clusters:** `>= 20` longitudinally supported unsuppressed SA3s
+  (`>= 5` high-exposure and `>= 5` low-exposure).
+- **Shared contemporaneous period depth:** `>= 3` shared clean pre-periods
+  wholly before `2023-12` and `>= 2` shared post-periods wholly after `2024-10`,
+  each with contemporaneous observed support in both exposure strata.
 - **Suppression handling:** Retain `suppressed`, `missing`, and
   `not_applicable` states as `null`; never coerce unavailable cells to zero.
 - **CARE Principles:** Any `ILOC` or `IARE` stratum triggers a structural
   public-promotion hold requiring explicit non-empty `receipt_id` and
   `signed_by` fields in a signed governance receipt.
+- **Explicit `pymars` interoperability verification:** Run
+  `tests/verify_track17_pymars_interop.py` inside an environment with pinned
+  `numpy` and `edithatogo/mars` (`pymars`); missing dependencies fail
+  explicitly rather than passing silently.
 
 ## Identification Risks & Scope Limits
 

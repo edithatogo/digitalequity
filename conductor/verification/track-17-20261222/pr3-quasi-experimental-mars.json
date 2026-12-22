@@ -15,9 +15,10 @@
     "standalone_mchs_dependency": null
   },
   "code_sha256": {
-    "frontier/quasi_experimental_frontier.py": "02be0626e4f101436c25961ebad43bee38f7ba7ca4390a813e35e5fa9126701e",
-    "tests/test_track17_quasi_experimental.py": "f41b114cfd9e762c7ad6604360a4d488bca830c6541d14b78a2b21bc3bfe11f4",
-    "docs/track-17-3g-shutdown-feasibility.md": "769b36fb6540bf70bc9489170c1c0882791062d895d7206cd77674e0823571a3"
+    "frontier/quasi_experimental_frontier.py": "c9792c1c97fe347e03d119bfea9e376911471b6ec94f5d6da3f58e0d6b1e4156",
+    "tests/test_track17_quasi_experimental.py": "3ac6dabcf2239ce1cc096c1e3c1b9cf09dba54d3cde17b7b8b5d84c5d3802ba4",
+    "tests/verify_track17_pymars_interop.py": "5f660aa74a8aeafc8c1f199804b07137f10e59da4afc15982b1cfc140620d3ba",
+    "docs/track-17-3g-shutdown-feasibility.md": "f0c72acc68711ed78c9326527ade01aa6912d34ac7cf8e9c4a64ea2b12862211"
   },
   "components_verified": [
     "oct_2024_3g_shutdown_sa3_feasibility",
@@ -50,8 +51,10 @@
     "care_governance_receipt_required_for_first_nations_promotion": true
   },
   "checks": {
-    "unittest_cases_passed": 9,
+    "unittest_cases_passed": 11,
+    "pymars_interop_driver": "tests/verify_track17_pymars_interop.py",
     "pymars_sibling_hydration_verified": true,
+    "pymars_missing_dependency_fails_explicitly": true,
     "ruff_check": "pass",
     "ruff_format": "pass"
   },

@@ -3,12 +3,14 @@
 
 Pure Python standard-library implementation providing:
 1. ``assess_3g_shutdown_feasibility``: National Australian SA3 panel
-   feasibility checker for the October 2024 3G shutdown (with the January 2024
-   TPG shutdown anticipation window, suppression preservation, and CARE
-   ILOC/IARE governance holds).
+   feasibility checker for the October 2024 3G shutdown (with the 15 December
+   2023 TPG/Vodafone gradual closure start exclusion window, shared
+   contemporaneous calendar support across exposure groups, suppression
+   preservation, and CARE ILOC/IARE governance holds).
 2. ``compute_honest_did_bounds``: HonestDiD-style sensitivity bounds under
-   ``relative_magnitudes`` and ``smoothness`` restrictions, returning robust
-   confidence intervals and exact breakdown ``M*``.
+   ``relative_magnitudes`` and ``smoothness`` restrictions, propagating
+   pre-trend estimation uncertainty conservatively under arbitrary covariance
+   and returning robust confidence intervals and exact breakdown ``M*``.
 3. ``compute_manski_bounds``: Worst-case Manski ATE bounds incorporating
    missingness/suppression shares plus optional MTR and MTS tightening.
 4. ``scope_reversible_did_extension``: Design contract scoping reversible and
@@ -45,7 +47,7 @@ MODEL_SPEC_VERSION = "1.0"
 MARS_PINNED_REVISION = "dfc8a8c0139c00a55296e2994e97d1b1a029b202"
 COUNTRY_CODE = "AU"
 
-TPG_3G_SHUTDOWN_MONTH = "2024-01"
+TPG_3G_SHUTDOWN_MONTH = "2023-12"
 SHUTDOWN_3G_ANCHOR_MONTH = "2024-10"
 
 CARE_GEOGRAPHY_TYPES = frozenset({"ILOC", "IARE"})
@@ -150,7 +152,7 @@ def _classify_period(
     tpg_ym: tuple[int, int],
     anchor_ym: tuple[int, int],
 ) -> str:
-    """Classify a period interval against the Jan–Oct 2024 3G shutdown window."""
+    """Classify a period interval against the Dec 2023–Oct 2024 3G shutdown window."""
     p_start, p_end = _parse_period_interval(period)
     if p_end < tpg_ym:
         return "clean_pre"
@@ -282,12 +284,33 @@ def assess_3g_shutdown_feasibility(
     anticipation_periods = sorted(anticipation_periods_set)
     post_periods = sorted(observed_post_periods)
 
+    shared_clean_pre_periods = sorted(
+        p
+        for p in clean_pre_periods
+        if sum(1 for s in high_exp_sa3s if p in sa3_observed_pre.get(s, ()))
+        >= min_treated
+        and sum(1 for s in low_exp_sa3s if p in sa3_observed_pre.get(s, ()))
+        >= min_control
+    )
+    shared_post_periods = sorted(
+        p
+        for p in post_periods
+        if sum(1 for s in high_exp_sa3s if p in sa3_observed_post.get(s, ()))
+        >= min_treated
+        and sum(1 for s in low_exp_sa3s if p in sa3_observed_post.get(s, ()))
+        >= min_control
+    )
+
     checks = {
         "independent_clusters_ok": len(qualifying_sa3s) >= min_clusters,
         "high_exposure_support_ok": len(high_exp_sa3s) >= min_treated,
         "low_exposure_support_ok": len(low_exp_sa3s) >= min_control,
-        "clean_pre_periods_ok": len(clean_pre_periods) >= min_pre_periods,
-        "post_periods_ok": len(post_periods) >= min_post_periods,
+        "clean_pre_periods_ok": len(shared_clean_pre_periods) >= min_pre_periods,
+        "post_periods_ok": len(shared_post_periods) >= min_post_periods,
+        "shared_calendar_support_ok": (
+            len(shared_clean_pre_periods) >= min_pre_periods
+            and len(shared_post_periods) >= min_post_periods
+        ),
         "exposure_variation_ok": exposure_spread > 0.0,
     }
     blockers: list[str] = []
@@ -308,13 +331,15 @@ def assess_3g_shutdown_feasibility(
         )
     if not checks["clean_pre_periods_ok"]:
         blockers.append(
-            f"only {len(clean_pre_periods)} observed clean pre-periods wholly before "
-            f"{TPG_3G_SHUTDOWN_MONTH} (< {min_pre_periods})"
+            f"only {len(shared_clean_pre_periods)} shared clean pre-periods wholly before "
+            f"{TPG_3G_SHUTDOWN_MONTH} with contemporaneous high/low-exposure support "
+            f"(< {min_pre_periods})"
         )
     if not checks["post_periods_ok"]:
         blockers.append(
-            f"only {len(post_periods)} observed post-periods wholly after "
-            f"{SHUTDOWN_3G_ANCHOR_MONTH} (< {min_post_periods})"
+            f"only {len(shared_post_periods)} shared post-periods wholly after "
+            f"{SHUTDOWN_3G_ANCHOR_MONTH} with contemporaneous high/low-exposure support "
+            f"(< {min_post_periods})"
         )
     if not checks["exposure_variation_ok"]:
         blockers.append("exposure_intensity has zero variation across qualifying SA3s")
@@ -337,8 +362,10 @@ def assess_3g_shutdown_feasibility(
         "low_exposure_sa3s": len(low_exp_sa3s),
         "exposure_spread": exposure_spread,
         "clean_pre_periods": clean_pre_periods,
+        "shared_clean_pre_periods": shared_clean_pre_periods,
         "anticipation_window_periods": anticipation_periods,
         "post_periods": post_periods,
+        "shared_post_periods": shared_post_periods,
         "value_status_counts": status_counts,
         "suppressed_coerced_to_zero": False,
         "checks": checks,
@@ -347,7 +374,7 @@ def assess_3g_shutdown_feasibility(
         if not blockers
         else "insufficient_support",
         "caveats": [
-            "Carrier-staggered closures (Jan 2024 TPG, Oct 2024 Telstra/Optus) create anticipation risk.",
+            "Carrier-staggered closures (15 Dec 2023 TPG/Vodafone start, Oct 2024 Telstra/Optus) create anticipation risk.",
             "SA3 boundaries do not enclose radio footprints or patient travel (SUTVA/spillover risk).",
             "Aggregate SA3 outcomes do not identify individual handset/device 3G dependency.",
             "Feasibility check is not causal identification; TRACK-11 remains not_estimable.",
@@ -380,7 +407,15 @@ def compute_honest_did_bounds(
 
     - ``relative_magnitudes`` (Delta^RM): bounds post-treatment first-difference
       trend violations by ``M * max_{s<0} |delta_{s+1} - delta_s|`` per period,
-      giving ``|delta_h| <= h * M * max_abs_pre_first_diff``.
+      giving plug-in identified-set half-width ``h * M * max_abs_pre_first_diff``.
+      Robust CIs propagate pre-trend estimation uncertainty (using ``se_pre``,
+      or conservatively assuming ``se_pre = se_post`` when omitted) via a
+      Bonferroni simultaneous bound under arbitrary covariance: splitting
+      ``alpha / 2`` for the post-estimate and ``alpha / (2 * K)`` across the
+      ``K`` pre-period first differences (with worst-case Cauchy-Schwarz
+      difference SE ``2 * se_pre`` for adjacent pre-periods and ``se_pre``
+      against the omitted reference ``0``). Setting ``se_pre = 0.0`` recovers
+      conditional known-pre-trend intervals.
     - ``smoothness`` (Delta^SD, Rambachan & Roth 2023): bounds second
       differences ``|(delta_{t+1} - delta_t) - (delta_t - delta_{t-1})| <= M``.
       At ``M = 0`` this extrapolates the terminal pre-treatment slope
@@ -415,7 +450,8 @@ def compute_honest_did_bounds(
     ms = sorted({_finite_float(m, "m_grid item") for m in m_grid})
     require(ms[0] >= 0.0, "all m_grid values must be >= 0")
 
-    z = statistics.NormalDist().inv_cdf(1.0 - a / 2.0)
+    norm = statistics.NormalDist()
+    z = norm.inv_cdf(1.0 - a / 2.0)
     max_abs_pre = max(abs(v) for v in pre_vals)
     pre_path = [*pre_vals, 0.0]
     pre_first_diffs = [pre_path[i + 1] - pre_path[i] for i in range(len(pre_path) - 1)]
@@ -427,25 +463,47 @@ def compute_honest_did_bounds(
     max_abs_pre_second_diff = max((abs(d2) for d2 in pre_second_diffs), default=0.0)
     terminal_pre_slope = pre_first_diffs[-1]
 
+    if se_pre_val is None:
+        se_pre_used = se
+        se_pre_assumed = True
+    else:
+        se_pre_used = se_pre_val
+        se_pre_assumed = False
+
     if method == "relative_magnitudes":
         linear_extrapolated_bias = 0.0
         center = post_val
         bias_scale = float(h) * max_abs_pre_first_diff
-        se_pre_used: float | None = None
-        se_pre_assumed = False
         se_effective = se
-        inference_mode = "union_bound_post_se"
+        if se_pre_used > 0.0:
+            k_diffs = len(pre_first_diffs)
+            z_post_sim = norm.inv_cdf(1.0 - a / 4.0)
+            z_pre_bonf = norm.inv_cdf(1.0 - a / (4.0 * k_diffs))
+            diff_ses = [
+                se_pre_used if idx == k_diffs - 1 else 2.0 * se_pre_used
+                for idx in range(k_diffs)
+            ]
+            max_abs_pre_first_diff_upper = max(
+                abs(d) + z_pre_bonf * d_se
+                for d, d_se in zip(pre_first_diffs, diff_ses, strict=True)
+            )
+            ci_bias_scale = float(h) * max_abs_pre_first_diff_upper
+            inference_mode = "conservative_bonferroni_simultaneous_bound"
+        else:
+            z_post_sim = z
+            z_pre_bonf = 0.0
+            max_abs_pre_first_diff_upper = max_abs_pre_first_diff
+            ci_bias_scale = bias_scale
+            inference_mode = "conditional_known_pre_trend_bound"
     else:
         linear_extrapolated_bias = float(h) * terminal_pre_slope
         center = post_val - linear_extrapolated_bias
         bias_scale = 0.5 * h * (h + 1)
-        if se_pre_val is None:
-            se_pre_used = se
-            se_pre_assumed = True
-        else:
-            se_pre_used = se_pre_val
-            se_pre_assumed = False
         se_effective = se + h * se_pre_used
+        z_post_sim = z
+        z_pre_bonf = 0.0
+        max_abs_pre_first_diff_upper = max_abs_pre_first_diff
+        ci_bias_scale = bias_scale
         inference_mode = "conservative_cauchy_schwarz_union_bound"
 
     rows: list[dict[str, Any]] = []
@@ -453,8 +511,19 @@ def compute_honest_did_bounds(
         max_bias = m * bias_scale
         lb = center - max_bias
         ub = center + max_bias
-        ci_lb = lb - z * se_effective
-        ci_ub = ub + z * se_effective
+        if method == "relative_magnitudes" and se_pre_used > 0.0:
+            if m == 0.0:
+                max_bias_ci = 0.0
+                ci_lb = center - z * se_effective
+                ci_ub = center + z * se_effective
+            else:
+                max_bias_ci = m * ci_bias_scale
+                ci_lb = center - max_bias_ci - z_post_sim * se_effective
+                ci_ub = center + max_bias_ci + z_post_sim * se_effective
+        else:
+            max_bias_ci = max_bias
+            ci_lb = lb - z * se_effective
+            ci_ub = ub + z * se_effective
         pre_compatible = (
             True
             if method == "relative_magnitudes"
@@ -464,6 +533,7 @@ def compute_honest_did_bounds(
             {
                 "m": round(m, 6),
                 "max_bias": round(max_bias, 6),
+                "max_bias_ci": round(max_bias_ci, 6),
                 "identified_set_lb": round(lb, 6),
                 "identified_set_ub": round(ub, 6),
                 "ci_lb": round(ci_lb, 6),
@@ -476,11 +546,14 @@ def compute_honest_did_bounds(
 
     if bias_scale == 0.0:
         breakdown_m_id = None if center != 0.0 else 0.0
-        breakdown_m_ci = None if abs(center) > z * se_effective else 0.0
     else:
         breakdown_m_id = round(abs(center) / bias_scale, 6)
+
+    if ci_bias_scale == 0.0:
+        breakdown_m_ci = None if abs(center) > z_post_sim * se_effective else 0.0
+    else:
         breakdown_m_ci = round(
-            max(0.0, (abs(center) - z * se_effective) / bias_scale), 6
+            max(0.0, (abs(center) - z_post_sim * se_effective) / ci_bias_scale), 6
         )
 
     max_row = max(rows, key=lambda r: r["m"])
@@ -495,15 +568,19 @@ def compute_honest_did_bounds(
         "linear_extrapolated_bias": round(linear_extrapolated_bias, 6),
         "terminal_pre_slope": round(terminal_pre_slope, 6),
         "se_post": round(se, 6),
-        "se_pre_used": round(se_pre_used, 6) if se_pre_used is not None else None,
+        "se_pre_used": round(se_pre_used, 6),
         "se_pre_assumed_equal_to_se_post": se_pre_assumed,
         "se_effective": round(se_effective, 6),
         "alpha": a,
         "z_critical": round(z, 6),
+        "z_post_simultaneous": round(z_post_sim, 6),
+        "z_pre_bonferroni": round(z_pre_bonf, 6),
         "post_horizon": h,
         "bias_scale": round(bias_scale, 6),
+        "ci_bias_scale": round(ci_bias_scale, 6),
         "max_abs_pre_estimate": round(max_abs_pre, 6),
         "max_abs_pre_first_diff": round(max_abs_pre_first_diff, 6),
+        "max_abs_pre_first_diff_upper": round(max_abs_pre_first_diff_upper, 6),
         "max_abs_pre_second_diff": round(max_abs_pre_second_diff, 6),
         "breakdown_m_identified_set": breakdown_m_id,
         "breakdown_m_robust_ci": breakdown_m_ci,
