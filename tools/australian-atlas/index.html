@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Australian Digital Health Equity Atlas | Offline Viewer</title>
+  <style>
+    * { box-sizing:border-box }
+    body { margin:0; background:#f2f6f5; color:#183036; font:17px/1.55 system-ui,sans-serif }
+    main { max-width:900px; margin:0 auto; padding:32px 20px }
+    header { border-top:5px solid #005c50; padding-top:14px; font-size:.82rem; letter-spacing:.11em; font-weight:700; color:#005450 }
+    h1 { font-size:clamp(1.9rem,4.5vw,2.6rem); line-height:1.1; margin:.5em 0 .35em }
+    h2 { font-size:1.22rem; margin:0 0 12px }
+    a { color:#005450; text-underline-offset:3px }
+    section { margin:24px 0; background:#ffffff; padding:22px; border-radius:10px; border:1px solid #c8d6d3 }
+    .controls { display:flex; flex-wrap:wrap; gap:14px; margin-bottom:16px }
+    label { font-weight:600; color:#183036 }
+    select, input { font-size:1rem; padding:7px 10px; border:1px solid #2d4a50; border-radius:6px; background:#ffffff; color:#183036 }
+    input::file-selector-button { border:none; background:#005c50; color:#ffffff; padding:9px 15px; border-radius:6px; font-weight:600; margin-right:10px; cursor:pointer }
+    .badge-pass { display:inline-block; background:#d1fae5; color:#064e3b; padding:3px 9px; border-radius:5px; font-weight:700; font-size:.85rem }
+    .badge-hold { display:inline-block; background:#fef3c7; color:#7c2d12; padding:3px 9px; border-radius:5px; font-weight:700; font-size:.85rem }
+    #atlas-svg { overflow-x:auto; margin:12px 0 }
+    pre { white-space:pre-wrap; overflow-wrap:anywhere; font-size:13.5px; background:#f2f6f5; color:#183036; padding:12px; border-radius:6px; border:1px solid #c8d6d3 }
+    p { margin:10px 0 14px }
+    footer, .muted { font-size:.93rem; color:#2d4a50 }
+    :focus-visible { outline:3px solid #b54b02; outline-offset:4px }
+  </style>
+  <script defer src="./atlas.js"></script>
+  <script defer src="./page.js"></script>
+</head>
+<body><main>
+  <header>DIGITAL EQUITY &nbsp; / &nbsp; AUSTRALIA-ONLY &nbsp; / &nbsp; ZERO-SERVER OFFLINE ATLAS</header>
+  <h1>Australian Digital Health Equity Atlas</h1>
+  <p>Inspect local SA3 equity bundles and PMTiles v3 archives directly in your browser with zero backend server and zero network requests (<code>connect-src 'none'</code>). Suppressed, unknown, and low-support SA3 cells are hatched and never coerced to zero.</p>
+  <p><span class="badge-hold">TRACK-11 Empirical Holds Active</span> <span class="badge-pass">Platinum Conceptual Boundary Only (3-tier Rust Medallion)</span></p>
+
+  <section aria-labelledby="atlas-heading">
+    <h2 id="atlas-heading">Interactive SA3 Epistemic View</h2>
+    <div class="controls">
+      <div>
+        <label for="state-filter">State / Territory:</label>
+        <select id="state-filter">
+          <option value="ALL">All Australia</option>
+          <option value="NSW">NSW</option>
+          <option value="VIC">VIC</option>
+          <option value="QLD">QLD</option>
+          <option value="SA">SA</option>
+          <option value="WA">WA</option>
+          <option value="TAS">TAS</option>
+          <option value="NT">NT</option>
+          <option value="ACT">ACT</option>
+        </select>
+      </div>
+      <div>
+        <label for="licence-filter">Licence Partition:</label>
+        <select id="licence-filter">
+          <option value="ALL">All (separated by exact licence)</option>
+          <option value="CC BY 4.0">CC BY 4.0</option>
+          <option value="CC BY 2.5 AU">CC BY 2.5 AU</option>
+          <option value="ACMA RRL bespoke licence">ACMA RRL bespoke licence</option>
+          <option value="CC BY-NC-SA 3.0 AU">CC BY-NC-SA 3.0 AU</option>
+          <option value="CC BY-NC-SA 4.0">CC BY-NC-SA 4.0</option>
+        </select>
+      </div>
+    </div>
+    <div id="atlas-svg" aria-live="polite"></div>
+    <p class="muted">Default view shows a clearly labelled synthetic demonstration dataset (not empirical Australian records). Optional local PMTiles + DuckDB-Wasm bundles load strictly from disk via the controls below.</p>
+  </section>
+
+  <section aria-labelledby="bundle-heading">
+    <h2 id="bundle-heading"><label for="bundle-file">Inspect a local SA3 Atlas JSON bundle</label></h2>
+    <p>Calculates SHA-256 locally, preserves exact source-specific licence variants (<code>CC BY 4.0</code>, <code>CC BY 2.5 AU</code>, <code>ACMA RRL bespoke licence</code>, <code>CC BY-NC-SA 3.0 AU</code>, <code>CC BY-NC-SA 4.0</code>), refuses <code>causal_estimate</code> or zero-coerced/conflicting suppression, and evaluates the four-gate conceptual Platinum checklist.</p>
+    <input type="file" id="bundle-file" accept=".json,application/json">
+    <div aria-live="polite">
+      <p id="bundle-status" class="muted">Showing built-in synthetic AU demonstration bundle.</p>
+      <pre id="checklist-output"></pre>
+    </div>
+  </section>
+
+  <section aria-labelledby="pmtiles-heading">
+    <h2 id="pmtiles-heading"><label for="pmtiles-file">Inspect a local PMTiles v3 archive header</label></h2>
+    <p>Reads only the first 127 header bytes locally to verify PMTiles v3 magic bytes, zoom bounds, tile encoding, and Australia-only bounding-box containment.</p>
+    <input type="file" id="pmtiles-file" accept=".pmtiles">
+    <div aria-live="polite">
+      <p id="pmtiles-status" class="muted">Choose a local PMTiles v3 archive to inspect its header.</p>
+      <pre id="pmtiles-output"></pre>
+    </div>
+  </section>
+
+  <footer>
+    <p><strong>Licence separation:</strong> Exact admitted source licences from <code>conductor/sources.json</code> are preserved per record and never merged under a blanket header: ABS &amp; AIHW public releases (<strong>CC BY 4.0</strong>, with resource-specific <strong>CC BY 3.0</strong> notices retained where recorded), ACCC site inventory catalogue (<strong>CC BY 2.5 AU</strong>), ACMA RRL technical registers (<strong>ACMA RRL bespoke licence</strong>), PHIDU Social Health Atlas (<strong>CC BY-NC-SA 3.0 AU</strong>), and ADII (<strong>CC BY-NC-SA 4.0</strong>). First Nations <code>ILOC</code>/<code>IARE</code> strata carry a structural CARE governance hold requiring signed custodian receipts before public promotion. Zero external requests; <code>emails_sent = 0</code>.</p>
+  </footer>
+</main></body>
+</html>
