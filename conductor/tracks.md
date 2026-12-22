@@ -92,6 +92,36 @@ estimate effects only when its evidence gates pass.
   [medallion catalogue](../docs/medallion.md), using existing source and native
   run contracts. PR-5 remains open with its original operating requirements.
 
+## Planned public-data frontier — Australia-first (22 December 2026)
+
+Sequenced in [roadmap.md](./roadmap.md). Active scope is **Australia only**
+and **public/open data only** (zero external outreach). Standalone `mchs` NWAU
+is deprecated in favour of `dapane`. CARE principles are enforced structurally
+in open contracts while external First Nations outreach is deferred to the
+roadmap. **Platinum** remains a conceptual promotion boundary above Gold (no
+fourth Rust tier in `src/medallion.rs` yet).
+
+- [ ] **TRACK-16 — Public Australian telemetry, broadband and health outcomes** —
+  [index](./tracks/track_16_public_telemetry_and_outcomes_20261222/index.md).
+  IODA, Cloudflare Radar, NASA Black Marble VIIRS, BoM, ACCC MBA, NBN SIP,
+  ACMA UOMO, ABS barriers, AIHW SA3 mental health, MBS video-vs-phone, ABDS,
+  and Closing the Gap Target 17 (CARE structural safeguards; zero outreach).
+- [ ] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental frontier** —
+  [index](./tracks/track_17_dapane_voiage_decision_analytics_20261222/index.md).
+  Replaces fictional `tools/economic_support.py` with `dapane` (absorbing
+  deprecated standalone `mchs` NWAU), executes `TRACK-11-PR-2a`, wires
+  `voiage` (EVPI/EVPPI/ENBS, VOP, VOH, DCEA), and scopes Oct 2024 3G shutdown,
+  HonestDiD/partial-ID, and `mars` digital-cliff discovery.
+- [ ] **TRACK-18 — Epistemic visualisations and offline Australian atlas** —
+  [index](./tracks/track_18_visualisation_and_atlas_20261222/index.md).
+  Five provenance-stamped static figures and a zero-server offline PMTiles /
+  DuckDB-Wasm Atlas with the four-gate Platinum readiness checklist.
+- [ ] **TRACK-19 — Ecosystem simulation and UOMO policy frontier** —
+  [index](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/index.md).
+  `innovate` (UOMO Paradox), `paignia` + `UOGTO` (credal Nash / correlated
+  equilibrium), and `kairos` + `populate` (Cyclone Jasper twin streaming into
+  `dapane` and `voiage`).
+
 ## Verified continuation results
 
 The [19 December review](./verification/continuation-20261219/review.md)

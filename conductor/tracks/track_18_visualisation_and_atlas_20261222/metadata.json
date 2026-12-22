@@ -1,0 +1,42 @@
+{
+  "track_id": "track_18_visualisation_and_atlas_20261222",
+  "display_id": "TRACK-18",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "description": "Provenance-stamped offline static figures (VSUP choropleths, Lorenz curves, Blocker-Bounty EVPPI, DCEA plane, RSRP ridgelines) and zero-server offline Australian Atlas",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-10",
+    "TRACK-16",
+    "TRACK-17"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "TRACK-14: publication-ready reproducible outputs"
+  ],
+  "planned_pr_count": 2,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred",
+    "platinum_layer_policy": "conceptual_boundary_only_no_fourth_rust_tier_yet"
+  },
+  "acceptance_criteria": [
+    "Every rendered figure embeds source/code hashes, epistemic class badge, suppression legend, and licence notice.",
+    "Suppressed, unknown, and low-support areas are visually hatched/desaturated and never plotted as zero.",
+    "Interactive Atlas runs offline with zero backend server (PMTiles + DuckDB-Wasm or static HTML extending tools/mobile-audit/).",
+    "No fourth Platinum storage tier is added to src/medallion.rs in this track."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": [
+    "TRACK-18-PR-1: Five provenance-stamped offline static figures (VSUP bivariate SA3 choropleth, national Lorenz/concentration curves, voiage Blocker-Bounty EVPPI waterfall, DCEA Equity-Efficiency Impact Plane, outdoor-to-indoor RSRP shift ridgelines).",
+    "TRACK-18-PR-2: Zero-server offline interactive Australian Digital Health Equity Atlas (PMTiles + DuckDB-Wasm / static HTML extending tools/mobile-audit/) with four-gate Platinum readiness checklist."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "track_id": "track_19_ecosystem_simulation_and_policy_frontier_20261222",
+  "display_id": "TRACK-19",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "description": "Integrate innovate (UOMO Paradox substitution/complementarity), paignia+UOGTO (credal Nash co-investment and cost-shifting games), and kairos+populate (FNQ Cyclone Jasper twin feeding dapane and voiage)",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-16",
+    "TRACK-17"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "T04: coupled disaster-continuity cascade simulation",
+    "T05: household-level indoor/affordability care-seeking bridge"
+  ],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "All simulation, diffusion, and game-theory outputs are tagged modelled_scenario with deterministic seeds and manifest replay.",
+    "Credal Nash payoff hull bounds represent commercially confidential carrier economics as intervals rather than invented point estimates.",
+    "kairos simulation event logs stream resource use directly into dapane (no standalone mchs) and scenario tables into voiage.",
+    "Non-Australian applications (including Aotearoa NZ trans-Tasman expansion) remain deferred to conductor/roadmap.md."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": [
+    "TRACK-19-PR-1: innovate technology substitution & complementarity scenarios (3G -> 4G/5G -> NBN/LEO -> Dec 2027 UOMO Direct-to-Device) anchoring the Australian UOMO Paradox study.",
+    "TRACK-19-PR-2: paignia (+ UOGTO) strategic models of MBSP/UOMO co-investment and Commonwealth-State cost-shifting with credal Nash payoff hull bounds and Clarabel correlated equilibrium.",
+    "TRACK-19-PR-3: kairos (+ populate ABS synthetic Mesh Block populations) deterministic FNQ Cyclone Jasper disaster-cascade & care-seeking twin streaming into dapane and voiage."
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "track_id": "track_17_dapane_voiage_decision_analytics_20261222",
+  "display_id": "TRACK-17",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "description": "Integrate dapane (absorbing deprecated standalone mchs NWAU), voiage EVPI/EVPPI/ENBS/VOP/VOH/DCEA, TRACK-11-PR-2a, Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID, and mars digital-cliff discovery",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-10",
+    "TRACK-11",
+    "TRACK-16"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "TRACK-11-PR-2a",
+    "T06-F03",
+    "T06-F04",
+    "T06-F05"
+  ],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred",
+    "mchs_nwau_policy": "deprecated_standalone_use_dapane"
+  },
+  "acceptance_criteria": [
+    "All future microcosting and NWAU valuation uses dapane; no new standalone mchs dependency is introduced.",
+    "TRACK-11 causal and economic empirical statuses remain not_estimable until empirical gates pass; VOI and partial-ID outputs carry explicit modelled_scenario or partial_id_bound tags.",
+    "EVPI/EVPPI/ENBS Blocker-Bounty ranks unmet Track 07-13 evidence gates without claiming empirical ICERs or QALYs.",
+    "Oct 2024 3G shutdown feasibility uses national Australian SA3 support and checks pre-period, anticipation, and spillover assumptions explicitly."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": [
+    "TRACK-17-PR-1: Replace fictional tools/economic_support.py Fraction arithmetic with dapane (including absorbed NWAU pricing; standalone mchs deprecated) and execute TRACK-11-PR-2a national HPF76 SA3 suppression audit + NEP26 scenario-only threshold framing.",
+    "TRACK-17-PR-2: Wire voiage for scenario-tagged EVPI/EVPPI/ENBS Blocker-Bounty over unmet Track 07-13 gates, value_of_perspective (State HHS / Commonwealth / Societal), value_of_heterogeneity, and Atkinson/Kolm DCEA.",
+    "TRACK-17-PR-3: Public-data quasi-experimental & non-linear frontier — Oct 2024 Australian 3G shutdown national SA3 feasibility design, HonestDiD / Manski partial-identification bounds (plus reversible/continuous-dose DiD scoping), and mars non-linear digital-cliff knot discovery."
+  ]
+}
