@@ -804,8 +804,8 @@
       "id": "TRACK-16",
       "conductor_track_id": "track_16_public_telemetry_and_outcomes_20261222",
       "title": "Public Australian telemetry, broadband and health outcomes",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_16_public_telemetry_and_outcomes_20261222/spec.md",
       "plan_path": "tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
       "pr_ids": [
@@ -2645,7 +2645,7 @@
       "id": "TRACK-16-PR-3",
       "track_id": "TRACK-16",
       "title": "AIHW SA3 mental health, MBS video/phone, ABDS and Target 17 (CARE)",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-09-PR-2"
       ],
@@ -2656,8 +2656,8 @@
       "plan_path": "tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
       "spec_path": "tracks/track_16_public_telemetry_and_outcomes_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_16_public_telemetry_and_outcomes_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-16-20261222/pr3-health-equity-outcomes.json",
+      "acceptance_note": "Offline hash-locked ingestion helpers for AIHW Regional Profiles of Mental Health (native SA3), Services Australia monthly MBS video-vs-telephone item groups (with Oct 2024 3G shutdown window context), AIHW ABDS/Disease Expenditure/Atlas of Healthcare Variation (separated from preference-based EQ-5D-5L utilities), and Productivity Commission Closing the Gap Target 17 with structural CARE safeguards and Parquet segregation (frontier/health_equity_outcomes.py) verified on Python 3.15.1. Zero external outreach (emails_sent = 0); TRACK-11 empirical holds unchanged."
     },
     {
       "id": "TRACK-17-PR-1",

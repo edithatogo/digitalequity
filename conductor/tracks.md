@@ -101,7 +101,7 @@ in open contracts while external First Nations outreach is deferred to the
 roadmap. **Platinum** remains a conceptual promotion boundary above Gold (no
 fourth Rust tier in `src/medallion.rs` yet).
 
-- [~] **TRACK-16 — Public Australian telemetry, broadband and health outcomes** —
+- [x] **TRACK-16 — Public Australian telemetry, broadband and health outcomes** —
   [index](./tracks/track_16_public_telemetry_and_outcomes_20261222/index.md).
   IODA, Cloudflare Radar, NASA Black Marble VIIRS, BoM, ACCC MBA, NBN SIP,
   ACMA UOMO, ABS barriers, AIHW SA3 mental health, MBS video-vs-phone, ABDS,
