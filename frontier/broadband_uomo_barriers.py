@@ -94,7 +94,9 @@ ALLOWED_POLICY_INSTRUMENTS = frozenset(
 ALLOWED_COVERAGE_SCOPES = frozenset(
     {"outdoor_only_d2d", "terrestrial_macro", "hybrid_outdoor_indoor"}
 )
-SUPPRESSION_TOKENS = frozenset({"", "np", "n.p.", "n/a", "na", "..", "*", "suppressed"})
+MISSING_TOKENS = frozenset({"", "missing", "null"})
+NOT_APPLICABLE_TOKENS = frozenset({"n/a", "na", "not applicable", "not_applicable"})
+SUPPRESSED_TOKENS = frozenset({"np", "n.p.", "..", "*", "suppressed"})
 
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 HTTPS_URL_RE = re.compile(r"^https://[^\s]+$")
@@ -173,16 +175,20 @@ def _non_negative_int(value: Any, name: str) -> int:
     raise ValueError(f"{name} must be a non-negative integer")
 
 
-def _optional_suppressed_int(value: Any, name: str) -> tuple[int | None, bool]:
-    """Parse non-negative integer or preserve suppression token without zero coercion."""
+def _parse_census_cell(value: Any, name: str) -> tuple[int | None, str]:
+    """Parse non-negative integer or classify unavailable cell without zero coercion."""
     if value is None:
-        return None, True
+        return None, "missing"
     if isinstance(value, str):
         token = value.strip().lower()
-        if token in SUPPRESSION_TOKENS:
-            return None, True
-        return _non_negative_int(value, name), False
-    return _non_negative_int(value, name), False
+        if token in MISSING_TOKENS:
+            return None, "missing"
+        if token in NOT_APPLICABLE_TOKENS:
+            return None, "not_applicable"
+        if token in SUPPRESSED_TOKENS:
+            return None, "suppressed"
+        return _non_negative_int(value, name), "observed"
+    return _non_negative_int(value, name), "observed"
 
 
 def _parse_iso_date(value: Any, name: str) -> date:
@@ -449,33 +455,46 @@ def ingest_nbn_sip_csv(raw: bytes) -> tuple[list[dict[str, Any]], dict[str, Any]
     require(bool(rows), "nbn_sip CSV must contain at least one row")
     rows.sort(key=lambda r: (r["geography_type"], r["geography_code"], r["as_at_date"]))
 
-    total_prem = sum(r["premises_total"] for r in rows)
-    total_fl = sum(r["premises_fixed_line"] for r in rows)
-    total_fw = sum(r["premises_fixed_wireless"] for r in rows)
-    total_sat = sum(r["premises_satellite"] for r in rows)
+    by_support: dict[tuple[str, str], list[dict[str, Any]]] = {}
+    for rec in rows:
+        by_support.setdefault((rec["geography_type"], rec["as_at_date"]), []).append(
+            rec
+        )
+
+    totals_by_support: dict[str, dict[str, Any]] = {}
+    for (geo_type, as_at_date), group in sorted(by_support.items()):
+        t_prem = sum(item["premises_total"] for item in group)
+        t_fl = sum(item["premises_fixed_line"] for item in group)
+        t_fw = sum(item["premises_fixed_wireless"] for item in group)
+        t_sat = sum(item["premises_satellite"] for item in group)
+        totals_by_support[f"{geo_type}@{as_at_date}"] = {
+            "geography_type": geo_type,
+            "as_at_date": as_at_date,
+            "area_count": len(group),
+            "premises_total": t_prem,
+            "premises_fixed_line": t_fl,
+            "premises_fixed_wireless": t_fw,
+            "premises_satellite": t_sat,
+            "fixed_line_share": round(t_fl / t_prem, 6) if t_prem > 0 else None,
+            "fixed_wireless_share": round(t_fw / t_prem, 6) if t_prem > 0 else None,
+            "satellite_share": round(t_sat / t_prem, 6) if t_prem > 0 else None,
+        }
+
+    single_support = len(totals_by_support) == 1
+    totals = next(iter(totals_by_support.values())) if single_support else None
 
     summary = {
         "family": "nbn_sip",
         "epistemic_class": "derived_descriptive",
         "row_count": len(rows),
         "native_geographies_present": sorted({r["geography_type"] for r in rows}),
+        "snapshot_dates_present": sorted({r["as_at_date"] for r in rows}),
         "native_geography_preserved": True,
         "disaggregated_from_coarser": False,
-        "totals": {
-            "premises_total": total_prem,
-            "premises_fixed_line": total_fl,
-            "premises_fixed_wireless": total_fw,
-            "premises_satellite": total_sat,
-            "fixed_line_share": round(total_fl / total_prem, 6)
-            if total_prem > 0
-            else None,
-            "fixed_wireless_share": round(total_fw / total_prem, 6)
-            if total_prem > 0
-            else None,
-            "satellite_share": round(total_sat / total_prem, 6)
-            if total_prem > 0
-            else None,
-        },
+        "support_groups_count": len(totals_by_support),
+        "pooled_totals_omitted_mixed_support": not single_support,
+        "totals_by_support": totals_by_support,
+        "totals": totals,
         "care_flagged_areas": sorted(set(care_flagged)),
     }
     return rows, summary
@@ -561,6 +580,20 @@ def ingest_acma_uomo_json(raw: bytes) -> tuple[list[dict[str, Any]], dict[str, A
         )
 
     rows.sort(key=lambda r: (r["published_date"], r["record_id"]))
+    by_scope: dict[str, dict[str, Any]] = {}
+    for scope_name in sorted({r["coverage_scope"] for r in rows}):
+        group = [r for r in rows if r["coverage_scope"] == scope_name]
+        guaranteed_n = sum(1 for r in group if r["indoor_coverage_guaranteed"])
+        by_scope[scope_name] = {
+            "record_count": len(group),
+            "indoor_coverage_guaranteed_records": guaranteed_n,
+            "indoor_coverage_not_guaranteed_records": len(group) - guaranteed_n,
+            "any_indoor_coverage_guaranteed": guaranteed_n > 0,
+            "all_indoor_coverage_guaranteed": guaranteed_n == len(group),
+        }
+
+    any_indoor = any(r["indoor_coverage_guaranteed"] for r in rows)
+    all_indoor = all(r["indoor_coverage_guaranteed"] for r in rows)
     summary = {
         "family": "acma_uomo",
         "epistemic_class": "derived_descriptive",
@@ -568,9 +601,15 @@ def ingest_acma_uomo_json(raw: bytes) -> tuple[list[dict[str, Any]], dict[str, A
         "policy_instruments": sorted({r["policy_instrument"] for r in rows}),
         "spectrum_bands": sorted({r["spectrum_band"] for r in rows}),
         "outdoor_only_d2d_records": outdoor_only_count,
-        "outdoor_only_scope_preserved": True,
-        "indoor_coverage_guaranteed": False,
-        "feeds_track_19_uomo_paradox": True,
+        "outdoor_only_scope_preserved": outdoor_only_count > 0,
+        "outdoor_only_d2d_indoor_coverage_guaranteed": (
+            False if outdoor_only_count > 0 else None
+        ),
+        "any_indoor_coverage_guaranteed": any_indoor,
+        "all_indoor_coverage_guaranteed": all_indoor,
+        "indoor_coverage_guaranteed": all_indoor,
+        "by_coverage_scope": by_scope,
+        "feeds_track_19_uomo_paradox": outdoor_only_count > 0,
     }
     return rows, summary
 
@@ -607,7 +646,11 @@ def ingest_abs_census_barriers_csv(
     rows: list[dict[str, Any]] = []
     care_rows: list[dict[str, Any]] = []
     seen_keys: set[tuple[str, str]] = set()
-    suppressed_cells = 0
+    unavailable_counts: dict[str, int] = {
+        "suppressed": 0,
+        "missing": 0,
+        "not_applicable": 0,
+    }
 
     for row in reader:
         vintage = str(row["census_vintage"]).strip()
@@ -641,7 +684,7 @@ def ingest_abs_census_barriers_csv(
         seen_keys.add(key)
 
         parsed_counts: dict[str, int | None] = {}
-        row_suppressed = False
+        cell_statuses: dict[str, str] = {}
         for col in (
             "usual_residents_2021",
             "dwellings_total_2021",
@@ -654,11 +697,11 @@ def ingest_abs_census_barriers_csv(
             "strd_flat_apartment",
             "strd_other_improvised",
         ):
-            val, is_supp = _optional_suppressed_int(row[col], col)
+            val, status = _parse_census_cell(row[col], col)
             parsed_counts[col] = val
-            if is_supp:
-                suppressed_cells += 1
-                row_suppressed = True
+            cell_statuses[col] = status
+            if status != "observed":
+                unavailable_counts[status] += 1
 
         residents = parsed_counts["usual_residents_2021"]
         dwellings = parsed_counts["dwellings_total_2021"]
@@ -718,7 +761,14 @@ def ingest_abs_census_barriers_csv(
             "strd_flat_apartment_share": _share(
                 parsed_counts["strd_flat_apartment"], dwellings
             ),
-            "any_cell_suppressed": row_suppressed,
+            "cell_statuses": cell_statuses,
+            "any_cell_suppressed": any(
+                s == "suppressed" for s in cell_statuses.values()
+            ),
+            "any_cell_missing": any(s == "missing" for s in cell_statuses.values()),
+            "any_cell_not_applicable": any(
+                s == "not_applicable" for s in cell_statuses.values()
+            ),
             "epistemic_class": "derived_descriptive",
         }
 
@@ -741,7 +791,11 @@ def ingest_abs_census_barriers_csv(
         "population_basis": "census_2021_usual_resident",
         "erp_denominator_substituted": False,
         "non_care_area_count": len(rows),
-        "suppressed_cells_preserved": suppressed_cells,
+        "suppressed_cells_preserved": unavailable_counts["suppressed"],
+        "missing_cells_preserved": unavailable_counts["missing"],
+        "not_applicable_cells_preserved": unavailable_counts["not_applicable"],
+        "unavailable_cells_by_reason": dict(unavailable_counts),
+        "unavailable_reasons_distinguished": True,
         "suppressed_coerced_to_zero": False,
         "itu_r_p2109_strd_context_ready": True,
         "care_safeguards": {
@@ -777,9 +831,6 @@ def ingest_overture_au_comparison_json(
 
     rows: list[dict[str, Any]] = []
     seen: set[tuple[str, str]] = set()
-    tot_ov = 0
-    tot_ms = 0
-    tot_osm = 0
 
     for item in areas:
         require(isinstance(item, dict), "area comparison entry must be an object")
@@ -805,9 +856,6 @@ def ingest_overture_au_comparison_json(
         )
         ms_count = _non_negative_int(item.get("ms_buildings"), "ms_buildings")
         osm_count = _non_negative_int(item.get("osm_buildings"), "osm_buildings")
-        tot_ov += ov_count
-        tot_ms += ms_count
-        tot_osm += osm_count
 
         rows.append(
             {
@@ -832,20 +880,36 @@ def ingest_overture_au_comparison_json(
         )
 
     rows.sort(key=lambda r: (r["geography_type"], r["geography_code"]))
+    by_geo: dict[str, list[dict[str, Any]]] = {}
+    for rec in rows:
+        by_geo.setdefault(rec["geography_type"], []).append(rec)
+
+    totals_by_geography: dict[str, dict[str, Any]] = {}
+    for geo_type, group in sorted(by_geo.items()):
+        t_ov = sum(item["overture_buildings"] for item in group)
+        t_ms = sum(item["ms_buildings"] for item in group)
+        t_osm = sum(item["osm_buildings"] for item in group)
+        totals_by_geography[geo_type] = {
+            "geography_type": geo_type,
+            "area_count": len(group),
+            "overture_buildings": t_ov,
+            "ms_buildings": t_ms,
+            "osm_buildings": t_osm,
+            "overture_to_ms_ratio": round(t_ov / t_ms, 6) if t_ms > 0 else None,
+            "overture_to_osm_ratio": round(t_ov / t_osm, 6) if t_osm > 0 else None,
+        }
+
+    single_geo = len(totals_by_geography) == 1
+    totals = next(iter(totals_by_geography.values())) if single_geo else None
     summary = {
         "family": "overture_au_buildings",
         "epistemic_class": "derived_descriptive",
         "overture_release": release,
         "area_count": len(rows),
-        "totals": {
-            "overture_buildings": tot_ov,
-            "ms_buildings": tot_ms,
-            "osm_buildings": tot_osm,
-            "overture_to_ms_ratio": round(tot_ov / tot_ms, 6) if tot_ms > 0 else None,
-            "overture_to_osm_ratio": round(tot_ov / tot_osm, 6)
-            if tot_osm > 0
-            else None,
-        },
+        "native_geographies_present": sorted(totals_by_geography),
+        "pooled_totals_omitted_mixed_support": not single_geo,
+        "totals_by_geography": totals_by_geography,
+        "totals": totals,
         "licence_separation_preserved": True,
         "residential_occupancy_inferred": False,
     }

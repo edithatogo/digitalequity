@@ -139,7 +139,31 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertTrue(summary["native_geography_preserved"])
         self.assertFalse(summary["disaggregated_from_coarser"])
+        self.assertFalse(summary["pooled_totals_omitted_mixed_support"])
         self.assertEqual(summary["totals"]["premises_total"], 42000)
+        self.assertEqual(
+            summary["totals_by_support"]["SA3@2026-06-30"]["premises_total"], 42000
+        )
+
+        # Multi-date and mixed-geography snapshots must not pool overlapping premises
+        mixed_csv = (
+            _synthetic_nbn_sip_csv()
+            + b"SA3,30601,Cairns - North,QLD,2026-09-30,30500,29000,1200,300\n"
+            + b"SA2,306011145,Cairns City,QLD,2026-06-30,8000,7900,80,20\n"
+        )
+        _mrows, msummary = bub.ingest_nbn_sip_csv(mixed_csv)
+        self.assertTrue(msummary["pooled_totals_omitted_mixed_support"])
+        self.assertIsNone(msummary["totals"])
+        self.assertEqual(msummary["support_groups_count"], 3)
+        self.assertEqual(
+            msummary["totals_by_support"]["SA3@2026-06-30"]["premises_total"], 42000
+        )
+        self.assertEqual(
+            msummary["totals_by_support"]["SA3@2026-09-30"]["premises_total"], 30500
+        )
+        self.assertEqual(
+            msummary["totals_by_support"]["SA2@2026-06-30"]["premises_total"], 8000
+        )
 
         # Premises mismatch must be rejected
         bad = _synthetic_nbn_sip_csv().replace(b"30000", b"30001")
@@ -151,7 +175,62 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertTrue(summary["outdoor_only_scope_preserved"])
         self.assertFalse(summary["indoor_coverage_guaranteed"])
+        self.assertFalse(summary["any_indoor_coverage_guaranteed"])
+        self.assertFalse(summary["all_indoor_coverage_guaranteed"])
+        self.assertIs(summary["outdoor_only_d2d_indoor_coverage_guaranteed"], False)
         self.assertTrue(summary["feeds_track_19_uomo_paradox"])
+
+        # Accepted hybrid/terrestrial indoor guarantee must be reflected in summary
+        hybrid_doc = {
+            "country_code": "AU",
+            "records": [
+                {
+                    "record_id": "acma-hybrid-indoor-2026",
+                    "title": "Hybrid Outdoor-Indoor Terrestrial Benchmark",
+                    "policy_instrument": "technical_standard",
+                    "spectrum_band": "700_mhz_sub1ghz",
+                    "coverage_scope": "hybrid_outdoor_indoor",
+                    "published_date": "2026-08-01",
+                    "target_commencement_date": None,
+                    "indoor_coverage_guaranteed": True,
+                    "source_url": "https://www.acma.gov.au/",
+                }
+            ],
+        }
+        _hrows, hsummary = bub.ingest_acma_uomo_json(
+            json.dumps(hybrid_doc).encode("utf-8")
+        )
+        self.assertTrue(hsummary["indoor_coverage_guaranteed"])
+        self.assertTrue(hsummary["any_indoor_coverage_guaranteed"])
+        self.assertTrue(hsummary["all_indoor_coverage_guaranteed"])
+        self.assertFalse(hsummary["outdoor_only_scope_preserved"])
+        self.assertIsNone(hsummary["outdoor_only_d2d_indoor_coverage_guaranteed"])
+        self.assertTrue(
+            hsummary["by_coverage_scope"]["hybrid_outdoor_indoor"][
+                "all_indoor_coverage_guaranteed"
+            ]
+        )
+
+        # Mixed scopes report exact per-scope guarantees without contradiction
+        mixed_doc = json.loads(_synthetic_acma_uomo_json().decode("utf-8"))
+        mixed_doc["records"].append(hybrid_doc["records"][0])
+        _mrows, msummary = bub.ingest_acma_uomo_json(
+            json.dumps(mixed_doc).encode("utf-8")
+        )
+        self.assertTrue(msummary["any_indoor_coverage_guaranteed"])
+        self.assertFalse(msummary["all_indoor_coverage_guaranteed"])
+        self.assertFalse(msummary["indoor_coverage_guaranteed"])
+        self.assertIs(msummary["outdoor_only_d2d_indoor_coverage_guaranteed"], False)
+        self.assertFalse(
+            msummary["by_coverage_scope"]["outdoor_only_d2d"][
+                "any_indoor_coverage_guaranteed"
+            ]
+        )
+        self.assertTrue(
+            msummary["by_coverage_scope"]["hybrid_outdoor_indoor"][
+                "all_indoor_coverage_guaranteed"
+            ]
+        )
 
         # Outdoor-only D2D record claiming indoor guarantee must be refused
         bad_doc = json.loads(_synthetic_acma_uomo_json().decode("utf-8"))
@@ -168,16 +247,56 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
         self.assertFalse(summary["erp_denominator_substituted"])
         self.assertEqual(summary["non_care_area_count"], 2)
         self.assertEqual(summary["suppressed_cells_preserved"], 2)
+        self.assertEqual(summary["missing_cells_preserved"], 0)
+        self.assertEqual(summary["not_applicable_cells_preserved"], 0)
+        self.assertTrue(summary["unavailable_reasons_distinguished"])
         self.assertFalse(summary["suppressed_coerced_to_zero"])
         self.assertTrue(summary["itu_r_p2109_strd_context_ready"])
         self.assertEqual(summary["care_safeguards"]["iloc_iare_rows_segregated"], 1)
         self.assertTrue(summary["care_safeguards"]["care_public_promotion_hold"])
         self.assertEqual(summary["care_safeguards"]["emails_sent"], 0)
 
-        # Verify ILOC suppressed cells remain None, never 0
+        # Verify ILOC suppressed cells remain None, never 0, with per-cell status
         iloc_row = next(r for r in rows if r["geography_type"] == "ILOC")
         self.assertIsNone(iloc_row["vehd_zero_dwellings"])
         self.assertIsNone(iloc_row["engp_low_english_persons"])
+        self.assertEqual(iloc_row["cell_statuses"]["vehd_zero_dwellings"], "suppressed")
+        self.assertEqual(
+            iloc_row["cell_statuses"]["engp_low_english_persons"], "suppressed"
+        )
+        self.assertEqual(iloc_row["cell_statuses"]["usual_residents_2021"], "observed")
+        self.assertTrue(iloc_row["any_cell_suppressed"])
+        self.assertFalse(iloc_row["any_cell_missing"])
+        self.assertFalse(iloc_row["any_cell_not_applicable"])
+
+        # Missing, not-applicable, and suppressed cells must remain distinct
+        mixed_unavail = (
+            _synthetic_abs_barriers_csv()
+            + b"2021,census_2021_usual_resident,IARE,30101,Synthetic IARE,QLD,"
+            b"400,120,,n/a,np,40,100,0,0,20\n"
+        )
+        urows, usummary = bub.ingest_abs_census_barriers_csv(mixed_unavail)
+        self.assertEqual(usummary["suppressed_cells_preserved"], 3)
+        self.assertEqual(usummary["missing_cells_preserved"], 1)
+        self.assertEqual(usummary["not_applicable_cells_preserved"], 1)
+        self.assertEqual(
+            usummary["unavailable_cells_by_reason"],
+            {"suppressed": 3, "missing": 1, "not_applicable": 1},
+        )
+        iare_row = next(r for r in urows if r["geography_type"] == "IARE")
+        self.assertIsNone(iare_row["vehd_zero_dwellings"])
+        self.assertIsNone(iare_row["assnp_core_need_persons"])
+        self.assertIsNone(iare_row["engp_low_english_persons"])
+        self.assertEqual(iare_row["cell_statuses"]["vehd_zero_dwellings"], "missing")
+        self.assertEqual(
+            iare_row["cell_statuses"]["assnp_core_need_persons"], "not_applicable"
+        )
+        self.assertEqual(
+            iare_row["cell_statuses"]["engp_low_english_persons"], "suppressed"
+        )
+        self.assertTrue(iare_row["any_cell_suppressed"])
+        self.assertTrue(iare_row["any_cell_missing"])
+        self.assertTrue(iare_row["any_cell_not_applicable"])
 
         # Substituting ERP population basis must be rejected
         bad = _synthetic_abs_barriers_csv().replace(
@@ -193,7 +312,33 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
         self.assertEqual(len(rows), 2)
         self.assertTrue(summary["licence_separation_preserved"])
         self.assertFalse(summary["residential_occupancy_inferred"])
+        self.assertFalse(summary["pooled_totals_omitted_mixed_support"])
         self.assertEqual(summary["totals"]["overture_buildings"], 52600)
+
+        # Mixed native geographies omit pooled cross-level totals
+        mixed_ov = json.loads(_synthetic_overture_json().decode("utf-8"))
+        mixed_ov["area_comparisons"].append(
+            {
+                "geography_type": "SA2",
+                "geography_code": "306021149",
+                "centroid_lat": -16.95,
+                "centroid_lon": 145.77,
+                "overture_buildings": 5000,
+                "ms_buildings": 4800,
+                "osm_buildings": 3200,
+            }
+        )
+        _mrows, msummary = bub.ingest_overture_au_comparison_json(
+            json.dumps(mixed_ov).encode("utf-8")
+        )
+        self.assertTrue(msummary["pooled_totals_omitted_mixed_support"])
+        self.assertIsNone(msummary["totals"])
+        self.assertEqual(
+            msummary["totals_by_geography"]["SA3"]["overture_buildings"], 52600
+        )
+        self.assertEqual(
+            msummary["totals_by_geography"]["SA2"]["overture_buildings"], 5000
+        )
 
         # Non-Australian coordinates must be refused
         bad_doc = json.loads(_synthetic_overture_json().decode("utf-8"))
