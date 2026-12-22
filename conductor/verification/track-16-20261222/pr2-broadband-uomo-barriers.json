@@ -9,8 +9,8 @@
   "verification_scope": "offline_contract_and_synthetic_replay",
   "python_version": "3.15.1",
   "code_sha256": {
-    "frontier/broadband_uomo_barriers.py": "256f7657ab5faf6fe507aca271ccc041e2bbb8408e00ed11f20102ba9ee1ae7a",
-    "tests/test_track16_broadband_uomo_barriers.py": "c2ef028eb1b30aca61325bf49d36c7d5f7eecff048e9345f8cd00229c85c33e6"
+    "frontier/broadband_uomo_barriers.py": "504acfd6db96d37b933c4cf55c66d108c9d9d3f249e0d3722f9c42a5efc77b2c",
+    "tests/test_track16_broadband_uomo_barriers.py": "d01439e346abd45a215869d3150302589395542298f3f88f30d68743f558f3b1"
   },
   "families_supported": [
     "accc_mba",

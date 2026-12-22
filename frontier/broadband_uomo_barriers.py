@@ -1003,22 +1003,26 @@ def replay_manifest(
         "overture_au_buildings": ingest_overture_au_comparison_json,
     }
 
-    seen_ids: set[str] = set()
-    canonical_tables: dict[str, list[dict[str, Any]]] = {}
-    table_metadata: dict[str, dict[bytes, bytes]] = {}
-    family_summaries: dict[str, dict[str, Any]] = {}
-    source_receipts: list[dict[str, Any]] = []
-
+    declared_ids: set[str] = set()
     for entry in sources:
         require(isinstance(entry, dict), "source entry must be an object")
         sid = entry.get("id")
         require(
             isinstance(sid, str)
             and SAFE_SOURCE_ID_RE.fullmatch(sid) is not None
-            and sid not in seen_ids,
+            and sid not in declared_ids,
             f"unique safe single-component source id required: {sid!r}",
         )
-        seen_ids.add(sid)
+        declared_ids.add(sid)
+
+    reserved_table_ids: set[str] = set(declared_ids)
+    canonical_tables: dict[str, list[dict[str, Any]]] = {}
+    table_metadata: dict[str, dict[bytes, bytes]] = {}
+    family_summaries: dict[str, dict[str, Any]] = {}
+    source_receipts: list[dict[str, Any]] = []
+
+    for entry in sources:
+        sid = entry["id"]
         family = entry.get("family")
         require(family in ALLOWED_FAMILIES, f"unsupported source family: {family!r}")
         licence = entry.get("licence")
@@ -1061,9 +1065,10 @@ def replay_manifest(
             if care_held_rows:
                 care_tid = f"{sid}_care_held"
                 require(
-                    care_tid not in canonical_tables and care_tid not in seen_ids,
+                    care_tid not in reserved_table_ids,
                     f"CARE parquet table id collision: {care_tid!r}",
                 )
+                reserved_table_ids.add(care_tid)
                 canonical_tables[care_tid] = care_held_rows
                 table_metadata[care_tid] = {
                     b"digitalequity.care_segregated": b"true",
