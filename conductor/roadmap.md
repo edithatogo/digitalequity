@@ -1,7 +1,7 @@
 # Roadmap and Public-Data Frontier — Australia
 
 Status date: **22 December 2026** (Australia/Brisbane).
-Baseline revision: `611b5bd` (includes PRs #72–#99).
+Baseline revision: `51fdf87` (includes PRs #72–#99, #102).
 
 This roadmap reconciles completed and open work, records the Australia-only
 public-data-first execution policy, defines the conceptual **Platinum** boundary
@@ -9,7 +9,7 @@ above Gold without adding a fourth Rust storage tier, and parks all
 non-public, restricted, third-party-contact, external CARE-outreach, and
 non-Australian work explicitly out of active execution.
 
-## 1. Progress Reconciliation (as of `611b5bd`)
+## 1. Progress Reconciliation (as of `51fdf87`)
 
 Twelve bounded work packages are reviewed and archived in
 [archive/index.md](./archive/index.md): `TRACK-00` through `TRACK-06`,
@@ -26,7 +26,7 @@ Seven continuation tracks remain open in [tracks.md](./tracks.md):
 | `TRACK-11` | blocked | PR-1 complete; conditional SAP & economic protocols received (#79, #83); public-data agent review complete (#99) | `causal` & `economic` remain `not_estimable` (5 passable, 5 partial, 7 blocked) |
 | `TRACK-12` | blocked | PR-1 complete; bounded Jasper healthcare recovery evidence admitted (#72) | PR-2/PR-3 blocked on matched outage/restoration & road-segment histories |
 | `TRACK-13` | blocked | PR-1 complete; radio & trajectory diagnostics received (#80, #85) | PR-2/PR-3 blocked on eligible same-episode holdout calibration pairs |
-| `TRACK-15` | in_progress | PR-1–PR-4 complete; medallion catalogue & Python adapters received (#52, #58, #64); producer/observer bindings adopted (#98); LCOV/privacy receipts reconciled (#87, #89, #92) | PR-5 & PR-6 active; scheduled standards automation tracked in issue #90 |
+| `TRACK-15` | in_progress | PR-1–PR-4 complete; medallion catalogue & Python adapters received (#52, #58, #64); producer/observer bindings adopted (#98); LCOV/privacy receipts reconciled (#87, #89, #92); `#651` privacy review & markdownlint cleanup merged (#102) | PR-5 & PR-6 active; scheduled standards automation tracked in issue #90 |
 
 ## 2. Scope Rules (Australia-First, Public-Data-First, Ponytail)
 
