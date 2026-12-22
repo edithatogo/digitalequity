@@ -960,12 +960,28 @@ def compute_value_of_heterogeneity(
             }
         )
 
+    receipt_id = (
+        care_governance_receipt.get("receipt_id")
+        if isinstance(care_governance_receipt, dict)
+        else None
+    )
+    signed_by = (
+        care_governance_receipt.get("signed_by")
+        if isinstance(care_governance_receipt, dict)
+        else None
+    )
     care_receipt_valid = (
-        isinstance(care_governance_receipt, dict)
-        and bool(str(care_governance_receipt.get("receipt_id", "")).strip())
-        and bool(str(care_governance_receipt.get("signed_by", "")).strip())
+        isinstance(receipt_id, str)
+        and bool(receipt_id.strip())
+        and isinstance(signed_by, str)
+        and bool(signed_by.strip())
     )
     care_hold_active = bool(care_flagged) and not care_receipt_valid
+    for row in subgroup_rows:
+        row["care_governance_receipt_supplied"] = care_receipt_valid
+        row["care_public_promotion_hold"] = (
+            row["care_governed_stratum"] and not care_receipt_valid
+        )
 
     return {
         "analysis_type": "value_of_heterogeneity_decomposition",
@@ -1160,15 +1176,17 @@ def compute_dcea_atkinson_kolm(
             kolm_points.append(row)
             kolm_rows.append(row)
 
+        atk_max = max(atk_points, key=lambda r: r["aversion_parameter"])
+        kolm_max = max(kolm_points, key=lambda r: r["aversion_parameter"])
         strategy_summaries.append(
             {
                 "strategy": sname,
                 "mean_outcome": round(mean_val, 6),
                 "delta_mean_nhb": round(delta_mean, 6),
-                "atkinson_max_aversion_delta_edeh": atk_points[-1]["delta_edeh"],
-                "atkinson_max_aversion_quadrant": atk_points[-1]["quadrant"],
-                "kolm_max_aversion_delta_edeh": kolm_points[-1]["delta_edeh"],
-                "kolm_max_aversion_quadrant": kolm_points[-1]["quadrant"],
+                "atkinson_max_aversion_delta_edeh": atk_max["delta_edeh"],
+                "atkinson_max_aversion_quadrant": atk_max["quadrant"],
+                "kolm_max_aversion_delta_edeh": kolm_max["delta_edeh"],
+                "kolm_max_aversion_quadrant": kolm_max["quadrant"],
             }
         )
 
@@ -1453,7 +1471,10 @@ def _validate_parquet_targets(
 
 
 def write_optional_parquet(
-    parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
+    parquet_dir: Path,
+    tables: dict[str, list[dict[str, Any]]],
+    *,
+    extra_metadata: dict[bytes, bytes] | None = None,
 ) -> list[str]:
     """Export canonical decision-analytics tables to Arrow/Parquet if pyarrow is available."""
     plan = _validate_parquet_targets(parquet_dir, tables)
@@ -1475,6 +1496,8 @@ def write_optional_parquet(
                 b"digitalequity.track_11_causal_status": b"not_estimable",
             }
         )
+        if extra_metadata:
+            metadata.update(extra_metadata)
         pq.write_table(table.replace_schema_metadata(metadata), dest)
         written.append(str(dest))
     return written
@@ -1537,7 +1560,24 @@ def run_decision_analytics_bundle(
             "voh_subgroups": voh["subgroups"],
             "dcea_equity_efficiency_plane": dcea["atkinson_plane"] + dcea["kolm_plane"],
         }
-        parquet_files = write_optional_parquet(parquet_dir, tables)
+        care_meta = {
+            b"digitalequity.care_first_nations_strata_present": (
+                b"true"
+                if voh["care_safeguards"]["first_nations_strata_present"]
+                else b"false"
+            ),
+            b"digitalequity.care_governance_receipt_supplied": (
+                b"true"
+                if voh["care_safeguards"]["care_governance_receipt_supplied"]
+                else b"false"
+            ),
+            b"digitalequity.care_public_promotion_hold": (
+                b"true" if voh["care_safeguards"]["public_promotion_hold"] else b"false"
+            ),
+        }
+        parquet_files = write_optional_parquet(
+            parquet_dir, tables, extra_metadata=care_meta
+        )
 
     payload = {
         "schema_version": SCHEMA_VERSION,

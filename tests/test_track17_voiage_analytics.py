@@ -156,6 +156,22 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
         )
         self.assertTrue(voh_care_hold["care_safeguards"]["public_promotion_hold"])
 
+        # Null receipt fields must NOT clear the CARE promotion hold
+        voh_null_receipt = vda.compute_value_of_heterogeneity(
+            subgroups=care_subgroups,
+            states=scenario["voh_states"],
+            care_governance_receipt={"receipt_id": None, "signed_by": None},
+        )
+        self.assertFalse(
+            voh_null_receipt["care_safeguards"]["care_governance_receipt_supplied"]
+        )
+        self.assertTrue(voh_null_receipt["care_safeguards"]["public_promotion_hold"])
+        iloc_row = next(
+            r for r in voh_null_receipt["subgroups"] if r["geography_type"] == "ILOC"
+        )
+        self.assertTrue(iloc_row["care_public_promotion_hold"])
+        self.assertFalse(iloc_row["care_governance_receipt_supplied"])
+
         voh_care_cleared = vda.compute_value_of_heterogeneity(
             subgroups=care_subgroups,
             states=scenario["voh_states"],
@@ -165,6 +181,11 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
             },
         )
         self.assertFalse(voh_care_cleared["care_safeguards"]["public_promotion_hold"])
+        cleared_iloc = next(
+            r for r in voh_care_cleared["subgroups"] if r["geography_type"] == "ILOC"
+        )
+        self.assertFalse(cleared_iloc["care_public_promotion_hold"])
+        self.assertTrue(cleared_iloc["care_governance_receipt_supplied"])
 
     def test_dcea_atkinson_kolm_invariants_and_equity_efficiency_tradeoff(self) -> None:
         strata = [
@@ -209,6 +230,24 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
         self.assertEqual(atk_5["pro_equity_lever"]["quadrant"], "win_win")
         self.assertEqual(
             atk_5["pro_metro_lever"]["quadrant"], "efficiency_gain_equity_loss"
+        )
+
+        # Unsorted aversion grids still select true max-aversion summary rows
+        dcea_unsorted = vda.compute_dcea_atkinson_kolm(
+            strata=strata,
+            baseline_health=baseline,
+            strategy_outcomes=outcomes,
+            atkinson_epsilons=[5.0, 0.0],
+            kolm_alphas=[0.25, 0.0],
+        )
+        by_name = {s["strategy"]: s for s in dcea_unsorted["strategy_summaries"]}
+        self.assertEqual(
+            by_name["pro_metro_lever"]["atkinson_max_aversion_quadrant"],
+            "efficiency_gain_equity_loss",
+        )
+        self.assertEqual(
+            by_name["pro_metro_lever"]["kolm_max_aversion_quadrant"],
+            "efficiency_gain_equity_loss",
         )
 
         # Atkinson with epsilon > 0 rejects non-positive health outcomes
