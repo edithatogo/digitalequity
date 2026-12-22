@@ -24,6 +24,7 @@ pub mod indoor_import;
 pub mod indoor_report;
 pub mod indoor_validate;
 pub mod interventions;
+pub mod logging;
 pub mod medallion;
 pub mod medicare_import;
 pub mod offline;
@@ -35,5 +36,7 @@ pub mod outcomes_report;
 pub mod radio;
 pub mod route;
 pub mod runtime;
+#[cfg(feature = "tabular")]
+pub mod tabular;
 
 pub(crate) mod temporal;
