@@ -77,7 +77,46 @@ CARE_GEOGRAPHY_TYPES = frozenset({"ILOC", "IARE"})
 ALLOWED_GEOGRAPHY_TYPES = frozenset({"SA3", "ILOC", "IARE"})
 
 SA3_CODE_RE = re.compile(r"^[1-9]\d{4}\Z")
+GEOGRAPHY_CODE_RES: dict[str, re.Pattern[str]] = {
+    "SA3": SA3_CODE_RE,
+    "IARE": re.compile(r"^[1-9]\d{5}\Z"),
+    "ILOC": re.compile(r"^[1-9]\d{6}\Z"),
+}
+GEOGRAPHY_CODE_FIELDS: dict[str, str] = {
+    "SA3": "sa3_code",
+    "IARE": "iare_code",
+    "ILOC": "iloc_code",
+}
 HEX_COLOR_RE = re.compile(r"^#[0-9a-fA-F]{6}\Z")
+
+
+def _extract_geography_code(row: dict[str, Any], geo_type: str) -> str:
+    native_field = GEOGRAPHY_CODE_FIELDS[geo_type]
+    candidates: list[tuple[str, Any]] = []
+    for key in (native_field, "geography_code", "sa3_code"):
+        if key in row and row[key] is not None:
+            candidates.append((key, row[key]))
+    require(
+        bool(candidates),
+        f"Missing geography code for {geo_type} record (expected {native_field} or geography_code).",
+    )
+    first_key, first_val = candidates[0]
+    require(
+        isinstance(first_val, str),
+        f"Geography code for {geo_type} must be a string; got {first_val!r}.",
+    )
+    for key, val in candidates[1:]:
+        require(
+            val == first_val,
+            f"Conflicting geography code fields for {geo_type}: {first_key}={first_val} vs {key}={val!r}.",
+        )
+    pattern = GEOGRAPHY_CODE_RES[geo_type]
+    require(
+        pattern.fullmatch(first_val) is not None,
+        f"Invalid Australian {geo_type} code: {first_val}.",
+    )
+    return first_val
+
 
 PMTILES_TILE_TYPES = {
     0: "unknown",
@@ -456,25 +495,25 @@ def evaluate_platinum_checklist(
     care_rows_count = 0
 
     for row in records:
-        require(isinstance(row, dict), "Each SA3 record must be an object.")
-        sa3 = row.get("sa3_code")
+        require(isinstance(row, dict), "Each Atlas record must be an object.")
+        geo_type = row.get("geography_type", "SA3")
         require(
-            isinstance(sa3, str) and SA3_CODE_RE.fullmatch(sa3) is not None,
-            f"Invalid Australian 5-digit SA3 code: {sa3!r}.",
+            isinstance(geo_type, str) and geo_type in ALLOWED_GEOGRAPHY_TYPES,
+            f"Unsupported geography_type: {geo_type!r}.",
         )
-        require(sa3 not in seen_sa3, f"Duplicate sa3_code in bundle: {sa3}.")
-        seen_sa3.add(sa3)
+
+        sa3 = _extract_geography_code(row, geo_type)
+        geo_key = f"{geo_type}:{sa3}"
+        require(
+            geo_key not in seen_sa3,
+            f"Duplicate {geo_type} code in bundle: {sa3}.",
+        )
+        seen_sa3.add(geo_key)
 
         state = row.get("state")
         require(
             isinstance(state, str) and state in AUSTRALIAN_STATES,
             f"Invalid Australian state/territory code: {state!r}.",
-        )
-
-        geo_type = row.get("geography_type", "SA3")
-        require(
-            isinstance(geo_type, str) and geo_type in ALLOWED_GEOGRAPHY_TYPES,
-            f"Unsupported geography_type for {sa3}: {geo_type!r}.",
         )
 
         vstatus = row.get("value_status")
@@ -774,7 +813,8 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "source_family": "ACMA_RRL_TECHNICAL",
             },
             {
-                "sa3_code": "31501",
+                "iloc_code": "3150101",
+                "geography_code": "3150101",
                 "sa3_name": "Far North (Synthetic CARE Demo)",
                 "state": "QLD",
                 "geography_type": "ILOC",
@@ -786,7 +826,8 @@ def build_synthetic_demo_bundle() -> dict[str, Any]:
                 "source_family": "TARGET_17_CARE_DEMO",
             },
             {
-                "sa3_code": "31504",
+                "iloc_code": "3150401",
+                "geography_code": "3150401",
                 "sa3_name": "Cape York (Synthetic CARE Demo)",
                 "state": "QLD",
                 "geography_type": "ILOC",

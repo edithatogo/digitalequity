@@ -9,11 +9,11 @@
   "verification_scope": "offline_browser_node_python_parity_pmtiles_header_wcag_and_platinum_gates",
   "python_version": "3.15.1",
   "code_sha256": {
-    "frontier/australian_atlas.py": "011329ff09e4794c2f73faaa606a3a631b2ccade448e499082e4ad63d0a7e5fc",
-    "tests/test_track18_australian_atlas.py": "d8dca7586c0564749e1389e80df4970fdef8fb87860eed24e773846c0d9f5997",
+    "frontier/australian_atlas.py": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
+    "tests/test_track18_australian_atlas.py": "9cf5ec5f8057fbd1173fbe4c7f8d9feaa62bd294784aa7e965bc71c79e376945",
     "tools/australian-atlas/index.html": "60574be7e578c4c3d47fbcf93e2c2fc16d8a8b93e76b5c40a330a616dbe24503",
-    "tools/australian-atlas/atlas.js": "6a5f29b29fd3ec70f61695c7ef3d145a37a602a6a00a4e2bb6472858afb5903d",
-    "tools/australian-atlas/page.js": "4bb06c7264166c573d4656b77b3d7196420d024cf21ae389292dea9653802258",
+    "tools/australian-atlas/atlas.js": "f9d0835d808529859125dca4d9599f3a5dc95898d5bfa35226f876c8b1fc95c4",
+    "tools/australian-atlas/page.js": "3803caafa5b4da1a11c324f53b20621adcc94c1597b867e9c2a1923afee95499",
     "docs/platinum-readiness-checklist.md": "7c49cb65dcb6a23058b048ae69a480634310828556c4b9f279e3c6a1c120a744"
   },
   "platinum_gates_verified": [

@@ -110,7 +110,7 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         # two suppressed ILOC rows (cross-scale cells cannot protect SA3 totals).
         reconstructable = json.loads(json.dumps(demo))
         reconstructable["records"] = [
-            r for r in reconstructable["records"] if r["sa3_code"] != "31503"
+            r for r in reconstructable["records"] if r.get("sa3_code") != "31503"
         ]
         res_recon = atlas.evaluate_platinum_checklist(
             reconstructable,
@@ -128,7 +128,9 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         # complementary suppression for either stratum.
         cross_scale = json.loads(json.dumps(demo))
         cross_scale["records"] = [
-            r for r in cross_scale["records"] if r["sa3_code"] not in {"31503", "31504"}
+            r
+            for r in cross_scale["records"]
+            if r.get("sa3_code") != "31503" and r.get("iloc_code") != "3150401"
         ]
         res_cross = atlas.evaluate_platinum_checklist(
             cross_scale,
@@ -186,6 +188,56 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         non_au["country_code"] = "NZ"
         with self.assertRaisesRegex(ValueError, "Australia"):
             atlas.evaluate_platinum_checklist(non_au)
+
+        # Native 7-digit ILOC and 6-digit IARE codes are accepted and trigger CARE hold.
+        native_care = json.loads(json.dumps(demo))
+        native_care["records"].append(
+            {
+                "iare_code": "302001",
+                "sa3_name": "Cairns - Atherton (Synthetic IARE)",
+                "state": "QLD",
+                "geography_type": "IARE",
+                "value_status": "observed",
+                "epistemic_class": "derived_descriptive",
+                "health_deficit": 0.45,
+                "digital_gap": 0.40,
+                "licence": "CC BY 4.0",
+                "source_family": "TARGET_17_CARE_DEMO",
+            }
+        )
+        res_native = atlas.evaluate_platinum_checklist(native_care)
+        g4_native = {g["gate"]: g for g in res_native["gates"]}[
+            "care_governance_receipt"
+        ]
+        self.assertFalse(g4_native["passed"])
+        self.assertEqual(g4_native["care_rows_count"], 3)
+
+        # Mismatched geography_type vs code digit length is rejected.
+        bad_iloc = json.loads(json.dumps(demo))
+        bad_iloc["records"].append(
+            {
+                "sa3_code": "31509",
+                "state": "QLD",
+                "geography_type": "ILOC",
+                "value_status": "observed",
+                "epistemic_class": "derived_descriptive",
+                "health_deficit": 0.2,
+                "digital_gap": 0.2,
+                "licence": "CC BY 4.0",
+            }
+        )
+        with self.assertRaisesRegex(ValueError, "Invalid Australian ILOC code"):
+            atlas.evaluate_platinum_checklist(bad_iloc)
+
+        bad_sa3 = json.loads(json.dumps(demo))
+        bad_sa3["records"][0]["sa3_code"] = "3010101"
+        with self.assertRaisesRegex(ValueError, "Invalid Australian SA3 code"):
+            atlas.evaluate_platinum_checklist(bad_sa3)
+
+        # Duplicate JSON key rejected by strict Python parser.
+        dup_json = demo_bytes_with_duplicate_key()
+        with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+            atlas.inspect_atlas_bundle(dup_json)
 
     def test_pmtiles_v3_header_validation_and_au_bounds_guard(self) -> None:
         hdr = atlas.build_synthetic_pmtiles_header()
@@ -259,11 +311,22 @@ class Track18AustralianAtlasTests(unittest.TestCase):
                 "  careGovernanceReceipt: { receipt_id: 'r1', signed_by: 's1' },\n"
                 "});\n"
                 "const crossScale = JSON.parse(JSON.stringify(demo));\n"
-                "crossScale.records = crossScale.records.filter((r) => r.sa3_code !== '31503' && r.sa3_code !== '31504');\n"
+                "crossScale.records = crossScale.records.filter((r) => r.sa3_code !== '31503' && r.iloc_code !== '3150401');\n"
                 "const crossScaleCheck = mod.evaluatePlatinumChecklist(crossScale, {\n"
                 "  careGovernanceReceipt: { receipt_id: 'r1', signed_by: 's1' },\n"
                 "});\n"
                 "const crossScaleGate2 = crossScaleCheck.gates.find((g) => g.gate === 'non_reconstructable_suppression');\n"
+                "let badIlocRejected = false;\n"
+                "try {\n"
+                "  const badGeo = JSON.parse(JSON.stringify(demo));\n"
+                "  badGeo.records.push({ sa3_code: '31509', state: 'QLD', geography_type: 'ILOC', value_status: 'observed', epistemic_class: 'derived_descriptive', health_deficit: 0.2, digital_gap: 0.2, licence: 'CC BY 4.0' });\n"
+                "  mod.evaluatePlatinumChecklist(badGeo);\n"
+                "} catch (e) { badIlocRejected = String(e.message).includes('Invalid Australian ILOC code'); }\n"
+                "let dupKeyRejected = false;\n"
+                "try {\n"
+                '  const dupText = new TextDecoder().decode(bundleBytes).replace(\'"health_deficit": 0.34\', \'"health_deficit": 0.34, "health_deficit": 0.91\');\n'
+                "  await mod.inspectAtlasBundle(new TextEncoder().encode(dupText));\n"
+                "} catch (e) { dupKeyRejected = String(e.message).includes('Duplicate JSON key'); }\n"
                 "const contrastBody = mod.contrastRatio('#183036', '#f2f6f5');\n"
                 "// Simulate direct file:// classic script execution of atlas.js + page.js.\n"
                 "function makeEl(tag) {\n"
@@ -306,6 +369,7 @@ class Track18AustralianAtlasTests(unittest.TestCase):
                 "  conflictRejected, synthMismatchReady: synthMismatch.platinum_ready,\n"
                 "  crossScaleReady: crossScaleCheck.platinum_ready,\n"
                 "  crossScaleStrata: crossScaleGate2.reconstructable_strata,\n"
+                "  badIlocRejected, dupKeyRejected,\n"
                 "  contrastBody,\n"
                 "  vmSvgTag: vmSvgRoot ? vmSvgRoot.tagName : null,\n"
                 "  vmLicenceOptions, vmHasListeners,\n"
@@ -335,6 +399,8 @@ class Track18AustralianAtlasTests(unittest.TestCase):
         self.assertFalse(js_out["synthMismatchReady"])
         self.assertFalse(js_out["crossScaleReady"])
         self.assertEqual(js_out["crossScaleStrata"], ["QLD:ILOC", "QLD:SA3"])
+        self.assertTrue(js_out["badIlocRejected"])
+        self.assertTrue(js_out["dupKeyRejected"])
         self.assertIn("hatch-suppressed", js_out["svgHeld"])
         self.assertIn("hatch-unknown", js_out["svgHeld"])
         self.assertIn("hatch-low-support", js_out["svgHeld"])
@@ -450,6 +516,17 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             )
             self.assertEqual(bad.returncode, 2)
             self.assertIn("symlink", bad.stderr)
+
+
+def demo_bytes_with_duplicate_key() -> bytes:
+    demo = atlas.build_synthetic_demo_bundle()
+    text = json.dumps(demo, indent=2) + "\n"
+    mutated = text.replace(
+        '"health_deficit": 0.34',
+        '"health_deficit": 0.34,\n      "health_deficit": 0.91',
+        1,
+    )
+    return mutated.encode("utf-8")
 
 
 if __name__ == "__main__":
