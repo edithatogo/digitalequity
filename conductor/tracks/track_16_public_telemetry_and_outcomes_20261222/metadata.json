@@ -1,0 +1,43 @@
+{
+  "track_id": "track_16_public_telemetry_and_outcomes_20261222",
+  "display_id": "TRACK-16",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-22",
+  "updated_at": "2026-12-22",
+  "description": "Public Australian outage/power telemetry, broadband/UOMO context, compounding barriers, and higher-sensitivity health outcomes",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-07",
+    "TRACK-09",
+    "TRACK-12"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [
+    "T04: independent outage and power-loss corroboration",
+    "T06-F02: higher-sensitivity telehealth and mental-health outcomes"
+  ],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "Every ingested source is publicly accessible Australian data with archived terms, SHA-256 hash lock, and native geography/timestamp precision.",
+    "Independent telemetry (IODA, Cloudflare Radar, NASA Black Marble VIIRS, BoM) never masquerades as carrier-verified tower outage logs.",
+    "First Nations strata (ILOC/IARE and Closing the Gap Target 17) preserve CARE structural safeguards with zero external outreach.",
+    "Non-public, restricted, or non-Australian sources remain deferred to conductor/roadmap.md."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": [
+    "TRACK-16-PR-1: Cyclone Jasper public telemetry (IODA, Cloudflare Radar, NASA Black Marble VIIRS VNP46A2, BoM best-track/gauges).",
+    "TRACK-16-PR-2: ACCC Measuring Broadband Australia archive, NBN SIP/footprints, ACMA UOMO/2 GHz MSS public records, ABS Census compounding barriers (VEHD, ASSNP, ENGP, STRD), and Overture Maps Australia building footprints.",
+    "TRACK-16-PR-3: AIHW Regional Profiles of Mental Health (SA3), Services Australia monthly MBS video-vs-phone telehealth item groups, AIHW ABDS/Disease Expenditure/Atlas of Healthcare Variation, and Productivity Commission Closing the Gap Target 17 with structural CARE safeguards."
+  ]
+}

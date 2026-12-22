@@ -197,3 +197,23 @@ telecom history, Conductor/report reconciliation and maintenance are delivered
 as independently reviewable changes. Merge their actual prerequisites before
 dependent integration. Never infer full-track completion from a bounded
 execution.
+
+## Planned public-data frontier: Tracks 16–19
+
+Added 22 December 2026; see [roadmap.md](./roadmap.md). All slices are
+Australia-only, public-data-only, and start with `status: new`. Standalone
+`mchs` NWAU is deprecated in favour of `dapane`.
+
+| Slice | Review contract | Prerequisites | Status and acceptance |
+| --- | --- | --- | --- |
+| TRACK-16-PR-1 | Cyclone Jasper public telemetry (IODA, Cloudflare Radar, VIIRS, BoM) | TRACK-12-PR-1 | new; [plan](./tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md) |
+| TRACK-16-PR-2 | ACCC MBA, NBN SIP, ACMA UOMO, ABS barriers, Overture AU | TRACK-07-PR-2 | new; [plan](./tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md) |
+| TRACK-16-PR-3 | AIHW SA3 mental health, MBS video/phone, ABDS, Target 17 (CARE) | TRACK-09-PR-2 | new; [plan](./tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md) |
+| TRACK-17-PR-1 | `dapane` adapter (replacing fictional costing / deprecated `mchs`) + `TRACK-11-PR-2a` | TRACK-11-PR-1 | new; [plan](./tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md) |
+| TRACK-17-PR-2 | `voiage` Blocker-Bounty EVPI/EVPPI/ENBS, VOP, VOH, DCEA | TRACK-17-PR-1 | new; [plan](./tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md) |
+| TRACK-17-PR-3 | Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID, `mars` | TRACK-16-PR-3, TRACK-17-PR-1 | new; [plan](./tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md) |
+| TRACK-18-PR-1 | Five provenance-stamped offline static figures | TRACK-10-PR-3, TRACK-17-PR-2 | new; [plan](./tracks/track_18_visualisation_and_atlas_20261222/plan.md) |
+| TRACK-18-PR-2 | Zero-server offline Australian Atlas + Platinum checklist | TRACK-18-PR-1, TRACK-16-PR-2 | new; [plan](./tracks/track_18_visualisation_and_atlas_20261222/plan.md) |
+| TRACK-19-PR-1 | `innovate` UOMO Paradox substitution and complementarity | TRACK-16-PR-2, TRACK-17-PR-1 | new; [plan](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md) |
+| TRACK-19-PR-2 | `paignia` + `UOGTO` credal Nash and co-funding equilibrium | TRACK-17-PR-1 | new; [plan](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md) |
+| TRACK-19-PR-3 | `kairos` + `populate` FNQ Cyclone Jasper twin -> `dapane`/`voiage` | TRACK-16-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md) |

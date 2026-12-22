@@ -9,15 +9,22 @@ is recorded by PR #4–8. Track03 final receiving
 [PR #13](https://github.com/edithatogo/digitalequity/pull/13) is merged with
 successful receiving CI; its
 [dated delivery receipt](./verification/track-03-delivery-20261215.json)
-preserves exact identities. Status date: 20 December 2026, Australia/Brisbane.
+preserves exact identities. Status date: 22 December 2026, Australia/Brisbane.
 Tracks 07–15 are defined under the
 [continuation authority](./continuation-authorization-20261218.json). Tracks 08
 and 15 are active. Tracks 07, 09, 11, 12 and 13 remain evidence-blocked;
 completed source and protocol checks do not supply their missing empirical evidence.
-The [track registry](./tracks.md) retains the seven open tracks and their limits.
+PR #98 adopted Track 15 qualified producer/observer bindings; PR #99 closed out
+unsent external requests (`emails_sent: 0`) and recorded the Track 11
+public-data agent review. Planned Australia-only public-data frontier tracks
+(`TRACK-16`–`TRACK-19`) and deferred roadmap items are summarised in
+[roadmap.md](./roadmap.md).
+The [track registry](./tracks.md) retains the seven open tracks and four planned
+frontier tracks with their limits.
 
 ## Definition
 
+- [Roadmap and public-data frontier](./roadmap.md)
 - [Product Definition](./product.md)
 - [Product Guidelines](./product-guidelines.md)
 - [Tech Stack](./tech-stack.md)

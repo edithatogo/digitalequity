@@ -292,3 +292,9 @@ ICER or value-of-information estimate.
   and null effect, QALY and ICER outputs. Recommended next public-data step:
   `PR-2a` (national AIHW HPF76 SA3 suppression audit, IHACPA NEP26
   scenario-only threshold framing, and agent-reviewed governance freeze).
+- [ ] Public-data-first follow-on sequencing (22 December 2026): standalone
+  `mchs` NWAU is deprecated in favour of `dapane` (`providers/mchs/`).
+  `PR-2a`, `dapane` integration, and `voiage` scenario-tagged VOI are planned
+  in [`TRACK-17`](../track_17_dapane_voiage_decision_analytics_20261222/index.md)
+  and [roadmap.md](../../roadmap.md); `TRACK-11` empirical holds remain
+  unchanged.
