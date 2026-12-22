@@ -101,6 +101,10 @@ SUPPRESSED_TOKENS = frozenset({"np", "n.p.", "..", "*", "suppressed"})
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 HTTPS_URL_RE = re.compile(r"^https://[^\s]+$")
 SAFE_SOURCE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$")
+CARE_HELD_SUFFIX = "_care_held"
+SAFE_TABLE_ID_RE = re.compile(
+    rf"^[A-Za-z0-9][A-Za-z0-9._-]{{0,{127 + len(CARE_HELD_SUFFIX)}}}\Z"
+)
 QUARTER_RE = re.compile(r"^(20[12][0-9])-Q([1-4])$")
 ISO_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
@@ -927,7 +931,7 @@ def _validate_parquet_targets(
     for table_id, rows in sorted(tables.items()):
         require(
             isinstance(table_id, str)
-            and SAFE_SOURCE_ID_RE.fullmatch(table_id) is not None,
+            and SAFE_TABLE_ID_RE.fullmatch(table_id) is not None,
             f"unsafe parquet source identifier: {table_id!r}",
         )
         dest = (resolved_root / f"{table_id}.parquet").resolve()
@@ -1063,7 +1067,7 @@ def replay_manifest(
                     b"digitalequity.care_public_promotion_hold": b"false",
                 }
             if care_held_rows:
-                care_tid = f"{sid}_care_held"
+                care_tid = f"{sid}{CARE_HELD_SUFFIX}"
                 require(
                     care_tid not in reserved_table_ids,
                     f"CARE parquet table id collision: {care_tid!r}",

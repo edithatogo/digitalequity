@@ -610,6 +610,25 @@ class Track16BroadbandUomoBarriersTests(unittest.TestCase):
                 ):
                     bub.replay_manifest(c_path, root)
 
+            long_id = "a" * 128
+            long_captured: dict[str, tuple[list[dict], dict[bytes, bytes]]] = {}
+            fake_pq.write_table = lambda table, dest: long_captured.__setitem__(
+                Path(dest).name, (table.data, dict(table.schema.metadata))
+            )
+            long_manifest_path = Path(tmp) / "long_id.json"
+            long_manifest_path.write_text(
+                json.dumps({**manifest, "sources": [{**abs_entry, "id": long_id}]}),
+                encoding="utf-8",
+            )
+            with mock.patch.dict(
+                sys.modules, {"pyarrow": fake_pa, "pyarrow.parquet": fake_pq}
+            ):
+                bub.replay_manifest(long_manifest_path, root, parquet_dir=pq_dir)
+            self.assertEqual(
+                set(long_captured),
+                {f"{long_id}.parquet", f"{long_id}_care_held.parquet"},
+            )
+
 
 if __name__ == "__main__":
     unittest.main()
