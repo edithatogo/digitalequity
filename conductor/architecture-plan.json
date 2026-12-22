@@ -2627,7 +2627,7 @@
       "id": "TRACK-16-PR-2",
       "track_id": "TRACK-16",
       "title": "ACCC MBA, NBN SIP, ACMA UOMO, ABS barriers and Overture AU",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-07-PR-2"
       ],
@@ -2638,8 +2638,8 @@
       "plan_path": "tracks/track_16_public_telemetry_and_outcomes_20261222/plan.md",
       "spec_path": "tracks/track_16_public_telemetry_and_outcomes_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_16_public_telemetry_and_outcomes_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-16-20261222/pr2-broadband-uomo-barriers.json",
+      "acceptance_note": "Offline hash-locked ingestion helpers for ACCC MBA, NBN SIP, ACMA UOMO/2 GHz MSS, ABS Census 2021 compounding barriers (VEHD/ASSNP/ENGP/age 65+/STRD), and Overture AU building footprint comparison (frontier/broadband_uomo_barriers.py) verified on Python 3.15.1. Preserves 2021 Census vintage separately from ERP denominators, CARE ILOC/IARE promotion holds, and UOMO outdoor-only guardrails."
     },
     {
       "id": "TRACK-16-PR-3",

@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-16",
+  "slice_id": "TRACK-16-PR-2",
+  "title": "ACCC MBA, NBN SIP, ACMA UOMO, ABS Census 2021 barriers and Overture AU",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_and_synthetic_replay",
+  "python_version": "3.15.1",
+  "code_sha256": {
+    "frontier/broadband_uomo_barriers.py": "16144d144e55d37f29eb8d51929f1289107169c6c8e8079f57b1dabfc901930c",
+    "tests/test_track16_broadband_uomo_barriers.py": "4eb67743d8dc859793d7aa3f398f73fffd1c6a0ebd83c609d6600c5d6284ace1"
+  },
+  "families_supported": [
+    "accc_mba",
+    "nbn_sip",
+    "acma_uomo",
+    "abs_census_barriers",
+    "overture_au_buildings"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false
+  },
+  "epistemic_boundaries": {
+    "epistemic_classes": [
+      "observed",
+      "derived_descriptive"
+    ],
+    "census_2021_vintage_separated_from_erp": true,
+    "erp_denominator_substituted": false,
+    "uomo_outdoor_only_scope_preserved": true,
+    "indoor_coverage_guaranteed": false,
+    "suppressed_coerced_to_zero": false,
+    "residential_occupancy_inferred": false,
+    "causal_effect": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 6,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Verifies hash-locked offline ingestion, archived terms verification, ACCC MBA mid-2026 conclusion bounds, NBN SIP native geography preservation, ACMA UOMO outdoor-only guardrails, ABS Census 2021 vintage and CARE ILOC/IARE segregation, and Overture AU bounding box/licence separation on synthetic snapshots.",
+    "External public snapshots remain outside Git under user-supplied external source roots.",
+    "ABS Census 2021 usual-resident counts are never substituted for AIHW/MBS ERP denominators."
+  ]
+}

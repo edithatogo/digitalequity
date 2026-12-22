@@ -1,6 +1,6 @@
 # TRACK-16 — Plan
 
-Status: **in_progress** (Wave 1: `TRACK-16-PR-1` completed).
+Status: **in_progress** (Wave 1: `TRACK-16-PR-1` completed; Wave 2: `TRACK-16-PR-2` completed).
 
 ## Slice 1 — `TRACK-16-PR-1`: Cyclone Jasper Public Telemetry (Wave 1)
 - [x] Add hash-locked offline ingestion helpers and synthetic tests for IODA,
@@ -11,10 +11,10 @@ Status: **in_progress** (Wave 1: `TRACK-16-PR-1` completed).
 - [x] Retain external snapshot receipts outside Git and verify offline replay.
 
 ## Slice 2 — `TRACK-16-PR-2`: Broadband, UOMO & Compounding Barriers (Wave 2)
-- [ ] Ingest ACCC MBA quarterly archive and NBN SIP/technology footprints on
+- [x] Ingest ACCC MBA quarterly archive and NBN SIP/technology footprints on
   native geography as fixed-broadband substitution controls.
-- [ ] Register ACMA UOMO / 2 GHz MSS public policy records for `TRACK-19`.
-- [ ] Ingest ABS Census 2021 `VEHD`, `ASSNP`, `ENGP`, age 65+, and `STRD`
+- [x] Register ACMA UOMO / 2 GHz MSS public policy records for `TRACK-19`.
+- [x] Ingest ABS Census 2021 `VEHD`, `ASSNP`, `ENGP`, age 65+, and `STRD`
   counts (preserving 2021 Census vintage separately from ERP denominators) plus
   Overture Maps Australia footprint comparison note.
 
