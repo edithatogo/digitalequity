@@ -2,25 +2,31 @@
 
 Track 15 adopts the applicable deterministic harness and automation from
 edithatogo/repository-standards. The current receiving candidate pins
-[036e7a41c3b437d37973a541292497adc603835a](https://github.com/edithatogo/repository-standards/tree/036e7a41c3b437d37973a541292497adc603835a).
-[Producer PR #647](https://github.com/edithatogo/repository-standards/pull/647) qualified the
+[44a0142a952b3829d3a6fd3a3cad492c93413879](https://github.com/edithatogo/repository-standards/tree/44a0142a952b3829d3a6fd3a3cad492c93413879).
+[Producer PR #647](https://github.com/edithatogo/repository-standards/pull/647)
+qualified the
 advisory revision and managed Cosign update.
-[Producer PR #650](https://github.com/edithatogo/repository-standards/pull/650) reconciles the two
+[Producer PR #650](https://github.com/edithatogo/repository-standards/pull/650)
+reconciles the two
 workflow identities after the consumer dependency upgrade.
-The [forward record](../conductor/verification/maintenance-20261222/observer-forward-adoption.json)
+The
+[forward record](../conductor/verification/maintenance-20261222/observer-forward-adoption.json)
 retains the source bindings and remaining receiving requirements.
 Full privacy, native runtime and natural schedule acceptance remain separate.
-The prior [producer PR #621](https://github.com/edithatogo/repository-standards/pull/621)
+The prior
+[producer PR #621](https://github.com/edithatogo/repository-standards/pull/621)
 received `cde1264b18dcac210b2325ede9e5531349e01285` on 20 December 2026. Its
 [forward adoption](../conductor/verification/opengrep-adoption-20261220/adoption.json)
 preserves the reviewed historical producer components.
-[Consumer PR #52](https://github.com/edithatogo/digitalequity/pull/52) reached main
+[Consumer PR #52](https://github.com/edithatogo/digitalequity/pull/52) reached
+main
 at `d550f352435fca5fd7614a823660be37f7aa496b`; full receiving maintenance and
 native qualification have separate execution records. The
 [adoption manifest](../.github/repository-standards.json) binds the shared
 components, copied verification schema and consumer command.
 
-The preceding [producer PR #620](https://github.com/edithatogo/repository-standards/pull/620)
+The preceding
+[producer PR #620](https://github.com/edithatogo/repository-standards/pull/620)
 was received at `6a48e069ff09b6011cabe460ed0ffd876918c570`, with the exact
 reviewed 08501bd candidate tree. Its retained
 [producer reception record](../conductor/verification/privacy-adoption-20261220/producer-reception.json)
@@ -37,10 +43,12 @@ The retained maintenance increment adopted merged
 [standards PR #617](https://github.com/edithatogo/repository-standards/pull/617)
 at be847c7. It retains the 23 runtime components and four policy inputs,
 changes the generator and two templates, and adds the bounded event-receipt
-wrapper. The [forward-adoption record](../conductor/verification/maintenance-20261220/producer-forward-adoption.json)
+wrapper. The
+[forward-adoption record](../conductor/verification/maintenance-20261220/producer-forward-adoption.json)
 binds those changes, both generated callers and the original source review.
 
-The separate [privacy adoption record](../conductor/verification/privacy-adoption-20261220/adoption.json)
+The separate
+[privacy adoption record](../conductor/verification/privacy-adoption-20261220/adoption.json)
 binds the eight-file scanner closure, including the original registry and
 closed merge-copy registry, all 39 previously bound producer inputs, and the
 regenerated callers. It preserves both older adoption receipts and their
@@ -50,12 +58,15 @@ is recorded in conductor/sources.json. The incoming mortality source entries
 and their separate harness extension remain intact.
 
 Earlier source qualifications keep their original identities: the 7a18d39
-packet, [37 follow-up](../conductor/verification/privacy-adoption-20261220/producer37-delta-qualification.json)
-and [085 reconciliation](../conductor/verification/privacy-adoption-20261220/producer700-candidate-qualification.json)
+packet,
+[37 follow-up](../conductor/verification/privacy-adoption-20261220/producer37-delta-qualification.json)
+and
+[085 reconciliation](../conductor/verification/privacy-adoption-20261220/producer700-candidate-qualification.json)
 are distinct from received main 6a48e0. Their explicit SHA-256 file content
 identifiers losslessly reconstruct the retained original receipts. The
 [initial projection control](../conductor/verification/privacy-adoption-20261220/projection-qualification.json)
-and [reconciliation projection control](../conductor/verification/privacy-adoption-20261220/reconciliation-projection-qualification.json)
+and
+[reconciliation projection control](../conductor/verification/privacy-adoption-20261220/reconciliation-projection-qualification.json)
 retain their actual source revisions and require an invented unreviewed
 neighbor to remain blocking. Those bounded metadata controls do not replace a
 fresh consumer receiving scan.
@@ -164,12 +175,15 @@ continuation cursor or promise a complete historical inventory.
 separately from the generated cumulative-maintenance pair. Its reusable workflow
 and `standards_revision` input both identify
 [`3723466f0686592669a08f1d5f0df8f0b5e0cfa0`](https://github.com/edithatogo/repository-standards/blob/3723466f0686592669a08f1d5f0df8f0b5e0cfa0/.github/workflows/reusable-merge-conflict-reconcile.yml).
-The caller grants only contents and pull-request read access. Workflow completion
-is a wake-up to inspect current repository metadata; the reusable workflow checks
+The caller grants only contents and pull-request read access. Workflow
+completion
+is a wake-up to inspect current repository metadata; the reusable workflow
+checks
 its own immutable source and checks out the central producer with credentials
 persistence disabled.
 
-The maintenance source contract binds this caller's exact path and complete bytes
+The maintenance source contract binds this caller's exact path and complete
+bytes
 to that single reusable component. Missing or changed bytes, including a changed
 pin, input, trigger or permission, require review. Copying the same file to
 another workflow path grants no authority. Update this independent binding only
@@ -179,7 +193,8 @@ write-permission and inherited-secret refusals remain in force.
 
 ## Cumulative maintenance
 
-The [standards profile](https://github.com/edithatogo/repository-standards/blob/be847c7a31467143878f53e5a84abc9181ef750c/docs/cumulative-maintenance.md)
+The
+[standards profile](https://github.com/edithatogo/repository-standards/blob/be847c7a31467143878f53e5a84abc9181ef750c/docs/cumulative-maintenance.md)
 generates [Standards automation](../.github/workflows/standards-automation.yml)
 and [Maintenance events](../.github/workflows/standards-events.yml). Update
 the producer first. The local source contract verifies their normalized hashes
@@ -229,7 +244,8 @@ An ordinary test failure never qualifies.
 [Conductor](../conductor/cycle.json) is disabled for execution. Its plan
 selects the [one maintenance package](../conductor/work-packages.json)
 after the deterministic harness. The recorded Linux x86_64 package passed
-its [distribution checks](../conductor/verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json).
+its
+[distribution checks](../conductor/verification/continuation-20261218/maintenance/linux-distribution-6c5538e.json).
 That evidence only covers the named binary and operating system.
 Execution requires a commissioned isolated runner, persistent checkout and
 state, reviewed configuration and the repository switch. The existing
@@ -257,7 +273,8 @@ local native runtime inventories are outside these uploads.
 
 ## Historical Markdown
 
-The [scope review](../conductor/verification/continuation-20261219/markdown-review.json)
+The
+[scope review](../conductor/verification/continuation-20261219/markdown-review.json)
 identified 78 historical files to preserve. Ten already passed formatting.
 For the other 68, the [inventory](../.github/health-immutable-markdown.json)
 binds each path to the SHA-256 of its reviewed bytes. The consumer checks
@@ -283,7 +300,8 @@ commands. Software checks do not renew native qualification or establish
 scientific acceptance, redistribution rights or clinical validity.
 
 Project-owned code is [Apache-2.0](../LICENSE). Data, reports and third-party
-components retain separate terms. Review the [account defaults](https://github.com/edithatogo/.github)
+components retain separate terms. Review the
+[account defaults](https://github.com/edithatogo/.github)
 and their effective inheritance separately.
 No CODEOWNERS approval requirement or second dependency bot is added.
 Required-check enforcement is an administrative observation, separate from
@@ -293,7 +311,8 @@ and remains unapplied. This work does not change repository protections.
 
 ## Manual full-run findings on 20 December 2026
 
-The [manual full run](https://github.com/edithatogo/digitalequity/actions/runs/50564893166)
+The
+[manual full run](https://github.com/edithatogo/digitalequity/actions/runs/50564893166)
 tested main at f257b1e. Its eighteen native jobs reported eight successes,
 eight failures and two intended child-job skips. A manual run does not prove
 natural recurrence. The next scheduled windows after that observation are
@@ -318,22 +337,29 @@ No rule or path is excluded to manufacture a passing scan.
 
 The subsequent [exact declaration](../.github/opengrep-reviewed-findings.json)
 retains all tracked Python inputs under `tools`, the ten complete native-finding
-fingerprints and the [independent applicability review](https://github.com/edithatogo/digitalequity/pull/52#issuecomment-7879229377).
-The existing reviewed-findings contract requires the complete current file census
+fingerprints and the
+[independent applicability review](https://github.com/edithatogo/digitalequity/pull/52#issuecomment-7879229377).
+The existing reviewed-findings contract requires the complete current file
+census
 and rejects new, changed, missing or stale findings and source bindings. Its
 generated caller input is owned by
 [producer PR #621](https://github.com/edithatogo/repository-standards/pull/621).
-The [forward adoption record](../conductor/verification/opengrep-adoption-20261220/adoption.json)
-binds protected producer reception at `cde1264b18dcac210b2325ede9e5531349e01285`,
+The
+[forward adoption record](../conductor/verification/opengrep-adoption-20261220/adoption.json)
+binds protected producer reception at
+`cde1264b18dcac210b2325ede9e5531349e01285`,
 the regenerated callers and this consumer's complete declaration. The earlier
-privacy adoption retains its original producer, source and qualification identities.
+privacy adoption retains its original producer, source and qualification
+identities.
 
 A separate local offline scan at e80d936 covered all 98 Python files using the
-complete 151-rule public pack snapshot and the pinned OpenGrep 1.33.1 executable.
+complete 151-rule public pack snapshot and the pinned OpenGrep 1.33.1
+executable.
 It returned ten exact reviewed finding fingerprints, zero analysis errors and
 actual exit 1. Rules were acquired separately without repository inputs; scanner
 execution denied Internet sockets and closed inherited descriptors. That result
-is scoped to its identified source and local-rule invocation. It neither qualifies
+is scoped to its identified source and local-rule invocation. It neither
+qualifies
 later source edits nor substitutes for the canonical hosted receiving checks.
 The final combined source requires a fresh complete scan, and main reception,
 full health/community execution and natural schedules keep their own gates.
@@ -353,7 +379,8 @@ effective protections and natural scheduled execution remain open.
 
 ## Producer follow-up on 19 December 2026
 
-The [runtime comparison](../conductor/verification/followup-20261219/runtime.json)
+The
+[runtime comparison](../conductor/verification/followup-20261219/runtime.json)
 checks 23 files across the five shared components. Only the Linux health
 installer changed in that set. It installs checksum-pinned actionlint
 1.17.1. The 22 diagnostics in the earlier review are resolved. Both
@@ -367,8 +394,10 @@ cleared both earlier path findings. The generator reproduced both
 managed callers exactly. Replacing the producer revision with the
 previous pin reproduces all four earlier consumer files byte for byte.
 
-At [main 10f3ef6](https://github.com/edithatogo/digitalequity/commit/10f3ef60c17d29121ef3a1ff04900a8edbd071ec),
-the [receiving check](../conductor/verification/followup-20261219/receiving.json)
+At
+[main 10f3ef6](https://github.com/edithatogo/digitalequity/commit/10f3ef60c17d29121ef3a1ff04900a8edbd071ec),
+the
+[receiving check](../conductor/verification/followup-20261219/receiving.json)
 still found the older producer, a missing local licence, no required
 contexts and no scheduled runs. The candidate health check reported
 3,025 Markdown issues on that checkout. The separately verified Rust
@@ -377,7 +406,8 @@ patch status does not establish a project status.
 
 ## Earlier qualification on 19 December 2026
 
-The [runtime record](../conductor/verification/continuation-20261219/shared-runtime.json)
+The
+[runtime record](../conductor/verification/continuation-20261219/shared-runtime.json)
 connects the exact producer files to the generated consumer workflows.
 The Linux health replay and both community checks used the feature
 revision at bdca4ce. Public defaults supplied six controls. The licence
@@ -386,7 +416,8 @@ software package and numerical checks. Their results do not cover the
 scheduled jobs.
 
 At the receiving revision de285f6 the licence was missing, Markdown
-failed and the [coverage mapping](../conductor/verification/continuation-20261219/receiving-codecov.json)
+failed and the
+[coverage mapping](../conductor/verification/continuation-20261219/receiving-codecov.json)
 passed. The branch reported no effective rules or required contexts.
 The next receiving review must compare the exact installed files,
 defaults and read-only checks with that head. Record natural schedule
@@ -394,7 +425,8 @@ results separately. The two schedules use Sunday 19:23 and 19:47 UTC.
 
 ## Historical receiving evidence
 
-The earlier [receiving receipt](../conductor/verification/continuation-20261218/maintenance/receiving-execution.json)
+The earlier
+[receiving receipt](../conductor/verification/continuation-20261218/maintenance/receiving-execution.json)
 records successful source-contract, continuation-contracts and Rust advisory
 jobs on `059643c63e38c46609d17de009108512943fd36d`, with the original contract
 and estimator jobs. Those historical bytes remain unchanged. The harness
@@ -426,13 +458,15 @@ system results are separately observed.
 ### Receiving maintenance repairs
 
 [PR #66](https://github.com/edithatogo/digitalequity/pull/66) reached main at
-`221369dba5d91396bc1950e50d7378754b9dec5f` with all eleven enforced checks passing.
+`221369dba5d91396bc1950e50d7378754b9dec5f` with all eleven enforced checks
+passing.
 Its reviewed tree was preserved and its branch pruned. The original full manual
 maintenance attempt at `d550f352` separately failed privacy, Markdown formatting
 and Zizmor. Its successful pull-request range scan does not close the historical
 privacy gate.
 
-The [repair record](../conductor/verification/maintenance-repair-20261220/implementation.json)
+The
+[repair record](../conductor/verification/maintenance-repair-20261220/implementation.json)
 binds the current maintenance changes. Current guides are reformatted; the
 original sixty-eight-entry immutable Markdown declaration is retained unchanged
 alongside an explicit edition adding two exact historical evidence READMEs.

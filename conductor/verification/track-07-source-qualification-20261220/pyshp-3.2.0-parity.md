@@ -13,12 +13,18 @@ Both versions yielded equal source-record counts (368,286 Mesh Blocks,
 people nationally, and 285,701 in the fixed six-area FNQ baseline. All
 four output files matched those in the historical receipt byte for byte:
 
-| Output | SHA-256 |
-| --- | --- |
-| meshblock_native_crosswalk_2021.csv | `6015074a8046966527df5b585c002054fc38754fc7898e14a02cca81c8f14053` |
-| sa3_meshblock_population_2021.csv | `ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5` |
-| special_purpose_population_2021.csv | `24ac76251a582a7ab50616ad6dc610d2c736595283777cec5f780d8ebe1a9233` |
-| summary.json | `69df3e18559cb765fb7683be0b4bed3e97d2fa2cc33ffb626c094df595371cb9` |
+- **Output:** meshblock_native_crosswalk_2021.csv
+  - **SHA-256:**
+    `6015074a8046966527df5b585c002054fc38754fc7898e14a02cca81c8f14053`
+- **Output:** sa3_meshblock_population_2021.csv
+  - **SHA-256:**
+    `ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5`
+- **Output:** special_purpose_population_2021.csv
+  - **SHA-256:**
+    `24ac76251a582a7ab50616ad6dc610d2c736595283777cec5f780d8ebe1a9233`
+- **Output:** summary.json
+  - **SHA-256:**
+    `69df3e18559cb765fb7683be0b4bed3e97d2fa2cc33ffb626c094df595371cb9`
 
 This is analytical reader parity, not a new source admission or a completed
 end-to-end replay with a newly fetched rights snapshot. The live ABS terms

@@ -14,14 +14,17 @@ original bytes and the separately captured official catalogue record.
 - Page 10 describes the original Wujal Wujal PHCC as unusable and care supplied
   from a temporary modular clinic.
 - Page 54 reports temporary-facility delivery within 60 days in the financial
-  year ending 30 June 2024. It does not identify the starting date of that clock.
+  year ending 30 June 2024. It does not identify the starting date of that
+  clock.
 - Page 77 describes the original asset as suitable for storage and refers to a
-  QBuild report dated 22 February 2024. The underlying assessment is unavailable.
+  QBuild report dated 22 February 2024. The underlying assessment is
+  unavailable.
 
 These are observations about one named clinical service and different physical
 assets. The assessment-document date is not a clinical restoration date.
 Reporting-period support does not identify first service, continuous
-availability, every clinical capability or permanent restoration. Source timezone
+availability, every clinical capability or permanent restoration. Source
+timezone
 is unknown; Queensland local-date context is labelled separately.
 
 Attribute the State of Queensland (Torres and Cape Hospital and Health Service),
@@ -31,18 +34,47 @@ Creative Commons legal-code download is recorded separately.
 
 ## Held and unmatched evidence
 
-| Record | Source and precision | Disposition |
-| --- | --- | --- |
-| Temporary clinic already operating by 19 April 2024 | Cook's June 2024 consultant review, physical p31 | Private reference only. Report-specific rights remain unresolved; do not tighten analytical bounds with it. |
-| Advice about staff at the original clinic on 18 December | Same review, physical p7 | Receipt of a report, not onset of all healthcare interruption. |
-| Proposed 15 April opening and 8 April staffing | Wujal Council May meeting appendix, indexed p17 | Forecast only; original URL returned 404. |
-| May opening ceremony, described as 14 May | Official social-post and Council-image leads | Ceremony is not first service; obtain a dated primary edition. |
-| Temporary clinic at 115 Douglas Street versus older 1 Bloomfield Road directory entry | Current TCHHS and QFinder records | No historical asset crosswalk or 2023 operating hours established. |
-| Electricity supplied by 24 December 2023 | QRA draft, reconciled against final IGEM review p77 | IGEM limits the milestone to safe reconnections and excludes evacuated Wujal. Neither source dates telecom recovery. |
-| Rossville intermittent mobile and satellite interruption | IGEM final review p78 | Community narrative; no asset-level continuous history or first restoration time. |
-| Telstra disruption at Cape Tribulation, Wonga Beach and Daintree | Douglas timeline p1, 17 December 2023 | Discovery only: source permission and matching assets remain unresolved. |
-| Mossman generator-assisted recovery | Optus FY2024 reporting lead | No admitted site/date sequence; staged satellite equipment does not prove deployment. |
-| Continuing Captain Cook Highway works | Current TMR project status | Neither a retrospective closure history nor the first unrestricted access date. |
+- **Record:** Temporary clinic already operating by 19 April 2024
+  - **Source and precision:** Cook's June 2024 consultant review, physical p31
+  - **Disposition:** Private reference only. Report-specific rights remain
+    unresolved; do not tighten analytical bounds with it.
+- **Record:** Advice about staff at the original clinic on 18 December
+  - **Source and precision:** Same review, physical p7
+  - **Disposition:** Receipt of a report, not onset of all healthcare
+    interruption.
+- **Record:** Proposed 15 April opening and 8 April staffing
+  - **Source and precision:** Wujal Council May meeting appendix, indexed p17
+  - **Disposition:** Forecast only; original URL returned 404.
+- **Record:** May opening ceremony, described as 14 May
+  - **Source and precision:** Official social-post and Council-image leads
+  - **Disposition:** Ceremony is not first service; obtain a dated primary
+    edition.
+- **Record:** Temporary clinic at 115 Douglas Street versus older 1 Bloomfield
+  Road directory entry
+  - **Source and precision:** Current TCHHS and QFinder records
+  - **Disposition:** No historical asset crosswalk or 2023 operating hours
+    established.
+- **Record:** Electricity supplied by 24 December 2023
+  - **Source and precision:** QRA draft, reconciled against final IGEM review
+    p77
+  - **Disposition:** IGEM limits the milestone to safe reconnections and
+    excludes evacuated Wujal. Neither source dates telecom recovery.
+- **Record:** Rossville intermittent mobile and satellite interruption
+  - **Source and precision:** IGEM final review p78
+  - **Disposition:** Community narrative; no asset-level continuous history or
+    first restoration time.
+- **Record:** Telstra disruption at Cape Tribulation, Wonga Beach and Daintree
+  - **Source and precision:** Douglas timeline p1, 17 December 2023
+  - **Disposition:** Discovery only: source permission and matching assets
+    remain unresolved.
+- **Record:** Mossman generator-assisted recovery
+  - **Source and precision:** Optus FY2024 reporting lead
+  - **Disposition:** No admitted site/date sequence; staged satellite equipment
+    does not prove deployment.
+- **Record:** Continuing Captain Cook Highway works
+  - **Source and precision:** Current TMR project status
+  - **Disposition:** Neither a retrospective closure history nor the first
+    unrestricted access date.
 
 The [Cook review][cook] is the same edition already retained as an excluded
 reference; only its previously unchecked healthcare passages were inspected.
@@ -57,7 +89,8 @@ review date 24 September 2024. Its own material is CC BY 4.0, with third-party
 exceptions. Native acquisition returned a 212-byte HTML challenge, not a PDF;
 the failed-response digest is
 d02032286070b4dd9d8fbd985a7bdca8af8edf52b89ff177db3bfcb2c8a9c43d.
-That digest is **not** the PDF identity. A differently labelled protected edition
+That digest is **not** the PDF identity. A differently labelled protected
+edition
 is not a substitute. Web verification remains separate from native admission.
 
 The Douglas timeline's reading order also requires visual review: extracted
@@ -108,7 +141,8 @@ source identity, retained failed attempts and hosted receiving status.
 
 The independent run used working files whose hashes match commit `e5a22f84`;
 local Git HEAD remained `e438c864`. A subsequent whole-tree comparison against
-`e5a22f84` was empty. The original receipt records this distinction. Raw logs are
+`e5a22f84` was empty. The original receipt records this distinction. Raw logs
+are
 retained privately in `digitalequity-track12-jasper-verification-20261220.zip`.
 The source bundle's H03 ledger note number is corrected there to Note 14;
 storage suitability does not establish actual storage use. Source version 0
@@ -141,7 +175,8 @@ than asking custodians to build a new dataset.
    versus permanent repairs, reversals, reporting thresholds and monitoring
    coverage. For Mossman, separate physical access, generator energisation,
    tested telecommunications service and permanent repair.
-4. **Ergon:** request locality/feeder episode records with explicit affected-unit
+4. **Ergon:** request locality/feeder episode records with explicit
+   affected-unit
    definitions, approved spatial support, safe-reconnection exclusions,
    temporary generation, mains restoration and repeated losses. Do not request
    customer/account identifiers or use these records as telecom observations.

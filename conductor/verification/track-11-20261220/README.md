@@ -10,7 +10,8 @@ complete TRACK-11-PR-2, TRACK-11-PR-3 or Track 11.
 ## Delivered preparation
 
 - [Statistical analysis plan](../../../docs/track-11-statistical-analysis-plan.md)
-  and its [frozen conditional protocol](../../protocols/track-11-conditional-sap-20261220.json).
+  and its
+  [frozen conditional protocol](../../protocols/track-11-conditional-sap-20261220.json).
 - [Health economic protocol](../../../docs/track-11-health-economic-protocol.md)
   with Mermaid decision and uncertainty diagrams, and its
   [machine-readable protocol](../../protocols/track-11-conditional-economics-20261220.json).
@@ -36,10 +37,14 @@ dependency is introduced.
 
 ## Evidence boundary
 
-| Family | Unresolved gates | Current disposition |
-| --- | --- | --- |
-| Causal | 9 | Three insufficient and six missing. No identified treatment/comparison study. |
-| Economic | 8 | Two insufficient and six missing in the later evidence review. No defensible incremental cost/effect/utility calculation. |
+- **Family:** Causal
+  - **Unresolved gates:** 9
+  - **Current disposition:** Three insufficient and six missing. No identified
+    treatment/comparison study.
+- **Family:** Economic
+  - **Unresolved gates:** 8
+  - **Current disposition:** Two insufficient and six missing in the later
+    evidence review. No defensible incremental cost/effect/utility calculation.
 
 The older 18 December readiness template records all eight economic gates as
 missing. Later accepted source reviews classify resource quantities and unit
@@ -103,8 +108,10 @@ make verify VERIFY_PROFILES=continuation \
 The current input must retain nine causal and eight economic blockers with
 `not_estimable` statuses and null effect, ICER and QALY fields. A separate
 21 December replay confirmed those held statuses. The original historical
-execution record remains intact; the [receiving receipt](../track-11-20261221/receiving-main.json)
-verifies protected integration, not empirical study acceptance. Any future passed gate additionally requires the existing
+execution record remains intact; the
+[receiving receipt](../track-11-20261221/receiving-main.json)
+verifies protected integration, not empirical study acceptance. Any future
+passed gate additionally requires the existing
 source-lock and source-root checks plus independent scientific review.
 
 The calendar receipt contains its exact JavaScript enumeration. Its recorded
@@ -114,11 +121,14 @@ replace source-byte reproduction or native scientific qualification.
 ## Received technical preparation — 21 December 2026
 
 [PR #79](https://github.com/edithatogo/digitalequity/pull/79)
-merged the reviewed contribution into main as `9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee`,
-with tree `ef28f7ced9cade29586cad7d3444e00f3a511b82`. All eleven required receiving-main
+merged the reviewed contribution into main as
+`9f0cdb7e905cb9cd47f2c2abcaf2298a2084c5ee`,
+with tree `ef28f7ced9cade29586cad7d3444e00f3a511b82`. All eleven required
+receiving-main
 checks passed. The final PR head received code and security reviews. The
 original 13 reviewed file blobs and the unrelated main files were preserved.
-See the exact [receiving acceptance receipt](../track-11-20261221/receiving-main.json).
+See the exact
+[receiving acceptance receipt](../track-11-20261221/receiving-main.json).
 
 A later standalone 21 December continuation run passed 68/68 checks and 832
 tests without skips. Its full evidence bundle remains privately retained;

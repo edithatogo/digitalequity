@@ -11,7 +11,8 @@ small source adapters and direct numerical evidence.
 **Accept the bounded source-qualification contribution for receiving.** No
 blocking code or scientific-reporting finding remains in the reviewed files.
 This is not acceptance of empirical calibration, independent model validation,
-a valid holdout, a public-use measurement packet or track archival. TRACK-13-PR-2
+a valid holdout, a public-use measurement packet or track archival.
+TRACK-13-PR-2
 and PR-3 remain blocked. The existing integration owner must complete the shared
 inventory/source-register composition and receiving gates.
 
@@ -36,7 +37,8 @@ test assertions as the numerical reference.
   records and the 153 durations shorter than observed position spans.
 - Output privacy: original GPS coordinates, device tokens and CCI network
   addresses do not appear in qualification outputs. Missing-source commands
-  refuse with exit 2 and empty stdout; source paths are absent from their errors.
+  refuse with exit 2 and empty stdout; source paths are absent from their
+  errors.
 - Scientific scope: file acquisition and repeat-content diagnostics are not
   substituted for admission, independent physical observations or prediction
   performance. Ambiguous source units, time/position quality, rights and context
@@ -53,12 +55,18 @@ recorded final file hashes. No interrupted environment run counts as passing.
 
 ## Final code and replay identities
 
-| File | SHA-256 |
-| --- | --- |
-| `tools/cci_measurements.py` | `dc169885bc28e745ddc941e4ca888d45ab3b93341082a35fa1450ba8740779e5` |
-| `tests/test_cci_measurements.py` | `c42c8e74af486d9cac1ad4b2fa04fdaa3f88b0a6c5bcf359431bf245b2d1e581` |
-| `tools/gotrack_measurements.py` | `7f789eb094571c662b5b0a5ed547f977d077c0419b824d6e6d8bd9ca47b62333` |
-| `tests/test_gotrack_measurements.py` | `de494ad6fbd82db830a14bbcafbd3dc308515a1919f8aef2c4f2b51b6c892731` |
+- **File:** `tools/cci_measurements.py`
+  - **SHA-256:**
+    `dc169885bc28e745ddc941e4ca888d45ab3b93341082a35fa1450ba8740779e5`
+- **File:** `tests/test_cci_measurements.py`
+  - **SHA-256:**
+    `c42c8e74af486d9cac1ad4b2fa04fdaa3f88b0a6c5bcf359431bf245b2d1e581`
+- **File:** `tools/gotrack_measurements.py`
+  - **SHA-256:**
+    `7f789eb094571c662b5b0a5ed547f977d077c0419b824d6e6d8bd9ca47b62333`
+- **File:** `tests/test_gotrack_measurements.py`
+  - **SHA-256:**
+    `de494ad6fbd82db830a14bbcafbd3dc308515a1919f8aef2c4f2b51b6c892731`
 
 Both native qualification JSON files match the reviewer's separately captured
 CLI outputs byte for byte:

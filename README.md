@@ -47,7 +47,8 @@ The [medallion catalogue](docs/medallion.md) indexes the existing immutable
 offline workflow. It does not move original data or grant publication rights.
 
 **Received on main (20 December 2026):** the native catalogue, Python adapters
-and integrated continuation arrived through [PR #58](https://github.com/edithatogo/digitalequity/pull/58),
+and integrated continuation arrived through
+[PR #58](https://github.com/edithatogo/digitalequity/pull/58),
 [PR #64](https://github.com/edithatogo/digitalequity/pull/64) and
 [PR #52](https://github.com/edithatogo/digitalequity/pull/52).
 The medallion guide preserves its original, receipt-bound qualification note;
@@ -55,11 +56,17 @@ its historical pending-integration wording does not describe current delivery.
 Neither software reception nor a passing CI result establishes empirical,
 rights, full privacy-history, scheduled-controller or publication acceptance.
 
-| Layer | Contents | Gate |
-| --- | --- | --- |
-| **Bronze** | Retained original source bytes and exact source/terms receipts | Acquisition, rights and eligibility remain separate decisions |
-| **Silver** | Canonical Parquet/GeoParquet tables with native geography, missingness and provenance | Existing contracts and producing-manifest verification |
-| **Gold** | Verified analytical tables and report artifacts | Explicit scientific feasibility and permitted report use |
+- **Bronze**
+  - **Contents:** Retained original source bytes and exact source/terms
+    receipts
+  - **Gate:** Acquisition, rights and eligibility remain separate decisions
+- **Silver**
+  - **Contents:** Canonical Parquet/GeoParquet tables with native geography,
+    missingness and provenance
+  - **Gate:** Existing contracts and producing-manifest verification
+- **Gold**
+  - **Contents:** Verified analytical tables and report artifacts
+  - **Gate:** Explicit scientific feasibility and permitted report use
 
 Snapshots and lineage verification use the existing `dhe` CLI, immutable
 manifests and source checks. Synthetic/native software qualification is
@@ -70,7 +77,8 @@ deployment is required** for the current single-writer immutable workflow.
 
 Original research data and real derived tables stay **outside Git**. Local
 catalogues may reveal paths or source metadata and need access controls
-appropriate to those records. See [sources and permissions](conductor/sources.md).
+appropriate to those records. See
+[sources and permissions](conductor/sources.md).
 
 ## Install
 
@@ -96,7 +104,8 @@ the subsequent build uses cached, locked dependencies.
 ## Minimal offline usage
 
 After provisioning the native tools and a reviewed `runtime.local.json` as
-described in the [runtime guide](docs/foundation-runtime.md#build-and-provision):
+described in the
+[runtime guide](docs/foundation-runtime.md#build-and-provision):
 
 ```sh
 target/release/dhe --runtime runtime.local.json --offline manifest verify
@@ -136,18 +145,22 @@ retained receipts. [Project workflow](conductor/workflow.md),
 [architecture](conductor/architecture.md) and
 [Conductor work packages](conductor/work-packages.json) define ownership and
 acceptance. [Repository maintenance](docs/repository-maintenance.md) documents
-the pinned [central repository standards](https://github.com/edithatogo/repository-standards).
+the pinned
+[central repository standards](https://github.com/edithatogo/repository-standards).
 CI successes do not substitute for native source, privacy, scientific or
 operational acceptance; do not weaken required checks to merge a change.
 
 ## Security and support
 
-Use the inherited [security reporting policy](https://github.com/edithatogo/.github/blob/main/SECURITY.md)
+Use the inherited
+[security reporting policy](https://github.com/edithatogo/.github/blob/main/SECURITY.md)
 for a private vulnerability report. Do not place credentials, private
 clinical/workforce records, sensitive source data or exploit details in public
-issues or pull requests. [Support](https://github.com/edithatogo/.github/blob/main/SUPPORT.md),
+issues or pull requests.
+[Support](https://github.com/edithatogo/.github/blob/main/SUPPORT.md),
 [contribution guidance](https://github.com/edithatogo/.github/blob/main/CONTRIBUTING.md)
-and [accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md)
+and
+[accessibility guidance](https://github.com/edithatogo/.github/blob/main/ACCESSIBILITY.md)
 are maintained as account defaults.
 
 ## Citation and rights

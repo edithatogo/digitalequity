@@ -4,9 +4,11 @@ This is a read-only diagnostic of **already completed** GitHub Actions runs,
 not a replacement for the existing coverage parser or a fresh qualification
 run. No runner, additional package, token or dataset is required.
 
-The three original [standards automation runs](https://github.com/edithatogo/digitalequity/actions/workflows/standards-automation.yml)
+The three original
+[standards automation runs](https://github.com/edithatogo/digitalequity/actions/workflows/standards-automation.yml)
 are `50600769877` (PR), `50810578693` (main push) and `50815165836`
-(main push). Their individually SHA-256-bound ZIPs each contain one byte-identical
+(main push). Their individually SHA-256-bound ZIPs each contain one
+byte-identical
 `lcov.info`. `artifact-manifest.json` identifies the required local ZIP names,
 run identities and separately reported GitHub artifact digests.
 
@@ -24,7 +26,8 @@ python -I -m unittest discover -s tests -p 'test_*.py' -v
 ```
 
 This exact replay and all seven tests passed with Python **3.15.1** on the
-existing free public runner in [run 50857836774](https://github.com/edithatogo/digitalequity/actions/runs/50857836774),
+existing free public runner in
+[run 50857836774](https://github.com/edithatogo/digitalequity/actions/runs/50857836774),
 at head `74f161630f44e906524cfec8cacc4c03862b93b9`, attempt 1, job
 `156971402326`. The job used pinned checkout/setup-python actions and the
 standard read-only workflow token to retrieve the three unchanged GitHub ZIPs.
@@ -42,7 +45,7 @@ Actual original-data replay ran offline and passed;
 input ZIP payloads and private logs were not committed here.
 
 | Original measurement | Hit / total |
-|---|---:|
+| --- | ---: |
 | Native LCOV `LH/LF` | 9,921 / 29,797 |
 | Physical unique `DA` | 9,803 / 29,255 |
 | Summary excess | 118 / 542 |
