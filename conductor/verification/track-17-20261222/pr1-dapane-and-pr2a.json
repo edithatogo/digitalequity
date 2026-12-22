@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-17",
+  "slice_id": "TRACK-17-PR-1",
+  "increment_id": "TRACK-11-PR-2a",
+  "title": "dapane valuation adapter (replacing fictional costing / deprecated mchs) and TRACK-11-PR-2a",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_and_synthetic_replay",
+  "python_version": "3.15.1",
+  "provider_pins": {
+    "dapane_revision": "f1cc639b08679ebc7e35d81cf86df2cf7562295f",
+    "dapane_profiles": [
+      "dapane-core/0.1",
+      "dapane-interval/0.1",
+      "dapane-mchs-atlas/0.1"
+    ],
+    "standalone_mchs_deprecated": true,
+    "standalone_mchs_dependency": null
+  },
+  "code_sha256": {
+    "frontier/__init__.py": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
+    "frontier/dapane_adapter.py": "07cc55cbfd0e230b105ec6ddac8d96ebfbe145a30cb17ff4b6cb4a480a305284",
+    "frontier/track11_pr2a_audit.py": "e6c8bef210eeb9c0f57340810d3ac06b7c0d46bb55ea28bd04da11317e65d996",
+    "tests/test_track17_dapane_pr2a.py": "46b35c7910ee0d1a3c81df6eb1c1e28d2487334db3c4082d0364960c2043c07e"
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false
+  },
+  "epistemic_boundaries": {
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "incremental_cost": null,
+    "qaly_gain": null,
+    "icer": null,
+    "opportunity_cost_combined_with_funding": false,
+    "care_governance_receipt_required_for_first_nations_promotion": true,
+    "frozen_governance_gates": [
+      "reviewed_estimand",
+      "perspective_and_horizon",
+      "discounting"
+    ]
+  },
+  "checks": {
+    "unittest_cases_passed": 7,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Verifies exact-decimal shared-cost conservation, uniform-calendar-day rate-boundary interval splitting, absorbed NWAU/NEP26 view separation, HPF76 suppression propagation, CARE ILOC/IARE segregation, and governance freeze on synthetic snapshots.",
+    "External AIHW HPF76 SA3 downloads remain outside Git under user-supplied external source roots.",
+    "Historical tools/economic_support.py remains untouched to preserve Track 15 OpenGrep hash bindings; frontier/dapane_adapter.py supersedes it for Track 17+."
+  ]
+}

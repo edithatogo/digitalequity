@@ -1,0 +1,471 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Synthetic offline verification tests for TRACK-17-PR-1 (dapane adapter + TRACK-11-PR-2a)."""
+
+from __future__ import annotations
+
+import hashlib
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from frontier import dapane_adapter as dapane
+from frontier import track11_pr2a_audit as pr2a
+
+
+def _shared_tower_request() -> dict:
+    return {
+        "run_id": "fnq-synthetic-tower-cost",
+        "knowledge_cutoff": "2026-12-22",
+        "policy": {
+            "id": "fnq-economic-cost",
+            "version": "1.0.0",
+            "currency": "AUD",
+            "price_year": 2026,
+            "perspective": "health_focused_full_project",
+            "basis": "economic_cost",
+            "rounding": {"scale": 2, "mode": "half_even"},
+        },
+        "quotes": [
+            {
+                "id": "macro-tower-build",
+                "target": "mbsp_macro_site",
+                "unit": "site",
+                "amount": "600000.00",
+                "per_quantity": "1",
+                "currency": "AUD",
+                "price_year": 2026,
+                "basis": "economic_cost",
+                "valid_from": "2026-01-01",
+                "valid_to": "2027-01-01",
+                "known_from": "2026-01-01",
+            },
+            {
+                "id": "field-maintenance",
+                "target": "field_technician_hour",
+                "unit": "hour",
+                "amount": "120.00",
+                "per_quantity": "1",
+                "currency": "AUD",
+                "price_year": 2026,
+                "basis": "economic_cost",
+                "valid_from": "2026-01-01",
+                "valid_to": "2027-01-01",
+                "known_from": "2026-01-01",
+            },
+        ],
+        "usage": [
+            {
+                "id": "shared-tower-fnq-01",
+                "target": "mbsp_macro_site",
+                "unit": "site",
+                "quantity": "1",
+                "service_date": "2026-07-15",
+                "quote_id": "macro-tower-build",
+            },
+            {
+                "id": "maint-sa3-30602",
+                "target": "field_technician_hour",
+                "unit": "hour",
+                "quantity": "25",
+                "service_date": "2026-08-01",
+                "quote_id": "field-maintenance",
+                "attribution_object_id": "SA3-30602",
+            },
+        ],
+        "allocations": [
+            {
+                "usage_id": "shared-tower-fnq-01",
+                "shares": [
+                    {
+                        "target_id": "SA3-30602",
+                        "share": {"numerator": "1", "denominator": "3"},
+                    },
+                    {
+                        "target_id": "SA3-30605",
+                        "share": {"numerator": "2", "denominator": "3"},
+                    },
+                ],
+            }
+        ],
+    }
+
+
+def _rate_boundary_interval_request() -> dict:
+    """Synthetic parity fixture matching dapane/fixtures/intervals/rate-boundary.json."""
+    return {
+        "schema_version": "0.1",
+        "request": {
+            "schema_version": "0.2",
+            "run_id": "interval-reference",
+            "knowledge_cutoff": "2026-02-03",
+            "policy": {
+                "id": "synthetic-cost",
+                "version": "1",
+                "currency": "AUD",
+                "price_year": 2026,
+                "perspective": "provider",
+                "basis": "financial_cost",
+                "rounding": {"scale": 2, "mode": "half_even"},
+            },
+            "quotes": [
+                {
+                    "id": "before",
+                    "target": "field-engineer-time",
+                    "unit": "hour",
+                    "amount": "90",
+                    "per_quantity": "1",
+                    "currency": "AUD",
+                    "price_year": 2026,
+                    "basis": "financial_cost",
+                    "valid_from": "2026-01-01",
+                    "valid_to": "2026-02-01",
+                    "known_from": "2026-01-01",
+                },
+                {
+                    "id": "after",
+                    "target": "field-engineer-time",
+                    "unit": "hour",
+                    "amount": "120",
+                    "per_quantity": "1",
+                    "currency": "AUD",
+                    "price_year": 2026,
+                    "basis": "financial_cost",
+                    "valid_from": "2026-02-01",
+                    "valid_to": "2027-01-01",
+                    "known_from": "2026-01-01",
+                },
+            ],
+            "usage": [],
+        },
+        "intervals": [
+            {
+                "id": "engineer-line",
+                "target": "field-engineer-time",
+                "unit": "hour",
+                "quantity": "1",
+                "start": "2026-01-31",
+                "end": "2026-02-03",
+                "quote_ids": ["before", "after"],
+                "exposure": "uniform_calendar_day",
+            }
+        ],
+    }
+
+
+def _synthetic_hpf76_csv() -> bytes:
+    header = (
+        "sa3_code,sa3_name,state,financial_year,remoteness_area,seifa_quintile,"
+        "erp,pph_count,pph_rate_per_100k,suppression_flag,iloc_code,iare_code\n"
+    )
+    rows = []
+    # SA3 30602 (Outer Regional): complete usable across all 5 years
+    for fy in ("2019-20", "2020-21", "2021-22", "2022-23", "2023-24"):
+        rows.append(
+            f"30602,Cairns - North,QLD,{fy},Outer Regional,3,52000,1450,2788.46,,,"
+        )
+    # SA3 30605 (Very Remote): low count/ERP suppressed in some years, small rate <20 in one year
+    rows.append(
+        "30605,Far North,QLD,2019-20,Very Remote,1,2400,25,1041.67,,,"
+    )  # ERP < 2500 -> rate suppressed
+    rows.append(
+        "30605,Far North,QLD,2020-21,Very Remote,1,2600,18,692.31,,,"
+    )  # count < 20 -> rate suppressed
+    rows.append(
+        "30605,Far North,QLD,2021-22,Very Remote,1,2600,3,115.38,,,"
+    )  # count 1-4 -> both suppressed
+    rows.append(
+        "30605,Far North,QLD,2022-23,Very Remote,1,250,12,4800.00,,,"
+    )  # ERP < 300 -> both suppressed
+    rows.append("30605,Far North,QLD,2023-24,Very Remote,1,2600,n.p.,n.p.,suppressed,,")
+    # Native ILOC stratum row: must be segregated with CARE hold, never pooled into SA3 stats
+    rows.append(",,,2023-24,Very Remote,1,,,,,ILOC301001,IARE301")
+    return (header + "\n".join(rows) + "\n").encode("utf-8")
+
+
+def _write_file(root: Path, rel: str, content: bytes) -> tuple[str, int, str]:
+    target = root / rel
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(content)
+    return rel, len(content), hashlib.sha256(content).hexdigest()
+
+
+class Track17DapaneAndPr2aTests(unittest.TestCase):
+    def test_conserving_shared_cost_allocation_charges_tower_once(self) -> None:
+        req = _shared_tower_request()
+        out = dapane.evaluate_conserving_ledger(req)
+        self.assertEqual(out["provider"], "dapane")
+        self.assertTrue(out["standalone_mchs_deprecated"])
+        self.assertIsNone(out["standalone_mchs_dependency"])
+        self.assertEqual(out["totals"]["rounded"], "603000.00")
+        self.assertTrue(out["conservation"]["conserved"])
+        self.assertEqual(out["conservation"]["exact_residual"], "0")
+        self.assertTrue(out["conservation"]["double_counting_prevented"])
+        # SA3-30602 gets 1/3 * 600,000 + 3,000 = 203,000.00; SA3-30605 gets 400,000.00
+        self.assertEqual(out["object_views"]["SA3-30602"]["rounded"], "203000.00")
+        self.assertEqual(out["object_views"]["SA3-30605"]["rounded"], "400000.00")
+
+        # Native evaluator hook cross-checks conservation
+        verified = dapane.evaluate_conserving_ledger(
+            req, evaluator=lambda _r: {"totals": {"rounded": "603000.00"}}
+        )
+        self.assertEqual(verified["execution_mode"], "native_dapane_verified")
+
+        # Non-conserving shares (sum != 1) must be refused
+        bad = _shared_tower_request()
+        bad["allocations"][0]["shares"][1]["share"] = {
+            "numerator": "1",
+            "denominator": "2",
+        }
+        with self.assertRaises(ValueError):
+            dapane.evaluate_conserving_ledger(bad)
+
+    def test_interval_rate_boundary_matches_dapane_fixture(self) -> None:
+        out = dapane.evaluate_interval_schedule(_rate_boundary_interval_request())
+        self.assertEqual(len(out["segments"]), 2)
+        self.assertEqual(out["segments"][0]["amount_rounded"], "30.00")
+        self.assertEqual(out["segments"][1]["amount_rounded"], "80.00")
+        self.assertEqual(out["totals"]["rounded_from_exact"], "110.00")
+        self.assertEqual(out["totals"]["sum_of_rounded_segments"], "110.00")
+        # Replay scalar request must produce identical total
+        replayed = dapane.evaluate_conserving_ledger(out["replay_scalar_request"])
+        self.assertEqual(replayed["totals"]["rounded"], "110.00")
+
+        # Uncovered gap between quotes must fail
+        gap_req = _rate_boundary_interval_request()
+        gap_req["request"]["quotes"][1]["valid_from"] = "2026-02-02"
+        with self.assertRaises(ValueError):
+            dapane.evaluate_interval_schedule(gap_req)
+
+        # Overlapping quote windows must fail
+        overlap_req = _rate_boundary_interval_request()
+        overlap_req["request"]["quotes"][0]["valid_to"] = "2026-02-02"
+        with self.assertRaises(ValueError):
+            dapane.evaluate_interval_schedule(overlap_req)
+
+    def test_absorbed_nwau_nep26_keeps_funding_separate_from_opportunity_cost(
+        self,
+    ) -> None:
+        resource_report = dapane.evaluate_conserving_ledger(_shared_tower_request())
+        nwau_report = dapane.evaluate_nwau_funding_view(
+            activities=[
+                {
+                    "id": "pph-acute-synthetic-01",
+                    "classification_code": "SYNTHETIC-PPH-DRG",
+                    "service_date": "2026-08-15",
+                    "nwau": "1.25",
+                }
+            ],
+            resource_cost_report=resource_report,
+        )
+        self.assertEqual(nwau_report["profile"], "dapane-mchs-atlas/0.1")
+        self.assertTrue(nwau_report["standalone_mchs_deprecated"])
+        self.assertFalse(nwau_report["opportunity_cost_combined_with_funding"])
+        self.assertTrue(nwau_report["combined_total_omitted"])
+        self.assertIsNone(nwau_report["causal_effect"])
+        self.assertIsNone(nwau_report["qaly_gain"])
+        self.assertIsNone(nwau_report["icer"])
+        # 1.25 * 7418 = 9272.50 AUD
+        self.assertEqual(
+            nwau_report["views"]["funding"]["total_funding_rounded_aud"], "9272.50"
+        )
+        self.assertEqual(
+            nwau_report["views"]["resource_cost"]["total_rounded_aud"], "603000.00"
+        )
+
+        # Out-of-window service date must be refused
+        with self.assertRaises(ValueError):
+            dapane.evaluate_nwau_funding_view(
+                activities=[
+                    {"id": "bad-date", "service_date": "2025-08-15", "nwau": "1.0"}
+                ]
+            )
+
+    def test_rejects_floats_booleans_nominal_real_mismatch_and_duplicate_keys(
+        self,
+    ) -> None:
+        with self.assertRaises(ValueError):
+            dapane.parse_exact_fraction(1.25)
+        with self.assertRaises(ValueError):
+            dapane.parse_exact_fraction(True)
+        with self.assertRaises(ValueError):
+            dapane.parse_strict_json(b'{"a": 1, "a": 2}')
+        with self.assertRaises(ValueError):
+            dapane.parse_strict_json(b'{"x": NaN}')
+        with self.assertRaises(ValueError):
+            dapane.discount_cash_flows(["100"], real_rate="0.05", basis="nominal")
+
+    def test_hpf76_sa3_suppression_propagation_and_care_hold(self) -> None:
+        records = pr2a._parse_hpf76_csv(_synthetic_hpf76_csv())
+        audit = pr2a.audit_hpf76_sa3_panel(records)
+        self.assertEqual(audit["epistemic_class"], "derived_descriptive")
+        self.assertFalse(audit["suppression_policy"]["suppressed_coerced_to_zero"])
+        self.assertEqual(audit["panel_coverage"]["unique_sa3_count"], 2)
+        self.assertEqual(audit["panel_coverage"]["total_sa3_rows"], 10)
+        # Only SA3 30602 has all 5 years unsuppressed for count and rate
+        self.assertEqual(audit["panel_coverage"]["sap_min_5yr_count_sa3s"], 1)
+        self.assertEqual(audit["panel_coverage"]["sap_min_5yr_rate_sa3s"], 1)
+        # Very Remote: 5 rows -> 3 count-suppressed (60.00%), 5 rate-suppressed (100.00%)
+        vr = audit["by_remoteness_area"]["Very Remote"]
+        self.assertEqual(vr["count_suppression_share_pct"], "60.00")
+        self.assertEqual(vr["rate_suppression_share_pct"], "100.00")
+        # CARE safeguards segregated ILOC/IARE row without pooling into SA3 stats
+        self.assertEqual(audit["care_safeguards"]["iloc_iare_rows_segregated"], 1)
+        self.assertTrue(audit["care_safeguards"]["care_governance_receipt_required"])
+        self.assertTrue(audit["care_safeguards"]["care_public_promotion_hold"])
+        self.assertEqual(audit["care_safeguards"]["external_outreach_emails_sent"], 0)
+        self.assertEqual(audit["scientific_status"]["causal"], "not_estimable")
+        self.assertEqual(audit["scientific_status"]["economic"], "not_estimable")
+
+    def test_nep26_scenario_thresholds_and_governance_freeze_preserve_track11_holds(
+        self,
+    ) -> None:
+        thresholds = pr2a.compute_nep26_scenario_thresholds(
+            scenario_id="fnq_mbsp_5yr_synthetic",
+            annual_project_resource_costs_aud=[
+                "500000",
+                "40000",
+                "40000",
+                "40000",
+                "40000",
+            ],
+        )
+        self.assertEqual(thresholds["epistemic_class"], "modelled_scenario")
+        self.assertFalse(thresholds["opportunity_cost_combined_with_funding"])
+        self.assertEqual(thresholds["scientific_status"]["causal"], "not_estimable")
+        self.assertEqual(thresholds["scientific_status"]["economic"], "not_estimable")
+        self.assertIsNone(thresholds["scientific_status"]["icer"])
+        by_id = {row["rate_id"]: row for row in thresholds["discount_rate_scenarios"]}
+        self.assertEqual(
+            by_id["pbac_sensitivity_0pct"]["resource_opportunity_cost_pv_aud"],
+            "660000.00",
+        )
+        # Monotonic present value ordering: 0% > 3.5% > 5% > 7%
+        pvs = [
+            float(by_id[k]["resource_opportunity_cost_pv_aud"])
+            for k in (
+                "pbac_sensitivity_0pct",
+                "pbac_sensitivity_3_5pct",
+                "pbac_primary_5pct",
+                "qld_paf_sensitivity_7pct",
+            )
+        ]
+        self.assertEqual(pvs, sorted(pvs, reverse=True))
+
+        freeze = pr2a.build_governance_freeze_record()
+        self.assertEqual(
+            set(freeze["frozen_governance_gates"]),
+            {"reviewed_estimand", "perspective_and_horizon", "discounting"},
+        )
+        self.assertEqual(len(freeze["remaining_blocked_empirical_gates"]), 7)
+        self.assertFalse(freeze["scientific_status"]["empirical_design_accepted"])
+        self.assertFalse(freeze["scientific_status"]["economic_model_accepted"])
+        self.assertEqual(freeze["emails_sent"], 0)
+
+    def test_offline_cli_manifest_replay_and_security_refusals(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "external_hpf76"
+            csv_bytes = _synthetic_hpf76_csv()
+            rel, nbytes, sha = _write_file(root, "aihw/hpf76_sa3.csv", csv_bytes)
+            t_rel, t_bytes, t_sha = _write_file(
+                root,
+                "terms/aihw_cc_by_4.txt",
+                b"AIHW CC BY 4.0 archived licence terms\n",
+            )
+            manifest_path = Path(tmp) / "manifest.json"
+            manifest = {
+                "schema_version": 1,
+                "country_code": "AU",
+                "data_policy": "public_open_data_only",
+                "hpf76_source": {
+                    "id": "AIHW_HPF76_NATIONAL_SA3",
+                    "licence": "CC BY 4.0",
+                    "format": "csv",
+                    "path": rel,
+                    "bytes": nbytes,
+                    "sha256": sha,
+                    "terms_url": "https://www.aihw.gov.au/about-our-data/copyright",
+                    "terms_path": t_rel,
+                    "terms_bytes": t_bytes,
+                    "terms_sha256": t_sha,
+                },
+            }
+            manifest_path.write_text(
+                json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8"
+            )
+
+            out_path = Path(tmp) / "pr2a_receipt.json"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-IB",
+                    str(ROOT / "frontier/track11_pr2a_audit.py"),
+                    "--offline",
+                    "--manifest",
+                    str(manifest_path),
+                    "--source-root",
+                    str(root),
+                    "--output",
+                    str(out_path),
+                ],
+                check=False,
+                capture_output=True,
+                timeout=15,
+            )
+            self.assertEqual(
+                proc.returncode, 0, proc.stderr.decode("utf-8", errors="replace")
+            )
+            report = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertEqual(report["slice_id"], "TRACK-17-PR-1")
+            self.assertEqual(report["increment_id"], "TRACK-11-PR-2a")
+            self.assertEqual(report["source_receipt"]["terms_sha256"], t_sha)
+            self.assertEqual(report["scientific_status"]["causal"], "not_estimable")
+
+            # Tampering one byte must fail cleanly without traceback
+            (root / rel).write_bytes(csv_bytes.replace(b"1450", b"1451"))
+            bad = subprocess.run(
+                [
+                    sys.executable,
+                    "-IB",
+                    str(ROOT / "frontier/track11_pr2a_audit.py"),
+                    "--offline",
+                    "--manifest",
+                    str(manifest_path),
+                    "--source-root",
+                    str(root),
+                ],
+                check=False,
+                capture_output=True,
+                timeout=15,
+            )
+            self.assertEqual(bad.returncode, 2)
+            self.assertNotIn(b"Traceback", bad.stderr)
+
+            # Refuse symlink, traversal, unreviewed licence, missing terms
+            outside = Path(tmp) / "outside.csv"
+            outside.write_bytes(csv_bytes)
+            link = root / "link.csv"
+            link.symlink_to(outside)
+            (root / rel).write_bytes(csv_bytes)
+            for label, override in (
+                ("symlink", {"path": "link.csv"}),
+                ("traversal", {"path": "../outside.csv"}),
+                ("bad_licence", {"licence": "Proprietary"}),
+                ("missing_terms", {"terms_sha256": ""}),
+            ):
+                bad_m = json.loads(json.dumps(manifest))
+                bad_m["hpf76_source"].update(override)
+                m_path = Path(tmp) / f"bad_{label}.json"
+                m_path.write_text(json.dumps(bad_m), encoding="utf-8")
+                with self.subTest(case=label), self.assertRaises(ValueError):
+                    pr2a.replay_hpf76_manifest(m_path, root)
+
+
+if __name__ == "__main__":
+    unittest.main()

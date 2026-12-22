@@ -829,8 +829,8 @@
       "id": "TRACK-17",
       "conductor_track_id": "track_17_dapane_voiage_decision_analytics_20261222",
       "title": "Dapane microcosting, voiage VOI and quasi-experimental frontier",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
       "plan_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
       "pr_ids": [
@@ -2663,7 +2663,7 @@
       "id": "TRACK-17-PR-1",
       "track_id": "TRACK-17",
       "title": "dapane adapter (replacing fictional costing / deprecated mchs) and TRACK-11-PR-2a",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-11-PR-1"
       ],
@@ -2674,8 +2674,8 @@
       "plan_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
       "spec_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-17-20261222/pr1-dapane-and-pr2a.json",
+      "acceptance_note": "Offline dapane exact-decimal valuation adapter (frontier/dapane_adapter.py; standalone mchs deprecated) and TRACK-11-PR-2a HPF76 SA3 suppression audit, NEP26 scenario threshold framing, and governance freeze (frontier/track11_pr2a_audit.py) verified on Python 3.15.1. TRACK-11 empirical causal/economic not_estimable holds remain intact."
     },
     {
       "id": "TRACK-17-PR-2",
