@@ -594,6 +594,49 @@ class JasperPublicTelemetryTests(unittest.TestCase):
                 with self.subTest(case=label), self.assertRaises(ValueError):
                     telemetry.replay_manifest(manifest_path, root)
 
+    def test_rejects_unsafe_source_ids_for_export_paths(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "snapshots"
+            root.mkdir()
+            raw = _bom_track_csv()
+            digest = hashlib.sha256(raw).hexdigest()
+            (root / "real.csv").write_bytes(raw)
+            valid_terms = _write_terms(
+                root,
+                "terms/bom.txt",
+                "https://www.bom.gov.au/other/copyright.shtml",
+                b"BoM CC BY 4.0 archived terms\n",
+            )
+            export_dir = Path(tmp) / "parquet_out"
+            for bad_id in ("../escape", "/tmp/evil", "sub/name", "a..b", "bad\\slash", ""):
+                manifest_path = Path(tmp) / "m_bad_id.json"
+                manifest_path.write_text(
+                    json.dumps(
+                        {
+                            "schema_version": 1,
+                            "country_code": "AU",
+                            "data_policy": "public_open_data_only",
+                            "sources": [
+                                {
+                                    "id": bad_id,
+                                    "family": "bom_best_track",
+                                    "licence": "CC BY 4.0",
+                                    "path": "real.csv",
+                                    "bytes": len(raw),
+                                    "sha256": digest,
+                                    **valid_terms,
+                                }
+                            ],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                with self.subTest(source_id=bad_id), self.assertRaises(ValueError):
+                    telemetry.replay_manifest(manifest_path, root)
+                with self.subTest(parquet_id=bad_id), self.assertRaises(ValueError):
+                    telemetry.write_optional_parquet(export_dir, {bad_id: [{"x": 1}]})
+            self.assertFalse((Path(tmp) / "escape.parquet").exists())
+
 
 if __name__ == "__main__":
     unittest.main()

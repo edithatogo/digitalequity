@@ -71,6 +71,7 @@ AU_LON_MAX = 165.0
 # NASA Black Marble sinusoidal tiles overlapping Queensland / FNQ and mainland Australia
 AU_VIIRS_TILE_RE = re.compile(r"^h(?:2[7-9]|3[0-4])v(?:09|1[0-3])$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+SAFE_SOURCE_ID_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]{0,95}$")
 SAFE_RELPATH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 HTTPS_URL_RE = re.compile(r"^https://[^\s]+$")
 
@@ -788,6 +789,18 @@ def write_optional_parquet(
     parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
 ) -> list[str]:
     """Write canonical Parquet tables when pyarrow is available in the local runtime."""
+    resolved_dir = parquet_dir.resolve()
+    for name in sorted(tables):
+        require(
+            isinstance(name, str)
+            and SAFE_SOURCE_ID_RE.fullmatch(name) is not None
+            and ".." not in name,
+            f"unsafe Parquet table identifier: {name!r}",
+        )
+        require(
+            (parquet_dir / f"{name}.parquet").resolve().is_relative_to(resolved_dir),
+            f"Parquet output escapes target directory: {name!r}",
+        )
     import pyarrow as pa
     import pyarrow.parquet as pq
 
@@ -848,8 +861,11 @@ def replay_manifest(
         terms_bytes = entry.get("terms_bytes")
         terms_sha = entry.get("terms_sha256")
         require(
-            isinstance(sid, str) and bool(sid.strip()) and sid not in seen_ids,
-            "unique source id required",
+            isinstance(sid, str)
+            and SAFE_SOURCE_ID_RE.fullmatch(sid) is not None
+            and ".." not in sid
+            and sid not in seen_ids,
+            "unique safe single-component source id required",
         )
         seen_ids.add(sid)
         require(family in ALLOWED_FAMILIES, f"unsupported telemetry family: {family}")
