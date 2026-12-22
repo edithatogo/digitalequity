@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-18",
+  "slice_id": "TRACK-18-PR-1",
+  "title": "Five provenance-stamped offline static figures (SVG and PDF)",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_synthetic_replay_and_itu_p2109_oracle_parity",
+  "python_version": "3.15.1",
+  "code_sha256": {
+    "frontier/epistemic_figures.py": "e4ef785043622e1bac68f59362492d6d781af67aba90da66c397c0b17b1c0128",
+    "tests/test_track18_epistemic_figures.py": "6571ba3dafad12cfc0429e81ffce10ce73c496a1e341930726c2ae92a75f4e95"
+  },
+  "figures_supported": [
+    "fig1_vsup_sa3_choropleth",
+    "fig2_national_lorenz_curves",
+    "fig3_blocker_bounty_evppi_waterfall",
+    "fig4_dcea_equity_efficiency_plane",
+    "fig5_indoor_rsrp_ridgelines"
+  ],
+  "formats_supported": [
+    "svg",
+    "pdf"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false,
+    "platinum_fourth_rust_tier_added": false,
+    "standalone_mchs_dependency": null
+  },
+  "epistemic_boundaries": {
+    "epistemic_classes_emitted": [
+      "derived_descriptive",
+      "modelled_scenario"
+    ],
+    "causal_estimate_refused": true,
+    "suppressed_coerced_to_zero": false,
+    "suppressed_hatched_and_desaturated": true,
+    "licence_separation_enforced": [
+      "CC BY 4.0",
+      "CC BY-NC-SA 4.0"
+    ],
+    "itu_p2109_oracle_pdf_sha256": "2843570ac56c17eeda3b1db664683a8d8520cb6dbe6f3d657a70e61f36f09281",
+    "strd_material_inference_claimed": false,
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true,
+    "care_output_segregation_enforced": true
+  },
+  "checks": {
+    "unittest_cases_passed": 7,
+    "itu_p2109_oracle_cases_matched": 22,
+    "zero_network_calls_verified": true,
+    "bit_identical_determinism_verified": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Verifies deterministic offline SVG and PDF rendering, embedded input and code SHA-256 provenance, epistemic class badges, CC BY 4.0 vs. CC BY-NC-SA 4.0 licence separation, hatched suppressed/unknown/low-support handling, 22-case ITU-R P.2109-2 oracle parity, CARE governance hold file segregation, and zero network calls on synthetic Australian fixtures.",
+    "Generated figure outputs and real public source snapshots remain outside Git under user-supplied external roots.",
+    "Scenario figures (Blocker-Bounty EVPPI waterfall, DCEA Equity-Efficiency plane, ITU-R P.2109-2 STRD ridgelines) remain tagged modelled_scenario and never resolve TRACK-11 empirical causal or economic holds."
+  ]
+}

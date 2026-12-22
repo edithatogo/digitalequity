@@ -856,8 +856,8 @@
       "id": "TRACK-18",
       "conductor_track_id": "track_18_visualisation_and_atlas_20261222",
       "title": "Epistemic visualisations and offline Australian atlas",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_18_visualisation_and_atlas_20261222/spec.md",
       "plan_path": "tracks/track_18_visualisation_and_atlas_20261222/plan.md",
       "pr_ids": [
@@ -2718,7 +2718,7 @@
       "id": "TRACK-18-PR-1",
       "track_id": "TRACK-18",
       "title": "Five provenance-stamped offline static figures",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-10-PR-3",
         "TRACK-17-PR-2"
@@ -2731,8 +2731,8 @@
       "plan_path": "tracks/track_18_visualisation_and_atlas_20261222/plan.md",
       "spec_path": "tracks/track_18_visualisation_and_atlas_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_18_visualisation_and_atlas_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-18-20261222/pr1-static-figures.json",
+      "acceptance_note": "Offline zero-dependency deterministic SVG and PDF generator (frontier/epistemic_figures.py) verified on Python 3.15.1 across all five figures (VSUP bivariate SA3 choropleth, 340-SA3 SEIFA IRSD Lorenz/concentration curves, voiage Blocker-Bounty EVPPI waterfall, DCEA Equity-Efficiency Impact Plane, and ITU-R P.2109-2 x ABS STRD indoor RSRP ridgelines matching all 22 frozen oracle cases). Embeds input/code SHA-256 digests, epistemic class badges, hatched suppression/unknown legends, CC BY 4.0 vs. CC BY-NC-SA 4.0 licence separation, CARE hold segregation, and zero network calls; TRACK-11 empirical holds and 3-tier src/medallion.rs remain unchanged."
     },
     {
       "id": "TRACK-18-PR-2",
