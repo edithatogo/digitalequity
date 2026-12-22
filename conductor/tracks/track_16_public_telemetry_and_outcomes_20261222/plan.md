@@ -1,14 +1,14 @@
 # TRACK-16 — Plan
 
-Status: **new** (awaiting Wave 1 start).
+Status: **in_progress** (Wave 1: `TRACK-16-PR-1` completed).
 
 ## Slice 1 — `TRACK-16-PR-1`: Cyclone Jasper Public Telemetry (Wave 1)
-- [ ] Add hash-locked offline ingestion helpers and synthetic tests for IODA,
+- [x] Add hash-locked offline ingestion helpers and synthetic tests for IODA,
   Cloudflare Radar, NASA Black Marble `VNP46A2`, and BoM best-track/gauge data
   covering Cyclone Jasper (Dec 2023).
-- [ ] Preserve UTC timestamps, spatial support, cloud/gap flags, and explicit
+- [x] Preserve UTC timestamps, spatial support, cloud/gap flags, and explicit
   separation from carrier tower-outage logs (`TRACK-08`/`TRACK-12`).
-- [ ] Retain external snapshot receipts outside Git and verify offline replay.
+- [x] Retain external snapshot receipts outside Git and verify offline replay.
 
 ## Slice 2 — `TRACK-16-PR-2`: Broadband, UOMO & Compounding Barriers (Wave 2)
 - [ ] Ingest ACCC MBA quarterly archive and NBN SIP/technology footprints on
