@@ -856,8 +856,8 @@
       "id": "TRACK-18",
       "conductor_track_id": "track_18_visualisation_and_atlas_20261222",
       "title": "Epistemic visualisations and offline Australian atlas",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_18_visualisation_and_atlas_20261222/spec.md",
       "plan_path": "tracks/track_18_visualisation_and_atlas_20261222/plan.md",
       "pr_ids": [
@@ -2738,7 +2738,7 @@
       "id": "TRACK-18-PR-2",
       "track_id": "TRACK-18",
       "title": "Zero-server offline Australian Atlas and Platinum checklist",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-18-PR-1",
         "TRACK-16-PR-2"
@@ -2750,8 +2750,8 @@
       "plan_path": "tracks/track_18_visualisation_and_atlas_20261222/plan.md",
       "spec_path": "tracks/track_18_visualisation_and_atlas_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_18_visualisation_and_atlas_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-18-20261222/pr2-offline-atlas.json",
+      "acceptance_note": "Zero-server offline Australian Digital Health Equity Atlas (tools/australian-atlas/{index.html,atlas.js,page.js}) and Python stdlib verifier (frontier/australian_atlas.py) verified with exact Node.js/Python parity and classic file:// script execution on Python 3.15.1 and Node v26.14.0. Enforces strict offline CSP (default-src 'none'; connect-src 'none'; form-action 'none'), DOM-safe SVG rendering (createElementNS/textContent, zero DOMParser/innerHTML), bounded 127-byte PMTiles v3 Australia-only header inspection, WCAG 2.1 AA/AAA accessible contrast, hatched non-zero-coerced suppression with bidirectional value_status/epistemic_class checks, exact source-specific licence separation (CC BY 4.0, CC BY 2.5 AU, ACMA RRL bespoke licence, CC BY-NC-SA 3.0 AU, CC BY-NC-SA 4.0), synthetic provenance consistency, and the four-gate conceptual Platinum readiness checklist (docs/platinum-readiness-checklist.md) without adding a fourth storage tier to src/medallion.rs; TRACK-11 empirical holds remain unchanged."
     },
     {
       "id": "TRACK-19-PR-1",
