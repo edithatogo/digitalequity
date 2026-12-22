@@ -89,7 +89,237 @@
   });
 
   const SA3_CODE_RE = /^[1-9]\d{4}$/;
+  const GEOGRAPHY_CODE_RES = Object.freeze({
+    SA3: SA3_CODE_RE,
+    IARE: /^[1-9]\d{5}$/,
+    ILOC: /^[1-9]\d{6}$/,
+  });
+  const GEOGRAPHY_CODE_FIELDS = Object.freeze({
+    SA3: "sa3_code",
+    IARE: "iare_code",
+    ILOC: "iloc_code",
+  });
   const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
+
+  function extractGeographyCode(row, geoType) {
+    const nativeField = GEOGRAPHY_CODE_FIELDS[geoType];
+    const candidates = [];
+    for (const key of [nativeField, "geography_code", "sa3_code"]) {
+      if (
+        Object.prototype.hasOwnProperty.call(row, key) &&
+        row[key] !== undefined &&
+        row[key] !== null
+      ) {
+        candidates.push([key, row[key]]);
+      }
+    }
+    requireCond(
+      candidates.length > 0,
+      `Missing geography code for ${geoType} record (expected ${nativeField} or geography_code).`,
+    );
+    const firstVal = candidates[0][1];
+    requireCond(
+      typeof firstVal === "string",
+      `Geography code for ${geoType} must be a string; got ${String(firstVal)}.`,
+    );
+    for (const [key, val] of candidates.slice(1)) {
+      requireCond(
+        val === firstVal,
+        `Conflicting geography code fields for ${geoType}: ${candidates[0][0]}=${firstVal} vs ${key}=${String(val)}.`,
+      );
+    }
+    const pattern = GEOGRAPHY_CODE_RES[geoType];
+    requireCond(
+      pattern.test(firstVal),
+      `Invalid Australian ${geoType} code: ${firstVal}.`,
+    );
+    return firstVal;
+  }
+
+  function strictJsonParse(text) {
+    let i = 0;
+    const len = text.length;
+
+    function fail(msg) {
+      throw new Error(`Invalid JSON: ${msg} at index ${i}.`);
+    }
+
+    function skipWs() {
+      while (i < len) {
+        const ch = text.charCodeAt(i);
+        if (ch === 32 || ch === 9 || ch === 10 || ch === 13) i += 1;
+        else break;
+      }
+    }
+
+    function parseString() {
+      if (text[i] !== '"') fail("expected string");
+      i += 1;
+      let out = "";
+      while (i < len) {
+        const ch = text[i];
+        if (ch === '"') {
+          i += 1;
+          return out;
+        }
+        const code = ch.charCodeAt(0);
+        if (code < 0x20) fail("unescaped control character in string");
+        if (ch === "\\") {
+          i += 1;
+          if (i >= len) fail("unterminated escape sequence");
+          const esc = text[i];
+          if (esc === '"' || esc === "\\" || esc === "/") {
+            out += esc;
+            i += 1;
+          } else if (esc === "b") {
+            out += "\b";
+            i += 1;
+          } else if (esc === "f") {
+            out += "\f";
+            i += 1;
+          } else if (esc === "n") {
+            out += "\n";
+            i += 1;
+          } else if (esc === "r") {
+            out += "\r";
+            i += 1;
+          } else if (esc === "t") {
+            out += "\t";
+            i += 1;
+          } else if (esc === "u") {
+            const hex = text.slice(i + 1, i + 5);
+            if (!/^[0-9a-fA-F]{4}$/.test(hex)) fail("invalid unicode escape");
+            out += String.fromCharCode(parseInt(hex, 16));
+            i += 5;
+          } else {
+            fail(`invalid escape character \\${esc}`);
+          }
+        } else {
+          out += ch;
+          i += 1;
+        }
+      }
+      fail("unterminated string");
+    }
+
+    function parseNumber() {
+      const start = i;
+      if (text[i] === "-") i += 1;
+      if (text[i] === "0") {
+        i += 1;
+      } else if (text[i] >= "1" && text[i] <= "9") {
+        while (i < len && text[i] >= "0" && text[i] <= "9") i += 1;
+      } else {
+        fail("expected number");
+      }
+      if (text[i] === ".") {
+        i += 1;
+        if (!(text[i] >= "0" && text[i] <= "9")) fail("invalid fractional number");
+        while (i < len && text[i] >= "0" && text[i] <= "9") i += 1;
+      }
+      if (text[i] === "e" || text[i] === "E") {
+        i += 1;
+        if (text[i] === "+" || text[i] === "-") i += 1;
+        if (!(text[i] >= "0" && text[i] <= "9")) fail("invalid exponent");
+        while (i < len && text[i] >= "0" && text[i] <= "9") i += 1;
+      }
+      const num = Number(text.slice(start, i));
+      if (!Number.isFinite(num)) fail("non-finite JSON number");
+      return num;
+    }
+
+    function parseObject() {
+      i += 1; // '{'
+      const obj = {};
+      const seen = new Set();
+      skipWs();
+      if (text[i] === "}") {
+        i += 1;
+        return obj;
+      }
+      while (i < len) {
+        skipWs();
+        const key = parseString();
+        if (seen.has(key)) {
+          throw new Error(`Duplicate JSON key: ${JSON.stringify(key)}.`);
+        }
+        seen.add(key);
+        skipWs();
+        if (text[i] !== ":") fail("expected ':'");
+        i += 1;
+        const val = parseValue();
+        Object.defineProperty(obj, key, {
+          value: val,
+          writable: true,
+          enumerable: true,
+          configurable: true,
+        });
+        skipWs();
+        if (text[i] === ",") {
+          i += 1;
+          continue;
+        }
+        if (text[i] === "}") {
+          i += 1;
+          return obj;
+        }
+        fail("expected ',' or '}'");
+      }
+      fail("unterminated object");
+    }
+
+    function parseArray() {
+      i += 1; // '['
+      const arr = [];
+      skipWs();
+      if (text[i] === "]") {
+        i += 1;
+        return arr;
+      }
+      while (i < len) {
+        arr.push(parseValue());
+        skipWs();
+        if (text[i] === ",") {
+          i += 1;
+          continue;
+        }
+        if (text[i] === "]") {
+          i += 1;
+          return arr;
+        }
+        fail("expected ',' or ']'");
+      }
+      fail("unterminated array");
+    }
+
+    function parseValue() {
+      skipWs();
+      if (i >= len) fail("unexpected end of input");
+      const ch = text[i];
+      if (ch === "{") return parseObject();
+      if (ch === "[") return parseArray();
+      if (ch === '"') return parseString();
+      if (ch === "-" || (ch >= "0" && ch <= "9")) return parseNumber();
+      if (text.startsWith("true", i)) {
+        i += 4;
+        return true;
+      }
+      if (text.startsWith("false", i)) {
+        i += 5;
+        return false;
+      }
+      if (text.startsWith("null", i)) {
+        i += 4;
+        return null;
+      }
+      fail(`unexpected token '${ch}'`);
+    }
+
+    const result = parseValue();
+    skipWs();
+    if (i !== len) fail("trailing content after JSON value");
+    return result;
+  }
 
   const PMTILES_TILE_TYPES = Object.freeze({
     0: "unknown",
@@ -391,28 +621,28 @@
     for (const row of bundle.records) {
       requireCond(
         row && typeof row === "object" && !Array.isArray(row),
-        "Each SA3 record must be an object.",
+        "Each Atlas record must be an object.",
       );
-      const sa3 = row.sa3_code;
-      requireCond(
-        typeof sa3 === "string" && SA3_CODE_RE.test(sa3),
-        `Invalid Australian 5-digit SA3 code: ${String(sa3)}.`,
-      );
-      requireCond(!seenSa3.has(sa3), `Duplicate sa3_code in bundle: ${sa3}.`);
-      seenSa3.add(sa3);
-
-      const state = row.state;
-      requireCond(
-        typeof state === "string" && AUSTRALIAN_STATES.includes(state),
-        `Invalid Australian state/territory code: ${String(state)}.`,
-      );
-
       const geoType =
         row.geography_type === undefined ? "SA3" : row.geography_type;
       requireCond(
         typeof geoType === "string" &&
           ALLOWED_GEOGRAPHY_TYPES.includes(geoType),
-        `Unsupported geography_type for ${sa3}: ${String(geoType)}.`,
+        `Unsupported geography_type: ${String(geoType)}.`,
+      );
+
+      const sa3 = extractGeographyCode(row, geoType);
+      const geoKey = `${geoType}:${sa3}`;
+      requireCond(
+        !seenSa3.has(geoKey),
+        `Duplicate ${geoType} code in bundle: ${sa3}.`,
+      );
+      seenSa3.add(geoKey);
+
+      const state = row.state;
+      requireCond(
+        typeof state === "string" && AUSTRALIAN_STATES.includes(state),
+        `Invalid Australian state/territory code: ${String(state)}.`,
       );
 
       const vstatus = row.value_status;
@@ -618,7 +848,7 @@
     );
     const sha256 = await sha256Hex(bytes);
     const text = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
-    const bundle = JSON.parse(text);
+    const bundle = strictJsonParse(text);
     const checklist = evaluatePlatinumChecklist(bundle, {
       careGovernanceReceipt,
     });
@@ -714,7 +944,8 @@
           source_family: "ACMA_RRL_TECHNICAL",
         },
         {
-          sa3_code: "31501",
+          iloc_code: "3150101",
+          geography_code: "3150101",
           sa3_name: "Far North (Synthetic CARE Demo)",
           state: "QLD",
           geography_type: "ILOC",
@@ -726,7 +957,8 @@
           source_family: "TARGET_17_CARE_DEMO",
         },
         {
-          sa3_code: "31504",
+          iloc_code: "3150401",
+          geography_code: "3150401",
           sa3_name: "Cape York (Synthetic CARE Demo)",
           state: "QLD",
           geography_type: "ILOC",
@@ -890,6 +1122,9 @@
           ? " · CARE HOLD"
           : " · CARE GOVERNED"
         : "";
+      const displayCode = String(
+        rec.geography_code || rec.iloc_code || rec.iare_code || rec.sa3_code,
+      );
       return {
         x,
         y,
@@ -897,8 +1132,8 @@
         height: tileH,
         fill: tileFill(rec),
         fg: tileTextColor(rec),
-        ariaLabel: `${rec.sa3_code} ${rec.state} ${rec.value_status}${careTag}`,
-        titleLine: `${rec.sa3_code} · ${rec.state}${careTag}`,
+        ariaLabel: `${displayCode} ${rec.state} ${rec.value_status}${careTag}`,
+        titleLine: `${displayCode} · ${rec.state}${careTag}`,
         metricLine,
         epistemicLine: String(rec.epistemic_class),
         licenceLine: String(rec.licence),
@@ -977,6 +1212,7 @@
     validateCareReceipt,
     hasSyntheticProvenance,
     inspectPmTilesHeader,
+    strictJsonParse,
     evaluatePlatinumChecklist,
     inspectAtlasBundle,
     buildSyntheticAustralianDemoBundle,

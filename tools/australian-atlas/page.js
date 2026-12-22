@@ -283,7 +283,7 @@
       }
       const bytes = new Uint8Array(await file.arrayBuffer());
       const report = await atlas.inspectAtlasBundle(bytes);
-      activeBundle = JSON.parse(
+      activeBundle = atlas.strictJsonParse(
         new TextDecoder("utf-8", { fatal: true }).decode(bytes),
       );
       renderActiveBundle({
