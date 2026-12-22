@@ -1,16 +1,16 @@
 # TRACK-17 — Plan
 
-Status: **new** (awaiting Wave 1 start).
+Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed).
 
 ## Slice 1 — `TRACK-17-PR-1`: `dapane` Adapter & `TRACK-11-PR-2a` (Wave 1)
-- [ ] Pin and integrate `dapane` (including absorbed NWAU pricing; no
+- [x] Pin and integrate `dapane` (including absorbed NWAU pricing; no
   standalone `mchs` dependency) via a thin offline adapter replacing fictional
   `tools/economic_support.py` arithmetic while keeping exact-decimal
   conservation tests passing.
-- [ ] Execute `TRACK-11-PR-2a`: national AIHW HPF76 SA3 suppression/feasibility
+- [x] Execute `TRACK-11-PR-2a`: national AIHW HPF76 SA3 suppression/feasibility
   audit, NEP26 scenario-only threshold framing, and agent-reviewed governance
   freeze (`reviewed_estimand`, `perspective_and_horizon`, `discounting`).
-- [ ] Verify `TRACK-11` empirical statuses remain `not_estimable`.
+- [x] Verify `TRACK-11` empirical statuses remain `not_estimable`.
 
 ## Slice 2 — `TRACK-17-PR-2`: `voiage` VOI, VOP, VOH & DCEA (Wave 2)
 - [ ] Implement scenario-tagged EVPI/EVPPI/ENBS "Blocker Bounty" table ranking

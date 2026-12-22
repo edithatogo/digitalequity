@@ -1,6 +1,6 @@
 # TRACK-17 — Dapane Microcosting, Voiage VOI & Quasi-Experimental Frontier
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed; Australia-only, public-data-first).
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)
