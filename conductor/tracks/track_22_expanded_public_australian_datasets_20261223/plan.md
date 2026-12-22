@@ -11,8 +11,9 @@ Status: **new** (planned, public-data-first, Australia-only).
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [ ] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
-- [ ] Ingest AIHW NHWDS FTE/100k, Healthdirect NHSD open locations, and monthly
-  Services Australia MBS/PBS telehealth item groups across target windows.
+- [ ] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
+  telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
+  remains deferred behind its existing access gate in `sources.md`).
 
 ## Slice 3 — `TRACK-22-PR-3`: Energy Reliability, DEA Floods & ED Calibration
 - [ ] Ingest AER / Ergon / Powerlink public SAIDI/SAIFI reliability tables.

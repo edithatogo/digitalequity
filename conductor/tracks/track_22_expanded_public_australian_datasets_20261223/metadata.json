@@ -5,7 +5,7 @@
   "status": "new",
   "created_at": "2026-12-23",
   "updated_at": "2026-12-23",
-  "description": "Ingest additional open public Australian datasets covering ACMA RRL/Radcomms spectrum snapshots, Ookla Open Data (non-commercial gated), ABS SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, Healthdirect NHSD, monthly MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED summaries.",
+  "description": "Ingest additional open public Australian datasets covering ACMA RRL/Radcomms spectrum snapshots, Ookla Open Data (non-commercial gated), ABS SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED summaries.",
   "repositories": [
     "."
   ],

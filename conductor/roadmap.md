@@ -165,7 +165,7 @@ additional waves (`TRACK-20`–`TRACK-23`):
    execute real `TRACK-16` public AU archives outside Git, wire `dhe::tabular`
    (`polars-core`/`polars-arrow`) and live PMTiles/DuckDB-Wasm, and ingest
    expanded public AU datasets (ACMA RRL, licence-gated Ookla, SEIFA 2021
-   suite, ADII/GSS, NHWDS, NHSD, monthly MBS/PBS, SAIDI/SAIFI, DEA floods,
+   suite, ADII/GSS, NHWDS, monthly MBS/PBS, SAIDI/SAIFI, DEA floods,
    RFDS/QLD ED summaries).
 6. **Wave 6 (`TRACK-23` — Frontier methods):** `BYM2` spatial smoothing,
    SII/RII/Kakwani/Oaxaca–Blinder equity decomposition, continuous-dose

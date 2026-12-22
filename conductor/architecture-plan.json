@@ -3062,7 +3062,7 @@
     {
       "id": "TRACK-22-PR-2",
       "track_id": "TRACK-22",
-      "title": "ABS SEIFA 2021 suite, ADII/GSS, NHWDS, NHSD and monthly MBS/PBS",
+      "title": "ABS SEIFA 2021 suite, ADII/GSS, NHWDS and monthly MBS/PBS",
       "status": "new",
       "depends_on": [
         "TRACK-16-PR-3"
@@ -3075,7 +3075,7 @@
       "spec_path": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_22_expanded_public_australian_datasets_20261223/spec.md",
       "verification": null,
-      "acceptance_note": "Public AU socioeconomic, digital-ability, workforce, facility, and telehealth time-series tables preserving native geography and suppression rules."
+      "acceptance_note": "Public AU socioeconomic, digital-ability, workforce, and telehealth time-series tables preserving native geography and suppression rules. Healthdirect NHSD remains deferred behind its existing access gate in sources.md."
     },
     {
       "id": "TRACK-22-PR-3",

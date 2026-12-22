@@ -137,7 +137,7 @@ fourth Rust tier in `src/medallion.rs` yet).
 - [ ] **TRACK-22 — Expanded public Australian datasets (AU-only, zero outreach)** —
   [index](./tracks/track_22_expanded_public_australian_datasets_20261223/index.md).
   ACMA RRL/Radcomms snapshots, Ookla Open Data (non-commercial gated), ABS
-  SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, Healthdirect NHSD, monthly
+  SEIFA 2021 full suite, ADII/GSS, AIHW NHWDS, monthly
   MBS/PBS, AER/Ergon/Powerlink SAIDI/SAIFI, DEA flood extents, and RFDS/QLD ED
   summaries.
 - [ ] **TRACK-23 — Frontier econometric, spatial, and decision-analytic extensions** —

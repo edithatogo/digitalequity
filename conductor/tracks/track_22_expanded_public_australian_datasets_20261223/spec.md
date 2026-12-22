@@ -28,9 +28,13 @@ and FNQ Cyclone Jasper disaster-twin calibration.
 ### TRACK-22-PR-2 — ABS SEIFA 2021 Suite, ADII/GSS, Health Workforce & MBS/PBS
 - Ingest full ABS SEIFA 2021 indices (`IRSD`, `IRSAD`, `IER`, `IEO`) at
   SA1/SA2/SA3 plus ADII/GSS digital-ability and affordability tables.
-- Ingest AIHW NHWDS workforce FTE per 100k, Healthdirect NHSD open locations,
-  and Services Australia monthly MBS/PBS video-vs-phone and mental-health
-  telehealth item groups across Oct 2024 3G shutdown and Cyclone Jasper windows.
+- Ingest AIHW NHWDS workforce FTE per 100k and Services Australia monthly
+  MBS/PBS video-vs-phone and mental-health telehealth item groups across
+  Oct 2024 3G shutdown and Cyclone Jasper windows.
+- **Deferred (not an acceptance requirement):** Healthdirect NHSD (`NHSD_FHIR`)
+  remains behind its existing registration/onboarding access gate per
+  `conductor/sources.md` and `conductor/roadmap.md`; legacy open GA NHSD is
+  deprecated and must not be assumed open.
 
 ### TRACK-22-PR-3 — Energy Reliability, DEA Flood Extents & Emergency Retrieval
 - Ingest AER / Ergon (Energy Queensland) / Powerlink public SAIDI/SAIFI feeder
