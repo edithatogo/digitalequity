@@ -9,8 +9,9 @@
   "verification_scope": "offline_contract_and_synthetic_replay",
   "python_version": "3.15.1",
   "code_sha256": {
-    "tools/jasper_public_telemetry.py": "733c81db8455bd3109aa6a69ac536a52a710e4339edb5b8ee67721f57cd85c0a",
-    "tests/test_jasper_public_telemetry.py": "0147893fcc4998c9a91b3cf45f7915fe7e5e7b53f40dcb04e22d6f0eead999ff"
+    "frontier/__init__.py": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
+    "frontier/jasper_public_telemetry.py": "87128e9e08c27a2a397f10770cf22b8d93350b0df3f7f71aec523158b4bcb080",
+    "tests/test_jasper_public_telemetry.py": "beaad463f29b49cb50c5c2cedb64d31a50b79a8f52af5869208ede84c414e78f"
   },
   "families_supported": [
     "ioda",
@@ -39,7 +40,7 @@
     "care_governance_receipt_required_for_first_nations_promotion": true
   },
   "checks": {
-    "unittest_cases_passed": 7,
+    "unittest_cases_passed": 9,
     "ruff_check": "pass",
     "ruff_format": "pass",
     "typos": "pass"

@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from tools import jasper_public_telemetry as telemetry
+from frontier import jasper_public_telemetry as telemetry
 
 
 def _ioda_fixture() -> dict:
@@ -160,6 +160,18 @@ def _write_snapshot(root: Path, rel_path: str, payload: bytes) -> dict:
     }
 
 
+def _write_terms(root: Path, rel_path: str, terms_url: str, text: bytes) -> dict:
+    target = root / rel_path
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(text)
+    return {
+        "terms_url": terms_url,
+        "terms_path": rel_path,
+        "terms_bytes": len(text),
+        "terms_sha256": hashlib.sha256(text).hexdigest(),
+    }
+
+
 class JasperPublicTelemetryTests(unittest.TestCase):
     def setUp(self) -> None:
         self.windows = telemetry.validate_windows(telemetry.DEFAULT_WINDOWS)
@@ -183,9 +195,38 @@ class JasperPublicTelemetryTests(unittest.TestCase):
         out = telemetry.ingest_cloudflare_radar(_cloudflare_fixture(), self.windows)
         self.assertEqual(out["annotation_count"], 1)
         self.assertEqual(out["annotations"][0]["duration_minutes"], 655.0)
+        self.assertEqual(out["scopes_present"], ["AS4804"])
+        self.assertFalse(out["pooled_windows_omitted_multi_scope"])
         self.assertEqual(out["windows"]["optus_context_utc"]["min_value"], 0.42)
         self.assertEqual(out["windows"]["jasper_primary_utc"]["missing_points"], 1)
+        self.assertEqual(out["windows_by_scope"]["AS4804"], out["windows"])
         self.assertFalse(out["carrier_tower_outage_log"])
+
+    def test_cloudflare_radar_separates_multiple_asns_without_pooling(self) -> None:
+        multi = _cloudflare_fixture()
+        multi["series"].extend(
+            [
+                {"timestamp_utc": "2023-11-11T00:00:00Z", "asn": 1221, "value": 0.95},
+                {"timestamp_utc": "2023-12-13T12:00:00Z", "asn": 1221, "value": 0.60},
+            ]
+        )
+        out = telemetry.ingest_cloudflare_radar(multi, self.windows)
+        self.assertEqual(out["scopes_present"], ["AS1221", "AS4804"])
+        self.assertTrue(out["pooled_windows_omitted_multi_scope"])
+        self.assertIsNone(out["windows"])
+        self.assertEqual(
+            out["windows_by_scope"]["AS1221"]["jasper_primary_utc"]["min_value"], 0.60
+        )
+        self.assertEqual(
+            out["windows_by_scope"]["AS4804"]["jasper_primary_utc"]["min_value"], 0.78
+        )
+
+        dup = _cloudflare_fixture()
+        dup["series"].append(
+            {"timestamp_utc": "2023-11-11T00:00:00Z", "asn": 4804, "value": 0.99}
+        )
+        with self.assertRaises(ValueError):
+            telemetry.ingest_cloudflare_radar(dup, self.windows)
 
     def test_viirs_vnp46a2_never_treats_cloud_or_fill_as_zero_radiance(self) -> None:
         out = telemetry.ingest_viirs_vnp46a2(_viirs_fixture(), self.windows)
@@ -195,6 +236,10 @@ class JasperPublicTelemetryTests(unittest.TestCase):
         self.assertEqual(counts["direct_high_quality"], 2)
         self.assertEqual(counts["gap_filled_high_quality"], 2)
         paired = out["paired_baseline_vs_jasper"]
+        self.assertEqual(
+            paired["window_selection_policy"],
+            "canonical_utc_timestamp_within_window_bounds",
+        )
         self.assertEqual(paired["paired_cells_direct_only"], 1)
         self.assertEqual(paired["paired_cells_including_gap_filled"], 2)
         self.assertEqual(paired["cloud_or_fill_excluded_rows"], 2)
@@ -204,6 +249,44 @@ class JasperPublicTelemetryTests(unittest.TestCase):
         self.assertEqual(len(cloudy_rows), 1)
         self.assertIsNone(cloudy_rows[0]["usable_radiance_nw_cm2_sr"])
 
+    def test_viirs_preserves_exact_utc_window_boundaries(self) -> None:
+        # 2023-11-10T00:00:00Z precedes baseline_utc start (2023-11-10T14:00:00Z)
+        # 2023-12-12T00:00:00Z precedes jasper_primary_utc start (2023-12-12T14:00:00Z)
+        boundary_payload = {
+            "product": "VNP46A2",
+            "tile_id": "h32v10",
+            "spatial_support": "500m_sinusoidal_cell_fnq",
+            "records": [
+                {
+                    "cell_id": "pre_window_cell",
+                    "date_utc": "2023-11-10",
+                    "lat": -16.92,
+                    "lon": 145.77,
+                    "dnb_radiance_nw_cm2_sr": 30.0,
+                    "mandatory_quality_flag": 0,
+                    "cloud_flag": "clear",
+                    "gap_days": 0,
+                },
+                {
+                    "cell_id": "pre_window_cell",
+                    "date_utc": "2023-12-12",
+                    "lat": -16.92,
+                    "lon": 145.77,
+                    "dnb_radiance_nw_cm2_sr": 5.0,
+                    "mandatory_quality_flag": 0,
+                    "cloud_flag": "clear",
+                    "gap_days": 0,
+                },
+            ],
+        }
+        out = telemetry.ingest_viirs_vnp46a2(boundary_payload, self.windows)
+        self.assertEqual(
+            out["paired_baseline_vs_jasper"]["paired_cells_direct_only"], 0
+        )
+        self.assertIsNone(
+            out["paired_baseline_vs_jasper"]["mean_radiance_delta_direct_only"]
+        )
+
     def test_bom_best_track_and_gauge_normalise_utc_and_preserve_quality(self) -> None:
         track = telemetry.ingest_bom_best_track(_bom_track_csv())
         self.assertEqual(track["fix_count"], 3)
@@ -211,9 +294,21 @@ class JasperPublicTelemetryTests(unittest.TestCase):
         self.assertEqual(track["max_wind_kt"], 55.0)
         self.assertFalse(track["carrier_tower_outage_log"])
 
+        # Multi-cyclone time bounds must be independent of cyclone_id alphabetical order
+        multi_track = (
+            b"cyclone_id,name,timestamp_utc,lat,lon,central_pressure_hpa,max_wind_kt\n"
+            b"AU202324_01A,Alpha,2023-12-14T00:00:00Z,-16.00,145.00,990,40\n"
+            b"AU202324_02B,Beta,2023-12-12T06:00:00Z,-15.50,146.00,985,50\n"
+        )
+        multi = telemetry.ingest_bom_best_track(multi_track)
+        self.assertEqual(multi["first_fix_utc"], "2023-12-12T06:00:00Z")
+        self.assertEqual(multi["last_fix_utc"], "2023-12-14T00:00:00Z")
+
         gauge = telemetry.ingest_bom_gauge(_bom_gauge_csv())
         self.assertEqual(gauge["station_count"], 2)
-        self.assertEqual(gauge["quality_counts"], {"estimate": 1, "fair": 1, "good": 1, "missing": 1})
+        self.assertEqual(
+            gauge["quality_counts"], {"estimate": 1, "fair": 1, "good": 1, "missing": 1}
+        )
         # Estimate reading (12.10m) must NOT overwrite verified good peak (11.42m)
         self.assertEqual(gauge["peak_good_stage_m"], 11.42)
         est_row = next(r for r in gauge["rows"] if r["quality"] == "estimate")
@@ -274,13 +369,33 @@ class JasperPublicTelemetryTests(unittest.TestCase):
                     "viirs/h32v10.json",
                     json.dumps(_viirs_fixture()).encode(),
                 ),
-                ("bom_track", "bom_best_track", "CC BY 4.0", "bom/jasper_track.csv", _bom_track_csv()),
-                ("bom_gauges", "bom_gauge", "CC BY 4.0", "bom/fnq_gauges.csv", _bom_gauge_csv()),
+                (
+                    "bom_track",
+                    "bom_best_track",
+                    "CC BY 4.0",
+                    "bom/jasper_track.csv",
+                    _bom_track_csv(),
+                ),
+                (
+                    "bom_gauges",
+                    "bom_gauge",
+                    "CC BY 4.0",
+                    "bom/fnq_gauges.csv",
+                    _bom_gauge_csv(),
+                ),
             ]
             sources = []
             for sid, family, licence, rel, raw in files:
                 meta = _write_snapshot(root, rel, raw)
-                sources.append({"id": sid, "family": family, "licence": licence, **meta})
+                terms = _write_terms(
+                    root,
+                    f"terms/{sid}.txt",
+                    f"https://example.org/terms/{sid}",
+                    f"Archived public terms for {sid}: {licence}\n".encode(),
+                )
+                sources.append(
+                    {"id": sid, "family": family, "licence": licence, **meta, **terms}
+                )
             manifest_path = Path(tmp) / "manifest.json"
             manifest = {
                 "schema_version": 1,
@@ -289,14 +404,16 @@ class JasperPublicTelemetryTests(unittest.TestCase):
                 "windows": telemetry.DEFAULT_WINDOWS,
                 "sources": sources,
             }
-            manifest_path.write_text(json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8")
+            manifest_path.write_text(
+                json.dumps(manifest, indent=2, sort_keys=True), encoding="utf-8"
+            )
 
             out_path = Path(tmp) / "summary.json"
             proc = subprocess.run(
                 [
                     sys.executable,
                     "-IB",
-                    str(ROOT / "tools/jasper_public_telemetry.py"),
+                    str(ROOT / "frontier/jasper_public_telemetry.py"),
                     "--offline",
                     "--manifest",
                     str(manifest_path),
@@ -309,13 +426,24 @@ class JasperPublicTelemetryTests(unittest.TestCase):
                 capture_output=True,
                 timeout=15,
             )
-            self.assertEqual(proc.returncode, 0, proc.stderr.decode("utf-8", errors="replace"))
+            self.assertEqual(
+                proc.returncode, 0, proc.stderr.decode("utf-8", errors="replace")
+            )
             report = json.loads(out_path.read_text(encoding="utf-8"))
             self.assertEqual(report["slice_id"], "TRACK-16-PR-1")
             self.assertEqual(report["source_count"], 5)
             self.assertEqual(
                 report["families_present"],
-                ["bom_best_track", "bom_gauge", "cloudflare_radar", "ioda", "viirs_vnp46a2"],
+                [
+                    "bom_best_track",
+                    "bom_gauge",
+                    "cloudflare_radar",
+                    "ioda",
+                    "viirs_vnp46a2",
+                ],
+            )
+            self.assertTrue(
+                all("terms_sha256" in s and "terms_url" in s for s in report["sources"])
             )
             self.assertFalse(report["carrier_tower_outage_log"])
             self.assertIsNone(report["causal_effect"])
@@ -327,7 +455,7 @@ class JasperPublicTelemetryTests(unittest.TestCase):
                 [
                     sys.executable,
                     "-IB",
-                    str(ROOT / "tools/jasper_public_telemetry.py"),
+                    str(ROOT / "frontier/jasper_public_telemetry.py"),
                     "--offline",
                     "--manifest",
                     str(manifest_path),
@@ -341,7 +469,9 @@ class JasperPublicTelemetryTests(unittest.TestCase):
             self.assertEqual(bad_proc.returncode, 2)
             self.assertNotIn(b"Traceback", bad_proc.stderr)
 
-    def test_manifest_refuses_symlinks_traversal_and_unreviewed_licence(self) -> None:
+    def test_manifest_refuses_symlinks_traversal_unreviewed_licence_and_missing_terms(
+        self,
+    ) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "snapshots"
             root.mkdir()
@@ -350,36 +480,90 @@ class JasperPublicTelemetryTests(unittest.TestCase):
             link_path = root / "link.csv"
             link_path.symlink_to(real_file)
             digest = hashlib.sha256(_bom_track_csv()).hexdigest()
+            valid_terms = _write_terms(
+                root,
+                "terms/bom.txt",
+                "https://www.bom.gov.au/other/copyright.shtml",
+                b"BoM CC BY 4.0 archived terms\n",
+            )
+            (root / "real.csv").write_bytes(_bom_track_csv())
 
-            for rel, licence in (
-                ("link.csv", "CC BY 4.0"),
-                ("../outside.csv", "CC BY 4.0"),
-                ("real.csv", "Proprietary Restricted"),
-            ):
-                if rel == "real.csv":
-                    (root / "real.csv").write_bytes(_bom_track_csv())
-                manifest_path = Path(tmp) / f"m_{abs(hash((rel, licence)))}.json"
+            cases: list[tuple[str, dict]] = [
+                (
+                    "symlink_source",
+                    {
+                        "id": "s1",
+                        "family": "bom_best_track",
+                        "licence": "CC BY 4.0",
+                        "path": "link.csv",
+                        "bytes": len(_bom_track_csv()),
+                        "sha256": digest,
+                        **valid_terms,
+                    },
+                ),
+                (
+                    "traversal_source",
+                    {
+                        "id": "s1",
+                        "family": "bom_best_track",
+                        "licence": "CC BY 4.0",
+                        "path": "../outside.csv",
+                        "bytes": len(_bom_track_csv()),
+                        "sha256": digest,
+                        **valid_terms,
+                    },
+                ),
+                (
+                    "unreviewed_licence",
+                    {
+                        "id": "s1",
+                        "family": "bom_best_track",
+                        "licence": "Proprietary Restricted",
+                        "path": "real.csv",
+                        "bytes": len(_bom_track_csv()),
+                        "sha256": digest,
+                        **valid_terms,
+                    },
+                ),
+                (
+                    "missing_terms",
+                    {
+                        "id": "s1",
+                        "family": "bom_best_track",
+                        "licence": "CC BY 4.0",
+                        "path": "real.csv",
+                        "bytes": len(_bom_track_csv()),
+                        "sha256": digest,
+                    },
+                ),
+                (
+                    "tampered_terms_sha",
+                    {
+                        "id": "s1",
+                        "family": "bom_best_track",
+                        "licence": "CC BY 4.0",
+                        "path": "real.csv",
+                        "bytes": len(_bom_track_csv()),
+                        "sha256": digest,
+                        **valid_terms,
+                        "terms_sha256": "0" * 64,
+                    },
+                ),
+            ]
+            for label, entry in cases:
+                manifest_path = Path(tmp) / f"m_{label}.json"
                 manifest_path.write_text(
                     json.dumps(
                         {
                             "schema_version": 1,
                             "country_code": "AU",
                             "data_policy": "public_open_data_only",
-                            "sources": [
-                                {
-                                    "id": "s1",
-                                    "family": "bom_best_track",
-                                    "licence": licence,
-                                    "path": rel,
-                                    "bytes": len(_bom_track_csv()),
-                                    "sha256": digest,
-                                }
-                            ],
+                            "sources": [entry],
                         }
                     ),
                     encoding="utf-8",
                 )
-                with self.subTest(rel=rel, licence=licence), self.assertRaises(ValueError):
+                with self.subTest(case=label), self.assertRaises(ValueError):
                     telemetry.replay_manifest(manifest_path, root)
 
 

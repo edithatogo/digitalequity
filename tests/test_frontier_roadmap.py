@@ -37,21 +37,32 @@ class FrontierRoadmapTests(unittest.TestCase):
                 self.assertEqual(owner["display_id"], track)
                 self.assertEqual(owner["status"], status)
                 self.assertEqual(owner["scope_boundaries"]["geography"], "Australia")
-                self.assertEqual(owner["scope_boundaries"]["external_outreach"], "deferred_to_roadmap")
-                parts = [p for p in plan["pull_request_slices"] if p["track_id"] == track]
+                self.assertEqual(
+                    owner["scope_boundaries"]["external_outreach"],
+                    "deferred_to_roadmap",
+                )
+                parts = [
+                    p for p in plan["pull_request_slices"] if p["track_id"] == track
+                ]
                 self.assertEqual(len(parts), owner["planned_pr_count"])
                 self.assertCountEqual(record["pr_ids"], [p["id"] for p in parts])
                 self.assertIn(f"- [{INDICATORS[status]}] **{track} —", registry)
                 for state, field in SLICE_FIELDS.items():
                     self.assertCountEqual(
-                        owner.get(field, []), [p["id"] for p in parts if p["status"] == state]
+                        owner.get(field, []),
+                        [p["id"] for p in parts if p["status"] == state],
                     )
                 for part in parts:
                     self.assertIn(part["status"], INDICATORS)
                     (row,) = [
-                        line for line in queue.splitlines() if line.startswith("| " + part["id"] + " |")
+                        line
+                        for line in queue.splitlines()
+                        if line.startswith("| " + part["id"] + " |")
                     ]
-                    self.assertRegex(row.split("|")[4].strip(), "^" + re.escape(part["status"]) + r"\b")
+                    self.assertRegex(
+                        row.split("|")[4].strip(),
+                        "^" + re.escape(part["status"]) + r"\b",
+                    )
                     if part["status"] == "completed":
                         ref = part["verification"]
                         self.assertIsInstance(ref, str)

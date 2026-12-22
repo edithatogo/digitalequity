@@ -35,10 +35,18 @@ from tools.edition_bytes import read_edition
 
 SCHEMA_VERSION = 1
 COUNTRY_CODE = "AU"
-ALLOWED_FAMILIES = ("ioda", "cloudflare_radar", "viirs_vnp46a2", "bom_best_track", "bom_gauge")
+ALLOWED_FAMILIES = (
+    "ioda",
+    "cloudflare_radar",
+    "viirs_vnp46a2",
+    "bom_best_track",
+    "bom_gauge",
+)
 ALLOWED_IODA_ENTITY_TYPES = frozenset({"country", "region", "asn"})
 ALLOWED_IODA_DATASOURCES = frozenset({"bgp", "ping-slash24", "merit-nt", "gtr"})
-ALLOWED_CLOUDFLARE_METRICS = frozenset({"http_traffic_index", "bgp_route_leaks", "outage_annotation"})
+ALLOWED_CLOUDFLARE_METRICS = frozenset(
+    {"http_traffic_index", "bgp_route_leaks", "outage_annotation"}
+)
 ALLOWED_VIIRS_QUALITY_FLAGS = frozenset({0, 1, 2, 255})
 ALLOWED_VIIRS_CLOUD_FLAGS = frozenset(
     {"clear", "probably_clear", "cloudy", "cirrus", "snow_ice", "missing"}
@@ -64,6 +72,7 @@ AU_LON_MAX = 165.0
 AU_VIIRS_TILE_RE = re.compile(r"^h(?:2[7-9]|3[0-4])v(?:09|1[0-3])$")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 SAFE_RELPATH_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
+HTTPS_URL_RE = re.compile(r"^https://[^\s]+$")
 
 # Canonical study windows matching Track 12 protocol (AEST UTC+10 expressed in UTC bounds)
 DEFAULT_WINDOWS = {
@@ -113,22 +122,33 @@ def parse_strict_json(raw: bytes) -> Any:
     )
 
 
-def parse_utc_timestamp(value: Any, *, allow_offset_conversion: bool = False) -> tuple[datetime, str]:
+def parse_utc_timestamp(
+    value: Any, *, allow_offset_conversion: bool = False
+) -> tuple[datetime, str]:
     """Parse an ISO-8601 timestamp with explicit timezone offset and normalise to UTC."""
     require(
-        isinstance(value, str) and value == value.strip() and "T" in value, "invalid ISO-8601 timestamp"
+        isinstance(value, str) and value == value.strip() and "T" in value,
+        "invalid ISO-8601 timestamp",
     )
     parsed = datetime.fromisoformat(value)
-    require(parsed.tzinfo is not None and parsed.utcoffset() is not None, "naive timestamp rejected")
+    require(
+        parsed.tzinfo is not None and parsed.utcoffset() is not None,
+        "naive timestamp rejected",
+    )
     if not allow_offset_conversion:
-        require(parsed.utcoffset() == timedelta(0), "expected UTC timestamp (offset +00:00 / Z)")
+        require(
+            parsed.utcoffset() == timedelta(0),
+            "expected UTC timestamp (offset +00:00 / Z)",
+        )
     normalised = parsed.astimezone(UTC)
     return normalised, normalised.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def parse_iso_date(value: Any) -> date:
     require(
-        isinstance(value, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) is not None, "invalid ISO date"
+        isinstance(value, str)
+        and re.fullmatch(r"\d{4}-\d{2}-\d{2}", value) is not None,
+        "invalid ISO date",
     )
     return date.fromisoformat(value)
 
@@ -147,7 +167,9 @@ def validate_safe_path(root: Path, relative: str) -> Path:
         "unsafe relative source path",
     )
     parts = Path(relative).parts
-    require(all(part not in ("", ".", "..") for part in parts), "path traversal refused")
+    require(
+        all(part not in ("", ".", "..") for part in parts), "path traversal refused"
+    )
     resolved_root = root.resolve(strict=True)
     current = resolved_root
     for part in parts:
@@ -159,7 +181,9 @@ def validate_safe_path(root: Path, relative: str) -> Path:
 
 
 def validate_windows(windows: dict[str, Any]) -> dict[str, tuple[datetime, datetime]]:
-    require(isinstance(windows, dict) and bool(windows), "windows specification required")
+    require(
+        isinstance(windows, dict) and bool(windows), "windows specification required"
+    )
     parsed: dict[str, tuple[datetime, datetime]] = {}
     for name, bounds in windows.items():
         require(
@@ -176,7 +200,9 @@ def validate_windows(windows: dict[str, Any]) -> dict[str, tuple[datetime, datet
     return parsed
 
 
-def ingest_ioda(payload: dict[str, Any], windows: dict[str, tuple[datetime, datetime]]) -> dict[str, Any]:
+def ingest_ioda(
+    payload: dict[str, Any], windows: dict[str, tuple[datetime, datetime]]
+) -> dict[str, Any]:
     """Validate and summarise IODA macroscopic regional/ASN network telemetry."""
     require(isinstance(payload, dict), "IODA payload must be an object")
     country = payload.get("country_code")
@@ -188,10 +214,14 @@ def ingest_ioda(payload: dict[str, Any], windows: dict[str, tuple[datetime, date
 
     require(country == COUNTRY_CODE, "IODA scope must be Australia (AU)")
     require(entity_type in ALLOWED_IODA_ENTITY_TYPES, "unsupported IODA entity_type")
-    require(isinstance(entity_code, str) and bool(entity_code.strip()), "IODA entity_code required")
+    require(
+        isinstance(entity_code, str) and bool(entity_code.strip()),
+        "IODA entity_code required",
+    )
     require(datasource in ALLOWED_IODA_DATASOURCES, "unsupported IODA datasource")
     require(
-        isinstance(spatial_support, str) and bool(spatial_support.strip()), "IODA spatial_support required"
+        isinstance(spatial_support, str) and bool(spatial_support.strip()),
+        "IODA spatial_support required",
     )
     require(isinstance(records, list) and bool(records), "IODA records required")
 
@@ -204,7 +234,10 @@ def ingest_ioda(payload: dict[str, Any], windows: dict[str, tuple[datetime, date
         seen_ts.add(ts)
         val = row.get("value")
         if val is not None:
-            require(is_finite_number(val) and val >= 0, "IODA value must be finite non-negative or null")
+            require(
+                is_finite_number(val) and val >= 0,
+                "IODA value must be finite non-negative or null",
+            )
         canonical_rows.append(
             {
                 "source_family": "ioda",
@@ -224,7 +257,11 @@ def ingest_ioda(payload: dict[str, Any], windows: dict[str, tuple[datetime, date
     canonical_rows.sort(key=lambda r: r["timestamp_utc"])
     window_stats: dict[str, dict[str, Any]] = {}
     for win_name, (start, end) in windows.items():
-        selected = [r for r in canonical_rows if start <= datetime.fromisoformat(r["timestamp_utc"]) <= end]
+        selected = [
+            r
+            for r in canonical_rows
+            if start <= datetime.fromisoformat(r["timestamp_utc"]) <= end
+        ]
         valid_vals = [r["value"] for r in selected if r["value"] is not None]
         window_stats[win_name] = {
             "total_points": len(selected),
@@ -239,7 +276,9 @@ def ingest_ioda(payload: dict[str, Any], windows: dict[str, tuple[datetime, date
     jasper_min = window_stats.get("jasper_primary_utc", {}).get("min_value")
     relative_drop_pct: float | None = None
     if baseline_mean is not None and baseline_mean > 0 and jasper_min is not None:
-        relative_drop_pct = round(((baseline_mean - jasper_min) / baseline_mean) * 100.0, 4)
+        relative_drop_pct = round(
+            ((baseline_mean - jasper_min) / baseline_mean) * 100.0, 4
+        )
 
     return {
         "source_family": "ioda",
@@ -268,23 +307,44 @@ def ingest_cloudflare_radar(
     series = payload.get("series")
     annotations = payload.get("annotations", [])
 
-    require(location == COUNTRY_CODE, "Cloudflare Radar location must be Australia (AU)")
+    require(
+        location == COUNTRY_CODE, "Cloudflare Radar location must be Australia (AU)"
+    )
     require(metric in ALLOWED_CLOUDFLARE_METRICS, "unsupported Cloudflare Radar metric")
-    require(isinstance(spatial_support, str) and bool(spatial_support.strip()), "spatial_support required")
-    require(isinstance(series, list) and bool(series), "Cloudflare Radar series required")
+    require(
+        isinstance(spatial_support, str) and bool(spatial_support.strip()),
+        "spatial_support required",
+    )
+    require(
+        isinstance(series, list) and bool(series), "Cloudflare Radar series required"
+    )
     require(isinstance(annotations, list), "annotations must be a list")
 
     canonical_rows: list[dict[str, Any]] = []
-    seen_ts: set[datetime] = set()
+    seen_keys: set[tuple[str, datetime]] = set()
     for row in series:
-        require(isinstance(row, dict), "Cloudflare Radar series entry must be an object")
+        require(
+            isinstance(row, dict), "Cloudflare Radar series entry must be an object"
+        )
         ts, ts_iso = parse_utc_timestamp(row.get("timestamp_utc"))
-        require(ts not in seen_ts, f"duplicate Cloudflare Radar timestamp: {ts_iso}")
-        seen_ts.add(ts)
+        raw_asn = row.get("asn")
+        if raw_asn is not None:
+            require(
+                type(raw_asn) is int and raw_asn > 0,
+                "Cloudflare ASN must be positive integer or null",
+            )
+        scope_key = f"AS{raw_asn}" if raw_asn is not None else "national"
+        obs_key = (scope_key, ts)
+        require(
+            obs_key not in seen_keys,
+            f"duplicate Cloudflare Radar observation: {scope_key} @ {ts_iso}",
+        )
+        seen_keys.add(obs_key)
         val = row.get("value")
         if val is not None:
             require(
-                is_finite_number(val) and val >= 0, "Cloudflare value must be finite non-negative or null"
+                is_finite_number(val) and val >= 0,
+                "Cloudflare value must be finite non-negative or null",
             )
         canonical_rows.append(
             {
@@ -292,7 +352,8 @@ def ingest_cloudflare_radar(
                 "epistemic_class": "observed",
                 "timestamp_utc": ts_iso,
                 "location": COUNTRY_CODE,
-                "asn": row.get("asn"),
+                "asn": raw_asn,
+                "scope_key": scope_key,
                 "metric": metric,
                 "spatial_support": spatial_support,
                 "value": float(val) if val is not None else None,
@@ -301,16 +362,22 @@ def ingest_cloudflare_radar(
             }
         )
 
-    canonical_rows.sort(key=lambda r: r["timestamp_utc"])
+    canonical_rows.sort(key=lambda r: (r["scope_key"], r["timestamp_utc"]))
     parsed_annotations: list[dict[str, Any]] = []
     for note in annotations:
         require(isinstance(note, dict), "Cloudflare annotation must be an object")
         start_dt, start_iso = parse_utc_timestamp(note.get("start_utc"))
         end_dt, end_iso = parse_utc_timestamp(note.get("end_utc"))
         require(start_dt <= end_dt, "reversed Cloudflare annotation interval")
-        require(note.get("location") == COUNTRY_CODE, "Cloudflare annotation must be Australia (AU)")
+        require(
+            note.get("location") == COUNTRY_CODE,
+            "Cloudflare annotation must be Australia (AU)",
+        )
         scope = note.get("scope")
-        require(isinstance(scope, str) and bool(scope.strip()), "Cloudflare annotation scope required")
+        require(
+            isinstance(scope, str) and bool(scope.strip()),
+            "Cloudflare annotation scope required",
+        )
         parsed_annotations.append(
             {
                 "annotation_id": str(note.get("annotation_id", "")),
@@ -318,23 +385,41 @@ def ingest_cloudflare_radar(
                 "scope": scope,
                 "start_utc": start_iso,
                 "end_utc": end_iso,
-                "duration_minutes": round((end_dt - start_dt).total_seconds() / 60.0, 2),
+                "duration_minutes": round(
+                    (end_dt - start_dt).total_seconds() / 60.0, 2
+                ),
                 "cause": note.get("cause"),
             }
         )
 
-    window_stats: dict[str, dict[str, Any]] = {}
-    for win_name, (start, end) in windows.items():
-        selected = [r for r in canonical_rows if start <= datetime.fromisoformat(r["timestamp_utc"]) <= end]
-        valid_vals = [r["value"] for r in selected if r["value"] is not None]
-        window_stats[win_name] = {
-            "total_points": len(selected),
-            "valid_points": len(valid_vals),
-            "missing_points": len(selected) - len(valid_vals),
-            "min_value": min(valid_vals) if valid_vals else None,
-            "max_value": max(valid_vals) if valid_vals else None,
-            "mean_value": (sum(valid_vals) / len(valid_vals)) if valid_vals else None,
-        }
+    scopes = sorted({r["scope_key"] for r in canonical_rows})
+    windows_by_scope: dict[str, dict[str, dict[str, Any]]] = {}
+    for scope_key in scopes:
+        scope_rows = [r for r in canonical_rows if r["scope_key"] == scope_key]
+        scope_stats: dict[str, dict[str, Any]] = {}
+        for win_name, (start, end) in windows.items():
+            selected = [
+                r
+                for r in scope_rows
+                if start <= datetime.fromisoformat(r["timestamp_utc"]) <= end
+            ]
+            valid_vals = [r["value"] for r in selected if r["value"] is not None]
+            scope_stats[win_name] = {
+                "total_points": len(selected),
+                "valid_points": len(valid_vals),
+                "missing_points": len(selected) - len(valid_vals),
+                "min_value": min(valid_vals) if valid_vals else None,
+                "max_value": max(valid_vals) if valid_vals else None,
+                "mean_value": (sum(valid_vals) / len(valid_vals))
+                if valid_vals
+                else None,
+            }
+        windows_by_scope[scope_key] = scope_stats
+
+    pooled_omitted = len(scopes) > 1
+    window_stats: dict[str, dict[str, Any]] | None = (
+        None if pooled_omitted else windows_by_scope[scopes[0]]
+    )
 
     return {
         "source_family": "cloudflare_radar",
@@ -342,11 +427,14 @@ def ingest_cloudflare_radar(
         "location": COUNTRY_CODE,
         "metric": metric,
         "spatial_support": spatial_support,
+        "scopes_present": scopes,
         "row_count": len(canonical_rows),
         "missing_count": sum(r["missing_observation"] for r in canonical_rows),
         "annotation_count": len(parsed_annotations),
         "annotations": parsed_annotations,
         "windows": window_stats,
+        "windows_by_scope": windows_by_scope,
+        "pooled_windows_omitted_multi_scope": pooled_omitted,
         "rows": canonical_rows,
         **EPISTEMIC_GUARDRAILS,
     }
@@ -356,13 +444,22 @@ def classify_viirs_cell(
     radiance: Any, quality_flag: Any, cloud_flag: Any, gap_days: Any
 ) -> tuple[str, float | None]:
     """Classify a single VNP46A2 daily cell without ever treating clouds/fill as zero radiance."""
-    require(type(quality_flag) is int and quality_flag in ALLOWED_VIIRS_QUALITY_FLAGS, "invalid VIIRS QF")
+    require(
+        type(quality_flag) is int and quality_flag in ALLOWED_VIIRS_QUALITY_FLAGS,
+        "invalid VIIRS QF",
+    )
     require(cloud_flag in ALLOWED_VIIRS_CLOUD_FLAGS, "invalid VIIRS cloud flag")
-    require(type(gap_days) is int and gap_days >= 0, "invalid Latest_High_Quality_Retrieval gap days")
+    require(
+        type(gap_days) is int and gap_days >= 0,
+        "invalid Latest_High_Quality_Retrieval gap days",
+    )
 
     if quality_flag == 255 or cloud_flag == "missing" or radiance is None:
         return "fill_missing", None
-    require(is_finite_number(radiance) and radiance >= 0, "VIIRS radiance must be finite non-negative")
+    require(
+        is_finite_number(radiance) and radiance >= 0,
+        "VIIRS radiance must be finite non-negative",
+    )
     if cloud_flag in {"cloudy", "cirrus", "snow_ice"}:
         return "cloud_masked", None
     if quality_flag == 2:
@@ -387,7 +484,10 @@ def ingest_viirs_vnp46a2(
         isinstance(tile_id, str) and AU_VIIRS_TILE_RE.fullmatch(tile_id) is not None,
         "VIIRS tile_id outside Australian tiles",
     )
-    require(isinstance(spatial_support, str) and bool(spatial_support.strip()), "spatial_support required")
+    require(
+        isinstance(spatial_support, str) and bool(spatial_support.strip()),
+        "spatial_support required",
+    )
     require(isinstance(records, list) and bool(records), "VIIRS records required")
 
     canonical_rows: list[dict[str, Any]] = []
@@ -397,7 +497,9 @@ def ingest_viirs_vnp46a2(
     for row in records:
         require(isinstance(row, dict), "VIIRS record must be an object")
         cell_id = row.get("cell_id")
-        require(isinstance(cell_id, str) and bool(cell_id.strip()), "VIIRS cell_id required")
+        require(
+            isinstance(cell_id, str) and bool(cell_id.strip()), "VIIRS cell_id required"
+        )
         obs_date = parse_iso_date(row.get("date_utc"))
         key = (cell_id, obs_date.isoformat())
         require(key not in seen_keys, f"duplicate VIIRS cell/date: {key}")
@@ -415,7 +517,9 @@ def ingest_viirs_vnp46a2(
         qf = row.get("mandatory_quality_flag")
         cloud = row.get("cloud_flag")
         gap_days = row.get("gap_days", 0)
-        state, usable_rad = classify_viirs_cell(row.get("dnb_radiance_nw_cm2_sr"), qf, cloud, gap_days)
+        state, usable_rad = classify_viirs_cell(
+            row.get("dnb_radiance_nw_cm2_sr"), qf, cloud, gap_days
+        )
         state_counts[state] += 1
 
         canonical_rows.append(
@@ -445,30 +549,31 @@ def ingest_viirs_vnp46a2(
     base_bounds = windows.get("baseline_utc")
     event_bounds = windows.get("jasper_primary_utc")
     paired_summary: dict[str, Any] = {
+        "window_selection_policy": "canonical_utc_timestamp_within_window_bounds",
         "paired_cells_direct_only": 0,
         "paired_cells_including_gap_filled": 0,
         "mean_radiance_delta_direct_only": None,
         "cloud_or_fill_excluded_rows": (
-            state_counts["cloud_masked"] + state_counts["fill_missing"] + state_counts["poor_quality"]
+            state_counts["cloud_masked"]
+            + state_counts["fill_missing"]
+            + state_counts["poor_quality"]
         ),
     }
     if base_bounds and event_bounds:
-        base_dates = (base_bounds[0].date(), base_bounds[1].date())
-        event_dates = (event_bounds[0].date(), event_bounds[1].date())
         base_direct: dict[str, list[float]] = {}
         event_direct: dict[str, list[float]] = {}
         base_any: dict[str, list[float]] = {}
         event_any: dict[str, list[float]] = {}
         for r in canonical_rows:
-            d = date.fromisoformat(r["date_utc"])
+            ts = datetime.fromisoformat(r["timestamp_utc"])
             rad = r["usable_radiance_nw_cm2_sr"]
             if rad is None:
                 continue
-            if base_dates[0] <= d <= base_dates[1]:
+            if base_bounds[0] <= ts <= base_bounds[1]:
                 base_any.setdefault(r["cell_id"], []).append(rad)
                 if r["retrieval_state"] == "direct_high_quality":
                     base_direct.setdefault(r["cell_id"], []).append(rad)
-            if event_dates[0] <= d <= event_dates[1]:
+            if event_bounds[0] <= ts <= event_bounds[1]:
                 event_any.setdefault(r["cell_id"], []).append(rad)
                 if r["retrieval_state"] == "direct_high_quality":
                     event_direct.setdefault(r["cell_id"], []).append(rad)
@@ -478,10 +583,13 @@ def ingest_viirs_vnp46a2(
         paired_summary["paired_cells_including_gap_filled"] = len(common_any)
         if common_direct:
             deltas = [
-                (sum(event_direct[c]) / len(event_direct[c])) - (sum(base_direct[c]) / len(base_direct[c]))
+                (sum(event_direct[c]) / len(event_direct[c]))
+                - (sum(base_direct[c]) / len(base_direct[c]))
                 for c in common_direct
             ]
-            paired_summary["mean_radiance_delta_direct_only"] = round(sum(deltas) / len(deltas), 6)
+            paired_summary["mean_radiance_delta_direct_only"] = round(
+                sum(deltas) / len(deltas), 6
+            )
 
     return {
         "source_family": "viirs_vnp46a2",
@@ -540,9 +648,14 @@ def ingest_bom_best_track(raw_csv: bytes) -> dict[str, Any]:
         pressure = float(pressure_raw) if pressure_raw else None
         wind = float(wind_raw) if wind_raw else None
         if pressure is not None:
-            require(math.isfinite(pressure) and 850.0 <= pressure <= 1040.0, "invalid central pressure")
+            require(
+                math.isfinite(pressure) and 850.0 <= pressure <= 1040.0,
+                "invalid central pressure",
+            )
         if wind is not None:
-            require(math.isfinite(wind) and 0.0 <= wind <= 200.0, "invalid max wind speed")
+            require(
+                math.isfinite(wind) and 0.0 <= wind <= 200.0, "invalid max wind speed"
+            )
 
         canonical_rows.append(
             {
@@ -561,15 +674,20 @@ def ingest_bom_best_track(raw_csv: bytes) -> dict[str, Any]:
 
     require(bool(canonical_rows), "BoM best-track CSV is empty")
     canonical_rows.sort(key=lambda r: (r["cyclone_id"], r["timestamp_utc"]))
-    pressures = [r["central_pressure_hpa"] for r in canonical_rows if r["central_pressure_hpa"] is not None]
+    all_timestamps = [r["timestamp_utc"] for r in canonical_rows]
+    pressures = [
+        r["central_pressure_hpa"]
+        for r in canonical_rows
+        if r["central_pressure_hpa"] is not None
+    ]
     winds = [r["max_wind_kt"] for r in canonical_rows if r["max_wind_kt"] is not None]
     return {
         "source_family": "bom_best_track",
         "epistemic_class": "derived_descriptive",
         "cyclone_ids": sorted({r["cyclone_id"] for r in canonical_rows}),
         "fix_count": len(canonical_rows),
-        "first_fix_utc": canonical_rows[0]["timestamp_utc"],
-        "last_fix_utc": canonical_rows[-1]["timestamp_utc"],
+        "first_fix_utc": min(all_timestamps),
+        "last_fix_utc": max(all_timestamps),
         "min_central_pressure_hpa": min(pressures) if pressures else None,
         "max_wind_kt": max(winds) if winds else None,
         "rows": canonical_rows,
@@ -594,8 +712,12 @@ def ingest_bom_gauge(raw_csv: bytes) -> dict[str, Any]:
         sid = (row["station_id"] or "").strip()
         sname = (row["station_name"] or "").strip()
         qual = (row["quality"] or "").strip().lower()
-        require(bool(sid) and bool(sname), "BoM gauge station_id and station_name required")
-        require(qual in ALLOWED_GAUGE_QUALITIES, f"unsupported BoM gauge quality: {qual}")
+        require(
+            bool(sid) and bool(sname), "BoM gauge station_id and station_name required"
+        )
+        require(
+            qual in ALLOWED_GAUGE_QUALITIES, f"unsupported BoM gauge quality: {qual}"
+        )
         raw_ts = (row["timestamp"] or "").strip()
         _, ts_utc = parse_utc_timestamp(raw_ts, allow_offset_conversion=True)
         key = (sid, ts_utc)
@@ -606,9 +728,14 @@ def ingest_bom_gauge(raw_csv: bytes) -> dict[str, Any]:
         stage_m: float | None = None
         if stage_raw:
             stage_m = float(stage_raw)
-            require(math.isfinite(stage_m) and -10.0 <= stage_m <= 100.0, "invalid gauge stage_m")
+            require(
+                math.isfinite(stage_m) and -10.0 <= stage_m <= 100.0,
+                "invalid gauge stage_m",
+            )
         if qual == "missing":
-            require(stage_m is None, "missing quality gauge row cannot carry numeric stage")
+            require(
+                stage_m is None, "missing quality gauge row cannot carry numeric stage"
+            )
         quality_counts[qual] += 1
 
         canonical_rows.append(
@@ -629,7 +756,9 @@ def ingest_bom_gauge(raw_csv: bytes) -> dict[str, Any]:
     require(bool(canonical_rows), "BoM gauge CSV is empty")
     canonical_rows.sort(key=lambda r: (r["station_id"], r["timestamp_utc"]))
     good_stages = [
-        r["stage_m"] for r in canonical_rows if r["quality"] == "good" and r["stage_m"] is not None
+        r["stage_m"]
+        for r in canonical_rows
+        if r["quality"] == "good" and r["stage_m"] is not None
     ]
     return {
         "source_family": "bom_gauge",
@@ -643,7 +772,9 @@ def ingest_bom_gauge(raw_csv: bytes) -> dict[str, Any]:
     }
 
 
-def write_optional_parquet(parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]) -> list[str]:
+def write_optional_parquet(
+    parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
+) -> list[str]:
     """Write canonical Parquet tables when pyarrow is available in the local runtime."""
     import pyarrow as pa
     import pyarrow.parquet as pq
@@ -668,8 +799,14 @@ def replay_manifest(
     manifest_sha = hashlib.sha256(manifest_bytes).hexdigest()
     manifest = parse_strict_json(manifest_bytes)
     require(isinstance(manifest, dict), "manifest must be a JSON object")
-    require(manifest.get("schema_version") == SCHEMA_VERSION, "unsupported manifest schema_version")
-    require(manifest.get("country_code") == COUNTRY_CODE, "manifest must be Australia-only (AU)")
+    require(
+        manifest.get("schema_version") == SCHEMA_VERSION,
+        "unsupported manifest schema_version",
+    )
+    require(
+        manifest.get("country_code") == COUNTRY_CODE,
+        "manifest must be Australia-only (AU)",
+    )
     require(
         manifest.get("data_policy") == "public_open_data_only",
         "manifest must declare public_open_data_only",
@@ -677,7 +814,9 @@ def replay_manifest(
 
     windows = validate_windows(manifest.get("windows", DEFAULT_WINDOWS))
     sources = manifest.get("sources")
-    require(isinstance(sources, list) and bool(sources), "manifest sources list required")
+    require(
+        isinstance(sources, list) and bool(sources), "manifest sources list required"
+    )
 
     source_receipts: list[dict[str, Any]] = []
     family_summaries: dict[str, Any] = {}
@@ -692,18 +831,42 @@ def replay_manifest(
         rel_path = entry.get("path")
         expected_bytes = entry.get("bytes")
         expected_sha = entry.get("sha256")
+        terms_url = entry.get("terms_url")
+        terms_path = entry.get("terms_path")
+        terms_bytes = entry.get("terms_bytes")
+        terms_sha = entry.get("terms_sha256")
         require(
-            isinstance(sid, str) and bool(sid.strip()) and sid not in seen_ids, "unique source id required"
+            isinstance(sid, str) and bool(sid.strip()) and sid not in seen_ids,
+            "unique source id required",
         )
         seen_ids.add(sid)
         require(family in ALLOWED_FAMILIES, f"unsupported telemetry family: {family}")
         require(licence in ALLOWED_LICENCES, f"unreviewed telemetry licence: {licence}")
-        require(type(expected_bytes) is int and expected_bytes > 0, "positive integer byte count required")
         require(
-            isinstance(expected_sha, str) and SHA256_RE.fullmatch(expected_sha) is not None,
+            type(expected_bytes) is int and expected_bytes > 0,
+            "positive integer byte count required",
+        )
+        require(
+            isinstance(expected_sha, str)
+            and SHA256_RE.fullmatch(expected_sha) is not None,
             "valid sha256 required",
         )
+        require(
+            isinstance(terms_url, str)
+            and HTTPS_URL_RE.fullmatch(terms_url) is not None,
+            "archived terms https URL required",
+        )
+        require(
+            type(terms_bytes) is int and terms_bytes > 0,
+            "positive integer terms_bytes required",
+        )
+        require(
+            isinstance(terms_sha, str) and SHA256_RE.fullmatch(terms_sha) is not None,
+            "valid terms_sha256 required",
+        )
 
+        terms_file_path = validate_safe_path(source_root, terms_path)
+        read_edition(terms_file_path, terms_bytes, terms_sha)
         file_path = validate_safe_path(source_root, rel_path)
         raw = read_edition(file_path, expected_bytes, expected_sha)
 
@@ -730,6 +893,9 @@ def replay_manifest(
                 "licence": licence,
                 "bytes": expected_bytes,
                 "sha256": expected_sha,
+                "terms_url": terms_url,
+                "terms_bytes": terms_bytes,
+                "terms_sha256": terms_sha,
                 "row_count": len(rows),
             }
         )
@@ -756,15 +922,32 @@ def replay_manifest(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
-    parser.add_argument("--offline", action="store_true", required=True, help="require offline execution")
     parser.add_argument(
-        "--manifest", type=Path, required=True, help="path to hash-locked snapshot manifest JSON"
+        "--offline",
+        action="store_true",
+        required=True,
+        help="require offline execution",
     )
     parser.add_argument(
-        "--source-root", type=Path, required=True, help="external directory holding raw snapshots"
+        "--manifest",
+        type=Path,
+        required=True,
+        help="path to hash-locked snapshot manifest JSON",
     )
-    parser.add_argument("--output", type=Path, help="optional path to write strict JSON summary receipt")
-    parser.add_argument("--parquet-dir", type=Path, help="optional external directory for Parquet exports")
+    parser.add_argument(
+        "--source-root",
+        type=Path,
+        required=True,
+        help="external directory holding raw snapshots",
+    )
+    parser.add_argument(
+        "--output", type=Path, help="optional path to write strict JSON summary receipt"
+    )
+    parser.add_argument(
+        "--parquet-dir",
+        type=Path,
+        help="optional external directory for Parquet exports",
+    )
     args = parser.parse_args(argv)
     try:
         report = replay_manifest(args.manifest, args.source_root, args.parquet_dir)
