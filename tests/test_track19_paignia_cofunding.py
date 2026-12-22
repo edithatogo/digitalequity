@@ -200,6 +200,29 @@ class Track19PaigniaCofundingTests(unittest.TestCase):
         self.assertNotEqual(proc.returncode, 0)
         self.assertIn("uogto", proc.stderr)
 
+        # An empty/unrelated dummy uogto module MUST NOT produce status: passed.
+        with tempfile.TemporaryDirectory() as fake_tmp:
+            fake_dir = Path(fake_tmp).resolve()
+            (fake_dir / "uogto.py").write_text("", encoding="utf-8")
+            env = {
+                "PATH": "",
+                "PYTHONPATH": str(fake_dir),
+            }
+            fake_proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-S",
+                    str(ROOT / "tests" / "verify_track19_paignia_uogto_interop.py"),
+                ],
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=15,
+            )
+            self.assertNotEqual(fake_proc.returncode, 0)
+            self.assertNotIn('"status": "passed"', fake_proc.stdout)
+
 
 if __name__ == "__main__":
     unittest.main()
