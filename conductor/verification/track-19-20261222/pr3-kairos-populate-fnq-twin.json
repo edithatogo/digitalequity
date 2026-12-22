@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-19",
+  "slice_id": "TRACK-19-PR-3",
+  "title": "kairos + populate FNQ Cyclone Jasper twin to dapane/voiage",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_populate_ipf_kairos_cascade_dapane_voiage_streaming",
+  "python_version": "3.13.5",
+  "provider_pins": {
+    "kairo_ecs_revision": "d1132b720ee039a8a2a8560f9cd10e2e847d0bb5",
+    "kairo_ecs_version": "0.1.0",
+    "populate_revision": "006fe14648fc665a0a730471a5a8664776166137",
+    "populate_version": "0.1.0",
+    "dapane_revision": "f1cc639b08679ebc7e35d81cf86df2cf7562295f",
+    "dapane_version": "0.1.0",
+    "voiage_revision": "d92b78ad10ce8ab36d08790b243c1ef77082a285",
+    "voiage_version": "0.1.0"
+  },
+  "code_sha256": {
+    "frontier/kairos_populate_fnq_twin.py": "d5fdc6a86b0bba0ab0d94c6d2f1ac21660f8686b34b35555a17aee6848fbbb92",
+    "tests/test_track19_kairos_populate_fnq_twin.py": "17fc537510ce448c886e19107fca199a35a599808adb3f89e105b75c13e7574a",
+    "tests/verify_track19_kairos_populate_fnq_interop.py": "eea33829ccbfb6b22c88f908dd1851ca908673f28cdcc3ca41e0f07870f3c931",
+    "docs/track-19-kairos-populate-fnq-twin.md": "6b43253e4820c0a2909d397aeaa94bc74a49f22f6c82dfb2d23651c3596ceace"
+  },
+  "deterministic_replay_sha256": "0f48d1f2bac022cb2c9c137ae18c6abb02ba3645b1c94f28e506964ccbcae08c",
+  "sa3_codes": [
+    "3150101",
+    "3150102",
+    "3150201",
+    "3150301",
+    "3150401"
+  ],
+  "cascade_stages": [
+    "wind_impact",
+    "flood_inundation",
+    "power_loss",
+    "mnhp_battery_depletion",
+    "tower_backhaul_loss",
+    "road_severance",
+    "retrieval_delay",
+    "ed_surge"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false,
+    "platinum_fourth_rust_tier_added": false,
+    "src_medallion_rs_modified": false,
+    "standalone_mchs_dependency": null
+  },
+  "epistemic_boundaries": {
+    "epistemic_class": "modelled_scenario",
+    "causal_estimate_refused": true,
+    "synthetic_demonstration_labelled": true,
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 8,
+    "interop_driver": "tests/verify_track19_kairos_populate_fnq_interop.py",
+    "interop_checks_passed": 7,
+    "missing_dependency_fails_explicitly": true,
+    "zero_network_calls_verified": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass",
+    "typos": "pass"
+  },
+  "limitations": [
+    "Default CLI execution uses synthetic ABS DataPack-style fixtures stamped synthetic_demonstration=true and data_origin=synthetic_abs_datapack_and_deterministic_cascade; no real ABS downloads are performed.",
+    "Deterministic DES scheduler is pure Python mirroring kairo-ecs DES semantics; native Rust FFI execution requires compiling kairo-ecs-ffi as cdylib and setting KAIRO_ECS_FFI_LIBRARY.",
+    "Live populate/kairo_ecs parity requires installing pinned sibling packages; absence fails explicitly rather than falling back to mocks."
+  ]
+}

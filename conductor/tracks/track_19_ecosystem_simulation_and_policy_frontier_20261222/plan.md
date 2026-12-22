@@ -1,6 +1,6 @@
 # TRACK-19 — Plan
 
-Status: **in_progress** (Slices 1–2 `TRACK-19-PR-1`/`PR-2` completed; Slice 3 queued).
+Status: **completed** (All 3 slices `TRACK-19-PR-1`/`PR-2`/`PR-3` completed).
 
 ## Slice 1 — `TRACK-19-PR-1`: `innovate` UOMO Paradox Diffusion (Wave 3)
 - [x] Build reproducible Polars/Arrow scenario pipeline using `innovate` for
@@ -19,8 +19,8 @@ Status: **in_progress** (Slices 1–2 `TRACK-19-PR-1`/`PR-2` completed; Slice 3 
   and Clarabel correlated-equilibrium co-funding candidates.
 
 ## Slice 3 — `TRACK-19-PR-3`: `kairos` + `populate` FNQ Disaster Twin (Wave 3)
-- [ ] Generate synthetic ABS Mesh Block/SA1 FNQ household populations via
+- [x] Generate synthetic ABS Mesh Block/SA1 FNQ household populations via
   `populate` (public DataPacks only; no restricted microdata).
-- [ ] Implement deterministic Cyclone Jasper cascade twin in `kairos` calibrated
+- [x] Implement deterministic Cyclone Jasper cascade twin in `kairos` calibrated
   against `TRACK-16-PR-1` telemetry intervals where available, streaming usage
   events into `dapane` and strategy matrices into `voiage`.
