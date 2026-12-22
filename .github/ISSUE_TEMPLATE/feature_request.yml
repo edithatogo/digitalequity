@@ -1,0 +1,62 @@
+name: Feature or analysis proposal
+description: Propose a bounded, Australia-only, public-data-first improvement or analysis slice.
+title: "[Feature] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Active tracks target **Australia only** and **public/open data only**
+        (see [conductor/roadmap.md](https://github.com/edithatogo/digitalequity/blob/main/conductor/roadmap.md)).
+        Non-public data, third-party outreach and non-Australian expansion go on
+        the deferred roadmap horizon.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or research question
+      description: What gap does this address and which existing blocker or decision benefits?
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Target Conductor track
+      description: Existing track (`TRACK-07` to `TRACK-19`), or `roadmap` for deferred work.
+    validations:
+      required: true
+  - type: dropdown
+    id: epistemic_class
+    attributes:
+      label: Epistemic class
+      options:
+        - derived_descriptive
+        - modelled_scenario
+        - partial_id_bound
+        - causal_estimate (requires admission gates)
+        - infrastructure / tooling
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Minimal scope (Ponytail)
+      description: Smallest complete change, reusing existing contracts or sibling libraries (`dapane`, `voiage`, `innovate`, `paignia`, `kairos`, `mars`, `populate`).
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Synthetic fixtures, invariants, and tests that verify this slice.
+    validations:
+      required: true
+  - type: checkboxes
+    id: guardrails
+    attributes:
+      label: Scope guardrails
+      options:
+        - label: Targets Australia only and relies on public/open data (or marks deferred items for the roadmap).
+          required: true
+        - label: Uses `dapane` (`providers/mchs/`) rather than deprecated standalone `mchs` for any NWAU or microcosting work.
+          required: true
+        - label: Preserves CARE structural safeguards without initiating external outreach.
+          required: true

@@ -1,0 +1,65 @@
+name: Bug report
+description: Report a reproducible defect in code, contracts, or Conductor metadata.
+title: "[Bug] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check existing issues and `docs/continuation-20261218.md` first. Use
+        synthetic fixtures only. Remove credentials, personal data and private
+        source records. For security concerns, follow the
+        [private reporting guidance](https://github.com/edithatogo/.github/blob/main/SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Commit or version
+      description: Commit SHA, PR number, or release tag.
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Execution platform
+      description: Linux x86_64 with seccomp is the qualified native runtime target.
+      options:
+        - Linux x86_64 (qualified target)
+        - macOS (unqualified for native dhe)
+        - Windows (unqualified for native dhe)
+        - Hosted GitHub Actions
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Affected track or module
+      description: For example `TRACK-16`, `frontier/jasper_public_telemetry.py`, or `src/medallion.rs`.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Commands and minimal synthetic input that reproduce the defect.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: Link the contract, test, or Conductor specification where available.
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: Safe error output, failing test names, or unexpected result.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Safe disclosure
+      options:
+        - label: I have removed credentials, personal data and restricted source snapshots, and this is not an unreported security vulnerability.
+          required: true
