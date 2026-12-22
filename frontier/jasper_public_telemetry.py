@@ -479,11 +479,16 @@ def ingest_viirs_vnp46a2(
     """Validate and summarise NASA Black Marble VNP46A2 daily nighttime lights."""
     require(isinstance(payload, dict), "VIIRS payload must be an object")
     product = payload.get("product")
+    collection = payload.get("collection")
     tile_id = payload.get("tile_id")
     spatial_support = payload.get("spatial_support")
     records = payload.get("records")
 
     require(product == "VNP46A2", "expected NASA Black Marble VNP46A2 product")
+    require(
+        (type(collection) is int and collection == 1) or collection == "1",
+        "only VNP46A2 Collection 1 quality-flag mapping is admitted",
+    )
     require(
         isinstance(tile_id, str) and AU_VIIRS_TILE_RE.fullmatch(tile_id) is not None,
         "VIIRS tile_id outside Australian tiles",
@@ -531,6 +536,7 @@ def ingest_viirs_vnp46a2(
                 "source_family": "viirs_vnp46a2",
                 "epistemic_class": "observed",
                 "product": "VNP46A2",
+                "collection": 1,
                 "tile_id": tile_id,
                 "cell_id": cell_id,
                 "date_utc": obs_date.isoformat(),

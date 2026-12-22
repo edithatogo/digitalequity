@@ -63,6 +63,7 @@ def _cloudflare_fixture() -> dict:
 def _viirs_fixture() -> dict:
     return {
         "product": "VNP46A2",
+        "collection": 1,
         "tile_id": "h32v10",
         "spatial_support": "500m_sinusoidal_cell_fnq",
         "records": [
@@ -254,6 +255,7 @@ class JasperPublicTelemetryTests(unittest.TestCase):
         # 2023-12-12T00:00:00Z precedes jasper_primary_utc start (2023-12-12T14:00:00Z)
         boundary_payload = {
             "product": "VNP46A2",
+            "collection": 1,
             "tile_id": "h32v10",
             "spatial_support": "500m_sinusoidal_cell_fnq",
             "records": [
@@ -363,6 +365,16 @@ class JasperPublicTelemetryTests(unittest.TestCase):
         bad_tile["tile_id"] = "h08v05"
         with self.assertRaises(ValueError):
             telemetry.ingest_viirs_vnp46a2(bad_tile, self.windows)
+
+        bad_col2 = _viirs_fixture()
+        bad_col2["collection"] = 2
+        with self.assertRaises(ValueError):
+            telemetry.ingest_viirs_vnp46a2(bad_col2, self.windows)
+
+        missing_col = _viirs_fixture()
+        del missing_col["collection"]
+        with self.assertRaises(ValueError):
+            telemetry.ingest_viirs_vnp46a2(missing_col, self.windows)
 
         bad_track = b"cyclone_id,name,timestamp_utc,lat,lon,central_pressure_hpa,max_wind_kt\nUS1,Test,2023-12-13T00:00:00Z,25.0,-80.0,990,40\n"
         with self.assertRaises(ValueError):
