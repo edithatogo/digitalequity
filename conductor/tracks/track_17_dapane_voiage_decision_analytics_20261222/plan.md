@@ -1,6 +1,6 @@
 # TRACK-17 — Plan
 
-Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed; Wave 2: `TRACK-17-PR-2` completed).
+Status: **completed** (`TRACK-17-PR-1`, `TRACK-17-PR-2`, and `TRACK-17-PR-3`).
 
 ## Slice 1 — `TRACK-17-PR-1`: `dapane` Adapter & `TRACK-11-PR-2a` (Wave 1)
 - [x] Pin and integrate `dapane` (including absorbed NWAU pricing; no
@@ -22,9 +22,9 @@ Status: **in_progress** (Wave 1: `TRACK-17-PR-1` completed; Wave 2: `TRACK-17-PR
   policy levers with explicit `modelled_scenario` epistemic tags.
 
 ## Slice 3 — `TRACK-17-PR-3`: 3G Shutdown, Partial-ID & `mars` (Wave 3)
-- [ ] Write feasibility memo and synthetic/public-panel check for the October
+- [x] Write feasibility memo and synthetic/public-panel check for the October
   2024 Australian 3G shutdown across 340 SA3s.
-- [ ] Add HonestDiD / Manski partial-identification bound helper (and scope
+- [x] Add HonestDiD / Manski partial-identification bound helper (and scope
   reversible/continuous-dose DiD alongside existing ModernDiD bridge).
-- [ ] Run `mars` cross-validated spline discovery for non-linear digital-cliff
+- [x] Run `mars` cross-validated spline discovery for non-linear digital-cliff
   knots with portable JSON model export and unit checks.

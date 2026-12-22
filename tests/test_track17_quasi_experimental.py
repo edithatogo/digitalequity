@@ -1,0 +1,588 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Offline unit tests for TRACK-17-PR-3 quasi-experimental & mars frontier."""
+
+from __future__ import annotations
+
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from frontier import quasi_experimental_frontier as qef
+from tests import verify_track17_pymars_interop as pymars_interop
+
+EARTH_CONSTRUCTOR_PARAMS = frozenset(
+    {
+        "max_degree",
+        "penalty",
+        "max_terms",
+        "minspan_alpha",
+        "endspan_alpha",
+        "minspan",
+        "endspan",
+        "allow_linear",
+        "allow_missing",
+        "feature_importance_type",
+        "categorical_features",
+    }
+)
+
+
+class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_3g_shutdown_feasibility_pass_and_insufficient(self) -> None:
+        bundle = qef.build_default_synthetic_bundle(seed=101)
+        res = qef.assess_3g_shutdown_feasibility(bundle["panel_rows"])
+        self.assertEqual(res["epistemic_class"], "exploratory_feasibility")
+        self.assertEqual(res["verdict"], "candidate_for_design_review")
+        self.assertEqual(res["blockers"], [])
+        self.assertEqual(res["tpg_anticipation_start"], "2023-12")
+        self.assertNotIn("2023-12", res["clean_pre_periods"])
+        self.assertIn("2023-12", res["anticipation_window_periods"])
+        self.assertEqual(
+            res["shared_clean_pre_periods"],
+            ["2023-07", "2023-08", "2023-09", "2023-10", "2023-11"],
+        )
+        self.assertEqual(res["shared_post_periods"], ["2024-11", "2024-12"])
+        self.assertTrue(res["checks"]["shared_calendar_support_ok"])
+        self.assertEqual(res["unsuppressed_sa3s"], 23)
+        self.assertEqual(res["any_observed_sa3s"], 24)
+        self.assertEqual(res["value_status_counts"]["suppressed"], 1)
+        self.assertFalse(res["suppressed_coerced_to_zero"])
+        self.assertEqual(res["track_11_causal_status"], "not_estimable")
+        self.assertIsNone(res["causal_effect"])
+
+        small_rows = [r for r in bundle["panel_rows"] if r["sa3_code"] < "30106"]
+        fail_res = qef.assess_3g_shutdown_feasibility(small_rows)
+        self.assertEqual(fail_res["verdict"], "insufficient_support")
+        self.assertTrue(any("unsuppressed SA3s" in b for b in fail_res["blockers"]))
+
+    def test_3g_shutdown_requires_observed_longitudinal_support(self) -> None:
+        bundle = qef.build_default_synthetic_bundle(seed=102)
+        suppressed_post_rows = []
+        for row in bundle["panel_rows"]:
+            if row["period"] > "2024-10":
+                suppressed_post_rows.append(
+                    {**row, "outcome_value": None, "value_status": "suppressed"}
+                )
+            else:
+                suppressed_post_rows.append(dict(row))
+
+        res = qef.assess_3g_shutdown_feasibility(suppressed_post_rows)
+        self.assertEqual(res["verdict"], "insufficient_support")
+        self.assertEqual(res["unsuppressed_sa3s"], 0)
+        self.assertEqual(res["post_periods"], [])
+        self.assertFalse(res["checks"]["post_periods_ok"])
+        self.assertFalse(res["checks"]["independent_clusters_ok"])
+
+        # High-exposure clusters observed only pre; low-exposure only post.
+        split_rows = []
+        for row in bundle["panel_rows"]:
+            is_high = row["exposure_intensity"] >= 0.5
+            is_post = row["period"] > "2024-10"
+            if (is_high and is_post) or (not is_high and not is_post):
+                split_rows.append(
+                    {**row, "outcome_value": None, "value_status": "suppressed"}
+                )
+            else:
+                split_rows.append(dict(row))
+
+        split_res = qef.assess_3g_shutdown_feasibility(split_rows)
+        self.assertEqual(split_res["verdict"], "insufficient_support")
+        self.assertEqual(split_res["unsuppressed_sa3s"], 0)
+        self.assertFalse(split_res["checks"]["independent_clusters_ok"])
+
+    def test_3g_shutdown_excludes_december_2023_and_requires_shared_calendar(
+        self,
+    ) -> None:
+        # Only Oct–Dec 2023 pre-periods: Dec 2023 overlaps TPG's 15 Dec 2023 start,
+        # leaving only 2 clean pre-periods (< 3).
+        dec_rows = []
+        for i in range(24):
+            sa3 = f"{30300 + i}"
+            exp = 0.8 if i < 12 else 0.2
+            for p in ("2023-10", "2023-11", "2023-12", "2024-11", "2024-12"):
+                dec_rows.append(
+                    {
+                        "sa3_code": sa3,
+                        "period": p,
+                        "exposure_intensity": exp,
+                        "outcome_value": 10.0 + exp,
+                        "value_status": "observed",
+                    }
+                )
+        dec_res = qef.assess_3g_shutdown_feasibility(dec_rows)
+        self.assertEqual(dec_res["clean_pre_periods"], ["2023-10", "2023-11"])
+        self.assertEqual(dec_res["anticipation_window_periods"], ["2023-12"])
+        self.assertFalse(dec_res["checks"]["clean_pre_periods_ok"])
+        self.assertEqual(dec_res["verdict"], "insufficient_support")
+
+        # Disjoint calendar periods between high- and low-exposure SA3s:
+        # every cluster meets per-cluster pre/post counts, yet zero shared periods exist.
+        disjoint_rows = []
+        for i in range(24):
+            sa3 = f"{30400 + i}"
+            is_high = i < 12
+            exp = 0.8 if is_high else 0.2
+            periods = (
+                ("2023-06", "2023-07", "2023-08", "2024-11", "2024-12")
+                if is_high
+                else ("2023-09", "2023-10", "2023-11", "2025-01", "2025-02")
+            )
+            for p in periods:
+                disjoint_rows.append(
+                    {
+                        "sa3_code": sa3,
+                        "period": p,
+                        "exposure_intensity": exp,
+                        "outcome_value": 10.0 + exp,
+                        "value_status": "observed",
+                    }
+                )
+        disjoint_res = qef.assess_3g_shutdown_feasibility(disjoint_rows)
+        self.assertEqual(disjoint_res["unsuppressed_sa3s"], 24)
+        self.assertEqual(disjoint_res["shared_clean_pre_periods"], [])
+        self.assertEqual(disjoint_res["shared_post_periods"], [])
+        self.assertFalse(disjoint_res["checks"]["shared_calendar_support_ok"])
+        self.assertFalse(disjoint_res["checks"]["clean_pre_periods_ok"])
+        self.assertFalse(disjoint_res["checks"]["post_periods_ok"])
+        self.assertEqual(disjoint_res["verdict"], "insufficient_support")
+
+    def test_3g_shutdown_classifies_financial_year_full_intervals(self) -> None:
+        fy_periods = [
+            "2020-21",
+            "2021-22",
+            "2022-23",
+            "2023-24",
+            "2024-25",
+            "2025-26",
+        ]
+        rows = []
+        for i in range(24):
+            sa3 = f"{30200 + i}"
+            exp = 0.8 if i < 12 else 0.2
+            for p in fy_periods:
+                rows.append(
+                    {
+                        "sa3_code": sa3,
+                        "period": p,
+                        "exposure_intensity": exp,
+                        "outcome_value": 10.0 + exp,
+                        "value_status": "observed",
+                    }
+                )
+
+        one_post = qef.assess_3g_shutdown_feasibility(rows)
+        self.assertEqual(
+            one_post["clean_pre_periods"], ["2020-21", "2021-22", "2022-23"]
+        )
+        self.assertEqual(
+            one_post["anticipation_window_periods"], ["2023-24", "2024-25"]
+        )
+        self.assertEqual(one_post["post_periods"], ["2025-26"])
+        self.assertFalse(one_post["checks"]["post_periods_ok"])
+        self.assertEqual(one_post["verdict"], "insufficient_support")
+
+        for i in range(24):
+            sa3 = f"{30200 + i}"
+            exp = 0.8 if i < 12 else 0.2
+            rows.append(
+                {
+                    "sa3_code": sa3,
+                    "period": "2026-27",
+                    "exposure_intensity": exp,
+                    "outcome_value": 10.0 + exp,
+                    "value_status": "observed",
+                }
+            )
+        two_post = qef.assess_3g_shutdown_feasibility(rows)
+        self.assertEqual(two_post["post_periods"], ["2025-26", "2026-27"])
+        self.assertTrue(two_post["checks"]["post_periods_ok"])
+        self.assertEqual(two_post["verdict"], "candidate_for_design_review")
+
+    def test_3g_shutdown_rejects_zero_coerced_suppression_and_care_null_receipt(
+        self,
+    ) -> None:
+        bad_row = [
+            {
+                "sa3_code": "30101",
+                "period": "2023-07",
+                "exposure_intensity": 0.5,
+                "outcome_value": 0.0,
+                "value_status": "suppressed",
+            }
+        ]
+        with self.assertRaisesRegex(ValueError, "never zero-coerced"):
+            qef.assess_3g_shutdown_feasibility(bad_row)
+
+        care_rows = [
+            {
+                "sa3_code": "30101",
+                "period": "2023-07",
+                "exposure_intensity": 0.8,
+                "outcome_value": 10.0,
+                "value_status": "observed",
+                "geography_type": "ILOC",
+            }
+        ]
+        held = qef.assess_3g_shutdown_feasibility(
+            care_rows, care_governance_receipt={"receipt_id": None, "signed_by": None}
+        )
+        self.assertTrue(held["care_safeguards"]["first_nations_strata_present"])
+        self.assertFalse(held["care_safeguards"]["care_governance_receipt_supplied"])
+        self.assertTrue(held["care_safeguards"]["public_promotion_hold"])
+
+        cleared = qef.assess_3g_shutdown_feasibility(
+            care_rows,
+            care_governance_receipt={
+                "receipt_id": "care-syn-001",
+                "signed_by": "synthetic-committee",
+            },
+        )
+        self.assertFalse(cleared["care_safeguards"]["public_promotion_hold"])
+
+    def test_honest_did_relative_magnitudes_and_smoothness(self) -> None:
+        # Delta^RM: pre_path = [-0.2, 0.1, -0.05, 0.0] => max first diff = 0.3
+        rm = qef.compute_honest_did_bounds(
+            pre_estimates=[-0.2, 0.1, -0.05],
+            post_estimate=0.9,
+            se_post=0.15,
+            m_grid=[2.0, 0.0, 1.0, 0.5],
+            method="relative_magnitudes",
+        )
+        self.assertEqual(rm["epistemic_class"], "partial_id_bound")
+        self.assertEqual(
+            rm["inference_mode"], "conservative_bonferroni_simultaneous_bound"
+        )
+        self.assertTrue(rm["se_pre_assumed_equal_to_se_post"])
+        self.assertAlmostEqual(rm["se_pre_used"], 0.15, places=6)
+        self.assertGreater(
+            rm["max_abs_pre_first_diff_upper"], rm["max_abs_pre_first_diff"]
+        )
+        self.assertEqual([r["m"] for r in rm["grid"]], [0.0, 0.5, 1.0, 2.0])
+        self.assertEqual(rm["max_m_summary"]["m"], 2.0)
+        self.assertAlmostEqual(rm["max_abs_pre_first_diff"], 0.3, places=6)
+        self.assertAlmostEqual(rm["bias_scale"], 0.3, places=6)
+        self.assertAlmostEqual(rm["breakdown_m_identified_set"], 3.0, places=5)
+        widths = [r["identified_set_ub"] - r["identified_set_lb"] for r in rm["grid"]]
+        self.assertEqual(widths, sorted(widths))
+        ci_widths = [r["ci_ub"] - r["ci_lb"] for r in rm["grid"]]
+        self.assertEqual(ci_widths, sorted(ci_widths))
+
+        # Noisy zero pre-trend estimates with nonzero se_pre must still widen
+        # relative_magnitudes robust CIs and prevent spurious exclusion of zero.
+        noisy_zero_rm = qef.compute_honest_did_bounds(
+            pre_estimates=[0.0, 0.0, 0.0],
+            post_estimate=0.6,
+            se_post=0.1,
+            se_pre=0.25,
+            m_grid=(0.0, 0.5, 1.0),
+            method="relative_magnitudes",
+        )
+        self.assertEqual(noisy_zero_rm["max_abs_pre_first_diff"], 0.0)
+        self.assertGreater(noisy_zero_rm["max_abs_pre_first_diff_upper"], 0.0)
+        self.assertGreater(noisy_zero_rm["ci_bias_scale"], 0.0)
+        self.assertTrue(noisy_zero_rm["grid"][0]["excludes_zero_ci"])
+        self.assertFalse(noisy_zero_rm["grid"][2]["excludes_zero_ci"])
+        self.assertIsNotNone(noisy_zero_rm["breakdown_m_robust_ci"])
+        self.assertLess(noisy_zero_rm["breakdown_m_robust_ci"], 1.0)
+
+        # Explicit se_pre=0.0 yields conditional known-pre-trend bounds strictly
+        # narrower at m > 0 than positive se_pre.
+        known_pre_rm = qef.compute_honest_did_bounds(
+            pre_estimates=[-0.2, 0.1, -0.05],
+            post_estimate=0.9,
+            se_post=0.15,
+            se_pre=0.0,
+            m_grid=(0.0, 1.0),
+            method="relative_magnitudes",
+        )
+        self.assertEqual(
+            known_pre_rm["inference_mode"], "conditional_known_pre_trend_bound"
+        )
+        self.assertLess(
+            known_pre_rm["grid"][1]["ci_ub"] - known_pre_rm["grid"][1]["ci_lb"],
+            rm["grid"][2]["ci_ub"] - rm["grid"][2]["ci_lb"],
+        )
+
+        # Delta^SD: pure linear differential pre-trend with zero true effect.
+        # pre_path = [-1.0, -0.5, 0.0] => slope = +0.5 => h=1 linear bias = +0.5.
+        lin_trend = qef.compute_honest_did_bounds(
+            pre_estimates=[-1.0, -0.5],
+            post_estimate=0.5,
+            se_post=0.1,
+            m_grid=(0.0, 0.25, 0.5),
+            method="smoothness",
+            post_horizon=1,
+        )
+        self.assertAlmostEqual(lin_trend["terminal_pre_slope"], 0.5, places=6)
+        self.assertAlmostEqual(lin_trend["linear_extrapolated_bias"], 0.5, places=6)
+        self.assertAlmostEqual(lin_trend["adjusted_point_estimate"], 0.0, places=6)
+        self.assertAlmostEqual(lin_trend["bias_scale"], 1.0, places=6)
+        self.assertAlmostEqual(lin_trend["max_abs_pre_second_diff"], 0.0, places=6)
+        self.assertTrue(lin_trend["se_pre_assumed_equal_to_se_post"])
+        self.assertAlmostEqual(lin_trend["se_effective"], 0.2, places=6)
+        m0 = lin_trend["grid"][0]
+        self.assertEqual(m0["identified_set_lb"], 0.0)
+        self.assertEqual(m0["identified_set_ub"], 0.0)
+        self.assertFalse(m0["excludes_zero_id_set"])
+        self.assertFalse(m0["excludes_zero_ci"])
+        self.assertEqual(lin_trend["breakdown_m_identified_set"], 0.0)
+        self.assertEqual(lin_trend["breakdown_m_robust_ci"], 0.0)
+
+        # Delta^SD at horizon h=2: bias_scale = h*(h+1)/2 = 3.0, linear bias = 0.2.
+        sd_h2 = qef.compute_honest_did_bounds(
+            pre_estimates=[-0.2, -0.1],
+            post_estimate=1.2,
+            se_post=0.1,
+            se_pre=0.0,
+            m_grid=(0.0, 0.5, 1.0),
+            method="smoothness",
+            post_horizon=2,
+        )
+        self.assertAlmostEqual(sd_h2["linear_extrapolated_bias"], 0.2, places=6)
+        self.assertAlmostEqual(sd_h2["adjusted_point_estimate"], 1.0, places=6)
+        self.assertAlmostEqual(sd_h2["bias_scale"], 3.0, places=6)
+        self.assertAlmostEqual(sd_h2["breakdown_m_identified_set"], 1.0 / 3.0, places=5)
+        self.assertTrue(sd_h2["grid"][0]["excludes_zero_id_set"])
+        self.assertFalse(sd_h2["grid"][1]["excludes_zero_id_set"])
+
+    def test_manski_bounds_suppression_widening_and_mtr_mts(self) -> None:
+        clean = qef.compute_manski_bounds(
+            12.0, 10.0, treated_share=0.5, y_min=0.0, y_max=20.0
+        )
+        noisy = qef.compute_manski_bounds(
+            12.0,
+            10.0,
+            treated_share=0.5,
+            y_min=0.0,
+            y_max=20.0,
+            p_missing_treated=0.2,
+            p_missing_control=0.1,
+        )
+        self.assertEqual(clean["epistemic_class"], "partial_id_bound")
+        self.assertGreater(noisy["worst_case_width"], clean["worst_case_width"])
+
+        mtr = qef.compute_manski_bounds(
+            12.0,
+            10.0,
+            treated_share=0.5,
+            y_min=0.0,
+            y_max=20.0,
+            assume_mtr="nonnegative",
+            assume_mts=True,
+        )
+        self.assertGreaterEqual(mtr["tightened_bounds"][0], 0.0)
+        self.assertLessEqual(mtr["tightened_bounds"][0], mtr["tightened_bounds"][1])
+        self.assertLess(mtr["tightened_width"], clean["worst_case_width"])
+
+        with self.assertRaisesRegex(ValueError, "y_min must be < y_max"):
+            qef.compute_manski_bounds(1.0, 1.0, treated_share=0.5, y_min=5.0, y_max=5.0)
+
+    def test_reversible_did_scoping_contract(self) -> None:
+        scope = qef.scope_reversible_did_extension()
+        self.assertEqual(scope["existing_bridge"], "tools/outcomes_estimator.py")
+        self.assertFalse(scope["existing_bridge_modified"])
+        self.assertEqual(scope["track_11_causal_status"], "not_estimable")
+        names = {e["name"] for e in scope["proposed_estimators"]}
+        self.assertIn("de_chaisemartin_dhaultfoeuille_did_m", names)
+        self.assertIn("de_chaisemartin_dhaultfoeuille_did_l", names)
+
+    def test_mars_cv_knot_discovery_and_pymars_portable_spec_roundtrip(self) -> None:
+        bundle = qef.build_default_synthetic_bundle(seed=7)
+        fit = qef.fit_mars_digital_cliff(bundle["mars_rows"], k_folds=5, seed=7)
+        self.assertEqual(fit["epistemic_class"], "modelled_scenario")
+        self.assertTrue(fit["ecological_inference_caveat"])
+        self.assertIn("drive_time", fit["discovered_knots"])
+        self.assertLess(
+            fit["cv_metrics"]["mars_cv_rmse"], fit["cv_metrics"]["linear_cv_rmse"]
+        )
+
+        spec = qef.export_mars_model_spec(fit)
+        self.assertEqual(spec["spec_version"], "1.0")
+        self.assertEqual(spec["model_type"], "Earth")
+        self.assertEqual(spec["mars_pinned_revision"], qef.MARS_PINNED_REVISION)
+        self.assertEqual(set(spec["params"]), EARTH_CONSTRUCTOR_PARAMS)
+        self.assertIn("metrics", spec)
+        for term in spec["basis_terms"]:
+            self.assertIn("kind", term)
+            self.assertNotIn("type", term)
+            if term["kind"] == "hinge":
+                self.assertIsInstance(term["variable_idx"], int)
+                self.assertIsInstance(term["knot_val"], float)
+                self.assertIsInstance(term["is_right_hinge"], bool)
+            elif term["kind"] == "interaction":
+                self.assertIsInstance(term["parent1"], dict)
+                self.assertIsInstance(term["parent2"], dict)
+
+        loaded = json.loads(json.dumps(spec))
+        sample_rows = bundle["mars_rows"][:5]
+        preds_a = qef.predict_mars_model_spec(spec, sample_rows)
+        preds_b = qef.predict_mars_model_spec(loaded, sample_rows)
+        self.assertEqual(preds_a, preds_b)
+
+        with self.assertRaisesRegex(ValueError, "unsupported model spec version"):
+            qef.predict_mars_model_spec({**spec, "spec_version": "2.0"}, sample_rows)
+
+        # Legacy non-pymars terms using 'type' instead of 'kind' must be rejected.
+        bad_terms_spec = {
+            **spec,
+            "basis_terms": [{"type": "constant"}],
+            "coefficients": [1.0],
+        }
+        with self.assertRaisesRegex(ValueError, "missing a valid 'kind' field"):
+            qef.predict_mars_model_spec(bad_terms_spec, sample_rows)
+
+        # Verify explicit degree-2 interaction term roundtrip in pymars schema.
+        inter_spec = {
+            **loaded,
+            "basis_terms": [
+                qef._constant_term(),
+                qef._interaction_term(
+                    qef._hinge_term(0, "drive_time", 40.0, True),
+                    qef._hinge_term(1, "irsd", 1000.0, False),
+                ),
+            ],
+            "coefficients": [10.0, 0.05],
+        }
+        inter_preds = qef.predict_mars_model_spec(inter_spec, sample_rows)
+        self.assertEqual(len(inter_preds), len(sample_rows))
+
+    def test_pymars_interop_driver_fails_when_dependencies_missing(self) -> None:
+        # Missing pymars/numpy must remain an explicit failure (AGENTS.md),
+        # never a silently passing check.
+        with mock.patch.dict(
+            sys.modules,
+            {
+                "pymars": None,
+                "pymars._model_spec": None,
+                "pymars.earth": None,
+            },
+        ):
+            with self.assertRaisesRegex(
+                RuntimeError, "requires both 'numpy' and 'pymars'"
+            ):
+                pymars_interop.verify_pymars_interoperability()
+            self.assertEqual(pymars_interop.main(), 1)
+
+    def test_offline_cli_synthetic_labels_and_symlink_refusal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            base = Path(tmp).resolve()
+            out_path = base / "out.json"
+            model_path = base / "model.json"
+            proc = subprocess.run(
+                [
+                    sys.executable,
+                    "-IB",
+                    str(ROOT / "frontier/quasi_experimental_frontier.py"),
+                    "--offline",
+                    "--output",
+                    str(out_path),
+                    "--model-export",
+                    str(model_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            payload = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertTrue(payload["synthetic_demonstration"])
+            self.assertEqual(
+                payload["data_origin"], "synthetic_benchmark_not_empirical_au_data"
+            )
+            self.assertEqual(payload["track_11_causal_status"], "not_estimable")
+            self.assertIsNone(payload["causal_effect"])
+            self.assertIsNone(payload["qaly_gain"])
+            self.assertIsNone(payload["icer"])
+            spec = json.loads(model_path.read_text(encoding="utf-8"))
+            self.assertEqual(spec["spec_version"], "1.0")
+            self.assertEqual(set(spec["params"]), EARTH_CONSTRUCTOR_PARAMS)
+
+            # Refuse symlink output destination.
+            target = base / "real.json"
+            link = base / "link.json"
+            target.write_text("{}", encoding="utf-8")
+            link.symlink_to(target)
+            bad = subprocess.run(
+                [
+                    sys.executable,
+                    "-IB",
+                    str(ROOT / "frontier/quasi_experimental_frontier.py"),
+                    "--offline",
+                    "--output",
+                    str(link),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(bad.returncode, 2)
+            self.assertIn("symlink", bad.stderr)
+
+            # Refuse colliding --output and --model-export destinations.
+            collide_path = base / "same.json"
+            collide = subprocess.run(
+                [
+                    sys.executable,
+                    "-IB",
+                    str(ROOT / "frontier/quasi_experimental_frontier.py"),
+                    "--offline",
+                    "--output",
+                    str(collide_path),
+                    "--model-export",
+                    str(collide_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(collide.returncode, 2)
+            self.assertIn("distinct paths", collide.stderr)
+
+            # Forward custom honest_did alpha and m_grid via run_frontier_bundle.
+            custom_bundle = qef.build_default_synthetic_bundle(seed=19)
+            custom_bundle["honest_did"]["alpha"] = 0.01
+            custom_bundle["honest_did"]["m_grid"] = [0.0, 0.25, 1.5]
+            custom_payload, _ = qef.run_frontier_bundle(
+                custom_bundle,
+                synthetic_demonstration=True,
+                data_origin="synthetic_benchmark_not_empirical_au_data",
+            )
+            self.assertEqual(custom_payload["honest_did_bounds"]["alpha"], 0.01)
+            self.assertEqual(
+                [r["m"] for r in custom_payload["honest_did_bounds"]["grid"]],
+                [0.0, 0.25, 1.5],
+            )
+
+            # Reject overlapping monthly and financial-year intervals for the same SA3.
+            overlap_rows = [
+                {
+                    "sa3_code": "30501",
+                    "period": "2025-26",
+                    "exposure_intensity": 0.8,
+                    "outcome_value": 10.0,
+                    "value_status": "observed",
+                },
+                {
+                    "sa3_code": "30501",
+                    "period": "2025-07",
+                    "exposure_intensity": 0.8,
+                    "outcome_value": 10.2,
+                    "value_status": "observed",
+                },
+            ]
+            with self.assertRaisesRegex(
+                ValueError, "overlapping observation intervals"
+            ):
+                qef.assess_3g_shutdown_feasibility(overlap_rows)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-17",
+  "slice_id": "TRACK-17-PR-3",
+  "title": "Oct 2024 3G shutdown feasibility, HonestDiD/Manski partial-ID bounds and mars digital-cliff discovery",
+  "generated_date": "2026-12-22",
+  "timezone": "Australia/Brisbane",
+  "status": "completed",
+  "verification_scope": "offline_contract_synthetic_replay_and_portable_spec_roundtrip",
+  "python_version": "3.15.1",
+  "provider_pins": {
+    "mars_revision": "dfc8a8c0139c00a55296e2994e97d1b1a029b202",
+    "mars_model_spec_version": "1.0",
+    "standalone_mchs_deprecated": true,
+    "standalone_mchs_dependency": null
+  },
+  "code_sha256": {
+    "frontier/quasi_experimental_frontier.py": "6c22e73b2c495300725e31ee4d202ef0e886a6ff6f9356b0151f616f23f9185c",
+    "tests/test_track17_quasi_experimental.py": "6731efef696379d60ad8b61bfe59d0831966c494f3d1aeed2750da7d58f7832a",
+    "tests/verify_track17_pymars_interop.py": "5f660aa74a8aeafc8c1f199804b07137f10e59da4afc15982b1cfc140620d3ba",
+    "docs/track-17-3g-shutdown-feasibility.md": "f0c72acc68711ed78c9326527ade01aa6912d34ac7cf8e9c4a64ea2b12862211"
+  },
+  "components_verified": [
+    "oct_2024_3g_shutdown_sa3_feasibility",
+    "honest_did_relative_magnitudes_and_smoothness",
+    "manski_partial_id_bounds_with_suppression_widening",
+    "reversible_continuous_did_scoping_contract",
+    "mars_cv_digital_cliff_knot_discovery",
+    "portable_mars_model_spec_1_0_roundtrip"
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "raw_snapshots_in_git": false,
+    "tools_outcomes_estimator_modified": false
+  },
+  "epistemic_boundaries": {
+    "feasibility_epistemic_class": "exploratory_feasibility",
+    "bounds_epistemic_class": "partial_id_bound",
+    "mars_epistemic_class": "modelled_scenario",
+    "default_cli_synthetic_labelled": true,
+    "track_11_causal_status": "not_estimable",
+    "track_11_economic_status": "not_estimable",
+    "empirical_design_accepted": false,
+    "economic_model_accepted": false,
+    "causal_effect": null,
+    "qaly_gain": null,
+    "icer": null,
+    "care_governance_receipt_required_for_first_nations_promotion": true
+  },
+  "checks": {
+    "unittest_cases_passed": 11,
+    "pymars_interop_driver": "tests/verify_track17_pymars_interop.py",
+    "pymars_sibling_hydration_verified": true,
+    "pymars_missing_dependency_fails_explicitly": true,
+    "ruff_check": "pass",
+    "ruff_format": "pass"
+  },
+  "limitations": [
+    "Default CLI execution uses synthetic data stamped synthetic_demonstration=true and data_origin=synthetic_benchmark_not_empirical_au_data.",
+    "HonestDiD and Manski helpers produce partial_id_bound outputs only; they do not establish point identification or clear TRACK-11 holds.",
+    "Reversible/continuous-dose DiD is a scoping contract only; tools/outcomes_estimator.py remains unmodified.",
+    "mars CV knot discovery is pure Python stdlib matching the pymars 1.0 portable model spec; ecological inference caveats apply."
+  ]
+}
