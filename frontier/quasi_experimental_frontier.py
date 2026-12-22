@@ -202,6 +202,7 @@ def assess_3g_shutdown_feasibility(
     _, anchor_ym = _parse_period_interval(SHUTDOWN_3G_ANCHOR_MONTH)
 
     seen_keys: set[tuple[str, str]] = set()
+    sa3_intervals: dict[str, list[tuple[tuple[int, int], tuple[int, int], str]]] = {}
     sa3_exposure: dict[str, float] = {}
     sa3_observed_pre: dict[str, set[str]] = {}
     sa3_observed_post: dict[str, set[str]] = {}
@@ -221,10 +222,17 @@ def assess_3g_shutdown_feasibility(
         )
         period = row.get("period")
         require(isinstance(period, str), f"period must be a string: {period!r}")
+        p_start, p_end = _parse_period_interval(period)
         pclass = _classify_period(period, tpg_ym, anchor_ym)
         row_key = (sa3, period)
         require(row_key not in seen_keys, f"duplicate (sa3_code, period): {row_key}")
+        for prev_start, prev_end, prev_period in sa3_intervals.get(sa3, ()):
+            require(
+                p_end < prev_start or p_start > prev_end,
+                f"overlapping observation intervals for {sa3}: {period!r} overlaps {prev_period!r}",
+            )
         seen_keys.add(row_key)
+        sa3_intervals.setdefault(sa3, []).append((p_start, p_end, period))
         if pclass == "anticipation":
             anticipation_periods_set.add(period)
 
@@ -1361,8 +1369,10 @@ def run_frontier_bundle(
         hd["post_estimate"],
         hd["se_post"],
         se_pre=hd.get("se_pre"),
+        m_grid=hd.get("m_grid", (0.0, 0.5, 1.0, 2.0)),
         method=hd.get("method", "relative_magnitudes"),
         post_horizon=hd.get("post_horizon", 1),
+        alpha=hd.get("alpha", 0.05),
     )
     mk = bundle["manski"]
     manski = compute_manski_bounds(
@@ -1409,6 +1419,11 @@ def main(argv: list[str] | None = None) -> int:
             if args.model_export is not None
             else None
         )
+        if model_path is not None:
+            require(
+                model_path != out_path,
+                "--output and --model-export must resolve to distinct paths",
+            )
         if args.input is not None:
             in_path = _no_symlink_destination(args.input)
             bundle = _strict_json_loads(in_path.read_bytes())

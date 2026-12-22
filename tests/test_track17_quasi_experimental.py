@@ -16,7 +16,6 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frontier import quasi_experimental_frontier as qef
-
 from tests import verify_track17_pymars_interop as pymars_interop
 
 EARTH_CONSTRUCTOR_PARAMS = frozenset(
@@ -526,6 +525,63 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
             )
             self.assertEqual(bad.returncode, 2)
             self.assertIn("symlink", bad.stderr)
+
+            # Refuse colliding --output and --model-export destinations.
+            collide_path = base / "same.json"
+            collide = subprocess.run(
+                [
+                    sys.executable,
+                    "-IB",
+                    str(ROOT / "frontier/quasi_experimental_frontier.py"),
+                    "--offline",
+                    "--output",
+                    str(collide_path),
+                    "--model-export",
+                    str(collide_path),
+                ],
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(collide.returncode, 2)
+            self.assertIn("distinct paths", collide.stderr)
+
+            # Forward custom honest_did alpha and m_grid via run_frontier_bundle.
+            custom_bundle = qef.build_default_synthetic_bundle(seed=19)
+            custom_bundle["honest_did"]["alpha"] = 0.01
+            custom_bundle["honest_did"]["m_grid"] = [0.0, 0.25, 1.5]
+            custom_payload, _ = qef.run_frontier_bundle(
+                custom_bundle,
+                synthetic_demonstration=True,
+                data_origin="synthetic_benchmark_not_empirical_au_data",
+            )
+            self.assertEqual(custom_payload["honest_did_bounds"]["alpha"], 0.01)
+            self.assertEqual(
+                [r["m"] for r in custom_payload["honest_did_bounds"]["grid"]],
+                [0.0, 0.25, 1.5],
+            )
+
+            # Reject overlapping monthly and financial-year intervals for the same SA3.
+            overlap_rows = [
+                {
+                    "sa3_code": "30501",
+                    "period": "2025-26",
+                    "exposure_intensity": 0.8,
+                    "outcome_value": 10.0,
+                    "value_status": "observed",
+                },
+                {
+                    "sa3_code": "30501",
+                    "period": "2025-07",
+                    "exposure_intensity": 0.8,
+                    "outcome_value": 10.2,
+                    "value_status": "observed",
+                },
+            ]
+            with self.assertRaisesRegex(
+                ValueError, "overlapping observation intervals"
+            ):
+                qef.assess_3g_shutdown_feasibility(overlap_rows)
 
 
 if __name__ == "__main__":
