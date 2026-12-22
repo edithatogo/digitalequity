@@ -2,7 +2,7 @@
   "track_id": "track_17_dapane_voiage_decision_analytics_20261222",
   "display_id": "TRACK-17",
   "type": "feature",
-  "status": "in_progress",
+  "status": "completed",
   "created_at": "2026-12-22",
   "updated_at": "2026-12-22",
   "description": "Integrate dapane (absorbing deprecated standalone mchs NWAU), voiage EVPI/EVPPI/ENBS/VOP/VOH/DCEA, TRACK-11-PR-2a, Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID, and mars digital-cliff discovery",
@@ -38,10 +38,9 @@
   "active_slices": [],
   "completed_slices": [
     "TRACK-17-PR-1",
-    "TRACK-17-PR-2"
+    "TRACK-17-PR-2",
+    "TRACK-17-PR-3"
   ],
   "blocked_slices": [],
-  "remaining_work": [
-    "TRACK-17-PR-3: Public-data quasi-experimental & non-linear frontier — Oct 2024 Australian 3G shutdown national SA3 feasibility design, HonestDiD / Manski partial-identification bounds (plus reversible/continuous-dose DiD scoping), and mars non-linear digital-cliff knot discovery."
-  ]
+  "remaining_work": []
 }
