@@ -21,20 +21,6 @@ struct Cli {
         help = "All analytical commands require and enforce offline mode"
     )]
     offline: bool,
-    #[arg(
-        long,
-        global = true,
-        help = "Log filter level written to stderr (overrides DHE_LOG/RUST_LOG; default: warn)"
-    )]
-    log_level: Option<String>,
-    #[arg(
-        long,
-        global = true,
-        value_enum,
-        default_value_t = dhe::logging::LogFormat::Text,
-        help = "Structured log format on stderr"
-    )]
-    log_format: dhe::logging::LogFormat,
     #[command(subcommand)]
     command: Commands,
 }
@@ -398,8 +384,6 @@ fn verify_outcome_design_argument(job_path: &Path, design: &Path) -> Result<()> 
 
 fn main_result() -> Result<Value> {
     let cli = Cli::parse();
-    dhe::logging::init(cli.log_level.as_deref(), cli.log_format);
-    tracing::debug!(offline = cli.offline, "dhe.cli.start");
     // Even read-only validation refuses network resolvers; native analysis also
     // inherits this kernel filter. No environment variable can disable it.
     dhe::offline::enforce()?;
