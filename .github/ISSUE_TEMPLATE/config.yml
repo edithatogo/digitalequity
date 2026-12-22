@@ -1,0 +1,17 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Roadmap and scope rules
+    url: https://github.com/edithatogo/digitalequity/blob/main/conductor/roadmap.md
+    about: Check Australia-only, public-data-first priorities, Platinum gates and deferred items.
+  - name: Conductor track registry
+    url: https://github.com/edithatogo/digitalequity/blob/main/conductor/tracks.md
+    about: Inspect active, blocked, archived and planned tracks before opening a new issue.
+  - name: Findings and limitations
+    url: https://github.com/edithatogo/digitalequity/blob/main/docs/continuation-20261218.md
+    about: Review verified descriptive findings, denominators and current scientific holds.
+  - name: Help and support
+    url: https://github.com/edithatogo/.github/blob/main/SUPPORT.md
+    about: Choose the right channel for usage questions, defects and documentation requests.
+  - name: Report a security concern safely
+    url: https://github.com/edithatogo/.github/blob/main/SECURITY.md
+    about: Report vulnerabilities privately without disclosing sensitive details publicly.

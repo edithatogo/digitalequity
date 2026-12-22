@@ -1,0 +1,63 @@
+name: Public Australian source proposal
+description: Propose a publicly available Australian dataset for admission or roadmap tracking.
+title: "[Source] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not attach raw source files or restricted datasets. External
+        custodian outreach, FOI/RTI drafts and non-Australian datasets belong on
+        the deferred roadmap in
+        [conductor/roadmap.md](https://github.com/edithatogo/digitalequity/blob/main/conductor/roadmap.md).
+  - type: input
+    id: source_name
+    attributes:
+      label: Dataset name and publisher
+      description: Official title and issuing Australian agency or programme.
+    validations:
+      required: true
+  - type: input
+    id: source_url
+    attributes:
+      label: Public source URL
+      description: Direct HTTPS landing page or API endpoint.
+    validations:
+      required: true
+  - type: input
+    id: licence_terms
+    attributes:
+      label: Licence and terms URL
+      description: Exact licence (for example `CC BY 4.0`, `CC BY-NC-SA 4.0`) and archived terms URL.
+    validations:
+      required: true
+  - type: textarea
+    id: support
+    attributes:
+      label: Native geography and temporal support
+      description: Geography vintage (for example ASGS 2021 SA3, LGA, ILOC/IARE), time period, suppression rules and known limitations.
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Target track
+      description: For example `TRACK-16-PR-3`, `TRACK-12`, or `roadmap` if restricted/deferred.
+    validations:
+      required: true
+  - type: dropdown
+    id: care_check
+    attributes:
+      label: CARE / First Nations strata applicability
+      options:
+        - Not applicable (no First Nations strata or named communities)
+        - Applicable — structural CARE safeguards and care_governance_receipt hold required
+        - Unsure — hold for review before public promotion
+    validations:
+      required: true
+  - type: checkboxes
+    id: public_only
+    attributes:
+      label: Public-data-first confirmation
+      options:
+        - label: This dataset is publicly accessible without credentials, restricted agreements, or third-party contact (otherwise mark for the deferred roadmap).
+          required: true
