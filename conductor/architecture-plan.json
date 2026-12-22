@@ -829,8 +829,8 @@
       "id": "TRACK-17",
       "conductor_track_id": "track_17_dapane_voiage_decision_analytics_20261222",
       "title": "Dapane microcosting, voiage VOI and quasi-experimental frontier",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
       "plan_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
       "pr_ids": [
@@ -2699,7 +2699,7 @@
       "id": "TRACK-17-PR-3",
       "track_id": "TRACK-17",
       "title": "Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID and mars",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-16-PR-3",
         "TRACK-17-PR-1"
@@ -2711,8 +2711,8 @@
       "plan_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md",
       "spec_path": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
       "inputs_outputs_reference": "tracks/track_17_dapane_voiage_decision_analytics_20261222/spec.md",
-      "verification": null,
-      "acceptance_note": "Planned public-data-first Australia slice added 22 December 2026. See conductor/roadmap.md."
+      "verification": "verification/track-17-20261222/pr3-quasi-experimental-mars.json",
+      "acceptance_note": "Offline Oct 2024 Australian 3G shutdown SA3 feasibility checker and memo, HonestDiD/Manski partial-ID bounds (partial_id_bound), reversible/continuous-dose DiD scoping contract, and pure-Python mars CV digital-cliff knot discovery with portable pymars 1.0 JSON model spec (frontier/quasi_experimental_frontier.py). TRACK-11 empirical holds remain not_estimable."
     },
     {
       "id": "TRACK-18-PR-1",

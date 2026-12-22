@@ -211,7 +211,7 @@ Australia-only, public-data-only, and start with `status: new`. Standalone
 | TRACK-16-PR-3 | AIHW SA3 mental health, MBS video/phone, ABDS, Target 17 (CARE) | TRACK-09-PR-2 | completed; [receipt](./verification/track-16-20261222/pr3-health-equity-outcomes.json) |
 | TRACK-17-PR-1 | `dapane` adapter (replacing fictional costing / deprecated `mchs`) + `TRACK-11-PR-2a` | TRACK-11-PR-1 | completed; [receipt](./verification/track-17-20261222/pr1-dapane-and-pr2a.json) |
 | TRACK-17-PR-2 | `voiage` Blocker-Bounty EVPI/EVPPI/ENBS, VOP, VOH, DCEA | TRACK-17-PR-1 | completed; [receipt](./verification/track-17-20261222/pr2-voiage-decision-analytics.json) |
-| TRACK-17-PR-3 | Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID, `mars` | TRACK-16-PR-3, TRACK-17-PR-1 | new; [plan](./tracks/track_17_dapane_voiage_decision_analytics_20261222/plan.md) |
+| TRACK-17-PR-3 | Oct 2024 3G shutdown feasibility, HonestDiD/partial-ID, `mars` | TRACK-16-PR-3, TRACK-17-PR-1 | completed; [receipt](./verification/track-17-20261222/pr3-quasi-experimental-mars.json) |
 | TRACK-18-PR-1 | Five provenance-stamped offline static figures | TRACK-10-PR-3, TRACK-17-PR-2 | completed; [receipt](./verification/track-18-20261222/pr1-static-figures.json) |
 | TRACK-18-PR-2 | Zero-server offline Australian Atlas + Platinum checklist | TRACK-18-PR-1, TRACK-16-PR-2 | completed; [receipt](./verification/track-18-20261222/pr2-offline-atlas.json) |
 | TRACK-19-PR-1 | `innovate` UOMO Paradox substitution and complementarity | TRACK-16-PR-2, TRACK-17-PR-1 | new; [plan](./tracks/track_19_ecosystem_simulation_and_policy_frontier_20261222/plan.md) |

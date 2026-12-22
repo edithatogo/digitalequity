@@ -106,7 +106,7 @@ fourth Rust tier in `src/medallion.rs` yet).
   IODA, Cloudflare Radar, NASA Black Marble VIIRS, BoM, ACCC MBA, NBN SIP,
   ACMA UOMO, ABS barriers, AIHW SA3 mental health, MBS video-vs-phone, ABDS,
   and Closing the Gap Target 17 (CARE structural safeguards; zero outreach).
-- [~] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental frontier** —
+- [x] **TRACK-17 — Dapane microcosting, voiage VOI and quasi-experimental frontier** —
   [index](./tracks/track_17_dapane_voiage_decision_analytics_20261222/index.md).
   Replaces fictional `tools/economic_support.py` with `dapane` (absorbing
   deprecated standalone `mchs` NWAU), executes `TRACK-11-PR-2a`, wires
