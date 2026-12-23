@@ -1,0 +1,137 @@
+name: Hugging Face source archive preflight
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/publish-hf.yml'
+      - 'conductor/protocols/hf-raw-archive-intake-20261223.json'
+      - 'tools/mobile_audit.py'
+      - 'tests/test_mobile_audit.py'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hf-source-preflight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-preflight:
+    if: >-
+      github.repository == 'edithatogo/digitalequity' &&
+      github.repository_id == '1497110892' &&
+      ((github.event_name == 'pull_request' &&
+        github.event.pull_request.head.repo.full_name == github.repository) ||
+       (github.event_name == 'workflow_dispatch' &&
+        github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Initialise the bounded receipt
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/hf-source-preflight"
+          jq -n --arg revision "$(git rev-parse HEAD)" --arg run "$GITHUB_RUN_ID" \
+            --arg attempt "$GITHUB_RUN_ATTEMPT" --arg event "$GITHUB_EVENT_NAME" \
+            '{schema_version:"1.0.0",status:"started",git_revision:$revision,
+              run_id:$run,run_attempt:$attempt,event:$event,
+              source_id:"AUDIT_NONALIGNMENT_CSV",
+              destination:"edithatogo/digitalequity-mobile-audit",
+              expected_bytes:2573417,
+              expected_sha256:"783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+              publisher_specific_redistribution_evidenced:false,
+              publication_authorised:false,analytical_admission:false,hub_bytes_uploaded:0}' \
+            > "$RUNNER_TEMP/hf-source-preflight/receipt.json"
+      - name: Exercise the existing offline source checker
+        run: python -B -m unittest discover -s tests -p 'test_mobile_audit.py'
+      - name: Verify public Hub rights receipt and recover exact source
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          work="$(mktemp -d "$RUNNER_TEMP/hf-source-input.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          receipt="$RUNNER_TEMP/hf-source-preflight/receipt.json"
+          packet=conductor/protocols/hf-raw-archive-intake-20261223.json
+          source_url='https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv'
+          rights_url='https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit/resolve/00990459dce7341eaf716e2245a7b7996e1b6147/rights.json'
+          digest='783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c'
+          rights_digest='bb8e652cd4e01de2a2eaef74ff855c5c1ec16f4c7a9c5ca44aad23329ff9184c'
+          record_status() {
+            jq --arg status "$1" '.status=$status' "$receipt" > "$work/receipt.tmp"
+            mv "$work/receipt.tmp" "$receipt"
+          }
+          download() {
+            curl --proto '=https' --proto-redir '=https' --location --max-redirs 3 \
+              --fail --silent --show-error --connect-timeout 15 --max-time 60 \
+              --max-filesize "$3" --output "$2" "$1"
+          }
+          record_status packet_identity_pending
+          jq -e --arg url "$source_url" --arg hash "$digest" \
+            '[.assets[] | select(.source_id=="AUDIT_NONALIGNMENT_CSV")] |
+             length==1 and .[0].source_url==$url and .[0].sha256==$hash and
+             .[0].bytes==2573417 and
+             .[0].destination.repo=="edithatogo/digitalequity-mobile-audit" and
+             .[0].destination.observed_revision=="00990459dce7341eaf716e2245a7b7996e1b6147" and
+             .[0].analytical_admission==false' "$packet" > /dev/null
+          record_status hub_rights_receipt_pending
+          download "$rights_url" "$work/rights.json" 1361
+          test "$(wc -c < "$work/rights.json")" -eq 1361
+          printf '%s  %s\n' "$rights_digest" "$work/rights.json" | sha256sum --check --status
+          jq -e --arg hash "$digest" --arg url "$source_url" \
+            '.source_id=="AUDIT_NONALIGNMENT_CSV" and .url==$url and
+             .sha256==$hash and .bytes==2573417 and
+             .destination=="edithatogo/digitalequity-mobile-audit" and
+             .analytical_admission==false' "$work/rights.json" > /dev/null
+          record_status source_retrieval_pending
+          if download "$source_url" "$work/source.csv" 2573417; then
+            :
+          else
+            status=$?
+            jq --argjson exit "$status" '.status="source_retrieval_failed" | .curl_exit=$exit' \
+              "$receipt" > "$work/receipt.tmp"
+            mv "$work/receipt.tmp" "$receipt"
+            exit "$status"
+          fi
+          actual_bytes="$(wc -c < "$work/source.csv")"
+          actual_digest="$(sha256sum "$work/source.csv" | cut -d ' ' -f 1)"
+          jq --argjson bytes "$actual_bytes" --arg hash "$actual_digest" \
+            '.status="source_identity_check" | .observed_bytes=$bytes | .observed_sha256=$hash' \
+            "$receipt" > "$work/receipt.tmp"
+          mv "$work/receipt.tmp" "$receipt"
+          if test "$actual_bytes" -ne 2573417 || test "$actual_digest" != "$digest"; then
+            record_status source_identity_mismatch
+            exit 1
+          fi
+          record_status source_structure_pending
+          python -I -B tools/mobile_audit.py --offline --september-2026 \
+            --expected-sha256 "$digest" --csv "$work/source.csv" \
+            > "$work/structure.json"
+          jq -e '.bytes==2573417 and .records==7180 and
+                 .analytical_admission==false and .raw_redistribution==false' \
+            "$work/structure.json" > /dev/null
+          mv "$work/structure.json" "$RUNNER_TEMP/hf-source-preflight/structure.json"
+          record_status exact_source_recovered_publication_held
+      - name: Retain aggregate preflight evidence only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: hf-source-preflight-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/hf-source-preflight/
+          if-no-files-found: error
+          retention-days: 14
+
+# No Hub credential exchange or publishing job is admitted yet.
+# The owner must resolve source-specific rights and the Track 15 upload and
+# workflow-contract gates before a separate trusted-main OIDC writer is added.
