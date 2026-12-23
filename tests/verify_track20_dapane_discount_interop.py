@@ -19,7 +19,7 @@ from frontier.dapane_adapter import (
     DAPANE_PINNED_REVISION, discount_cash_flows, evaluate_interval_schedule,
 )
 
-PIN = "40ba35fb84ba4074d783e7b23a83f85d3536617a"
+PIN = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
 
 
 def digest(path):
@@ -125,7 +125,7 @@ def verify(root):
     if revision(root) != PIN or DAPANE_PINNED_REVISION != PIN:
         raise ValueError("wrong immutable provider revision")
     requires_python = tomllib.loads((root / "pyproject.toml").read_text())["project"]["requires-python"]
-    assert requires_python == ">=3.15.2,<3.16"
+    assert requires_python == ">=3.15.1,<3.16"
     binary = root / "target/debug/dapane"
     scenarios = [
         ("pbac-5-start", ["100", "105", "110.25"], "0.05", "start_of_year", "300.00"),

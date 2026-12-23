@@ -2,13 +2,13 @@
   "schema_version": 1,
   "track_id": "TRACK-20",
   "slice_id": "TRACK-20-PR-1",
-  "title": "Stage A complete parity on Python 3.15.1: merged main dapane and voiage",
+  "title": "Stage A partial parity on Python 3.15.1: dapane discount, voiage DCEA, and cross-fitted gate EVPPI verified (NEP26/NWAU and finite VOH pending)",
   "generated_date": "2026-12-24",
   "timezone": "Australia/Brisbane",
-  "status": "stage_a_passed",
-  "stage": "stage_a_complete_parity_verified",
-  "stage_a_complete": true,
-  "parity_verified": true,
+  "status": "in_progress",
+  "stage": "stage_a_partial_discount_dcea_evppi_verified_nep26_voh_pending",
+  "stage_a_complete": false,
+  "parity_verified": false,
   "upstream_prs_merged": true,
   "stage_b_mirror_retirement_started": false,
   "local_mirrors_removed": [],
@@ -110,6 +110,10 @@
       }
     }
   },
+  "pending_stage_a_gates": [
+    "Record upstream parity receipt for NEP26/NWAU funding-versus-opportunity-cost as required by TRACK-20-PR-1 spec.md.",
+    "Record upstream parity receipt for finite Value of Heterogeneity (VOH) as required by TRACK-20-PR-1 spec.md before setting stage_a_complete=true or starting Stage B mirror retirement."
+  ],
   "scope_boundaries": {
     "geography": "Australia",
     "data_policy": "public_open_data_only",
