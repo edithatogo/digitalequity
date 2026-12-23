@@ -35,7 +35,7 @@ def revision(path):
     ).strip()
 
 
-def provider(voh=False):
+def provider(voh=False, dcea=False):
     if sys.version_info[:3] != (3, 15, 2):
         raise ValueError("wrong provider Python")
     from voiage.methods import blocker_bounty_evppi
@@ -46,6 +46,12 @@ def provider(voh=False):
     if voh:
         from voiage.methods.heterogeneity_value import heterogeneity_value_decomposition
         print(json.dumps(heterogeneity_value_decomposition(request).to_contract_dict(), allow_nan=False))
+        return
+    if dcea:
+        from voiage.methods.dcea import dcea_atkinson_kolm
+        print(json.dumps({"python": ".".join(map(str, sys.version_info[:3])),
+                          "version": version("voiage"),
+                          "result": dcea_atkinson_kolm(**request).to_dict()}, allow_nan=False))
         return
     runtime = {"python": ".".join(map(str, sys.version_info[:3])),
                "version": version("voiage"), "numpy": version("numpy"),
@@ -367,18 +373,171 @@ def verify_voh(root, reference):
             "method_maturity": "experimental", "scientific_admission": False}
 
 
+def invoke_method(root, method, payload):
+    # Use the received isolated provider environment for both extra capabilities.
+    if method == "heterogeneity_value_decomposition":
+        flag, request = "--voh-provider", payload["specification"]
+    elif method == "dcea_atkinson_kolm":
+        flag, request = "--dcea-provider", payload
+    else:
+        raise ValueError("unsupported parity method")
+    proc = subprocess.run(
+        [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()), flag],
+        input=json.dumps(request, allow_nan=False), text=True, capture_output=True,
+        timeout=90, check=False,
+    )
+    if proc.returncode:
+        raise RuntimeError(proc.stderr)
+    response = json.loads(proc.stdout)
+    if method == "heterogeneity_value_decomposition":
+        return {"result": response}
+    assert response["python"] == "3.15.2"
+    assert response["version"] == "3.1.0"
+    return response
+
+
+def verify_voh_parity(root):
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    norm_spec = json.loads(
+        (root / "specs/frontier/heterogeneity-value/v1/fixtures/normative/input.json").read_text(encoding="utf-8")
+    )
+    scenario = local.build_default_au_scenario(n_samples=64)
+    au_spec = json.loads(json.dumps(norm_spec))
+    au_spec["analysis_id"] = "au-default-voh-64"
+    au_spec["actions"] = [
+        {"action_id": aid, "label": aid}
+        for aid in sorted({a for g in scenario["voh_subgroups"] for a in g["eligible_action_ids"]})
+    ]
+    au_spec["subgroups"] = [
+        {
+            "subgroup_id": g["subgroup_id"],
+            "label": g.get("label", g["subgroup_id"]),
+            "weight": g["weight"],
+            "eligible_action_ids": g["eligible_action_ids"],
+        }
+        for g in scenario["voh_subgroups"]
+    ]
+    au_spec["states"] = scenario["voh_states"]
+    state_ids = [s["state_id"] for s in scenario["voh_states"]]
+    au_spec["sample_information"] = {
+        "research_action_id": "synthetic-uninformative-probe",
+        "cost": {"amount": 0.0, "unit": "net-monetary-benefit-per-person", "basis": "population-average acquisition cost"},
+        "signals": [
+            {"signal_id": "s0", "likelihood_by_state": {sid: 0.5 for sid in state_ids}},
+            {"signal_id": "s1", "likelihood_by_state": {sid: 0.5 for sid in state_ids}},
+        ],
+    }
+    cases = []
+    for name, spec, subgroups, states, direction in (
+        ("normative_finite_fixture", norm_spec, norm_spec["subgroups"], norm_spec["states"], norm_spec["objective"]["direction"]),
+        ("au_default_scenario_64", au_spec, scenario["voh_subgroups"], scenario["voh_states"], "maximize"),
+    ):
+        up = invoke_method(root, "heterogeneity_value_decomposition", {"specification": spec})["result"]
+        loc = local.compute_value_of_heterogeneity(subgroups=subgroups, states=states, direction=direction)["values"]
+        fvd = up["four_value_decomposition"]
+        pi = up["perfect_information"]
+        pairs = {
+            "C0": (fvd["c0"], loc["C0"]),
+            "Cf": (fvd["cf"], loc["Cf"]),
+            "P0": (fvd["p0"], loc["P0"]),
+            "Pf": (fvd["pf"], loc["Pf"]),
+            "static_voh": (fvd["static_value"], loc["static_voh"]),
+            "dynamic_voh": (fvd["dynamic_value"], loc["dynamic_voh"]),
+            "evpi_common": (pi["population_common_evpi"], loc["evpi_common"]),
+            "evpi_stratified": (pi["subgroup_policy_evpi"], loc["evpi_stratified"]),
+        }
+        max_err = max(abs(u - l) for u, l in pairs.values())
+        assert max_err <= 1e-12, (name, pairs)
+        cases.append({"case": name, "max_abs_error": max_err, "values": {k: u for k, (u, _) in pairs.items()}})
+    return {"status": "passed", "cases": cases}
+
+
+def verify_dcea_parity(root):
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    strata = [{"stratum_id": f"S{i}", "population_share": 0.25} for i in range(1, 5)]
+    base = [10.0, 12.0, 14.0, 16.0]
+    intv = [12.0, 13.5, 15.0, 16.5]
+    up = invoke_method(root, "dcea_atkinson_kolm", {
+        "baseline_health": base, "intervention_health": intv,
+        "group_weights": [0.25, 0.25, 0.25, 0.25],
+        "group_labels": ["S1", "S2", "S3", "S4"],
+        "atkinson_epsilon": 1.5, "kolm_alpha": 0.1,
+    })["result"]
+    loc = local.compute_dcea_atkinson_kolm(
+        strata=strata, baseline_health=base,
+        strategy_outcomes={"policy": intv},
+        atkinson_epsilons=[1.5], kolm_alphas=[0.1],
+    )
+    atk = loc["atkinson_plane"][0]
+    kolm = loc["kolm_plane"][0]
+    assert round(up["delta_atkinson_edeh"], 6) == atk["delta_edeh"]
+    assert round(up["delta_kolm_edeh"], 6) == kolm["delta_edeh"]
+    assert up["equity_efficiency_quadrant_atkinson"] == atk["quadrant"]
+    assert up["equity_efficiency_quadrant_kolm"] == kolm["quadrant"]
+    return {
+        "status": "passed",
+        "atkinson_epsilon_1_5": {"upstream": up["delta_atkinson_edeh"], "local": atk["delta_edeh"], "quadrant": atk["quadrant"]},
+        "kolm_alpha_0_1": {"upstream": up["delta_kolm_edeh"], "local": kolm["delta_edeh"], "quadrant": kolm["quadrant"]},
+    }
+
+
+def verify_current_evppi_parity(root):
+    # Compare the received, versioned five-fold implementation, not the
+    # historical in-sample estimator, which remains a separate benchmark.
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as current
+
+    scenario = current.build_default_au_scenario(n_samples=200, seed=42)
+    args = {"nb_matrix": scenario["nb_2d"], "strategy_names": scenario["strategy_names"],
+            "parameter_samples": scenario["parameter_samples"], "population": scenario["population"],
+            "time_horizon_years": scenario["time_horizon_years"],
+            "discount_rate": scenario["discount_rate"]}
+    local = current.compute_blocker_bounty(**args, gate_definitions=scenario["gate_definitions"])
+    gates = [{"gate_id": g["gate_id"], "parameters": g.get("parameters") or [g["parameter"]],
+              "study_cost": g["study_cost_aud"], "expected_evppi_capture_fraction": 0.5}
+             for g in scenario["gate_definitions"]]
+    request = {**args, "gate_definitions": gates, "n_folds": 5, "ridge": 1e-6}
+    upstream = invoke(root, request)["result"]
+    assert round(upstream["evpi_per_decision"], 6) == local["evpi_per_decision_aud"]
+    assert round(upstream["evpi_population"], 2) == local["evpi_population_aud"]
+    local_rows = {g["gate_id"]: g for g in local["blocker_bounty_table"]}
+    assert set(local_rows) == {g["gate_id"] for g in upstream["blocker_bounty_table"]}
+    rows = []
+    for g in upstream["blocker_bounty_table"]:
+        l = local_rows[g["gate_id"]]
+        assert round(g["evppi_per_decision"], 6) == l["evppi_per_decision_aud"], g["gate_id"]
+        assert round(g["evppi_population"], 2) == l["evppi_population_aud"], g["gate_id"]
+        rows.append({"gate_id": g["gate_id"], "upstream_evppi": g["evppi_per_decision"],
+                     "local_evppi_6dp": l["evppi_per_decision_aud"],
+                     "upstream_population_evppi": g["evppi_population"],
+                     "local_population_evppi_2dp": l["evppi_population_aud"]})
+    assert local["track_11_economic_status"] == "not_estimable"
+    assert local["epistemic_class"] == "modelled_scenario"
+    return {"status": "passed", "scope": "versioned_current_cross_fitted_evppi_only",
+            "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest(),
+            "local_reference_sha256": digest(ROOT / "frontier/voiage_decision_analytics.py"),
+            "rows": rows, "evpi_population": upstream["evpi_population"],
+            "reporting_precision": {"per_decision": 6, "population": 2},
+            "heuristic_study_value_equivalence_claimed": False, "formal_evsi_qualified": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
     parser.add_argument("--voh-provider", action="store_true")
+    parser.add_argument("--dcea-provider", action="store_true")
     parser.add_argument("--reference-root", type=Path)
     parser.add_argument("--provider-root", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("hosted qualification only")
-    if args.provider or args.voh_provider:
-        provider(voh=args.voh_provider)
+    if args.provider or args.voh_provider or args.dcea_provider:
+        provider(voh=args.voh_provider, dcea=args.dcea_provider)
         return
     assert sys.version_info[:3] == (3, 15, 1)
     assert args.provider_root is not None and args.output is not None and args.reference_root is not None
@@ -399,6 +558,9 @@ def main():
               "paired_scenario": compare_au(root, reference),
               "finite_sample_benchmark": finite_sample_benchmark(root, reference),
               "finite_voh": verify_voh(root, reference),
+              "voh_parity": verify_voh_parity(root),
+              "dcea_parity": verify_dcea_parity(root),
+              "current_evppi_parity": verify_current_evppi_parity(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
     with args.output.open("x", encoding="utf-8") as handle:
