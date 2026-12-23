@@ -2,13 +2,13 @@
   "schema_version": 1,
   "track_id": "TRACK-20",
   "slice_id": "TRACK-20-PR-1",
-  "title": "Stage A live parity: merged main dapane and voiage",
+  "title": "Stage A partial parity: dapane and voiage main merged; Python 3.15.1 dapane pin and gate-level EVPPI gates pending",
   "generated_date": "2026-12-24",
   "timezone": "Australia/Brisbane",
-  "status": "stage_a_passed",
-  "stage": "stage_a_complete_parity_verified",
-  "stage_a_complete": true,
-  "parity_verified": true,
+  "status": "in_progress",
+  "stage": "stage_a_partial_upstream_merged_runtime_and_evppi_gates_pending",
+  "stage_a_complete": false,
+  "parity_verified": false,
   "upstream_prs_merged": true,
   "stage_b_mirror_retirement_started": false,
   "local_mirrors_removed": [],
@@ -20,24 +20,86 @@
       "merged_commit": "2c3d1474c371f895c8417e55c2b25b2f754fdf83",
       "build_fix_pull_request": "https://github.com/edithatogo/dapane/pull/202",
       "verified_commit": "40ba35fb84ba4074d783e7b23a83f85d3536617a",
-      "capability": "dapane.evaluate_discount exact rational discounting"
+      "requires_python": ">=3.15.2,<3.16"
     },
     "voiage": {
       "repository": "edithatogo/voiage",
       "branch": "main",
       "merged_pull_request": "https://github.com/edithatogo/voiage/pull/1465",
       "merged_commit": "6a785b8facc79b81cd4ba2edfad0624f15703e95",
-      "tested_commit": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
-      "capability": "dcea_atkinson_kolm and cross-fitted blocker_bounty_evppi in voiage.methods"
+      "tested_commit": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
     }
   },
-  "runtime": {
-    "python": "3.15.3",
+  "python_3_15_1_required_runtime_results": {
+    "python": "3.15.1",
+    "qualifying_runtime": true,
     "digitalequity_commit": "611676922812b9f5286e46ff45c8b6fcb4eeda9c",
-    "dapane_wheel": "dapane-0.1.0 (maturin release build from fix/pin-num-bigint-0.4)"
+    "dapane_evaluate_discount": {
+      "status": "blocked_requires_python_mismatch",
+      "parity_passed": false,
+      "reason": "dapane==0.1.0 declares requires-python = '>=3.15.2,<3.16', which cannot be installed on the AGENTS.md-required Python 3.15.1 runtime"
+    },
+    "voiage_dcea_atkinson_kolm": {
+      "status": "passed",
+      "parity_passed": true,
+      "atkinson_epsilon_1_5": {
+        "upstream_delta_atkinson_edeh": 1.394703265752561,
+        "local_delta_atkinson_edeh": 1.394703,
+        "abs_error_at_6dp": 0.0,
+        "quadrant_match": true,
+        "quadrant": "win_win"
+      },
+      "kolm_alpha_0_1": {
+        "upstream_delta_kolm_edeh": 1.358418295234852,
+        "local_delta_kolm_edeh": 1.358418,
+        "abs_error_at_6dp": 0.0,
+        "quadrant_match": true,
+        "quadrant": "win_win"
+      }
+    },
+    "voiage_blocker_bounty_evppi": {
+      "status": "divergence_recorded_pending_cutover_decision",
+      "parity_passed": false,
+      "n_samples": 200,
+      "seed": 42,
+      "upstream_estimator": "cross_fitted_polynomial_ridge_evppi_n_folds_5",
+      "local_estimator": "in_sample_polynomial_ridge_evppi",
+      "evpi_population": {
+        "upstream": 897.2696340245785,
+        "local": 897.27,
+        "abs_error_at_2dp_aud": 0.0
+      },
+      "annuity_factor": {
+        "upstream": 4.329476670630819,
+        "local": 4.32947667,
+        "abs_error": 6.308189526293972e-10
+      },
+      "top_blocker_gate_id": "G1",
+      "top_blocker_gate_match": true,
+      "gate_level_evppi": {
+        "G1": {
+          "upstream_evppi_per_decision": 1.796501624092773,
+          "local_evppi_per_decision_aud": 1.865982,
+          "upstream_evppi_population": 777.7911870260037,
+          "local_evppi_population_aud": 807.87,
+          "diff_population_aud": -30.078812973996295,
+          "rel_diff_pct": -3.723224
+        },
+        "G2": {
+          "upstream_evppi_per_decision": 0.8115462336927008,
+          "local_evppi_per_decision_aud": 0.832786,
+          "upstream_evppi_population": 351.3570485910855,
+          "local_evppi_population_aud": 360.55,
+          "diff_population_aud": -9.192951408914474,
+          "rel_diff_pct": -2.549702
+        }
+      }
+    }
   },
-  "results": {
-    "status": "passed",
+  "python_3_15_3_non_qualifying_supplementary_evidence": {
+    "python": "3.15.3",
+    "qualifying_runtime": false,
+    "note": "Non-qualifying supplementary run; does not satisfy AGENTS.md Python 3.15.1 qualification",
     "dapane_evaluate_discount": {
       "pbac_5pct_start": {
         "upstream": "300.000000",
@@ -54,34 +116,12 @@
         "local": "10480.989382",
         "abs_error": 0.0
       }
-    },
-    "voiage_dcea_atkinson_kolm": {
-      "atkinson_epsilon_1_5": {
-        "upstream_delta_atkinson_edeh": 2.024550903119298,
-        "local_delta_atkinson_edeh": 2.024551,
-        "abs_error_at_6dp": 0.0,
-        "quadrant_match": true,
-        "quadrant": "win_win"
-      },
-      "kolm_alpha_0_1": {
-        "upstream_delta_kolm_edeh": 2.255530619734671,
-        "local_delta_kolm_edeh": 2.255531,
-        "abs_error_at_6dp": 0.0,
-        "quadrant_match": true,
-        "quadrant": "win_win"
-      }
-    },
-    "voiage_blocker_bounty_evppi": {
-      "upstream_evpi_population": 777.7360073247348,
-      "local_evpi_population": 777.74,
-      "abs_error_at_2dp_aud": 0.0,
-      "upstream_annuity_factor": 4.329476670630819,
-      "local_annuity_factor": 4.32947667,
-      "annuity_abs_error": 6.308189526293972e-10,
-      "top_blocker_gate_id": "G1",
-      "top_blocker_gate_match": true
     }
   },
+  "pending_stage_a_gates": [
+    "Align runtime requirement between digitalequity AGENTS.md (Python 3.15.1) and dapane==0.1.0 (requires-python >=3.15.2,<3.16), then run qualifying dapane.evaluate_discount parity on the agreed interpreter.",
+    "Resolve or explicitly accept the gate-level EVPPI divergence between upstream cross-fitted voiage.methods.blocker_bounty.blocker_bounty_evppi (n_folds=5) and local in-sample compute_blocker_bounty (G1 diff -30.08 AUD / -3.72%, G2 diff -9.19 AUD / -2.55%) before Stage B mirror retirement."
+  ],
   "scope_boundaries": {
     "geography": "Australia",
     "data_policy": "public_open_data_only",
