@@ -45,6 +45,10 @@ QALYs and ICERs must never populate empirical fields.
 
 ## Outputs and acceptance
 
+All prospective review gates use the [agent-panel policy](../../workflow.md#agent-panel-review--authorised-23-december-2026).
+Independent data and numerical checks remain evidence requirements, not
+substitutes for review or governance approval.
+
 Versioned protocol/SAP, source-to-variable manifest, independently checked
 analysis dataset and code/run identifiers, reproducible tables and figures,
 draft manuscript and disclosure/rights checklist. Keep permitted original
