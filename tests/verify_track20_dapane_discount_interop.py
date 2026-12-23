@@ -303,6 +303,49 @@ def verify_nwau_funding_vs_opportunity_cost(binary):
     }
 
 
+def verify_native_threshold_consumer(root, binary):
+    """Exercise the actual AU consumer, not only a direct CLI reference."""
+    from unittest.mock import patch
+    from frontier import track11_pr2a_audit as consumer
+
+    binary_sha = digest(binary)
+    inputs = {"scenario_id": "stage-b-synthetic-nep26",
+              "annual_project_resource_costs_aud": ["500000", "40000", "40000", "40000", "40000"]}
+    cases = []
+    for timing in ("start_of_year", "end_of_year"):
+        expected = consumer.compute_nep26_scenario_thresholds(**inputs, timing=timing)
+        with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
+            actual = consumer.compute_nep26_scenario_thresholds(
+                **inputs, timing=timing, provider_root=root,
+                provider_binary_sha256=binary_sha,
+            )
+        invocations = [call for call in calls.call_args_list
+                       if call.args and call.args[0] == [str(binary), "evaluate-discount", "-"]]
+        assert len(invocations) == 8, "four cost and four unit-annuity native calculations"
+        execution = actual.pop("discount_execution")
+        assert execution == {"mode": "native_dapane_cli", "provider_revision": PIN,
+                             "provider_binary_sha256": binary_sha}
+        assert actual == expected, timing
+        assert actual["scientific_status"]["economic"] == "not_estimable"
+        assert actual["scientific_status"]["icer"] is None
+        assert actual["opportunity_cost_combined_with_funding"] is False
+        cases.append({"timing": timing, "native_calls": len(invocations),
+                      "discount_rate_scenarios": actual["discount_rate_scenarios"]})
+    for options in ({"provider_root": root},
+                    {"provider_root": root, "provider_binary_sha256": "0" * 64}):
+        try:
+            consumer.compute_nep26_scenario_thresholds(**inputs, **options)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("missing or mismatched binary identity accepted")
+    return {"scope": "opt_in_native_nep26_scenario_discount_consumer",
+            "cases": cases, "missing_and_mismatched_identity_rejected": True,
+            "legacy_reference_retained": True, "default_changed": False,
+            "consumer_source_sha256": digest(ROOT / "frontier/track11_pr2a_audit.py"),
+            "scientific_admission": False, "publication_authorised": False}
+
+
 def verify(root):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("run the installed-provider comparison in GitHub Actions")
@@ -371,6 +414,7 @@ def verify(root):
         "funding": verify_funding(root, binary),
         "nwau_funding_vs_opportunity_cost": verify_nwau_funding_vs_opportunity_cost(binary),
         "interval": verify_interval(root, binary),
+        "stage_b_discount_consumer": verify_native_threshold_consumer(root, binary),
         "provider_revision": PIN,
         "transport": "native_cli_json",
         "consumer_python": "3.15.1",
