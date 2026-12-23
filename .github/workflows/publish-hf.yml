@@ -73,7 +73,9 @@ jobs:
             mv "$work/receipt.tmp" "$receipt"
           }
           download() {
-            curl --proto '=https' --proto-redir '=https' --location --max-redirs 3 \
+            # The retained 19 December source acquisition succeeded over HTTP/1.1.
+            # Keep HTTPS, certificate checks, limits and exact-byte verification.
+            curl --http1.1 --proto '=https' --proto-redir '=https' --location --max-redirs 3 \
               --fail --silent --show-error --connect-timeout 15 --max-time 60 \
               --max-filesize "$3" --output "$2" "$1"
           }
@@ -86,7 +88,16 @@ jobs:
              .[0].destination.observed_revision=="00990459dce7341eaf716e2245a7b7996e1b6147" and
              .[0].analytical_admission==false' "$packet" > /dev/null
           record_status hub_rights_receipt_pending
-          download "$rights_url" "$work/rights.json" 1361
+          echo 'Retrieve pinned public project-owner rights receipt (HTTP/1.1)'
+          if download "$rights_url" "$work/rights.json" 1361; then
+            :
+          else
+            status=$?
+            jq --argjson exit "$status" '.status="hub_rights_receipt_retrieval_failed" | .curl_exit=$exit' \
+              "$receipt" > "$work/receipt.tmp"
+            mv "$work/receipt.tmp" "$receipt"
+            exit "$status"
+          fi
           test "$(wc -c < "$work/rights.json")" -eq 1361
           printf '%s  %s\n' "$rights_digest" "$work/rights.json" | sha256sum --check --status
           jq -e --arg hash "$digest" --arg url "$source_url" \
@@ -95,6 +106,7 @@ jobs:
              .destination=="edithatogo/digitalequity-mobile-audit" and
              .analytical_admission==false' "$work/rights.json" > /dev/null
           record_status source_retrieval_pending
+          echo 'Retrieve exact September publisher CSV (HTTP/1.1)'
           if download "$source_url" "$work/source.csv" 2573417; then
             :
           else
@@ -123,6 +135,7 @@ jobs:
             "$work/structure.json" > /dev/null
           mv "$work/structure.json" "$RUNNER_TEMP/hf-source-preflight/structure.json"
           record_status exact_source_recovered_publication_held
+          echo 'Exact source recovered; publication and analytical admission remain held.'
       - name: Retain aggregate preflight evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
