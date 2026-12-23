@@ -903,8 +903,8 @@
       "id": "TRACK-20",
       "conductor_track_id": "track_20_upstream_ecosystem_cutover_20261223",
       "title": "Upstream ecosystem cutover and non-destructive mirror retirement",
-      "status": "new",
-      "metadata_status": "new",
+      "status": "in_progress",
+      "metadata_status": "in_progress",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "pr_ids": [
@@ -2930,7 +2930,7 @@
       "id": "TRACK-20-PR-2",
       "track_id": "TRACK-20",
       "title": "Two-stage innovate, paignia & UOGTO upstream cutover",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-19-PR-1",
         "TRACK-19-PR-2"
@@ -2942,7 +2942,7 @@
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-20-20261223/pr2-stage-a-innovate-paignia-confirmed.json",
       "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing interop parity receipts in innovate-core, paignia-solve/paignia-io, and UOGTO before Stage B retires frontier/uomo_paradox_diffusion.py or frontier/paignia_credal_cofunding.py mirrors."
     },
     {

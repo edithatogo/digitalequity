@@ -2,7 +2,7 @@
   "track_id": "track_20_upstream_ecosystem_cutover_20261223",
   "display_id": "TRACK-20",
   "type": "refactor",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-23",
   "updated_at": "2026-12-23",
   "description": "Two-stage upstream cutover from local frontier/*.py mirrors into sibling edithatogo repos (dapane, voiage, innovate, paignia, UOGTO, kairos, populate, mars, moderndid, and shared epistemic publication crate). Existing capabilities are retired only after upstream merge, pinned SHA, and passing parity receipt.",
@@ -33,7 +33,9 @@
     "Standalone mchs remains deprecated; all costing and NWAU cutovers target dapane exclusively.",
     "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds."
   ],
-  "active_slices": [],
+  "active_slices": [
+    "TRACK-20-PR-2"
+  ],
   "completed_slices": [],
   "blocked_slices": [],
   "remaining_work": []

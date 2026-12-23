@@ -121,7 +121,7 @@ fourth Rust tier in `src/medallion.rs` yet).
   `innovate` (UOMO Paradox), `paignia` + `UOGTO` (credal Nash / correlated
   equilibrium), and `kairos` + `populate` (Cyclone Jasper twin streaming into
   `dapane` and `voiage`).
-- [ ] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement** —
+- [~] **TRACK-20 — Upstream ecosystem cutover and non-destructive mirror retirement** —
   [index](./tracks/track_20_upstream_ecosystem_cutover_20261223/index.md).
   Two-stage cutover of reusable logic from `frontier/*.py` into owning sibling
   repos (`dapane`, `voiage`, `innovate`, `paignia`, `UOGTO`, `kairos`,
