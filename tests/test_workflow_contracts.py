@@ -71,6 +71,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
+            "track21-silver-qualification": {"track21-silver-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
                                      "maintenance-results"},
@@ -112,6 +113,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         required = {
             "contracts": {"contracts"},
             "outcomes-estimator": {"estimator"},
+            "track21-silver-qualification": {"synthetic-silver"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},
             "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
