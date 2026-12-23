@@ -92,7 +92,12 @@
       "rights": "CC BY-NC-SA 4.0 text/data; exclude logos",
       "source_receipt": "conductor/protocols/track07-adii-2024-lock.json",
       "hf_derivative_revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5",
-      "join_to_sa3": "not_admitted"
+      "join_to_sa3": "not_admitted",
+      "lock_sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+      "derived_table_sha256": {
+        "fnq": "4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a",
+        "national": "7b0f7f59c3a87759b1c48066cf31af89c332e1d47b753a993d06d459a1dd6281"
+      }
     }
   ],
   "historical_receipts": [
@@ -138,7 +143,8 @@
       "both_available": 1317,
       "health_missing": 43,
       "irsd_missing": 8,
-      "both_missing": 8
+      "both_missing": 8,
+      "sa3_without_scored_support": 2
     },
     "fnq": {
       "native_sa3": 6,
@@ -151,7 +157,8 @@
       "numeric": 2176,
       "withheld_conflict": 4
     },
-    "equal_labels_rejected_by_geography_test": 102
+    "same_label_different_support_sa3s": 102,
+    "compatible_local_digital_health_pairs": 0
   },
   "holds": {
     "digital_health_association": null,
