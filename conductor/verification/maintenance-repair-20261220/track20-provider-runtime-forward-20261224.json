@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "receiving_base": "4768bc940096b4d5704f9bff53642e78ce8accab",
+  "scope": "bounded_stage_a_runtime_and_method_qualification",
+  "previous_receipt_sha256": {
+    "conductor/verification/maintenance-repair-20261220/track20-workflow-forward-20261224.json": "f02b8810c4e6e6156800295efc789159b2e13f9385785d576a199138783bb903"
+  },
+  "current_source_sha256": {
+    ".github/workflows/track20-dapane-discount-receiving.yml": "696aada9b2f801e87d747c4e8c4fa5914cac9860f740e3e46988b058dcf98d5e",
+    "tests/verify_track20_dapane_discount_interop.py": "647107bf7ee1c78cc8539150e407d39152a47e85cbbefabcc25935a5489fe6f2",
+    "tests/test_continuation_registry.py": "61512985e0837b2e28ecb7797ddc8d9ad7b6c368bb999307332f1fd3928bc573",
+    "tests/test_workflow_contracts.py": "afd75e2aa45f5d8c9419d3cc12aa4ed20daa09c930da36bb108b6cdd22256b22",
+    "tests/verify_track20_voiage_evppi_interop.py": "8d08b95b8e78d61ffbefb4aeb9822dd06c4fb5621b2c0d91265798ab8dbc246b"
+  },
+  "independent_review_completed": false,
+  "scientific_acceptance": false,
+  "authorises_release": false
+}
