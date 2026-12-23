@@ -1047,6 +1047,29 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(extension["native_runtime_qualified"] or extension["scientific_acceptance"]
                          or extension["authorises_release"])
 
+    def check_track20_workflow_forward(self):
+        """Verify the scoped current test edition without overwriting historical bindings."""
+        path = BASE / "verification/maintenance-repair-20261220/track20-workflow-forward-20261224.json"
+        self.assertTrue(path.is_file() and not path.is_symlink())
+        edition = json.loads(path.read_bytes())
+        self.assertEqual(edition["schema_version"], 1)
+        self.assertEqual(edition["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(edition["receiving_base"], "611676922812b9f5286e46ff45c8b6fcb4eeda9c")
+        self.assertEqual(edition["workflow"], "track20-dapane-discount-receiving")
+        self.assertEqual(set(edition["current_source_sha256"]), {
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            ".github/workflows/track20-dapane-discount-receiving.yml",
+            "tests/verify_track20_dapane_discount_interop.py",
+        })
+        self.assertEqual(set(edition["historical_receipts_sha256"]), {
+            "conductor/verification/infrastructure-acceptance-20261220/source-binding.json",
+            "conductor/verification/maintenance-repair-20261220/implementation.json",
+        })
+        self.check_current_files(BASE.parent, edition["historical_receipts_sha256"])
+        self.check_current_files(BASE.parent, edition["current_source_sha256"])
+        self.assertFalse(edition["independent_review_completed"])
+        self.assertFalse(edition["scientific_acceptance"] or edition["authorises_release"])
+
     def test_infrastructure_extension_binds_current_adapters_and_operational_source(self):
         record = json.loads((BASE / "verification/infrastructure-acceptance-20261220/source-binding.json").read_bytes())
         self.assertEqual(record["prior_consumer_revision"], INFRASTRUCTURE_BASELINE)
@@ -1082,14 +1105,19 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in evolved
+            if name not in evolved | {"tests/test_workflow_contracts.py"}
         })
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
         self.assertTrue(evolved.issubset(forward["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: forward["current_source_sha256"][name] for name in evolved
+            if name != "tests/test_continuation_registry.py"
         })
-        for name in sorted(evolved):
+        registry = "tests/test_continuation_registry.py"
+        read_historical_source(BASE.parent, registry, forward["current_source_sha256"][registry],
+                               revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
+        self.check_track20_workflow_forward()
+        for name in sorted(evolved | {"tests/test_workflow_contracts.py"}):
             original = read_historical_source(
                 BASE.parent, name, record["current_source_sha256"][name],
                 revision="878a32d998321336619497d9bdc2b24b3b7db093")
@@ -1986,7 +2014,14 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(record["receiving_revision"], "221369dba5d91396bc1950e50d7378754b9dec5f")
         self.assertEqual(record["prior_opengrep_adoption_revision"], RECEIVING_BASELINE)
         self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
-        self.check_current_files(BASE.parent, record["current_source_sha256"])
+        registry = "tests/test_continuation_registry.py"
+        self.check_current_files(BASE.parent, {
+            name: digest for name, digest in record["current_source_sha256"].items()
+            if name != registry
+        })
+        read_historical_source(BASE.parent, registry, record["current_source_sha256"][registry],
+                               revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
+        self.check_track20_workflow_forward()
         self.assertTrue({
             ".typos.toml", ".github/health-immutable-markdown.json", ".github/opengrep-reviewed-findings.json",
             ".github/workflows/operational-acceptance.yml", ".github/workflows/native-qualification.yml",
