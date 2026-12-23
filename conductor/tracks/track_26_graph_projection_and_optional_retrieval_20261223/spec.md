@@ -54,6 +54,10 @@ deployment, or public release implied by this plan.
 
 ## Outputs and acceptance
 
+All prospective review gates use the [agent-panel policy](../../workflow.md#agent-panel-review--authorised-23-december-2026).
+Independent data and numerical checks remain evidence requirements, not
+substitutes for review or governance approval.
+
 Schema and projection manifest; known-answer fixtures and exact reproducible
 Parquet snapshot; one qualified demonstration and comparison receipt;
 optional retrieval benchmark with explicit go/defer decision and reasons.
