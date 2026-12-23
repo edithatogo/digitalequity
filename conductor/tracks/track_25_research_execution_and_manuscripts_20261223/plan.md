@@ -6,6 +6,13 @@ Status: **new**. Prerequisites are accepted bounded receipts, not whole-track co
 
 Prerequisites: `TRACK-10-PR-3`, `TRACK-14-PR-3`.
 
+Candidate prepared 23 December: [protocol](./study-01-protocol.md),
+[targeted novelty screen](./study-01-novelty.md) and
+[source-support manifest](./study-01-source-support.json).
+Acceptance remains pending the parent planning PR, distinct agent-panel
+reviews, broader novelty review and receiving CI. No analytical replay or
+publication is claimed.
+
 - [ ] Freeze descriptive protocol, review literature with search dates and inclusion rationale, map variables to exact source support and register candidate estimands; independent protocol review or explicit defer decision.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
 
