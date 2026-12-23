@@ -7,9 +7,11 @@ used. Provider Python stays isolated from the qualified consumer interpreter.
 import argparse
 import hashlib
 from importlib.metadata import version
+from importlib.util import module_from_spec, spec_from_file_location
 from itertools import product
 import json
 import math
+import random
 import os
 from pathlib import Path
 import subprocess
@@ -19,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
 METHOD = "cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic"
 TOL = 1e-10
+REFERENCE_REVISION = "eb5adcbeed141debb682376a0ae30cb9cbea5e3c"
+REFERENCE_SHA256 = "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39"
 
 
 def digest(path):
@@ -31,63 +35,59 @@ def revision(path):
     ).strip()
 
 
-def provider():
+def provider(voh=False, dcea=False):
     if sys.version_info[:3] != (3, 15, 2):
         raise ValueError("wrong provider Python")
+    from voiage.methods import blocker_bounty_evppi
     import voiage
 
     assert Path(voiage.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     request = json.load(sys.stdin)
-    method = request.pop("_method", "blocker_bounty_evppi")
-    if method == "blocker_bounty_evppi":
-        from voiage.methods import blocker_bounty_evppi
-        result = blocker_bounty_evppi(**request).to_dict()
-    elif method == "heterogeneity_value_decomposition":
+    if voh:
         from voiage.methods.heterogeneity_value import heterogeneity_value_decomposition
-        result = heterogeneity_value_decomposition(request["specification"]).to_contract_dict()
-    elif method == "dcea_atkinson_kolm":
+        print(json.dumps(heterogeneity_value_decomposition(request).to_contract_dict(), allow_nan=False))
+        return
+    if dcea:
         from voiage.methods.dcea import dcea_atkinson_kolm
-        result = dcea_atkinson_kolm(**request).to_dict()
-    else:
-        raise ValueError(f"unsupported provider method: {method}")
-    print(json.dumps({
-        "python": ".".join(map(str, sys.version_info[:3])),
-        "version": version("voiage"),
-        "numpy": version("numpy"),
-        "pyarrow": version("pyarrow"),
-        "result": result,
-    }, allow_nan=False))
+        print(json.dumps({"python": ".".join(map(str, sys.version_info[:3])),
+                          "version": version("voiage"),
+                          "result": dcea_atkinson_kolm(**request).to_dict()}, allow_nan=False))
+        return
+    runtime = {"python": ".".join(map(str, sys.version_info[:3])),
+               "version": version("voiage"), "numpy": version("numpy"),
+               "pyarrow": version("pyarrow")}
 
+    def evaluate(item):
+        return {**runtime, "result": blocker_bounty_evppi(**item).to_dict()}
 
-def invoke_method(root, method, payload):
-    proc = subprocess.run(
-        [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()),
-         "--provider"],
-        input=json.dumps({**payload, "_method": method}, allow_nan=False),
-        text=True, capture_output=True, timeout=90, check=False,
-    )
-    if proc.returncode:
-        raise RuntimeError(proc.stderr)
-    response = json.loads(proc.stdout)
-    assert response["python"] == "3.15.2"
-    assert response["version"] == "3.1.0"
-    return response
+    response = [evaluate(item) for item in request] if isinstance(request, list) else evaluate(request)
+    print(json.dumps(response, allow_nan=False))
 
 
 def invoke(root, request):
+    return invoke_batch(root, [request])[0]
+
+
+def invoke_batch(root, requests):
     proc = subprocess.run(
         [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()),
          "--provider"],
-        input=json.dumps(request, allow_nan=False), text=True, capture_output=True,
-        timeout=90, check=False,
+        input=json.dumps(requests, allow_nan=False), text=True, capture_output=True,
+        timeout=180, check=False,
     )
     if proc.returncode:
         raise RuntimeError(proc.stderr)
-    response = json.loads(proc.stdout)
+    responses = json.loads(proc.stdout)
+    assert isinstance(responses, list) and len(responses) == len(requests)
+    return [validate_response(req, resp) for req, resp in zip(requests, responses, strict=True)]
+
+
+def validate_response(request, response):
     assert response["python"] == "3.15.2"
     assert response["version"] == "3.1.0"
     result = response["result"]
-    assert result["value_estimation_method"] == METHOD and result["n_folds"] == 5
+    assert result["value_estimation_method"] == METHOD
+    assert result["n_folds"] == request["n_folds"]
     assert result["n_samples"] == len(request["nb_matrix"])
     assert result["strategy_names"] == request["strategy_names"]
     assert math.isfinite(result["evpi_per_decision"])
@@ -143,9 +143,20 @@ def finite_case(root, interaction):
             "provider_runtime": {k: v for k, v in response.items() if k != "result"}}
 
 
-def compare_au(root):
-    sys.path.insert(0, str(ROOT))
-    from frontier import voiage_decision_analytics as local
+def load_reference(root):
+    if revision(root) != REFERENCE_REVISION:
+        raise ValueError("wrong historical comparator checkout")
+    path = root / "frontier/voiage_decision_analytics.py"
+    if digest(path) != REFERENCE_SHA256:
+        raise ValueError("historical comparator bytes differ")
+    spec = spec_from_file_location("track20_historical_voiage_reference", path)
+    assert spec is not None and spec.loader is not None
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def compare_au(root, local):
 
     scenario = local.build_default_au_scenario(n_samples=200, seed=42)
     args = {"nb_matrix": scenario["nb_2d"], "strategy_names": scenario["strategy_names"],
@@ -175,6 +186,214 @@ def compare_au(root):
             "evpi_population": native["evpi_population"], "capture_fraction_assumption": 0.5,
             "difference_disposition": "method_change_not_numerical_parity",
             "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()}
+
+
+def finite_sample_benchmark(root, local):
+    """Descriptive predeclared paired benchmark; no new acceptance tolerance."""
+    reference_sha = digest(Path(local.__file__))
+    if reference_sha != "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39":
+        raise ValueError("historical in-sample comparator changed; version the comparison")
+    cases = {
+        "additive": {"x": 2.0, "z": 0.5, "noise": 0.0, "joint": 2.0},
+        "interaction": {"x": 0.0, "z": 0.0, "noise": 0.0, "joint": 1.375},
+    }
+    sample_sizes, seeds, folds = (100, 1000), range(12), (5, 10)
+    requests, identities, samples = [], [], {}
+    for law_index, (law, truth) in enumerate(cases.items()):
+        for n in sample_sizes:
+            for seed in seeds:
+                rng = random.Random(20261224 + 100000 * law_index + seed)
+                states = [tuple(rng.choice((-1, 1)) for _ in range(3)) for _ in range(n)]
+                columns = {name: [float(state[i]) for state in states]
+                           for i, name in enumerate(("x", "z", "noise"))}
+                nb = [[0.0, 4.0*x+z if law == "additive" else 3.0*x*z+0.25]
+                      for x, z, _ in states]
+                gates = [{"gate_id": key, "parameters": ["x", "z"] if key == "joint" else [key],
+                          "study_cost": 0.25, "expected_evppi_capture_fraction": 0.5}
+                         for key in truth]
+                args = {"nb_matrix": nb, "strategy_names": ["A", "B"],
+                        "parameter_samples": columns, "population": 1.0,
+                        "time_horizon_years": 1.0, "discount_rate": 0.0}
+                baseline = local.compute_blocker_bounty(
+                    **args, gate_definitions=[
+                        {"gate_id": g["gate_id"], "track_id": "SYNTHETIC",
+                         "parameters": g["parameters"], "study_cost_aud": 0.25,
+                         "sample_variance_reduction": 0.5} for g in gates
+                    ])
+                key = (law, n, seed)
+                sample_evpi = math.fsum(max(row) for row in nb)/n - max(
+                    math.fsum(row[j] for row in nb)/n for j in range(2))
+                assert math.isclose(baseline["evpi_per_decision_aud"], sample_evpi, abs_tol=5.1e-7)
+                samples[key] = {
+                    "sample_evpi": sample_evpi,
+                    "in_sample": {g["gate_id"]: g["evppi_per_decision_aud"]
+                                  for g in baseline["blocker_bounty_table"]},
+                    "sample_sha256": hashlib.sha256(
+                        json.dumps(states, separators=(",", ":")).encode()).hexdigest(),
+                }
+                original = list(range(n))
+                shuffled = original.copy()
+                random.Random(78101 + seed).shuffle(shuffled)
+                for k in folds:
+                    for order, ids in (("original", original), ("shuffled", shuffled)):
+                        request = {**args, "nb_matrix": [nb[i] for i in ids],
+                                   "parameter_samples": {p: [col[i] for i in ids]
+                                                         for p, col in columns.items()},
+                                   "gate_definitions": gates, "n_folds": k, "ridge": 1e-6}
+                        identities.append((key, k, order, hashlib.sha256(
+                            json.dumps(request, sort_keys=True, allow_nan=False).encode()).hexdigest()))
+                        requests.append(request)
+
+    rows = []
+    for identity, response in zip(identities, invoke_batch(root, requests), strict=True):
+        (law, n, seed), k, order, input_sha = identity
+        result = response["result"]
+        sample = samples[(law, n, seed)]
+        assert math.isclose(result["evpi_per_decision"], sample["sample_evpi"], abs_tol=TOL)
+        actual = {g["gate_id"]: g["evppi_per_decision"] for g in result["blocker_bounty_table"]}
+        assert set(actual) == set(cases[law])
+        rows.append({"law": law, "n": n, "seed": seed, "folds": k, "order": order,
+                     "input_sha256": input_sha, **sample, "cross_fitted": actual,
+                     "top_gate": result["top_blocker_gate_id"]})
+
+    summary, paired_order = [], []
+
+    def error_summary(values, target):
+        errors = [v-target for v in values]
+        return {"count": len(values), "bias": math.fsum(errors)/len(errors),
+                "mae": math.fsum(abs(e) for e in errors)/len(errors),
+                "rmse": math.sqrt(math.fsum(e*e for e in errors)/len(errors)),
+                "zero_estimates": sum(v == 0 for v in values)}
+
+    for law, truth in cases.items():
+        for n in sample_sizes:
+            for gate, target in truth.items():
+                # One baseline per sample, not four copies treated as independent.
+                old_values = [samples[(law, n, seed)]["in_sample"][gate] for seed in seeds]
+                summary.append({"law": law, "n": n, "gate": gate, "truth": target,
+                                "method": "in_sample", **error_summary(old_values, target)})
+                for k in folds:
+                    for order in ("original", "shuffled"):
+                        group = [row for row in rows if
+                                 (row["law"], row["n"], row["folds"], row["order"]) == (law, n, k, order)]
+                        assert len(group) == len(seeds)
+                        summary.append({"law": law, "n": n, "gate": gate, "truth": target,
+                                        "method": "cross_fitted", "folds": k, "order": order,
+                                        **error_summary([row["cross_fitted"][gate] for row in group], target)})
+                    original = {row["seed"]: row for row in rows if
+                                (row["law"], row["n"], row["folds"], row["order"]) == (law, n, k, "original")}
+                    shuffled = {row["seed"]: row for row in rows if
+                                (row["law"], row["n"], row["folds"], row["order"]) == (law, n, k, "shuffled")}
+                    deltas = [abs(original[i]["cross_fitted"][gate] -
+                                  shuffled[i]["cross_fitted"][gate]) for i in seeds]
+                    paired_order.append({"law": law, "n": n, "folds": k, "gate": gate,
+                                         "mean_absolute_difference": math.fsum(deltas)/len(deltas),
+                                         "max_absolute_difference": max(deltas)})
+
+    ranking = []
+    for law, truth in cases.items():
+        acceptable = {gate for gate, value in truth.items() if value == max(truth.values())}
+        for n in sample_sizes:
+            for k in folds:
+                subset = [row for row in rows if (row["law"], row["n"], row["folds"]) == (law, n, k)]
+                orig = {row["seed"]: row["top_gate"] for row in subset if row["order"] == "original"}
+                perm = {row["seed"]: row["top_gate"] for row in subset if row["order"] == "shuffled"}
+                ranking.append({"law": law, "n": n, "folds": k,
+                                "true_top_gate_set": sorted(acceptable),
+                                "correct_top_original": sum(v in acceptable for v in orig.values()),
+                                "correct_top_shuffled": sum(v in acceptable for v in perm.values()),
+                                "paired_top_changes": sum(orig[i] != perm[i] for i in seeds),
+                                "count_per_order": len(seeds)})
+    assert len(rows) == 192 and len(samples) == 48
+    return {"scope": "bounded_finite_sample_method_characterisation",
+            "status": "descriptive_only_no_cutover_approval",
+            "comparator_sha256": reference_sha, "truth": cases, "sample_sizes": list(sample_sizes),
+            "seed_indices": list(seeds), "fold_counts": list(folds), "cases": rows,
+            "summary": summary, "paired_order": paired_order, "ranking": ranking,
+            "limitations": ["Finite synthetic laws, not empirical health effects or costs",
+                            "Twelve seeds per cell; descriptive errors, not general coverage guarantees",
+                            "Nested sample sizes and paired fold/order comparisons are not independent replicates",
+                            "Zero estimates may reflect clipping or learned-policy error",
+                            "No threshold chosen after results; separate method acceptance required"]}
+
+
+def verify_voh(root, reference):
+    fixture = root / "specs/frontier/heterogeneity-value/v1/fixtures/normative/input.json"
+    base = json.loads(fixture.read_text())
+    original = {"C0": 8, "Cf": 9, "P0": 9, "Pf": 9.5,
+                "static_voh": 1, "dynamic_voh": 0.5,
+                "evpi_common": 1, "evpi_stratified": 0.5}
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as current
+    results = []
+    for direction in ("maximize", "minimize"):
+        spec = json.loads(json.dumps(base))
+        spec["objective"]["direction"] = direction
+        spec["sample_information"] = None
+        if direction == "minimize":
+            for state in spec["states"]:
+                for values in state["subgroup_action_values"].values():
+                    for action in values:
+                        values[action] = -values[action]
+        run = subprocess.run(
+            [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()),
+             "--voh-provider"], input=json.dumps(spec), text=True, capture_output=True,
+            timeout=90, check=False)
+        if run.returncode:
+            raise RuntimeError(run.stderr)
+        native = json.loads(run.stdout)
+        f = native["four_value_decomposition"]
+        p = native["perfect_information"]
+        observed = {"C0": f["c0"], "Cf": f["cf"], "P0": f["p0"], "Pf": f["pf"],
+                    "static_voh": f["static_value"], "dynamic_voh": f["dynamic_value"],
+                    "evpi_common": p["population_common_evpi"],
+                    "evpi_stratified": p["subgroup_policy_evpi"]}
+        args = {"subgroups": spec["subgroups"], "states": spec["states"],
+                "direction": direction}
+        for mirror in (current, reference):
+            out = mirror.compute_value_of_heterogeneity(**args)
+            for key, expected in original.items():
+                target = -expected if direction == "minimize" and key in ("C0", "Cf", "P0", "Pf") else expected
+                assert math.isclose(observed[key], target, abs_tol=TOL, rel_tol=0)
+                assert math.isclose(out["values"][key], target, abs_tol=TOL, rel_tol=0)
+        assert native["method_maturity"] == "experimental"
+        assert f["identity_residual"] == 0 and native["sample_information"] is None
+        assert native["assurance"]["identity_verified"]
+        results.append({"direction": direction, "values": observed,
+                        "identity_residual": f["identity_residual"]})
+    # Governance belongs to the consumer, not the generic upstream estimator.
+    groups = json.loads(json.dumps(base["subgroups"]))
+    groups[0]["geography_type"] = "ILOC"
+    hold = current.compute_value_of_heterogeneity(subgroups=groups, states=base["states"])
+    assert hold["care_safeguards"]["public_promotion_hold"]
+    assert hold["track_11_economic_status"] == "not_estimable"
+    return {"scope": "synthetic_finite_four_value_parity",
+            "fixture_sha256": digest(fixture), "cases": results,
+            "care_hold_preserved": True, "sample_information_qualified": False,
+            "method_maturity": "experimental", "scientific_admission": False}
+
+
+def invoke_method(root, method, payload):
+    # Use the received isolated provider environment for both extra capabilities.
+    if method == "heterogeneity_value_decomposition":
+        flag, request = "--voh-provider", payload["specification"]
+    elif method == "dcea_atkinson_kolm":
+        flag, request = "--dcea-provider", payload
+    else:
+        raise ValueError("unsupported parity method")
+    proc = subprocess.run(
+        [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()), flag],
+        input=json.dumps(request, allow_nan=False), text=True, capture_output=True,
+        timeout=90, check=False,
+    )
+    if proc.returncode:
+        raise RuntimeError(proc.stderr)
+    response = json.loads(proc.stdout)
+    if method == "heterogeneity_value_decomposition":
+        return {"result": response}
+    assert response["python"] == "3.15.2"
+    assert response["version"] == "3.1.0"
+    return response
 
 
 def verify_voh_parity(root):
@@ -266,19 +485,63 @@ def verify_dcea_parity(root):
     }
 
 
+def verify_current_evppi_parity(root):
+    # Compare the received, versioned five-fold implementation, not the
+    # historical in-sample estimator, which remains a separate benchmark.
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as current
+
+    scenario = current.build_default_au_scenario(n_samples=200, seed=42)
+    args = {"nb_matrix": scenario["nb_2d"], "strategy_names": scenario["strategy_names"],
+            "parameter_samples": scenario["parameter_samples"], "population": scenario["population"],
+            "time_horizon_years": scenario["time_horizon_years"],
+            "discount_rate": scenario["discount_rate"]}
+    local = current.compute_blocker_bounty(**args, gate_definitions=scenario["gate_definitions"])
+    gates = [{"gate_id": g["gate_id"], "parameters": g.get("parameters") or [g["parameter"]],
+              "study_cost": g["study_cost_aud"], "expected_evppi_capture_fraction": 0.5}
+             for g in scenario["gate_definitions"]]
+    request = {**args, "gate_definitions": gates, "n_folds": 5, "ridge": 1e-6}
+    upstream = invoke(root, request)["result"]
+    assert round(upstream["evpi_per_decision"], 6) == local["evpi_per_decision_aud"]
+    assert round(upstream["evpi_population"], 2) == local["evpi_population_aud"]
+    local_rows = {g["gate_id"]: g for g in local["blocker_bounty_table"]}
+    assert set(local_rows) == {g["gate_id"] for g in upstream["blocker_bounty_table"]}
+    rows = []
+    for g in upstream["blocker_bounty_table"]:
+        l = local_rows[g["gate_id"]]
+        assert round(g["evppi_per_decision"], 6) == l["evppi_per_decision_aud"], g["gate_id"]
+        assert round(g["evppi_population"], 2) == l["evppi_population_aud"], g["gate_id"]
+        rows.append({"gate_id": g["gate_id"], "upstream_evppi": g["evppi_per_decision"],
+                     "local_evppi_6dp": l["evppi_per_decision_aud"],
+                     "upstream_population_evppi": g["evppi_population"],
+                     "local_population_evppi_2dp": l["evppi_population_aud"]})
+    assert local["track_11_economic_status"] == "not_estimable"
+    assert local["epistemic_class"] == "modelled_scenario"
+    return {"status": "passed", "scope": "versioned_current_cross_fitted_evppi_only",
+            "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest(),
+            "local_reference_sha256": digest(ROOT / "frontier/voiage_decision_analytics.py"),
+            "rows": rows, "evpi_population": upstream["evpi_population"],
+            "reporting_precision": {"per_decision": 6, "population": 2},
+            "heuristic_study_value_equivalence_claimed": False, "formal_evsi_qualified": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
+    parser.add_argument("--voh-provider", action="store_true")
+    parser.add_argument("--dcea-provider", action="store_true")
+    parser.add_argument("--reference-root", type=Path)
     parser.add_argument("--provider-root", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("hosted qualification only")
-    if args.provider:
-        provider()
+    if args.provider or args.voh_provider or args.dcea_provider:
+        provider(voh=args.voh_provider, dcea=args.dcea_provider)
         return
     assert sys.version_info[:3] == (3, 15, 1)
-    assert args.provider_root is not None and args.output is not None
+    assert args.provider_root is not None and args.output is not None and args.reference_root is not None
+    reference = load_reference(args.reference_root.resolve())
     root = args.provider_root.resolve()
     assert revision(root) == PIN
     result = {"scope": "synthetic_cross_fitted_evppi_method_qualification",
@@ -290,15 +553,20 @@ def main():
               "test_sha256": digest(Path(__file__)),
               "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "finite_oracles": [finite_case(root, False), finite_case(root, True)],
-              "paired_scenario": compare_au(root),
+              "historical_comparator_revision": REFERENCE_REVISION,
+              "historical_comparator_sha256": REFERENCE_SHA256,
+              "paired_scenario": compare_au(root, reference),
+              "finite_sample_benchmark": finite_sample_benchmark(root, reference),
+              "finite_voh": verify_voh(root, reference),
               "voh_parity": verify_voh_parity(root),
               "dcea_parity": verify_dcea_parity(root),
+              "current_evppi_parity": verify_current_evppi_parity(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, indent=2, allow_nan=False)
         handle.write("\n")
-    print("Two finite EVPPI oracles passed; paired synthetic AU method differences retained.")
+    print("Two finite EVPPI oracles passed; paired AU differences retained; 192 finite-sample cases completed.")
 
 
 if __name__ == "__main__":
