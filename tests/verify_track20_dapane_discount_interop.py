@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier.dapane_adapter import (
     DAPANE_PINNED_REVISION, discount_cash_flows, evaluate_interval_schedule,
+    evaluate_nwau_funding_view,
 )
 
 PIN = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
@@ -117,6 +118,128 @@ def verify_interval(root, binary):
     }
 
 
+def verify_nwau_funding_vs_opportunity_cost(binary):
+    """Verify exact NWAU/NEP26 funding vs economic_cost separation on native CLI."""
+    def run_eval(payload):
+        return subprocess.run(
+            [str(binary), "evaluate", "-"],
+            input=json.dumps(payload),
+            text=True, capture_output=True, timeout=30, check=False,
+        )
+
+    src = {
+        "id": "ihacpa-nep26-synthetic",
+        "version": "2026-27",
+        "evidence": "synthetic",
+        "access": "public",
+        "validation": "unvalidated",
+    }
+    funding_req = {
+        "schema_version": "0.1",
+        "run_id": "track20-nwau-funding",
+        "knowledge_cutoff": "2026-09-01",
+        "policy": {
+            "id": "au-nep26-funding", "version": "1", "currency": "AUD",
+            "price_year": 2026, "perspective": "payer", "basis": "funding",
+            "rounding": {"scale": 2, "mode": "half_even"},
+        },
+        "quotes": [{
+            "id": "nep26-nwau", "kind": "activity_measure",
+            "target": "synthetic-pph-acute", "unit": "NWAU",
+            "amount": "7418", "per_quantity": "1", "currency": "AUD",
+            "price_year": 2026, "basis": "funding",
+            "components": ["activity_funding"],
+            "valid_from": "2026-07-01", "valid_to": "2027-07-01",
+            "known_from": "2026-03-01", "source": src,
+        }],
+        "usage": [{
+            "id": "line-pph-acute-01", "use_id": "pph-acute-synthetic-01",
+            "quote_id": "nep26-nwau", "kind": "activity_measure",
+            "target": "synthetic-pph-acute", "unit": "NWAU",
+            "quantity": "1.25", "service_date": "2026-08-15", "source": src,
+        }],
+    }
+    econ_req = {
+        "schema_version": "0.1",
+        "run_id": "track20-economic-cost",
+        "knowledge_cutoff": "2026-09-01",
+        "policy": {
+            "id": "au-economic-cost", "version": "1", "currency": "AUD",
+            "price_year": 2026, "perspective": "provider", "basis": "economic_cost",
+            "rounding": {"scale": 2, "mode": "half_even"},
+        },
+        "quotes": [{
+            "id": "tower-capex-quote", "kind": "resource_use",
+            "target": "tower-capex", "unit": "tower",
+            "amount": "603000", "per_quantity": "1", "currency": "AUD",
+            "price_year": 2026, "basis": "economic_cost",
+            "components": ["capital"],
+            "valid_from": "2026-07-01", "valid_to": "2027-07-01",
+            "known_from": "2026-03-01", "source": src,
+        }],
+        "usage": [{
+            "id": "line-tower-1", "use_id": "tower-1",
+            "quote_id": "tower-capex-quote", "kind": "resource_use",
+            "target": "tower-capex", "unit": "tower",
+            "quantity": "1", "service_date": "2026-08-15", "source": src,
+        }],
+    }
+    fund_run = run_eval(funding_req)
+    if fund_run.returncode:
+        raise RuntimeError("funding evaluation failed: " + fund_run.stderr)
+    econ_run = run_eval(econ_req)
+    if econ_run.returncode:
+        raise RuntimeError("economic_cost evaluation failed: " + econ_run.stderr)
+    fund_doc = json.loads(fund_run.stdout)
+    econ_doc = json.loads(econ_run.stdout)
+    wrapped_econ = {
+        **econ_doc,
+        "totals": {
+            **econ_doc["totals"],
+            "basis": econ_doc["policy"]["basis"],
+            "exact": str(rational(econ_doc["totals"]["exact"])),
+        },
+    }
+    local = evaluate_nwau_funding_view(
+        activities=[{
+            "id": "pph-acute-synthetic-01",
+            "classification_code": "SYNTHETIC-PPH-DRG",
+            "service_date": "2026-08-15",
+            "nwau": "1.25",
+        }],
+        resource_cost_report=wrapped_econ,
+    )
+    assert rational(fund_doc["totals"]["exact"]) == Fraction(local["views"]["funding"]["total_funding_exact_aud"])
+    assert fund_doc["totals"]["rounded"] == local["views"]["funding"]["total_funding_rounded_aud"]
+    assert rational(econ_doc["totals"]["exact"]) == Fraction(local["views"]["resource_cost"]["total_exact_aud"])
+    assert econ_doc["totals"]["rounded"] == local["views"]["resource_cost"]["total_rounded_aud"]
+    assert local["opportunity_cost_combined_with_funding"] is False
+    assert local["combined_total_omitted"] is True
+
+    rejected = []
+    bad_date = json.loads(json.dumps(funding_req))
+    bad_date["usage"][0]["service_date"] = "2025-08-15"
+    bad_basis = json.loads(json.dumps(funding_req))
+    bad_basis["policy"]["basis"] = "economic_cost"
+    for name, payload, code in (
+        ("out-of-window-date", bad_date, "quote_not_effective"),
+        ("mixed-basis", bad_basis, "valuation_mismatch"),
+    ):
+        execution = run_eval(payload)
+        assert execution.returncode != 0 and not execution.stdout.strip(), name
+        assert json.loads(execution.stderr)["code"] == code, name
+        rejected.append({"case": name, "native_error": code})
+    return {
+        "scope": "synthetic_nwau_nep26_funding_vs_economic_cost_only",
+        "funding_exact": fund_doc["totals"]["exact"],
+        "funding_rounded_aud": fund_doc["totals"]["rounded"],
+        "economic_cost_exact": econ_doc["totals"]["exact"],
+        "economic_cost_rounded_aud": econ_doc["totals"]["rounded"],
+        "combined_total_omitted": True,
+        "rejected_cases": rejected,
+    }
+
+
 def verify(root):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("run the installed-provider comparison in GitHub Actions")
@@ -181,8 +304,9 @@ def verify(root):
         rejected.append(name)
     return {
         "status": "passed",
-        "scope": "synthetic_discount_and_interval_cli_parity_only",
+        "scope": "synthetic_discount_interval_and_nwau_cli_parity_only",
         "interval": verify_interval(root, binary),
+        "nwau_funding_vs_opportunity_cost": verify_nwau_funding_vs_opportunity_cost(binary),
         "provider_revision": PIN,
         "transport": "native_cli_json",
         "consumer_python": "3.15.1",

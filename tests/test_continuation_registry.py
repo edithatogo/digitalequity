@@ -1100,9 +1100,26 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, current_pin["previous_receipt_sha256"])
         self.assertEqual(set(current_pin["current_source_sha256"]),
                          set(latest["current_source_sha256"]))
-        self.check_current_files(BASE.parent, current_pin["current_source_sha256"])
+        for name, digest in current_pin["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="dab157eeb256488a95e3ae2be9345fa2dd4803ec")
         self.assertFalse(current_pin["independent_review_completed"])
         self.assertFalse(current_pin["scientific_acceptance"] or current_pin["authorises_release"])
+        stage_a_path = BASE / "verification/maintenance-repair-20261220/track20-pr1-stage-a-complete-forward-20261224.json"
+        self.assertTrue(stage_a_path.is_file() and not stage_a_path.is_symlink())
+        stage_a = json.loads(stage_a_path.read_bytes())
+        self.assertEqual(stage_a["schema_version"], 1)
+        self.assertEqual(stage_a["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(stage_a["receiving_base"], "dab157eeb256488a95e3ae2be9345fa2dd4803ec")
+        self.assertEqual(set(stage_a["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-dapane-3151-pin-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, stage_a["previous_receipt_sha256"])
+        self.assertEqual(set(stage_a["current_source_sha256"]),
+                         set(current_pin["current_source_sha256"]))
+        self.check_current_files(BASE.parent, stage_a["current_source_sha256"])
+        self.assertFalse(stage_a["independent_review_completed"])
+        self.assertFalse(stage_a["scientific_acceptance"] or stage_a["authorises_release"])
         self.assertFalse(edition["independent_review_completed"])
         self.assertFalse(edition["scientific_acceptance"] or edition["authorises_release"])
 

@@ -34,12 +34,22 @@ def revision(path):
 def provider():
     if sys.version_info[:3] != (3, 15, 2):
         raise ValueError("wrong provider Python")
-    from voiage.methods import blocker_bounty_evppi
     import voiage
 
     assert Path(voiage.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     request = json.load(sys.stdin)
-    result = blocker_bounty_evppi(**request).to_dict()
+    method = request.pop("_method", "blocker_bounty_evppi")
+    if method == "blocker_bounty_evppi":
+        from voiage.methods import blocker_bounty_evppi
+        result = blocker_bounty_evppi(**request).to_dict()
+    elif method == "heterogeneity_value_decomposition":
+        from voiage.methods.heterogeneity_value import heterogeneity_value_decomposition
+        result = heterogeneity_value_decomposition(request["specification"]).to_contract_dict()
+    elif method == "dcea_atkinson_kolm":
+        from voiage.methods.dcea import dcea_atkinson_kolm
+        result = dcea_atkinson_kolm(**request).to_dict()
+    else:
+        raise ValueError(f"unsupported provider method: {method}")
     print(json.dumps({
         "python": ".".join(map(str, sys.version_info[:3])),
         "version": version("voiage"),
@@ -47,6 +57,21 @@ def provider():
         "pyarrow": version("pyarrow"),
         "result": result,
     }, allow_nan=False))
+
+
+def invoke_method(root, method, payload):
+    proc = subprocess.run(
+        [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()),
+         "--provider"],
+        input=json.dumps({**payload, "_method": method}, allow_nan=False),
+        text=True, capture_output=True, timeout=90, check=False,
+    )
+    if proc.returncode:
+        raise RuntimeError(proc.stderr)
+    response = json.loads(proc.stdout)
+    assert response["python"] == "3.15.2"
+    assert response["version"] == "3.1.0"
+    return response
 
 
 def invoke(root, request):
@@ -152,6 +177,95 @@ def compare_au(root):
             "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()}
 
 
+def verify_voh_parity(root):
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    norm_spec = json.loads(
+        (root / "specs/frontier/heterogeneity-value/v1/fixtures/normative/input.json").read_text(encoding="utf-8")
+    )
+    scenario = local.build_default_au_scenario(n_samples=64)
+    au_spec = json.loads(json.dumps(norm_spec))
+    au_spec["analysis_id"] = "au-default-voh-64"
+    au_spec["actions"] = [
+        {"action_id": aid, "label": aid}
+        for aid in sorted({a for g in scenario["voh_subgroups"] for a in g["eligible_action_ids"]})
+    ]
+    au_spec["subgroups"] = [
+        {
+            "subgroup_id": g["subgroup_id"],
+            "label": g.get("label", g["subgroup_id"]),
+            "weight": g["weight"],
+            "eligible_action_ids": g["eligible_action_ids"],
+        }
+        for g in scenario["voh_subgroups"]
+    ]
+    au_spec["states"] = scenario["voh_states"]
+    state_ids = [s["state_id"] for s in scenario["voh_states"]]
+    au_spec["sample_information"] = {
+        "research_action_id": "synthetic-uninformative-probe",
+        "cost": {"amount": 0.0, "unit": "net-monetary-benefit-per-person", "basis": "population-average acquisition cost"},
+        "signals": [
+            {"signal_id": "s0", "likelihood_by_state": {sid: 0.5 for sid in state_ids}},
+            {"signal_id": "s1", "likelihood_by_state": {sid: 0.5 for sid in state_ids}},
+        ],
+    }
+    cases = []
+    for name, spec, subgroups, states, direction in (
+        ("normative_finite_fixture", norm_spec, norm_spec["subgroups"], norm_spec["states"], norm_spec["objective"]["direction"]),
+        ("au_default_scenario_64", au_spec, scenario["voh_subgroups"], scenario["voh_states"], "maximize"),
+    ):
+        up = invoke_method(root, "heterogeneity_value_decomposition", {"specification": spec})["result"]
+        loc = local.compute_value_of_heterogeneity(subgroups=subgroups, states=states, direction=direction)["values"]
+        fvd = up["four_value_decomposition"]
+        pi = up["perfect_information"]
+        pairs = {
+            "C0": (fvd["c0"], loc["C0"]),
+            "Cf": (fvd["cf"], loc["Cf"]),
+            "P0": (fvd["p0"], loc["P0"]),
+            "Pf": (fvd["pf"], loc["Pf"]),
+            "static_voh": (fvd["static_value"], loc["static_voh"]),
+            "dynamic_voh": (fvd["dynamic_value"], loc["dynamic_voh"]),
+            "evpi_common": (pi["population_common_evpi"], loc["evpi_common"]),
+            "evpi_stratified": (pi["subgroup_policy_evpi"], loc["evpi_stratified"]),
+        }
+        max_err = max(abs(u - l) for u, l in pairs.values())
+        assert max_err <= 1e-12, (name, pairs)
+        cases.append({"case": name, "max_abs_error": max_err, "values": {k: u for k, (u, _) in pairs.items()}})
+    return {"status": "passed", "cases": cases}
+
+
+def verify_dcea_parity(root):
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    strata = [{"stratum_id": f"S{i}", "population_share": 0.25} for i in range(1, 5)]
+    base = [10.0, 12.0, 14.0, 16.0]
+    intv = [12.0, 13.5, 15.0, 16.5]
+    up = invoke_method(root, "dcea_atkinson_kolm", {
+        "baseline_health": base, "intervention_health": intv,
+        "group_weights": [0.25, 0.25, 0.25, 0.25],
+        "group_labels": ["S1", "S2", "S3", "S4"],
+        "atkinson_epsilon": 1.5, "kolm_alpha": 0.1,
+    })["result"]
+    loc = local.compute_dcea_atkinson_kolm(
+        strata=strata, baseline_health=base,
+        strategy_outcomes={"policy": intv},
+        atkinson_epsilons=[1.5], kolm_alphas=[0.1],
+    )
+    atk = loc["atkinson_plane"][0]
+    kolm = loc["kolm_plane"][0]
+    assert round(up["delta_atkinson_edeh"], 6) == atk["delta_edeh"]
+    assert round(up["delta_kolm_edeh"], 6) == kolm["delta_edeh"]
+    assert up["equity_efficiency_quadrant_atkinson"] == atk["quadrant"]
+    assert up["equity_efficiency_quadrant_kolm"] == kolm["quadrant"]
+    return {
+        "status": "passed",
+        "atkinson_epsilon_1_5": {"upstream": up["delta_atkinson_edeh"], "local": atk["delta_edeh"], "quadrant": atk["quadrant"]},
+        "kolm_alpha_0_1": {"upstream": up["delta_kolm_edeh"], "local": kolm["delta_edeh"], "quadrant": kolm["quadrant"]},
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
@@ -177,6 +291,8 @@ def main():
               "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "finite_oracles": [finite_case(root, False), finite_case(root, True)],
               "paired_scenario": compare_au(root),
+              "voh_parity": verify_voh_parity(root),
+              "dcea_parity": verify_dcea_parity(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
     with args.output.open("x", encoding="utf-8") as handle:
