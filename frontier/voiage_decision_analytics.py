@@ -378,6 +378,143 @@ def compute_evpi(
     return float(per_decision)
 
 
+def _voiage_evppi_view(
+    *,
+    evaluator: Callable[[dict[str, Any]], dict[str, Any]],
+    capture_fractions: dict[str, float],
+    nb_matrix: list[list[float]],
+    strategy_names: list[str],
+    parameter_samples: dict[str, list[float]],
+    gates: list[dict[str, Any]],
+    population: float,
+    time_horizon_years: float,
+    discount_rate: float,
+    annuity: float,
+    strategy_means: list[float],
+    evpi_reference: float,
+) -> dict[str, Any]:
+    """Map the upstream estimator without assigning its heuristic value to EVSI."""
+    require(isinstance(capture_fractions, dict)
+            and set(capture_fractions) == {g["gate_id"] for g in gates},
+            "explicit capture fractions required for exactly the supplied gates")
+    native_gates = []
+    for gate in gates:
+        gid = gate["gate_id"]
+        fraction = _finite_number(capture_fractions[gid], f"capture fraction[{gid}]")
+        require(0.0 <= fraction <= 1.0, "capture fraction must lie in [0, 1]")
+        native_gates.append({
+            "gate_id": gid, "parameters": gate["parameters"],
+            "study_cost": gate["study_cost_aud"],
+            "expected_evppi_capture_fraction": fraction,
+        })
+    request = {
+        "nb_matrix": nb_matrix, "strategy_names": strategy_names,
+        "parameter_samples": parameter_samples, "gate_definitions": native_gates,
+        "population": population, "time_horizon_years": time_horizon_years,
+        "discount_rate": discount_rate, "ridge": 1e-6, "n_folds": 5,
+    }
+    input_sha = hashlib.sha256(json.dumps(
+        request, sort_keys=True, separators=(",", ":"), allow_nan=False,
+    ).encode("utf-8")).hexdigest()
+    report = evaluator(request)
+    require(isinstance(report, dict), "Voiage EVPPI report must be an object")
+
+    def number(row, key):
+        return _finite_number(row.get(key), f"provider {key}")
+
+    def same(left, right):
+        return math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-10)
+
+    means = report.get("expected_net_benefit_by_strategy")
+    method = "cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic"
+    require(report.get("analysis_type") == "blocker_bounty_voi"
+            and report.get("value_estimation_method") == method
+            and report.get("n_folds") == 5
+            and report.get("n_samples") == len(nb_matrix)
+            and report.get("strategy_names") == strategy_names
+            and same(number(report, "population"), population)
+            and same(number(report, "time_horizon_years"), time_horizon_years)
+            and same(number(report, "discount_rate"), discount_rate)
+            and same(number(report, "annuity_factor"), annuity)
+            and isinstance(means, dict) and set(means) == set(strategy_names)
+            and all(same(number(means, name), expected)
+                    for name, expected in zip(strategy_names, strategy_means, strict=True)),
+            "Voiage EVPPI report context mismatch")
+    optimum = report.get("current_optimal_strategy")
+    require(optimum in strategy_names and same(number(means, optimum), max(strategy_means)),
+            "Voiage optimum mismatch")
+    evpi = number(report, "evpi_per_decision")
+    evpi_pop = number(report, "evpi_population")
+    require(evpi >= 0 and same(evpi, evpi_reference)
+            and same(evpi_pop, evpi * population * annuity),
+            "Voiage EVPI identity mismatch")
+    received = report.get("blocker_bounty_table")
+    require(isinstance(received, list) and len(received) == len(gates)
+            and all(isinstance(row, dict) for row in received),
+            "Voiage gate inventory mismatch")
+    original = {gate["gate_id"]: gate for gate in gates}
+    specs = {gate["gate_id"]: gate for gate in native_gates}
+    require(all(isinstance(row.get("gate_id"), str) for row in received)
+            and {row["gate_id"] for row in received} == set(original),
+            "Voiage gate inventory mismatch")
+    rows, order = [], []
+    for rank, raw in enumerate(received, start=1):
+        gid = raw["gate_id"]
+        gate, spec = original[gid], specs[gid]
+        value = number(raw, "evppi_per_decision")
+        total = number(raw, "evppi_population")
+        fraction = number(raw, "expected_evppi_capture_fraction")
+        cost = number(raw, "study_cost")
+        heuristic = number(raw, "heuristic_study_value_population")
+        net = number(raw, "heuristic_enbs")
+        bcr = raw.get("heuristic_benefit_cost_ratio")
+        require(raw.get("bounty_rank") == rank
+                and raw.get("parameters") == spec["parameters"]
+                and 0 <= value <= evpi + 1e-10
+                and same(total, value * population * annuity)
+                and same(fraction, spec["expected_evppi_capture_fraction"])
+                and same(cost, spec["study_cost"])
+                and same(heuristic, total * fraction) and same(net, heuristic - cost)
+                and raw.get("positive_heuristic_enbs") is (net > 0)
+                and ((cost == 0 and bcr is None)
+                     or (cost > 0 and same(_finite_number(bcr, "provider heuristic BCR"), heuristic / cost)))
+                and not any(key in raw for key in ("evsi_per_decision", "evsi_population")),
+                "Voiage gate result mismatch")
+        order.append((-total, -net, gid))
+        rows.append({
+            "bounty_rank": rank, "gate_id": gid, "track_id": gate["track_id"],
+            "parameters": gate["parameters"], "description": gate["description"],
+            "evppi_per_decision_aud": round(value, 6),
+            "evppi_population_aud": round(total, 2),
+            "evppi_share_of_evpi": round(value / evpi if evpi > 0 else 0.0, 6),
+            "expected_evppi_capture_fraction": fraction,
+            "heuristic_study_value_population_aud": round(heuristic, 2),
+            "heuristic_enbs_aud": round(net, 2),
+            "heuristic_benefit_cost_ratio": round(bcr, 4) if bcr is not None else None,
+            "positive_heuristic_enbs": net > 0,
+            "sample_variance_reduction": None, "evsi_per_decision_aud": None,
+            "evsi_population_aud": None, "study_cost_aud": round(cost, 2),
+            "enbs_aud": None, "benefit_cost_ratio": None, "positive_enbs": None,
+            "empirical_gate_resolved": False, "epistemic_class": "modelled_scenario",
+        })
+    require(order == sorted(order) and report.get("top_blocker_gate_id") == rows[0]["gate_id"],
+            "Voiage gate ranking mismatch")
+    return {
+        "analysis_type": "blocker_bounty_voi", "n_samples": len(nb_matrix),
+        "n_folds": 5, "value_estimation_method": method,
+        "strategy_names": list(strategy_names), "current_optimal_strategy": optimum,
+        "expected_net_benefit_by_strategy": {name: round(means[name], 6) for name in strategy_names},
+        "population": population, "time_horizon_years": time_horizon_years,
+        "discount_rate": discount_rate, "annuity_factor": round(annuity, 8),
+        "evpi_per_decision_aud": round(evpi, 6), "evpi_population_aud": round(evpi_pop, 2),
+        "blocker_bounty_table": rows, "top_blocker_gate_id": rows[0]["gate_id"],
+        "voiage_execution": {"mode": "explicit_voiage_evaluator", "input_sha256": input_sha,
+                             "ranking_basis": "provider_raw_evppi_then_heuristic_enbs",
+                             "formal_evsi_qualified": False, "native_parquet_qualified": False},
+        **EPISTEMIC_GUARDRAILS,
+    }
+
+
 def compute_blocker_bounty(
     *,
     nb_matrix: list[list[float]],
@@ -387,8 +524,12 @@ def compute_blocker_bounty(
     population: float,
     time_horizon_years: float,
     discount_rate: float = 0.05,
+    evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    capture_fractions: dict[str, float] | None = None,
 ) -> dict[str, Any]:
-    """Compute scenario-tagged EVPI/EVPPI/EVSI/ENBS Blocker-Bounty ranking."""
+    """Use explicit Voiage EVPPI or the retained offline scenario reference."""
+    require((evaluator is None) == (capture_fractions is None),
+            "Voiage EVPPI requires both evaluator and explicit capture fractions")
     require(
         isinstance(strategy_names, list) and bool(strategy_names),
         "strategy_names required",
@@ -448,7 +589,7 @@ def compute_blocker_bounty(
         "gate_definitions required",
     )
     seen_gates: set[str] = set()
-    rows: list[dict[str, Any]] = []
+    validated_gates: list[dict[str, Any]] = []
     for gate in gate_definitions:
         require(isinstance(gate, dict), "gate definition must be an object")
         gid = gate.get("gate_id")
@@ -495,6 +636,25 @@ def compute_blocker_bounty(
             f"sample_variance_reduction must lie in [0, 1] for {gid}",
         )
 
+        validated_gates.append({
+            "gate_id": gid, "track_id": track_id, "parameters": param_names,
+            "description": str(gate.get("description", "")),
+            "study_cost_aud": study_cost, "sample_variance_reduction": var_red,
+        })
+
+    if evaluator is not None:
+        return _voiage_evppi_view(
+            evaluator=evaluator, capture_fractions=capture_fractions,
+            nb_matrix=cleaned_nb, strategy_names=strategy_names,
+            parameter_samples=cleaned_params, gates=validated_gates,
+            population=pop, time_horizon_years=horizon, discount_rate=dr,
+            annuity=annuity, strategy_means=strategy_means, evpi_reference=evpi_per_decision,
+        )
+
+    rows: list[dict[str, Any]] = []
+    for gate in validated_gates:
+        gid, track_id, param_names = gate["gate_id"], gate["track_id"], gate["parameters"]
+        study_cost, var_red = gate["study_cost_aud"], gate["sample_variance_reduction"]
         # Out-of-fold cross-fitted E[NB_d | x_gate] matching upstream voiage
         oos_chosen_nb, fitted_nb = _cross_fitted_blocker_bounty_predictions(
             cleaned_nb, [cleaned_params[p] for p in param_names]
@@ -1756,8 +1916,12 @@ def run_decision_analytics_bundle(
     dcea_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     voh_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     voh_specification: dict[str, Any] | None = None,
+    evppi_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    evppi_capture_fractions: dict[str, float] | None = None,
 ) -> dict[str, Any]:
     """Execute the full TRACK-17-PR-2 Blocker-Bounty, VOP, VOH, and DCEA bundle."""
+    require(parquet_dir is None or (evppi_evaluator is None and evppi_capture_fractions is None),
+            "native EVPPI Parquet reporting is not qualified")
     bounty = compute_blocker_bounty(
         nb_matrix=scenario["nb_2d"],
         strategy_names=scenario["strategy_names"],
@@ -1766,6 +1930,7 @@ def run_decision_analytics_bundle(
         population=scenario["population"],
         time_horizon_years=scenario["time_horizon_years"],
         discount_rate=scenario.get("discount_rate", 0.05),
+        evaluator=evppi_evaluator, capture_fractions=evppi_capture_fractions,
     )
     vop = compute_value_of_perspective(
         net_benefits_3d=scenario["nb_3d"],

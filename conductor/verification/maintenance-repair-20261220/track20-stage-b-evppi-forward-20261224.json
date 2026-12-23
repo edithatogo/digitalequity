@@ -14,7 +14,7 @@
     "tests/test_workflow_contracts.py": "afd75e2aa45f5d8c9419d3cc12aa4ed20daa09c930da36bb108b6cdd22256b22",
     "frontier/dapane_adapter.py": "eb6677c1dfb941b3c6e8830b7e4449f2f635b02d39cadc846ca427170f872912",
     "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994",
-    "frontier/voiage_decision_analytics.py": "b51d7aeccc2ce7fdad20ed60a545a1f8bb40416ada7f511957c7646f5f7f596f"
+    "frontier/voiage_decision_analytics.py": "34b6c462c40ba2e8b6f6b8a99c93904d5648873ed1e8e1252f70180c84dc25d6"
   },
   "independent_review_completed": false,
   "scientific_acceptance": false,
