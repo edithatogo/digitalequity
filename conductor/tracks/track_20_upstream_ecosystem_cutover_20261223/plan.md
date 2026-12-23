@@ -13,7 +13,10 @@ passing interop parity receipt verified).
   EVPPI parity is against the versioned current cross-fitted implementation;
   historical in-sample differences remain preserved. Formal EVSI, observed costs,
   scientific promotion and production mirror retirement are not accepted by this gate.
-- [ ] **Stage B (gated on Stage A):** Rewire callers to consume `dapane` and
+- [~] **Stage B (gated on Stage A):** First bounded increment: opt-in native
+  Dapane discount consumption for the existing NEP26 threshold scenario; retain
+  the offline reference and all TRACK-11 holds until receiving qualification.
+  Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.
 
