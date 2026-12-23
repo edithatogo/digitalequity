@@ -229,7 +229,7 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |
 | TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
-| TRACK-20-PR-2 | Two-stage `innovate`, `paignia` & `UOGTO` upstream cutover | TRACK-19-PR-1, TRACK-19-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
+| TRACK-20-PR-2 | Two-stage `innovate`, `paignia` & `UOGTO` upstream cutover | TRACK-19-PR-1, TRACK-19-PR-2 | in_progress; upstream merged, parity pending ([receipt](./verification/track-20-20261223/pr2-stage-a-innovate-paignia-confirmed.json)) |
 | TRACK-20-PR-3 | Two-stage `kairos`, `populate`, `mars` & `moderndid` upstream cutover | TRACK-17-PR-3, TRACK-19-PR-3 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
 | TRACK-20-PR-4 | Two-stage shared epistemic publication & governance crate extraction | TRACK-18-PR-1, TRACK-18-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
 | TRACK-21-PR-1 | Unified `pyproject.toml` + `uv.lock` & Track 15 hash-pin admission | TRACK-15-PR-4 | new; [plan](./tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md) |

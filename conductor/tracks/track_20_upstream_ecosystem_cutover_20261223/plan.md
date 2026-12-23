@@ -1,6 +1,6 @@
 # TRACK-20 — Plan
 
-Status: **new** (planned; non-destructive two-stage upstream cutover).
+Status: **in_progress** (Slice 2 upstream merged & pinned; Stage A parity pending; zero mirror removals started).
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and

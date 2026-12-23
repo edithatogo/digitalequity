@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-2",
+  "title": "Two-stage innovate, paignia & UOGTO upstream cutover \u2014 Stage A upstream merged (parity pending)",
+  "generated_date": "2026-12-23",
+  "timezone": "Australia/Brisbane",
+  "status": "in_progress",
+  "stage": "stage_a_upstream_merged_parity_pending",
+  "stage_b_mirror_retirement_started": false,
+  "local_mirrors_removed": [],
+  "upstream_commits": {
+    "innovate": {
+      "repository": "edithatogo/innovate",
+      "pull_request": "https://github.com/edithatogo/innovate/pull/822",
+      "merged_commit": "963a06e89cea9347a4623d1fc70dd31ddb6d2872",
+      "capability": "opt-in temporal_block_holdout guard for split_conformal in innovate-core",
+      "codex_review_clean": true
+    },
+    "paignia": {
+      "repository": "edithatogo/paignia",
+      "pull_requests": [
+        "https://github.com/edithatogo/paignia/pull/136",
+        "https://github.com/edithatogo/paignia/pull/137"
+      ],
+      "merged_commits": [
+        "0ae09d5e16626345f5e3979a81a103d06628846e",
+        "f3170c59563fcb92e44c4daa74601c6e100aa62b"
+      ],
+      "pinned_commit": "f3170c59563fcb92e44c4daa74601c6e100aa62b",
+      "capability": "deterministic uogto:NormalFormGame JSON-LD exporter (canonical https://w3id.org/uogto/core# namespace, uogto:hasPlayer, absolute IRI validation) in paignia-io",
+      "codex_review_clean": true
+    }
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "retirement_policy": "two_stage_upstream_confirmed_only",
+    "standalone_mchs_dependency": null
+  },
+  "stage_b_gate": "Stage A parity receipts must pass and be recorded before Stage B can begin. Stage B mirror retirement in frontier/uomo_paradox_diffusion.py and frontier/paignia_credal_cofunding.py also remains gated on wiring installed upstream packages into digitalequity CI (TRACK-21-PR-1).",
+  "stage_a_complete": false,
+  "parity_verified": false,
+  "pending_stage_a_gates": [
+    "Run tests/verify_track19_innovate_interop.py against pinned edithatogo/innovate@963a06e89cea9347a4623d1fc70dd31ddb6d2872 with polars installed and record passing receipt.",
+    "Run tests/verify_track19_paignia_uogto_interop.py against pinned edithatogo/paignia@f3170c59563fcb92e44c4daa74601c6e100aa62b and UOGTO and record passing receipt."
+  ]
+}
