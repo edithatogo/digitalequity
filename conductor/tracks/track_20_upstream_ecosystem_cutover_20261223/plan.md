@@ -1,6 +1,6 @@
 # TRACK-20 — Plan
 
-Status: **in_progress** (Slice 2 Stage A confirmed; zero mirror removals started).
+Status: **in_progress** (Slice 2 upstream merged & pinned; Stage A parity pending; zero mirror removals started).
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
@@ -16,7 +16,7 @@ passing interop parity receipt verified).
   payer/SA3 config and zero standalone `mchs` dependency.
 
 ## Slice 2 — `TRACK-20-PR-2`: `innovate`, `paignia` & `UOGTO` Upstream Cutover
-- [x] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
+- [ ] **Stage A:** Confirm upstream PRs merged in `innovate-core`,
   `paignia-solve`/`paignia-io`, and `UOGTO`, pin SHAs, and record passing
   parity receipts via `verify_track19_innovate_interop.py` and
   `verify_track19_paignia_uogto_interop.py`.

@@ -2,11 +2,11 @@
   "schema_version": 1,
   "track_id": "TRACK-20",
   "slice_id": "TRACK-20-PR-2",
-  "title": "Two-stage innovate, paignia & UOGTO upstream cutover \u2014 Stage A confirmed",
+  "title": "Two-stage innovate, paignia & UOGTO upstream cutover \u2014 Stage A upstream merged (parity pending)",
   "generated_date": "2026-12-23",
   "timezone": "Australia/Brisbane",
   "status": "in_progress",
-  "stage": "stage_a_confirmed",
+  "stage": "stage_a_upstream_merged_parity_pending",
   "stage_b_mirror_retirement_started": false,
   "local_mirrors_removed": [],
   "upstream_commits": {
@@ -40,5 +40,11 @@
     "retirement_policy": "two_stage_upstream_confirmed_only",
     "standalone_mchs_dependency": null
   },
-  "stage_b_gate": "Stage B mirror retirement in frontier/uomo_paradox_diffusion.py and frontier/paignia_credal_cofunding.py remains gated on wiring installed upstream packages into digitalequity CI (TRACK-21-PR-1) and executing live parity checks without breaking offline stdlib CI."
+  "stage_b_gate": "Stage A parity receipts must pass and be recorded before Stage B can begin. Stage B mirror retirement in frontier/uomo_paradox_diffusion.py and frontier/paignia_credal_cofunding.py also remains gated on wiring installed upstream packages into digitalequity CI (TRACK-21-PR-1).",
+  "stage_a_complete": false,
+  "parity_verified": false,
+  "pending_stage_a_gates": [
+    "Run tests/verify_track19_innovate_interop.py against pinned edithatogo/innovate@963a06e89cea9347a4623d1fc70dd31ddb6d2872 with polars installed and record passing receipt.",
+    "Run tests/verify_track19_paignia_uogto_interop.py against pinned edithatogo/paignia@f3170c59563fcb92e44c4daa74601c6e100aa62b and UOGTO and record passing receipt."
+  ]
 }
