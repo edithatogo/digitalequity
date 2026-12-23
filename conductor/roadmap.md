@@ -173,6 +173,29 @@ additional waves (`TRACK-20`–`TRACK-23`):
    network percolation, and dynamic/minimax-regret VOI linking `paignia` credal
    payoff hulls into `voiage` DCEA/VOI.
 
+## Research execution priority — 23 December 2026 audit
+
+The [dated audit](./verification/research-readiness-20261223/audit.md) distinguishes repository maturity, actual
+archive contents and empirical research readiness. It supersedes the earlier
+execution priority where necessary, not historical evidence or gates.
+
+| Priority | Incumbent or new track | Deliverable |
+| --- | --- | --- |
+| P0 | Source-intake owner / TRACK-15-PR-6 | Reconcile every required source release and HF revision; classify original, derivative, metadata-only, restricted, missing or inapplicable; retain terms and checksum receipts |
+| P0 | TRACK-21-PR-2 | Real Australian Bronze–Silver–Gold execution on pinned admissible assets, not only synthetic fixtures |
+| P0 | [TRACK-25](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md), slices 1–3 | Frozen bounded protocol, reproducible national/FNQ dataset and draft atlas/methodology manuscript |
+| P1 | TRACK-22 with TRACK-07–13 | Targeted source expansion based on study feasibility and decision value |
+| P1 | TRACK-25 slice 4, TRACK-17/23 | Double exclusion and conditional investment/VOI portfolio; route methods to incumbent owners |
+| P1 | [TRACK-26](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md), slices 1–2; TRACK-23-PR-3 | Minimal temporal graph projection and one network-science comparison |
+| P2 | TRACK-26 slice 3 | Optional retrieval benchmark and go/defer decision; no mandatory embeddings or GraphRAG |
+| P2 | TRACK-11/23 | Empirical causal and cost-effectiveness execution only after identification and economic evidence gates |
+
+The first study can run concurrently with source intake, runtime convergence
+and ecosystem work, using already accepted study-specific receipts. GraphRAG,
+full national source completion and ecosystem cutover are not first-paper
+gates. Real-data, causal, rights, CARE and publication assurance remain
+separate. No external outreach or publication is authorised by planning.
+
 ## 5. Deferred Roadmap Horizon
 
 The following items are **explicitly parked** and excluded from active
