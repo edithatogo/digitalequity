@@ -1,11 +1,11 @@
 # TRACK-23 — Plan
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (Slice 1 `TRACK-23-PR-1` implemented; synthetic `modelled_scenario` benchmark only).
 
 ## Slice 1 — `TRACK-23-PR-1`: `BYM2` Spatial Smoothing & Equity Decomposition
-- [ ] Implement `BYM2` SA1 → SA2 → SA3 → PHN smoothing preserving suppression
+- [x] Implement `BYM2` SA1 → SA2 → SA3 → PHN smoothing preserving suppression
   without reconstruction.
-- [ ] Compute SII/RII, Kakwani progressivity, and Oaxaca–Blinder / Kitagawa
+- [x] Compute SII/RII, Kakwani progressivity, and Oaxaca–Blinder / Kitagawa
   decompositions for the UOMO Paradox.
 
 ## Slice 2 — `TRACK-23-PR-2`: Continuous-Dose & Staggered DiD with Spillovers
