@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-2",
+  "title": "Two-stage innovate, paignia & UOGTO upstream cutover — Stage A complete (parity verified)",
+  "generated_date": "2026-12-23",
+  "timezone": "Australia/Brisbane",
+  "status": "stage_a_complete",
+  "stage": "stage_a_complete_stage_b_pending",
+  "stage_a_complete": true,
+  "parity_verified": true,
+  "stage_b_mirror_retirement_started": false,
+  "local_mirrors_removed": [],
+  "upstream_commits": {
+    "innovate": {
+      "repository": "edithatogo/innovate",
+      "pinned_commit": "963a06e89cea9347a4623d1fc70dd31ddb6d2872",
+      "pull_request": "https://github.com/edithatogo/innovate/pull/822",
+      "parity_receipt": "conductor/verification/track-20-20261223/pr2-innovate-polars-parity.json"
+    },
+    "paignia": {
+      "repository": "edithatogo/paignia",
+      "pinned_commit": "f3170c59563fcb92e44c4daa74601c6e100aa62b",
+      "pull_requests": [
+        "https://github.com/edithatogo/paignia/pull/136",
+        "https://github.com/edithatogo/paignia/pull/137"
+      ],
+      "parity_receipt": "conductor/verification/track-20-20261223/pr2-paignia-uogto-parity.json"
+    },
+    "uogto": {
+      "repository": "edithatogo/UOGTO",
+      "pinned_commit": "846d6c3fd31d4630a4da2a0295b9bcba8b345e49",
+      "parity_receipt": "conductor/verification/track-20-20261223/pr2-paignia-uogto-parity.json"
+    }
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "retirement_policy": "two_stage_upstream_confirmed_only",
+    "standalone_mchs_dependency": null
+  },
+  "stage_b_gate": "Stage A parity receipts passed. Stage B mirror retirement in frontier/uomo_paradox_diffusion.py and frontier/paignia_credal_cofunding.py remains deferred to a separate PR after installing upstream packages in digitalequity CI."
+}

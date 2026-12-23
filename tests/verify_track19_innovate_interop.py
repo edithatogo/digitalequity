@@ -121,17 +121,31 @@ def verify_innovate_interoperability(
     if mp_max_err > 1e-5:
         raise AssertionError(f"multi_product parity mismatch: {mp_max_err} > 1e-5")
 
-    # 4. Split-conformal interval calibration parity.
+    # 4. Split-conformal interval calibration parity (including temporal_block_holdout guard).
     cal_req = reqs["calibrate_prediction_intervals"]
     cal_res = innovate.execute(cal_req["operation"], **cal_req["payload"])
+    if cal_res.get("error") is not None:
+        raise AssertionError(f"split_conformal returned error: {cal_res['error']}")
+    cal_meta = cal_res["result"]["metadata"]
     cal_width_err = abs(
-        float(cal_res["metadata"]["interval_half_width"])
+        float(cal_meta["interval_half_width"])
         - float(base["split_conformal"]["metadata"]["interval_half_width"])
     )
     if cal_width_err > 1e-12:
         raise AssertionError(
             f"split_conformal half-width mismatch: {cal_width_err} > 1e-12"
         )
+    tbh_payload = dict(cal_req["payload"], temporal_block_holdout=True)
+    tbh_res = innovate.execute(cal_req["operation"], **tbh_payload)
+    if tbh_res.get("error") is not None:
+        raise AssertionError(
+            f"split_conformal temporal_block_holdout returned error: {tbh_res['error']}"
+        )
+    tbh_meta = tbh_res["result"]["metadata"]
+    if tbh_meta.get("temporal_block_holdout") is not True:
+        raise AssertionError("split_conformal missing temporal_block_holdout=True")
+    if float(tbh_meta["calibration_end_time"]) >= float(tbh_meta["holdout_start_time"]):
+        raise AssertionError("split_conformal temporal holdout ordering violated")
 
     # 5. Polars DataFrame + Arrow IPC roundtrip.
     df = uomo.to_polars_dataframe(bundle)
@@ -163,6 +177,9 @@ def verify_innovate_interoperability(
         "complementary_goods_max_abs_error": cg_max_err,
         "multi_product_max_abs_error": mp_max_err,
         "split_conformal_width_error": cal_width_err,
+        "temporal_block_holdout_verified": True,
+        "calibration_end_time": float(tbh_meta["calibration_end_time"]),
+        "holdout_start_time": float(tbh_meta["holdout_start_time"]),
         "arrow_ipc_rows_verified": bundle["trajectory_row_count"],
     }
 
