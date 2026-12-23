@@ -144,19 +144,36 @@ def bym2_smooth(
                 }
             )
 
-    # Parent rollup preserves suppression whenever any child stratum is suppressed.
+    # Parent rollup propagates suppression transitively through parent_id chains.
+    parent_of = {
+        str(a["area_id"]): str(a["parent_id"])
+        for a in areas
+        if a.get("parent_id") is not None
+    }
     by_parent: dict[str, list[dict[str, Any]]] = {}
     for row in results:
         pid = row.get("parent_id")
         if pid is not None:
             by_parent.setdefault(str(pid), []).append(row)
+    suppressed_parents = {
+        pid
+        for pid, children in by_parent.items()
+        if any(r["suppressed"] for r in children)
+    }
+    queue = list(suppressed_parents)
+    while queue:
+        cur = queue.pop()
+        anc = parent_of.get(cur)
+        if anc is not None and anc not in suppressed_parents:
+            suppressed_parents.add(anc)
+            queue.append(anc)
     parent_rollups = {
         pid: {
-            "suppressed": any(r["suppressed"] for r in children),
+            "suppressed": pid in suppressed_parents,
             "child_count": len(children),
             "smoothed_rate": (
                 None
-                if any(r["suppressed"] for r in children)
+                if pid in suppressed_parents
                 else (
                     sum(r["smoothed_rate"] * r["population"] for r in children)
                     / sum(r["population"] for r in children)
@@ -338,6 +355,7 @@ def oaxaca_blinder_twofold(
     """Twofold Oaxaca-Blinder decomposition using group A as reference."""
     _require(bool(x_a) and bool(x_b), "design matrices must be non-empty")
     n_features = len(feature_names)
+    _require(len(set(feature_names)) == n_features, "duplicate feature_names")
     _require(
         all(len(row) == n_features for row in x_a)
         and all(len(row) == n_features for row in x_b),

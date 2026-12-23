@@ -92,6 +92,36 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
         res = sed.bym2_smooth(areas, {}, phi=0.0, tau=1e-6)
         self.assertGreater(res["parent_rollups"]["P"]["smoothed_rate"], 0.39)
 
+    def test_bym2_suppression_propagates_to_grandparent(self) -> None:
+        areas = [
+            {
+                "area_id": "SA1-1",
+                "geography_level": "SA1",
+                "parent_id": "SA2-1",
+                "population": 10,
+                "observed_count": None,
+                "suppressed": True,
+            },
+            {
+                "area_id": "SA2-1",
+                "geography_level": "SA2",
+                "parent_id": "SA3-1",
+                "population": 500,
+                "observed_count": 100,
+            },
+            {
+                "area_id": "SA2-2",
+                "geography_level": "SA2",
+                "parent_id": "SA3-1",
+                "population": 500,
+                "observed_count": 200,
+            },
+        ]
+        res = sed.bym2_smooth(areas, {}, phi=0.0, tau=1e-6)
+        self.assertTrue(res["parent_rollups"]["SA2-1"]["suppressed"])
+        self.assertTrue(res["parent_rollups"]["SA3-1"]["suppressed"])
+        self.assertIsNone(res["parent_rollups"]["SA3-1"]["smoothed_rate"])
+
     def test_sii_rii_exact_linear_gradient(self) -> None:
         # Midpoint ridits: 0.125, 0.375, 0.625, 0.875; y = 0.4 + 0.5 * r
         strata = [
@@ -157,6 +187,14 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
                 [[0.0, 0.0], [1.0, 1.0]],
                 [0.0, 1.0],
                 feature_names=["x"],
+            )
+        with self.assertRaises(ValueError):
+            sed.oaxaca_blinder_twofold(
+                [[0.0, 1.0], [1.0, 2.0]],
+                [1.0, 3.0],
+                [[0.0, 2.0], [1.0, 1.0]],
+                [2.0, 2.0],
+                feature_names=["x", "x"],
             )
 
     def test_pipeline_guardrails(self) -> None:
