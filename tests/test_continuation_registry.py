@@ -1146,7 +1146,23 @@ class PublicReceiptTests(unittest.TestCase):
                          set(stage_a["current_source_sha256"]) | {
                              "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
                          })
-        self.check_current_files(BASE.parent, stage_b["current_source_sha256"])
+        for name, digest in stage_b["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="f20897b012ba53e4a0f3a0d7ae75597f1e980413")
+        valuation_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-interval-funding-forward-20261224.json"
+        self.assertTrue(valuation_path.is_file() and not valuation_path.is_symlink())
+        valuation = json.loads(valuation_path.read_bytes())
+        self.assertEqual(valuation["schema_version"], 1)
+        self.assertEqual(valuation["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(valuation["receiving_base"], "f20897b012ba53e4a0f3a0d7ae75597f1e980413")
+        self.assertEqual(set(valuation["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-stage-b-discount-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, valuation["previous_receipt_sha256"])
+        self.assertEqual(set(valuation["current_source_sha256"]), set(stage_b["current_source_sha256"]))
+        self.check_current_files(BASE.parent, valuation["current_source_sha256"])
+        self.assertFalse(valuation["independent_review_completed"])
+        self.assertFalse(valuation["scientific_acceptance"] or valuation["authorises_release"])
         self.assertFalse(stage_b["independent_review_completed"])
         self.assertFalse(stage_b["scientific_acceptance"] or stage_b["authorises_release"])
         self.assertFalse(stage_a["independent_review_completed"])
