@@ -16,7 +16,8 @@ import tomllib
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from frontier.dapane_adapter import (
-    DAPANE_PINNED_REVISION, discount_cash_flows, evaluate_interval_schedule,
+    DAPANE_PINNED_REVISION, IHACPA_NEP26_DEFAULT, discount_cash_flows,
+    evaluate_interval_schedule, evaluate_nwau_funding_view,
 )
 
 PIN = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
@@ -117,6 +118,69 @@ def verify_interval(root, binary):
     }
 
 
+def verify_funding(root, binary):
+    # Use the provider's existing activity and resource valuation contracts.
+    # The NEP quote is the consumer's existing scenario benchmark, not an
+    # observed payment or an independent validation of the published tariff.
+    funding = json.loads((root / "fixtures/activity-funding.json").read_text())
+    resource = json.loads((root / "fixtures/workforce.json").read_text())
+    quote = IHACPA_NEP26_DEFAULT
+    funding["run_id"] = "synthetic-nep26-funding"
+    funding["knowledge_cutoff"] = "2026-12-22"
+    fq = funding["quotes"][0]
+    fq.update(target="acute_activity", unit=quote["unit"], amount=quote["amount"],
+              per_quantity=quote["per_quantity"], valid_from=quote["effective_from"],
+              valid_to=quote["effective_to"], known_from=quote["known_from"])
+    funding["usage"][0].update(target=fq["target"], unit=fq["unit"],
+                               quantity="1.25", service_date="2026-08-15")
+
+    def execute(data):
+        return subprocess.run([str(binary), "evaluate", "-"],
+                              input=json.dumps(data), text=True, capture_output=True,
+                              timeout=20, check=False)
+
+    def valued(data):
+        run = execute(data)
+        if run.returncode:
+            raise RuntimeError(run.stderr)
+        return json.loads(run.stdout)
+
+    f = valued(funding)
+    c = valued(resource)
+    assert f["policy"]["basis"] == "funding"
+    assert c["policy"]["basis"] == "economic_cost"
+    assert rational(f["totals"]["exact"]) == Fraction(18545, 2)
+    assert rational(c["totals"]["exact"]) == 30
+    assert f["totals"]["rounded"] == "9272.50"
+    assert c["totals"]["rounded"] == "30.00"
+    mirror = evaluate_nwau_funding_view(
+        activities=[{"id": "synthetic-activity", "service_date": "2026-08-15",
+                     "classification_code": "SYNTHETIC", "nwau": "1.25"}],
+        nep_quote=quote,
+        resource_cost_report={"totals": {"basis": c["policy"]["basis"],
+            "exact": str(rational(c["totals"]["exact"])), "rounded": c["totals"]["rounded"]}},
+    )
+    assert mirror["views"]["funding"]["total_funding_rounded_aud"] == f["totals"]["rounded"]
+    assert mirror["views"]["resource_cost"]["total_rounded_aud"] == c["totals"]["rounded"]
+    assert mirror["combined_total_omitted"] and not mirror["opportunity_cost_combined_with_funding"]
+    assert all(mirror[key] is None for key in ("causal_effect", "qaly_gain", "icer"))
+
+    # Separate basis and half-open service-date contracts must still refuse.
+    mixed = json.loads(json.dumps(funding))
+    mixed["policy"]["basis"] = "economic_cost"
+    late = json.loads(json.dumps(funding))
+    late["usage"][0]["service_date"] = quote["effective_to"]
+    for bad in (mixed, late):
+        run = execute(bad)
+        assert run.returncode != 0 and not run.stdout.strip()
+    return {"scope": "synthetic_supplied_activity_funding_and_resource_cost_views",
+            "funding_exact": f["totals"]["exact"], "funding_rounded": f["totals"]["rounded"],
+            "resource_exact": c["totals"]["exact"], "resource_rounded": c["totals"]["rounded"],
+            "combined_total_omitted": True, "rejected_cases": ["basis_mismatch", "outside_window"],
+            "activity_calculator_qualified": False, "actual_payment_verified": False,
+            "publication_authorised": False}
+
+
 def verify(root):
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("run the installed-provider comparison in GitHub Actions")
@@ -181,7 +245,8 @@ def verify(root):
         rejected.append(name)
     return {
         "status": "passed",
-        "scope": "synthetic_discount_and_interval_cli_parity_only",
+        "scope": "synthetic_discount_interval_and_funding_cli_parity",
+        "funding": verify_funding(root, binary),
         "interval": verify_interval(root, binary),
         "provider_revision": PIN,
         "transport": "native_cli_json",

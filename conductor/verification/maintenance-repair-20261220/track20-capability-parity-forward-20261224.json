@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "receiving_base": "dab157eeb256488a95e3ae2be9345fa2dd4803ec",
+  "scope": "reconciled_historical_evppi_and_finite_capability_parity",
+  "previous_receipt_sha256": {
+    "conductor/verification/maintenance-repair-20261220/track20-dapane-3151-pin-forward-20261224.json": "be40697494532e67f2f4496e42a46446905da98c47bb11c1c18a15fccf39537f",
+    "conductor/verification/maintenance-repair-20261220/track20-evppi-finite-sample-forward-20261224.json": "b5e63a9ae1d28e2ab1895284e61a21145e765578ac8db8fa325dd7d266eee2d3"
+  },
+  "current_source_sha256": {
+    ".github/workflows/track20-dapane-discount-receiving.yml": "94966b1b29d6fa071494b9a743d056b24a6b6a51464834bfc91017e69684d77a",
+    "tests/verify_track20_dapane_discount_interop.py": "88c82d0f3155d95efc2771c626bd7b4fc05c7c16162903108f8f018cf29e6410",
+    "tests/verify_track20_voiage_evppi_interop.py": "b15af764df2a367e45402c928aa3164896a5a583412f2c4d40de4265ddfbe45c",
+    "tests/test_continuation_registry.py": "4c1ce25f9856d13c53f046092fcaee67f1f4a08733260ba6117b04aa8f4d2aef",
+    "tests/test_workflow_contracts.py": "afd75e2aa45f5d8c9419d3cc12aa4ed20daa09c930da36bb108b6cdd22256b22"
+  },
+  "independent_review_completed": false,
+  "scientific_acceptance": false,
+  "authorises_release": false
+}
