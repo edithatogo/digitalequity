@@ -828,8 +828,12 @@ def compute_value_of_heterogeneity(
     states: list[dict[str, Any]],
     direction: str = "maximize",
     care_governance_receipt: dict[str, Any] | None = None,
+    evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    specification: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
-    """Exact static & dynamic VOH decomposition matching ``voiage.methods.heterogeneity_value``."""
+    """Consume explicit finite Voiage results or use the retained offline reference."""
+    require((evaluator is None) == (specification is None),
+            "finite VOH requires both an evaluator and its explicit specification")
     require(
         direction in {"maximize", "minimize"},
         "direction must be 'maximize' or 'minimize'",
@@ -907,67 +911,191 @@ def compute_value_of_heterogeneity(
         )
         return _finite_number(table[gid][aid], f"value[{st['state_id']}][{gid}][{aid}]")
 
-    current_group_values: dict[str, dict[str, float]] = {}
-    for gid, aids in eligible.items():
-        current_group_values[gid] = {
-            aid: math.fsum(
-                probs[str(st["state_id"])] * _val(st, gid, aid) for st in ordered_states
+    execution = None
+    if evaluator is not None:
+        require(isinstance(specification, dict)
+                and specification.get("schema_version") == "1.0.0"
+                and specification.get("analysis_type") == "heterogeneity_value_decomposition"
+                and specification.get("method_maturity") == "experimental"
+                and isinstance(specification.get("objective"), dict)
+                and specification["objective"].get("direction") == direction
+                and "sample_information" in specification
+                and specification["sample_information"] is None,
+                "explicit finite VOH specification required; sample information is not qualified")
+        expected_groups = [
+            {"subgroup_id": gid, "label": str(g.get("label", gid)),
+             "weight": weights[gid], "eligible_action_ids": eligible[gid]}
+            for g in groups for gid in [str(g["subgroup_id"])]
+        ]
+        expected_states = [
+            {"state_id": sid, "probability": probs[sid],
+             "subgroup_action_values": {gid: {aid: _val(st, gid, aid) for aid in aids}
+                                         for gid, aids in eligible.items()}}
+            for st in ordered_states for sid in [str(st["state_id"])]
+        ]
+        supplied_groups = specification.get("subgroups")
+        supplied_states = specification.get("states")
+        supplied_actions = specification.get("actions")
+        require(all(isinstance(rows, list) and all(isinstance(row, dict) for row in rows)
+                    for rows in (supplied_groups, supplied_states, supplied_actions)),
+                "VOH specification requires group, state and action inventories")
+        try:
+            canonical_groups = sorted(
+                [{**g, "eligible_action_ids": sorted(g["eligible_action_ids"])} for g in supplied_groups],
+                key=lambda g: g["subgroup_id"],
             )
-            for aid in aids
-        }
-    current_common_values = {
-        aid: math.fsum(weights[gid] * current_group_values[gid][aid] for gid in weights)
-        for aid in common_actions
-    }
-    c0 = _best(current_common_values)
-    cf = math.fsum(weights[gid] * _best(current_group_values[gid]) for gid in weights)
+            require(canonical_groups == expected_groups
+                    and sorted(supplied_states, key=lambda st: st["state_id"]) == expected_states
+                    and sorted(a["action_id"] for a in supplied_actions)
+                        == sorted({a for aids in eligible.values() for a in aids}),
+                    "VOH specification differs from consumer inputs")
+        except (KeyError, TypeError) as exc:
+            raise ValueError("invalid VOH specification inventory") from exc
 
-    perfect_common_by_state: dict[str, dict[str, float]] = {}
-    perfect_group_values: dict[str, dict[str, float]] = {gid: {} for gid in weights}
-    for st in ordered_states:
-        sid = str(st["state_id"])
-        perfect_common_by_state[sid] = {
-            aid: math.fsum(weights[gid] * _val(st, gid, aid) for gid in weights)
+        input_sha = hashlib.sha256(json.dumps(
+            specification, ensure_ascii=False, sort_keys=True, separators=(",", ":"), allow_nan=False,
+        ).encode("utf-8")).hexdigest()
+        report = evaluator(specification)
+        require(isinstance(report, dict), "Voiage VOH report must be an object")
+        assurance = report["assurance"]
+        require(report["schema_version"] == "1.0.0"
+                and report["analysis_type"] == "heterogeneity_value_decomposition_result"
+                and report["analysis_id"] == specification["analysis_id"]
+                and report["objective"] == specification["objective"]
+                and report["method_maturity"] == "experimental"
+                and report["sample_information"] is None
+                and assurance["input_contract"] == specification
+                and assurance["input_sha256"] == input_sha
+                and assurance["estimator"] == "exact_enumeration"
+                and assurance["candidate_space_complete"] is True
+                and assurance["identity_verified"] is True
+                and assurance["states_evaluated"] == len(probs)
+                and assurance["subgroups_evaluated"] == len(weights)
+                and assurance["common_actions_evaluated"] == len(common_actions),
+                "Voiage VOH report does not match its finite specification")
+
+        def same(left, right):
+            return math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-10)
+
+        def number(row, key):
+            return _finite_number(row[key], f"provider {key}")
+
+        fvd, pi = report["four_value_decomposition"], report["perfect_information"]
+        c0, cf, p0, pf = (number(fvd, key) for key in ("c0", "cf", "p0", "pf"))
+        static_voh, dynamic_voh = (number(fvd, key) for key in ("static_value", "dynamic_value"))
+        evpi_common, evpi_stratified = (number(pi, key) for key in
+                                       ("population_common_evpi", "subgroup_policy_evpi"))
+        require(all(same(observed, _gain(new, old)) and observed >= -1e-10
+                    for observed, new, old in ((static_voh, cf, c0), (dynamic_voh, pf, p0),
+                                               (evpi_common, p0, c0), (evpi_stratified, pf, cf)))
+                and same(number(fvd, "identity_residual"), 0.0),
+                "Voiage VOH decomposition identity mismatch")
+        static_voh, dynamic_voh, evpi_common, evpi_stratified = (
+            max(0.0, value) for value in (static_voh, dynamic_voh, evpi_common, evpi_stratified)
+        )
+        common = report["policy_audit"]["current_population_common"]
+        common_values = {key: _finite_number(value, "provider common action value")
+                         for key, value in common["action_values"].items()}
+        selected_common = common["selected_action_id"]
+        require(set(common_values) == set(common_actions)
+                and selected_common == _selected(common_values) and same(c0, _best(common_values)),
+                "Voiage VOH common policy mismatch")
+        native_rows = {row["subgroup_id"]: row for row in report["subgroup_results"]}
+        require(len(native_rows) == len(report["subgroup_results"]) == len(groups)
+                and set(native_rows) == set(weights), "Voiage VOH subgroup inventory mismatch")
+        subgroup_rows = []
+        for g in groups:
+            gid = str(g["subgroup_id"])
+            row = native_rows[gid]
+            current, perfect, evpi = (number(row, key) for key in
+                                     ("current_value", "perfect_information_value", "evpi"))
+            action_values = {key: _finite_number(value, "provider subgroup action value")
+                             for key, value in row["current_action_values"].items()}
+            selected = row["selected_current_action_id"]
+            require(row["label"] == str(g.get("label", gid))
+                    and same(number(row, "weight"), weights[gid])
+                    and set(action_values) == set(eligible[gid])
+                    and selected == _selected(action_values)
+                    and same(current, _best(action_values))
+                    and same(evpi, _gain(perfect, current)) and evpi >= -1e-10,
+                    "Voiage VOH subgroup policy mismatch")
+            subgroup_rows.append({
+                "subgroup_id": gid, "label": str(g.get("label", gid)),
+                "geography_type": str(g.get("geography_type", "SA3")), "weight": weights[gid],
+                "selected_current_action_id": selected, "current_value": current,
+                "perfect_information_value": perfect, "evpi": max(0.0, evpi),
+                "care_governed_stratum": gid in care_flagged,
+            })
+        require(same(cf, math.fsum(row["weight"] * row["current_value"] for row in subgroup_rows))
+                and same(pf, math.fsum(row["weight"] * row["perfect_information_value"]
+                                      for row in subgroup_rows)),
+                "Voiage VOH subgroup decomposition mismatch")
+        execution = {"mode": "explicit_voiage_evaluator", "method_maturity": "experimental",
+                     "analysis_id": report["analysis_id"], "input_sha256": input_sha,
+                     "sample_information_qualified": False}
+    else:
+        current_group_values: dict[str, dict[str, float]] = {}
+        for gid, aids in eligible.items():
+            current_group_values[gid] = {
+                aid: math.fsum(
+                    probs[str(st["state_id"])] * _val(st, gid, aid) for st in ordered_states
+                )
+                for aid in aids
+            }
+        current_common_values = {
+            aid: math.fsum(weights[gid] * current_group_values[gid][aid] for gid in weights)
             for aid in common_actions
         }
-        for gid, aids in eligible.items():
-            perfect_group_values[gid][sid] = _best(
-                {aid: _val(st, gid, aid) for aid in aids}
-            )
+        c0 = _best(current_common_values)
+        cf = math.fsum(weights[gid] * _best(current_group_values[gid]) for gid in weights)
 
-    p0 = math.fsum(
-        probs[sid] * _best(vals) for sid, vals in perfect_common_by_state.items()
-    )
-    pf = math.fsum(
-        weights[gid] * math.fsum(probs[sid] * sval for sid, sval in svals.items())
-        for gid, svals in perfect_group_values.items()
-    )
-
-    static_voh = max(0.0, _gain(cf, c0))
-    dynamic_voh = max(0.0, _gain(pf, p0))
-    evpi_common = max(0.0, _gain(p0, c0))
-    evpi_stratified = max(0.0, _gain(pf, cf))
-
-    subgroup_rows: list[dict[str, Any]] = []
-    for g in groups:
-        gid = str(g["subgroup_id"])
-        curr_val = _best(current_group_values[gid])
-        perf_val = math.fsum(
-            probs[sid] * sval for sid, sval in perfect_group_values[gid].items()
-        )
-        subgroup_rows.append(
-            {
-                "subgroup_id": gid,
-                "label": str(g.get("label", gid)),
-                "geography_type": str(g.get("geography_type", "SA3")),
-                "weight": weights[gid],
-                "selected_current_action_id": _selected(current_group_values[gid]),
-                "current_value": curr_val,
-                "perfect_information_value": perf_val,
-                "evpi": max(0.0, _gain(perf_val, curr_val)),
-                "care_governed_stratum": gid in care_flagged,
+        perfect_common_by_state: dict[str, dict[str, float]] = {}
+        perfect_group_values: dict[str, dict[str, float]] = {gid: {} for gid in weights}
+        for st in ordered_states:
+            sid = str(st["state_id"])
+            perfect_common_by_state[sid] = {
+                aid: math.fsum(weights[gid] * _val(st, gid, aid) for gid in weights)
+                for aid in common_actions
             }
+            for gid, aids in eligible.items():
+                perfect_group_values[gid][sid] = _best(
+                    {aid: _val(st, gid, aid) for aid in aids}
+                )
+
+        p0 = math.fsum(
+            probs[sid] * _best(vals) for sid, vals in perfect_common_by_state.items()
         )
+        pf = math.fsum(
+            weights[gid] * math.fsum(probs[sid] * sval for sid, sval in svals.items())
+            for gid, svals in perfect_group_values.items()
+        )
+
+        static_voh = max(0.0, _gain(cf, c0))
+        dynamic_voh = max(0.0, _gain(pf, p0))
+        evpi_common = max(0.0, _gain(p0, c0))
+        evpi_stratified = max(0.0, _gain(pf, cf))
+
+        subgroup_rows: list[dict[str, Any]] = []
+        for g in groups:
+            gid = str(g["subgroup_id"])
+            curr_val = _best(current_group_values[gid])
+            perf_val = math.fsum(
+                probs[sid] * sval for sid, sval in perfect_group_values[gid].items()
+            )
+            subgroup_rows.append(
+                {
+                    "subgroup_id": gid,
+                    "label": str(g.get("label", gid)),
+                    "geography_type": str(g.get("geography_type", "SA3")),
+                    "weight": weights[gid],
+                    "selected_current_action_id": _selected(current_group_values[gid]),
+                    "current_value": curr_val,
+                    "perfect_information_value": perf_val,
+                    "evpi": max(0.0, _gain(perf_val, curr_val)),
+                    "care_governed_stratum": gid in care_flagged,
+                }
+            )
+        selected_common = _selected(current_common_values)
 
     receipt_id = (
         care_governance_receipt.get("receipt_id")
@@ -996,7 +1124,8 @@ def compute_value_of_heterogeneity(
         "analysis_type": "value_of_heterogeneity_decomposition",
         "direction": direction,
         "common_action_ids": common_actions,
-        "selected_population_common_action": _selected(current_common_values),
+        "selected_population_common_action": selected_common,
+        **({"voiage_execution": execution} if execution is not None else {}),
         "values": {
             "C0": c0,
             "Cf": cf,
@@ -1625,6 +1754,8 @@ def run_decision_analytics_bundle(
     *,
     parquet_dir: Path | None = None,
     dcea_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    voh_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+    voh_specification: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Execute the full TRACK-17-PR-2 Blocker-Bounty, VOP, VOH, and DCEA bundle."""
     bounty = compute_blocker_bounty(
@@ -1649,6 +1780,7 @@ def run_decision_analytics_bundle(
         subgroups=scenario["voh_subgroups"],
         states=scenario["voh_states"],
         care_governance_receipt=scenario.get("care_governance_receipt"),
+        evaluator=voh_evaluator, specification=voh_specification,
     )
     dcea = compute_dcea_atkinson_kolm(
         strata=scenario["dcea_strata"],
