@@ -81,24 +81,28 @@ be removed** before Stage A confirmation is recorded and verified.
 ### Should Have
 - Consolidate upstream spatial microsimulation in `Syspop` (`syspop-core`) consuming `populate.cohort.v1`, eliminating duplicated Python/R/mirror IPF logic.
 - Propagate `draw_id` cohort uncertainty from `populate` into `voiage` DCEA/EVPPI/EVSI.
+- Carry `"medallion_layer": "bronze" | "silver" | "gold"` on all sibling JSON manifests (keeping `src/medallion.rs` strictly 3-tier; Platinum remains conceptual).
 
 ### Won't Have
 - No standalone `mchs` dependency (all costing targets `dapane`).
 - No fourth storage tier in `src/medallion.rs` or unverified removal of `frontier/*.py`.
+- No vector/LLM GraphRAG indexing inside core crates (`populate-core`, `syspop-core`, `kairos`) and zero indexing of unit-record agents, suppressed `ILOC`/`IARE` cells, or `public_promotion_hold == true` artifacts.
 
-## Rust-Centred Ecosystem Architecture
+## Rust-Centred Ecosystem Architecture (3-Tier Medallion)
 
 ```mermaid
 flowchart TD
-    M["ABS / StatsNZ / SEIFA Marginals"] --> P["populate (cohort_v1)"]
-    P --> S["Syspop (agent_population_v1 + activity_diary_v1)"]
-    P --> I["innovate (diffusion_v1)"]
-    P --> D["dapane (0.2 / intervals)"]
-    P --> V["voiage (DCEA / EVPPI / EVSI)"]
-    P --> G["paignia (UOGTO JSON-LD)"]
-    P --> R["mars (model_spec v1.0)"]
-    S --> K["kairos (event_log_v2)"]
-    A["align (provenance)"] --> DE["digitalequity (AU, CARE ILOC/IARE, TRACK-11)"]
+    M["Bronze: ABS / StatsNZ / SEIFA / RRL / BoM"] --> P["Silver: populate (cohort_v1)"]
+    P --> S["Silver: Syspop (agent_population_v1 + activity_diary_v1)"]
+    P --> I["Gold: innovate (diffusion_v1)"]
+    P --> D["Gold: dapane (0.2 / intervals)"]
+    P --> V["Gold: voiage (DCEA / EVPPI / EVSI)"]
+    P --> G["Gold: paignia (UOGTO JSON-LD)"]
+    P --> R["Gold: mars (model_spec v1.0)"]
+    S --> K["Gold: kairos (event_log_v2)"]
+    S --> GP["Silver/Gold: graph_projection_v1 (nodes/edges Parquet)"]
+    A["Silver: align (provenance)"] --> DE["Conceptual Platinum: digitalequity (AU, CARE ILOC/IARE, TRACK-11)"]
+    GP -->|"only cleared aggregates, hold=false"| GR["Read-Only Hybrid GraphRAG"]
     I --> DE
     D --> DE
     V --> DE
@@ -106,6 +110,14 @@ flowchart TD
     R --> DE
     K --> DE
 ```
+
+## Frontier & Beyond-Frontier Horizon (Reuse-First)
+- **IPU household-person synthesis** (`populate` → `Syspop`).
+- **Credal interval-marginal ensembles** (`populate` `draw_id` → `paignia` → `voiage`).
+- **Disclosure-controlled synthesis (`DP-IPF` / RR3)** via `privacy_budget` (`epsilon`, `delta`, `mechanism`).
+- **Zero-copy Arrow C Data Interface** (`kairo-ecs-arrow-ffi`, `Polars`, `DuckDB-Wasm`, `PMTiles`).
+- **Longitudinal lifecourse & disaster displacement** (`Syspop` `activity_diary_v1` → `kairos` → `innovate`).
+- **Formal bounded verification** (`proptest` + optional `Kani` on small Rust kernels).
 
 ### TRACK-20-PR-4 — Shared Epistemic Publication & Governance Crate Extraction
 - **Stage A:** Extract reusable VSUP bivariate choropleth rendering,
