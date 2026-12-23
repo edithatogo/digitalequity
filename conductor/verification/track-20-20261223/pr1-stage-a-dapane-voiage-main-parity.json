@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-1",
+  "title": "Stage A live parity: merged main dapane and voiage",
+  "generated_date": "2026-12-24",
+  "timezone": "Australia/Brisbane",
+  "status": "stage_a_passed",
+  "stage": "stage_a_complete_parity_verified",
+  "stage_a_complete": true,
+  "parity_verified": true,
+  "upstream_prs_merged": true,
+  "stage_b_mirror_retirement_started": false,
+  "local_mirrors_removed": [],
+  "upstream_status": {
+    "dapane": {
+      "repository": "edithatogo/dapane",
+      "branch": "main",
+      "merged_pull_request": "https://github.com/edithatogo/dapane/pull/199",
+      "merged_commit": "2c3d1474c371f895c8417e55c2b25b2f754fdf83",
+      "build_fix_pull_request": "https://github.com/edithatogo/dapane/pull/202",
+      "verified_commit": "40ba35fb84ba4074d783e7b23a83f85d3536617a",
+      "capability": "dapane.evaluate_discount exact rational discounting"
+    },
+    "voiage": {
+      "repository": "edithatogo/voiage",
+      "branch": "main",
+      "merged_pull_request": "https://github.com/edithatogo/voiage/pull/1465",
+      "merged_commit": "6a785b8facc79b81cd4ba2edfad0624f15703e95",
+      "tested_commit": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d",
+      "capability": "dcea_atkinson_kolm and cross-fitted blocker_bounty_evppi in voiage.methods"
+    }
+  },
+  "runtime": {
+    "python": "3.15.3",
+    "digitalequity_commit": "611676922812b9f5286e46ff45c8b6fcb4eeda9c",
+    "dapane_wheel": "dapane-0.1.0 (maturin release build from fix/pin-num-bigint-0.4)"
+  },
+  "results": {
+    "status": "passed",
+    "dapane_evaluate_discount": {
+      "pbac_5pct_start": {
+        "upstream": "300.000000",
+        "local": "300.000000",
+        "abs_error": 0.0
+      },
+      "qld_7pct_end": {
+        "upstream": "200.000000",
+        "local": "200.000000",
+        "abs_error": 0.0
+      },
+      "au_decimal_4y": {
+        "upstream": "10480.989382",
+        "local": "10480.989382",
+        "abs_error": 0.0
+      }
+    },
+    "voiage_dcea_atkinson_kolm": {
+      "atkinson_epsilon_1_5": {
+        "upstream_delta_atkinson_edeh": 2.024550903119298,
+        "local_delta_atkinson_edeh": 2.024551,
+        "abs_error_at_6dp": 0.0,
+        "quadrant_match": true,
+        "quadrant": "win_win"
+      },
+      "kolm_alpha_0_1": {
+        "upstream_delta_kolm_edeh": 2.255530619734671,
+        "local_delta_kolm_edeh": 2.255531,
+        "abs_error_at_6dp": 0.0,
+        "quadrant_match": true,
+        "quadrant": "win_win"
+      }
+    },
+    "voiage_blocker_bounty_evppi": {
+      "upstream_evpi_population": 777.7360073247348,
+      "local_evpi_population": 777.74,
+      "abs_error_at_2dp_aud": 0.0,
+      "upstream_annuity_factor": 4.329476670630819,
+      "local_annuity_factor": 4.32947667,
+      "annuity_abs_error": 6.308189526293972e-10,
+      "top_blocker_gate_id": "G1",
+      "top_blocker_gate_match": true
+    }
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "emails_sent": 0,
+    "retirement_policy": "two_stage_upstream_confirmed_only",
+    "standalone_mchs_dependency": null
+  }
+}
