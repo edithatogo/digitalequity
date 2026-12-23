@@ -206,7 +206,7 @@ def run_percolation_robust_voi_pipeline() -> dict[str, Any]:
     ]
     edges = [
         ("substation_a", "tower_1", "power"),
-        ("battery_1", "tower_1", "mnhp_battery"),
+        ("battery_1", "tower_1", "power"),
         ("tower_1", "clinic_1", "backhaul"),
     ]
     perc = nk_percolation(nodes, edges, failed_nodes=("substation_a",), k_max=2)
