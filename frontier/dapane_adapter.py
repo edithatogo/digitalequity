@@ -25,7 +25,7 @@ from fractions import Fraction
 from typing import Any
 
 SCHEMA_VERSION = "0.1"
-DAPANE_PINNED_REVISION = "f1cc639b08679ebc7e35d81cf86df2cf7562295f"
+DAPANE_PINNED_REVISION = "40ba35fb84ba4074d783e7b23a83f85d3536617a"
 DAPANE_MCHS_PROFILE = "dapane-mchs-atlas/0.1"
 DAPANE_INTERVAL_PROFILE = "dapane-interval/0.1"
 
