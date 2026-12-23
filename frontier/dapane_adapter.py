@@ -18,10 +18,12 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 from collections.abc import Callable
 from datetime import date
 from decimal import ROUND_HALF_EVEN, Decimal
 from fractions import Fraction
+from pathlib import Path
 from typing import Any
 
 SCHEMA_VERSION = "0.1"
@@ -843,6 +845,99 @@ def evaluate_nwau_funding_view(
     }
 
 
+def _native_discount_report(
+    annual_amounts: list[str | Decimal],
+    *,
+    real_rate: str | Decimal,
+    timing: str,
+    scale: int,
+    provider_root: Path,
+    provider_binary_sha256: str,
+) -> dict[str, Any]:
+    """Consume an explicitly provisioned, digest-bound native Dapane build.
+
+    The caller supplies the digest of the qualified build. No implicit PATH
+    lookup, installation, network access, or fallback to local arithmetic.
+    """
+    root = provider_root.resolve()
+    binary = root / "target/debug/dapane"
+    require(
+        SHA256_RE.fullmatch(provider_binary_sha256) is not None,
+        "expected qualified Dapane binary SHA-256",
+    )
+    revision = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"],
+        capture_output=True, text=True, timeout=20, check=False,
+    )
+    require(
+        revision.returncode == 0 and revision.stdout.strip() == DAPANE_PINNED_REVISION,
+        "Dapane checkout does not match pinned revision",
+    )
+    require(
+        binary.is_file() and hashlib.sha256(binary.read_bytes()).hexdigest() == provider_binary_sha256,
+        "Dapane binary does not match qualified digest",
+    )
+    request = {
+        "schema_version": SCHEMA_VERSION, "basis": "real",
+        "real_rate": _normalize_exact_json_value(real_rate),
+        "timing": timing, "scale": scale,
+        "annual_amounts": [_normalize_exact_json_value(value) for value in annual_amounts],
+    }
+    execution = subprocess.run(
+        [str(binary), "evaluate-discount", "-"],
+        input=json.dumps(request, allow_nan=False).encode("utf-8"),
+        capture_output=True, timeout=20, check=False,
+    )
+    require(execution.returncode == 0, "native Dapane refused discount request")
+    native = parse_strict_json(execution.stdout)
+    rate = parse_exact_fraction(real_rate)
+    require(
+        native["schema_version"] == SCHEMA_VERSION
+        and native["method_version"] == "dapane-discount-v0.1.0"
+        and native["basis"] == "real"
+        and native["timing"] == timing
+        and native["scale"] == scale
+        and parse_exact_fraction(native["real_rate"]) == rate
+        and native["horizon_years"] == len(annual_amounts)
+        and len(native["periods"]) == len(annual_amounts),
+        "native Dapane discount report context mismatch",
+    )
+    periods = []
+    total = parse_exact_fraction(native["present_value_exact"])
+    observed_total = Fraction(0)
+    for idx, (amount, row) in enumerate(zip(annual_amounts, native["periods"], strict=True)):
+        undiscounted = parse_exact_fraction(row["undiscounted_exact"])
+        pv = parse_exact_fraction(row["present_value_exact"])
+        require(
+            row["year_index"] == idx
+            and row["exponent"] == idx + (timing == "end_of_year")
+            and undiscounted == parse_exact_fraction(amount)
+            and row["present_value_rounded"] == round_fraction_half_even(pv, scale),
+            "native Dapane period report mismatch",
+        )
+        observed_total += pv
+        periods.append({
+            "year_index": row["year_index"], "exponent": row["exponent"],
+            "undiscounted_exact": format_exact_fraction(undiscounted),
+            "present_value_exact": format_exact_fraction(pv),
+            "present_value_rounded": row["present_value_rounded"],
+        })
+    require(
+        observed_total == total
+        and native["present_value_rounded"] == round_fraction_half_even(total, scale),
+        "native Dapane discount total mismatch",
+    )
+    return {
+        "basis": "real", "real_rate": format_exact_fraction(rate), "timing": timing,
+        "horizon_years": len(annual_amounts),
+        "present_value_exact": format_exact_fraction(total),
+        "present_value_rational": {
+            "numerator": str(total.numerator), "denominator": str(total.denominator),
+        },
+        "present_value_rounded": native["present_value_rounded"], "periods": periods,
+    }
+
+
 def discount_cash_flows(
     annual_amounts: list[str | Decimal],
     *,
@@ -850,8 +945,10 @@ def discount_cash_flows(
     basis: str = "real",
     timing: str = "start_of_year",
     scale: int = 2,
+    provider_root: Path | None = None,
+    provider_binary_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Compute exact-decimal present value under PBAC/QLD PAF real discount rates."""
+    """Discount real cash flows via an explicit native provider or the retained reference."""
     require(
         basis == "real", "real discount rate cannot be applied to nominal cash flows"
     )
@@ -862,6 +959,14 @@ def discount_cash_flows(
     )
     rate = parse_exact_fraction(real_rate, allow_zero=True)
     require(rate <= Fraction(1, 2), "real discount rate exceeds plausible 50% bound")
+    if provider_root is not None or provider_binary_sha256 is not None:
+        if provider_root is None or provider_binary_sha256 is None:
+            raise ValueError("native discounting requires checkout and qualified binary digest")
+        require(type(scale) is int and 0 <= scale <= 8, "rounding scale must be integer in 0..8")
+        return _native_discount_report(
+            annual_amounts, real_rate=real_rate, timing=timing, scale=scale,
+            provider_root=provider_root, provider_binary_sha256=provider_binary_sha256,
+        )
 
     pv_exact = Fraction(0)
     per_period: list[dict[str, Any]] = []
