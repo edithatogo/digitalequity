@@ -1,0 +1,24 @@
+# TRACK-26 — Plan
+
+Status: **new**. Prerequisites are accepted bounded receipts, not whole-track completion. Do not mark completed on specification alone.
+
+## Slice 1 — `TRACK-26-PR-1`: Minimal temporal graph contracts and projection
+
+Prerequisites: `TRACK-15-PR-6`.
+
+- [ ] Reuse existing catalogue/contracts; version typed node/edge tables and source identities; test endpoint integrity, time, native geography, missingness, source-vs-derived distinction and deterministic replay on inert fixtures.
+- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+
+## Slice 2 — `TRACK-26-PR-2`: Bounded graph research demonstration
+
+Prerequisites: `TRACK-26-PR-1`.
+
+- [ ] Use accepted study-specific real source receipts where available or explicitly synthetic scenarios. Compare one multi-hop/redundancy task against relational baseline; hand off to TRACK-23-PR-3 without duplicating estimators; record coverage and scientific limits.
+- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+
+## Slice 3 — `TRACK-26-PR-3`: Conditional hybrid retrieval benchmark and decision
+
+Prerequisites: `TRACK-26-PR-2`.
+
+- [ ] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
+- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
