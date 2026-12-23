@@ -57,15 +57,55 @@ be removed** before Stage A confirmation is recorded and verified.
   duplicated mirror logic in `frontier/uomo_paradox_diffusion.py` and
   `frontier/paignia_credal_cofunding.py`.
 
-### TRACK-20-PR-3 — `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
+### TRACK-20-PR-3 — `kairos`, `populate`, `Syspop`, `mars` & `moderndid` Upstream Cutover
+- **Layered contract boundary:**
+  - `populate` (`populate.cohort.v1`) owns domain-agnostic statistical weighting (multi-D IPF, TRS integerization, `ChaCha8Rng` sampling, PSA `draw_id` replicates).
+  - `Syspop` (`syspop.agent_population.v1`, `syspop.activity_diary.v1`) consumes `cohort_v1` to assign `household`, `school`, `work`, `commute`, `shared_space`, `address`, and `diary` layers.
+  - `kairos` (`kairo_ecs.event_log.v2`) consumes `Syspop` populations at `t = 0` for deterministic DES/ABM execution.
 - **Stage A:** Land generic hazard-cascade DES/ABM and Arrow streaming sinks
-  (`dapane`/`voiage`) in `kairos`, ABS DataPack IPF synthesis in `populate`,
-  MARS JSON model-spec export in `mars-earth`, and HonestDiD/Manski MTR+MTS
-  bounds in `moderndid` (or shared econometrics crate). Pin upstream SHAs and
-  record passing parity receipts.
+  (`dapane`/`voiage`) in `kairos`, contract-first `populate.cohort.v1` in
+  `populate`, `syspop-core` contracts in `Syspop`, MARS JSON model-spec export
+  in `mars-earth`, and HonestDiD/Manski MTR+MTS bounds in `moderndid` (or shared
+  econometrics crate). Pin upstream SHAs and record passing parity receipts.
 - **Stage B (gated on Stage A):** Consume upstream directly and retire
   duplicated mirror logic in `frontier/kairos_populate_fnq_twin.py` and
   `frontier/quasi_experimental_frontier.py`.
+
+## MoSCoW Ecosystem Contract Requirements
+
+### Must Have
+- Exchange all cross-repo payloads as versioned JSON Schema 2020-12 manifests plus Arrow IPC / Parquet (zero internal sibling crate imports for domain coupling).
+- Keep `ILOC`/`IARE` CARE governance and `TRACK-11` empirical holds inside `digitalequity` while upstream crates expose generic `public_promotion_hold` flags.
+- Preserve the hard two-stage invariant: no `frontier/*.py` capability is retired before Stage A parity receipts pass.
+
+### Should Have
+- Consolidate upstream spatial microsimulation in `Syspop` (`syspop-core`) consuming `populate.cohort.v1`, eliminating duplicated Python/R/mirror IPF logic.
+- Propagate `draw_id` cohort uncertainty from `populate` into `voiage` DCEA/EVPPI/EVSI.
+
+### Won't Have
+- No standalone `mchs` dependency (all costing targets `dapane`).
+- No fourth storage tier in `src/medallion.rs` or unverified removal of `frontier/*.py`.
+
+## Rust-Centred Ecosystem Architecture
+
+```mermaid
+flowchart TD
+    M["ABS / StatsNZ / SEIFA Marginals"] --> P["populate (cohort_v1)"]
+    P --> S["Syspop (agent_population_v1 + activity_diary_v1)"]
+    P --> I["innovate (diffusion_v1)"]
+    P --> D["dapane (0.2 / intervals)"]
+    P --> V["voiage (DCEA / EVPPI / EVSI)"]
+    P --> G["paignia (UOGTO JSON-LD)"]
+    P --> R["mars (model_spec v1.0)"]
+    S --> K["kairos (event_log_v2)"]
+    A["align (provenance)"] --> DE["digitalequity (AU, CARE ILOC/IARE, TRACK-11)"]
+    I --> DE
+    D --> DE
+    V --> DE
+    G --> DE
+    R --> DE
+    K --> DE
+```
 
 ### TRACK-20-PR-4 — Shared Epistemic Publication & Governance Crate Extraction
 - **Stage A:** Extract reusable VSUP bivariate choropleth rendering,
