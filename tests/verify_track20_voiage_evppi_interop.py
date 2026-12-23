@@ -7,6 +7,7 @@ used. Provider Python stays isolated from the qualified consumer interpreter.
 import argparse
 import hashlib
 from importlib.metadata import version
+from importlib.util import module_from_spec, spec_from_file_location
 from itertools import product
 import json
 import math
@@ -20,6 +21,8 @@ ROOT = Path(__file__).resolve().parents[1]
 PIN = "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
 METHOD = "cross_fitted_polynomial_ridge_evppi_with_capture_fraction_heuristic"
 TOL = 1e-10
+REFERENCE_REVISION = "eb5adcbeed141debb682376a0ae30cb9cbea5e3c"
+REFERENCE_SHA256 = "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39"
 
 
 def digest(path):
@@ -32,7 +35,7 @@ def revision(path):
     ).strip()
 
 
-def provider():
+def provider(voh=False):
     if sys.version_info[:3] != (3, 15, 2):
         raise ValueError("wrong provider Python")
     from voiage.methods import blocker_bounty_evppi
@@ -40,6 +43,10 @@ def provider():
 
     assert Path(voiage.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     request = json.load(sys.stdin)
+    if voh:
+        from voiage.methods.heterogeneity_value import heterogeneity_value_decomposition
+        print(json.dumps(heterogeneity_value_decomposition(request).to_contract_dict(), allow_nan=False))
+        return
     runtime = {"python": ".".join(map(str, sys.version_info[:3])),
                "version": version("voiage"), "numpy": version("numpy"),
                "pyarrow": version("pyarrow")}
@@ -130,9 +137,20 @@ def finite_case(root, interaction):
             "provider_runtime": {k: v for k, v in response.items() if k != "result"}}
 
 
-def compare_au(root):
-    sys.path.insert(0, str(ROOT))
-    from frontier import voiage_decision_analytics as local
+def load_reference(root):
+    if revision(root) != REFERENCE_REVISION:
+        raise ValueError("wrong historical comparator checkout")
+    path = root / "frontier/voiage_decision_analytics.py"
+    if digest(path) != REFERENCE_SHA256:
+        raise ValueError("historical comparator bytes differ")
+    spec = spec_from_file_location("track20_historical_voiage_reference", path)
+    assert spec is not None and spec.loader is not None
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def compare_au(root, local):
 
     scenario = local.build_default_au_scenario(n_samples=200, seed=42)
     args = {"nb_matrix": scenario["nb_2d"], "strategy_names": scenario["strategy_names"],
@@ -164,12 +182,9 @@ def compare_au(root):
             "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()}
 
 
-def finite_sample_benchmark(root):
+def finite_sample_benchmark(root, local):
     """Descriptive predeclared paired benchmark; no new acceptance tolerance."""
-    sys.path.insert(0, str(ROOT))
-    from frontier import voiage_decision_analytics as local
-
-    reference_sha = digest(ROOT / "frontier/voiage_decision_analytics.py")
+    reference_sha = digest(Path(local.__file__))
     if reference_sha != "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39":
         raise ValueError("historical in-sample comparator changed; version the comparison")
     cases = {
@@ -296,19 +311,78 @@ def finite_sample_benchmark(root):
                             "No threshold chosen after results; separate method acceptance required"]}
 
 
+def verify_voh(root, reference):
+    fixture = root / "specs/frontier/heterogeneity-value/v1/fixtures/normative/input.json"
+    base = json.loads(fixture.read_text())
+    original = {"C0": 8, "Cf": 9, "P0": 9, "Pf": 9.5,
+                "static_voh": 1, "dynamic_voh": 0.5,
+                "evpi_common": 1, "evpi_stratified": 0.5}
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as current
+    results = []
+    for direction in ("maximize", "minimize"):
+        spec = json.loads(json.dumps(base))
+        spec["objective"]["direction"] = direction
+        spec["sample_information"] = None
+        if direction == "minimize":
+            for state in spec["states"]:
+                for values in state["subgroup_action_values"].values():
+                    for action in values:
+                        values[action] = -values[action]
+        run = subprocess.run(
+            [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()),
+             "--voh-provider"], input=json.dumps(spec), text=True, capture_output=True,
+            timeout=90, check=False)
+        if run.returncode:
+            raise RuntimeError(run.stderr)
+        native = json.loads(run.stdout)
+        f = native["four_value_decomposition"]
+        p = native["perfect_information"]
+        observed = {"C0": f["c0"], "Cf": f["cf"], "P0": f["p0"], "Pf": f["pf"],
+                    "static_voh": f["static_value"], "dynamic_voh": f["dynamic_value"],
+                    "evpi_common": p["population_common_evpi"],
+                    "evpi_stratified": p["subgroup_policy_evpi"]}
+        args = {"subgroups": spec["subgroups"], "states": spec["states"],
+                "direction": direction}
+        for mirror in (current, reference):
+            out = mirror.compute_value_of_heterogeneity(**args)
+            for key, expected in original.items():
+                target = -expected if direction == "minimize" and key in ("C0", "Cf", "P0", "Pf") else expected
+                assert math.isclose(observed[key], target, abs_tol=TOL, rel_tol=0)
+                assert math.isclose(out["values"][key], target, abs_tol=TOL, rel_tol=0)
+        assert native["method_maturity"] == "experimental"
+        assert f["identity_residual"] == 0 and native["sample_information"] is None
+        assert native["assurance"]["identity_verified"]
+        results.append({"direction": direction, "values": observed,
+                        "identity_residual": f["identity_residual"]})
+    # Governance belongs to the consumer, not the generic upstream estimator.
+    groups = json.loads(json.dumps(base["subgroups"]))
+    groups[0]["geography_type"] = "ILOC"
+    hold = current.compute_value_of_heterogeneity(subgroups=groups, states=base["states"])
+    assert hold["care_safeguards"]["public_promotion_hold"]
+    assert hold["track_11_economic_status"] == "not_estimable"
+    return {"scope": "synthetic_finite_four_value_parity",
+            "fixture_sha256": digest(fixture), "cases": results,
+            "care_hold_preserved": True, "sample_information_qualified": False,
+            "method_maturity": "experimental", "scientific_admission": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
+    parser.add_argument("--voh-provider", action="store_true")
+    parser.add_argument("--reference-root", type=Path)
     parser.add_argument("--provider-root", type=Path)
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if os.environ.get("GITHUB_ACTIONS") != "true":
         raise ValueError("hosted qualification only")
-    if args.provider:
-        provider()
+    if args.provider or args.voh_provider:
+        provider(voh=args.voh_provider)
         return
     assert sys.version_info[:3] == (3, 15, 1)
-    assert args.provider_root is not None and args.output is not None
+    assert args.provider_root is not None and args.output is not None and args.reference_root is not None
+    reference = load_reference(args.reference_root.resolve())
     root = args.provider_root.resolve()
     assert revision(root) == PIN
     result = {"scope": "synthetic_cross_fitted_evppi_method_qualification",
@@ -320,8 +394,11 @@ def main():
               "test_sha256": digest(Path(__file__)),
               "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "finite_oracles": [finite_case(root, False), finite_case(root, True)],
-              "paired_scenario": compare_au(root),
-              "finite_sample_benchmark": finite_sample_benchmark(root),
+              "historical_comparator_revision": REFERENCE_REVISION,
+              "historical_comparator_sha256": REFERENCE_SHA256,
+              "paired_scenario": compare_au(root, reference),
+              "finite_sample_benchmark": finite_sample_benchmark(root, reference),
+              "finite_voh": verify_voh(root, reference),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
     with args.output.open("x", encoding="utf-8") as handle:

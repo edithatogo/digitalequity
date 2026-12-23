@@ -92,6 +92,26 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
             bounty["evpi_population_aud"], bounty_7["evpi_population_aud"]
         )
 
+    def test_blocker_bounty_rejects_insufficient_cross_fit_samples(self) -> None:
+        with self.assertRaises(ValueError):
+            vda.compute_blocker_bounty(
+                nb_matrix=[[0.0, 1.0]] * 8,
+                strategy_names=["s0", "s1"],
+                parameter_samples={"p1": [float(i) for i in range(8)]},
+                gate_definitions=[
+                    {
+                        "gate_id": "G1",
+                        "track_id": "T1",
+                        "parameters": ["p1"],
+                        "study_cost_aud": 10.0,
+                        "sample_variance_reduction": 0.5,
+                    }
+                ],
+                population=100.0,
+                time_horizon_years=5.0,
+                discount_rate=0.05,
+            )
+
     def test_value_of_perspective_regret_and_tie_policies(self) -> None:
         # Exact 2-sample, 2-strategy, 2-perspective fixture matching voiage docstring example
         values = [

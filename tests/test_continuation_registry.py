@@ -1086,23 +1086,40 @@ class PublicReceiptTests(unittest.TestCase):
         for name, digest in latest["current_source_sha256"].items():
             read_historical_source(BASE.parent, name, digest,
                                    revision="eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
-        benchmark_path = BASE / "verification/maintenance-repair-20261220/track20-evppi-finite-sample-forward-20261224.json"
-        self.assertTrue(benchmark_path.is_file() and not benchmark_path.is_symlink())
-        benchmark = json.loads(benchmark_path.read_bytes())
-        self.assertEqual(benchmark["schema_version"], 1)
-        self.assertEqual(benchmark["work_package"], "TRACK-15-PR-5")
-        self.assertEqual(benchmark["receiving_base"], "eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
-        self.assertEqual(set(benchmark["previous_receipt_sha256"]), {
-            "conductor/verification/maintenance-repair-20261220/track20-provider-runtime-forward-20261224.json",
-        })
-        self.check_current_files(BASE.parent, benchmark["previous_receipt_sha256"])
-        self.assertEqual(set(benchmark["current_source_sha256"]),
-                         set(latest["current_source_sha256"]) | {"frontier/voiage_decision_analytics.py"})
-        self.check_current_files(BASE.parent, benchmark["current_source_sha256"])
-        self.assertFalse(benchmark["independent_review_completed"])
-        self.assertFalse(benchmark["scientific_acceptance"] or benchmark["authorises_release"])
         self.assertFalse(latest["independent_review_completed"])
         self.assertFalse(latest["scientific_acceptance"] or latest["authorises_release"])
+        current_pin_path = BASE / "verification/maintenance-repair-20261220/track20-dapane-3151-pin-forward-20261224.json"
+        self.assertTrue(current_pin_path.is_file() and not current_pin_path.is_symlink())
+        current_pin = json.loads(current_pin_path.read_bytes())
+        self.assertEqual(current_pin["schema_version"], 1)
+        self.assertEqual(current_pin["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(current_pin["receiving_base"], "eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
+        self.assertEqual(set(current_pin["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-provider-runtime-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, current_pin["previous_receipt_sha256"])
+        self.assertEqual(set(current_pin["current_source_sha256"]),
+                         set(latest["current_source_sha256"]))
+        for name, digest in current_pin["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="dab157eeb256488a95e3ae2be9345fa2dd4803ec")
+        forward_path = BASE / "verification/maintenance-repair-20261220/track20-capability-parity-forward-20261224.json"
+        self.assertTrue(forward_path.is_file() and not forward_path.is_symlink())
+        forward = json.loads(forward_path.read_bytes())
+        self.assertEqual(forward["schema_version"], 1)
+        self.assertEqual(forward["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(forward["receiving_base"], "dab157eeb256488a95e3ae2be9345fa2dd4803ec")
+        self.assertEqual(set(forward["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-dapane-3151-pin-forward-20261224.json",
+            "conductor/verification/maintenance-repair-20261220/track20-evppi-finite-sample-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, forward["previous_receipt_sha256"])
+        self.assertEqual(set(forward["current_source_sha256"]), set(current_pin["current_source_sha256"]))
+        self.check_current_files(BASE.parent, forward["current_source_sha256"])
+        self.assertFalse(forward["independent_review_completed"])
+        self.assertFalse(forward["scientific_acceptance"] or forward["authorises_release"])
+        self.assertFalse(current_pin["independent_review_completed"])
+        self.assertFalse(current_pin["scientific_acceptance"] or current_pin["authorises_release"])
         self.assertFalse(edition["independent_review_completed"])
         self.assertFalse(edition["scientific_acceptance"] or edition["authorises_release"])
 
