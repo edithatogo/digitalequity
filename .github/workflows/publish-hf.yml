@@ -5,9 +5,19 @@ on:
     paths:
       - '.github/workflows/publish-hf.yml'
       - 'conductor/protocols/hf-raw-archive-intake-20261223.json'
+      - 'conductor/protocols/continuation-20261218-source-lock.json'
+      - 'tools/source_readiness.py'
+      - 'tests/test_source_readiness.py'
       - 'tools/mobile_audit.py'
       - 'tests/test_mobile_audit.py'
   workflow_dispatch:
+    inputs:
+      source:
+        description: Select one previously locked source for read-only preflight
+        required: true
+        type: choice
+        default: abs-seifa
+        options: [abs-seifa, mobile-september]
 
 permissions:
   contents: read
@@ -37,6 +47,7 @@ jobs:
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
       - name: Initialise the bounded receipt
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'mobile-september'
         shell: bash
         run: |
           set -euo pipefail
@@ -54,8 +65,10 @@ jobs:
               publication_authorised:false,analytical_admission:false,hub_bytes_uploaded:0}' \
             > "$RUNNER_TEMP/hf-source-preflight/receipt.json"
       - name: Exercise the existing offline source checker
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'mobile-september'
         run: python -B -m unittest discover -s tests -p 'test_mobile_audit.py'
       - name: Verify public Hub rights receipt and recover exact source
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'mobile-september'
         shell: bash
         run: |
           set -euo pipefail
@@ -136,6 +149,108 @@ jobs:
           mv "$work/structure.json" "$RUNNER_TEMP/hf-source-preflight/structure.json"
           record_status exact_source_recovered_publication_held
           echo 'Exact source recovered; publication and analytical admission remain held.'
+      - name: Qualify the exact ABS SEIFA workbook and terms
+        if: github.event_name == 'pull_request' || (github.event_name == 'workflow_dispatch' && inputs.source == 'abs-seifa')
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          evidence="$RUNNER_TEMP/hf-source-preflight"
+          mkdir -p "$evidence"
+          work="$(mktemp -d "$RUNNER_TEMP/hf-source-input.XXXXXX")"
+          trap 'rm -rf -- "$work"' EXIT
+          mkdir -p "$work/seifa"
+          receipt="$evidence/receipt.json"
+          packet=conductor/protocols/hf-raw-archive-intake-20261223.json
+          lock=conductor/protocols/continuation-20261218-source-lock.json
+          source_url='https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx'
+          terms_url='https://www.abs.gov.au/website-privacy-copyright-and-disclaimer'
+          digest='c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6'
+          terms_digest='c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575'
+          jq -n --arg revision "$(git rev-parse HEAD)" --arg run "$GITHUB_RUN_ID" \
+            --arg attempt "$GITHUB_RUN_ATTEMPT" --arg event "$GITHUB_EVENT_NAME" \
+            --arg hash "$digest" --arg terms "$terms_digest" \
+            '{schema_version:"1.0.0",status:"started",git_revision:$revision,
+              run_id:$run,run_attempt:$attempt,event:$event,
+              source_id:"ABS_SEIFA_SA3_2021",
+              destination:"edithatogo/digitalequity-public-data",
+              expected_bytes:399498,expected_sha256:$hash,
+              expected_terms_bytes:98540,expected_terms_sha256:$terms,
+              source_exact:false,terms_exact:false,
+              raw_file_rights_review_required:true,publication_authorised:false,
+              analytical_admission:false,hub_bytes_uploaded:0}' > "$receipt"
+          record() {
+            jq "$@" "$receipt" > "$work/receipt.tmp"
+            mv "$work/receipt.tmp" "$receipt"
+          }
+          download() {
+            curl --http1.1 --proto '=https' --proto-redir '=https' --location --max-redirs 3 \
+              --fail --silent --show-error --connect-timeout 15 --max-time 60 \
+              --max-filesize "$3" --output "$2" "$1"
+          }
+          record '.status="offline_checker_tests_pending"'
+          python -B -m unittest discover -s tests -p 'test_source_readiness.py'
+          record '.status="packet_identity_pending"'
+          jq -e --arg url "$source_url" --arg hash "$digest" --arg terms "$terms_digest" \
+            '[.assets[] | select(.source_id=="ABS_SEIFA_SA3_2021")] |
+             length==1 and .[0].source_url==$url and .[0].sha256==$hash and
+             .[0].bytes==399498 and .[0].terms_sha256==$terms and
+             .[0].destination.repo=="edithatogo/digitalequity-public-data" and
+             .[0].destination.observed_revision=="0e3afd440712aeb7a9f2091f8e4ed07abf3caceb" and
+             .[0].archive_disposition=="raw_rights_and_exact_byte_review_required"' "$packet" > /dev/null
+          jq '.sources |= map(select(.id=="ABS_SEIFA_SA3_2021" or .id=="ABS_TERMS"))' "$lock" > "$work/lock.json"
+          jq -e --arg url "$source_url" --arg terms_url "$terms_url" --arg hash "$digest" --arg terms "$terms_digest" \
+            '.schema_version=="1.0.0" and (.sources | length)==2 and
+             ([.sources[] | select(.id=="ABS_SEIFA_SA3_2021" and .url==$url and
+                .path=="seifa/sa3-population-distribution.xlsx" and .bytes==399498 and .sha256==$hash and
+                .rights.terms_source_id=="ABS_TERMS" and .rights.redistribution=="permitted_with_conditions")] | length)==1 and
+             ([.sources[] | select(.id=="ABS_TERMS" and .url==$terms_url and
+                .path=="seifa/copyright.html" and .bytes==98540 and .sha256==$terms)] | length)==1' \
+            "$work/lock.json" > /dev/null
+          record '.status="source_retrieval_pending"'
+          echo 'Retrieve exact ABS SEIFA workbook'
+          if download "$source_url" "$work/seifa/sa3-population-distribution.xlsx" 399498; then
+            :
+          else
+            status=$?
+            record --argjson exit "$status" '.status="source_retrieval_failed" | .curl_exit=$exit'
+            exit "$status"
+          fi
+          workbook="$work/seifa/sa3-population-distribution.xlsx"
+          actual_bytes="$(wc -c < "$workbook")"
+          actual_digest="$(sha256sum "$workbook" | cut -d ' ' -f 1)"
+          record --argjson bytes "$actual_bytes" --arg hash "$actual_digest" \
+            '.status="source_identity_check" | .observed_bytes=$bytes | .observed_sha256=$hash'
+          if test "$actual_bytes" -ne 399498 || test "$actual_digest" != "$digest"; then
+            record '.status="source_identity_mismatch"'
+            exit 1
+          fi
+          record '.status="workbook_container_check_pending" | .source_exact=true'
+          python -I -m zipfile -t "$workbook"
+          record '.status="terms_retrieval_pending"'
+          echo 'Exact ABS workbook recovered; retrieve publisher terms separately'
+          if download "$terms_url" "$work/seifa/copyright.html" 1048576; then
+            :
+          else
+            status=$?
+            record --argjson exit "$status" '.status="exact_source_recovered_terms_retrieval_failed" | .curl_exit=$exit'
+            exit "$status"
+          fi
+          actual_terms_bytes="$(wc -c < "$work/seifa/copyright.html")"
+          actual_terms_digest="$(sha256sum "$work/seifa/copyright.html" | cut -d ' ' -f 1)"
+          record --argjson bytes "$actual_terms_bytes" --arg hash "$actual_terms_digest" \
+            '.status="terms_identity_check" | .observed_terms_bytes=$bytes | .observed_terms_sha256=$hash'
+          if test "$actual_terms_bytes" -ne 98540 || test "$actual_terms_digest" != "$terms_digest"; then
+            record '.status="exact_source_recovered_terms_edition_changed_review_required"'
+            exit 1
+          fi
+          record '.status="offline_source_lock_check_pending" | .terms_exact=true'
+          python -I -B tools/source_readiness.py --offline \
+            --source-lock "$work/lock.json" --source-root "$work" > "$work/verified.json"
+          jq -e '.sources | length==2' "$work/verified.json" > /dev/null
+          mv "$work/verified.json" "$evidence/source-lock-verification.json"
+          record '.status="exact_source_and_terms_recovered_raw_rights_review_required"'
+          echo 'Exact ABS source and terms verified; raw-file rights review and publishing admission remain held.'
       - name: Retain aggregate preflight evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
