@@ -536,7 +536,109 @@ def evaluate_conserving_ledger(
     }
 
 
-def evaluate_interval_schedule(interval_request: dict[str, Any]) -> dict[str, Any]:
+def _native_interval_view(
+    envelope: dict[str, Any],
+    normalized_quotes: list[dict[str, Any]],
+    scale: int,
+    *,
+    provider_root: Path | None,
+    provider_binary_sha256: str | None,
+) -> dict[str, Any]:
+    """Translate native intervals, retaining the legacy interval-only view."""
+    base = envelope["request"]
+    intervals = envelope["intervals"]
+    require(not any(base.get(key) for key in (
+        "usage", "allocations", "capacity_allocations", "objects",
+        "processes", "events", "object_relations",
+    )), "native compatibility view requires interval-only valuation without allocations")
+    require(all(isinstance(iv, dict) for iv in intervals), "interval objects required")
+    request = {
+        **envelope, "request": {**base, "quotes": normalized_quotes},
+        "intervals": [{**iv, "quantity": _normalize_exact_json_value(iv.get("quantity"))}
+                      for iv in intervals],
+    }
+    native = _native_dapane_json(
+        "evaluate-intervals", request, provider_root=provider_root,
+        provider_binary_sha256=provider_binary_sha256,
+    )
+    report = native["report"]
+    require(native["schema_version"] == SCHEMA_VERSION
+            and native["method_version"] == "dapane-intervals-v0.1.0"
+            and report["run_id"] == base["run_id"] and report["policy"] == base["policy"],
+            "native interval report context mismatch")
+    lines = {row["id"]: row for row in report["lines"]}
+    ids = {iv["id"] for iv in intervals}
+    require(len(ids) == len(intervals) and len(lines) == len(report["lines"]) == len(native["segments"])
+            and {seg["interval_id"] for seg in native["segments"]} == ids,
+            "native interval inventory mismatch")
+    used, segments, usage = set(), [], []
+    total, rounded_sum = Fraction(0), Decimal(0)
+    # Provider order is canonical; retain the consumer's original interval order.
+    for iv in intervals:
+        start, end = parse_iso_date(iv["start"]), parse_iso_date(iv["end"])
+        quantity = parse_exact_fraction(iv["quantity"])
+        cursor = start
+        observed = Fraction(0)
+        rows = sorted((seg for seg in native["segments"] if seg["interval_id"] == iv["id"]),
+                      key=lambda seg: seg["start"])
+        for index, seg in enumerate(rows, 1):
+            first, last = parse_iso_date(seg["start"]), parse_iso_date(seg["end"])
+            line = lines[seg["line_id"]]
+            qty = parse_exact_fraction(seg["quantity"])
+            exact = parse_exact_fraction(line["exact"])
+            days = (last - first).days
+            require(start < end and cursor == first < last <= end
+                    and seg["line_id"] not in used and seg["quote_id"] in iv["quote_ids"]
+                    and line["quote_id"] == seg["quote_id"]
+                    and line["target"] == iv["target"] and line["unit"] == iv["unit"]
+                    and line["service_date"] == seg["start"]
+                    and parse_exact_fraction(line["quantity"]) == qty,
+                    "native interval line context mismatch")
+            weight = Fraction(days, (end - start).days)
+            require(qty == quantity * weight and line["rounded"] == round_fraction_half_even(exact, scale),
+                    "native interval quantity or rounding mismatch")
+            used.add(seg["line_id"])
+            cursor, observed = last, observed + qty
+            total += exact
+            rounded_sum += Decimal(line["rounded"])
+            seg_id = f"{iv['id']}:seg-{index}"
+            segments.append({
+                "segment_id": seg_id, "interval_id": iv["id"], "quote_id": seg["quote_id"],
+                "start": seg["start"], "end": seg["end"], "days": days,
+                "day_weight_exact": format_exact_fraction(weight),
+                "quantity_exact": format_exact_fraction(qty),
+                "amount_exact": format_exact_fraction(exact), "amount_rounded": line["rounded"],
+            })
+            usage.append({
+                "id": seg_id, "target": iv["target"], "unit": iv["unit"],
+                "quantity": {"numerator": str(qty.numerator), "denominator": str(qty.denominator)},
+                "service_date": seg["start"], "quote_id": seg["quote_id"],
+                "attribution_object_id": iv.get("attribution_object_id", iv["id"]),
+            })
+        require(cursor == end and observed == quantity, "native interval coverage mismatch")
+    require(used == set(lines) and parse_exact_fraction(report["totals"]["exact"]) == total
+            and Decimal(report["totals"]["rounded"]) == rounded_sum, "native interval total mismatch")
+    return {
+        "profile": DAPANE_INTERVAL_PROFILE, "run_id": base["run_id"], "segments": segments,
+        "totals": {"exact": format_exact_fraction(total),
+                   "rounded_from_exact": round_fraction_half_even(total, scale),
+                   "sum_of_rounded_segments": format(rounded_sum, f".{scale}f"), "currency": CURRENCY},
+        "replay_scalar_request": {
+            "schema_version": SCHEMA_VERSION, "run_id": base["run_id"],
+            "knowledge_cutoff": base["knowledge_cutoff"], "policy": base["policy"],
+            "quotes": normalized_quotes, "usage": usage,
+        },
+        "valuation_execution": _valuation_execution(native, provider_binary_sha256),
+        **DAPANE_ADAPTER_METADATA,
+    }
+
+
+def evaluate_interval_schedule(
+    interval_request: dict[str, Any],
+    *,
+    provider_root: Path | None = None,
+    provider_binary_sha256: str | None = None,
+) -> dict[str, Any]:
     """Split uniform calendar-day intervals across half-open quote rate boundaries.
 
     Mirrors ``dapane`` interval profile 0.1 (e.g. ``fixtures/intervals/rate-boundary.json``):
@@ -591,6 +693,12 @@ def evaluate_interval_schedule(interval_request: dict[str, Any]) -> dict[str, An
         )
         normalized_quotes.append(norm_q)
         quote_map[qid] = norm_q
+
+    if provider_root is not None or provider_binary_sha256 is not None:
+        return _native_interval_view(
+            interval_request, normalized_quotes, scale, provider_root=provider_root,
+            provider_binary_sha256=provider_binary_sha256,
+        )
 
     segments_out: list[dict[str, Any]] = []
     replay_usage: list[dict[str, Any]] = []
@@ -734,12 +842,72 @@ def evaluate_interval_schedule(interval_request: dict[str, Any]) -> dict[str, An
     }
 
 
+def _native_nwau_report(
+    activities: list[dict[str, Any]], quote: dict[str, Any],
+    *,
+    knowledge_cutoff: str | None,
+    provider_root: Path | None,
+    provider_binary_sha256: str | None,
+) -> dict[str, Any]:
+    """Build the existing native funding contract from caller-supplied provenance."""
+    cutoff = parse_iso_date(knowledge_cutoff)
+    require(parse_iso_date(quote.get("known_from")) <= cutoff,
+            "NEP quote not known by the requested cutoff")
+    require(type(quote.get("price_year")) is int, "NEP quote price year required")
+
+    def source(value):
+        require(isinstance(value, dict) and value.get("access") == "public",
+                "explicit public source provenance required for native funding")
+        return value
+
+    quote_id, target = "nep26-nwau", "supplied-nwau-activity"
+    usage = []
+    for act in activities:
+        require(isinstance(act, dict), "activity entry must be an object")
+        aid = act.get("id")
+        require(isinstance(aid, str) and bool(aid.strip()), "activity id required")
+        usage.append({
+            "id": aid, "use_id": aid, "kind": "activity_measure", "target": target,
+            "unit": "NWAU", "quantity": _normalize_exact_json_value(act.get("nwau")),
+            "service_date": parse_iso_date(act.get("service_date")).isoformat(),
+            "quote_id": quote_id, "source": source(act.get("source")),
+        })
+    request = {
+        "schema_version": SCHEMA_VERSION, "run_id": "au-nep26-funding-view",
+        "knowledge_cutoff": knowledge_cutoff,
+        "policy": {"id": "au-nep26-funding", "version": "1", "currency": CURRENCY,
+                   "price_year": quote["price_year"], "perspective": "payer", "basis": "funding",
+                   "rounding": {"scale": 2, "mode": "half_even"}},
+        "quotes": [{
+            "id": quote_id, "kind": "activity_measure", "target": target, "unit": "NWAU",
+            "amount": _normalize_exact_json_value(quote["amount"], allow_zero=False),
+            "per_quantity": _normalize_exact_json_value(quote.get("per_quantity", "1"), allow_zero=False),
+            "currency": CURRENCY, "price_year": quote["price_year"], "basis": "funding",
+            "components": ["activity_funding"], "valid_from": quote["effective_from"],
+            "valid_to": quote["effective_to"], "known_from": quote["known_from"],
+            "source": source(quote.get("source")),
+        }],
+        "usage": usage,
+    }
+    report = _native_dapane_json(
+        "evaluate", request, provider_root=provider_root,
+        provider_binary_sha256=provider_binary_sha256,
+    )
+    require(report["schema_version"] == SCHEMA_VERSION and report["run_id"] == request["run_id"]
+            and report["policy"] == request["policy"]
+            and len(report["lines"]) == len(usage), "native funding report context mismatch")
+    return report
+
+
 def evaluate_nwau_funding_view(
     *,
     activities: list[dict[str, Any]],
     nep_quote: dict[str, Any] | None = None,
     resource_cost_report: dict[str, Any] | None = None,
     epistemic_class: str = "modelled_scenario",
+    provider_root: Path | None = None,
+    provider_binary_sha256: str | None = None,
+    knowledge_cutoff: str | None = None,
 ) -> dict[str, Any]:
     """Value exact NWAU activity measures under IHACPA NEP pricing via dapane pattern.
 
@@ -764,6 +932,16 @@ def evaluate_nwau_funding_view(
     vto = parse_iso_date(quote.get("effective_to"))
     require(vfrom < vto, "NEP quote effective_from must precede effective_to")
 
+    native = None
+    native_lines = {}
+    if provider_root is not None or provider_binary_sha256 is not None or knowledge_cutoff is not None:
+        native = _native_nwau_report(
+            activities, quote, knowledge_cutoff=knowledge_cutoff, provider_root=provider_root,
+            provider_binary_sha256=provider_binary_sha256,
+        )
+        native_lines = {line["id"]: line for line in native["lines"]}
+        require(len(native_lines) == len(activities), "native funding line inventory mismatch")
+
     activity_rows: list[dict[str, Any]] = []
     total_nwau = Fraction(0)
     total_funding = Fraction(0)
@@ -783,7 +961,18 @@ def evaluate_nwau_funding_view(
             f"activity {aid} service_date {sdate} outside NEP window [{vfrom}, {vto})",
         )
         nwau = parse_exact_fraction(act.get("nwau"), allow_zero=True)
-        funding = nwau * nep_rate / per_qty
+        if native is None:
+            funding = nwau * nep_rate / per_qty
+        else:
+            require(aid in native_lines, "native funding activity missing")
+            line = native_lines[aid]
+            funding = parse_exact_fraction(line["exact"])
+            require(line["kind"] == "activity_measure" and line["unit"] == "NWAU"
+                    and line["quote_id"] == "nep26-nwau"
+                    and line["service_date"] == sdate.isoformat()
+                    and parse_exact_fraction(line["quantity"]) == nwau
+                    and line["rounded"] == round_fraction_half_even(funding, 2),
+                    "native funding line context mismatch")
         total_nwau += nwau
         total_funding += funding
         activity_rows.append(
@@ -798,6 +987,11 @@ def evaluate_nwau_funding_view(
                 "funding_rounded_aud": round_fraction_half_even(funding, 2),
             }
         )
+
+    if native is not None:
+        require(set(native_lines) == seen_ids
+                and parse_exact_fraction(native["totals"]["exact"]) == total_funding,
+                "native funding total mismatch")
 
     views: dict[str, Any] = {
         "funding": {
@@ -836,6 +1030,8 @@ def evaluate_nwau_funding_view(
         "profile": DAPANE_MCHS_PROFILE,
         "epistemic_class": epistemic_class,
         "views": views,
+        **({"valuation_execution": _valuation_execution(native, provider_binary_sha256)}
+           if native is not None else {}),
         "opportunity_cost_combined_with_funding": False,
         "combined_total_omitted": True,
         "causal_effect": None,
@@ -843,6 +1039,49 @@ def evaluate_nwau_funding_view(
         "icer": None,
         **DAPANE_ADAPTER_METADATA,
     }
+
+
+def _native_dapane_json(
+    command: str,
+    request: dict[str, Any],
+    *,
+    provider_root: Path | None,
+    provider_binary_sha256: str | None,
+) -> dict[str, Any]:
+    """Use the explicitly provisioned, digest-bound CLI; never fall back."""
+    require(command in {"evaluate-discount", "evaluate-intervals", "evaluate"},
+            "unsupported native valuation operation")
+    require(isinstance(provider_root, Path) and isinstance(provider_binary_sha256, str),
+            "native valuation requires checkout and qualified binary digest")
+    root = provider_root.resolve()
+    binary = root / "target/debug/dapane"
+    require(SHA256_RE.fullmatch(provider_binary_sha256) is not None,
+            "expected qualified Dapane binary SHA-256")
+    revision = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "HEAD"],
+        capture_output=True, text=True, timeout=20, check=False,
+    )
+    require(revision.returncode == 0 and revision.stdout.strip() == DAPANE_PINNED_REVISION,
+            "Dapane checkout does not match pinned revision")
+    require(binary.is_file() and hashlib.sha256(binary.read_bytes()).hexdigest() == provider_binary_sha256,
+            "Dapane binary does not match qualified digest")
+    execution = subprocess.run(
+        [str(binary), command, "-"],
+        input=json.dumps(request, allow_nan=False).encode("utf-8"),
+        capture_output=True, timeout=20, check=False,
+    )
+    require(execution.returncode == 0, "native Dapane refused valuation request")
+    report = parse_strict_json(execution.stdout)
+    require(isinstance(report, dict), "native Dapane report must be an object")
+    return report
+
+
+def _valuation_execution(report: dict[str, Any], binary_sha256: str) -> dict[str, Any]:
+    require(all(isinstance(report.get(key), str) and bool(report[key])
+                for key in ("input_digest", "output_digest")), "native valuation digests required")
+    return {"mode": "native_dapane_cli", "provider_revision": DAPANE_PINNED_REVISION,
+            "provider_binary_sha256": binary_sha256, "input_digest": report["input_digest"],
+            "output_digest": report["output_digest"]}
 
 
 def _native_discount_report(
@@ -854,42 +1093,17 @@ def _native_discount_report(
     provider_root: Path,
     provider_binary_sha256: str,
 ) -> dict[str, Any]:
-    """Consume an explicitly provisioned, digest-bound native Dapane build.
-
-    The caller supplies the digest of the qualified build. No implicit PATH
-    lookup, installation, network access, or fallback to local arithmetic.
-    """
-    root = provider_root.resolve()
-    binary = root / "target/debug/dapane"
-    require(
-        SHA256_RE.fullmatch(provider_binary_sha256) is not None,
-        "expected qualified Dapane binary SHA-256",
-    )
-    revision = subprocess.run(
-        ["git", "-C", str(root), "rev-parse", "HEAD"],
-        capture_output=True, text=True, timeout=20, check=False,
-    )
-    require(
-        revision.returncode == 0 and revision.stdout.strip() == DAPANE_PINNED_REVISION,
-        "Dapane checkout does not match pinned revision",
-    )
-    require(
-        binary.is_file() and hashlib.sha256(binary.read_bytes()).hexdigest() == provider_binary_sha256,
-        "Dapane binary does not match qualified digest",
-    )
+    """Map the qualified native discount report to the retained public shape."""
     request = {
         "schema_version": SCHEMA_VERSION, "basis": "real",
         "real_rate": _normalize_exact_json_value(real_rate),
         "timing": timing, "scale": scale,
         "annual_amounts": [_normalize_exact_json_value(value) for value in annual_amounts],
     }
-    execution = subprocess.run(
-        [str(binary), "evaluate-discount", "-"],
-        input=json.dumps(request, allow_nan=False).encode("utf-8"),
-        capture_output=True, timeout=20, check=False,
+    native = _native_dapane_json(
+        "evaluate-discount", request, provider_root=provider_root,
+        provider_binary_sha256=provider_binary_sha256,
     )
-    require(execution.returncode == 0, "native Dapane refused discount request")
-    native = parse_strict_json(execution.stdout)
     rate = parse_exact_fraction(real_rate)
     require(
         native["schema_version"] == SCHEMA_VERSION

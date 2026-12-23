@@ -12,7 +12,7 @@
     "tests/test_continuation_registry.py": "67ce7873f1b7f2a5d20fd6bb1a72888cfb76ec23e71d0d96f6d911b40e78c41c",
     ".github/workflows/track20-dapane-discount-receiving.yml": "94966b1b29d6fa071494b9a743d056b24a6b6a51464834bfc91017e69684d77a",
     "tests/test_workflow_contracts.py": "afd75e2aa45f5d8c9419d3cc12aa4ed20daa09c930da36bb108b6cdd22256b22",
-    "frontier/dapane_adapter.py": "17c8670c2850281513640ca6d3b5bf823dcf80b4d26c8bccf26e7e237e193e63",
+    "frontier/dapane_adapter.py": "eb6677c1dfb941b3c6e8830b7e4449f2f635b02d39cadc846ca427170f872912",
     "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994"
   },
   "independent_review_completed": false,
