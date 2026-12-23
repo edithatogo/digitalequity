@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "mars_pinned_revision": "dfc8a8c0139c00a55296e2994e97d1b1a029b202",
+  "spec_version": "1.0",
+  "cases": [
+    {
+      "case": "fitted_hinge",
+      "n_rows": 5,
+      "max_abs_error": 0.0
+    },
+    {
+      "case": "degree2_interaction",
+      "n_rows": 5,
+      "max_abs_error": 0.0
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+    "status": "passed",
+    "slice_id": "TRACK-19-PR-3",
+    "checks": [
+        "offline_pipeline_run",
+        "deterministic_replay",
+        "epistemic_and_tr11_guardrails",
+        "provider_pins",
+        "dapane_ledger_compatible",
+        "voiage_table_compatible",
+        "care_principles"
+    ],
+    "deterministic_replay_sha256": "9edd4025a90f39c68b7f6a13b77bd30ba06dbb6b672c61646f93af0d773442b8",
+    "total_synthetic_households": 2500,
+    "resource_event_count": 265,
+    "strategy_matrix_count": 25,
+    "provider_pins": {
+        "kairo_ecs": "d1132b720ee039a8a2a8560f9cd10e2e847d0bb5",
+        "populate": "006fe14648fc665a0a730471a5a8664776166137",
+        "dapane": "f1cc639b08679ebc7e35d81cf86df2cf7562295f",
+        "voiage": "6a785b8facc79b81cd4ba2edfad0624f15703e95"
+    }
+}
