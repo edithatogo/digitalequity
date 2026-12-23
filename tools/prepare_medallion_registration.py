@@ -95,6 +95,10 @@ def prepare(base_path, base_pin, packet_pin, retained_root, health_lock_path,
             health_lock_pin, output):
     require(os.environ.get("GITHUB_ACTIONS") == "true",
             "real registration preparation requires GitHub Actions")
+    require(sys.version_info[:3] == (3, 15, 1) and sys.implementation.name == "cpython",
+            "existing medallion runtime requires CPython 3.15.1")
+    require(all(os.environ.get(key) for key in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")),
+            "Actions execution identity required")
     base_path = external(base_path)
     retained_root = external(retained_root, directory=True)
     health_lock_path = external(health_lock_path)
