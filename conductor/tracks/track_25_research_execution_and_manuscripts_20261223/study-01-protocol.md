@@ -88,7 +88,8 @@ the publisher's national rates.
 
 **M4:** compare the existing geography-aware join disposition with a
 name-only candidate set using the same frozen inputs and code-bound aliases.
-Count candidate equal labels, rejected incompatible support/vintage, exact
+Count native SA3s with a same-label provider LGA candidate (not Cartesian
+pairs or outcome cells), rejected incompatible support/vintage, exact
 compatible keys, missing native codes and unresolved mappings. No
 name-only joined health outcome or digital effect is calculated. Verify
 against the retained join audit; no fuzzy name matching. Report negative
