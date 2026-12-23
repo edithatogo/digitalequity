@@ -1176,7 +1176,23 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, dcea["previous_receipt_sha256"])
         self.assertEqual(set(dcea["current_source_sha256"]),
                          set(valuation["current_source_sha256"]) | {"frontier/voiage_decision_analytics.py"})
-        self.check_current_files(BASE.parent, dcea["current_source_sha256"])
+        for name, digest in dcea["current_source_sha256"].items():
+            if name in {"tests/verify_track20_voiage_evppi_interop.py", "tests/test_continuation_registry.py", "frontier/voiage_decision_analytics.py"}:
+                read_historical_source(BASE.parent, name, digest, revision="d02eb18ff6eabd505190464cc9193127f3ef2192")
+            else:
+                self.check_current_files(BASE.parent, {name: digest})
+        voh_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-voh-forward-20261224.json"
+        self.assertTrue(voh_path.is_file() and not voh_path.is_symlink())
+        voh = json.loads(voh_path.read_bytes())
+        self.assertEqual(voh["schema_version"], 1)
+        self.assertEqual(voh["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(voh["receiving_base"], "d02eb18ff6eabd505190464cc9193127f3ef2192")
+        self.assertEqual(set(voh["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"})
+        self.check_current_files(BASE.parent, voh["previous_receipt_sha256"])
+        self.assertEqual(set(voh["current_source_sha256"]), set(dcea["current_source_sha256"]))
+        self.check_current_files(BASE.parent, voh["current_source_sha256"])
+        self.assertFalse(voh["independent_review_completed"])
+        self.assertFalse(voh["scientific_acceptance"] or voh["authorises_release"])
         self.assertFalse(dcea["independent_review_completed"])
         self.assertFalse(dcea["scientific_acceptance"] or dcea["authorises_release"])
         self.assertFalse(valuation["independent_review_completed"])

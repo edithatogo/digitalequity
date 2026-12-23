@@ -573,6 +573,108 @@ def verify_dcea_consumer(root):
             "default_changed": False, "scientific_admission": False}
 
 
+def verify_voh_consumer(root):
+    """Compare actual finite VOH consumption, without sample information."""
+    from copy import deepcopy
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    template = json.loads((root / "specs/frontier/heterogeneity-value/v1/fixtures/normative/input.json").read_text())
+    template["sample_information"] = None
+    calls = []
+
+    def evaluate(spec):
+        calls.append(spec)
+        return invoke_method(root, "heterogeneity_value_decomposition", {"specification": spec})["result"]
+
+    def without_execution(result):
+        execution = result.pop("voiage_execution")
+        assert execution["mode"] == "explicit_voiage_evaluator"
+        assert execution["method_maturity"] == "experimental"
+        assert execution["sample_information_qualified"] is False
+        assert len(execution["input_sha256"]) == 64
+        return execution
+
+    cases = []
+    for direction in ("maximize", "minimize"):
+        spec = deepcopy(template)
+        spec["objective"]["direction"] = direction
+        if direction == "minimize":
+            for state in spec["states"]:
+                for values in state["subgroup_action_values"].values():
+                    for aid in values:
+                        values[aid] = -values[aid]
+        groups = deepcopy(spec["subgroups"])
+        groups[0]["geography_type"] = "ILOC"
+        args = {"subgroups": groups, "states": spec["states"], "direction": direction}
+        expected = local.compute_value_of_heterogeneity(**args)
+        actual = local.compute_value_of_heterogeneity(**args, evaluator=evaluate, specification=spec)
+        execution = without_execution(actual)
+        assert actual == expected
+        assert actual["care_safeguards"]["public_promotion_hold"]
+        assert actual["track_11_economic_status"] == "not_estimable"
+        assert actual["values"]["static_voh"] == 1.0
+        assert actual["values"]["dynamic_voh"] == 0.5
+        cases.append({"direction": direction, "values": actual["values"], "execution": execution})
+
+    # Explicit synthetic metadata, not inherited clinical or research provenance.
+    scenario = local.build_default_au_scenario(n_samples=64, seed=42)
+    groups, states = scenario["voh_subgroups"], scenario["voh_states"]
+    spec = deepcopy(template)
+    spec.update(analysis_id="stage-b-au-synthetic-voh",
+                subgroups=[{k: g[k] for k in ("subgroup_id", "label", "weight", "eligible_action_ids")} for g in groups],
+                states=states,
+                actions=[{"action_id": aid, "label": aid}
+                         for aid in sorted({a for g in groups for a in g["eligible_action_ids"]})],
+                provenance={"subgroup_source": "synthetic AU scenario",
+                            "effect_source": "synthetic finite values",
+                            "research_model_source": "not applicable: finite VOH only",
+                            "software_version": "voiage experimental contract v1"})
+    spec["subgroup_specification"] = {
+        "specification_id": "synthetic-au-geographic-partition",
+        "covariates": ["illustrative geography", "illustrative deprivation"],
+        "selection_policy": "fixed synthetic fixture",
+        "multiplicity_policy": "single fixed partition",
+        "fairness_constraints": "fixture eligibility only",
+        "privacy_constraints": "synthetic aggregate finite fixture",
+    }
+    spec["estimator_assurance"]["model_revision"] = "synthetic-au-finite-voh-v1"
+    expected = local.run_decision_analytics_bundle(scenario)
+    actual = local.run_decision_analytics_bundle(scenario, voh_evaluator=evaluate, voh_specification=spec)
+    execution = without_execution(actual["value_of_heterogeneity"])
+    actual.pop("bundle_sha256")
+    expected.pop("bundle_sha256")
+    assert actual == expected
+    assert actual["track_11_economic_status"] == "not_estimable"
+    assert len(calls) == 3
+
+    def refuse(_spec):
+        raise ValueError("provider unavailable")
+
+    def must_refuse(**options):
+        try:
+            local.run_decision_analytics_bundle(scenario, **options)
+        except ValueError:
+            return
+        raise AssertionError("invalid or failed VOH provider request accepted")
+
+    wrong = deepcopy(spec)
+    wrong["states"][0]["probability"] = 0.0
+    must_refuse(voh_evaluator=evaluate, voh_specification=wrong)
+    must_refuse(voh_evaluator=evaluate)
+    must_refuse(voh_specification=spec)
+    sample = deepcopy(spec)
+    sample["sample_information"] = {"not_qualified": True}
+    must_refuse(voh_evaluator=evaluate, voh_specification=sample)
+    must_refuse(voh_evaluator=refuse, voh_specification=spec)
+    assert len(calls) == 3, "incompatible specifications reached the provider"
+    return {"scope": "actual_finite_voh_consumer_synthetic_only", "normative_cases": cases,
+            "au_bundle_execution": execution, "provider_calls": len(calls),
+            "legacy_bundle_view_equal": True, "care_hold_preserved": True,
+            "refusal_cases": 5, "sample_information_qualified": False,
+            "default_changed": False, "scientific_admission": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
@@ -609,6 +711,7 @@ def main():
               "voh_parity": verify_voh_parity(root),
               "dcea_parity": verify_dcea_parity(root),
               "stage_b_dcea_consumer": verify_dcea_consumer(root),
+              "stage_b_voh_consumer": verify_voh_consumer(root),
               "current_evppi_parity": verify_current_evppi_parity(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
