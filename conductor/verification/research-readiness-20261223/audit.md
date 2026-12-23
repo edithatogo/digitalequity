@@ -33,10 +33,10 @@ or publication acceptance.
   Tracks 20–23. At refresh, [PR #127](https://github.com/edithatogo/digitalequity/pull/127)
   was open with head `97782704d8152a27f0c5154e963b2f5dec67af20`;
   its synthetic method checks were not receiving acceptance.
-- [Source register](../sources.md), [medallion](../../docs/medallion.md),
-  [descriptive report](../../docs/continuation-20261218.md),
-  [Track 21 plan](../tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md),
-  and [Track 23 plan](../tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md).
+- [Source register](../../sources.md), [medallion](../../../docs/medallion.md),
+  [descriptive report](../../../docs/continuation-20261218.md),
+  [Track 21 plan](../../tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md),
+  and [Track 23 plan](../../tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md).
 - Hugging Face dataset search and complete recursive inventories were read.
   No bytes were independently rehashed, pipelines rerun or systematic
   literature novelty review undertaken. No new scientific acceptance asserted.
@@ -96,7 +96,7 @@ The current graph search did not establish a unified heterogeneous temporal
 knowledge graph or GraphRAG implementation. Existing road routing is not that
 graph.
 
-The verified [18 December report](../../docs/continuation-20261218.md) records
+The verified [18 December report](../../../docs/continuation-20261218.md) records
 340 native SA3s, 292,922 national health source cells (15,380 suppressed),
 138,782 descriptive comparisons, and 1,360 latest health/SEIFA profiles of
 which 43 have no numeric health value (1,317 usable). Six additional publisher
