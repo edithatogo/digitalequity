@@ -14,7 +14,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from frontier.dapane_adapter import discount_cash_flows
+from frontier.dapane_adapter import discount_cash_flows, evaluate_interval_schedule
 
 PIN = "2c3d1474c371f895c8417e55c2b25b2f754fdf83"
 
@@ -42,6 +42,76 @@ def request(binary, amounts, rate, timing, basis="real", scale=2):
         }),
         text=True, capture_output=True, timeout=20, check=False,
     )
+
+
+def verify_interval(root, binary):
+    # Reuse the actual upstream synthetic rate-boundary fixture.
+    fixture = root / "fixtures/intervals/rate-boundary.json"
+    data = json.loads(fixture.read_text(encoding="utf-8"))
+
+    def native(request_data):
+        return subprocess.run(
+            [str(binary), "evaluate-intervals", "-"],
+            input=json.dumps(request_data), text=True, capture_output=True,
+            timeout=20, check=False,
+        )
+
+    reference = evaluate_interval_schedule(data)
+    run = native(data)
+    if run.returncode:
+        raise RuntimeError("interval rate boundary: " + run.stderr)
+    report = json.loads(run.stdout)
+    segments = sorted(report["segments"], key=lambda row: (row["interval_id"], row["start"]))
+    expected = sorted(reference["segments"], key=lambda row: (row["interval_id"], row["start"]))
+    assert len(segments) == len(expected) == 2
+    valued = {row["id"]: row for row in report["report"]["lines"]}
+    assert len(valued) == 2
+    for actual, mirror, quantity, cost in zip(
+        segments, expected, (Fraction(1, 3), Fraction(2, 3)),
+        ("30.00", "80.00"), strict=True,
+    ):
+        for field in ("interval_id", "quote_id", "start", "end"):
+            assert actual[field] == mirror[field], field
+        assert rational(actual["quantity"]) == Fraction(mirror["quantity_exact"]) == quantity
+        line = valued[actual["line_id"]]
+        assert line["quote_id"] == actual["quote_id"]
+        assert rational(line["quantity"]) == quantity
+        assert rational(line["exact"]) == Fraction(mirror["amount_exact"]) == Fraction(cost)
+        assert line["rounded"] == mirror["amount_rounded"] == cost
+    totals = report["report"]["totals"]
+    assert rational(totals["exact"]) == Fraction(reference["totals"]["exact"]) == 110
+    assert totals["rounded"] == reference["totals"]["sum_of_rounded_segments"] == "110.00"
+    assert sum((rational(row["quantity"]) for row in segments), Fraction(0)) == 1
+    rejected = []
+    for name, quote_index, field, value, code in (
+        ("gap", 1, "valid_from", "2026-02-02", "quote_gap"),
+        ("overlap", 0, "valid_to", "2026-02-02", "quote_overlap"),
+    ):
+        bad = json.loads(fixture.read_text(encoding="utf-8"))
+        bad["request"]["quotes"][quote_index][field] = value
+        try:
+            evaluate_interval_schedule(bad)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError("local reference accepted interval " + name)
+        execution = native(bad)
+        assert execution.returncode != 0 and not execution.stdout.strip(), name
+        assert json.loads(execution.stderr)["code"] == code, name
+        rejected.append({"case": name, "native_error": code})
+    return {
+        "scope": "synthetic_rate_boundary_only",
+        "fixture_sha256": digest(fixture),
+        "segments": [
+            {"quote_id": row["quote_id"], "start": row["start"], "end": row["end"],
+             "quantity": row["quantity"], "rounded": valued[row["line_id"]]["rounded"]}
+            for row in segments
+        ],
+        "total_exact": totals["exact"],
+        "total_rounded": totals["rounded"],
+        "passed_cases": ["rate-boundary"],
+        "rejected_cases": rejected,
+    }
 
 
 def verify(root):
@@ -106,7 +176,8 @@ def verify(root):
         rejected.append(name)
     return {
         "status": "passed",
-        "scope": "synthetic_discount_cli_parity_only",
+        "scope": "synthetic_discount_and_interval_cli_parity_only",
+        "interval": verify_interval(root, binary),
         "provider_revision": PIN,
         "provider_binary_sha256": digest(binary),
         "provider_lock_sha256": digest(root / "Cargo.lock"),
@@ -134,4 +205,6 @@ if __name__ == "__main__":
         json.dump(result, handle, indent=2, allow_nan=False)
         handle.write("\n")
     print(f"Passed {len(result['passed_cases'])} positive and "
-          f"{len(result['rejected_cases'])} rejection cases")
+          f"{len(result['rejected_cases'])} rejection cases; "
+          f"interval: {len(result['interval']['passed_cases'])} positive and "
+          f"{len(result['interval']['rejected_cases'])} rejection cases")
