@@ -10,6 +10,7 @@ from importlib.metadata import version
 from itertools import product
 import json
 import math
+import random
 import os
 from pathlib import Path
 import subprocess
@@ -39,30 +40,41 @@ def provider():
 
     assert Path(voiage.__file__).resolve().is_relative_to(Path(sys.prefix).resolve())
     request = json.load(sys.stdin)
-    result = blocker_bounty_evppi(**request).to_dict()
-    print(json.dumps({
-        "python": ".".join(map(str, sys.version_info[:3])),
-        "version": version("voiage"),
-        "numpy": version("numpy"),
-        "pyarrow": version("pyarrow"),
-        "result": result,
-    }, allow_nan=False))
+    runtime = {"python": ".".join(map(str, sys.version_info[:3])),
+               "version": version("voiage"), "numpy": version("numpy"),
+               "pyarrow": version("pyarrow")}
+
+    def evaluate(item):
+        return {**runtime, "result": blocker_bounty_evppi(**item).to_dict()}
+
+    response = [evaluate(item) for item in request] if isinstance(request, list) else evaluate(request)
+    print(json.dumps(response, allow_nan=False))
 
 
 def invoke(root, request):
+    return invoke_batch(root, [request])[0]
+
+
+def invoke_batch(root, requests):
     proc = subprocess.run(
         [str(root / ".venv/bin/python"), "-I", "-B", str(Path(__file__).resolve()),
          "--provider"],
-        input=json.dumps(request, allow_nan=False), text=True, capture_output=True,
-        timeout=90, check=False,
+        input=json.dumps(requests, allow_nan=False), text=True, capture_output=True,
+        timeout=180, check=False,
     )
     if proc.returncode:
         raise RuntimeError(proc.stderr)
-    response = json.loads(proc.stdout)
+    responses = json.loads(proc.stdout)
+    assert isinstance(responses, list) and len(responses) == len(requests)
+    return [validate_response(req, resp) for req, resp in zip(requests, responses, strict=True)]
+
+
+def validate_response(request, response):
     assert response["python"] == "3.15.2"
     assert response["version"] == "3.1.0"
     result = response["result"]
-    assert result["value_estimation_method"] == METHOD and result["n_folds"] == 5
+    assert result["value_estimation_method"] == METHOD
+    assert result["n_folds"] == request["n_folds"]
     assert result["n_samples"] == len(request["nb_matrix"])
     assert result["strategy_names"] == request["strategy_names"]
     assert math.isfinite(result["evpi_per_decision"])
@@ -152,6 +164,138 @@ def compare_au(root):
             "input_sha256": hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest()}
 
 
+def finite_sample_benchmark(root):
+    """Descriptive predeclared paired benchmark; no new acceptance tolerance."""
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    reference_sha = digest(ROOT / "frontier/voiage_decision_analytics.py")
+    if reference_sha != "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39":
+        raise ValueError("historical in-sample comparator changed; version the comparison")
+    cases = {
+        "additive": {"x": 2.0, "z": 0.5, "noise": 0.0, "joint": 2.0},
+        "interaction": {"x": 0.0, "z": 0.0, "noise": 0.0, "joint": 1.375},
+    }
+    sample_sizes, seeds, folds = (100, 1000), range(12), (5, 10)
+    requests, identities, samples = [], [], {}
+    for law_index, (law, truth) in enumerate(cases.items()):
+        for n in sample_sizes:
+            for seed in seeds:
+                rng = random.Random(20261224 + 100000 * law_index + seed)
+                states = [tuple(rng.choice((-1, 1)) for _ in range(3)) for _ in range(n)]
+                columns = {name: [float(state[i]) for state in states]
+                           for i, name in enumerate(("x", "z", "noise"))}
+                nb = [[0.0, 4.0*x+z if law == "additive" else 3.0*x*z+0.25]
+                      for x, z, _ in states]
+                gates = [{"gate_id": key, "parameters": ["x", "z"] if key == "joint" else [key],
+                          "study_cost": 0.25, "expected_evppi_capture_fraction": 0.5}
+                         for key in truth]
+                args = {"nb_matrix": nb, "strategy_names": ["A", "B"],
+                        "parameter_samples": columns, "population": 1.0,
+                        "time_horizon_years": 1.0, "discount_rate": 0.0}
+                baseline = local.compute_blocker_bounty(
+                    **args, gate_definitions=[
+                        {"gate_id": g["gate_id"], "track_id": "SYNTHETIC",
+                         "parameters": g["parameters"], "study_cost_aud": 0.25,
+                         "sample_variance_reduction": 0.5} for g in gates
+                    ])
+                key = (law, n, seed)
+                sample_evpi = math.fsum(max(row) for row in nb)/n - max(
+                    math.fsum(row[j] for row in nb)/n for j in range(2))
+                assert math.isclose(baseline["evpi_per_decision_aud"], sample_evpi, abs_tol=5.1e-7)
+                samples[key] = {
+                    "sample_evpi": sample_evpi,
+                    "in_sample": {g["gate_id"]: g["evppi_per_decision_aud"]
+                                  for g in baseline["blocker_bounty_table"]},
+                    "sample_sha256": hashlib.sha256(
+                        json.dumps(states, separators=(",", ":")).encode()).hexdigest(),
+                }
+                original = list(range(n))
+                shuffled = original.copy()
+                random.Random(78101 + seed).shuffle(shuffled)
+                for k in folds:
+                    for order, ids in (("original", original), ("shuffled", shuffled)):
+                        request = {**args, "nb_matrix": [nb[i] for i in ids],
+                                   "parameter_samples": {p: [col[i] for i in ids]
+                                                         for p, col in columns.items()},
+                                   "gate_definitions": gates, "n_folds": k, "ridge": 1e-6}
+                        identities.append((key, k, order, hashlib.sha256(
+                            json.dumps(request, sort_keys=True, allow_nan=False).encode()).hexdigest()))
+                        requests.append(request)
+
+    rows = []
+    for identity, response in zip(identities, invoke_batch(root, requests), strict=True):
+        (law, n, seed), k, order, input_sha = identity
+        result = response["result"]
+        sample = samples[(law, n, seed)]
+        assert math.isclose(result["evpi_per_decision"], sample["sample_evpi"], abs_tol=TOL)
+        actual = {g["gate_id"]: g["evppi_per_decision"] for g in result["blocker_bounty_table"]}
+        assert set(actual) == set(cases[law])
+        rows.append({"law": law, "n": n, "seed": seed, "folds": k, "order": order,
+                     "input_sha256": input_sha, **sample, "cross_fitted": actual,
+                     "top_gate": result["top_blocker_gate_id"]})
+
+    summary, paired_order = [], []
+
+    def error_summary(values, target):
+        errors = [v-target for v in values]
+        return {"count": len(values), "bias": math.fsum(errors)/len(errors),
+                "mae": math.fsum(abs(e) for e in errors)/len(errors),
+                "rmse": math.sqrt(math.fsum(e*e for e in errors)/len(errors)),
+                "zero_estimates": sum(v == 0 for v in values)}
+
+    for law, truth in cases.items():
+        for n in sample_sizes:
+            for gate, target in truth.items():
+                # One baseline per sample, not four copies treated as independent.
+                old_values = [samples[(law, n, seed)]["in_sample"][gate] for seed in seeds]
+                summary.append({"law": law, "n": n, "gate": gate, "truth": target,
+                                "method": "in_sample", **error_summary(old_values, target)})
+                for k in folds:
+                    for order in ("original", "shuffled"):
+                        group = [row for row in rows if
+                                 (row["law"], row["n"], row["folds"], row["order"]) == (law, n, k, order)]
+                        assert len(group) == len(seeds)
+                        summary.append({"law": law, "n": n, "gate": gate, "truth": target,
+                                        "method": "cross_fitted", "folds": k, "order": order,
+                                        **error_summary([row["cross_fitted"][gate] for row in group], target)})
+                    original = {row["seed"]: row for row in rows if
+                                (row["law"], row["n"], row["folds"], row["order"]) == (law, n, k, "original")}
+                    shuffled = {row["seed"]: row for row in rows if
+                                (row["law"], row["n"], row["folds"], row["order"]) == (law, n, k, "shuffled")}
+                    deltas = [abs(original[i]["cross_fitted"][gate] -
+                                  shuffled[i]["cross_fitted"][gate]) for i in seeds]
+                    paired_order.append({"law": law, "n": n, "folds": k, "gate": gate,
+                                         "mean_absolute_difference": math.fsum(deltas)/len(deltas),
+                                         "max_absolute_difference": max(deltas)})
+
+    ranking = []
+    for law, truth in cases.items():
+        acceptable = {gate for gate, value in truth.items() if value == max(truth.values())}
+        for n in sample_sizes:
+            for k in folds:
+                subset = [row for row in rows if (row["law"], row["n"], row["folds"]) == (law, n, k)]
+                orig = {row["seed"]: row["top_gate"] for row in subset if row["order"] == "original"}
+                perm = {row["seed"]: row["top_gate"] for row in subset if row["order"] == "shuffled"}
+                ranking.append({"law": law, "n": n, "folds": k,
+                                "true_top_gate_set": sorted(acceptable),
+                                "correct_top_original": sum(v in acceptable for v in orig.values()),
+                                "correct_top_shuffled": sum(v in acceptable for v in perm.values()),
+                                "paired_top_changes": sum(orig[i] != perm[i] for i in seeds),
+                                "count_per_order": len(seeds)})
+    assert len(rows) == 192 and len(samples) == 48
+    return {"scope": "bounded_finite_sample_method_characterisation",
+            "status": "descriptive_only_no_cutover_approval",
+            "comparator_sha256": reference_sha, "truth": cases, "sample_sizes": list(sample_sizes),
+            "seed_indices": list(seeds), "fold_counts": list(folds), "cases": rows,
+            "summary": summary, "paired_order": paired_order, "ranking": ranking,
+            "limitations": ["Finite synthetic laws, not empirical health effects or costs",
+                            "Twelve seeds per cell; descriptive errors, not general coverage guarantees",
+                            "Nested sample sizes and paired fold/order comparisons are not independent replicates",
+                            "Zero estimates may reflect clipping or learned-policy error",
+                            "No threshold chosen after results; separate method acceptance required"]}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
@@ -177,12 +321,13 @@ def main():
               "run_id": os.environ["GITHUB_RUN_ID"], "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
               "finite_oracles": [finite_case(root, False), finite_case(root, True)],
               "paired_scenario": compare_au(root),
+              "finite_sample_benchmark": finite_sample_benchmark(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
     with args.output.open("x", encoding="utf-8") as handle:
         json.dump(result, handle, indent=2, allow_nan=False)
         handle.write("\n")
-    print("Two finite EVPPI oracles passed; paired synthetic AU method differences retained.")
+    print("Two finite EVPPI oracles passed; paired AU differences retained; 192 finite-sample cases completed.")
 
 
 if __name__ == "__main__":

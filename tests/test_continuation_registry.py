@@ -1083,7 +1083,24 @@ class PublicReceiptTests(unittest.TestCase):
                          set(edition["current_source_sha256"]) | {
                              "tests/verify_track20_voiage_evppi_interop.py",
                          })
-        self.check_current_files(BASE.parent, latest["current_source_sha256"])
+        for name, digest in latest["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
+        benchmark_path = BASE / "verification/maintenance-repair-20261220/track20-evppi-finite-sample-forward-20261224.json"
+        self.assertTrue(benchmark_path.is_file() and not benchmark_path.is_symlink())
+        benchmark = json.loads(benchmark_path.read_bytes())
+        self.assertEqual(benchmark["schema_version"], 1)
+        self.assertEqual(benchmark["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(benchmark["receiving_base"], "eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
+        self.assertEqual(set(benchmark["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-provider-runtime-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, benchmark["previous_receipt_sha256"])
+        self.assertEqual(set(benchmark["current_source_sha256"]),
+                         set(latest["current_source_sha256"]) | {"frontier/voiage_decision_analytics.py"})
+        self.check_current_files(BASE.parent, benchmark["current_source_sha256"])
+        self.assertFalse(benchmark["independent_review_completed"])
+        self.assertFalse(benchmark["scientific_acceptance"] or benchmark["authorises_release"])
         self.assertFalse(latest["independent_review_completed"])
         self.assertFalse(latest["scientific_acceptance"] or latest["authorises_release"])
         self.assertFalse(edition["independent_review_completed"])
