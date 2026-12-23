@@ -43,6 +43,7 @@ summary above is retained as historical context.
 ## Workflow
 
 - [Workflow and review gate](./workflow.md)
+- [Agent-panel review policy](./workflow.md#agent-panel-review--authorised-23-december-2026)
 - [Code Style Guides](./code_styleguides/)
 
 ## Architecture review
