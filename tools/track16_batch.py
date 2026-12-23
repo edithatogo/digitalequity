@@ -115,7 +115,8 @@ def preflight(source_root, batch_path, expected_sha256):
         for source in manifest["sources"]:
             require(isinstance(source, dict), "invalid adapter source")
             sid = source.get("id")
-            require(isinstance(sid, str) and sid not in source_ids, "duplicate source identity across batch")
+            require(isinstance(sid, str) and not sid.endswith("_care_held")
+                    and sid not in source_ids, "ambiguous or duplicate source identity across batch")
             require(source.get("family") in ADAPTERS[key].ALLOWED_FAMILIES,
                     "source family does not match selected adapter")
             source_ids.add(sid)
@@ -123,8 +124,8 @@ def preflight(source_root, batch_path, expected_sha256):
     return plan["input_class"], jobs
 
 
-def parquet_inventory(directory, outputs, expected_rows, stage):
-    # Use the existing optional Parquet runtime; never silently drop a requested export.
+def parquet_inventory(directory, outputs, sources, stage):
+    # Verify actual physical tables, not just aggregate row counts.
     import pyarrow.parquet as pq
 
     require(isinstance(outputs, list) and all(isinstance(x, str) for x in outputs),
@@ -132,25 +133,46 @@ def parquet_inventory(directory, outputs, expected_rows, stage):
     paths = [Path(x) if Path(x).is_absolute() else directory / x for x in outputs]
     require(len(paths) == len(set(paths)) and set(paths) == set(directory.glob("*.parquet")),
             "Parquet inventory differs from actual output")
+    by_id = {source["id"]: source for source in sources}
+    require(len(by_id) == len(sources), "duplicate adapter source receipt")
+    counts = {sid: 0 for sid in by_id}
     records = []
     for path in sorted(paths):
         require(path.parent == directory and path.is_file() and not path.is_symlink(),
                 "invalid Parquet output path")
-        parquet = pq.ParquetFile(path)
-        metadata = parquet.schema_arrow.metadata or {}
-        if path.stem.endswith("_care_held"):
-            require(metadata.get(b"digitalequity.care_public_promotion_hold") == b"true",
-                    "CARE-held output lacks promotion hold")
+        held = path.stem.endswith("_care_held")
+        sid = path.stem.removesuffix("_care_held") if held else path.stem
+        require(sid in by_id, "Parquet table has no source receipt")
+        source = by_id[sid]
+        table = pq.read_table(path)
+        metadata = table.schema.metadata or {}
+        hold = metadata.get(b"digitalequity.care_public_promotion_hold") == b"true"
+        require(hold == held, "CARE table partition and promotion hold differ")
+        if "care_public_promotion_hold" in table.column_names:
+            require(all(v is held for v in table["care_public_promotion_hold"].to_pylist()),
+                    "CARE row and table holds differ")
+        if held:
+            require("care_public_promotion_hold" in table.column_names
+                    and metadata.get(b"digitalequity.care_governance_receipt_required") == b"true",
+                    "CARE-held output lacks governance evidence")
+        counts[sid] += table.num_rows
         records.append({
             **descriptor(path, stage),
-            "row_count": parquet.metadata.num_rows,
-            "care_public_promotion_hold": metadata.get(
-                b"digitalequity.care_public_promotion_hold"
-            ) == b"true",
+            "source_id": sid,
+            "source_family": source["family"],
+            "source_sha256": source["sha256"],
+            "terms_sha256": source["terms_sha256"],
+            "row_count": table.num_rows,
+            "columns": [
+                {"name": field.name, "type": str(field.type),
+                 "null_count": table.column(i).null_count}
+                for i, field in enumerate(table.schema)
+            ],
+            "care_public_promotion_hold": hold,
             "classification": "silver_candidate",
         })
-    require(sum(r["row_count"] for r in records) == expected_rows,
-            "Parquet materialization is incomplete")
+    require(all(counts[sid] == source["row_count"] for sid, source in by_id.items()),
+            "per-source Parquet materialization is incomplete")
     return records
 
 
@@ -184,7 +206,7 @@ def replay_batch(source_root, batch_path, expected_sha256, output, *, parquet=Fa
             source_count = len(result["sources"])
             require(result["source_count"] == source_count, "adapter source count differs")
             row_count = sum(source["row_count"] for source in result["sources"])
-            inventory = parquet_inventory(silver, result["parquet_outputs"], row_count, stage) if parquet else []
+            inventory = parquet_inventory(silver, result["parquet_outputs"], result["sources"], stage) if parquet else []
             # Strip runner-specific absolute paths before hashing the receipt.
             result["parquet_outputs"] = [x["path"] for x in inventory]
             receipt = directory / "adapter-receipt.json"
