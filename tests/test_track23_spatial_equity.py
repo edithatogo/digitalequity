@@ -57,11 +57,40 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
             }
         ]
         self.assertTrue(sed.bym2_smooth(areas, {})["public_promotion_hold"])
-        self.assertFalse(
+        # Unsigned receipt must NOT lift the hold.
+        self.assertTrue(
             sed.bym2_smooth(areas, {}, care_receipt={"receipt_id": "care-track23-1"})[
                 "public_promotion_hold"
             ]
         )
+        # Signed receipt lifts the hold.
+        self.assertFalse(
+            sed.bym2_smooth(
+                areas,
+                {},
+                care_receipt={"receipt_id": "care-track23-1", "signed_by": "panel"},
+            )["public_promotion_hold"]
+        )
+
+    def test_bym2_parent_rollup_is_population_weighted(self) -> None:
+        areas = [
+            {
+                "area_id": "BIG",
+                "geography_level": "SA2",
+                "parent_id": "P",
+                "population": 1000,
+                "observed_count": 400,
+            },
+            {
+                "area_id": "TINY",
+                "geography_level": "SA2",
+                "parent_id": "P",
+                "population": 10,
+                "observed_count": 1,
+            },
+        ]
+        res = sed.bym2_smooth(areas, {}, phi=0.0, tau=1e-6)
+        self.assertGreater(res["parent_rollups"]["P"]["smoothed_rate"], 0.39)
 
     def test_sii_rii_exact_linear_gradient(self) -> None:
         # Midpoint ridits: 0.125, 0.375, 0.625, 0.875; y = 0.4 + 0.5 * r
@@ -99,6 +128,15 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
             res["composition_effect"] + res["rate_effect"], res["total_gap"], places=12
         )
 
+    def test_kitagawa_rejects_unmatched_categories(self) -> None:
+        ga = [
+            {"category": "metro", "population": 100, "rate": 0.8},
+            {"category": "remote", "population": 100, "rate": 0.2},
+        ]
+        gb = [{"category": "metro", "population": 100, "rate": 0.8}]
+        with self.assertRaises(ValueError):
+            sed.kitagawa_decomposition(ga, gb)
+
     def test_oaxaca_blinder_twofold_identity(self) -> None:
         x_a = [[1.0, 2.0], [2.0, 1.0], [3.0, 4.0], [4.0, 2.0]]
         y_a = [2.0 + 0.5 * x[0] + 1.5 * x[1] for x in x_a]
@@ -112,6 +150,14 @@ class TestSpatialEquityDecomposition(unittest.TestCase):
             res["total_gap"],
             places=10,
         )
+        with self.assertRaises(ValueError):
+            sed.oaxaca_blinder_twofold(
+                [[0.0], [1.0]],
+                [0.0, 1.0],
+                [[0.0, 0.0], [1.0, 1.0]],
+                [0.0, 1.0],
+                feature_names=["x"],
+            )
 
     def test_pipeline_guardrails(self) -> None:
         out = sed.run_spatial_equity_pipeline()

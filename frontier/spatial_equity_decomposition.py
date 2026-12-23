@@ -11,6 +11,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from frontier.australian_atlas import validate_care_receipt
+
 GEOGRAPHY = "Australia"
 SLICE_ID = "TRACK-23-PR-1"
 EPISTEMIC_CLASS = "modelled_scenario"
@@ -67,9 +69,7 @@ def bym2_smooth(
     has_iloc_iare = any(
         str(a.get("geography_level", "")).upper() in {"ILOC", "IARE"} for a in areas
     )
-    care_hold = has_iloc_iare and not bool(
-        care_receipt and care_receipt.get("receipt_id")
-    )
+    care_hold = has_iloc_iare and not validate_care_receipt(care_receipt)
 
     observed: dict[str, tuple[float, float]] = {}
     suppressed_ids: set[str] = set()
@@ -139,6 +139,7 @@ def bym2_smooth(
                     "suppressed": False,
                     "observed_rate": cnt / pop,
                     "smoothed_rate": rates[aid],
+                    "population": pop,
                     "epistemic_class": EPISTEMIC_CLASS,
                 }
             )
@@ -156,7 +157,10 @@ def bym2_smooth(
             "smoothed_rate": (
                 None
                 if any(r["suppressed"] for r in children)
-                else sum(r["smoothed_rate"] for r in children) / len(children)
+                else (
+                    sum(r["smoothed_rate"] * r["population"] for r in children)
+                    / sum(r["population"] for r in children)
+                )
             ),
         }
         for pid, children in sorted(by_parent.items())
@@ -275,8 +279,10 @@ def kitagawa_decomposition(
     """Exact Kitagawa decomposition separating composition vs rate differences."""
     map_a = {str(r["category"]): r for r in group_a}
     map_b = {str(r["category"]): r for r in group_b}
-    cats = sorted(set(map_a) & set(map_b))
-    _require(bool(cats), "groups must share at least one category")
+    cats_a = set(map_a)
+    cats_b = set(map_b)
+    _require(bool(cats_a) and cats_a == cats_b, "groups must share matching categories")
+    cats = sorted(cats_a)
     tot_a = sum(float(map_a[c]["population"]) for c in cats)
     tot_b = sum(float(map_b[c]["population"]) for c in cats)
     _require(tot_a > 0.0 and tot_b > 0.0, "group populations must be positive")
@@ -330,7 +336,13 @@ def oaxaca_blinder_twofold(
     feature_names: list[str],
 ) -> dict[str, Any]:
     """Twofold Oaxaca-Blinder decomposition using group A as reference."""
-    _require(len(x_a[0]) == len(feature_names), "feature_names length mismatch")
+    _require(bool(x_a) and bool(x_b), "design matrices must be non-empty")
+    n_features = len(feature_names)
+    _require(
+        all(len(row) == n_features for row in x_a)
+        and all(len(row) == n_features for row in x_b),
+        "feature_names length mismatch",
+    )
     beta_a, mean_a = _ols_with_intercept(x_a, y_a)
     beta_b, mean_b = _ols_with_intercept(x_b, y_b)
     mean_y_a = sum(y_a) / len(y_a)
