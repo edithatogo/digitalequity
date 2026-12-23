@@ -2,10 +2,10 @@
   "schema_version": 1,
   "track_id": "TRACK-20",
   "slice_id": "TRACK-20-PR-1",
-  "title": "Candidate formal Stage A acceptance: six bounded capabilities, isolated provider runtimes",
-  "status": "qualification_pending",
-  "stage_a_complete": false,
-  "parity_verified": false,
+  "title": "Formal Slice 1 Stage A capability acceptance — Dapane and Voiage",
+  "status": "stage_a_passed",
+  "stage_a_complete": true,
+  "parity_verified": true,
   "stage_b_mirror_retirement_started": false,
   "local_mirrors_removed": [],
   "runtime": {
@@ -13,7 +13,12 @@
     "dapane_transport": "native_cli_json",
     "dapane_python_binding_qualified": false,
     "voiage_provider_python": "3.15.2",
-    "voiage_transport": "installed_locked_provider_json"
+    "voiage_transport": "installed_locked_provider_json",
+    "dapane_rust": "1.100.1",
+    "dapane_package_requires_python": ">=3.15.1,<3.16",
+    "voiage_version": "3.1.0",
+    "voiage_numpy": "2.5.5",
+    "voiage_pyarrow": "26.0.1"
   },
   "provider_pins": {
     "dapane": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
@@ -27,10 +32,159 @@
   },
   "received_base": "2310424dcc697e014e0d6f8030de225bb58f43df",
   "pending": [
-    "exact hosted artifact covering all six capabilities",
-    "independent review",
-    "protected reception"
+    "final current-base CI and independent review of acceptance record",
+    "protected reception of acceptance record"
   ],
   "scientific_acceptance": false,
-  "authorises_release": false
+  "authorises_release": false,
+  "stage": "stage_a_complete_all_pr1_capabilities_verified",
+  "upstream_prs_merged": true,
+  "acceptance_effective_on": "protected_merge_of_this_record_with_all_required_checks_and_independent_review_completed",
+  "upstream_receiving": {
+    "dapane": {
+      "pr": 203,
+      "merge_commit": "1be40cbb801e3ce589ea06f138e09b5736688f0b"
+    },
+    "voiage": {
+      "pr": 1465,
+      "merge_commit": "6a785b8facc79b81cd4ba2edfad0624f15703e95",
+      "tested_descendant": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+    }
+  },
+  "qualification": {
+    "candidate_commit": "a27619dc7cce9344d4676496b41afac5f82d4e0b",
+    "tested_checkout": "9d5da3fc07fa4ee6b9b908221b899eedfd3f11b5",
+    "tested_tree": "6e06c8c4b289fcaf46ffc8ff86d9fcb909e8d84e",
+    "run_id": 51447136594,
+    "job_id": 158979024648,
+    "attempt": 1,
+    "artifact_id": 17710658666,
+    "archive_sha256": "d8826a7c0fa00f25de04caf146a1e88d482a83585cc80f74f7d6fcbaff52e179",
+    "archive_readback_verified": true,
+    "members": {
+      "track20-dapane-discount.json": "093c147c3810a92c98ff6d0e0108b88294efc4181b2d6d7c21be0ddcbeec3c45",
+      "track20-voiage-evppi.json": "9b361c8af39d46c9e8a60fcf1fb5c00e95f1749cfbae0907d413a9b764e64ce7"
+    },
+    "provider_identities": {
+      "dapane_binary_sha256": "e38f150cc23e56de78791481de0636286c959d2b09186c42fd87291bc8bb9a7d",
+      "dapane_lock_sha256": "c24bae628a1a5486778e97a296227f4b9eab95797824ffe5b7ea736f8f2dcd9c",
+      "voiage_uv_lock_sha256": "274ce08442423225900342642aa5e68f8ba7554c9371638ec388364b8e04db29",
+      "voiage_cargo_lock_sha256": "5bf270afe06ef21ba55ed6f57f2916231bc7e6ee883099c16933c924eb8ff6c4"
+    },
+    "source_bindings": {
+      "frontier/dapane_adapter.py": "4d0a35207dc5bf6e03b0270e2d6247f0ded5c20ae408d1d0bd40afca03245fad",
+      "frontier/voiage_decision_analytics.py": "31b2943502b0dbc99383772346da4f64fb2c2f72a728c688ef95a9574af6981d",
+      "tests/verify_track20_dapane_discount_interop.py": "2f68bb9da720565acebd7918f5ab1b5d75bdcd866d3fb6d694cd0fefd51aaac0",
+      "tests/verify_track20_voiage_evppi_interop.py": "79a5a8c5135903fa69d6a3cb2942f15a09efba577159c02d50699f66fc912a78"
+    }
+  },
+  "results": {
+    "dapane_interval_rate_boundary": {
+      "status": "passed",
+      "exact_quantity_conservation": "1/3+2/3=1",
+      "total_exact": "110/1",
+      "total_rounded_aud": "110.00",
+      "rejected_cases": [
+        "quote_gap",
+        "quote_overlap"
+      ]
+    },
+    "dapane_evaluate_discount": {
+      "status": "passed",
+      "positive_cases": 9,
+      "rejection_cases": 3,
+      "parity": "exact rational values and rounded output, per period and total"
+    },
+    "dapane_nwau_nep26_funding_vs_opportunity_cost": {
+      "status": "passed",
+      "funding_exact": "18545/2",
+      "funding_rounded_aud": "9272.50",
+      "separate_resource_cost_cases_aud": [
+        "30.00",
+        "603000.00"
+      ],
+      "combined_total_omitted": true,
+      "rejected_cases": [
+        "quote_not_effective",
+        "valuation_mismatch"
+      ],
+      "activity_calculator_qualified": false,
+      "actual_payment_verified": false
+    },
+    "voiage_dcea_atkinson_kolm": {
+      "status": "passed",
+      "atkinson_delta": {
+        "upstream": 1.394703265752561,
+        "local": 1.394703
+      },
+      "kolm_delta": {
+        "upstream": 1.358418295234852,
+        "local": 1.358418
+      },
+      "precision_decimals": 6,
+      "quadrant": "win_win"
+    },
+    "voiage_finite_voh": {
+      "status": "passed",
+      "method_maturity": "experimental",
+      "normative_values": {
+        "C0": 8,
+        "Cf": 9,
+        "P0": 9,
+        "Pf": 9.5,
+        "static_voh": 1,
+        "dynamic_voh": 0.5,
+        "evpi_common": 1,
+        "evpi_stratified": 0.5
+      },
+      "normative_and_au64_max_abs_error": 0,
+      "negated_minimization_identity_residual": 0,
+      "care_hold_preserved": true,
+      "sample_information_qualified": false
+    },
+    "voiage_blocker_bounty_evppi": {
+      "status": "passed",
+      "method": "versioned_current_cross_fitted_evppi_only",
+      "current_mirror_gate_count": 8,
+      "n_samples": 200,
+      "seed": 42,
+      "folds": 5,
+      "reporting_precision": {
+        "per_decision": 6,
+        "population": 2
+      },
+      "analytic_oracles": 2,
+      "finite_sample_evaluations": 192,
+      "independent_sample_sets": 48,
+      "all_true_top_gate_selections": true,
+      "ties_permitted": true,
+      "universal_superiority_claimed": false,
+      "heuristic_study_value_equivalence_claimed": false,
+      "formal_evsi_qualified": false,
+      "historical_comparator": {
+        "revision": "eb5adcbeed141debb682376a0ae30cb9cbea5e3c",
+        "sha256": "a1584a8e0121d6da07aa263116dc90c925cbd85de7b690fc6a8f37f41e63bb39",
+        "disposition": "method_change_not_numerical_parity"
+      }
+    }
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "epistemic_class": "modelled_scenario",
+    "emails_sent": 0,
+    "standalone_mchs_dependency": null,
+    "care_and_track_11_holds_preserved": true,
+    "retirement_policy": "separate_stage_b_requires_review",
+    "scientific_acceptance": false,
+    "authorises_release": false
+  },
+  "excluded": [
+    "Dapane installed Python binding parity",
+    "NWAU activity calculation from clinical data or actual payment",
+    "Voiage formal preposterior EVSI and heuristic study-value equivalence",
+    "general finite-sample validity or empirical decision values",
+    "whole TRACK-20 acceptance",
+    "Stage B implementation or mirror retirement"
+  ]
 }
