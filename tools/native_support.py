@@ -1,0 +1,281 @@
+# SPDX-License-Identifier: Apache-2.0
+"""Consume the verified ASGS2021 native hierarchy without geographic interpolation.
+
+This is a bounded Silver support supplement, not a spatial-overlay engine.
+Real public release readback and analytical execution belong in GitHub Actions.
+"""
+
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+import csv
+from datetime import date
+import gzip
+import json
+import os
+from pathlib import Path
+import re
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if not __package__:
+    sys.path.insert(0, str(ROOT))
+
+from tools import national_geography as geo
+from tools import track07_release as release
+from tools.source_readiness import sha256, strict_json
+
+HEADER = (
+    "mb_code_2021", "mb_category", "sa1_code_2021", "sa2_code_2021",
+    "sa3_code_2021", "state_code_2021", "published_area_sqkm",
+    "persons_2021", "dwellings_2021", "support", "count_status", "dwelling_status",
+)
+LEVELS = {"MB": 11, "SA1": 11, "SA2": 9, "SA3": 5}
+FIELDS = {level: level.lower() + "_code_2021" for level in LEVELS}
+VINTAGE = "ASGS2021"
+RELEASE_SHA256 = "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+UNAVAILABLE = {"suppressed", "unknown", "not_collected", "not_applicable", "access_unavailable"}
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def integer(value):
+    require(isinstance(value, str) and re.fullmatch(r"[0-9]+", value) is not None,
+            "expected published nonnegative integer")
+    return int(value)
+
+
+def build_index(rows):
+    """Return exact native parents and Census support, with special mass separate."""
+    parents = {level: {} for level in LEVELS}
+    population = {level: Counter() for level in LEVELS}
+    seen, sa1_parent, special = set(), {}, Counter()
+    counts = Counter()
+    for row in rows:
+        require(set(row) == set(HEADER) and all(isinstance(v, str) for v in row.values()),
+                "native crosswalk row differs from producer header")
+        mb = row[FIELDS["MB"]]
+        require(mb not in seen, "duplicate Mesh Block")
+        seen.add(mb)
+        kind = geo.support(row["mb_category"])
+        require(row["support"] == kind, "native category and support disagree")
+        counts[kind] += 1
+        if kind == "outside_australia":
+            require((mb, row[FIELDS["SA1"]], row[FIELDS["SA2"]],
+                     row[FIELDS["SA3"]], row["state_code_2021"]) ==
+                    (geo.OUTSIDE, geo.OUTSIDE, "ZZZZZZZZZ", "ZZZZZ", "Z")
+                    and row["count_status"] == "not_in_census_workbook"
+                    and not row["persons_2021"] and not row["dwellings_2021"],
+                    "Outside Australia is not a population observation")
+            continue
+        state = row["state_code_2021"]
+        require(len(state) == 1 and state in "123456789", "invalid native state")
+        codes = {level: row[field] for level, field in FIELDS.items()}
+        require(all(re.fullmatch(state + r"[0-9]{" + str(LEVELS[level] - 1) + "}", code)
+                    for level, code in codes.items()), "invalid native area code")
+        sa3 = codes["SA3"]
+        require((kind == "special_purpose") == sa3.endswith(("9797", "9999")),
+                "special-purpose code mismatch")
+        require(row["count_status"] == "observed_perturbed", "unexpected Census status")
+        persons = integer(row["persons_2021"])
+        if kind == "special_purpose":
+            special[(state, row["mb_category"])] += persons
+            continue
+        require(sa1_parent.setdefault(codes["SA1"], codes["SA2"]) == codes["SA2"],
+                "conflicting SA1 to SA2 parent")
+        for level, code in codes.items():
+            require(parents[level].setdefault(code, sa3) == sa3,
+                    "conflicting native parent")
+            population[level][code] += persons
+    require(bool(parents["SA3"]), "no spatial native support")
+    spatial = sum(population["SA3"].values())
+    require(all(sum(mass.values()) == spatial for mass in population.values()),
+            "native population mass does not conserve")
+    return {
+        "parents": parents, "population": {k: dict(v) for k, v in population.items()},
+        "persons_spatial": spatial, "persons_special": sum(special.values()),
+        "mesh_blocks": len(seen), "mesh_blocks_spatial": counts["spatial"],
+        "mesh_blocks_special": counts["special_purpose"],
+        "outside_count": counts["outside_australia"],
+        "special": dict(special),
+    }
+
+
+def period_supported(row):
+    label, kind, precision = (row.get(k) for k in
+                              ("reference_period", "period_type", "date_precision"))
+    if not isinstance(label, str):
+        return False
+    try:
+        if kind == "day" and precision == "day":
+            return date.fromisoformat(label).isoformat() == label
+        if kind == "month" and precision == "month":
+            return bool(re.fullmatch(r"[0-9]{4}-(0[1-9]|1[0-2])", label)
+                        and 1 <= int(label[:4]) <= 9999)
+        if kind == "quarter" and precision == "quarter":
+            return bool(re.fullmatch(r"[0-9]{4}-Q[1-4]", label)
+                        and 1 <= int(label[:4]) <= 9999)
+        if kind == "calendar_year" and precision == "year":
+            return bool(re.fullmatch(r"[0-9]{4}", label) and 1 <= int(label) <= 9999)
+        if kind == "financial_year" and precision == "year":
+            match = re.fullmatch(r"([0-9]{4})-([0-9]{2}|[0-9]{4})", label)
+            if match and 1 <= int(match[1]) < 9999:
+                return match[2] == str(int(match[1]) + 1)[-len(match[2]):]
+    except ValueError:
+        return False
+    return False
+
+
+def exact_support_key(index, row):
+    """Exact native area and period only; equality does not establish comparability."""
+    level, code = row.get("area_type"), row.get("area_code")
+    if (not isinstance(level, str) or not isinstance(code, str)
+            or level not in LEVELS or row.get("geography_version") != VINTAGE
+            or code not in index["parents"][level] or not period_supported(row)):
+        return None
+    return (level, code, VINTAGE, row["reference_period"], row["period_type"], row["date_precision"])
+
+
+def rollup_counts(index, source_level, rows):
+    """Bounded exact Census count rollup; never replace withheld cells with the index."""
+    require(source_level in {"MB", "SA1", "SA2"}, "require a finer native partition")
+    declared, provenance = {}, None
+    for row in rows:
+        key = exact_support_key(index, row)
+        require(key is not None and key[0] == source_level and key[3:] ==
+                ("2021", "calendar_year", "year")
+                and row.get("population_concept") == "usual_resident_persons"
+                and row.get("allocation_method") is None,
+                "only native 2021 Census usual resident count support is implemented")
+        source, run = row.get("source_release_id"), row.get("run_id")
+        require(isinstance(source, str) and bool(source.strip())
+                and (run is None or isinstance(run, str)), "source edition required")
+        pair = (source, run)
+        if provenance is None:
+            provenance = pair
+        require(pair == provenance, "mixed source editions or runs")
+        code = key[1]
+        require(code not in declared, "duplicate count cell")
+        value, status = row.get("source_count"), row.get("source_count_status")
+        if status == "observed":
+            require(type(value) is int and value >= 0 and
+                    value == index["population"][source_level][code],
+                    "count differs from qualified Census support")
+        else:
+            require(status in UNAVAILABLE and value is None,
+                    "unavailable count must be null; estimated counts are not additive here")
+        declared[code] = (value, status)
+    require(provenance is not None, "no count observations")
+    totals, statuses = Counter(), {}
+    for code, target in index["parents"][source_level].items():
+        value, status = declared.get(code, (None, "unknown"))
+        statuses.setdefault(target, Counter())[status] += 1
+        if status == "observed":
+            totals[target] += value
+    result = []
+    for target, group in sorted(statuses.items()):
+        complete = set(group) == {"observed"}
+        status = "observed" if complete else "suppressed" if group["suppressed"] else "unknown"
+        result.append({
+            "area_type": "SA3", "area_code": target, "geography_version": VINTAGE,
+            "reference_period": "2021", "period_type": "calendar_year", "date_precision": "year",
+            "population_concept": "usual_resident_persons", "source_level": source_level,
+            "source_count": totals[target] if complete else None,
+            "source_count_status": status, "input_status_counts": dict(group),
+            "source_release_id": provenance[0], "input_run_id": provenance[1],
+            "classification": "candidate_native_rollup", "publication_authorised": False,
+        })
+    return result
+
+
+def rows_from_parts(root, names):
+    for name in names:
+        with gzip.open(root / name, "rt", encoding="utf-8", newline="") as stream:
+            reader = csv.DictReader(stream, strict=True)
+            require(reader.fieldnames == list(HEADER), "native crosswalk header differs")
+            yield from reader
+
+
+def verified_scope(root, scope):
+    prefix = f"geography/{scope}"
+    names = ([f"{prefix}/{release.CROSSWALK}.gz"] if scope == "fnq" else release.PARTS)
+    index = build_index(rows_from_parts(root, names))
+    summary = strict_json(root / prefix / "summary.json")
+    for key in ("mesh_blocks", "persons_spatial", "persons_special"):
+        require(index[key] == summary[key], "native index differs from retained summary")
+    with (root / prefix / "sa3_meshblock_population_2021.csv").open(
+            encoding="utf-8", newline="") as stream:
+        rows = list(csv.DictReader(stream, strict=True))
+    expected = {r["sa3_code_2021"]: integer(r["persons_2021"]) for r in rows}
+    require(len(expected) == len(rows) and expected == index["population"]["SA3"],
+            "native index differs from retained SA3 population")
+    require(len(expected) == summary["spatial_sa3_count"], "native SA3 support differs")
+    if scope == "fnq":
+        require(set(expected) == set(geo.FNQ_CODES) and not index["outside_count"]
+                and not index["persons_special"], "FNQ selection differs")
+    else:
+        require(index["outside_count"] == 1, "national outside support differs")
+    return index
+
+
+def readback(abs_root, adii_root, expected_sha):
+    require(os.environ.get("GITHUB_ACTIONS") == "true",
+            "real release readback requires GitHub Actions")
+    require(expected_sha == RELEASE_SHA256, "unreviewed public release pin")
+    path = release.EVIDENCE / "track07-public-releases.json"
+    require(sha256(path) == expected_sha, "public release inventory differs")
+    releases = strict_json(path)["releases"]
+    roots = {"abs": abs_root, "adii": adii_root}
+    for root in roots.values():
+        require(root.is_dir() and not any(p.is_symlink() for p in (root, *root.parents))
+                and not root.resolve().is_relative_to(ROOT), "external materialised release required")
+    results = [release.verify(kind, roots[kind], releases[kind]) for kind in release.POLICY]
+    fnq, national = (verified_scope(abs_root, scope) for scope in ("fnq", "national"))
+    for level in LEVELS:
+        regional_parents = {code: parent for code, parent in national["parents"][level].items()
+                            if parent in geo.FNQ_CODES}
+        require(regional_parents == fnq["parents"][level] and
+                all(national["population"][level][code] == mass
+                    for code, mass in fnq["population"][level].items()),
+                "FNQ native support differs from national subset")
+    # Recheck immutable inputs after consumption; retain no row-level observations.
+    require(sha256(path) == expected_sha, "release evidence changed")
+    for kind in release.POLICY:
+        for row in releases[kind]["files"]:
+            release.check_file(roots[kind], row["path"], row)
+    return {
+        "schema_version": 1, "kind": "native_support_readback",
+        "status": "verified_public_derivatives_and_native_support",
+        "release_inventory_sha256": expected_sha, "releases": results,
+        "scopes": {name: {
+            "native_spatial_area_counts": {k: len(v) for k, v in index["parents"].items()},
+            **{k: index[k] for k in ("mesh_blocks", "persons_spatial", "persons_special", "outside_count")},
+        } for name, index in (("fnq", fnq), ("national", national))},
+        "fnq_native_subset_verified": True, "geography_version": VINTAGE,
+        "spatial_geometry_qualified": False, "cross_vintage_allocation": False,
+        "adii_sa3_allocation": False, "native_dhe_qualification": False,
+        "catalogue_registration": False, "scientific_admission_granted": False,
+        "publication_authorised": False,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--offline", required=True, action="store_true")
+    parser.add_argument("--abs", type=Path, required=True)
+    parser.add_argument("--adii", type=Path, required=True)
+    parser.add_argument("--expected-release-sha256", required=True)
+    args = parser.parse_args()
+    try:
+        print(json.dumps(readback(args.abs, args.adii, args.expected_release_sha256),
+                         indent=2, sort_keys=True, allow_nan=False))
+    except (ValueError, KeyError, TypeError, OSError, EOFError, csv.Error) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()
