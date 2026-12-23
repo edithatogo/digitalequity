@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-1",
+  "title": "Two-stage dapane & voiage upstream cutover \u2014 Stage A voiage merged (dapane & parity pending)",
+  "generated_date": "2026-12-23",
+  "timezone": "Australia/Brisbane",
+  "status": "in_progress",
+  "stage": "stage_a_partial_upstream_merged_parity_pending",
+  "stage_a_complete": false,
+  "parity_verified": false,
+  "stage_b_mirror_retirement_started": false,
+  "local_mirrors_removed": [],
+  "upstream_status": {
+    "voiage": {
+      "repository": "edithatogo/voiage",
+      "pull_request": "https://github.com/edithatogo/voiage/pull/1465",
+      "merged_commit": "6a785b8facc79b81cd4ba2edfad0624f15703e95",
+      "capability": "dcea_atkinson_kolm and cross-fitted blocker_bounty_evppi in voiage.methods",
+      "codex_review_clean": true,
+      "signed_commit": true
+    },
+    "dapane": {
+      "repository": "edithatogo/dapane",
+      "pull_request": "https://github.com/edithatogo/dapane/pull/199",
+      "status": "open_blocked_external_scanner_image",
+      "blocker": "offline-ai-security / offline-security flags CVE-2026-143941 / CVE-2026-147483 on frozen wolfi-base image pinned at repository-standards@d71c7e86",
+      "codex_review_clean": true
+    }
+  },
+  "pending_stage_a_gates": [
+    "Rebuild/re-qualify the Wolfi scanner image in edithatogo/repository-standards to unblock and merge edithatogo/dapane#199, then update DAPANE_PINNED_REVISION.",
+    "Record passing parity receipts comparing upstream dapane and voiage outputs against frontier/dapane_adapter.py and frontier/voiage_decision_analytics.py."
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "emails_sent": 0,
+    "retirement_policy": "two_stage_upstream_confirmed_only",
+    "standalone_mchs_dependency": null
+  }
+}

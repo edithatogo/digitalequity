@@ -34,6 +34,7 @@
     "All Stage B thin AU bindings preserve modelled_scenario / epistemic tags, TRACK-11 empirical holds, and CARE ILOC/IARE promotion holds."
   ],
   "active_slices": [
+    "TRACK-20-PR-1",
     "TRACK-20-PR-2"
   ],
   "completed_slices": [],
