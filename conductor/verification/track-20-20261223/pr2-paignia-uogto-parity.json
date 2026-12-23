@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "uogto": {
+    "uogto_pinned_revision": "846d6c3fd31d4630a4da2a0295b9bcba8b345e49",
+    "core_ontology_files": 13,
+    "triples_per_game": {
+      "commonwealth_state_cost_shifting": 18,
+      "mbsp_uomo_coinvestment_disclosure": 18
+    }
+  },
+  "paignia": {
+    "paignia_pinned_revision": "f3170c59563fcb92e44c4daa74601c6e100aa62b",
+    "games_solved_in_rust": [
+      "commonwealth_state_cost_shifting",
+      "mbsp_uomo_coinvestment_disclosure"
+    ]
+  },
+  "games_verified": [
+    "commonwealth_state_cost_shifting",
+    "mbsp_uomo_coinvestment_disclosure"
+  ]
+}

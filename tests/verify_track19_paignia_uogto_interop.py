@@ -26,6 +26,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+from fractions import Fraction
 from pathlib import Path
 from typing import Any
 
@@ -124,6 +125,11 @@ def _verify_uogto_annotations(
     }
 
 
+def _ratio_expr(val: float) -> str:
+    frac = Fraction(str(val)).limit_denominator(1_000_000)
+    return f'InspectionRatio::new({frac.numerator}, {frac.denominator}).expect("finite ratio")'
+
+
 def _rust_harness_source(bundle: dict[str, Any]) -> str:
     """Generate a minimal Rust harness exercising paignia-solve on exported requests."""
     lines = [
@@ -132,10 +138,6 @@ def _rust_harness_source(bundle: dict[str, Any]) -> str:
         "    enclose_credal_nash, solve_correlated_equilibrium, CorrelatedEquilibriumConfig,",
         "    CorrelatedEquilibriumStatus, InspectionRatio,",
         "};",
-        "",
-        "fn r(val: f64) -> InspectionRatio {",
-        '    InspectionRatio::from_f64(val).expect("finite ratio")',
-        "}",
         "",
         "fn main() {",
     ]
@@ -149,10 +151,10 @@ def _rust_harness_source(bundle: dict[str, Any]) -> str:
             cp = v["column_payoffs"]
             lines.append("        Bimatrix2 {")
             lines.append(
-                f"            row_payoffs: [[r({rp[0][0]!r}), r({rp[0][1]!r})], [r({rp[1][0]!r}), r({rp[1][1]!r})]],"
+                f"            row_payoffs: [[{_ratio_expr(rp[0][0])}, {_ratio_expr(rp[0][1])}], [{_ratio_expr(rp[1][0])}, {_ratio_expr(rp[1][1])}]],"
             )
             lines.append(
-                f"            column_payoffs: [[r({cp[0][0]!r}), r({cp[0][1]!r})], [r({cp[1][0]!r}), r({cp[1][1]!r})]],"
+                f"            column_payoffs: [[{_ratio_expr(cp[0][0])}, {_ratio_expr(cp[0][1])}], [{_ratio_expr(cp[1][0])}, {_ratio_expr(cp[1][1])}]],"
             )
             lines.append("        },")
         lines.append("    ];")
@@ -173,22 +175,23 @@ def _rust_harness_source(bundle: dict[str, Any]) -> str:
         lines.append(
             f"    let ce_col = vec![vec![{cp[0][0]!r}, {cp[0][1]!r}], vec![{cp[1][0]!r}, {cp[1][1]!r}]];"
         )
-        lines.append("    let ce_weights = vec![")
-        for i in range(2):
-            for j in range(2):
-                lines.append(f"        {rp[i][j] + cp[i][j]!r},")
-        lines.append("    ];")
+        lines.append(
+            f"    let ce_weights = vec![vec![{rp[0][0] + cp[0][0]!r}, {rp[0][1] + cp[0][1]!r}], vec![{rp[1][0] + cp[1][0]!r}, {rp[1][1] + cp[1][1]!r}]];"
+        )
         lines.append(
             '    let ce = solve_correlated_equilibrium(&ce_row, &ce_col, &ce_weights, CorrelatedEquilibriumConfig::default()).expect("ce solve");'
         )
         lines.append(
-            f'    assert_eq!(ce.status, CorrelatedEquilibriumStatus::ApproximateOptimum, "CE status mismatch for {gid}");'
+            f'    assert_eq!(ce.status(), CorrelatedEquilibriumStatus::ApproximateOptimum, "CE status mismatch for {gid}");'
         )
         lines.append(
-            f'    assert!(ce.primal.within_tolerance, "CE tolerance failed for {gid}");'
+            f'    let cand = ce.accepted_candidate().expect("accepted CE candidate for {gid}");'
         )
         lines.append(
-            f"    let diff = (ce.primal.objective.lower - {py_ce['objective_value']!r}).abs();"
+            f'    assert!(cand.primal.within_tolerance && cand.certificate.within_tolerance, "CE tolerance failed for {gid}");'
+        )
+        lines.append(
+            f"    let diff = (cand.primal.objective.lower - {py_ce['objective_value']!r}).abs();"
         )
         lines.append(
             f'    assert!(diff <= 1e-5, "CE objective mismatch for {gid}: {{}}", diff);'

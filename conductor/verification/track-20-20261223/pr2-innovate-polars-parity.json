@@ -1,0 +1,12 @@
+{
+  "status": "passed",
+  "innovate_pinned_revision": "963a06e89cea9347a4623d1fc70dd31ddb6d2872",
+  "norton_bass_max_abs_error": 0.0,
+  "complementary_goods_max_abs_error": 4.551914400963142e-15,
+  "multi_product_max_abs_error": 5.7301940969978205e-12,
+  "split_conformal_width_error": 0.0,
+  "temporal_block_holdout_verified": true,
+  "calibration_end_time": 7.75,
+  "holdout_start_time": 8.0,
+  "arrow_ipc_rows_verified": 147
+}
