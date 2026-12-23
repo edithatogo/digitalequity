@@ -11,12 +11,15 @@ from pathlib import Path
 from fractions import Fraction
 import subprocess
 import sys
+import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from frontier.dapane_adapter import discount_cash_flows, evaluate_interval_schedule
+from frontier.dapane_adapter import (
+    DAPANE_PINNED_REVISION, discount_cash_flows, evaluate_interval_schedule,
+)
 
-PIN = "2c3d1474c371f895c8417e55c2b25b2f754fdf83"
+PIN = "40ba35fb84ba4074d783e7b23a83f85d3536617a"
 
 
 def digest(path):
@@ -119,8 +122,10 @@ def verify(root):
         raise ValueError("run the installed-provider comparison in GitHub Actions")
     if sys.version_info[:3] != (3, 15, 1):
         raise ValueError("require pinned consumer Python")
-    if revision(root) != PIN:
+    if revision(root) != PIN or DAPANE_PINNED_REVISION != PIN:
         raise ValueError("wrong immutable provider revision")
+    requires_python = tomllib.loads((root / "pyproject.toml").read_text())["project"]["requires-python"]
+    assert requires_python == ">=3.15.2,<3.16"
     binary = root / "target/debug/dapane"
     scenarios = [
         ("pbac-5-start", ["100", "105", "110.25"], "0.05", "start_of_year", "300.00"),
@@ -179,6 +184,10 @@ def verify(root):
         "scope": "synthetic_discount_and_interval_cli_parity_only",
         "interval": verify_interval(root, binary),
         "provider_revision": PIN,
+        "transport": "native_cli_json",
+        "consumer_python": "3.15.1",
+        "python_package_requires_python": requires_python,
+        "python_package_installed": False,
         "provider_binary_sha256": digest(binary),
         "provider_lock_sha256": digest(root / "Cargo.lock"),
         "consumer_revision": revision(ROOT),
