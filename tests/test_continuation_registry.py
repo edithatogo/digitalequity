@@ -1047,6 +1047,117 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(extension["native_runtime_qualified"] or extension["scientific_acceptance"]
                          or extension["authorises_release"])
 
+    def check_track20_workflow_forward(self):
+        """Verify the scoped current test edition without overwriting historical bindings."""
+        path = BASE / "verification/maintenance-repair-20261220/track20-workflow-forward-20261224.json"
+        self.assertTrue(path.is_file() and not path.is_symlink())
+        edition = json.loads(path.read_bytes())
+        self.assertEqual(edition["schema_version"], 1)
+        self.assertEqual(edition["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(edition["receiving_base"], "611676922812b9f5286e46ff45c8b6fcb4eeda9c")
+        self.assertEqual(edition["workflow"], "track20-dapane-discount-receiving")
+        self.assertEqual(set(edition["current_source_sha256"]), {
+            "tests/test_workflow_contracts.py", "tests/test_continuation_registry.py",
+            ".github/workflows/track20-dapane-discount-receiving.yml",
+            "tests/verify_track20_dapane_discount_interop.py",
+        })
+        self.assertEqual(set(edition["historical_receipts_sha256"]), {
+            "conductor/verification/infrastructure-acceptance-20261220/source-binding.json",
+            "conductor/verification/maintenance-repair-20261220/implementation.json",
+        })
+        self.check_current_files(BASE.parent, edition["historical_receipts_sha256"])
+        for name, digest in edition["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="4768bc940096b4d5704f9bff53642e78ce8accab")
+        latest_path = BASE / "verification/maintenance-repair-20261220/track20-provider-runtime-forward-20261224.json"
+        self.assertTrue(latest_path.is_file() and not latest_path.is_symlink())
+        latest = json.loads(latest_path.read_bytes())
+        self.assertEqual(latest["schema_version"], 1)
+        self.assertEqual(latest["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(latest["receiving_base"], "4768bc940096b4d5704f9bff53642e78ce8accab")
+        self.assertEqual(set(latest["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-workflow-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, latest["previous_receipt_sha256"])
+        self.assertEqual(set(latest["current_source_sha256"]),
+                         set(edition["current_source_sha256"]) | {
+                             "tests/verify_track20_voiage_evppi_interop.py",
+                         })
+        for name, digest in latest["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
+        self.assertFalse(latest["independent_review_completed"])
+        self.assertFalse(latest["scientific_acceptance"] or latest["authorises_release"])
+        current_pin_path = BASE / "verification/maintenance-repair-20261220/track20-dapane-3151-pin-forward-20261224.json"
+        self.assertTrue(current_pin_path.is_file() and not current_pin_path.is_symlink())
+        current_pin = json.loads(current_pin_path.read_bytes())
+        self.assertEqual(current_pin["schema_version"], 1)
+        self.assertEqual(current_pin["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(current_pin["receiving_base"], "eb5adcbeed141debb682376a0ae30cb9cbea5e3c")
+        self.assertEqual(set(current_pin["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-provider-runtime-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, current_pin["previous_receipt_sha256"])
+        self.assertEqual(set(current_pin["current_source_sha256"]),
+                         set(latest["current_source_sha256"]))
+        for name, digest in current_pin["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="dab157eeb256488a95e3ae2be9345fa2dd4803ec")
+        forward_path = BASE / "verification/maintenance-repair-20261220/track20-capability-parity-forward-20261224.json"
+        self.assertTrue(forward_path.is_file() and not forward_path.is_symlink())
+        forward = json.loads(forward_path.read_bytes())
+        self.assertEqual(forward["schema_version"], 1)
+        self.assertEqual(forward["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(forward["receiving_base"], "dab157eeb256488a95e3ae2be9345fa2dd4803ec")
+        self.assertEqual(set(forward["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-dapane-3151-pin-forward-20261224.json",
+            "conductor/verification/maintenance-repair-20261220/track20-evppi-finite-sample-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, forward["previous_receipt_sha256"])
+        self.assertEqual(set(forward["current_source_sha256"]), set(current_pin["current_source_sha256"]))
+        for name, digest in forward["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="2310424dcc697e014e0d6f8030de225bb58f43df")
+        stage_a_path = BASE / "verification/maintenance-repair-20261220/track20-pr1-stage-a-complete-forward-20261224.json"
+        self.assertTrue(stage_a_path.is_file() and not stage_a_path.is_symlink())
+        stage_a = json.loads(stage_a_path.read_bytes())
+        self.assertEqual(stage_a["schema_version"], 1)
+        self.assertEqual(stage_a["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(stage_a["receiving_base"], "2310424dcc697e014e0d6f8030de225bb58f43df")
+        self.assertEqual(set(stage_a["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-capability-parity-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, stage_a["previous_receipt_sha256"])
+        self.assertEqual(set(stage_a["current_source_sha256"]), set(forward["current_source_sha256"]))
+        for name, digest in stage_a["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="7789aeee8c60b62cb7c6ea15558bd9cac3074876")
+        stage_b_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-discount-forward-20261224.json"
+        self.assertTrue(stage_b_path.is_file() and not stage_b_path.is_symlink())
+        stage_b = json.loads(stage_b_path.read_bytes())
+        self.assertEqual(stage_b["schema_version"], 1)
+        self.assertEqual(stage_b["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(stage_b["receiving_base"], "7789aeee8c60b62cb7c6ea15558bd9cac3074876")
+        self.assertEqual(set(stage_b["previous_receipt_sha256"]), {
+            "conductor/verification/maintenance-repair-20261220/track20-pr1-stage-a-complete-forward-20261224.json",
+        })
+        self.check_current_files(BASE.parent, stage_b["previous_receipt_sha256"])
+        self.assertEqual(set(stage_b["current_source_sha256"]),
+                         set(stage_a["current_source_sha256"]) | {
+                             "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
+                         })
+        self.check_current_files(BASE.parent, stage_b["current_source_sha256"])
+        self.assertFalse(stage_b["independent_review_completed"])
+        self.assertFalse(stage_b["scientific_acceptance"] or stage_b["authorises_release"])
+        self.assertFalse(stage_a["independent_review_completed"])
+        self.assertFalse(stage_a["scientific_acceptance"] or stage_a["authorises_release"])
+        self.assertFalse(forward["independent_review_completed"])
+        self.assertFalse(forward["scientific_acceptance"] or forward["authorises_release"])
+        self.assertFalse(current_pin["independent_review_completed"])
+        self.assertFalse(current_pin["scientific_acceptance"] or current_pin["authorises_release"])
+        self.assertFalse(edition["independent_review_completed"])
+        self.assertFalse(edition["scientific_acceptance"] or edition["authorises_release"])
+
     def test_infrastructure_extension_binds_current_adapters_and_operational_source(self):
         record = json.loads((BASE / "verification/infrastructure-acceptance-20261220/source-binding.json").read_bytes())
         self.assertEqual(record["prior_consumer_revision"], INFRASTRUCTURE_BASELINE)
@@ -1082,14 +1193,19 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertTrue(evolved.issubset(record["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name not in evolved
+            if name not in evolved | {"tests/test_workflow_contracts.py"}
         })
         forward = json.loads((BASE / "verification/maintenance-repair-20261220/implementation.json").read_bytes())
         self.assertTrue(evolved.issubset(forward["current_source_sha256"]))
         self.check_current_files(BASE.parent, {
             name: forward["current_source_sha256"][name] for name in evolved
+            if name != "tests/test_continuation_registry.py"
         })
-        for name in sorted(evolved):
+        registry = "tests/test_continuation_registry.py"
+        read_historical_source(BASE.parent, registry, forward["current_source_sha256"][registry],
+                               revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
+        self.check_track20_workflow_forward()
+        for name in sorted(evolved | {"tests/test_workflow_contracts.py"}):
             original = read_historical_source(
                 BASE.parent, name, record["current_source_sha256"][name],
                 revision="878a32d998321336619497d9bdc2b24b3b7db093")
@@ -1986,7 +2102,14 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(record["receiving_revision"], "221369dba5d91396bc1950e50d7378754b9dec5f")
         self.assertEqual(record["prior_opengrep_adoption_revision"], RECEIVING_BASELINE)
         self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
-        self.check_current_files(BASE.parent, record["current_source_sha256"])
+        registry = "tests/test_continuation_registry.py"
+        self.check_current_files(BASE.parent, {
+            name: digest for name, digest in record["current_source_sha256"].items()
+            if name != registry
+        })
+        read_historical_source(BASE.parent, registry, record["current_source_sha256"][registry],
+                               revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
+        self.check_track20_workflow_forward()
         self.assertTrue({
             ".typos.toml", ".github/health-immutable-markdown.json", ".github/opengrep-reviewed-findings.json",
             ".github/workflows/operational-acceptance.yml", ".github/workflows/native-qualification.yml",

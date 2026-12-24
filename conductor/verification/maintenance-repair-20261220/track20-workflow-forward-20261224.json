@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "receiving_base": "611676922812b9f5286e46ff45c8b6fcb4eeda9c",
+  "workflow": "track20-dapane-discount-receiving",
+  "status": "candidate_pending_hosted_and_independent_review",
+  "historical_receipts_sha256": {
+    "conductor/verification/infrastructure-acceptance-20261220/source-binding.json": "66b985f7e508af1568375a5c74d15d660773a7b0eb8bf59a673d0f1c699ef204",
+    "conductor/verification/maintenance-repair-20261220/implementation.json": "640032124e1c40e3f7a463c6d861591d7d0f3736b57e2bd4f460f7b1851aa077"
+  },
+  "current_source_sha256": {
+    "tests/test_workflow_contracts.py": "afd75e2aa45f5d8c9419d3cc12aa4ed20daa09c930da36bb108b6cdd22256b22",
+    "tests/test_continuation_registry.py": "d99830c0cf26197f6a57d19c34ef9b536f154b891748291d932853f40eff4e8b",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "96ef65ac9d837a28ab0bdc2250ceac139d46a1a2e7f1a6d9d7b56cffef9cdd68",
+    "tests/verify_track20_dapane_discount_interop.py": "196193d633162eabd286a7874f951a8a1250a351863aefb32f7e9613d2bee26f"
+  },
+  "independent_review_completed": false,
+  "scientific_acceptance": false,
+  "authorises_release": false
+}
