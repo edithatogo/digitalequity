@@ -708,22 +708,22 @@ def build_integrated_grid(index, *, area_type, area_codes, periods, outcome_seri
             counts[cell["cell_status"]] += 1
             observed &= cell["cell_status"] == "observed"
         joint += int(observed)
+    frame = {"area_type": area_type, "area_codes": sorted(area_codes),
+             "geography_version": VINTAGE,
+             "periods": sorted([{**period,
+                                 "period_start": _utc_bound(period["period_start"]).isoformat().replace("+00:00", "Z"),
+                                 "period_end": _utc_bound(period["period_end"]).isoformat().replace("+00:00", "Z")}
+                                for period in periods], key=lambda period: period["period_start"])}
     return {**result, "classification": "candidate_integrated_longitudinal_view",
+            "frame": frame,
             "series": [series[sid] for sid in sorted(series)], "cells": ordered,
             "expected_cells": len(ordered), "cell_status_counts": dict(sorted(counts.items())),
             "all_series_observed_area_periods": joint}
 
 
-def materialise_integrated_grid(index, *, output, **inputs):
-    """Write an explicitly typed, read-back verified candidate, not a catalogue."""
+def _integrated_table(grid):
     import pyarrow as pa
-    import pyarrow.parquet as pq
-    import tempfile
 
-    require(os.environ.get("GITHUB_ACTIONS") == "true",
-            "physical integrated panel materialisation requires GitHub Actions")
-    output = geo.output_directory(output)
-    grid = build_integrated_grid(index, **inputs)
     series = {x["series_id"]: x for x in grid["series"]}
     fields = ("area_type", "area_code", "geography_version", "period_start", "period_end",
               "period_type", "date_precision", "source_period_label", "series_id", "kind",
@@ -746,7 +746,39 @@ def materialise_integrated_grid(index, *, output, **inputs):
                                                     ensure_ascii=False, allow_nan=False)
                                           if observation is not None else None),
                      "value": value})
-    table = pa.Table.from_pylist(rows, schema=schema)
+    return pa.Table.from_pylist(rows, schema=schema)
+
+def _integrated_receipt(grid, parquet, table, actions_identity):
+    import pyarrow as pa
+
+    return {**{k: v for k, v in grid.items() if k != "cells"},
+            "schema_version": 1, "row_count": table.num_rows,
+            "outputs": [{"path": parquet.name, "bytes": parquet.stat().st_size,
+                         "sha256": sha256(parquet), "row_count": table.num_rows,
+                         "columns": table.schema.names}],
+            "parquet_readback_verified": True, "pyarrow_version": pa.__version__,
+            "producer_sha256": sha256(Path(__file__)), "actions_identity": actions_identity,
+            "catalogue_registration": False}
+
+
+def _panel_actions_identity():
+    keys = ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")
+    identity = {key: os.environ.get(key) for key in keys}
+    require(os.environ.get("GITHUB_ACTIONS") == "true"
+            and all(_nonempty(value) for value in identity.values()),
+            "physical integrated panel execution requires GitHub Actions identity")
+    return identity
+
+
+def materialise_integrated_grid(index, *, output, **inputs):
+    """Write an explicitly typed, read-back verified candidate, not a catalogue."""
+    import pyarrow.parquet as pq
+    import tempfile
+
+    identity = _panel_actions_identity()
+    output = geo.output_directory(output)
+    grid = build_integrated_grid(index, **inputs)
+    table = _integrated_table(grid)
     # A fresh staging directory avoids presenting partial materialisation.
     with tempfile.TemporaryDirectory(prefix=".integrated-panel-", dir=output.parent) as tmp:
         stage = Path(tmp) / "candidate"
@@ -755,20 +787,54 @@ def materialise_integrated_grid(index, *, output, **inputs):
         pq.write_table(table, parquet)
         readback = pq.read_table(parquet)
         require(readback.equals(table, check_metadata=True), "physical panel readback mismatch")
-        outputs = [{"path": parquet.name, "bytes": parquet.stat().st_size, "sha256": sha256(parquet),
-                    "row_count": readback.num_rows, "columns": [f.name for f in readback.schema]}]
-        receipt = {k: v for k, v in grid.items() if k != "cells"}
-        receipt.update({"schema_version": 1, "row_count": readback.num_rows,
-                        "outputs": outputs, "parquet_readback_verified": True,
-                        "pyarrow_version": pa.__version__, "producer_sha256": sha256(Path(__file__)),
-                        "actions_identity": {k: os.environ.get(k) for k in
-                                             ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")},
-                        "catalogue_registration": False})
+        receipt = _integrated_receipt(grid, parquet, readback, identity)
         (stage / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True,
                                                         allow_nan=False) + "\n", encoding="utf-8")
         require(not output.exists(), "output already exists")
         stage.rename(output)
     return receipt
+
+
+def verify_materialised_grid(index, *, output, expected_receipt_sha256, **inputs):
+    """Verify retained bytes and replay the same independently supplied inputs.
+
+    Caller must supply the original, independently verified source/definition/
+    producer closure. This is producer-specific replay, not native catalogue
+    admission. The original execution identity is retained, not authenticated.
+    """
+    import pyarrow.parquet as pq
+
+    _panel_actions_identity()
+    output = geo.plain_path(output)
+    require(output.is_dir() and not output.is_relative_to(ROOT), "external panel directory required")
+    require({p.name for p in output.iterdir()} == {"receipt.json", "integrated-panel.parquet"},
+            "unexpected retained panel artifact inventory")
+    receipt_path = geo.plain_path(output / "receipt.json")
+    parquet = geo.plain_path(output / "integrated-panel.parquet")
+    require(receipt_path.is_file() and parquet.is_file(), "retained regular files required")
+    require(isinstance(expected_receipt_sha256, str) and re.fullmatch(
+        r"[0-9a-f]{64}", expected_receipt_sha256) and sha256(receipt_path) == expected_receipt_sha256,
+        "retained receipt differs from independent pin")
+    receipt = strict_json(receipt_path)
+    require(isinstance(receipt, dict), "retained receipt must be an object")
+    original_identity = receipt.get("actions_identity")
+    require(isinstance(original_identity, dict) and set(original_identity) ==
+            {"GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT"}
+            and all(_nonempty(v) for v in original_identity.values()), "missing original execution identity")
+    grid = build_integrated_grid(index, **inputs)
+    expected = _integrated_table(grid)
+    expected_receipt = _integrated_receipt(grid, parquet, expected, original_identity)
+    require(receipt == expected_receipt, "retained receipt, physical file or supplied inputs differ")
+    table = pq.read_table(parquet)
+    require(table.equals(expected, check_metadata=True), "retained panel differs from exact input replay")
+    require(sha256(receipt_path) == expected_receipt_sha256
+            and sha256(parquet) == expected_receipt["outputs"][0]["sha256"],
+            "retained artifacts changed during verification")
+    return {"status": "retained_panel_replay_verified", "receipt_sha256": expected_receipt_sha256,
+            "parquet_sha256": expected_receipt["outputs"][0]["sha256"], "row_count": table.num_rows,
+            "source_review_verified_here": False, "catalogue_registration": False,
+            "scientific_admission_granted": False, "publication_authorised": False}
+
 
 
 def rows_from_parts(root, names):
