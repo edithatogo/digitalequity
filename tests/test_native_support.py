@@ -10,7 +10,7 @@ sys.path.insert(0, str(ROOT))
 
 from tools.native_support import (assess_outcome_pair, build_index, build_outcome_grid,
                                   exact_support_key, rollup_counts, build_integrated_grid,
-                                  materialise_integrated_grid)
+                                  materialise_integrated_grid, verify_materialised_grid)
 
 
 def block(mb, sa1, sa2, sa3, persons, category="Residential", support="spatial"):
@@ -488,6 +488,49 @@ class IntegratedGridTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 materialise_integrated_grid(self.index, output=output,
                                             context_series=self.context, **self.arguments)
+
+
+
+    def test_retained_artifact_replay_requires_exact_receipt_and_inputs(self):
+        import json
+        import tempfile
+        from tools.source_readiness import sha256
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "candidate"
+            result = materialise_integrated_grid(self.index, output=output,
+                                                 context_series=self.context, **self.arguments)
+            receipt = output / "receipt.json"
+            pin = sha256(receipt)
+            files = {p.name: sha256(p) for p in output.iterdir()}
+            verified = verify_materialised_grid(self.index, output=output, expected_receipt_sha256=pin,
+                                                context_series=self.context, **self.arguments)
+            self.assertEqual(verified["status"], "retained_panel_replay_verified")
+            self.assertEqual(verified["receipt_sha256"], pin)
+            self.assertEqual(verified["row_count"], 16)
+            self.assertFalse(verified["catalogue_registration"])
+            self.assertEqual(files, {p.name: sha256(p) for p in output.iterdir()})
+            self.assertEqual(result["frame"]["area_codes"], ["30001", "30002"])
+            self.assertEqual(len(result["frame"]["periods"]), 2)
+            with self.assertRaises(ValueError):
+                verify_materialised_grid(self.index, output=output, expected_receipt_sha256="0" * 64,
+                                         context_series=self.context, **self.arguments)
+            changed = [{**self.context[0], "rows": [{**self.covariate, "value": 1}]}, self.context[1]]
+            with self.assertRaises(ValueError):
+                verify_materialised_grid(self.index, output=output, expected_receipt_sha256=pin,
+                                         context_series=changed, **self.arguments)
+            table = output / "integrated-panel.parquet"
+            original = table.read_bytes()
+            table.write_bytes(original + b"changed")
+            with self.assertRaises(ValueError):
+                verify_materialised_grid(self.index, output=output, expected_receipt_sha256=pin,
+                                         context_series=self.context, **self.arguments)
+            table.write_bytes(original)
+            forged = json.loads(receipt.read_text())
+            forged["catalogue_registration"] = True
+            receipt.write_text(json.dumps(forged))
+            with self.assertRaises(ValueError):
+                verify_materialised_grid(self.index, output=output, expected_receipt_sha256=sha256(receipt),
+                                         context_series=self.context, **self.arguments)
 
 
 if __name__ == "__main__":
