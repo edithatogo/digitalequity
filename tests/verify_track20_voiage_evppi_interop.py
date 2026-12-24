@@ -675,6 +675,102 @@ def verify_voh_consumer(root):
             "default_changed": False, "scientific_admission": False}
 
 
+def verify_evppi_consumer(root):
+    """Use the installed provider in the bundle; do not relabel heuristics as EVSI."""
+    from copy import deepcopy
+    from tempfile import TemporaryDirectory
+    from unittest.mock import patch
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    scenario = local.build_default_au_scenario(n_samples=200, seed=42)
+    fractions = {g["gate_id"]: (0.0, 0.25, 0.5, 1.0)[i % 4]
+                 for i, g in enumerate(scenario["gate_definitions"])}
+    expected = local.run_decision_analytics_bundle(scenario)
+    calls = []
+
+    def evaluate(request):
+        response = invoke(root, request)["result"]
+        calls.append((request, response))
+        return response
+
+    with patch.object(local, "_cross_fitted_blocker_bounty_predictions",
+                      side_effect=AssertionError("local EVPPI fit invoked")):
+        actual = local.run_decision_analytics_bundle(
+            scenario, evppi_evaluator=evaluate, evppi_capture_fractions=fractions,
+        )
+    assert len(calls) == 1
+    request, upstream = calls[0]
+    assert request["n_folds"] == 5 and request["ridge"] == 1e-6
+    assert {g["gate_id"]: g["expected_evppi_capture_fraction"]
+            for g in request["gate_definitions"]} == fractions
+    bounty = actual.pop("blocker_bounty")
+    old = expected.pop("blocker_bounty")
+    actual.pop("bundle_sha256")
+    expected.pop("bundle_sha256")
+    assert actual == expected, "unrelated bundle outputs changed"
+    assert bounty["track_11_economic_status"] == "not_estimable"
+    assert bounty["icer"] is None and bounty["epistemic_class"] == "modelled_scenario"
+    assert bounty["evpi_population_aud"] == old["evpi_population_aud"]
+    assert bounty["evpi_per_decision_aud"] == old["evpi_per_decision_aud"]
+    legacy = {row["gate_id"]: row for row in old["blocker_bounty_table"]}
+    native = {row["gate_id"]: row for row in upstream["blocker_bounty_table"]}
+    assert [row["gate_id"] for row in bounty["blocker_bounty_table"]] == [
+        row["gate_id"] for row in upstream["blocker_bounty_table"]]
+    assert bounty["top_blocker_gate_id"] == upstream["top_blocker_gate_id"]
+    assert bounty["voiage_execution"]["formal_evsi_qualified"] is False
+    for row in bounty["blocker_bounty_table"]:
+        gid = row["gate_id"]
+        assert row["evppi_per_decision_aud"] == legacy[gid]["evppi_per_decision_aud"]
+        assert row["evppi_population_aud"] == legacy[gid]["evppi_population_aud"]
+        assert row["expected_evppi_capture_fraction"] == fractions[gid]
+        assert row["heuristic_study_value_population_aud"] == round(
+            native[gid]["heuristic_study_value_population"], 2)
+        assert row["heuristic_enbs_aud"] == round(native[gid]["heuristic_enbs"], 2)
+        assert all(row[key] is None for key in (
+            "sample_variance_reduction", "evsi_per_decision_aud",
+            "evsi_population_aud", "enbs_aud", "benefit_cost_ratio", "positive_enbs",
+        ))
+        assert row["empirical_gate_resolved"] is False
+
+    def must_refuse(**options):
+        try:
+            local.run_decision_analytics_bundle(scenario, **options)
+        except ValueError:
+            return
+        raise AssertionError("incomplete or invalid provider context accepted")
+
+    def refuse(_request):
+        raise ValueError("provider unavailable")
+
+    must_refuse(evppi_evaluator=evaluate)
+    must_refuse(evppi_capture_fractions=fractions)
+    partial = dict(fractions)
+    partial.pop(next(iter(partial)))
+    must_refuse(evppi_evaluator=evaluate, evppi_capture_fractions=partial)
+    invalid = dict(fractions)
+    invalid[next(iter(invalid))] = 1.01
+    must_refuse(evppi_evaluator=evaluate, evppi_capture_fractions=invalid)
+    must_refuse(evppi_evaluator=refuse, evppi_capture_fractions=fractions)
+    # Ordinary result-contract check, with no new provider call.
+    wrong = deepcopy(upstream)
+    wrong["blocker_bounty_table"].pop()
+    must_refuse(evppi_evaluator=lambda _request: wrong, evppi_capture_fractions=fractions)
+    with TemporaryDirectory() as tmp:
+        must_refuse(evppi_evaluator=evaluate, evppi_capture_fractions=fractions,
+                    parquet_dir=Path(tmp))
+        assert not list(Path(tmp).iterdir())
+    assert len(calls) == 1
+    return {"scope": "actual_bundle_evpi_evppi_consumer_synthetic_only",
+            "provider_calls": 1, "qualified_gates": len(native),
+            "legacy_evpi_evppi_parity": True, "unrelated_bundle_unchanged": True,
+            "capture_fractions": fractions, "top_gate": bounty["top_blocker_gate_id"],
+            "ranking_basis": bounty["voiage_execution"]["ranking_basis"],
+            "refusal_cases": 7, "formal_evsi_qualified": False,
+            "native_parquet_qualified": False, "default_changed": False,
+            "scientific_admission": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
@@ -712,6 +808,7 @@ def main():
               "dcea_parity": verify_dcea_parity(root),
               "stage_b_dcea_consumer": verify_dcea_consumer(root),
               "stage_b_voh_consumer": verify_voh_consumer(root),
+              "stage_b_evppi_consumer": verify_evppi_consumer(root),
               "current_evppi_parity": verify_current_evppi_parity(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}

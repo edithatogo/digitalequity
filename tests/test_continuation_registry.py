@@ -1190,7 +1190,21 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(set(voh["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"})
         self.check_current_files(BASE.parent, voh["previous_receipt_sha256"])
         self.assertEqual(set(voh["current_source_sha256"]), set(dcea["current_source_sha256"]))
-        self.check_current_files(BASE.parent, voh["current_source_sha256"])
+        for name, digest in voh["current_source_sha256"].items():
+            read_historical_source(BASE.parent, name, digest,
+                                   revision="4fe990945c1703cc231ef88a6b179fe34a4f0c2f")
+        evppi_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json"
+        self.assertTrue(evppi_path.is_file() and not evppi_path.is_symlink())
+        evppi = json.loads(evppi_path.read_bytes())
+        self.assertEqual(evppi["schema_version"], 1)
+        self.assertEqual(evppi["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(evppi["receiving_base"], "4fe990945c1703cc231ef88a6b179fe34a4f0c2f")
+        self.assertEqual(set(evppi["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-voh-forward-20261224.json"})
+        self.check_current_files(BASE.parent, evppi["previous_receipt_sha256"])
+        self.assertEqual(set(evppi["current_source_sha256"]), set(voh["current_source_sha256"]))
+        self.check_current_files(BASE.parent, evppi["current_source_sha256"])
+        self.assertFalse(evppi["independent_review_completed"])
+        self.assertFalse(evppi["scientific_acceptance"] or evppi["authorises_release"])
         self.assertFalse(voh["independent_review_completed"])
         self.assertFalse(voh["scientific_acceptance"] or voh["authorises_release"])
         self.assertFalse(dcea["independent_review_completed"])
