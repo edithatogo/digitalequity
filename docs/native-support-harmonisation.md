@@ -68,14 +68,54 @@ or admit derivative releases as original Bronze inputs. Retain the
 actual workflow/run identity, exact checkout, logs and aggregate receipt.
 A failed download, checksum or support comparison must remain a failure.
 
+## Temporal and measure compatibility
+
+The second increment reuses the existing Track 06 `outcome_panel`
+representation rather than introducing another observation schema.
+`assess_outcome_pair` consumes previously validated canonical rows and
+an explicitly reviewed source-definition basis for each side. The basis
+must identify the exact source release/revision, outcome definition,
+measure and subgroup, with an independently retained review receipt
+identity, denominator concept and residence/provider/area attribution.
+The caller must have verified that review receipt; the helper checks its
+binding and digest syntax, not its contents or authenticity.
+
+Compare exact half-open UTC observation bounds at supported precision,
+rather than using equal calendar labels or truncating timestamps.
+Adjacent and disjoint windows are distinguished from identical and
+overlapping windows. Only observed published values on the same native
+area, exact measure/source edition, units, multiplier, standard
+population, item definition, denominator and attribution, and like
+annual/quarterly non-overlapping grain can be marked as a compatible
+descriptive pair. This intentionally does not bridge release editions,
+convert units, aggregate rates, infer missing observations or
+establish causal independence.
+
+The numerator and denominator statuses remain separate from the
+published value. A visible published rate may have a suppressed
+numerator; no numerator, denominator or rate reconstruction is
+permitted. Estimated, suppressed, unavailable or unsupported published
+values are held rather than silently made comparable. The native
+canonical contract remains authoritative for full row and scientific
+validation.
+
+The same existing GitHub Actions job runs the expanded
+`tests/test_native_support.py` synthetic suite; no new dependency,
+workflow or data acquisition is required. The earlier 8-case native
+support result at head `8f0f4c72afdde68a5b5e90f7867a4f2bdb0e74bf`,
+[run 51432369694](https://github.com/edithatogo/digitalequity/actions/runs/51432369694),
+remains historical evidence, including successful complete public
+release readback. The expanded candidate requires its own hosted
+checks and agent-panel review.
+
 ## Remaining horizontal work
 
 Register the verified retained-release references through the existing
 fixed medallion adapter, with the original source/terms/producer closure.
-Then extend the shared temporal and measure compatibility contract to
-explicitly versioned native datasets, including observation intervals,
-units, numerator/denominator concepts and missingness; add reviewed
-cross-vintage population or area correspondences where justified.
+Then bind independently reviewed real source-definition metadata to the
+compatibility helper, extend to other canonical measure families and
+qualify integrated panel construction. Add reviewed cross-vintage
+population or area correspondences where justified.
 Do not infer a valid correspondence from equal labels or redistribute
 suppressed observations. Retain all existing scientific, CARE and
 publication holds and obtain agent-panel/receiving evidence before
