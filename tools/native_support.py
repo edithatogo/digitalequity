@@ -226,6 +226,34 @@ def _utc_bound(value):
     return datetime.fromisoformat(value.replace("Z", "+00:00"))
 
 
+def _complete_calendar_window(row, start, end):
+    """Recognise only complete, explicitly labelled UTC calendar windows.
+
+    Other publisher calendars need a separately reviewed mapping, not an
+    inferred conversion or an assertion based on the nominal period type.
+    """
+    kind, precision, label = (row.get(k) for k in
+                              ("period_type", "date_precision", "source_period_label"))
+    if kind not in {"calendar_year", "financial_year", "quarter"} or not period_supported({
+            "period_type": kind, "date_precision": precision, "reference_period": label}):
+        return False
+    year = int(label[:4])
+    if kind == "calendar_year":
+        first_month, months = 1, 12
+    elif kind == "financial_year":
+        first_month, months = 7, 12
+    else:
+        first_month, months = 1 + 3 * (int(label[-1]) - 1), 3
+    month_index = first_month - 1 + months
+    try:
+        expected_start = datetime(year, first_month, 1, tzinfo=start.tzinfo)
+        expected_end = datetime(year + month_index // 12, month_index % 12 + 1, 1,
+                                tzinfo=start.tzinfo)
+    except ValueError:
+        return False
+    return (start, end) == (expected_start, expected_end)
+
+
 def _outcome_profile(index, row, basis):
     level, code, vintage = (row.get(k) for k in
                             ("area_type", "area_code", "geography_version"))
@@ -294,6 +322,7 @@ def _outcome_profile(index, row, basis):
     return {
         "area": (level, code, vintage), "interval": (start, end),
         "grain": (kind, precision, window), "window_dependency": dependency,
+        "complete_calendar_window": _complete_calendar_window(row, start, end),
         "semantic": semantic, "statuses": statuses,
         "review": basis["review_receipt_sha256"],
     }
@@ -335,6 +364,8 @@ def assess_outcome_pair(index, left, right, left_basis, right_basis):
         reasons.append("different_measure_edition_units_or_reviewed_basis")
     if a["grain"] != b["grain"] or a["grain"] not in comparable_grains:
         reasons.append("different_or_unqualified_period_grain")
+    if not all(p["complete_calendar_window"] for p in (a, b)):
+        reasons.append("unqualified_calendar_window")
     if relation in {"same", "overlap"} or any(
             p["window_dependency"] != "nonoverlapping" for p in (a, b)):
         reasons.append("same_or_dependent_observation_windows")
