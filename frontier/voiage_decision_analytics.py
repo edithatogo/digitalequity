@@ -31,7 +31,7 @@ from typing import Any
 
 SCHEMA_VERSION = "0.1"
 VOIAGE_PINNED_REVISION = "6a785b8facc79b81cd4ba2edfad0624f15703e95"
-DAPANE_PINNED_REVISION = "f1cc639b08679ebc7e35d81cf86df2cf7562295f"
+DAPANE_PINNED_REVISION = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
 VOP_CONTRACT_VERSION = "1.1.0"
 
 COUNTRY_CODE = "AU"
@@ -258,62 +258,72 @@ def _solve_linear_system(a: list[list[float]], b: list[float]) -> list[float]:
     return [aug[i][n] for i in range(n)]
 
 
-def _fit_conditional_nb_polynomial_ridge(
+def _cross_fitted_blocker_bounty_predictions(
     nb_matrix: list[list[float]],
     param_columns: list[list[float]],
     *,
     ridge: float = 1e-6,
-) -> list[list[float]]:
-    """Predict E[NB_d | x] using standardized quadratic + interaction ridge regression."""
+    n_folds: int = 5,
+) -> tuple[list[float], list[list[float]]]:
+    """Deterministic interleaved K-fold cross-fitted polynomial ridge matching ``voiage``."""
     n_samples = len(nb_matrix)
     n_strategies = len(nb_matrix[0])
     n_params = len(param_columns)
+    n_features = 1 + 2 * n_params + (n_params * (n_params - 1)) // 2
+    min_train = n_samples - math.ceil(n_samples / n_folds)
+    min_required = max(10, 2 * n_features)
+    require(
+        min_train >= min_required,
+        f"insufficient samples ({n_samples}) for {n_params} gate parameter(s) across {n_folds} folds",
+    )
 
-    # Standardize parameter columns to avoid ill-conditioning
-    z_cols: list[list[float]] = []
-    for col in param_columns:
-        mean = math.fsum(col) / n_samples
-        var = math.fsum((v - mean) ** 2 for v in col) / n_samples
-        sd = math.sqrt(var) if var > 1e-18 else 1.0
-        z_cols.append([(v - mean) / sd for v in col])
+    def _design(rows: list[int], means: list[float], stds: list[float]) -> list[list[float]]:
+        out: list[list[float]] = []
+        for s in rows:
+            z = [(param_columns[i][s] - means[i]) / stds[i] for i in range(n_params)]
+            feat = [1.0] + z + [zi * zi for zi in z]
+            feat.extend(z[i] * z[j] for i in range(n_params) for j in range(i + 1, n_params))
+            out.append(feat)
+        return out
 
-    # Build basis: [1, z_i, z_i^2, z_i*z_j (i<j)]
-    design: list[list[float]] = []
-    for s in range(n_samples):
-        row = [1.0]
+    oof_fitted_nb: list[list[float]] = [[0.0] * n_strategies for _ in range(n_samples)]
+    oos_chosen_nb: list[float] = [0.0] * n_samples
+    for fold in range(n_folds):
+        train_idx = [s for s in range(n_samples) if s % n_folds != fold]
+        val_idx = [s for s in range(n_samples) if s % n_folds == fold]
+        means = [math.fsum(param_columns[i][s] for s in train_idx) / len(train_idx) for i in range(n_params)]
+        stds = []
         for i in range(n_params):
-            zi = z_cols[i][s]
-            row.append(zi)
-            row.append(zi * zi)
-        for i in range(n_params):
-            for j in range(i + 1, n_params):
-                row.append(z_cols[i][s] * z_cols[j][s])
-        design.append(row)
-
-    p = len(design[0])
-    # Compute X^T X + ridge * I (do not penalize intercept)
-    xtx = [[0.0 for _ in range(p)] for _ in range(p)]
-    for row in design:
+            var = math.fsum((param_columns[i][s] - means[i]) ** 2 for s in train_idx) / len(train_idx)
+            sd = math.sqrt(var)
+            stds.append(sd if sd > 1e-18 else 1.0)
+        d_train = _design(train_idx, means, stds)
+        d_val = _design(val_idx, means, stds)
+        p = n_features
+        xtx = [[0.0 for _ in range(p)] for _ in range(p)]
+        for row in d_train:
+            for i in range(p):
+                ri = row[i]
+                for j in range(i, p):
+                    xtx[i][j] += ri * row[j]
         for i in range(p):
-            ri = row[i]
-            for j in range(i, p):
-                xtx[i][j] += ri * row[j]
-    for i in range(p):
-        for j in range(i):
-            xtx[i][j] = xtx[j][i]
-        if i > 0:
-            xtx[i][i] += ridge
-
-    fitted: list[list[float]] = [[0.0] * n_strategies for _ in range(n_samples)]
-    for d in range(n_strategies):
-        xty = [
-            math.fsum(design[s][i] * nb_matrix[s][d] for s in range(n_samples))
-            for i in range(p)
+            for j in range(i):
+                xtx[i][j] = xtx[j][i]
+            if i > 0:
+                xtx[i][i] += ridge
+        betas = [
+            _solve_linear_system(
+                xtx,
+                [math.fsum(d_train[r][i] * nb_matrix[train_idx[r]][d] for r in range(len(train_idx))) for i in range(p)],
+            )
+            for d in range(n_strategies)
         ]
-        beta = _solve_linear_system(xtx, xty)
-        for s in range(n_samples):
-            fitted[s][d] = math.fsum(design[s][i] * beta[i] for i in range(p))
-    return fitted
+        for r, s in enumerate(val_idx):
+            pred_val = [math.fsum(d_val[r][i] * betas[d][i] for i in range(p)) for d in range(n_strategies)]
+            oof_fitted_nb[s] = pred_val
+            chosen = max(range(n_strategies), key=lambda d: pred_val[d])
+            oos_chosen_nb[s] = nb_matrix[s][chosen]
+    return oos_chosen_nb, oof_fitted_nb
 
 
 def compute_evpi(
@@ -484,13 +494,11 @@ def compute_blocker_bounty(
             f"sample_variance_reduction must lie in [0, 1] for {gid}",
         )
 
-        # Conditional expectation E[NB_d | x_gate]
-        fitted_nb = _fit_conditional_nb_polynomial_ridge(
+        # Out-of-fold cross-fitted E[NB_d | x_gate] matching upstream voiage
+        oos_chosen_nb, fitted_nb = _cross_fitted_blocker_bounty_predictions(
             cleaned_nb, [cleaned_params[p] for p in param_names]
         )
-        evppi_raw = (
-            math.fsum(max(row) for row in fitted_nb) / n_samples
-        ) - max_expected
+        evppi_raw = (math.fsum(oos_chosen_nb) / n_samples) - max_expected
         evppi_per_decision = min(evpi_per_decision, max(0.0, evppi_raw))
         evppi_population = evppi_per_decision * scale
 

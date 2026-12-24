@@ -78,6 +78,49 @@ a new commit and restore the preceding immutable data/contract receipt. Retire
 an old contract only after consumers have migrated. Draft schemas are versioned
 `0.1.0-draft`; the first accepted contract becomes `0.1.0`.
 
+## Agent-panel review — authorised 23 December 2026
+
+The project owner directs that prospective independent review gates use a
+panel of agents rather than a lone reviewer. This applies to open and future
+Conductor slices, source admission, methods, documentation, and receiving
+PRs. Existing references to independent review mean the agent-panel
+mechanism below; independence of numerical or source oracles is still
+required. Historical receipts and approvals are not rewritten.
+
+Use at least three distinct reviewer-agent executions, separate from the
+implementing agent, with complementary responsibilities:
+
+| Reviewer | Primary remit |
+| --- | --- |
+| Methods and substantive validity | Estimands, assumptions, inference, applicability, uncertainty and strength of claims; for documentation, consistency and acceptance boundaries |
+| Evidence and data governance | Source identities, licences, provenance, geography/time support, missingness, disclosure, suppression and CARE requirements |
+| Reproducibility and integration | Exact candidate and prerequisites, contracts, independent reference evidence, checks, replay, dependency ownership and receiving status |
+
+Each agent reviews the same frozen candidate (exact commit/artifact hashes),
+the relevant specification, actual results and acceptance gates. Record
+the agent/run identifier, scope, evidence references, findings, explicit
+pass/changes-required/blocked disposition, and review date. Agents submit
+their own findings before reconciliation; multiple perspectives written
+by one agent, multiple calls to the same review run, or an author self-check
+do not constitute a panel.
+
+The integrator records the consolidated decision, dissent, corrections
+and their verification. All applicable material findings must be resolved;
+a majority vote cannot override a failed evidence gate. If the candidate
+changes, reconcile affected reviews against the new exact identity and
+repeat the relevant checks; keep superseded receipts. Where distinct
+review agents or their evidence are unavailable, retain the review hold
+and state the missing role, rather than inventing approval.
+
+This changes the review mechanism, not the scientific acceptance standard.
+Required CI, branch protections, verified source rights, empirical
+identification, independent numerical oracles, and actual governance or
+human approvals required by law, ethics, CARE or platform policy remain
+separate. Panel review is not authority to acquire restricted assets,
+contact third parties, publish findings, or bypass any protected gate.
+The panel operates within existing authorised public-data and local
+execution boundaries; no new external services or spend is implied.
+
 ## Spatial and temporal quality gates
 
 - Validate declared CRS, axis order, dimensionality, geometry type, finite
@@ -142,8 +185,8 @@ design-only state on 14 December 2026. Its pending gate is superseded by the
 dated [approval](./architecture-approval.json), not rewritten retroactively.
 
 For each implementation slice, record actual commands, negative/positive
-acceptance outcomes, exact input and code hashes, independent review and
-remaining limits. Keep schema/fixture checks distinct from production
+acceptance outcomes, exact input and code hashes, agent-panel review
+receipts and remaining limits. Keep schema/fixture checks distinct from production
 execution, real asset qualification and analytical validation. Reconcile plan
 checkboxes, metadata, the machine-readable DAG and the master registry before
 reporting completion.

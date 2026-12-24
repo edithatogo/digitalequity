@@ -1,0 +1,39 @@
+{
+  "track_id": "track_25_research_execution_and_manuscripts_20261223",
+  "display_id": "TRACK-25",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23",
+  "description": "Convert independently qualified bounded outputs into reproducible study protocols, analytical snapshots and manuscripts; prioritise source gaps by decision value; preserve empirical and disclosure holds.",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-10",
+    "TRACK-14",
+    "TRACK-15",
+    "TRACK-21",
+    "TRACK-22",
+    "TRACK-17"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [],
+  "planned_pr_count": 4,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "Freeze descriptive protocol, review literature with search dates and inclusion rationale, map variables to exact source support and register candidate estimands; independent protocol review or explicit defer decision.",
+    "Use admitted bounded receipts; regenerate FNQ then national analytical subset with hashes, missingness/suppression and geography checks, independent source-cell/denominator and sensitivity review. Record unavailable inputs; do not wait for optional new sources.",
+    "Produce tables, figures, draft manuscript, reproducibility appendix, source/rights and CARE checklist; independent scientific and disclosure review, no submission or publication.",
+    "Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": []
+}

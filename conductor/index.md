@@ -22,6 +22,17 @@ public-data agent review. Planned Australia-only public-data frontier tracks
 The [track registry](./tracks.md) retains the seven open tracks and four planned
 frontier tracks with their limits.
 
+## Research readiness audit and delivery (23 December 2026)
+
+- [Dated evidence audit](./verification/research-readiness-20261223/audit.md) — snapshot of archive completeness,
+  verified software status, research opportunity and limitations.
+- [Research execution and manuscripts — TRACK-25](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md).
+- [Graph projection and optional retrieval — TRACK-26](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md).
+
+See the current [track registry](./tracks.md) and updated
+[roadmap](./roadmap.md) for planned vs accepted evidence. The 22 December
+summary above is retained as historical context.
+
 ## Definition
 
 - [Roadmap and public-data frontier](./roadmap.md)
@@ -32,6 +43,7 @@ frontier tracks with their limits.
 ## Workflow
 
 - [Workflow and review gate](./workflow.md)
+- [Agent-panel review policy](./workflow.md#agent-panel-review--authorised-23-december-2026)
 - [Code Style Guides](./code_styleguides/)
 
 ## Architecture review
