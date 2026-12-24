@@ -8,7 +8,8 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.native_support import assess_outcome_pair, build_index, exact_support_key, rollup_counts
+from tools.native_support import (assess_outcome_pair, build_index, build_outcome_grid,
+                                  exact_support_key, rollup_counts)
 
 
 def block(mb, sa1, sa2, sa3, persons, category="Residential", support="spatial"):
@@ -245,6 +246,112 @@ class OutcomeSupportTests(unittest.TestCase):
         self.assertTrue(self.compare(left, right)["descriptive_comparison_eligible"])
         self.assertFalse(self.compare(left, {**right, "period_end": "2022-07-02T00:00:00Z"})
                          ["descriptive_comparison_eligible"])
+
+
+
+class LongitudinalGridTests(unittest.TestCase):
+    def setUp(self):
+        existing = OutcomeSupportTests()
+        existing.setUp()
+        self.index, self.row, self.later = existing.index, existing.row, existing.later
+        fields = ("value_unit", "numerator_unit", "denominator_unit", "rate_multiplier",
+                  "rate_multiplier_status", "reference_population_id", "item_definition_version")
+        self.basis = {**existing.basis, **{k: self.row[k] for k in fields}}
+        self.basis["producer_manifest_sha256"] = "b" * 64
+        self.basis["terms_sha256"] = "c" * 64
+        period_fields = ("period_start", "period_end", "period_type", "date_precision",
+                         "source_period_label", "observation_window_type", "window_dependency")
+        self.periods = [{k: r[k] for k in period_fields} for r in (self.row, self.later)]
+        self.second = {**self.later, "area_code": "30002", "native_support": "SA3/30002/ASGS2021",
+                       "value": 0, "numerator": 0}
+        self.withheld = {**self.later, "value": None, "value_status": "suppressed",
+                         "numerator": None, "numerator_status": "suppressed",
+                         "suppression_reason": "fictional withholding"}
+        self.series = [
+            {"series_id": "rate", "basis": self.basis, "rows": [self.row, self.withheld, self.second]},
+            {"series_id": "other", "basis": {**self.basis, "outcome_id": "other-outcome"},
+             "rows": [{**self.row, "outcome_id": "other-outcome"},
+                      {**self.second, "outcome_id": "other-outcome", "value_status": "estimated"}]},
+        ]
+
+    def grid(self, series=None, periods=None, areas=None, input_class="synthetic_fixture"):
+        return build_outcome_grid(self.index, area_type="SA3",
+                                  area_codes=areas if areas is not None else ["30001", "30002"],
+                                  periods=periods if periods is not None else self.periods,
+                                  series=series if series is not None else self.series,
+                                  input_class=input_class)
+
+    def test_expected_grid_retains_every_cell_and_original_status(self):
+        grid = self.grid()
+        self.assertEqual(grid["expected_cells"], 8)
+        self.assertEqual(grid["expected_area_periods"], 4)
+        self.assertEqual(grid["cell_status_counts"],
+                         {"absent_from_supplied_input": 3, "estimated": 1, "observed": 3, "suppressed": 1})
+        cells = {(r["area_code"], r["period_start"], r["series_id"]): r for r in grid["cells"]}
+        withheld = cells["30001", "2022-07-01T00:00:00Z", "rate"]
+        self.assertEqual(withheld["cell_status"], "suppressed")
+        self.assertEqual(withheld["observation"], self.withheld)
+        self.assertEqual(cells["30002", "2022-07-01T00:00:00Z", "rate"]["observation"]["value"], 0)
+        absent = cells["30002", "2021-07-01T00:00:00Z", "rate"]
+        self.assertEqual(absent["cell_status"], "absent_from_supplied_input")
+        self.assertIsNone(absent["observation"])
+        self.assertIsNone(absent["source_row_sha256"])
+        self.assertEqual(grid["all_series_observed_area_periods"], 1)
+        self.assertFalse(grid["scientific_admission_granted"])
+        self.assertFalse(grid["publication_authorised"])
+        self.assertFalse(grid["source_review_verified_here"])
+
+    def test_input_order_does_not_change_panel_and_outputs_are_detached(self):
+        original = self.grid()
+        reversed_series = [{**s, "rows": list(reversed(s["rows"]))} for s in reversed(self.series)]
+        self.assertEqual(original, self.grid(series=reversed_series,
+                                             periods=list(reversed(self.periods)),
+                                             areas=["30002", "30001"]))
+        original["cells"][0]["observation"] = None
+        self.assertEqual(self.series[0]["rows"][0], self.row)
+        self.assertIsNotNone(self.grid()["cells"][0]["observation"])
+
+    def test_duplicate_cell_refused_even_if_utc_spelling_differs(self):
+        duplicate = {**self.row, "period_start": "2021-07-01T00:00:00+00:00"}
+        with self.assertRaises(ValueError):
+            self.grid(series=[{**self.series[0], "rows": [self.row, duplicate]}])
+
+    def test_incompatible_measure_or_source_basis_is_not_silently_joined(self):
+        for change in ({"value_unit": "events_per_100000_persons"},
+                       {"source_revision": "other-edition"},
+                       {"rate_multiplier": 100000},
+                       {"area_code": "39999", "native_support": "SA3/39999/ASGS2021"},
+                       {"window_dependency": "overlapping"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.grid(series=[{**self.series[0], "rows": [self.row, {**self.later, **change}]}])
+        with self.assertRaises(ValueError):
+            self.grid(series=[self.series[0], {**self.series[0], "series_id": "duplicate"}])
+
+    def test_incomplete_or_ambiguous_expected_grid_refused(self):
+        for periods in ([self.periods[0], self.periods[0]],
+                        [self.periods[0], {**self.periods[1], "period_end": "2022-08-01T00:00:00Z"}],
+                        [self.periods[0], {**self.periods[1], "source_period_label": "2023-24",
+                                          "period_start": "2023-07-01T00:00:00Z",
+                                          "period_end": "2024-07-01T00:00:00Z"}]):
+            with self.subTest(periods=periods), self.assertRaises(ValueError):
+                self.grid(periods=periods)
+        for areas in (["30001", "30001"], ["39999"], ["30001"]):
+            with self.subTest(areas=areas), self.assertRaises(ValueError):
+                self.grid(areas=areas)
+
+    def test_empty_series_is_explicit_not_observed_zero(self):
+        empty = {**self.series[0], "rows": []}
+        grid = self.grid(series=[empty])
+        self.assertEqual(grid["cell_status_counts"], {"absent_from_supplied_input": 4})
+        self.assertEqual(grid["all_series_observed_area_periods"], 0)
+        self.assertEqual(grid["series"][0]["basis"], self.basis)
+        self.assertTrue(all(c["observation"] is None for c in grid["cells"]))
+
+    def test_declared_real_source_requires_actions_context(self):
+        from unittest.mock import patch
+        with patch.dict("os.environ", {"GITHUB_ACTIONS": "false"}):
+            with self.assertRaises(ValueError):
+                self.grid(input_class="admitted_outcome_candidate")
 
 
 if __name__ == "__main__":
