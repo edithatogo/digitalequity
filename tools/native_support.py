@@ -10,9 +10,10 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import csv
-from datetime import date
+from datetime import date, datetime
 import gzip
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -190,6 +191,167 @@ def rollup_counts(index, source_level, rows):
             "classification": "candidate_native_rollup", "publication_authorised": False,
         })
     return result
+
+
+# These fields are taken from the existing Track 06 outcome_panel contract.
+# The additional basis is an explicitly reviewed source-definition assertion,
+# not a new observation schema or a substitute for source admission.
+OUTCOME_BINDING = (
+    "source_release_id", "source_revision", "outcome_id",
+    "outcome_definition_version", "measure_type", "subgroup_id",
+)
+OUTCOME_MEASURES = {
+    "count", "crude_rate", "direct_standardised_rate", "indirect_standardised_rate",
+    "standardised_ratio", "proportion",
+}
+PERIOD_PRECISIONS = {
+    "day": {"day"}, "month": {"month"}, "quarter": {"quarter"},
+    "calendar_year": {"year"}, "financial_year": {"year"},
+    "multi_year": {"multi_year"}, "interval": {"day", "second"},
+}
+NUMERIC_FIELDS = ("value", "numerator", "denominator", "rate_multiplier")
+
+
+def _nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def _utc_bound(value):
+    # Bound the supplement to microsecond precision rather than truncate finer
+    # timestamps. The native temporal contract remains authoritative.
+    require(isinstance(value, str) and re.fullmatch(
+        r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}"
+        r"(?:\.[0-9]{1,6})?(?:Z|\+00:00)", value) is not None,
+        "expected explicit UTC interval bound at supported precision")
+    return datetime.fromisoformat(value.replace("Z", "+00:00"))
+
+
+def _outcome_profile(index, row, basis):
+    level, code, vintage = (row.get(k) for k in
+                            ("area_type", "area_code", "geography_version"))
+    require(isinstance(level, str) and isinstance(code, str) and level in LEVELS
+            and vintage == VINTAGE and code in index["parents"][level]
+            and row.get("native_support") == f"{level}/{code}/{vintage}",
+            "outcome is not on qualified native geographical support")
+    require(all(_nonempty(row.get(k)) and basis.get(k) == row[k] for k in OUTCOME_BINDING),
+            "reviewed definition must bind exact source edition and measure")
+    require(row["measure_type"] in OUTCOME_MEASURES, "unsupported outcome measure")
+    require(isinstance(basis.get("review_receipt_sha256"), str) and re.fullmatch(
+        r"[0-9a-f]{64}", basis["review_receipt_sha256"]) is not None,
+        "reviewed definition receipt identity required")
+    denominator_basis = basis.get("denominator_basis")
+    require(_nonempty(denominator_basis) and denominator_basis not in
+            {"unknown", "unspecified", "not_collected", "access_unavailable"}
+            and (denominator_basis != "not_applicable" or row["measure_type"] == "count"),
+            "explicit reviewed denominator concept required")
+    attribution = basis.get("geographic_attribution")
+    require(attribution in {"residence", "provider", "area_population"},
+            "explicit geographic attribution required")
+    require(all(_nonempty(row.get(k)) for k in
+                ("value_unit", "numerator_unit", "denominator_unit", "source_period_label")),
+            "source units and period label required")
+    for key in ("reference_population_id", "item_definition_version"):
+        require(key in row and (row[key] is None or _nonempty(row[key])),
+                "explicit nullable definition identity required")
+    if row["measure_type"] in {"direct_standardised_rate", "indirect_standardised_rate",
+                              "standardised_ratio"}:
+        require(_nonempty(row["reference_population_id"]), "standard population required")
+
+    kind, precision = row.get("period_type"), row.get("date_precision")
+    require(isinstance(kind, str) and precision in PERIOD_PRECISIONS.get(kind, set()),
+            "unsupported period type or precision")
+    start, end = (_utc_bound(row.get(k)) for k in ("period_start", "period_end"))
+    require(start < end, "empty or reversed observation interval")
+    window = row.get("observation_window_type")
+    dependency = row.get("window_dependency")
+    require(window in {"annual", "quarterly", "rolling", "multi_year"}
+            and dependency in {"nonoverlapping", "overlapping"}, "window support required")
+
+    statuses = {}
+    for key in NUMERIC_FIELDS:
+        require(key in row, "explicit nullable measure component required")
+        value, status = row[key], row.get(key + "_status")
+        if status in {"observed", "estimated"}:
+            require(type(value) in {int, float} and math.isfinite(value) and value >= 0,
+                    "invalid numeric outcome component")
+        else:
+            require(status in UNAVAILABLE and value is None,
+                    "unavailable outcome component must remain null")
+        statuses[key] = status
+    if "suppressed" in statuses.values():
+        require(_nonempty(row.get("suppression_reason")), "suppression reason required")
+    if row["measure_type"] in {"crude_rate", "direct_standardised_rate",
+                              "indirect_standardised_rate", "proportion"}:
+        require(row["rate_multiplier"] is not None and row["rate_multiplier"] > 0,
+                "positive published rate multiplier required")
+
+    semantic = tuple(row[k] for k in OUTCOME_BINDING) + (
+        row["value_unit"], row["numerator_unit"], row["denominator_unit"],
+        row["rate_multiplier"], row["rate_multiplier_status"],
+        row["reference_population_id"], row["item_definition_version"],
+        denominator_basis, attribution,
+    )
+    return {
+        "area": (level, code, vintage), "interval": (start, end),
+        "grain": (kind, precision, window), "window_dependency": dependency,
+        "semantic": semantic, "statuses": statuses,
+        "review": basis["review_receipt_sha256"],
+    }
+
+
+def assess_outcome_pair(index, left, right, left_basis, right_basis):
+    """Bounded compatibility decision, never arithmetic or scientific admission.
+
+    Both inputs must be previously validated canonical outcome rows. The caller
+    binds basis assertions to independently verified review receipts; a digest
+    string alone is not a review. No cross-edition bridge is implicit.
+    """
+    a = _outcome_profile(index, left, left_basis)
+    b = _outcome_profile(index, right, right_basis)
+    ls, le = a["interval"]
+    rs, re_ = b["interval"]
+    if (ls, le) == (rs, re_):
+        relation = "same"
+    elif le == rs:
+        relation = "adjacent_before"
+    elif re_ == ls:
+        relation = "adjacent_after"
+    elif le < rs:
+        relation = "disjoint_before"
+    elif re_ < ls:
+        relation = "disjoint_after"
+    else:
+        relation = "overlap"
+
+    comparable_grains = {
+        ("calendar_year", "year", "annual"),
+        ("financial_year", "year", "annual"),
+        ("quarter", "quarter", "quarterly"),
+    }
+    reasons = []
+    if a["area"] != b["area"]:
+        reasons.append("different_native_area")
+    if a["semantic"] != b["semantic"]:
+        reasons.append("different_measure_edition_units_or_reviewed_basis")
+    if a["grain"] != b["grain"] or a["grain"] not in comparable_grains:
+        reasons.append("different_or_unqualified_period_grain")
+    if relation in {"same", "overlap"} or any(
+            p["window_dependency"] != "nonoverlapping" for p in (a, b)):
+        reasons.append("same_or_dependent_observation_windows")
+    if any(p["statuses"]["value"] != "observed" for p in (a, b)):
+        reasons.append("published_value_not_observed")
+    return {
+        "disposition": ("compatible_published_descriptive_pair" if not reasons
+                        else "comparison_held"),
+        "temporal_relation": relation,
+        "reasons": reasons,
+        "descriptive_comparison_eligible": not reasons,
+        "left_statuses": a["statuses"], "right_statuses": b["statuses"],
+        "review_receipt_sha256": [a["review"], b["review"]],
+        "review_receipts_verified_here": False,
+        "numerical_reconstruction_permitted": False,
+        "causal_identification_granted": False, "publication_authorised": False,
+    }
 
 
 def rows_from_parts(root, names):
