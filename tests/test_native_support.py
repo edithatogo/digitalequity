@@ -227,5 +227,25 @@ class OutcomeSupportTests(unittest.TestCase):
         self.assertEqual(estimated["left_statuses"]["value"], "estimated")
 
 
+    def test_annual_label_must_match_complete_reviewed_utc_window(self):
+        short = {**self.later, "period_end": "2022-08-01T00:00:00Z"}
+        wrong_label = {**self.later, "source_period_label": "2023-24"}
+        local_calendar = {**self.later, "period_start": "2022-06-30T14:00:00Z",
+                          "period_end": "2023-06-30T14:00:00Z"}
+        for row in (short, wrong_label, local_calendar):
+            with self.subTest(row=row):
+                self.assertFalse(self.compare(right=row)["descriptive_comparison_eligible"])
+
+    def test_quarterly_complete_utc_windows_are_comparable(self):
+        left = {**self.row, "period_type": "quarter", "date_precision": "quarter",
+                "observation_window_type": "quarterly", "source_period_label": "2022-Q1",
+                "period_start": "2022-01-01T00:00:00Z", "period_end": "2022-04-01T00:00:00Z"}
+        right = {**left, "source_period_label": "2022-Q2", "period_start": "2022-04-01T00:00:00Z",
+                 "period_end": "2022-07-01T00:00:00Z"}
+        self.assertTrue(self.compare(left, right)["descriptive_comparison_eligible"])
+        self.assertFalse(self.compare(left, {**right, "period_end": "2022-07-02T00:00:00Z"})
+                         ["descriptive_comparison_eligible"])
+
+
 if __name__ == "__main__":
     unittest.main()
