@@ -8,7 +8,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from tools.native_support import build_index, exact_support_key, rollup_counts
+from tools.native_support import assess_outcome_pair, build_index, exact_support_key, rollup_counts
 
 
 def block(mb, sa1, sa2, sa3, persons, category="Residential", support="spatial"):
@@ -112,6 +112,119 @@ class NativeSupportTests(unittest.TestCase):
                      [{**a, "source_count": 13}]):
             with self.subTest(rows=rows), self.assertRaises(ValueError):
                 rollup_counts(self.index, "SA1", rows)
+
+
+
+class OutcomeSupportTests(unittest.TestCase):
+    def setUp(self):
+        self.index = build_index(fixture())
+        self.row = {
+            "area_type": "SA3", "area_code": "30001", "geography_version": "ASGS2021",
+            "native_support": "SA3/30001/ASGS2021",
+            "source_release_id": "fictional-release", "source_revision": "fictional-v1",
+            "outcome_id": "fictional-rate", "outcome_definition_version": "fictional-definition",
+            "measure_type": "crude_rate", "subgroup_id": "all-persons",
+            "period_start": "2021-07-01T00:00:00Z", "period_end": "2022-07-01T00:00:00Z",
+            "period_type": "financial_year", "date_precision": "year",
+            "source_period_label": "2021-22", "observation_window_type": "annual",
+            "window_dependency": "nonoverlapping",
+            "value": 12.5, "value_status": "observed", "value_unit": "events_per_1000_persons",
+            "numerator": 10, "numerator_status": "observed", "numerator_unit": "events",
+            "denominator": 800, "denominator_status": "observed", "denominator_unit": "persons",
+            "rate_multiplier": 1000, "rate_multiplier_status": "observed",
+            "reference_population_id": None, "item_definition_version": None,
+            "suppression_reason": None,
+        }
+        self.later = {**self.row, "period_start": "2022-07-01T00:00:00+00:00",
+                      "period_end": "2023-07-01T00:00:00Z", "source_period_label": "2022-23"}
+        self.basis = {key: self.row[key] for key in (
+            "source_release_id", "source_revision", "outcome_id",
+            "outcome_definition_version", "measure_type", "subgroup_id")}
+        self.basis.update(denominator_basis="published_erp", geographic_attribution="residence",
+                          review_receipt_sha256="a" * 64)
+
+    def compare(self, left=None, right=None, left_basis=None, right_basis=None):
+        return assess_outcome_pair(self.index, left or self.row, right or self.later,
+                                   left_basis or self.basis, right_basis or self.basis)
+
+    def test_adjacent_half_open_periods_and_reviewed_measure(self):
+        result = self.compare()
+        self.assertEqual(result["temporal_relation"], "adjacent_before")
+        self.assertEqual(result["disposition"], "compatible_published_descriptive_pair")
+        self.assertTrue(result["descriptive_comparison_eligible"])
+        self.assertFalse(result["causal_identification_granted"])
+        self.assertFalse(result["publication_authorised"])
+        self.assertNotIn("difference", result)
+
+    def test_same_period_and_overlapping_windows_not_independent(self):
+        same = self.compare(right=self.row)
+        self.assertEqual(same["temporal_relation"], "same")
+        self.assertFalse(same["descriptive_comparison_eligible"])
+        overlap = self.compare(right={**self.later, "period_start": "2022-01-01T00:00:00Z"})
+        self.assertEqual(overlap["temporal_relation"], "overlap")
+        self.assertFalse(overlap["descriptive_comparison_eligible"])
+        rolling = self.compare(right={**self.later, "window_dependency": "overlapping"})
+        self.assertFalse(rolling["descriptive_comparison_eligible"])
+
+    def test_area_and_measure_support_not_interchangeable(self):
+        different_area = {**self.later, "area_code": "30002", "native_support": "SA3/30002/ASGS2021"}
+        for row in (different_area, {**self.later, "value_unit": "events_per_100000_persons"},
+                    {**self.later, "rate_multiplier": 100000},
+                    {**self.later, "period_type": "calendar_year"}):
+            with self.subTest(row=row):
+                self.assertFalse(self.compare(right=row)["descriptive_comparison_eligible"])
+
+    def test_denominator_and_attribution_are_explicit(self):
+        for key, value in (("denominator_basis", "census_usual_residents"),
+                           ("geographic_attribution", "provider")):
+            with self.subTest(key=key):
+                self.assertFalse(self.compare(right_basis={**self.basis, key: value})
+                                 ["descriptive_comparison_eligible"])
+        with self.assertRaises(ValueError):
+            self.compare(right_basis={**self.basis, "denominator_basis": "unknown"})
+
+    def test_edition_binding_and_reference_population(self):
+        changed = {**self.later, "source_revision": "fictional-v2"}
+        with self.assertRaises(ValueError):
+            self.compare(right=changed)
+        self.assertFalse(self.compare(right=changed,
+                                     right_basis={**self.basis, "source_revision": "fictional-v2"})
+                         ["descriptive_comparison_eligible"])
+        left = {**self.row, "measure_type": "direct_standardised_rate",
+                "reference_population_id": "fictional-standard-a"}
+        right = {**self.later, "measure_type": "direct_standardised_rate",
+                 "reference_population_id": "fictional-standard-b"}
+        basis = {**self.basis, "measure_type": "direct_standardised_rate"}
+        self.assertFalse(self.compare(left, right, basis, basis)["descriptive_comparison_eligible"])
+
+    def test_published_rate_with_suppressed_numerator_stays_published(self):
+        left = {**self.row, "numerator": None, "numerator_status": "suppressed",
+                "suppression_reason": "fictional withholding"}
+        result = self.compare(left=left)
+        self.assertTrue(result["descriptive_comparison_eligible"])
+        self.assertFalse(result["numerical_reconstruction_permitted"])
+        self.assertEqual(result["left_statuses"]["numerator"], "suppressed")
+        withheld = {**left, "value": None, "value_status": "suppressed"}
+        self.assertFalse(self.compare(left=withheld)["descriptive_comparison_eligible"])
+
+    def test_invalid_intervals_and_inconsistent_values_refused(self):
+        for row in (
+            {**self.later, "period_end": self.later["period_start"]},
+            {**self.later, "period_start": "2022-07-01T00:00:00.0000001Z"},
+            {**self.later, "period_start": "2022-07-01T00:00:00+10:00"},
+            {**self.later, "value_status": "suppressed"},
+            {**self.later, "denominator": -1},
+            {**self.later, "native_support": "SA3/30002/ASGS2021"},
+        ):
+            with self.subTest(row=row), self.assertRaises(ValueError):
+                self.compare(right=row)
+
+    def test_observed_zero_and_estimated_disposition(self):
+        self.assertTrue(self.compare(left={**self.row, "value": 0, "numerator": 0})
+                        ["descriptive_comparison_eligible"])
+        estimated = self.compare(left={**self.row, "value_status": "estimated"})
+        self.assertFalse(estimated["descriptive_comparison_eligible"])
+        self.assertEqual(estimated["left_statuses"]["value"], "estimated")
 
 
 if __name__ == "__main__":
