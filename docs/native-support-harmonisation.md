@@ -158,6 +158,51 @@ existing medallion. This does not supersede the native Rust outcome/exposure
 panel, which remains authoritative for intervention assignment and
 scientific eligibility.
 
+## Integrated covariate and exposure mapping, with physical readback
+
+The third consumer capability, `build_integrated_grid`, accepts previously
+validated outcome, covariate and exposure series. It preserves each family
+and the same explicit area-period-series frame. The covariate basis binds
+the exact source/producer, variable, definition, stratum, units, native
+support, denominator concept, attribution and reviewed complete UTC
+calendar-window semantics. The exposure basis binds source/producer,
+exposure definition, network scope, units, coverage regime, any bridge,
+allocation method and exact feature source identities. Both bind terms,
+producer manifest and reviewed definition hashes. These are declared
+prerequisites; this helper does not authenticate those external receipts.
+
+Only exact native spatial support and complete matching periods are used.
+Point-in-time or earlier Census covariates cannot automatically be carried
+into later annual windows. Coverage regimes cannot be implicitly bridged.
+Every expected cell is retained; an absent exposure is not an untreated
+control, and a source row with unknown treatment cannot assert zero or
+comparison eligibility. Original canonical values, per-measure statuses,
+bounds, intervention identifiers, and eligibility declarations are kept
+as source evidence, not newly computed treatment assignments. Native
+Track 06 remains authoritative for its complete exposure validation and
+causal eligibility. The common observed-cell count is coverage only.
+
+`materialise_integrated_grid` builds the candidate within GitHub Actions,
+writes an explicitly typed long-form Parquet table, checks the physical
+readback against the intended table (including metadata), and writes a
+separate receipt with series definitions, source/terms/producer pins,
+row counts, status counts, Actions identity, file hash and producer hash.
+It preserves a nullable DOUBLE value, refusing integer precision loss,
+and the entire original canonical observation as nullable JSON with its
+deterministic row fingerprint. The metadata explicitly disclaims scientific
+and publication admission. Fresh external output directories only;
+nothing is silently overwritten. The existing qualified PyArrow runtime
+is reused. No new dependency, workflow or source acquisition.
+
+This is a candidate analytical view and interchange artifact, not the
+authoritative native medallion snapshot. Real execution still requires
+verified admitted source/producer definitions, complete canonical contract
+validation and existing rights/CARE checks; no restricted or row-level
+research outputs are uploaded through the qualification workflow. Static
+context mappings, cross-vintage correspondences, source-specific adapters,
+and the medallion owner's fixed receipt adapter and live registration
+remain separate.
+
 ## Remaining horizontal work
 
 Register the verified retained-release references through the existing
