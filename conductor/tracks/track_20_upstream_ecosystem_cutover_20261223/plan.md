@@ -1,17 +1,22 @@
 # TRACK-20 — Plan
 
-Status: **in_progress** (Slice 2 Stage A complete with passing parity receipts; Stage B mirror retirement not started).
+Status: **in_progress** (Slices 1 and 2 Stage A complete with bounded parity receipts; Stage B mirror retirement not started).
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
 passing interop parity receipt verified).
 
 ## Slice 1 — `TRACK-20-PR-1`: `dapane` & `voiage` Upstream Cutover
-- [ ] **Stage A:** Confirm upstream PRs merged in `dapane` and `voiage`, pin
-  commit/tag SHAs, and record passing parity receipts comparing upstream outputs
-  against `frontier/dapane_adapter.py` and
-  `frontier/voiage_decision_analytics.py`.
-- [ ] **Stage B (gated on Stage A):** Rewire callers to consume `dapane` and
+- [x] **Stage A:** Six bounded capabilities qualified with merged, pinned upstream
+  providers and verified hosted parity. See the [Slice 1 acceptance receipt](../../verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json).
+  Consumer Python 3.15.1; Dapane native CLI; Voiage locked Python 3.15.2 provider.
+  EVPPI parity is against the versioned current cross-fitted implementation;
+  historical in-sample differences remain preserved. Formal EVSI, observed costs,
+  scientific promotion and production mirror retirement are not accepted by this gate.
+- [~] **Stage B (gated on Stage A):** First bounded increment: opt-in native
+  Dapane discount consumption for the existing NEP26 threshold scenario; retain
+  the offline reference and all TRACK-11 holds until receiving qualification.
+  Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.
 

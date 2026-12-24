@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "receiving_base": "7789aeee8c60b62cb7c6ea15558bd9cac3074876",
+  "scope": "slice_1_stage_b_discount_consumer_candidate",
+  "previous_receipt_sha256": {
+    "conductor/verification/maintenance-repair-20261220/track20-pr1-stage-a-complete-forward-20261224.json": "cb7029dabdec1f5f80a2f0f0a792ae132c2db8087dd77c37563dc51e66da23c1"
+  },
+  "current_source_sha256": {
+    "tests/verify_track20_voiage_evppi_interop.py": "79a5a8c5135903fa69d6a3cb2942f15a09efba577159c02d50699f66fc912a78",
+    "tests/verify_track20_dapane_discount_interop.py": "d4daccde4841a64a993226b7a1ea3aad155372a3377b91020a97a7fc8e5bd485",
+    "tests/test_continuation_registry.py": "6535b5eaf73e9c73a31ca1ad218a214101f877f24c06cf726fc27414520930f3",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "94966b1b29d6fa071494b9a743d056b24a6b6a51464834bfc91017e69684d77a",
+    "tests/test_workflow_contracts.py": "afd75e2aa45f5d8c9419d3cc12aa4ed20daa09c930da36bb108b6cdd22256b22",
+    "frontier/dapane_adapter.py": "17c8670c2850281513640ca6d3b5bf823dcf80b4d26c8bccf26e7e237e193e63",
+    "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994"
+  },
+  "independent_review_completed": false,
+  "scientific_acceptance": false,
+  "authorises_release": false
+}
