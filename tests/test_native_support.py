@@ -9,7 +9,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from tools.native_support import (assess_outcome_pair, build_index, build_outcome_grid,
-                                  exact_support_key, rollup_counts)
+                                  exact_support_key, rollup_counts, build_integrated_grid,
+                                  materialise_integrated_grid)
 
 
 def block(mb, sa1, sa2, sa3, persons, category="Residential", support="spatial"):
@@ -352,6 +353,141 @@ class LongitudinalGridTests(unittest.TestCase):
         with patch.dict("os.environ", {"GITHUB_ACTIONS": "false"}):
             with self.assertRaises(ValueError):
                 self.grid(input_class="admitted_outcome_candidate")
+
+
+
+class IntegratedGridTests(unittest.TestCase):
+    def setUp(self):
+        prior = LongitudinalGridTests()
+        prior.setUp()
+        self.index, self.periods, self.outcomes = prior.index, prior.periods, prior.series
+        self.arguments = {
+            "area_type": "SA3", "area_codes": ["30001", "30002"],
+            "periods": self.periods, "outcome_series": self.outcomes,
+            "input_class": "synthetic_fixture",
+        }
+        pins = {k: "d" * 64 for k in
+                ("review_receipt_sha256", "producer_manifest_sha256", "terms_sha256")}
+        self.covariate = {
+            "schema_version": "0.1.0", "source_release_id": "fictional-context", "run_id": "fictional-cov-run",
+            "area_type": "SA3", "area_code": "30001", "geography_version": "ASGS2021",
+            "variable_id": "fictional-deprivation", "definition_version": "fictional-v1",
+            "stratum_id": "all", "unit": "index_points", "native_support": "SA3:ASGS2021",
+            "reference_period": "2021-22", "period_type": "financial_year", "date_precision": "year",
+            "value": 0, "value_status": "observed", "numerator": None, "numerator_status": "not_applicable",
+            "denominator": None, "denominator_status": "not_applicable",
+        }
+        cb = {k: self.covariate[k] for k in ("source_release_id", "run_id", "variable_id",
+              "definition_version", "stratum_id", "unit", "native_support")}
+        cb.update(pins, denominator_basis="not_applicable", geographic_attribution="area_population",
+                  period_semantics="complete_utc_calendar_window")
+        self.exposure = {
+            "schema_version": "0.1.0", "source_release_id": None, "run_id": "fictional-exp-run",
+            "area_type": "SA3", "area_code": "30001", "geography_version": "ASGS2021",
+            **{k: self.periods[0][k] for k in ("period_start", "period_end", "period_type",
+                                               "date_precision", "source_period_label")},
+            "exposure_definition_version": "fictional-commissioning-v1",
+            "network_scope_id": "fictional-network", "intensity_unit": "site_count",
+            "coverage_regime": "unknown", "regime_bridge_id": None, "allocation_method": "native",
+            "feature_source_hashes": [{"source_release_id": "fictional-sites", "sha256": "e" * 64}],
+            "intervention_ids": [], "treatment_status": "unknown", "treatment_cohort_id": None,
+            "cohort_status": "unknown", "treatment_date_lower": None, "treatment_date_upper": None,
+            "treatment_date_precision": "unknown", "comparison_eligible": False,
+            "eligibility_reason": "fictional incomplete inventory", "uncertainty_type": "unknown",
+            "intensity": None, "intensity_status": "unknown", "intensity_lower": None,
+            "intensity_lower_status": "unknown", "intensity_upper": None, "intensity_upper_status": "unknown",
+            "eligible_population_persons": 12, "eligible_population_persons_status": "observed",
+            "unevaluated_population_persons": 12, "unevaluated_population_persons_status": "observed",
+        }
+        eb = {k: self.exposure[k] for k in ("source_release_id", "run_id", "exposure_definition_version",
+              "network_scope_id", "intensity_unit", "coverage_regime", "regime_bridge_id",
+              "allocation_method", "feature_source_hashes")}
+        eb.update(pins)
+        self.context = [
+            {"series_id": "deprivation", "kind": "covariate", "basis": cb, "rows": [self.covariate]},
+            {"series_id": "commissioning", "kind": "exposure", "basis": eb, "rows": [self.exposure]},
+        ]
+
+    def build(self, context=None, **overrides):
+        return build_integrated_grid(self.index, **{**self.arguments, **overrides},
+                                     context_series=self.context if context is None else context)
+
+    def test_exact_context_join_preserves_outcomes_and_absent_exposures(self):
+        result = self.build()
+        self.assertEqual(result["expected_cells"], 16)
+        self.assertEqual(result["expected_area_periods"], 4)
+        self.assertEqual(result["cell_status_counts"],
+                         {"absent_from_supplied_input": 9, "estimated": 1,
+                          "observed": 4, "suppressed": 1, "unknown": 1})
+        by_key = {(r["area_code"], r["period_start"], r["series_id"]): r for r in result["cells"]}
+        self.assertEqual(by_key["30001", "2021-07-01T00:00:00Z", "deprivation"]["observation"], self.covariate)
+        self.assertEqual(by_key["30001", "2021-07-01T00:00:00Z", "commissioning"]["observation"], self.exposure)
+        absent = by_key["30001", "2022-07-01T00:00:00Z", "commissioning"]
+        self.assertEqual(absent["cell_status"], "absent_from_supplied_input")
+        self.assertIsNone(absent["observation"])
+        self.assertFalse(result["causal_identification_granted"])
+        self.assertFalse(result["publication_authorised"])
+        self.assertEqual(result["all_series_observed_area_periods"], 0)
+        self.assertEqual(result, self.build(context=list(reversed(self.context))))
+
+    def test_reject_context_alias_duplicate_and_incompatible_support(self):
+        c, e = self.context
+        for bad in (
+            [{**c, "series_id": "rate"}],
+            [c, {**c, "series_id": "alias"}],
+            [{**c, "rows": [self.covariate, self.covariate]}],
+            [{**c, "rows": [{**self.covariate, "reference_period": "2021"}]}],
+            [{**c, "rows": [{**self.covariate, "native_support": "LGA:ASGS2021"}]}],
+            [{**c, "rows": [{**self.covariate, "unit": "persons"}]}],
+            [{**c, "basis": {**c["basis"], "period_semantics": "point_in_time"}}],
+            [{**e, "rows": [{**self.exposure, "period_end": "2022-08-01T00:00:00Z"}]}],
+            [{**e, "rows": [{**self.exposure, "feature_source_hashes": []}]}],
+        ):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                self.build(context=bad)
+
+    def test_unknown_exposure_cannot_be_treated_as_zero_or_control(self):
+        e = self.context[1]
+        for change in ({"intensity": 0, "intensity_status": "observed"},
+                       {"comparison_eligible": True}, {"treatment_cohort_id": "invented"}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                self.build(context=[{**e, "rows": [{**self.exposure, **change}]}])
+
+    def test_context_status_nulls_and_explicit_empty_series(self):
+        c = self.context[0]
+        with self.assertRaises(ValueError):
+            self.build(context=[{**c, "rows": [{**self.covariate, "value_status": "suppressed"}]}])
+        result = self.build(context=[{**c, "rows": []}])
+        self.assertEqual(result["expected_cells"], 12)
+        self.assertTrue(all(r["observation"] is None for r in result["cells"]
+                            if r["series_id"] == "deprivation"))
+
+    def test_physical_candidate_preserves_typed_values_and_original_rows(self):
+        import json
+        import tempfile
+        import pyarrow.parquet as pq
+        from tools.source_readiness import sha256
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "candidate"
+            result = materialise_integrated_grid(self.index, output=output,
+                                                 context_series=self.context, **self.arguments)
+            table = pq.read_table(output / "integrated-panel.parquet")
+            self.assertEqual(table.num_rows, 16)
+            self.assertEqual(result["outputs"][0]["sha256"], sha256(output / "integrated-panel.parquet"))
+            self.assertEqual(result["row_count"], 16)
+            self.assertEqual(result["cell_status_counts"], self.build()["cell_status_counts"])
+            self.assertEqual(str(table.schema.field("value").type), "double")
+            self.assertEqual(table.column("value").null_count, 11)
+            self.assertEqual(table.schema.metadata[b"digitalequity.publication_authorised"], b"false")
+            decoded = table.to_pylist()
+            self.assertEqual([json.loads(r["observation_json"]) if r["observation_json"] else None
+                              for r in decoded], [r["observation"] for r in self.build()["cells"]])
+            self.assertTrue(any(r["series_id"] == "deprivation" and r["value"] == 0
+                                and r["cell_status"] == "observed" for r in decoded))
+            self.assertTrue(all(r["value"] is None for r in decoded if r["series_id"] == "commissioning"))
+            with self.assertRaises(ValueError):
+                materialise_integrated_grid(self.index, output=output,
+                                            context_series=self.context, **self.arguments)
 
 
 if __name__ == "__main__":
