@@ -87,7 +87,10 @@ overlapping windows. Only observed published values on the same native
 area, exact measure/source edition, units, multiplier, standard
 population, item definition, denominator and attribution, and like
 annual/quarterly non-overlapping grain can be marked as a compatible
-descriptive pair. This intentionally does not bridge release editions,
+descriptive pair. The source label must agree exactly with a complete UTC
+calendar year, Australian financial year or calendar quarter. Local-time
+publisher calendars, shortened windows and differently labelled intervals
+remain held until a separate reviewed calendar mapping is available. This intentionally does not bridge release editions,
 convert units, aggregate rates, infer missing observations or
 establish causal independence.
 
