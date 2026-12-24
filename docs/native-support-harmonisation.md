@@ -111,13 +111,60 @@ remains historical evidence, including successful complete public
 release readback. The expanded candidate requires its own hosted
 checks and agent-panel review.
 
+## Integrated longitudinal outcome view
+
+`build_outcome_grid` composes previously validated canonical outcome
+series over an explicit common native area and contiguous complete UTC
+calendar window frame. The frame is declared before inspecting observations;
+every selected area-period-series combination receives a cell. Multiple
+measure definitions remain separately named series, never a composite score.
+
+A series declaration provides its source release/revision, outcome
+definition, measure, subgroup, units, rate multiplier, reference population,
+item definition, reviewed denominator concept and geographic attribution.
+It also carries separately pinned definition review, producing manifest and
+terms identities. The caller must verify their complete retained source,
+rights and run closure before using real inputs. This helper validates the
+declared binding, not the authenticity or admissibility of those receipts.
+
+A cell contains the original canonical row, its existing published status,
+and a deterministic SHA-256 fingerprint of its JSON representation. This
+fingerprint is not an original source-file hash. Missing cells are labelled
+`absent_from_supplied_input` with null observation and null fingerprint;
+they are not interpreted as absence in the publisher's source, suppressed
+cells, zero counts or untreated controls. Suppressed and estimated rows
+retain their original values/statuses and provenance. The returned counts
+describe grid coverage only. The all-series-observed count is not a causal
+comparison cohort.
+
+The function refuses duplicate cells (including equivalent UTC spellings),
+mixed native support, incompatible series definitions, rows outside the
+expected frame, ambiguous series aliases and incomplete calendar windows.
+It does not change measures or aggregate rates, bridge source editions,
+allocate geography or reconstruct missing values. Real-source use requires
+a GitHub Actions execution identity; the marker is an operational
+precondition, not runner authentication. The current in-memory
+implementation is bounded to one million cells; it returns a candidate
+view, not a new authoritative observation schema or accepted medallion
+snapshot.
+
+The expanded synthetic known-answer suite runs inside the existing Track 21
+qualification workflow. The previous temporal/measure qualification at
+`39b41c9deaf00e0817ae2ab2f0bd196eae9c2299` remains a distinct historical
+[successful hosted run](https://github.com/edithatogo/digitalequity/actions/runs/51544869915).
+The next increment requires qualified native covariate/exposure mapping,
+verified producer/terms admission and a materialisation adapter for the
+existing medallion. This does not supersede the native Rust outcome/exposure
+panel, which remains authoritative for intervention assignment and
+scientific eligibility.
+
 ## Remaining horizontal work
 
 Register the verified retained-release references through the existing
 fixed medallion adapter, with the original source/terms/producer closure.
 Then bind independently reviewed real source-definition metadata to the
 compatibility helper, extend to other canonical measure families and
-qualify integrated panel construction. Add reviewed cross-vintage
+qualify real integrated panel materialisation and catalogue registration. Add reviewed cross-vintage
 population or area correspondences where justified.
 Do not infer a valid correspondence from equal labels or redistribute
 suppressed observations. Retain all existing scientific, CARE and
