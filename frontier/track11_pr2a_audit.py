@@ -420,6 +420,8 @@ def compute_nep26_scenario_thresholds(
     annual_project_resource_costs_aud: list[str],
     nep_aud_per_nwau: str = "7418",
     timing: str = "start_of_year",
+    provider_root: Path | None = None,
+    provider_binary_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Compute scenario-only break-even averted PPH NWAU thresholds under NEP26.
 
@@ -443,6 +445,8 @@ def compute_nep26_scenario_thresholds(
             basis="real",
             timing=timing,
             scale=2,
+            provider_root=provider_root,
+            provider_binary_sha256=provider_binary_sha256,
         )
         pv_cost_frac = dapane.parse_exact_fraction(
             pv_info["present_value_rational"], allow_zero=True
@@ -454,6 +458,8 @@ def compute_nep26_scenario_thresholds(
             basis="real",
             timing=timing,
             scale=6,
+            provider_root=provider_root,
+            provider_binary_sha256=provider_binary_sha256,
         )
         annuity_factor = dapane.parse_exact_fraction(
             annuity_info["present_value_rational"], allow_zero=False
@@ -495,6 +501,14 @@ def compute_nep26_scenario_thresholds(
             "marginal local hospital opportunity cost, or QALY valuation."
         ),
         "discount_rate_scenarios": rate_table,
+        **(
+            {"discount_execution": {
+                "mode": "native_dapane_cli",
+                "provider_revision": dapane.DAPANE_PINNED_REVISION,
+                "provider_binary_sha256": provider_binary_sha256,
+            }}
+            if provider_root is not None else {}
+        ),
         "scientific_status": dict(TRACK11_EMPIRICAL_HOLDS),
         **dapane.DAPANE_ADAPTER_METADATA,
     }

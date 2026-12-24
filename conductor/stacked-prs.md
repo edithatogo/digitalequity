@@ -241,3 +241,18 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 | TRACK-23-PR-1 | `BYM2` spatial smoothing & SII/RII/Kakwani/Oaxaca–Blinder decomposition | TRACK-21-PR-2, TRACK-22-PR-2 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
 | TRACK-23-PR-2 | Continuous-dose & staggered DiD with spatial spillovers & HonestDiD/Manski | TRACK-17-PR-3, TRACK-22-PR-1, TRACK-22-PR-2 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
 | TRACK-23-PR-3 | `N-k` network percolation & dynamic/minimax-regret VOI (`paignia`→`voiage`) | TRACK-19-PR-2, TRACK-22-PR-3 | new; [plan](./tracks/track_23_frontier_econometric_spatial_decision_methods_20261223/plan.md) |
+
+## Research execution and optional graph: Tracks 25–26
+
+See [dated audit](./verification/research-readiness-20261223/audit.md). All new slices are planned, and
+require the named accepted bounded receipts. TRACK-24 is not assigned here.
+
+| Slice | Review contract | Prerequisites | Status and acceptance |
+| --- | --- | --- | --- |
+| TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-2 | Bounded reproducible analytical snapshot | TRACK-25-PR-1 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-3 | First manuscript and atlas release package | TRACK-25-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-26-PR-1 | Minimal temporal graph contracts and projection | TRACK-15-PR-6 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
+| TRACK-26-PR-2 | Bounded graph research demonstration | TRACK-26-PR-1 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
+| TRACK-26-PR-3 | Conditional hybrid retrieval benchmark and decision | TRACK-26-PR-2 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |

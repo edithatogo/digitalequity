@@ -1,0 +1,35 @@
+{
+  "track_id": "track_26_graph_projection_and_optional_retrieval_20261223",
+  "display_id": "TRACK-26",
+  "type": "feature",
+  "status": "new",
+  "created_at": "2026-12-23",
+  "updated_at": "2026-12-23",
+  "description": "Project qualified Silver data into temporal node/edge tables; demonstrate one network-science use case with Track 23; benchmark optional hybrid retrieval only if simpler approaches fail.",
+  "repositories": [
+    "."
+  ],
+  "dependencies": [
+    "TRACK-15",
+    "TRACK-21",
+    "TRACK-23"
+  ],
+  "source_dependencies": [],
+  "follow_on_ids": [],
+  "planned_pr_count": 3,
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "external_outreach": "deferred_to_roadmap",
+    "indigenous_data_sovereignty": "care_principles_in_contracts_external_outreach_deferred"
+  },
+  "acceptance_criteria": [
+    "Reuse existing catalogue/contracts; version typed node/edge tables and source identities; test endpoint integrity, time, native geography, missingness, source-vs-derived distinction and deterministic replay on inert fixtures.",
+    "Use accepted study-specific real source receipts where available or explicitly synthetic scenarios. Compare one multi-hop/redundancy task against relational baseline; hand off to TRACK-23-PR-3 without duplicating estimators; record coverage and scientific limits.",
+    "Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database."
+  ],
+  "active_slices": [],
+  "completed_slices": [],
+  "blocked_slices": [],
+  "remaining_work": []
+}

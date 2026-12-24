@@ -1,0 +1,91 @@
+name: Track 20 Dapane discount receiving
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/track20-dapane-discount-receiving.yml'
+      - 'tests/verify_track20_dapane_discount_interop.py'
+      - 'frontier/dapane_adapter.py'
+      - 'frontier/voiage_decision_analytics.py'
+      - 'tests/verify_track20_voiage_evppi_interop.py'
+
+permissions:
+  contents: read
+
+jobs:
+  discount-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/dapane
+          ref: 1be40cbb801e3ce589ea06f138e09b5736688f0b
+          path: .provider-dapane
+          persist-credentials: false
+          submodules: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Build the immutable Dapane CLI
+        working-directory: .provider-dapane
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = '1be40cbb801e3ce589ea06f138e09b5736688f0b'
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo +1.100.1 build --locked -p dapane-cli
+      - name: Compare exact discount outputs and rejection semantics
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_dapane_discount_interop.py \
+            --provider-root .provider-dapane \
+            --output "$RUNNER_TEMP/track20-dapane-discount.json"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/voiage
+          ref: e69341fa6e38c41a9f7fa4b8ea094c699041c24d
+          path: .provider-voiage
+          persist-credentials: false
+          submodules: false
+      - name: Install upstream-qualified uv
+        uses: astral-sh/setup-uv@11f9893b081a58869d3b5fccaea48c9e9e46f990
+        with:
+          version: '0.13.6'
+          enable-cache: false
+      - name: Install Voiage in its own locked provider environment
+        working-directory: .provider-voiage
+        env:
+          RUSTUP_TOOLCHAIN: '1.100.1'
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = 'e69341fa6e38c41a9f7fa4b8ea094c699041c24d'
+          uv sync --locked --no-dev --no-editable --python 3.15.2
+          .venv/bin/python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 2))'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/digitalequity
+          ref: eb5adcbeed141debb682376a0ae30cb9cbea5e3c
+          path: .reference-de
+          persist-credentials: false
+          submodules: false
+      - name: Qualify cross-fitted EVPPI and finite heterogeneity through JSON exchange
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_voiage_evppi_interop.py \
+            --provider-root .provider-voiage \
+            --reference-root .reference-de \
+            --output "$RUNNER_TEMP/track20-voiage-evppi.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: track20-dapane-discount-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/track20-dapane-discount.json
+            ${{ runner.temp }}/track20-voiage-evppi.json
+          if-no-files-found: error
+          retention-days: 14
