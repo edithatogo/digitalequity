@@ -194,6 +194,24 @@ and publication admission. Fresh external output directories only;
 nothing is silently overwritten. The existing qualified PyArrow runtime
 is reused. No new dependency, workflow or source acquisition.
 
+The receipt also declares the complete expected native area/period frame.
+`verify_materialised_grid` takes the independently retained receipt
+digest and the same independently verified original inputs. It refuses
+changed receipt or output bytes, mismatched producer/runtime or inputs,
+extra artifacts, false promotion flags and differing physical tables.
+It replays the bounded view within Actions and checks unchanged retained
+files; it does not register the table or authenticate the external
+source-definition and rights decisions. The receiving medallion owner
+can reuse this producer-specific verifier after full provenance closure.
+
+The first integrated-context candidate
+(`4acb93baf35111419a27fa41a848ea2c38f98b8b`) passed nine batch and
+30 native-support tests, including physical panel materialisation, and
+the complete pinned public release readback in
+[run 51579723686](https://github.com/edithatogo/digitalequity/actions/runs/51579723686).
+The subsequent retained-artifact verification requires its own exact-head
+hosted checks.
+
 This is a candidate analytical view and interchange artifact, not the
 authoritative native medallion snapshot. Real execution still requires
 verified admitted source/producer definitions, complete canonical contract
