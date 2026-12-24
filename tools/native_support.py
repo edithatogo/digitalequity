@@ -9,9 +9,11 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
+from copy import deepcopy
 import csv
 from datetime import date, datetime
 import gzip
+import hashlib
 import json
 import math
 import os
@@ -381,6 +383,169 @@ def assess_outcome_pair(index, left, right, left_basis, right_basis):
         "review_receipt_sha256": [a["review"], b["review"]],
         "review_receipts_verified_here": False,
         "numerical_reconstruction_permitted": False,
+        "causal_identification_granted": False, "publication_authorised": False,
+    }
+
+
+# The grid is a read-only descriptive view over already validated canonical
+# outcomes. It does not replace the native outcome/exposure panel producer.
+GRID_PERIOD_FIELDS = (
+    "period_start", "period_end", "period_type", "date_precision",
+    "source_period_label", "observation_window_type", "window_dependency",
+)
+GRID_MEASURE_FIELDS = (
+    "value_unit", "numerator_unit", "denominator_unit", "rate_multiplier",
+    "rate_multiplier_status", "reference_population_id", "item_definition_version",
+)
+GRID_RECEIPT_FIELDS = ("review_receipt_sha256", "producer_manifest_sha256", "terms_sha256")
+
+
+def _grid_series_basis(basis):
+    required = set(OUTCOME_BINDING + GRID_MEASURE_FIELDS + GRID_RECEIPT_FIELDS +
+                   ("denominator_basis", "geographic_attribution"))
+    require(isinstance(basis, dict) and set(basis) == required,
+            "explicit complete series definition required")
+    require(all(_nonempty(basis[k]) for k in OUTCOME_BINDING +
+                ("value_unit", "numerator_unit", "denominator_unit", "denominator_basis")),
+            "source edition, definition, units and denominator concept required")
+    require(basis["measure_type"] in OUTCOME_MEASURES, "unsupported outcome measure")
+    require(basis["denominator_basis"] not in
+            {"unknown", "unspecified", "not_collected", "access_unavailable"} and
+            (basis["denominator_basis"] != "not_applicable" or basis["measure_type"] == "count"),
+            "reviewed denominator concept required")
+    require(basis["geographic_attribution"] in {"residence", "provider", "area_population"},
+            "reviewed geographic attribution required")
+    require(all(isinstance(basis[k], str) and re.fullmatch(r"[0-9a-f]{64}", basis[k])
+                for k in GRID_RECEIPT_FIELDS), "pinned definition, producer and terms identities required")
+    require(all(basis[k] is None or _nonempty(basis[k])
+                for k in ("reference_population_id", "item_definition_version")),
+            "invalid nullable definition identity")
+    if basis["measure_type"] in {"direct_standardised_rate", "indirect_standardised_rate",
+                                 "standardised_ratio"}:
+        require(_nonempty(basis["reference_population_id"]), "standard population required")
+    scale, status = basis["rate_multiplier"], basis["rate_multiplier_status"]
+    if status in {"observed", "estimated"}:
+        require(type(scale) in {int, float} and math.isfinite(scale) and scale > 0,
+                "positive published scale required")
+    else:
+        require(status in UNAVAILABLE and scale is None, "invalid unavailable scale")
+    if basis["measure_type"] in {"crude_rate", "direct_standardised_rate",
+                                 "indirect_standardised_rate", "proportion"}:
+        require(scale is not None, "rate scale must be available")
+
+
+def build_outcome_grid(index, *, area_type, area_codes, periods, series, input_class):
+    """Build an explicit common-support, multi-series longitudinal outcome view.
+
+    Inputs are previously validated canonical outcome rows and independently
+    verified source/terms/producer/definition receipts. This helper only checks
+    the supplied identities and support; it does not verify those receipts or
+    confer source admission. Absent rows are not created as observations.
+    """
+    require(input_class in {"synthetic_fixture", "admitted_outcome_candidate"},
+            "explicit input class required")
+    if input_class == "admitted_outcome_candidate":
+        require(os.environ.get("GITHUB_ACTIONS") == "true" and all(os.environ.get(k)
+                for k in ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")),
+                "real panel construction requires GitHub Actions execution")
+    require(isinstance(area_type, str) and area_type in LEVELS
+            and isinstance(area_codes, list) and bool(area_codes)
+            and all(isinstance(code, str) and code in index["parents"][area_type]
+                    for code in area_codes)
+            and len(set(area_codes)) == len(area_codes),
+            "explicit distinct native spatial area selection required")
+    require(isinstance(periods, list) and len(periods) >= 2,
+            "at least two expected periods required")
+    require(isinstance(series, list) and bool(series), "expected series required")
+    require(len(area_codes) * len(periods) * len(series) <= 1_000_000,
+            "bounded in-memory panel capacity exceeded")
+
+    # Build the expected frame before looking at observations.
+    expected, common_grain = {}, None
+    for period in periods:
+        require(isinstance(period, dict) and set(period) == set(GRID_PERIOD_FIELDS),
+                "complete expected period declaration required")
+        start, end = (_utc_bound(period[k]) for k in ("period_start", "period_end"))
+        grain = tuple(period[k] for k in
+                      ("period_type", "date_precision", "observation_window_type"))
+        require(grain in {("calendar_year", "year", "annual"),
+                          ("financial_year", "year", "annual"),
+                          ("quarter", "quarter", "quarterly")}
+                and period["window_dependency"] == "nonoverlapping"
+                and _complete_calendar_window(period, start, end),
+                "expected period is not a qualified complete calendar window")
+        if common_grain is None:
+            common_grain = grain
+        require(grain == common_grain, "mixed expected period grains")
+        require((start, end) not in expected, "duplicate expected period")
+        expected[start, end] = deepcopy(period)
+    ordered_periods = sorted(expected)
+    require(all(previous[1] == current[0]
+                for previous, current in zip(ordered_periods, ordered_periods[1:])),
+            "expected periods must be contiguous and nonoverlapping")
+
+    selected = set(area_codes)
+    by_series, bindings, rows = {}, set(), {}
+    for entry in series:
+        require(isinstance(entry, dict) and set(entry) == {"series_id", "basis", "rows"},
+                "closed series input required")
+        sid, basis = entry["series_id"], entry["basis"]
+        require(_nonempty(sid) and sid not in by_series, "duplicate or missing series identity")
+        _grid_series_basis(basis)
+        identity = tuple(basis[k] for k in OUTCOME_BINDING)
+        require(identity not in bindings, "same canonical selector declared more than once")
+        bindings.add(identity)
+        by_series[sid] = deepcopy(basis)
+        require(isinstance(entry["rows"], list), "canonical outcome row list required")
+        for row in entry["rows"]:
+            require(isinstance(row, dict), "expected canonical outcome row")
+            profile = _outcome_profile(index, row, basis)
+            require(profile["area"][0] == area_type and profile["area"][1] in selected,
+                    "outcome outside expected native area frame")
+            require(profile["interval"] in expected and profile["grain"] == common_grain
+                    and profile["complete_calendar_window"]
+                    and profile["window_dependency"] == "nonoverlapping",
+                    "outcome outside expected complete period frame")
+            require(all(row[k] == basis[k] for k in GRID_MEASURE_FIELDS),
+                    "outcome differs from declared series units or measure definition")
+            key = (profile["area"][1], profile["interval"], sid)
+            require(key not in rows, "duplicate canonical cell")
+            rows[key] = deepcopy(row)
+
+    # Preserve complete source rows. The fingerprint is of canonical JSON
+    # serialization in this view, not of the original publisher file bytes.
+    def utc_text(value):
+        return value.isoformat().replace("+00:00", "Z")
+
+    cells, counts, joint = [], Counter(), 0
+    for code in sorted(selected):
+        for start, end in ordered_periods:
+            observed = True
+            for sid in sorted(by_series):
+                row = rows.get((code, (start, end), sid))
+                status = row["value_status"] if row is not None else "absent_from_supplied_input"
+                observed &= status == "observed"
+                counts[status] += 1
+                row_digest = (hashlib.sha256(json.dumps(row, sort_keys=True,
+                              separators=(",", ":"), ensure_ascii=False,
+                              allow_nan=False).encode("utf-8")).hexdigest()
+                              if row is not None else None)
+                cells.append({
+                    "area_type": area_type, "area_code": code, "geography_version": VINTAGE,
+                    "period_start": utc_text(start), "period_end": utc_text(end),
+                    "period_type": common_grain[0], "date_precision": common_grain[1],
+                    "source_period_label": expected[start, end]["source_period_label"],
+                    "series_id": sid, "cell_status": status,
+                    "source_row_sha256": row_digest, "observation": row,
+                })
+            joint += int(observed)
+    return {
+        "classification": "candidate_longitudinal_outcome_view", "input_class": input_class,
+        "series": [{"series_id": sid, "basis": by_series[sid]} for sid in sorted(by_series)],
+        "expected_area_periods": len(selected) * len(expected),
+        "expected_cells": len(cells), "cell_status_counts": dict(sorted(counts.items())),
+        "all_series_observed_area_periods": joint, "cells": cells,
+        "source_review_verified_here": False, "scientific_admission_granted": False,
         "causal_identification_granted": False, "publication_authorised": False,
     }
 
