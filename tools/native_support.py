@@ -550,6 +550,227 @@ def build_outcome_grid(index, *, area_type, area_codes, periods, series, input_c
     }
 
 
+CONTEXT_BINDINGS = {
+    "covariate": ("source_release_id", "run_id", "variable_id", "definition_version",
+                  "stratum_id", "unit", "native_support"),
+    "exposure": ("source_release_id", "run_id", "exposure_definition_version", "network_scope_id",
+                 "intensity_unit", "coverage_regime", "regime_bridge_id", "allocation_method",
+                 "feature_source_hashes"),
+}
+
+
+def _context_basis(kind, basis, area_type):
+    required = set(CONTEXT_BINDINGS[kind] + GRID_RECEIPT_FIELDS)
+    if kind == "covariate":
+        required.update(("denominator_basis", "geographic_attribution", "period_semantics"))
+    require(isinstance(basis, dict) and set(basis) == required, "complete context definition required")
+    for key in GRID_RECEIPT_FIELDS:
+        require(isinstance(basis[key], str) and re.fullmatch(r"[0-9a-f]{64}", basis[key]),
+                "pinned context definition, producer and terms required")
+    for key in ("source_release_id", "run_id"):
+        require(basis[key] is None or _nonempty(basis[key]), "invalid context provenance identity")
+    require(basis["source_release_id"] is not None or basis["run_id"] is not None,
+            "source or producing run required")
+    if kind == "covariate":
+        require(all(_nonempty(basis[k]) for k in
+                    ("variable_id", "definition_version", "stratum_id", "unit", "denominator_basis"))
+                and basis["denominator_basis"] not in {"unknown", "unspecified", "not_collected", "access_unavailable"}
+                and basis["native_support"] == f"{area_type}:{VINTAGE}"
+                and basis["geographic_attribution"] in {"residence", "provider", "area_population"}
+                and basis["period_semantics"] == "complete_utc_calendar_window",
+                "explicit native context and complete-window semantics required")
+    else:
+        require(all(_nonempty(basis[k]) for k in
+                    ("run_id", "exposure_definition_version", "network_scope_id", "intensity_unit",
+                     "allocation_method"))
+                and basis["coverage_regime"] in {"carrier_legacy", "acma_2026", "unknown"}
+                and (basis["regime_bridge_id"] is None or _nonempty(basis["regime_bridge_id"])),
+                "explicit exposure definition, scope and producer required")
+        features = basis["feature_source_hashes"]
+        require(isinstance(features, list) and bool(features) and all(
+            isinstance(x, dict) and set(x) == {"source_release_id", "sha256"}
+            and _nonempty(x["source_release_id"]) and isinstance(x["sha256"], str)
+            and re.fullmatch(r"[0-9a-f]{64}", x["sha256"]) for x in features),
+            "exact exposure feature source identities required")
+        require(len({x["source_release_id"] for x in features}) == len(features),
+                "ambiguous exposure feature source identities")
+
+
+def _context_number(row, field, nonnegative=False):
+    require(field in row, "missing context measure component")
+    value, status = row[field], row.get(field + "_status")
+    if status in {"observed", "estimated"}:
+        require(type(value) in {int, float} and math.isfinite(value) and
+                (not nonnegative or value >= 0), "invalid context number")
+    else:
+        require(status in UNAVAILABLE and value is None, "unavailable context measure must be null")
+
+
+def _row_fingerprint(row):
+    return hashlib.sha256(json.dumps(row, sort_keys=True, separators=(",", ":"),
+                                    ensure_ascii=False, allow_nan=False).encode("utf-8")).hexdigest()
+
+
+def build_integrated_grid(index, *, area_type, area_codes, periods, outcome_series,
+                          context_series, input_class):
+    """Exact support projection over validated outcome, covariate and exposure rows.
+
+    The caller must independently verify native producer, source, terms and
+    definition receipts and canonical contracts. No causal assignment is
+    performed here; native Track 06 remains authoritative.
+    """
+    result = build_outcome_grid(index, area_type=area_type, area_codes=area_codes,
+                                periods=periods, series=outcome_series, input_class=input_class)
+    require(isinstance(context_series, list), "explicit context series list required")
+    require(result["expected_area_periods"] * (len(result["series"]) + len(context_series))
+            <= 1_000_000, "bounded integrated grid capacity exceeded")
+    series = {r["series_id"]: {"kind": "outcome", **r} for r in result["series"]}
+    cells = {}
+    frames = {}
+    labels = {}
+    for cell in result["cells"]:
+        frame = (cell["area_code"], cell["period_start"], cell["period_end"])
+        frames[frame] = {k: v for k, v in cell.items() if k not in
+                         {"series_id", "cell_status", "source_row_sha256", "observation"}}
+        labels[(cell["area_code"], cell["source_period_label"], cell["period_type"],
+                cell["date_precision"])] = frame
+        cells[(*frame, cell["series_id"])] = {**cell, "kind": "outcome"}
+    bindings = set()
+    for entry in context_series:
+        require(isinstance(entry, dict) and set(entry) == {"series_id", "kind", "basis", "rows"},
+                "closed context series required")
+        sid, kind, basis = entry["series_id"], entry["kind"], entry["basis"]
+        require(_nonempty(sid) and sid not in series and kind in CONTEXT_BINDINGS,
+                "duplicate series identity or unsupported context kind")
+        _context_basis(kind, basis, area_type)
+        selector_fields = (("source_release_id", "run_id", "variable_id", "definition_version", "stratum_id")
+                           if kind == "covariate" else
+                           ("run_id", "exposure_definition_version", "network_scope_id"))
+        binding = (kind, *(basis[k] for k in selector_fields))
+        require(binding not in bindings, "same context selector declared more than once")
+        bindings.add(binding)
+        series[sid] = {"series_id": sid, "kind": kind, "basis": deepcopy(basis)}
+        require(isinstance(entry["rows"], list), "canonical context row list required")
+        for row in entry["rows"]:
+            require(isinstance(row, dict) and row.get("schema_version") == "0.1.0"
+                    and row.get("area_type") == area_type and row.get("geography_version") == VINTAGE
+                    and row.get("area_code") in area_codes, "context outside expected native support")
+            require(all(k in row and row[k] == basis[k] for k in CONTEXT_BINDINGS[kind]),
+                    "context differs from exact reviewed series definition")
+            if kind == "covariate":
+                label_key = (row["area_code"], row.get("reference_period"),
+                             row.get("period_type"), row.get("date_precision"))
+                require(label_key in labels and period_supported(row), "covariate outside expected period")
+                frame = labels[label_key]
+                for field in ("value", "numerator", "denominator"):
+                    _context_number(row, field, nonnegative=field == "denominator")
+                status = row["value_status"]
+            else:
+                start, end = (_utc_bound(row.get(k)) for k in ("period_start", "period_end"))
+                frame = (row["area_code"], start.isoformat().replace("+00:00", "Z"),
+                         end.isoformat().replace("+00:00", "Z"))
+                require(frame in frames and all(row.get(k) == frames[frame][k] for k in
+                        ("period_type", "date_precision", "source_period_label"))
+                        and _complete_calendar_window(row, start, end),
+                        "exposure outside expected complete period")
+                for field in ("intensity", "intensity_lower", "intensity_upper",
+                              "eligible_population_persons", "unevaluated_population_persons"):
+                    _context_number(row, field, nonnegative=field.endswith("_persons"))
+                require(row.get("treatment_status") in
+                        {"unknown", "treated", "not_yet_treated", "study_never_treated"}
+                        and type(row.get("comparison_eligible")) in {bool, type(None)},
+                        "explicit native exposure disposition required")
+                if row["treatment_status"] == "unknown":
+                    require(row["intensity"] is None and row.get("treatment_cohort_id") is None
+                            and row.get("comparison_eligible") is not True,
+                            "unknown exposure cannot be zero or a qualified control")
+                lo, hi = row["intensity_lower"], row["intensity_upper"]
+                require(lo is None or hi is None or lo <= hi, "reversed exposure bounds")
+                eligible, unevaluated = row["eligible_population_persons"], row["unevaluated_population_persons"]
+                require(eligible is None or unevaluated is None or unevaluated <= eligible,
+                        "unevaluated population exceeds eligible population")
+                status = row["intensity_status"]
+            key = (*frame, sid)
+            require(key not in cells, "duplicate context cell")
+            cells[key] = {**frames[frame], "series_id": sid, "kind": kind,
+                          "cell_status": status, "source_row_sha256": _row_fingerprint(row),
+                          "observation": deepcopy(row)}
+    ordered, counts, joint = [], Counter(), 0
+    for frame in sorted(frames):
+        observed = True
+        for sid in sorted(series):
+            cell = cells.get((*frame, sid))
+            if cell is None:
+                cell = {**frames[frame], "series_id": sid, "kind": series[sid]["kind"],
+                        "cell_status": "absent_from_supplied_input", "source_row_sha256": None,
+                        "observation": None}
+            ordered.append(cell)
+            counts[cell["cell_status"]] += 1
+            observed &= cell["cell_status"] == "observed"
+        joint += int(observed)
+    return {**result, "classification": "candidate_integrated_longitudinal_view",
+            "series": [series[sid] for sid in sorted(series)], "cells": ordered,
+            "expected_cells": len(ordered), "cell_status_counts": dict(sorted(counts.items())),
+            "all_series_observed_area_periods": joint}
+
+
+def materialise_integrated_grid(index, *, output, **inputs):
+    """Write an explicitly typed, read-back verified candidate, not a catalogue."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    import tempfile
+
+    require(os.environ.get("GITHUB_ACTIONS") == "true",
+            "physical integrated panel materialisation requires GitHub Actions")
+    output = geo.output_directory(output)
+    grid = build_integrated_grid(index, **inputs)
+    series = {x["series_id"]: x for x in grid["series"]}
+    fields = ("area_type", "area_code", "geography_version", "period_start", "period_end",
+              "period_type", "date_precision", "source_period_label", "series_id", "kind",
+              "cell_status", "source_row_sha256", "observation_json")
+    schema = pa.schema([*(pa.field(k, pa.string(), nullable=k in
+                         {"source_row_sha256", "observation_json"}) for k in fields),
+                        pa.field("value", pa.float64())],
+                       metadata={b"digitalequity.classification": b"candidate_integrated_longitudinal_view",
+                                 b"digitalequity.publication_authorised": b"false",
+                                 b"digitalequity.scientific_admission_granted": b"false"})
+    rows = []
+    for cell in grid["cells"]:
+        observation = cell["observation"]
+        value = None if observation is None else observation[
+            "intensity" if series[cell["series_id"]]["kind"] == "exposure" else "value"]
+        require(type(value) is not int or int(float(value)) == value,
+                "projected numeric value cannot lose integer precision")
+        rows.append({**{k: cell[k] for k in fields if k != "observation_json"},
+                     "observation_json": (json.dumps(observation, sort_keys=True, separators=(",", ":"),
+                                                    ensure_ascii=False, allow_nan=False)
+                                          if observation is not None else None),
+                     "value": value})
+    table = pa.Table.from_pylist(rows, schema=schema)
+    # A fresh staging directory avoids presenting partial materialisation.
+    with tempfile.TemporaryDirectory(prefix=".integrated-panel-", dir=output.parent) as tmp:
+        stage = Path(tmp) / "candidate"
+        stage.mkdir()
+        parquet = stage / "integrated-panel.parquet"
+        pq.write_table(table, parquet)
+        readback = pq.read_table(parquet)
+        require(readback.equals(table, check_metadata=True), "physical panel readback mismatch")
+        outputs = [{"path": parquet.name, "bytes": parquet.stat().st_size, "sha256": sha256(parquet),
+                    "row_count": readback.num_rows, "columns": [f.name for f in readback.schema]}]
+        receipt = {k: v for k, v in grid.items() if k != "cells"}
+        receipt.update({"schema_version": 1, "row_count": readback.num_rows,
+                        "outputs": outputs, "parquet_readback_verified": True,
+                        "pyarrow_version": pa.__version__, "producer_sha256": sha256(Path(__file__)),
+                        "actions_identity": {k: os.environ.get(k) for k in
+                                             ("GITHUB_SHA", "GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT")},
+                        "catalogue_registration": False})
+        (stage / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True,
+                                                        allow_nan=False) + "\n", encoding="utf-8")
+        require(not output.exists(), "output already exists")
+        stage.rename(output)
+    return receipt
+
+
 def rows_from_parts(root, names):
     for name in names:
         with gzip.open(root / name, "rt", encoding="utf-8", newline="") as stream:
