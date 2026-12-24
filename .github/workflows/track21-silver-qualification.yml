@@ -5,6 +5,13 @@ on:
     paths:
       - '.github/workflows/track21-silver-qualification.yml'
       - 'tools/track16_batch.py'
+      - 'tools/native_support.py'
+      - 'tools/national_geography.py'
+      - 'tools/track07_release.py'
+      - 'tools/source_readiness.py'
+      - 'tests/test_native_support.py'
+      - 'conductor/verification/continuation-20261218/sources/track07-*.json'
+      - 'conductor/verification/continuation-20261218/description/*-execution.json'
       - 'tools/edition_bytes.py'
       - 'frontier/jasper_public_telemetry.py'
       - 'frontier/broadband_uomo_barriers.py'
@@ -45,7 +52,59 @@ jobs:
           printf '%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" > "$evidence/run.txt"
           python -I -B -c 'import pyarrow; print(pyarrow.__version__); assert pyarrow.__version__ == "27.0.0"' > "$evidence/pyarrow.txt"
           python -I -B tests/test_track16_batch.py -v 2>&1 | tee "$evidence/batch-tests.log"
-      - name: Retain synthetic qualification logs only
+      - name: Execute native support known-answer tests
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/track21-silver-evidence"
+          python -I -B tests/test_native_support.py -v 2>&1 | tee "$evidence/native-support-tests.log"
+      - name: Stage the existing immutable public derivative releases
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+
+          sys.path.insert(0, str(Path.cwd()))
+          from tools import track07_release as release
+          from tools.native_support import RELEASE_SHA256
+          from tools.source_readiness import sha256, strict_json
+
+          index = release.EVIDENCE / "track07-public-releases.json"
+          if sha256(index) != RELEASE_SHA256:
+              raise SystemExit("unreviewed release inventory")
+          root = Path(os.environ["RUNNER_TEMP"]) / "track21-public-derivatives"
+          root.mkdir(exist_ok=False)
+          releases = strict_json(index)["releases"]
+          for kind in release.POLICY:
+              record = releases[kind]
+              inventory = release.inventory(kind, record)
+              snapshot = root / kind
+              snapshot.mkdir()
+              base = f"https://huggingface.co/datasets/{record['repository']}/resolve/{record['revision']}"
+              for name, item in sorted(inventory.items()):
+                  target = snapshot / name
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  subprocess.run([
+                      "curl", "--proto", "=https", "--proto-redir", "=https",
+                      "--location", "--fail", "--silent", "--show-error",
+                      "--connect-timeout", "15", "--max-time", "60", "--retry", "1",
+                      "--max-filesize", str(item["bytes"]), "--output", str(target),
+                      f"{base}/{name}",
+                  ], check=True)
+                  release.check_file(snapshot, name, item)
+          PY
+      - name: Verify release files and native geographical support
+        run: |
+          set -euo pipefail
+          input="$RUNNER_TEMP/track21-public-derivatives"
+          evidence="$RUNNER_TEMP/track21-silver-evidence"
+          python -I -B tools/native_support.py --offline \
+            --abs "$input/abs" --adii "$input/adii" \
+            --expected-release-sha256 3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2 \
+            > "$evidence/native-support-readback.json"
+      - name: Retain bounded qualification evidence only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
