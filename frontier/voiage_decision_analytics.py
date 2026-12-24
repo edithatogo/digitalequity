@@ -28,6 +28,7 @@ import re
 import sys
 from pathlib import Path
 from typing import Any
+from collections.abc import Callable
 
 SCHEMA_VERSION = "0.1"
 VOIAGE_PINNED_REVISION = "6a785b8facc79b81cd4ba2edfad0624f15703e95"
@@ -1068,6 +1069,76 @@ def _equity_efficiency_quadrant(
     return "lose_lose"
 
 
+def _voiage_dcea_metrics(
+    evaluator: Callable[[dict[str, Any]], dict[str, Any]],
+    *,
+    baseline: list[float],
+    intervention: list[float],
+    labels: list[str],
+    weights: list[float],
+    epsilons: list[float],
+    alphas: list[float],
+) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Consume the paired upstream method once per grid position.
+
+    The caller provisions the qualified provider; this adapter performs no
+    implicit import, installation, or fallback. Only the positive-health
+    domain supported by the upstream paired method is admitted.
+    """
+    require(all(v > 0 for v in baseline + intervention), "Voiage DCEA requires positive health")
+    require(all(v >= 0 for v in epsilons + alphas), "inequality aversion must be non-negative")
+    atk, kolm = [], []
+
+    def same(left, right):
+        return math.isclose(left, right, rel_tol=1e-12, abs_tol=1e-12)
+
+    for i in range(max(len(epsilons), len(alphas))):
+        eps, alpha = epsilons[min(i, len(epsilons) - 1)], alphas[min(i, len(alphas) - 1)]
+        report = evaluator({
+            "baseline_health": baseline, "intervention_health": intervention,
+            "group_weights": weights, "group_labels": labels,
+            "atkinson_epsilon": eps, "kolm_alpha": alpha,
+        })
+        require(isinstance(report, dict), "Voiage DCEA report must be an object")
+        returned_weights = report["group_weights"]
+        require(
+            report["analysis_type"] == "dcea_atkinson_kolm"
+            and report["group_labels"] == labels
+            and len(returned_weights) == len(weights)
+            and all(same(_finite_number(w, "provider weight"), expected)
+                    for w, expected in zip(returned_weights, weights, strict=True))
+            and report["atkinson_epsilon"] == eps and report["kolm_alpha"] == alpha,
+            "Voiage DCEA report context mismatch",
+        )
+        delta_mean = _finite_number(report["delta_mean_health"], "provider mean change")
+        expected_mean = math.fsum(w * v for w, v in zip(weights, intervention, strict=True)) - math.fsum(
+            w * v for w, v in zip(weights, baseline, strict=True)
+        )
+        require(same(delta_mean, expected_mean), "Voiage DCEA mean mismatch")
+        for family, target, grid, param in (
+            ("atkinson", atk, epsilons, eps), ("kolm", kolm, alphas, alpha),
+        ):
+            if i >= len(grid):
+                continue
+            base_edeh = _finite_number(report["baseline"][f"{family}_edeh"], "provider baseline EDEH")
+            intervention_edeh = _finite_number(
+                report["intervention"][f"{family}_edeh"], "provider intervention EDEH"
+            )
+            delta = _finite_number(report[f"delta_{family}_edeh"], "provider EDEH change")
+            equity = _finite_number(report[f"delta_{family}_equity"], "provider equity change")
+            quadrant = report[f"equity_efficiency_quadrant_{family}"]
+            require(same(delta, intervention_edeh - base_edeh) and same(equity, delta - delta_mean),
+                    "Voiage DCEA change identity mismatch")
+            require(quadrant in {"neutral", "win_win", "equity_tradeoff", "efficiency_tradeoff", "lose_lose"},
+                    "unknown upstream quadrant")
+            target.append({
+                "baseline_edeh": base_edeh, "strategy_edeh": intervention_edeh,
+                "delta_edeh": delta, "delta_equity": equity, "delta_mean": delta_mean,
+                "upstream_quadrant": quadrant,
+            })
+    return atk, kolm
+
+
 def compute_dcea_atkinson_kolm(
     *,
     strata: list[dict[str, Any]],
@@ -1075,8 +1146,9 @@ def compute_dcea_atkinson_kolm(
     strategy_outcomes: dict[str, list[float]],
     atkinson_epsilons: list[float] | None = None,
     kolm_alphas: list[float] | None = None,
+    evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
-    """Run Atkinson/Kolm DCEA across Australian policy levers (tagged modelled_scenario)."""
+    """Run the AU DCEA view with an explicit upstream evaluator or the offline reference."""
     require(
         isinstance(strata, list) and len(strata) >= 2,
         "at least two equity strata required",
@@ -1127,6 +1199,7 @@ def compute_dcea_atkinson_kolm(
     atkinson_rows: list[dict[str, Any]] = []
     kolm_rows: list[dict[str, Any]] = []
     strategy_summaries: list[dict[str, Any]] = []
+    classifications: list[dict[str, Any]] = []
 
     for sname, raw_vals in strategy_outcomes.items():
         require(
@@ -1140,14 +1213,27 @@ def compute_dcea_atkinson_kolm(
         vals = [_finite_number(v, f"outcome[{sname}]") for v in raw_vals]
         mean_val = math.fsum(w * v for w, v in zip(weights, vals, strict=True))
         delta_mean = mean_val - base_mean
+        native_atk, native_kolm = (
+            _voiage_dcea_metrics(
+                evaluator, baseline=base, intervention=vals, labels=stratum_ids,
+                weights=weights, epsilons=epsilons, alphas=alphas,
+            )
+            if evaluator is not None else ([], [])
+        )
 
         atk_points: list[dict[str, Any]] = []
-        for eps in epsilons:
-            base_edeh = _atkinson_edeh(base, weights, eps)
-            strategy_edeh = _atkinson_edeh(vals, weights, eps)
-            delta_edeh = strategy_edeh - base_edeh
-            # Equity impact = change in EDEH minus change in utilitarian mean
-            delta_equity = delta_edeh - delta_mean
+        for index, eps in enumerate(epsilons):
+            if evaluator is None:
+                base_edeh = _atkinson_edeh(base, weights, eps)
+                strategy_edeh = _atkinson_edeh(vals, weights, eps)
+                delta_edeh = strategy_edeh - base_edeh
+                delta_equity = delta_edeh - delta_mean
+            else:
+                native = native_atk[index]
+                base_edeh = native["baseline_edeh"]
+                strategy_edeh = native["strategy_edeh"]
+                delta_edeh = native["delta_edeh"]
+                delta_equity = native["delta_equity"]
             row = {
                 "strategy": sname,
                 "family": "atkinson",
@@ -1160,15 +1246,28 @@ def compute_dcea_atkinson_kolm(
                 "quadrant": _equity_efficiency_quadrant(delta_mean, delta_equity),
                 "epistemic_class": "modelled_scenario",
             }
+            if evaluator is not None:
+                classifications.append({
+                    "strategy": sname, "family": "atkinson", "aversion_parameter": eps,
+                    "upstream_quadrant": native["upstream_quadrant"],
+                    "local_quadrant": row["quadrant"],
+                })
             atk_points.append(row)
             atkinson_rows.append(row)
 
         kolm_points: list[dict[str, Any]] = []
-        for alpha in alphas:
-            base_edeh = _kolm_edeh(base, weights, alpha)
-            strategy_edeh = _kolm_edeh(vals, weights, alpha)
-            delta_edeh = strategy_edeh - base_edeh
-            delta_equity = delta_edeh - delta_mean
+        for index, alpha in enumerate(alphas):
+            if evaluator is None:
+                base_edeh = _kolm_edeh(base, weights, alpha)
+                strategy_edeh = _kolm_edeh(vals, weights, alpha)
+                delta_edeh = strategy_edeh - base_edeh
+                delta_equity = delta_edeh - delta_mean
+            else:
+                native = native_kolm[index]
+                base_edeh = native["baseline_edeh"]
+                strategy_edeh = native["strategy_edeh"]
+                delta_edeh = native["delta_edeh"]
+                delta_equity = native["delta_equity"]
             row = {
                 "strategy": sname,
                 "family": "kolm",
@@ -1181,6 +1280,12 @@ def compute_dcea_atkinson_kolm(
                 "quadrant": _equity_efficiency_quadrant(delta_mean, delta_equity),
                 "epistemic_class": "modelled_scenario",
             }
+            if evaluator is not None:
+                classifications.append({
+                    "strategy": sname, "family": "kolm", "aversion_parameter": alpha,
+                    "upstream_quadrant": native["upstream_quadrant"],
+                    "local_quadrant": row["quadrant"],
+                })
             kolm_points.append(row)
             kolm_rows.append(row)
 
@@ -1232,6 +1337,10 @@ def compute_dcea_atkinson_kolm(
         "kolm_plane": kolm_rows,
         "optimal_strategy_by_atkinson_epsilon": best_by_atkinson,
         "optimal_strategy_by_kolm_alpha": best_by_kolm,
+        **({"voiage_execution": {
+            "mode": "explicit_voiage_evaluator",
+            "upstream_classifications": classifications,
+        }} if evaluator is not None else {}),
         **EPISTEMIC_GUARDRAILS,
     }
 
@@ -1515,6 +1624,7 @@ def run_decision_analytics_bundle(
     scenario: dict[str, Any],
     *,
     parquet_dir: Path | None = None,
+    dcea_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Execute the full TRACK-17-PR-2 Blocker-Bounty, VOP, VOH, and DCEA bundle."""
     bounty = compute_blocker_bounty(
@@ -1546,6 +1656,7 @@ def run_decision_analytics_bundle(
         strategy_outcomes=scenario["dcea_strategy_outcomes"],
         atkinson_epsilons=scenario.get("atkinson_epsilons"),
         kolm_alphas=scenario.get("kolm_alphas"),
+        evaluator=dcea_evaluator,
     )
 
     parquet_files: list[str] = []

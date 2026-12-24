@@ -1160,7 +1160,25 @@ class PublicReceiptTests(unittest.TestCase):
         })
         self.check_current_files(BASE.parent, valuation["previous_receipt_sha256"])
         self.assertEqual(set(valuation["current_source_sha256"]), set(stage_b["current_source_sha256"]))
-        self.check_current_files(BASE.parent, valuation["current_source_sha256"])
+        for name, digest in valuation["current_source_sha256"].items():
+            if name in {"tests/verify_track20_voiage_evppi_interop.py", "tests/test_continuation_registry.py"}:
+                read_historical_source(BASE.parent, name, digest,
+                                       revision="4be41b7803951651ff4f9d389de789c6a7fcaab7")
+            else:
+                self.check_current_files(BASE.parent, {name: digest})
+        dcea_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"
+        self.assertTrue(dcea_path.is_file() and not dcea_path.is_symlink())
+        dcea = json.loads(dcea_path.read_bytes())
+        self.assertEqual(dcea["schema_version"], 1)
+        self.assertEqual(dcea["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(dcea["receiving_base"], "4be41b7803951651ff4f9d389de789c6a7fcaab7")
+        self.assertEqual(set(dcea["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-interval-funding-forward-20261224.json"})
+        self.check_current_files(BASE.parent, dcea["previous_receipt_sha256"])
+        self.assertEqual(set(dcea["current_source_sha256"]),
+                         set(valuation["current_source_sha256"]) | {"frontier/voiage_decision_analytics.py"})
+        self.check_current_files(BASE.parent, dcea["current_source_sha256"])
+        self.assertFalse(dcea["independent_review_completed"])
+        self.assertFalse(dcea["scientific_acceptance"] or dcea["authorises_release"])
         self.assertFalse(valuation["independent_review_completed"])
         self.assertFalse(valuation["scientific_acceptance"] or valuation["authorises_release"])
         self.assertFalse(stage_b["independent_review_completed"])

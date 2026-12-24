@@ -525,6 +525,54 @@ def verify_current_evppi_parity(root):
             "heuristic_study_value_equivalence_claimed": False, "formal_evsi_qualified": False}
 
 
+def verify_dcea_consumer(root):
+    """Exercise the real bundle through the locked installed provider."""
+    from unittest.mock import patch
+    sys.path.insert(0, str(ROOT))
+    from frontier import voiage_decision_analytics as local
+
+    calls = []
+    def evaluate(request):
+        calls.append(request)
+        return invoke_method(root, "dcea_atkinson_kolm", request)["result"]
+
+    scenario = local.build_default_au_scenario(n_samples=64, seed=42)
+    scenario["atkinson_epsilons"] = [0.0, 0.5, 1.0, 2.0, 5.0]
+    scenario["kolm_alphas"] = [0.0, 0.1, 0.5]
+    expected = local.run_decision_analytics_bundle(scenario)
+    # The retained EDEH algorithms must not run in the provider-backed path.
+    with patch.object(local, "_atkinson_edeh", side_effect=AssertionError("local Atkinson invoked")), \
+         patch.object(local, "_kolm_edeh", side_effect=AssertionError("local Kolm invoked")):
+        actual = local.run_decision_analytics_bundle(scenario, dcea_evaluator=evaluate)
+    assert len(calls) == 25
+    execution = actual["dcea_atkinson_kolm"].pop("voiage_execution")
+    assert execution["mode"] == "explicit_voiage_evaluator"
+    assert len(execution["upstream_classifications"]) == 40
+    assert any(row["upstream_quadrant"] == "neutral" and row["local_quadrant"] == "win_win"
+               for row in execution["upstream_classifications"])
+    actual.pop("bundle_sha256")
+    expected.pop("bundle_sha256")
+    assert actual == expected, "upstream DCEA must preserve the full legacy bundle view"
+    assert actual["track_11_economic_status"] == "not_estimable"
+    assert actual["icer"] is None
+
+    def refuse(_request):
+        raise ValueError("provider unavailable")
+
+    try:
+        local.run_decision_analytics_bundle(scenario, dcea_evaluator=refuse)
+    except ValueError as exc:
+        assert str(exc) == "provider unavailable"
+    else:
+        raise AssertionError("explicit provider failure silently fell back")
+    return {"scope": "actual_bundle_dcea_consumption_synthetic_only",
+            "provider_calls": len(calls), "atkinson_rows": 25, "kolm_rows": 15,
+            "legacy_bundle_view_equal": True, "local_edeh_called": False,
+            "upstream_classifications": execution["upstream_classifications"],
+            "provider_failure_propagated": True,
+            "default_changed": False, "scientific_admission": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--provider", action="store_true")
@@ -560,6 +608,7 @@ def main():
               "finite_voh": verify_voh(root, reference),
               "voh_parity": verify_voh_parity(root),
               "dcea_parity": verify_dcea_parity(root),
+              "stage_b_dcea_consumer": verify_dcea_consumer(root),
               "current_evppi_parity": verify_current_evppi_parity(root),
               "stage_a_complete": False, "stage_b_started": False,
               "scientific_admission": False, "publication_authorised": False}
