@@ -78,6 +78,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "operational-acceptance": {"operational-acceptance"},
             "native-qualification": {"native-binary", "native-build-verification",
                                      "native-${{ matrix.profile }}", "boundary-${{ matrix.runner }}"},
+            "study01-support-replay": {"study01-support-evidence"},
             "standards-events": {"maintenance-event-label", "maintenance-event-observe-startup",
                                  "maintenance-event-startup"},
         }
@@ -104,6 +105,32 @@ class MaintenanceProfileTests(unittest.TestCase):
                         self.assertEqual(options.get("overwrite", "false"), "false")
         self.assertEqual(found, expected)
 
+    def test_study01_replay_is_read_only_and_bounded(self):
+        path = verify.ROOT / ".github/workflows/study01-support-replay.yml"
+        workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
+        job = workflow["jobs"]["support-replay"]
+        self.assertIn("edithatogo/digitalequity", job["if"])
+        self.assertIn("refs/heads/main", job["if"])
+        self.assertIn("github.event.pull_request.head.repo.full_name", job["if"])
+        self.assertNotIn("permissions", job)
+        steps = job["steps"]
+        checkout = steps[0]
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        runs = "\n".join(step["run"] for step in steps if "run" in step)
+        self.assertIn("tools/equity_join_audit.py --offline", runs)
+        self.assertIn("0e3afd440712aeb7a9f2091f8e4ed07abf3caceb", runs)
+        self.assertIn("1bae673dcf47a1b40b3aa14f734bbd7b82c468e5", runs)
+        self.assertNotIn("tools/health_descriptive.py", runs)
+        self.assertNotIn("tools/health_irsd_overlap.py", runs)
+        self.assertNotIn("secrets.", str(workflow))
+        upload, = [step for step in steps
+                   if step.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["path"],
+                         "${{ runner.temp }}/study01-support-evidence/")
+
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
             with self.subTest(workflow=path.name):
@@ -119,6 +146,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
             "operational-acceptance": {"observe"},
             "native-qualification": {"build", "linux", "platform-boundary"},
+            "study01-support-replay": {"support-replay"},
         }
         observed = {}
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
