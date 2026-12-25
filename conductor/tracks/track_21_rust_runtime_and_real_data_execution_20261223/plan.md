@@ -15,6 +15,28 @@ Status: **new** (planned, public-data-first, Australia-only).
 - [ ] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
   preserving `TRACK-11` holds (`not_estimable`) and CARE `ILOC`/`IARE` holds.
 
+### Shared execution capability (owner-directed capability-first continuation)
+
+The unit of delivery is a reusable pipeline capability, not a single paper.
+The source-intake incumbent supplies versioned, rights-qualified assets and
+prepared adapter manifests; do not duplicate acquisition or Hub transfer.
+Actual public-source execution occurs entirely within GitHub Actions.
+
+- [ ] Qualify the [shared Track 16 replay boundary](../../../docs/track16-batch.md)
+  across all three existing adapter groups, with deterministic receipts,
+  explicit unselected families and no scientific or publication promotion.
+- [ ] Track 15 receiving owner registers the focused suite in the existing
+  pinned Actions verification framework, obtains the distinct agent-panel
+  review and qualifies the optional Parquet runtime. Retain failed checks.
+- [ ] Once source intake supplies exact admitted inputs and reviewed format
+  mappings, run the shared batch in Actions and verify candidate Silver
+  materialisation. Admit outputs to the existing medallion catalogue only
+  with their source/run closure, schema, rights and CARE evidence.
+- [ ] Then qualify shared geography/temporal support and measure harmonisation,
+  before downstream Gold analytical method families, graph projections or
+  manuscript-specific execution. Independent oracles and scientific holds
+  remain separate; no whole-track completion inferred from this increment.
+
 ## Slice 3 — `TRACK-21-PR-3`: Rust-First `dhe::tabular` Pipeline & Live Atlas
 - [ ] Wire `dhe::tabular` (`polars-core`/`polars-arrow`) into Silver → Gold
   Arrow IPC/Parquet transforms while keeping `cargo-audit` clean.
