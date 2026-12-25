@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-1",
+  "title": "Stage A partial parity on Python 3.15.1: dapane discount, voiage DCEA, and cross-fitted gate EVPPI verified (NEP26/NWAU and finite VOH pending)",
+  "generated_date": "2026-12-24",
+  "timezone": "Australia/Brisbane",
+  "status": "in_progress",
+  "stage": "stage_a_partial_discount_dcea_evppi_verified_nep26_voh_pending",
+  "stage_a_complete": false,
+  "parity_verified": false,
+  "upstream_prs_merged": true,
+  "stage_b_mirror_retirement_started": false,
+  "local_mirrors_removed": [],
+  "runtime": {
+    "python": "3.15.1",
+    "qualifying_runtime": true,
+    "dapane_wheel": "dapane-0.1.0 (maturin release build from edithatogo/dapane#203)",
+    "digitalequity_base_commit": "6e1cfd9e086b41863a77919fad5dbb1a7d40b1c1"
+  },
+  "upstream_status": {
+    "dapane": {
+      "repository": "edithatogo/dapane",
+      "branch": "main",
+      "merged_pull_request": "https://github.com/edithatogo/dapane/pull/199",
+      "merged_commit": "2c3d1474c371f895c8417e55c2b25b2f754fdf83",
+      "build_fix_pull_request": "https://github.com/edithatogo/dapane/pull/202",
+      "build_fix_commit": "40ba35fb84ba4074d783e7b23a83f85d3536617a",
+      "python_pin_pull_request": "https://github.com/edithatogo/dapane/pull/203",
+      "verified_commit": "1be40cbb801e3ce589ea06f138e09b5736688f0b",
+      "requires_python": ">=3.15.1,<3.16"
+    },
+    "voiage": {
+      "repository": "edithatogo/voiage",
+      "branch": "main",
+      "merged_pull_request": "https://github.com/edithatogo/voiage/pull/1465",
+      "merged_commit": "6a785b8facc79b81cd4ba2edfad0624f15703e95",
+      "tested_commit": "e69341fa6e38c41a9f7fa4b8ea094c699041c24d"
+    }
+  },
+  "results": {
+    "status": "passed",
+    "dapane_evaluate_discount": {
+      "pbac_5pct_start": {
+        "upstream": "300.000000",
+        "local": "300.000000",
+        "abs_error": 0.0
+      },
+      "qld_7pct_end": {
+        "upstream": "200.000000",
+        "local": "200.000000",
+        "abs_error": 0.0
+      },
+      "au_decimal_4y": {
+        "upstream": "10480.989382",
+        "local": "10480.989382",
+        "abs_error": 0.0
+      }
+    },
+    "voiage_dcea_atkinson_kolm": {
+      "atkinson_epsilon_1_5": {
+        "upstream_delta_atkinson_edeh": 1.394703265752561,
+        "local_delta_atkinson_edeh": 1.394703,
+        "abs_error_at_6dp": 0.0,
+        "quadrant_match": true,
+        "quadrant": "win_win"
+      },
+      "kolm_alpha_0_1": {
+        "upstream_delta_kolm_edeh": 1.358418295234852,
+        "local_delta_kolm_edeh": 1.358418,
+        "abs_error_at_6dp": 0.0,
+        "quadrant_match": true,
+        "quadrant": "win_win"
+      }
+    },
+    "voiage_blocker_bounty_evppi": {
+      "n_samples": 200,
+      "seed": 42,
+      "n_folds": 5,
+      "estimator": "deterministic_interleaved_k_fold_cross_fitted_polynomial_ridge",
+      "evpi_population": {
+        "upstream": 897.2696340245785,
+        "local": 897.27,
+        "abs_error_at_2dp_aud": 0.0
+      },
+      "annuity_factor": {
+        "upstream": 4.329476670630819,
+        "local": 4.32947667,
+        "abs_error": 6.308189526293972e-10
+      },
+      "top_blocker_gate_id": "G1",
+      "top_blocker_gate_match": true,
+      "gate_level_evppi": {
+        "G1": {
+          "upstream_evppi_per_decision": 1.796501624092773,
+          "local_evppi_per_decision_aud": 1.796502,
+          "abs_error_at_6dp": 0.0,
+          "upstream_evppi_population": 777.7911870260037,
+          "local_evppi_population_aud": 777.79,
+          "abs_error_at_2dp_aud": 0.0
+        },
+        "G2": {
+          "upstream_evppi_per_decision": 0.8115462336927008,
+          "local_evppi_per_decision_aud": 0.811546,
+          "abs_error_at_6dp": 0.0,
+          "upstream_evppi_population": 351.3570485910855,
+          "local_evppi_population_aud": 351.36,
+          "abs_error_at_2dp_aud": 0.0
+        }
+      }
+    }
+  },
+  "pending_stage_a_gates": [
+    "Record upstream parity receipt for NEP26/NWAU funding-versus-opportunity-cost as required by TRACK-20-PR-1 spec.md.",
+    "Record upstream parity receipt for finite Value of Heterogeneity (VOH) as required by TRACK-20-PR-1 spec.md before setting stage_a_complete=true or starting Stage B mirror retirement."
+  ],
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "emails_sent": 0,
+    "retirement_policy": "two_stage_upstream_confirmed_only",
+    "standalone_mchs_dependency": null
+  }
+}

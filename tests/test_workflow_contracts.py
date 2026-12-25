@@ -70,6 +70,7 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_retained_evidence_uses_the_qualified_node24_uploader(self):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
+            "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
@@ -138,6 +139,7 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
+            "track20-dapane-discount-receiving": {"discount-parity"},
             "outcomes-estimator": {"estimator"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},

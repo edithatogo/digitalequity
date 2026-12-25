@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "track_id": "TRACK-20",
+  "slice_id": "TRACK-20-PR-3",
+  "title": "Stage A preview: populate-python and syspop-python Rust wheels live parity",
+  "generated_date": "2026-12-23",
+  "timezone": "Australia/Brisbane",
+  "status": "stage_a_preview_passed",
+  "upstream_prs_merged": false,
+  "stage_b_mirror_retirement_started": false,
+  "local_mirrors_removed": [],
+  "upstream_branches": {
+    "populate": {
+      "repository": "edithatogo/populate",
+      "pull_request": "https://github.com/edithatogo/populate/pull/17",
+      "branch": "feat/rust-contract-first-core",
+      "verified_commit": "566a3a10441fdecff40495aa220af53faa802140",
+      "crate": "crates/populate-python",
+      "module": "_populate_native"
+    },
+    "syspop": {
+      "repository": "edithatogo/Syspop",
+      "pull_request": "https://github.com/edithatogo/Syspop/pull/46",
+      "branch": "feat/conductor-rust-ecosystem-alignment",
+      "verified_commit": "4003c929450ae7fe0a335bb81219ef55963d9ea7",
+      "crate": "crates/syspop-python",
+      "module": "_syspop_native"
+    }
+  },
+  "results": {
+    "status": "passed",
+    "populate_row_max_abs_error": 0.0,
+    "populate_columnar_max_abs_error": 0.0,
+    "trs_total_agents": 100,
+    "syspop_agents_built": 100,
+    "syspop_diary_slots": 300,
+    "unit_graph_graphrag_eligible": false,
+    "agg_graph_graphrag_eligible": true,
+    "agg_graph_suppressed_excluded": true,
+    "prov_o_derived_from_verified": true
+  },
+  "scope_boundaries": {
+    "geography": "Australia",
+    "data_policy": "public_open_data_only",
+    "emails_sent": 0,
+    "retirement_policy": "two_stage_upstream_confirmed_only",
+    "standalone_mchs_dependency": null
+  }
+}
