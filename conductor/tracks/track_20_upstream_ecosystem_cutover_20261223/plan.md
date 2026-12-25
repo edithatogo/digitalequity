@@ -15,7 +15,9 @@ passing interop parity receipt verified).
   scientific promotion and production mirror retirement are not accepted by this gate.
 - [~] **Stage B (gated on Stage A):** First bounded increment: opt-in native
   Dapane discount consumption for the existing NEP26 threshold scenario; retain
-  the offline reference and all TRACK-11 holds until receiving qualification.
+  the offline reference and all TRACK-11 holds (#145 received).
+  Next bounded increment: native interval and supplied NWAU funding adapter
+  execution, retaining legacy output shape, explicit source provenance and cutoff.
   Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.
