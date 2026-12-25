@@ -1207,6 +1207,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(evppi["scientific_acceptance"] or evppi["authorises_release"])
         self.assertFalse(voh["independent_review_completed"])
         self.assertFalse(voh["scientific_acceptance"] or voh["authorises_release"])
+        self.check_current_files(BASE.parent, dcea["current_source_sha256"])
         self.assertFalse(dcea["independent_review_completed"])
         self.assertFalse(dcea["scientific_acceptance"] or dcea["authorises_release"])
         self.assertFalse(valuation["independent_review_completed"])

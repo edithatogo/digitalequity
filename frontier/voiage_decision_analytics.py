@@ -1914,7 +1914,8 @@ def run_decision_analytics_bundle(
     *,
     parquet_dir: Path | None = None,
     dcea_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
-    voh_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
+
+  voh_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     voh_specification: dict[str, Any] | None = None,
     evppi_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
     evppi_capture_fractions: dict[str, float] | None = None,
