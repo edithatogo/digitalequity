@@ -1,0 +1,671 @@
+{
+  "schema_version": 1,
+  "kind": "medallion_registration_handoff_not_catalogue",
+  "status": "pending_materialised_byte_and_receiving_verification",
+  "observed_at_date": "2026-12-23",
+  "source_git_revision": "611676922812b9f5286e46ff45c8b6fcb4eeda9c",
+  "owners": {
+    "receiving": "TRACK-15-PR-6 Track 15 medallion integrator",
+    "source_intake": "Existing source-intake incumbent",
+    "pipeline": "TRACK-21-PR-2"
+  },
+  "scope": "Known pinned public Track 07 release files and four historical health/regional runs. Not a census of inaccessible external native run directories or later source acquisitions. No fabricated path, asset admission or snapshot.",
+  "public_release_receipt": {
+    "path": "conductor/verification/continuation-20261218/sources/track07-public-releases.json",
+    "sha256": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+  },
+  "public_releases": [
+    {
+      "kind": "abs",
+      "repository": "edithatogo/digitalequity-public-data",
+      "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+      "license": "cc-by-4.0",
+      "verification": "historical_immutable_hub_file_inventory; fresh materialized-byte verification required",
+      "registration": "requires Track 15 explicit retained-public-release adapter; not a native Bronze asset",
+      "files": [
+        {
+          "path": "LICENSE",
+          "bytes": 637,
+          "sha256": "3d9c9d20f9b6ce3811ee2c7d4ebe0ce892ece667079fd6c53e68a41838eb0d5b",
+          "oid": "527d304f650379ee82acc79d216e8b31bf419336",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "README.md",
+          "bytes": 10588,
+          "sha256": "45be0284a5abcd603ef939fe191491b1736a473b9bc093ea52e55ea31b1320be",
+          "oid": "cea1de07bac75b344735798434e12929b590dcc6",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "data/jurisdiction_reconciliation_2021.csv",
+          "bytes": 626,
+          "sha256": "ffc1ce4d3385e248813f8a8cb0650823d6058400c8cb62f45a9b5461393b7de5",
+          "oid": "10f0eca02d068d66f2143d4d3a09324d4fcb4cfc",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "reconciliation_evidence"
+        },
+        {
+          "path": "data/sa3_meshblock_population_2021.csv",
+          "bytes": 7701,
+          "sha256": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5",
+          "oid": "6a6e781aadbdb895725eb83fe620185fbf13a457",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/fnq/meshblock_native_crosswalk_2021.csv.gz",
+          "bytes": 58511,
+          "sha256": "9eff0a8a85e70e630b609e9e3dece19754990718031e077af302c06cd32cee7d",
+          "oid": "3708e64881f0641baf9554eabf044a17ce0a8c10",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/fnq/receipt.json",
+          "bytes": 2936,
+          "sha256": "9a052abd406722dcbaeecb331a8f6e8c33b0ca1dc63bdd5d7dda5809219f749f",
+          "oid": "d3289f0bb55db6f84280897e30e5a9d0d991ece3",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "geography/fnq/sa3_meshblock_population_2021.csv",
+          "bytes": 192,
+          "sha256": "5c13909369ddf63d9481c5cfd1d60261d67653d95f6e40ca72128dc50783762d",
+          "oid": "bbd8e93383b484f6847de8cee27986d6acf4fb5f",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/fnq/special_purpose_population_2021.csv",
+          "bytes": 88,
+          "sha256": "5e5eabbcbf3950057832cbed8fd82b3b89580362b30467c9a5a7c92d8437b0e5",
+          "oid": "ec80c2b6e6d4721017c656e7a0e9ff8f543b2aea",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/fnq/summary.json",
+          "bytes": 1170,
+          "sha256": "e4442ec21348b4ea38130957a674bc6912a601da3496c0e24d88757ef1e2ee70",
+          "oid": "25297b9c6e3209b98c9dd16c7af3f3b72badd7c4",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "geography/national/crosswalk/part-01.csv.gz",
+          "bytes": 439471,
+          "sha256": "f594c6b75cc3c22cb62d9d158f4b224ebdee178b59aecdaf76a3e37f10f587f6",
+          "oid": "7ccee402fb9bb95fdd420c2ce11e891dd131e5c4",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-02.csv.gz",
+          "bytes": 436927,
+          "sha256": "6e164a2bac5600fc806b224660ea793594a7406673d09343c02244fc880defd7",
+          "oid": "46ce1bbb954bf4a11d0f48274af13af4e1eaf81a",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-03.csv.gz",
+          "bytes": 488746,
+          "sha256": "e81efe61c24606bbf83c02bf4842c1ff04d086c9babaa0d96c3609c3e2c18f58",
+          "oid": "95ac5e6b876a99b6ce631deb60660878221af853",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-04.csv.gz",
+          "bytes": 441639,
+          "sha256": "5671df56030ac665fbb79f53b240d2c888b5b83b8fbc6d3704733c9aa5eebe02",
+          "oid": "944d08472d55cae86d551cb88635fdc78dc55772",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-05.csv.gz",
+          "bytes": 469399,
+          "sha256": "de2f8182eae0875dca3ba8e13edb11310845c6ff69cc8e2c9723fb864388b102",
+          "oid": "2e4ba12d2b249e533e0cab677979c083b4715b3f",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-06.csv.gz",
+          "bytes": 440928,
+          "sha256": "597ac14da33aa5a28abae5adae60f4be089446e0c4ba5a3d9beb514aa1a74f57",
+          "oid": "2b8bc364fb99df30d536d7a49e0a50b1bdc138f9",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-07.csv.gz",
+          "bytes": 514301,
+          "sha256": "807e2c373f5072e1df5ff0b9f360f0e77c6f6918391ace32ccb6d6ec2b0abdb2",
+          "oid": "7f6e01996700aace234dcd4cdef9c41ef1d2493f",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-08.csv.gz",
+          "bytes": 436105,
+          "sha256": "b2589d49e65a581feea66667e4e35d63feffc5380eac0b1527e60a897d2534b0",
+          "oid": "73ad266ab4a72fdcb4030f2dcb65df90ebaaa795",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-09.csv.gz",
+          "bytes": 434613,
+          "sha256": "c7f92990a998e004eb20e92f192078b12ad39dd11a1a8ab18d1fa2568dfa108d",
+          "oid": "4fbfc3c8b25377933c4e78d092afdd9b44c0255c",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/crosswalk/part-10.csv.gz",
+          "bytes": 89560,
+          "sha256": "c143850802277b67b28ebb54145824758ca2ee9f772e758ed5ee353bbecf7ac3",
+          "oid": "3a458700e5c2477275712aa0fb5d89a57b78692c",
+          "storage": "lfs",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/receipt.json",
+          "bytes": 3007,
+          "sha256": "1d489b60d8255c5c64aca650d55c80f19979c0d5f8dbcaf55d3a089c75983055",
+          "oid": "691633ccacd599d2245cc6d87aa6b972bc5f7eba",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "geography/national/sa3_meshblock_population_2021.csv",
+          "bytes": 7701,
+          "sha256": "ccdd7978011702a56e98a8ce17cd2caff2760c1c9471cf8d25e166a1a3ade7f5",
+          "oid": "6a6e781aadbdb895725eb83fe620185fbf13a457",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/special_purpose_population_2021.csv",
+          "bytes": 842,
+          "sha256": "24ac76251a582a7ab50616ad6dc610d2c736595283777cec5f780d8ebe1a9233",
+          "oid": "4846d77d2974ef00487ccfb33803dfa125277b19",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "geography/national/summary.json",
+          "bytes": 8618,
+          "sha256": "69df3e18559cb765fb7683be0b4bed3e97d2fa2cc33ffb626c094df595371cb9",
+          "oid": "a4e6782620e8e0167277d4a685e1537905162a1b",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 31051,
+          "sha256": "3e31b5ca1247c59a96a3fca477132c2d106c9b50308783885eb71f1d3b085b1e",
+          "oid": "ee39bdaa45e6729ee41fdd1ce342f4a9a7eeb5b5",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "provenance/native_geometry_audit.json",
+          "bytes": 2420,
+          "sha256": "f18538a7cfcc25cc2b1b5c890654bbd0bf52a5d7a47fef8f80ef0827b3ed98ec",
+          "oid": "e96353434a200d7fce0a6e27fc4e1b5afdeb9440",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "seifa/fnq/receipt.json",
+          "bytes": 1187,
+          "sha256": "4a243a3b6b1481fb0d1023aec5715a2868d1544a8b3693b61d75b2c99c7d64e8",
+          "oid": "408b91e020e61d75dcbcac0529ca2d996a1b8c56",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "seifa/fnq/seifa_profiles.csv",
+          "bytes": 1297,
+          "sha256": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+          "oid": "7b9c826831c8250833a47c4db3c9e1ba9db7cd3c",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "seifa/national/receipt.json",
+          "bytes": 1193,
+          "sha256": "15d49fa75e79b31a1a973a04b48f84d97fdc5142c13d754c918016acfa78fc71",
+          "oid": "7ebdb68bc2adf0f612c964387898538cf4d50794",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "seifa/national/seifa_profiles.csv",
+          "bytes": 54684,
+          "sha256": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+          "oid": "cb06c926fd446c1f93879dafd35c73237f63342a",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        }
+      ]
+    },
+    {
+      "kind": "adii",
+      "repository": "edithatogo/digitalequity-adii-2024",
+      "revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5",
+      "license": "cc-by-nc-sa-4.0",
+      "verification": "historical_immutable_hub_file_inventory; fresh materialized-byte verification required",
+      "registration": "requires Track 15 explicit retained-public-release adapter; not a native Bronze asset",
+      "files": [
+        {
+          "path": "README.md",
+          "bytes": 3703,
+          "sha256": "f50cb279fe4b272faf9b5dd91c2d1f6929d48a5b33f2035fa461e34ba65ce650",
+          "oid": "f2a99470ac13998b451bbe1383d88d8aa5c82dc9",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "fnq/adii_lga.csv",
+          "bytes": 7351,
+          "sha256": "4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a",
+          "oid": "ecb35d43fb810a76c85754e479045b66f139e680",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "fnq/receipt.json",
+          "bytes": 1976,
+          "sha256": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+          "oid": "55a743613d35f4e2c9cb718bdb5df5402b9b83dd",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "fnq/summary.json",
+          "bytes": 1122,
+          "sha256": "67f96c6255283c019b26d7735993d82389e702d7f9a19df3a57e22bc6f8c4a80",
+          "oid": "734e9761849cf3e2e6e545a64b9fe3364f4c155f",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "manifest.json",
+          "bytes": 2450,
+          "sha256": "94f39c8914bf753008d83517df3858d98e2c40594e9976e64467bb1a96f91ca6",
+          "oid": "8d7ed0d1d497c19b9063c24999620834f4d53fdc",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "national/adii_lga.csv",
+          "bytes": 277126,
+          "sha256": "7b0f7f59c3a87759b1c48066cf31af89c332e1d47b753a993d06d459a1dd6281",
+          "oid": "ad07cde7c1111637b087ef5298525c6e98007931",
+          "storage": "git",
+          "candidate_layer": "silver",
+          "purpose": "materialised_derivative"
+        },
+        {
+          "path": "national/receipt.json",
+          "bytes": 4859,
+          "sha256": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da",
+          "oid": "ddf61e5e486f3747a828fe5dae5a82d326d5524e",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        },
+        {
+          "path": "national/summary.json",
+          "bytes": 1268,
+          "sha256": "e8fed6f833017354cef3c88fde738e129e7031b87b78747cc3d8d02f594f6e93",
+          "oid": "e862a39be7aac77b56413eda935e1ef88555ae8f",
+          "storage": "git",
+          "candidate_layer": null,
+          "purpose": "supporting_evidence"
+        }
+      ]
+    }
+  ],
+  "retained_python_runs": [
+    {
+      "id": "health-fnq",
+      "adapter": "health-descriptive/1",
+      "scope": "fnq",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/health/fnq-execution.json",
+        "sha256": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288"
+      },
+      "dependencies": [],
+      "retained_output_directory": "health/fnq",
+      "source_lock_kind": "health",
+      "producer_files": {
+        "health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+      },
+      "outputs": [
+        {
+          "path": "changes.csv",
+          "bytes": 91564,
+          "sha256": "2d30767344e08f81dec017d527bad3d0466c9cb793fcf9dcfe35e73da2fce5f9",
+          "layer": "gold"
+        },
+        {
+          "path": "comparisons.csv",
+          "bytes": 453620,
+          "sha256": "d4b2ac030d9da5c4a0078b578a5472f6953d64b7b768e94e17ce00ac3e2dca16",
+          "layer": "gold"
+        },
+        {
+          "path": "distributions.csv",
+          "bytes": 64699,
+          "sha256": "5b31573fc8689adb5e9c2763610d5f7c0498afbf7e6356a21a4736675f090377",
+          "layer": "gold"
+        },
+        {
+          "path": "observations.csv",
+          "bytes": 1623908,
+          "sha256": "72e9cfb730fdaba871ccee4067c0d1cd5dee430417cad61ed9eef7055a9b9883",
+          "layer": "silver"
+        },
+        {
+          "path": "report.md",
+          "bytes": 6052,
+          "sha256": "4b020d7418e85e66ea20255d4c2e250c75868dc322ff56f7ddbade26612909a1",
+          "layer": "gold"
+        },
+        {
+          "path": "source-inventory.json",
+          "bytes": 6057,
+          "sha256": "4da7209f95c368321a4bdfb974ba4ab1956f91081a33a7621716d8ef8a1e228e",
+          "layer": null
+        }
+      ],
+      "disposition": "historically_executed_exact_retained_files_required"
+    },
+    {
+      "id": "health-national",
+      "adapter": "health-descriptive/1",
+      "scope": "national",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/health/national-execution.json",
+        "sha256": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9"
+      },
+      "dependencies": [
+        "health-fnq"
+      ],
+      "retained_output_directory": "health/national",
+      "source_lock_kind": "health",
+      "producer_files": {
+        "health_descriptive.py": "45b1f973d57c53cc80b4996071e6477769eb69b63fcef7546ad766b922fb4685"
+      },
+      "outputs": [
+        {
+          "path": "changes.csv",
+          "bytes": 4497956,
+          "sha256": "23049912fa9e7e63489ccd2c750c5db8ae19c511e25ab7d3dafc5b0b4d56235e",
+          "layer": "gold"
+        },
+        {
+          "path": "comparisons.csv",
+          "bytes": 28033026,
+          "sha256": "c4f756ba8674e7eaca6f92bae6c9ef9495d57c1d8718b8543bbb5b5d0fe2f314",
+          "layer": "gold"
+        },
+        {
+          "path": "distributions.csv",
+          "bytes": 66432,
+          "sha256": "d07fdaffda87e238021bb41e30e2263bc7fb919bce8a1330e67ce10671dfb02d",
+          "layer": "gold"
+        },
+        {
+          "path": "observations.csv",
+          "bytes": 85103778,
+          "sha256": "b9b5da2964566058488be3c3d3ce4874883bb87c1e8d4e5c98609145fd74be2b",
+          "layer": "silver"
+        },
+        {
+          "path": "report.md",
+          "bytes": 9435,
+          "sha256": "c2c926c5f6f587b628e45642af80e58385f85cdeecbaabf0897ab3105f85f8e6",
+          "layer": "gold"
+        },
+        {
+          "path": "source-inventory.json",
+          "bytes": 6061,
+          "sha256": "74a824ab2a41eb2cb4c1a349967ce2d0ed3cb0fd16f48546ba7b215348f2d230",
+          "layer": null
+        }
+      ],
+      "disposition": "historically_executed_exact_retained_files_required"
+    },
+    {
+      "id": "regional-fnq",
+      "adapter": "regional-equity/1.0.0",
+      "scope": "fnq",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/description/fnq-execution.json",
+        "sha256": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1"
+      },
+      "dependencies": [
+        "health-fnq"
+      ],
+      "retained_output_directory": "description/fnq",
+      "source_lock_kind": "regional",
+      "producer_files": {
+        "regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+        "source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+      },
+      "outputs": [
+        {
+          "path": "adii_geographic_context.csv",
+          "bytes": 1405,
+          "sha256": "83f919a36763582670eae16eb55c2511c38c36e2b15af12b52e179b3919ef1a7",
+          "layer": "gold"
+        },
+        {
+          "path": "health_linkage_exclusions.csv",
+          "bytes": 31,
+          "sha256": "98262533d1906689f64540c3da81d535f3605e46d9643c14660787172a88f5ba",
+          "layer": null
+        },
+        {
+          "path": "health_seifa_profiles.csv",
+          "bytes": 6091,
+          "sha256": "832c07b22a0a5f4ce441adaca066a2ef232d0e657501ba9a52f9685f82957934",
+          "layer": "gold"
+        },
+        {
+          "path": "report.md",
+          "bytes": 5373,
+          "sha256": "54450c30163acea5cab2f7dee4956e6b0e0b02b9596c5a2a163a2371751ce0bb",
+          "layer": "gold"
+        },
+        {
+          "path": "seifa_profiles.csv",
+          "bytes": 1297,
+          "sha256": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+          "layer": "silver"
+        },
+        {
+          "path": "summary.json",
+          "bytes": 673,
+          "sha256": "28040c5bc2776a3df800ba7846f3ef5a3b39f1cdde9af388cd57f16368f1fea1",
+          "layer": "gold"
+        }
+      ],
+      "disposition": "historically_executed_exact_retained_files_required"
+    },
+    {
+      "id": "regional-national",
+      "adapter": "regional-equity/1.0.0",
+      "scope": "national",
+      "receipt": {
+        "path": "conductor/verification/continuation-20261218/description/national-execution.json",
+        "sha256": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70"
+      },
+      "dependencies": [
+        "health-national",
+        "regional-fnq"
+      ],
+      "retained_output_directory": "description/national",
+      "source_lock_kind": "regional",
+      "producer_files": {
+        "regional_equity.py": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+        "source_readiness.py": "e2d033d1b936953d7a2a4e8616a47db117a412c2ab2cfa926fbb62b9169f51f5"
+      },
+      "outputs": [
+        {
+          "path": "adii_geographic_context.csv",
+          "bytes": 7133,
+          "sha256": "8f2dfa201b72e5ba760c02aaae498214acd6674e16f0e29509b5758ad2c31a6b",
+          "layer": "gold"
+        },
+        {
+          "path": "health_linkage_exclusions.csv",
+          "bytes": 31,
+          "sha256": "98262533d1906689f64540c3da81d535f3605e46d9643c14660787172a88f5ba",
+          "layer": null
+        },
+        {
+          "path": "health_seifa_profiles.csv",
+          "bytes": 316321,
+          "sha256": "71b6370413eb2b62cd6d6e669782e2373b95f8ac3ece55112b10ee9d5603c9dd",
+          "layer": "gold"
+        },
+        {
+          "path": "report.md",
+          "bytes": 3899,
+          "sha256": "861793624e3bf1ba2f9c812271055b6a0783e1cc2d980995e16961e59c2bfef5",
+          "layer": "gold"
+        },
+        {
+          "path": "seifa_profiles.csv",
+          "bytes": 54684,
+          "sha256": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+          "layer": "silver"
+        },
+        {
+          "path": "summary.json",
+          "bytes": 748,
+          "sha256": "73138913c6d09e2de398b3897d427b9b8ec0635b770807b58468bb573fb9bab6",
+          "layer": "gold"
+        }
+      ],
+      "disposition": "historically_executed_exact_retained_files_required"
+    }
+  ],
+  "regional_source_lock": {
+    "path": "conductor/protocols/continuation-20261218-source-lock.json",
+    "sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd"
+  },
+  "health_source_requirements": {
+    "medicare": {
+      "bytes": 7089403,
+      "license": "CC-BY-4.0 with AIHW exclusions",
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "terms_url": "https://www.aihw.gov.au/copyright"
+    },
+    "pph": {
+      "bytes": 6906798,
+      "license": "CC-BY-4.0 with AIHW exclusions",
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "terms_url": "https://www.aihw.gov.au/copyright"
+    }
+  },
+  "other_dispositions": [
+    {
+      "family": "mobile public audit catalogue",
+      "revision": "00990459dce7341eaf716e2245a7b7996e1b6147",
+      "status": "metadata_only_not_analytical_bronze_or_silver",
+      "historical_receipt": "conductor/verification/continuation-20261218/sources/track07-mobile-catalogue.json",
+      "note": "Current edition differs from historical five-file checked edition; do not silently reuse prior checksum."
+    },
+    {
+      "family": "access-controlled archive",
+      "status": "excluded_from_public_registration_packet",
+      "note": "Incumbent must inspect permitted contents and retain restricted receipt; no private identifiers or bytes in Git."
+    },
+    {
+      "family": "Track 16 batch",
+      "pr": 135,
+      "head": "4cd5c1cb33033e1338324fe68046fcf82fa1cdb2",
+      "status": "not_materialised_or_qualified",
+      "observed_ci": [
+        {
+          "workflow": "Foundation and gap analysis contracts",
+          "run_id": 51321967058,
+          "conclusion": "failure"
+        },
+        {
+          "workflow": "Repository maintenance",
+          "run_id": 51321968539,
+          "conclusion": "failure"
+        }
+      ],
+      "note": "No dedicated Silver qualification run returned for this head. Do not register hypothetical tables."
+    },
+    {
+      "family": "Native medallion qualification",
+      "evidence": "conductor/verification/medallion-20261220/native-evidence.json",
+      "status": "synthetic_qualification_not_empirical_registration"
+    },
+    {
+      "family": "Other retained native and Python artifacts",
+      "status": "inventory_and_exact_local_run_closure_required",
+      "note": "Incumbent must enumerate actual external inventory, verify each producing manifest/source lock, extend fixed adapters only where needed; no inference from Git receipt alone."
+    }
+  ],
+  "acceptance": [
+    "Use existing inventory 1.1.0 and native dhe medallion snapshot and verify; no separate authoritative catalogue.",
+    "Preserve existing native sources/runs and Python run identities; verify exact materialised bytes, terms, historical producer copies and dependencies before adding.",
+    "Public release derivatives require explicit reviewed adapter and native-support/rights evidence; metadata-only records remain metadata.",
+    "Do not upload real tables, promote CARE-held rows or infer scientific/publication approval. Real execution only in GitHub Actions.",
+    "Track 15 medallion integrator must reconcile source-binding and receiving gates and obtain agent-panel review."
+  ]
+}
