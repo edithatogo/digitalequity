@@ -45,6 +45,21 @@ strategies and five paired Atkinson and Kolm settings. The Australian payer
 comparison retains its local reference and separate revision. Method, input
 and result hashes appear in order in `voiage_execution.exchanges`. The
 bundle hash covers canonical sorted compact JSON excluding the hash itself.
+
+Each of the 50 equity comparisons retains the provider's classification
+and the Australian classification. With zero inequality aversion all ten
+provider labels in this fixture are `neutral`. The Australian rule uses
+`win_win` for two non-negative changes within a tolerance of 1e-12,
+including zero equity change. That label alone does not establish an
+equity gain. For each strategy, family and aversion setting, the check
+matches the provider label to the direct call and the Australian label to
+the reference plane.
+
+The receipt check also changes 15 fields or structures one at a time
+and recomputes each bundle digest. Each altered report must fail its
+semantic checks, including the CARE and empirical holds, the method
+input digests and the grid labels.
+
 Preserve all CARE and publication restrictions. This mode excludes custom
 scenarios and Parquet.
 
