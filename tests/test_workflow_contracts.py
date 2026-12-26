@@ -426,6 +426,38 @@ class MaintenanceProfileTests(unittest.TestCase):
             observe.assert_not_called()
             self.assertEqual(list(root.iterdir()), [])
 
+    def test_ergon_distinguishes_literal_text_from_pronunciation_guides(self):
+        from tools import verify_archive_packet as reader
+        import zipfile
+
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        hidden = '<t>other</t><rPh sb="0" eb="5"><t> SAIFI </t></rPh>'
+        shown = '<r><t>SAI</t></r><r><t>DI</t></r><rPh sb="0" eb="5"><t>reading</t></rPh>'
+        sst = f'<sst {ns}><si>{hidden}</si><si>{shown}</si></sst>'
+        inline = f'<c t="inlineStr"><is>{shown}</is></c><c t="inlineStr"><is>{hidden}</is></c>'
+        refs = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.xlsx"
+
+            def count(cells, strings=None, extra=""):
+                with zipfile.ZipFile(path, "w") as book:
+                    if strings is not None:
+                        book.writestr("xl/sharedStrings.xml", strings)
+                    book.writestr("xl/worksheets/sheet1.xml",
+                                  f'<worksheet {ns}><sheetData><row>{cells}</row></sheetData>{extra}</worksheet>')
+                return reader.reliability_labels(path)
+
+            self.assertEqual(count(refs + inline, sst), {"SAIDI": 2, "SAIFI": 0})
+            self.assertEqual(count(inline), {"SAIDI": 1, "SAIFI": 0})
+            for args in ((refs,), (refs, sst, "<sheetData/>"), (inline.replace('<is>', '<is/><is>'),),
+                         (refs.replace("<v>0", "<v>1</v><v>0"), sst),
+                         ('<c t="inlineStr"><v>SAIDI</v></c>',),
+                         ('<c t="inlineStr"><is><t>SAI</t><t>DI</t></is></c>',),
+                         (refs, sst.replace('<r><t>SAI', '<r><t/><t>SAI')),
+                         (refs, sst.replace('<t>other', '<r><t>fake</t></r><t>other'))):
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    count(*args)
+
     def test_ergon_only_counts_referenced_labels_in_an_exact_workbook(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch

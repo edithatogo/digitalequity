@@ -109,16 +109,18 @@ identity and workbook structure. Do not circulate the workbook or
 publish derived measurements.
 
 Check the exact copyright notice, report landing page and consolidated
-workbook in that order. No redirects. Preserve every HTTP failure and
-mismatch. Check identity even when a preceding document changes. Only
+workbook in that order. No redirects. Preserve the final outcome per
+object. Earlier responses within curl's retries are unavailable. Check
+identity even when a preceding document changes. Only
 open the workbook when the three byte counts and digests match. The
 [reader](../tools/verify_archive_packet.py) checks worksheet XML parts
 for literal text cells containing the abbreviations SAIDI or SAIFI.
 These commonly refer to the System Average Interruption Duration Index
 and System Average Interruption Frequency Index. Count cells with a
 whole-word match, once per abbreviation per cell. Include shared and
-inline strings, including rich text. Exclude unused string-table entries,
-numbers and formula cells. The screen includes hidden sheets. It does
+inline strings, including rich text. A shared-string table is optional
+when no cell refers to it. Exclude pronunciation guides, unused string-table
+entries, numbers and formula cells. The screen includes hidden sheets. It does
 not infer a measure from a formula or an unrelated string.
 
 The only result beyond the identity checks is a pair of cell counts.

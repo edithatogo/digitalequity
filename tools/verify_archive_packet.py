@@ -59,34 +59,53 @@ def reliability_labels(path: Path) -> dict[str, int]:
     labels = {"SAIDI": 0, "SAIFI": 0}
 
     def text(node):
-        return "".join(item.text or "" for item in node.iter(ns + "t"))
+        # The descendants of rPh are pronunciations, not displayed text.
+        plain, runs = node.findall(ns + "t"), node.findall(ns + "r")
+        if len(plain) > 1 or (plain and runs):
+            raise ValueError("ambiguous literal text")
+        if plain:
+            return plain[0].text or ""
+        parts = []
+        for run in runs:
+            literals = run.findall(ns + "t")
+            if len(literals) != 1:
+                raise ValueError("invalid rich text run")
+            parts.append(literals[0].text or "")
+        return "".join(parts)
 
     with zipfile.ZipFile(path) as book:
         sheets = [n for n in book.namelist() if re.fullmatch(r"xl/worksheets/sheet[1-9][0-9]*\.xml", n)]
         shared = "xl/sharedStrings.xml"
-        names = [shared, *sheets]
+        names = [*sheets, shared] if shared in book.namelist() else sheets
         if (not 1 <= len(sheets) <= 128 or any(book.namelist().count(n) != 1 for n in names)
                 or sum(book.getinfo(n).file_size for n in names) > 64 * 1024 * 1024):
             raise ValueError("unexpected workbook members")
-        strings = ET.fromstring(book.read(shared))
-        if strings.tag != ns + "sst":
-            raise ValueError("unexpected string table")
-        table = [text(node) for node in strings.findall(ns + "si")]
+        table = []
+        if shared in names:
+            strings = ET.fromstring(book.read(shared))
+            if strings.tag != ns + "sst":
+                raise ValueError("unexpected string table")
+            table = [text(node) for node in strings.findall(ns + "si")]
         for sheet in sheets:
             root = ET.fromstring(book.read(sheet))
-            data = root.find(ns + "sheetData")
-            if root.tag != ns + "worksheet" or data is None:
-                raise ValueError("missing worksheet data")
-            for cell in data.iter(ns + "c"):
+            data = root.findall(ns + "sheetData")
+            if root.tag != ns + "worksheet" or len(data) != 1:
+                raise ValueError("missing or duplicate worksheet data")
+            for cell in data[0].iterfind(ns + "row/" + ns + "c"):
                 if cell.find(ns + "f") is not None:
                     continue
                 if cell.get("t") == "s":
+                    if len(cell.findall(ns + "v")) != 1 or cell.find(ns + "is") is not None:
+                        raise ValueError("ambiguous shared cell")
                     index = cell.findtext(ns + "v", "")
                     if not re.fullmatch(r"[0-9]{1,8}", index) or int(index) >= len(table):
                         raise ValueError("invalid shared string index")
                     value = table[int(index)]
                 elif cell.get("t") == "inlineStr":
-                    value = text(cell)
+                    inline = cell.findall(ns + "is")
+                    if len(inline) != 1 or cell.find(ns + "v") is not None:
+                        raise ValueError("invalid inline cell")
+                    value = text(inline[0])
                 else:
                     continue
                 for key in labels:
