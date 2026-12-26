@@ -453,7 +453,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ref = sources[row.name]
             self.assertEqual((row.url, row.size, row.digest), (ref["url"], ref["bytes"], ref["sha256"]))
             cmd = reader.command(row, Path("out"))
-            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "0")
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "1" if row.name == "dictionary" else "0")
         with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
               self.assertRaises(ValueError)):
             reader.main("qld-ed-quarters")
@@ -466,6 +466,46 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.observe(rows[1], root, screen="qld-ed-quarters")
             fetch.assert_not_called()
+
+    def test_ed_dictionary_only_permits_one_verified_https_handoff(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.ed_references()
+        src = rows[1]
+        args = reader.command(src, Path("out"))
+        self.assertEqual(args[-2:], ["--", src.url])
+        self.assertEqual(args[:2], ["curl", "-q"])
+        for key, value in (("--proto", "=https"), ("--proto-redir", "=https"),
+                           ("--max-redirs", "1"), ("--write-out", "%{http_code}:%{num_redirects}")):
+            self.assertEqual(args[args.index(key) + 1], value)
+        self.assertNotIn("--location-trusted", args)
+        self.assertIn("--location", args)
+        self.assertNotIn("--retry-all-errors", args)
+        self.assertNotIn("--insecure", args)
+        body = b"synthetic dictionary"
+        fake = reader.Asset(src.name, src.kind, src.url, len(body), hashlib.sha256(body).hexdigest())
+        with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "ed_references",
+              return_value=[rows[0], fake, rows[2]])):
+            root = Path(temp)
+            for raw, code, changed, accept in (
+                (b"200:0", 0, False, True), (b"200:1", 0, False, True),
+                (b"200:2", 0, False, False), (b"200:1", 0, True, False),
+                (b"302:1", 47, False, False), (b"200:1", 22, False, False),
+                (b"206:1", 0, False, False), (b"000:0", 28, False, False),
+                (b"200", 0, False, False), (b"200:01", 0, False, False),
+                (b"200:1\n", 0, False, False), (b"200:1:private", 0, False, False),
+            ):
+                def response(row, path):
+                    path.write_bytes(body[::-1] if changed else body)
+                    return subprocess.CompletedProcess([], code, raw)
+                with self.subTest(raw=raw, code=code, changed=changed), patch.object(reader, "fetch", response):
+                    result = reader.observe(fake, root)
+                    self.assertEqual(result["exact"], accept)
+                    self.assertNotIn("private", json.dumps(result))
+                    if accept:
+                        self.assertEqual(result["redirects"], int(raw[-1:]))
+                    self.assertFalse(list(root.iterdir()))
 
     @staticmethod
     def ed_example():
@@ -578,7 +618,7 @@ class MaintenanceProfileTests(unittest.TestCase):
 
             def fetch(asset, path):
                 path.write_bytes(bodies[asset.name] + (b"x" if asset.name == drift else b""))
-                return subprocess.CompletedProcess([], 0, b"200")
+                return subprocess.CompletedProcess([], 0, b"200:1" if asset.name == "dictionary" else b"200")
 
             with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "ed_references", return_value=rows),
                   patch.object(reader, "fetch", side_effect=fetch) as calls):
