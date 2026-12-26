@@ -94,6 +94,34 @@ class Track18AustralianAtlasTests(unittest.TestCase):
                     build_tiles.build(path)
             self.assertFalse((Path(temp) / "fresh").exists())
 
+    def test_standalone_writer_and_reader_refuse_nonfixture_geojson(self):
+        sys.path.insert(0, str(ROOT / "tools/australian-atlas"))
+        import build_tiles
+
+        with tempfile.TemporaryDirectory() as folder:
+            target = Path(folder) / "archive.pmtiles"
+            for edit in ({"licence": "CC BY-NC-SA 4.0"}, {"health_deficit": 0.13},
+                         {"epistemic_class": "observed"}, {"geography_type": "IARE"}):
+                wrong = build_tiles.features(build_tiles.example())
+                wrong["features"][2]["properties"].update(edit)
+                with self.subTest(edit=edit), mock.patch.object(build_tiles, "gdal") as gdal:
+                    with self.assertRaises(ValueError):
+                        build_tiles.write_archive(wrong, target)
+                    with self.assertRaises(ValueError):
+                        build_tiles.readback(target, wrong)
+                    gdal.assert_not_called()
+            doc = build_tiles.features(build_tiles.example())
+            link = Path(folder) / "parent"
+            link.symlink_to(Path(folder), target_is_directory=True)
+            with mock.patch.object(build_tiles, "gdal") as gdal:
+                for forbidden in (link / target.name, ROOT / "not-a-tile.pmtiles"):
+                    with self.assertRaises(ValueError):
+                        build_tiles.write_archive(doc, forbidden)
+                    with self.assertRaises(ValueError):
+                        build_tiles.readback(forbidden, doc)
+                gdal.assert_not_called()
+            self.assertFalse(target.exists())
+
     def test_synthetic_demo_bundle_and_four_gate_platinum_checklist(self) -> None:
         demo = atlas.build_synthetic_demo_bundle()
         raw = (json.dumps(demo, indent=2) + "\n").encode("utf-8")

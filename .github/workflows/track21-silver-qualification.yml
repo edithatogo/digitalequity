@@ -8,6 +8,7 @@ on:
       - 'tools/australian-atlas/**'
       - 'frontier/australian_atlas.py'
       - 'tests/test_track18_australian_atlas.py'
+      - 'tests/verify_track21_tiles.py'
       - 'tools/track16_batch.py'
       - 'tools/temporal_graph.py'
       - 'tools/bootstrap_native_qualification.py'
@@ -69,7 +70,7 @@ jobs:
       - name: Provision the vector writer and Node
         run: |
           apt-get update
-          apt-get install --yes --no-install-recommends ca-certificates git gdal-bin nodejs npm
+          apt-get install --yes --no-install-recommends ca-certificates git diffutils gdal-bin nodejs npm
           node --version
           ogr2ogr --version
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -91,7 +92,11 @@ jobs:
           python -I -B tests/test_track18_australian_atlas.py -v
           python -I -B tools/australian-atlas/build_tiles.py --offline --output "$out" > "$summaries/writer.json"
           test -s "$out/synthetic-areas.pmtiles"
-          node "$stage/verify-tiles.mjs" "$out" > "$summaries/reader.json"
+          test -s "$summaries/writer.json"
+          cmp "$summaries/writer.json" "$out/receipt.json"
+          python -I -B tests/verify_track21_tiles.py --offline --package "$out" \
+            --reader "$stage/verify-tiles.mjs" > "$summaries/reader.json"
+          test -s "$summaries/reader.json"
       - name: Retain synthetic tile diagnostics
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

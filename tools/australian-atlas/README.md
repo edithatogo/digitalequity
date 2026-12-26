@@ -49,7 +49,8 @@ cp tools/australian-atlas/package*.json tools/australian-atlas/verify-tiles.mjs 
 
 .venv/bin/python -I -B tests/test_track18_australian_atlas.py -v
 .venv/bin/python -I -B tools/australian-atlas/build_tiles.py --offline --output "$stage/output"
-node "$stage/verify-tiles.mjs" "$stage/output"
+.venv/bin/python -I -B tests/verify_track21_tiles.py --offline --package "$stage/output" \
+  --reader "$stage/verify-tiles.mjs"
 ```
 
 The writer emits `synthetic-areas.pmtiles`, a companion synthetic atlas JSON
@@ -66,6 +67,9 @@ contains two. At each level compare all six features, their properties
 and rectangle corners within one quantisation unit on a 4,096-unit grid.
 The GDAL readback uses projected metres. The separate JavaScript check
 decodes with Protomaps and Mapbox and compares geographic coordinates.
+The reader also requires the exact reviewed GDAL 3.10.3 receipt, companion
+bundle and archive bytes. Test 13 altered or incomplete copies. A different
+encoding, writer version or edition needs its own comparison and review.
 The workflow retains only two bounded reports. A partial output directory
 or missing reader report is a failed run. Retry in a new directory. To
 withdraw this profile, revert its job, writer, reader, tests and pins

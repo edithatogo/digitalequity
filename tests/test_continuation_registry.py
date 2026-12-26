@@ -1329,6 +1329,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
             "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",
             "tests/test_track18_australian_atlas.py", "frontier/australian_atlas.py",
+            "tests/verify_track21_tiles.py",
             "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
             ".github/workflows/study01-support-replay.yml",
         })

@@ -46,11 +46,12 @@ def example():
     }
 
 
+def canonical(doc):
+    return json.dumps(doc, sort_keys=True, allow_nan=False)
+
+
 def features(bundle):
     """Only the declared synthetic edition may enter this writer."""
-    def canonical(doc):
-        return json.dumps(doc, sort_keys=True, allow_nan=False)
-
     require(canonical(bundle) == canonical(example()), "unreviewed atlas fixture")
     checklist = evaluate_platinum_checklist(bundle)
     require(checklist["platinum_ready"] and checklist["synthetic_demonstration"],
@@ -77,7 +78,15 @@ def gdal(*args):
     return subprocess.run(["ogr2ogr", *args], capture_output=True, check=True, timeout=60, env=env).stdout
 
 
+def approved(doc, path):
+    outside_git(no_symlink_components(path))
+    expected = features(example())
+    require(canonical(doc) == canonical(expected), "unexpected synthetic geometry or attributes")
+    return expected
+
+
 def write_archive(doc, path):
+    doc = approved(doc, path)
     require(not path.exists(), "output exists")
     with TemporaryDirectory(dir=path.parent) as scratch:
         source = Path(scratch) / "areas.geojson"
@@ -113,6 +122,10 @@ def validate_level(doc, materialised, zoom):
 
 
 def readback(path, doc):
+    doc = approved(doc, path)
+    require(path.is_file() and sha256(path) ==
+            "c6bbeed3940b8f502fae96046152514efdd2726608bfad595b85863b9c37aa2a",
+            "unknown archive bytes")
     with path.open("rb") as stream:
         header = inspect_pmtiles_header(stream.read(127))
     require(header["tile_type"] == "mvt" and header["min_zoom"] == 6 and header["max_zoom"] == 8
@@ -153,4 +166,4 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--output", type=Path, required=True)
-    print(json.dumps(build(parser.parse_args().output), sort_keys=True))
+    print(json.dumps(build(parser.parse_args().output), indent=2, sort_keys=True))
