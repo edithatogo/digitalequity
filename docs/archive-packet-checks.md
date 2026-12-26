@@ -305,6 +305,10 @@ Every request requires direct HTTPS, status 200, exact length and SHA-256.
 Only an exact match across the six objects can trigger inspection.
 Check the registered 12 monthly entries and one overlapping half-year
 entry again using the [Track 09 reader](../tools/mbs_modality_support.py).
+Require text notes containing an exclusion marker and the reviewed
+item range. The interpretation of these exclusions comes from the
+frozen Track 09 review of that exact catalogue. The reader checks
+markers only. It does not interpret new wording.
 The catalogue explicitly names CC BY 3.0 Australia while `isopen` is false.
 Require both fields as reviewed. Keep rights and further use on hold.
 
@@ -318,9 +322,12 @@ in the review. No endorsement is implied.
 
 Each `month_resources` value is the public resource ID or null if
 neither exact naming pattern was found. A missing listing under this
-rule does not establish that data are unavailable elsewhere. Aliases
-and contradictory metadata fail the check. If any reference check
-fails the mapping stays null. Six matches yield
+rule does not establish that data are unavailable elsewhere. Reject
+error and truncation flags, conflicting resource UUIDs in decoded
+paths, and duplicate titles or basenames for the 13 registered
+editions and the six requested months. Compare case-insensitively
+for duplicates and require exact spelling for matches.
+If any reference check fails the mapping stays null. Six matches yield
 `month_references_matched_only`. There is no confirmation of service
 dates, item eligibility, allocation to a State, place of care,
 denominators or suppression. Processing months cannot establish

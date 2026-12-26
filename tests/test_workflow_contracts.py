@@ -614,6 +614,51 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.medicare_months(raw)
 
+    def test_medicare_rejects_conflicting_claims_before_mapping(self):
+        from tools import verify_archive_packet as reader
+
+        for at in ("root", "result", "resource"):
+            for key, value in (("error", "failed"), ("errors", ["failed"]),
+                               ("exceededTransferLimit", True), ("exceededTransferLimit", 0),
+                               ("success", False)):
+                doc, _ = self.medicare_example()
+                result = doc["result"]
+                level = {"root": doc, "result": result, "resource": result["resources"][-1]}[at]
+                level[key] = value
+                with self.subTest(at=at, key=key, value=value), self.assertRaises(ValueError):
+                    reader.medicare_months(json.dumps(doc).encode())
+        for note in (["61506 to 61649"], {"61506 to 61649": False}, "includes 61506 to 61649"):
+            doc, _ = self.medicare_example()
+            doc["result"]["notes"] = note
+            with self.subTest(note=note), self.assertRaises(ValueError):
+                reader.medicare_months(json.dumps(doc).encode())
+        for index in (0, 12):
+            for replacement in ({}, {"name": "other"}, {"url": "https://example.invalid/other"}):
+                doc, _ = self.medicare_example()
+                obj = doc["result"]
+                original = obj["resources"][index]
+                other = "00000000-2111-4111-8111-123456789012"
+                extra = dict(original, id=other, url=original["url"].replace(original["id"], other))
+                obj["resources"].append({**extra, **replacement})
+                obj["num_resources"] += 1
+                with self.subTest(index=index, changed=replacement), self.assertRaises(ValueError):
+                    reader.medicare_months(json.dumps(doc).encode())
+        doc, _ = self.medicare_example()
+        first = doc["result"]["resources"][0]
+        first["size"] = float(first["size"])
+        with self.subTest(size=first["size"]), self.assertRaises(ValueError):
+            reader.medicare_months(json.dumps(doc).encode())
+        for alias in ("resource", "re%73ource", "RESOURCE"):
+            doc, _ = self.medicare_example()
+            result = doc["result"]
+            last = result["resources"][-1]
+            url = last["url"].rsplit("/", 1)[0].replace("/resource/", "/" + alias + "/")
+            result["resources"].append(dict(last, id="00000000-2111-4111-8111-123456789012",
+                                             name="unrelated", url=url + "/alternative.csv"))
+            result["num_resources"] += 1
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                reader.medicare_months(json.dumps(doc).encode())
+
     def test_medicare_catalogue_requires_exact_rights_and_all_reviewed_editions(self):
         from tools import verify_archive_packet as reader
         from dataclasses import replace

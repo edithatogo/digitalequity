@@ -158,25 +158,36 @@ def medicare_months(raw: bytes) -> dict[str, str | None]:
     data = previous.document(raw)
     json.dumps(data, allow_nan=False)
     result = data.get("result")
-    if not isinstance(result, dict) or "error" in result or "resources" not in result:
-        raise ValueError("missing Medicare catalogue")
+
+    def complete(obj):
+        return (isinstance(obj, dict) and not {"error", "errors"}.intersection(obj)
+                and obj.get("success", True) is True and obj.get("exceededTransferLimit", False) is False)
+
+    if not complete(data) or not complete(result) or "resources" not in result:
+        raise ValueError("incomplete Medicare catalogue")
+    notes = result.get("notes")
+    if not isinstance(notes, str) or not re.search(r"\bexclu(?:de[sd]?|ding|sions?)\b", notes, re.I):
+        raise ValueError("missing Medicare exclusion text")
     records = result["resources"]
     if not isinstance(records, list):
         raise ValueError("unexpected Medicare catalogue")
     declared = result.get("num_resources", len(records))
     if type(declared) is not int or declared != len(records):
         raise ValueError("unexpected Medicare resource count")
-    # Reuse the original publisher, licence, exclusion and 13 edition checks.
+    # Reuse the original publisher, licence, item range and 13 edition checks.
+    known = medicare_lock()
+    anchors = {known[k]["resource_id"] for k in (*previous.MONTHS, "2026-H1")}
     try:
-        previous.check_catalogue(raw, medicare_lock())
+        previous.check_catalogue(raw, known)
     except (KeyError, TypeError) as exc:
         raise ValueError("incomplete Medicare evidence") from exc
 
     by_title = {}
     by_file = {}
     seen = set()
+    reviewed = []
     for item in records:
-        if (not isinstance(item, dict) or item.get("package_id") != result["id"]
+        if (not complete(item) or item.get("package_id") != result["id"]
                 or not all(isinstance(item.get(k), str) and item[k].strip() for k in ("id", "name", "url"))):
             raise ValueError("invalid Medicare resource")
         key = item["id"]
@@ -184,9 +195,18 @@ def medicare_months(raw: bytes) -> dict[str, str | None]:
             raise ValueError("duplicate or noncanonical Medicare identifier")
         seen.add(key)
         name = " ".join(item["name"].split()).casefold()
-        path = unquote(urlsplit(item["url"]).path, errors="strict").rstrip("/")
+        path = unquote(urlsplit(item["url"]).path, errors="strict").rstrip("/").casefold()
+        if any(part != key for part in re.findall(r"/resource/([^/]+)", path)):
+            raise ValueError("conflicting Medicare resource path")
+        filename = path.rsplit("/", 1)[-1]
         by_title.setdefault(name, []).append(item)
-        by_file.setdefault(path.rsplit("/", 1)[-1].casefold(), []).append(item)
+        by_file.setdefault(filename, []).append(item)
+        if key in anchors:
+            if type(item["size"]) is not int:
+                raise ValueError("invalid Medicare anchor size")
+            reviewed.append((name, filename))
+    if any(len(by_title[n]) != 1 or len(by_file[f]) != 1 for n, f in reviewed):
+        raise ValueError("ambiguous Medicare anchor")
     base = f"https://data.gov.au/data/dataset/{result['id']}/resource/"
     links = {}
     for period, month in MBS_WINDOWS.items():
