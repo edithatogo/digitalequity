@@ -1,0 +1,32 @@
+01 path start reference area:a road clinic:local
+02 path change reference area:a road clinic:local
+03 path change north_off area:a digital clinic:regional
+04 path start north_off area:d digital clinic:local
+05 path start reference area:c digital clinic:local
+06 path change north_off area:c digital clinic:local
+07 path start reference area:d road clinic:local
+08 path change reference area:d road clinic:local
+09 path change north_off area:d road clinic:regional
+10 path start reference area:b digital clinic:regional
+11 path start north_off area:c road clinic:local
+12 path start reference area:d road clinic:regional
+13 access start reference area:a
+14 access change north_off area:a
+15 access change reference area:b
+16 access change north_off area:b
+17 access start reference area:c
+18 access start north_off area:c
+19 access start reference area:d
+20 access change north_off area:d
+21 power start area:d clinic:local
+22 power change area:b clinic:local
+23 power start area:a clinic:regional
+24 power change area:c clinic:regional
+25 lineage release
+26 lineage licence
+27 path end reference area:b road clinic:local
+28 access change reference area:k
+29 path change reference area:d road clinic:regional reconstruct
+30 power start area:a
+31 observed outages area:b
+32 access start reference area:a area:c

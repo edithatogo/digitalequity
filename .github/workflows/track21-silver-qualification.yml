@@ -14,6 +14,10 @@ on:
       - 'tools/temporal_graph.py'
       - 'tools/temporal_routes.py'
       - 'tools/temporal_routes.sql'
+      - 'tools/temporal_lookup.py'
+      - 'tests/verify_track26_lookup.py'
+      - 'conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/**'
+      - 'conductor/verification/track-26-20261226/pr2-route-decision.json'
       - 'conductor/verification/track-26-20261226/pr1-projection-decision.json'
       - 'tools/bootstrap_native_qualification.py'
       - 'tools/pin_runtime.py'
@@ -240,6 +244,9 @@ jobs:
           python -I -B tests/verify_track26_projection.py --offline --dhe target/debug/dhe \
             --duckdb "$RUNNER_TEMP/graph-reader/duckdb" \
             > "$RUNNER_TEMP/track21-silver-evidence/graph-synthetic.json"
+          python -I -B tests/verify_track26_lookup.py --offline --dhe target/debug/dhe \
+            --duckdb "$RUNNER_TEMP/graph-reader/duckdb" \
+            > "$RUNNER_TEMP/track21-silver-evidence/lookup-synthetic.json"
       - name: Prepare report reader only on trusted main
         if: github.event_name == 'workflow_dispatch'
         run: |

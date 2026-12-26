@@ -1,0 +1,467 @@
+{
+  "schema_version": "1.0.0",
+  "work_package": "TRACK-26-PR-3",
+  "review_date_utc": "2026-12-26",
+  "scope": "Structured evidence lookup on the invented Australian access fixture only",
+  "decision": "keep_sql",
+  "reason": "Both methods met every registered threshold. The relational baseline is sufficient for this fixed vocabulary.",
+  "synthetic": true,
+  "scientific_admission": false,
+  "publication_authorised": false,
+  "production_serving": false,
+  "care_approval": false,
+  "external_outreach": false,
+  "raw_redistribution_authorised": false,
+  "receiving_decisions": [
+    {
+      "pr": 182,
+      "reviewed_head": "9cc9a7b9481bf3827fd16a22aa1c4a8e409e289f",
+      "base_commit": "6470b50e21df60f62f4c91cb22d65d4e889920fd",
+      "main_commit": "e1d5517a6eba2e2fcf5dd4ecb338023de45563ee",
+      "git_tree": "abda88a863bd258ba736bc3d338cac267aecfb1a",
+      "merged_at": "2026-12-26T16:08:13Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 19,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160689199516,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:04:39Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160689200950,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:02:26Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160689199641,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:02:32Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160689201182,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:02:01Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160689201320,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:01:59Z"
+        },
+        {
+          "name": "policy",
+          "job": 160689201377,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:01:56Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160689201314,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:02:00Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160689201239,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:02:10Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160689201307,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:04:13Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160689201461,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:01:56Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160690199722,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:04:33Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/questions-20261226T155526Z",
+          "scope": "Methods",
+          "evidence": "Compared source hashes, all 64 paths, 26 valid questions, six refusals and the 121 citations.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-26-PREREG-EG-20261226-73",
+          "scope": "Evidence and governance",
+          "evidence": "Preserved both issue timelines and verified 13 historical objects, 67 live pins and the chronology check.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T155620Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Verified receiving artifacts, both freezes, all 32 expected responses and four provenance fields.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "e3c343d55ab38e45bc7ef74662715698cb5eb76faa4fb73ab0e73a647836a162"
+      }
+    },
+    {
+      "pr": 183,
+      "reviewed_head": "990a2ce9a5e0c5d043e46d8be65adc9ba1877aba",
+      "base_commit": "e1d5517a6eba2e2fcf5dd4ecb338023de45563ee",
+      "main_commit": "c9a0f64ee1a0455da209ce82285dfae8d9ab7d48",
+      "git_tree": "3068d6a9d4da4dc823b499fbf30671f62ec37255",
+      "merged_at": "2026-12-26T16:24:23Z",
+      "recorded_state": "OPEN",
+      "merge_state_at_review": "CLEAN",
+      "open_review_threads_at_reception": 0,
+      "checks_succeeded": 21,
+      "required_check_runs": [
+        {
+          "name": "contracts",
+          "job": 160695455216,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:20:22Z"
+        },
+        {
+          "name": "continuation-contracts",
+          "job": 160695459702,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:45Z"
+        },
+        {
+          "name": "estimator",
+          "job": 160695454815,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:38Z"
+        },
+        {
+          "name": "source-contract",
+          "job": 160695459956,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:12Z"
+        },
+        {
+          "name": "rust-advisory / advisory-audit",
+          "job": 160695460025,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:12Z"
+        },
+        {
+          "name": "policy",
+          "job": 160695457563,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:10Z"
+        },
+        {
+          "name": "lock-inventory",
+          "job": 160695457657,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:10Z"
+        },
+        {
+          "name": "privacy",
+          "job": 160695457134,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:20Z"
+        },
+        {
+          "name": "coverage",
+          "job": 160695457465,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:20:08Z"
+        },
+        {
+          "name": "mutation",
+          "job": 160695457523,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:18:12Z"
+        },
+        {
+          "name": "evidence",
+          "job": 160696335707,
+          "app": 15368,
+          "conclusion": "success",
+          "completed_at": "2026-12-26T16:20:29Z"
+        }
+      ],
+      "checks_after_merge": [],
+      "panels": [
+        {
+          "run_id": "/root/methods_review/lookup-r2-20261226T161539Z",
+          "scope": "Methods",
+          "evidence": "Verified the corrected counts, 32 null provenance cases, 26 dropped answers, recorded measurements and two replays.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/evidence_review/TRACK-26-LOOKUP-EG-20261226-77",
+          "scope": "Evidence and governance",
+          "evidence": "Checked seven tests, 69 current source pins, all reported timing values and 1,262 additional cases.",
+          "disposition": "pass"
+        },
+        {
+          "run_id": "/root/repro_review/20261226T161553Z",
+          "scope": "Reproducibility and integration",
+          "evidence": "Instrumented ten builds, verified two fresh invocations, 15 focused tests, 69 pins and 510 negative probes.",
+          "disposition": "pass"
+        }
+      ],
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "09f5bc469f557d09846114eb8c359a51f0c37ffd2e274d5672e2a622a2ae2c8e"
+      }
+    }
+  ],
+  "hosted_check": {
+    "workflow": ".github/workflows/track21-silver-qualification.yml",
+    "run": 51974111680,
+    "attempt": 1,
+    "job": 160695455036,
+    "name": "synthetic-silver",
+    "trigger": "pull_request",
+    "conclusion": "success",
+    "completed_at": "2026-12-26T16:20:40Z",
+    "checkout": "1f3144c6c9a05a587f852059d266fd43127d432b",
+    "archive_id": 17922526533,
+    "archive_bytes": 6150,
+    "archive_sha256": "3f7409441011c286f8fb0f54c66c8b7707df2fb8c314b2504568bbfdad503fd7",
+    "projection_receipt_sha256": "270dcd761cc2f14e90d9cb8b19ebe3610abb2ad9c64f226734da10240990b1ce"
+  },
+  "accepted_files_sha256": {
+    ".github/workflows/track21-silver-qualification.yml": "5e7b251468c8aa1d8169de8a85100752ce5b82b639dd1f6f93b236723b8b4568",
+    "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/adjudication.json": "ebe220bcb975ad16f347c10cb394bdfdfbaaae5a085f97fb279ddb0f6f5663f1",
+    "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/answers.txt": "e4a8cae586a22fbf454421a7c6a6aeb95a9c658c71c709a0ecf920b7272517a9",
+    "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/protocol.md": "56afd2f51a411612f41cb139401cbc42f2cc0988c8c83a75c343cd64d1dad55a",
+    "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/queries.txt": "65be034fe0527ad4d889abe90caf735a713eb2d1ef535073de63d385ccc87b39",
+    "conductor/verification/track-26-20261226/pr1-projection-decision.json": "fd0d79e9acc8d8d7e950a86764be4a95405a15a40af22f43084d371584151bc1",
+    "conductor/verification/track-26-20261226/pr2-route-decision.json": "6b6475be31b91b24efcbf2cd1dcb4c218b18926ecea4ffb304d92f705c4e5069",
+    "docs/temporal-graph.md": "7a9dede15ecbf2e9f6144e169e2ce818bb1d2a6317e31961c7d6f03cc4e0df5b",
+    "docs/temporal-lookup.md": "8b0248b2a62d4bca15ef9c697c2fcd40622515a7391e42861aad5687507e9655",
+    "docs/temporal-routes.md": "c5d652629e260baf08bab93ddbbc20afe5ee1a28711bca8ccee228ed73d409fc",
+    "fixtures/temporal-graph/inventory.json": "ce0b107af53af57670ecdf2415f40bbdf897ccf309fb1ef53d55aae3c941b761",
+    "fixtures/temporal-graph/network.json": "eb97c212e18b7f6463d65ec7549d27aa2c777570112cfcf5638049ec044d239d",
+    "fixtures/temporal-graph/terms.txt": "e008f44acde518e05018185ad554bef94a40847fe373772554f4f92761e9dc4d",
+    "tests/test_workflow_contracts.py": "967162b29576d55985d03fb7558658891a960389e33d029350d1dca0e078d346",
+    "tests/verify_track26_lookup.py": "b9c8180ba12f7b67cb22b0de57f0e57ba2203eca1d27bf20dfeba6e6eeab9202",
+    "tests/verify_track26_projection.py": "b4d16c18a23a20d500bedfe2a023b41bdcfaacd70961cc397c5d788964bc4c92",
+    "tools/temporal_graph.py": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2",
+    "tools/temporal_lookup.py": "22b37e2df49d75046f15ab1c5cce83315e4903caf95f63dc121c41bba1cd58ef",
+    "tools/temporal_routes.py": "7644d35b75c1c38e0029b41de95f85d8bbf1f53baf53e6e8f5c58f8ad9458c82",
+    "tools/temporal_routes.sql": "fd3274595ad41927cc70430583f0018be8a5ee32a8363d7f47cffc32cbc9538d",
+    "tests/test_temporal_graph.py": "f14d77c22a7c1ffe98b48a5d0749ab2e020bd8f5b7b87b61811dce9c1066897b"
+  },
+  "question_freeze": "d7750b482df7af4f98e415222fe3679da1a5cc80",
+  "answer_freeze": "144339a6bca036a1b69884eccf25bdbd5a30a31f",
+  "negative_findings": {
+    "candidate": "908668afe8239181d0a8872a4f3e49d3f036519b",
+    "panel": [
+      "/root/methods_review/lookup-20261226T161131Z",
+      "/root/evidence_review/TRACK-26-LOOKUP-EG-20261226-75",
+      "/root/repro_review/20261226T161148Z"
+    ],
+    "disposition": "changes_required",
+    "failed_probes": 4,
+    "findings": [
+      "Six correctly refused requests were counted as retrieved answers.",
+      "A null field could satisfy the absent lineage check.",
+      "Common integrity checks were included in both build timings."
+    ],
+    "resolution": "Separate valid questions from requested refusals, check field presence and exclude common integrity checks from timing. Repeat both comparisons."
+  },
+  "initial_corrected_measurements": [
+    {
+      "location": "local",
+      "revision": "2cd56db2c85947ece8a73e23af29ec8acfac26c8",
+      "receipt_sha256": "213c696ba60f0512ae2b766a82f33694eb1662f39fdb50c9fc5a1a97d570a1a6",
+      "dhe_sha256": "977735307fa2b50f9a65c57c6bdd5760318011850fdbbb7bf5d6c4cd7baaaccc",
+      "manifest_sha256": "425c28d8394211b8c0802e088f953c0ffd421bf0a9af797b8a4536a1d32f65f2",
+      "deterministic_sha256": "56d596f41c6f1552e84a6673ace072a0ee87ae8064d266fb23f4177ad5d23d54",
+      "times": {
+        "sql": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 117327822,
+          "max_warm_p95_ns": 2274
+        },
+        "walk": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 4289715,
+          "max_warm_p95_ns": 2253
+        }
+      }
+    },
+    {
+      "location": "local",
+      "revision": "2cd56db2c85947ece8a73e23af29ec8acfac26c8",
+      "receipt_sha256": "a87228fee6ef397e8a16973e867cedacccdc203bb47b834c6640ee7f372a4445",
+      "dhe_sha256": "977735307fa2b50f9a65c57c6bdd5760318011850fdbbb7bf5d6c4cd7baaaccc",
+      "manifest_sha256": "425c28d8394211b8c0802e088f953c0ffd421bf0a9af797b8a4536a1d32f65f2",
+      "deterministic_sha256": "56d596f41c6f1552e84a6673ace072a0ee87ae8064d266fb23f4177ad5d23d54",
+      "times": {
+        "sql": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 99739981,
+          "max_warm_p95_ns": 2253
+        },
+        "walk": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 2948889,
+          "max_warm_p95_ns": 2224
+        }
+      }
+    }
+  ],
+  "files": {
+    "edges.parquet": {
+      "rows": 24,
+      "sha256": "9e093b30ecce5f4702849bde53269f6dfd4cc3149411555a34a08011223f65b8"
+    },
+    "nodes.parquet": {
+      "rows": 15,
+      "sha256": "fd37f227c1a64e7ec30cc6440261984cfe0e5870fb260be12a42db3718a45b7b"
+    }
+  },
+  "python": "3.15.1",
+  "pyarrow": "27.0.0",
+  "duckdb": "v2.0.1 (Cyanoptera) 8d78114e90",
+  "duckdb_sha256": "47d96c334a04beb3b6b9d6571eb49b97af9f6ab2d4f96d4d8eb9a3f406962117",
+  "deterministic_sha256": "56d596f41c6f1552e84a6673ace072a0ee87ae8064d266fb23f4177ad5d23d54",
+  "response_sha256": "36ca90b1496caac243b501299a8703faa6e82014af932695803eacc34cc68843",
+  "index_sha256": "d6e3efa344b80d320a95d1d4d7649b61e1d2422589a7969c70a6e29cc054a54e",
+  "input_bytes": 21727,
+  "index_bytes": 6215,
+  "quality": {
+    "answered": 26,
+    "complete_lineage": 26,
+    "correct_answers": 26,
+    "correct_refusals": 6,
+    "coverage": 1.0,
+    "exact_edge_sets": 26,
+    "exact_responses": 32,
+    "expected_pairs": 121,
+    "lineage_rules_met": 32,
+    "matched_pairs": 121,
+    "passed": true,
+    "precision": 1.0,
+    "queries": 32,
+    "recall": 1.0,
+    "refusals": 6,
+    "returned_pairs": 121,
+    "valid": 26
+  },
+  "nonblank_lines": {
+    "shared_lookup": 152,
+    "sql": 62,
+    "walk": 62
+  },
+  "additional_dependencies": [],
+  "direct_fees": 0,
+  "external_requests": 0,
+  "replays": [
+    {
+      "location": "local",
+      "revision": "990a2ce9a5e0c5d043e46d8be65adc9ba1877aba",
+      "receipt_sha256": "e6ea0e6b483eb122ad9333dfdce1819d7dc84a499ab86f6130cd560bb5500ad9",
+      "dhe_sha256": "7c69f2d2ebde2b435e6157fc200077aa66e9206c4828eaff56e86861012fdf99",
+      "manifest_sha256": "f20d09d298771380a88b02dbcfb3f0273ab330871611e0170198cd2d8d004678",
+      "deterministic_sha256": "56d596f41c6f1552e84a6673ace072a0ee87ae8064d266fb23f4177ad5d23d54",
+      "times": {
+        "sql": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 93875674,
+          "max_warm_p95_ns": 2173
+        },
+        "walk": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 3679276,
+          "max_warm_p95_ns": 2174
+        }
+      }
+    },
+    {
+      "location": "local",
+      "revision": "990a2ce9a5e0c5d043e46d8be65adc9ba1877aba",
+      "receipt_sha256": "fbf595b5a8ef095605873d66b8f96bf6dd8b3f7856a0684c0b393871bb16fa0f",
+      "dhe_sha256": "7c69f2d2ebde2b435e6157fc200077aa66e9206c4828eaff56e86861012fdf99",
+      "manifest_sha256": "f20d09d298771380a88b02dbcfb3f0273ab330871611e0170198cd2d8d004678",
+      "deterministic_sha256": "56d596f41c6f1552e84a6673ace072a0ee87ae8064d266fb23f4177ad5d23d54",
+      "times": {
+        "sql": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 94030813,
+          "max_warm_p95_ns": 2263
+        },
+        "walk": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 2798536,
+          "max_warm_p95_ns": 2224
+        }
+      }
+    },
+    {
+      "location": "hosted",
+      "revision": "1f3144c6c9a05a587f852059d266fd43127d432b",
+      "receipt_sha256": "41e15bbb1bb15343fc37b73d0f83b25fd3e87d37c5bde5b6a23c349657b2c170",
+      "dhe_sha256": "55f5de2dc58417c236314c5a7e41b984ce66b56a80c82283f8592c19b2ac5cd5",
+      "manifest_sha256": "3219af3e72d4193410d1f9f93d22dd7758b08ff85d36dc674a00ab8510277afa",
+      "deterministic_sha256": "56d596f41c6f1552e84a6673ace072a0ee87ae8064d266fb23f4177ad5d23d54",
+      "times": {
+        "sql": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 114752135,
+          "max_warm_p95_ns": 4766
+        },
+        "walk": {
+          "builds": 10,
+          "lookups": 6400,
+          "max_build_ns": 3380674,
+          "max_warm_p95_ns": 4799
+        }
+      }
+    }
+  ]
+}

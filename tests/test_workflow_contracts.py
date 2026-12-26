@@ -250,7 +250,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
-                                             "abs-gcp-qld", "acma-rrl-docs"])
+                                             "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -288,6 +288,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
                                      if key != "ookla-2025q1") + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
+                      workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
         self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
@@ -390,6 +392,152 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_ergon_recovery_is_limited_to_the_reviewed_editions(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        catalogue = verify.ROOT / "conductor/verification/track-12-20261219/power/sources.json"
+        raw = catalogue.read_bytes()
+        self.assertEqual(reader.POWER_SHA, hashlib.sha256(raw).hexdigest())
+        sources = json.loads(raw)["sources"]
+        rows = reader.power()
+        self.assertEqual([(r.name, r.kind) for r in rows], [
+            ("copyright", "terms"), ("report", "support"), ("rin", "original")])
+        for row in rows:
+            self.assertEqual((row.url, row.size, row.digest),
+                             tuple(sources[row.name][k] for k in ("url", "bytes", "sha256")))
+            self.assertTrue(row.url.startswith("https://www.aer.gov.au/"))
+            command = reader.command(row, Path("unused"))
+            self.assertEqual(command[command.index("--max-redirs") + 1], "0")
+        with patch.object(reader, "POWER_SHA", "0" * 64), self.assertRaises(ValueError):
+            reader.power()
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader.subprocess, "run") as call,
+              self.assertRaises(ValueError)):
+            reader.main("aer-ergon-rin")
+        call.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "observe") as observe:
+            root = Path(temp)
+            for alias, group in [("aer-ergon-rin", g) for g in
+                                 ([], rows[1:], rows[::-1], rows + rows, reader.select("phidu"))] + [
+                                    ("phidu", rows), ("acma-rrl-docs", rows), ("unknown", rows)]:
+                with self.subTest(alias=alias), self.assertRaises(ValueError):
+                    reader.check(group, root / "proof.json", {"source": alias}, root)
+            observe.assert_not_called()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_ergon_distinguishes_literal_text_from_pronunciation_guides(self):
+        from tools import verify_archive_packet as reader
+        import zipfile
+
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        hidden = '<t>other</t><rPh sb="0" eb="5"><t> SAIFI </t></rPh>'
+        shown = '<r><t>SAI</t></r><r><t>DI</t></r><rPh sb="0" eb="5"><t>reading</t></rPh>'
+        sst = f'<sst {ns}><si>{hidden}</si><si>{shown}</si></sst>'
+        inline = f'<c t="inlineStr"><is>{shown}</is></c><c t="inlineStr"><is>{hidden}</is></c>'
+        refs = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.xlsx"
+
+            def count(cells, strings=None, extra=""):
+                with zipfile.ZipFile(path, "w") as book:
+                    if strings is not None:
+                        book.writestr("xl/sharedStrings.xml", strings)
+                    book.writestr("xl/worksheets/sheet1.xml",
+                                  f'<worksheet {ns}><sheetData><row>{cells}</row></sheetData>{extra}</worksheet>')
+                return reader.reliability_labels(path)
+
+            self.assertEqual(count(refs + inline, sst), {"SAIDI": 2, "SAIFI": 0})
+            self.assertEqual(count(inline), {"SAIDI": 1, "SAIFI": 0})
+            for args in ((refs,), (refs, sst, "<sheetData/>"), (inline.replace('<is>', '<is/><is>'),),
+                         (refs.replace("<v>0", "<v>1</v><v>0"), sst),
+                         ('<c t="inlineStr"><v>SAIDI</v></c>',),
+                         ('<c t="inlineStr"><is><t>SAI</t><t>DI</t></is></c>',),
+                         (refs, sst.replace('<r><t>SAI', '<r><t/><t>SAI')),
+                         (refs, sst.replace('<t>other', '<r><t>fake</t></r><t>other'))):
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    count(*args)
+
+    def test_ergon_only_counts_referenced_labels_in_an_exact_workbook(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+        import io
+        import zipfile
+
+        def book(shared, sheet):
+            body = io.BytesIO()
+            with zipfile.ZipFile(body, "w") as archive:
+                archive.writestr("xl/sharedStrings.xml", shared)
+                archive.writestr("xl/worksheets/sheet1.xml", sheet)
+            return body.getvalue()
+
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        shared = (f"<sst {ns}><si><r><t>SAI</t></r><r><t>DI</t></r></si>"
+                  "<si><t>SAIFI unused</t></si><si><t>xSAIDI NA-SAIFIx</t></si></sst>")
+        sheet = (f"<worksheet {ns}><sheetData><row r='1'>"
+                 "<c t='s'><v>0</v></c><c t='s'><v>2</v></c><c><v>127.414</v></c>"
+                 "<c t='inlineStr'><is><t>2024 saidi / Saifi</t></is></c>"
+                 "<c t='str'><f>F()</f><v>SAIFI</v></c>"
+                 "</row></sheetData></worksheet>")
+        good = book(shared, sheet)
+        bad = [b"bad zip", book(shared, "<bad"), book("<bad", sheet),
+               book(shared, sheet.replace("<v>2", "<v>-1")), book(shared, sheet.replace("<v>2", "<v>3"))]
+        with tempfile.TemporaryDirectory() as folder:
+            sample = Path(folder) / "book.xlsx"
+            sample.write_bytes(book(shared, f"<worksheet {ns}><sheetData/></worksheet>"))
+            self.assertEqual(reader.reliability_labels(sample), {"SAIDI": 0, "SAIFI": 0})
+            for malformed in (book(shared, f"<worksheet {ns}/>"),
+                              book("<wrong/>", sheet), book(shared, "<worksheet><sheetData/></worksheet>")):
+                sample.write_bytes(malformed)
+                with self.assertRaises(ValueError):
+                    reader.reliability_labels(sample)
+        with zipfile.ZipFile(io.BytesIO(good)) as zf:
+            with (patch.object(reader.zipfile, "ZipFile", return_value=zf),
+                  patch.object(zf, "namelist", return_value=zf.namelist() + ["xl/sharedStrings.xml"]),
+                  self.assertRaises(ValueError)):
+                reader.reliability_labels(Path("unused"))
+        rows = reader.power()
+
+        def copy(row, body):
+            return reader.Asset(row.name, row.kind, row.url, len(body), hashlib.sha256(body).hexdigest())
+
+        data = {"copyright": b"terms", "report": b"landing page", "rin": good}
+        entries = [copy(row, data[row.name]) for row in rows]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "result.json"
+            for changed in (None, "report", "copyright", "rin", *bad):
+                payloads = dict(data)
+                chosen = entries
+                if isinstance(changed, str):
+                    payloads[changed] += b"changed"
+                elif changed is not None:
+                    payloads["rin"] = changed
+                    chosen = entries[:2] + [copy(rows[2], changed)]
+
+                def fake(row, target):
+                    target.write_bytes(payloads[row.name])
+                    return subprocess.CompletedProcess([], 0, b"200")
+
+                with (self.subTest(changed=str(changed)[:14]), patch.object(reader, "power", return_value=chosen),
+                      patch.object(reader, "reliability_labels", wraps=reader.reliability_labels) as count_labels,
+                      patch.object(reader, "fetch", side_effect=fake)):
+                    code = reader.check(chosen, path, {"source": "aer-ergon-rin"}, root)
+                    self.assertEqual(count_labels.call_count, int(not isinstance(changed, str)))
+                    receipt = json.loads(path.read_bytes())
+                    self.assertEqual(code, int(changed is not None))
+                    self.assertFalse(receipt["analytical_admission"] or receipt["publication_authorised"])
+                    self.assertFalse(receipt["reliability_estimates_admitted"])
+                    self.assertEqual(receipt["observations"][2]["exact"], changed != "rin")
+                    if changed is None:
+                        self.assertEqual(receipt["label_cells"], {"SAIDI": 2, "SAIFI": 1})
+                        self.assertEqual(receipt["status"], "matched_label_screen_only")
+                    else:
+                        self.assertIsNone(receipt["label_cells"])
+                        self.assertNotEqual(receipt["status"], "matched_label_screen_only")
+                    self.assertNotIn("127.414", path.read_text())
+                    self.assertNotIn("2024 saidi", path.read_text())
+                    self.assertEqual(list(root.iterdir()), [path])
 
     def test_track00_inputs_only_include_qualified_pack_and_non_client_documents(self):
         from tools import verify_archive_packet as reader
@@ -775,9 +923,14 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("tests/test_temporal_graph.py", projection["run"])
         self.assertIn("--offline --dhe target/debug/dhe", projection["run"])
         self.assertIn("track21-silver-evidence/graph-synthetic.json", projection["run"])
+        self.assertIn("tests/verify_track26_lookup.py --offline --dhe target/debug/dhe", projection["run"])
+        self.assertIn("track21-silver-evidence/lookup-synthetic.json", projection["run"])
         self.assertNotIn("if", projection)
         for path in ("tools/temporal_graph.py", "fixtures/temporal-graph/**",
                      "tools/temporal_routes.py", "tools/temporal_routes.sql",
+                     "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
+                     "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/**",
+                     "conductor/verification/track-26-20261226/pr2-route-decision.json",
                      "conductor/verification/track-26-20261226/pr1-projection-decision.json",
                      "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
                      "tools/qualify_native_suite.py", "tools/verify.py",
