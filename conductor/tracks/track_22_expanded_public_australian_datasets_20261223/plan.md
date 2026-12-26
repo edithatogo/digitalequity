@@ -73,3 +73,6 @@ Status: **in_progress** (public-data-first, Australia-only).
     twice. Four distinct leads survived. All exact quarter links
     remain missing. Both jobs failed without requesting a data file.
     Keep the independent edition and period checks open.
+  - [~] Observe [file identities](../../../docs/archive-packet-checks.md#four-candidate-file-editions)
+    behind the four reviewed alternative links. Require the exact catalogue, terms and dictionary again.
+    Keep reproduction, rights, period and calibration decisions separate.
