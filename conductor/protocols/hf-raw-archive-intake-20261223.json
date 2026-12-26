@@ -1,0 +1,207 @@
+{
+  "schema_version": "1.0.0",
+  "kind": "bounded_raw_source_archive_handoff",
+  "status": "pending_transfer_not_archive_receipt",
+  "source_git_revision": "9dc2911c5607d1aaebdd926efc8d021204343ccc",
+  "owner": "Existing versioned source-intake incumbent and Track 15 receiving integrator; no additional worker or shared-file ownership.",
+  "scope": "Dataset preservation only. This is an eight-object initial packet, not a new canonical source registry, release authorisation, scientific admission, or claim of complete dataset archival.",
+  "source_register": {
+    "url": "https://github.com/edithatogo/digitalequity/blob/9dc2911c5607d1aaebdd926efc8d021204343ccc/conductor/sources.json",
+    "entry_count": 150,
+    "remaining_entries": "Reconcile through existing owner; distinguish references, missing assets, rights-held records, original bytes and derived artifacts."
+  },
+  "existing_publisher": {
+    "implementation": "https://github.com/edithatogo/open_social_data/blob/main/scripts/publish_hf_archive.py",
+    "observed_example": "https://github.com/edithatogo/open_social_data/blob/main/.github/workflows/archive-public-dataset.yml",
+    "note": "Existing implementation pattern only; its NZ workflow is destination-bound and is not authorised or configured to transfer this packet. Use the incumbent-approved GitHub-to-Hub route with its existing permission and review. No new workflow, secret, credential, or route is created by this packet."
+  },
+  "acceptance": [
+    "Do not write data until source-specific rights, exact bytes, destination and receiving owner have been verified.",
+    "Retain separate licences and source attribution; do not overwrite historical releases or silently revise their manifests.",
+    "For each uploaded object, record immutable Hub revision, exact path, expected and observed size and SHA-256, and independent readback result.",
+    "Record inaccessible, rights-restricted, and mismatched editions as holds; do not substitute metadata, inferred bytes or a later edition.",
+    "Keep analytical admission, scientific holds and publication gates unchanged."
+  ],
+  "assets": [
+    {
+      "source_id": "AUDIT_NONALIGNMENT_CSV",
+      "original_filename": "national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+      "source_url": "https://www.infrastructure.gov.au/sites/default/files/documents/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv",
+      "bytes": 2573417,
+      "sha256": "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c",
+      "attribution": "© Commonwealth of Australia",
+      "rights_evidence": "https://huggingface.co/datasets/edithatogo/digitalequity-mobile-audit/blob/00990459dce7341eaf716e2245a7b7996e1b6147/rights.json",
+      "archive_disposition": "conditional_exact_edition_mirror_approved",
+      "destination": {
+        "repo": "edithatogo/digitalequity-mobile-audit",
+        "observed_revision": "00990459dce7341eaf716e2245a7b7996e1b6147",
+        "proposed_path": "bronze/AUDIT_NONALIGNMENT_CSV/783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c/national_audit_of_mobile_coverage_non-alignment_data_september_2026.csv"
+      },
+      "requires": [
+        "independently recover exact bytes using approved acquisition",
+        "verify length and SHA-256",
+        "maintain edition-specific attribution and separate rights notice",
+        "verify immutable Hub readback"
+      ],
+      "analytical_admission": false
+    },
+    {
+      "source_id": "ABS_ASGS2021_MB",
+      "original_filename": "abs_mb_2021_gda2020.zip",
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/MB_2021_AUST_SHP_GDA2020.zip",
+      "bytes": 228000896,
+      "sha256": "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895",
+      "license": "CC-BY-4.0",
+      "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "identity_evidence": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/blob/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/manifest.json",
+      "archive_disposition": "raw_rights_and_exact_byte_review_required",
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_ASGS2021_MB/d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895/abs_mb_2021_gda2020.zip"
+      },
+      "requires": [
+        "confirm raw-file redistribution including embedded terms and exceptions",
+        "verify exact bytes",
+        "confirm dataset card and distinct raw archive manifest with incumbent",
+        "verify immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    },
+    {
+      "source_id": "ABS_ASGS2021_SA1",
+      "original_filename": "abs_sa1_2021_gda2020.zip",
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA1_2021_AUST_SHP_GDA2020.zip",
+      "bytes": 100630598,
+      "sha256": "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18",
+      "license": "CC-BY-4.0",
+      "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "identity_evidence": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/blob/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/manifest.json",
+      "archive_disposition": "raw_rights_and_exact_byte_review_required",
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_ASGS2021_SA1/177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18/abs_sa1_2021_gda2020.zip"
+      },
+      "requires": [
+        "confirm raw-file redistribution including embedded terms and exceptions",
+        "verify exact bytes",
+        "confirm dataset card and distinct raw archive manifest with incumbent",
+        "verify immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    },
+    {
+      "source_id": "ABS_ASGS2021_SA2",
+      "original_filename": "abs_sa2_2021_gda2020.zip",
+      "source_url": "https://www.abs.gov.au/statistics/standards/australian-statistical-geography-standard-asgs/edition-3-july-2021-june-2026/access-and-downloads/digital-boundary-files/SA2_2021_AUST_SHP_GDA2020.zip",
+      "bytes": 50678443,
+      "sha256": "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148",
+      "license": "CC-BY-4.0",
+      "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "identity_evidence": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/blob/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/manifest.json",
+      "archive_disposition": "raw_rights_and_exact_byte_review_required",
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_ASGS2021_SA2/c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148/abs_sa2_2021_gda2020.zip"
+      },
+      "requires": [
+        "confirm raw-file redistribution including embedded terms and exceptions",
+        "verify exact bytes",
+        "confirm dataset card and distinct raw archive manifest with incumbent",
+        "verify immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    },
+    {
+      "source_id": "ABS_MB_COUNTS2021",
+      "original_filename": "abs_mb_counts_2021.xlsx",
+      "source_url": "https://www.abs.gov.au/census/guide-census-data/mesh-block-counts/2021/Mesh%20Block%20Counts%2C%202021.xlsx",
+      "bytes": 15147466,
+      "sha256": "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3",
+      "license": "CC-BY-4.0",
+      "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "terms_sha256": "4171bcfa2233ea557d43b207a4cf43a6a09cf1e7f71b059e74ebbcfd59b68f2c",
+      "identity_evidence": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/blob/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/manifest.json",
+      "archive_disposition": "raw_rights_and_exact_byte_review_required",
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_MB_COUNTS2021/1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3/abs_mb_counts_2021.xlsx"
+      },
+      "requires": [
+        "confirm raw-file redistribution including embedded terms and exceptions",
+        "verify exact bytes",
+        "confirm dataset card and distinct raw archive manifest with incumbent",
+        "verify immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    },
+    {
+      "source_id": "ABS_SEIFA_SA3_2021",
+      "original_filename": "sa3-population-distribution.xlsx",
+      "source_url": "https://www.abs.gov.au/statistics/people/people-and-communities/socio-economic-indexes-areas-seifa-australia/2021/Statistical%20Area%20Level%203%2C%20Population%20Distributions%2C%20SEIFA%202021.xlsx",
+      "bytes": 399498,
+      "sha256": "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6",
+      "license": "CC-BY-4.0",
+      "terms_url": "https://www.abs.gov.au/website-privacy-copyright-and-disclaimer",
+      "terms_sha256": "c48f2d7923489275efefa7ce6768c6847c93ee79d6516f8af1f0ef785327e575",
+      "identity_evidence": "https://huggingface.co/datasets/edithatogo/digitalequity-public-data/blob/0e3afd440712aeb7a9f2091f8e4ed07abf3caceb/manifest.json",
+      "archive_disposition": "raw_rights_and_exact_byte_review_required",
+      "destination": {
+        "repo": "edithatogo/digitalequity-public-data",
+        "observed_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+        "proposed_path": "bronze/ABS_SEIFA_SA3_2021/c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6/sa3-population-distribution.xlsx"
+      },
+      "requires": [
+        "confirm raw-file redistribution including embedded terms and exceptions",
+        "verify exact bytes",
+        "confirm dataset card and distinct raw archive manifest with incumbent",
+        "verify immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    },
+    {
+      "source_id": "AIHW_MBS_LOCAL",
+      "original_filename": "aihw-phc-019-csv-file-2324-2425.zip",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "bytes": 7089403,
+      "sha256": "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea",
+      "license": "CC-BY-4.0 with AIHW exclusions",
+      "terms_url": "https://www.aihw.gov.au/copyright",
+      "terms_sha256": "6cadeefe794edd9d7a830cce4c30fc11983f967c8f411f4d1379283d591d12e4",
+      "identity_evidence": "https://github.com/edithatogo/digitalequity/blob/9dc2911c5607d1aaebdd926efc8d021204343ccc/conductor/verification/continuation-20261218/health/national-execution.json",
+      "archive_disposition": "raw_rights_destination_and_exact_byte_review_required",
+      "destination": null,
+      "requires": [
+        "confirm archive/redistribution permission for exact ZIP and exclusions",
+        "confirm existing appropriate Hub destination and scope with incumbent",
+        "verify exact bytes and immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    },
+    {
+      "source_id": "SRC-G06-AIHW-PPH",
+      "original_filename": "AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "bytes": 6906798,
+      "sha256": "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332",
+      "license": "CC-BY-4.0 with AIHW exclusions",
+      "terms_url": "https://www.aihw.gov.au/copyright",
+      "terms_sha256": "24a3ec6d0edd503b2528e7b10e4f69b87fef5604cb53bd8da94bb367ee92e3d5",
+      "identity_evidence": "https://github.com/edithatogo/digitalequity/blob/9dc2911c5607d1aaebdd926efc8d021204343ccc/conductor/verification/continuation-20261218/health/national-execution.json",
+      "archive_disposition": "raw_rights_destination_and_exact_byte_review_required",
+      "destination": null,
+      "requires": [
+        "confirm archive/redistribution permission for exact ZIP and exclusions",
+        "confirm existing appropriate Hub destination and scope with incumbent",
+        "verify exact bytes and immutable Hub readback"
+      ],
+      "analytical_admission": "unchanged"
+    }
+  ]
+}

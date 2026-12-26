@@ -1,5 +1,6 @@
 """Check maintenance from the independent contracts workflow, even if it cannot start."""
 
+import hashlib
 import json
 from pathlib import Path
 import shlex
@@ -80,6 +81,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "native-qualification": {"native-binary", "native-build-verification",
                                      "native-${{ matrix.profile }}", "boundary-${{ matrix.runner }}"},
             "study01-support-replay": {"study01-support-evidence"},
+            "publish-hf": {"hf-source-preflight"},
             "standards-events": {"maintenance-event-label", "maintenance-event-observe-startup",
                                  "maintenance-event-startup"},
         }
@@ -132,6 +134,55 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(upload["with"]["path"],
                          "${{ runner.temp }}/study01-support-evidence/")
 
+    def test_hf_intake_keeps_real_recovery_read_only_and_distinct_from_pr_checks(self):
+        path = verify.ROOT / ".github/workflows/publish-hf.yml"
+        workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(workflow["permissions"], {"contents": "read"})
+        self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
+        choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
+        self.assertEqual(choice["options"], ["abs-seifa", "mobile-september"])
+        self.assertEqual(choice["type"], "choice")
+        self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
+        job = workflow["jobs"]["source-preflight"]
+        self.assertNotIn("permissions", job)
+        for guard in ("github.repository == 'edithatogo/digitalequity'",
+                      "github.repository_id == '1497110892'",
+                      "github.event.pull_request.head.repo.full_name == github.repository",
+                      "github.ref == 'refs/heads/main'"):
+            self.assertIn(guard, job["if"])
+        self.assertNotIn("secrets.", str(workflow))
+        self.assertNotIn("id-token", str(workflow))
+        steps = job["steps"]
+        self.assertEqual(steps[0]["with"]["persist-credentials"], "false")
+        self.assertFalse(any("continue-on-error" in step for step in steps))
+        packet, = [step for step in steps if "sha256sum --check --strict" in step.get("run", "")]
+        self.assertNotIn("if", packet)
+        for filename in ("hf-raw-archive-intake-20261223.json",
+                         "hf-raw-archive-intake-tranche2-20261223.json",
+                         "continuation-20261218-source-lock.json"):
+            relative = f"conductor/protocols/{filename}"
+            digest = hashlib.sha256((verify.ROOT / relative).read_bytes()).hexdigest()
+            self.assertIn(relative, workflow["on"]["pull_request"]["paths"])
+            self.assertIn(f"{digest}  {relative}", packet["run"])
+        self.assertIn("offline_packet_verified_live_recovery_not_run", packet["run"])
+        recovery = [s for s in steps if "curl " in s.get("run", "")]
+        self.assertEqual(len(recovery), 2)
+        self.assertEqual({s["if"] for s in recovery}, {
+            "github.event_name == 'workflow_dispatch' && inputs.source == '" + value + "'"
+            for value in choice["options"]
+        })
+        for step in recovery:
+            run = step["run"]
+            for boundary in ("--proto '=https'", "--proto-redir '=https'", "--retry 2",
+                             "--max-filesize", "source_identity_mismatch", "trap ", "exit 1"):
+                self.assertIn(boundary, run)
+        abs_run, = [s["run"] for s in recovery if "abs-seifa" in s["if"]]
+        self.assertRegex(abs_run, r"""exact_source_recovered_terms_edition_changed_review_required"'\s+exit 1""")
+        self.assertIn("tools/source_readiness.py --offline", abs_run)
+        upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+        self.assertEqual(upload["if"], "always()")
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/hf-source-preflight/")
+
     def test_every_workflow_has_unique_mapping_keys(self):
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
             with self.subTest(workflow=path.name):
@@ -149,6 +200,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "operational-acceptance": {"observe"},
             "native-qualification": {"build", "linux", "platform-boundary"},
             "study01-support-replay": {"support-replay"},
+            "publish-hf": {"source-preflight"},
         }
         observed = {}
         for path in (verify.ROOT / ".github/workflows").glob("*.y*ml"):
