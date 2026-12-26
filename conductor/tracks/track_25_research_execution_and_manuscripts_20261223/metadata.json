@@ -2,9 +2,9 @@
   "track_id": "track_25_research_execution_and_manuscripts_20261223",
   "display_id": "TRACK-25",
   "type": "feature",
-  "status": "new",
+  "status": "in_progress",
   "created_at": "2026-12-23",
-  "updated_at": "2026-12-23",
+  "updated_at": "2026-12-26",
   "description": "Convert independently qualified bounded outputs into reproducible study protocols, analytical snapshots and manuscripts; prioritise source gaps by decision value; preserve empirical and disclosure holds.",
   "repositories": [
     "."
@@ -32,7 +32,7 @@
     "Produce tables, figures, draft manuscript, reproducibility appendix, source/rights and CARE checklist; independent scientific and disclosure review, no submission or publication.",
     "Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite."
   ],
-  "active_slices": [],
+  "active_slices": ["TRACK-25-PR-1"],
   "completed_slices": [],
   "blocked_slices": [],
   "remaining_work": []
