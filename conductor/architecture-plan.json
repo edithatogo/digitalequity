@@ -3324,7 +3324,7 @@
       "id": "TRACK-26-PR-2",
       "track_id": "TRACK-26",
       "title": "Bounded graph research demonstration",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-26-PR-1"
       ],
@@ -3337,14 +3337,14 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr2-route-decision.json",
       "acceptance_note": "One research task against SQL baseline; accepted real or explicitly synthetic evidence, no duplicate Track 23 estimator."
     },
     {
       "id": "TRACK-26-PR-3",
       "track_id": "TRACK-26",
       "title": "Conditional hybrid retrieval benchmark and decision",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-26-PR-2"
       ],

@@ -21,14 +21,22 @@ Prerequisites: `TRACK-26-PR-1`.
 Follow the [route comparison](../../../docs/temporal-routes.md) on the
 same two accepted tables. The two-clock example checks directed paths
 and shared power dependencies. Percolation and decision analysis stay
-with Track 23.
+with Track 23. The [receiving record](../../verification/track-26-20261226/pr2-route-decision.json)
+retains the two earlier failures on #173. All required checks on #174
+succeeded. The evidence job finished after the merge.
 
-- [~] Use accepted study-specific real source receipts where available or explicitly synthetic scenarios. Compare one multi-hop/redundancy task against relational baseline; hand off to TRACK-23-PR-3 without duplicating estimators; record coverage and scientific limits.
-- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Use accepted study-specific real source receipts where available or explicitly synthetic scenarios. Compare one multi-hop/redundancy task against relational baseline; hand off to TRACK-23-PR-3 without duplicating estimators; record coverage and scientific limits.
+- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
 
 ## Slice 3 — `TRACK-26-PR-3`: Conditional hybrid retrieval benchmark and decision
 
 Prerequisites: `TRACK-26-PR-2`.
 
-- [ ] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
+The [protocol](retrieval/protocol.md) defines the controlled questions,
+independent adjudication and decision rule. The [three reviewers](retrieval/adjudication.json)
+agreed on the [frozen answers](retrieval/answers.txt) before retrieval
+implementation. Retain all 26 valid questions, six refusals and 121
+question and edge pairs. Review results separately.
+
+- [~] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
