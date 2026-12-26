@@ -305,6 +305,57 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_december_readback_distinguishes_protection_and_two_original_schedules(self):
+        from tools import operational_acceptance as OPS
+
+        ROOT = BASE.parent
+        POLICY = json.loads((ROOT / OPS.POLICY).read_bytes())
+        directory = ROOT / "conductor/verification/operational-readback-20261226"
+        data = (directory / "receipt.json").read_bytes()
+        self.assertEqual(OPS.sha256(data), "a9cc9d82010398bd222dc434aabb380d18e5f9b5d476cb967e26556e2d56e685")
+        result = json.loads(data)
+        self.assertEqual(result["policy_sha256"], OPS.sha256((ROOT / OPS.POLICY).read_bytes()))
+        self.assertEqual(result["collection_status"], "completed")
+        self.assertEqual(result["acceptance_status"], "hold")
+        self.assertEqual(result["required_checks"]["reasons"], ["bypass_actors_present"])
+        self.assertEqual(result["actor_counts"], {"pull_request": 1})
+        self.assertEqual(result["required_checks"]["ruleset_id"], 30015852)
+        self.assertTrue(result["rules_effective"] and result["strict"] and result["thread_resolution"])
+        expected, = [r for r in POLICY["ruleset"]["rules"] if r["type"] == "required_status_checks"]
+        self.assertEqual(result["contexts"], sorted(c["context"] for c in
+                         expected["parameters"]["required_status_checks"]))
+        self.assertEqual(result["provider_app"], 15368)
+        self.assertFalse(result["publication_authorised"] or result["scientific_admission_granted"])
+
+        natural = result["scheduled_workflows"]
+        first, second = natural
+        for run, target in zip(natural, POLICY["scheduled_workflows"], strict=True):
+            self.assertEqual(run["status"], "hold")
+            self.assertTrue(run["natural_event_observed"])
+            self.assertIn("scheduled_workflow_differs_from_reviewed_source", run["reasons"])
+            self.assertEqual(run["workflow_id"], target["id"])
+            self.assertEqual(run["cron"], target["cron"])
+            self.assertEqual(run["run"]["event"], "schedule")
+            self.assertEqual(run["run"]["run_attempt"], 1)
+            self.assertNotEqual(run["workflow_sha256"], run["current_workflow_sha256"])
+        self.assertEqual(first["run"]["conclusion"], "success")
+        self.assertEqual(second["run"]["conclusion"], "failure")
+        self.assertEqual([run["run"]["id"] for run in natural], [50689537702, 50690804293])
+        self.assertEqual({j["name"] for j in second["jobs"] if j["conclusion"] == "failure"},
+                         {"privacy", "evidence"})
+
+        repair = result["manual_repair"]
+        self.assertEqual(repair["run"]["id"], 50934365925)
+        self.assertEqual(repair["run"]["event"], "workflow_dispatch")
+        self.assertEqual(repair["run"]["conclusion"], "success")
+        self.assertTrue(repair["profile_passed"])
+        self.assertEqual(repair["profile_sha256"], "c1e27832717c67ae6d3cea33c3773c732933d055259a71de4a0e5dd223af3ffb")
+        self.assertEqual(repair["archive_sha256"], "b7d4d8a4cfe3b1572aedd97374553ff2d71c21c51e7da04ddf831ae522d51116")
+        self.assertEqual(repair["job_counts"], {"success": 16, "skipped": 3})
+        self.assertFalse(repair["qualifies_schedule"])
+        self.assertFalse(result["controller_accepted"])
+        self.assertFalse(result["settings_changed"])
+
     def test_native_reception_is_bound_to_two_distinct_synthetic_builds(self):
         plan = json.loads((BASE / "architecture-plan.json").read_bytes())
         slices = {s["id"]: s for s in plan["pull_request_slices"]}
