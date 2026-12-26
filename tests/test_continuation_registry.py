@@ -1424,6 +1424,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
+            "tests/test_study02_joint_barriers.py", "tools/study02_joint_barriers.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
@@ -1442,6 +1443,7 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/protocols/track07-adii-2024-lock.json",
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
             "tools/verify_ookla_quarter.py",
+            "tests/test_track17_dapane_pr2a.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
@@ -1454,6 +1456,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/bounds.schema.json",
             "tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py", "tests/interop/moderndid.lock",
             "tests/verify_track20_mars.py", "tests/interop/mars.schema.json", "tests/interop/mars_worker.py",
+            "tests/interop/mars-fit.schema.json",
             "tests/test_track17_quasi_experimental.py", "frontier/quasi_experimental_frontier.py",
             "tools/study01_health.py",
             "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
@@ -2494,10 +2497,11 @@ class PublicReceiptTests(unittest.TestCase):
             "a39dbbff9c52421b44a4817ecf0fcba4257f0cd7a9a2f0d14141259dd9090378",
             revision=RECEIVING_BASELINE)
         current_driver = (BASE.parent / "tools/verify.py").read_bytes()
-        # Exactly five additional offline suites and one CLI check. Check the previous driver
+        # Keep the exact additional offline suites and one CLI check. Check the previous driver
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
+                     b'    "test_study02_joint_barriers.py",\n'
                      b'    "test_python_wheels.py",\n'
                      b'    "test_temporal_graph.py",\n')
         self.assertEqual(current_driver.count(extension), 1)

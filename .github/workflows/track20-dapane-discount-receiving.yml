@@ -7,6 +7,8 @@ on:
       - 'tests/interop/record_parity.sh'
       - 'tests/verify_track20_dapane_discount_interop.py'
       - 'frontier/dapane_adapter.py'
+      - 'frontier/track11_pr2a_audit.py'
+      - 'tests/test_track17_dapane_pr2a.py'
       - 'frontier/voiage_decision_analytics.py'
       - 'frontier/epistemic_figures.py'
       - 'tests/test_track18_epistemic_figures.py'
@@ -37,6 +39,7 @@ on:
       - 'tests/interop/moderndid.lock'
       - 'tests/verify_track20_mars.py'
       - 'tests/interop/mars.schema.json'
+      - 'tests/interop/mars-fit.schema.json'
       - 'tests/interop/mars_worker.py'
       - 'tests/test_track17_quasi_experimental.py'
       - 'tests/verify_track17_pymars_interop.py'
@@ -83,9 +86,19 @@ jobs:
           test "$(git rev-parse HEAD)" = '1be40cbb801e3ce589ea06f138e09b5736688f0b'
           rustup toolchain install 1.100.1 --profile minimal
           cargo +1.100.1 build --locked -p dapane-cli
-      - name: Compare exact discount outputs and rejection semantics
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          ref: 6a6a79557f8afec96f767b72a4449ddbe2ab8a2e
+          path: .reference-dapane
+          persist-credentials: false
+          submodules: false
+      - name: Compare the native ledger, valuation, discounts and refusal cases
         run: |
           set -euo pipefail
+          export DHE_DAPANE_ROOT="$PWD/.provider-dapane"
+          export DHE_DAPANE_REFERENCE="$PWD/.reference-dapane"
+          export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+          python -I -B tests/test_track17_dapane_pr2a.py
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-dapane-discount.json" file \
             python -I -B tests/verify_track20_dapane_discount_interop.py \
             --provider-root .provider-dapane
