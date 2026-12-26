@@ -10,7 +10,7 @@
   "current_source_sha256": {
     ".github/opengrep-reviewed-findings.json": "3736c70da046d6f53755db8ea925b47ee4b747d5c2351bcb52d6ec1bbca96ea5",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
-    ".github/workflows/track20-dapane-discount-receiving.yml": "1882f57efc006fa33e374c64087fe10394ef9dac9e35dcf1f51e7ccef5d1de40",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "069decab123188d9809c58220bf8588f67d34ac27d89a0f3d836c6e8341fcd6f",
     ".github/workflows/track21-silver-qualification.yml": "e35b39cf666eb60c2d474694138a2de867eb8370508d5e0ba186d1a9de3a957d",
     "frontier/dapane_adapter.py": "eb6677c1dfb941b3c6e8830b7e4449f2f635b02d39cadc846ca427170f872912",
     "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994",
@@ -33,7 +33,7 @@
     "tests/test_prepare_medallion_registration.py": "e670e2338ac9f0e165fd867360475570e4be729697b01dac817f47dc206ac399",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",
-    "tests/test_workflow_contracts.py": "2c9473f1b03107d158ecd8365716ed7800b8c3d430e5fd07d0b7a608e2b3a933",
+    "tests/test_workflow_contracts.py": "79cf48815c003e4746213c9724a5982057bfcd480f8e96360ed879e014a33b05",
     "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
     "tests/verify_track20_voiage_evppi_interop.py": "f189d0f2c19b2b4f22dc729f82cbdfdce11fe2655c49b78c2fb8736fbbde740d",
     "tests/verify_track21_adii_tabular.py": "dc70aa7e68815daa60a014487b3aaf7997b2f1a56cb0974085cd7bd89e065d2a",

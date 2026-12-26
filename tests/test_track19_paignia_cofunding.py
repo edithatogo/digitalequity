@@ -16,9 +16,51 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from frontier import paignia_credal_cofunding as pg
+from frontier import paignia_provider as provider
 
 
 class Track19PaigniaCofundingTests(unittest.TestCase):
+    def test_native_credal_bounds_and_uncertified_decisions_refused(self):
+        cfg = pg.default_australian_games()["commonwealth_state_cost_shifting"]
+        box = [[[0, 1], [1, 1]], [[0, 1], [1, 1]]]
+        values = [[[1, 1], [8, 1]], [[3, 2], [8, 1]]]
+        data = dict(grid=1, total=1, retained=1, shares=box, payoffs=values, gain=[5, 2])
+        self.assertEqual(provider._enclosure(data, cfg, 1)["retained_cells"], 1)
+        for change in (dict(grid=True), dict(total=2), dict(retained=0), dict(gain=[True, 1]),
+                       dict(gain=[1, 0]), dict(gain=[-1, 5]), dict(payoffs=[]), dict(payoffs=box),
+                       dict(gain=[0, 1]), dict(payoffs=[[[2, 1], [8, 1]], values[1]]),
+                       dict(shares=[[[0, 1], [1, 2]], box[1]])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                provider._enclosure({**data, **change}, cfg, 1)
+        cert = dict(weights=[1, 0, 0, 0], objective=[13.25, 13.25], gains=[0, 0],
+                    gap=0, mass_error=0, stationarity=0, negative=0, dual_nonnegative=True)
+        game = cfg["representative_ce_game"]
+        self.assertEqual(provider._equilibrium(cert, game)["objective_value"], 13.25)
+        for change in (dict(gap=1e-7), dict(gains=[1, 0]), dict(dual_nonnegative=1),
+                       dict(weights=[True, 0, 0, 0]), dict(weights=[0.9, 0, 0, 0]),
+                       dict(weights=[0, 0, 0, 1], objective=[4.75, 4.75]),
+                       dict(objective=[13.2500000000005]*2),
+                       dict(weights=[1, 0, 0, 1e-15], objective=[13.25, 13.25000000000001]),
+                       dict(weights=[1-1e-15, 1e-15, 0, 0], mass_error=1e-15,
+                            objective=[13.24999999999998, 13.25]),
+                       dict(weights=[0, 0, 1, 0], objective=[8.625, 8.625]),
+                       dict(objective=[13.26, 13.26]), dict(stationarity=float("nan")),
+                       dict(weights=[1.1, 0, 0, -0.1])):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                provider._equilibrium({**cert, **change}, game)
+
+    def test_native_requires_both_pinned_roots_and_valid_grid(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with mock.patch.object(pg, "enclose_credal_nash_2x2", side_effect=AssertionError("fallback")):
+                for opts in ({"paignia_root": root}, {"uogto_root": root},
+                             {"paignia_root": root, "uogto_root": root}):
+                    with self.subTest(opts=opts), self.assertRaises(ValueError):
+                        pg.run_cofunding_pipeline(**opts)
+                for grid in (0, True, 129):
+                    with self.assertRaisesRegex(ValueError, "grid_divisions"):
+                        pg.run_cofunding_pipeline(grid_divisions=grid, paignia_root=root, uogto_root=root)
+
     def test_credal_nash_exact_oracles_and_refusals(self) -> None:
         # Matching Pennies unique Nash is (0.5, 0.5) with payoff (0, 0).
         mp = pg.enclose_credal_nash_2x2(

@@ -36,6 +36,7 @@ import hashlib
 import itertools
 import json
 import math
+import subprocess
 import sys
 from fractions import Fraction
 from pathlib import Path
@@ -699,6 +700,8 @@ def run_cofunding_pipeline(
     epistemic_class: str = "modelled_scenario",
     strata: list[dict[str, Any]] | None = None,
     care_governance_receipt: dict[str, Any] | None = None,
+    paignia_root: Path | None = None,
+    uogto_root: Path | None = None,
 ) -> dict[str, Any]:
     require(
         country_code == COUNTRY_CODE,
@@ -717,25 +720,34 @@ def run_cofunding_pipeline(
         strata, care_governance_receipt=care_governance_receipt
     )
     presets = default_australian_games()
+    native = None
+    if paignia_root is not None or uogto_root is not None:
+        if not __package__:
+            sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from frontier.paignia_provider import CORE_SHA256, native_games
+        native = native_games(paignia_root, uogto_root, presets, grid_divisions)
     games_out: dict[str, dict[str, Any]] = {}
     for gid in sorted(presets):
         cfg = presets[gid]
-        credal = enclose_credal_nash_2x2(
-            cfg["hull_vertices"], grid_divisions=grid_divisions
-        )
-        ce = solve_correlated_equilibrium_2x2(
-            cfg["representative_ce_game"]["row_payoffs"],
-            cfg["representative_ce_game"]["column_payoffs"],
-            objective="social_welfare",
-        )
-        uogto_doc = build_uogto_game_annotation(
-            game_id=gid,
-            title=cfg["title"],
-            row_player=cfg["row_player"],
-            row_actions=cfg["row_actions"],
-            col_player=cfg["col_player"],
-            col_actions=cfg["col_actions"],
-        )
+        if native is not None:
+            credal, ce, uogto_doc = native[gid]
+        else:
+            credal = enclose_credal_nash_2x2(
+                cfg["hull_vertices"], grid_divisions=grid_divisions
+            )
+            ce = solve_correlated_equilibrium_2x2(
+                cfg["representative_ce_game"]["row_payoffs"],
+                cfg["representative_ce_game"]["column_payoffs"],
+                objective="social_welfare",
+            )
+            uogto_doc = build_uogto_game_annotation(
+                game_id=gid,
+                title=cfg["title"],
+                row_player=cfg["row_player"],
+                row_actions=cfg["row_actions"],
+                col_player=cfg["col_player"],
+                col_actions=cfg["col_actions"],
+            )
         games_out[gid] = {
             "game_id": gid,
             "title": cfg["title"],
@@ -779,6 +791,12 @@ def run_cofunding_pipeline(
         "games": games_out,
         **_base_holds(),
     }
+    if native is not None:
+        payload["provider_execution"] = {
+            "mode": "paignia_solve_and_io", "uogto_core_sha256": CORE_SHA256,
+            "annotation_schema": "paignia_export_v1", "normal_form_class_declared_in_core": False,
+            "ontology_entailment_claimed": False,
+        }
     manifest_bytes = json.dumps(
         {"grid_divisions": grid_divisions, "games": games_out},
         sort_keys=True,
@@ -794,6 +812,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--paignia-requests", type=Path, default=None)
     parser.add_argument("--grid-divisions", type=int, default=32)
+    parser.add_argument("--paignia-root", type=Path)
+    parser.add_argument("--uogto-root", type=Path)
     args = parser.parse_args(argv)
 
     try:
@@ -809,7 +829,8 @@ def main(argv: list[str] | None = None) -> int:
             "output paths must be distinct resolved destinations",
         )
 
-        bundle = run_cofunding_pipeline(grid_divisions=args.grid_divisions)
+        bundle = run_cofunding_pipeline(grid_divisions=args.grid_divisions,
+                                        paignia_root=args.paignia_root, uogto_root=args.uogto_root)
         out_bytes = (
             json.dumps(bundle, indent=2, sort_keys=True, allow_nan=False) + "\n"
         ).encode("utf-8")
@@ -846,7 +867,7 @@ def main(argv: list[str] | None = None) -> int:
                 }
             )
         )
-    except (ValueError, RuntimeError, OSError) as exc:
+    except (ValueError, RuntimeError, OSError, subprocess.SubprocessError) as exc:
         print(str(exc), file=sys.stderr)
         return 2
     return 0
