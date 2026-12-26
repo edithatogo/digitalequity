@@ -1267,6 +1267,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
+            "tests/interop/record_parity.sh",
             "tools/study01_health.py",
             ".github/workflows/study01-support-replay.yml",
         })
