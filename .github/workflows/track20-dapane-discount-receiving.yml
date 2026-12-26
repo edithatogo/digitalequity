@@ -7,6 +7,8 @@ on:
       - 'tests/verify_track20_dapane_discount_interop.py'
       - 'frontier/dapane_adapter.py'
       - 'frontier/voiage_decision_analytics.py'
+      - 'frontier/epistemic_figures.py'
+      - 'tests/test_track18_epistemic_figures.py'
       - 'tests/verify_track20_voiage_evppi_interop.py'
       - 'frontier/uomo_paradox_diffusion.py'
       - 'frontier/innovate_provider.py'
@@ -38,6 +40,8 @@ jobs:
           python-version: '3.15.1'
       - name: Check the pinned Python runtime
         run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - name: Exercise synthetic figure contracts and refusal cases
+        run: python -I -B tests/test_track18_epistemic_figures.py
       - name: Build the immutable Dapane CLI
         working-directory: .provider-dapane
         run: |

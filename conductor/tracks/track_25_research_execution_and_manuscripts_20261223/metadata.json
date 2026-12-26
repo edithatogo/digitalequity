@@ -32,8 +32,12 @@
     "Produce tables, figures, draft manuscript, reproducibility appendix, source/rights and CARE checklist; independent scientific and disclosure review, no submission or publication.",
     "Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite."
   ],
-  "active_slices": ["TRACK-25-PR-1"],
-  "completed_slices": [],
+  "active_slices": [
+    "TRACK-25-PR-2"
+  ],
+  "completed_slices": [
+    "TRACK-25-PR-1"
+  ],
   "blocked_slices": [],
   "remaining_work": []
 }

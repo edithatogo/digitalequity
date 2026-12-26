@@ -12,11 +12,14 @@ Candidate prepared 23 December and amended 26 December: [protocol](./study-01-pr
 The parent planning PR (#129) has landed. An initial three-agent review
 requested changes. The amendment adds the PubMed/Crossref screen, exact
 estimands, rejection tests and separate original/derivative evidence.
-Acceptance requires review of the amended candidate and receiving CI.
-The protocol does not certify analytical replay or publication.
+The second panel accepted the corrected edition. The
+[protocol decision](../../verification/track-25-20261226/pr1-protocol-decision.json)
+records the final three independent reviews and eleven required checks
+for #151. This supersedes the pending-review status in the immutable
+candidate. Analytical replay and publication remain separate decisions.
 
-- [~] Freeze descriptive protocol, review literature with search dates and inclusion rationale, map variables to exact source support and register candidate estimands; independent protocol review or explicit defer decision.
-- [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
+- [x] Freeze descriptive protocol, review literature with search dates and inclusion rationale, map variables to exact source support and register candidate estimands; independent protocol review or explicit defer decision.
+- [x] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
 
 ## Slice 2 — `TRACK-25-PR-2`: Bounded reproducible analytical snapshot
 
@@ -29,18 +32,28 @@ from offline analysis within the Actions job.
 
 Preparatory sub-slice: [public support replay](../../../.github/workflows/study01-support-replay.yml)
 reuses the previously qualified join audit against four immutable public
-derivative files. Retain only aggregate regression evidence, exact checked-out
-commit and Actions run identity. This is not a raw health-data replay,
-study-protocol acceptance, or release. The Track 15 workflow owner must
-review admission; the full study still requires the agent-panel and
-receiving gates. Do not infer new results from historical reference counts.
+derivative files. On manual main dispatch only, verify the protocol edition
+and compute the M3 area context and M4 diagnostic, FNQ before national.
+Use exact fractions for type-7 summaries. The retained receipt contains
+counts and digests. It omits the analytical values. Reject any change in
+provider membership or the four withheld NT14 cells. Revert the extra
+step and its source, tests and pins together if the checks disagree.
+
+This cannot identify M1 missingness intersections, M2 contrasts or the
+M3 paired sensitivity. Keep them unavailable until the required inputs
+are verified. Do not infer new results from historical reference counts.
+
+- [~] Exercise M1, M2 and paired M3 on synthetic, preselected observations.
+  Require parser agreement, native keys and the Track 10 overlap check.
+  Test both full frame sizes, null flags and precision at zero. No health
+  reader, real replay or release is enabled by this software check.
 
 Full replay requires the exact admitted HPF76 and PHC19 archives and
 terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and
 the separate source-rights and publication holds.
 
-- [ ] Use admitted bounded receipts; regenerate FNQ then national analytical subset with hashes, missingness/suppression and geography checks, independent source-cell/denominator and sensitivity review. Record unavailable inputs; do not wait for optional new sources.
+- [~] Use admitted bounded receipts; regenerate FNQ then national analytical subset with hashes, missingness/suppression and geography checks, independent source-cell/denominator and sensitivity review. Record unavailable inputs; do not wait for optional new sources.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
 
 ## Slice 3 — `TRACK-25-PR-3`: First manuscript and atlas release package

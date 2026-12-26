@@ -1,0 +1,120 @@
+{
+  "schema_version": 1,
+  "decision": "accepted_protocol_only",
+  "scope": "Study 01 feasibility, measurement definitions and targeted novelty review. No priority claim. A standalone methods paper is contingent on useful evidence after replay.",
+  "pr": "https://github.com/edithatogo/digitalequity/pull/151",
+  "reviewed_head": "ff6273fd4da6e85398f0bdffe6b209afad0e5764",
+  "main_commit": "6517ff9c7957ab4f5b683f21d9d694647d4ba80c",
+  "reviewed_at_utc": "2026-12-26",
+  "panels": [
+    {
+      "run_id": "/root/methods_review/receiving-20261226T080047Z",
+      "evidence": "Four estimands, geography and denominators. Clear the prior missingness, ratio, sensitivity and name-collision findings. Retain negative novelty and compatibility decisions.",
+      "decision": "pass_within_scope"
+    },
+    {
+      "run_id": "/root/evidence_review/TRACK-25-PR-1-EG-20261226-05",
+      "evidence": "Twelve historical receipts, two locks, three AIHW terms identities, four derivative bindings and 67 DOI decisions. Original source and derivative evidence stay distinct.",
+      "decision": "pass_within_scope"
+    },
+    {
+      "run_id": "/root/repro_review/20261226T080041Z",
+      "evidence": "Resolve the earlier metadata, queue and registry mismatch, reconcile DOI decisions, preserve intake controls and verify the amended edition against the parent.",
+      "decision": "pass_within_scope"
+    }
+  ],
+  "required_check_runs": [
+    {
+      "name": "contracts",
+      "job": 160521390351,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "continuation-contracts",
+      "job": 160521391256,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "estimator",
+      "job": 160521389961,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "source-contract",
+      "job": 160521391475,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "rust-advisory / advisory-audit",
+      "job": 160521391519,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "policy",
+      "job": 160521391364,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "lock-inventory",
+      "job": 160521391483,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "privacy",
+      "job": 160521391082,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "coverage",
+      "job": 160521391461,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "mutation",
+      "job": 160521391503,
+      "app": 15368,
+      "conclusion": "success"
+    },
+    {
+      "name": "evidence",
+      "job": 160530483178,
+      "app": 15368,
+      "conclusion": "success"
+    }
+  ],
+  "merge_state_at_review": "CLEAN",
+  "open_review_threads_at_reception": 0,
+  "scientific_admission": false,
+  "publication_authorised": false,
+  "raw_redistribution_authorised": false,
+  "work_package": "TRACK-25-PR-1",
+  "git_tree": "727af7c7bb96fdc3cf5933ad082d3493e868fcf4",
+  "owner": "TRACK-25",
+  "supersedes": "Pending review status of the fixed 26 December candidate only. Preserve its original manifest and prior holds.",
+  "earlier_findings": [
+    "Specify disjoint missing cells and denominator rules, same-year reference keys, type-7 quartiles, scored-only sensitivity and raw-name matching.",
+    "Separate the two original AIHW terms editions from the overlap crosscheck and bind source, output and audit receipts.",
+    "Reconcile track, slice and queue status. Include Tracks 25 and 26 in the roadmap check."
+  ],
+  "local_checks": 106,
+  "local_receipt_sha256": "87d24ff40bcbed47b9dc69b94f9a1bebb330b33eb8123c112cba5337dbe38e58",
+  "historical_counts_are_new_run": false,
+  "full_analysis_accepted": false,
+  "care_approval": false,
+  "external_outreach": false,
+  "accepted_files_sha256": {
+    "study-01-novelty.md": "eb13c754e29018f34c03242e38c76fc6a8e64aef8a02f94884586bdc593f4127",
+    "study-01-protocol.md": "d3ca02b57361d2eeb7a8cb4bdfe40f8138d10693c1ae49c0fb6ea4e4e969a100",
+    "study-01-search.md": "2e774c3488e1655d883932de854a89c4f54f416d1c9119e03310dcb726f644c4",
+    "study-01-source-support.json": "f085c69bf47385e124308eaf6bc5171f95106bc85eccc0a8d8b485874593b798"
+  }
+}

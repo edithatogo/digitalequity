@@ -228,7 +228,7 @@ parity receipt). Standalone `mchs` remains deprecated in favour of `dapane`.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |
-| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | in_progress; voiage merged, dapane & parity pending ([receipt](./verification/track-20-20261223/pr1-stage-a-voiage-merged-dapane-pending.json)) |
+| TRACK-20-PR-1 | Two-stage `dapane` & `voiage` upstream cutover (no mirror removal before Stage A) | TRACK-17-PR-1, TRACK-17-PR-2 | in_progress, [Stage A parity verified](./verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json), Stage B opt-in consumers, offline references retained |
 | TRACK-20-PR-2 | Two-stage `innovate`, `paignia` & `UOGTO` upstream cutover | TRACK-19-PR-1, TRACK-19-PR-2 | in_progress, [Stage A parity verified](./verification/track-20-20261223/pr2-stage-a-parity-complete.json), Stage B opt-in, offline references retained |
 | TRACK-20-PR-3 | Two-stage `kairos`, `populate`, `mars` & `moderndid` upstream cutover | TRACK-17-PR-3, TRACK-19-PR-3 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
 | TRACK-20-PR-4 | Two-stage shared epistemic publication & governance crate extraction | TRACK-18-PR-1, TRACK-18-PR-2 | new; [plan](./tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md) |
@@ -249,8 +249,8 @@ require the named accepted bounded receipts. TRACK-24 is not assigned here.
 
 | Slice | Review contract | Prerequisites | Status and acceptance |
 | --- | --- | --- | --- |
-| TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
-| TRACK-25-PR-2 | Bounded reproducible analytical snapshot | TRACK-25-PR-1 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-1 | Protocol and novelty/feasibility review | TRACK-10-PR-3, TRACK-14-PR-3 | completed · [#151](./verification/track-25-20261226/pr1-protocol-decision.json) · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
+| TRACK-25-PR-2 | Bounded reproducible analytical snapshot | TRACK-25-PR-1 | in_progress · [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-3 | First manuscript and atlas release package | TRACK-25-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-25-PR-4 | Double exclusion and conditional decision portfolio | TRACK-25-PR-1, TRACK-17-PR-2 | new; [plan](./tracks/track_25_research_execution_and_manuscripts_20261223/plan.md) |
 | TRACK-26-PR-1 | Minimal temporal graph contracts and projection | TRACK-15-PR-6 | new; [plan](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md) |
