@@ -23,6 +23,7 @@ processing after acquisition uses local files in GitHub Actions.
 | Silver | The existing Figure 1 extractor on page 12 must return all four metrics on all 11 published supports. Check status, year, unit, finite range and one-decimal precision. Retain one CSV reference. |
 | Gold | Reproduce the Queensland and Australian context first, then the full published panel. Subtract the corresponding national value in decimal index points. Match both exact historical regional-equity CSVs, including order and bytes. |
 | Physical tables | Read back the two Parquet files with PyArrow 27.0.0, including the exact schema and rows. The catalogue registers CSV references only. |
+| Rust cross-check | Read Silver Parquet, write IPC in batches and verify the input SHA-256 in Rust. Match every Gold IPC row and a fresh Parquet readback against the existing Python contrasts. Repeat twice on the same inputs and require identical output digests. |
 | Catalogue | Use the embedded adapter to check the original, the producer files, Gold digests and the Silver projection of the known national output. Build and independently reverify a fresh native snapshot. |
 
 The new `adii-report/1` adapter never executes retained programs. The
@@ -37,6 +38,33 @@ A failed download, changed edition, unavailable PDF reader or comparison
 failure blocks the run. Retain the last reached gate and inspect the job
 log. A passing pull request qualifies only the exercised software and
 readbacks. Record the manual job separately.
+
+## Rust tabular cross-check
+
+Use the existing locked Arrow and Polars feature. With the Python
+outcomes group installed and Cargo dependencies cached, the following
+commands use only fictional scores.
+
+```sh
+set -eu
+test "$(.venv/bin/python --version)" = "Python 3.15.1"
+cargo build --locked --offline --features tabular --bin dhe
+.venv/bin/python -I -B tests/verify_track21_adii_tabular.py --binary target/debug/dhe
+```
+
+The optional `dhe --offline adii-gaps` command accepts only the fixed 44-row
+panel in publication order. It subtracts the national score for the same
+metric using integer tenths. A missing cell, a suppressed estimate, a
+different year or unit, unexpected columns, out-of-range precision, changed
+digest or an existing output fails the check. Other tabular analyses must
+use their own missingness rules. This command cannot authenticate a source.
+
+For the report, the trusted Actions step first verifies the source and
+catalogue as above. The same driver then checks the exact Parquet inputs
+against that dispatch's readback. The runner removes the temporary tables
+and retains only `tabular-report.json` with hashes, counts and limits.
+No new catalogue layer or dependency is introduced. Revert this optional
+command and its workflow checks together to return to the Python contrasts.
 
 ## Interpretation
 

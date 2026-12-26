@@ -6,6 +6,8 @@
 //! values without coercing missing entries to zero, and binds every summary to
 //! the exact SHA-256 digest of the inspected file.
 
+pub mod adii;
+
 use crate::runtime::sha256_file;
 use polars_arrow::io::ipc::{read as ipc_read, write as ipc_write};
 use polars_core::prelude::*;
