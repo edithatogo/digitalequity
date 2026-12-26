@@ -62,6 +62,10 @@ passing interop parity receipt verified).
     check the seeded integer totals separately and verify a small
     synthetic population and diary with the pinned Syspop provider.
     Keep all generated rows ephemeral and require the protected hold.
+  - [~] Pass the verified, unheld hourly diary through the pinned Kairos
+    scheduler. Compare the entire native v2 Arrow log twice and stop
+    protected records before scheduling. Keep cascade and valuation
+    qualification separate.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
