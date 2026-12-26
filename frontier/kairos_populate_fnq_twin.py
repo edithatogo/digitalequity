@@ -1,12 +1,11 @@
 # SPDX-License-Identifier: Apache-2.0
 """Offline deterministic kairos + populate FNQ Cyclone Jasper twin (TRACK-19-PR-3).
 
-Generates privacy-preserving synthetic Mesh Block/SA1 household populations from
-public ABS DataPack-style fixtures via a pure-Python IPF synthesizer (mirroring
-``edithatogo/populate`` pinned revision), then runs a deterministic hybrid DES/ABM
-Cyclone Jasper disaster-cascade twin (wind/flood -> power loss -> MNHP battery
-depletion -> tower/backhaul loss -> road severance -> retrieval delay & ED surge)
-streaming resource events into ``dapane`` and strategy matrices into ``voiage``.
+Generates synthetic household scenarios using a pure-Python IPF routine
+and ABS DataPack-style fixtures. The local cascade computes household
+scenarios and formats resource and strategy rows for downstream consumers.
+The scheduler has a separate native compatibility check. The Python
+cascade itself does not call Kairos or estimate observed event timings.
 
 This module performs zero network I/O. Raw ABS DataPack snapshots and real derived
 research tables stay outside Git; only synthetic fixtures are embedded for
@@ -14,7 +13,7 @@ deterministic replay.
 
 Pinned provider revisions (referenced, not imported at runtime):
 - populate: 006fe14648fc665a0a730471a5a8664776166137 (edithatogo/populate)
-- kairos:   d1132b720ee039a8a2a8560f9cd10e2e847d0bb5 (edithatogo/kairos)
+- kairos:   9cae22be79cd1eb103263bc1796fd174d6974378 (edithatogo/kairos)
 
 Guardrails:
 - Australia-only (AU), public/open data only, emails_sent = 0.
@@ -29,6 +28,7 @@ Guardrails:
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -41,7 +41,7 @@ SCHEMA_VERSION = "0.1"
 SLICE_ID = "TRACK-19-PR-3"
 COUNTRY_CODE = "AU"
 
-KAIROS_PINNED_REVISION = "d1132b720ee039a8a2a8560f9cd10e2e847d0bb5"
+KAIROS_PINNED_REVISION = "9cae22be79cd1eb103263bc1796fd174d6974378"
 KAIROS_VERSION = "0.1.0"
 POPULATE_PINNED_REVISION = "006fe14648fc665a0a730471a5a8664776166137"
 POPULATE_VERSION = "0.1.0"
@@ -451,7 +451,7 @@ class CascadeEvent:
 class DeterministicCascadeScheduler:
     """Minimal deterministic DES scheduler mirroring kairo-ecs DES semantics.
 
-    ABI-aligned: u64 ticks, i32 priorities, string stage names. No Rust FFI
+    Use a u64 subset of Kairos u128 ticks, i32 priorities and local stages. No FFI
     required; pure Python for offline deterministic replay.
     """
 
@@ -463,15 +463,24 @@ class DeterministicCascadeScheduler:
         self.event_log: list[dict[str, Any]] = []
 
     def schedule(self, event: CascadeEvent) -> None:
-        self.queue.append(event)
+        require(type(event.at_ticks) is int and self.now_ticks <= event.at_ticks < 2**64,
+                "event time must be a u64 at or after the current tick")
+        require(type(event.priority) is int and -2**31 <= event.priority < 2**31,
+                "event priority must be an i32")
+        # The caller can reuse its event while this submission is pending.
+        self.queue.append(deepcopy(event))
 
     def run(self, max_events: int = 100_000) -> None:
-        for _ in range(max_events):
-            if not self.queue:
-                break
-            # Deterministic order: by (at_ticks, priority, insertion_index).
-            self.queue.sort(key=lambda e: (e.at_ticks, e.priority, id(e)))
-            event = self.queue.pop(0)
+        require(type(max_events) is int and 0 <= max_events < 2**64,
+                "event budget must be a u64")
+        if max_events == 0:
+            return
+        # Python's stable sort retains enqueue order for equal tick and priority,
+        # including pending events left from a previous bounded run.
+        self.queue.sort(key=lambda e: (e.at_ticks, e.priority))
+        pending = self.queue[:max_events]
+        del self.queue[:max_events]
+        for event in pending:
             self.now_ticks = event.at_ticks
             self.dispatch_count += 1
             self.event_log.append(
@@ -483,7 +492,6 @@ class DeterministicCascadeScheduler:
                     "payload": dict(event.payload),
                 }
             )
-            # The cascade generates downstream events in-process (see apply_cascade).
 
     def stats(self) -> dict[str, Any]:
         return {
@@ -502,15 +510,13 @@ def build_cascade_twin(
 ) -> dict[str, Any]:
     """Run a deterministic Cyclone Jasper disaster-cascade twin.
 
-    Stages (mirroring kairo-ecs DES/ABM hybrid semantics):
+    Scenario stages:
       wind_impact -> flood_inundation -> power_loss -> mnhp_battery_depletion ->
       tower_backhaul_loss -> road_severance -> retrieval_delay -> ed_surge
 
-    Each FNQ household is an ABM agent flowing through the DES cascade.
-    Resource events (MNHP battery draw, tower outage, retrieval dispatch, ED
-    presentation) are emitted as dapane-compatible usage records.
-    Strategy matrices (coverage x resilience x affordability) are emitted as
-    voiage-compatible tables.
+    The loop computes each weighted household row directly. It has no
+    scheduled dispatches. Power loss, retrieval delays and ED presentations
+    produce usage records. The scenario also produces a strategy matrix.
 
     All outputs carry epistemic_class = "modelled_scenario".
     """

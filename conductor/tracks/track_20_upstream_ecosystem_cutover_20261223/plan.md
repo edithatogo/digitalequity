@@ -48,10 +48,13 @@ passing interop parity receipt verified).
   Keep failed jobs failed and do not advance provider admission on failure.
 
 ## Slice 3 — `TRACK-20-PR-3`: `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
-- [ ] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,
+- [~] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,
   `mars-earth`, and `moderndid`, pin SHAs, and record passing parity receipts
   against `frontier/kairos_populate_fnq_twin.py` and
   `frontier/quasi_experimental_frontier.py`.
+  [Kairos dispatch verification](../../../docs/kairos-schedules.md)
+  covers only timing, priority, ties and event budgets on synthetic schedules.
+  The newer upstream workspace build failure remains recorded there.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.
