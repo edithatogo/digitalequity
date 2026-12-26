@@ -18,6 +18,14 @@ on:
       - 'tests/test_mbs_modality_support.py'
       - 'tools/health_atlas_readiness.py'
       - 'conductor/verification/track-09-20261219/mbs-modality/source-lock.json'
+      - 'tools/jasper_restoration.py'
+      - 'tools/edition_bytes.py'
+      - 'tests/test_jasper_restoration.py'
+      - 'conductor/verification/track-12-20261220/health-source-lock.json'
+      - 'conductor/verification/track-12-20261221/asset-disposition-lock.json'
+      - 'tools/verify_jasper_reports.py'
+      - 'conductor/verification/track-12-20261220/qualification.json'
+      - 'conductor/verification/track-12-20261221/qualification.json'
       - 'tools/jasper_water.py'
       - 'tools/dea_water.py'
       - 'tests/test_jasper_water.py'
@@ -47,7 +55,7 @@ on:
         required: true
         type: choice
         default: abs-seifa
-        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq, adii-references]
+        options: [abs-seifa, mobile-september, aihw-health, abs-geography, mbsp, phidu, aihw-deaths, ookla-2025q1, abs-gcp-qld, acma-rrl-docs, aer-ergon-rin, accc-site-years, qld-ed-quarters, dea-jasper, sa-mbs-months, adii-fnq, adii-references, jasper-health]
 
 permissions:
   contents: read
@@ -371,6 +379,15 @@ jobs:
       - name: Compare the later dashboard references without selecting a chart
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'adii-references'
         run: python -I -B tools/verify_adii_references.py
+      - name: Reproduce two separately locked Jasper healthcare reports
+        if: github.event_name == 'workflow_dispatch' && inputs.source == 'jasper-health'
+        run: |
+          set -euo pipefail
+          if ! command -v pdftotext > /dev/null; then
+            sudo apt-get -q update
+            sudo apt-get -qy install --no-install-recommends poppler-utils
+          fi
+          python -I -B tools/verify_jasper_reports.py
       - name: Observe the non-commercial 2025 Q1 mobile and fixed versions
         if: github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'
         run: python -I -B tools/verify_ookla_quarter.py
