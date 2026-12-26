@@ -18,6 +18,27 @@ from frontier import kairos_populate_fnq_twin as kp
 
 
 class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
+    def test_scheduler_snapshots_each_submission_across_partial_runs(self) -> None:
+        scheduler = kp.DeterministicCascadeScheduler(seed=42)
+        event = kp.CascadeEvent(4, 0, "initial", "same", {"values": [1]})
+        scheduler.schedule(event)
+        event.at_ticks = 9
+        event.priority = 1
+        event.stage = "second"
+        event.payload["values"].append(2)
+        scheduler.schedule(event)
+        scheduler.run(1)
+        self.assertEqual(scheduler.now_ticks, 4)
+        event.at_ticks = -1
+        event.priority = 2**32
+        event.payload["values"].append(3)
+        scheduler.run(1)
+        self.assertEqual(scheduler.now_ticks, 9)
+        self.assertEqual([(e["at_ticks"], e["priority"], e["stage"], e["payload"])
+                          for e in scheduler.event_log],
+                         [(4, 0, "initial", {"values": [1]}),
+                          (9, 1, "second", {"values": [1, 2]})])
+
     def test_scheduler_preserves_insertion_order_across_budgets(self) -> None:
         scheduler = kp.DeterministicCascadeScheduler(seed=42)
         # Force allocation order to disagree with enqueue order.

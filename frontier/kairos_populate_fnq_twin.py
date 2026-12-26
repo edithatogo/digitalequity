@@ -28,6 +28,7 @@ Guardrails:
 from __future__ import annotations
 
 import argparse
+from copy import deepcopy
 import hashlib
 import json
 import math
@@ -466,7 +467,8 @@ class DeterministicCascadeScheduler:
                 "event time must be a u64 at or after the current tick")
         require(type(event.priority) is int and -2**31 <= event.priority < 2**31,
                 "event priority must be an i32")
-        self.queue.append(event)
+        # The caller can reuse its event while this submission is pending.
+        self.queue.append(deepcopy(event))
 
     def run(self, max_events: int = 100_000) -> None:
         require(type(max_events) is int and 0 <= max_events < 2**64,

@@ -34,7 +34,9 @@ equal-priority events at five budgets, two empty schedules and a limit
 case. Times cover the local unsigned 64-bit subset of Kairos's unsigned
 128-bit ticks. Priorities use signed 32-bit integers. The old local
 tie-breaker used object addresses, which can vary across runs. Stable
-sorting retains enqueue order.
+sorting retains enqueue order. A separate regression verifies that reusing
+and mutating a submitted event cannot change a pending dispatch or move
+the clock backwards.
 
 ## Evidence and limits on 26 December 2026 UTC
 
