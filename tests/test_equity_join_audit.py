@@ -123,5 +123,89 @@ class JoinTests(unittest.TestCase):
                 audit.check_area(dict(area(), included_population_fraction=fraction))
 
 
+class StudyProtocolTests(unittest.TestCase):
+    """The successor protocol must name the historical receipts it actually uses."""
+
+    root = Path(__file__).resolve().parents[1]
+    folder = root / "conductor/tracks/track_25_research_execution_and_manuscripts_20261223"
+
+    def setUp(self):
+        self.plan = audit.strict_json(self.folder / "study-01-source-support.json")
+        self.sources = {entry["id"]: entry for entry in self.plan["sources"]}
+
+    def checked_evidence(self):
+        expected = {
+            "health/fnq-execution.json", "health/national-execution.json",
+            "description/fnq-execution.json", "description/national-execution.json",
+            "review/final-profile-review.json", "sources/track07-public-releases.json",
+            "description/health-irsd-overlap.json", "description/health-irsd-overlap-20261219.json",
+            "description/join-audit.json", "description/join-audit-20261219.json",
+            "description/source-helper-compatibility-20261220.json",
+            "description/release-helper-compatibility-20261220.json",
+        }
+        entries = self.plan["historical_receipts"]
+        self.assertEqual(len(entries), len(expected))
+        prefix = "conductor/verification/continuation-20261218/"
+        self.assertEqual({e["path"] for e in entries}, {prefix + p for p in expected})
+        return {e["path"][len(prefix):]: audit.admitted(e["path"][len(prefix):], e["sha256"], {})
+                for e in entries}
+
+    def test_protocol_requires_all_named_evidence(self):
+        self.checked_evidence()
+        entries = self.plan["historical_receipts"]
+        first = entries.pop(0)
+        with self.assertRaises(AssertionError):
+            self.checked_evidence()
+        entries.append(dict(entries[0]))
+        with self.assertRaises(AssertionError):
+            self.checked_evidence()
+        entries[-1] = dict(first, sha256=entries[0]["sha256"])
+        with self.assertRaises(ValueError):
+            self.checked_evidence()
+
+    def test_original_terms_and_crosscheck_are_distinct(self):
+        evidence = self.checked_evidence()
+        original = evidence["description/health-irsd-overlap.json"]
+        self.assertEqual(original["copyright_sha256"], self.plan["aihw_crosscheck"]["sha256"])
+        self.assertIs(original["archived_terms_bytes_reproduced"], False)
+        self.assertIs(original["new_source_admission"], False)
+        terms = {original["copyright_sha256"]}
+        for dataset, key in (("pph", "HPF76"), ("medicare", "PHC19")):
+            expected = self.sources[key]
+            terms.add(expected["terms_sha256"])
+            for scope in ("fnq", "national"):
+                recorded = evidence[f"health/{scope}-execution.json"]["sources"][dataset]
+                self.assertEqual(recorded["sha256"], expected["archive_sha256"])
+                self.assertEqual(recorded["bytes"], expected["archive_bytes"])
+                self.assertEqual(recorded["terms_sha256"], expected["terms_sha256"])
+                self.assertEqual(recorded["terms_url"], expected["terms_url"])
+                self.assertEqual(recorded["source_url"], expected["source_url"])
+        self.assertEqual(len(terms), 3)
+
+    def test_originals_and_public_derivatives_bound_separately(self):
+        evidence = self.checked_evidence()
+        lock = self.root / "conductor/protocols/continuation-20261218-source-lock.json"
+        self.assertEqual(audit.sha256(lock), self.plan["continuation_lock_sha256"])
+        rows = {s["id"]: s for s in audit.strict_json(lock)["sources"]}
+        for key in ("ADII_2025", "ABS_SEIFA_SA3_2021"):
+            self.assertEqual(rows[key]["sha256"], self.sources[key]["archive_sha256"])
+        self.assertEqual(rows["ABS_TERMS"]["sha256"], self.sources["ABS_SEIFA_SA3_2021"]["terms_sha256"])
+        self.assertEqual(audit.sha256(audit.LOCK), self.sources["ADII_DASHBOARD"]["lock_sha256"])
+        releases = evidence["sources/track07-public-releases.json"]["releases"]
+        audit19 = evidence["description/join-audit-20261219.json"]
+        for key, prefix, suffix in (("ABS_SEIFA_SA3_2021", "abs", "seifa/{}/seifa_profiles.csv"),
+                                    ("ADII_DASHBOARD", "adii", "{}/adii_lga.csv")):
+            spec = self.sources[key]
+            release = releases[prefix]
+            self.assertEqual(release["revision"], spec["hf_derivative_revision"])
+            for scope in ("fnq", "national"):
+                path = suffix.format(scope)
+                record, = [f for f in release["files"] if f["path"] == path]
+                self.assertEqual(record["sha256"], spec["derived_table_sha256"][scope])
+                self.assertEqual(audit19["input_sha256"][prefix + "/" + path], record["sha256"])
+                self.assertIsNone(audit19["scopes"][scope]["digital_health_association"])
+                self.assertEqual(audit19["scopes"][scope]["digital_health_pairs"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

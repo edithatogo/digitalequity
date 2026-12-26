@@ -1,6 +1,6 @@
 # TRACK-25 — Research execution and manuscripts
 
-Status: **new**. P0 study delivery; P1 conditional decision research.
+Status: **in_progress**. P0 study delivery; P1 conditional decision research.
 See the [dated audit](../../verification/research-readiness-20261223/audit.md).
 
 ## Requirements and design
