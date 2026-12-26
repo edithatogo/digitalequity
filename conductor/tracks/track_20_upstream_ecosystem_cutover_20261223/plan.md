@@ -70,6 +70,10 @@ passing interop parity receipt verified).
   synthetic inputs, hinge and interaction model specifications, and
   return predictions through Arrow IPC. Keep the Track 11 holds in the
   consumer and treat fitting and threshold discovery as separate gates.
+  Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
+  and the local sensitivity routine. Retain empty smoothness sets when
+  the pre-periods contradict the proposed restriction. This comparison
+  leaves confidence set equivalence and Manski provider support open.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.

@@ -301,6 +301,103 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         )
         self.assertFalse(cleared["care_safeguards"]["public_promotion_hold"])
 
+    def test_incompatible_smoothness_is_an_empty_plugin_set(self):
+        # Pre slopes 0 and -1/2 need curvature >= 1/2. Extrapolating
+        # the terminal slope alone would otherwise suggest a valid set at 0.
+        for se in [0., .1]:
+            result = qef.compute_honest_did_bounds(
+                [.5, .5], -.5, .1, se_pre=se, method="smoothness",
+                m_grid=[0., .125, .5, 1.], post_horizon=1)
+            self.assertEqual(result["breakdown_m_identified_set"], .5)
+            self.assertEqual(result["breakdown_m_robust_ci"], 0. if se else .5)
+            for bad in result["grid"][:2]:
+                self.assertIs(bad["pre_trend_compatible_plug_in"], False)
+                for field in ("identified_set_lb", "identified_set_ub", "excludes_zero_id_set"):
+                    self.assertIsNone(bad[field])
+                if not se:
+                    for field in ("ci_lb", "ci_ub", "excludes_zero_ci"):
+                        self.assertIsNone(bad[field])
+                else:
+                    self.assertLess(bad["ci_lb"], 0.)
+                    self.assertGreater(bad["ci_ub"], 0.)
+            first = result["grid"][2]
+            self.assertTrue(first["pre_trend_compatible_plug_in"])
+            self.assertEqual((first["identified_set_lb"], first["identified_set_ub"]), (-.5, .5))
+            self.assertEqual(result["track_11_causal_status"], "not_estimable")
+            self.assertIsNone(result["causal_effect"])
+        bad = qef.compute_honest_did_bounds([.5, .5], 2., .1, se_pre=0.,
+                                            method="smoothness", m_grid=[.25])
+        self.assertIsNone(bad["max_m_summary"]["excludes_zero_id_set"])
+        self.assertEqual(bad["breakdown_m_identified_set"], 2.5)
+
+    def test_identified_set_oracles_and_null_refusals(self):
+        from tests import verify_track20_bounds as checks
+
+        parameters = checks.design()
+        self.assertEqual(len(parameters), 96)
+        self.assertEqual(len(set(map(checks.encode, parameters))), 96)
+        flat = [[0., 0.], -1., 3, .5]
+        self.assertEqual(checks.enumerate_bounds(["smoothness", *flat]), [-4., 2.])
+        self.assertEqual(checks.enumerate_bounds(["relative_magnitudes", *flat]), [-1., -1.])
+        bent = [[.5, .5], -.5, 1, .125]
+        self.assertIsNone(checks.enumerate_bounds(["smoothness", *bent]))
+        self.assertEqual(checks.enumerate_bounds(["relative_magnitudes", *bent]), [-.5625, -.4375])
+        answers = [checks.enumerate_bounds(item) for item in parameters]
+        summary = checks.compare(parameters, answers)
+        self.assertEqual(summary["empty_sets"], sum(answer is None for answer in answers))
+        self.assertGreater(summary["empty_sets"], 0)
+        self.assertEqual(summary["max_abs_error"], 0.)
+        i = answers.index(None)
+        for wrong in ([0., 0.], [], [None, None]):
+            with self.assertRaises(ValueError):
+                checks.compare(parameters, answers[:i] + [wrong] + answers[i + 1:])
+        j = next(i for i, answer in enumerate(answers) if answer is not None)
+        for wrong in (None, ["0", "0"], [0., 0.], [False, 0.], [float("nan"), 0.],
+                      [float("inf"), 0.], [0.], [9., -1.]):
+            with self.assertRaises(ValueError):
+                checks.compare(parameters, answers[:j] + [wrong] + answers[j + 1:])
+        with self.assertRaises(ValueError):
+            checks.compare(parameters, answers[1:])
+        with self.assertRaises(ValueError):
+            checks.compare(parameters[::-1], answers[::-1])
+        original = qef.compute_honest_did_bounds
+        for change in ({"causal_effect": 0}, {"track_11_causal_status": "ok"},
+                       {"economic_model_accepted": True}, {"emails_sent": False},
+                       {"epistemic_class": "observed"}):
+            with mock.patch.object(qef, "compute_honest_did_bounds",
+                                   side_effect=lambda *a, **k: {**original(*a, **k), **change}):
+                with self.assertRaises(ValueError):
+                    checks.compare(parameters, answers)
+
+    def test_scenario_exchange_is_typed_ordered_and_held(self):
+        import pyarrow as pa
+        from jsonschema import Draft202012Validator, ValidationError
+        from tests import verify_track20_bounds as checks
+        schema = json.loads(checks.SCHEMA.read_bytes())
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        raw, manifest = checks.request()
+        validator.validate(manifest)
+        self.assertEqual(manifest["ipc_sha256"], checks.digest(raw))
+        self.assertIs(manifest["public_promotion_hold"], True)
+        for key, val in (("request_sha256", "0" * 64), ("rows", 2), ("role", "response"),
+                         ("public_promotion_hold", False), ("medallion_layer", "platinum")):
+            with self.assertRaises(ValidationError):
+                validator.validate({**manifest, key: val})
+        table = pa.ipc.open_file(pa.BufferReader(raw)).read_all()
+        self.assertEqual(table["id"].to_pylist(), list(range(96)))
+        self.assertEqual(len(table), 96)
+        valid = pa.Table.from_pylist([
+            {"id": i, "lower": None, "upper": None} for i in range(96)
+        ], schema=pa.schema([pa.field("id", pa.uint32(), nullable=False),
+                             pa.field("lower", pa.float64()), pa.field("upper", pa.float64())]))
+        self.assertEqual(checks.read_answers(valid), [None] * 96)
+        for bad in (table, valid.slice(1), valid.take([0]*96), valid.select(["lower"]),
+                    valid.replace_schema_metadata({"calibration": "empirical"}),
+                    valid.set_column(2, "upper", pa.array([0.]*96))):
+            with self.assertRaises(ValueError):
+                checks.read_answers(bad)
+
     def test_honest_did_relative_magnitudes_and_smoothness(self) -> None:
         # Delta^RM: pre_path = [-0.2, 0.1, -0.05, 0.0] => max first diff = 0.3
         rm = qef.compute_honest_did_bounds(

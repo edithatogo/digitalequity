@@ -432,7 +432,10 @@ def compute_honest_did_bounds(
       with curvature half-width ``0.5 * h * (h + 1) * M``. Robust CIs propagate
       pre-trend estimation uncertainty conservatively via Cauchy-Schwarz
       (``se_effective = se_post + h * se_pre_used``), remaining valid under
-      arbitrary covariance with the shared reference period.
+      arbitrary covariance with the shared reference period. A smaller
+      M than the observed pre-period curvature gives an empty plug-in set.
+      The conservative interval still accounts for estimation error when
+      pre-trends are noisy. With known pre-trends that interval is empty too.
     """
     require(
         method in ALLOWED_HONEST_METHODS, f"unsupported HonestDiD method: {method!r}"
@@ -537,17 +540,18 @@ def compute_honest_did_bounds(
             if method == "relative_magnitudes"
             else m >= max_abs_pre_second_diff - 1e-12
         )
+        allow_interval = pre_compatible or se_pre_used > 0.0
         rows.append(
             {
                 "m": round(m, 6),
                 "max_bias": round(max_bias, 6),
                 "max_bias_ci": round(max_bias_ci, 6),
-                "identified_set_lb": round(lb, 6),
-                "identified_set_ub": round(ub, 6),
-                "ci_lb": round(ci_lb, 6),
-                "ci_ub": round(ci_ub, 6),
-                "excludes_zero_id_set": lb > 0.0 or ub < 0.0,
-                "excludes_zero_ci": ci_lb > 0.0 or ci_ub < 0.0,
+                "identified_set_lb": round(lb, 6) if pre_compatible else None,
+                "identified_set_ub": round(ub, 6) if pre_compatible else None,
+                "ci_lb": round(ci_lb, 6) if allow_interval else None,
+                "ci_ub": round(ci_ub, 6) if allow_interval else None,
+                "excludes_zero_id_set": (lb > 0.0 or ub < 0.0) if pre_compatible else None,
+                "excludes_zero_ci": (ci_lb > 0.0 or ci_ub < 0.0) if allow_interval else None,
                 "pre_trend_compatible_plug_in": pre_compatible,
             }
         )
@@ -563,6 +567,13 @@ def compute_honest_did_bounds(
         breakdown_m_ci = round(
             max(0.0, (abs(center) - z_post_sim * se_effective) / ci_bias_scale), 6
         )
+
+    if method == "smoothness":
+        # A threshold for admitting zero must also admit a feasible pre-path.
+        minimum = round(max_abs_pre_second_diff, 6)
+        breakdown_m_id = max(minimum, breakdown_m_id)
+        if se_pre_used == 0.0:
+            breakdown_m_ci = max(minimum, breakdown_m_ci)
 
     max_row = max(rows, key=lambda r: r["m"])
     return {
