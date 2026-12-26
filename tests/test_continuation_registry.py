@@ -1326,6 +1326,8 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+            "tests/verify_track20_voiage_cli.py",
             "tools/study01_health.py",
             "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
             "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",

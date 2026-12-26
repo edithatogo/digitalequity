@@ -2014,6 +2014,89 @@ def run_decision_analytics_bundle(
     return payload
 
 
+def _synthetic_voh_specification(scenario):
+    """Bind the exact finite scenario and avoid inheriting clinical study metadata."""
+    groups = scenario["voh_subgroups"]
+    actions = sorted({a for g in groups for a in g["eligible_action_ids"]})
+    return {
+        "schema_version": "1.0.0", "analysis_id": "stage-b-au-synthetic-voh",
+        "analysis_type": "heterogeneity_value_decomposition", "method_maturity": "experimental",
+        "objective": {"direction": "maximize", "value_unit": "net-monetary-benefit-per-person",
+                      "population_basis": "synthetic Australian subgroups",
+                      "horizon_basis": "one illustrative decision horizon",
+                      "discount_basis": "already discounted"},
+        "subgroup_specification": {
+            "specification_id": "synthetic-au-geographic-partition",
+            "covariates": ["illustrative geography", "illustrative deprivation"],
+            "selection_policy": "fixed synthetic fixture",
+            "multiplicity_policy": "single fixed partition",
+            "fairness_constraints": "fixture eligibility only",
+            "privacy_constraints": "synthetic aggregate finite fixture",
+        },
+        "actions": [{"action_id": aid, "label": aid} for aid in actions],
+        "subgroups": [{key: group[key] for key in ("subgroup_id", "label", "weight", "eligible_action_ids")}
+                      for group in groups],
+        "states": scenario["voh_states"], "sample_information": None,
+        "tolerances": {"probability_sum": 1e-12, "absolute_tie": 1e-12, "relative_tie": 1e-12},
+        "estimator_assurance": {"estimator": "exact_enumeration", "candidate_space_complete": True,
+                                "model_revision": "synthetic-au-finite-voh-v1"},
+        "provenance": {"subgroup_source": "synthetic AU scenario", "effect_source": "synthetic finite values",
+                       "research_model_source": "not applicable to finite VOH",
+                       "software_version": "voiage experimental contract v1"},
+    }
+
+
+def run_voiage_scenario(root: Path, capture_fraction: float) -> dict[str, Any]:
+    """Explicit opt-in for all three reviewed methods on the fixed synthetic fixture."""
+    if not __package__:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+    from frontier import voiage_provider as native
+
+    fraction = _finite_number(capture_fraction, "EVPPI capture fraction")
+    require(0 <= fraction <= 1, "EVPPI capture fraction outside [0, 1]")
+    scenario = build_default_au_scenario()
+    call = native.evaluator(root)
+    exchanges = []
+
+    def evaluate(method, request):
+        requested = native.digest(request)
+        result = call(method, request)
+        require(native.digest(request) == requested, "changed Voiage request")
+        exchanges.append({"method": method, "input_sha256": requested, "result_sha256": native.digest(result)})
+        return result
+
+    report = run_decision_analytics_bundle(
+        scenario, evppi_evaluator=lambda req: evaluate("evppi", req),
+        evppi_capture_fractions={g["gate_id"]: fraction for g in scenario["gate_definitions"]},
+        voh_evaluator=lambda req: evaluate("voh", req),
+        voh_specification=_synthetic_voh_specification(scenario),
+        dcea_evaluator=lambda req: evaluate("dcea", req),
+    )
+    # The existing reference view carries a historical pin. Identify the actual provider
+    # for the three methods and distinguish the local Australian payer comparison.
+    # Five strategies and five paired inequality-aversion settings require 25 calls.
+    require(tuple(row["method"] for row in exchanges) == ("evppi", "voh") + ("dcea",) * 25,
+            "incomplete Voiage execution")
+    del report["bundle_sha256"]
+    report["voiage_pinned_revision"] = native.PIN
+    for name in ("blocker_bounty", "value_of_heterogeneity", "dcea_atkinson_kolm"):
+        require(report[name]["voiage_execution"]["mode"] == "explicit_voiage_evaluator",
+                "missing explicit Voiage result")
+        report[name]["voiage_pinned_revision"] = native.PIN
+    vop = report["value_of_perspective"]
+    vop["provider"] = "local_reference"
+    vop["reference_revision"] = vop.pop("voiage_pinned_revision")
+    report.update(
+        voiage_execution={"runtime": dict(native.RUNTIME), "methods": list(native.METHODS),
+                          "exchanges": exchanges,
+                          "scope": "synthetic_default_au_only", "evppi_capture_fraction": fraction,
+                          "formal_evsi_qualified": False, "native_parquet_qualified": False},
+        scientific_admission=False, publication_authorised=False,
+    )
+    report["bundle_sha256"] = native.digest(report)
+    return report
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument(
@@ -2043,18 +2126,31 @@ def main(argv: list[str] | None = None) -> int:
         type=Path,
         help="optional external directory for Arrow/Parquet table exports",
     )
+    parser.add_argument("--voiage-root", type=Path, help="trusted locked Voiage checkout for the default scenario")
+    parser.add_argument("--evppi-capture-fraction", type=float,
+                        help="explicit heuristic capture share for every evidence gate")
     args = parser.parse_args(argv)
     try:
-        if args.default_au_scenario:
+        direct = args.voiage_root is not None
+        require(direct == (args.evppi_capture_fraction is not None),
+                "supply --voiage-root and --evppi-capture-fraction together")
+        if direct:
+            require(args.default_au_scenario and args.parquet_dir is None,
+                    "Voiage supports the default scenario and JSON only")
+            require(0 <= args.evppi_capture_fraction <= 1, "EVPPI capture fraction outside [0, 1]")
+            report = run_voiage_scenario(args.voiage_root, args.evppi_capture_fraction)
+        elif args.default_au_scenario:
             scenario = build_default_au_scenario()
         else:
             scenario = _strict_json_loads(args.scenario.read_bytes())
             require(isinstance(scenario, dict), "scenario JSON must be an object")
-        report = run_decision_analytics_bundle(scenario, parquet_dir=args.parquet_dir)
+        if not direct:
+            report = run_decision_analytics_bundle(scenario, parquet_dir=args.parquet_dir)
         encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
         if args.output is not None:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            args.output.write_text(encoded, encoding="utf-8")
+            with args.output.open("x" if direct else "w", encoding="utf-8") as output:
+                output.write(encoded)
         else:
             sys.stdout.write(encoded)
     except (ValueError, TypeError, KeyError, OSError, ImportError) as exc:

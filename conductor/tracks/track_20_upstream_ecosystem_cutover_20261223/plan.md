@@ -18,11 +18,14 @@ passing interop parity receipt verified).
   Dapane discount consumption for the existing NEP26 threshold scenario; retain
   the offline reference and all TRACK-11 holds (#145 received).
   The interval, funding, valuation, DCEA, heterogeneity and cross-fitted
-  EVPPI increments retain opt-in execution. Figure 3 now needs to preserve
-  provider gate ranks and show missing formal ENBS even when heuristic
-  benefits are supplied. Require synthetic refusal cases, repeat SVG/PDF
-  hashes and hosted provider parity. Retain scenario and redistribution
-  holds. Roll back the renderer and its receiving assertions together.
+  EVPPI increments retain opt-in execution. Preserve provider gate ranks
+  and missing formal ENBS in Figure 3. Keep repeat SVG/PDF checks.
+  - [~] Run the [default Australian scenario](../../../docs/voiage-runtime.md)
+    from the CLI against the reviewed Voiage environment. Require an
+    explicit capture fraction, checked replies to all 27 requests
+    across three methods and no fallback on failure. Retain scenario and
+    redistribution holds. Preserve the offline reference until
+    retirement is separately verified.
   Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.
