@@ -5,6 +5,7 @@
 import argparse
 import json
 from pathlib import Path
+import stat
 import subprocess
 from tempfile import TemporaryDirectory
 
@@ -19,7 +20,8 @@ def read_package(folder):
     contents = {}
     for name in sorted(MEMBERS):
         path = folder / name
-        if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size < 8192:
+        info = path.lstat()
+        if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not 0 < info.st_size < 8192:
             raise ValueError("expected a bounded regular package member")
         with path.open("rb") as source:
             data = source.read(8192)
@@ -69,7 +71,16 @@ def check(folder, reader):
             result = run(path.parent)
             if result.returncode <= 0 or result.stdout:
                 raise ValueError(f"altered or partial evidence passed for {member}")
-    return {**status, "refusals": len(changes)}
+    for member in sorted(MEMBERS):
+        with TemporaryDirectory() as scratch:
+            path = Path(scratch).resolve()
+            (path / "package").mkdir()
+            package = stage(path / "package")
+            (path / "other").hardlink_to(package / member)
+            result = run(package)
+            if result.returncode <= 0 or result.stdout:
+                raise ValueError(f"multiply linked member passed for {member}")
+    return {**status, "refusals": len(changes) + len(MEMBERS)}
 
 
 if __name__ == "__main__":

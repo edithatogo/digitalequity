@@ -32,7 +32,7 @@ class Track18AustralianAtlasTests(unittest.TestCase):
             for name in ("synthetic-areas.json", "synthetic-areas.pmtiles", "receipt.json"):
                 (folder / name).write_bytes(b"x")
             with mock.patch.object(verifier.subprocess, "run", side_effect=AssertionError("reader launched")):
-                for kind in ("unlisted", "link", "alias", "subfolder", "oversize", "listed_link"):
+                for kind in ("unlisted", "link", "alias", "subfolder", "oversize", "hardlink", "listed_link"):
                     with self.subTest(kind=kind):
                         case = folder
                         extra = folder / "other"
@@ -48,6 +48,9 @@ class Track18AustralianAtlasTests(unittest.TestCase):
                             extra.mkdir()
                         elif kind == "oversize":
                             receipt.write_bytes(b"x" * 8192)
+                        elif kind == "hardlink":
+                            receipt.unlink()
+                            receipt.hardlink_to(sample)
                         else:
                             receipt.unlink()
                             receipt.symlink_to(sample)

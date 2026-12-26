@@ -70,7 +70,8 @@ decodes with Protomaps and Mapbox and compares geographic coordinates.
 The reader also requires the exact reviewed GDAL 3.10.3 receipt, companion
 bundle and archive bytes. Read only those three named regular files.
 Reject extra entries, path aliases and oversized or linked members before
-staging any disposable copies. Test 14 altered or incomplete copies. A different
+staging any disposable copies. Test 17 altered, incomplete or hard-linked copies.
+A different
 encoding, writer version or edition needs its own comparison and review.
 The workflow retains only two bounded reports. A partial output directory
 or missing reader report is a failed run. Retry in a new directory. To

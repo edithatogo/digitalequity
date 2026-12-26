@@ -19,7 +19,7 @@ function member(name) {
   const path = resolve(dir, name);
   assert.equal(realpathSync(path), path, "unexpected path alias");
   const info = lstatSync(path);
-  assert(info.isFile() && info.size > 0 && info.size < 8192);
+  assert(info.isFile() && info.nlink === 1 && info.size > 0 && info.size < 8192);
   return readFileSync(path);
 }
 
