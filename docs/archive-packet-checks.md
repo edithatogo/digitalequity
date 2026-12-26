@@ -207,7 +207,14 @@ validated quarterly count could not isolate event days.
 
 The check requires the publisher, licence link, dictionary URL and dataset
 identifier to agree. Each of the four expected download paths must contain
-its resource's unique ID. Retain only the four quarter labels and public
+its resource's unique ID. The Track 09 source reader rejects duplicate
+JSON keys, error envelopes and incomplete responses. Also check finite
+numbers, canonical resource IDs, package membership and the active state
+where declared. Compare decoded path basenames to detect duplicate
+filenames even with case differences, query strings, escapes and fragments.
+The link itself must match the exact expected spelling in the catalogue.
+
+Retain only the four quarter labels and public
 resource IDs alongside the edition checks. A null means no matching
 filename in this catalogue. It does not imply a facility was closed,
 a service was absent or a count was zero. Keep an ambiguous response,

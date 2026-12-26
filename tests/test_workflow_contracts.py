@@ -295,6 +295,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("conductor/verification/track-09-20261219/ed-activity/source-lock.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
+        for parser in ("tools/intervention_history.py", "tools/acquire_mbsp_inventory.py"):
+            self.assertIn(parser, workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
@@ -436,7 +438,8 @@ class MaintenanceProfileTests(unittest.TestCase):
             identity = f"00000000-0000-4000-8000-{i:012d}"
             resources.append({"id": identity, "url": f"{base}{identity}/download/ed_hosp_{name}.csv",
                               "format": "CSV", "description": "do not copy"})
-        resources.append({"url": base + "492bb29f-bc29-4cda-ad2e-a7ea747de079/download/ed_website_descriptions.xlsx"})
+        fields = "492bb29f-bc29-4cda-ad2e-a7ea747de079"
+        resources.append({"id": fields, "url": base + fields + "/download/ed_website_descriptions.xlsx"})
         return {"success": True, "result": {"id": "aa3844e0-1b00-4f7b-be91-ef9fb7592c65",
                 "organization": {"title": "Queensland Health"},
                 "license_url": "https://creativecommons.org/licenses/by/4.0/", "resources": resources}}
@@ -466,6 +469,47 @@ class MaintenanceProfileTests(unittest.TestCase):
             changed["result"]["resources"][0].update(change)
             with self.assertRaises(ValueError):
                 reader.ed_quarters(json.dumps(changed).encode())
+
+    def test_ed_refuses_ambiguous_json_and_incomplete_envelopes(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        raw = json.dumps(doc)
+        for key in ("success", "title", "license_url", "resources", "id", "url", "format"):
+            field = json.dumps(key) + ":"
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                reader.ed_quarters(raw.replace(field, field + " null, " + field, 1).encode())
+        for addition in ('"error":{}', '"exceededTransferLimit":true', '"extra":NaN',
+                         '"extra":Infinity', '"extra":1e999'):
+            with self.subTest(addition=addition), self.assertRaises(ValueError):
+                reader.ed_quarters(("{" + addition + "," + raw[1:]).encode())
+
+    def test_ed_refuses_ambiguous_quarter_and_identifier_aliases(self):
+        from tools import verify_archive_packet as reader
+
+        doc = self.ed_example()
+        rows = doc["result"]["resources"]
+        selected = rows[2]
+        name = "ed_hosp_dec23.csv"
+        for alias in (name + "?a=1", name + "#download", name + "/", name.upper(),
+                      "ed%5fhosp_dec23.csv", "ed_hosp_dec23%2Ecsv"):
+            rows.append({**rows[4], "url": rows[4]["url"].replace("ed_hosp_dec25.csv", alias)})
+            with self.subTest(alias=alias), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+            rows.pop()
+        for field, value in (("package_id", "another dataset"), ("state", "deleted")):
+            selected[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
+            del selected[field]
+        unique = "abcdef00-0000-4000-8000-000000000002"
+        selected["url"] = selected["url"].replace(selected["id"], unique)
+        selected["id"] = unique
+        self.assertEqual(reader.ed_quarters(json.dumps(doc).encode())["2023Q4"], unique)
+        for other in (unique.upper(), unique.replace("-", ""), "{" + unique + "}"):
+            rows[4]["id"] = other
+            with self.subTest(other=other), self.assertRaises(ValueError):
+                reader.ed_quarters(json.dumps(doc).encode())
 
     def test_ed_support_never_fetches_linked_csvs_or_keeps_catalogue_text(self):
         from tools import verify_archive_packet as reader

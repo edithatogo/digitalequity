@@ -15,6 +15,8 @@ on:
       - 'tools/health_descriptive.py'
       - 'tools/verify_archive_packet.py'
       - 'tools/carrier_site_editions.py'
+      - 'tools/intervention_history.py'
+      - 'tools/acquire_mbsp_inventory.py'
       - 'conductor/verification/track-08-20261219/carrier-editions/sources.json'
       - 'conductor/verification/track-09-20261219/ed-activity/source-lock.json'
       - 'conductor/verification/track-00-source-availability.json'

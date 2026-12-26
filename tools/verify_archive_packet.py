@@ -15,6 +15,8 @@ import re
 import subprocess
 import sys
 import tempfile
+from urllib.parse import unquote, urlsplit
+from uuid import UUID
 import xml.etree.ElementTree as ET
 import zipfile
 import zlib
@@ -57,34 +59,53 @@ def ed_references() -> list[Asset]:
 
 def ed_quarters(raw: bytes) -> dict[str, str | None]:
     """Identify links in a matched catalogue. Never open a linked data file."""
-    doc = json.loads(raw)
+    if not __package__ and str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools.intervention_history import document
+
+    doc = document(raw)  # Same duplicate-key, error and truncation checks as Track 09.
+    json.dumps(doc, allow_nan=False)  # Also reject overflow in otherwise valid exponents.
     dataset = "aa3844e0-1b00-4f7b-be91-ef9fb7592c65"
     base = f"https://www.data.qld.gov.au/dataset/{dataset}/resource/"
     terms, dictionary, _ = ed_references()
-    result = doc.get("result") if isinstance(doc, dict) else None
+    result = doc.get("result")
     if (not isinstance(result, dict) or doc.get("success") is not True or result.get("id") != dataset
+            or result.get("state", "active") != "active" or "error" in result
             or not isinstance(result.get("organization"), dict)
             or result["organization"].get("title") != "Queensland Health"
             or result.get("license_url") != terms.url):
         raise ValueError("unexpected ED catalogue authority")
     rows = result.get("resources")
-    if not isinstance(rows, list) or not all(isinstance(row, dict)
-                                             and isinstance(row.get("url"), str) for row in rows):
+    if not isinstance(rows, list):
         raise ValueError("invalid ED resources")
-    if sum(row["url"] == dictionary.url for row in rows) != 1:
+    by_name = {}
+    seen = set()
+    for row in rows:
+        if (not isinstance(row, dict) or not isinstance(row.get("url"), str)
+                or not isinstance(row.get("id"), str) or row.get("package_id", dataset) != dataset):
+            raise ValueError("invalid ED resource identity")
+        identity = str(UUID(row["id"]))
+        if identity in seen or identity != row["id"]:
+            raise ValueError("noncanonical or duplicate ED resource ID")
+        seen.add(identity)
+        # Recognise potential aliases before insisting on an exact canonical URL.
+        path = unquote(urlsplit(row["url"]).path, errors="strict")
+        name = path.rstrip("/").rsplit("/", 1)[-1].casefold()
+        by_name.setdefault(name, []).append(row)
+    fields, = by_name.get("ed_website_descriptions.xlsx", [])
+    if (fields["url"] != dictionary.url or fields.get("state", "active") != "active"
+            or fields["id"] != dictionary.url.split("/resource/")[1].split("/")[0]):
         raise ValueError("ED dictionary changed")
     links = {}
     for period, suffix in (("2022Q4", "dec22"), ("2023Q3", "sep23"), ("2023Q4", "dec23"), ("2024Q1", "mar24")):
         name = f"ed_hosp_{suffix}.csv"
-        matches = [row for row in rows if row["url"].rsplit("/", 1)[-1].lower() == name]
-        if not matches:
+        if name not in by_name:
             links[period] = None
             continue
-        row, = matches
-        identity = row.get("id")
-        if (not isinstance(identity, str) or not re.fullmatch(r"[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}", identity)
-                or row["url"] != f"{base}{identity}/download/{name}" or row.get("format") != "CSV"
-                or sum(r.get("id") == identity for r in rows) != 1):
+        row, = by_name[name]
+        identity = row["id"]
+        if (row["url"] != f"{base}{identity}/download/{name}" or row.get("format") != "CSV"
+                or row.get("state", "active") != "active"):
             raise ValueError("ambiguous or changed ED quarter link")
         links[period] = identity
     return links
