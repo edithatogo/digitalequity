@@ -124,6 +124,27 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "support"):
             kp.ipf_synthesize(seed, counts, ["a", "b"], 1)
 
+    def test_ipf_preserves_declared_geography_through_cascade(self):
+        def fitted(geo):
+            seed = [{"a": "x", "sa3_code": "A", "geography_type": geo}]
+            return kp.ipf_synthesize(seed, [self.margin("a", x=3)], ["a"], 3)
+
+        for geo in ("ILOC", "IARE", "SA3", "SA1", "MESH_BLOCK"):
+            with self.subTest(geo=geo):
+                rows = fitted(geo)
+                self.assertEqual(rows[0].get("geography_type"), geo)
+                pop = {"epistemic_class": "modelled_scenario", "households": rows, "sa3_codes": ["A"]}
+                for receipt in (None, {}, {"receipt_id": "test", "signed_by": " "}):
+                    result = kp.build_cascade_twin(pop, care_governance_receipt=receipt)
+                    held = geo in ("ILOC", "IARE")
+                    self.assertEqual(result["care_strata_count"], int(held))
+                    self.assertIs(result["public_promotion_hold"], held)
+                    self.assertTrue(result["strategy_matrix"])
+                    self.assertTrue(all(row["care_hold"] is held for row in result["strategy_matrix"]))
+        for geo in (None, "UNKNOWN", "", "IARE ", [], 2):
+            with self.subTest(geo=geo), self.assertRaisesRegex(ValueError, "geography_type"):
+                fitted(geo)
+
     def test_ipf_allocates_using_exact_remainders_and_stable_ties(self):
         seed = [{"a": "x"}, {"a": "y"}]
         for left, right, expected in (("0.49999999", "0.50000001", [0, 1]),
@@ -293,13 +314,13 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
             bundle2["deterministic_replay_sha256"],
         )
 
-        # CARE hold: ILOC strata without receipt -> public_promotion_hold True.
+        # The default fixture has no CARE-labelled strata.
         care_bundle = kp.build_cascade_twin(
             pop,
             seed=20231213,
             care_governance_receipt=None,
         )
-        # Inject a CARE stratum by checking the governance field directly.
+        self.assertEqual(care_bundle["care_strata_count"], 0)
         self.assertFalse(care_bundle["public_promotion_hold"])
         care_held = kp.build_cascade_twin(
             pop,

@@ -53,7 +53,7 @@ VOIAGE_PINNED_REVISION = "6a785b8facc79b81cd4ba2edfad0624f15703e95"
 JASPER_LANDFALL_UTC = "2023-12-13T04:00:00Z"
 JASPER_WINDOW_UTC = ("2023-12-12T14:00:00Z", "2023-12-18T13:59:59Z")
 
-# FNQ SA3 codes impacted by Cyclone Jasper (public ABS ASGS boundaries only).
+# Illustrative scenario identifiers, with no asserted ASGS membership or storm exposure.
 FNQ_SA3_CODES = ("3150101", "3150102", "3150201", "3150301", "3150401")
 
 MAX_IPF_ITERATIONS = 1000
@@ -169,6 +169,13 @@ def parse_exact_fraction(value: Any, *, allow_zero: bool = True) -> Fraction:
     return frac
 
 
+def _geography_type(row: dict[str, Any]) -> str:
+    geo = row.get("geography_type", "SA3")
+    require(isinstance(geo, str) and geo in ALLOWED_GEOGRAPHY_TYPES,
+            f"unsupported geography_type: {geo!r}")
+    return geo
+
+
 def validate_care_receipt(receipt: Any) -> bool:
     if not isinstance(receipt, dict):
         return False
@@ -277,6 +284,7 @@ def ipf_synthesize(
         records.append(
             {
                 "household_id": f"hh-{seed_id}-{idx}",
+                **({"geography_type": _geography_type(row)} if "geography_type" in row else {}),
                 "sa3_code": row.get("sa3_code", "3150101"),
                 "sa1_code": row.get("sa1_code", "315010101"),
                 "mesh_block_code": row.get("mesh_block_code", f"MB{seed_id}-{idx:06d}"),
@@ -519,15 +527,7 @@ def build_cascade_twin(
     )
 
     # Validate CARE strata: ILOC/IARE require a care_governance_receipt.
-    care_count = 0
-    for rec in households:
-        geo = rec.get("geography_type", "SA3")
-        require(
-            isinstance(geo, str) and geo in ALLOWED_GEOGRAPHY_TYPES,
-            f"unsupported geography_type: {geo!r}",
-        )
-        if geo in CARE_GEOGRAPHY_TYPES:
-            care_count += 1
+    care_count = sum(_geography_type(rec) in CARE_GEOGRAPHY_TYPES for rec in households)
     receipt_valid = validate_care_receipt(care_governance_receipt)
     public_promotion_hold = care_count > 0 and not receipt_valid
 
@@ -944,13 +944,13 @@ def main(argv: list[str] | None = None) -> int:
         "--sa3-codes",
         type=str,
         default=",".join(FNQ_SA3_CODES),
-        help="comma-separated FNQ SA3 codes",
+        help="comma-separated synthetic area labels, without verified geography",
     )
     parser.add_argument(
         "--households-per-sa3",
         type=int,
         default=500,
-        help="synthetic households per SA3",
+        help="synthetic households per illustrative area",
     )
     args = parser.parse_args(argv)
 

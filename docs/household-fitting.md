@@ -22,6 +22,12 @@ divides by the sum on its own axis before fitting. It rejects ambiguous area
 identifiers, missing or extra totals and empty frames. It never rescales
 an externally supplied count margin to make an inconsistent input fit.
 
+Preserve an explicit `geography_type` through fitting. Unknown labels
+are invalid. The default labels identify synthetic areas only. Rows
+marked ILOC or IARE retain the cascade and strategy hold without a
+structurally valid governance receipt. Checking for a receipt identifier
+and signer does not authenticate a signature or authorise release.
+
 ## Iteration and allocation
 
 One sweep adjusts every category in dimension order by the ratio of its
@@ -63,3 +69,6 @@ retains its 2,500 households and replay SHA-256
 Keep the modelled-scenario label, Track 11 holds and CARE review. If
 the comparison fails, hold the household outputs and restore the prior
 reference and its tests together for historical reproduction only.
+Resource totals need separate validation. The earlier cascade emitted
+events even for rows allocated zero households. It cannot provide a
+resource-use estimate on the strength of the fitting checks.
