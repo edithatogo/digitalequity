@@ -126,12 +126,16 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     return 0 if passed else 1
 
 
-def main(group: str) -> int:
+def require_manual_main() -> None:
     required = {"GITHUB_ACTIONS": "true", "GITHUB_REPOSITORY": "edithatogo/digitalequity",
                 "GITHUB_REPOSITORY_ID": "1497110892", "GITHUB_REF": "refs/heads/main",
                 "GITHUB_EVENT_NAME": "workflow_dispatch"}
     if any(os.environ.get(key) != value for key, value in required.items()):
         raise ValueError("read-only intake requires the trusted main workflow")
+
+
+def trusted_dispatch() -> tuple[Path, Path, dict]:
+    require_manual_main()
     root = Path(os.environ["RUNNER_TEMP"])
     receipt = root / "hf-source-preflight/receipt.json"
     current = json.loads(receipt.read_bytes())
@@ -141,6 +145,11 @@ def main(group: str) -> int:
     if (current.get("status") != "offline_packet_verified_live_recovery_not_run"
             or any(current.get(key) != value for key, value in identity.items())):
         raise ValueError("preflight receipt does not match this dispatch")
+    return root, receipt, identity
+
+
+def main(group: str) -> int:
+    root, receipt, identity = trusted_dispatch()
     rows = select(group)
     return check(rows, receipt, {**identity, "source": group, "packets": LOCKS}, root)
 

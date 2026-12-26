@@ -31,6 +31,7 @@
     "No restricted patient microdata, private carrier outage logs, or non-Australian datasets are admitted."
   ],
   "active_slices": [
+    "TRACK-22-PR-1",
     "TRACK-22-PR-2"
   ],
   "completed_slices": [],

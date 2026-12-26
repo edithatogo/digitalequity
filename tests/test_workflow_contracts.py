@@ -249,7 +249,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
-                                             "abs-geography", "mbsp", "phidu", "aihw-deaths"])
+                                             "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -284,9 +284,16 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn(driver, workflow["on"]["pull_request"]["paths"])
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
-                         " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]) + ")")
+                         " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:-1]) + ")")
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
         self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
+        ookla = "tools/verify_ookla_quarter.py"
+        for path in (ookla, "conductor/verification/track-01/source-availability.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        speedtest, = [s for s in steps if ookla in s.get("run", "")]
+        self.assertEqual(speedtest["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'")
+        self.assertEqual(speedtest["run"], "python -I -B " + ookla)
+        self.assertNotIn("env", speedtest)
         for step in recovery:
             run = step["run"]
             for boundary in ("--proto '=https'", "--proto-redir '=https'", "--retry 2",
@@ -386,6 +393,105 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.main("abs-geography")
             call.assert_not_called()
+
+    def test_speedtest_receipt_requires_versioned_mobile_and_fixed_readbacks(self):
+        from tools import verify_ookla_quarter as reader
+        from unittest.mock import patch
+
+        doc = b"publisher CC BY-NC-SA 4.0"
+        terms = b"Attribution-NonCommercial-ShareAlike 4.0 International"
+        mobile = b"PAR1" + b"M" * 36 + b"PAR1"
+        fixed = b"PAR1" + b"F" * 35 + b"PAR1"
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        from frontier.australian_atlas import ADMITTED_LICENCE_PARTITIONS
+        terms_record = reader.licence()
+        self.assertEqual(terms_record["licence"], "CC BY-NC-SA 4.0")
+        self.assertEqual(ADMITTED_LICENCE_PARTITIONS[terms_record["licence"]], terms_record["partition"])
+        self.assertFalse(terms_record["redistribution_authorised"] or terms_record["source_exact"])
+        self.assertNotEqual(reader.FIXED, reader.PINNED)
+        identity = {"run_id": "fixture"}
+        tests = ("ok", "bad_document", "bad_terms", "bad_mobile", "version", "fixed_drift", "partial",
+                 "unversioned", "invalid_version", "short", "oversize", "encoded", "timeout",
+                 "mobile_edition", "bad_magic", "short_fixed", "network_status")
+        for case in tests:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                requests = []
+
+                def fetch(url):
+                    import io
+
+                    requests.append(url)
+                    position = len(requests) - 1
+                    body = [doc, terms, mobile, fixed, fixed][position]
+                    if (position, case) in {(0, "bad_document"), (1, "bad_terms"),
+                                            (2, "bad_mobile"), (4, "fixed_drift")}:
+                        body = body[:5] + b"?" * (len(body) - 9) + body[-4:]
+                    if case == "timeout" and position == 2:
+                        raise TimeoutError("a private error must be omitted")
+                    if case == "bad_magic" and position == 3:
+                        body = b"nope" + body[4:]
+                    if case == "short_fixed" and position == 3:
+                        body = b"PAR1PAR1"
+                    if case == "network_status" and position == 3:
+                        from urllib.error import HTTPError
+                        raise HTTPError(url, 403, "refused", {}, None)
+                    reply = io.BytesIO(body)
+                    reply.status = 206 if case == "partial" and position == 3 else 200
+                    reply.headers = {"Content-Length": str(len(body))}
+                    if position >= 2:
+                        version = reader.MOBILE_VERSION if position == 2 else "fixed.version-1"
+                        reply.headers["x-amz-version-id"] = version
+                    if case == "mobile_edition" and position == 2:
+                        reply.headers["x-amz-version-id"] = "mobile.edition"
+                    if case == "version" and position == 4:
+                        reply.headers["x-amz-version-id"] = "other"
+                    if case == "unversioned" and position == 3:
+                        reply.headers["x-amz-version-id"] = "null"
+                    if case == "invalid_version" and position == 3:
+                        reply.headers["x-amz-version-id"] = "unreviewed&parameter=1"
+                    if case == "short" and position == 4:
+                        reply.headers["Content-Length"] = "41"
+                    if case == "oversize" and position == 4:
+                        reply.headers["Content-Length"] = str(1 << 36)
+                    if case == "encoded" and position == 4:
+                        reply.headers["Content-Encoding"] = "gzip"
+                    return reply
+
+                with patch.object(reader, "DOC_SHA", sha(doc)), patch.object(reader, "MOBILE",
+                        (len(mobile), sha(mobile))), patch.object(reader, "fetch", fetch):
+                    code = reader.observe(receipt, identity)
+                data = json.loads(receipt.read_bytes())
+                self.assertEqual(code, 0 if case == "ok" else 1)
+                self.assertFalse(data["publication_authorised"] or data["analytical_admission"]
+                                 or data["commercial_use"] or data["terms_exact"] or data["hub_bytes_uploaded"])
+                self.assertEqual(data["partition"], "non_commercial_share_alike")
+                self.assertNotIn("private error", receipt.read_text())
+                self.assertEqual(list(root.iterdir()), [receipt])
+                if case == "ok":
+                    self.assertEqual(len(requests), 5)
+                    self.assertEqual(requests[4], requests[3] + "?versionId=fixed.version-1")
+                    self.assertEqual(data["checks"]["fixed_pinned"]["sha256"], sha(fixed))
+                    self.assertEqual(data["checks"]["mobile_pinned"]["sha256"], sha(mobile))
+                elif case in {"bad_document", "bad_terms"}:
+                    self.assertLessEqual(len(requests), 2)
+                elif case in {"partial", "unversioned", "invalid_version"}:
+                    self.assertEqual(len(requests), 4)
+
+    def test_speedtest_intake_has_no_local_network_mode(self):
+        from tools import verify_ookla_quarter as reader
+        from unittest.mock import patch
+        import os
+
+        with patch.dict(os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch:
+            with self.assertRaisesRegex(ValueError, "trusted main"):
+                reader.main()
+            fetch.assert_not_called()
+        with patch.dict(os.environ, {}, clear=True), patch.object(reader, "build_opener") as opener:
+            with self.assertRaisesRegex(ValueError, "trusted main"):
+                reader.fetch(reader.DOC)
+            opener.assert_not_called()
 
     def test_health_preflight_reconciles_each_zip_and_its_own_terms(self):
         from tools import health_descriptive as health
