@@ -4,6 +4,22 @@ Read [specification](./spec.md) and [workflow](../../workflow.md). Each slice
 owns one concrete contract and retains independent evidence. Mark only executed
 and verified work complete.
 
+## Current reception, 26 December 2026
+
+This [readback](../../verification/operational-readback-20261226/README.md)
+updates the live status for Phases 8 to 10 below. Keep each dated
+assessment for the source and configuration it inspected.
+
+- [x] Verify the two historical first attempts, the 22 December manual
+  repair and the active rule configuration using the installed observer.
+- [!] Reconcile the current pull-request bypass entry with the owner.
+  The approved policy requires an empty list.
+- [~] Check the original weekly maintenance and standards schedules on
+  the new workflow editions. The 20 December success and failure and
+  the successful manual standards dispatch stand separately.
+- [!] Keep the later #173 historical privacy review and the controller
+  commissioning decision separate from the manual repair.
+
 ## Phase 1 — TRACK-15-PR-1 — Standards integration
 
 Prerequisites: .

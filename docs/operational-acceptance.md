@@ -1,5 +1,10 @@
 # Operational acceptance
 
+The [26 December observation](../conductor/verification/operational-readback-20261226/README.md)
+found one pull-request exception and two changed scheduled workflow
+editions. Keep both gates on hold. The configuration and dates below
+describe the original policy and earlier attempts.
+
 The 20 December 2026 instruction authorises required-check enforcement,
 natural-schedule evidence and controlled controller activation. These are
 separate operational gates. Existing scientific, rights, no-spend,
