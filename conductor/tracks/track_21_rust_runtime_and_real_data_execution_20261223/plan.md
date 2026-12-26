@@ -21,7 +21,10 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [~] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
   preserving `TRACK-11` holds (`not_estimable`) and CARE `ILOC`/`IARE` holds.
 
-[Locked ADII report candidate](../../../docs/adii-report-replay.md) extends the existing catalogue with a separately verified source. The Track 16 public batch remains a distinct gate.
+- [x] Reproduce the [locked ADII report](../../../docs/adii-report-replay.md)
+  as a separately verified source. [Two Actions runs](../../verification/public-replay-20261226/README.md)
+  matched all three CSV and two Parquet files and verified both temporary
+  catalogues. This does not qualify the Track 16 batch on real inputs.
 
 ### Shared execution capability (owner-directed capability-first continuation)
 
@@ -30,12 +33,16 @@ The source-intake incumbent supplies versioned, rights-qualified assets and
 prepared adapter manifests; do not duplicate acquisition or Hub transfer.
 Actual public-source execution occurs entirely within GitHub Actions.
 
-- [ ] Qualify the [shared Track 16 replay boundary](../../../docs/track16-batch.md)
+- [x] Qualify the [shared Track 16 replay boundary](../../../docs/track16-batch.md)
   across all three existing adapter groups, with deterministic receipts,
   explicit unselected families and no scientific or publication promotion.
-- [ ] Track 15 receiving owner registers the focused suite in the existing
+- [x] Track 15 receiving owner registers the focused suite in the existing
   pinned Actions verification framework, obtains the distinct agent-panel
   review and qualifies the optional Parquet runtime. Retain failed checks.
+  The [dedicated Actions job](https://github.com/edithatogo/digitalequity/actions/runs/51923405005)
+  ran the ten batch checks and 31 native support tests on synthetic fixtures.
+  The replay job uses PyArrow 27.0.0. The default offline installer need
+  not provision this optional dependency for contract checks alone.
 - [ ] Once source intake supplies exact admitted inputs and reviewed format
   mappings, run the shared batch in Actions and verify candidate Silver
   materialisation. Admit outputs to the existing medallion catalogue only

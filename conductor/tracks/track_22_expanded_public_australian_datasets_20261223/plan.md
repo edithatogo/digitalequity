@@ -9,7 +9,9 @@ Status: **in_progress** (public-data-first, Australia-only).
   non-commercial licence gate with SHA-256 provenance receipts.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
-- [~] Reproduce the locked ADII 2025 report at its published geography. Retain the separate dashboard and remaining source requirements.
+- [x] Reproduce the locked ADII 2025 report at its published geography.
+  [Both hosted runs](../../verification/public-replay-20261226/README.md)
+  matched. Keep the dashboard and remaining source requirements separate.
 - [ ] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
 - [ ] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
