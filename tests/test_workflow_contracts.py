@@ -79,6 +79,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
             ("paignia-parity", ["paignia-consumer"]),
             ("kairos-parity", ["kairos-schedules"]),
+            ("cohort-parity", ["cohort"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -92,6 +93,42 @@ class MaintenanceProfileTests(unittest.TestCase):
                 check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_household_interop_checks_both_pinned_providers_and_the_complete_receipt(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(workflow.read_text(), Loader=WorkflowLoader)
+        self.assertEqual(spec["permissions"], {"contents": "read"})
+        job = spec["jobs"]["cohort-parity"]
+        self.assertEqual(job["if"], spec["jobs"]["kairos-parity"]["if"])
+        self.assertNotIn("permissions", job)
+        sources = {"edithatogo/populate": "677760ec781889c6d6b6b6cc4a09969dab4b9602",
+                   "edithatogo/Syspop": "1a926b52de175fbb2d93ef0aba8c5693b0475997"}
+        pins = {}
+        for step in job["steps"][:-1]:
+            self.assertNotIn("if", step)
+            if step.get("uses", "").startswith("actions/checkout@"):
+                opts = step["with"]
+                self.assertEqual(opts["persist-credentials"], "false")
+                if "repository" in opts:
+                    self.assertEqual(opts["sparse-checkout"], "crates")
+                    pins[opts["repository"]] = opts["ref"]
+        self.assertEqual(pins, sources)
+        paths = spec["on"]["pull_request"]["paths"]
+        for name in ("tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
+                     "frontier/kairos_populate_fnq_twin.py", "requirements-outcomes.txt"):
+            self.assertIn(name, paths)
+        driver = "python -I -B tests/verify_track20_cohort.py"
+        run, = [s["run"] for s in job["steps"] if "--check-receipt" in s.get("run", "")]
+        self.assertIn("CARGO_NET_OFFLINE=true", run)
+        self.assertIn(driver + " --provider-root", run)
+        self.assertIn(driver + ' --check-receipt "$RUNNER_TEMP/track20-cohort.json"', run)
+        with tempfile.TemporaryDirectory() as temp:
+            candidate = Path(temp) / "incomplete.json"
+            candidate.write_text('{"status":"passed","agents":100,"slots":300}')
+            result = subprocess.run([sys.executable, "-I", "-B", str(verify.ROOT / "tests/verify_track20_cohort.py"),
+                                     "--check-receipt", str(candidate)], capture_output=True)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn(b"cohort receipt mismatch", result.stderr)
 
     def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -173,7 +210,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
-                                                  "track20-paignia-evidence", "track20-kairos-evidence"},
+                                                  "track20-paignia-evidence", "track20-kairos-evidence",
+                                                  "track20-cohort-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -1297,7 +1335,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         required = {
             "contracts": {"contracts"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
-                                                  "kairos-parity"},
+                                                  "kairos-parity", "cohort-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
