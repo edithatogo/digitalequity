@@ -7,6 +7,12 @@ on:
       - '.github/workflows/track21-silver-qualification.yml'
       - 'tools/track16_batch.py'
       - 'tools/adii_context.py'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'src/main.rs'
+      - 'src/tabular.rs'
+      - 'src/tabular/**'
+      - 'tests/verify_track21_adii_tabular.py'
       - 'tools/medallion_python.py'
       - 'tools/regional_equity.py'
       - 'tests/test_adii_context.py'
@@ -42,7 +48,7 @@ jobs:
        (github.event_name == 'workflow_dispatch' &&
         github.ref == 'refs/heads/main'))
     runs-on: ubuntu-26.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
@@ -116,21 +122,26 @@ jobs:
             --abs "$input/abs" --adii "$input/adii" \
             --expected-release-sha256 3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2 \
             > "$evidence/native-support-readback.json"
-      - name: Prepare the frozen report runtime and native catalogue
-        if: github.event_name == 'workflow_dispatch'
+      - name: Build the locked tabular feature and compare synthetic Arrow and Parquet results
         env:
           CARGO_BUILD_JOBS: '2'
           CARGO_INCREMENTAL: '0'
           CARGO_PROFILE_DEV_DEBUG: '0'
         run: |
           set -euo pipefail
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo fetch --locked
+          cargo build --locked --offline --features tabular --bin dhe
+          python -I -B tests/verify_track21_adii_tabular.py --binary target/debug/dhe \
+            > "$RUNNER_TEMP/track21-silver-evidence/tabular-synthetic.json"
+      - name: Prepare report reader only on trusted main
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          set -euo pipefail
           if ! command -v pdftotext > /dev/null; then
             sudo apt-get -q update
             sudo apt-get -qy install --no-install-recommends poppler-utils
           fi
-          rustup toolchain install 1.100.1 --profile minimal
-          cargo fetch --locked
-          cargo build --locked --offline --bin dhe
       - name: Acquire the single self-licensed report then reproduce and verify offline
         if: github.event_name == 'workflow_dispatch'
         shell: bash
@@ -183,6 +194,10 @@ jobs:
           jq '{status,python_run_count,python_source_lock_count,catalogue_sha256:.catalogue.sha256,
             scientific_admission_granted,publication_authorised}' "$work/verify.json" \
             > "$evidence/catalogue-check.json"
+          record tabular_replay_pending
+          python -I -B tests/verify_track21_adii_tabular.py --binary target/debug/dhe \
+            --report "$work/replay" --readback "$work/report.json" \
+            > "$evidence/tabular-report.json"
           record verified_ephemeral_catalogue
       - name: Retain bounded qualification evidence only
         if: always()
