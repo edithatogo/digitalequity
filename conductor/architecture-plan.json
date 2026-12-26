@@ -1025,8 +1025,8 @@
       "id": "TRACK-26",
       "conductor_track_id": "track_26_graph_projection_and_optional_retrieval_20261223",
       "title": "Versioned graph projection and optional hybrid retrieval",
-      "status": "in_progress",
-      "metadata_status": "in_progress",
+      "status": "completed",
+      "metadata_status": "completed",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "pr_ids": [
@@ -3074,7 +3074,7 @@
       "id": "TRACK-21-PR-3",
       "track_id": "TRACK-21",
       "title": "Rust-first dhe::tabular pipeline and live PMTiles/DuckDB-Wasm Atlas",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-18-PR-2",
         "TRACK-21-PR-2"
@@ -3086,14 +3086,14 @@
       "plan_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/plan.md",
       "spec_path": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_21_rust_runtime_and_real_data_execution_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/atlas-execution-20261226/execution.json",
       "acceptance_note": "Wire polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) into Silver->Gold transforms and enable real PMTiles/DuckDB-Wasm offline queries; src/medallion.rs stays 3-tier."
     },
     {
       "id": "TRACK-22-PR-1",
       "track_id": "TRACK-22",
       "title": "ACMA RRL/Radcomms snapshots and Ookla Open Data (non-commercial gated)",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-2"
       ],
@@ -3129,7 +3129,7 @@
       "id": "TRACK-22-PR-3",
       "track_id": "TRACK-22",
       "title": "AER/Ergon/Powerlink SAIDI/SAIFI, DEA floods and RFDS/QLD ED summaries",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-1",
         "TRACK-19-PR-3"
@@ -3304,7 +3304,7 @@
       "id": "TRACK-26-PR-1",
       "track_id": "TRACK-26",
       "title": "Minimal temporal graph contracts and projection",
-      "status": "in_progress",
+      "status": "completed",
       "depends_on": [
         "TRACK-15-PR-6"
       ],
@@ -3317,14 +3317,14 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr1-projection-decision.json",
       "acceptance_note": "Versioned node/edge Parquet projection, source/temporal identity, deterministic fixtures and provenance."
     },
     {
       "id": "TRACK-26-PR-2",
       "track_id": "TRACK-26",
       "title": "Bounded graph research demonstration",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-26-PR-1"
       ],
@@ -3337,14 +3337,14 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr2-route-decision.json",
       "acceptance_note": "One research task against SQL baseline; accepted real or explicitly synthetic evidence, no duplicate Track 23 estimator."
     },
     {
       "id": "TRACK-26-PR-3",
       "track_id": "TRACK-26",
       "title": "Conditional hybrid retrieval benchmark and decision",
-      "status": "new",
+      "status": "completed",
       "depends_on": [
         "TRACK-26-PR-2"
       ],
@@ -3357,7 +3357,7 @@
       "plan_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/plan.md",
       "spec_path": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_26_graph_projection_and_optional_retrieval_20261223/spec.md",
-      "verification": null,
+      "verification": "verification/track-26-20261226/pr3-lookup-decision.json",
       "acceptance_note": "Compare SQL/lexical, explicit traversal and justified vector/hybrid variants; simplest passing or defer."
     }
   ],

@@ -213,7 +213,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
                                                   "track20-cohort-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
-            "track21-silver-qualification": {"track21-silver-evidence"},
+            "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
             "standards-automation": {"cargo-inventory", "rust-lcov", "intake", "mutation", "scorecard",
                                      "maintenance-results"},
@@ -287,7 +287,9 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
-                                             "abs-geography", "mbsp", "phidu", "aihw-deaths"])
+                                             "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
+                                             "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
+                                             "accc-site-years"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -322,9 +324,24 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn(driver, workflow["on"]["pull_request"]["paths"])
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
-                         " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]) + ")")
+                         " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
+                                     if key != "ookla-2025q1") + ")")
+        self.assertIn("conductor/verification/track-00-source-availability.json",
+                      workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
+                      workflow["on"]["pull_request"]["paths"])
+        self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
+        self.assertIn("conductor/verification/track-12-20261219/power/sources.json",
+                      workflow["on"]["pull_request"]["paths"])
         self.assertEqual(step["env"], {"GROUP": "${{ inputs.source }}"})
         self.assertEqual(step["run"], 'python -I -B tools/verify_archive_packet.py "$GROUP"')
+        ookla = "tools/verify_ookla_quarter.py"
+        for path in (ookla, "conductor/verification/track-01/source-availability.json"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
+        speedtest, = [s for s in steps if ookla in s.get("run", "")]
+        self.assertEqual(speedtest["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'ookla-2025q1'")
+        self.assertEqual(speedtest["run"], "python -I -B " + ookla)
+        self.assertNotIn("env", speedtest)
         for step in recovery:
             run = step["run"]
             for boundary in ("--proto '=https'", "--proto-redir '=https'", "--retry 2",
@@ -386,7 +403,8 @@ class MaintenanceProfileTests(unittest.TestCase):
             for status in ("passed", "changed", "missing", "timeout", "partial"):
                 attempts = []
 
-                def fake_run(args, **kwargs):
+                def fake_run(row, path):
+                    args = reader.command(row, path)
                     self.assertEqual(args[:2], ["curl", "-q"])
                     self.assertIn("--max-filesize", args)
                     self.assertEqual(args[args.index("--proto") + 1], "=https")
@@ -401,8 +419,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                     path.write_bytes(b"X" * len(data) if status == "changed" and len(attempts) == 2 else data)
                     return subprocess.CompletedProcess(args, 0, b"206" if status == "partial" else b"200")
 
-                with self.subTest(status=status), patch.object(reader.subprocess, "run", side_effect=fake_run):
-                    code = reader.check(rows, receipt, {"source": "fixture"}, root)
+                with (self.subTest(status=status), patch.object(reader, "select", return_value=rows),
+                      patch.object(reader, "fetch", side_effect=fake_run)):
+                    code = reader.check(rows, receipt, {"source": "phidu"}, root)
                     result = json.loads(receipt.read_bytes())
                     self.assertEqual(code, 0 if status == "passed" else 1)
                     self.assertEqual(len(result["observations"]), 3)
@@ -416,6 +435,444 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
 
+    def test_carrier_only_uses_six_exact_january_editions(self):
+        from tools import verify_archive_packet as reader
+        from tools import carrier_site_editions as original
+        from unittest.mock import patch
+
+        manifest = original.BASE / "sources.json"
+        self.assertEqual(reader.CARRIER_SHA, original.LOCK)
+        self.assertEqual(hashlib.sha256(manifest.read_bytes()).hexdigest(), original.LOCK)
+        entries = json.loads(manifest.read_bytes())["sources"]
+        names = ["rkr.json", "guide.pdf"] + [
+            f"{carrier}-{year}.csv" for carrier in ("Optus", "Telstra") for year in range(2024, 2027)]
+        rows = reader.carrier_years()
+        self.assertEqual([a.name for a in rows], names)
+        self.assertEqual([a.kind for a in rows], ["catalogue", "support"] + ["original"] * 6)
+        for a in rows:
+            item = entries[a.name]
+            self.assertEqual((a.url, a.size, a.digest), (item["url"], item["bytes"], item["sha256"]))
+            self.assertTrue(a.url.startswith("https://data.gov.au/"))
+            command = reader.command(a, Path("body"))
+            self.assertEqual(command[command.index("--max-redirs") + 1], "0")
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              self.assertRaises(ValueError)):
+            reader.main("accc-site-years")
+        fetch.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "fetch") as fetch:
+            root = Path(temp)
+            for bad in (rows[:-1], rows[::-1], rows + rows[:1], reader.power(), reader.select("phidu")):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt", {"source": "accc-site-years"}, root)
+            with self.assertRaises(ValueError):
+                reader.check(rows, root / "receipt", {"source": "aer-ergon-rin"}, root)
+            fetch.assert_not_called()
+
+    def test_carrier_schema_excludes_missing_years_and_unrecognised_flags(self):
+        from tools import verify_archive_packet as reader
+
+        header = ("Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+                  "UMTS900,LTE700,NR3500\r\n")
+        data = "2024,Optus,-17,146,0123456,,,,Y,Y,\r\n"
+        body = (header + data).encode()
+        self.assertEqual(reader.band_fields(body, "Optus", 2024, 1),
+                         {"rows": 1, "reported_3g_fields": ["UMTS900"]})
+        no_field = body.replace(b"UMTS900", b"LTE2600")
+        self.assertEqual(reader.band_fields(no_field, "Optus", 2024, 1)["reported_3g_fields"], [])
+        for raw in (body.replace(b"2024", b"2025"), body.replace(b"Optus", b"Telstra"),
+                    body.replace(b",Y,Y,", b",N,Y,"), body + data.encode(),
+                    body.replace(b"UMTS900", b"LTE700"), body.replace(b"UMTS900", b"UMTS?")):
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                reader.band_fields(raw, "Optus", 2024, 1)
+
+    def test_carrier_schema_rechecks_bytes_before_parsing_and_only_keeps_structure(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        raw = (b"Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+               b"UMTS900,LTE700\r\n2024,Optus,-17,146,0123456,,,,Y,Y\r\n")
+        rows = reader.carrier_years()
+        first = rows[2]
+        manifest = reader.carrier_manifest()
+        manifest[first.name]["data_rows"] = 1
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            for actual, expected in ((raw, raw), (raw + b"bad", raw), (b"bad", b"bad")):
+                asset = reader.Asset(first.name, "original", first.url, len(expected),
+                                     hashlib.sha256(expected).hexdigest())
+
+                def fake(row, path):
+                    path.write_bytes(actual)
+                    return subprocess.CompletedProcess([], 0, b"200")
+
+                with (patch.object(reader, "carrier_years", return_value=rows[:2] + [asset] + rows[3:]),
+                      patch.object(reader, "carrier_manifest", return_value=manifest),
+                      patch.object(reader, "band_fields", wraps=reader.band_fields) as parse,
+                      patch.object(reader, "fetch", side_effect=fake)):
+                    result = reader.observe(asset, root, screen="accc-site-years")
+                    self.assertEqual(parse.call_count, int(actual == expected))
+                    self.assertEqual("schema" in result, actual == raw)
+                    self.assertEqual("error" in result, actual == b"bad")
+                    self.assertNotIn("0123456", json.dumps(result))
+                    self.assertFalse(list(root.iterdir()))
+            for key in ("aer-ergon-rin", "unknown"):
+                with patch.object(reader, "fetch", side_effect=fake) as fail:
+                    with self.assertRaises(ValueError):
+                        reader.observe(first, root, screen=key)
+                    fail.assert_not_called()
+
+    def test_carrier_digest_and_schema_share_the_same_bounded_snapshot(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        raw = (b"Year,MNO,Latitude,Longitude,RFNSA ID,Co_funded,Co_contribution_program,Round,"
+               b"UMTS900,LTE700\r\n2024,Optus,-17,146,0123456,,,,Y,Y\r\n")
+        rows = reader.carrier_years()
+        first = rows[2]
+        asset = reader.Asset(first.name, "original", first.url, len(raw), hashlib.sha256(raw).hexdigest())
+        manifest = reader.carrier_manifest()
+        manifest[first.name]["data_rows"] = 1
+
+        def fake(row, path):
+            path.write_bytes(raw)
+            return subprocess.CompletedProcess([], 0, b"200")
+
+        original_open = Path.open
+        reads = []
+
+        def replace_before_second_open(path, mode="r", *args, **kwargs):
+            if path.name == "response" and mode == "rb":
+                if reads:
+                    with original_open(path, "wb") as handle:
+                        handle.write(raw.replace(b"UMTS900", b"UMTS850"))
+                reads.append(path)
+            return original_open(path, mode, *args, **kwargs)
+
+        with (tempfile.TemporaryDirectory() as temp,
+              patch.object(reader, "carrier_years", return_value=rows[:2] + [asset] + rows[3:]),
+              patch.object(reader, "carrier_manifest", return_value=manifest),
+              patch.object(reader, "fetch", side_effect=fake),
+              patch.object(Path, "open", replace_before_second_open)):
+            result = reader.observe(asset, Path(temp), screen="accc-site-years")
+            self.assertEqual(result["observed_bytes"], len(raw))
+            self.assertEqual(result["observed_sha256"], asset.digest)
+            self.assertEqual(result["schema"]["reported_3g_fields"], ["UMTS900"])
+            self.assertEqual(len(reads), 1)
+            reads.clear()
+            raw += b"x" * 1048577
+            oversized = reader.observe(asset, Path(temp), screen="accc-site-years")
+            self.assertEqual(oversized["error"], "structure_input_too_large")
+            self.assertIs(oversized["exact"], False)
+            self.assertNotIn("schema", oversized)
+
+    def test_carrier_structure_requires_catalogue_and_guide(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        rows = reader.carrier_years()
+        for missing in (None, 0, 1, 4):
+            def observe(item, scratch, *, screen=False):
+                hit = rows.index(item) != missing
+                result = dict(name=item.name, kind=item.kind, exact=hit)
+                if hit and screen:
+                    result["schema"] = {"rows": 123, "reported_3g_fields": []}
+                return result
+            with tempfile.TemporaryDirectory() as tmp, patch.object(reader, "observe", side_effect=observe) as test:
+                root = Path(tmp)
+                output = root / "receipt"
+                code = reader.check(rows, output, {"source": "accc-site-years"}, root)
+                receipt = json.loads(output.read_bytes())
+                self.assertEqual(code, int(missing is not None))
+                self.assertEqual(test.call_count, 8)
+                self.assertEqual(sum("schema" in r for r in receipt["observations"]),
+                                 0 if missing in (0, 1) else 6 - int(missing is not None))
+                self.assertIs(receipt["catalogue_exact"], missing != 0)
+                self.assertEqual(receipt["carrier_manifest_sha256"], reader.CARRIER_SHA)
+                for key in ("terms_exact", "publication_authorised", "analytical_admission",
+                            "service_dates_identified", "reliance_identified", "redistribution_authorised"):
+                    self.assertIs(receipt[key], False)
+                self.assertEqual(receipt["hub_bytes_uploaded"], 0)
+                self.assertEqual(receipt["status"], "annual_schema_matched_only" if code == 0
+                                 else "packet_incomplete_or_changed")
+
+
+    def test_ergon_recovery_is_limited_to_the_reviewed_editions(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        catalogue = verify.ROOT / "conductor/verification/track-12-20261219/power/sources.json"
+        raw = catalogue.read_bytes()
+        self.assertEqual(reader.POWER_SHA, hashlib.sha256(raw).hexdigest())
+        sources = json.loads(raw)["sources"]
+        rows = reader.power()
+        self.assertEqual([(r.name, r.kind) for r in rows], [
+            ("copyright", "terms"), ("report", "support"), ("rin", "original")])
+        for row in rows:
+            self.assertEqual((row.url, row.size, row.digest),
+                             tuple(sources[row.name][k] for k in ("url", "bytes", "sha256")))
+            self.assertTrue(row.url.startswith("https://www.aer.gov.au/"))
+            command = reader.command(row, Path("unused"))
+            self.assertEqual(command[command.index("--max-redirs") + 1], "0")
+        with patch.object(reader, "POWER_SHA", "0" * 64), self.assertRaises(ValueError):
+            reader.power()
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader.subprocess, "run") as call,
+              self.assertRaises(ValueError)):
+            reader.main("aer-ergon-rin")
+        call.assert_not_called()
+        with tempfile.TemporaryDirectory() as temp, patch.object(reader, "observe") as observe:
+            root = Path(temp)
+            for alias, group in [("aer-ergon-rin", g) for g in
+                                 ([], rows[1:], rows[::-1], rows + rows, reader.select("phidu"))] + [
+                                    ("phidu", rows), ("acma-rrl-docs", rows), ("unknown", rows)]:
+                with self.subTest(alias=alias), self.assertRaises(ValueError):
+                    reader.check(group, root / "proof.json", {"source": alias}, root)
+            observe.assert_not_called()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_ergon_distinguishes_literal_text_from_pronunciation_guides(self):
+        from tools import verify_archive_packet as reader
+        import zipfile
+
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        hidden = '<t>other</t><rPh sb="0" eb="5"><t> SAIFI </t></rPh>'
+        shown = '<r><t>SAI</t></r><r><t>DI</t></r><rPh sb="0" eb="5"><t>reading</t></rPh>'
+        sst = f'<sst {ns}><si>{hidden}</si><si>{shown}</si></sst>'
+        inline = f'<c t="inlineStr"><is>{shown}</is></c><c t="inlineStr"><is>{hidden}</is></c>'
+        refs = '<c t="s"><v>0</v></c><c t="s"><v>1</v></c>'
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "sample.xlsx"
+
+            def count(cells, strings=None, extra=""):
+                with zipfile.ZipFile(path, "w") as book:
+                    if strings is not None:
+                        book.writestr("xl/sharedStrings.xml", strings)
+                    book.writestr("xl/worksheets/sheet1.xml",
+                                  f'<worksheet {ns}><sheetData><row>{cells}</row></sheetData>{extra}</worksheet>')
+                return reader.reliability_labels(path)
+
+            self.assertEqual(count(refs + inline, sst), {"SAIDI": 2, "SAIFI": 0})
+            self.assertEqual(count(inline), {"SAIDI": 1, "SAIFI": 0})
+            for args in ((refs,), (refs, sst, "<sheetData/>"), (inline.replace('<is>', '<is/><is>'),),
+                         (refs.replace("<v>0", "<v>1</v><v>0"), sst),
+                         ('<c t="inlineStr"><v>SAIDI</v></c>',),
+                         ('<c t="inlineStr"><is><t>SAI</t><t>DI</t></is></c>',),
+                         (refs, sst.replace('<r><t>SAI', '<r><t/><t>SAI')),
+                         (refs, sst.replace('<t>other', '<r><t>fake</t></r><t>other'))):
+                with self.subTest(args=args), self.assertRaises(ValueError):
+                    count(*args)
+
+    def test_ergon_only_counts_referenced_labels_in_an_exact_workbook(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+        import io
+        import zipfile
+
+        def book(shared, sheet):
+            body = io.BytesIO()
+            with zipfile.ZipFile(body, "w") as archive:
+                archive.writestr("xl/sharedStrings.xml", shared)
+                archive.writestr("xl/worksheets/sheet1.xml", sheet)
+            return body.getvalue()
+
+        ns = 'xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"'
+        shared = (f"<sst {ns}><si><r><t>SAI</t></r><r><t>DI</t></r></si>"
+                  "<si><t>SAIFI unused</t></si><si><t>xSAIDI NA-SAIFIx</t></si></sst>")
+        sheet = (f"<worksheet {ns}><sheetData><row r='1'>"
+                 "<c t='s'><v>0</v></c><c t='s'><v>2</v></c><c><v>127.414</v></c>"
+                 "<c t='inlineStr'><is><t>2024 saidi / Saifi</t></is></c>"
+                 "<c t='str'><f>F()</f><v>SAIFI</v></c>"
+                 "</row></sheetData></worksheet>")
+        good = book(shared, sheet)
+        bad = [b"bad zip", book(shared, "<bad"), book("<bad", sheet),
+               book(shared, sheet.replace("<v>2", "<v>-1")), book(shared, sheet.replace("<v>2", "<v>3"))]
+        with tempfile.TemporaryDirectory() as folder:
+            sample = Path(folder) / "book.xlsx"
+            sample.write_bytes(book(shared, f"<worksheet {ns}><sheetData/></worksheet>"))
+            self.assertEqual(reader.reliability_labels(sample), {"SAIDI": 0, "SAIFI": 0})
+            for malformed in (book(shared, f"<worksheet {ns}/>"),
+                              book("<wrong/>", sheet), book(shared, "<worksheet><sheetData/></worksheet>")):
+                sample.write_bytes(malformed)
+                with self.assertRaises(ValueError):
+                    reader.reliability_labels(sample)
+        with zipfile.ZipFile(io.BytesIO(good)) as zf:
+            with (patch.object(reader.zipfile, "ZipFile", return_value=zf),
+                  patch.object(zf, "namelist", return_value=zf.namelist() + ["xl/sharedStrings.xml"]),
+                  self.assertRaises(ValueError)):
+                reader.reliability_labels(Path("unused"))
+        rows = reader.power()
+
+        def copy(row, body):
+            return reader.Asset(row.name, row.kind, row.url, len(body), hashlib.sha256(body).hexdigest())
+
+        data = {"copyright": b"terms", "report": b"landing page", "rin": good}
+        entries = [copy(row, data[row.name]) for row in rows]
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            path = root / "result.json"
+            for changed in (None, "report", "copyright", "rin", *bad):
+                payloads = dict(data)
+                chosen = entries
+                if isinstance(changed, str):
+                    payloads[changed] += b"changed"
+                elif changed is not None:
+                    payloads["rin"] = changed
+                    chosen = entries[:2] + [copy(rows[2], changed)]
+
+                def fake(row, target):
+                    target.write_bytes(payloads[row.name])
+                    return subprocess.CompletedProcess([], 0, b"200")
+
+                with (self.subTest(changed=str(changed)[:14]), patch.object(reader, "power", return_value=chosen),
+                      patch.object(reader, "reliability_labels", wraps=reader.reliability_labels) as count_labels,
+                      patch.object(reader, "fetch", side_effect=fake)):
+                    code = reader.check(chosen, path, {"source": "aer-ergon-rin"}, root)
+                    self.assertEqual(count_labels.call_count, int(not isinstance(changed, str)))
+                    receipt = json.loads(path.read_bytes())
+                    self.assertEqual(code, int(changed is not None))
+                    self.assertFalse(receipt["analytical_admission"] or receipt["publication_authorised"])
+                    self.assertFalse(receipt["reliability_estimates_admitted"])
+                    self.assertEqual(receipt["observations"][2]["exact"], changed != "rin")
+                    if changed is None:
+                        self.assertEqual(receipt["label_cells"], {"SAIDI": 2, "SAIFI": 1})
+                        self.assertEqual(receipt["status"], "matched_label_screen_only")
+                    else:
+                        self.assertIsNone(receipt["label_cells"])
+                        self.assertNotEqual(receipt["status"], "matched_label_screen_only")
+                    self.assertNotIn("127.414", path.read_text())
+                    self.assertNotIn("2024 saidi", path.read_text())
+                    self.assertEqual(list(root.iterdir()), [path])
+
+    def test_track00_inputs_only_include_qualified_pack_and_non_client_documents(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        source = verify.ROOT / "conductor/verification/track-00-source-availability.json"
+        updates = json.loads(source.read_bytes())["source_updates"]
+        pack, = updates["ABS_DATAPACKS"]["qualified_assets"]
+        asset, = reader.foundation("abs-gcp-qld")
+        self.assertEqual((asset.name, asset.url, asset.size, asset.digest),
+                         tuple(pack[k] for k in ("source_id", "asset_url", "asset_bytes", "asset_sha256")))
+        self.assertEqual(asset.embedded_terms, (pack["terms_bytes"], pack["terms_sha256"]))
+        docs = reader.foundation("acma-rrl-docs")
+        expected = [d for d in updates["ACMA_RRL_LICENSE"]["evidence"] if "url" in d]
+        self.assertEqual([d.kind for d in docs], ["terms", "support"])
+        self.assertEqual([d.name for d in docs], ["rrl-terms.txt", "rrl-format.xlsx"])
+        self.assertEqual([(d.url, d.size, d.digest) for d in docs],
+                         [(d["url"], d["bytes"], d["sha256"]) for d in expected])
+        self.assertTrue(all(d.url.startswith("https://cdn.acma.gov.au/offline-rrl/doc/") for d in docs))
+        with self.assertRaises(ValueError):
+            reader.foundation("rrl-clients")
+        with patch.object(reader, "FOUNDATION_SHA", "f" * 64), self.assertRaises(ValueError):
+            reader.foundation("abs-gcp-qld")
+        with patch.dict(reader.os.environ, {}, clear=True), patch.object(reader.subprocess, "run") as call:
+            with self.assertRaises(ValueError):
+                reader.main("acma-rrl-docs")
+            with self.assertRaises(ValueError):
+                reader.fetch(asset, Path("unused"))
+            for item in (asset, *docs):
+                cmd = reader.command(item, Path("unused"))
+                self.assertEqual(cmd[-2:], ["--", item.url])
+                self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "0")
+            call.assert_not_called()
+
+    def test_pack_requires_an_exact_archive_and_one_matching_terms_member(self):
+        from tools import verify_archive_packet as reader
+        import io
+        import zipfile
+        from unittest.mock import patch
+
+        digest = lambda b: hashlib.sha256(b).hexdigest()
+        terms = b"test terms"
+        identity = {"source": "abs-gcp-qld"}
+        for case in ("ok", "stale", "absent", "duplicate", "broken", "partial", "wrong_pack", "refused"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                buffer = io.BytesIO()
+                with zipfile.ZipFile(buffer, "w") as pack:
+                    pack.writestr("data.csv", b"do not retain")
+                    if case != "absent":
+                        pack.writestr("docs/text.txt", terms if case != "stale" else b"lost terms")
+                    if case == "duplicate":
+                        pack.writestr("other.txt", terms)
+                raw = b"bad zip" if case == "broken" else buffer.getvalue()
+                asset = reader.Asset("pack", "original", "https://example.invalid", len(raw),
+                                     digest(raw), (len(terms), digest(terms)))
+
+                def fake(row, path):
+                    cmd = reader.command(row, path)
+                    if case == "refused":
+                        return subprocess.CompletedProcess(cmd, 22, b"503")
+                    path = Path(cmd[cmd.index("--output") + 1])
+                    path.write_bytes(raw + b"X" if case == "wrong_pack" else raw)
+                    return subprocess.CompletedProcess(cmd, 0, b"206" if case == "partial" else b"200")
+
+                with patch.object(reader, "fetch", side_effect=fake):
+                    with self.assertRaises(ValueError):
+                        reader.check([asset], receipt, identity, root)
+                    with patch.object(reader, "foundation", return_value=[asset]):
+                        code = reader.check([asset], receipt, identity, root)
+                data = json.loads(receipt.read_bytes())
+                self.assertEqual(code, 0 if case == "ok" else 1)
+                self.assertEqual(data["source_exact"], case not in ("partial", "wrong_pack", "refused"))
+                self.assertEqual(data["terms_exact"], case == "ok")
+                self.assertIsNone(data["support_exact"])
+                self.assertFalse(data["publication_authorised"] or data["analytical_admission"])
+                self.assertEqual(data["hub_bytes_uploaded"], 0)
+                for withheld in (b"do not retain", b"docs/text.txt", terms):
+                    self.assertNotIn(withheld, receipt.read_bytes())
+                self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_radio_document_matches_never_count_as_an_original_registry_match(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        for changed in (None, "support", "terms"):
+            with self.subTest(changed=changed), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                rows = reader.foundation("acma-rrl-docs")
+
+                def observe(row, scratch):
+                    return {"kind": row.kind, "exact": row.kind != changed}
+
+                with patch.object(reader, "observe", side_effect=observe):
+                    code = reader.check(rows, receipt, {"source": "acma-rrl-docs"}, root)
+                    data = json.loads(receipt.read_bytes())
+                    self.assertEqual(code, int(changed is not None))
+                    self.assertIs(data["source_exact"], False)
+                    self.assertEqual(data["terms_exact"], changed != "terms")
+                    self.assertEqual(data["support_exact"], changed != "support")
+                    if changed is None:
+                        self.assertEqual(data["status"], "reference_documents_matched_no_technical_archive")
+                    self.assertFalse(data["publication_authorised"] or data["analytical_admission"])
+                    for wrong in (rows[:1], rows[1:], rows + [rows[0]]):
+                        with self.assertRaises(ValueError):
+                            reader.check(wrong, receipt, {"source": "acma-rrl-docs"}, root)
+                    with self.assertRaises(ValueError):
+                        reader.check(rows, receipt, {"source": "abs-geography"}, root)
+
+    def test_receipt_rejects_mixed_or_aliased_selections_before_observing_objects(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        mixed = reader.foundation("abs-gcp-qld") + reader.foundation("acma-rrl-docs")
+        documents = reader.select("phidu")
+        mutations = [(alias, mixed) for alias in (*reader.GROUPS, "unknown", None)]
+        mutations.extend([("abs-geography", documents), ("phidu", documents[::-1]),
+                          ("phidu", documents + [documents[0]]),
+                          ("phidu", documents[:-1]), ("unknown", documents)])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            receipt = root / "result.json"
+            with patch.object(reader, "observe", side_effect=lambda row, scratch: {
+                    "kind": row.kind, "exact": True, "embedded_terms": {"exact": False}}) as observe:
+                for source, rows in mutations:
+                    with self.subTest(source=source, count=len(rows)), self.assertRaises(ValueError):
+                        reader.check(rows, receipt, {"source": source}, root)
+                observe.assert_not_called()
+                self.assertFalse(receipt.exists())
+
     def test_manual_packet_check_cannot_start_from_an_ordinary_checkout(self):
         from tools import verify_archive_packet as reader
         from unittest.mock import patch
@@ -424,6 +881,109 @@ class MaintenanceProfileTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 reader.main("abs-geography")
             call.assert_not_called()
+
+    def test_speedtest_receipt_requires_versioned_mobile_and_fixed_readbacks(self):
+        from tools import verify_ookla_quarter as reader
+        from unittest.mock import patch
+
+        doc = b"publisher CC BY-NC-SA 4.0"
+        terms = b"Attribution-NonCommercial-ShareAlike 4.0 International"
+        mobile = b"PAR1" + b"M" * 36 + b"PAR1"
+        fixed = b"PAR1" + b"F" * 35 + b"PAR1"
+        sha = lambda b: hashlib.sha256(b).hexdigest()
+        from frontier.australian_atlas import ADMITTED_LICENCE_PARTITIONS
+        terms_record = reader.licence()
+        self.assertEqual(terms_record["licence"], "CC BY-NC-SA 4.0")
+        self.assertEqual(ADMITTED_LICENCE_PARTITIONS[terms_record["licence"]], terms_record["partition"])
+        self.assertFalse(terms_record["redistribution_authorised"] or terms_record["source_exact"])
+        self.assertNotEqual(reader.FIXED, reader.PINNED)
+        identity = {"run_id": "fixture"}
+        tests = ("ok", "bad_document", "bad_terms", "bad_mobile", "version", "fixed_drift", "partial",
+                 "unversioned", "invalid_version", "short", "oversize", "encoded", "timeout",
+                 "mobile_edition", "bad_magic", "short_fixed", "network_status", "same_payload", "same_payload_version")
+        for case in tests:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                receipt = root / "receipt.json"
+                requests = []
+
+                def fetch(url):
+                    import io
+
+                    requests.append(url)
+                    position = len(requests) - 1
+                    body = [doc, terms, mobile, fixed, fixed][position]
+                    if (position, case) in {(0, "bad_document"), (1, "bad_terms"),
+                                            (2, "bad_mobile"), (4, "fixed_drift")}:
+                        body = body[:5] + b"?" * (len(body) - 9) + body[-4:]
+                    if case == "timeout" and position == 2:
+                        raise TimeoutError("a private error must be omitted")
+                    if case in {"same_payload", "same_payload_version"} and position in (3, 4):
+                        body = mobile
+                    if case == "bad_magic" and position == 3:
+                        body = b"nope" + body[4:]
+                    if case == "short_fixed" and position == 3:
+                        body = b"PAR1PAR1"
+                    if case == "network_status" and position == 3:
+                        from urllib.error import HTTPError
+                        raise HTTPError(url, 403, "refused", {}, None)
+                    reply = io.BytesIO(body)
+                    reply.status = 206 if case == "partial" and position == 3 else 200
+                    reply.headers = {"Content-Length": str(len(body))}
+                    if position >= 2:
+                        version = reader.MOBILE_VERSION if position == 2 else "fixed.version-1"
+                        reply.headers["x-amz-version-id"] = version
+                    if case == "same_payload_version" and position in (3, 4):
+                        reply.headers["x-amz-version-id"] = reader.MOBILE_VERSION
+                    if case == "mobile_edition" and position == 2:
+                        reply.headers["x-amz-version-id"] = "mobile.edition"
+                    if case == "version" and position == 4:
+                        reply.headers["x-amz-version-id"] = "other"
+                    if case == "unversioned" and position == 3:
+                        reply.headers["x-amz-version-id"] = "null"
+                    if case == "invalid_version" and position == 3:
+                        reply.headers["x-amz-version-id"] = "unreviewed&parameter=1"
+                    if case == "short" and position == 4:
+                        reply.headers["Content-Length"] = "41"
+                    if case == "oversize" and position == 4:
+                        reply.headers["Content-Length"] = str(1 << 36)
+                    if case == "encoded" and position == 4:
+                        reply.headers["Content-Encoding"] = "gzip"
+                    return reply
+
+                with patch.object(reader, "DOC_SHA", sha(doc)), patch.object(reader, "MOBILE",
+                        (len(mobile), sha(mobile))), patch.object(reader, "fetch", fetch):
+                    code = reader.observe(receipt, identity)
+                data = json.loads(receipt.read_bytes())
+                self.assertEqual(code, 0 if case == "ok" else 1)
+                self.assertFalse(data["publication_authorised"] or data["analytical_admission"]
+                                 or data["commercial_use"] or data["terms_exact"] or data["hub_bytes_uploaded"])
+                self.assertEqual(data["partition"], "non_commercial_share_alike")
+                self.assertNotIn("private error", receipt.read_text())
+                self.assertEqual(list(root.iterdir()), [receipt])
+                if case == "ok":
+                    self.assertEqual(len(requests), 5)
+                    self.assertEqual(requests[4], requests[3] + "?versionId=fixed.version-1")
+                    self.assertEqual(data["checks"]["fixed_pinned"]["sha256"], sha(fixed))
+                    self.assertEqual(data["checks"]["mobile_pinned"]["sha256"], sha(mobile))
+                elif case in {"bad_document", "bad_terms"}:
+                    self.assertLessEqual(len(requests), 2)
+                elif case in {"partial", "unversioned", "invalid_version"}:
+                    self.assertEqual(len(requests), 4)
+
+    def test_speedtest_intake_has_no_local_network_mode(self):
+        from tools import verify_ookla_quarter as reader
+        from unittest.mock import patch
+        import os
+
+        with patch.dict(os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch:
+            with self.assertRaisesRegex(ValueError, "trusted main"):
+                reader.main()
+            fetch.assert_not_called()
+        with patch.dict(os.environ, {}, clear=True), patch.object(reader, "build_opener") as opener:
+            with self.assertRaisesRegex(ValueError, "trusted main"):
+                reader.fetch(reader.DOC)
+            opener.assert_not_called()
 
     def test_health_preflight_reconciles_each_zip_and_its_own_terms(self):
         from tools import health_descriptive as health
@@ -517,7 +1077,33 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
         self.assertNotIn("secrets.", str(workflow))
         self.assertNotIn("id-token", str(workflow))
-        job, = workflow["jobs"].values()
+        self.assertEqual(set(workflow["jobs"]), {"synthetic-silver", "synthetic-atlas"})
+        job = workflow["jobs"]["synthetic-silver"]
+        tiles = workflow["jobs"]["synthetic-atlas"]
+        self.assertEqual(tiles["if"], job["if"])
+        self.assertNotIn("permissions", tiles)
+        self.assertNotIn("needs", tiles)
+        self.assertFalse(any("continue-on-error" in step for step in tiles["steps"]))
+        self.assertFalse(any("if" in step for step in tiles["steps"][:-1]))
+        checkout, = [s for s in tiles["steps"] if s.get("uses", "").startswith("actions/checkout@")]
+        self.assertEqual(checkout["with"]["persist-credentials"], "false")
+        tile_script = "\n".join(s.get("run", "") for s in tiles["steps"])
+        for text in ("npm ci", "--ignore-scripts", "tests/test_track18_australian_atlas.py",
+                     "build_tiles.py --offline", "verify-tiles.mjs", "synthetic-areas.pmtiles",
+                     "tests/verify_track21_tiles.py --offline", 'test -s "$summaries/writer.json"',
+                     'test -s "$summaries/reader.json"', "chromium", "LICENSE", 'node build-query.mjs "$out"',
+                     "node check-query.mjs offline-atlas disk", "sha256sum --check SHA256SUMS",
+                     'test -s "$summaries/build.json"', 'test -s "$summaries/browser.json"',
+                     'cmp "$summaries/writer.json" "$out/receipt.json"'):
+            self.assertIn(text, tile_script)
+        upload = tiles["steps"][-1]
+        self.assertEqual(upload.get("if"), "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
+        self.assertTrue(upload["uses"].startswith("actions/upload-artifact@"))
+        self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/atlas-summary/")
+        for path in ("LICENSE", "tools/australian-atlas/**", "frontier/australian_atlas.py",
+                     "tests/test_track18_australian_atlas.py", "tests/verify_track21_tiles.py"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         self.assertNotIn("permissions", job)
         for predicate in ("github.repository == 'edithatogo/digitalequity'",
                           "github.repository_id == '1497110892'",
@@ -540,8 +1126,15 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("tests/test_temporal_graph.py", projection["run"])
         self.assertIn("--offline --dhe target/debug/dhe", projection["run"])
         self.assertIn("track21-silver-evidence/graph-synthetic.json", projection["run"])
+        self.assertIn("tests/verify_track26_lookup.py --offline --dhe target/debug/dhe", projection["run"])
+        self.assertIn("track21-silver-evidence/lookup-synthetic.json", projection["run"])
         self.assertNotIn("if", projection)
         for path in ("tools/temporal_graph.py", "fixtures/temporal-graph/**",
+                     "tools/temporal_routes.py", "tools/temporal_routes.sql",
+                     "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
+                     "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/**",
+                     "conductor/verification/track-26-20261226/pr2-route-decision.json",
+                     "conductor/verification/track-26-20261226/pr1-projection-decision.json",
                      "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
                      "tools/qualify_native_suite.py", "tools/verify.py",
                      "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):
@@ -574,7 +1167,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
                                                   "kairos-parity", "cohort-parity"},
             "outcomes-estimator": {"estimator"},
-            "track21-silver-qualification": {"synthetic-silver"},
+            "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
             "standards-events": {"label", "observe-startup", "startup"},
             "repository-maintenance": {"source-contract", "continuation-contracts", "ci-observation"},
@@ -597,7 +1190,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                     observed.setdefault(path.stem, set()).add(name)
                     self.assertTrue(runs)
                     probe = steps[runs[0]]
-                    if (path.stem, name) == ("native-qualification", "linux"):
+                    if (path.stem, name) in {("native-qualification", "linux"),
+                                             ("track21-silver-qualification", "synthetic-atlas")}:
                         self.assertEqual(uses, [])
                         self.assertEqual(job["container"]["image"],
                                          "python:3.15.1-slim-trixie@sha256:"

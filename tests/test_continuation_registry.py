@@ -305,6 +305,48 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_recorded_atlas_runs_bind_the_same_synthetic_tiles_and_report_late_checks(self):
+        root = BASE / "verification/atlas-execution-20261226"
+        self.check_current_files(root, {
+            "execution.json": "ea20cec432dc81b15f7d1086e9da752592afcf017e2fb696f2094488f12cbe6c",
+            "python.json": "db13c6f9cf66807f3547cb771ec92ee13c744ad7eee3c935f3dbd6552bd85159",
+        })
+        package = json.loads((root / "python.json").read_bytes())
+        self.assertEqual((package["groups"], package["wheels"]), (5, 36))
+        self.assertEqual(package["scope"], "linux_x86_64_cpython_3_15_1_only")
+        self.assertFalse(package["all_platforms_qualified"] or package["scheduled_workflow_admitted"])
+        self.assertEqual(package["receiving"]["required_success_after_merge"], [])
+        self.check_current_files(BASE.parent, package["input_sha256"])
+        atlas = json.loads((root / "execution.json").read_bytes())
+        self.check_current_files(BASE, {
+            "verification/tabular-replay-20261226/actions.json": atlas["previous_tabular_actions_sha256"]
+        })
+        self.assertEqual((atlas["slice_id"], atlas["scope"]), ("TRACK-21-PR-3", "software_only"))
+        self.assertEqual((atlas["tier_count"], atlas["writer_bytes"]), (3, 2496))
+        for field in ("atlas_synthetic_only", "remaining_track16_batch", "public_promotion_hold"):
+            self.assertIs(atlas[field], True)
+        for field in ("publication_authorised", "scientific_admission", "care_approval"):
+            self.assertIs(atlas[field], False)
+        attempts = atlas["first_attempt_pull_request_runs"]
+        self.assertEqual(len({r["run_id"] for r in attempts}), 3)
+        for name in ("reader.json", "writer.json"):
+            self.assertEqual(len({r["member_sha256"][name] for r in attempts}), 1)
+        for attempt, pr in zip(attempts[1:], ("178", "179"), strict=True):
+            receiving = atlas["receiving"][pr]
+            self.assertEqual(attempt["head_sha"], receiving["head_sha"])
+            self.assertEqual(len(set(receiving["required_success_after_merge"])), 11)
+            self.assertGreater(receiving["last_required_success_at"], receiving["merged_at"])
+        reader, build, browser = atlas["tile_reader"], atlas["offline_build"], atlas["browser"]
+        for check in (reader, build, browser):
+            self.assertEqual(check["status"], "passed")
+            self.assertIs(check["synthetic"], True)
+            self.assertIs(check["publication_authorised"], False)
+        self.assertEqual((reader["feature_instances"], reader["tiles"], reader["refusals"]), (18, 4, 17))
+        self.assertEqual(len(build["sha256"]), 13)
+        self.assertEqual(reader["archive_sha256"], build["sha256"]["synthetic-areas.pmtiles"])
+        self.assertEqual((browser["origin"], browser["metric_status_cases"], browser["refusals"],
+                          browser["remote_requests"]), ("disk", 10, 2, 0))
+
     def test_native_reception_is_bound_to_two_distinct_synthetic_builds(self):
         plan = json.loads((BASE / "architecture-plan.json").read_bytes())
         slices = {s["id"]: s for s in plan["pull_request_slices"]}
@@ -1320,6 +1362,7 @@ class PublicReceiptTests(unittest.TestCase):
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
+            "tools/verify_ookla_quarter.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
@@ -1327,7 +1370,24 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/interop/record_parity.sh",
             "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
             "tools/study01_health.py",
+            "tools/australian-atlas/build_tiles.py", "tools/australian-atlas/verify-tiles.mjs",
+            "tools/australian-atlas/package.json", "tools/australian-atlas/package-lock.json",
+            "tests/test_track18_australian_atlas.py", "frontier/australian_atlas.py",
+            "tests/verify_track21_tiles.py",
+            "tools/australian-atlas/START.txt",
+            "tools/australian-atlas/THIRD-PARTY.txt",
+            "tools/australian-atlas/build-query.mjs",
+            "tools/australian-atlas/check-query.mjs",
+            "tools/australian-atlas/explore.css",
+            "tools/australian-atlas/explore.html",
+            "tools/australian-atlas/explore.mjs",
+            "tools/australian-atlas/index.html",
+            "tools/australian-atlas/page.js",
+            "tools/australian-atlas/atlas.js",
+            "tools/australian-atlas/query-worker.mjs",
             "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
+            "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
+            "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])

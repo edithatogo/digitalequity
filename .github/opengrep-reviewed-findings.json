@@ -40,6 +40,10 @@
       "sha256": "42fc49642757a5901e913e01e8f18297dbb4304a14a6a269ac923798bccc6ca2"
     },
     {
+      "path": "tools/australian-atlas/build_tiles.py",
+      "sha256": "3a4543fb69b37476dedf4d5cdda2589956358fe72c46d88aec6a54438dfcd400"
+    },
+    {
       "path": "tools/bitre_support.py",
       "sha256": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623"
     },
@@ -432,6 +436,14 @@
       "sha256": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2"
     },
     {
+      "path": "tools/temporal_lookup.py",
+      "sha256": "22b37e2df49d75046f15ab1c5cce83315e4903caf95f63dc121c41bba1cd58ef"
+    },
+    {
+      "path": "tools/temporal_routes.py",
+      "sha256": "7644d35b75c1c38e0029b41de95f85d8bbf1f53baf53e6e8f5c58f8ad9458c82"
+    },
+    {
       "path": "tools/track07_release.py",
       "sha256": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2"
     },
@@ -445,11 +457,15 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+      "sha256": "546c548f6d07f74e653d4d04222e950e69ee10adf8def5fad1c012941f87f3c9"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+    },
+    {
+      "path": "tools/verify_ookla_quarter.py",
+      "sha256": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df"
     },
     {
       "path": "tools/verify_python_wheels.py",

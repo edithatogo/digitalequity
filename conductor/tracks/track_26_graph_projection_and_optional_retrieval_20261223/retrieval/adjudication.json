@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "decision": "unanimous_key_only_before_retrieval",
+  "date_utc": "2026-12-26",
+  "candidate": "d7750b482df7af4f98e415222fe3679da1a5cc80",
+  "files": {
+    "protocol.md": "56afd2f51a411612f41cb139401cbc42f2cc0988c8c83a75c343cd64d1dad55a",
+    "queries.txt": "65be034fe0527ad4d889abe90caf735a713eb2d1ef535073de63d385ccc87b39",
+    "answers.txt": "e4a8cae586a22fbf454421a7c6a6aeb95a9c658c71c709a0ecf920b7272517a9"
+  },
+  "inventory_sha256": "ce0b107af53af57670ecdf2415f40bbdf897ccf309fb1ef53d55aae3c941b761",
+  "common": {
+    "source_release_id": "synthetic_access_network_v1",
+    "source_sha256": "eb97c212e18b7f6463d65ec7549d27aa2c777570112cfcf5638049ec044d239d",
+    "terms_sha256": "e008f44acde518e05018185ad554bef94a40847fe373772554f4f92761e9dc4d",
+    "licence": "Apache-2.0"
+  },
+  "common_applies_to": "Every accepted answer, including missing paths. No provenance for refused queries.",
+  "reviews": [
+    {
+      "run_id": "/root/methods_review/questions-20261226T134037Z",
+      "scope": "Derive answers and all supporting relationships from the primary fixture. Review question meaning and uncertainty.",
+      "evidence": "32 lines, identified 121 question and edge pairs, verified the question digest and provided the matching answer digest.",
+      "disposition": "pass"
+    },
+    {
+      "run_id": "/root/evidence_review/TRACK-26-ANSWERS-EG-20261226-60",
+      "scope": "Independently derive the full answer set. Review provenance and the separation of refused questions.",
+      "evidence": "32 lines, verified question, network and terms digests, counted 121 pairs and provided the matching answer digest.",
+      "disposition": "pass"
+    },
+    {
+      "run_id": "/root/repro_review/20261226T134100Z",
+      "scope": "Independently derive all responses to test the reference instructions for ambiguity.",
+      "evidence": "32 lines, verified the question, network and terms digests. All answers and common fields agree.",
+      "disposition": "pass"
+    }
+  ],
+  "reconciliation": "All three reviewers used only the protocol, questions, original network, terms and inventory. They had seen earlier path outcomes. Each submitted a separate key before reconciliation. The three texts agreed on every verdict, edge set and common field. No dissent or material ambiguity. The single retained key includes all three identical responses.",
+  "restrictions": "Synthetic software check only. No inference about generalisation or real service. No new rights or scientific admission."
+}

@@ -54,3 +54,134 @@ differed and no group cleared the check.
 Run the synthetic tests under `make verify VERIFY_PROFILES=contracts`.
 Revert the four choices, reader, tests and forward hashes together to
 withdraw this extension. Keep prior receipts and both packet editions.
+
+## Track 00 checks
+
+Two manual choices use exact entries from the
+[Track 00 receipt](../conductor/verification/track-00-source-availability.json).
+They supplement the original packets. Before retrieval the reader
+checks every selection against its own exact group. It rejects mixed
+editions, alternate labels, omissions and duplicate objects. A licence
+from a different packet cannot stand in for the Census terms.
+The workflow compares only the
+three named public objects below. It rejects redirects, requires HTTP 200
+and discards all response bytes. Failed downloads and changed editions
+remain failed. A later attempt has its own receipt.
+
+**Queensland Census profile.** Select `abs-gcp-qld` for the 2021 ABS
+General Community Profile at SA2. Require exactly 12,635,378 bytes and
+the original ZIP checksum. The historical terms file has a checksum and
+size but no separate download URL. Check whether exactly one member
+of that archive matches the 1,988-byte terms edition. Read candidates
+in memory only after the whole archive matches. Do not extract members
+to disk, retain names or parse Census rows. Absence of a matching member
+leaves the terms unresolved. It says nothing about licence changes.
+
+The earlier [native mapping](../src/covariates.rs) qualified selected
+fields for one SA2 only. Preserve ABS attribution, source and access
+date, perturbation and exceptions. No readback, additional field,
+national estimate, Track 16 adapter admission or right to redistribute
+the archive follows from a successful check.
+
+**Radio documentation.** Select `acma-rrl-docs` to check the ACMA
+licence and Spectra format dictionary. Require both digests and the
+two lengths of 3,941 and 23,889 bytes respectively. Keep `source_exact`
+false even on success. `terms_exact` covers only the licence and
+`support_exact` only the dictionary. The allowlist excludes the
+technical archive, daily updates, identifiers and all client records.
+These documents cannot identify live service, network technology or
+a shutdown date. Keep the bespoke conditions and required attribution
+“Based on Australian Communications and Media Authority information.”
+
+Use the offline workflow tests for altered members, duplicate matches,
+absent terms, partial responses and document changes. To withdraw this
+check, revert the two choices, reader, tests and corresponding current
+source digests together. Preserve the Track 00 receipt and prior attempts.
+
+## Ergon Energy reliability workbook
+
+Track 22 PR 3 uses the [Track 12 catalogue](../conductor/verification/track-12-20261219/power/sources.json)
+and the existing manual main preflight. Select `aer-ergon-rin`. The
+Australian Energy Regulator publishes Ergon Energy's public 2023–24
+Annual Reporting RIN response, dated 31 October 2024. The AER copyright
+notice reserves third-party rights. Restrict this check to document
+identity and workbook structure. Do not circulate the workbook or
+publish derived measurements.
+
+Check the exact copyright notice, report landing page and consolidated
+workbook in that order. No redirects. Preserve the final outcome per
+object. Earlier responses within curl's retries are unavailable. Check
+identity even when a preceding document changes. Only
+open the workbook when the three byte counts and digests match. The
+[reader](../tools/verify_archive_packet.py) checks worksheet XML parts
+for literal text cells containing the abbreviations SAIDI or SAIFI.
+These commonly refer to the System Average Interruption Duration Index
+and System Average Interruption Frequency Index. Count cells with a
+whole-word match, once per abbreviation per cell. Include shared and
+inline strings, including rich text. A shared-string table is optional
+when no cell refers to it. Exclude pronunciation guides, unused string-table
+entries, numbers and formula cells. The screen includes hidden sheets. It does
+not infer a measure from a formula or an unrelated string.
+
+The only result beyond the identity checks is a pair of cell counts.
+`null` means the screen could not run or failed. Zero means no qualifying
+literal labels. A count cannot establish a usable series. A successful
+screen has status `matched_label_screen_only`. Keep admission,
+redistribution and publication false even after a match.
+
+The earlier [exclusions check](../tools/jasper_power.py) covers selected
+operator records. A service label or an exclusion is insufficient to
+reconstruct customer interruptions. Feeder definitions, customer
+denominators, interruption windows, exclusions, rights and independent
+readback still need review before using any rate. Powerlink is outside
+this check. No finding about Cyclone Jasper outages, telecommunications
+dependencies, locations or restoration times follows.
+
+The [offline tests](../tests/test_workflow_contracts.py) exercise selected
+objects, changed documents, corrupted workbooks, unused strings and
+missing labels. To withdraw, revert this workflow option, selection,
+reader, tests and current source hashes together. Retain previous
+attempts.
+
+## Carrier annual editions
+
+Track 22 PR 1 can test six dates and carrier combinations against the
+[Track 08 inventory manifest](../conductor/verification/track-08-20261219/carrier-editions/sources.json).
+These are separate ACCC observations made on 31 January 2024, 2025 and
+2026 for Optus and Telstra. The Australian Competition and Consumer
+Commission's [Mobile Infrastructure Report release](https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release)
+catalogue identifies [CC BY 2.5 Australia](https://creativecommons.org/licenses/by/2.5/au/).
+See the [earlier edition review](../conductor/verification/track-08-20261219/carrier-editions/README.md)
+for guide v6, attribution and limits.
+
+Select `accc-site-years` in the manual main preflight. First compare the
+CKAN response and guide, then compare the six CSVs in carrier and year
+order. No redirects. A changed catalogue means the historical identity
+is unverified, even if the licence field happens to agree. Preserve the
+final response status for each object. A timeout or changed edition
+leaves the packet incomplete.
+
+For every structural check, count, hash and parse the same in-memory
+bytes. Bound the read by the locked size plus one MiB and an absolute
+16 MiB ceiling. The rule also covers the existing Queensland Census
+ZIP member and Ergon workbook checks. Other original files still use
+streaming hashes. No response is opened twice.
+
+Run the Track 08 carrier and vintage validation on each exact CSV only
+when both reference documents match. Compare the row count to the locked
+manifest. Return that count and the sorted UMTS and WCDMA field names
+from its header. Check the existing flag vocabulary. Preserve an empty
+field list as an absence of those columns. Neither a blank entry nor a
+missing column establishes the absence of 3G service. The receipt carries
+no coordinates, site identifiers, flag counts, customer data or matches.
+The scope excludes MOCN, programme records, coverage geometry and the
+ACMA technical archive.
+
+The success status `annual_schema_matched_only` requires all eight byte
+comparisons and all six structure checks. `terms_exact` remains false
+because this selection checks the catalogue and guide, without checking
+the legal code. Keep reuse review, redistribution, service dates, 3G
+reliance and Track 11 identification on hold. These annual editions cannot
+establish individual decommissioning dates or pre-shutdown exposure.
+Withdraw the selection, workflow option, focused tests, reader and current
+hashes together if an edition or its interpretation changes.
