@@ -1,6 +1,6 @@
 # TRACK-22 — Expanded Public Australian Datasets
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (public-data-first, Australia-only).
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)
