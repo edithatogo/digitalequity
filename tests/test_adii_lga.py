@@ -366,7 +366,7 @@ class RegionalDashboardTests(unittest.TestCase):
         from tools import verify_adii_dashboard as gate
 
         items, files, previous = self.invented()
-        for drift in [None, *(s["id"] for s in items), "timeout", "status", "routing", "output"]:
+        for drift in [None, *(s["id"] for s in items), "timeout", "status", "routing", "output", "move", "drift_after"]:
             def fetch(s, path):
                 data = files[s["id"]]
                 if drift == "timeout":
@@ -384,6 +384,10 @@ class RegionalDashboardTests(unittest.TestCase):
                     (output / name).write_bytes(("sample" + name).encode() if drift != "output" else b"bad")
                 data = {**previous, "identity": adii._identity(adii.LOCK)}
                 (output / "receipt.json").write_bytes(adii._json_bytes(data))
+                if drift == "move" and output.name == "repeat":
+                    (output.parent / "first" / "receipt.json").replace(output / "receipt.json")
+                if drift == "drift_after" and output.name == "repeat":
+                    (source / items[0]["path"]).write_bytes(b"altered")
                 return data
 
             with (self.subTest(drift=drift), tempfile.TemporaryDirectory() as temp,
@@ -396,7 +400,11 @@ class RegionalDashboardTests(unittest.TestCase):
                 self.assertEqual(rc, int(drift is not None))
                 self.assertEqual(list(root.iterdir()), [receipt])
                 result = json.loads(receipt.read_bytes())
-                self.assertEqual(runs.call_count, 2 if drift is None else int(drift == "output"))
+                self.assertEqual(result["licence"], "CC-BY-NC-SA-4.0")
+                self.assertEqual(result["licence_scope"], "specified_text_and_data_excluding_logos")
+                self.assertFalse(result["script_redistribution_licence_asserted"])
+                self.assertEqual(result["attribution_reference"], "conductor/protocols/track07-adii-2024-lock.json#/sources")
+                self.assertEqual(runs.call_count, 2 if drift in (None, "move", "drift_after") else int(drift == "output"))
                 if drift in ("timeout", "status", *(s["id"] for s in items[:4])):
                     self.assertFalse(any("request" in c.args[0] for c in calls.call_args_list))
                 if drift is None:
@@ -460,6 +468,58 @@ class RegionalDashboardTests(unittest.TestCase):
                 observed = {(r["provider_lga_name"], r["metric"]): int(r["score"]) for r in csv.DictReader(stream)}
             self.assertEqual(observed, {(name, metric): 40 + pos for name in regional
                                         for pos, metric in enumerate(adii.METRICS)})
+
+    def test_dashboard_rejects_reused_inputs_and_outputs(self):
+        from tools import verify_adii_dashboard as gate
+
+        sources, files, previous = self.invented()
+        expected = {**previous, "identity": adii._identity(adii.LOCK)}
+        items = {k: ("sample" + k).encode() for k in previous["outputs"]}
+        items["receipt.json"] = adii._json_bytes(expected)
+        for name in (*items, "directory", "unexpected"):
+            for link in ("symlink_to", "hardlink_to"):
+                if name == "directory" and link == "hardlink_to":
+                    continue
+                with self.subTest(name=name, link=link), tempfile.TemporaryDirectory() as temp:
+                    first, second = Path(temp) / "first", Path(temp) / "second"
+                    first.mkdir()
+                    for k, v in items.items():
+                        (first / k).write_bytes(v)
+
+                    def substitute(*args):
+                        if name == "directory":
+                            second.symlink_to(first, target_is_directory=True)
+                        else:
+                            second.mkdir()
+                            for k, v in items.items():
+                                if k == name:
+                                    getattr(second / k, link)(first / k)
+                                else:
+                                    (second / k).write_bytes(v)
+                            if name == "unexpected":
+                                getattr(second / name, link)(first / "receipt.json")
+                        return expected
+
+                    with patch.object(adii, "run", side_effect=substitute), self.assertRaises(ValueError):
+                        gate.readback(Path(temp), second, previous)
+        for link in ("symlink_to", "hardlink_to"):
+            def fetch(source, path):
+                retained = root / "retained"
+                retained.write_bytes(files[source["id"]])
+                getattr(path, link)(retained)
+                return subprocess.CompletedProcess([], 0, b"200:0")
+
+            with (self.subTest(link=link), tempfile.TemporaryDirectory() as temp,
+                  patch.object(gate, "fetch", side_effect=fetch)):
+                root = Path(temp)
+                observation = gate.retrieve(sources[-1], root)
+                self.assertFalse(observation["exact"])
+                self.assertNotIn("observed_sha256", observation)
+                (root / "retained").unlink()
+                with patch.object(gate, "fetch") as replay:
+                    with self.assertRaises(ValueError):
+                        gate.retrieve(sources[-1], root)
+                    replay.assert_not_called()
 
     def test_dashboard_readback_requires_physical_outputs_and_an_identical_decision(self):
         from tools import verify_adii_dashboard as gate

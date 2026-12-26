@@ -10,7 +10,7 @@ records the current helper digests separately.
 
 ## Acquisition
 
-Only a manual run on the protected main branch of the registered repository
+Only a manual run on the main branch of the registered repository
 can request the public selections. First check the four existing references
 for terms, methods, help and display warnings. A reference can take at most
 one HTTPS redirect. Require a successful HTTP 200 response with the
@@ -31,7 +31,10 @@ the existing Track 07 reader. Never run the source script. Require the
 registered 78 Queensland labels across the four charts, then restrict to
 the same 14 provider labels in Far North Queensland. Check the status,
 input identities, selection, and bytes of the 56-cell CSV and its summary.
-Repeat in a fresh directory and compare the replay receipts. Only the
+Repeat in a fresh directory and compare the replay receipts.
+Require separate, single-link regular files for every input and
+each readback. After the second pass, check that the first output
+set and all eight source files still match their hashes. Only the
 aggregate decision, counts, status and checksums can be retained. This
 is a within-job replay. A separate acquisition is required for an
 independent repeat.
