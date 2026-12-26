@@ -201,5 +201,108 @@ class SourceReadinessTests(unittest.TestCase):
                 self.assertIn("--source-lock", result.stdout)
 
 
+class ArchiveCoverageTests(unittest.TestCase):
+    """Keep the dated archive inventory separate from analytical admission."""
+
+    root = Path(__file__).resolve().parents[1] / "conductor"
+
+    @classmethod
+    def setUpClass(cls):
+        cls.inventory = strict_json(cls.root / "verification/archive-inventory-20261226/coverage.json")
+        cls.ids = [row["id"] for row in strict_json(cls.root / "sources.json")["sources"]]
+
+    def test_reference_partition_is_exact_and_historical_anchor_is_unchanged(self):
+        doc = self.inventory
+        sources = doc["reference_disposition"]
+        self.assertEqual(set(sources), {
+            "original_read_back", "published_derivative", "metadata_only",
+            "restricted", "missing_readback", "inapplicable",
+        })
+        self.assertEqual(len(self.ids), 150)
+        self.assertEqual(len(set(self.ids)), len(self.ids))
+        self.assertCountEqual([key for values in sources.values() for key in values], self.ids)
+        historical = "".join(key + "\n" for key in self.ids[:130]).encode()
+        self.assertEqual(hashlib.sha256(historical).hexdigest(),
+                         "afd69af62a52771671f10431b2830149f5c1e1148c446ad568b278b49fee2a02")
+        self.assertEqual(sources["original_read_back"], [])
+        self.assertEqual(doc["transfers"], [])
+        for flag in ("publication_authorised", "scientific_admission_granted",
+                     "restricted_archive_inspected"):
+            self.assertIs(doc[flag], False)
+
+    def test_real_batch_acknowledges_every_adapter_family(self):
+        from track16_batch import ADAPTERS
+
+        families = self.inventory["batch_mapping_required"]
+        self.assertEqual(set(families), set(ADAPTERS))
+        for name, adapter in ADAPTERS.items():
+            self.assertCountEqual(families[name], adapter.ALLOWED_FAMILIES)
+            for requirement in families[name].values():
+                self.assertTrue(requirement.strip())
+
+    def test_inventory_binds_existing_register_packets_and_replay_evidence(self):
+        pins = self.inventory["evidence_sha256"]
+        self.assertEqual(set(pins), {
+            "sources.json", "sources.md", "protocols/continuation-20261218-source-lock.json",
+            "protocols/hf-raw-archive-intake-20261223.json",
+            "protocols/hf-raw-archive-intake-tranche2-20261223.json",
+            "verification/continuation-20261218/sources/track07-public-releases.json",
+            "verification/public-replay-20261226/actions.json",
+            "verification/public-replay-20261226/reproduction.json",
+        })
+        for path, expected in pins.items():
+            with self.subTest(file=path):
+                self.assertEqual(hashlib.sha256((self.root / path).read_bytes()).hexdigest(), expected)
+
+    def test_all_objects_have_one_disposition_and_original_identity(self):
+        packets = [strict_json(self.root / "protocols" / name) for name in (
+            "hf-raw-archive-intake-20261223.json", "hf-raw-archive-intake-tranche2-20261223.json")]
+        expected = {}
+        aliases = {"ABS_MB_COUNTS2021": "ABS_COUNTS2021",
+                   **{"ABS_ASGS2021_" + area: "ABS_ASGS2021" for area in ("MB", "SA1", "SA2")}}
+        for packet in packets:
+            self.assertEqual(packet["status"], "pending_transfer_not_archive_receipt")
+            for key, status in (("assets", "pending"), ("held_assets", "held")):
+                for record in packet.get(key, []):
+                    obj = record["source_id"]
+                    owner = record.get("source_register_id", aliases.get(obj, obj))
+                    self.assertIn(owner, self.ids)
+                    self.assertNotIn(obj, expected)
+                    if status == "held":
+                        self.assertIn(owner, self.inventory["reference_disposition"]["restricted"])
+                    expected[obj] = [owner, status, record["bytes"], record["sha256"]]
+        self.assertEqual(self.inventory["original_objects"], expected)
+        self.assertEqual(len(expected), 17)
+        self.assertEqual(len({item[-1] for item in expected.values()}), 17)
+        supporting = packets[1]["supporting_evidence"]
+        self.assertEqual(self.inventory["supporting_objects"],
+                         {row["id"]: row["sha256"] for row in supporting})
+        self.assertEqual(len(self.inventory["supporting_objects"]), 12)
+
+    def test_public_release_and_failure_scopes_remain_distinct(self):
+        doc = self.inventory
+        root = self.root / "verification"
+        replay = root / "public-replay-20261226"
+        verified = strict_json(replay / "reproduction.json")["release_inventories"]
+        releases = strict_json(root / "continuation-20261218/sources/track07-public-releases.json")
+        self.assertCountEqual(verified, [
+            {"repository": release["repository"], "revision": release["revision"],
+             "files_verified": len(release["files"])}
+            for release in releases["releases"].values()])
+        self.assertEqual(doc["verified_release_inventories"], verified)
+        self.assertCountEqual(doc["reference_disposition"]["published_derivative"],
+                              ["ABS_ASGS2021", "ABS_COUNTS2021", "ABS_SEIFA_SA3_2021", "ADII_DASHBOARD"])
+        packet = strict_json(self.root / "protocols/hf-raw-archive-intake-20261223.json")
+        mobile = next(row["destination"] for row in packet["assets"]
+                      if row["source_id"] == "AUDIT_NONALIGNMENT_CSV")
+        self.assertEqual(doc["mobile_metadata"], {"repository": mobile["repo"],
+                                                  "revision": mobile["observed_revision"]})
+        runs = strict_json(replay / "actions.json")["runs"]
+        self.assertEqual(doc["failed_source_checks"], {
+            str(run["run_id"]): [run["identity"], run["failure"]]
+            for run in runs if run["conclusion"] == "failure"})
+        self.assertEqual(len(doc["failed_source_checks"]), 5)
+
+
 if __name__ == "__main__":
     unittest.main()

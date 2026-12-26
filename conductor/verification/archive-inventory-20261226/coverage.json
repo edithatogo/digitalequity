@@ -1,0 +1,361 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-26",
+  "scope": "Public archive evidence in the pinned register, intake packets and replay records. No live inventory or new transfer.",
+  "historical_register_revision": "db4fb8547dce83e033433ede532fad63f35903f0",
+  "evidence_sha256": {
+    "sources.json": "e4185e7729c7161a8120e92113812e44a6cbd6251f77c68c1430954095d6dc93",
+    "sources.md": "b60e25e4bf088ebb84f39737445bf37cee64b04860004150cb896c2da19c1094",
+    "protocols/continuation-20261218-source-lock.json": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+    "protocols/hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+    "protocols/hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a",
+    "verification/continuation-20261218/sources/track07-public-releases.json": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2",
+    "verification/public-replay-20261226/actions.json": "b2ec3422300cfbc6b6cf555b26c236c91f917a3df20df47033c37e082dfc9d13",
+    "verification/public-replay-20261226/reproduction.json": "fff61e06de99c1502dfb920e771d7df8ecb3abcc0971b7ebe0b49f8ec4fa8071"
+  },
+  "publication_authorised": false,
+  "scientific_admission_granted": false,
+  "restricted_archive_inspected": false,
+  "transfers": [],
+  "verified_release_inventories": [
+    {
+      "files_verified": 29,
+      "repository": "edithatogo/digitalequity-public-data",
+      "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb"
+    },
+    {
+      "files_verified": 8,
+      "repository": "edithatogo/digitalequity-adii-2024",
+      "revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5"
+    }
+  ],
+  "mobile_metadata": {
+    "repository": "edithatogo/digitalequity-mobile-audit",
+    "revision": "00990459dce7341eaf716e2245a7b7996e1b6147"
+  },
+  "reference_disposition": {
+    "original_read_back": [],
+    "published_derivative": [
+      "ABS_ASGS2021",
+      "ABS_COUNTS2021",
+      "ADII_DASHBOARD",
+      "ABS_SEIFA_SA3_2021"
+    ],
+    "inapplicable": [
+      "ABS_2026_RELEASE",
+      "ABS_DATA_API",
+      "ABS_LICENSE",
+      "GEOPARQUET11",
+      "DUCKDB_SPATIAL",
+      "PROJ_ALBERS",
+      "GDA2020_MANUAL",
+      "GA_ALBERS3577",
+      "GA_ALBERS9473",
+      "H3_REGIONS",
+      "ACMA_MAP_STANDARD",
+      "ACMA_MAP_GUIDE",
+      "ACCC_MIR",
+      "AUDIT_METHODOLOGY",
+      "MLAB_LOCATION_LIMITS",
+      "AIHW_MYHOSPITALS_SCHEMA",
+      "NHWDS_LICENSE",
+      "AIHW_MBS_GEOGRAPHY",
+      "OSRM_LOCAL",
+      "INFRA_MBSP_PROGRAMME",
+      "BITRE_ARDD_DICTIONARY_2025",
+      "INFRA_EMERGENCY_CALLING",
+      "ACMA_EMERGENCY_OUTAGES",
+      "ACMA_OUTAGE_REGISTER_RULES",
+      "SRC-G05-ABS-STRD",
+      "SRC-G05-ITU2109",
+      "SRC-G06-MBS-GEOGRAPHY",
+      "METHOD-G06-CS",
+      "METHOD-G06-SA",
+      "ABS_TERMS",
+      "REPOSITORY_STANDARDS_PINNED"
+    ],
+    "restricted": [
+      "CARRIER_TIER_MAPS",
+      "TELSTRA_WHOLESALE_MAP",
+      "OOKLA_MOBILE_TILES",
+      "OPENCELLID",
+      "NHSD_FHIR",
+      "GA_NHSD_LEGACY",
+      "NHWDS",
+      "OSM_ROADS",
+      "ACMA_RRL_LICENSE",
+      "RFNSA_PORTAL",
+      "TELSTRA_OUTAGE_REGISTER",
+      "OPTUS_OUTAGE_REGISTER",
+      "TPG_OUTAGE_REGISTER",
+      "GA_HEALTHDIRECT_DEPRECATED",
+      "SRC-G05-MS-AU-LEGACY",
+      "SRC-G05-OSM-BUILDINGS",
+      "SRC-G05-GEOSCAPE",
+      "SRC-G06-PHIDU",
+      "SRC-G06-PHIDU-ARCHIVE",
+      "SRC-G06-PHIDU-INDIGENOUS",
+      "ADII_2025",
+      "FNQROC_MOBILE_2019",
+      "INFRA_FOI_24_436",
+      "INFRA_FOI_24_258",
+      "AIHW_HWE_108",
+      "INFRA_MBSP_R4",
+      "TCICA_CONNECTIVITY",
+      "PBS_APPROVALS_2025",
+      "HWD_GP_CALENDAR",
+      "AUDIT_PUBLIC_VIEWER",
+      "QLD_PRIVATE_FACILITIES",
+      "AU_DECLARED_HOSPITALS",
+      "MBSP_EVALUATION",
+      "AER_ERGON_RIN_2024",
+      "TELSTRA_RTIRC_2024",
+      "QLD_MBSP_2016_ESTIMATES",
+      "QLD_MBSP_2017_DELIVERY",
+      "UMLAUT_MOBILE_AU_2026",
+      "CCI_OTA_SRSRAN",
+      "UCI_GOTRACK_354"
+    ],
+    "metadata_only": [
+      "ABS_ASGS2026",
+      "ADII",
+      "PHIDU_GEOGRAPHY",
+      "ACCC_MIR_DATA",
+      "MOBILE_AUDIT",
+      "AUDIT_NONALIGNMENT",
+      "AUDIT_NONALIGNMENT_CSV",
+      "MLAB_NDT",
+      "MBS_GPNRA",
+      "MBS_SERVICE_TYPE",
+      "PHN_BOUNDARIES",
+      "PHN_2023_REST",
+      "OSM_AU_EXTRACT",
+      "INFRA_MBSP_CATALOGUE",
+      "INFRA_RRAMP",
+      "INFRA_MOBILE_SITES_2022",
+      "BITRE_ARDD",
+      "VIC_CRASHES",
+      "QLD_EMERGENCY_FACILITIES",
+      "RFDS_RETRIEVAL",
+      "DEA_WATER_SENTINEL_NRT",
+      "DEA_BURNT_AREA_HISTORICAL",
+      "QLD_BUSHFIRE_PRONE",
+      "GA_TCHA18",
+      "AEIC_ENERGY_SOURCES",
+      "SRC-G05-ELVIS",
+      "SRC-G05-SRTM",
+      "SRC-G05-MS-GLOBAL",
+      "SRC-G06-MBS-COLLECTION",
+      "SRC-G06-MBS-GP",
+      "DESRAIL_DEPOSITS",
+      "QLD_SEGMENT_STUDY",
+      "UNSW_NATURALISTIC_DRIVING",
+      "TRANSLINK_CNS_PRODUCTS"
+    ],
+    "missing_readback": [
+      "ABS_DATAPACKS",
+      "ABS_SEIFA2021",
+      "ACCC_2025_REST",
+      "AIHW_MYHOSPITALS",
+      "QLD_QSPATIAL_INFRASTRUCTURE_AREAS",
+      "CURATED_AIHW_QSPATIAL_IDENTITY",
+      "AIHW_MBS_LOCAL",
+      "MMM_2023",
+      "INFRA_MBSP_LAYER",
+      "QTM_CRASHES",
+      "DEA_WATER_LANDSAT",
+      "GA_FIRE_HISTORY",
+      "QLD_STORM_TIDE",
+      "INFRA_MNHP",
+      "SRC-G06-AIHW-PPH",
+      "SRC-G06-AIHW-DEATHS",
+      "CURATED_CAIRNS_EMERGENCY_CAPABILITY",
+      "PC_ROGS_GP_2026",
+      "ABS_PATIENT_EXPERIENCES_2024_25",
+      "QLD_SCHOOL_PRIMARY_CARE",
+      "QLD_JASPER_RECOVERY",
+      "QLD_HYDRO_ARCHIVE",
+      "CEMS_GFM_3_1",
+      "QLD_TRAFFIC_CENSUS",
+      "QLD_JASPER_HIGHWAY",
+      "BITRE_HEAVY_SPEEDS",
+      "TMR_CAIRNS_2014",
+      "TMR_CAIRNS_2022",
+      "QLD_LOCALITY_NAMES",
+      "PC_ROGS_PHARMACY",
+      "RTR_MOBILE_AGGREGATES",
+      "AUDIT_PLANNED_ROADS",
+      "MTDG_WUJAL_SERIES",
+      "MBSP_ACTIVATION_RECORDS",
+      "BCC_CORRIDOR_TIMES",
+      "SA_MBS_ITEM_STATE",
+      "QLD_CADASTRE_HISTORY",
+      "AIHW_HWE_97",
+      "QLD_ED_QUARTERS",
+      "QLD_PALMERSTON_REOPENING",
+      "QLD_TMR_PRIORITY_LINKS"
+    ]
+  },
+  "batch_mapping_required": {
+    "TRACK-16-PR-1": {
+      "ioda": "Jasper time window, original network signal and baseline, UTC intervals and entity support.",
+      "cloudflare_radar": "Licensed Australian regional metric series, observed interval and explicit gaps.",
+      "viirs_vnp46a2": "Versioned Jasper observations on native pixels with quality, cloud and gap flags.",
+      "bom_best_track": "Official Jasper track edition and advisory fixes with units and time standard.",
+      "bom_gauge": "Station edition, datum, time standard, native quality codes and gaps. Preserve the Queensland gauge product separately."
+    },
+    "TRACK-16-PR-2": {
+      "accc_mba": "Dated quarterly performance tables with technology, sample and definitions.",
+      "nbn_sip": "Dated provider footprint, native geography edition and technology field.",
+      "acma_uomo": "Official consultation or decision edition with policy status and date.",
+      "abs_census_barriers": "2021 Census tables for all five barrier groups with distinct applicable bases. Verify each table mapping.",
+      "overture_au_buildings": "Australia coverage, exact release, attribution and comparison with the selected footprint edition."
+    },
+    "TRACK-16-PR-3": {
+      "aihw_mental_health_sa3": "Regional mental health release at its stated SA3 edition with native suppression.",
+      "mbs_telehealth_modality": "Monthly item and geography extracts, billing rules and separate phone and video groups for each window.",
+      "aihw_burden_variation": "Product edition, indicator, unit, reference period and geography. No conversion to preference utilities.",
+      "closing_the_gap_target17": "Exact target table and edition with denominator and suppression intact. Retain the CARE hold."
+    }
+  },
+  "original_objects": {
+    "AUDIT_NONALIGNMENT_CSV": [
+      "AUDIT_NONALIGNMENT_CSV",
+      "pending",
+      2573417,
+      "783047919d10b87b01cd703fa976d094ab47aaeedf4ccf95f3da8973b70a589c"
+    ],
+    "ABS_ASGS2021_MB": [
+      "ABS_ASGS2021",
+      "pending",
+      228000896,
+      "d855af24e898d355610cba930df7291f29d2d29eab83245e962c49dcf15a1895"
+    ],
+    "ABS_ASGS2021_SA1": [
+      "ABS_ASGS2021",
+      "pending",
+      100630598,
+      "177adac8fcc931355318984471e0e6ac76b42d1119acf3c4e3842a7c6f25ed18"
+    ],
+    "ABS_ASGS2021_SA2": [
+      "ABS_ASGS2021",
+      "pending",
+      50678443,
+      "c4dc5bac209f01177eaa0715d27f32cdb09ab5784fb82979741556d2f8e6d148"
+    ],
+    "ABS_MB_COUNTS2021": [
+      "ABS_COUNTS2021",
+      "pending",
+      15147466,
+      "1ab520c2ff0e07ca88729258c30ee9f7a7133df113a81bac94812582f3b540a3"
+    ],
+    "ABS_SEIFA_SA3_2021": [
+      "ABS_SEIFA_SA3_2021",
+      "pending",
+      399498,
+      "c245684267536aafc946cd6536ec4d32c7040ffbf38ba9436bda7d353db926d6"
+    ],
+    "AIHW_MBS_LOCAL": [
+      "AIHW_MBS_LOCAL",
+      "pending",
+      7089403,
+      "43fc6ffcd451d849fffebae10727418914d921dd30911923029fcb62c5ee06ea"
+    ],
+    "SRC-G06-AIHW-PPH": [
+      "SRC-G06-AIHW-PPH",
+      "pending",
+      6906798,
+      "7db81947911de53c9ee726b77b2537e9469e9715d088a52acca0420eec9ff332"
+    ],
+    "MBSP_QLD_20261218": [
+      "INFRA_MBSP_LAYER",
+      "pending",
+      138373,
+      "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2"
+    ],
+    "MBSP_NATIONAL_20261218": [
+      "INFRA_MBSP_LAYER",
+      "pending",
+      721703,
+      "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3"
+    ],
+    "PHIDU_QLD_LGA_202612": [
+      "SRC-G06-PHIDU",
+      "pending",
+      4903308,
+      "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731"
+    ],
+    "PHIDU_AUST_LGA_202612": [
+      "SRC-G06-PHIDU",
+      "pending",
+      23206219,
+      "4f709689b1f1d44e65dbc81c7397d69629fbfb2cab26946a454ea3ede334f1ff"
+    ],
+    "AIHW_PHE229_20260618": [
+      "SRC-G06-AIHW-DEATHS",
+      "pending",
+      585021,
+      "af10d71875bf39e350960fd92babd6287362ef2916425962ac053e5448f35045"
+    ],
+    "ADII_2025_REPORT_ORIGINAL": [
+      "ADII_2025",
+      "held",
+      4946520,
+      "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec"
+    ],
+    "FNQROC_MOBILE_2019_REPORT": [
+      "FNQROC_MOBILE_2019",
+      "held",
+      2941065,
+      "50c5b6e18907f292a2bf68b7d504d36558e95c0a4944113062d49a2bea65bde5"
+    ],
+    "FNQROC_MOBILE_2019_KMZ": [
+      "FNQROC_MOBILE_2019",
+      "held",
+      1051528,
+      "5c22101029698e0bdf0fe2fc38530c2d2a7e5323b1b4340d216de1b69897fc90"
+    ],
+    "OPTUS_OUTAGE_REGISTER_PREVIEW": [
+      "OPTUS_OUTAGE_REGISTER",
+      "held",
+      541386,
+      "9c962b25c290ae4b2a25f621e7f52f19e1301a406715424163b05b3ae73edf30"
+    ]
+  },
+  "supporting_objects": {
+    "MBSP_fnq_layer.json": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307",
+    "MBSP_fnq_terms.json": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
+    "MBSP_fnq_count_before.json": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a",
+    "MBSP_fnq_ids_before.json": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba",
+    "MBSP_national_count_before.json": "a9909074fae1422d7a6e227a73c7ff04b888e7a0b8954eeb3367ede81437c794",
+    "MBSP_national_ids_before.json": "6b34d2dfc22a2ed4ef55f1decc2ae9f7c3c45467a5cd29f5dc58d40ea46ca538",
+    "PHIDU_terms": "d8d9589919ced63fd9356a180ead74d27364c999ba2e20f1d5b42943c600ded1",
+    "PHIDU_notes": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd",
+    "AIHW_metadata": "80b619969a6cc9bf28a1430ab7c8b7384eb0916c61a3f1f3b45ff1f37b01a23e",
+    "AIHW_terms": "08cfd61a5cd36d787b6f2b2cf0877f0722a79e9d1880dc06dd7615e7f50aaaf4",
+    "AIHW_definitions": "7efcb7f6a27e83b6a157ed054fcff9f73cf83283d684d356f6e4e13453205a90",
+    "AIHW_definitions_terms": "229fca85f8e0a98719eef60516602c495e1faa28be4b1318b0f6a0e26f81c8ac"
+  },
+  "failed_source_checks": {
+    "51924994433": [
+      "HPF76 and PHC19 with their two original terms editions",
+      "HTTP 403 on both archives and both terms requests"
+    ],
+    "51926769562": [
+      "AUDIT_NONALIGNMENT_CSV",
+      "timeout"
+    ],
+    "51926760666": [
+      "ABS_SEIFA_SA3_2021",
+      "HTTP 503"
+    ],
+    "51918870601": [
+      "ABS_SEIFA_SA3_2021",
+      "HTTP 503"
+    ],
+    "51918875223": [
+      "AUDIT_NONALIGNMENT_CSV",
+      "timeout"
+    ]
+  }
+}
