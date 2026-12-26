@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "work_package": "TRACK-15-PR-5",
+  "receiving_base": "aa70411cd404962d5f185320fcf8f179cb4834cc",
+  "scope": "Live source inventory following the Track 20 and Track 21 merges. Historical candidate receipts remain separate.",
+  "previous_receipt_sha256": {
+    "conductor/verification/maintenance-repair-20261220/implementation.json": "640032124e1c40e3f7a463c6d861591d7d0f3736b57e2bd4f460f7b1851aa077",
+    "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
+  },
+  "current_source_sha256": {
+    ".github/opengrep-reviewed-findings.json": "77bbb58ff94ac1d0e251d610ac5f91d6be56f5b5fe312f6d4ca454573867714f",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "94966b1b29d6fa071494b9a743d056b24a6b6a51464834bfc91017e69684d77a",
+    "frontier/dapane_adapter.py": "eb6677c1dfb941b3c6e8830b7e4449f2f635b02d39cadc846ca427170f872912",
+    "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994",
+    "frontier/voiage_decision_analytics.py": "a5b6b460f5a686c70a1544e74a14b029d07ee46b7440277fc25887a08c59f3b3",
+    "tests/test_continuation_registry.py": "305178fe4a49bc57ae9aa5aa66c3efe4a7923601ff4457e06e608edb0635cd39",
+    "tests/test_workflow_contracts.py": "0a2c9e7b09ec2fa425e198e5cb72c5c1cc3ba38a42daf55fad250f07b6abfc67",
+    "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
+    "tests/verify_track20_voiage_evppi_interop.py": "282a834268c555c1c8fc380b006b492e677e1f259f2d9f68d3f5c107fc6ecdb0",
+    "tools/historical_source.py": "35eb371d23c06cf4d111f92225298a6fbe9514e99867ffb960d9fc0721e5d9ae"
+  },
+  "scientific_acceptance": false,
+  "authorises_release": false,
+  "declared_tool_count": 107
+}

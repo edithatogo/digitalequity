@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "method": "Track 20 source editions from PR 148. Start from the named merged Git file. Apply each [start, end, text] edit to the original zero-based half-open line interval, retaining line endings. Check every result against its existing candidate receipt. No historical source is executed.",
+  "editions": {
+    "4be41b7803951651ff4f9d389de789c6a7fcaab7": {
+      "merged_revision": "a87d2b0a613a10db73300872ef4e532040adb9e2",
+      "differences": {
+        "tests/verify_track20_voiage_evppi_interop.py": {
+          "earlier_edition": "f20897b012ba53e4a0f3a0d7ae75597f1e980413"
+        },
+        "tests/test_continuation_registry.py": {
+          "base_sha256": "75a3941c761ad11f69925742bea257e3fbdadd47cdaec901670cce48f0f3cfb2",
+          "edits": [
+            [
+              1162,
+              1181,
+              "        self.check_current_files(BASE.parent, valuation[\"current_source_sha256\"])\n"
+            ]
+          ]
+        },
+        "tests/test_workflow_contracts.py": {
+          "earlier_edition": "f20897b012ba53e4a0f3a0d7ae75597f1e980413"
+        }
+      }
+    },
+    "d02eb18ff6eabd505190464cc9193127f3ef2192": {
+      "merged_revision": "a87d2b0a613a10db73300872ef4e532040adb9e2",
+      "differences": {
+        "tests/test_workflow_contracts.py": {
+          "earlier_edition": "f20897b012ba53e4a0f3a0d7ae75597f1e980413"
+        }
+      }
+    },
+    "4fe990945c1703cc231ef88a6b179fe34a4f0c2f": {
+      "merged_revision": "aa70411cd404962d5f185320fcf8f179cb4834cc",
+      "differences": {
+        "tests/verify_track20_voiage_evppi_interop.py": {
+          "base_sha256": "282a834268c555c1c8fc380b006b492e677e1f259f2d9f68d3f5c107fc6ecdb0",
+          "edits": [
+            [
+              677,
+              773,
+              ""
+            ],
+            [
+              810,
+              811,
+              ""
+            ]
+          ]
+        },
+        "tests/test_continuation_registry.py": {
+          "base_sha256": "f30da4f451bcaf1af89afb29747bd0ac70f9c5d3183097558a1f06c671d15ef3",
+          "edits": [
+            [
+              1192,
+              1207,
+              "        self.check_current_files(BASE.parent, voh[\"current_source_sha256\"])\n"
+            ],
+            [
+              1209,
+              1210,
+              ""
+            ]
+          ]
+        },
+        "tests/test_workflow_contracts.py": {
+          "earlier_edition": "f20897b012ba53e4a0f3a0d7ae75597f1e980413"
+        },
+        "frontier/voiage_decision_analytics.py": {
+          "base_sha256": "a5b6b460f5a686c70a1544e74a14b029d07ee46b7440277fc25887a08c59f3b3",
+          "edits": [
+            [
+              380,
+              517,
+              ""
+            ],
+            [
+              526,
+              528,
+              ""
+            ],
+            [
+              529,
+              532,
+              "    \"\"\"Compute scenario-tagged EVPI/EVPPI/EVSI/ENBS Blocker-Bounty ranking.\"\"\"\n"
+            ],
+            [
+              591,
+              592,
+              "    rows: list[dict[str, Any]] = []\n"
+            ],
+            [
+              638,
+              657,
+              ""
+            ],
+            [
+              1916,
+              1918,
+              "    voh_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,\n"
+            ],
+            [
+              1919,
+              1921,
+              ""
+            ],
+            [
+              1923,
+              1925,
+              ""
+            ],
+            [
+              1933,
+              1934,
+              ""
+            ]
+          ]
+        }
+      }
+    },
+    "d694182d7174cd0227f687b31221924568cb9c05": {
+      "merged_revision": "aa70411cd404962d5f185320fcf8f179cb4834cc",
+      "differences": {
+        "tests/test_continuation_registry.py": {
+          "base_sha256": "f30da4f451bcaf1af89afb29747bd0ac70f9c5d3183097558a1f06c671d15ef3",
+          "edits": [
+            [
+              1209,
+              1210,
+              ""
+            ]
+          ]
+        },
+        "tests/test_workflow_contracts.py": {
+          "earlier_edition": "f20897b012ba53e4a0f3a0d7ae75597f1e980413"
+        },
+        "frontier/voiage_decision_analytics.py": {
+          "base_sha256": "a5b6b460f5a686c70a1544e74a14b029d07ee46b7440277fc25887a08c59f3b3",
+          "edits": [
+            [
+              1916,
+              1918,
+              "    voh_evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,\n"
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

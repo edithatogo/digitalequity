@@ -18,13 +18,20 @@ SOURCE_PREFIXES = ("src/", "tools/", "tests/", ".github/workflows/")
 # Receipts and other configuration remain outside this scope.
 SOURCE_CONFIGS = (".github/repository-standards.json", "conductor/sources.json", ".typos.toml",
                   "requirements-description.txt")
+# These are historical inputs only for explicit Track 15/20 edition checks.
+# The general receipt checker still requires the current files for these paths.
+REVIEWED_INPUTS = (
+    "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
+    "frontier/voiage_decision_analytics.py", ".github/opengrep-reviewed-findings.json",
+)
 
 
 def read_historical_source(root, relative_path, expected_sha256, revision=BASELINE):
     """Verify a regular source blob at an exact ancestor; never fetch or run it."""
     if (not isinstance(relative_path, str) or "\\" in relative_path
             or "\0" in relative_path
-            or not (relative_path.startswith(SOURCE_PREFIXES) or relative_path in SOURCE_CONFIGS)):
+            or not (relative_path.startswith(SOURCE_PREFIXES) or relative_path in SOURCE_CONFIGS
+                    or relative_path in REVIEWED_INPUTS)):
         raise ValueError("historical reads require an explicitly scoped source path")
     relative = PurePosixPath(relative_path)
     if (relative.is_absolute() or ".." in relative.parts
