@@ -10,6 +10,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -19,6 +20,132 @@ from frontier import voiage_decision_analytics as vda
 
 
 class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
+    def test_direct_provider_only_accepts_a_bounded_request_with_a_named_fraction(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "report.json"
+            default = ["--default-au-scenario"]
+            provider = ["--voiage-root", folder]
+            fraction = ["--evppi-capture-fraction", "0.5"]
+            options = default + provider
+            for args in (options, default + fraction,
+                         ["--scenario", str(out)] + provider + fraction,
+                         options + fraction + ["--parquet-dir", folder],
+                         *[options + ["--evppi-capture-fraction", value]
+                           for value in ("nan", "inf", "-1", "1.001")]):
+                with self.subTest(args=args), patch("sys.stderr"), patch("sys.stdout") as printed, \
+                        patch.object(vda, "run_voiage_scenario") as compute:
+                    with self.assertRaises(SystemExit) as raised:
+                        vda.main(["--offline", "--output", str(out), *args])
+                    self.assertEqual(raised.exception.code, 2)
+                    compute.assert_not_called()
+                    printed.write.assert_not_called()
+                    self.assertFalse(out.exists())
+
+    def test_missing_voiage_checkout_is_a_failure_even_with_local_reference_available(self):
+        with tempfile.TemporaryDirectory() as folder:
+            out = Path(folder) / "report.json"
+            proc = subprocess.run(
+                [sys.executable, "-I", "-B", str(Path(vda.__file__)), "--offline",
+                 "--default-au-scenario", "--voiage-root", folder, "--evppi-capture-fraction", "0.5",
+                 "--output", str(out)], capture_output=True, text=True, check=False, timeout=30)
+            self.assertEqual(proc.returncode, 2)
+            self.assertIn("missing Voiage", proc.stderr)
+            self.assertFalse(proc.stdout)
+            self.assertFalse(out.exists())
+
+    def test_provider_checks_installed_extension_before_import(self):
+        import base64
+        import hashlib
+        from importlib.machinery import EXTENSION_SUFFIXES
+        from importlib.metadata import FileHash, PackagePath
+        from frontier import voiage_provider as native
+
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder)
+            package = site / "voiage"
+            package.mkdir()
+            raw = b"synthetic, never load this file"
+            path = package / ("_core" + EXTENSION_SUFFIXES[0])
+            path.write_bytes(raw)
+            entry = PackagePath("voiage/" + path.name)
+            checksum = base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).decode().rstrip("=")
+            entry.hash = FileHash("sha256=" + checksum)
+            entry.size = len(raw)
+            native.check_extension(site, [entry])
+            for records in (None, [], [entry, entry], [PackagePath("voiage/_core.py")]):
+                with self.subTest(records=records), self.assertRaises(ValueError):
+                    native.check_extension(site, records)
+            for hash_value in (None, FileHash("sha1=" + checksum), FileHash("sha256=unexpected")):
+                with self.subTest(hash_value=hash_value), self.assertRaises(ValueError):
+                    entry.hash = hash_value
+                    native.check_extension(site, [entry])
+            entry.hash = FileHash("sha256=" + checksum)
+            entry.size = len(raw) - 1
+            with self.assertRaises(ValueError):
+                native.check_extension(site, [entry])
+            entry.size = len(raw)
+            path.write_bytes(raw[::-1])
+            with self.assertRaises(ValueError):
+                native.check_extension(site, [entry])
+            path.unlink()
+            with self.assertRaises(ValueError):
+                native.check_extension(site, [entry])
+
+    def test_method_and_input_binding_are_checked_before_using_provider_results(self):
+        from frontier import voiage_provider as native
+
+        request = {"example": "fictional"}
+        valid = dict(runtime=native.RUNTIME, method="evppi", input_sha256=native.digest(request),
+                     result={"value": 0})
+        self.assertEqual(native.checked_reply("evppi", request, valid), {"value": 0})
+        for change in (dict(method="voh"), dict(runtime={}), dict(result=None),
+                       dict(input_sha256=native.digest({})), dict(status="anything")):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                native.checked_reply("evppi", request, {**valid, **change})
+
+    def test_cli_provider_requests_cannot_invoke_local_optimisation_after_provider_failure(self):
+        from frontier import voiage_provider as native
+
+        def refuse(method, request):
+            self.assertEqual(method, "evppi")
+            self.assertEqual(len(request["gate_definitions"]), 8)
+            raise ValueError("provider failed")
+
+        with patch.object(native, "evaluator", return_value=refuse), patch.object(
+                vda, "_cross_fitted_blocker_bounty_predictions", side_effect=AssertionError("fallback")):
+            with self.assertRaisesRegex(ValueError, "provider failed"):
+                vda.run_voiage_scenario(Path("."), 0.25)
+
+    def test_native_mode_does_not_overwrite_an_existing_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "output.json"
+            path.write_bytes(b"earlier result")
+            with patch.object(vda, "run_voiage_scenario", return_value={}), patch("sys.stderr"):
+                with self.assertRaises(SystemExit) as raised:
+                    vda.main(["--offline", "--default-au-scenario", "--voiage-root", tmp,
+                              "--evppi-capture-fraction", "0.25", "--output", str(path)])
+            self.assertEqual(raised.exception.code, 2)
+            self.assertEqual(path.read_bytes(), b"earlier result")
+
+    def test_provider_checkout_and_package_editions_are_checked_before_use(self):
+        from frontier import voiage_provider as native
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / ".git").mkdir()
+            python = root / ".venv/bin/python"
+            python.parent.mkdir(parents=True)
+            python.touch()
+            (root / "uv.lock").write_text("other lock", encoding="utf-8")
+            ok = subprocess.CompletedProcess([], 0, b"")
+            pinned = subprocess.CompletedProcess([], 0, native.PIN.encode())
+            for replies in ([ok], [pinned, pinned], [pinned, ok]):
+                with self.subTest(replies=replies), patch.object(subprocess, "run", side_effect=replies):
+                    with self.assertRaisesRegex(ValueError, "clean reviewed revision"):
+                        native.evaluator(root)
+            with self.assertRaisesRegex(ValueError, "source inventory"):
+                native.check_modules(root)
+
     def test_blocker_bounty_ordering_and_mathematical_bounds(self) -> None:
         scenario = vda.build_default_au_scenario(n_samples=256, seed=20261222)
         bounty = vda.compute_blocker_bounty(

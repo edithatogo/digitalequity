@@ -10,6 +10,9 @@ on:
       - 'frontier/track11_pr2a_audit.py'
       - 'tests/test_track17_dapane_pr2a.py'
       - 'frontier/voiage_decision_analytics.py'
+      - 'frontier/voiage_provider.py'
+      - 'tests/test_track17_voiage_analytics.py'
+      - 'tests/verify_track20_voiage_cli.py'
       - 'frontier/epistemic_figures.py'
       - 'tests/test_track18_epistemic_figures.py'
       - 'tests/verify_track20_voiage_evppi_interop.py'
@@ -137,6 +140,12 @@ jobs:
             python -I -B tests/verify_track20_voiage_evppi_interop.py \
             --provider-root .provider-voiage \
             --reference-root .reference-de
+      - name: Replay the synthetic Australian bundle with all three pinned Voiage methods
+        run: |
+          set -euo pipefail
+          python -I -B tests/test_track17_voiage_analytics.py -v
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-voiage-cli.json" stdout \
+            python -I -B tests/verify_track20_voiage_cli.py --offline --provider-root .provider-voiage
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -146,6 +155,8 @@ jobs:
             ${{ runner.temp }}/track20-dapane-discount.log
             ${{ runner.temp }}/track20-voiage-evppi.json
             ${{ runner.temp }}/track20-voiage-evppi.log
+            ${{ runner.temp }}/track20-voiage-cli.json
+            ${{ runner.temp }}/track20-voiage-cli.log
           if-no-files-found: error
           retention-days: 14
 

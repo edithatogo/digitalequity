@@ -1451,6 +1451,8 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "frontier/voiage_provider.py", "tests/test_track17_voiage_analytics.py",
+            "tests/verify_track20_voiage_cli.py",
             "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
             "tests/interop/diary.rs", "tests/interop/diary.schema.json", "tests/verify_track20_kairos.py",
             "tests/interop/kairos.rs", "frontier/kairos_populate_fnq_twin.py",
