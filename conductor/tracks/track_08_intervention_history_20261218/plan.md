@@ -314,8 +314,11 @@ integrator without merging, archiving or sending the information requests.
   synthetic refusals using the existing file-edition helper, with author tests
   and original-source execution. Wire tests through the existing explicit
   continuation suite without modifying shared Track 15 infrastructure.
-- [!] Independent source and software review, hosted Python 3.15.1 execution,
-  original author crosswalks and attachment-specific rights are outstanding.
+- [x] Verify the [synthetic reader checks](../../verification/track-08-20261226/README.md)
+  on hosted Python 3.15.1. Both continuation receipts match the original
+  code and test digests. The earlier author run remains separate.
+- [!] Independent review of the original attachment, author crosswalks
+  and attachment-specific rights are outstanding.
 - [!] Validate all 13 remaining identities and five first-service conflicts
   with dated asset-specific evidence. Missing outage timezones, denominator,
   service/network links and analytical rights still block PR-3 acceptance.
