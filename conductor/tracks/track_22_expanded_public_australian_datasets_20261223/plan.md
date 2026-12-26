@@ -35,10 +35,10 @@ Status: **in_progress** (public-data-first, Australia-only).
     the lock for terms, methods and help. The chart requests remain
     on hold.
     Keep these modelled labels separate from the report and GSS.
-  - [~] Compare the [four references observed on 26 December](../../../docs/adii-regional-replay.md#reference-edition)
-    separately from the earlier decision. Screen for licence,
-    survey and warning vocabulary. Keep every chart request, rights
-    decision and analytical comparison out of this check.
+  - [x] Compare the [four reference files](../../verification/track22-adii-references-20261226/README.md)
+    separately. Both repeats confirmed the later hashes and literal
+    indicators. Keep chart selection on hold pending review of the
+    changed terms, methods and help.
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
