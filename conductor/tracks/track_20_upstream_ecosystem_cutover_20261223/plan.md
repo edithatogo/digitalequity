@@ -65,6 +65,11 @@ passing interop parity receipt verified).
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
+  Verify the [pinned MARS provider](../../../docs/mars-prediction.md)
+  in its own Python runtime using
+  synthetic inputs, hinge and interaction model specifications, and
+  return predictions through Arrow IPC. Keep the Track 11 holds in the
+  consumer and treat fitting and threshold discovery as separate gates.
 - [ ] **Stage B (gated on Stage A):** Rewire callers to consume upstream
   directly; retire duplicated mirror logic while preserving `modelled_scenario`
   tags and `TRACK-11` empirical holds.
