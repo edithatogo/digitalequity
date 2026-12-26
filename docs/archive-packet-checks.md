@@ -142,3 +142,46 @@ objects, changed documents, corrupted workbooks, unused strings and
 missing labels. To withdraw, revert this workflow option, selection,
 reader, tests and current source hashes together. Retain previous
 attempts.
+
+## Carrier annual editions
+
+Track 22 PR 1 can test six dates and carrier combinations against the
+[Track 08 inventory manifest](../conductor/verification/track-08-20261219/carrier-editions/sources.json).
+These are separate ACCC observations made on 31 January 2024, 2025 and
+2026 for Optus and Telstra. The Australian Competition and Consumer
+Commission's [Mobile Infrastructure Report release](https://data.gov.au/data/dataset/accc-mobile-infrastructure-report-data-release)
+catalogue identifies [CC BY 2.5 Australia](https://creativecommons.org/licenses/by/2.5/au/).
+See the [earlier edition review](../conductor/verification/track-08-20261219/carrier-editions/README.md)
+for guide v6, attribution and limits.
+
+Select `accc-site-years` in the manual main preflight. First compare the
+CKAN response and guide, then compare the six CSVs in carrier and year
+order. No redirects. A changed catalogue means the historical identity
+is unverified, even if the licence field happens to agree. Preserve the
+final response status for each object. A timeout or changed edition
+leaves the packet incomplete.
+
+For every structural check, count, hash and parse the same in-memory
+bytes. Bound the read by the locked size plus one MiB and an absolute
+16 MiB ceiling. The rule also covers the existing Queensland Census
+ZIP member and Ergon workbook checks. Other original files still use
+streaming hashes. No response is opened twice.
+
+Run the Track 08 carrier and vintage validation on each exact CSV only
+when both reference documents match. Compare the row count to the locked
+manifest. Return that count and the sorted UMTS and WCDMA field names
+from its header. Check the existing flag vocabulary. Preserve an empty
+field list as an absence of those columns. Neither a blank entry nor a
+missing column establishes the absence of 3G service. The receipt carries
+no coordinates, site identifiers, flag counts, customer data or matches.
+The scope excludes MOCN, programme records, coverage geometry and the
+ACMA technical archive.
+
+The success status `annual_schema_matched_only` requires all eight byte
+comparisons and all six structure checks. `terms_exact` remains false
+because this selection checks the catalogue and guide, without checking
+the legal code. Keep reuse review, redistribution, service dates, 3G
+reliance and Track 11 identification on hold. These annual editions cannot
+establish individual decommissioning dates or pre-shutdown exposure.
+Withdraw the selection, workflow option, focused tests, reader and current
+hashes together if an edition or its interpretation changes.
