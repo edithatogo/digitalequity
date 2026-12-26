@@ -34,7 +34,13 @@ For noisy relative magnitudes, the critical value at zero can
 differ from the one used for every positive restriction. In this case
 `breakdown_m_robust_ci_open_at_zero` is true if every positive restriction
 admits zero while the zero-restriction interval excludes it. The reported
-infimum of zero is then unattained.
+infimum of zero is then unattained. Evaluate the positive side with
+a restriction large enough to report the resulting interval. If a
+nonzero bias would round to zero, a result would overflow, or the
+two ends of a positive-width interval would print as a single value,
+the routine now rejects the calculation. A true singleton remains
+valid. The [input guidance](manski-support.md#precision-and-independent-comparison)
+also applies to this method.
 
 When the earlier coefficients are known, the same check applies to the
 conditional interval. With noisy earlier estimates the estimated curvature

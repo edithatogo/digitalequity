@@ -31,10 +31,26 @@ must have an observed component and positive mass.
   is at most zero. Equal potential outcomes within each group attain
   zero whenever allowed by the remaining conditions.
 
+## Offline command
+
+Supply a `manski` object in a complete frontier bundle and run
+`.venv/bin/python -I -B frontier/quasi_experimental_frontier.py --offline --input INPUT --output OUTPUT`.
+The required keys are `y_treated_obs`, `y_control_obs`, `treated_share`,
+`y_min` and `y_max`. Optional `p_missing_treated` and `p_missing_control`
+each default to zero. Use `assume_mts` as a boolean (default false) and
+`assume_mtr` as `"nonnegative"`, `"nonpositive"` or null (default null).
+Unknown keys in this object or incompatible restrictions cause a
+failure. The CLI previously ignored the two optional assumptions.
+Recheck any earlier runs intended to use these restrictions.
+
 ## Precision and independent comparison
 
 Each validated float enters the arithmetic through its shortest decimal
-representation. Refuse an integer if conversion would change it. Keep
+representation. The offline command rejects decimal tokens anywhere
+in a bundle if parsing would change their decimal value. Write
+unambiguous numbers such as those produced by Python's JSON encoder.
+For both sensitivity methods, refuse an integer if conversion in the
+bound calculations would change it. Keep
 rational values through the support checks and calculate interval widths
 before reporting endpoints as floats. Reject inconsistent assumptions
 even for gaps below `1e-12`. Reject a positive-width interval if both

@@ -32,6 +32,7 @@ Epistemic & governance guardrails:
 from __future__ import annotations
 
 import argparse
+from decimal import Decimal, InvalidOperation
 from fractions import Fraction
 import hashlib
 import json
@@ -111,8 +112,19 @@ def _strict_json_loads(raw: bytes) -> Any:
     def _no_nonfinite(token: str) -> None:
         raise ValueError(f"non-finite JSON constant rejected: {token}")
 
+    def decimal_number(token: str) -> float:
+        # A tiny contradiction must survive parsing as well as calculation.
+        value = float(token)
+        require(math.isfinite(value), "JSON number outside the numeric range")
+        try:
+            require(Decimal(str(value)) == Decimal(token), "JSON number loses decimal precision")
+        except InvalidOperation as exc:
+            raise ValueError("JSON number outside the decimal range") from exc
+        return value
+
     return json.loads(
         raw.decode("utf-8"),
+        parse_float=decimal_number,
         object_pairs_hook=_no_dups,
         parse_constant=_no_nonfinite,
     )
@@ -419,6 +431,12 @@ def _bound_float(value: Fraction) -> float:
     return number
 
 
+def _bound_interval(left: Fraction, right: Fraction) -> list[float]:
+    interval = [_bound_float(left), _bound_float(right)]
+    require(left == right or interval[0] < interval[1], "interval narrower than reporting precision")
+    return interval
+
+
 def compute_honest_did_bounds(
     pre_estimates: list[float],
     post_estimate: float,
@@ -546,15 +564,18 @@ def compute_honest_did_bounds(
         ci_lb, ci_ub = center - width, center + width
         pre_compatible = not smooth or restriction >= curvature
         allow_interval = pre_compatible or bool(se_pre_used)
+        bias, ci_bias = _bound_float(max_bias), _bound_float(max_bias_ci)
+        left, right = _bound_interval(lb, ub) if pre_compatible else (None, None)
+        ci_left, ci_right = _bound_interval(ci_lb, ci_ub) if allow_interval else (None, None)
         rows.append(
             {
                 "m": m,
-                "max_bias": float(max_bias),
-                "max_bias_ci": float(max_bias_ci),
-                "identified_set_lb": _bound_float(lb) if pre_compatible else None,
-                "identified_set_ub": _bound_float(ub) if pre_compatible else None,
-                "ci_lb": _bound_float(ci_lb) if allow_interval else None,
-                "ci_ub": _bound_float(ci_ub) if allow_interval else None,
+                "max_bias": bias,
+                "max_bias_ci": ci_bias,
+                "identified_set_lb": left,
+                "identified_set_ub": right,
+                "ci_lb": ci_left,
+                "ci_ub": ci_right,
                 "excludes_zero_id_set": not lb <= 0 <= ub if pre_compatible else None,
                 "excludes_zero_ci": not ci_lb <= 0 <= ci_ub if allow_interval else None,
                 "pre_trend_compatible_plug_in": pre_compatible,
@@ -673,11 +694,6 @@ def compute_manski_bounds(
         assumptions_applied.append("monotone_treatment_response_nonpositive")
     require(lb <= ub, "assumptions are mutually incompatible (lb > ub)")
 
-    def reported(left: Fraction, right: Fraction) -> list[float]:
-        interval = [_bound_float(left), _bound_float(right)]
-        require(left == right or interval[0] < interval[1], "interval narrower than reporting precision")
-        return interval
-
     return {
         "schema_version": SCHEMA_VERSION,
         "analysis_type": "manski_partial_id_bounds",
@@ -685,9 +701,9 @@ def compute_manski_bounds(
         "treated_share": p,
         "outcome_support": [lo, hi],
         "missingness_shares": {"treated": miss1, "control": miss0},
-        "worst_case_bounds": reported(worst_lb, worst_ub),
+        "worst_case_bounds": _bound_interval(worst_lb, worst_ub),
         "worst_case_width": _bound_float(worst_ub - worst_lb),
-        "tightened_bounds": reported(lb, ub),
+        "tightened_bounds": _bound_interval(lb, ub),
         "tightened_width": _bound_float(ub - lb),
         "assumptions_applied": assumptions_applied,
         "suppressed_coerced_to_zero": False,
@@ -1383,16 +1399,12 @@ def run_frontier_bundle(
         post_horizon=hd.get("post_horizon", 1),
         alpha=hd.get("alpha", 0.05),
     )
-    mk = bundle["manski"]
-    manski = compute_manski_bounds(
-        mk["y_treated_obs"],
-        mk["y_control_obs"],
-        treated_share=mk["treated_share"],
-        y_min=mk["y_min"],
-        y_max=mk["y_max"],
-        p_missing_treated=mk.get("p_missing_treated", 0.0),
-        p_missing_control=mk.get("p_missing_control", 0.0),
-    )
+    mk = bundle.get("manski")
+    required = {"y_treated_obs", "y_control_obs", "treated_share", "y_min", "y_max"}
+    optional = {"p_missing_treated", "p_missing_control", "assume_mtr", "assume_mts"}
+    require(isinstance(mk, dict) and required <= mk.keys() <= required | optional,
+            "missing or unexpected Manski parameters")
+    manski = compute_manski_bounds(**mk)
     mars_fit = fit_mars_digital_cliff(bundle["mars_rows"])
     model_spec = export_mars_model_spec(mars_fit)
     payload = {

@@ -615,6 +615,58 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "y_min must be < y_max"):
             qef.compute_manski_bounds(1.0, 1.0, treated_share=0.5, y_min=5.0, y_max=5.0)
 
+    def test_honest_did_refuses_overflow_underflow_and_collapsed_intervals(self):
+        for pre, post, se, grid, error in (
+            (1e308, 0., .1, 2., "unrepresentable"),
+            (.1, .1, .01, 5e-324, "underflow"),
+            (.1, 1., .01, 1e-20, "reporting precision"),
+            (1., 1., 1e-18, 0., "reporting precision"),
+        ):
+            with self.subTest(pre=pre, grid=grid), self.assertRaisesRegex(ValueError, error):
+                qef.compute_honest_did_bounds([pre], post, se, se_pre=0.,
+                                               method="relative_magnitudes", m_grid=[grid])
+        zero = qef.compute_honest_did_bounds([1.], 1., .1, se_pre=0., m_grid=[0.])
+        row = zero["grid"][0]
+        self.assertEqual(row["identified_set_lb"], row["identified_set_ub"])
+        self.assertLess(row["ci_lb"], row["ci_ub"])
+
+    def test_manski_cli_preserves_constraints_and_refuses_contradictions(self):
+        example = qef.build_default_synthetic_bundle()
+        base = dict(y_treated_obs=.5, y_control_obs=.5, y_min=0, y_max=1, treated_share=.5,
+                    assume_mtr="nonnegative", assume_mts=True)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp).resolve()
+            path = folder / "input.json"
+            command = [sys.executable, "-I", "-B", str(Path(qef.__file__).resolve()),
+                       "--offline", "--input", str(path)]
+            for n, changed in enumerate((
+                    {}, {"y_treated_obs": .4, "assume_mtr": "nonpositive"},
+                    {"y_treated_obs": .7, "p_missing_control": .1, "assume_mts": False},
+                    {"y_control_obs": .5000000000001}, {"assume_mts": 1},
+                    {"assume_mtr": True}, {"assume_mtr": "decreasing"},
+                    {"assume_mst": True})):
+                case = {**base, **changed}
+                path.write_text(json.dumps({**example, "manski": case}))
+                output = folder / f"result{n}.json"
+                proc = subprocess.run([*command, "--output", str(output)], text=True, capture_output=True)
+                with self.subTest(change=changed):
+                    if n < 3:
+                        self.assertEqual(proc.returncode, 0, proc.stderr)
+                        payload = json.loads(output.read_bytes())
+                        self.assertEqual(payload["manski_bounds"], qef.compute_manski_bounds(**case))
+                        self.assertEqual(payload["track_11_causal_status"], "not_estimable")
+                        self.assertIsNone(payload["causal_effect"])
+                    else:
+                        self.assertEqual(proc.returncode, 2, proc.stderr)
+                        self.assertNotIn("Traceback", proc.stderr)
+                        self.assertFalse(output.exists())
+
+    def test_decimal_readback_refuses_to_merge_distinct_input_numbers(self):
+        for token in ("0.50000000000000001", "9007199254740993.0", "1e-400", "1e+400"):
+            with self.subTest(token=token), self.assertRaisesRegex(ValueError, "precision|range"):
+                qef._strict_json_loads(('{"y_control_obs":' + token + '}').encode())
+        self.assertEqual(qef._strict_json_loads(b"[1.0e-1, 0.5000, -0.0]"), [.1, .5, 0.])
+
     def test_manski_does_not_turn_a_small_contradiction_into_a_zero_effect(self):
         for gap in (1e-13, 1e-10, .01):
             with self.subTest(gap=gap), self.assertRaisesRegex(ValueError, "incompatible"):
