@@ -70,6 +70,67 @@ class ContinuationContractTests(unittest.TestCase):
 
 
 class MaintenanceProfileTests(unittest.TestCase):
+    def test_parity_jobs_preserve_partial_results_and_diagnostics_on_failure(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        jobs = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]
+        for name, outputs in (
+            ("discount-parity", ["dapane-discount", "voiage-evppi"]),
+            ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
+        ):
+            steps = jobs[name]["steps"]
+            upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
+            self.assertEqual(upload.get("if"), "always()")
+            self.assertIs(steps[-1], upload)
+            self.assertFalse(any("continue-on-error" in s for s in steps))
+            expected = {"${{ runner.temp }}" + "/track20-" + label + ext
+                        for label in outputs for ext in (".json", ".log")}
+            self.assertEqual(set(upload["with"]["path"].splitlines()), expected)
+            for label in outputs:
+                check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
+                self.assertIn("set -euo pipefail", check)
+                self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_innovate_step_stops_on_failure_and_keeps_prior_and_partial_output(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        steps = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]["innovate-parity"]["steps"]
+        check, = [s["run"] for s in steps if "verify_track19_innovate_interop.py" in s.get("run", "")]
+        for first, second in [(0, 0), (47, 0), (0, 29)]:
+            with self.subTest(first=first, second=second), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                for kind, code in (("reference", first), ("consumer", second)):
+                    driver = root / kind
+                    driver.write_text(f"#!/bin/bash\necho {kind}-output\necho {kind}-detail >&2\nexit {code}\n")
+                    driver.chmod(0o700)
+                script = check.replace(".provider-innovate/.venv/bin/python", str(root / "reference"))
+                script = script.replace("python -I -B tests/verify_track20_innovate_consumer.py",
+                                        f"{root / 'consumer'} -I -B tests/verify_track20_innovate_consumer.py")
+                result = subprocess.run(["bash", "-c", script], cwd=verify.ROOT, text=True,
+                                        capture_output=True, env={"RUNNER_TEMP": str(root)})
+                self.assertEqual(result.returncode, first or second, result.stderr)
+                for kind, code in (("reference", first), ("consumer", second)):
+                    receipt = root / f"track20-innovate-{kind}.json"
+                    if first and kind == "consumer":
+                        self.assertFalse(receipt.exists())
+                        continue
+                    self.assertEqual(receipt.read_text(), f"{kind}-output\n")
+                    log = receipt.with_suffix(".log").read_text()
+                    self.assertIn(f"{kind}-detail", log)
+                    self.assertIn(f"exit={code}\n", log)
+                    self.assertIn(f"{kind}-detail", result.stderr)
+
+    def test_parity_file_mode_keeps_failure_and_refuses_missing_output(self):
+        driver = verify.ROOT / "tests/interop/record_parity.sh"
+        for code, write in [(0, True), (0, False), (27, True), (27, False)]:
+            with self.subTest(code=code, write=write), tempfile.TemporaryDirectory() as temp:
+                path = Path(temp) / "case.json"
+                fixture = ('echo partial > "$2"; ' if write else '') + f'echo detail >&2; exit {code}'
+                result = subprocess.run(["bash", str(driver), str(path), "file",
+                                         "bash", "-c", fixture, "case"], capture_output=True, text=True)
+                self.assertEqual(result.returncode, code or (0 if write else 1), result.stderr)
+                self.assertIn("detail", path.with_suffix(".log").read_text())
+                if write:
+                    self.assertEqual(path.read_text(), "partial\n")
+
     def test_retained_evidence_uses_the_qualified_node24_uploader(self):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},

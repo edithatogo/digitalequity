@@ -47,3 +47,18 @@ provider driver independently checks exported requests and Arrow IPC.
 For rollback, omit the option and retain the prior qualification receipts.
 Keep the local reference until consumers migrate and the parity and
 receiving evidence is reviewed.
+
+## Receiving failure evidence
+
+The synthetic provider workflow runs each driver with
+[`record_parity.sh`](../tests/interop/record_parity.sh). It saves the
+driver's output, stderr and exit code. A zero exit without a nonempty
+receipt is an error. A failed reference stops the consumer. A failed
+consumer leaves the completed reference intact. Both uploaders run after
+failure and retain only the named files for 14 days. A partial receipt
+can be invalid JSON. Check the job and exit code before interpreting it.
+
+Run the workflow tests using `make verify VERIFY_PROFILES=contracts`.
+The synthetic tests exercise both receipt modes, failure order and
+missing output. Revert the shared helper, uploader and active pins
+together if the previous evidence format must be restored.
