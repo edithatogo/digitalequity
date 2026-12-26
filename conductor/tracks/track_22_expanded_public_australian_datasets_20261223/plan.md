@@ -22,8 +22,11 @@ Status: **in_progress** (public-data-first, Australia-only).
 - [x] Reproduce the locked ADII 2025 report at its published geography.
   [Both hosted runs](../../verification/public-replay-20261226/README.md)
   matched. Keep the dashboard and remaining source requirements separate.
-- [ ] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
+- [~] Ingest ABS SEIFA 2021 (`IRSD`, `IRSAD`, `IER`, `IEO`) at SA1/SA2/SA3 and
   ADII/GSS digital-ability/affordability tables.
+  - [~] Recheck the [2024 ADII dashboard](../../../docs/adii-regional-replay.md)
+    at its registered Queensland and Far North Queensland support.
+    Keep these modelled labels separate from the report and GSS.
 - [~] Ingest AIHW NHWDS FTE/100k and monthly Services Australia MBS/PBS
   telehealth item groups across target windows (Healthdirect `NHSD_FHIR`
   remains deferred behind its existing access gate in `sources.md`).
