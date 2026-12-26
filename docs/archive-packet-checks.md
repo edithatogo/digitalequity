@@ -247,9 +247,23 @@ and [technical control](../conductor/verification/continuation-20261218/hazards/
 fix the collection, window and 32-day matching rule. Verify the
 [lock](../conductor/verification/continuation-20261218/hazards/jasper/source-lock.json)
 and the recorded CC BY 4.0 legal code, Geoscience Australia product guide
-and five STAC responses. Each request must finish directly over HTTPS
-and match the original size and SHA-256. Retain failures. The workflow
-never follows catalogue links or opens raster assets.
+and five STAC responses. Match every original size and SHA-256.
+The workflow never follows links inside a catalogue or opens a raster.
+
+The [first](https://github.com/edithatogo/digitalequity/actions/runs/51991052819/job/160749140310)
+and [second](https://github.com/edithatogo/digitalequity/actions/runs/51992578960/job/160754015663)
+manual checks on 26 December returned HTTP 302 for every search.
+Both matched the legal code. The product guide had changed from
+83,450 to 85,153 bytes. Neither attempt verified the catalogue or
+the event calendar. Preserve both failures.
+
+Keep direct HTTPS for the legal code and guide. Only the five
+unmodified STAC requests may take one HTTPS redirect supplied by
+the publisher. Require a successful request and a final HTTP 200.
+Retain the number of redirects without saving headers or destination
+URLs. A different response to the same search remains a different
+edition. Even five matching responses cannot compensate for a changed
+product guide. Without all seven matches, leave the calendar empty.
 
 Only after all seven objects match, require complete, unambiguous
 catalogues. Refuse links to earlier or later pages. Any declared

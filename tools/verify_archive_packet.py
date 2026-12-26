@@ -378,13 +378,17 @@ def command(row: Asset, path: Path) -> list[str]:
     dictionary = row.name == "dictionary"
     if dictionary and row != ed_references()[1]:
         raise ValueError("unrecognised dictionary edition")
+    search = row.name in JASPER_CATALOGUES
+    if search and row not in jasper_references()[2:]:
+        raise ValueError("unrecognised Jasper catalogue request")
+    handoff = dictionary or search
     direct = (row.name in JASPER_IDS or row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
               or (row.name in ("cc4", "catalogue") and row in ed_references())
               or row.url.startswith(("https://www.aer.gov.au/", "https://data.gov.au/")))
-    # Only the locked workbook may take one publisher-supplied HTTPS hop.
+    # The ED workbook and five reviewed searches may take one HTTPS hop.
     # No forwarded credentials. Discard headers and all location details.
-    redirects = "1" if dictionary else ("0" if direct else "3")
-    summary = "%{http_code}:%{num_redirects}" if dictionary else "%{http_code}"
+    redirects = "1" if handoff else ("0" if direct else "3")
+    summary = "%{http_code}:%{num_redirects}" if handoff else "%{http_code}"
     return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
             "--location", "--max-redirs", redirects, "--silent", "--fail",
             "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
@@ -416,7 +420,7 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None,
         except subprocess.TimeoutExpired:
             return {**outcome, "error": "deadline"}
         status = response.stdout
-        if row.name == "dictionary":
+        if row.name == "dictionary" or row.name in JASPER_CATALOGUES:
             parsed = re.fullmatch(rb"([0-9]{3}):([01])", status)
             if not parsed:
                 return {**outcome, "curl_exit": response.returncode, "error": "invalid_handoff_summary"}
