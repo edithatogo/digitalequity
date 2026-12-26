@@ -732,7 +732,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(tiles["if"], job["if"])
         self.assertNotIn("permissions", tiles)
         self.assertNotIn("needs", tiles)
-        self.assertFalse(any("continue-on-error" in step or "if" in step for step in tiles["steps"]))
+        self.assertFalse(any("continue-on-error" in step for step in tiles["steps"]))
+        self.assertFalse(any("if" in step for step in tiles["steps"][:-1]))
         checkout, = [s for s in tiles["steps"] if s.get("uses", "").startswith("actions/checkout@")]
         self.assertEqual(checkout["with"]["persist-credentials"], "false")
         tile_script = "\n".join(s.get("run", "") for s in tiles["steps"])
@@ -742,6 +743,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                      'test -s "$summaries/reader.json"', 'cmp "$summaries/writer.json" "$out/receipt.json"'):
             self.assertIn(text, tile_script)
         upload = tiles["steps"][-1]
+        self.assertEqual(upload.get("if"), "always()")
+        self.assertEqual(upload["with"]["if-no-files-found"], "error")
         self.assertTrue(upload["uses"].startswith("actions/upload-artifact@"))
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/atlas-summary/")
         for path in ("tools/australian-atlas/**", "frontier/australian_atlas.py",
