@@ -73,7 +73,60 @@ Reject extra entries, path aliases and oversized or linked members before
 staging any disposable copies. Test 17 altered, incomplete or hard-linked copies.
 A different
 encoding, writer version or edition needs its own comparison and review.
-The workflow retains only two bounded reports. A partial output directory
+The writer and reader produce two bounded reports. A partial output directory
 or missing reader report is a failed run. Retry in a new directory. To
 withdraw this profile, revert its job, writer, reader, tests and pins
 together. The original header inspector does not depend on this generator.
+
+## Run the offline area explorer
+
+Use the verified output and the same external staging directory above.
+Provision Chromium at `/usr/bin/chromium` for the Linux acceptance test.
+The build uses npm's exact lock, includes the browser engine and software
+notices, and refuses a changed archive, companion, writer receipt or
+WebAssembly module. The browser needs no package manager or server.
+
+```sh
+cp tools/australian-atlas/*.mjs tools/australian-atlas/*.html \
+   tools/australian-atlas/*.js tools/australian-atlas/*.css \
+   tools/australian-atlas/*.txt LICENSE "$stage/"
+(
+  cd "$stage"
+  node build-query.mjs "$stage/output" > build.json
+  test -s build.json
+  (cd offline-atlas && sha256sum --check SHA256SUMS)
+  node check-query.mjs offline-atlas disk > browser.json
+  test -s browser.json
+)
+```
+
+Keep the full `offline-atlas` folder together. Open its `index.html` in a
+browser that permits local pages, dedicated workers and WebAssembly. If
+local pages are blocked by device policy, the separate `memory` test
+serves the same four browser resources from RAM inside Playwright. This
+test does not establish that the files open from disk. The hosted job
+requires the disk test. Neither mode permits network responses.
+
+The [explorer](explore.mjs) checks the embedded archive digest, opens the
+two zoom-8 tiles with PMTiles and decodes six vector polygons. Select a
+shape or use the equivalent keyboard controls in the area list. Changing
+the metric or status reruns [DuckDB-Wasm 1.32.0](query-worker.mjs) in a
+single local worker. The embedded engine reports `v1.4.3`. The query panel
+shows the actual SQL. Choices come from fixed lists. The database does
+not enable extensions, network access or arbitrary query input.
+
+Only the two supported polygons carry scores. The unweighted example
+means are 0.285 for health deficit and 0.600 for digital gap. Filtering to
+suppressed, unknown or low-support areas yields no mean. Selection only
+changes the details. The companion JSON contains invented low-support
+values for the separate inspector test. It never supplies query values.
+
+The browser check covers three viewport widths, keyboard and pointer
+selection, the exact area membership and scores for both metrics under
+all five filters, a genuine zero, empty denominators, both altered
+resources and zero external requests. The hosted job adds `build.json`
+and `browser.json` to the two reader and writer reports. Keep the
+compiled kit outside Git and routine artifacts. This internal test uses
+no observed geography or approved study results. To roll back, remove
+the query build, tests, package changes and matching workflow steps
+together. The independent PMTiles reader remains usable.

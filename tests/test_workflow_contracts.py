@@ -740,14 +740,17 @@ class MaintenanceProfileTests(unittest.TestCase):
         for text in ("npm ci", "--ignore-scripts", "tests/test_track18_australian_atlas.py",
                      "build_tiles.py --offline", "verify-tiles.mjs", "synthetic-areas.pmtiles",
                      "tests/verify_track21_tiles.py --offline", 'test -s "$summaries/writer.json"',
-                     'test -s "$summaries/reader.json"', 'cmp "$summaries/writer.json" "$out/receipt.json"'):
+                     'test -s "$summaries/reader.json"', "chromium", "LICENSE", 'node build-query.mjs "$out"',
+                     "node check-query.mjs offline-atlas disk", "sha256sum --check SHA256SUMS",
+                     'test -s "$summaries/build.json"', 'test -s "$summaries/browser.json"',
+                     'cmp "$summaries/writer.json" "$out/receipt.json"'):
             self.assertIn(text, tile_script)
         upload = tiles["steps"][-1]
         self.assertEqual(upload.get("if"), "always()")
         self.assertEqual(upload["with"]["if-no-files-found"], "error")
         self.assertTrue(upload["uses"].startswith("actions/upload-artifact@"))
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/atlas-summary/")
-        for path in ("tools/australian-atlas/**", "frontier/australian_atlas.py",
+        for path in ("LICENSE", "tools/australian-atlas/**", "frontier/australian_atlas.py",
                      "tests/test_track18_australian_atlas.py", "tests/verify_track21_tiles.py"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         self.assertNotIn("permissions", job)

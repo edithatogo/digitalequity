@@ -1,0 +1,25 @@
+Digital Health Equity Atlas
+Offline example for internal review
+
+Extract this entire directory. Open index.html in a recent browser with
+WebAssembly and dedicated workers enabled. No web server, account or
+internet connection is needed. Keep the files together. If your browser
+policy blocks local pages or workers, use a supported managed device.
+
+Change the metric or filter by status and select an area for details.
+The query and data notes panel shows the exact SQL. The example uses six
+invented rectangles and scores. These are software fixtures. They describe
+no real areas or populations. A zero is a displayed score. Suppressed,
+unknown and low-support areas have no numeric properties in the tiles.
+
+Use the bundle inspector for the local header check or to examine the
+companion synthetic-areas.json. The companion is a separate test input
+that retains the invented low-support values to test the display rules.
+Only vector features enter the offline SQL comparison.
+
+This is an internal demonstration. It does not grant rights clearance,
+CARE approval or scientific acceptance. Do not infer service outcomes or
+access effects from the examples.
+
+Checksums in SHA256SUMS cover the files here. Project-owned code is under
+the Apache License 2.0. See LICENSE and NOTICES.txt for details.

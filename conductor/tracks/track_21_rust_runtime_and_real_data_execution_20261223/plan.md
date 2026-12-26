@@ -72,4 +72,7 @@ Actual public-source execution occurs entirely within GitHub Actions.
   `src/medallion.rs`.
   [The vector writer](../../../tools/australian-atlas/README.md#build-and-verify-a-complete-pmtiles-v3-archive)
   checks a complete archive at three zoom levels on an invented layout.
-  Query execution and publication decisions remain separate.
+  The [offline explorer](../../../tools/australian-atlas/README.md#run-the-offline-area-explorer)
+  checks the embedded engine and archive, queries only the vector records
+  and tests file launch in network-disabled Chromium. Require matching
+  build and browser receipts before closing. Publication remains separate.
