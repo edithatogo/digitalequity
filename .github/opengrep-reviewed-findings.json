@@ -428,6 +428,10 @@
       "sha256": "c91296a8884f88e25ca0bbcb77313942b586aaf6324e2563229db5b4b41f79b4"
     },
     {
+      "path": "tools/temporal_graph.py",
+      "sha256": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2"
+    },
+    {
       "path": "tools/track07_release.py",
       "sha256": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2"
     },
@@ -437,7 +441,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "fea4c13ead5ff4ca9abb5d875e1eecc9338241c9b4d15985081945d6ac4dfe46"
+      "sha256": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088"
     },
     {
       "path": "tools/verify_archive_packet.py",
