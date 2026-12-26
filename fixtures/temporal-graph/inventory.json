@@ -1,0 +1,43 @@
+{
+  "schema_version": "1.0.0",
+  "sources": [
+    {
+      "role": "synthetic_network",
+      "path": "network.json",
+      "terms_path": "terms.txt",
+      "receipt": {
+        "schema_version": "0.1.0",
+        "source_release_id": "synthetic_access_network_v1",
+        "source_id": "synthetic_access_network",
+        "publisher": "Digital Health Equity synthetic fixtures",
+        "landing_url": "urn:dhe:fixture:network:v1",
+        "asset_uri": "fixtures/temporal-graph/network.json",
+        "release_label": "synthetic-access-network-v1",
+        "retrieved_at": "2026-12-26T00:00:00Z",
+        "published_at": "2026-12-26T00:00:00Z",
+        "observed_start": "2023-12-12T14:00:00Z",
+        "observed_end": "2023-12-18T14:00:00Z",
+        "reference_period": "six fictional days in December 2023",
+        "period_type": "interval",
+        "date_precision": "day",
+        "sha256": "eb97c212e18b7f6463d65ec7549d27aa2c777570112cfcf5638049ec044d239d",
+        "source_crs": "not_spatial",
+        "native_geography": "synthetic_zone",
+        "native_resolution": "fixture-v1",
+        "licence_name": "Apache-2.0",
+        "licence_url": "https://www.apache.org/licenses/LICENSE-2.0",
+        "terms_sha256": "e008f44acde518e05018185ad554bef94a40847fe373772554f4f92761e9dc4d",
+        "attribution": "Digital Health Equity contributors, synthetic network fixture",
+        "receipt_status": "verified_asset",
+        "analysis_eligibility": "eligible",
+        "analysis_eligibility_reason": "Eligible only for synthetic local contract tests; no real-world analytical claim",
+        "access_status": "synthetic",
+        "reuse_status": "permitted",
+        "redistribution_status": "permitted",
+        "evidence_url": "urn:dhe:fixture:network:v1",
+        "limitations": "Invented topology. No measured routes, infrastructure, outages or clinical capability."
+      }
+    }
+  ],
+  "runs": []
+}

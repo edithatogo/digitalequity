@@ -1326,6 +1326,7 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
             "tools/study01_health.py",
+            "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
@@ -2350,7 +2351,8 @@ class PublicReceiptTests(unittest.TestCase):
         # separately before checking the original receiving diff below.
         extension = (b'    "test_frontier_roadmap.py", "test_prepare_medallion_registration.py", "test_adii_context.py",\n'
                      b'    "test_study01_support.py",\n'
-                     b'    "test_python_wheels.py",\n')
+                     b'    "test_python_wheels.py",\n'
+                     b'    "test_temporal_graph.py",\n')
         self.assertEqual(current_driver.count(extension), 1)
         logging = b'            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),\n'
         self.assertEqual(current_driver.count(logging), 1)
