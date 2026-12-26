@@ -8,8 +8,8 @@
     "conductor/verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json": "8f71fd3011038a3a9c2a9d2b8b2eb82cddac329f406e55dfda52a14608b67b45"
   },
   "current_source_sha256": {
-    ".github/opengrep-reviewed-findings.json": "487fb89f58d3f0c7a14258d4905200d00cbf373a197f299cae24d6595aa1e68e",
-    ".github/workflows/publish-hf.yml": "e4da574d769f9857984b2127a3937ae604bfca47b5ebcba42f760a078a83b06a",
+    ".github/opengrep-reviewed-findings.json": "405b3c0f636fca442ddc6b2143badc06c7f89053acd661ba640ac24fa50c0e9d",
+    ".github/workflows/publish-hf.yml": "22bb23bc4819d0e349ed7e4ee0b4be8aeea76d1c8ccd779da1bc934f2d78af70",
     ".github/workflows/study01-support-replay.yml": "d1804614b79264ad3e9a8560a99dafb7f9a26afd4339c8410f11aedbf23d0d63",
     ".github/workflows/track20-dapane-discount-receiving.yml": "5cddd4859af3587897d868f31f00a09ca930f6f620308a47e7a3243c73ae09b3",
     ".github/workflows/track21-silver-qualification.yml": "73a01a5bdbdcefbe22448544dd22549a4f69a851997bce73ff2ecc615642c239",
@@ -20,6 +20,7 @@
     "conductor/tracks/track_15_repository_standards_20261218/metadata.json": "d2456bf3447a1320b2777afa8dea74f8775f50da3efde2adb5c50f03be7aafe1",
     "conductor/tracks/track_15_repository_standards_20261218/plan.md": "61afe45a73edeff149d226c1593b3afdbc08fefd22ac91bce1e0fd6f1ec1e631",
     "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+    "conductor/verification/track22-source-rechecks-20261226/preflights.json": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
     "docs/medallion.md": "ad969bbd1564c7d148455cfe9a230dcfccf7944e5599366f0bc1195062e4a4fc",
     "frontier/australian_atlas.py": "1a8fc216b951dcab38f9aea29adc84393e5064f3796f0041337a726ca2080922",
     "frontier/broadband_uomo_barriers.py": "34851939bfc988bdc52b9998da57c9342174d0c0a11df46fe95f2020b44e6bd0",
@@ -53,8 +54,8 @@
     "tests/interop/record_parity.sh": "6abb27788cbb9d70c0ba776c2fd6373f6fae86810bc04c01084e26d8cb7482ef",
     "tests/qualify_public_pr3_5.py": "81edc8319d925ff281fb50c591a84ad725d5adf71c27c43c22913c71d10f1b6f",
     "tests/test_adii_context.py": "3f644e43484699e4ff02ab583bbfb7dae8e3ae68a3fd8b0a9ecd280e76a3689e",
-    "tests/test_adii_lga.py": "58bc02926c38e3e45a0e31addf50814fc6c1cd87cee9f3a224a64c29ea53e1eb",
-    "tests/test_continuation_registry.py": "d3db7b3d9f07cad8056c0f25f7472ab14eb9c97e328a27e65b8ad79f0bbe49fa",
+    "tests/test_adii_lga.py": "f365529b029c449ab6a50408e44ec1ca9143c93e912d78ada71c45d9ed3c260a",
+    "tests/test_continuation_registry.py": "8ae655de318a26cba254bfd7027e11d2da7657c865c55f5d046a9fedad9b26ce",
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
     "tests/test_prepare_medallion_registration.py": "e670e2338ac9f0e165fd867360475570e4be729697b01dac817f47dc206ac399",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
@@ -64,7 +65,7 @@
     "tests/test_track16_broadband_uomo_barriers.py": "cfeb9a6a8a09bdb12e7caf6365c83a0b4b442653d111fb1f113a753c6c3070a4",
     "tests/test_track17_quasi_experimental.py": "c31b04c0737c1af35204381c778b56b4dd443049d4f27d6bcf627784f766c415",
     "tests/test_track18_australian_atlas.py": "49f9e984397c48e534b97a0b253a2a79001e83dac37cbd1fceb305c333cf2521",
-    "tests/test_workflow_contracts.py": "557e7c761791037ac7ec68c3d26177561734a36dbd9e41b00c9cfd06d57cc602",
+    "tests/test_workflow_contracts.py": "4b7bc6eb8180bb4ed7b49bd67281e9eb3003086cc98f78a316da3f912769dee0",
     "tests/verify_track20_bounds.py": "58ffc84b84e70d3e69b8e2d9c06ce25f1cbffb2c30571f70b94030b13240d2dc",
     "tests/verify_track20_cohort.py": "82af26a85f48c43c101456a7cdcb31d7e4537b8ccd9fc2ef576600aef2c2dd7f",
     "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
@@ -104,6 +105,7 @@
     "tools/temporal_routes.sql": "fd3274595ad41927cc70430583f0018be8a5ee32a8363d7f47cffc32cbc9538d",
     "tools/verify.py": "41297eb6290b5c21122f2ee5fbf2a82b5a05c525b98483fb0e159629ed42a088",
     "tools/verify_adii_dashboard.py": "87ebdeae60224f54570a625c8cd038b5c67129279dcee1872ed21f0b8a200b7d",
+    "tools/verify_adii_references.py": "51a256aca1f564b4581315579a759298e1283e57c4d6d783af00652a583ac887",
     "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255",
     "tools/verify_ookla_quarter.py": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df",
     "tools/verify_python_wheels.py": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a",
@@ -111,5 +113,5 @@
   },
   "scientific_acceptance": false,
   "authorises_release": false,
-  "declared_tool_count": 118
+  "declared_tool_count": 119
 }

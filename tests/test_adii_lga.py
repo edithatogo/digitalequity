@@ -536,5 +536,108 @@ class RegionalDashboardTests(unittest.TestCase):
                     gate.readback(root, root / "missing", previous)
 
 
+class ReferenceEditionTests(unittest.TestCase):
+    def test_references_require_a_pinned_pair_and_cannot_select_a_chart(self):
+        from tools import verify_adii_references as pages
+
+        reviewed = pages.reviewed()
+        self.assertEqual(len(reviewed), 4)
+        self.assertEqual([old["bytes"] for old, _ in reviewed], [54680, 134663, 141078, 48053])
+        for (source, expected), length in zip(reviewed, (54680, 134708, 141204, 48053), strict=True):
+            self.assertNotIn("request", source)
+            self.assertNotIn("--data-raw", pages.dashboard.command(source, Path("output")))
+            self.assertEqual(expected["observed_bytes"], length)
+            self.assertEqual(source["id"], expected["id"])
+            self.assertEqual(source["sha256"] == expected["observed_sha256"], source["id"].endswith("SCRIPT"))
+        with tempfile.TemporaryDirectory() as tmp:
+            altered = Path(tmp) / "new"
+            altered.write_bytes(pages.DECISION.read_bytes() + b" ")
+            with patch.object(pages, "DECISION", altered), self.assertRaises(ValueError):
+                pages.reviewed()
+        with self.assertRaisesRegex(ValueError, "trusted main"):
+            pages.main()
+
+    def test_reference_markers_describe_text_only_and_do_not_adjudicate_terms(self):
+        from tools import verify_adii_references as pages
+
+        example = b"""<p>TEXT and data. Excluding logos.</p>
+            <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">licence</a>
+            <p>2024 survey and small <b>area</b> estimates. Export: Low sample size.</p>"""
+        found = pages.screen(example)
+        self.assertTrue(all(found["markers"].values()))
+        self.assertEqual(len(found["text_sha256"]), 64)
+        other = pages.screen(b"""<style>.logo {}</style><!-- 2024 data text -->
+            <script>const words = 'small area estimates survey sample size'</script>
+            <template>Export</template><a href="https://invalid.example/licenses/by-nc-sa/4.0/">x</a>""")
+        self.assertFalse(any(other["markers"].values()))
+        self.assertNotEqual(found["text_sha256"], other["text_sha256"])
+        self.assertFalse(pages.screen(b"<p>lowers examples sizes metadata logarithm</p>")["markers"]["sample_size"])
+        with self.assertRaises(ValueError):
+            pages.screen(b"\xff")
+        with self.assertRaises(ValueError):
+            pages.screen(b"<script>bad")
+
+    def test_four_support_reads_bound_to_each_independent_file_and_never_request_data(self):
+        import hashlib
+        from tools import verify_adii_references as pages
+
+        for failure in ("none", "different", "replaced", "linked", "decode", "redirect", "timeout", "empty"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                receipt = root / "status"
+                documents = [b"<p>text and data excluding logos. PrivateTestText</p>",
+                             b"<p>2024 survey, small area estimation</p>", b"<p>Export and sample size</p>",
+                             b"throw 'Never execute'"]
+                if failure == "decode":
+                    documents[0] = b"\xff"
+                elif failure == "empty":
+                    documents[1] = b"<!--comment-->"
+                edition = [(old, {**new, "observed_bytes": len(body),
+                                  "observed_sha256": hashlib.sha256(body).hexdigest()})
+                           for (old, new), body in zip(pages.reviewed(), documents, strict=True)]
+                old, new = edition[-1]
+                script = {"bytes": new["observed_bytes"], "sha256": new["observed_sha256"]}
+                edition[-1] = ({**old, **script}, {**new, "expected_bytes": script["bytes"],
+                                                  "expected_sha256": script["sha256"]})
+                calls = []
+
+                def invented(source, dest):
+                    self.assertNotIn("request", source)
+                    i = len(calls)
+                    calls.append(dest)
+                    if i == 0 and failure == "timeout":
+                        raise subprocess.TimeoutExpired([], 1)
+                    dest.write_bytes(documents[i] + (b" " if failure == "different" and i == 2 else b""))
+                    if i == 3 and failure == "replaced":
+                        calls[0].write_bytes(b"x" * len(documents[0]))
+                    elif i == 3 and failure == "linked":
+                        (dest.parent / "alias").hardlink_to(calls[0])
+                    code = b"200:1" if failure == "redirect" and i == 1 else b"200:0"
+                    return subprocess.CompletedProcess([], 0, stdout=code)
+
+                with (patch.object(pages, "reviewed", return_value=edition),
+                      patch.object(pages.dashboard, "fetch", side_effect=invented),
+                      patch.object(pages.dashboard, "readback", side_effect=AssertionError)):
+                    status = pages.check(root, receipt, {})
+                self.assertEqual(len(calls), 4)
+                self.assertEqual(list(root.iterdir()), [receipt])
+                self.assertNotIn("PrivateTestText", receipt.read_text())
+                result = json.loads(receipt.read_bytes())
+                self.assertEqual(result["chart_requests"], 0)
+                self.assertEqual(result["hub_bytes_uploaded"], 0)
+                self.assertEqual(len(result["observations"]), 4)
+                for key in ("terms_accepted", "method_equivalence", "analytical_admission",
+                            "publication_authorised", "redistribution_authorised", "care_approval"):
+                    self.assertIs(result[key], False)
+                if failure == "none":
+                    self.assertEqual(status, 0)
+                    self.assertEqual(result["status"], "reference_edition_screened_only")
+                    self.assertEqual(len(result["screen"]), 3)
+                    self.assertTrue(result["screen"]["ADII_2024_METHODS"]["markers"]["small_area"])
+                else:
+                    self.assertEqual(status, 1)
+                    self.assertIsNone(result["screen"])
+
+
 if __name__ == "__main__":
     unittest.main()
