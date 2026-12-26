@@ -437,6 +437,7 @@ def compute_nep26_scenario_thresholds(
     horizon_years = len(annual_project_resource_costs_aud)
     dapane.require(horizon_years >= 1, "at least one annual cost period required")
 
+    provider_root, provider_binary_sha256 = dapane.provider_identity(provider_root, provider_binary_sha256)
     rate_table: list[dict[str, Any]] = []
     for rate_id, rate_str, rationale in DEFAULT_DISCOUNT_RATES:
         pv_info = dapane.discount_cash_flows(
@@ -501,14 +502,11 @@ def compute_nep26_scenario_thresholds(
             "marginal local hospital opportunity cost, or QALY valuation."
         ),
         "discount_rate_scenarios": rate_table,
-        **(
-            {"discount_execution": {
-                "mode": "native_dapane_cli",
-                "provider_revision": dapane.DAPANE_PINNED_REVISION,
-                "provider_binary_sha256": provider_binary_sha256,
-            }}
-            if provider_root is not None else {}
-        ),
+        "discount_execution": {
+            "mode": "native_dapane_cli",
+            "provider_revision": dapane.DAPANE_PINNED_REVISION,
+            "provider_binary_sha256": provider_binary_sha256,
+        },
         "scientific_status": dict(TRACK11_EMPIRICAL_HOLDS),
         **dapane.DAPANE_ADAPTER_METADATA,
     }
