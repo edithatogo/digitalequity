@@ -305,6 +305,36 @@ class ContinuationRegistryTests(unittest.TestCase):
 class PublicReceiptTests(unittest.TestCase):
     """Bind historical reviews to their Git source and unchanged receipt bytes."""
 
+    def test_queensland_census_intake_does_not_promote_failed_archives(self):
+        root = BASE / "verification/census-preflight-20261226"
+        self.check_current_files(root, {
+            "attempts.json": "f498a55ba3d1fe1fc2557772357c776054a20e0b5168fbf7a233e388c8af45c2",
+        })
+        decision = json.loads((root / "attempts.json").read_bytes())
+        self.assertEqual(decision["slice_id"], "TRACK-21-PR-2")
+        self.assertEqual(decision["verified_edition_count"], 0)
+        for field in ("real_batch_executed", "publication_authorised", "scientific_admission"):
+            self.assertIs(decision[field], False)
+        previous = ""
+        for run, expected in zip(decision["attempts"], (51961969430, 51969925330), strict=True):
+            self.assertEqual((run["run"], run["attempt"], run["trigger"]), (expected, 1, "workflow_dispatch"))
+            self.assertEqual((run["name"], run["conclusion"]), ("source-preflight", "failure"))
+            self.assertGreater(run["run_created_at"], previous)
+            self.assertGreater(run["job_completed_at"], run["run_created_at"])
+            previous = run["job_completed_at"]
+        result = decision["common_result"]
+        self.check_current_files(BASE, {"verification/track-00-source-availability.json":
+                                       result["foundation_sha256"]})
+        self.assertEqual((result["source"], result["status"]), ("abs-gcp-qld", "packet_incomplete_or_changed"))
+        for field in ("source_exact", "terms_exact", "publication_authorised", "analytical_admission"):
+            self.assertIs(result[field], False)
+        self.assertEqual(result["hub_bytes_uploaded"], 0)
+        item, = result["observations"]
+        self.assertEqual((item["id"], item["curl_exit"], item["http_status"]), ("ABS_GCP2021_QLD_SA2", 22, "503"))
+        self.assertIs(item["exact"], False)
+        self.assertNotIn("observed_sha256", item)
+        self.assertNotIn("embedded_terms", item)
+
     def test_recorded_atlas_runs_bind_the_same_synthetic_tiles_and_report_late_checks(self):
         root = BASE / "verification/atlas-execution-20261226"
         self.check_current_files(root, {
@@ -1397,6 +1427,13 @@ class PublicReceiptTests(unittest.TestCase):
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
+            "tests/verify_track21_census.py",
+            "frontier/broadband_uomo_barriers.py",
+            "tests/test_track16_batch.py",
+            "tests/test_track16_broadband_uomo_barriers.py",
+            "conductor/protocols/track21-census/adapter.json",
+            "conductor/protocols/track21-census/batch.json",
+            "tests/qualify_public_pr3_5.py",
             "tools/verify_ookla_quarter.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
