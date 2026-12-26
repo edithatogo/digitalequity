@@ -37,7 +37,8 @@ reliance, shutdown timing, operator identity or individual service.
 The [document run](https://github.com/edithatogo/digitalequity/actions/runs/51962135859/job/160657568104)
 matched the exact RRL licence and Spectra format workbook in the
 [Track 00 record](../track-00-source-availability.json). The bespoke terms
-continue to apply. The [intake](../../../docs/archive-packet-checks.md#track-00-checks)
+continue to apply. Based on Australian Communications and Media Authority
+information. The [intake](../../../docs/archive-packet-checks.md#track-00-checks)
 requested neither the technical ZIP nor client information. The earlier
 technical evidence is still limited to one site and two transmitter records.
 It cannot establish service dates, decommissioning, coverage or exposure.
