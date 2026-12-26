@@ -62,8 +62,9 @@ area total and compare with an independent integer calculation for 1, 48,
 111, 500 and 5,209 households. A sparse three-cell example must fail after
 one sweep and converge to counts 2, 4 and 4 with the default limit.
 Other tests cover conflicting diagonal margins, unsupported positive mass
-below tolerance, exact ties and near ties. The default five-area scenario
-retains its 2,500 households and replay SHA-256
+below tolerance, exact ties and near ties. The historical five-area scenario
+before the [cascade correction](weighted-cascade.md) contained 2,500
+households and had replay SHA-256
 `145c5d92e1d4f6c86d8e40daea77100de22f986ca93a0b697f1a8d1bec22e90a`.
 
 Keep the modelled-scenario label, Track 11 holds and CARE review. If
