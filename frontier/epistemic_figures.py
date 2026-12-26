@@ -1800,24 +1800,24 @@ def render_fig3_blocker_bounty_evppi_waterfall(
                 stroke_width=0.6,
             )
 
-        bar_w = max(2.0, (evppi / x_max) * pw)
-        bar_fill = "#0072B2" if positive else "#64748B"
-        canvas.rect(
-            px0,
-            cy,
-            bar_w,
-            bar_h,
-            fill=bar_fill,
-            stroke="#0F172A",
-            stroke_width=0.8,
-            attrs={"data-gate-id": gate_id, "data-track-id": track_id},
-        )
+        if evppi > 0.0:
+            canvas.rect(
+                px0,
+                cy,
+                (evppi / x_max) * pw,
+                bar_h,
+                fill="#0072B2" if positive else "#64748B",
+                stroke="#0F172A",
+                stroke_width=0.8,
+                attrs={"data-gate-id": gate_id, "data-track-id": track_id},
+            )
         # Left gate label
-        short_gate = gate_id.replace("track_", "T").replace("_", " ")
+        prefix = track_id.lower().replace("-", "_") + "_"
+        short_gate = gate_id.removeprefix(prefix).replace("_", " ")
         canvas.text(
             px0 - 8.0,
             cy + bar_h / 2.0 + 3.0,
-            f"#{idx + 1} [{track_id}] {short_gate}"[:36],
+            f"#{idx + 1} [{track_id}] {short_gate}"[:42],
             size=8.2,
             weight="bold" if idx < 3 else "normal",
             color="#0F172A",
@@ -1825,7 +1825,12 @@ def render_fig3_blocker_bounty_evppi_waterfall(
         )
         # Right value + ENBS callout
         enbs_tag = "ENBS n/a" if enbs is None else f"ENBS {'+' if enbs >= 0 else ''}${enbs / 1e6:.2f}M"
-        evppi_tag = f"${evppi / 1e6:.2f}M" if evppi >= 1e5 else f"${evppi / 1e3:.0f}k"
+        if evppi >= 1e5:
+            evppi_tag = f"${evppi / 1e6:.2f}M"
+        elif evppi >= 1000:
+            evppi_tag = f"${evppi / 1e3:.1f}k"
+        else:
+            evppi_tag = f"${evppi:.2f}" if evppi else "$0"
         canvas.text(
             px0 + pw + 8.0,
             cy + bar_h / 2.0 + 3.0,

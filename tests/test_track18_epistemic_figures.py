@@ -232,6 +232,27 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         self.assertNotIn("1.23M", svg)
         self.assertNotIn("ENBS&gt;0", svg)
         self.assertTrue(canvas.to_pdf(meta).startswith(b"%PDF"))
+        rows[1]["enbs_aud"] = 100
+        with self.assertRaisesRegex(ValueError, "formal ENBS"):
+            ef.render_fig3_blocker_bounty_evppi_waterfall(payload, code_sha256=ef.module_code_sha256())
+        rows[1]["enbs_aud"] = None
+        rows[1]["bounty_rank"] = 1
+        with self.assertRaisesRegex(ValueError, "provider gate order"):
+            ef.render_fig3_blocker_bounty_evppi_waterfall(payload, code_sha256=ef.module_code_sha256())
+
+    def test_zero_evppi_has_no_positive_bar_or_truncated_gate_name(self) -> None:
+        name = "track_11_outcome_utility_mapping"
+        payload = {"blocker_bounty": {"evpi_population_aud": 1000000, "blocker_bounty_table": [
+            {"gate_id": name, "track_id": "TRACK-11", "evppi_population_aud": 0.0},
+            {"gate_id": "small", "track_id": "TRACK-12", "evppi_population_aud": 27.85},
+        ]}}
+        canvas, meta = ef.render_fig3_blocker_bounty_evppi_waterfall(
+            payload, code_sha256=ef.module_code_sha256())
+        svg = canvas.to_svg(meta)
+        self.assertIn("outcome utility mapping", svg)
+        self.assertIn("$27.85 (ENBS n/a)", svg)
+        self.assertIn("$0 (ENBS n/a)", svg)
+        self.assertNotIn(f'data-gate-id="{name}"', svg)
 
     def test_waterfall_mixed_values_and_invalid_enbs(self) -> None:
         rows = [{"gate_id": str(i), "evppi_population_aud": 100 - i, "enbs_aud": x}
