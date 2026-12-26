@@ -153,7 +153,7 @@ TRACK-24 is deliberately not assigned by this change: retain the separate
 versioned-source-intake owner's pending numbering/receiving reconciliation.
 The two new tracks start planned; no previous status is changed.
 
-- [ ] **TRACK-25 — Research execution and manuscripts** —
+- [~] **TRACK-25 — Research execution and manuscripts** —
   [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md). P0 first bounded paper; P1 conditional
   study portfolio. Use existing accepted descriptions and disclosure
   receipts; no dependency on graph completion or all source families.

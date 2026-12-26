@@ -1,6 +1,6 @@
 # Study 01: Australian digital health equity measurement atlas
 
-Protocol candidate v0.1.0, 23 December 2026 (Australia/Brisbane).
+Protocol candidate v0.2.0, 26 December 2026 (Australia/Brisbane).
 
 Slice `TRACK-25-PR-1`. Status: candidate frozen for panel review, not
 accepted. The analysis plan is prospective for the next replay and method
@@ -61,39 +61,77 @@ is silently substituted for required original bytes.
 
 ## Estimands and analysis plan
 
-**Primary method estimand M1** is the fraction of 1,360 expected latest
-all-person native SA3 outcome-area pairs (340 × four distinct outcomes)
-having both numeric native health value and compatible scored-population
-IRSD context. Report numerator, denominator, both-missing, health-missing,
-IRSD-missing and reason classes; report each outcome separately, as
-well as FNQ (24 expected pairs). Counts are descriptive of the admitted
-release, not a sample of independent people; no binomial CI or p-value.
+**M1. Paired coverage.** Fix the frame before reading values. Require one
+row for each ASGS2021 SA3 code × outcome at the latest designated year,
+measure and all-person subgroup. A duplicate, absent row, extra key, wrong
+vintage, mismatched denominator, inconsistent code/name or invalid value
+fails the replay. A publisher-supplied missing cell stays in the frame.
+Run the six FNQ codes first (24 pairs), then the national frame (1,360
+pairs). FNQ is nested in Australia. Never add the two denominators.
 
-**M2:** for native areas with observed numeric values, report each outcome's
-absolute rate difference and ratio to the matching published national
-all-person rate for the same period and measure. Zero or unavailable
-reference yields a null ratio; no alternate denominator. Use unweighted
-area median, range and interquartile range if replay supplies valid values;
-label these area summaries, not population rates. PPH and PHC19 outcomes
-are separate columns with distinct units and reference periods. Do not
-combine them into a composite or compare their numeric magnitudes.
+For each scope and outcome, count four mutually exclusive cells. Let H
+indicate an eligible health value and S indicate positive scored population
+and a valid IRSD share. Retain the four counts H+S+, H+S−, H−S+, H−S−.
+They must sum to the fixed frame size N. The primary estimand is H+S+ / N.
+Report inclusive missing-health and missing-IRSD margins separately, with
+the H−S− intersection counted once in their union. Preserve a reason for
+each missing component. Report the combined count across outcomes as well
+as each outcome's count. Cells describe this release. They are dependent
+within area and carry no sampling confidence interval or p-value.
 
-**M3:** among comparable SA3s, report the distribution of native scored
-population shares below IRSD 900 and their availability alongside M2.
-If computing an additional descriptive association, first amend this
-protocol and prespecify its estimand and spatial-dependence treatment;
-no correlation/regression or inferential significance testing is authorised
-by this initial slice. Do not pool raw population denominators or reweight
-the publisher's national rates.
+**M2. Area contrasts.** Select HPF76 `total_pph` for 2023–24,
+`standardised_rate_per_100000`, status `observed`. For 2024–25 select
+PHC19 `gp_attendances`, `specialist_attendances` and
+`allied_health_attendances`, each `crude_rate_per_100`, status
+`estimated`. Values must be finite and nonnegative. Numeric zero is eligible.
+A nil-or-rounded flag alone has no numeric value. Include all eligible
+health areas irrespective of S.
 
-**M4:** compare the existing geography-aware join disposition with a
-name-only candidate set using the same frozen inputs and code-bound aliases.
-Count native SA3s with a same-label provider LGA candidate (not Cartesian
-pairs or outcome cells), rejected incompatible support/vintage, exact
-compatible keys, missing native codes and unresolved mappings. No
-name-only joined health outcome or digital effect is calculated. Verify
-against the retained join audit; no fuzzy name matching. Report negative
-result if support-aware matching admits no joint local digital exposure.
+Use the publisher's national row matched on source, year, subgroup,
+outcome and measure with the same status rule. Duplicate reference keys
+fail. For a valid area rate a and reference r, the signed absolute-scale
+difference is a − r in the original units and the ratio is a / r only
+when r > 0. At r = 0 the difference remains defined. An absent or
+publisher-withheld reference yields null contrasts with a reason.
+A missing area value yields two null contrasts. Never infer a reference
+from the areas or mix the two financial years or denominators.
+
+For each outcome, scope and quantity report eligible and missing counts,
+minimum, Q1, median, Q3, maximum and IQR (Q3 − Q1). Use unweighted areas,
+sorting valid values and linearly interpolating at zero-based position
+(n − 1)p for p = 0.25, 0.5 and 0.75 (type 7). For n = 1 all five statistics
+equal that value and IQR is zero. For n = 0 all statistics are null.
+Retain full source precision through the calculation. These summaries
+describe areas and do not estimate a population rate.
+
+**M3. Deprivation context.** Use each SA3 exactly once per scope, regardless
+of health availability. The numerator is included usual residents with
+SA1 IRSD below 900, the denominator all residents with a score. Require
+consistent denominators and shares across outcomes. A zero denominator
+gives null and remains in coverage accounting. Verify the published share
+against the source components. Summarise valid shares in [0, 1] using the
+M2 rule. Separately tabulate paired coverage by outcome. Compare H+S+ / N
+with H+S+ / (H+S+ + H−S+) to show the effect of excluding unscored areas.
+Report both denominators, with null for zero eligible cells. Compare FNQ
+with the national frame descriptively. No pooled residents, regression,
+correlation, spatial inference or recalculated national rate.
+
+**M4. Name collisions across supports.** For each scope take the set of
+raw `provider_lga_name` strings in the locked provider panel. Count each
+native SA3 once if its raw ABS `geography_name` occurs in the set,
+regardless of state, number of matching providers, metrics or outcomes.
+Do not normalise, trim, case-fold, expand, alias or fuzzy-match names.
+Only the health–SEIFA code-and-vintage check may accept the documented
+ABS label truncations for 11702, 20202 and 50101. Fail missing native
+codes and unresolved within-source keys. Preserve distinct provider IDs.
+
+Record the collision count alongside the compatible local digital pair
+count. All candidate labels fail the support test because provider LGAs
+lack an admitted common SA3 denominator and verified ABS vintage.
+The structural count of zero eligible pairs says nothing about a zero
+association. Without true correspondence labels the diagnostic cannot
+estimate linkage accuracy or a false-positive rate. Never attach the
+digital score to a health outcome.
 
 **Deferred estimand D1:** joint digital/physical access and health outcomes
 requires compatible observed exposure, documented support/crosswalk,
@@ -125,6 +163,22 @@ socioeconomic strata only with matching definitions.
 
 ## Outputs and verification
 
+The first retained join audit bounded national support at 1,309–1,317.
+A separate re-execution with the two original archives and an additional
+AIHW copyright page located the intersection. That page did not reproduce
+either original terms snapshot and cannot substitute for them in a new
+full replay. The 19 December derivative regression can verify the support
+bounds and label diagnostic only. See the distinct receipts and locks in
+the [manifest](./study-01-source-support.json).
+
+Keep all four conflicting NT14 estimates blank. Retain ADII text/data
+attribution, noncommercial and share-alike restrictions and exclude logos.
+Do not infer original redistribution permission from a derivative licence.
+An independent disclosure review must consider complementary and
+differencing risk across the FNQ and national tables and small subgroups.
+Withhold any revealing cell or combination. CARE and community governance
+approval remain outstanding for any such interpretation, map or release.
+
 The next slice will reuse existing `health_descriptive.py`,
 `regional_equity.py`, `health_irsd_overlap.py`, Track 07 release verifier
 and their documented offline replay procedures, not create a duplicate
@@ -150,13 +204,17 @@ references, not newly observed outputs or targets to force.
 See [targeted novelty screen](./study-01-novelty.md). Proceed with the
 bounded measurement-methods candidate; defer any priority/first-ever
 claim until broader review and assessment of the incremental contribution.
-If method comparison adds no meaningful improvement, redirect toward the
-double-exclusion study once its source requirements are met.
+Predefine useful evidence as a reproducible difference in the coverage
+denominator or a demonstrable support conflict that would change a table or
+map. A collision alone demonstrates neither validity nor a policy effect.
+If the evidence adds no decision-relevant information to existing reporting,
+retain the audit as a reproducibility resource and defer a standalone
+methods paper. Reassess double exclusion only on compatible supports.
 
 Panel review (methods, evidence/governance, reproducibility/integration)
 must assess the frozen candidate and record separate run receipts and
 dispositions under the [review policy](../../workflow.md#agent-panel-review--authorised-23-december-2026).
-No actual panel has yet been run. Preserve all source-rights, CARE,
+The first panel requested changes to the counting rules, evidence and novelty screen. The amended candidate requires a fresh decision. Preserve all source-rights, CARE,
 scientific, and required institutional governance gates. No community-level
 publication, ethics determination, data upload, clinical linkage, submission
 or public research release is implied.

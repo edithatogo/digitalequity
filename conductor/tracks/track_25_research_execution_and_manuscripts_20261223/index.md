@@ -1,6 +1,6 @@
 # TRACK-25 — Research execution and manuscripts
 
-Status: **new** (planned, Australia-only, public-data-only).
+Status: **in_progress** (protocol review, Australia-only, public-data-only).
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

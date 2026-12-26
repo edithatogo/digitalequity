@@ -65,3 +65,37 @@ misstate telehealth modality from total attendance records.
 A full joint digital/physical accessibility analysis is a separate
 conditional study, awaiting compatible exposure and service-access
 evidence. Keep the evidence-gated causal and economic studies separate.
+
+## Supplementary screen, 26 December 2026
+
+The [search register](./study-01-search.md) records four PubMed searches,
+two Crossref searches, targeted DOI retrieval, deduplication and decisions
+for 67 distinct records. The two closest full-text comparisons were
+[Yeatman et al.](https://pubmed.ncbi.nlm.nih.gov/36935672/) and
+[Meehan et al.](https://pubmed.ncbi.nlm.nih.gov/39825772/). Both relate
+Australian Medicare psychiatry use to SA3 disadvantage using 2016 IRSD,
+with sensitivity analyses for suppressed counts. The later paper cites
+the earlier analysis and explains how a change in the service definition
+changes which areas can be included. This backward citation check
+identified the same study. Neither study justifies filling suppressed
+cells here. Their frames and measures differ from the proposed 2021
+geography and latest-period profile.
+
+The abstract of the [GP claims study](https://pubmed.ncbi.nlm.nih.gov/39688101/)
+also establishes prior SA3 measurement by remoteness and disadvantage.
+[Queensland research](https://pubmed.ncbi.nlm.nih.gov/42107453/) examines
+geographical access to digital health stations using an area needs index.
+A station location has a different meaning from a resident's ability to
+use a digital service. The [nursing workforce study](https://pubmed.ncbi.nlm.nih.gov/32808431/)
+illustrates LGA support. The [dietetic atlas](https://pubmed.ncbi.nlm.nih.gov/31957210/)
+and [travel-time analysis](https://pubmed.ncbi.nlm.nih.gov/42948877/)
+supply additional spatial access comparators. No numerical estimates from
+these papers enter the analysis.
+
+**Decision.** Defer novelty and priority claims. Existing work covers
+service inequity, mapping, digital access and suppression sensitivity.
+A narrower contribution worth testing is whether explicit support checks
+and separate margins versus intersections alter the defensible set of
+comparisons in this particular source stack. The targeted searches, limited
+Crossref depth and one citation link cannot rule out prior equivalent work.
+No forward citation census or complete full-text review was performed.

@@ -1,9 +1,9 @@
 {
-  "schema_version": "0.1.0",
+  "schema_version": "0.2.0",
   "study_id": "DE-STUDY-01",
   "slice": "TRACK-25-PR-1",
   "status": "candidate_not_accepted",
-  "date": "2026-12-23",
+  "date": "2026-12-26",
   "timezone": "Australia/Brisbane",
   "baseline_commit": "aa4b14649fb0aed5b0f1bf370db5c25186657832",
   "historical_data_seen": true,
@@ -23,7 +23,11 @@
       "measure": "total PPH all-person directly age-standardised separations per 100000",
       "denominator": "publisher Australian 2001 standard population method",
       "rights": "AIHW CC BY 4.0 subject to reviewed exceptions",
-      "source_receipt": "docs/health-descriptive.md"
+      "source_receipt": "docs/health-descriptive.md",
+      "archive_bytes": 6906798,
+      "terms_url": "https://www.aihw.gov.au/copyright",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/653b7f52-75bb-4fb6-81ca-7b809e67bc95/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/AIHW-HPF-76_potentially-preventable-hospitalisations-by-small-geographic-areas-2017-18-to-2023-24-csv.zip",
+      "numeric_status": "observed"
     },
     {
       "id": "PHC19",
@@ -41,7 +45,11 @@
       "units": "crude attendances per 100",
       "denominator": "publisher financial-year-start ERP",
       "rights": "AIHW CC BY 4.0 subject to reviewed exceptions",
-      "source_receipt": "docs/health-descriptive.md"
+      "source_receipt": "docs/health-descriptive.md",
+      "archive_bytes": 7089403,
+      "terms_url": "https://www.aihw.gov.au/copyright",
+      "source_url": "https://www.aihw.gov.au/getContentAsset/a395607b-91b5-411d-983c-27a0b79feaf7/dfc3d011-8f63-43f6-9ed8-4b444333a1d0/aihw-phc-019-csv-file-2324-2425.zip",
+      "numeric_status": "estimated"
     },
     {
       "id": "ABS_SEIFA_SA3_2021",
@@ -54,7 +62,11 @@
       "denominator": "scored usual residents",
       "rights": "CC BY 4.0 subject to product exceptions",
       "source_receipt": "conductor/protocols/continuation-20261218-source-lock.json",
-      "hf_derivative_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb"
+      "hf_derivative_revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb",
+      "derived_table_sha256": {
+        "fnq": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+        "national": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b"
+      }
     },
     {
       "id": "ADII_2025",
@@ -103,7 +115,8 @@
   "historical_receipts": [
     {
       "path": "conductor/verification/continuation-20261218/description/health-irsd-overlap.json",
-      "role": "exact support and output hash receipt"
+      "role": "exact support and output hash receipt",
+      "sha256": "3617e777edd7f5eb69177a8c133d596674bdbb0a5ebcf523233d2f405edba0b4"
     },
     {
       "path": "conductor/verification/continuation-20261218/review/final-profile-review.json",
@@ -132,7 +145,28 @@
     },
     {
       "path": "conductor/verification/continuation-20261218/sources/track07-public-releases.json",
-      "role": "HF file identity manifest"
+      "role": "HF file identity manifest",
+      "sha256": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+    },
+    {
+      "path": "conductor/verification/continuation-20261218/description/health-irsd-overlap-20261219.json",
+      "role": "Subsequent overlap replay",
+      "sha256": "513769a73725ae6e6cceb6f4b74fc14260c4837e99b4e61eb252fd0596d088b9"
+    },
+    {
+      "path": "conductor/verification/continuation-20261218/description/join-audit-20261219.json",
+      "role": "Public derivative replay reference",
+      "sha256": "920930f552c49fb34d616c74479e4c8c9484b9a1532cb72f0bac8e6eb3d07a54"
+    },
+    {
+      "path": "conductor/verification/continuation-20261218/description/source-helper-compatibility-20261220.json",
+      "role": "Source helper compatibility",
+      "sha256": "89d59b7e7308cfeed2a107b9cea03a79a4d9596ef158b8d31690b7277977e733"
+    },
+    {
+      "path": "conductor/verification/continuation-20261218/description/release-helper-compatibility-20261220.json",
+      "role": "Release helper compatibility",
+      "sha256": "72c16313293b3cb21951aa6fc225e8522926a3d30a4bea37fce19fb3caeef2f2"
     }
   ],
   "reference_counts": {
@@ -149,7 +183,10 @@
     "fnq": {
       "native_sa3": 6,
       "expected_pairs": 24,
-      "both_available": 24
+      "both_available": 24,
+      "health_missing": 0,
+      "irsd_missing": 0,
+      "both_missing": 0
     },
     "seifa_national_residual": 52913,
     "adii_dashboard": {
@@ -167,6 +204,20 @@
     "publication": "not_authorised",
     "agent_panel": "pending",
     "raw_asset_replay": "not_run",
-    "native_runtime": "not_qualified_by_this_slice"
+    "native_runtime": "not_qualified_by_this_slice",
+    "raw_redistribution": "not_granted_by_protocol",
+    "CARE": "no_community_inference_or_release",
+    "disclosure": "review_required"
+  },
+  "review_base_commit": "aa70411cd404962d5f185320fcf8f179cb4834cc",
+  "baseline_role": "Historical proposal identifier only. No replay dependency on the unsquashed commit.",
+  "continuation_lock_sha256": "5b06e03b0b634362ccf693a28faa4e11937d3c24be39b35d7abaaf3394a467dd",
+  "aihw_crosscheck": {
+    "sha256": "68ff75f44071ec5acd67aa1858c2976b872af6fdec07678ca6ae264bf2c080fd",
+    "bytes": 111569,
+    "url": "https://www.aihw.gov.au/copyright",
+    "role": "Separate December check for the historical overlap audit only",
+    "new_source_admission": false,
+    "archived_terms_bytes_reproduced": false
   }
 }
