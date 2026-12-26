@@ -28,12 +28,16 @@ on:
       - 'tests/interop/cohort.schema.json'
       - 'tests/interop/diary.rs'
       - 'tests/interop/diary.schema.json'
+      - 'tests/verify_track20_occupancy.py'
+      - 'tests/interop/occupancy.schema.json'
+      - 'tests/interop/occupancy.rs'
       - 'tests/verify_track20_bounds.py'
       - 'tests/interop/bounds_worker.py'
       - 'tests/interop/bounds.schema.json'
       - 'tests/interop/moderndid.lock'
       - 'tests/verify_track20_mars.py'
       - 'tests/interop/mars.schema.json'
+      - 'tests/interop/mars-fit.schema.json'
       - 'tests/interop/mars_worker.py'
       - 'tests/test_track17_quasi_experimental.py'
       - 'tests/verify_track17_pymars_interop.py'
@@ -313,6 +317,13 @@ jobs:
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-cohort.json" stdout \
             python -I -B tests/verify_track20_cohort.py --provider-root .providers --kairos-root .providers/kairos
           python -I -B tests/verify_track20_cohort.py --check-receipt "$RUNNER_TEMP/track20-cohort.json"
+      - name: Compare synthetic weighted dispatch and unpriced quantities offline
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-occupancy.json" stdout \
+            python -I -B tests/verify_track20_occupancy.py --provider-root .providers/kairos
+          python -I -B tests/verify_track20_occupancy.py --check-receipt "$RUNNER_TEMP/track20-occupancy.json"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -320,6 +331,8 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-cohort.json
             ${{ runner.temp }}/track20-cohort.log
+            ${{ runner.temp }}/track20-occupancy.json
+            ${{ runner.temp }}/track20-occupancy.log
           if-no-files-found: error
           retention-days: 14
 

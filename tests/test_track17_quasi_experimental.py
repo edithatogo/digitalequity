@@ -36,6 +36,137 @@ EARTH_CONSTRUCTOR_PARAMS = frozenset(
 
 
 class Track17QuasiExperimentalTests(unittest.TestCase):
+    def test_mars_training_uses_withheld_interleaved_points_and_exact_hinges(self):
+        from tests import verify_track20_mars as t
+
+        rows = t.design()
+        self.assertEqual([row["id"] for row in rows], list(range(129)))
+        self.assertEqual([row["x0"] for row in rows], [(i - 64) / 32 for i in range(129)])
+        self.assertEqual(list(t.KNOTS.values()), [-1.1875, -0.625, 0, 0.625, 1.25])
+        for name, knot in t.KNOTS.items():
+            truth = [4 + (3 if r["x0"] > knot else 2) * abs(r["x0"] - knot) for r in rows]
+            self.assertEqual([r[name] for r in rows[::2]], truth[::2])
+            self.assertEqual([r[name] for r in rows[1::2]], [None] * 64)
+            spec = t.local_curve(rows, name)
+            self.assertEqual(spec["cv_metrics"]["n_rows"], 65)
+            self.assertEqual(spec["discovered_knots"], {"x0": [knot]})
+            self.assertEqual(spec["track_11_causal_status"], "not_estimable")
+            self.assertEqual(spec["track_11_economic_status"], "not_estimable")
+            result = t.check_curve(spec, knot, truth)
+            self.assertLessEqual(result["withheld_max_abs_error"], 1e-9)
+            self.assertLessEqual(result["training_max_abs_error"], 1e-9)
+            with self.assertRaises(ValueError):
+                t.check_curve(spec, knot, [truth[0], -1, *truth[2:]])
+            for key, bad in (("basis_terms", []), ("coefficients", [4., 2., 2.]),
+                             ("feature_schema", {"n_features": True, "feature_names": ["x0"]}),
+                             ("spec_version", "1.1"), ("model_type", "x")):
+                with self.subTest(field=key), self.assertRaises(ValueError):
+                    t.check_curve({**spec, key: bad}, knot, truth)
+            for field, change in (("variable_idx", False), ("knot_val", knot + 1),
+                                  ("is_right_hinge", 1), ("variable_name", "other")):
+                bad = json.loads(json.dumps(spec))
+                bad["basis_terms"][1][field] = change
+                with self.subTest(term=field), self.assertRaises(ValueError):
+                    t.check_curve(bad, knot, truth)
+
+    def test_matched_reports_still_need_the_independent_fit_recipe(self):
+        from tests import verify_track20_mars as t
+
+        # The zero-knot curve has a known constant-only residual sum of squares.
+        constant = t.qef._constant_term()
+        hinge = dict(constant, kind="hinge", variable_idx=0, variable_name="x0",
+                     parent1=constant, is_right_hinge=False, knot_val=0.,
+                     rss_score=162.0913461538462, gcv_score=2.572250366210938)
+        model = dict(spec_version="1.0", model_type="Earth", module_version=None,
+                     categorical_imputer=None, feature_schema={"feature_names": ["x0"], "n_features": 1},
+                     basis_terms=[constant, hinge, {**hinge, "is_right_hinge": True}],
+                     coefficients=[4., 2., 3.], metrics={"rss": 0., "mse": 0., "gcv": 0.},
+                     params={"allow_linear": False, "allow_missing": False, "categorical_features": [],
+                             "endspan": 1, "endspan_alpha": 0., "feature_importance_type": None,
+                             "max_degree": 1, "max_terms": 5, "minspan": 1, "minspan_alpha": 0.,
+                             "penalty": 2.})
+        t.check_fit_reports(model, model, 0.)
+        for path, value in [
+            (("params", "max_degree"), True), (("params", "max_terms"), 50),
+            (("params", "allow_linear"), True), (("params", "minspan"), None),
+            (("params", "penalty"), 100.), (("params", "penalty"), "None"),
+            (("params", "claim"), False), (("metrics",), None), (("metrics", "rss"), -1.),
+            (("metrics", "gcv"), 0), (("metrics", "mse"), "bogus"), (("metrics", "rss"), 1e-19),
+            (("metrics", "extra"), 0.), (("coefficients", 0), 4),
+            (("basis_terms", 0, "rss_score"), False), (("basis_terms", 2, "parent1", "gcv_score"), False),
+            (("basis_terms", 1, "parent1"), None), (("basis_terms", 1, "gcv_score"), 0.),
+            (("basis_terms", 2, "rss_score"), "delete"), (("basis_terms", 2, "x"), 0.),
+        ]:
+            other = json.loads(json.dumps(model))
+            container = other
+            for key in path[:-1]:
+                container = container[key]
+            if value == "delete":
+                del container[path[-1]]
+            else:
+                container[path[-1]] = value
+            with self.subTest(path=path, value=value), self.assertRaises(ValueError):
+                t.check_fit_reports(other, other, 0.)
+
+        # Compare the adjacent representable values bracketing each
+        # exact decimal threshold, not a rounded product of floats.
+        import math
+        from fractions import Fraction
+
+        underflow = {**model, "metrics": {"rss": math.ulp(0.), "mse": 0., "gcv": 0.}}
+        with self.assertRaises(ValueError):
+            t.check_fit_reports(underflow, underflow, 0.)
+
+        for key in ("rss", "mse", "gcv"):
+            bound = Fraction(65 if key == "rss" else 1, 10**18)
+            low = float(bound)
+            if low > bound:
+                low = math.nextafter(low, 0.)
+            high = math.nextafter(low, math.inf)
+            self.assertTrue(low < bound < high)
+            metrics = dict(rss=65e-18, mse=math.nextafter(1e-18, 0.), gcv=0.)
+            low_report = {**model, "metrics": {**metrics, key: low}}
+            high_report = {**model, "metrics": {**metrics, key: high}}
+            t.check_fit_reports(low_report, low_report, 0.)
+            with self.subTest(above=key), self.assertRaises(ValueError):
+                t.check_fit_reports(high_report, high_report, 0.)
+
+        outside = 4. + 1e-9
+        inside = math.nextafter(outside, 4.)
+        good = {**model, "coefficients": [inside, 2. - 1e-11, 3. - 1e-11]}
+        bad = {**model, "coefficients": [outside, 2. - 1e-11, 3. - 1e-11]}
+        for left, right in ((bad, good), (good, bad)):
+            with self.assertRaises(ValueError):
+                t.check_fit_reports(left, right, 0.)
+
+    def test_training_request_requires_the_reviewed_table_even_if_relabelled(self):
+        from tests import verify_track20_mars as t
+
+        schema = json.loads(t.FIT_SCHEMA.read_bytes())
+        self.assertEqual(schema["then"]["properties"]["ipc_sha256"],
+                         {"const": "3f28441f1ae50573bacc6ec51f0729d1f52150c11c6a7473454fce3ab4b2c258"})
+        self.assertEqual(schema["if"]["properties"], {"role": {"const": "request"}})
+
+    def test_export_may_only_move_fitted_weights_and_scores_by_one_binary64_step(self):
+        from math import inf, nan, nextafter
+        from tests import verify_track20_mars as t
+
+        adjacent = nextafter(1., inf)
+        for key, template in (("coefficients", lambda v: [v]), ("metrics", lambda v: {"rss": v}),
+                              ("basis_terms", lambda v: [{"gcv_score": v, "knot_val": 3.}])):
+            old = {key: template(1.)}
+            self.assertEqual(t.export_steps(old, old), 0)
+            self.assertEqual(t.export_steps(old, {key: template(adjacent)}), 1)
+            for value in (True, 1, None, nextafter(adjacent, inf), nan, inf):
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    t.export_steps(old, {key: template(value)})
+        for left, right in (({"params": {"penalty": 1.}}, {"params": {"penalty": adjacent}}),
+                            ({"basis_terms": [{"knot_val": 1.}]}, {"basis_terms": [{"knot_val": adjacent}]}),
+                            ({"metrics": {"mse": 1.}}, {"metrics": {"rss": 1.}}),
+                            ({"coefficients": [3.]}, {"coefficients": [3., 2.]})):
+            with self.subTest(left=left), self.assertRaises(ValueError):
+                t.export_steps(left, right)
+
     def test_synthetic_transfer_has_an_independent_rational_oracle_and_retains_holds(self):
         from tests import verify_track20_mars as transfer
 

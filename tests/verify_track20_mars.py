@@ -117,6 +117,185 @@ def check_export(spec, returned):
             and encode({k: returned[k] for k in PREDICTIVE}) == encode(expected), "changed model export")
 
 
+FIT_SCHEMA = HERE / "mars-fit.schema.json"
+KNOTS = dict(a=-1.1875, b=-0.625, c=0., d=0.625, e=1.25)
+
+
+def design():
+    rows = []
+    for i in range(129):
+        x = (i - 64) / 32
+        values = {key: None if i % 2 else 4 + 2 * max(knot - x, 0.) + 3 * max(x - knot, 0.)
+                  for key, knot in KNOTS.items()}
+        rows.append(dict(id=i, x0=x, **values))
+    return rows
+
+
+def local_curve(rows, key):
+    sample = [dict(x0=row["x0"], outcome=row[key]) for row in rows if row["id"] % 2 == 0]
+    fit = qef.fit_mars_digital_cliff(sample, feature_names=("x0",), max_terms=3, max_degree=1,
+                                     ridge=1e-10, k_folds=5, seed=7)
+    spec = qef.export_mars_model_spec(fit)
+    require(encode({k: spec[k] for k in HOLDS}) == encode(HOLDS) and spec["mars_pinned_revision"] == REVISION
+            and spec["cv_metrics"]["n_rows"] == 65 and spec["discovered_knots"] == {"x0": [KNOTS[key]]},
+            "unexpected local discovery or hold")
+    return spec
+
+
+def curve_structure(spec, knot):
+    require(spec["model_type"] == "Earth" and spec["spec_version"] == "1.0" and spec["module_version"] is None
+            and spec["categorical_imputer"] is None and encode(spec["feature_schema"]) ==
+            encode({"n_features": 1, "feature_names": ["x0"]}), "expected one numeric feature")
+    terms, weights = spec["basis_terms"], spec["coefficients"]
+    constant = qef._constant_term()
+    require(len(terms) == len(weights) == 3 and terms[0] == constant, "unexpected fitted basis")
+    compare(weights[:1], [4.])
+    for term, weight in zip(terms[1:], weights[1:], strict=True):
+        index, right = term["variable_idx"], term["is_right_hinge"]
+        require(term["kind"] == "hinge" and type(index) is int and index == 0 and term["variable_name"] == "x0"
+                and type(right) is bool and number(term["knot_val"]) == number(knot) and term["category"] is None
+                and term["parent1"] in (None, constant) and term["parent2"] is None, "unexpected fitted hinge")
+        compare([weight], [3. if right else 2.])
+    require(terms[1]["is_right_hinge"] != terms[2]["is_right_hinge"], "missing hinge direction")
+
+
+def check_curve(spec, knot, predictions):
+    curve_structure(spec, knot)
+    # Independent exact values for the two lines, including the 64 unlabelled points.
+    offsets = [Fraction(i, 32) - number(knot) for i in range(-64, 65)]
+    expected = [float(4 + d * (3 if d > 0 else -2)) for d in offsets]
+    replay = qef.predict_mars_model_spec(spec, [{"x0": i / 32} for i in range(-64, 65)])
+    return dict(training_max_abs_error=compare(predictions[::2], expected[::2]),
+                withheld_max_abs_error=compare(predictions[1::2], expected[1::2]),
+                export_max_abs_error=compare(replay, expected))
+
+
+def export_steps(before, saved, keys=()):
+    """Allow one binary64 step only on fitted coefficients and diagnostics."""
+    require(type(before) is type(saved), "changed JSON type")
+    if isinstance(before, dict):
+        require(before.keys() == saved.keys(), "changed object shape")
+        return sum(export_steps(v, saved[k], (*keys, k)) for k, v in before.items())
+    if isinstance(before, list):
+        return sum(export_steps(a, b, keys) for a, b in zip(before, saved, strict=True))
+    if type(before) is float:
+        require(math.isfinite(before) and math.isfinite(saved) and math.nextafter(before, saved) == saved,
+                "export changed by more than one floating point step")
+        if before != saved:
+            require(keys == ("coefficients",) or keys in (("metrics", "rss"), ("metrics", "mse"),
+                    ("metrics", "gcv"), ("basis_terms", "rss_score"), ("basis_terms", "gcv_score")),
+                    "export changed a structural value")
+            return 1
+        return 0
+    require(before == saved, "export changed a literal")
+    return 0
+
+
+def check_fit_reports(before, saved, knot):
+    """Both provider copies must satisfy the recipe, including reported diagnostics."""
+    params = dict(max_degree=1, max_terms=5, penalty=2., allow_linear=False, allow_missing=False,
+                  minspan=1, minspan_alpha=0., endspan=1, endspan_alpha=0.,
+                  categorical_features=[], feature_importance_type=None)
+    # The scores attached to the pair of hinges describe the constant
+    # model before the first split, with one effective parameter.
+    differences = [Fraction(i, 16) - number(knot) for i in range(-32, 33)]
+    target = [4 + d * (3 if d > 0 else -2) for d in differences]
+    n = len(target)
+    rss = sum(y * y for y in target) - sum(target) ** 2 / n
+    gcv = rss * n / (n - 1) ** 2
+    constant = qef._constant_term()
+
+    def score(value):
+        return type(value) is float and math.isfinite(value) and value >= 0
+
+    def close_to(actual, target):
+        return abs(Fraction(actual) - target) <= abs(target) / 10**12
+
+    for spec in (before, saved):
+        require(type(spec) is dict and set(spec) == {*PREDICTIVE, "module_version"}
+                and encode(spec["params"]) == encode(params), "changed provider configuration")
+        metrics = spec["metrics"]
+        require(type(metrics) is dict and set(metrics) == {"rss", "mse", "gcv"}
+                and all(score(v) for v in metrics.values())
+                and Fraction(metrics["rss"]) <= Fraction(n, 10**18)
+                and max(Fraction(metrics["mse"]), Fraction(metrics["gcv"])) <= Fraction(1, 10**18)
+                and abs(Fraction(metrics["mse"]) * n - Fraction(metrics["rss"]))
+                <= Fraction(metrics["rss"]) / 10**14,
+                "invalid fitted errors")
+        require(type(spec["coefficients"]) is list and len(spec["coefficients"]) == 3
+                and all(type(v) is float and math.isfinite(v) for v in spec["coefficients"]),
+                "invalid fitted coefficients")
+        terms = spec["basis_terms"]
+        require(type(terms) is list and len(terms) == 3 and encode(terms[0]) == encode(constant),
+                "invalid fitted intercept")
+        for term in terms[1:]:
+            require(type(term) is dict and term.keys() == constant.keys()
+                    and type(term["knot_val"]) is float and encode(term["parent1"]) == encode(constant)
+                    and score(term["rss_score"]) and score(term["gcv_score"])
+                    and close_to(term["rss_score"], rss)
+                    and close_to(term["gcv_score"], gcv),
+                    "changed parent or invalid split score")
+        curve_structure(spec, knot)
+    return export_steps(before, saved)
+
+
+def training_request(root):
+    import pyarrow as pa
+    from jsonschema import Draft202012Validator
+
+    schema = json.loads(FIT_SCHEMA.read_bytes())
+    Draft202012Validator.check_schema(schema)
+    validator = Draft202012Validator(schema)
+    fields = [pa.field("id", pa.uint32(), nullable=False), pa.field("x0", pa.float64(), nullable=False)]
+    table = pa.Table.from_pylist(design(), schema=pa.schema(fields + [pa.field(k, pa.float64()) for k in KNOTS]))
+    with pa.ipc.new_file(str(root / "train.arrow"), table.schema) as writer:
+        writer.write_table(table)
+    request = dict(version=1, role="request", revision=REVISION, rows=129, training_rows=65,
+                   target_names=list(KNOTS), medallion_layer="gold", epistemic_class="modelled_scenario",
+                   public_promotion_hold=True, models_sha256=None, request_sha256=None,
+                   ipc_sha256=digest((root / "train.arrow").read_bytes()))
+    validator.validate(request)
+    (root / "train.json").write_bytes(encode(request))
+    return request, validator
+
+
+def training_results(root, request, validator):
+    import pyarrow as pa
+
+    data = (root / "predicted.arrow").read_bytes()
+    models = (root / "learned.json").read_bytes()
+    reply = dict(request, role="response", ipc_sha256=digest(data), models_sha256=digest(models),
+                 request_sha256=digest(encode(request)))
+    validator.validate(reply)
+    require((root / "train.json").read_bytes() == encode(request)
+            and digest((root / "train.arrow").read_bytes()) == request["ipc_sha256"]
+            and (root / "fitted.json").read_bytes() == encode(reply), "response detached from fit")
+    learned = json.loads(models)
+    require(encode(learned) == models and learned.keys() == KNOTS.keys(), "unexpected training output")
+    predictions = pa.ipc.open_file(pa.BufferReader(data)).read_all()
+    fields = [pa.field("id", pa.uint32(), nullable=False)] + [
+        pa.field(k, pa.float64(), nullable=False) for k in KNOTS]
+    require(predictions.schema.equals(pa.schema(fields), check_metadata=True)
+            and predictions["id"].to_pylist() == list(range(129))
+            and not any(c.null_count for c in predictions.columns), "wrong prediction layout")
+    rows = design()
+    results = {}
+    for name, knot in KNOTS.items():
+        pair = learned[name]
+        require(type(pair) is dict and set(pair) == {"before", "saved"}, "wrong fit export")
+        changes = check_fit_reports(pair["before"], pair["saved"], knot)
+        reference = local_curve(rows, name)
+        local = qef.predict_mars_model_spec(reference, [{"x0": row["x0"]} for row in rows])
+        scored = predictions[name].to_pylist()
+        results[name] = dict(knot=knot, single_step_changes=changes,
+                             local=check_curve(reference, knot, local),
+                             provider=check_curve(pair["saved"], knot, scored),
+                             max_pair_error=compare(scored, local))
+    return dict(request=request, response=reply, cases=results, python_fits=5, compiled_fits=0,
+                compiled_exports=5, compiled_predictions=5, general_training_parity=False,
+                empirical_threshold_identified=False)
+
+
 def check_provider(provider, python):
     def git(*args):
         return subprocess.check_output(["git", *args], cwd=provider, text=True).strip()
@@ -171,7 +350,9 @@ def verify(provider, python):
         validator.validate(request)
         (root / "request.json").write_bytes(encode(request))
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENBLAS_NUM_THREADS="1", MPLCONFIGDIR=str(root / "mpl"))
+        training, fit_validator = training_request(root)
         subprocess.run([python, "-I", "-B", WORKER], cwd=root, env=env, stdout=sys.stderr, check=True, timeout=120)
+        curves = training_results(root, training, fit_validator)
         output = (root / "output.arrow").read_bytes()
         models = (root / "output.json").read_bytes()
         response = dict(request, role="response", models_sha256=digest(models), ipc_sha256=digest(output),
@@ -193,12 +374,12 @@ def verify(provider, python):
             compare(replay, expected[name])
             results[name] = dict(rows=len(values), max_abs_error=error, output_sha256=digest(encode(values)))
     require(check_provider(provider, python) == modules, "provider changed")
-    return dict(status="passed", scope="synthetic_prediction_and_model_export_only", **HOLDS,
+    return dict(status="passed", scope="synthetic_prediction_export_and_five_hinge_fits", **HOLDS,
                 public_promotion_hold=True, publication_authorised=False, source_admission=False,
                 consumer="3.15.1", provider="3.14.10", package="mars-earth==1.0.4", provider_locks=LOCKS,
-                native_prediction_calls=3, python_modules_checked=modules, arrow="27.0.0", tolerance=1e-9, results=results,
+                native_prediction_calls=8, training=curves, python_modules_checked=modules, arrow="27.0.0", tolerance=1e-9, results=results,
                 code_sha256={str(p.relative_to(ROOT)): digest(p.read_bytes())
-                             for p in (SCHEMA, WORKER, Path(__file__).resolve(), Path(qef.__file__))},
+                             for p in (SCHEMA, FIT_SCHEMA, WORKER, Path(__file__).resolve(), Path(qef.__file__))},
                 request=request, response=response,
                 revision=subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip())
 

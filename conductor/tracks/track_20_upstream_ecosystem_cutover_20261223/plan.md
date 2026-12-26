@@ -66,6 +66,9 @@ passing interop parity receipt verified).
     scheduler. Compare the entire native v2 Arrow log twice and stop
     protected records before scheduling. Keep cascade and valuation
     qualification separate.
+  - [~] Compare all eight [event gates](../../../docs/household-occupancy.md) and the unpriced quantities of
+    the frozen household examples with native Kairos dispatch and
+    committed resource occupancy. Keep presentations as discrete counts.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
@@ -74,6 +77,10 @@ passing interop parity receipt verified).
   synthetic inputs, hinge and interaction model specifications, and
   return predictions through Arrow IPC. Keep the Track 11 holds in the
   consumer and treat fitting and threshold discovery as separate gates.
+  - [~] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+    with their known knots, each provider export and the 64 withheld
+    points per curve. Keep empirical thresholds, confidence intervals
+    and training equivalence outside this benchmark.
   Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison

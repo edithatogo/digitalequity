@@ -63,3 +63,37 @@ the invented charts, disagreement, failed transport, readback, and prior
 receipt checks. A software pass grants no source admission.
 To withdraw this option, revert the workflow selection, preflight, tests
 and live Track 15 bindings. Keep the Track 07 parser and receipts intact.
+
+## Reference edition
+
+The [two 26 December failures](../conductor/verification/track22-source-rechecks-20261226/README.md)
+had the same three new page hashes. Only the warning script matched
+its original hash. To test whether those four observations recur, choose
+`adii-references` on the existing manual main workflow. This selection
+does not enable the earlier `adii-fnq` comparison.
+
+The [reference checker](../tools/verify_adii_references.py) reads the
+original protocol and the pinned [paired outcomes](../conductor/verification/track22-source-rechecks-20261226/preflights.json).
+Request only the four fixed references. Disable redirects for these
+requests before checking the responses. Accept only the identical direct
+HTTP results, lengths and digests observed in both attempts. The `exact`
+field on each observation still compares with the original protocol.
+An exact repeat of the later edition therefore has three false fields
+and one true field.
+
+Read each reference twice from its own temporary file. For the three
+HTML pages, case-fold the UTF-8 text fragments and join them with single
+spaces for a separate SHA-256. Skip scripts, style, template and noscript
+content. Record simple word and phrase indicators and the presence of an
+anchor to the exact HTTPS CC BY-NC-SA 4.0 licence path. No anchor is
+followed. The script is checked as bytes only.
+
+A screen can succeed with missing words. The indicators record literal
+matches anywhere in the parsed text, including navigation, hidden text or
+a negated statement. They do not establish the scope of the licence, the
+survey design, the meaning of a warning or equivalence with earlier pages.
+The summary retains no page text. It never authorises a form submission,
+reuse, attribution change or redistribution. A source review must resolve
+the differences before registering another dashboard comparison.
+To withdraw this check, revert its driver, selection, tests and new live
+bindings. Preserve both earlier attempts and the original lock.
