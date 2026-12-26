@@ -379,6 +379,36 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
         self.assertFalse(replay["breakdown_m_robust_ci_open_at_zero"])
         self.assertIs(replay["grid"][0]["excludes_zero_ci"], False)
 
+    def test_decimal_inputs_either_side_of_one_float_curvature_are_distinct(self):
+        import math
+
+        for pre, lower in (([.1, .9999999999999999], 1.8999999999999997),
+                           ([.20000000000000004, -.4], 1.),
+                           ([math.nextafter(.1, 0.), .3], .5)):
+            upper = math.nextafter(lower, math.inf)
+            with self.subTest(pre=pre):
+                doc = qef.compute_honest_did_bounds(
+                    pre, -pre[-1], .1, se_pre=0., method="smoothness", m_grid=[lower, upper])
+                self.assertEqual([r["pre_trend_compatible_plug_in"] for r in doc["grid"]], [False, True])
+                for field in ("max_abs_pre_second_diff", "breakdown_m_identified_set", "breakdown_m_robust_ci"):
+                    self.assertEqual(doc[field], upper)
+        exact = qef.compute_honest_did_bounds(
+            [.1, .3], -.3, .1, se_pre=0., method="smoothness", m_grid=[.5])
+        self.assertTrue(exact["grid"][0]["pre_trend_compatible_plug_in"])
+        self.assertEqual(exact["breakdown_m_identified_set"], .5)
+
+    def test_decimal_boundary_includes_zero_for_both_restrictions(self):
+        for method, pre, post, h, m in (("smoothness", [-.2, -.1], .3, 3, 0.),
+                                        ("relative_magnitudes", [-.3, -.1], .2, 1, 1.),
+                                        ("relative_magnitudes", [-.3, -.1], -.2, 1, 1.)):
+            with self.subTest(method=method, post=post):
+                doc = qef.compute_honest_did_bounds(pre, post, .1, se_pre=0.,
+                                                   method=method, m_grid=[m], post_horizon=h)
+                row = doc["grid"][0]
+                self.assertIs(row["excludes_zero_id_set"], False)
+                self.assertIn(0., (row["identified_set_lb"], row["identified_set_ub"]))
+                self.assertEqual(doc["breakdown_m_identified_set"], m)
+
     def test_identified_set_oracles_and_null_refusals(self):
         from tests import verify_track20_bounds as checks
 

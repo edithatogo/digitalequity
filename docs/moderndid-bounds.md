@@ -21,11 +21,16 @@ The minimum restriction admitting zero must also admit the past path.
 
 Use the full grid values and thresholds for decisions. The maximum is
 the last sorted value, even when two entries coincide to six decimals.
-Compare curvature using the submitted decimal path with no tolerance
-subtracted. Interval endpoints are displayed at six decimal places.
-Feasibility and zero exclusion use the unrounded values. Replay a positive
-threshold at full precision to avoid returning an infeasible value just
-below it. For noisy relative magnitudes, the critical value at zero can
+Take the shortest decimal rendering of each validated input float as the
+coefficient, error or restriction. Compute curvature, slopes, widths,
+centres and zero inclusion as rational numbers. The normal quantiles
+remain numerical approximations. Their decimal values enter the same
+arithmetic. The output uses floating-point numbers without six-place
+rounding. A positive lower limit, including the curvature floor, is moved
+to the next representable value if the nearest decimal readback falls
+below the exact boundary. This makes it usable on replay.
+
+For noisy relative magnitudes, the critical value at zero can
 differ from the one used for every positive restriction. In this case
 `breakdown_m_robust_ci_open_at_zero` is true if every positive restriction
 admits zero while the zero-restriction interval excludes it. The reported
@@ -43,7 +48,7 @@ is linear in these increments, so its extreme values occur at vertices.
 Four pre-paths, three terminal horizons, four restriction sizes and two
 methods give 96 tests including 15 incompatible cases. The remaining 81
 must have both endpoints within `1e-9` of this oracle. The exact test
-values also fit the local six-decimal representation.
+values are representable in both the local and provider calculations.
 
 ## Reproduce the comparison
 
