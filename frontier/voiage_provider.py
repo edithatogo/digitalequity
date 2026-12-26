@@ -36,6 +36,28 @@ def check_modules(folder):
         raise ValueError("Voiage Python source inventory differs from the reviewed edition")
 
 
+def check_extension(site, records):
+    """Match the importable compiled core to this installation's wheel record."""
+    from base64 import urlsafe_b64encode
+    from importlib.machinery import ExtensionFileLoader, PathFinder
+
+    entries = [f for f in records or () if str(f).startswith("voiage/_core.")
+               and str(f).endswith((".so", ".pyd"))]
+    if len(entries) != 1:
+        raise ValueError("expected one Voiage extension record")
+    entry = entries[0]
+    binary = site / entry
+    spec = PathFinder.find_spec("voiage._core", [str(site / "voiage")])
+    if (not spec or not isinstance(spec.loader, ExtensionFileLoader)
+            or Path(spec.origin).resolve() != binary or binary.parent != site / "voiage"
+            or not entry.hash or entry.hash.mode != "sha256" or binary.stat().st_size != entry.size):
+        raise ValueError("Voiage extension does not match the installation record")
+    with binary.open("rb") as stream:
+        actual = hashlib.file_digest(stream, "sha256").digest()
+    if urlsafe_b64encode(actual).decode().rstrip("=") != entry.hash.value:
+        raise ValueError("Voiage extension checksum mismatch")
+
+
 def checked_reply(method, request, reply):
     if (method not in METHODS or not isinstance(reply, dict)
             or set(reply) != {"method", "input_sha256", "runtime", "result"}
@@ -82,7 +104,7 @@ def evaluator(root: Path):
 
 def provider(method):
     """Process a single consumer request. No import of the provider in consumer Python."""
-    from importlib.metadata import version
+    from importlib.metadata import files, version
     import sysconfig
 
     if (method not in METHODS or not sys.flags.isolated or sys.version_info[:3] != (3, 15, 2)
@@ -94,6 +116,7 @@ def provider(method):
     if not site.is_relative_to(Path(sys.prefix).resolve()):
         raise ValueError("missing isolated installation")
     check_modules(site)
+    check_extension(site, files("voiage"))
     import voiage
     if Path(voiage.__file__).resolve() != site / "voiage/__init__.py":
         raise ValueError("unexpected Voiage import")

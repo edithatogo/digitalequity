@@ -14,9 +14,11 @@ directory use Rust 1.100.1 and uv 0.13.6 to run
 `uv sync --locked --no-dev --no-editable --python 3.15.2`. This is a separate
 provisioning step. The consumer checks that revision, tracked changes, the
 lock, 190 Python source files in each copy, the import location and versions
-of Voiage 3.1.0, NumPy 2.5.5 and PyArrow 26.0.1. Provision and trust the
-interpreter and native dependencies separately. The file checks establish
-compatibility only.
+of Voiage 3.1.0, NumPy 2.5.5 and PyArrow 26.0.1. Before importing
+Voiage, the provider checks the path, size and SHA-256 of the compiled
+core against its installed wheel record. The binary can vary by platform.
+The check can detect local changes relative to that record. Provision
+and trust the interpreter, wheel and native dependencies separately.
 
 Return to the consumer checkout. Confirm Python 3.15.1 and use a fresh
 external output file. On an existing output path the native command fails.

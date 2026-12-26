@@ -53,6 +53,44 @@ class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
             self.assertFalse(proc.stdout)
             self.assertFalse(out.exists())
 
+    def test_provider_checks_installed_extension_before_import(self):
+        import base64
+        import hashlib
+        from importlib.machinery import EXTENSION_SUFFIXES
+        from importlib.metadata import FileHash, PackagePath
+        from frontier import voiage_provider as native
+
+        with tempfile.TemporaryDirectory() as folder:
+            site = Path(folder)
+            package = site / "voiage"
+            package.mkdir()
+            raw = b"synthetic, never load this file"
+            path = package / ("_core" + EXTENSION_SUFFIXES[0])
+            path.write_bytes(raw)
+            entry = PackagePath("voiage/" + path.name)
+            checksum = base64.urlsafe_b64encode(hashlib.sha256(raw).digest()).decode().rstrip("=")
+            entry.hash = FileHash("sha256=" + checksum)
+            entry.size = len(raw)
+            native.check_extension(site, [entry])
+            for records in (None, [], [entry, entry], [PackagePath("voiage/_core.py")]):
+                with self.subTest(records=records), self.assertRaises(ValueError):
+                    native.check_extension(site, records)
+            for hash_value in (None, FileHash("sha1=" + checksum), FileHash("sha256=unexpected")):
+                with self.subTest(hash_value=hash_value), self.assertRaises(ValueError):
+                    entry.hash = hash_value
+                    native.check_extension(site, [entry])
+            entry.hash = FileHash("sha256=" + checksum)
+            entry.size = len(raw) - 1
+            with self.assertRaises(ValueError):
+                native.check_extension(site, [entry])
+            entry.size = len(raw)
+            path.write_bytes(raw[::-1])
+            with self.assertRaises(ValueError):
+                native.check_extension(site, [entry])
+            path.unlink()
+            with self.assertRaises(ValueError):
+                native.check_extension(site, [entry])
+
     def test_method_and_input_binding_are_checked_before_using_provider_results(self):
         from frontier import voiage_provider as native
 
