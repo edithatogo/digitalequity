@@ -1,0 +1,74 @@
+# Australian payer and resource views with Dapane
+
+The [Stage A comparison](../conductor/verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json)
+preceded this change. Track 20 PR 1 uses
+[Dapane](https://github.com/edithatogo/dapane/tree/1be40cbb801e3ce589ea06f138e09b5736688f0b)
+through its locked CLI for resource lines, shared pools, interval boundaries,
+activity funding and real discounting. Both the break-even analysis and the
+offline manifest CLI use this route. Reading a synthetic suppression panel
+does not require the provider.
+
+## Reproduction
+
+Start with a clean checkout of each project, Python 3.15.1 in the consumer,
+and Rust 1.100.1. Provision both lockfiles before going offline. Set
+`DHE_DAPANE_ROOT` to the absolute Dapane checkout directory. Review
+the checkout and build before recording the binary digest. The digest
+identifies that build and is not a portable release signature.
+
+```sh
+set -eu
+test "$(.venv/bin/python --version)" = "Python 3.15.1"
+export DHE_DAPANE_ROOT
+(
+  cd "$DHE_DAPANE_ROOT"
+  test "$(git rev-parse HEAD)" = 1be40cbb801e3ce589ea06f138e09b5736688f0b
+  test -z "$(git status --porcelain)"
+  cargo +1.100.1 build --offline --locked -p dapane-cli
+)
+export DHE_DAPANE_BINARY_SHA256="$(sha256sum "$DHE_DAPANE_ROOT/target/debug/dapane" | cut -d' ' -f1)"
+.venv/bin/python -I -B tests/test_track17_dapane_pr2a.py
+```
+
+For direct Python calls, provide `provider_root` as a Path together with
+`provider_binary_sha256`, or set both environment variables. A partial
+pair is rejected even with a complete environment. A missing or changed
+binary, revision mismatch or refused calculation stops the call.
+The optional ledger evaluator is an additional comparison only.
+
+## Inputs and rounding
+
+Use the [invented test inputs](../tests/test_track17_dapane_pr2a.py)
+as examples. Compact ledger requests retain the policy, quote and usage
+fields. Supply a public source record for each quote, resource and
+activity. For resources, include `kind` set to `resource_use`, the quote
+components and a stable `use_id` on each use. Specify the NEP edition,
+source and knowledge cutoff for NWAU. An activity must be inside the
+edition's half-open service window. Do not assign synthetic provenance
+to a real record. Funding and opportunity cost are separate views.
+
+Each shared resource is charged once. Explicit positive shares must sum
+to one. A source line belongs to a pool or has a single named target.
+The provider allocates the rounded pool in minor units and reports its
+cash totals under `native_report`. The historical AU view under `totals`
+rounds the exact aggregate once. For example, AUD 0.045 plus AUD 0.005
+gives AUD 0.05 in the AU view and AUD 0.04 when the provider rounds
+each line half-even first. The independently rounded display amounts in
+`object_views` need not sum to either rounded total. Reconcile exact
+values against the exact total and cash allocations against the cash total.
+
+## Independent comparison
+
+The [receiving job](../.github/workflows/track20-dapane-discount-receiving.yml)
+checks out the historical consumer at `6a6a79557f8afec96f767b72a4449ddbe2ab8a2e`.
+Only the test driver reads this checkout. It verifies four file digests
+and the Stage A receipt and runs the benchmark in a separate interpreter.
+The provider values the rate boundary and can reproduce the scalar
+request with its source records. The test checks the original values
+separately from those added provenance fields. A hosted receipt requires
+the existing Actions workflow.
+
+No source admission, empirical cost, causal estimate, QALY, ICER, publication
+or rights approval follows from the synthetic comparison. Keep Track 11
+holds in place. To roll back, revert the adapter, caller, tests, workflow
+and source pins together. The historical control stays available.

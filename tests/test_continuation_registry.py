@@ -1398,6 +1398,7 @@ class PublicReceiptTests(unittest.TestCase):
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
             "tools/verify_ookla_quarter.py",
+            "tests/test_track17_dapane_pr2a.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",

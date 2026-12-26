@@ -1,11 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
 """Thin offline exact-decimal valuation adapter targeting dapane (TRACK-17-PR-1).
 
-Supersedes the fictional Fraction arithmetic in ``tools/economic_support.py``
-(left untouched because ``tools/`` is hash-pinned by Track 15 OpenGrep
-declarations) with a ``dapane``-compatible exact-decimal microcosting,
-conserving shared-cost allocation, interval rate-boundary segmentation, and
-absorbed NWAU/IHACPA NEP26 funding-view boundary.
+The pinned Dapane CLI values resource lines, allocates pools, splits
+intervals and discounts real costs. This adapter checks coverage and
+conservation, and keeps Australian NWAU funding separate.
 
 Standalone ``mchs`` NWAU calculators are deprecated and absorbed into
 ``dapane`` (``adapters/mchs_sources/``). This module introduces zero
@@ -17,6 +15,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 from collections.abc import Callable
@@ -338,9 +337,63 @@ def build_dapane_core_request(
     return req
 
 
+def provider_identity(root: Path | None, digest: str | None) -> tuple[Path, str]:
+    """Resolve exactly one provisioned CLI. Never mix explicit and environment options."""
+    if root is None and digest is None:
+        location = os.environ.get("DHE_DAPANE_ROOT")
+        require(location and Path(location).is_absolute(), "set an absolute DHE_DAPANE_ROOT for Dapane")
+        root, digest = Path(location), os.environ.get("DHE_DAPANE_BINARY_SHA256")
+    require(isinstance(root, Path) and isinstance(digest, str) and SHA256_RE.fullmatch(digest),
+            "Dapane requires a checkout and qualified binary digest")
+    return root.resolve(), digest
+
+
+def _public_resource(row: dict[str, Any]) -> None:
+    source = row.get("source")
+    require(isinstance(source, dict) and source.get("access") == "public"
+            and row.get("kind") == "resource_use", "explicit public resource provenance required")
+
+
+def _index(rows, key, ids):
+    index = {row[key]: row for row in rows}
+    require(len(rows) == len(index) and set(index) == set(ids), "native line inventory mismatch")
+    return index
+
+
+def _native_ledger(validated, rules, root, digest):
+    """Translate each explicitly shared Australian asset into one source pool."""
+    usage = validated["usage"]
+    for row in validated["quotes"] + usage:
+        _public_resource(row)
+    objects = set()
+    pools = []
+    for row in usage:
+        uid = row["id"]
+        if uid in rules:
+            require(row.get("attribution_object_id") is None, "shared line already attributed")
+            weights = [{"object_id": item["target_id"], "weight": item["share"]}
+                       for item in rules[uid]]
+            objects.update(w["object_id"] for w in weights)
+            pools.append({"id": uid, "source_line_ids": [uid], "weights": weights})
+        else:
+            target = row.get("attribution_object_id")
+            require(isinstance(target, str) and target.strip(), "unallocated line needs a target")
+            objects.add(target)
+    wire = {**validated, "allocations": pools,
+            "objects": [{"id": key, "kind": "attribution_target"} for key in sorted(objects)]}
+    report = _native_dapane_json("evaluate", wire, provider_root=root, provider_binary_sha256=digest)
+    require(report["schema_version"] == SCHEMA_VERSION and report["status"] == "complete"
+            and report["method_version"] == "dapane-exact-v0.1.0"
+            and report["run_id"] == wire["run_id"] and report["policy"] == wire["policy"]
+            and report["context"]["objects"] == wire["objects"], "native ledger context mismatch")
+    return report
+
+
 def evaluate_conserving_ledger(
     request: dict[str, Any],
     *,
+    provider_root: Path | None = None,
+    provider_binary_sha256: str | None = None,
     evaluator: Callable[[dict[str, Any]], dict[str, Any]] | None = None,
 ) -> dict[str, Any]:
     """Evaluate exact-decimal microcosting with conserving shared-cost allocation.
@@ -350,10 +403,12 @@ def evaluate_conserving_ledger(
     macro tower or MNHP battery installation) across multiple SA3s or streams,
     the shares must sum strictly to 1 so zero cost is created or lost.
 
-    If ``evaluator`` is supplied (for example, an installed ``dapane.evaluate``
-    wheel or trusted native CLI bridge), the wire-compatible core request is
-    dispatched to ``evaluator`` and cross-checked against exact conservation.
+    An optional evaluator is an extra comparison against the unrounded
+    aggregate. It cannot substitute for Dapane.
     """
+    require(isinstance(request, dict) and set(request) <= {
+        "schema_version", "policy", "usage", "quotes", "allocations", "run_id", "knowledge_cutoff"
+    } and request.get("schema_version", SCHEMA_VERSION) == SCHEMA_VERSION, "unsupported ledger request")
     validated = build_dapane_core_request(
         run_id=request.get("run_id"),
         knowledge_cutoff=request.get("knowledge_cutoff"),
@@ -382,7 +437,6 @@ def evaluate_conserving_ledger(
         )
         seen_targets: set[str] = set()
         total_share = Fraction(0)
-        parsed_shares: list[dict[str, Any]] = []
         for entry in shares:
             require(isinstance(entry, dict), "share entry must be an object")
             target = entry.get("target_id")
@@ -395,12 +449,11 @@ def evaluate_conserving_ledger(
             seen_targets.add(target)
             weight = parse_exact_fraction(entry.get("share"), allow_zero=False)
             total_share += weight
-            parsed_shares.append({"target_id": target, "share": weight})
         require(
             total_share == Fraction(1),
             f"shared-cost allocation shares for {usage_id} must sum strictly to 1 (got {total_share})",
         )
-        alloc_by_usage[usage_id] = parsed_shares
+        alloc_by_usage[usage_id] = shares
 
     usage_ids = {row["id"] for row in validated["usage"]}
     unknown_allocs = set(alloc_by_usage) - usage_ids
@@ -409,105 +462,77 @@ def evaluate_conserving_ledger(
         f"allocation references unknown usage_id: {sorted(unknown_allocs)}",
     )
 
-    line_results: list[dict[str, Any]] = []
-    object_exact: dict[str, Fraction] = {}
+    provider_root, provider_binary_sha256 = provider_identity(provider_root, provider_binary_sha256)
+    report = _native_ledger(validated, alloc_by_usage, provider_root, provider_binary_sha256)
+    lines = _index(report["lines"], "id", usage_ids)
+    pools = _index(report["allocations"], "id", alloc_by_usage)
+    line_results, object_exact, paid = [], {}, {}
     total_exact = Fraction(0)
-
     for row in validated["usage"]:
         uid = row["id"]
+        line = lines[uid]
         quote = quote_map[row["quote_id"]]
-        require(
-            row.get("target") == quote.get("target"), f"target mismatch on usage {uid}"
-        )
-        require(row.get("unit") == quote.get("unit"), f"unit mismatch on usage {uid}")
-        sdate = parse_iso_date(row["service_date"])
-        vfrom = parse_iso_date(quote["valid_from"])
-        vto = parse_iso_date(quote["valid_to"])
-        require(
-            vfrom <= sdate < vto,
-            f"service_date {sdate} outside half-open quote window [{vfrom}, {vto}) on {uid}",
-        )
-        qty = parse_exact_fraction(row["quantity"], allow_zero=True)
-        rate = parse_exact_fraction(quote["amount"], allow_zero=True)
-        per_qty = parse_exact_fraction(quote.get("per_quantity", "1"), allow_zero=False)
-        line_exact = qty * rate / per_qty
-        total_exact += line_exact
-
-        allocated_entries: list[dict[str, Any]] = []
-        if uid in alloc_by_usage:
-            alloc_sum = Fraction(0)
+        qty = parse_exact_fraction(row["quantity"])
+        exact = parse_exact_fraction(line["exact"])
+        require(all(line[k] == row[k] for k in ("quote_id", "target", "unit", "service_date", "kind", "use_id"))
+                and line["attribution_object_id"] == row.get("attribution_object_id")
+                and parse_exact_fraction(line["quantity"]) == qty
+                and exact * parse_exact_fraction(quote["per_quantity"]) == qty * parse_exact_fraction(quote["amount"])
+                and line["rounded"] == round_fraction_half_even(exact, scale), "native cost line mismatch")
+        total_exact += exact
+        entries = []
+        if uid in pools:
+            pool = pools[uid]
+            require(pool["source_line_ids"] == [uid] and parse_exact_fraction(pool["pool_exact"]) == exact
+                    and pool["pool_rounded"] == line["rounded"] and parse_exact_fraction(pool["residual"]) == 0,
+                    "native allocation pool mismatch")
+            shares = _index(pool["shares"], "object_id", [s["target_id"] for s in alloc_by_usage[uid]])
             for item in alloc_by_usage[uid]:
-                part = line_exact * item["share"]
-                alloc_sum += part
-                object_exact[item["target_id"]] = (
-                    object_exact.get(item["target_id"], Fraction(0)) + part
-                )
-                allocated_entries.append(
-                    {
-                        "target_id": item["target_id"],
-                        "share_exact": format_exact_fraction(item["share"]),
-                        "amount_exact": format_exact_fraction(part),
-                        "amount_rounded": round_fraction_half_even(part, scale),
-                    }
-                )
-            require(alloc_sum == line_exact, f"conservation violated on {uid}")
+                name = item["target_id"]
+                share = shares[name]
+                weight = parse_exact_fraction(share["weight"])
+                require(weight == parse_exact_fraction(item["share"]) and
+                        parse_exact_fraction(share["exact_share"]) == weight * Fraction(pool["pool_rounded"]),
+                        "native share differs from submitted weight")
+                entries.append((name, weight, parse_exact_fraction(share["rounded"])))
         else:
-            attr = row.get("attribution_object_id")
-            require(
-                isinstance(attr, str) and bool(attr.strip()),
-                f"unallocated usage {uid} must declare attribution_object_id",
-            )
-            object_exact[attr] = object_exact.get(attr, Fraction(0)) + line_exact
-            allocated_entries.append(
-                {
-                    "target_id": attr,
-                    "share_exact": "1",
-                    "amount_exact": format_exact_fraction(line_exact),
-                    "amount_rounded": round_fraction_half_even(line_exact, scale),
-                }
-            )
-
-        line_results.append(
-            {
-                "usage_id": uid,
-                "quote_id": quote["id"],
-                "target": row["target"],
-                "unit": row["unit"],
-                "service_date": row["service_date"],
-                "quantity_exact": format_exact_fraction(qty),
-                "amount_exact": format_exact_fraction(line_exact),
-                "amount_rounded": round_fraction_half_even(line_exact, scale),
-                "shared_asset_charged_once": True,
-                "allocations": allocated_entries,
-            }
-        )
-
+            entries.append((line["attribution_object_id"], Fraction(1), parse_exact_fraction(line["rounded"])))
+        require(sum(cents for _, _, cents in entries) == Fraction(line["rounded"]),
+                "native allocated cents do not conserve source line")
+        # Preserve the historical AU view on unrounded costs. Display amounts
+        # need not add to the provider's line-rounded cash total.
+        allocations = []
+        for name, weight, amount in entries:
+            part = exact * weight
+            paid[name] = paid.get(name, Fraction(0)) + amount
+            object_exact[name] = object_exact.get(name, Fraction(0)) + part
+            allocations.append({"target_id": name, "share_exact": format_exact_fraction(weight),
+                                "amount_exact": format_exact_fraction(part),
+                                "amount_rounded": round_fraction_half_even(part, scale)})
+        line_results.append({"usage_id": uid, "quote_id": line["quote_id"], "target": line["target"],
+                             "unit": line["unit"], "service_date": line["service_date"],
+                             "quantity_exact": format_exact_fraction(qty), "amount_exact": format_exact_fraction(exact),
+                             "amount_rounded": line["rounded"], "shared_asset_charged_once": True,
+                             "allocations": allocations})
+    totals = report["totals"]
     allocated_total_exact = sum(object_exact.values(), Fraction(0))
-    require(
-        allocated_total_exact == total_exact, "ledger conservation invariant failed"
-    )
-
-    native_report: dict[str, Any] | None = None
-    execution_mode = "offline_exact_decimal_mirror"
+    objects = _index(report["object_totals"], "object_id", paid)
+    require(all(parse_exact_fraction(objects[k]["total"]) == v for k, v in paid.items())
+            and parse_exact_fraction(totals["unattributed"]) == 0
+            and parse_exact_fraction(totals["rounded"]) == sum(paid.values())
+            and parse_exact_fraction(totals["exact"]) == total_exact == allocated_total_exact,
+            "native ledger conservation failed")
     if evaluator is not None:
-        native_report = evaluator(validated)
-        require(
-            isinstance(native_report, dict),
-            "native dapane evaluator must return an object",
-        )
-        native_rounded = native_report.get("totals", {}).get("rounded")
-        expected_rounded = round_fraction_half_even(total_exact, scale)
-        require(
-            native_rounded == expected_rounded,
-            f"native dapane total {native_rounded!r} disagreed with exact conservation {expected_rounded!r}",
-        )
-        execution_mode = "native_dapane_verified"
+        check = evaluator(validated)
+        require(isinstance(check, dict) and check.get("totals", {}).get("rounded")
+                == round_fraction_half_even(total_exact, scale), "external ledger check disagrees")
 
     return {
         "schema_version": SCHEMA_VERSION,
         "run_id": validated["run_id"],
         "knowledge_cutoff": validated["knowledge_cutoff"],
-        "execution_mode": execution_mode,
+        "execution_mode": "native_dapane_verified",
+        "valuation_execution": _valuation_execution(report, provider_binary_sha256),
         "policy": validated["policy"],
         "request_sha256": _canonical_digest(validated),
         "lines": line_results,
@@ -531,7 +556,7 @@ def evaluate_conserving_ledger(
             "conserved": True,
             "double_counting_prevented": True,
         },
-        "native_report": native_report,
+        "native_report": report,
         **DAPANE_ADAPTER_METADATA,
     }
 
@@ -552,9 +577,11 @@ def _native_interval_view(
         "processes", "events", "object_relations",
     )), "native compatibility view requires interval-only valuation without allocations")
     require(all(isinstance(iv, dict) for iv in intervals), "interval objects required")
+    quotes = {quote["id"]: quote for quote in normalized_quotes}
     request = {
         **envelope, "request": {**base, "quotes": normalized_quotes},
-        "intervals": [{**iv, "quantity": _normalize_exact_json_value(iv.get("quantity"))}
+        "intervals": [{**{k: v for k, v in iv.items() if k != "attribution_object_id"},
+                       "quantity": _normalize_exact_json_value(iv.get("quantity"))}
                       for iv in intervals],
     }
     native = _native_dapane_json(
@@ -595,7 +622,10 @@ def _native_interval_view(
                     and parse_exact_fraction(line["quantity"]) == qty,
                     "native interval line context mismatch")
             weight = Fraction(days, (end - start).days)
-            require(qty == quantity * weight and line["rounded"] == round_fraction_half_even(exact, scale),
+            quote = quotes[seg["quote_id"]]
+            require(parse_iso_date(quote["valid_from"]) <= first < last <= parse_iso_date(quote["valid_to"])
+                    and exact * parse_exact_fraction(quote["per_quantity"]) == qty * parse_exact_fraction(quote["amount"])
+                    and qty == quantity * weight and line["rounded"] == round_fraction_half_even(exact, scale),
                     "native interval quantity or rounding mismatch")
             used.add(seg["line_id"])
             cursor, observed = last, observed + qty
@@ -610,6 +640,7 @@ def _native_interval_view(
                 "amount_exact": format_exact_fraction(exact), "amount_rounded": line["rounded"],
             })
             usage.append({
+                "use_id": seg_id, "source": iv["source"], "kind": iv["kind"],
                 "id": seg_id, "target": iv["target"], "unit": iv["unit"],
                 "quantity": {"numerator": str(qty.numerator), "denominator": str(qty.denominator)},
                 "service_date": seg["start"], "quote_id": seg["quote_id"],
@@ -641,7 +672,7 @@ def evaluate_interval_schedule(
 ) -> dict[str, Any]:
     """Split uniform calendar-day intervals across half-open quote rate boundaries.
 
-    Mirrors ``dapane`` interval profile 0.1 (e.g. ``fixtures/intervals/rate-boundary.json``):
+    Uses the native ``dapane`` interval profile 0.1 (e.g. ``fixtures/intervals/rate-boundary.json``):
     exact rational day weights ``segment_days / total_days`` and ``ROUND_HALF_EVEN``
     per generated segment. Refuses gaps, overlapping quotes, or reversed bounds.
     """
@@ -658,7 +689,7 @@ def evaluate_interval_schedule(
         "at least one interval required",
     )
 
-    cutoff = parse_iso_date(base.get("knowledge_cutoff"))
+    parse_iso_date(base.get("knowledge_cutoff"))
     policy = base.get("policy")
     require(
         isinstance(policy, dict) and policy.get("currency") == CURRENCY,
@@ -694,152 +725,14 @@ def evaluate_interval_schedule(
         normalized_quotes.append(norm_q)
         quote_map[qid] = norm_q
 
-    if provider_root is not None or provider_binary_sha256 is not None:
-        return _native_interval_view(
-            interval_request, normalized_quotes, scale, provider_root=provider_root,
-            provider_binary_sha256=provider_binary_sha256,
-        )
-
-    segments_out: list[dict[str, Any]] = []
-    replay_usage: list[dict[str, Any]] = []
-    grand_exact = Fraction(0)
-    grand_rounded_sum = Decimal(0)
-
-    for iv in intervals:
-        require(isinstance(iv, dict), "interval entry must be an object")
-        require(
-            iv.get("exposure") == "uniform_calendar_day",
-            "only explicit uniform_calendar_day exposure is supported",
-        )
-        iv_id = iv.get("id")
-        require(isinstance(iv_id, str) and bool(iv_id.strip()), "interval id required")
-        start = parse_iso_date(iv.get("start"))
-        end = parse_iso_date(iv.get("end"))
-        require(start < end, f"interval start must precede end: {iv_id}")
-        total_days = (end - start).days
-        qty = parse_exact_fraction(iv.get("quantity"), allow_zero=True)
-        qids = iv.get("quote_ids")
-        require(
-            isinstance(qids, list) and bool(qids),
-            f"quote_ids required on interval {iv_id}",
-        )
-
-        selected_quotes = []
-        for qid in qids:
-            require(qid in quote_map, f"unknown quote_id {qid!r} in interval {iv_id}")
-            q = quote_map[qid]
-            require(
-                q.get("currency") == policy["currency"],
-                f"quote currency mismatch for {qid}",
-            )
-            require(
-                q.get("price_year") == policy["price_year"],
-                f"quote price_year mismatch for {qid}",
-            )
-            require(
-                q.get("basis") == policy["basis"],
-                f"quote basis mismatch for {qid}",
-            )
-            require(q.get("target") == iv.get("target"), f"target mismatch for {qid}")
-            require(q.get("unit") == iv.get("unit"), f"unit mismatch for {qid}")
-            vf = parse_iso_date(q["valid_from"])
-            vt = parse_iso_date(q["valid_to"])
-            kf = parse_iso_date(q["known_from"])
-            require(vf < vt and kf <= cutoff, f"invalid quote dates on {qid}")
-            selected_quotes.append((vf, vt, q))
-
-        selected_quotes.sort(key=lambda item: (item[0], item[1]))
-        # Check for overlaps among selected quotes
-        for idx in range(len(selected_quotes) - 1):
-            require(
-                selected_quotes[idx][1] <= selected_quotes[idx + 1][0],
-                f"overlapping quote windows in interval {iv_id}",
-            )
-
-        cursor = start
-        covered_days = 0
-        seg_index = 0
-        for vf, vt, q in selected_quotes:
-            seg_start = max(start, vf)
-            seg_end = min(end, vt)
-            if seg_start >= seg_end:
-                continue
-            require(
-                seg_start == cursor,
-                f"uncovered rate-boundary gap between {cursor} and {seg_start} on {iv_id}",
-            )
-            seg_days = (seg_end - seg_start).days
-            cursor = seg_end
-            covered_days += seg_days
-            seg_index += 1
-
-            weight = Fraction(seg_days, total_days)
-            seg_qty = qty * weight
-            rate = parse_exact_fraction(q["amount"], allow_zero=True)
-            per_qty = parse_exact_fraction(q.get("per_quantity", "1"), allow_zero=False)
-            seg_exact = seg_qty * rate / per_qty
-            seg_rounded = round_fraction_half_even(seg_exact, scale)
-            grand_exact += seg_exact
-            grand_rounded_sum += Decimal(seg_rounded)
-
-            seg_id = f"{iv_id}:seg-{seg_index}"
-            segments_out.append(
-                {
-                    "segment_id": seg_id,
-                    "interval_id": iv_id,
-                    "quote_id": q["id"],
-                    "start": seg_start.isoformat(),
-                    "end": seg_end.isoformat(),
-                    "days": seg_days,
-                    "day_weight_exact": format_exact_fraction(weight),
-                    "quantity_exact": format_exact_fraction(seg_qty),
-                    "amount_exact": format_exact_fraction(seg_exact),
-                    "amount_rounded": seg_rounded,
-                }
-            )
-            replay_usage.append(
-                {
-                    "id": seg_id,
-                    "target": iv["target"],
-                    "unit": iv["unit"],
-                    "quantity": {
-                        "numerator": str(seg_qty.numerator),
-                        "denominator": str(seg_qty.denominator),
-                    },
-                    "service_date": seg_start.isoformat(),
-                    "quote_id": q["id"],
-                    "attribution_object_id": iv.get("attribution_object_id", iv_id),
-                }
-            )
-
-        require(
-            cursor == end and covered_days == total_days,
-            f"interval {iv_id} not completely covered by quotes (stopped at {cursor}, expected {end})",
-        )
-
-    quant = Decimal(10) ** (-scale)
-    return {
-        "profile": DAPANE_INTERVAL_PROFILE,
-        "run_id": base.get("run_id"),
-        "segments": segments_out,
-        "totals": {
-            "exact": format_exact_fraction(grand_exact),
-            "rounded_from_exact": round_fraction_half_even(grand_exact, scale),
-            "sum_of_rounded_segments": format(
-                grand_rounded_sum.quantize(quant, rounding=ROUND_HALF_EVEN), "f"
-            ),
-            "currency": CURRENCY,
-        },
-        "replay_scalar_request": {
-            "schema_version": SCHEMA_VERSION,
-            "run_id": base.get("run_id"),
-            "knowledge_cutoff": base.get("knowledge_cutoff"),
-            "policy": policy,
-            "quotes": normalized_quotes,
-            "usage": replay_usage,
-        },
-        **DAPANE_ADAPTER_METADATA,
-    }
+    provider_root, provider_binary_sha256 = provider_identity(provider_root, provider_binary_sha256)
+    for row in normalized_quotes + intervals:
+        require(isinstance(row, dict), "interval entry must be an object")
+        _public_resource(row)
+    return _native_interval_view(
+        interval_request, normalized_quotes, scale, provider_root=provider_root,
+        provider_binary_sha256=provider_binary_sha256,
+    )
 
 
 def _native_nwau_report(
@@ -893,7 +786,8 @@ def _native_nwau_report(
         "evaluate", request, provider_root=provider_root,
         provider_binary_sha256=provider_binary_sha256,
     )
-    require(report["schema_version"] == SCHEMA_VERSION and report["run_id"] == request["run_id"]
+    require(report["status"] == "complete" and report["method_version"] == "dapane-exact-v0.1.0"
+            and report["schema_version"] == SCHEMA_VERSION and report["run_id"] == request["run_id"]
             and report["policy"] == request["policy"]
             and len(report["lines"]) == len(usage), "native funding report context mismatch")
     return report
@@ -932,15 +826,12 @@ def evaluate_nwau_funding_view(
     vto = parse_iso_date(quote.get("effective_to"))
     require(vfrom < vto, "NEP quote effective_from must precede effective_to")
 
-    native = None
-    native_lines = {}
-    if provider_root is not None or provider_binary_sha256 is not None or knowledge_cutoff is not None:
-        native = _native_nwau_report(
-            activities, quote, knowledge_cutoff=knowledge_cutoff, provider_root=provider_root,
-            provider_binary_sha256=provider_binary_sha256,
-        )
-        native_lines = {line["id"]: line for line in native["lines"]}
-        require(len(native_lines) == len(activities), "native funding line inventory mismatch")
+    provider_root, provider_binary_sha256 = provider_identity(provider_root, provider_binary_sha256)
+    native = _native_nwau_report(
+        activities, quote, knowledge_cutoff=knowledge_cutoff, provider_root=provider_root,
+        provider_binary_sha256=provider_binary_sha256,
+    )
+    native_lines = _index(native["lines"], "id", [row["id"] for row in activities])
 
     activity_rows: list[dict[str, Any]] = []
     total_nwau = Fraction(0)
@@ -961,18 +852,13 @@ def evaluate_nwau_funding_view(
             f"activity {aid} service_date {sdate} outside NEP window [{vfrom}, {vto})",
         )
         nwau = parse_exact_fraction(act.get("nwau"), allow_zero=True)
-        if native is None:
-            funding = nwau * nep_rate / per_qty
-        else:
-            require(aid in native_lines, "native funding activity missing")
-            line = native_lines[aid]
-            funding = parse_exact_fraction(line["exact"])
-            require(line["kind"] == "activity_measure" and line["unit"] == "NWAU"
-                    and line["quote_id"] == "nep26-nwau"
-                    and line["service_date"] == sdate.isoformat()
-                    and parse_exact_fraction(line["quantity"]) == nwau
-                    and line["rounded"] == round_fraction_half_even(funding, 2),
-                    "native funding line context mismatch")
+        line = native_lines[aid]
+        funding = parse_exact_fraction(line["exact"])
+        require(line["kind"] == "activity_measure" and line["unit"] == "NWAU"
+                and line["quote_id"] == "nep26-nwau" and line["service_date"] == sdate.isoformat()
+                and parse_exact_fraction(line["quantity"]) == nwau and funding * per_qty == nwau * nep_rate
+                and line["rounded"] == round_fraction_half_even(funding, 2),
+                "native funding line context mismatch")
         total_nwau += nwau
         total_funding += funding
         activity_rows.append(
@@ -988,10 +874,11 @@ def evaluate_nwau_funding_view(
             }
         )
 
-    if native is not None:
-        require(set(native_lines) == seen_ids
-                and parse_exact_fraction(native["totals"]["exact"]) == total_funding,
-                "native funding total mismatch")
+    require(set(native_lines) == seen_ids
+            and parse_exact_fraction(native["totals"]["exact"]) == total_funding
+            and parse_exact_fraction(native["totals"]["rounded"]) ==
+            sum(parse_exact_fraction(line["rounded"]) for line in native_lines.values()),
+            "native funding total mismatch")
 
     views: dict[str, Any] = {
         "funding": {
@@ -1030,8 +917,7 @@ def evaluate_nwau_funding_view(
         "profile": DAPANE_MCHS_PROFILE,
         "epistemic_class": epistemic_class,
         "views": views,
-        **({"valuation_execution": _valuation_execution(native, provider_binary_sha256)}
-           if native is not None else {}),
+        "valuation_execution": _valuation_execution(native, provider_binary_sha256),
         "opportunity_cost_combined_with_funding": False,
         "combined_total_omitted": True,
         "causal_effect": None,
@@ -1077,7 +963,7 @@ def _native_dapane_json(
 
 
 def _valuation_execution(report: dict[str, Any], binary_sha256: str) -> dict[str, Any]:
-    require(all(isinstance(report.get(key), str) and bool(report[key])
+    require(all(isinstance(report.get(key), str) and re.fullmatch("sha256:[0-9a-f]{64}", report[key])
                 for key in ("input_digest", "output_digest")), "native valuation digests required")
     return {"mode": "native_dapane_cli", "provider_revision": DAPANE_PINNED_REVISION,
             "provider_binary_sha256": binary_sha256, "input_digest": report["input_digest"],
@@ -1126,6 +1012,7 @@ def _native_discount_report(
             row["year_index"] == idx
             and row["exponent"] == idx + (timing == "end_of_year")
             and undiscounted == parse_exact_fraction(amount)
+            and pv * (1 + rate) ** row["exponent"] == undiscounted
             and row["present_value_rounded"] == round_fraction_half_even(pv, scale),
             "native Dapane period report mismatch",
         )
@@ -1162,7 +1049,7 @@ def discount_cash_flows(
     provider_root: Path | None = None,
     provider_binary_sha256: str | None = None,
 ) -> dict[str, Any]:
-    """Discount real cash flows via an explicit native provider or the retained reference."""
+    """Discount real cash flows through the pinned Dapane CLI."""
     require(
         basis == "real", "real discount rate cannot be applied to nominal cash flows"
     )
@@ -1173,43 +1060,9 @@ def discount_cash_flows(
     )
     rate = parse_exact_fraction(real_rate, allow_zero=True)
     require(rate <= Fraction(1, 2), "real discount rate exceeds plausible 50% bound")
-    if provider_root is not None or provider_binary_sha256 is not None:
-        if provider_root is None or provider_binary_sha256 is None:
-            raise ValueError("native discounting requires checkout and qualified binary digest")
-        require(type(scale) is int and 0 <= scale <= 8, "rounding scale must be integer in 0..8")
-        return _native_discount_report(
-            annual_amounts, real_rate=real_rate, timing=timing, scale=scale,
-            provider_root=provider_root, provider_binary_sha256=provider_binary_sha256,
-        )
-
-    pv_exact = Fraction(0)
-    per_period: list[dict[str, Any]] = []
-    for idx, raw_amount in enumerate(annual_amounts):
-        amt = parse_exact_fraction(raw_amount, allow_zero=True)
-        exponent = idx if timing == "start_of_year" else idx + 1
-        factor = (Fraction(1) + rate) ** exponent
-        pv = amt / factor
-        pv_exact += pv
-        per_period.append(
-            {
-                "year_index": idx,
-                "exponent": exponent,
-                "undiscounted_exact": format_exact_fraction(amt),
-                "present_value_exact": format_exact_fraction(pv),
-                "present_value_rounded": round_fraction_half_even(pv, scale),
-            }
-        )
-
-    return {
-        "basis": basis,
-        "real_rate": format_exact_fraction(rate),
-        "timing": timing,
-        "horizon_years": len(annual_amounts),
-        "present_value_exact": format_exact_fraction(pv_exact),
-        "present_value_rational": {
-            "numerator": str(pv_exact.numerator),
-            "denominator": str(pv_exact.denominator),
-        },
-        "present_value_rounded": round_fraction_half_even(pv_exact, scale),
-        "periods": per_period,
-    }
+    provider_root, provider_binary_sha256 = provider_identity(provider_root, provider_binary_sha256)
+    require(type(scale) is int and 0 <= scale <= 8, "rounding scale must be integer in 0..8")
+    return _native_discount_report(
+        annual_amounts, real_rate=real_rate, timing=timing, scale=scale,
+        provider_root=provider_root, provider_binary_sha256=provider_binary_sha256,
+    )

@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Bounded TRACK-20-PR-1 parity against the merged Dapane CLI.
 
-Synthetic only; no runtime cutover, source-data analysis or stage promotion.
+Synthetic only. No source-data analysis or scientific promotion.
 """
 import argparse
 import hashlib
@@ -12,6 +12,7 @@ from fractions import Fraction
 import subprocess
 import sys
 import tomllib
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -21,6 +22,55 @@ from frontier.dapane_adapter import (
 )
 
 PIN = "1be40cbb801e3ce589ea06f138e09b5736688f0b"
+
+
+ORACLE = "6a6a79557f8afec96f767b72a4449ddbe2ab8a2e"
+FILES = {
+    "tools/edition_bytes.py": "0088e72cd43db2c4c7b9543a4c3e95bab5cd21fa740a08b71b01cf1855d76d6f",
+    "frontier/__init__.py": "e9229afe73762688d958c1f399dc42fc9a675f0b39b04e6134d6f11cbe58dff6",
+    "frontier/dapane_adapter.py": "eb6677c1dfb941b3c6e8830b7e4449f2f635b02d39cadc846ca427170f872912",
+    "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994",
+}
+STAGE_A = "e56d831eb27b581105ebeabb1d945b30adbf91b6bab366d1272cc50379aea4ee"
+
+
+def historical(operation, *args, **kwargs):
+    """Run the committed pre-migration implementation in a separate interpreter."""
+    checkout = Path(os.environ["DHE_DAPANE_REFERENCE"])
+    receipt = ROOT / "conductor/verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json"
+    if not checkout.is_absolute() or revision(checkout) != ORACLE or digest(receipt) != STAGE_A:
+        raise ValueError("Dapane reference identity mismatch")
+    with tempfile.TemporaryDirectory() as work:
+        for name, expected in FILES.items():
+            data = (checkout / name).read_bytes()
+            if hashlib.sha256(data).hexdigest() != expected:
+                raise ValueError("Dapane control mismatch")
+            (Path(work) / name).parent.mkdir(exist_ok=True)
+            (Path(work) / name).write_bytes(data)
+        raw = subprocess.check_output(
+            [sys.executable, "-I", "-B", "-c", _CONTROL], cwd=work, timeout=20,
+            input=json.dumps([operation, args, kwargs], allow_nan=False).encode(),
+        )
+    response = json.loads(raw)
+    if "rejected" in response:
+        raise ValueError(response["rejected"])
+    return response["result"]
+
+
+_CONTROL = """
+import sys, json
+sys.path.insert(0, ".")
+from frontier import dapane_adapter as da, track11_pr2a_audit as audit
+key, args, kwargs = json.load(sys.stdin)
+run = dict(interval=da.evaluate_interval_schedule, funding=da.evaluate_nwau_funding_view,
+           discount=da.discount_cash_flows, thresholds=audit.compute_nep26_scenario_thresholds,
+           ledger=da.evaluate_conserving_ledger)[key]
+try:
+    result = {"result": run(*args, **kwargs)}
+except ValueError as exc:
+    result = {"rejected": str(exc)}
+print(json.dumps(result, allow_nan=False))
+"""
 
 
 def digest(path):
@@ -60,7 +110,7 @@ def verify_interval(root, binary):
             timeout=20, check=False,
         )
 
-    reference = evaluate_interval_schedule(data)
+    reference = historical("interval", data)
     run = native(data)
     if run.returncode:
         raise RuntimeError("interval rate boundary: " + run.stderr)
@@ -94,7 +144,7 @@ def verify_interval(root, binary):
         bad = json.loads(fixture.read_text(encoding="utf-8"))
         bad["request"]["quotes"][quote_index][field] = value
         try:
-            evaluate_interval_schedule(bad)
+            historical("interval", bad)
         except ValueError:
             pass
         else:
@@ -153,7 +203,7 @@ def verify_funding(root, binary):
     assert rational(c["totals"]["exact"]) == 30
     assert f["totals"]["rounded"] == "9272.50"
     assert c["totals"]["rounded"] == "30.00"
-    mirror = evaluate_nwau_funding_view(
+    mirror = historical("funding",
         activities=[{"id": "synthetic-activity", "service_date": "2026-08-15",
                      "classification_code": "SYNTHETIC", "nwau": "1.25"}],
         nep_quote=quote,
@@ -263,7 +313,7 @@ def verify_nwau_funding_vs_opportunity_cost(binary):
             "exact": str(rational(econ_doc["totals"]["exact"])),
         },
     }
-    local = evaluate_nwau_funding_view(
+    local = historical("funding",
         activities=[{
             "id": "pph-acute-synthetic-01",
             "classification_code": "SYNTHETIC-PPH-DRG",
@@ -313,7 +363,7 @@ def verify_native_threshold_consumer(root, binary):
               "annual_project_resource_costs_aud": ["500000", "40000", "40000", "40000", "40000"]}
     cases = []
     for timing in ("start_of_year", "end_of_year"):
-        expected = consumer.compute_nep26_scenario_thresholds(**inputs, timing=timing)
+        expected = historical("thresholds", **inputs, timing=timing)
         with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
             actual = consumer.compute_nep26_scenario_thresholds(
                 **inputs, timing=timing, provider_root=root,
@@ -339,9 +389,9 @@ def verify_native_threshold_consumer(root, binary):
             pass
         else:
             raise AssertionError("missing or mismatched binary identity accepted")
-    return {"scope": "opt_in_native_nep26_scenario_discount_consumer",
+    return {"scope": "native_nep26_scenario_discount_consumer",
             "cases": cases, "missing_and_mismatched_identity_rejected": True,
-            "legacy_reference_retained": True, "default_changed": False,
+            "historical_test_oracle": ORACLE, "default_changed": True,
             "consumer_source_sha256": digest(ROOT / "frontier/track11_pr2a_audit.py"),
             "scientific_admission": False, "publication_authorised": False}
 
@@ -377,10 +427,15 @@ def verify_native_valuation_consumers(root, binary):
     two["intervals"].append(extra)
     interval_results = []
     for name, request_data in (("rate-boundary", data), ("ordered-two-intervals", two)):
-        expected = evaluate_interval_schedule(request_data)
+        expected = historical("interval", request_data)
         with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
             result = evaluate_interval_schedule(request_data, **options)
         receipt = check_execution(result)
+        usage = result["replay_scalar_request"]["usage"]
+        by_id = {row["id"]: row for row in request_data["intervals"]}
+        for row, segment in zip(usage, result["segments"], strict=True):
+            assert row.pop("source") == by_id[segment["interval_id"]]["source"]
+            assert row.pop("use_id") == row["id"] and row.pop("kind") == "resource_use"
         assert result == expected, name
         assert sum(call.args[0] == [str(binary), "evaluate-intervals", "-"]
                    for call in calls.call_args_list if call.args) == 1
@@ -405,7 +460,7 @@ def verify_native_valuation_consumers(root, binary):
     ]
     resource = {"totals": {"basis": "economic_cost", "exact": "30", "rounded": "30.00"}}
     inputs = {"activities": activities, "nep_quote": quote, "resource_cost_report": resource}
-    expected = evaluate_nwau_funding_view(**inputs)
+    expected = historical("funding", **inputs)
     with patch.object(subprocess, "run", wraps=subprocess.run) as calls:
         result = evaluate_nwau_funding_view(**inputs, **options, knowledge_cutoff="2026-12-22")
     receipt = check_execution(result)
@@ -427,15 +482,47 @@ def verify_native_valuation_consumers(root, binary):
             "funding_case": {"funding": result["views"]["funding"],
                              "resource_cost": result["views"]["resource_cost"],
                              "execution": receipt},
-            "refusal_cases": 7, "legacy_reference_retained": True, "default_changed": False,
+            "refusal_cases": 7, "historical_test_oracle": ORACLE, "default_changed": True,
             "actual_payment_verified": False, "activity_calculator_qualified": False,
             "scientific_admission": False, "publication_authorised": False}
 
 
-def verify(root):
-    if os.environ.get("GITHUB_ACTIONS") != "true":
-        raise ValueError("run the installed-provider comparison in GitHub Actions")
-    if sys.version_info[:3] != (3, 15, 1):
+def verify_shared_costs(root, binary):
+    from tests.test_track17_dapane_pr2a import _shared_tower_request
+    from frontier import dapane_adapter as da
+
+    cases = []
+    for mode in ("regular", "financial", "rounding"):
+        data = _shared_tower_request()
+        if mode == "financial":
+            for row in [data["policy"], *data["quotes"]]:
+                row["basis"] = "financial_cost"
+        if mode == "rounding":
+            data["quotes"][0]["amount"] = "0.045"
+            data["quotes"][1]["amount"] = "0.0002"
+        mirror = historical("ledger", data)
+        native = da.evaluate_conserving_ledger(
+            data, provider_root=root, provider_binary_sha256=digest(binary))
+        assert native["execution_mode"] == "native_dapane_verified"
+        report = native.pop("native_report")
+        proof = native.pop("valuation_execution")
+        assert proof["mode"] == "native_dapane_cli" and proof["provider_revision"] == PIN
+        assert proof["provider_binary_sha256"] == digest(binary)
+        for key in ("native_report", "execution_mode"):
+            mirror.pop(key)
+        native.pop("execution_mode")
+        assert native == mirror
+        assert native["conservation"]["exact_residual"] == "0"
+        expected = ("0.05", "0.04") if mode == "rounding" else ("603000.00", "603000.00")
+        assert (native["totals"]["rounded"], report["totals"]["rounded"]) == expected
+        cases.append({"case": mode, "rounded_exact": expected[0],
+                      "sum_of_rounded_lines": expected[1], "execution": proof})
+    return cases
+
+
+def compare_synthetic(root):
+    """Run the numerical checks without assigning a hosted run identity."""
+    if not __debug__ or sys.version_info[:3] != (3, 15, 1):
         raise ValueError("require pinned consumer Python")
     if revision(root) != PIN or DAPANE_PINNED_REVISION != PIN:
         raise ValueError("wrong immutable provider revision")
@@ -455,7 +542,9 @@ def verify(root):
                           "660000.00" if rate == "0" else None))
     passed = []
     for name, amounts, rate, timing, expected in scenarios:
-        local = discount_cash_flows(amounts, real_rate=rate, timing=timing)
+        local = historical("discount", amounts, real_rate=rate, timing=timing)
+        assert discount_cash_flows(amounts, real_rate=rate, timing=timing,
+                                   provider_root=root, provider_binary_sha256=digest(binary)) == local
         execution = request(binary, amounts, rate, timing)
         if execution.returncode:
             raise RuntimeError(name + ": " + execution.stderr)
@@ -485,7 +574,7 @@ def verify(root):
         ("empty", [], "0.05", "start_of_year", "real", "invalid_request"),
     ):
         try:
-            discount_cash_flows(amounts, real_rate=rate, timing=timing, basis=basis)
+            historical("discount", amounts, real_rate=rate, timing=timing, basis=basis)
         except ValueError:
             pass
         else:
@@ -495,8 +584,8 @@ def verify(root):
         assert json.loads(execution.stderr)["code"] == expected_code, name
         rejected.append(name)
     return {
-        "status": "passed",
-        "scope": "synthetic_discount_interval_and_funding_cli_parity",
+        "scope": "synthetic_ledger_discount_interval_and_funding_cli_parity",
+        "shared_costs": verify_shared_costs(root, binary),
         "funding": verify_funding(root, binary),
         "nwau_funding_vs_opportunity_cost": verify_nwau_funding_vs_opportunity_cost(binary),
         "interval": verify_interval(root, binary),
@@ -512,15 +601,21 @@ def verify(root):
         "consumer_revision": revision(ROOT),
         "consumer_adapter_sha256": digest(ROOT / "frontier/dapane_adapter.py"),
         "test_sha256": digest(Path(__file__)),
-        "run_id": os.environ["GITHUB_RUN_ID"],
-        "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+        "fixture_sha256": digest(ROOT / "tests/test_track17_dapane_pr2a.py"),
         "passed_cases": passed,
         "rejected_cases": rejected,
-        "stage_a_complete": False,
-        "stage_b_started": False,
+        "stage_a_receipt_sha256": STAGE_A, "stage_b_started": True,
+        "control_revision": ORACLE, "control_sources": FILES,
         "scientific_admission": False,
         "publication_authorised": False,
     }
+
+
+def verify(root):
+    if os.environ.get("GITHUB_ACTIONS") != "true":
+        raise ValueError("run the installed-provider comparison in GitHub Actions")
+    return {"status": "passed", "run_id": os.environ["GITHUB_RUN_ID"],
+            "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], **compare_synthetic(root)}
 
 
 if __name__ == "__main__":
