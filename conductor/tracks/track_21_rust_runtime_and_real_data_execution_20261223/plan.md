@@ -10,9 +10,9 @@ Status: **in_progress** (public-data-first, Australia-only).
   `tests/test_frontier_roadmap.py` in `tools/verify.py`.
 
 ## Slice 2 — `TRACK-21-PR-2`: Real Public-Data Bronze → Silver → Gold Execution
-- [~] Ingest real public Australian archives from `TRACK-16` outside Git with
+- [ ] Ingest real public Australian archives from `TRACK-16` outside Git with
   SHA-256 receipts and licence checks.
-- [ ] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
+- [~] Generate verified Bronze → Silver → Gold descriptive/scenario outputs
   preserving `TRACK-11` holds (`not_estimable`) and CARE `ILOC`/`IARE` holds.
 
 [Locked ADII report candidate](../../../docs/adii-report-replay.md) extends the existing catalogue with a separately verified source. The Track 16 public batch remains a distinct gate.
