@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+from fractions import Fraction
 import socket
 import sys
 import tempfile
@@ -72,6 +73,102 @@ class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
         scheduler.run()
         with self.assertRaises(ValueError):
             scheduler.schedule(kp.CascadeEvent(1, 0, "case", "past", {}))
+
+    @staticmethod
+    def margin(name, **counts):
+        return {"dimension": name,
+                "categories": [{"value": k, "count": str(v)} for k, v in counts.items()]}
+
+    def test_ipf_rejects_invalid_or_unsupported_counts_before_allocating(self):
+        seed = [{"age": "child"}, {"age": "adult"}]
+        margin = self.margin("age", child=1, adult=2)
+        duplicate = {**margin, "categories": [margin["categories"][0]] * 3}
+        cases = [
+            (seed, [self.margin("age", child=1, adult=1)], ["age"], 3),
+            (seed, [self.margin("age", child=0, adult=0)], ["age"], 3),
+            (seed, [duplicate], ["age"], 3),
+            (seed, [margin, margin], ["age"], 3),
+            (seed, [margin], ["age", "age"], 3),
+            (seed, [margin], ["age", "area"], 3),
+            (seed, [self.margin("age", child=3)], ["age"], 3),
+            (seed[:1], [margin], ["age"], 3),
+            ([{}], [margin], ["age"], 3),
+            (seed, [margin], ["age"], True),
+        ]
+        for args in cases:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                kp.ipf_synthesize(*args, max_iterations=3)
+        for options in ({"max_iterations": 0}, {"max_iterations": True},
+                        {"tolerance": 0.5}, {"tolerance": Fraction(-1)}):
+            with self.subTest(options=options), self.assertRaises(ValueError):
+                kp.ipf_synthesize(seed, [margin], ["age"], 3, **options)
+
+    def test_ipf_checks_every_margin_after_a_complete_sweep(self):
+        seed = [{"a": a, "b": b} for a, b in (("x", "m"), ("x", "n"), ("y", "n"))]
+        counts = [self.margin("a", x=6, y=4), self.margin("b", m=2, n=8)]
+        with self.assertRaisesRegex(ValueError, "converge"):
+            kp.ipf_synthesize(seed, counts, ["a", "b"], 10, max_iterations=1)
+        fitted = kp.ipf_synthesize(seed, counts, ["a", "b"], 10)
+        self.assertEqual([r["household_count"] for r in fitted], [2, 4, 4])
+        # Both marginals are supported individually, but they conflict on the diagonal.
+        with self.assertRaisesRegex(ValueError, "converge"):
+            kp.ipf_synthesize(seed[::2], counts, ["a", "b"], 10, max_iterations=4)
+        zeros = [self.margin("a", x=10, y=0), self.margin("b", m=3, n=7)]
+        rows = kp.ipf_synthesize(seed, zeros, ["a", "b"], 10, max_iterations=1)
+        self.assertEqual([r["household_count"] for r in rows], [3, 7, 0])
+
+    def test_ipf_does_not_hide_lost_support_below_absolute_tolerance(self):
+        seed = [{"a": "x", "b": "m"}, {"a": "y", "b": "n"}]
+        counts = [self.margin("a", x="0.000000001", y="0.999999999"),
+                  self.margin("b", m=0, n=1)]
+        with self.assertRaisesRegex(ValueError, "support"):
+            kp.ipf_synthesize(seed, counts, ["a", "b"], 1)
+
+    def test_ipf_allocates_using_exact_remainders_and_stable_ties(self):
+        seed = [{"a": "x"}, {"a": "y"}]
+        for left, right, expected in (("0.49999999", "0.50000001", [0, 1]),
+                                      ("0.5", "0.5", [1, 0])):
+            rows = kp.ipf_synthesize(seed, [self.margin("a", x=left, y=right)], ["a"], 1)
+            self.assertEqual([r["household_count"] for r in rows], expected)
+
+    def test_household_fixture_uses_consistent_totals_for_each_area(self):
+        original = kp.ipf_synthesize
+
+        def checked(**kwargs):
+            for constraint in kwargs["constraints"]:
+                self.assertEqual(sum(kp.parse_exact_fraction(item["count"])
+                                     for item in constraint["categories"]), kwargs["target_total"])
+            return original(max_iterations=1, **kwargs)
+
+        with mock.patch.object(kp, "ipf_synthesize", side_effect=checked):
+            pop = kp.generate_fnq_population(sa3_codes=("one", "two"),
+                                             households_per_sa3={"one": 137, "two": 500})
+        self.assertEqual(pop["total_synthetic_households"], 637)
+        for areas, sizes in (((), {}), (("a", "a"), {"a": 4}), (("a",), {"b": 2}),
+                             (("a ",), {"a ": 2}), (("a", "b"), {"a": 4}),
+                             (("a",), {"a": True}), (("a",), {})):
+            with self.subTest(areas=areas, sizes=sizes), self.assertRaises(ValueError):
+                kp.generate_fnq_population(sa3_codes=areas, households_per_sa3=sizes)
+
+    def test_complete_cross_product_matches_independent_integer_allocation(self):
+        # With one seed row for each combination the independent solution
+        # is the product of the three normalized marginal shares.
+        parts = (220, 130, 1050, 400), (900, 300, 400, 100), (750, 450, 500)
+        denominator = 1800 * 1700 * 1700
+        for n in (1, 48, 111, 500, 5209):
+            with self.subTest(n=n):
+                rows = kp.generate_fnq_population(sa3_codes=("A",),
+                                                  households_per_sa3={"A": n})["households"]
+                pairs = [divmod(n * a * b * c, denominator)
+                         for a in parts[0] for b in parts[1] for c in parts[2]]
+                # Count larger remainders and any earlier rows tied with each cell.
+                extra = n - sum(q for q, _ in pairs)
+                expected = [
+                    q + (sum(other > r or (other == r and j < i)
+                             for j, (_, other) in enumerate(pairs)) < extra)
+                    for i, (q, r) in enumerate(pairs)]
+                self.assertEqual([row["household_count"] for row in rows], expected)
+                self.assertEqual(sum(expected), n)
 
     def test_ipf_synthesize_deterministic_and_constraints(self) -> None:
         seed = [
