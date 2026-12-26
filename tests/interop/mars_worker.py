@@ -33,7 +33,7 @@ def fit_curves():
     schema = json.loads(Path(__file__).with_name("mars-fit.schema.json").read_bytes())
     header = {key: v["const"] for key, v in schema["properties"].items() if "const" in v}
     header.update(role="request", models_sha256=None, ipc_sha256=digest(data), request_sha256=None)
-    if request != encode(header):
+    if request != encode(header) or digest(data) != schema["then"]["properties"]["ipc_sha256"]["const"]:
         raise ValueError("unexpected fit request")
     table = pa.ipc.open_file(pa.BufferReader(data)).read_all()
     targets = header["target_names"]

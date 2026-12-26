@@ -69,6 +69,14 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                 with self.subTest(term=field), self.assertRaises(ValueError):
                     t.check_curve(bad, knot, truth)
 
+    def test_training_request_requires_the_reviewed_table_even_if_relabelled(self):
+        from tests import verify_track20_mars as t
+
+        schema = json.loads(t.FIT_SCHEMA.read_bytes())
+        self.assertEqual(schema["then"]["properties"]["ipc_sha256"],
+                         {"const": "3f28441f1ae50573bacc6ec51f0729d1f52150c11c6a7473454fce3ab4b2c258"})
+        self.assertEqual(schema["if"]["properties"], {"role": {"const": "request"}})
+
     def test_export_may_only_move_fitted_weights_and_scores_by_one_binary64_step(self):
         from math import inf, nan, nextafter
         from tests import verify_track20_mars as t

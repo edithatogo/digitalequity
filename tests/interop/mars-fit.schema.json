@@ -77,6 +77,9 @@
   },
   "then": {
     "properties": {
+      "ipc_sha256": {
+        "const": "3f28441f1ae50573bacc6ec51f0729d1f52150c11c6a7473454fce3ab4b2c258"
+      },
       "models_sha256": {
         "type": "null"
       },

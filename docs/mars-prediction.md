@@ -82,7 +82,10 @@ points. Supply no outcome at any of the 64 intervening points. A null
 in the Arrow target columns identifies each withheld point. Never pass
 those feature rows or labels into fitting. Use them only to check
 interpolation. The fit request carries no knots, coefficients or fitted
-specification.
+specification. The request schema pins the SHA-256 of the complete
+Arrow file, including all training labels and withheld nulls. The
+consumer and isolated worker check this independently. Recomputing
+the manifest around altered outcomes must fail before fitting.
 
 1. Fit in the consumer with degree one, three terms, ridge `1e-10`,
    penalty 2, five folds and seed 7. The 65 labelled observations alone
