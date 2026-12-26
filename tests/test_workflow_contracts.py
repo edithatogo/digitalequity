@@ -81,6 +81,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             ("kairos-parity", ["kairos-schedules"]),
             ("cohort-parity", ["cohort"]),
             ("mars-parity", ["mars"]),
+            ("bounds-parity", ["bounds"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -94,6 +95,33 @@ class MaintenanceProfileTests(unittest.TestCase):
                 check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_bounds_use_the_merged_release_and_one_worker_environment(self):
+        path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        spec = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        job = spec["jobs"]["bounds-parity"]
+        self.assertEqual(job["if"], spec["jobs"]["mars-parity"]["if"])
+        self.assertNotIn("permissions", job)
+        self.assertNotIn("secrets.", str(job))
+        provider, = [x["with"] for x in job["steps"]
+                     if x.get("with", {}).get("repository") == "jordandeklerk/moderndid"]
+        self.assertEqual(provider["ref"], "1c2b59220f6ccb8fbae15717136b0599396eacca")
+        self.assertEqual(provider["persist-credentials"], "false")
+        paths = spec["on"]["pull_request"]["paths"]
+        for name in ["tests/verify_track20_bounds.py", "tests/interop/bounds_worker.py",
+                     "tests/interop/bounds.schema.json",
+                     "tests/interop/moderndid.lock", "tests/test_track17_quasi_experimental.py",
+                     "frontier/quasi_experimental_frontier.py"]:
+            self.assertIn(name, paths)
+        provision, = [s["run"] for s in job["steps"] if "uv pip install" in s.get("run", "")]
+        lock = verify.ROOT / "tests/interop/moderndid.lock"
+        self.assertIn(hashlib.sha256(lock.read_bytes()).hexdigest(), provision)
+        self.assertIn("--python 3.14.10", provision)
+        self.assertIn("--only-binary=:all: --require-hashes", provision)
+        check, = [s["run"] for s in job["steps"] if "record_parity.sh" in s.get("run", "")]
+        self.assertIn("python -I -B tests/verify_track20_bounds.py", check)
+        self.assertIn("--check-receipt", check)
+        self.assertNotIn("install", check)
 
     def test_mars_uses_pinned_isolated_runtime_and_a_synthetic_only_round_trip(self):
         path = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
@@ -242,7 +270,8 @@ class MaintenanceProfileTests(unittest.TestCase):
             "contracts": {"verification-contracts", "qualified-dhe"},
             "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence",
                                                   "track20-paignia-evidence", "track20-kairos-evidence",
-                                                  "track20-cohort-evidence", "track20-mars-evidence"},
+                                                  "track20-cohort-evidence", "track20-mars-evidence",
+                                                  "track20-bounds-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence", "track21-atlas-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -1406,7 +1435,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         required = {
             "contracts": {"contracts"},
             "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity",
-                                                  "kairos-parity", "cohort-parity", "mars-parity"},
+                                                  "kairos-parity", "cohort-parity", "mars-parity", "bounds-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver", "synthetic-atlas"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},
