@@ -58,6 +58,7 @@ summary above is retained as historical context.
 - [Source register](./sources.md)
 - [Machine-readable source register](./sources.json)
 - [Public archive inventory and recovery priorities](./verification/archive-inventory-20261226/README.md)
+- [Read-only checks for locked original files and terms](../docs/archive-packet-checks.md)
 - [Stacked PR register](./stacked-prs.md)
 - [Machine-readable architecture plan](./architecture-plan.json)
 - [Design bootstrap receipt — 14 December snapshot](./bootstrap-receipt.json)
