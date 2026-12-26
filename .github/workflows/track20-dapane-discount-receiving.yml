@@ -255,6 +255,7 @@ jobs:
           repository: edithatogo/populate
           ref: 677760ec781889c6d6b6b6cc4a09969dab4b9602
           path: .providers/populate
+          sparse-checkout: crates
           persist-credentials: false
           submodules: false
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
@@ -262,6 +263,7 @@ jobs:
           repository: edithatogo/Syspop
           ref: 1a926b52de175fbb2d93ef0aba8c5693b0475997
           path: .providers/Syspop
+          sparse-checkout: crates
           persist-credentials: false
           submodules: false
       - name: Provision the two extension builds and locked Arrow and schema wheels

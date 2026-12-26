@@ -7,6 +7,10 @@ the [populate Python extension](https://github.com/edithatogo/populate/tree/6777
 and [Syspop Python extension](https://github.com/edithatogo/Syspop/tree/1a926b52de175fbb2d93ef0aba8c5693b0475997).
 Both source revisions are ancestors of their repositories' main branches
 checked on 26 December 2026 UTC. Preserve the historical reference pins.
+The hosted checkouts select the Rust crates and root metadata only.
+This comparison tests the native JSON calls and the consumer's own
+in-memory IPC and manifest. Neither sibling's general on-disk schema is
+qualified by this comparison.
 
 ## Scope
 
@@ -35,7 +39,10 @@ checked on 26 December 2026 UTC. Preserve the historical reference pins.
    are invented, unconstrained choices within each type. No distance,
    travel, household composition or capacity calibration is implied.
 5. Repeat with the provider's protected flag. Require both fits and the
-   population to retain the hold. Stop there because this diary format
+   population to retain the hold. Verify that the local reference and
+   the native diary calls both remain unused. The first implementation
+   built reference slots despite the hold. The corrected run stops
+   before either schedule because this diary format
    carries no hold. No real protected input, diary export, graph index,
    approval, dynamic hand-off to Kairos or mirror retirement follows.
 

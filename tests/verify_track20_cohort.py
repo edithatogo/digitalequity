@@ -16,6 +16,7 @@ import platform
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve()
 ROOT = HERE.parents[1]
@@ -195,7 +196,6 @@ def exchange(pop, simulator, protected):
         ("X0", "child"): 12, ("X1", "adult"): 28, ("X2", "child"): 18, ("X3", "adult"): 42},
         "age cells")
     details = {f["facility_id"]: f["kind"] for f in facilities}
-    expected_slots = []
     for i, a in enumerate(agents):
         child = a["age_group"] == "child"
         place = a["school_id"] if child else a["workplace_id"]
@@ -204,13 +204,10 @@ def exchange(pop, simulator, protected):
               and a["address_id"] == a["household_id"].replace("hh:", "addr:")
               and details[place] == role and details[a["shared_space_id"]] == "shared_space"
               and a["workplace_id" if child else "school_id"] is None, "agent layer mismatch")
-        visits = [("home", a["household_id"]), (role, place), ("shared_space", a["shared_space_id"])]
-        for step in range(3):
-            kind, location = visits[(i+step) % 3]
-            expected_slots.append(dict(agent_id=i, step=step, location_kind=kind, location_id=location))
     if meta["public_promotion_hold"]:
         # The diary has no governance flag. Stop before producing any such derivative.
         return {"manifest": key, "held": True, "population": stamp(population)}
+    expected_slots = reference_diary(agents)
     diary = json.loads(simulator.build_activity_diary_json(encode(agents), meta["output_sha256"], SEED, 60, 3.0))
     info = diary["manifest"]
     check(info.items() >= TAGS.items() and info["upstream_population_sha256"] == meta["output_sha256"]
@@ -220,9 +217,27 @@ def exchange(pop, simulator, protected):
     return {"manifest": key, "held": False, "population": stamp(population), "diary": stamp(diary)}
 
 
+def reference_diary(agents):
+    slots = []
+    for i, agent in enumerate(agents):
+        destination = (("school", agent["school_id"]) if agent["age_group"] == "child"
+                       else ("work", agent["workplace_id"]))
+        visits = [("home", agent["household_id"]), destination, ("shared_space", agent["shared_space_id"])]
+        for step in range(3):
+            kind, location = visits[(i + step) % 3]
+            slots.append(dict(agent_id=i, step=step, location_kind=kind, location_id=location))
+    return slots
+
+
 def replay(pop, simulator):
-    return dict(fitting=household_checks(pop), open_case=exchange(pop, simulator, False),
-                protected=exchange(pop, simulator, True))
+    open_case = exchange(pop, simulator, False)
+    # Exercise the real protected fit and population. Both scheduling paths must remain idle.
+    with (patch.object(sys.modules[__name__], "reference_diary", wraps=reference_diary) as local,
+          patch.object(simulator, "build_activity_diary_json", wraps=simulator.build_activity_diary_json) as native):
+        held = exchange(pop, simulator, True)
+        local.assert_not_called()
+        native.assert_not_called()
+    return dict(fitting=household_checks(pop), open_case=open_case, protected=held)
 
 
 def receipt():

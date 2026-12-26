@@ -110,6 +110,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                 opts = step["with"]
                 self.assertEqual(opts["persist-credentials"], "false")
                 if "repository" in opts:
+                    self.assertEqual(opts["sparse-checkout"], "crates")
                     pins[opts["repository"]] = opts["ref"]
         self.assertEqual(pins, sources)
         paths = spec["on"]["pull_request"]["paths"]
