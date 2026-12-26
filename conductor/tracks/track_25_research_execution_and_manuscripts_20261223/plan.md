@@ -43,6 +43,11 @@ This cannot identify M1 missingness intersections, M2 contrasts or the
 M3 paired sensitivity. Keep them unavailable until the required inputs
 are verified. Do not infer new results from historical reference counts.
 
+- [~] Exercise M1, M2 and paired M3 on synthetic, preselected observations.
+  Require parser agreement, native keys and the Track 10 overlap check.
+  Test both full frame sizes, null flags and precision at zero. No health
+  reader, real replay or release is enabled by this software check.
+
 Full replay requires the exact admitted HPF76 and PHC19 archives and
 terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and
