@@ -28,7 +28,12 @@ remain numerical approximations. Their decimal values enter the same
 arithmetic. The output uses floating-point numbers without six-place
 rounding. A positive lower limit, including the curvature floor, is moved
 to the next representable value if the nearest decimal readback falls
-below the exact boundary. This makes it usable on replay.
+below the exact boundary. This preserves the threshold on replay
+when all accompanying intervals can be represented. A positive
+threshold can be too small to display two distinct endpoints of
+the companion interval. In that case the threshold remains the
+boundary, but replay at that grid value fails. Evaluate a larger
+restriction separately and label it with the value actually used.
 
 For noisy relative magnitudes, the critical value at zero can
 differ from the one used for every positive restriction. In this case

@@ -53,7 +53,7 @@
     "tests/test_temporal_graph.py": "96e80aac378b8a96c35d833fd35859252f5a4891b17925a60b638a632ab79bbc",
     "tests/test_track16_batch.py": "28dc0ebfc21ca7901dd47d102e97c1522e92525f3ed31c8925d40c1d4ca48091",
     "tests/test_track16_broadband_uomo_barriers.py": "cfeb9a6a8a09bdb12e7caf6365c83a0b4b442653d111fb1f113a753c6c3070a4",
-    "tests/test_track17_quasi_experimental.py": "312738b928655504dd2210500961120beafb6edf2487c47f8dba42c551056fb4",
+    "tests/test_track17_quasi_experimental.py": "c31b04c0737c1af35204381c778b56b4dd443049d4f27d6bcf627784f766c415",
     "tests/test_track18_australian_atlas.py": "49f9e984397c48e534b97a0b253a2a79001e83dac37cbd1fceb305c333cf2521",
     "tests/test_workflow_contracts.py": "a0a07299da12ee4818aa506aff93177c1c8a90f9fe94f233a3ea09ad640e9a9b",
     "tests/verify_track20_bounds.py": "58ffc84b84e70d3e69b8e2d9c06ce25f1cbffb2c30571f70b94030b13240d2dc",

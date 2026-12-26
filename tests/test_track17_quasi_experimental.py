@@ -362,6 +362,20 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
                     replay = qef.compute_honest_did_bounds(**args, m_grid=[threshold])
                     self.assertIs(replay["grid"][0]["excludes_zero_" + flag], False)
 
+    def test_robust_threshold_also_needs_reportable_companion_endpoints(self):
+        # The exact positive threshold is below the value at which two
+        # distinct plug-in endpoints can be printed around this centre.
+        args = dict(pre_estimates=[-.5, .125], post_estimate=.16448536269514716,
+                    se_post=.1, se_pre=0., alpha=.1, method="relative_magnitudes")
+        result = qef.compute_honest_did_bounds(**args, m_grid=[0., 1e-14])
+        self.assertEqual([r["excludes_zero_ci"] for r in result["grid"]], [True, False])
+        self.assertFalse(result["breakdown_m_robust_ci_open_at_zero"])
+        threshold = result["breakdown_m_robust_ci"]
+        self.assertGreater(threshold, 0.)
+        self.assertLess(threshold, 1e-14)
+        with self.assertRaisesRegex(ValueError, "reporting precision"):
+            qef.compute_honest_did_bounds(**args, m_grid=[threshold])
+
     def test_confidence_boundary_cancellation_and_open_zero(self):
         # The post-only critical value applies at M=0. At M>0 the simultaneous
         # bound is wider, so the infimum admitting zero need not be attained.
