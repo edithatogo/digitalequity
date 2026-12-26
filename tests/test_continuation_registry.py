@@ -1268,6 +1268,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_study01_support.py", "tools/study01_support.py",
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
+            "tests/interop/record_parity.sh",
             "tools/study01_health.py",
             ".github/workflows/study01-support-replay.yml",
         })
