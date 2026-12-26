@@ -1044,9 +1044,14 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("tests/test_temporal_graph.py", projection["run"])
         self.assertIn("--offline --dhe target/debug/dhe", projection["run"])
         self.assertIn("track21-silver-evidence/graph-synthetic.json", projection["run"])
+        self.assertIn("tests/verify_track26_lookup.py --offline --dhe target/debug/dhe", projection["run"])
+        self.assertIn("track21-silver-evidence/lookup-synthetic.json", projection["run"])
         self.assertNotIn("if", projection)
         for path in ("tools/temporal_graph.py", "fixtures/temporal-graph/**",
                      "tools/temporal_routes.py", "tools/temporal_routes.sql",
+                     "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
+                     "conductor/tracks/track_26_graph_projection_and_optional_retrieval_20261223/retrieval/**",
+                     "conductor/verification/track-26-20261226/pr2-route-decision.json",
                      "conductor/verification/track-26-20261226/pr1-projection-decision.json",
                      "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
                      "tools/qualify_native_suite.py", "tools/verify.py",

@@ -436,6 +436,10 @@
       "sha256": "85940f7a97499a4661a9671e20349dc4be9f850deeac3a0c81381401a080f7b2"
     },
     {
+      "path": "tools/temporal_lookup.py",
+      "sha256": "22b37e2df49d75046f15ab1c5cce83315e4903caf95f63dc121c41bba1cd58ef"
+    },
+    {
       "path": "tools/temporal_routes.py",
       "sha256": "7644d35b75c1c38e0029b41de95f85d8bbf1f53baf53e6e8f5c58f8ad9458c82"
     },

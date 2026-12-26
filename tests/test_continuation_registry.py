@@ -1343,6 +1343,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tools/australian-atlas/atlas.js",
             "tools/australian-atlas/query-worker.mjs",
             "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
+            "tools/temporal_lookup.py", "tests/verify_track26_lookup.py",
             "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
         })
