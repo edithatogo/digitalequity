@@ -1435,6 +1435,8 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/protocols/track21-census/batch.json",
             "tests/qualify_public_pr3_5.py",
             "tools/verify_adii_dashboard.py",
+            "tools/verify_adii_references.py",
+            "conductor/verification/track22-source-rechecks-20261226/preflights.json",
             "tools/adii_lga.py",
             "tests/test_adii_lga.py",
             "conductor/protocols/track07-adii-2024-lock.json",

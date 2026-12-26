@@ -473,7 +473,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
                                              "accc-site-years", "qld-ed-quarters", "dea-jasper", "sa-mbs-months",
-                                             "adii-fnq"])
+                                             "adii-fnq", "adii-references"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -509,7 +509,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         step, = [s for s in steps if driver in s.get("run", "")]
         self.assertEqual(step["if"], "github.event_name == 'workflow_dispatch' && (" +
                          " || ".join("inputs.source == '" + key + "'" for key in choice["options"][3:]
-                                     if key not in ("ookla-2025q1", "adii-fnq")) + ")")
+                                     if key not in ("ookla-2025q1", "adii-fnq", "adii-references")) + ")")
         self.assertIn("conductor/verification/track-00-source-availability.json",
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-08-20261219/carrier-editions/sources.json",
@@ -540,6 +540,13 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(regional["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-fnq'")
         self.assertEqual(regional["run"], "python -I -B tools/verify_adii_dashboard.py")
         self.assertNotIn("env", regional)
+        references = "tools/verify_adii_references.py"
+        for watched in (references, "conductor/verification/track22-source-rechecks-20261226/preflights.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
+        page, = [s for s in steps if references in s.get("run", "")]
+        self.assertEqual(page["if"], "github.event_name == 'workflow_dispatch' && inputs.source == 'adii-references'")
+        self.assertEqual(page["run"], "python -I -B tools/verify_adii_references.py")
+        self.assertNotIn("env", page)
         ookla = "tools/verify_ookla_quarter.py"
         for path in (ookla, "conductor/verification/track-01/source-availability.json"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
