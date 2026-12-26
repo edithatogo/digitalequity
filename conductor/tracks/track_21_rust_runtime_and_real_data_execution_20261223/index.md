@@ -1,6 +1,6 @@
 # TRACK-21 — Rust-First Runtime Convergence & Real Public-Data Execution
 
-Status: **new** (planned, public-data-first, Australia-only).
+Status: **in_progress** (public-data-first, Australia-only).
 
 - [Specification](./spec.md)
 - [Plan](./plan.md)

@@ -269,5 +269,23 @@ class BatchTests(unittest.TestCase):
         print("Silver readback: 14 source families, 15 candidate tables; holds preserved")
 
 
+class ReportInterchangeTests(unittest.TestCase):
+    def test_published_score_and_gap_tables_roundtrip(self):
+        from tools.adii_context import contrasts, typed_roundtrip
+        from test_adii_context import example
+        import pyarrow.parquet as pq
+
+        with tempfile.TemporaryDirectory() as temp:
+            rows = example()
+            regional, national = contrasts(rows)
+            for name, table in (("published", rows), ("context", national)):
+                path = Path(temp) / (name + ".parquet")
+                descriptor = typed_roundtrip(table, path)
+                self.assertEqual(descriptor["rows"], 44)
+                self.assertEqual(descriptor["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+                self.assertEqual(pq.read_table(path).to_pylist(), table)
+            self.assertEqual(len(regional), 8)
+
+
 if __name__ == "__main__":
     unittest.main()

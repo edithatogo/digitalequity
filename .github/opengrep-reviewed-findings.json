@@ -20,6 +20,10 @@
       "sha256": "89184c87cf819b252fbabf0d1ee4b440a3502891244618f2620038683ded2f22"
     },
     {
+      "path": "tools/adii_context.py",
+      "sha256": "f95260545df8645da78bfb868ff719434e14e1d46fbf81badf70c5dfe8b81c1b"
+    },
+    {
       "path": "tools/adii_lga.py",
       "sha256": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1"
     },
@@ -257,7 +261,7 @@
     },
     {
       "path": "tools/medallion_python.py",
-      "sha256": "7dcf59ba908ac229346cfca42c3d1daf2f065e6a758bd12ea175f3131bbefa02"
+      "sha256": "0c545a2c469e3a4c94ca1ed721aae3c9c12af89aa8fbb452716226a8dbccc047"
     },
     {
       "path": "tools/medicare_source_extract.py",
@@ -425,7 +429,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "d9ee1d87f484a65f1ce13f364beef5986cfc83833e38cc36ff31b7baf9c93725"
+      "sha256": "11df7d085092655ebfcb395c1dff0f29fc7243e3325f94f8b3cdb357d01220b9"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Versioned offline reference adapters for three existing Python receipt families.
+"""Versioned offline reference adapters for explicitly admitted receipt families.
 
 Only repository-owned verification code runs. Retained producer code and receipt
 commands are data. File/provenance checks do not repeat descriptive calculations
@@ -8,6 +8,8 @@ or confer native-runtime, scientific or publication qualification.
 from __future__ import annotations
 
 import argparse
+import csv
+import io
 import json
 from pathlib import Path
 import stat
@@ -20,7 +22,14 @@ else:
     import source_readiness as readiness
 
 
-ADAPTERS = {"health-descriptive/1", "regional-equity/1.0.0", "source-readiness/1.0.0"}
+ADAPTERS = {"health-descriptive/1", "regional-equity/1.0.0", "source-readiness/1.0.0", "adii-report/1"}
+# The sole ADII report entry projected from the independently reviewed source
+# lock and the two known-answer CSVs produced by the regional-equity runs.
+ADII_LOCK = "6a87adbc4258a2dcd9decf0c30ef91c8b095e22af6c26b451086efcf17a9a800"
+ADII_GOLD = {
+    "fnq": (1405, "83f919a36763582670eae16eb55c2511c38c36e2b15af12b52e179b3919ef1a7"),
+    "national": (7133, "8f2dfa201b72e5ba760c02aaae498214acd6674e16f0e29509b5758ad2c31a6b"),
+}
 HEALTH_OUTPUTS = {
     "observations.csv": "silver", "comparisons.csv": "gold", "changes.csv": "gold",
     "distributions.csv": "gold", "report.md": "gold", "source-inventory.json": None,
@@ -153,6 +162,44 @@ def artifacts(receipt, base, files, mapping, list_form=False):
     return result
 
 
+def report_context(entry, result, base, files, verified):
+    """Check a single immutable report, including exact Silver projection from known Gold."""
+    receipt = result["receipt"]
+    fields(entry, {"id", "adapter", "receipt", "source_lock", "source_root", "producer_files"})
+    fields(receipt, {"adapter", "source_lock_sha256", "sources", "outputs", "pdf_extractor",
+                     "driver_sha256", "extractor_sha256", "source_validator_sha256",
+                     "publication_authorised", "scientific_admission_granted", "fnq_estimate"})
+    require(result["source_lock_sha256"] == receipt["source_lock_sha256"] == ADII_LOCK
+            and receipt["sources"] == verified and receipt["adapter"] == entry["adapter"]
+            and receipt["driver_sha256"] == "f95260545df8645da78bfb868ff719434e14e1d46fbf81badf70c5dfe8b81c1b"
+            and receipt["extractor_sha256"] == "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8"
+            and receipt["source_validator_sha256"] == readiness.sha256(Path(readiness.__file__))
+            and isinstance(receipt["pdf_extractor"], str)
+            and receipt["pdf_extractor"].startswith("pdftotext version ")
+            and receipt["publication_authorised"] is False
+            and receipt["scientific_admission_granted"] is False and receipt["fnq_estimate"] is None,
+            "ADII edition, producer, scope or rights differ")
+    result["producer_files"] = producers(entry, receipt, base, files, {
+        "driver": "driver_sha256", "extractor": "extractor_sha256", "source": "source_validator_sha256"})
+    root = Path(result["receipt_ref"]["path"]).parent
+    layers = {"published.csv": "silver", "qld-aus.csv": "gold", "national.csv": "gold"}
+    result["artifacts"] = artifacts(receipt, root, files, layers)
+    for scope, filename in (("fnq", "qld-aus.csv"), ("national", "national.csv")):
+        row = receipt["outputs"][filename]
+        require((row["bytes"], row["sha256"]) == ADII_GOLD[scope], "historical ADII contrast differs")
+    # Do not accept arbitrary files under a newly supplied output digest.
+    with (root / "national.csv").open(encoding="utf-8", newline="") as stream:
+        header, *rows = csv.reader(stream, strict=True)
+    require(header[-1] == "gap_from_national_points" and len(rows) == 44, "wrong ADII layout")
+    projection = io.StringIO(newline="")
+    csv.writer(projection).writerows(row[:-1] for row in [header, *rows])
+    expected = projection.getvalue().encode("utf-8")
+    require(receipt["outputs"]["published.csv"]["bytes"] == len(expected)
+            and (root / "published.csv").read_bytes() == expected, "ADII Silver projection differs")
+    result.update(layer="gold", scope="published_aggregates", record_type="python_descriptive_supplement",
+                  output_root=str(root))
+
+
 def read_run(entry, base, files):
     fields(entry, {"id", "adapter", "receipt"}, {
         "source_lock", "source_root", "producer_files", "source_ids", "output_root",
@@ -172,6 +219,9 @@ def read_run(entry, base, files):
               "native_dhe_qualification": False, "scientific_admission_granted": False,
               "publication_authorised": False, "producer_files": {}, "artifacts": [], "layer": None,
               "verification": {"scope": "retained_files_provenance_and_source_lock", "numerical_reanalysis": False}}
+    if family == "adii-report/1":
+        report_context(entry, result, base, files, verified)
+        return result, lock
     if family == "source-readiness/1.0.0":
         require(not set(entry) & {"producer_files", "source_ids", "output_root"}, "unsupported readiness fields")
         expected = {"schema_version": "1.0.0", "mode": "offline_preparation_check"}
