@@ -59,7 +59,11 @@ withdraw this extension. Keep prior receipts and both packet editions.
 
 Two manual choices use exact entries from the
 [Track 00 receipt](../conductor/verification/track-00-source-availability.json).
-They supplement the original packets. The workflow compares only the
+They supplement the original packets. Before retrieval the reader
+checks every selection against its own exact group. It rejects mixed
+editions, alternate labels, omissions and duplicate objects. A licence
+from a different packet cannot stand in for the Census terms.
+The workflow compares only the
 three named public objects below. It rejects redirects, requires HTTP 200
 and discards all response bytes. Failed downloads and changed editions
 remain failed. A later attempt has its own receipt.

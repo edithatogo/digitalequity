@@ -71,7 +71,6 @@ def embedded_match(path: Path, terms: tuple[int, str]) -> dict:
     return result
 
 
-
 def select(group: str) -> list[Asset]:
     if group not in GROUPS:
         raise ValueError("unknown intake packet group")
@@ -148,13 +147,16 @@ def observe(row: Asset, scratch: Path) -> dict:
 
 
 def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> int:
-    documents = identity.get("source") == "acma-rrl-docs"
-    pack = identity.get("source") == "abs-gcp-qld"
+    group = identity.get("source")
+    if not isinstance(group, str):
+        raise ValueError("a reviewed group is required")
+    documents = group == "acma-rrl-docs"
+    pack = group == "abs-gcp-qld"
     if documents or pack:
-        if rows != foundation(identity["source"]):
+        if rows != foundation(group):
             raise ValueError("expected the exact Track 00 selection")
-    elif not {"original", "terms"}.issubset({r.kind for r in rows}):
-        raise ValueError("a packet needs source and terms records")
+    elif rows != select(group) or not {"original", "terms"}.issubset({r.kind for r in rows}):
+        raise ValueError("expected the exact intake packet with source and terms")
     results = []
     data = {**identity, "status": "identity_checks_pending", "observations": results,
             "publication_authorised": False, "analytical_admission": False,

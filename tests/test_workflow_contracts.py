@@ -375,8 +375,9 @@ class MaintenanceProfileTests(unittest.TestCase):
                     path.write_bytes(b"X" * len(data) if status == "changed" and len(attempts) == 2 else data)
                     return subprocess.CompletedProcess(args, 0, b"206" if status == "partial" else b"200")
 
-                with self.subTest(status=status), patch.object(reader, "fetch", side_effect=fake_run):
-                    code = reader.check(rows, receipt, {"source": "fixture"}, root)
+                with (self.subTest(status=status), patch.object(reader, "select", return_value=rows),
+                      patch.object(reader, "fetch", side_effect=fake_run)):
+                    code = reader.check(rows, receipt, {"source": "phidu"}, root)
                     result = json.loads(receipt.read_bytes())
                     self.assertEqual(code, 0 if status == "passed" else 1)
                     self.assertEqual(len(result["observations"]), 3)
@@ -499,6 +500,27 @@ class MaintenanceProfileTests(unittest.TestCase):
                             reader.check(wrong, receipt, {"source": "acma-rrl-docs"}, root)
                     with self.assertRaises(ValueError):
                         reader.check(rows, receipt, {"source": "abs-geography"}, root)
+
+    def test_receipt_rejects_mixed_or_aliased_selections_before_observing_objects(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        mixed = reader.foundation("abs-gcp-qld") + reader.foundation("acma-rrl-docs")
+        documents = reader.select("phidu")
+        mutations = [(alias, mixed) for alias in (*reader.GROUPS, "unknown", None)]
+        mutations.extend([("abs-geography", documents), ("phidu", documents[::-1]),
+                          ("phidu", documents + [documents[0]]),
+                          ("phidu", documents[:-1]), ("unknown", documents)])
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            receipt = root / "result.json"
+            with patch.object(reader, "observe", side_effect=lambda row, scratch: {
+                    "kind": row.kind, "exact": True, "embedded_terms": {"exact": False}}) as observe:
+                for source, rows in mutations:
+                    with self.subTest(source=source, count=len(rows)), self.assertRaises(ValueError):
+                        reader.check(rows, receipt, {"source": source}, root)
+                observe.assert_not_called()
+                self.assertFalse(receipt.exists())
 
     def test_manual_packet_check_cannot_start_from_an_ordinary_checkout(self):
         from tools import verify_archive_packet as reader
