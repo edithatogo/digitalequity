@@ -41,7 +41,9 @@ import hashlib
 import json
 import math
 import random
+import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
@@ -50,6 +52,7 @@ SLICE_ID = "TRACK-19-PR-1"
 COUNTRY_CODE = "AU"
 INNOVATE_PINNED_REVISION = "963a06e89cea9347a4623d1fc70dd31ddb6d2872"
 INNOVATE_CONTRACT_VERSION = "0.7.0a1"
+Evaluator = Callable[[dict[str, Any]], dict[str, Any]]
 DEFAULT_SEED = 20261222
 
 # Policy timeline anchored to t = 0.0 at 2020-01-01 (years).
@@ -187,6 +190,65 @@ def _strict_json_loads(raw: bytes) -> Any:
         raise ValueError(f"invalid UTF-8/JSON input: {exc}") from exc
 
 
+def innovate_provider(root: Path) -> Evaluator:
+    """Use an explicitly provisioned trusted checkout, never the consumer's Python."""
+    root = root.resolve(strict=True)
+    python = root / ".venv/bin/python"
+    bridge = Path(__file__).with_name("innovate_provider.py").resolve(strict=True)
+    require((root / ".git").exists() and python.is_file(), "missing Innovate environment")
+
+    def run(*argv: str, data: bytes | None = None) -> bytes:
+        try:
+            return subprocess.run(argv, input=data, cwd=root, capture_output=True,
+                                  timeout=90, check=True).stdout
+        except subprocess.SubprocessError as exc:
+            raise RuntimeError("pinned Innovate invocation failed") from exc
+
+    require(run("git", "rev-parse", "HEAD").decode().strip() == INNOVATE_PINNED_REVISION
+            and not run("git", "status", "--porcelain", "--untracked-files=no"),
+            "Innovate must be at the clean reviewed revision")
+
+    def evaluate(request: dict[str, Any]) -> dict[str, Any]:
+        raw = run(str(python), "-I", "-B", str(bridge),
+                  data=json.dumps(request, allow_nan=False).encode())
+        return _strict_json_loads(raw)
+
+    return evaluate
+
+
+def _predict_native(evaluate: Evaluator, model: str, times: list[float],
+                    parameters: dict[str, float], options: dict[str, Any],
+                    width: int) -> tuple[list[list[float]], list[list[float]]]:
+    request = {"operation": "predict", "model": model, "time": times,
+               "parameters": parameters, "model_options": options}
+    result = evaluate(json.loads(json.dumps(request, allow_nan=False)))
+    require(isinstance(result, dict) and set(result) == {"time", "rows", "rates"}
+            and _validate_time_grid(result["time"]) == times, "changed native prediction support")
+
+    def matrix(name: str) -> list[list[float]]:
+        data = result[name]
+        require(isinstance(data, list) and len(data) == len(times)
+                and all(isinstance(row, list) and len(row) == width for row in data),
+                f"invalid native {name} dimensions")
+        return [[_finite_float(value, name) for value in row] for row in data]
+
+    rows, rates = matrix("rows"), matrix("rates")
+    require(all(x >= 0 for row in rows for x in row), "negative native level")
+    if model == "norton_bass":
+        for j, launch in enumerate(options["launch_times"]):
+            require(all(r[j] == 0 for t, r in zip(times, rows, strict=True) if t <= launch),
+                    "nonzero native generation at or before launch")
+            # A right derivative can be nonzero at launch. Substitution can
+            # produce a negative rate later in a generation's lifetime.
+            require(all(r[j] == 0 for t, r in zip(times, rates, strict=True) if t < launch),
+                    "nonzero pre-launch rate in native prediction")
+    elif times[0] == options["initial_time"]:
+        require(all(math.isclose(got, expected, rel_tol=1e-12, abs_tol=1e-14)
+                    for got, expected in zip(rows[0], options["initial_values"], strict=True)),
+                "native prediction changed the initial state")
+    return rows, rates
+
+
 def _no_symlink_destination(path: Path) -> Path:
     for component in (path, *path.parents):
         if component.is_symlink():
@@ -240,6 +302,7 @@ def predict_norton_bass(
     n_generations: int,
     launch_times: list[float],
     variant: str = "successive_generations",
+    innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
     """Exact mirror of ``innovate`` ``norton_bass`` (``successive_generations``)."""
     times = _validate_time_grid(time)
@@ -282,32 +345,38 @@ def predict_norton_bass(
         require(m_i > 0.0, f"m{i} must be positive")
         triples.append((p_i, q_i, m_i))
 
-    rows: list[list[float]] = []
-    rates: list[list[float]] = []
-    for t in times:
-        quantities: list[tuple[float, float, float]] = []
-        for (p_i, q_i, m_i), launch in zip(triples, launches, strict=True):
-            frac, frac_rate = _bass_fraction(t - launch, p_i, q_i)
-            quantities.append((frac, frac_rate, m_i))
+    if innovate_evaluator is not None:
+        rows, rates = _predict_native(
+            innovate_evaluator, "norton_bass", times, parameters,
+            {"n_generations": n_generations, "variant": variant, "launch_times": launches}, n_generations,
+        )
+    else:
+        rows: list[list[float]] = []
+        rates: list[list[float]] = []
+        for t in times:
+            quantities: list[tuple[float, float, float]] = []
+            for (p_i, q_i, m_i), launch in zip(triples, launches, strict=True):
+                frac, frac_rate = _bass_fraction(t - launch, p_i, q_i)
+                quantities.append((frac, frac_rate, m_i))
 
-        levels: list[float] = []
-        derivs: list[float] = []
-        inherited = 0.0
-        inherited_rate = 0.0
-        for g, (frac, frac_rate, m_i) in enumerate(quantities):
-            level = frac * (m_i + inherited)
-            rate = frac_rate * (m_i + inherited) + frac * inherited_rate
-            next_frac, next_rate = (
-                (quantities[g + 1][0], quantities[g + 1][1])
-                if g + 1 < n_generations
-                else (0.0, 0.0)
-            )
-            levels.append(level * (1.0 - next_frac))
-            derivs.append(rate * (1.0 - next_frac) - level * next_rate)
-            inherited = level
-            inherited_rate = rate
-        rows.append(levels)
-        rates.append(derivs)
+            levels: list[float] = []
+            derivs: list[float] = []
+            inherited = 0.0
+            inherited_rate = 0.0
+            for g, (frac, frac_rate, m_i) in enumerate(quantities):
+                level = frac * (m_i + inherited)
+                rate = frac_rate * (m_i + inherited) + frac * inherited_rate
+                next_frac, next_rate = (
+                    (quantities[g + 1][0], quantities[g + 1][1])
+                    if g + 1 < n_generations
+                    else (0.0, 0.0)
+                )
+                levels.append(level * (1.0 - next_frac))
+                derivs.append(rate * (1.0 - next_frac) - level * next_rate)
+                inherited = level
+                inherited_rate = rate
+            rows.append(levels)
+            rates.append(derivs)
 
     return {
         "model_key": "norton_bass",
@@ -372,11 +441,12 @@ def predict_complementary_goods(
     *,
     initial_values: list[float],
     initial_time: float = 0.0,
+    innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
     """Exact mirror of ``innovate`` ``complementary_goods`` ODE."""
     times = _validate_time_grid(time)
     origin = _finite_float(initial_time, "initial_time")
-    require(origin >= 0.0, "initial_time must be nonnegative")
+    require(0.0 <= origin <= times[0], "initial_time must be nonnegative and precede the time grid")
     require(
         isinstance(initial_values, list) and len(initial_values) == 2,
         "initial_values must have length 2 for complementary_goods",
@@ -406,8 +476,14 @@ def predict_complementary_goods(
             k2 * y[1] * (1.0 - y[1]) + c2 * y[0] * y[1],
         ]
 
-    rows = _rk4_integrate(times, origin, init, rhs)
-    rates = [rhs(t, row) for t, row in zip(times, rows, strict=True)]
+    if innovate_evaluator is not None:
+        rows, rates = _predict_native(
+            innovate_evaluator, "complementary_goods", times, parameters,
+            {"initial_time": origin, "initial_values": init}, 2,
+        )
+    else:
+        rows = _rk4_integrate(times, origin, init, rhs)
+        rates = [rhs(t, row) for t, row in zip(times, rows, strict=True)]
     return {
         "model_key": "complementary_goods",
         "model_name": "ComplementaryGoodsModel",
@@ -430,11 +506,12 @@ def predict_multi_product(
     n_products: int,
     initial_values: list[float],
     initial_time: float = 0.0,
+    innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
     """Exact mirror of ``innovate`` ``multi_product`` competitive diffusion ODE."""
     times = _validate_time_grid(time)
     origin = _finite_float(initial_time, "initial_time")
-    require(origin >= 0.0, "initial_time must be nonnegative")
+    require(0.0 <= origin <= times[0], "initial_time must be nonnegative and precede the time grid")
     require(
         isinstance(n_products, int) and 2 <= n_products <= 16,
         "n_products must be an integer in 2..=16",
@@ -493,8 +570,14 @@ def predict_multi_product(
             )
         return derivs
 
-    rows = _rk4_integrate(times, origin, init, rhs)
-    rates = [rhs(t, row) for t, row in zip(times, rows, strict=True)]
+    if innovate_evaluator is not None:
+        rows, rates = _predict_native(
+            innovate_evaluator, "multi_product", times, parameters,
+            {"n_products": n_products, "initial_time": origin, "initial_values": init}, n_products,
+        )
+    else:
+        rows = _rk4_integrate(times, origin, init, rhs)
+        rates = [rhs(t, row) for t, row in zip(times, rows, strict=True)]
     return {
         "model_key": "multi_product",
         "model_name": "MultiProductDiffusionModel",
@@ -520,6 +603,7 @@ def calibrate_split_conformal(
     confidence: float = 0.8,
     assumptions: list[str] | None = None,
     block_ids: list[str] | None = None,
+    innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
     """Exact mirror of ``innovate`` ``calibrate_prediction_intervals`` (``split_conformal``).
 
@@ -578,9 +662,46 @@ def calibrate_split_conformal(
         rank <= len(cal_scores),
         "too few calibration rows for a finite interval at this confidence",
     )
-    width = cal_scores[rank - 1]
-    lower = [p - width for p in pred]
-    upper = [p + width for p in pred]
+    block_metadata = {}
+    if innovate_evaluator is None:
+        width = cal_scores[rank - 1]
+        lower = [p - width for p in pred]
+        upper = [p + width for p in pred]
+    else:
+        require(times[cal_indices[-1]] < times[eval_indices[0]], "overlapping temporal holdout")
+        block_metadata = {"temporal_block_holdout": True,
+                          "calibration_end_time": times[cal_indices[-1]],
+                          "holdout_start_time": times[eval_indices[0]]}
+        payload = {"method": "split_conformal", "confidence": conf, "time": times,
+                   "observed": obs, "predicted": pred, "holdout": mask,
+                   "assumptions": list(assumptions or []), "temporal_block_holdout": True}
+        answer = innovate_evaluator({"operation": "calibrate_prediction_intervals",
+                                     "payload": json.loads(json.dumps(payload, allow_nan=False))})
+        require(isinstance(answer, dict) and answer.get("workflow") == "uncertainty_calibration"
+                and answer.get("backend") == "cpu" and _validate_time_grid(answer.get("time")) == times
+                and isinstance(answer.get("mean"), list)
+                and [_finite_float(x, "native mean") for x in answer["mean"]] == pred,
+                "invalid native calibration support")
+        metadata = answer.get("metadata")
+        require(isinstance(metadata, dict) and metadata.get("method") == "split_conformal"
+                and metadata.get("confidence") == conf
+                and metadata.get("assumptions") == payload["assumptions"]
+                and metadata.get("temporal_block_holdout") is True
+                and all(_finite_float(metadata.get(key), key) == block_metadata[key]
+                        for key in ("calibration_end_time", "holdout_start_time")),
+                "native calibration changed the holdout boundary")
+        width = _finite_float(metadata.get("interval_half_width"), "native half-width")
+        require(width == cal_scores[rank - 1],
+                "native half-width differs from calibration-only residual rank")
+        lower, upper = answer.get("lower"), answer.get("upper")
+        require(all(isinstance(values, list) and len(values) == n for values in (lower, upper)),
+                "invalid native interval support")
+        # Both endpoints are single binary64 operations. Even one ULP can
+        # change inclusion at a closed endpoint, including a singleton.
+        for lo, p, hi in zip(lower, pred, upper, strict=True):
+            require(_finite_float(lo, "lower") == p - width
+                    and _finite_float(hi, "upper") == p + width and lo <= p <= hi,
+                    "invalid native interval")
     covered = [lo <= a <= hi for lo, a, hi in zip(lower, obs, upper, strict=True)]
     coverage = sum(covered) / n
     holdout_coverage = sum(covered[i] for i in eval_indices) / len(eval_indices)
@@ -608,6 +729,7 @@ def calibrate_split_conformal(
             "calibration_rows": len(cal_indices),
             "evaluation_rows": len(eval_indices),
             "conformal_rank": rank,
+            **block_metadata,
         },
         "diagnostics": {
             "coverage": coverage,
@@ -739,7 +861,7 @@ def _clamp01(value: float) -> float:
 
 
 def _run_launch_gated_multi_product(
-    time_grid: list[float], mp_cfg: dict[str, Any]
+    time_grid: list[float], mp_cfg: dict[str, Any], *, innovate_evaluator: Evaluator | None = None
 ) -> dict[str, Any]:
     """Run ``multi_product`` with D2D adoption and competition gated on launch date."""
     n_products = mp_cfg["n_products"]
@@ -771,6 +893,7 @@ def _run_launch_gated_multi_product(
             n_products=3,
             initial_values=init,
             initial_time=initial_time,
+            innovate_evaluator=innovate_evaluator,
         )
         phase_req = {
             "phase": "post_uomo_launch",
@@ -805,6 +928,7 @@ def _run_launch_gated_multi_product(
         n_products=2,
         initial_values=init[:2],
         initial_time=initial_time,
+        innovate_evaluator=innovate_evaluator,
     )
     phase_1_req = {
         "phase": "pre_uomo_launch",
@@ -834,6 +958,7 @@ def _run_launch_gated_multi_product(
             n_products=3,
             initial_values=post_init,
             initial_time=d2d_launch_time,
+            innovate_evaluator=innovate_evaluator,
         )
         phases.append(
             {
@@ -874,6 +999,7 @@ def run_uomo_paradox_scenario(
     *,
     seed: int = DEFAULT_SEED,
     confidence: float = 0.8,
+    innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
     """Run one deterministic UOMO Paradox scenario with split-conformal intervals."""
     require(isinstance(config, dict), "scenario config must be a dict")
@@ -888,13 +1014,14 @@ def run_uomo_paradox_scenario(
         n_generations=nb_cfg["n_generations"],
         launch_times=nb_cfg["launch_times"],
         variant=nb_cfg.get("variant", "successive_generations"),
+        innovate_evaluator=innovate_evaluator,
     )
     require(
         nb["n_generations"] == 4, "UOMO scenario requires 4 connectivity generations"
     )
 
     mp_cfg = config["multi_product"]
-    mp = _run_launch_gated_multi_product(time_grid, mp_cfg)
+    mp = _run_launch_gated_multi_product(time_grid, mp_cfg, innovate_evaluator=innovate_evaluator)
 
     cg_cfg = config["complementary_goods"]
     cg = predict_complementary_goods(
@@ -902,6 +1029,7 @@ def run_uomo_paradox_scenario(
         cg_cfg["parameters"],
         initial_values=cg_cfg["initial_values"],
         initial_time=cg_cfg.get("initial_time", 0.0),
+        innovate_evaluator=innovate_evaluator,
     )
 
     outdoor_lift_w = _finite_float(
@@ -975,6 +1103,7 @@ def run_uomo_paradox_scenario(
             "TRACK-13 disjoint temporal/block holdout (pre-Dec 2027 calibration vs post-Dec 2027 evaluation)",
         ],
         block_ids=block_ids,
+        innovate_evaluator=innovate_evaluator,
     )
 
     trajectory_rows: list[dict[str, Any]] = []
@@ -1028,6 +1157,9 @@ def run_uomo_paradox_scenario(
     end_row = trajectory_rows[end_idx]
 
     return {
+        **({"innovate_execution": {"mode": "explicit_innovate_evaluator",
+                                    "formal_empirical_calibration": False}}
+           if innovate_evaluator is not None else {}),
         "scenario_id": scenario_id,
         "label": str(config.get("label") or scenario_id),
         "seed": seed,
@@ -1105,6 +1237,7 @@ def run_uomo_paradox_scenario(
                     "confidence": confidence,
                     "method": "split_conformal",
                     "assumptions": conformal["metadata"]["assumptions"],
+                    **({"temporal_block_holdout": True} if innovate_evaluator is not None else {}),
                 },
             },
         },
@@ -1161,6 +1294,7 @@ def run_uomo_paradox_pipeline(
     epistemic_class: str = "modelled_scenario",
     strata: list[dict[str, Any]] | None = None,
     care_governance_receipt: dict[str, Any] | None = None,
+    innovate_evaluator: Evaluator | None = None,
 ) -> dict[str, Any]:
     """Execute all three canonical Australian UOMO Paradox scenarios deterministically."""
     require(
@@ -1183,7 +1317,8 @@ def run_uomo_paradox_pipeline(
     scenarios: dict[str, dict[str, Any]] = {}
     all_rows: list[dict[str, Any]] = []
     for key in sorted(configs):
-        res = run_uomo_paradox_scenario(configs[key], seed=seed, confidence=confidence)
+        res = run_uomo_paradox_scenario(configs[key], seed=seed, confidence=confidence,
+                                        innovate_evaluator=innovate_evaluator)
         scenarios[key] = res
         all_rows.extend(res["trajectory_rows"])
 
@@ -1277,6 +1412,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--offline", action="store_true", required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--innovate-requests", type=Path, default=None)
+    parser.add_argument("--innovate-root", type=Path, help="Use a trusted pinned checkout with its own locked environment")
     parser.add_argument("--arrow-ipc", type=Path, default=None)
     parser.add_argument("--seed", type=int, default=DEFAULT_SEED)
     parser.add_argument("--confidence", type=float, default=0.8)
@@ -1302,7 +1438,10 @@ def main(argv: list[str] | None = None) -> int:
             "output paths must be distinct resolved destinations",
         )
 
-        bundle = run_uomo_paradox_pipeline(seed=args.seed, confidence=args.confidence)
+        bundle = run_uomo_paradox_pipeline(
+            seed=args.seed, confidence=args.confidence,
+            innovate_evaluator=innovate_provider(args.innovate_root) if args.innovate_root else None,
+        )
         out_bytes = (
             json.dumps(bundle, indent=2, sort_keys=True, allow_nan=False) + "\n"
         ).encode("utf-8")
