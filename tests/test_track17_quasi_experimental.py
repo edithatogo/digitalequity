@@ -108,6 +108,37 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
             with self.subTest(path=path, value=value), self.assertRaises(ValueError):
                 t.check_fit_reports(other, other, 0.)
 
+        # Compare the adjacent representable values bracketing each
+        # exact decimal threshold, not a rounded product of floats.
+        import math
+        from fractions import Fraction
+
+        underflow = {**model, "metrics": {"rss": math.ulp(0.), "mse": 0., "gcv": 0.}}
+        with self.assertRaises(ValueError):
+            t.check_fit_reports(underflow, underflow, 0.)
+
+        for key in ("rss", "mse", "gcv"):
+            bound = Fraction(65 if key == "rss" else 1, 10**18)
+            low = float(bound)
+            if low > bound:
+                low = math.nextafter(low, 0.)
+            high = math.nextafter(low, math.inf)
+            self.assertTrue(low < bound < high)
+            metrics = dict(rss=65e-18, mse=math.nextafter(1e-18, 0.), gcv=0.)
+            low_report = {**model, "metrics": {**metrics, key: low}}
+            high_report = {**model, "metrics": {**metrics, key: high}}
+            t.check_fit_reports(low_report, low_report, 0.)
+            with self.subTest(above=key), self.assertRaises(ValueError):
+                t.check_fit_reports(high_report, high_report, 0.)
+
+        outside = 4. + 1e-9
+        inside = math.nextafter(outside, 4.)
+        good = {**model, "coefficients": [inside, 2. - 1e-11, 3. - 1e-11]}
+        bad = {**model, "coefficients": [outside, 2. - 1e-11, 3. - 1e-11]}
+        for left, right in ((bad, good), (good, bad)):
+            with self.assertRaises(ValueError):
+                t.check_fit_reports(left, right, 0.)
+
     def test_training_request_requires_the_reviewed_table_even_if_relabelled(self):
         from tests import verify_track20_mars as t
 

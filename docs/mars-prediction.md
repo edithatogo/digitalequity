@@ -108,10 +108,13 @@ the manifest around altered outcomes must fail before fitting.
    equals this sum times 65 divided by 64 squared. Both hinges must agree
    with those scores to relative tolerance `1e-12`. Require nonnegative
    finite errors. Check final MSE against RSS divided by 65 at `1e-14`
-   relative tolerance. Require final RSS at most `65e-18` and GCV at
-   most `1e-18` for the noiseless examples. The final GCV comes from
+   relative tolerance. Require final RSS at most `65e-18`. Both MSE and GCV
+   must be at most `1e-18` for the noiseless examples. Compare binary
+   scores to the exact decimal bounds using fractions. This also
+   avoids rounding the smallest nonzero RSS to zero on division. The final GCV comes from
    model selection and can differ from the refit MSE.
-5. Verify the intercept, both directions, weights and exact knot. Compare
+5. Verify the intercept, both directions, weights and exact knot
+   before and after export. Compare
    predictions from both estimators and the consumer's re-import against
    the two exact lines with the same absolute tolerance of `1e-9`.
    Report errors separately for the 325 training and 320 withheld

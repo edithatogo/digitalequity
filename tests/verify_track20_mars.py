@@ -142,7 +142,7 @@ def local_curve(rows, key):
     return spec
 
 
-def check_curve(spec, knot, predictions):
+def curve_structure(spec, knot):
     require(spec["model_type"] == "Earth" and spec["spec_version"] == "1.0" and spec["module_version"] is None
             and spec["categorical_imputer"] is None and encode(spec["feature_schema"]) ==
             encode({"n_features": 1, "feature_names": ["x0"]}), "expected one numeric feature")
@@ -157,6 +157,10 @@ def check_curve(spec, knot, predictions):
                 and term["parent1"] in (None, constant) and term["parent2"] is None, "unexpected fitted hinge")
         compare([weight], [3. if right else 2.])
     require(terms[1]["is_right_hinge"] != terms[2]["is_right_hinge"], "missing hinge direction")
+
+
+def check_curve(spec, knot, predictions):
+    curve_structure(spec, knot)
     # Independent exact values for the two lines, including the 64 unlabelled points.
     offsets = [Fraction(i, 32) - number(knot) for i in range(-64, 65)]
     expected = [float(4 + d * (3 if d > 0 else -2)) for d in offsets]
@@ -204,14 +208,19 @@ def check_fit_reports(before, saved, knot):
     def score(value):
         return type(value) is float and math.isfinite(value) and value >= 0
 
+    def close_to(actual, target):
+        return abs(Fraction(actual) - target) <= abs(target) / 10**12
+
     for spec in (before, saved):
         require(type(spec) is dict and set(spec) == {*PREDICTIVE, "module_version"}
                 and encode(spec["params"]) == encode(params), "changed provider configuration")
         metrics = spec["metrics"]
         require(type(metrics) is dict and set(metrics) == {"rss", "mse", "gcv"}
                 and all(score(v) for v in metrics.values())
-                and metrics["rss"] <= n * 1e-18 and metrics["gcv"] <= 1e-18
-                and math.isclose(metrics["mse"], metrics["rss"] / n, rel_tol=1e-14),
+                and Fraction(metrics["rss"]) <= Fraction(n, 10**18)
+                and max(Fraction(metrics["mse"]), Fraction(metrics["gcv"])) <= Fraction(1, 10**18)
+                and abs(Fraction(metrics["mse"]) * n - Fraction(metrics["rss"]))
+                <= Fraction(metrics["rss"]) / 10**14,
                 "invalid fitted errors")
         require(type(spec["coefficients"]) is list and len(spec["coefficients"]) == 3
                 and all(type(v) is float and math.isfinite(v) for v in spec["coefficients"]),
@@ -223,9 +232,10 @@ def check_fit_reports(before, saved, knot):
             require(type(term) is dict and term.keys() == constant.keys()
                     and type(term["knot_val"]) is float and encode(term["parent1"]) == encode(constant)
                     and score(term["rss_score"]) and score(term["gcv_score"])
-                    and math.isclose(term["rss_score"], rss, rel_tol=1e-12)
-                    and math.isclose(term["gcv_score"], gcv, rel_tol=1e-12),
+                    and close_to(term["rss_score"], rss)
+                    and close_to(term["gcv_score"], gcv),
                     "changed parent or invalid split score")
+        curve_structure(spec, knot)
     return export_steps(before, saved)
 
 
