@@ -15,6 +15,7 @@ from tools.check_maintenance_contract import (
 )
 
 BASE = Path(__file__).resolve().parents[1] / "conductor"
+STAGE_B_MAIN = "aa70411cd404962d5f185320fcf8f179cb4834cc"
 RECEIVING_BASELINE = "d550f352435fca5fd7614a823660be37f7aa496b"
 INFRASTRUCTURE_BASELINE = "742bfb5381011ccde018887455d9490dfbdbe786"
 MAINTENANCE_BASELINE = "4017db5d2aaa30b5b49ec595481f04f6e5656480"
@@ -74,7 +75,19 @@ class HistoricalSourceTests(unittest.TestCase):
         self.requirements = self.root / "requirements-description.txt"
         self.original_requirements = b"pyshp==2.3.1\n"
         self.requirements.write_bytes(self.original_requirements)
+        self.reviewed_inputs = (
+            "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
+            "frontier/voiage_decision_analytics.py", ".github/opengrep-reviewed-findings.json",
+        )
+        for name in self.reviewed_inputs:
+            path = self.root / name
+            path.parent.mkdir(exist_ok=True)
+            path.write_bytes(self.original)
         self.immutable_inputs = (
+            "frontier/unrelated.py",
+            "frontier/dapane_adapter.py.backup",
+            "frontier/nested/track11_pr2a_audit.py",
+            ".github/opengrep-reviewed-findings.json.backup",
             ".github/health-immutable-markdown.json",
             ".github/repository-standards.json.backup",
             ".github/copilot-instructions.md",
@@ -116,6 +129,18 @@ class HistoricalSourceTests(unittest.TestCase):
     def test_old_source_is_verified_without_executing_or_replacing_current_code(self):
         self.assertEqual(self.read(), self.original)
         self.assertEqual(self.source.read_text(), "updated source\n")
+
+    def test_reviewed_adapter_history_is_separate_from_current_source(self):
+        for name in self.reviewed_inputs:
+            with self.subTest(path=name):
+                path = self.root / name
+                path.write_bytes(b"new candidate\n")
+                self.assertEqual(self.read(name), self.original)
+                with self.assertRaisesRegex(ValueError, "differs from its recorded SHA-256"):
+                    self.read(name, "0" * 64)
+                with patch(f"{__name__}.BASE", self.root / "conductor"), self.assertRaises(AssertionError):
+                    PublicReceiptTests().check_current_files(self.root, {name: self.expected})
+                self.assertEqual(path.read_bytes(), b"new candidate\n")
 
     def test_exact_adoption_configuration_can_evolve_after_its_recorded_review(self):
         expected = hashlib.sha256(self.original_adoption).hexdigest()
@@ -1047,6 +1072,47 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertFalse(extension["native_runtime_qualified"] or extension["scientific_acceptance"]
                          or extension["authorises_release"])
 
+    def current_maintenance_sources(self):
+        directory = "conductor/verification/maintenance-repair-20261220/"
+        path = BASE.parent / directory / "track15-current-source.json"
+        self.assertTrue(path.is_file() and not path.is_symlink())
+        live = json.loads(path.read_bytes())
+        self.assertEqual(live["schema_version"], 1)
+        self.assertEqual(live["work_package"], "TRACK-15-PR-5")
+        self.assertEqual(live["receiving_base"], STAGE_B_MAIN)
+        self.assertEqual(set(live["previous_receipt_sha256"]), {
+            directory + "track20-stage-b-evppi-forward-20261224.json",
+            directory + "implementation.json",
+        })
+        self.check_current_files(BASE.parent, live["previous_receipt_sha256"])
+        self.assertIs(live["scientific_acceptance"], False)
+        self.assertIs(live["authorises_release"], False)
+        return live
+
+    def check_squashed_edition(self, receipt, revision):
+        """Check the reviewed candidate bytes even on a fresh, squash-only checkout."""
+        path = "conductor/verification/maintenance-repair-20261220/track20-squash-editions-20261226.json"
+        self.check_current_files(BASE.parent, {
+            path: "ea92c78570c0e5aacbf84f70f8fefdbf932998888abfdbf696473cc11c9c4315",
+        })
+        edition = json.loads((BASE.parent / path).read_bytes())["editions"][revision]
+        sources = receipt["current_source_sha256"]
+        self.assertTrue(edition["differences"].keys() <= sources.keys())
+        for name, expected in sources.items():
+            change = edition["differences"].get(name, {})
+            source = read_historical_source(
+                BASE.parent, name, change.get("base_sha256", expected),
+                change.get("earlier_edition", edition["merged_revision"]))
+            # Only six intermediate blobs were absent from the merged history.
+            # Restore line intervals in memory, never modifying a checked-out file.
+            lines = source.splitlines(keepends=True)
+            end = len(lines)
+            for start, stop, replacement in reversed(change.get("edits", [])):
+                self.assertTrue(0 <= start <= stop <= end)
+                lines[start:stop] = [replacement.encode("utf-8")]
+                end = start
+            self.assertEqual(hashlib.sha256(b"".join(lines)).hexdigest(), expected, name)
+
     def check_track20_workflow_forward(self):
         """Verify the scoped current test edition without overwriting historical bindings."""
         path = BASE / "verification/maintenance-repair-20261220/track20-workflow-forward-20261224.json"
@@ -1160,12 +1226,7 @@ class PublicReceiptTests(unittest.TestCase):
         })
         self.check_current_files(BASE.parent, valuation["previous_receipt_sha256"])
         self.assertEqual(set(valuation["current_source_sha256"]), set(stage_b["current_source_sha256"]))
-        for name, digest in valuation["current_source_sha256"].items():
-            if name in {"tests/verify_track20_voiage_evppi_interop.py", "tests/test_continuation_registry.py"}:
-                read_historical_source(BASE.parent, name, digest,
-                                       revision="4be41b7803951651ff4f9d389de789c6a7fcaab7")
-            else:
-                self.check_current_files(BASE.parent, {name: digest})
+        self.check_squashed_edition(valuation, "4be41b7803951651ff4f9d389de789c6a7fcaab7")
         dcea_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"
         self.assertTrue(dcea_path.is_file() and not dcea_path.is_symlink())
         dcea = json.loads(dcea_path.read_bytes())
@@ -1176,11 +1237,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.check_current_files(BASE.parent, dcea["previous_receipt_sha256"])
         self.assertEqual(set(dcea["current_source_sha256"]),
                          set(valuation["current_source_sha256"]) | {"frontier/voiage_decision_analytics.py"})
-        for name, digest in dcea["current_source_sha256"].items():
-            if name in {"tests/verify_track20_voiage_evppi_interop.py", "tests/test_continuation_registry.py", "frontier/voiage_decision_analytics.py"}:
-                read_historical_source(BASE.parent, name, digest, revision="d02eb18ff6eabd505190464cc9193127f3ef2192")
-            else:
-                self.check_current_files(BASE.parent, {name: digest})
+        self.check_squashed_edition(dcea, "d02eb18ff6eabd505190464cc9193127f3ef2192")
         voh_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-voh-forward-20261224.json"
         self.assertTrue(voh_path.is_file() and not voh_path.is_symlink())
         voh = json.loads(voh_path.read_bytes())
@@ -1190,9 +1247,7 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(set(voh["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-dcea-forward-20261224.json"})
         self.check_current_files(BASE.parent, voh["previous_receipt_sha256"])
         self.assertEqual(set(voh["current_source_sha256"]), set(dcea["current_source_sha256"]))
-        for name, digest in voh["current_source_sha256"].items():
-            read_historical_source(BASE.parent, name, digest,
-                                   revision="4fe990945c1703cc231ef88a6b179fe34a4f0c2f")
+        self.check_squashed_edition(voh, "4fe990945c1703cc231ef88a6b179fe34a4f0c2f")
         evppi_path = BASE / "verification/maintenance-repair-20261220/track20-stage-b-evppi-forward-20261224.json"
         self.assertTrue(evppi_path.is_file() and not evppi_path.is_symlink())
         evppi = json.loads(evppi_path.read_bytes())
@@ -1202,12 +1257,17 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(set(evppi["previous_receipt_sha256"]), {"conductor/verification/maintenance-repair-20261220/track20-stage-b-voh-forward-20261224.json"})
         self.check_current_files(BASE.parent, evppi["previous_receipt_sha256"])
         self.assertEqual(set(evppi["current_source_sha256"]), set(voh["current_source_sha256"]))
-        self.check_current_files(BASE.parent, evppi["current_source_sha256"])
+        self.check_squashed_edition(evppi, "d694182d7174cd0227f687b31221924568cb9c05")
+        # Bind every live input separately, including the registry itself.
+        live = self.current_maintenance_sources()
+        self.assertEqual(set(live["current_source_sha256"]), set(evppi["current_source_sha256"]) | {
+            "tools/historical_source.py", ".github/opengrep-reviewed-findings.json",
+        })
+        self.check_current_files(BASE.parent, live["current_source_sha256"])
         self.assertFalse(evppi["independent_review_completed"])
         self.assertFalse(evppi["scientific_acceptance"] or evppi["authorises_release"])
         self.assertFalse(voh["independent_review_completed"])
         self.assertFalse(voh["scientific_acceptance"] or voh["authorises_release"])
-        self.check_current_files(BASE.parent, dcea["current_source_sha256"])
         self.assertFalse(dcea["independent_review_completed"])
         self.assertFalse(dcea["scientific_acceptance"] or dcea["authorises_release"])
         self.assertFalse(valuation["independent_review_completed"])
@@ -2057,8 +2117,8 @@ class PublicReceiptTests(unittest.TestCase):
             b"fc085481ba10e2bc109fae7509ddd2ab787bbef8860a2ee5a646117c0f12a92c",
             b"8a302741ca346ddd162d3696a58979e1bae771b01629673ee739aa77e4143955"))
         self.assertEqual(digest, consumer["candidate_checker_sha256"])
-        self.check_current_files(BASE.parent, {".github/opengrep-reviewed-findings.json":
-                                               consumer["candidate_declaration_sha256"]})
+        read_historical_source(BASE.parent, ".github/opengrep-reviewed-findings.json",
+                               consumer["candidate_declaration_sha256"], STAGE_B_MAIN)
         expected_workflows = {
             ".github/workflows/contracts.yml": {"id": 454472051, "git_blob": "87a3895270192ebdc2240cc84568aec44d87e68d"},
             ".github/workflows/outcomes-estimator.yml": {"id": 455072326, "git_blob": "faeeda0a531d6e7b30c79cde29941d00dcaf3ca6"},
@@ -2168,9 +2228,12 @@ class PublicReceiptTests(unittest.TestCase):
         self.assertEqual(record["prior_opengrep_adoption_revision"], RECEIVING_BASELINE)
         self.check_current_files(BASE.parent, record["preserved_receipts_sha256"])
         registry = "tests/test_continuation_registry.py"
+        declaration = ".github/opengrep-reviewed-findings.json"
+        for name in (declaration, "tools/historical_source.py"):
+            read_historical_source(BASE.parent, name, record["current_source_sha256"][name], STAGE_B_MAIN)
         self.check_current_files(BASE.parent, {
             name: digest for name, digest in record["current_source_sha256"].items()
-            if name != registry
+            if name not in {registry, declaration, "tools/historical_source.py"}
         })
         read_historical_source(BASE.parent, registry, record["current_source_sha256"][registry],
                                revision="611676922812b9f5286e46ff45c8b6fcb4eeda9c")
@@ -2203,7 +2266,10 @@ class PublicReceiptTests(unittest.TestCase):
             self.assertTrue(raw)
             expected_files.append({"path": name, "sha256": digest})
         self.assertEqual(data["files"], sorted(expected_files, key=lambda row: row["path"]))
-        self.assertEqual(record["opengrep_declared_file_count"], len(expected_files))
+        historical = json.loads(read_historical_source(
+            BASE.parent, declaration, record["current_source_sha256"][declaration], STAGE_B_MAIN))
+        self.assertEqual(record["opengrep_declared_file_count"], len(historical["files"]))
+        self.assertEqual(self.current_maintenance_sources()["declared_tool_count"], len(expected_files))
         self.assertEqual(record["opengrep_reviewed_finding_count"], 10)
         receiving_driver = read_historical_source(
             BASE.parent, "tools/verify.py",
