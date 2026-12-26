@@ -13,6 +13,11 @@ Status: **in_progress** (public-data-first, Australia-only).
   agreed on the SHA-256 receipts. Keep both global objects out of
   analytical and publication layers.
 
+- [~] Verify [six January site editions](../../../docs/archive-packet-checks.md#carrier-annual-editions)
+  from Track 08 as an independent schema check for the shutdown study.
+  Do not substitute annual deployment metadata for ACMA technical records,
+  service dates or local 3G reliance.
+
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [x] Reproduce the locked ADII 2025 report at its published geography.
   [Both hosted runs](../../verification/public-replay-20261226/README.md)

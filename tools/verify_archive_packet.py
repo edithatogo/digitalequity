@@ -4,7 +4,9 @@
 
 from __future__ import annotations
 
+import csv
 from dataclasses import dataclass
+import io
 import hashlib
 import json
 import os
@@ -41,6 +43,41 @@ class Asset:
     embedded_terms: tuple[int, str] | None = None
 
 
+CARRIER_SHA = "b09bad83ee39ab2d3713f0d4daee3d2482cb0b4add284cf374558b6f7286cbf0"
+
+
+def carrier_manifest() -> dict:
+    raw = (ROOT / "conductor/verification/track-08-20261219/carrier-editions/sources.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != CARRIER_SHA:
+        raise ValueError("changed January inventory manifest")
+    return json.loads(raw)["sources"]
+
+
+def carrier_years() -> list[Asset]:
+    entries = carrier_manifest()
+    selection = [("rkr.json", "catalogue"), ("guide.pdf", "support")]
+    selection += [(f"{carrier}-{year}.csv", "original")
+                  for carrier in ("Optus", "Telstra") for year in range(2024, 2027)]
+    return [Asset(name, kind, entries[name]["url"], entries[name]["bytes"], entries[name]["sha256"])
+            for name, kind in selection]
+
+
+def band_fields(raw: bytes, carrier: str, year: int, count: int) -> dict:
+    """Use the Track 08 schema and validate the file year before reporting column names."""
+    if not __package__:
+        sys.path.insert(0, str(ROOT))
+    from tools.carrier_site_editions import Edition
+
+    edition = Edition(raw, carrier, year)
+    if len(edition.rows) != count or edition.year_errors:
+        raise ValueError("changed inventory size or year")
+    header = next(csv.reader(io.StringIO(raw.decode("latin-1"), newline=""), strict=True))
+    fields = [k for k in header if k.startswith(("UMTS", "WCDMA"))]
+    if any(not re.fullmatch(r"(?:UMTS|WCDMA)[0-9]+", name) for name in fields):
+        raise ValueError("unrecognised inventory field")
+    return {"rows": count, "reported_3g_fields": sorted(fields)}
+
+
 POWER_SHA = "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383"
 
 
@@ -53,7 +90,7 @@ def power() -> list[Asset]:
             for key, kind in (("copyright", "terms"), ("report", "support"), ("rin", "original"))]
 
 
-def reliability_labels(path: Path) -> dict[str, int]:
+def reliability_labels(path: Path | io.BytesIO) -> dict[str, int]:
     """Count literal, non-formula worksheet cells in the exact public RIN workbook."""
     ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
     labels = {"SAIDI": 0, "SAIFI": 0}
@@ -129,7 +166,7 @@ def foundation(group: str) -> list[Asset]:
     raise ValueError("unknown Track 00 source")
 
 
-def embedded_match(path: Path, terms: tuple[int, str]) -> dict:
+def embedded_match(path: Path | io.BytesIO, terms: tuple[int, str]) -> dict:
     """Only inspect members of the expected size inside an already verified archive."""
     length, expected = terms
     result = {"expected_bytes": length, "expected_sha256": expected, "exact": False}
@@ -187,7 +224,7 @@ def select(group: str) -> list[Asset]:
 def command(row: Asset, path: Path) -> list[str]:
     # The largest group has eight objects. Bound each attempt including retries.
     direct = (row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
-              or row.url.startswith("https://www.aer.gov.au/"))
+              or row.url.startswith(("https://www.aer.gov.au/", "https://data.gov.au/")))
     return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
             "--location", "--max-redirs", "0" if direct else "3", "--silent", "--fail",
             "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
@@ -200,7 +237,12 @@ def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
     return subprocess.run(command(row, path), capture_output=True, timeout=53, check=False)
 
 
-def observe(row: Asset, scratch: Path, *, screen: bool = False) -> dict:
+def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
+    if screen is not None and not (
+        (screen == "accc-site-years" and row in carrier_years()[2:])
+        or (screen == "aer-ergon-rin" and row == power()[-1])
+    ):
+        raise ValueError("structure check is not bound to this source")
     outcome = {"id": row.name, "kind": row.kind, "expected_bytes": row.size,
                "expected_sha256": row.digest, "exact": False}
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
@@ -212,17 +254,35 @@ def observe(row: Asset, scratch: Path, *, screen: bool = False) -> dict:
         outcome.update(curl_exit=response.returncode, http_status=response.stdout.decode("ascii"))
         if response.returncode or response.stdout != b"200":
             return outcome
+        # Reuse the same bounded bytes for size, digest and any structural check.
+        # Large files without a reader can still be hashed incrementally.
+        body = None
         with path.open("rb") as stream:
-            actual = hashlib.file_digest(stream, "sha256").hexdigest()
-        size = path.stat().st_size
+            if screen or row.embedded_terms:
+                limit = min(16 * 1024 * 1024, row.size + 1048576)
+                body = stream.read(limit + 1)
+                if len(body) > limit:
+                    return {**outcome, "error": "structure_input_too_large"}
+                size, actual = len(body), hashlib.sha256(body).hexdigest()
+            else:
+                size, digest = 0, hashlib.sha256()
+                while block := stream.read(1048576):
+                    size += len(block)
+                    digest.update(block)
+                actual = digest.hexdigest()
         exact = size == row.size and actual == row.digest
         if exact and row.embedded_terms:
-            outcome["embedded_terms"] = embedded_match(path, row.embedded_terms)
-        if exact and screen:
-            if row != power()[-1]:
-                raise ValueError("expected the locked RIN workbook")
+            outcome["embedded_terms"] = embedded_match(io.BytesIO(body), row.embedded_terms)
+        if exact and screen == "accc-site-years":
+            carrier, year = row.name.removesuffix(".csv").split("-")
             try:
-                outcome["label_cells"] = reliability_labels(path)
+                outcome["schema"] = band_fields(body, carrier, int(year),
+                                                carrier_manifest()[row.name]["data_rows"])
+            except (ValueError, csv.Error):
+                outcome["error"] = "unverified_inventory_structure"
+        elif exact and screen == "aer-ergon-rin":
+            try:
+                outcome["label_cells"] = reliability_labels(io.BytesIO(body))
             except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, zlib.error):
                 outcome["error"] = "unreadable_workbook_structure"
         return {**outcome, "observed_bytes": size, "observed_sha256": actual, "exact": exact}
@@ -235,7 +295,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     documents = group == "acma-rrl-docs"
     pack = group == "abs-gcp-qld"
     energy = group == "aer-ergon-rin"
-    if energy:
+    annual = group == "accc-site-years"
+    if annual:
+        if rows != carrier_years():
+            raise ValueError("expected the six January editions and reference documents")
+    elif energy:
         if rows != power():
             raise ValueError("expected the reviewed AER selection")
     elif documents or pack:
@@ -248,6 +312,10 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
             "publication_authorised": False, "analytical_admission": False,
             "hub_bytes_uploaded": 0, "source_exact": False, "terms_exact": False}
 
+    if annual:
+        data.update(carrier_manifest_sha256=CARRIER_SHA, catalogue_exact=False,
+                    redistribution_authorised=False, service_dates_identified=False,
+                    reliance_identified=False)
     if energy:
         data.update(power_catalogue_sha256=POWER_SHA, reliability_estimates_admitted=False,
                     redistribution_authorised=False, label_cells=None)
@@ -259,8 +327,10 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
 
     save()
     for row in rows:
-        if energy and row.kind == "original" and all(r["exact"] for r in results):
-            observation = observe(row, scratch, screen=True)
+        if annual and row.kind == "original" and all(r["exact"] for r in results[:2]):
+            results.append(observe(row, scratch, screen=group))
+        elif energy and row.kind == "original" and all(r["exact"] for r in results):
+            observation = observe(row, scratch, screen=group)
             data["label_cells"] = observation.pop("label_cells", None)
             results.append(observation)
         else:
@@ -275,7 +345,13 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data["source_exact"] = False
     passed = all(r["exact"] for r in results) and data["terms_exact"] is True
     data["status"] = "packet_incomplete_or_changed"
-    if energy and passed:
+    if annual:
+        data["catalogue_exact"] = results[0]["exact"]
+        data["terms_exact"] = False  # Licence ID in the catalogue, no legal-code match.
+        passed = all(r["exact"] for r in results) and all(r.get("schema") for r in results[2:])
+        if passed:
+            data["status"] = "annual_schema_matched_only"
+    elif energy and passed:
         passed = data["label_cells"] is not None
         data["status"] = "matched_label_screen_only" if passed else "workbook_screen_failed"
     elif passed:
@@ -309,6 +385,8 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group == "accc-site-years":
+        return check(carrier_years(), receipt, {**identity, "source": group}, root)
     if group == "aer-ergon-rin":
         return check(power(), receipt, {**identity, "source": group}, root)
     if group in ("acma-rrl-docs", "abs-gcp-qld"):
