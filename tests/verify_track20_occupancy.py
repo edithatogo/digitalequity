@@ -23,6 +23,12 @@ FIXTURES = {
     20231213: "eb49e0952cbb417b7cb73d283dabf4f5557f8e41bdc9cde29a09ce8cddeaecbf",
     20241028: "d3b44f67a9441acac01371ab6fdb0db14db9e0c8924acdd94dbb3b2189eacf03",
 }
+LEDGERS = {
+    1: "e03c43b85b34964df6d996e2d00e314e4416a37193fb3ec6880c1cc9904ea36e",
+    42: "cdd5d91711e6f6eb2f4f0c3a8f1623f9447233652aa523e0ffa4e6e739ab06ad",
+    20231213: "c7d41787a4414640ea8c6dfb9697248057156797fb698bc7d2a4e991c4effb8d",
+    20241028: "be8c7a051f62bfef88e278c5ea89c2b324571927e5979a06cb6a00d5f4282526",
+}
 USAGE = {3: ("power", "residential_power_outage"), 4: ("mnhp-battery", "mnhp_battery_depletion"),
          7: ("retrieval", "aeromedical_retrieval_delay"), 8: ("ed", "emergency_department_presentation")}
 
@@ -66,7 +72,19 @@ def schedule(seed, cells):
 def expected_outputs(bundle, cells):
     seed = bundle["seed"]
     ledger = twin.build_dapane_usage_ledger(bundle)
-    check(ledger["pricing_status"] == "unpriced" and not ledger["quotes"], "unexpected valuation")
+    check(ledger["pricing_status"] == "unpriced" and ledger["quotes"] == []
+          and ledger["run_id"] == bundle["run_id"]
+          and ledger["replay_sha256"] == FIXTURES[seed] == twin._replay_digest(bundle)
+          and ledger["epistemic_class"] == "modelled_scenario"
+          and ledger["public_promotion_hold"] is ledger["publication_authorised"]
+          is ledger["analytical_admission"] is False,
+          "unverified ledger or unexpected valuation")
+    for row in ledger["usage"]:
+        amount = row["quantity"]
+        check(type(amount) is str and amount.isascii() and amount.isdecimal() and not amount.startswith("0"),
+              "expected a positive canonical integer quantity")
+    # Bind every allocation and hold as well as the event inventory and units.
+    check(stamp(ledger) == LEDGERS[seed], "changed ledger")
     entries = {row["id"]: row for row in ledger["usage"]}
     check(len(entries) == ledger["event_count"] == len(ledger["usage"]), "duplicate usage")
     totals, amounts = Counter(), Counter()
@@ -185,6 +203,7 @@ def receipt():
         "household_ticks": {"residential_power_outage": 88595, "mnhp_battery_depletion": 29701,
                             "aeromedical_retrieval_delay": 107159},
         "replay_sha256": "6fd5200d82bc2aceec19598a57feb74dcd18de5aa9ed2fb8870ce6555afc2f84",
+        "ledger_sha256": {str(seed): h for seed, h in LEDGERS.items()},
         "pricing_status": "unpriced", "empirical_status": "not_estimable", "epistemic_class": "modelled_scenario",
         "mirror_retired": False, "publication_authorised": False, "care_approval": False,
     }

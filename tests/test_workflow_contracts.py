@@ -192,7 +192,8 @@ class MaintenanceProfileTests(unittest.TestCase):
                 "mnhp_battery_depletion": 29701,
                 "aeromedical_retrieval_delay": 107159,
             })
-            for name, bad in (("usage_entries", 0), ("presentation_lines", 1085),
+            for name, bad in (("ledger_sha256", {}), ("native_refusals_per_replay", 0),
+                              ("usage_entries", 0), ("presentation_lines", 1085),
                               ("presentations", 95), ("household_ticks", {}),
                               ("provider_revision", ""), ("pricing_status", "valued"),
                               ("replay_sha256", "0" * 64)):
@@ -201,6 +202,39 @@ class MaintenanceProfileTests(unittest.TestCase):
                                          capture_output=True)
                 self.assertNotEqual(process.returncode, 0)
                 self.assertIn(b"occupancy receipt mismatch", process.stderr)
+
+    def test_occupancy_rejects_truncated_quantities_and_changed_ledger_claims(self):
+        import runpy
+        from unittest.mock import patch
+
+        driver = runpy.run_path(str(verify.ROOT / "tests/verify_track20_occupancy.py"))
+        twin = driver["twin"]
+        bundle = twin.run_twin_pipeline(seed=1)
+        cells = driver["accepted_cells"](bundle)
+        ledger = twin.build_dapane_usage_ledger(bundle)
+        _, usage, _ = driver["expected_outputs"](bundle, cells)
+        self.assertEqual(len(usage), 246)
+        line, *rest = ledger["usage"]
+        amount = int(line["quantity"])
+        changes = [
+            ("quotes", None), ("quotes", False), ("public_promotion_hold", True),
+            ("publication_authorised", True), ("analytical_admission", True),
+            ("replay_sha256", "0" * 64), ("run_id", "wrong"),
+            ("allocations", []), ("epistemic_class", "observed"),
+            ("track_11_causal_status", "estimated"), ("event_count", 246.0),
+            ("track_11_economic_status", "accepted"), ("icer", 1),
+            ("care_governance_receipt_required_for_first_nations_promotion", False),
+            ("usage", [{**line, "household_count": float(line["household_count"])}, *rest]),
+            ("usage", [{**line, "epistemic_class": "observed"}, *rest]),
+        ]
+        changes.extend(("usage", [{**line, "quantity": q}, *rest]) for q in
+                       (amount + .5, amount, float(amount), f"0{amount}", f"+{amount}", f" {amount}", f"{amount}_0"))
+        for index, (key, value) in enumerate(changes):
+            altered = {**ledger, key: value}
+            with (self.subTest(index=index, key=key),
+                  patch.object(twin, "build_dapane_usage_ledger", return_value=altered),
+                  self.assertRaises(ValueError)):
+                driver["expected_outputs"](bundle, cells)
 
     def test_kairos_consumes_only_an_unheld_diary_with_exact_native_evidence(self):
         import runpy

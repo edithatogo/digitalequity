@@ -43,7 +43,11 @@ each `kairo_ecs.event_log.v2` record and join each usage reference to
 exactly one row of `dhe.unpriced_usage.v1`. The latter contains a
 reference, unsigned quantity, unit and nullable duration. Compare against
 the independently constructed dispatch groups and the complete local
-unpriced ledger. Preserve the existing local scenario and its zero
+unpriced ledger. Require canonical positive integer strings before
+conversion, an empty quote list and the original scenario identity,
+class and holds. Compare a digest of the complete ledger for each seed,
+including every allocation. The digest uses UTF-8, sorted JSON keys
+and compact separators. Preserve the existing local scenario and its zero
 scheduler dispatches. The benchmark reconstructs the native schedule
 separately.
 
