@@ -23,7 +23,30 @@
         "contracts": 160535773960
       },
       "app_id": 15368,
-      "last_observed_scope": "required checks only"
+      "last_observed_scope": "final required check results and review threads",
+      "review_thread_count": 0,
+      "pr_url": "https://github.com/edithatogo/digitalequity/pull/152",
+      "merged_at": "2026-12-26T08:45:42Z",
+      "completed_at": {
+        "evidence": "2026-12-26T08:46:38Z",
+        "mutation": "2026-12-26T08:44:02Z",
+        "coverage": "2026-12-26T08:46:16Z",
+        "lock-inventory": "2026-12-26T08:43:54Z",
+        "privacy": "2026-12-26T08:44:10Z",
+        "policy": "2026-12-26T08:43:52Z",
+        "continuation-contracts": "2026-12-26T08:44:11Z",
+        "rust-advisory / advisory-audit": "2026-12-26T08:43:37Z",
+        "source-contract": "2026-12-26T08:43:40Z",
+        "estimator": "2026-12-26T08:43:53Z",
+        "contracts": "2026-12-26T08:45:42Z"
+      },
+      "later_optional_successes": [
+        {
+          "name": "Analyze (rust)",
+          "id": 160535767425,
+          "completed_at": "2026-12-26T08:47:12Z"
+        }
+      ]
     },
     {
       "pr": 153,
@@ -45,7 +68,24 @@
         "estimator": 160538175649
       },
       "app_id": 15368,
-      "last_observed_scope": "required checks only"
+      "last_observed_scope": "final required check results and review threads",
+      "review_thread_count": 0,
+      "pr_url": "https://github.com/edithatogo/digitalequity/pull/153",
+      "merged_at": "2026-12-26T08:58:13Z",
+      "completed_at": {
+        "evidence": "2026-12-26T08:54:02Z",
+        "continuation-contracts": "2026-12-26T08:52:26Z",
+        "rust-advisory / advisory-audit": "2026-12-26T08:52:52Z",
+        "lock-inventory": "2026-12-26T08:53:11Z",
+        "mutation": "2026-12-26T08:52:57Z",
+        "source-contract": "2026-12-26T08:51:33Z",
+        "coverage": "2026-12-26T08:53:41Z",
+        "policy": "2026-12-26T08:52:52Z",
+        "privacy": "2026-12-26T08:51:33Z",
+        "contracts": "2026-12-26T08:55:01Z",
+        "estimator": "2026-12-26T08:53:13Z"
+      },
+      "later_optional_successes": []
     },
     {
       "pr": 154,
@@ -67,7 +107,24 @@
         "estimator": 160541707792
       },
       "app_id": 15368,
-      "last_observed_scope": "required checks only"
+      "last_observed_scope": "final required check results and review threads",
+      "review_thread_count": 0,
+      "pr_url": "https://github.com/edithatogo/digitalequity/pull/154",
+      "merged_at": "2026-12-26T09:13:20Z",
+      "completed_at": {
+        "evidence": "2026-12-26T09:10:43Z",
+        "mutation": "2026-12-26T09:07:39Z",
+        "lock-inventory": "2026-12-26T09:07:15Z",
+        "policy": "2026-12-26T09:07:23Z",
+        "coverage": "2026-12-26T09:09:47Z",
+        "privacy": "2026-12-26T09:06:49Z",
+        "rust-advisory / advisory-audit": "2026-12-26T09:04:19Z",
+        "continuation-contracts": "2026-12-26T09:07:28Z",
+        "source-contract": "2026-12-26T09:07:02Z",
+        "contracts": "2026-12-26T09:09:32Z",
+        "estimator": "2026-12-26T09:05:19Z"
+      },
+      "later_optional_successes": []
     },
     {
       "pr": 155,
@@ -89,7 +146,30 @@
         "estimator": 160547231338
       },
       "app_id": 15368,
-      "last_observed_scope": "required checks only"
+      "last_observed_scope": "final required check results and review threads",
+      "review_thread_count": 0,
+      "pr_url": "https://github.com/edithatogo/digitalequity/pull/155",
+      "merged_at": "2026-12-26T09:21:20Z",
+      "completed_at": {
+        "evidence": "2026-12-26T09:21:09Z",
+        "mutation": "2026-12-26T09:18:47Z",
+        "privacy": "2026-12-26T09:18:40Z",
+        "lock-inventory": "2026-12-26T09:18:16Z",
+        "coverage": "2026-12-26T09:20:21Z",
+        "policy": "2026-12-26T09:17:34Z",
+        "rust-advisory / advisory-audit": "2026-12-26T09:17:37Z",
+        "continuation-contracts": "2026-12-26T09:17:58Z",
+        "source-contract": "2026-12-26T09:17:29Z",
+        "contracts": "2026-12-26T09:19:43Z",
+        "estimator": "2026-12-26T09:17:51Z"
+      },
+      "later_optional_successes": [
+        {
+          "name": "Analyze (rust)",
+          "id": 160547224744,
+          "completed_at": "2026-12-26T09:21:45Z"
+        }
+      ]
     }
   ],
   "limits": {

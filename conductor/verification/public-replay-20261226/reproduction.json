@@ -72,6 +72,18 @@
     "runner_path_dependent": [
       "inventory_sha256",
       "catalogue_sha256"
+    ],
+    "per_run": [
+      {
+        "run_id": 51923862354,
+        "inventory_sha256": "b0c596df45ed8f64b247c8cb7902c9ffb745c0078dca6c7f994df3a938b2080a",
+        "catalogue_sha256": "0663fa3f496ed00e83f24186ca2b3f945a7ec511118935c8a1178be340fb35a6"
+      },
+      {
+        "run_id": 51924286080,
+        "inventory_sha256": "7447e806e11603f3e31ef288fac0030d79fa70485df1d45e4adc70e4a3a7ef51",
+        "catalogue_sha256": "676a5aef8235da77ac22e07ae7ddb0d4dbb4e673c20b912499ebc1c34b5824e1"
+      }
     ]
   },
   "study01_support": {

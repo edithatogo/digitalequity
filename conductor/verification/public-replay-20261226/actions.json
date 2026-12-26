@@ -18,7 +18,8 @@
         "catalogue-check.json": "b30fcb1ab1474f7fa5dd31f7ae1d9cfaea823ca31d4fbe7edec724b0488109bf",
         "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb"
       },
-      "status": "verified_ephemeral_catalogue"
+      "status": "verified_ephemeral_catalogue",
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51923862354/job/160537241603"
     },
     {
       "run_id": 51924286080,
@@ -34,7 +35,8 @@
         "catalogue-check.json": "f8d35a339606c70f36d2739d3833302b6d237998764e58fdbbf6cbfb17eda5fc",
         "native-support-readback.json": "655cb8bbfc4243206854bc13a40867fc0ed240192be3a022b1b480284b448ecb"
       },
-      "status": "verified_ephemeral_catalogue"
+      "status": "verified_ephemeral_catalogue",
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51924286080/job/160538581986"
     },
     {
       "run_id": 51926660378,
@@ -48,7 +50,8 @@
         "context-check.json": "d853dbdf77142428dc8cf7582372f4dd8cbae75f344f28777a6a2251347ee324",
         "comparison.json": "f2474ee49d516a1957c3b8b69aa065b8e2a404e931d6a7ab8b1ee849b65ebfce"
       },
-      "status": "verified_context_only"
+      "status": "verified_context_only",
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51926660378/job/160546089958"
     },
     {
       "run_id": 51926752104,
@@ -62,7 +65,8 @@
         "context-check.json": "25b5f82340c206d5558eeab4ceb6b1a4414d42a4085c4b6ed0ddd1db460e6b51",
         "comparison.json": "f2474ee49d516a1957c3b8b69aa065b8e2a404e931d6a7ab8b1ee849b65ebfce"
       },
-      "status": "verified_context_only"
+      "status": "verified_context_only",
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51926752104/job/160546377777"
     },
     {
       "run_id": 51924994433,
@@ -77,7 +81,14 @@
       },
       "status": "health_retrieval_failed",
       "identity": "HPF76 and PHC19 with their two original terms editions",
-      "failure": "HTTP 403 on both archives and both terms requests"
+      "failure": "HTTP 403 on both archives and both terms requests",
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703",
+      "curl_errors_from_job_log": [
+        "2026-12-26T09:01:23.2248949Z curl: (22) The requested URL returned error: 403",
+        "2026-12-26T09:01:23.2807864Z curl: (22) The requested URL returned error: 403",
+        "2026-12-26T09:01:23.3375881Z curl: (22) The requested URL returned error: 403",
+        "2026-12-26T09:01:23.3871972Z curl: (22) The requested URL returned error: 403"
+      ]
     },
     {
       "run_id": 51926769562,
@@ -93,7 +104,13 @@
       "status": "source_retrieval_failed",
       "identity": "AUDIT_NONALIGNMENT_CSV",
       "failure": "timeout",
-      "curl_exit": 28
+      "curl_exit": 28,
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51926769562/job/160546629603",
+      "curl_errors_from_job_log": [
+        "2026-12-26T09:16:30.0060884Z curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received",
+        "2026-12-26T09:17:31.0107981Z curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received",
+        "2026-12-26T09:18:33.0169718Z curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received"
+      ]
     },
     {
       "run_id": 51926760666,
@@ -109,7 +126,13 @@
       "status": "source_retrieval_failed",
       "identity": "ABS_SEIFA_SA3_2021",
       "failure": "HTTP 503",
-      "curl_exit": 22
+      "curl_exit": 22,
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51926760666/job/160546407471",
+      "curl_errors_from_job_log": [
+        "2026-12-26T09:15:01.7016442Z curl: (22) The requested URL returned error: 503",
+        "2026-12-26T09:15:03.1878394Z curl: (22) The requested URL returned error: 503",
+        "2026-12-26T09:15:05.6768044Z curl: (22) The requested URL returned error: 503"
+      ]
     },
     {
       "run_id": 51918870601,
@@ -125,7 +148,13 @@
       "status": "source_retrieval_failed",
       "identity": "ABS_SEIFA_SA3_2021",
       "failure": "HTTP 503",
-      "curl_exit": 22
+      "curl_exit": 22,
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51918870601/job/160521140196",
+      "curl_errors_from_job_log": [
+        "2026-12-26T08:03:19.7274218Z curl: (22) The requested URL returned error: 503",
+        "2026-12-26T08:03:20.7583248Z curl: (22) The requested URL returned error: 503",
+        "2026-12-26T08:03:23.2424245Z curl: (22) The requested URL returned error: 503"
+      ]
     },
     {
       "run_id": 51918875223,
@@ -141,7 +170,13 @@
       "status": "source_retrieval_failed",
       "identity": "AUDIT_NONALIGNMENT_CSV",
       "failure": "timeout",
-      "curl_exit": 28
+      "curl_exit": 28,
+      "job_log": "https://github.com/edithatogo/digitalequity/actions/runs/51918875223/job/160522150019",
+      "curl_errors_from_job_log": [
+        "2026-12-26T08:06:34.2514645Z curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received",
+        "2026-12-26T08:07:35.2548940Z curl: (28) Operation timed out after 60002 milliseconds with 0 bytes received",
+        "2026-12-26T08:08:37.2593083Z curl: (28) Operation timed out after 60001 milliseconds with 0 bytes received"
+      ]
     }
   ],
   "limits": {
@@ -151,5 +186,15 @@
     "paired_sensitivity": false,
     "hub_bytes_uploaded": 0,
     "external_contacts": 0
+  },
+  "hosted_test_witness": {
+    "run_id": 51923862354,
+    "test_module": "tests/test_native_support.py",
+    "sha256": "9fea7fcaf5228f0accce7ba5518c601063a0481a01585c36d8e3735c7fca270f",
+    "passed": 31,
+    "actions_only_examples": [
+      "test_physical_candidate_preserves_typed_values_and_original_rows",
+      "test_retained_artifact_replay_requires_exact_receipt_and_inputs"
+    ]
   }
 }

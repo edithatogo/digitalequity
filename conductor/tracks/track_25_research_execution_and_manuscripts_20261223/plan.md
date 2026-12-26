@@ -55,7 +55,7 @@ terms snapshots, the locked ABS and ADII inputs, and approved source
 intake/readback receipts. Preserve FNQ-before-national execution and
 the separate source-rights and publication holds.
 
-- [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433)
+- [!] The [original AIHW intake](https://github.com/edithatogo/digitalequity/actions/runs/51924994433/job/160540856703)
   received four HTTP 403 responses. Regenerate FNQ then national health
   inputs only after exact archive and terms recovery, approved readback
   and source-cell, denominator and sensitivity review.

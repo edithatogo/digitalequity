@@ -14,6 +14,13 @@ original health replay is blocked. No approval for publication follows.
 | ABS [initial](https://github.com/edithatogo/digitalequity/actions/runs/51918870601) and [retry](https://github.com/edithatogo/digitalequity/actions/runs/51926760666) | The original SEIFA workbook endpoint returned HTTP 503 on both runs. | No renewed original or terms verification. Keep the existing qualified derivative scope. |
 | Mobile audit [initial](https://github.com/edithatogo/digitalequity/actions/runs/51918875223) and [retry](https://github.com/edithatogo/digitalequity/actions/runs/51926769562) | Source retrieval timed out on both runs. Publisher-specific redistribution remains unevidenced. | No original admission or transfer. |
 
+The [job log extracts](./actions.json) preserve the HTTP status codes,
+timeout messages and UTC times. The aggregate receipts alone establish
+curl exit 22 for the HTTP failures. They do not distinguish 403 and 503.
+The [hosted Silver test log](https://github.com/edithatogo/digitalequity/actions/runs/51923862354/job/160537241603)
+also records the two tests that require an Actions identity. Their local
+refusal is expected and supplies no passing test evidence.
+
 The ADII verification covered 29 ABS and 8 dashboard release files. Each
 report run independently verified a fresh native catalogue. The three
 CSV files and two Parquet files reproduced byte for byte. Temporary
@@ -40,10 +47,14 @@ remain. No upload, external contact or study release was made.
 
 ## Reproduction and receiving history
 
-- [Required receiving checks](./receiving.json) bind the candidate and
-  identical squash tree for each of #152–155. Each required app check
-  succeeded. These are final observations. The owner merged #152 and #155
-  while some optional checks were pending.
+- [Receiving records](./receiving.json) bind each candidate to an identical
+  squash tree for #152–155. All 44 required job results were eventually
+  successful. These observations do not establish pre-merge clearance.
+  For [#152](https://github.com/edithatogo/digitalequity/pull/152) the squash
+  commit time was 08:45:41 UTC. GitHub reports the merge and the contracts
+  completion in the same second at 08:45:42. Their order is unknown.
+  Coverage finished at 08:46:16 and evidence at 08:46:38, both after
+  the merge. The optional Rust analysis finished after #152 and #155.
 - [Actions evidence](./actions.json) identifies the manual trusted-main
   runs, including the failures, and their aggregate receipts. Original
   archives, research tables, local paths and runtime inventories stay
