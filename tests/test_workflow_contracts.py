@@ -349,7 +349,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health",
                                              "abs-geography", "mbsp", "phidu", "aihw-deaths", "ookla-2025q1",
                                              "abs-gcp-qld", "acma-rrl-docs", "aer-ergon-rin",
-                                             "accc-site-years", "qld-ed-quarters"])
+                                             "accc-site-years", "qld-ed-quarters", "dea-jasper"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -392,6 +392,11 @@ class MaintenanceProfileTests(unittest.TestCase):
                       workflow["on"]["pull_request"]["paths"])
         self.assertIn("conductor/verification/track-09-20261219/ed-activity/source-lock.json",
                       workflow["on"]["pull_request"]["paths"])
+        for watched in ("tools/jasper_water.py", "tools/dea_water.py", "tests/test_jasper_water.py",
+                        "conductor/verification/continuation-20261218/hazards/jasper/source-lock.json",
+                        "conductor/verification/continuation-20261218/hazards/jasper/protocol.json",
+                        "conductor/verification/continuation-20261218/hazards/jasper/control.json"):
+            self.assertIn(watched, workflow["on"]["pull_request"]["paths"])
         self.assertIn("tools/carrier_site_editions.py", workflow["on"]["pull_request"]["paths"])
         for parser in ("tools/intervention_history.py", "tools/acquire_mbsp_inventory.py"):
             self.assertIn(parser, workflow["on"]["pull_request"]["paths"])
@@ -498,6 +503,208 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertNotIn(data, receipt.read_bytes())
                     self.assertNotIn("example.invalid", receipt.read_text())
                     self.assertEqual(list(root.iterdir()), [receipt])
+
+    def test_jasper_metadata_selection_rejects_any_other_version_or_role(self):
+        from tools import verify_archive_packet as reader
+        from dataclasses import replace
+        from unittest.mock import patch
+
+        p = verify.ROOT / "conductor/verification/continuation-20261218/hazards/jasper"
+        raw = (p / "source-lock.json").read_bytes()
+        self.assertEqual(hashlib.sha256(raw).hexdigest(), reader.JASPER_LOCK)
+        manifest = {s["id"]: s for s in json.loads(raw)["sources"]}
+        rows = reader.jasper_references()
+        self.assertEqual([r.name for r in rows], ["CC_BY_4_TERMS", "DEA_WATER_PRODUCT", "event",
+                                                "comparison", "post", "prior", "extended"])
+        self.assertEqual([r.kind for r in rows], ["terms", "support"] + ["catalogue"] * 5)
+        for row in rows:
+            source = manifest[row.name]
+            self.assertEqual((row.url, row.size, row.digest),
+                             (source["url"], source["bytes"], source["sha256"]))
+            cmd = reader.command(row, Path("screen"))
+            self.assertEqual(cmd[cmd.index("--max-redirs") + 1], "0")
+            self.assertEqual(cmd[-1], source["url"])
+            self.assertNotIn(".tif", row.url)
+        with (patch.dict(reader.os.environ, {}, clear=True), patch.object(reader, "fetch") as fetch,
+              tempfile.TemporaryDirectory() as temp):
+            root = Path(temp)
+            with self.assertRaises(ValueError):
+                reader.main("dea-jasper")
+            for bad in (rows[1:], rows[:-1], rows[::-1], rows + rows[2:3],
+                        [*rows[:2], replace(rows[2], url=rows[3].url), *rows[3:]],
+                        [*rows[:-1], replace(rows[-1], digest="a" * 64)]):
+                with self.assertRaises(ValueError):
+                    reader.check(bad, root / "receipt.json", {"source": "dea-jasper"}, root)
+            fetch.assert_not_called()
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_jasper_binds_both_selections_and_refuses_same_size_changes(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        relative = Path("conductor/verification/continuation-20261218/hazards/jasper")
+        names = ("source-lock.json", "protocol.json", "control.json")
+        with tempfile.TemporaryDirectory() as folder, patch.object(reader, "ROOT", Path(folder)):
+            target = Path(folder) / relative
+            target.mkdir(parents=True)
+            for item in names:
+                (target / item).write_bytes((verify.ROOT / relative / item).read_bytes())
+            self.assertEqual(len(reader.jasper_references()), 7)
+            for item in names:
+                path = target / item
+                prior = path.read_bytes()
+                path.write_bytes(prior[:-1] + b" ")
+                with self.subTest(name=item), self.assertRaises(ValueError):
+                    reader.jasper_references()
+                path.write_bytes(prior)
+
+    @staticmethod
+    def jasper_responses():
+        def scene(name, stamp):
+            return {"collection": "ga_ls_wo_3", "id": "do not copy " + name,
+                    "properties": {"datetime": stamp, "platform": "landsat-9",
+                                   "landsat:collection_category": "T1", "dea:dataset_maturity": "final",
+                                   "landsat:wrs_path": 95, "landsat:wrs_row": 72}}
+
+        def listings(*items):
+            return {"type": "FeatureCollection", "features": list(items), "links": [],
+                    "numberMatched": len(items), "numberReturned": len(items)}
+
+        other = scene("comparison", "2023-11-10T14:00:00Z")
+        before = scene("control-before", "2023-11-16T14:00:00Z")
+        later = scene("control-later", "2023-12-18T14:00:00Z")
+        return {"event": listings(), "comparison": listings(other), "post": listings(later),
+                "prior": listings(before), "extended": listings(other, before, later)}
+
+    def test_jasper_distinguishes_absence_controls_and_inconsistent_catalogues(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def encoded(catalogues):
+            return {k: json.dumps(v).encode() for k, v in catalogues.items()}
+
+        sample = self.jasper_responses()
+        result = reader.jasper_calendar(encoded(sample))
+        self.assertEqual(result["event"], {"status": "target_search_empty", "target_found": 0,
+                         "prior_found": 1, "pairs": 0, "excluded": 0, "unpaired": 1})
+        self.assertEqual(result["technical_control"]["pairs"], 1)
+        self.assertEqual(result["wider_catalogue_matched"], 3)
+        for key, change in (
+            ("extended", {"numberMatched": 4}), ("prior", {"numberReturned": True}),
+            ("event", {"error": {"description": "no observations"}}), ("event", {"success": False}),
+            ("event", {"links": [{"rel": ""}]}), ("comparison", {"links": [None]}),
+            ("post", {"links": [{"rel": "next"}]}), ("post", {"links": {}}),
+            ("event", sample["post"]), ("prior", sample["event"]),
+            ("comparison", sample["event"]), ("extended", sample["prior"]),
+            ("extended", {"features": sample["extended"]["features"][:2] * 2,
+                          "numberMatched": 4, "numberReturned": 4}),
+        ):
+            bad = deepcopy(sample)
+            bad[key].update(change)
+            with self.subTest(key=key, change=change), self.assertRaises(ValueError):
+                reader.jasper_calendar(encoded(bad))
+        bodies = encoded(sample)
+        for body in [b"[]", b"{}", b"not JSON", b'{"oops":NaN}', b'{"x":1,"x":2}',
+                     bodies["event"].replace(b'"links":', b'"n":1e400,"links":')]:
+            with self.assertRaises(ValueError):
+                reader.jasper_calendar({**bodies, "event": body})
+        for bad in ({**bodies, "other": b"{}"}, dict(list(bodies.items())[1:])):
+            with self.assertRaises(ValueError):
+                reader.jasper_calendar(bad)
+
+    def test_jasper_refuses_paging_and_boundaries_outside_the_locked_utc_queries(self):
+        from tools import verify_archive_packet as reader
+        from copy import deepcopy
+
+        def inspect(sample):
+            return reader.jasper_calendar({k: json.dumps(v).encode() for k, v in sample.items()})
+
+        for name in self.jasper_responses():
+            for rel in ("next", "PREV", "previous", " Next ", " prev ", "Previous"):
+                sample = self.jasper_responses()
+                sample[name]["links"].append({"rel": rel, "href": "urn:fixture"})
+                with self.subTest(name=name, rel=rel), self.assertRaises(ValueError):
+                    inspect(sample)
+        for name, end in (("event", "2023-12-18"), ("comparison", "2023-11-16"),
+                          ("post", "2023-12-26"), ("prior", "2023-11-24"),
+                          ("extended", "2023-12-31")):
+            for offset, valid in (("", True), (".000000", True), (".000001", False), (".999", False)):
+                sample = self.jasper_responses()
+                item = deepcopy(sample["post"]["features"][0])
+                item["id"] = "new sample"
+                item["properties"]["datetime"] = end + "T13:59:59" + offset + "Z"
+                for key in {name, "extended"}:
+                    listing = sample[key]
+                    listing["features"].append(item)
+                    listing["numberMatched"] += 1
+                    listing["numberReturned"] += 1
+                with self.subTest(name=name, offset=offset):
+                    if valid:
+                        self.assertEqual(inspect(sample)["wider_catalogue_matched"], 4)
+                    else:
+                        with self.assertRaises(ValueError):
+                            inspect(sample)
+
+    def test_jasper_must_reconcile_declared_stac_context_with_the_full_listing(self):
+        from tools import verify_archive_packet as reader
+
+        def inspect(sample):
+            return reader.jasper_calendar({k: json.dumps(v).encode() for k, v in sample.items()})
+
+        for name in self.jasper_responses():
+            sample = self.jasper_responses()
+            n = len(sample[name]["features"])
+            for context in ({"matched": n}, {"returned": n}, {"matched": n, "returned": n, "limit": 100}):
+                sample[name]["context"] = context
+                self.assertEqual(inspect(sample)["wider_catalogue_matched"], 3)
+            for context in (None, [], {"matched": bool(n)}, {"returned": float(n)}, {"matched": "1"},
+                            {"matched": 40, "returned": n}, {"matched": n, "returned": n + 1}):
+                with self.subTest(name=name, context=context), self.assertRaises(ValueError):
+                    sample[name]["context"] = context
+                    inspect(sample)
+
+    def test_jasper_checks_all_seven_editions_before_reading_catalogue_contents(self):
+        from tools import verify_archive_packet as reader
+        from unittest.mock import patch
+
+        for bad, drift, expected in [(False, None, 0), (True, None, 1)] + [
+                (False, row.name, 1) for row in reader.jasper_references()]:
+            bodies = {k: json.dumps(v).encode() for k, v in self.jasper_responses().items()}
+            bodies.update(CC_BY_4_TERMS=b"legal", DEA_WATER_PRODUCT=b"guide")
+            if bad:
+                bodies["event"] = b"{}"
+            rows = [reader.Asset(row.name, row.kind, row.url, len(bodies[row.name]),
+                                 hashlib.sha256(bodies[row.name]).hexdigest()) for row in reader.jasper_references()]
+
+            def fetch(asset, path):
+                path.write_bytes(bodies[asset.name] + (b"changed" if asset.name == drift else b""))
+                return subprocess.CompletedProcess([], 0, b"200")
+
+            with (tempfile.TemporaryDirectory() as temp, patch.object(reader, "jasper_references", return_value=rows),
+                  patch.object(reader, "fetch", side_effect=fetch) as calls,
+                  patch.object(reader, "jasper_calendar", wraps=reader.jasper_calendar) as inspect):
+                root = Path(temp)
+                output = root / "receipt.json"
+                self.assertEqual(reader.check(rows, output, {"source": "dea-jasper"}, root), expected)
+                self.assertEqual([call.args[0] for call in calls.call_args_list], rows)
+                self.assertEqual(inspect.call_count, int(drift is None))
+                self.assertEqual(list(root.iterdir()), [output])
+                doc = json.loads(output.read_bytes())
+                self.assertEqual(doc["jasper_lock_sha256"], reader.JASPER_LOCK)
+                self.assertEqual(doc["hub_bytes_uploaded"], 0)
+                self.assertEqual(len(doc["observations"]), 7)
+                for key in ("source_exact", "analytical_admission", "publication_authorised",
+                            "redistribution_authorised", "calibration_authorised", "raster_support_verified"):
+                    self.assertIs(doc[key], False)
+                self.assertIsNone(doc["water_change"])
+                for private in ("do not copy", "https://", "features", "landsat-9", "wrs_path"):
+                    self.assertNotIn(private, output.read_text())
+                if expected:
+                    self.assertIsNone(doc["calendar"])
+                    self.assertNotEqual(doc["status"], "matched_catalogue_calendar_only")
+                else:
+                    self.assertEqual(doc["status"], "matched_catalogue_calendar_only")
+                    self.assertEqual(doc["calendar"]["event"]["status"], "target_search_empty")
 
     def test_ed_metadata_uses_only_the_three_locked_public_references(self):
         from tools import verify_archive_packet as reader
