@@ -3,6 +3,9 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
+- [~] Check the historical terms and format dictionary using the
+  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks).
+  Keep technical archive access separate and exclude client information.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
 - [~] Register Ookla Open Data tiles (`CC BY-NC-SA 4.0`) behind the Platinum

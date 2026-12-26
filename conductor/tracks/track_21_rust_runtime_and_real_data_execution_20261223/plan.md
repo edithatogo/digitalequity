@@ -44,6 +44,11 @@ Actual public-source execution occurs entirely within GitHub Actions.
   ran the ten batch checks and 31 native support tests on synthetic fixtures.
   The replay job uses PyArrow 27.0.0. The default offline installer need
   not provision this optional dependency for contract checks alone.
+- [~] Check whether the Track 00 Queensland Census archive and terms can
+  be recovered for the previously qualified SA2 through the
+  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks).
+  Hold batch execution until a separate check confirms the original,
+  terms, G01 and G18 mapping and independent batch pin.
 - [ ] Once source intake supplies exact admitted inputs and reviewed format
   mappings, run the shared batch in Actions and verify candidate Silver
   materialisation. Admit outputs to the existing medallion catalogue only
