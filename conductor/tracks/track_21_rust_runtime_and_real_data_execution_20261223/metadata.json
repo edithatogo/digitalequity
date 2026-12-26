@@ -32,6 +32,7 @@
     "dhe::tabular uses polars-core/polars-arrow (no polars-io/object_store until quick-xml >= 0.41) and src/medallion.rs stays strictly 3-tier."
   ],
   "active_slices": [
+    "TRACK-21-PR-1",
     "TRACK-21-PR-2"
   ],
   "completed_slices": [],

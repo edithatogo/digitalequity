@@ -239,6 +239,7 @@ assert rustc.split()[1] == sys.argv[1], 'installed Rust differs from rust-toolch
             ("rust-format", ("fmt", "--all", "--", "--check")),
             ("rust-tests", ("test", "--locked", "--offline", "--lib")),
             ("rust-publication", ("test", "--locked", "--offline", "--bin", "dhe", "publication_tests")),
+            ("rust-logging", ("test", "--locked", "--offline", "--test", "cli_logging")),
             ("rust-clippy", ("clippy", "--locked", "--offline", "--all-targets", "--", "-D", "warnings")),
             ("rust-build", ("build", "--locked", "--offline")),
         ):
