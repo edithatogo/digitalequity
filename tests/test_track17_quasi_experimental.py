@@ -65,12 +65,17 @@ class Track17QuasiExperimentalTests(unittest.TestCase):
 
         rows, cases = transfer.panel()
         spec = cases["split"]
-        returned = {k: spec[k] for k in transfer.PREDICTIVE}
-        transfer.check_export(spec, {**returned, "module_version": None})
-        for key, val in [("coefficients", [4, .5, -.5]), ("basis_terms", []),
-                         ("spec_version", "1.1"), ("feature_schema", None), ("publication_authorised", True)]:
+        returned = {**{k: spec[k] for k in transfer.PREDICTIVE}, "module_version": None}
+        transfer.check_export(spec, returned)
+        # Keep the complete shape while changing just one predictive value.
+        for key, val in [("coefficients", [4., .5, -.5]), ("basis_terms", []),
+                         ("spec_version", "1.1"), ("feature_schema", None),
+                         ("module_version", "changed"), ("publication_authorised", True)]:
             with self.subTest(field=key), self.assertRaises(ValueError):
                 transfer.check_export(spec, {**returned, key: val})
+        for key in returned:
+            with self.subTest(missing=key), self.assertRaises(ValueError):
+                transfer.check_export(spec, {k: value for k, value in returned.items() if k != key})
         for v in ([], [2, 3], [float("nan")], [float("inf")], [True], [None], ["1"], [1.00001]):
             with self.assertRaises(ValueError):
                 transfer.compare(v, [1.])

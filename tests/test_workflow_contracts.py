@@ -107,8 +107,16 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(provider["ref"], "dfc8a8c0139c00a55296e2994e97d1b1a029b202")
         self.assertEqual(provider["persist-credentials"], "false")
         paths = spec["on"]["pull_request"]["paths"]
-        for rel in ["tests/verify_track20_mars.py","tests/interop/mars.schema.json","tests/interop/mars_worker.py","tests/test_track17_quasi_experimental.py","frontier/quasi_experimental_frontier.py"]:
+        for rel in ("tests/verify_track20_mars.py", "tests/interop/mars.schema.json",
+                    "tests/interop/mars_worker.py", "tests/test_track17_quasi_experimental.py",
+                    "tests/verify_track17_pymars_interop.py", "frontier/quasi_experimental_frontier.py"):
             self.assertIn(rel, paths)
+        unit, = [s for s in steps if "tests/test_track17_quasi_experimental.py" in s.get("run", "")]
+        self.assertNotIn("if", unit)
+        self.assertNotIn("continue-on-error", unit)
+        self.assertEqual(unit["run"], "python -I -B tests/test_track17_quasi_experimental.py")
+        parity, = [s for s in steps if "record_parity.sh" in s.get("run", "")]
+        self.assertLess(steps.index(unit), steps.index(parity))
         provision, = [s["run"] for s in steps if "uv sync" in s.get("run", "")]
         self.assertIn("uv sync --locked --no-dev --no-editable --python 3.14.10", provision)
         self.assertIn("--require-hashes", provision)
