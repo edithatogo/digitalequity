@@ -457,7 +457,7 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "2888c1b952cc3561d4db3b13f08209a059cc3e3b122bae04c9d7cc0bf82abf7c"
+      "sha256": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
