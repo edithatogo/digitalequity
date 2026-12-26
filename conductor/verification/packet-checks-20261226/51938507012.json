@@ -1,0 +1,65 @@
+{
+  "analytical_admission": false,
+  "event": "workflow_dispatch",
+  "git_revision": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+  "hub_bytes_uploaded": 0,
+  "observations": [
+    {
+      "curl_exit": 0,
+      "exact": true,
+      "expected_bytes": 4903308,
+      "expected_sha256": "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731",
+      "http_status": "200",
+      "id": "PHIDU_QLD_LGA_202612",
+      "kind": "original",
+      "observed_bytes": 4903308,
+      "observed_sha256": "01df081d4362eb82c838b6d1b2ca4c42a4396bfe5b8eeb187a04738fdd07a731"
+    },
+    {
+      "curl_exit": 0,
+      "exact": true,
+      "expected_bytes": 23206219,
+      "expected_sha256": "4f709689b1f1d44e65dbc81c7397d69629fbfb2cab26946a454ea3ede334f1ff",
+      "http_status": "200",
+      "id": "PHIDU_AUST_LGA_202612",
+      "kind": "original",
+      "observed_bytes": 23206219,
+      "observed_sha256": "4f709689b1f1d44e65dbc81c7397d69629fbfb2cab26946a454ea3ede334f1ff"
+    },
+    {
+      "curl_exit": 0,
+      "exact": false,
+      "expected_bytes": 44196,
+      "expected_sha256": "d8d9589919ced63fd9356a180ead74d27364c999ba2e20f1d5b42943c600ded1",
+      "http_status": "200",
+      "id": "PHIDU_terms",
+      "kind": "terms",
+      "observed_bytes": 44196,
+      "observed_sha256": "12eab02896fbf5c017c01d17aed6b707e9489c0793901495fdc688f4346ce008"
+    },
+    {
+      "curl_exit": 0,
+      "exact": true,
+      "expected_bytes": 1659968,
+      "expected_sha256": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd",
+      "http_status": "200",
+      "id": "PHIDU_notes",
+      "kind": "support",
+      "observed_bytes": 1659968,
+      "observed_sha256": "6fab3651eedff5fac24533d2b94fb5f20ce960af9045db6d60fbc2bb4633b1fd"
+    }
+  ],
+  "packets": {
+    "hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+    "hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a"
+  },
+  "publication_authorised": false,
+  "run_attempt": "1",
+  "run_id": "51938507012",
+  "schema_version": "1.0.0",
+  "source": "phidu",
+  "source_exact": true,
+  "status": "packet_incomplete_or_changed",
+  "support_exact": true,
+  "terms_exact": false
+}
