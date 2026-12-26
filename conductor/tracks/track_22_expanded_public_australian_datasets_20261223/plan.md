@@ -3,16 +3,15 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
-- [~] Check the historical terms and format dictionary using the
-  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks).
-  Keep technical archive access separate and exclude client information.
+- [x] [Match the ACMA terms and format dictionary](../../verification/track22-telecom-20261226/README.md#acma)
+  to the historical receipt. Keep technical archive access separate and
+  exclude client information.
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
-- [~] Register Ookla Open Data tiles (`CC BY-NC-SA 4.0`) behind the Platinum
-  non-commercial licence gate with SHA-256 provenance receipts.
-  [Check the two Q1 2025 editions](../../../docs/ookla-quarter.md) on
-  trusted main and retain the version and digest comparisons without
-  transferring measurements or promoting the global objects.
+- [x] [Register the Ookla Q1 2025 mobile and fixed versions](../../verification/track22-telecom-20261226/README.md#speedtest-by-ookla)
+  behind the Platinum non-commercial licence gate. Two trusted runs
+  agreed on the SHA-256 receipts. Keep both global objects out of
+  analytical and publication layers.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [x] Reproduce the locked ADII 2025 report at its published geography.
