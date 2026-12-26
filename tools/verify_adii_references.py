@@ -122,7 +122,7 @@ def check(scratch, receipt, identity):
     with tempfile.TemporaryDirectory(dir=scratch) as work:
         root = Path(work)
         for source, _ in pairs:
-            observations.append(dashboard.retrieve(source, root))
+            observations.append(dashboard.retrieve(source, root, direct_only=True))
             save("reference_checks_pending")
         try:
             result = inspect(root, pairs, observations)

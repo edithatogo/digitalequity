@@ -37,13 +37,13 @@ def reviewed():
     return sources, previous
 
 
-def command(source, path):
+def command(source, path, *, direct_only=False):
     if source not in reviewed()[0]:
         raise ValueError("unregistered selection")
     # The original public selector only chooses a chart. Never redirect a form.
     form = source.get("request")
     args = ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
-            "--location", "--max-redirs", "0" if form else "1", "--fail", "--silent",
+            "--location", "--max-redirs", "0" if form or direct_only else "1", "--fail", "--silent",
             "--connect-timeout", "8", "--max-time", "38", "--max-filesize", str(1 << 20),
             "--output", str(path), "--write-out", "%{http_code}:%{num_redirects}"]
     if form:
@@ -51,9 +51,10 @@ def command(source, path):
     return [*args, "--", source["url"]]
 
 
-def fetch(source, path):
+def fetch(source, path, *, direct_only=False):
     intake.require_manual_main()
-    return subprocess.run(command(source, path), capture_output=True, timeout=45, check=False)
+    return subprocess.run(command(source, path, direct_only=direct_only),
+                          capture_output=True, timeout=45, check=False)
 
 
 def unlinked(path):
@@ -64,7 +65,7 @@ def single_file(path):
     return unlinked(path) and path.is_file() and path.stat().st_nlink == 1
 
 
-def retrieve(source, root):
+def retrieve(source, root, *, direct_only=False):
     outcome = {"id": source["id"], "exact": False, "expected_bytes": source["bytes"],
                "expected_sha256": source["sha256"]}
     dest = root / source["path"]
@@ -72,7 +73,7 @@ def retrieve(source, root):
         raise ValueError("expected a fresh dashboard input")
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
-        response = fetch(source, dest)
+        response = fetch(source, dest, direct_only=direct_only)
     except subprocess.TimeoutExpired:
         return {**outcome, "error": "deadline"}
     match = re.fullmatch(rb"([0-9]{3}):([01])", response.stdout)
@@ -80,7 +81,7 @@ def retrieve(source, root):
         return {**outcome, "error": "invalid_transport_summary"}
     status, hops = match[1].decode("ascii"), int(match[2])
     outcome.update(http_status=status, redirects=hops, curl_exit=response.returncode)
-    if status != "200" or response.returncode or (hops and "request" in source):
+    if status != "200" or response.returncode or (hops and (direct_only or "request" in source)):
         return outcome
     if not single_file(dest) or not 0 < dest.stat().st_size <= 1 << 20:
         return {**outcome, "error": "invalid_response_file"}

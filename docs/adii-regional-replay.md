@@ -74,7 +74,8 @@ does not enable the earlier `adii-fnq` comparison.
 
 The [reference checker](../tools/verify_adii_references.py) reads the
 original protocol and the pinned [paired outcomes](../conductor/verification/track22-source-rechecks-20261226/preflights.json).
-Request only the four fixed references. Accept only the identical direct
+Request only the four fixed references. Disable redirects for these
+requests before checking the responses. Accept only the identical direct
 HTTP results, lengths and digests observed in both attempts. The `exact`
 field on each observation still compares with the original protocol.
 An exact repeat of the later edition therefore has three false fields

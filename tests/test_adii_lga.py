@@ -367,7 +367,8 @@ class RegionalDashboardTests(unittest.TestCase):
 
         items, files, previous = self.invented()
         for drift in [None, *(s["id"] for s in items), "timeout", "status", "routing", "output", "move", "drift_after"]:
-            def fetch(s, path):
+            def fetch(s, path, *, direct_only):
+                self.assertIs(direct_only, False)
                 data = files[s["id"]]
                 if drift == "timeout":
                     raise subprocess.TimeoutExpired("fetch", 1)
@@ -503,7 +504,8 @@ class RegionalDashboardTests(unittest.TestCase):
                     with patch.object(adii, "run", side_effect=substitute), self.assertRaises(ValueError):
                         gate.readback(Path(temp), second, previous)
         for link in ("symlink_to", "hardlink_to"):
-            def fetch(source, path):
+            def fetch(source, path, *, direct_only):
+                self.assertIs(direct_only, False)
                 retained = root / "retained"
                 retained.write_bytes(files[source["id"]])
                 getattr(path, link)(retained)
@@ -545,7 +547,10 @@ class ReferenceEditionTests(unittest.TestCase):
         self.assertEqual([old["bytes"] for old, _ in reviewed], [54680, 134663, 141078, 48053])
         for (source, expected), length in zip(reviewed, (54680, 134708, 141204, 48053), strict=True):
             self.assertNotIn("request", source)
-            self.assertNotIn("--data-raw", pages.dashboard.command(source, Path("output")))
+            for direct, limit in ((True, "0"), (False, "1")):
+                args = pages.dashboard.command(source, Path("output"), direct_only=direct)
+                self.assertNotIn("--data-raw", args)
+                self.assertEqual(args[args.index("--max-redirs") + 1], limit)
             self.assertEqual(expected["observed_bytes"], length)
             self.assertEqual(source["id"], expected["id"])
             self.assertEqual(source["sha256"] == expected["observed_sha256"], source["id"].endswith("SCRIPT"))
@@ -601,7 +606,8 @@ class ReferenceEditionTests(unittest.TestCase):
                                                   "expected_sha256": script["sha256"]})
                 calls = []
 
-                def invented(source, dest):
+                def invented(source, dest, *, direct_only):
+                    self.assertIs(direct_only, True)
                     self.assertNotIn("request", source)
                     i = len(calls)
                     calls.append(dest)
