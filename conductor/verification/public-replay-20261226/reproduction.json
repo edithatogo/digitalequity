@@ -1,0 +1,125 @@
+{
+  "schema_version": 1,
+  "date_utc": "2026-12-26",
+  "release_inventories": [
+    {
+      "files_verified": 29,
+      "repository": "edithatogo/digitalequity-public-data",
+      "revision": "0e3afd440712aeb7a9f2091f8e4ed07abf3caceb"
+    },
+    {
+      "files_verified": 8,
+      "repository": "edithatogo/digitalequity-adii-2024",
+      "revision": "1bae673dcf47a1b40b3aa14f734bbd7b82c468e5"
+    }
+  ],
+  "adii_report": {
+    "runs": [
+      51923862354,
+      51924286080
+    ],
+    "matching_fields": {
+      "attribution": "Thomas et al. (2025), Measuring Australia’s Digital Divide: 2025 Australian Digital Inclusion Index. RMIT, Swinburne and Telstra. DOI 10.60836/mtsq-at22",
+      "care_promotion": false,
+      "causal_status": "not_estimable",
+      "digital_health_linkage": false,
+      "fnq_estimate": null,
+      "outputs": {
+        "national.csv": {
+          "bytes": 7133,
+          "sha256": "8f2dfa201b72e5ba760c02aaae498214acd6674e16f0e29509b5758ad2c31a6b"
+        },
+        "published.csv": {
+          "bytes": 6914,
+          "sha256": "a4b5d7b7a4294aaafd42aca6b0968dd7c1739d9c1f66d53a006e177c908fda96"
+        },
+        "qld-aus.csv": {
+          "bytes": 1405,
+          "sha256": "83f919a36763582670eae16eb55c2511c38c36e2b15af12b52e179b3919ef1a7"
+        }
+      },
+      "parquet_readback": {
+        "national.parquet": {
+          "bytes": 4144,
+          "columns": 11,
+          "pyarrow": "27.0.0",
+          "rows": 44,
+          "sha256": "17fd8b024abd743271cc1379205b1d8a8c626ea86db35204b73b53a832908669"
+        },
+        "published.parquet": {
+          "bytes": 3617,
+          "columns": 10,
+          "pyarrow": "27.0.0",
+          "rows": 44,
+          "sha256": "91f743e680fdc2c1789d097a57eefff8eec82a354df4ca36410abf0480e381bf"
+        }
+      },
+      "pdf_extractor": "pdftotext version 26.01.0",
+      "producer_sha256": {
+        "driver": "f95260545df8645da78bfb868ff719434e14e1d46fbf81badf70c5dfe8b81c1b",
+        "extractor": "1415afc39eb15faaff10af8fafd7528b496bc5ebe2c36e4137711866bade19f8",
+        "source": "5786f613dd2ed95d9a02876f96ec894194bc402dbe9436d3939013f29286a479"
+      },
+      "publication_authorised": false,
+      "published_cells": 44,
+      "qld_aus_cells": 8,
+      "receipt_sha256": "256b1a5cb4b51334424840608c3277ae396ccd17183c70933e3a3517d57798f3",
+      "redistribution": "CC BY-NC-SA 4.0 text/data only, exclude logos",
+      "scientific_admission_granted": false,
+      "source_sha256": "1f87537c9a6280155fa1a9660e9fa3031a8eaae664fbbf9f522e4ad871d756ec",
+      "status": "report_reproduced"
+    },
+    "runner_path_dependent": [
+      "inventory_sha256",
+      "catalogue_sha256"
+    ],
+    "per_run": [
+      {
+        "run_id": 51923862354,
+        "inventory_sha256": "b0c596df45ed8f64b247c8cb7902c9ffb745c0078dca6c7f994df3a938b2080a",
+        "catalogue_sha256": "0663fa3f496ed00e83f24186ca2b3f945a7ec511118935c8a1178be340fb35a6"
+      },
+      {
+        "run_id": 51924286080,
+        "inventory_sha256": "7447e806e11603f3e31ef288fac0030d79fa70485df1d45e4adc70e4a3a7ef51",
+        "catalogue_sha256": "676a5aef8235da77ac22e07ae7ddb0d4dbb4e673c20b912499ebc1c34b5824e1"
+      }
+    ]
+  },
+  "study01_support": {
+    "runs": [
+      51926660378,
+      51926752104
+    ],
+    "summary_sha256": {
+      "fnq": "cef51ba8907ecb974cb65b6293a19d7a08d74edcc9e29de780654526ba049b22",
+      "national": "1ee98197d115662c70ad945b90409617c4d64383419141cb73ca791535fc3788"
+    },
+    "producer_sha256": "99c7aade5d71afd68a9495fa78ae9fd2e847fc40d046fb4699532f835000dbfe",
+    "decision_sha256": "7c6282d65472444f27ed8f5d0f82077a4c97f396f726421fc1fc56ed9701bf00",
+    "support_audit_sha256": "a21e538877243d0cfb0070d99894cc1e00cbc8d59223a3c55dbf71a586ee0133",
+    "inputs": {
+      "abs/seifa/fnq/seifa_profiles.csv": "4d6bfae3d3272bbd2eb99571250cff50851c239231c0129a6c792030910c4fe9",
+      "abs/seifa/national/seifa_profiles.csv": "b86edc03ea3e64331442f8a0eb2b6165d20e12413ecefa7175025d196be8b28b",
+      "adii/fnq/adii_lga.csv": "4905b9adeb01505b6e38cf851f02a7aa2f2c28096dde43d16cc924549b3ef54a",
+      "adii/national/adii_lga.csv": "7b0f7f59c3a87759b1c48066cf31af89c332e1d47b753a993d06d459a1dd6281",
+      "description/fnq-execution.json": "ba647c6e2ded5cd663495e5aea7ce8e55b697f67994e98f65c9cb3cb7ed398b1",
+      "description/national-execution.json": "4ed1826bc6683b655185ee356b107a7d9e80545bfaab3a147ed2699f176b3a70",
+      "health/fnq-execution.json": "caf33330ac666b4566ffccc061d34d40008f68159bc86b79296af58fdf245288",
+      "health/national-execution.json": "53dbdf690a49de1aa6582f6caf01c04ce944ba9d80bca077e6c31784d4ed6fe9",
+      "review/final-profile-review.json": "77516c0e124c0d90e66894c46eef31212566f9e71548dba9e4940de25a574d09",
+      "sources/track07-adii-fnq.json": "2d48673bbb5c68d5f5dfd7007c7f173848dbc5b9b6848437a64db375e217c051",
+      "sources/track07-adii-national.json": "1035c318572dd9be8f353b1c4ae9f8baf4f0b048419b620f4f206f6602b174da",
+      "sources/track07-public-releases.json": "3193eac9b786339dc5fd56d4a064292a7b92ae80052280882de58cb7a6602ef2"
+    },
+    "reproduced_after_excluding_run_id": true
+  },
+  "limits": {
+    "publication_authorised": false,
+    "scientific_admission": false,
+    "real_health_replay": false,
+    "paired_sensitivity": false,
+    "hub_bytes_uploaded": 0,
+    "external_contacts": 0
+  }
+}
