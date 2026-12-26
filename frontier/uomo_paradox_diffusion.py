@@ -236,8 +236,12 @@ def _predict_native(evaluate: Evaluator, model: str, times: list[float],
     require(all(x >= 0 for row in rows for x in row), "negative native level")
     if model == "norton_bass":
         for j, launch in enumerate(options["launch_times"]):
-            require(all(r[j] == 0 for t, r in zip(times, rows, strict=True) if t < launch),
-                    "pre-launch generation in native prediction")
+            require(all(r[j] == 0 for t, r in zip(times, rows, strict=True) if t <= launch),
+                    "nonzero native generation at or before launch")
+            # A right derivative can be nonzero at launch. Substitution can
+            # produce a negative rate later in a generation's lifetime.
+            require(all(r[j] == 0 for t, r in zip(times, rates, strict=True) if t < launch),
+                    "nonzero pre-launch rate in native prediction")
     elif times[0] == options["initial_time"]:
         require(all(math.isclose(got, expected, rel_tol=1e-12, abs_tol=1e-14)
                     for got, expected in zip(rows[0], options["initial_values"], strict=True)),
@@ -683,17 +687,21 @@ def calibrate_split_conformal(
                 and metadata.get("confidence") == conf
                 and metadata.get("assumptions") == payload["assumptions"]
                 and metadata.get("temporal_block_holdout") is True
-                and all(metadata.get(key) == value for key, value in block_metadata.items()),
+                and all(_finite_float(metadata.get(key), key) == block_metadata[key]
+                        for key in ("calibration_end_time", "holdout_start_time")),
                 "native calibration changed the holdout boundary")
         width = _finite_float(metadata.get("interval_half_width"), "native half-width")
-        require(width >= 0 and math.isclose(width, cal_scores[rank-1], rel_tol=1e-12, abs_tol=1e-14),
+        require(width == cal_scores[rank - 1],
                 "native half-width differs from calibration-only residual rank")
         lower, upper = answer.get("lower"), answer.get("upper")
-        for values, sign in ((lower, -1), (upper, 1)):
-            require(isinstance(values, list) and len(values) == n
-                    and all(math.isclose(_finite_float(v, "native bound"), p + sign*width,
-                                         rel_tol=1e-12, abs_tol=1e-14)
-                            for p, v in zip(pred, values, strict=True)), "invalid native interval")
+        require(all(isinstance(values, list) and len(values) == n for values in (lower, upper)),
+                "invalid native interval support")
+        # Both endpoints are single binary64 operations. Even one ULP can
+        # change inclusion at a closed endpoint, including a singleton.
+        for lo, p, hi in zip(lower, pred, upper, strict=True):
+            require(_finite_float(lo, "lower") == p - width
+                    and _finite_float(hi, "upper") == p + width and lo <= p <= hi,
+                    "invalid native interval")
     covered = [lo <= a <= hi for lo, a, hi in zip(lower, obs, upper, strict=True)]
     coverage = sum(covered) / n
     holdout_coverage = sum(covered[i] for i in eval_indices) / len(eval_indices)

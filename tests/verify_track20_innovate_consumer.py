@@ -2,8 +2,12 @@
 """Compare all three synthetic scenario outputs with the pinned Innovate kernel."""
 from pathlib import Path
 import argparse
+import hashlib
 import json
 import math
+import os
+import platform
+import subprocess
 import sys
 from unittest.mock import patch
 
@@ -11,9 +15,25 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from frontier import uomo_paradox_diffusion as u
 
 
+def provenance() -> dict:
+    checkout = Path(__file__).resolve().parents[1]
+    sources = ("frontier/uomo_paradox_diffusion.py", "frontier/innovate_provider.py",
+               "tests/verify_track20_innovate_consumer.py",
+               ".github/workflows/track20-dapane-discount-receiving.yml")
+    return {
+        "consumer_revision": subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=checkout, text=True).strip(),
+        "consumer_python": platform.python_version(),
+        "source_sha256": {name: hashlib.sha256((checkout / name).read_bytes()).hexdigest()
+                          for name in sources},
+        "actions": {key: os.getenv("GITHUB_" + key.upper()) for key in (
+            "repository", "run_id", "run_attempt", "job", "event_name", "sha", "workflow_ref")},
+    }
+
+
 def verify(root: Path) -> dict:
-    if sys.version_info[:3] != (3, 15, 1):
-        raise RuntimeError("the consumer requires Python 3.15.1")
+    if sys.version_info[:3] != (3, 15, 1) or not __debug__:
+        raise RuntimeError("the consumer requires Python 3.15.1 with assertions enabled")
     expected = u.run_uomo_paradox_pipeline()
     provider = u.innovate_provider(root)
     calls = []
@@ -56,7 +76,7 @@ def verify(root: Path) -> dict:
                 match = (math.isclose(value, mirror[key], abs_tol=1e-8, rel_tol=1e-8)
                          if isinstance(value, float) else value == mirror[key])
                 assert match, (name, key, value, mirror[key])
-    return {"status": "passed", "revision": u.INNOVATE_PINNED_REVISION, "calls": len(calls),
+    return {**provenance(), "status": "passed", "revision": u.INNOVATE_PINNED_REVISION, "calls": len(calls),
             "scope": "modelled_scenario", "max_abs_errors": maxima,
             "trajectory_rows": actual["trajectory_row_count"], "scientific_admission": False,
             "consumer_replay_sha256": actual["deterministic_replay_sha256"]}

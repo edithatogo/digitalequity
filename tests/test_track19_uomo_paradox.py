@@ -39,6 +39,42 @@ class Track19UomoParadoxTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory, self.assertRaises(ValueError):
             uomo.innovate_provider(Path(directory))
 
+    def test_native_norton_bass_enforces_launch_support(self) -> None:
+        config = uomo.default_uomo_scenario_configs()["baseline_uomo_outdoor_only"]["norton_bass"]
+        times = [0.0, 1.0, 2.0]
+        def predict(reply):
+            return uomo.predict_norton_bass(times, config["parameters"], n_generations=4,
+                launch_times=config["launch_times"], innovate_evaluator=lambda _: reply)
+        sample = {"time": times, "rows": [[0.0]*4, [1.0, 0, 0, 0], [0.9, 0.1, 0, 0]],
+                  "rates": [[0.1, 0, 0, 0], [0.2, 0.1, 0, 0], [-0.1, 0.1, 0, 0]]}
+        self.assertEqual(predict(sample)["rates"], sample["rates"])
+        for field, i, j in (("rows", 0, 0), ("rows", 1, 1), ("rates", 0, 1),
+                            ("rates", 2, 2)):
+            wrong = json.loads(json.dumps(sample))
+            wrong[field][i][j] = 0.1
+            with self.subTest(field=field, i=i, j=j), self.assertRaises(ValueError):
+                predict(wrong)
+
+    def test_native_conformal_rejects_boundary_and_coverage_changes(self) -> None:
+        for width in (0.0, 0.5):
+            kwargs = dict(time=[0, 1, 2], predicted=[1, 1, 1],
+                          observed=[1, 1 + width, 1 + width], holdout=[0, 0, 1], confidence=0.5)
+            reply = uomo.calibrate_split_conformal(**kwargs)
+            reply["metadata"].update(temporal_block_holdout=True, calibration_end_time=1,
+                                     holdout_start_time=2)
+            def check(change):
+                return uomo.calibrate_split_conformal(**kwargs, innovate_evaluator=lambda _: {**reply, **change})
+            self.assertEqual(check({})["diagnostics"]["holdout_coverage"], 1.0)
+            cases = [{"metadata": {**reply["metadata"], "calibration_end_time": True}},
+                     {"upper": [1 + width, 1 + width, 1 + width - 1e-13]}]
+            if width == 0.0:
+                cases.extend([{"lower": [1 + 1e-13]*3, "upper": [1 - 1e-13]*3},
+                              {"lower": [1 - 1e-13]*3, "upper": [1 + 1e-13]*3},
+                              {"metadata": {**reply["metadata"], "interval_half_width": 1e-15}}])
+            for change in cases:
+                with self.subTest(width=width, change=change), self.assertRaises(ValueError):
+                    check(change)
+
     def test_native_conformal_requires_exact_temporal_block_and_width(self) -> None:
         kwargs = dict(time=[0, 1, 2, 3], observed=[1, 1.5, 2, 9],
                       predicted=[1, 1, 1, 1], holdout=[0, 0, 0, 1], confidence=0.5)
