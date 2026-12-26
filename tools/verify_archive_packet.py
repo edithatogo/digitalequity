@@ -294,14 +294,21 @@ def select(group: str) -> list[Asset]:
 
 def command(row: Asset, path: Path) -> list[str]:
     # The largest group has eight objects. Bound each attempt including retries.
+    dictionary = row.name == "dictionary"
+    if dictionary and row != ed_references()[1]:
+        raise ValueError("unrecognised dictionary edition")
     direct = (row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
-              or (row.name in ("cc4", "dictionary", "catalogue") and row in ed_references())
+              or (row.name in ("cc4", "catalogue") and row in ed_references())
               or row.url.startswith(("https://www.aer.gov.au/", "https://data.gov.au/")))
+    # Only the locked workbook may take one publisher-supplied HTTPS hop.
+    # No forwarded credentials. Discard headers and all location details.
+    redirects = "1" if dictionary else ("0" if direct else "3")
+    summary = "%{http_code}:%{num_redirects}" if dictionary else "%{http_code}"
     return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
-            "--location", "--max-redirs", "0" if direct else "3", "--silent", "--fail",
+            "--location", "--max-redirs", redirects, "--silent", "--fail",
             "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
             "--retry-max-time", "42", "--max-filesize", str(row.size + 1048576),
-            "--output", str(path), "--write-out", "%{http_code}", "--", row.url]
+            "--output", str(path), "--write-out", summary, "--", row.url]
 
 
 def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
@@ -324,8 +331,15 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
             response = fetch(row, path)
         except subprocess.TimeoutExpired:
             return {**outcome, "error": "deadline"}
-        outcome.update(curl_exit=response.returncode, http_status=response.stdout.decode("ascii"))
-        if response.returncode or response.stdout != b"200":
+        status = response.stdout
+        if row.name == "dictionary":
+            parsed = re.fullmatch(rb"([0-9]{3}):([01])", status)
+            if not parsed:
+                return {**outcome, "curl_exit": response.returncode, "error": "invalid_handoff_summary"}
+            status = parsed[1]
+            outcome["redirects"] = int(parsed[2])
+        outcome.update(curl_exit=response.returncode, http_status=status.decode("ascii"))
+        if response.returncode or status != b"200":
             return outcome
         # Reuse the same bounded bytes for size, digest and any structural check.
         # Large files without a reader can still be hashed incrementally.

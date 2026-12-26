@@ -195,7 +195,16 @@ main to check whether the earlier source catalogue lists suitable links.
 The [Track 09 lock](../conductor/verification/track-09-20261219/ed-activity/source-lock.json)
 pins exactly three objects for this check. Compare the CC BY 4.0 deed,
 field dictionary and [Queensland Health catalogue](https://www.data.qld.gov.au/api/3/action/package_show?id=emergency-departments-quarterly-data)
-without following redirects. Retain attribution to the State of Queensland
+over HTTPS. The deed and catalogue require a direct response.
+[The first attempt](https://github.com/edithatogo/digitalequity/actions/runs/51983328626)
+and [the repeat](https://github.com/edithatogo/digitalequity/actions/runs/51984235501)
+matched both files. The dictionary returned HTTP 302 to each direct
+request, which stopped the check before it could read the catalogue.
+Both attempts remain failures. For that exact dictionary entry only,
+allow one HTTPS redirect from the publisher. Record its count and final
+status without retaining redirect URLs or headers. Require curl success,
+HTTP 200, all 13,361 bytes and the previously reviewed SHA-256 before
+looking at quarter links. Retain attribution to the State of Queensland
 (Queensland Health). The catalogue is read only when all three editions
 match. The workflow never follows links found in it.
 
