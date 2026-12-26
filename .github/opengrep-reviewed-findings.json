@@ -437,11 +437,15 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "03f6455dd700eab1a6768f6b68747923898e1b87de2eb23f6f00cfbcf23a86eb"
+      "sha256": "fea4c13ead5ff4ca9abb5d875e1eecc9338241c9b4d15985081945d6ac4dfe46"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+    },
+    {
+      "path": "tools/verify_python_wheels.py",
+      "sha256": "d9686fb1829beb80ae1c1c0a58a4603ccce97b02cf0e2eaa715839f7ae99df3a"
     }
   ],
   "findings": [
