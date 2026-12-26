@@ -1,6 +1,7 @@
 # TRACK-20 — Plan
 
-Status: **in_progress** (Slices 1 and 2 Stage A complete with bounded parity receipts; Stage B mirror retirement not started).
+Status: **in_progress**. Slices 1 and 2 completed bounded Stage A parity.
+Stage B consumption is in progress. Offline references remain available.
 
 No existing capability in `frontier/*.py` may be removed until its owning
 slice completes **Stage A** (upstream PR merged, commit/tag SHA pinned, and
@@ -16,8 +17,12 @@ passing interop parity receipt verified).
 - [~] **Stage B (gated on Stage A):** First bounded increment: opt-in native
   Dapane discount consumption for the existing NEP26 threshold scenario; retain
   the offline reference and all TRACK-11 holds (#145 received).
-  Next bounded increment: native interval and supplied NWAU funding adapter
-  execution, retaining legacy output shape, explicit source provenance and cutoff.
+  The interval, funding, valuation, DCEA, heterogeneity and cross-fitted
+  EVPPI increments retain opt-in execution. Figure 3 now needs to preserve
+  provider gate ranks and show missing formal ENBS even when heuristic
+  benefits are supplied. Require synthetic refusal cases, repeat SVG/PDF
+  hashes and hosted provider parity. Retain scenario and redistribution
+  holds. Roll back the renderer and its receiving assertions together.
   Rewire callers to consume `dapane` and
   `voiage` directly; retire duplicated mirror logic while preserving thin AU
   payer/SA3 config and zero standalone `mchs` dependency.
