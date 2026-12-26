@@ -36,7 +36,9 @@ The [protocol](retrieval/protocol.md) defines the controlled questions,
 independent adjudication and decision rule. The [three reviewers](retrieval/adjudication.json)
 agreed on the [frozen answers](retrieval/answers.txt) before retrieval
 implementation. Retain all 26 valid questions, six refusals and 121
-question and edge pairs. Review results separately.
+question and edge pairs. The [local comparison](../../../docs/temporal-lookup.md)
+supports the SQL baseline on this fixture. Check the exact candidate
+against the independent key again in Actions before reception.
 
 - [~] Pre-register evidence questions and independently adjudicated answers. Compare SQL/lexical, traversal, and only justified vector/hybrid variants; measure accuracy/provenance, coverage, precision/recall, latency, cost, maintenance, reproducibility and rights. Adopt simplest passing or defer; no mandatory model or database.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
