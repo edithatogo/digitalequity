@@ -5,21 +5,50 @@
 import argparse
 import json
 from pathlib import Path
-from shutil import copytree
 import subprocess
 from tempfile import TemporaryDirectory
 
 
+MEMBERS = {"receipt.json", "synthetic-areas.json", "synthetic-areas.pmtiles"}
+
+
+def read_package(folder):
+    if (folder.absolute() != folder.resolve() or not folder.is_dir()
+            or {p.name for p in folder.iterdir()} != MEMBERS):
+        raise ValueError("expected only the three named package members")
+    contents = {}
+    for name in sorted(MEMBERS):
+        path = folder / name
+        if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size < 8192:
+            raise ValueError("expected a bounded regular package member")
+        with path.open("rb") as source:
+            data = source.read(8192)
+        if not 0 < len(data) < 8192:
+            raise ValueError("package member size changed")
+        contents[name] = data
+    return contents
+
+
 def check(folder, reader):
+    contents = read_package(folder)
+
+    def stage(scratch):
+        package = Path(scratch).resolve()
+        for name, data in contents.items():
+            (package / name).write_bytes(data)
+        return package
+
     def run(package):
         return subprocess.run(["node", reader, package], capture_output=True, timeout=30)
 
-    positive = run(folder)
+    with TemporaryDirectory() as scratch:
+        positive = run(stage(scratch))
     positive.check_returncode()
     status = json.loads(positive.stdout)
     if status.get("status") != "passed" or status.get("publication_authorised") is not False:
         raise ValueError("independent readback did not pass")
     changes = [
+        ("unlisted.txt", b"synthetic"),
         ("synthetic-areas.json", None), ("synthetic-areas.json", b"{}"),
         ("synthetic-areas.pmtiles", None), ("synthetic-areas.pmtiles", b"truncated"),
         ("receipt.json", None), ("receipt.json", {"synthetic": False}),
@@ -30,7 +59,7 @@ def check(folder, reader):
     ]
     for member, change in changes:
         with TemporaryDirectory() as scratch:
-            path = copytree(folder, Path(scratch) / "copy") / member
+            path = stage(scratch) / member
             if change is None:
                 path.unlink()
             elif isinstance(change, bytes):

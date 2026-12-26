@@ -2,13 +2,15 @@
 // Reference decode with the Protomaps reader and Mapbox Vector Tile parser.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { lstatSync, readFileSync, realpathSync } from "node:fs";
+import { lstatSync, readdirSync, readFileSync, realpathSync } from "node:fs";
 import { resolve } from "node:path";
 import { VectorTile } from "@mapbox/vector-tile";
 import Pbf from "pbf";
 import { PMTiles, FileSource } from "pmtiles";
 
 const [dir] = process.argv.slice(2);
+assert.equal(realpathSync(dir), resolve(dir), "unexpected package alias");
+assert.deepEqual(readdirSync(dir).sort(), ["receipt.json", "synthetic-areas.json", "synthetic-areas.pmtiles"]);
 function sha256(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
 }

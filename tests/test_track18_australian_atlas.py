@@ -20,6 +20,48 @@ from frontier import australian_atlas as atlas
 
 
 class Track18AustralianAtlasTests(unittest.TestCase):
+    def test_tile_package_accepts_only_the_three_named_regular_files(self):
+        from tests import verify_track21_tiles as verifier
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            folder = root / "set"
+            folder.mkdir()
+            sample = root / "extra"
+            sample.write_bytes(b"synthetic")
+            for name in ("synthetic-areas.json", "synthetic-areas.pmtiles", "receipt.json"):
+                (folder / name).write_bytes(b"x")
+            with mock.patch.object(verifier.subprocess, "run", side_effect=AssertionError("reader launched")):
+                for kind in ("unlisted", "link", "alias", "subfolder", "oversize", "listed_link"):
+                    with self.subTest(kind=kind):
+                        case = folder
+                        extra = folder / "other"
+                        receipt = folder / "receipt.json"
+                        if kind == "unlisted":
+                            extra.write_bytes(b"x")
+                        elif kind == "link":
+                            extra.symlink_to(sample)
+                        elif kind == "alias":
+                            case = root / "alias"
+                            case.symlink_to(folder, target_is_directory=True)
+                        elif kind == "subfolder":
+                            extra.mkdir()
+                        elif kind == "oversize":
+                            receipt.write_bytes(b"x" * 8192)
+                        else:
+                            receipt.unlink()
+                            receipt.symlink_to(sample)
+                        try:
+                            with self.assertRaises(ValueError):
+                                verifier.check(case, root / "never.mjs")
+                        finally:
+                            if kind == "subfolder":
+                                extra.rmdir()
+                            else:
+                                extra.unlink(missing_ok=True)
+                            receipt.unlink()
+                            receipt.write_bytes(b"x")
+
     def test_pmtiles_fixture_only_exposes_supported_values(self):
         sys.path.insert(0, str(ROOT / "tools/australian-atlas"))
         import build_tiles
