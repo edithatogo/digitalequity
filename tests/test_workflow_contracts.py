@@ -76,6 +76,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         for name, outputs in (
             ("discount-parity", ["dapane-discount", "voiage-evppi"]),
             ("innovate-parity", ["innovate-reference", "innovate-consumer"]),
+            ("paignia-parity", ["paignia-consumer"]),
         ):
             steps = jobs[name]["steps"]
             upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
@@ -151,7 +152,7 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_retained_evidence_uses_the_qualified_node24_uploader(self):
         expected = {
             "contracts": {"verification-contracts", "qualified-dhe"},
-            "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence"},
+            "track20-dapane-discount-receiving": {"track20-dapane-discount-evidence", "track20-innovate-evidence", "track20-paignia-evidence"},
             "outcomes-estimator": {"qualified-outcomes-estimator"},
             "track21-silver-qualification": {"track21-silver-evidence"},
             "repository-maintenance": {"maintenance-source", "verification-continuation", "ci-observation"},
@@ -401,7 +402,7 @@ class MaintenanceProfileTests(unittest.TestCase):
     def test_direct_python_jobs_verify_the_selected_patch_before_use(self):
         required = {
             "contracts": {"contracts"},
-            "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity"},
+            "track20-dapane-discount-receiving": {"discount-parity", "innovate-parity", "paignia-parity"},
             "outcomes-estimator": {"estimator"},
             "track21-silver-qualification": {"synthetic-silver"},
             "standards-automation": {"policy", "intake", "mutation", "evidence"},

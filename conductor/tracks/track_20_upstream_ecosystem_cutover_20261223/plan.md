@@ -36,6 +36,11 @@ passing interop parity receipt verified).
   [Innovate consumer](../../../docs/innovate-runtime.md) across all three
   scenarios. Retain the reference path during qualification. Complete the
   Paignia and UOGTO consumer separately before deciding mirror retirement.
+  - [~] Run the two Australian games through [pinned Paignia](../../../docs/paignia-runtime.md) solve and
+    export crates. Check the released UOGTO namespace and the two complete
+    enclosures, numerical certificates and annotations against the
+    synthetic benchmarks. Keep ontology membership and scientific holds
+    distinct from successful JSON-LD serialization.
 - [~] Retain the output and diagnostic log for each attempted synthetic
   comparison, including earlier successes when a later provider fails.
   Exercise this shared receiving rule on both jobs from
