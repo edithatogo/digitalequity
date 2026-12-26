@@ -1443,6 +1443,7 @@ class PublicReceiptTests(unittest.TestCase):
             "conductor/protocols/track07-adii-2024-lock.json",
             "conductor/verification/continuation-20261218/sources/track07-adii-fnq.json",
             "tools/verify_ookla_quarter.py",
+            "tests/test_track17_dapane_pr2a.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
