@@ -1,0 +1,295 @@
+{
+  "schema_version": "1.0.0",
+  "date_utc": "2026-12-26",
+  "scope": "Four fixed references only",
+  "repository": "edithatogo/digitalequity",
+  "branch": "main",
+  "slice_id": "TRACK-22-PR-2",
+  "software": {
+    "pr": 202,
+    "reviewed_head": "840f6c933b50a66da2f53bd567f183a25c2486fa",
+    "base_commit": "5e30959f3a5cf2fb6620768731376b890945b13c",
+    "main_commit": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+    "git_tree": "7e3e3d155d1d3afdedbfacafb3a6d601c8336627",
+    "merged_at": "2026-12-26T20:45:21Z",
+    "recorded_state": "OPEN",
+    "merge_state_at_review": "CLEAN",
+    "open_review_threads_at_reception": 0,
+    "checks_succeeded": 21,
+    "required_check_runs": [
+      {
+        "name": "contracts",
+        "job": 160795322266,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:41:55Z"
+      },
+      {
+        "name": "continuation-contracts",
+        "job": 160795323608,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:43Z"
+      },
+      {
+        "name": "estimator",
+        "job": 160795322058,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:37Z"
+      },
+      {
+        "name": "source-contract",
+        "job": 160795323313,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:14Z"
+      },
+      {
+        "name": "rust-advisory / advisory-audit",
+        "job": 160795323675,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:15Z"
+      },
+      {
+        "name": "policy",
+        "job": 160795323734,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:23Z"
+      },
+      {
+        "name": "lock-inventory",
+        "job": 160795323471,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:10Z"
+      },
+      {
+        "name": "privacy",
+        "job": 160795323686,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:23Z"
+      },
+      {
+        "name": "coverage",
+        "job": 160795323649,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:41:22Z"
+      },
+      {
+        "name": "mutation",
+        "job": 160795323770,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:39:22Z"
+      },
+      {
+        "name": "evidence",
+        "job": 160796251792,
+        "app": 15368,
+        "conclusion": "success",
+        "completed_at": "2026-12-26T20:41:39Z"
+      }
+    ],
+    "checks_after_merge": [],
+    "panels": [
+      {
+        "run_id": "/root/methods_review/adii-ref-20261226T203622Z",
+        "scope": "Methods",
+        "evidence": "Checked 102 live pins, original protocol, paired receipts, six focused tests and 256 response combinations.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/evidence_review/TRACK-22-REFERENCES-EG-20261226-111",
+        "scope": "Evidence and governance",
+        "evidence": "Checked 119 tool hashes, 64 failures, four synthetic successes, 23 vocabulary probes and eleven explicit tests.",
+        "disposition": "pass"
+      },
+      {
+        "run_id": "/root/repro_review/repro-review-111-203645",
+        "scope": "Reproducibility and integration",
+        "evidence": "Verified 18 historical hashes, all eight original commands, 72 transport comparisons, 42 tests, 322 screening cases and 31 HTML controls.",
+        "disposition": "pass"
+      }
+    ],
+    "local_verification": {
+      "checks": 113,
+      "artifacts": 118,
+      "receipt_sha256": "1f97ec7d3ead080cd745471baa5db04a38ba808d94bc815a9d54ea1fc8df0aa8"
+    },
+    "prior_head": {
+      "revision": "fcc2c97fac00cb16b12e5319881a83aa169851bf",
+      "local_verification": {
+        "checks": 113,
+        "artifacts": 118,
+        "receipt_sha256": "9b55e9eaf868bb1b7580061182e54782a0c984cfc83345f793a4b18710f78485"
+      },
+      "disposition": "changes_required",
+      "reason": "Four GET commands allowed one HTTPS redirect before rejecting the response. The corrected reference screen forbids all four handoffs before dispatch."
+    },
+    "focused_tests": 422
+  },
+  "attempts": [
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52006240328,
+      "attempt": 1,
+      "job": 160797777884,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+      "artifact_id": 17934626517,
+      "archive_sha256": "cf896c0933c94ae6176f1d34d4c720f4fbddcda3be00c98fbda7dcd3fdbc81fe",
+      "receipt_sha256": "631c54a3bcba807d172b5c3689d0fbe26189ada5c003b090d5623b244f250c37",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "22bb23bc4819d0e349ed7e4ee0b4be8aeea76d1c8ccd779da1bc934f2d78af70",
+        "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255",
+        "conductor/protocols/track07-adii-2024-lock.json": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+        "conductor/verification/track22-source-rechecks-20261226/preflights.json": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
+        "tools/adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+        "tools/verify_adii_dashboard.py": "05e1cf1182aba1476b3848d43a45d4538cc40251a6fd4c27cae313e7a016e124",
+        "tools/verify_adii_references.py": "bdd646d04ff53ef8cf84eb602f52016cb20ed3b0b4866c1adb42898e7199ad46"
+      },
+      "run_created_at": "2026-12-26T20:45:29Z",
+      "job_completed_at": "2026-12-26T20:46:14Z"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "run": 52006356581,
+      "attempt": 1,
+      "job": 160798146685,
+      "name": "source-preflight",
+      "trigger": "workflow_dispatch",
+      "conclusion": "success",
+      "main_commit": "a316a2d58310d702c3127e4ffe5b95daa7db68e0",
+      "artifact_id": 17934329897,
+      "archive_sha256": "0045f891eaa541c598fa33227a41d96fc7dab281d661aa8b4b269d4d768e74ff",
+      "receipt_sha256": "15ba738a752fcb7520392b44ad57458e663241d8a0fbb15d51ff1e7c1067961a",
+      "producer_sha256": {
+        ".github/workflows/publish-hf.yml": "22bb23bc4819d0e349ed7e4ee0b4be8aeea76d1c8ccd779da1bc934f2d78af70",
+        "tools/verify_archive_packet.py": "ef0ce145995b3f1b647610cf89b70c2797739c5334622b7deaa2560e23271255",
+        "conductor/protocols/track07-adii-2024-lock.json": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+        "conductor/verification/track22-source-rechecks-20261226/preflights.json": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
+        "tools/adii_lga.py": "dbc5a983dc4fc86dbd7cceb9ff865e59d3fc2d9a1f232050ba0ac5ed60f556e1",
+        "tools/verify_adii_dashboard.py": "05e1cf1182aba1476b3848d43a45d4538cc40251a6fd4c27cae313e7a016e124",
+        "tools/verify_adii_references.py": "bdd646d04ff53ef8cf84eb602f52016cb20ed3b0b4866c1adb42898e7199ad46"
+      },
+      "run_created_at": "2026-12-26T20:46:29Z",
+      "job_completed_at": "2026-12-26T20:46:52Z"
+    }
+  ],
+  "common_result": {
+    "source": "adii-references",
+    "observations": [
+      {
+        "id": "ADII_2024_TERMS",
+        "exact": false,
+        "expected_bytes": 54680,
+        "expected_sha256": "04c09da1fbe264f40da843445a08efc95d90b749be85bf4c3920e0886c19ec0d",
+        "http_status": "200",
+        "redirects": 0,
+        "curl_exit": 0,
+        "observed_bytes": 54680,
+        "observed_sha256": "46895de822c96bde4f0f1cbf242ad4f2efb93d52f3e381311d6137d11fe4a594"
+      },
+      {
+        "id": "ADII_2024_METHODS",
+        "exact": false,
+        "expected_bytes": 134663,
+        "expected_sha256": "9ab82ee4757b2719de0a061caee697ea99f2a54acf55077a41a4954c1b28ddc8",
+        "http_status": "200",
+        "redirects": 0,
+        "curl_exit": 0,
+        "observed_bytes": 134708,
+        "observed_sha256": "49ee8df16d165656572cc8a6992264810c52d0a0fdd93a8b7b55bdf50d41ab31"
+      },
+      {
+        "id": "ADII_2024_HELP",
+        "exact": false,
+        "expected_bytes": 141078,
+        "expected_sha256": "1d38c765634c56bb40b9d8a36f81aeccfe8c9dde9f7038f95c80f68f07029f1e",
+        "http_status": "200",
+        "redirects": 0,
+        "curl_exit": 0,
+        "observed_bytes": 141204,
+        "observed_sha256": "6ae8d14bbbccf094ef7d801401ea12e6b50141070bd5f670e15c265f09da5a5f"
+      },
+      {
+        "id": "ADII_2024_UI_SCRIPT",
+        "exact": true,
+        "expected_bytes": 48053,
+        "expected_sha256": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8",
+        "http_status": "200",
+        "redirects": 0,
+        "curl_exit": 0,
+        "observed_bytes": 48053,
+        "observed_sha256": "fc1525808b58c908105ea453bdc1201a9dd7763db628d78e2c83209499d690c8"
+      }
+    ],
+    "lock_sha256": "f80d5daf60fef1917a6be96c1d23778418f706742ba430e715c12836686007ef",
+    "decision_sha256": "c5728c7d88130560f513ac1d74be93781e8562dc62d603a4daa28b909d478524",
+    "compared_runs": [
+      51998784988,
+      51999079536
+    ],
+    "chart_requests": 0,
+    "source_arrays_executed": false,
+    "terms_accepted": false,
+    "method_equivalence": false,
+    "analytical_admission": false,
+    "redistribution_authorised": false,
+    "care_approval": false,
+    "publication_authorised": false,
+    "hub_bytes_uploaded": 0,
+    "screen": {
+      "ADII_2024_TERMS": {
+        "text_sha256": "30914185826ac071d6766065e6cc73925bfcee1a530732ed293fff0cf07e8381",
+        "markers": {
+          "text": true,
+          "data": true,
+          "logo": true,
+          "wave_2024": true,
+          "survey": false,
+          "small_area": false,
+          "sample_size": true,
+          "export": true,
+          "by_nc_sa_4_link": true
+        }
+      },
+      "ADII_2024_METHODS": {
+        "text_sha256": "b0a35902a67e76f754ac02dd0870e9ac661f0972622cdbf7b6143aae7a1989f5",
+        "markers": {
+          "text": false,
+          "data": true,
+          "logo": false,
+          "wave_2024": true,
+          "survey": true,
+          "small_area": true,
+          "sample_size": true,
+          "export": false,
+          "by_nc_sa_4_link": false
+        }
+      },
+      "ADII_2024_HELP": {
+        "text_sha256": "b76b30ed8fab411175279942859b83c00bfda07f9e9fb482eb05b9f04fd02016",
+        "markers": {
+          "text": false,
+          "data": true,
+          "logo": false,
+          "wave_2024": false,
+          "survey": false,
+          "small_area": false,
+          "sample_size": true,
+          "export": true,
+          "by_nc_sa_4_link": false
+        }
+      }
+    },
+    "status": "reference_edition_screened_only"
+  }
+}
