@@ -32,7 +32,7 @@
     "src/tabular/adii.rs": "e04fde417990d6112e6e3e2d41c0155883123aa7d3d32652ae8b8098e2439326",
     "tests/cli_logging.rs": "19d72e140def8133fdd836c0558469899e8590cf2ce80948a77fec756def0b60",
     "tests/interop/record_parity.sh": "6abb27788cbb9d70c0ba776c2fd6373f6fae86810bc04c01084e26d8cb7482ef",
-    "tests/test_adii_context.py": "3e2c1ed2f1df41621752a6e368b0a44dbb7002c471b3566cef77f7bf2552cbf3",
+    "tests/test_adii_context.py": "3f644e43484699e4ff02ab583bbfb7dae8e3ae68a3fd8b0a9ecd280e76a3689e",
     "tests/test_continuation_registry.py": "46bc19eeb37c33ec33d61fa895ed204eca50bd521324a5cacb647c498441dc9e",
     "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
     "tests/test_prepare_medallion_registration.py": "e670e2338ac9f0e165fd867360475570e4be729697b01dac817f47dc206ac399",
