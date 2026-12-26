@@ -11,6 +11,16 @@ comparison and two real passes on all 44 published cells.
 | [51935208504](https://github.com/edithatogo/digitalequity/actions/runs/51935208504/job/160573069738) | Published geography and metric | Signed difference from Australia | Verified |
 | [51935503878](https://github.com/edithatogo/digitalequity/actions/runs/51935503878/job/160574003854) | Same source digest | Identical IPC and Parquet digests | Verified independently |
 
+[PR #162](https://github.com/edithatogo/digitalequity/pull/162) merged at
+10:31:44 UTC on 26 December. The required
+[evidence job](https://github.com/edithatogo/digitalequity/actions/runs/51934825372/job/160572639409)
+finished at 10:31:48 and the required
+[contracts job](https://github.com/edithatogo/digitalequity/actions/runs/51934825119/job/160571900952)
+at 10:31:54.
+Two platform jobs and the Rust analysis also finished later. All five
+succeeded. These are eventual results. They cannot establish that all
+checks had finished before the merge.
+
 The [receipts](./actions.json) retain job and archive identities, the
 readback reference and the report and synthetic comparisons. In both
 runs the Rust results agreed with the Python reference in signed tenths
