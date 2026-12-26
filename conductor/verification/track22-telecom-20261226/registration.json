@@ -1,0 +1,229 @@
+{
+  "acma": {
+    "attribution": "Based on Australian Communications and Media Authority information. Register of Radiocommunications Licences. Terms and format checked 26 December 2026.",
+    "client_downloaded": false,
+    "decision": "terms_and_format_only",
+    "evidence": {
+      "artifact": {
+        "artifact_id": 17918125381,
+        "bytes": 685,
+        "name": "hf-source-preflight-51962135859-1",
+        "run_id": 51962135859,
+        "sha256": "4eba4e0f933b0ae408c2fb1a1c5adff62a29a5cd94f6ea3712f82d087807b780"
+      },
+      "job": {
+        "completed_at": "2026-12-26T14:39:05Z",
+        "conclusion": "success",
+        "head_sha": "07b8b6c25015e16cc22e4adf88be29c864308441",
+        "id": 160657568104,
+        "name": "source-preflight",
+        "run_attempt": 1,
+        "run_id": 51962135859,
+        "status": "completed"
+      },
+      "receipt_sha256": "86721279970fa3b0b9e4d9620d2e01722cddf4ec0b1b9ef2fe87963a09a4c088",
+      "run": {
+        "conclusion": "success",
+        "created_at": "2026-12-26T14:36:07Z",
+        "event": "workflow_dispatch",
+        "head_branch": "main",
+        "head_sha": "07b8b6c25015e16cc22e4adf88be29c864308441",
+        "id": 51962135859,
+        "path": ".github/workflows/publish-hf.yml",
+        "run_attempt": 1,
+        "status": "completed",
+        "updated_at": "2026-12-26T14:39:06Z"
+      }
+    },
+    "licence": "Bespoke ACMA RRL data licence",
+    "receipt": {
+      "analytical_admission": false,
+      "event": "workflow_dispatch",
+      "foundation_sha256": "09190202d2b04ea80d10aa7ac10d989bf3beda27f2e86e7ed7c8ebb71b15993d",
+      "git_revision": "07b8b6c25015e16cc22e4adf88be29c864308441",
+      "hub_bytes_uploaded": 0,
+      "observations": [
+        {
+          "curl_exit": 0,
+          "exact": true,
+          "expected_bytes": 3941,
+          "expected_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad",
+          "http_status": "200",
+          "id": "rrl-terms.txt",
+          "kind": "terms",
+          "observed_bytes": 3941,
+          "observed_sha256": "366f3492eba220bcd65dcc68ee80aa56c62f1c644689d9a03f37ed1605ce69ad"
+        },
+        {
+          "curl_exit": 0,
+          "exact": true,
+          "expected_bytes": 23889,
+          "expected_sha256": "ec3076e3dd0e694599f0e9edfb2b83e2cbb384ff7983828517576fab87e6d207",
+          "http_status": "200",
+          "id": "rrl-format.xlsx",
+          "kind": "support",
+          "observed_bytes": 23889,
+          "observed_sha256": "ec3076e3dd0e694599f0e9edfb2b83e2cbb384ff7983828517576fab87e6d207"
+        }
+      ],
+      "publication_authorised": false,
+      "run_attempt": "1",
+      "run_id": "51962135859",
+      "schema_version": "1.0.0",
+      "source": "acma-rrl-docs",
+      "source_exact": false,
+      "status": "reference_documents_matched_no_technical_archive",
+      "support_exact": true,
+      "terms_exact": true
+    },
+    "redistribution_authorised": false,
+    "technical_archive_checked": false,
+    "urls": {
+      "rrl-format.xlsx": "https://cdn.acma.gov.au/offline-rrl/doc/Summary_of_Spectra_RRL_Format.xlsx",
+      "rrl-terms.txt": "https://cdn.acma.gov.au/offline-rrl/doc/LICENCE.TXT"
+    }
+  },
+  "as_of_utc": "2026-12-26",
+  "emails_sent": 0,
+  "ookla": {
+    "analytical_geography": "AU",
+    "attribution": "Speedtest by Ookla Global Fixed and Mobile Network Performance Maps. Q1 2025. Accessed 26 December 2026. CC BY-NC-SA 4.0. Byte checks only. No endorsement implied.",
+    "common_receipt_without_run_id": {
+      "analytical_admission": false,
+      "care_approval": false,
+      "checks": {
+        "fixed_current": {
+          "bytes": 350077086,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "cc806a56f9dca072bcf0ea3c6dc366ba92db0fc94fd2195ae1b60ee7a17e9c06",
+          "version_id": "B8cMT.Be4wYTiw2.kIOXVQDV6Sv.Syvm"
+        },
+        "fixed_pinned": {
+          "bytes": 350077086,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "cc806a56f9dca072bcf0ea3c6dc366ba92db0fc94fd2195ae1b60ee7a17e9c06",
+          "version_id": "B8cMT.Be4wYTiw2.kIOXVQDV6Sv.Syvm"
+        },
+        "legalcode": {
+          "bytes": 53658,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "3668d8116dc421ffcab4f469191e1077fe5ab2791f3212b249c5fa4cbfc4277e"
+        },
+        "mobile_pinned": {
+          "bytes": 186490624,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "d4449428743a4a64a96be8b23738cfba4cfa1b3aa54e7cf4491bcdf3c68fccae",
+          "version_id": "toeN6T.jsHhEfy.W5SzPiYXNf0.IlMeH"
+        },
+        "publisher": {
+          "bytes": 14893,
+          "http_status": 200,
+          "ok": true,
+          "sha256": "551ee9d499b3c7e40a6779d60ffb68bcf27942056b819f18a8ee0e55e442465f"
+        }
+      },
+      "commercial_use": false,
+      "country_scope": "AU",
+      "event": "workflow_dispatch",
+      "git_revision": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+      "historical_mobile_receipt_sha256": "7d32b2b2475ecc73a519500403409cbdc7bc71ae879450d0ac6132e039716751",
+      "historical_mobile_terms_sha256": "24780cc5d78fba58f860c24fa22d2650956e7c3049d6b1c6dda0482b8f704414",
+      "hub_bytes_uploaded": 0,
+      "licence": "CC BY-NC-SA 4.0",
+      "partition": "non_commercial_share_alike",
+      "publication_authorised": false,
+      "raw_rows_retained": 0,
+      "redistribution_authorised": false,
+      "run_attempt": "1",
+      "schema_version": "1.0.0",
+      "source": "ookla-2025q1",
+      "source_exact": false,
+      "status": "candidate_versions_observed_review_required",
+      "terms_exact": false
+    },
+    "decision": "registered_versions_only",
+    "native_unit": "publisher_tile",
+    "objects": "global_publisher_files",
+    "period_end_exclusive": "2025-04-01",
+    "period_start": "2025-01-01",
+    "runs": [
+      {
+        "artifact": {
+          "artifact_id": 17916832535,
+          "bytes": 967,
+          "name": "hf-source-preflight-51960130638-1",
+          "run_id": 51960130638,
+          "sha256": "72c86570c67f3a0e3fae478dd7a83a49cc9672cb0e0ccedbf8016d90aaa3379b"
+        },
+        "job": {
+          "completed_at": "2026-12-26T14:24:48Z",
+          "conclusion": "success",
+          "head_sha": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+          "id": 160651278873,
+          "name": "source-preflight",
+          "run_attempt": 1,
+          "run_id": 51960130638,
+          "status": "completed"
+        },
+        "receipt_sha256": "5a2aea0e9d50419d376b42f99ce27d6571fffe7a45fbf10b9ca08378c996d6ef",
+        "run": {
+          "conclusion": "success",
+          "created_at": "2026-12-26T14:18:51Z",
+          "event": "workflow_dispatch",
+          "head_branch": "main",
+          "head_sha": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+          "id": 51960130638,
+          "path": ".github/workflows/publish-hf.yml",
+          "run_attempt": 1,
+          "status": "completed",
+          "updated_at": "2026-12-26T14:24:48Z"
+        }
+      },
+      {
+        "artifact": {
+          "artifact_id": 17916529488,
+          "bytes": 967,
+          "name": "hf-source-preflight-51960899392-1",
+          "run_id": 51960899392,
+          "sha256": "e72fa21b7b6c4204c9dac2137b4b8c9d2c20d3af648f8b41af161f4478e0bfec"
+        },
+        "job": {
+          "completed_at": "2026-12-26T14:29:29Z",
+          "conclusion": "success",
+          "head_sha": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+          "id": 160653693927,
+          "name": "source-preflight",
+          "run_attempt": 1,
+          "run_id": 51960899392,
+          "status": "completed"
+        },
+        "receipt_sha256": "f0a46a9bf7d187fe80e0cd1b2a488dfc6f787dd0c242a8777341301589c4d885",
+        "run": {
+          "conclusion": "success",
+          "created_at": "2026-12-26T14:25:24Z",
+          "event": "workflow_dispatch",
+          "head_branch": "main",
+          "head_sha": "d3cdd874d05d1ebb1ec646625fddf02d9d86b509",
+          "id": 51960899392,
+          "path": ".github/workflows/publish-hf.yml",
+          "run_attempt": 1,
+          "status": "completed",
+          "updated_at": "2026-12-26T14:29:30Z"
+        }
+      }
+    ],
+    "urls": {
+      "fixed_current": "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=fixed/year=2025/quarter=1/2025-01-01_performance_fixed_tiles.parquet",
+      "fixed_pinned": "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=fixed/year=2025/quarter=1/2025-01-01_performance_fixed_tiles.parquet?versionId=B8cMT.Be4wYTiw2.kIOXVQDV6Sv.Syvm",
+      "legalcode": "https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en",
+      "mobile_pinned": "https://ookla-open-data.s3.amazonaws.com/parquet/performance/type=mobile/year=2025/quarter=1/2025-01-01_performance_mobile_tiles.parquet?versionId=toeN6T.jsHhEfy.W5SzPiYXNf0.IlMeH",
+      "publisher": "https://raw.githubusercontent.com/teamookla/ookla-open-data/71a1575a5bd5d9d805307ba01d43fe032098c102/README.md"
+    }
+  },
+  "schema_version": "1.0.0",
+  "slice_id": "TRACK-22-PR-1"
+}
