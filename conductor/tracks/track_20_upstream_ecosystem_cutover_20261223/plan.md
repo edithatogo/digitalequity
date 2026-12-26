@@ -14,9 +14,10 @@ passing interop parity receipt verified).
   EVPPI parity is against the versioned current cross-fitted implementation;
   historical in-sample differences remain preserved. Formal EVSI, observed costs,
   scientific promotion and production mirror retirement are not accepted by this gate.
-- [~] **Stage B (gated on Stage A):** First bounded increment: opt-in native
-  Dapane discount consumption for the existing NEP26 threshold scenario; retain
-  the offline reference and all TRACK-11 holds (#145 received).
+- [~] **Stage B (gated on Stage A)** began with the opt-in NEP26
+  discount comparison in [#145](https://github.com/edithatogo/digitalequity/pull/145).
+  The ledger and threshold callers now use the provider directly.
+  Retain the separate historical test reference and all Track 11 holds.
   - [~] Require the [reviewed Dapane CLI](../../../docs/dapane-runtime.md) for interval boundaries,
     funding, real discounting and allocating the shared cost ledger.
     Preserve the Australian payer view, an explicit independent control
