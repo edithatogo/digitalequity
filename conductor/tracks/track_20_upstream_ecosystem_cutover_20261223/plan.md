@@ -41,6 +41,11 @@ passing interop parity receipt verified).
     enclosures, numerical certificates and annotations against the
     synthetic benchmarks. Keep ontology membership and scientific holds
     distinct from successful JSON-LD serialization.
+- [~] Retain the output and diagnostic log for each attempted synthetic
+  comparison, including earlier successes when a later provider fails.
+  Exercise this shared receiving rule on both jobs from
+  [#159](https://github.com/edithatogo/digitalequity/pull/159).
+  Keep failed jobs failed and do not advance provider admission on failure.
 
 ## Slice 3 — `TRACK-20-PR-3`: `kairos`, `populate`, `mars` & `moderndid` Upstream Cutover
 - [ ] **Stage A:** Confirm upstream PRs merged in `kairos`, `populate`,

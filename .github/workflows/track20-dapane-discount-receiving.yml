@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/track20-dapane-discount-receiving.yml'
+      - 'tests/interop/record_parity.sh'
       - 'tests/verify_track20_dapane_discount_interop.py'
       - 'frontier/dapane_adapter.py'
       - 'frontier/voiage_decision_analytics.py'
@@ -55,9 +56,9 @@ jobs:
       - name: Compare exact discount outputs and rejection semantics
         run: |
           set -euo pipefail
-          python -I -B tests/verify_track20_dapane_discount_interop.py \
-            --provider-root .provider-dapane \
-            --output "$RUNNER_TEMP/track20-dapane-discount.json"
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-dapane-discount.json" file \
+            python -I -B tests/verify_track20_dapane_discount_interop.py \
+            --provider-root .provider-dapane
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
         with:
           repository: edithatogo/voiage
@@ -89,16 +90,19 @@ jobs:
       - name: Qualify cross-fitted EVPPI and finite heterogeneity through JSON exchange
         run: |
           set -euo pipefail
-          python -I -B tests/verify_track20_voiage_evppi_interop.py \
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-voiage-evppi.json" file \
+            python -I -B tests/verify_track20_voiage_evppi_interop.py \
             --provider-root .provider-voiage \
-            --reference-root .reference-de \
-            --output "$RUNNER_TEMP/track20-voiage-evppi.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+            --reference-root .reference-de
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: track20-dapane-discount-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/track20-dapane-discount.json
+            ${{ runner.temp }}/track20-dapane-discount.log
             ${{ runner.temp }}/track20-voiage-evppi.json
+            ${{ runner.temp }}/track20-voiage-evppi.log
           if-no-files-found: error
           retention-days: 14
 
@@ -142,16 +146,19 @@ jobs:
       - name: Check independent predictions and the actual consumer
         run: |
           set -euo pipefail
-          .provider-innovate/.venv/bin/python -I -B tests/verify_track19_innovate_interop.py \
-            > "$RUNNER_TEMP/track20-innovate-reference.json"
-          python -I -B tests/verify_track20_innovate_consumer.py --provider-root .provider-innovate \
-            > "$RUNNER_TEMP/track20-innovate-consumer.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-innovate-reference.json" stdout \
+            .provider-innovate/.venv/bin/python -I -B tests/verify_track19_innovate_interop.py
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-innovate-consumer.json" stdout \
+            python -I -B tests/verify_track20_innovate_consumer.py --provider-root .provider-innovate
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: track20-innovate-evidence-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             ${{ runner.temp }}/track20-innovate-reference.json
+            ${{ runner.temp }}/track20-innovate-reference.log
             ${{ runner.temp }}/track20-innovate-consumer.json
+            ${{ runner.temp }}/track20-innovate-consumer.log
           if-no-files-found: error
           retention-days: 14
 
@@ -200,12 +207,15 @@ jobs:
         run: |
           set -euo pipefail
           export CARGO_NET_OFFLINE=true CARGO_TARGET_DIR="$RUNNER_TEMP/paignia-build"
-          python -I -B tests/verify_track20_paignia_consumer.py \
-            --paignia-root .provider-paignia --uogto-root .provider-uogto \
-            > "$RUNNER_TEMP/track20-paignia-consumer.json"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-paignia-consumer.json" stdout \
+            python -I -B tests/verify_track20_paignia_consumer.py \
+            --paignia-root .provider-paignia --uogto-root .provider-uogto
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: track20-paignia-evidence-${{ github.run_id }}-${{ github.run_attempt }}
-          path: ${{ runner.temp }}/track20-paignia-consumer.json
+          path: |
+            ${{ runner.temp }}/track20-paignia-consumer.json
+            ${{ runner.temp }}/track20-paignia-consumer.log
           if-no-files-found: error
           retention-days: 14
