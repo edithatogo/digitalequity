@@ -169,7 +169,7 @@
     },
     {
       "path": "tools/historical_source.py",
-      "sha256": "2798a5481d488d2dc4ae8376cf4eb14c5a5f0d25bb9bb3e7f12e5f6e00538ed2"
+      "sha256": "35eb371d23c06cf4d111f92225298a6fbe9514e99867ffb960d9fc0721e5d9ae"
     },
     {
       "path": "tools/indoor_fixture_raster.py",
@@ -284,6 +284,10 @@
       "sha256": "d3cb44a42752be378c183bf64607ed3ce944c8066bc1935cdc3814a016533aa6"
     },
     {
+      "path": "tools/native_support.py",
+      "sha256": "05ad512d633e799bc09d4132a2e772f936d8df49e3865a1454c54037f15e1eba"
+    },
+    {
       "path": "tools/operating_observations.py",
       "sha256": "d89712aabca1898aedbe891d5cf0cebe33e831a827ffaaed664dd6e4392f7b63"
     },
@@ -338,6 +342,10 @@
     {
       "path": "tools/prepare_indoor_report_qualification.py",
       "sha256": "03e1b7b991e2a2494458ca4cb24611fd15192997825045fbea437c7effa63649"
+    },
+    {
+      "path": "tools/prepare_medallion_registration.py",
+      "sha256": "7f76960815af2103303b37196eb07ab65dc71a63e3f228776e3c85e7dbeded99"
     },
     {
       "path": "tools/priority_links.py",
@@ -410,6 +418,10 @@
     {
       "path": "tools/track07_release.py",
       "sha256": "30f6feff49c4b01f4f219bce005ba2dc08413b87dbd6bdaa5ea2dcec5bb57ec2"
+    },
+    {
+      "path": "tools/track16_batch.py",
+      "sha256": "48f8d6ce71101b3711747dc8512fa85ff5c78b0aa784f8d70a4ed2ce2e8ec782"
     },
     {
       "path": "tools/verify.py",
