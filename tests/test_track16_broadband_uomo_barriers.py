@@ -118,6 +118,76 @@ def _synthetic_overture_json() -> bytes:
     return json.dumps(payload, indent=2, sort_keys=True).encode("utf-8")
 
 
+class CensusArchiveTests(unittest.TestCase):
+    """Only invented cells. The public source requires a separate trusted dispatch."""
+    code = "399999999"
+    g01 = ("SA2_CODE_2021,Tot_P_P,Age_65_74_yr_P,Age_75_84_yr_P,Age_85ov_P\r\n"
+           "399999998,95,10,8,3\r\n399999999,70,8,4,1\r\n")
+    g18 = "SA2_CODE_2021,P_Tot_Need_for_assistance,P_Tot_Tot\n399999999,0,69\n"
+
+    def archive(self, g01=None, g18=None, duplicate=False):
+        import io
+        import warnings
+        import zipfile
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:
+            name = "2021 Census GCP Statistical Area 2 for QLD/2021Census_{}_QLD_SA2.csv"
+            z.writestr(name.format("G01"), "\ufeff" + (g01 if g01 is not None else self.g01))
+            z.writestr(name.format("G18"), g18 if g18 is not None else self.g18)
+            if duplicate:
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", UserWarning)
+                    z.writestr(name.format("G18"), self.g18)
+        return buf.getvalue()
+
+    def test_selected_components_do_not_fill_unknown_fields(self):
+        (row,), summary = bub.gcp_sa2(self.archive(), self.code, "Test SA2")
+        self.assertEqual((row["geography_type"], row["state"], row["geography_code"],
+                          row["geography_name"], row["census_vintage"]),
+                         ("SA2", "QLD", self.code, "Test SA2", "2021"))
+        self.assertEqual(row["population_basis"], "census_2021_usual_resident")
+        self.assertEqual(row["usual_residents_2021"], 70)
+        self.assertEqual(row["age_65_plus_persons"], 13)
+        self.assertEqual(row["age_65_plus_share"], 0.185714)
+        self.assertEqual(row["assnp_core_need_persons"], 0)
+        self.assertEqual(row["assnp_share"], 0.0)
+        self.assertEqual(row["cell_statuses"]["assnp_core_need_persons"], "observed")
+        self.assertEqual(sum(x == "missing" for x in row["cell_statuses"].values()), 7)
+        self.assertIsNone(row["strd_other_improvised"])
+        self.assertIsNone(row["vehd_zero_share"])
+        self.assertFalse(row["care_governed_stratum"])
+        self.assertEqual(summary["family"], "abs_census_barriers")
+        self.assertIs(summary["itu_r_p2109_strd_context_ready"], False)
+
+    def test_assistance_uses_g01_when_g18_differs(self):
+        (row,), summary = bub.gcp_sa2(
+            self.archive(g18=self.g18.replace(",0,69", ",7,69")), self.code, "Test SA2")
+        self.assertEqual(row["assnp_share"], 0.1)
+        self.assertIs(summary["itu_r_p2109_strd_context_ready"], False)
+
+    def test_refuse_duplicate_unknown_and_wrong_support(self):
+        for broken in (self.archive(duplicate=True),
+                       self.archive(g18=self.g18 + "399999999,3,69\n"),
+                       self.archive(g01=self.g01.replace("8,4,1", "8,*,1")),
+                       self.archive(g01=self.g01.replace("8,4,1", "8,4,")),
+                       self.archive(g01=self.g01.replace("8,4,1", "8,4,-1")),
+                       self.archive(g01=self.g01.replace("8,4,1", "8,4,1,2")),
+                       self.archive(g01=self.g01.replace("Age_85ov_P", "Age_75_84_yr_P")),
+                       self.archive(g18=self.g18.replace(self.code, "399999998")),
+                       self.archive(g18=self.g18.replace(",0,", ",71,")),
+                       self.archive(g18=self.g18.replace("P_Tot_Need_for_assistance", "Other"))):
+            with self.subTest(digest=hashlib.sha256(broken).hexdigest()), self.assertRaises(ValueError):
+                bub.gcp_sa2(broken, self.code, "Test SA2")
+        with self.assertRaises(ValueError):
+            bub.gcp_sa2(self.archive(), "399999998", "Test SA2")
+
+    def test_exact_mapping_refuses_local_execution(self):
+        from unittest.mock import patch
+        import os
+        with patch.dict(os.environ, {}, clear=True), self.assertRaisesRegex(ValueError, "trusted main"):
+            bub.verify_gcp_entry({})
+
+
 class Track16BroadbandUomoBarriersTests(unittest.TestCase):
     def test_accc_mba_ingestion_and_conclusion_bound(self) -> None:
         rows, summary = bub.ingest_accc_mba_csv(_synthetic_accc_mba_csv())

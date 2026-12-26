@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import csv
 from dataclasses import dataclass
+from datetime import datetime
 import io
 import hashlib
 import json
@@ -43,6 +44,86 @@ class Asset:
     size: int
     digest: str
     embedded_terms: tuple[int, str] | None = None
+
+
+JASPER_LOCK = "1bea18bcd935175266a465fe3819cfeee000c4b9b7e29b358ff0b992b2314640"
+JASPER_CATALOGUES = ("event", "comparison", "post", "prior", "extended")
+JASPER_IDS = ("CC_BY_4_TERMS", "DEA_WATER_PRODUCT", *JASPER_CATALOGUES)
+
+
+def jasper_protocol():
+    """Use the reviewed Track 12 local windows, without opening any water asset."""
+    if not __package__ and str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    from tools import jasper_water as water
+
+    location = ROOT / "conductor/verification/continuation-20261218/hazards/jasper"
+    lock = water.strict_json(water.checked_bytes(location, {"path": "source-lock.json", "sha256": JASPER_LOCK}))
+    spec, control = (water.strict_json(water.checked_bytes(location, {
+        "path": key + ".json", "sha256": lock[key + "_sha256"]})) for key in ("protocol", "control"))
+    if (control["parent_sha256"] != lock["protocol_sha256"] or spec["selection_bbox_wgs84"] != water.BBOX
+            or spec["offset_days"] != 32 or spec["timezone"] != "Australia/Brisbane"):
+        raise ValueError("changed Jasper selection parameters")
+    entries = {row["id"]: row for row in lock["sources"]}
+    water.check_rights(entries)
+    windows = {role: rule[role + "_local_inclusive"] for role, rule in
+               (("event", spec), ("comparison", spec), ("post", control), ("prior", control))}
+    windows["extended"] = water.EXTENDED
+    for name, window in windows.items():
+        source = entries[name]
+        if source["url"] != water.search_url(window) or source["reference_period"] != water.interval(window):
+            raise ValueError("unexpected Jasper calendar or search")
+    return water, entries, windows
+
+
+def jasper_references() -> list[Asset]:
+    _, entries, _ = jasper_protocol()
+    kinds = ["terms", "support"] + ["catalogue"] * 5
+    return [Asset(name, kind, entries[name]["url"], entries[name]["bytes"], entries[name]["sha256"])
+            for name, kind in zip(JASPER_IDS, kinds, strict=True)]
+
+
+def jasper_calendar(bodies: dict[str, bytes]) -> dict:
+    """Compare the four windows with one wider search. Return only support counts."""
+    if set(bodies) != set(JASPER_CATALOGUES):
+        raise ValueError("expected the exact Jasper catalogue selection")
+    water, _, windows = jasper_protocol()
+    try:
+        searches = {k: water.strict_json(water.JsonSnapshot(raw)) for k, raw in bodies.items()}
+        json.dumps(searches, allow_nan=False)
+        for role, search in searches.items():
+            if ("error" in search or "errors" in search or search.get("success", True) is not True
+                    or not isinstance(search["links"], list) or not isinstance(search["features"], list)):
+                raise ValueError("invalid STAC document")
+            for link in search["links"]:
+                rel = link.get("rel") if isinstance(link, dict) else None
+                if (not isinstance(rel, str) or not rel.strip()
+                        or rel.strip().casefold() in ("next", "prev", "previous")):
+                    raise ValueError("incomplete STAC listing")
+            context = search.get("context", {})
+            if not isinstance(context, dict) or any(
+                    type(context[k]) is not int or context[k] != len(search["features"])
+                    for k in ("matched", "returned") if k in context):
+                raise ValueError("inconsistent STAC counts")
+            # The exact request ends at 13:59:59 UTC, before the final
+            # fractional second of the Brisbane calendar day.
+            start, end = map(datetime.fromisoformat, water.interval(windows[role]).split("/"))
+            for item in search["features"]:
+                stamp = water.observation(item)[1]
+                if not start <= datetime.fromisoformat(stamp) <= end:
+                    raise ValueError("scene outside the exact locked UTC query")
+        extended = searches["extended"]
+        water.screened(extended, windows["extended"], set())
+        counts = {"wider_catalogue_matched": len(extended["features"])}
+        for label, target, prior in (("event", "event", "comparison"), ("technical_control", "post", "prior")):
+            for role in (target, prior):
+                water.check_subset(searches[role], extended, windows[role])
+            support = water.pair(searches[target], searches[prior], windows[target], windows[prior])
+            counts[label] = {key: support[key] for key in ("status", "target_found", "prior_found")}
+            counts[label].update({key: len(support[key]) for key in ("pairs", "excluded", "unpaired")})
+    except (KeyError, IndexError, TypeError, OverflowError, RecursionError, ValueError) as exc:
+        raise ValueError("incomplete or inconsistent Jasper catalogue") from exc
+    return counts
 
 
 ED_LOCK = "677700592949056d0f16b5face77e35202d0d0b2e951a7e783b6e117a125f811"
@@ -297,7 +378,7 @@ def command(row: Asset, path: Path) -> list[str]:
     dictionary = row.name == "dictionary"
     if dictionary and row != ed_references()[1]:
         raise ValueError("unrecognised dictionary edition")
-    direct = (row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+    direct = (row.name in JASPER_IDS or row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
               or (row.name in ("cc4", "catalogue") and row in ed_references())
               or row.url.startswith(("https://www.aer.gov.au/", "https://data.gov.au/")))
     # Only the locked workbook may take one publisher-supplied HTTPS hop.
@@ -316,7 +397,10 @@ def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
     return subprocess.run(command(row, path), capture_output=True, timeout=53, check=False)
 
 
-def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
+def observe(row: Asset, scratch: Path, *, screen: str | None = None,
+            catalogues: dict[str, bytes] | None = None) -> dict:
+    if catalogues is not None and (screen or row not in jasper_references()[2:]):
+        raise ValueError("unexpected Jasper reference")
     if screen is not None and not (
         (screen == "qld-ed-quarters" and row == ed_references()[-1])
         or (screen == "accc-site-years" and row in carrier_years()[2:])
@@ -345,7 +429,7 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
         # Large files without a reader can still be hashed incrementally.
         body = None
         with path.open("rb") as stream:
-            if screen or row.embedded_terms:
+            if screen or row.embedded_terms or catalogues is not None:
                 limit = min(16 * 1024 * 1024, row.size + 1048576)
                 body = stream.read(limit + 1)
                 if len(body) > limit:
@@ -358,6 +442,8 @@ def observe(row: Asset, scratch: Path, *, screen: str | None = None) -> dict:
                     digest.update(block)
                 actual = digest.hexdigest()
         exact = size == row.size and actual == row.digest
+        if exact and catalogues is not None:
+            catalogues[row.name] = body
         if exact and row.embedded_terms:
             outcome["embedded_terms"] = embedded_match(io.BytesIO(body), row.embedded_terms)
         if exact and screen == "qld-ed-quarters":
@@ -389,7 +475,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
     energy = group == "aer-ergon-rin"
     annual = group == "accc-site-years"
     ed = group == "qld-ed-quarters"
-    if ed:
+    jasper = group == "dea-jasper"
+    if jasper:
+        if rows != jasper_references():
+            raise ValueError("expected the locked terms, guide and five searches")
+    elif ed:
         if rows != ed_references():
             raise ValueError("expected ED deed, dictionary and catalogue")
     elif annual:
@@ -408,6 +498,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
             "publication_authorised": False, "analytical_admission": False,
             "hub_bytes_uploaded": 0, "source_exact": False, "terms_exact": False}
 
+    if jasper:
+        catalogues = {}
+        data.update(jasper_lock_sha256=JASPER_LOCK, calendar=None, catalogue_exact=False,
+                    raster_support_verified=False, water_change=None, calibration_authorised=False,
+                    redistribution_authorised=False)
     if ed:
         data.update(ed_lock_sha256=ED_LOCK, catalogue_exact=False, quarter_resources=None,
                     redistribution_authorised=False, calibration_authorised=False)
@@ -426,7 +521,9 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
 
     save()
     for row in rows:
-        if ed and row.kind == "catalogue" and all(r["exact"] for r in results):
+        if jasper and row.kind == "catalogue" and all(r["exact"] for r in results):
+            results.append(observe(row, scratch, catalogues=catalogues))
+        elif ed and row.kind == "catalogue" and all(r["exact"] for r in results):
             observation = observe(row, scratch, screen=group)
             data["quarter_resources"] = observation.pop("quarter_resources", None)
             results.append(observation)
@@ -448,7 +545,18 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data["source_exact"] = False
     passed = all(r["exact"] for r in results) and data["terms_exact"] is True
     data["status"] = "packet_incomplete_or_changed"
-    if ed:
+    if jasper:
+        data["source_exact"] = False
+        data["catalogue_exact"] = all(r["exact"] for r in results[2:])
+        if passed:
+            try:
+                data["calendar"] = jasper_calendar(catalogues)
+            except ValueError:
+                data["status"] = "unverified_catalogue_calendar"
+                passed = False
+            else:
+                data["status"] = "matched_catalogue_calendar_only"
+    elif ed:
         data["source_exact"] = False
         data["catalogue_exact"] = results[-1]["exact"]
         if passed:
@@ -495,6 +603,8 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group == "dea-jasper":
+        return check(jasper_references(), receipt, {**identity, "source": group}, root)
     if group == "qld-ed-quarters":
         return check(ed_references(), receipt, {**identity, "source": group}, root)
     if group == "accc-site-years":

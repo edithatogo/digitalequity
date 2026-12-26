@@ -37,6 +37,9 @@ Status: **in_progress** (public-data-first, Australia-only).
   Check [Queensland ED catalogue support](../../../docs/archive-packet-checks.md#queensland-ed-quarterly-catalogue)
   for the Jasper quarter and three comparison periods first. Keep
   attendance estimates and calibration on hold.
+  - [~] Recheck the [Jasper Landsat catalogue](../../../docs/archive-packet-checks.md#jasper-landsat-catalogue)
+    against the frozen primary and technical control windows. Keep missing
+    imagery, pixel support, flood extent and calibration distinct.
   - [~] Recheck the fixed field dictionary after the same HTTP 302
     on two trusted runs. Allow one HTTPS handoff only for this object.
     Require the original length and digest before reading the catalogue.

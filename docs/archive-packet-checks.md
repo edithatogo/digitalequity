@@ -238,3 +238,39 @@ independently. An ED attendance cannot establish an aeromedical retrieval,
 disruption or time to care. Calibration and redistribution stay on hold.
 Revert this workflow option with the parser, checks and live hashes if
 the assumptions change.
+
+## Jasper Landsat catalogue
+
+Select `dea-jasper` on the trusted manual workflow. The
+[primary protocol](../conductor/verification/continuation-20261218/hazards/jasper/protocol.json)
+and [technical control](../conductor/verification/continuation-20261218/hazards/jasper/control.json)
+fix the collection, window and 32-day matching rule. Verify the
+[lock](../conductor/verification/continuation-20261218/hazards/jasper/source-lock.json)
+and the recorded CC BY 4.0 legal code, Geoscience Australia product guide
+and five STAC responses. Each request must finish directly over HTTPS
+and match the original size and SHA-256. Retain failures. The workflow
+never follows catalogue links or opens raster assets.
+
+Only after all seven objects match, require complete, unambiguous
+catalogues. Refuse links to earlier or later pages. Any declared
+STAC context counts must agree with the top-level counts and every
+returned feature. Check each timestamp against the exact locked UTC
+request. Each end time is 13:59:59 UTC. Fractional seconds beyond
+that instant are outside the request even on the same Brisbane day.
+Compare the short searches with the November–December 2023
+search at the same Cairns bounding box in Brisbane time. Check the
+13–18 December event against 11–16 November, then the 19–26 December
+technical control against 17–24 November. Match final Tier 1 Landsat 8
+or 9 observations at the same platform, path and row. The control
+cannot replace the primary period. The receipt retains aggregate scene
+and pair counts. `matched_catalogue_calendar_only` confirms that check.
+An empty event search is a coverage gap. Even a matched pair needs
+independent common-grid and quality checks before a water comparison.
+
+The [original assessment](../conductor/verification/continuation-20261218/hazards/jasper/README.md)
+found an empty event search and no jointly clear cells for any of
+three control pairs. Do not interpret absent imagery as dry weather or
+use catalogue counts to estimate floods, outages or emergency needs.
+Source admission, calibration and redistribution remain on hold.
+Revert the new choice, reader, tests and live bindings together if
+withdrawing this check.

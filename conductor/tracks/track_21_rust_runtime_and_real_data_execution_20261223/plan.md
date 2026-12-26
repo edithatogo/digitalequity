@@ -46,15 +46,16 @@ Actual public-source execution occurs entirely within GitHub Actions.
   ran the ten batch checks and 31 native support tests on synthetic fixtures.
   The replay job uses PyArrow 27.0.0. The default offline installer need
   not provision this optional dependency for contract checks alone.
-- [~] Check whether the Track 00 Queensland Census archive and terms can
-  be recovered for the previously qualified SA2 through the
-  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks).
-  Hold batch execution until a separate check confirms the original,
-  terms, G01 and G18 mapping and independent batch pin.
-- [ ] Once source intake supplies exact admitted inputs and reviewed format
-  mappings, run the shared batch in Actions and verify candidate Silver
-  materialisation. Admit outputs to the existing medallion catalogue only
-  with their source/run closure, schema, rights and CARE evidence.
+- [!] Recover the exact Track 00 Queensland Census archive and embedded
+  terms. The two [manual preflights](../../verification/census-preflight-20261226/attempts.json)
+  returned HTTP 503. Recheck through the
+  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks)
+  before any real batch replay.
+- [~] Verify one 2021 Queensland SA2 against the historical Track 00
+  Census checks. Require the original archive, its embedded terms, a
+  reviewed format mapping and a separately pinned Track 16 batch. Run
+  the real comparison only through trusted Actions after source receipt
+  review. Preserve unselected fields and withhold catalogue promotion.
 - [ ] Then qualify shared geography/temporal support and measure harmonisation,
   before downstream Gold analytical method families, graph projections or
   manuscript-specific execution. Independent oracles and scientific holds
