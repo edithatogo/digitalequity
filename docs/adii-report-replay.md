@@ -52,6 +52,10 @@ cargo build --locked --offline --features tabular --bin dhe
 .venv/bin/python -I -B tests/verify_track21_adii_tabular.py --binary target/debug/dhe
 ```
 
+[Two receiving runs](../conductor/verification/tabular-replay-20261226/README.md)
+on 26 December matched the earlier Gold Parquet digest and one another's
+IPC results. These checks apply to Figure 1 only.
+
 The optional `dhe --offline adii-gaps` command accepts only the fixed 44-row
 panel in publication order. It subtracts the national score for the same
 metric using integer tenths. A missing cell, a suppressed estimate, a

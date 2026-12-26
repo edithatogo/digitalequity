@@ -44,6 +44,11 @@ Actual public-source execution occurs entirely within GitHub Actions.
   ran the ten batch checks and 31 native support tests on synthetic fixtures.
   The replay job uses PyArrow 27.0.0. The default offline installer need
   not provision this optional dependency for contract checks alone.
+- [~] Check whether the Track 00 Queensland Census archive and terms can
+  be recovered for the previously qualified SA2 through the
+  [Track 00 checks](../../../docs/archive-packet-checks.md#track-00-checks).
+  Hold batch execution until a separate check confirms the original,
+  terms, G01 and G18 mapping and independent batch pin.
 - [ ] Once source intake supplies exact admitted inputs and reviewed format
   mappings, run the shared batch in Actions and verify candidate Silver
   materialisation. Admit outputs to the existing medallion catalogue only
@@ -54,11 +59,14 @@ Actual public-source execution occurs entirely within GitHub Actions.
   remain separate; no whole-track completion inferred from this increment.
 
 ## Slice 3 — `TRACK-21-PR-3`: Rust-First `dhe::tabular` Pipeline & Live Atlas
-- [~] Wire `dhe::tabular` (`polars-core`/`polars-arrow`) into Silver → Gold
+- [x] Wire `dhe::tabular` (`polars-core`/`polars-arrow`) into Silver → Gold
   Arrow IPC/Parquet transforms while keeping `cargo-audit` clean.
   Compare [Rust and Python contrasts](../../../docs/adii-report-replay.md#rust-tabular-cross-check)
   on synthetic panels and repeat on a verified report only in trusted
   Actions. Keep all real IPC and Parquet bytes ephemeral.
+  [Two main runs](../../verification/tabular-replay-20261226/README.md)
+  at the received #162 revision agreed on all 44 published cells.
+  This covers the report transform only. The atlas remains separate.
 - [~] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
   `tools/australian-atlas/` without adding a fourth storage tier to
   `src/medallion.rs`.

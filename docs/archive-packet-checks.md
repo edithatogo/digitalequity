@@ -47,6 +47,53 @@ when all checks pass. An independent readback from an immutable Hub
 revision remains necessary. There is no write credential, transfer,
 scientific approval or permission to use suppressed or CARE-held data.
 
+The [26 December attempts](../conductor/verification/packet-checks-20261226/README.md)
+cover 22 distinct objects. Three PHIDU objects matched. Its terms page
+differed and no group cleared the check.
+
 Run the synthetic tests under `make verify VERIFY_PROFILES=contracts`.
 Revert the four choices, reader, tests and forward hashes together to
 withdraw this extension. Keep prior receipts and both packet editions.
+
+## Track 00 checks
+
+Two manual choices use exact entries from the
+[Track 00 receipt](../conductor/verification/track-00-source-availability.json).
+They supplement the original packets. Before retrieval the reader
+checks every selection against its own exact group. It rejects mixed
+editions, alternate labels, omissions and duplicate objects. A licence
+from a different packet cannot stand in for the Census terms.
+The workflow compares only the
+three named public objects below. It rejects redirects, requires HTTP 200
+and discards all response bytes. Failed downloads and changed editions
+remain failed. A later attempt has its own receipt.
+
+**Queensland Census profile.** Select `abs-gcp-qld` for the 2021 ABS
+General Community Profile at SA2. Require exactly 12,635,378 bytes and
+the original ZIP checksum. The historical terms file has a checksum and
+size but no separate download URL. Check whether exactly one member
+of that archive matches the 1,988-byte terms edition. Read candidates
+in memory only after the whole archive matches. Do not extract members
+to disk, retain names or parse Census rows. Absence of a matching member
+leaves the terms unresolved. It says nothing about licence changes.
+
+The earlier [native mapping](../src/covariates.rs) qualified selected
+fields for one SA2 only. Preserve ABS attribution, source and access
+date, perturbation and exceptions. No readback, additional field,
+national estimate, Track 16 adapter admission or right to redistribute
+the archive follows from a successful check.
+
+**Radio documentation.** Select `acma-rrl-docs` to check the ACMA
+licence and Spectra format dictionary. Require both digests and the
+two lengths of 3,941 and 23,889 bytes respectively. Keep `source_exact`
+false even on success. `terms_exact` covers only the licence and
+`support_exact` only the dictionary. The allowlist excludes the
+technical archive, daily updates, identifiers and all client records.
+These documents cannot identify live service, network technology or
+a shutdown date. Keep the bespoke conditions and required attribution
+“Based on Australian Communications and Media Authority information.”
+
+Use the offline workflow tests for altered members, duplicate matches,
+absent terms, partial responses and document changes. To withdraw this
+check, revert the two choices, reader, tests and corresponding current
+source digests together. Preserve the Track 00 receipt and prior attempts.

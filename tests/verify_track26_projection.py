@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from temporal_routes import compare
 from source_readiness import sha256
 from temporal_graph import build, require
 
@@ -40,7 +41,10 @@ def verify(dhe, duckdb):
         else:
             raise ValueError("accepted an existing projection directory")
         require(sha256(outputs[0] / "manifest.json") == manifest, "overwrote the first run")
+        comparison, again = [compare(folder, duckdb) for folder in outputs]
+        require(comparison == again, "access comparison changed during replay")
         return {"status": "passed", "replays": 2, "dhe_sha256": binary,
+                "access_comparison": comparison,
                 "manifest_sha256": manifest, "manifest": a}
 
 

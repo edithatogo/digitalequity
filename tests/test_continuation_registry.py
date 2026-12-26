@@ -1320,6 +1320,7 @@ class PublicReceiptTests(unittest.TestCase):
             "src/main.rs", "src/logging.rs", "tests/cli_logging.rs",
             "src/tabular.rs", "src/tabular/adii.rs", "tests/verify_track21_adii_tabular.py",
             "tools/verify_python_wheels.py", "tests/test_python_wheels.py",
+            "tools/verify_ookla_quarter.py",
             "tools/verify_archive_packet.py", ".github/workflows/publish-hf.yml",
             "pyproject.toml", "uv.lock", "requirements-contracts.txt",
             "requirements-description.txt", "requirements-hazards.txt",
@@ -1331,6 +1332,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_track18_australian_atlas.py", "frontier/australian_atlas.py",
             "tests/verify_track21_tiles.py",
             "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
+            "tools/temporal_routes.py", "tools/temporal_routes.sql",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
