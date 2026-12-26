@@ -51,8 +51,8 @@ path still needs the full release, source and terms hashes and licence.
 A rejected question has no answer evidence. No suppressed value is
 inferred.
 
-On two initial local invocations, both variants answered all 26 valid
-queries, declined the six other requests and returned exactly 121 of
+On two local invocations of the corrected driver at `2cd56db2c85947ece8a73e23af29ec8acfac26c8`,
+both variants answered all 26 valid queries, declined the six other requests and returned exactly 121 of
 121 citation pairs without additions. All 26 retrieved answers had
 the exact edge sets and full provenance. All six refusals omitted
 the provenance field and returned no edges. The 21,727 input bytes produced
@@ -62,7 +62,7 @@ These counts describe the implementation size only.
 
 | Local measurement | Fixed joins | Directed traversal |
 | --- | ---: | ---: |
-| Slowest of 20 builds | 98.5 ms | 4.5 ms |
+| Slowest of 20 builds | 117.4 ms | 4.3 ms |
 | Largest warm p95 across four repetitions | 2.3 µs | 2.3 µs |
 | Direct fees and external requests | 0 | 0 |
 
