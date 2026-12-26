@@ -42,13 +42,20 @@ partial values. Reject nonfinite values and disclose sampling error.
 
 Only assess EVSI for a specified design with an evidence-based sampling
 distribution, update rule, eligible population, implementation delay and
-study cost. Compare delayed expected benefit of sample information with
-the full research cost on the same project and time scale. Report the
-break-even cost, probability of a switch and expected net benefit of
-sampling. Verify zero information, perfect information, a dominant action
-and the order 0 ≤ EVSI ≤ EVPI for the same scope within reported Monte
-Carlo uncertainty. If estimation error obscures that order, report the
-unresolved check. Do not clip estimates to pass.
+study cost. Resolve equal expected benefits in favour of the trajectory
+without the build, before and after sampling. Let V0 be the best expected
+value acting now, Vd the best expected value if action waits for delay d
+without information, and Sd the average over samples of the best posterior
+expected value acting at d. Include all waiting consequences on a common
+time origin. Exclude the research cost K from these three values.
+
+Gross EVSI is Sd − Vd. Report the probability of a change from the
+no-information action at d to the sample-informed action at d. Check
+zero information, perfect information, a dominant action and the order
+0 ≤ EVSI ≤ EVPI for the same delayed actions and horizon within reported
+Monte Carlo uncertainty. Report unresolved checks without clipping.
+The break-even study cost versus acting today is Sd − V0. Net benefit
+of sampling is Sd − V0 − K. Both can be negative even with positive EVSI.
 
 **Current decision.** Retain scenario arithmetic and threshold sensitivity
 only. No eligible project price distribution, identified health effect or

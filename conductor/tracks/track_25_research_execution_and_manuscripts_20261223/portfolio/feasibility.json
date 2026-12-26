@@ -20,7 +20,7 @@
   "protocols": [
     {
       "id": "02",
-      "protocol_sha256": "3d62d2442542a6a03a2524cc8cb1a854adbfd1ac43f0b5b7a7b8328808b9fb17",
+      "protocol_sha256": "897f17c0f89cd20244aa876100047024478004d9cb917b346ad3fec777a0bc53",
       "owner_tracks": [
         "TRACK-07",
         "TRACK-09",
@@ -44,7 +44,7 @@
     },
     {
       "id": "03",
-      "protocol_sha256": "8a8d964bb659eb434482a93d8adde3f03eb2a2d33c5170e3d74e51ea076b820c",
+      "protocol_sha256": "8c35c54d7637c4f752059aed55e6a0ddaff78869335c2b0cdde6e082e0286ea9",
       "owner_tracks": [
         "TRACK-11",
         "TRACK-17",
@@ -68,7 +68,7 @@
     },
     {
       "id": "04",
-      "protocol_sha256": "48dad88cff0b57641e320b4c53eb1c05f38e9ee96ce77123268a211e52d74d0f",
+      "protocol_sha256": "3f39261c00466b4670703a346f53b4d78a443e4fb6d841c2b4c2f59c9b5b51c0",
       "owner_tracks": [
         "TRACK-07",
         "TRACK-09",
@@ -79,7 +79,8 @@
       "empirical_execution": false,
       "missing_inputs": [
         "Common multi-year SA3 Access support",
-        "Independent spatial and temporal validation"
+        "Independent spatial and temporal validation",
+        "Qualified grouped fitter with training-only Access knots"
       ],
       "evidence": [
         "verification/track-17-20261222/pr3-quasi-experimental-mars.json",
@@ -89,7 +90,7 @@
     },
     {
       "id": "05",
-      "protocol_sha256": "c933fd132202b0ee3e437ae4849703d1400fe929495f6a865d15390d97e2c9cc",
+      "protocol_sha256": "0dd11001e6f3a83d6c9fed7bda63da66c8e99fc7b26b57caa22f46695ef409d2",
       "owner_tracks": [
         "TRACK-08",
         "TRACK-12",
@@ -113,7 +114,7 @@
     },
     {
       "id": "06",
-      "protocol_sha256": "98d60dda809a6fa7d83e00f2d3c73b8f092d18dbe2322f2971a802312f7cb314",
+      "protocol_sha256": "cdc650664d5c65b218eaf1004183b2dc7cf457a24748d700d17a43fdd6ffa7a9",
       "owner_tracks": [
         "TRACK-07",
         "TRACK-08",
@@ -141,7 +142,7 @@
     },
     {
       "id": "07",
-      "protocol_sha256": "1659a986497d3707064a11d183678f9429f1b8c991b61164916b0dd179f6da3f",
+      "protocol_sha256": "e273620c3edcc1e8bd68e3c6200260f6f750c967327c114a71159b1d01eea45b",
       "owner_tracks": [
         "TRACK-11",
         "TRACK-17",

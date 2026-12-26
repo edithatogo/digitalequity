@@ -30,7 +30,7 @@
     "tests/interop/record_parity.sh": "6abb27788cbb9d70c0ba776c2fd6373f6fae86810bc04c01084e26d8cb7482ef",
     "tests/test_adii_context.py": "3e2c1ed2f1df41621752a6e368b0a44dbb7002c471b3566cef77f7bf2552cbf3",
     "tests/test_continuation_registry.py": "bac8fade4a66d5ce67f9379aa7b3b516ebcec9bf758a5e94e8ccd6afa72b317c",
-    "tests/test_frontier_roadmap.py": "4005d1eda758284e0d12c6f4977d5c30d9083442a07d86de05b240d51288cd44",
+    "tests/test_frontier_roadmap.py": "c90bff9c36279e4c71ce49bc231bcb7823bdfee0d91ca0b80b04a0ff1fbcf8b1",
     "tests/test_prepare_medallion_registration.py": "e670e2338ac9f0e165fd867360475570e4be729697b01dac817f47dc206ac399",
     "tests/test_python_wheels.py": "bda7b41904cfc6037a699ba85e887fda5c4abac728373b02d1fc5edf94c10afb",
     "tests/test_study01_support.py": "c6a235add620107d9ff550c57160cc7fcbfd9d94d9b9efd81a9eef9890a36de3",

@@ -15,34 +15,56 @@ item eligibility, alternative networks and other contemporaneous shocks.
 
 ## Exposure and event time
 
-Freeze dependence before December 2023. Define it as the population share
-in origins where 3G was the only verified supported service for the
-specified device class across the eligible networks. Preserve unknown
-device and geographic support. Licence assignments and national shutdown
-announcements alone cannot establish local dependence or switch-off dates.
-Use the top and bottom quartiles for the descriptive contrast, defined
-on the eligible pre-period frame using unweighted type 7 quantiles. Include
-boundary ties. If the cuts coincide, withhold the contrast. Retain the
-continuous share and report missing dose separately.
+Use conditions on 31 August 2023 before the clean comparison begins.
+Require independently dated evidence of no earlier local anticipation or
+change. Freeze device class, eligible networks and service definition
+before extraction. Dependence is the share of residents in origins where
+3G was the only verified supported service across those networks. Use
+resident counts on that date. Divide known dependent residents by all
+residents for the lower bound and add unresolved residents to the
+numerator for the upper bound. Report these bounds for incomplete areas,
+excluding them from cut selection and the primary contrast. Exclude
+missing or nonpositive population totals. Spectrum assignments and
+announcements cannot verify local dependence or switch-off dates.
 
-Exclude December 2023 through October 2024 inclusive from the clean
-comparison. Use November 2023 as the last possible clean reference month.
-Start post follow-up in November 2024 only where local completion can be
-verified. Extend exclusion for earlier anticipation or later completion.
-Require shared clean periods with both strata observed, at least three
-before and two after, at least 20 independently supported clusters overall
-and at least five per extreme group. Cluster by the unit of common
-assignment or correlated failure, accounting for shared operators.
+On this complete national baseline frame, take unweighted type 7 quartiles.
+Use SA3s at or above the upper quartile and at or below the lower quartile.
+Withhold if the cuts coincide. Freeze both cuts before examining outcomes.
+For the regional example use independently locked national cuts and check
+them during the national replay. Revoke any inconsistent classification.
+Keep continuous dose, excluded areas and denominator coverage visible.
 
 ## Estimation gate
 
-Report a common-period panel and original missingness first. Do not
-substitute zeros for suppressed observations. Compare equal-area changes
-in the common clean windows. State whether a low-dose group also lost
-service. Such a comparison does not identify the effect of closure versus
-no closure. Define adjacent exposure from pre-period shared boundaries
-and separately from overlapping coverage. Exclude contaminated controls in
-sensitivity analysis. Use only pre-treatment support to define neighbours.
+Use September, October and November 2023 before closure and November and
+December 2024 afterwards. Exclude December 2023 through October 2024
+inclusive. Require each pre-month entirely before local anticipation and
+each post-month entirely after verified completion. Exclude areas with
+uncertain timing, earlier changes or later completion that intersect these
+windows. Do not replace missing months. These fixed months use the minimum
+periods for a descriptive comparison. They cannot address seasonality.
+
+For each outcome separately, keep the identical set of SA3s across
+all five months. Require observed item counts and a compatible positive
+publisher resident estimate at each month's midpoint, matched to service
+recipients by residence. Define midpoint as the 15th day. Withhold if this
+support is unavailable. Never infer suppressed counts. Count independent
+clusters after all exclusions on the retained extreme groups only.
+Link areas with common assignment or correlated failure, including shared
+operator shocks, into connected components fixed without outcome values.
+Require at least 20 components and at least five entirely in each extreme
+group. Count a mixed component once overall and in neither group floor.
+Report cluster composition and missingness first.
+
+For each area and month multiply total eligible attendances by 1,000 and
+divide by that month's residents. Take the unweighted mean of the two
+post rates minus the mean of the three pre rates. Report the equal-area
+mean change among high-dose areas minus that among low-dose areas.
+State whether low-dose areas also lost service. This contrast cannot
+identify closure versus no closure. Define neighbours from pre-period
+shared boundaries and separately from overlapping coverage. Repeat after
+excluding low-dose areas adjacent to high-dose areas by each definition,
+keeping the cuts fixed and repeating all support checks.
 
 Track 23 may examine dose response and event-time contrasts only after
 Track 11 accepts identification, timing and comparison support. Require

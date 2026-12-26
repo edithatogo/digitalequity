@@ -75,6 +75,14 @@ class FrontierRoadmapTests(unittest.TestCase):
         folder = BASE / "tracks/track_25_research_execution_and_manuscripts_20261223"
         packet = json.loads((folder / "portfolio/feasibility.json").read_bytes())
         self.assertEqual(packet["slice_id"], "TRACK-25-PR-4")
+        plan = json.loads((BASE / "architecture-plan.json").read_bytes())
+        slices = {s["id"]: s for s in plan["pull_request_slices"]}
+        work = slices[packet["slice_id"]]
+        self.assertIn(work["status"], ("in_progress", "completed"))
+        self.assertEqual(work["depends_on"], ["TRACK-25-PR-1", "TRACK-17-PR-2"])
+        for parent in work["depends_on"]:
+            self.assertEqual(slices[parent]["status"], "completed")
+            self.assertIn(slices[parent]["verification"], packet["evidence_sha256"])
         self.assertEqual(packet["scope"], "AU_public_protocols_only")
         self.assertEqual(packet["common_rules_sha256"],
                          hashlib.sha256((folder / "portfolio/README.md").read_bytes()).hexdigest())
@@ -92,6 +100,14 @@ class FrontierRoadmapTests(unittest.TestCase):
             "feasibility_only", "scenario_only", "feasibility_only", "scenario_only",
             "feasibility_only", "scenario_only",
         ])
+        required = {
+            "02": slices["TRACK-25-PR-1"]["verification"],
+            "03": slices["TRACK-17-PR-2"]["verification"],
+            "04": "verification/public-replay-20261226/reproduction.json",
+            "05": "verification/track-12-outage-validation-20261221/README.md",
+            "06": "protocols/track-11-conditional-sap-20261220.json",
+            "07": "protocols/track-11-conditional-economics-20261220.json",
+        }
         files = set()
         for record in studies:
             identifier = record["id"]
@@ -99,7 +115,10 @@ class FrontierRoadmapTests(unittest.TestCase):
             self.assertEqual(hashlib.sha256(p.read_bytes()).hexdigest(), record["protocol_sha256"])
             self.assertTrue(record["owner_tracks"])
             self.assertTrue(record["missing_inputs"])
-            self.assertTrue(record["evidence"])
+            self.assertIn(required[identifier], record["evidence"])
+            if identifier in ("04", "06"):
+                self.assertIn("verification/track-17-20261222/pr3-quasi-experimental-mars.json",
+                              record["evidence"])
             files.update(record["evidence"])
             self.assertIs(record["empirical_execution"], False)
         self.assertEqual(set(packet["evidence_sha256"]), files)

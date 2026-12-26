@@ -18,15 +18,25 @@ duplicate IDs and correlated failure domains separately. Use an explicit
 manifest of eligible origin-service pairs and its coverage intervals.
 Do not add affected-customer counts across providers.
 
-If admitted, the primary contrast is the change in unavailable service
-minutes per eligible pair under an isolated backup-power intervention
-versus the same scenario without it. Integrate the union of unavailable
-intervals per pair over a common at-risk window. Keep censored restoration
-and unobserved time explicit. Bound unobserved duration by counting it
-first as available and then unavailable. With incompatible start or end
-clocks, withhold the temporal contrast. Also report the fraction with
-neither the remote nor road path available. Never convert these totals
-to person-hours without a separately accepted population denominator.
+Freeze the remote service class, battery capacity, demand and eligible
+pairs before replay. The primary contrast is backup power minus baseline
+in unavailable remote minutes per pair. Negative values favour backup.
+Use the identical nonempty pair set and the same at-risk intervals per
+pair in both arms. Measure elapsed seconds divided by 60 without rounding
+endpoints. Union unavailable intervals per pair, sum across pairs and
+divide by the number of pairs. Exclude off-risk time in both arms.
+
+Treat unobserved time and uncertain restoration as unresolved within the
+frame. Count only definite outages for the lower value L in each arm,
+then add the unresolved minutes for its upper value U. Report the interval
+[L_backup − U_base, U_backup − L_base] for the difference. If event clocks
+cannot be reconciled or the at-risk frame is unknown, withhold the contrast.
+
+Separately divide pair-minutes when neither remote nor road access works
+by total at-risk pair-minutes, using the intersection of both outages.
+If one path works, the pair is reachable. Otherwise bracket uncertain
+joint states as above. Leave a zero denominator undefined. Never convert
+these durations to person-hours without an accepted population denominator.
 
 ## Scenario comparison
 

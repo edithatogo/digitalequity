@@ -12,41 +12,63 @@ Use publisher-native ordinary ASGS2021 SA3s. The outcome is directly
 age-standardised separations per 100,000, using the HPF76 definition.
 Use independently verified, contemporaneous SA3 Access scores from a
 compatible release. No LGA transfer, state proxy or assumed stable score.
-Use 2021 SEIFA population below the Study 01 IRSD cutoff as a fixed
-context covariate. Exclude non-numeric outcomes, unsupported or changed
-definitions and suppressed or unresolved exposures. Tabulate eligibility
-by period and spatial block before seeing model errors.
+Use Study 01 M3 as fixed 2021 context. Divide included usual residents
+with SA1 IRSD below 900 by all scored usual residents of the SA3. Retain
+the unscored and residual counts. Leave a zero denominator undefined.
+Exclude non-numeric outcomes, unsupported definitions and suppressed or
+unresolved exposures or covariates. Tabulate eligibility by period and
+jurisdiction before viewing model errors.
 
-Require at least four consecutive compatible financial years. Reserve
-the latest complete year for temporal testing. Keep all years for an
-SA3 together in each spatial fold. Use leave-one-state-or-territory-out
-outer folds, with entire held-out jurisdictions absent from training.
-Evaluate the last-year observations in those held-out jurisdictions.
-Report separate errors on earlier held-out years as a spatial diagnostic.
-Do not use small FNQ examples to select knots or tune the model.
+Freeze the latest four consecutive compatible financial years, requiring
+all four observations per SA3. Index the years 0 to 3. Reserve year 3
+everywhere for temporal testing. In turn hold out each state or territory
+across all years. Train only on years 0 to 2 in the other jurisdictions.
+Use year 3 in the held-out jurisdiction for the primary test. Show years
+0 to 2 there separately as a spatial diagnostic. Never tune on FNQ
+examples or use any held-out outcome for fitting.
 
 ## Locked comparison
 
-Fit the linear reference with an intercept, Access, fixed deprivation
-context and linear financial-year trend. Compare an additive hinge model
-with the same terms and zero, one or two Access knots using the pinned
-MARS interface in Track 17. Choose knots and model size within the training
-data using inner jurisdiction splits. Require at least ten distinct areas
-on each side of every candidate knot and three training jurisdictions per
-inner fit. Break ties in favour of fewer knots. Record every selected
-feature, fold, transformation and versioned model specification.
+Fit ordinary least squares with intercept, Access, context and year index.
+Add zero, one or two right hinges max(Access − knot, 0). Use no other
+nonlinear terms or interactions. A specification indexes knots by ordered
+deciles from 1 to 9. Recompute type 7 quantiles of pooled training
+area-years **within each fit**. Require distinct increasing knots, a
+full-rank design and at least ten distinct training areas strictly on
+each side of each knot. If the linear reference cannot be fitted, stop.
 
-Use equal-area mean absolute prediction error on the identical test rows.
-Report the nonlinear minus linear error and all jurisdiction differences.
-Exclude test exposures outside the training range from the primary metric
-and report their frequency and errors separately. If any held-out
-jurisdiction has no common support, withhold the national comparison.
-Repeat with squared error and with the extreme supported Access deciles
-removed using training-only cutoffs. Do not label a cliff unless the
-error falls in both the pooled and majority-jurisdiction comparisons and
-the same signed slope change recurs within five Access points in at least
-three quarters of outer fits. Report the full knot distribution and
-failure count. This is a descriptive stability rule.
+Within each outer training set, leave out each remaining jurisdiction
+in turn for validation on years 0 to 2. Require at least three training
+jurisdictions per inner fit. Evaluate every specification feasible in
+all folds on the same validation rows within that fold's training Access
+range. Stop on an empty fold. Average absolute errors within SA3, then
+across SA3s pooled over validation folds. Minimise this loss, breaking
+exact ties by fewer knots then lexicographically earlier decile indices.
+Among specifications also feasible on the complete outer training set,
+refit the winner there using its recomputed knots. Archive all candidates,
+folds, exclusions, fits and portable exports. Track 17 supplies the export
+interface. Its row-shuffled RMSE fit cannot implement this design. Require
+independent verification of a grouped fitter before execution.
+
+## Stability decision
+
+Compare equal-area mean absolute errors on identical year 3 rows. Report
+hinge minus linear loss, pooled over SA3s and by jurisdiction. Report
+training-range violations and their errors separately. Withhold national
+comparison if any jurisdiction lacks a test observation in range or an
+outer fit fails. As sensitivities, rescore the same predictions with
+squared error and, separately, with absolute error keeping only test
+scores within the training 10th and 90th percentiles inclusive.
+
+Require lower primary error both pooled and in strictly more than half
+of jurisdictions. Additionally, take each fitted outer knot with nonzero
+hinge coefficient as a candidate anchor. Count outer fits with at least
+one knot of the same coefficient sign within five Access points inclusive
+of that anchor. Count each fit at most once per anchor, including the
+anchor's own fit. Zero-knot fits remain in the denominator. Report all
+anchors and counts. Call a slope change stable only if both loss tests
+pass and at least one anchor occurs in at least three quarters of all
+outer fits. This is a descriptive rule.
 
 **Current decision.** No qualifying longitudinal SA3 Access series is
 admitted. Track 17 owns model export and Track 23 owns spatial sensitivity.
