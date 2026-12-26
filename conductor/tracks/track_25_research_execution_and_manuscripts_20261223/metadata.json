@@ -33,7 +33,8 @@
     "Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite."
   ],
   "active_slices": [
-    "TRACK-25-PR-2"
+    "TRACK-25-PR-2",
+    "TRACK-25-PR-4"
   ],
   "completed_slices": [
     "TRACK-25-PR-1"

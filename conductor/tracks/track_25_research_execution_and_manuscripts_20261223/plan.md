@@ -72,5 +72,10 @@ Prerequisites: `TRACK-25-PR-2`.
 
 Prerequisites: `TRACK-25-PR-1`, `TRACK-17-PR-2`.
 
-- [ ] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
+The [conditional portfolio](./portfolio/README.md) proposes six separate
+protocols. Its [feasibility record](./portfolio/feasibility.json) binds
+the candidate rules, prerequisites and open evidence requirements.
+No study has permission to estimate empirical causal or economic results.
+
+- [~] Prioritise compatible digital/physical support and conditional VOI; freeze separate protocols and feasibility receipts for remaining studies. Use existing method owners; empirical inference only after independent Track 11 gates; no graph prerequisite.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.

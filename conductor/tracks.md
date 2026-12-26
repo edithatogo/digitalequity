@@ -88,9 +88,8 @@ estimate effects only when its evidence gates pass.
 - [~] **TRACK-15 — Repository standards, cumulative maintenance and
   distribution automation** —
   [specification and plan](./tracks/track_15_repository_standards_20261218/index.md).
-  The 20 December infrastructure priority adds PR-6 for the
-  [medallion catalogue](../docs/medallion.md), using existing source and native
-  run contracts. PR-5 remains open with its original operating requirements.
+  PR-6 is complete for the [catalogue and native profiles](./verification/native-reception-20261226/README.md)
+  at two verified revisions. PR-5 remains open for operational acceptance.
 
 ## Planned public-data frontier — Australia-first (22 December 2026)
 
@@ -157,7 +156,7 @@ The two new tracks start planned; no previous status is changed.
   [index](./tracks/track_25_research_execution_and_manuscripts_20261223/index.md). P0 first bounded paper; P1 conditional
   study portfolio. Use existing accepted descriptions and disclosure
   receipts; no dependency on graph completion or all source families.
-- [ ] **TRACK-26 — Versioned graph projection and optional hybrid retrieval** —
+- [~] **TRACK-26 — Versioned graph projection and optional hybrid retrieval** —
   [index](./tracks/track_26_graph_projection_and_optional_retrieval_20261223/index.md). P1 minimal Silver projection and one
   demonstrable network use case with TRACK-23; P2 benchmark simplest
   retrieval baseline before adding vector or hybrid GraphRAG.

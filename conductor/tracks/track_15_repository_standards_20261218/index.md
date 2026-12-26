@@ -8,6 +8,12 @@
 - [Receiving Codecov verification](../../verification/continuation-20261219/receiving-codecov.json)
 - [Medallion catalogue contract and commands](../../../docs/medallion.md)
 
+## Native reception on 26 December 2026
+
+The [two main runs](../../verification/native-reception-20261226/README.md)
+complete PR-6 for the catalogue and the seven synthetic Linux families.
+PR-5 retains the separate operational requirements.
+
 ## Infrastructure priority — 20 December 2026
 
 The native medallion catalogue and its synthetic Linux qualification were

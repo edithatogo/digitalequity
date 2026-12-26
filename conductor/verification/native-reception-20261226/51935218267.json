@@ -1,0 +1,149 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/digitalequity",
+  "ref": "refs/heads/main",
+  "event": "workflow_dispatch",
+  "run_id": 51935218267,
+  "attempt": 1,
+  "revision": "ebe056d484742353fbf8e62463c82b663115bc2c",
+  "scope": "Linux x86-64 synthetic producer qualification and two unsupported-platform refusal checks",
+  "scientific_admission_granted": false,
+  "publication_authorised": false,
+  "macos_windows_native_execution": false,
+  "empirical_calibration": false,
+  "natural_schedule_clearance": false,
+  "linux_profiles": {
+    "care": {
+      "job_id": 160573936573,
+      "artifact_id": 17908310767,
+      "archive_sha256": "0c24a13ae25c53f52ba6921d5b9ede5c341ab318ae1c5e3644ff982dcae304dc",
+      "receipt_sha256": "24332bc870b8b325cfe5fbe3ea3c8e862f11019a23506baf1d77f0981fd51aa0",
+      "inventory_sha256": "27f9b0835b50f0e593a333f46dcd87a85912b28f5a8b61343ae193cc3835f2e2",
+      "verified_files": 25,
+      "passing_steps": [
+        "care-import",
+        "care-origins",
+        "care-access",
+        "care-report",
+        "medallion"
+      ]
+    },
+    "connectivity": {
+      "job_id": 160573936554,
+      "artifact_id": 17907631481,
+      "archive_sha256": "c722757b833e29386d40ceb324c70097b971b5e3ee098dede4450f8c36844898",
+      "receipt_sha256": "8a8b39f60ac5a63d027cb6a0148eb6f1a2d922b141ae60f285537ee6436ed451",
+      "inventory_sha256": "6c9121ff95f96eeff53cabaa6db27ccd145cf05fa984d26c107eb6268c91a624",
+      "verified_files": 17,
+      "passing_steps": [
+        "connectivity-import",
+        "connectivity-compare",
+        "connectivity-medallion"
+      ]
+    },
+    "corridor": {
+      "job_id": 160573936565,
+      "artifact_id": 17908141387,
+      "archive_sha256": "3d0c566d9329f3c947f4a57647b14f063da556581ded033b8cdcbcb413da3f6b",
+      "receipt_sha256": "d06badae3cfb3d853908bf6deaad4aa7156dd8d423f426e85e443606c0783f9c",
+      "inventory_sha256": "1435367ed45f5997898141dd66f25ec8218af5395f0cac5695769630f79db9b3",
+      "verified_files": 21,
+      "passing_steps": [
+        "corridor-import",
+        "corridor-analysis",
+        "corridor-report",
+        "medallion"
+      ]
+    },
+    "disaster": {
+      "job_id": 160573936492,
+      "artifact_id": 17908532826,
+      "archive_sha256": "dff74c6189314049b14214474767ff3f6858b11c4ca1db3ffc518bbbbf910d62",
+      "receipt_sha256": "20133ee12f54b55963ddd35e50f19b2070657b2935eabf2bf24d46b61e4e410d",
+      "inventory_sha256": "a357b913c133bd756363f572f75356d60c56a4c22424d8f08b366c21f34653f3",
+      "verified_files": 21,
+      "passing_steps": [
+        "hazard-import",
+        "disaster-analysis",
+        "disaster-report",
+        "medallion"
+      ]
+    },
+    "indoor": {
+      "job_id": 160573936556,
+      "artifact_id": 17908237002,
+      "archive_sha256": "e554ae178bca43925ba075e2ded04eff6a9974a5545584bd05d5fcafebf745eb",
+      "receipt_sha256": "9a4b76aea40788d4aebc7cc92d6ebc843e4505e3e266691f0c37de5e235dbd62",
+      "inventory_sha256": "c560c296f86430ac44b90817fb4af74cc8fe5547b7fb10aeeb89f3ed540bcdae",
+      "verified_files": 25,
+      "passing_steps": [
+        "indoor-import",
+        "indoor-analysis",
+        "indoor-report-preparation",
+        "indoor-report",
+        "medallion"
+      ]
+    },
+    "outcomes": {
+      "job_id": 160573936535,
+      "artifact_id": 17909475092,
+      "archive_sha256": "30678a5593f0b147f863315d9523c4c3058d4177162f72b9c3f579abf7852940",
+      "receipt_sha256": "e77eac71585d1d9b9b2cb88d1eefe1a9fe30a90acc2559bc8b82d6fe184cd84c",
+      "inventory_sha256": "f50ebf5afcf23eeb9cf7c69ec6da223422d4408834add33b0769f5db384aa5c7",
+      "verified_files": 21,
+      "passing_steps": [
+        "outcomes-import",
+        "outcomes-analysis",
+        "outcomes-report",
+        "medallion"
+      ]
+    },
+    "routing": {
+      "job_id": 160573936541,
+      "artifact_id": 17906763530,
+      "archive_sha256": "06fb23f27019b3489879a18a0b9f6896904457098bf52593bc099a80ff7f4eaf",
+      "receipt_sha256": "cb357718b1467e5417d74b3194255790b988e178b8603deeac3cee1b56386e8f",
+      "inventory_sha256": "7f7b78d2318705086d951e5a39476d73ac922761ecdce6a4dde62092f97d3f74",
+      "verified_files": 9,
+      "passing_steps": [
+        "routing"
+      ]
+    }
+  },
+  "platform_boundaries": {
+    "macos-15-intel": {
+      "job_id": 160573101653,
+      "artifact_id": 17907221798,
+      "archive_sha256": "3018ca004896c21665d2adbf3dea00997414f9714a642fa38ced9490845e049c",
+      "receipt_sha256": "6d3e820e002a58f82f3b3510dcbf3df376b13ce25a8a4692a07234e22c52e750",
+      "binary_sha256": "d181267ccff2eec42a4170555ef9336952d690c8491bbccc9630f4b9590452b5",
+      "refusals_verified": 3
+    },
+    "windows-2025": {
+      "job_id": 160573101687,
+      "artifact_id": 17907336333,
+      "archive_sha256": "d447203ce440c0a3aba092e5d6b6d51636c7da30a3d22b9db64c016a5e7224e0",
+      "receipt_sha256": "49edaba45c9828169e2c3586bdcee64b647f7e57c4ce4d8e0af83d6ba71db111",
+      "binary_sha256": "f75ddf0adc95a041b4e4d2ff14871dcf01658c3559f52d7250ff6a4f6d9796a3",
+      "refusals_verified": 3
+    }
+  },
+  "build": {
+    "job_id": 160573101216,
+    "artifact_id": 17907357211,
+    "archive_sha256": "f6b5f1f06b2768a67b24d20b0433c03b855c424755b93476a3d9347d48745fac",
+    "receipt_sha256": "fa1468c4dbb6d3fbab93ce0da723efaefc13612229ef1057694fe5994993b458",
+    "binary_sha256": "e45a32da398c9bba0e5a99fb6fa48bde52a82ee21c04ce76a885bca78fc1b54c",
+    "passing_checks": 29,
+    "verified_files": 32,
+    "qualified_receipts": {
+      "qualified-indoor-contracts.json": "83791b921a3c3204d03b2b38cb0794bda51643a2cd19bc0d269b561459c43316",
+      "qualified-medallion-cli.json": "c9ab9faecf98cc29036e32fcb923682ca79ccce844568debc5b089a2d5454daa",
+      "qualified-outcomes-contracts.json": "f1bc866ced4a74a6aeea1a99a93a5ebfc2b020490dda153ddd0f07c8542dcaff",
+      "qualified-python-medallion-cli.json": "3d73e2a14e264fd495f9a628f3c7cb48d33f7b3f49b7f992ac56de1453a2b53a"
+    }
+  },
+  "status": "passed",
+  "total_steps": 26,
+  "total_verified_profile_files": 139
+}

@@ -494,6 +494,20 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("tests/verify_track21_adii_tabular.py", synthetic["run"])
         self.assertNotIn("--report", synthetic["run"])
         self.assertNotIn("if", synthetic)
+        projection, = [s for s in steps if "verify_track26_projection.py" in s.get("run", "")]
+        reader, = [s for s in steps if 'acquire("duckdb.whl"' in s.get("run", "")]
+        self.assertLess(steps.index(synthetic), steps.index(projection))
+        self.assertLess(steps.index(reader), steps.index(projection))
+        self.assertIn("from bootstrap_native_qualification import acquire, extract_member", reader["run"])
+        self.assertIn("tests/test_temporal_graph.py", projection["run"])
+        self.assertIn("--offline --dhe target/debug/dhe", projection["run"])
+        self.assertIn("track21-silver-evidence/graph-synthetic.json", projection["run"])
+        self.assertNotIn("if", projection)
+        for path in ("tools/temporal_graph.py", "fixtures/temporal-graph/**",
+                     "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
+                     "tools/qualify_native_suite.py", "tools/verify.py",
+                     "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):
+            self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
         self.assertEqual(report["if"], "github.event_name == 'workflow_dispatch'")
         script = report["run"]

@@ -6,6 +6,15 @@ on:
     paths:
       - '.github/workflows/track21-silver-qualification.yml'
       - 'tools/track16_batch.py'
+      - 'tools/temporal_graph.py'
+      - 'tools/bootstrap_native_qualification.py'
+      - 'tools/pin_runtime.py'
+      - 'tools/qualify_native_suite.py'
+      - 'tools/verify.py'
+      - 'tests/test_temporal_graph.py'
+      - 'tests/verify_track26_projection.py'
+      - 'fixtures/temporal-graph/**'
+      - 'src/medallion.rs'
       - 'tools/adii_context.py'
       - 'Cargo.toml'
       - 'Cargo.lock'
@@ -134,6 +143,28 @@ jobs:
           cargo build --locked --offline --features tabular --bin dhe
           python -I -B tests/verify_track21_adii_tabular.py --binary target/debug/dhe \
             > "$RUNNER_TEMP/track21-silver-evidence/tabular-synthetic.json"
+      - name: Provision the pinned DuckDB reader for the synthetic graph
+        run: |
+          set -euo pipefail
+          python -I -B - <<'PY'
+          import os
+          from pathlib import Path
+          import ssl
+          import sys
+          sys.path.insert(0, str(Path("tools").resolve()))
+          from bootstrap_native_qualification import acquire, extract_member
+          work = Path(os.environ["RUNNER_TEMP"]) / "graph-reader"
+          work.mkdir()
+          archive = acquire("duckdb.whl", work, ssl.create_default_context())
+          extract_member(archive, "duckdb_cli/duckdb", work / "duckdb")
+          PY
+      - name: Rebuild and verify the temporal graph on invented inputs
+        run: |
+          set -euo pipefail
+          python -I -B tests/test_temporal_graph.py -v
+          python -I -B tests/verify_track26_projection.py --offline --dhe target/debug/dhe \
+            --duckdb "$RUNNER_TEMP/graph-reader/duckdb" \
+            > "$RUNNER_TEMP/track21-silver-evidence/graph-synthetic.json"
       - name: Prepare report reader only on trusted main
         if: github.event_name == 'workflow_dispatch'
         run: |

@@ -53,7 +53,7 @@ VOIAGE_PINNED_REVISION = "6a785b8facc79b81cd4ba2edfad0624f15703e95"
 JASPER_LANDFALL_UTC = "2023-12-13T04:00:00Z"
 JASPER_WINDOW_UTC = ("2023-12-12T14:00:00Z", "2023-12-18T13:59:59Z")
 
-# FNQ SA3 codes impacted by Cyclone Jasper (public ABS ASGS boundaries only).
+# Illustrative scenario identifiers, with no asserted ASGS membership or storm exposure.
 FNQ_SA3_CODES = ("3150101", "3150102", "3150201", "3150301", "3150401")
 
 MAX_IPF_ITERATIONS = 1000
@@ -169,6 +169,13 @@ def parse_exact_fraction(value: Any, *, allow_zero: bool = True) -> Fraction:
     return frac
 
 
+def _geography_type(row: dict[str, Any]) -> str:
+    geo = row.get("geography_type", "SA3")
+    require(isinstance(geo, str) and geo in ALLOWED_GEOGRAPHY_TYPES,
+            f"unsupported geography_type: {geo!r}")
+    return geo
+
+
 def validate_care_receipt(receipt: Any) -> bool:
     if not isinstance(receipt, dict):
         return False
@@ -183,7 +190,7 @@ def validate_care_receipt(receipt: Any) -> bool:
 
 
 # ---------------------------------------------------------------------------
-# Pure-Python IPF synthesizer (mirrors edithatogo/populate IPF contract)
+# Local exact IPF reference. Provider fitting and integerisation are separate checks.
 # ---------------------------------------------------------------------------
 
 
@@ -197,117 +204,97 @@ def ipf_synthesize(
     max_iterations: int = MAX_IPF_ITERATIONS,
     tolerance: Fraction = IPF_TOLERANCE,
 ) -> list[dict[str, Any]]:
-    """Deterministic Iterative Proportional Fitting over a synthetic seed table.
+    """Fit nonnegative household margins and allocate an integer total.
 
-    Mirrors ``populate`` IPF: reweights seed households so aggregate marginal
-    constraints (e.g. ABS Census household counts by SA1/age band) are matched
-    exactly within tolerance. All arithmetic uses exact ``fractions.Fraction``
-    for deterministic replay.
-
-    Returns a list of synthetic household records (no names, addresses, or
-    identifying attributes) tagged ``modelled_scenario``.
+    Each margin describes the same population. Check absolute count errors
+    after a full sweep. Rounding preserves the grand total, while individual
+    integer margins can differ from the fitted fractional margins.
     """
     require(isinstance(seed, list) and len(seed) > 0, "seed table must be non-empty")
-    require(
-        isinstance(constraints, list) and len(constraints) > 0,
-        "at least one marginal constraint is required",
-    )
-    require(
-        isinstance(dimensions, list)
-        and len(dimensions) > 0
-        and all(isinstance(d, str) for d in dimensions),
-        "dimensions must be a non-empty list of strings",
-    )
-    require(
-        isinstance(target_total, int) and target_total > 0,
-        "target_total must be a positive integer",
-    )
+    require(isinstance(dimensions, list) and dimensions
+            and all(isinstance(d, str) and d.strip() for d in dimensions)
+            and len(set(dimensions)) == len(dimensions), "expected unique dimensions")
+    require(type(target_total) is int and target_total > 0,
+            "target_total must be a positive integer")
+    require(type(max_iterations) is int and max_iterations > 0,
+            "max_iterations must be a positive integer")
+    require(isinstance(tolerance, Fraction) and 0 <= tolerance < 1,
+            "tolerance must be an exact fraction in [0, 1)")
+    require(isinstance(constraints, list) and len(constraints) == len(dimensions),
+            "one marginal constraint required for each dimension")
 
-    # Build constraint lookup: dimension -> {category_value: count}
-    constraint_maps: dict[str, dict[Any, Fraction]] = {}
+    # Index seed members once. A missing seed category with positive mass is
+    # infeasible. An unsupported zero-count category contributes no weight.
+    margins = {}
     for constraint in constraints:
-        dim = constraint["dimension"]
-        require(isinstance(dim, str) and dim in dimensions, f"unknown dimension {dim}")
-        cats = constraint["categories"]
-        require(
-            isinstance(cats, list) and len(cats) > 0,
-            f"dimension {dim} needs non-empty categories",
-        )
-        cm: dict[Any, Fraction] = {}
-        for entry in cats:
-            val = entry["value"]
-            cnt = parse_exact_fraction(entry["count"], allow_zero=True)
-            cm[val] = cnt
-        constraint_maps[dim] = cm
+        require(isinstance(constraint, dict), "expected a marginal constraint")
+        dim = constraint.get("dimension")
+        require(dim in dimensions and dim not in margins, "unknown or repeated dimension")
+        entries = constraint.get("categories")
+        require(isinstance(entries, list) and len(entries) > 0, f"empty categories for {dim}")
+        targets = {}
+        for item in entries:
+            require(isinstance(item, dict), f"invalid category for {dim}")
+            key = item.get("value")
+            require(type(key) in (str, int) and str(key).strip() and key not in targets,
+                    f"invalid or repeated category for {dim}")
+            targets[key] = parse_exact_fraction(item.get("count"))
+        require(sum(targets.values()) == target_total, f"inconsistent total for {dim}")
+        members = {key: [] for key in targets}
+        for i, row in enumerate(seed):
+            require(isinstance(row, dict) and type(row.get(dim)) in (str, int)
+                    and row[dim] in targets, f"unknown seed category for {dim}")
+            members[row[dim]].append(i)
+        margins[dim] = [(members[key], count) for key, count in targets.items()]
 
-    # Initialize weights from seed counts (each seed row = 1 household unit).
-    weights: list[Fraction] = [Fraction(1) for _ in seed]
-    total_weight = Fraction(len(seed))
-
-    for iteration in range(max_iterations):
-        max_error = Fraction(0)
-        for dim in dimensions:
-            cm = constraint_maps[dim]
-            # Aggregate current weights by dimension category.
-            current: dict[Any, Fraction] = {k: Fraction(0) for k in cm}
-            for idx, row in enumerate(seed):
-                cat = row[dim]
-                if cat in current:
-                    current[cat] += weights[idx]
-            # Scale weights to match constraint.
-            scale_factors: dict[Any, Fraction] = {}
-            for cat, target in cm.items():
-                cur = current.get(cat, Fraction(0))
-                if cur > 0:
-                    scale_factors[cat] = target / cur
-                else:
-                    scale_factors[cat] = Fraction(0)
-            new_weights: list[Fraction] = []
-            for idx, row in enumerate(seed):
-                cat = row[dim]
-                sf = scale_factors.get(cat, Fraction(1))
-                new_weights.append(weights[idx] * sf)
-                if sf != 1:
-                    max_error = max(max_error, abs(sf - 1))
-            weights = new_weights
-            total_weight = sum(weights, Fraction(0))
-
-        if max_error <= tolerance:
+    cells = [cell for dim in dimensions for cell in margins[dim]]
+    weights = [Fraction(1) for _ in seed]
+    for _ in range(max_iterations):
+        for indices, target in cells:
+            current = sum(weights[i] for i in indices)
+            require(current > 0 or target == 0, "positive target has no seed support")
+            if current == target:
+                continue
+            factor = target / current
+            for i in indices:
+                weights[i] *= factor
+                # Sparse margins can produce exponentially growing fractions.
+                require(weights[i].denominator.bit_length() <= 16384,
+                        "exact IPF did not converge within its arithmetic limit")
+        converged = True
+        for indices, target in cells:
+            fitted = sum(weights[i] for i in indices)
+            require(fitted > 0 or target == 0, "positive target lost seed support")
+            if abs(fitted - target) > tolerance:
+                converged = False
+        if converged:
             break
+    else:
+        raise ValueError("IPF did not converge within max_iterations")
 
-    # Normalize to target total.
-    scale = Fraction(target_total) / total_weight if total_weight > 0 else Fraction(0)
-    records: list[dict[str, Any]] = []
+    # Rank exact remainders. The six-decimal display field is never an input.
+    counts = [math.floor(weight) for weight in weights]
+    remainders = [weight - count for weight, count in zip(weights, counts, strict=True)]
+    remaining = target_total - sum(counts)
+    for i in sorted(range(len(seed)), key=remainders.__getitem__, reverse=True)[:remaining]:
+        counts[i] += 1
+
+    records = []
     for idx, row in enumerate(seed):
-        count = weights[idx] * scale
-        n_households = math.floor(count)
-        remainder = count - n_households
-        # Deterministic rounding: distribute fractional households by largest
-        # remainder using a fixed seed order.
         records.append(
             {
                 "household_id": f"hh-{seed_id}-{idx}",
+                **({"geography_type": _geography_type(row)} if "geography_type" in row else {}),
                 "sa3_code": row.get("sa3_code", "3150101"),
                 "sa1_code": row.get("sa1_code", "315010101"),
                 "mesh_block_code": row.get("mesh_block_code", f"MB{seed_id}-{idx:06d}"),
                 "dimensions": {d: row[d] for d in dimensions},
-                "household_count": n_households,
-                "remainder_fraction": round(float(remainder), 6),
+                "household_count": counts[idx],
+                "remainder_fraction": round(float(remainders[idx]), 6),
                 "epistemic_class": "modelled_scenario",
                 "synthetic": True,
             }
         )
-
-    # Allocate remaining households deterministically by largest remainder.
-    remaining = target_total - sum(r["household_count"] for r in records)
-    if remaining > 0:
-        order = sorted(
-            range(len(records)),
-            key=lambda i: records[i]["remainder_fraction"],
-            reverse=True,
-        )
-        for i in order[:remaining]:
-            records[i]["household_count"] += 1
 
     return records
 
@@ -315,28 +302,32 @@ def ipf_synthesize(
 def generate_fnq_population(
     *,
     sa3_codes: tuple[str, ...] = FNQ_SA3_CODES,
-    households_per_sa3: int | None = None,
+    households_per_sa3: dict[str, int] | None = None,
     seed: int = 20231213,
 ) -> dict[str, Any]:
     """Generate synthetic FNQ Mesh Block/SA1 household populations via IPF.
 
-    Uses only public ABS DataPack-style aggregate constraints (synthetic fixtures
-    for deterministic replay). No restricted patient microdata is used.
+    Uses illustrative DataPack-style relative weights for deterministic replay.
+    No actual household records, published marginal totals or patient data
+    enter this fixture.
     """
     require(
-        all(isinstance(s, str) and bool(s.strip()) for s in sa3_codes),
-        "sa3_codes must be non-empty strings",
+        isinstance(sa3_codes, (tuple, list)) and sa3_codes
+        and all(isinstance(s, str) and s and s == s.strip() for s in sa3_codes)
+        and len(set(sa3_codes)) == len(sa3_codes),
+        "sa3_codes must be unique non-empty strings",
     )
     if households_per_sa3 is None:
         households_per_sa3 = {s: 500 for s in sa3_codes}
     require(
         isinstance(households_per_sa3, dict)
-        and all(isinstance(v, int) and v > 0 for v in households_per_sa3.values()),
+        and set(households_per_sa3) == set(sa3_codes)
+        and all(type(v) is int and v > 0 for v in households_per_sa3.values()),
         "households_per_sa3 must map SA3 codes to positive integers",
     )
 
     # Synthetic ABS DataPack-style seed: dimensions are age_band x household_type
-    # x tenure for each SA3. Categories reflect public Census aggregates only.
+    # x tenure for each synthetic area.
     age_bands = ("0_14", "15_24", "25_64", "65_plus")
     household_types = ("couple_family", "single_parent", "lone_person", "group")
     tenures = ("owned_with_mortgage", "owned_outright", "rented")
@@ -345,7 +336,7 @@ def generate_fnq_population(
     total_households = 0
 
     for sa3 in sa3_codes:
-        n_hh = households_per_sa3.get(sa3, 500)
+        n_hh = households_per_sa3[sa3]
         # Deterministic seed table: one row per dimension combination.
         seed_rows: list[dict[str, Any]] = []
         for age in age_bands:
@@ -362,7 +353,8 @@ def generate_fnq_population(
                         }
                     )
 
-        # Synthetic constraints from public aggregate distributions (fractions).
+        # The three illustrative mixes use different denominators. Normalize
+        # each to the same requested number of synthetic households.
         constraints: list[dict[str, Any]] = []
         for dim, cats in (
             (
@@ -392,12 +384,15 @@ def generate_fnq_population(
                 ],
             ),
         ):
-            constraints.append(
-                {
-                    "dimension": dim,
-                    "categories": [{"value": v, "count": c} for v, c in cats],
-                }
-            )
+            denominator = sum(int(value) for _, value in cats)
+            constraints.append({
+                "dimension": dim,
+                "categories": [
+                    {"value": name, "count": {"numerator": str(n_hh * int(value)),
+                                              "denominator": str(denominator)}}
+                    for name, value in cats
+                ],
+            })
 
         synth = ipf_synthesize(
             seed=seed_rows,
@@ -532,15 +527,7 @@ def build_cascade_twin(
     )
 
     # Validate CARE strata: ILOC/IARE require a care_governance_receipt.
-    care_count = 0
-    for rec in households:
-        geo = rec.get("geography_type", "SA3")
-        require(
-            isinstance(geo, str) and geo in ALLOWED_GEOGRAPHY_TYPES,
-            f"unsupported geography_type: {geo!r}",
-        )
-        if geo in CARE_GEOGRAPHY_TYPES:
-            care_count += 1
+    care_count = sum(_geography_type(rec) in CARE_GEOGRAPHY_TYPES for rec in households)
     receipt_valid = validate_care_receipt(care_governance_receipt)
     public_promotion_hold = care_count > 0 and not receipt_valid
 
@@ -801,7 +788,7 @@ def run_twin_pipeline(
     """End-to-end: synthetic FNQ population -> Jasper cascade twin -> outputs."""
     population = generate_fnq_population(
         sa3_codes=sa3_codes,
-        households_per_sa3=households_per_sa3 or {s: 500 for s in sa3_codes},
+        households_per_sa3=households_per_sa3,
         seed=seed,
     )
     bundle = build_cascade_twin(
@@ -957,20 +944,19 @@ def main(argv: list[str] | None = None) -> int:
         "--sa3-codes",
         type=str,
         default=",".join(FNQ_SA3_CODES),
-        help="comma-separated FNQ SA3 codes",
+        help="comma-separated synthetic area labels, without verified geography",
     )
     parser.add_argument(
         "--households-per-sa3",
         type=int,
         default=500,
-        help="synthetic households per SA3",
+        help="synthetic households per illustrative area",
     )
     args = parser.parse_args(argv)
 
     try:
         out_path = _no_symlink_destination(args.output)
-        sa3_codes = tuple(s.strip() for s in args.sa3_codes.split(",") if s.strip())
-        require(len(sa3_codes) > 0, "at least one SA3 code is required")
+        sa3_codes = tuple(s.strip() for s in args.sa3_codes.split(","))
 
         bundle = run_twin_pipeline(
             sa3_codes=sa3_codes,

@@ -1,12 +1,16 @@
 # TRACK-26 — Plan
 
-Status: **new**. Prerequisites are accepted bounded receipts, not whole-track completion. Do not mark completed on specification alone.
+Status: **in_progress**. Prerequisites are accepted bounded receipts, not whole-track completion. Do not mark completed on specification alone.
 
 ## Slice 1 — `TRACK-26-PR-1`: Minimal temporal graph contracts and projection
 
 Prerequisites: `TRACK-15-PR-6`.
 
-- [ ] Reuse existing catalogue/contracts; version typed node/edge tables and source identities; test endpoint integrity, time, native geography, missingness, source-vs-derived distinction and deterministic replay on inert fixtures.
+Use the [inert access projection](../../../docs/temporal-graph.md) and the
+existing Silver workflow. Confirm the two table digests and both readers
+on the receiving revision before accepting the projection.
+
+- [~] Reuse existing catalogue/contracts; version typed node/edge tables and source identities; test endpoint integrity, time, native geography, missingness, source-vs-derived distinction and deterministic replay on inert fixtures.
 - [ ] Independently review exact source, outputs and acceptance evidence; retain negative findings and receiving CI.
 
 ## Slice 2 — `TRACK-26-PR-2`: Bounded graph research demonstration

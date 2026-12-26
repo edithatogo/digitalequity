@@ -23,6 +23,10 @@ SOURCE_CONFIGS = (".github/repository-standards.json", "conductor/sources.json",
 REVIEWED_INPUTS = (
     "frontier/dapane_adapter.py", "frontier/track11_pr2a_audit.py",
     "frontier/voiage_decision_analytics.py", ".github/opengrep-reviewed-findings.json",
+    "conductor/tracks/track_15_repository_standards_20261218/index.md",
+    "conductor/tracks/track_15_repository_standards_20261218/metadata.json",
+    "conductor/tracks/track_15_repository_standards_20261218/plan.md",
+    "docs/medallion.md",
 )
 
 

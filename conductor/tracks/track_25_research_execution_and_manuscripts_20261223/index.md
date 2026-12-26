@@ -8,3 +8,4 @@ Status: **in_progress** (public support replay, Australia only).
 - [Master registry](../../tracks.md)
 - [Readiness audit](../../verification/research-readiness-20261223/audit.md)
 - [Study 01 protocol decision](../../verification/track-25-20261226/pr1-protocol-decision.json)
+- [Conditional research protocols and feasibility](./portfolio/README.md)

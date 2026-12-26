@@ -1,6 +1,6 @@
 # TRACK-26 — Versioned graph projection and optional hybrid retrieval
 
-Status: **new**. P1 projection; P2 conditional serving.
+Status: **in_progress**. P1 projection; P2 conditional serving.
 See the [dated audit](../../verification/research-readiness-20261223/audit.md).
 
 ## Requirements and design
