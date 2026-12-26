@@ -62,3 +62,6 @@ Actual public-source execution occurs entirely within GitHub Actions.
 - [~] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
   `tools/australian-atlas/` without adding a fourth storage tier to
   `src/medallion.rs`.
+  [The vector writer](../../../tools/australian-atlas/README.md#build-and-verify-a-complete-pmtiles-v3-archive)
+  checks a complete archive at three zoom levels on an invented layout.
+  Query execution and publication decisions remain separate.
