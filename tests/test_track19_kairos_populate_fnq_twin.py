@@ -18,6 +18,40 @@ from frontier import kairos_populate_fnq_twin as kp
 
 
 class Track19KairosPopulateFnqTwinTests(unittest.TestCase):
+    def test_scheduler_preserves_insertion_order_across_budgets(self) -> None:
+        scheduler = kp.DeterministicCascadeScheduler(seed=42)
+        # Force allocation order to disagree with enqueue order.
+        ties = sorted([kp.CascadeEvent(20, 0, "case", str(i), {}) for i in range(4)],
+                      key=id, reverse=True)
+        for event in [*ties, kp.CascadeEvent(10, 2, "case", "early", {}),
+                      kp.CascadeEvent(20, -1, "case", "priority", {})]:
+            scheduler.schedule(event)
+        scheduler.run(0)
+        self.assertEqual(scheduler.stats()["pending_events"], 6)
+        scheduler.run(3)
+        self.assertEqual(scheduler.stats()["pending_events"], 3)
+        scheduler.schedule(kp.CascadeEvent(20, 0, "case", "last", {}))
+        scheduler.run()
+        self.assertEqual([e["entity_id"] for e in scheduler.event_log],
+                         ["early", "priority", *(e.entity_id for e in ties), "last"])
+        self.assertEqual(scheduler.stats(), {"seed": 42, "now_ticks": 20,
+                                             "dispatched_events": 7, "pending_events": 0})
+
+    def test_scheduler_rejects_unrepresentable_time_priority_and_budget(self) -> None:
+        scheduler = kp.DeterministicCascadeScheduler(seed=42)
+        for ticks, priority in [(-1, 0), (2**64, 0), (False, 0), (0, 0.5),
+                                (0, -2**31 - 1), (0, 2**31), (0, True)]:
+            with self.subTest(ticks=ticks, priority=priority), self.assertRaises(ValueError):
+                scheduler.schedule(kp.CascadeEvent(ticks, priority, "case", "id", {}))
+        for budget in [-1, 0.5, False, 2**64]:
+            with self.subTest(budget=budget), self.assertRaises(ValueError):
+                scheduler.run(budget)
+        scheduler.schedule(kp.CascadeEvent(1, -2**31, "case", "id", {}))
+        scheduler.schedule(kp.CascadeEvent(2**64 - 1, 2**31 - 1, "case", "id", {}))
+        scheduler.run()
+        with self.assertRaises(ValueError):
+            scheduler.schedule(kp.CascadeEvent(1, 0, "case", "past", {}))
+
     def test_ipf_synthesize_deterministic_and_constraints(self) -> None:
         seed = [
             {

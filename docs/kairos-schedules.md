@@ -1,0 +1,53 @@
+# Kairos dispatch qualification
+
+Track 20 PR 3 compares the Track 19 scheduler with the merged
+[Kairos PR #510](https://github.com/edithatogo/kairos/pull/510)
+at `9cae22be79cd1eb103263bc1796fd174d6974378`. This is a limited Stage A
+test on synthetic event schedules. The household cascade still computes
+scenarios locally. It has no observed outage clocks, validated dispatch
+records or calibrated outcomes.
+
+## Reproduce
+
+In a separate, clean checkout of that Kairos commit, provision Rust 1.99.1
+and the dependencies for `cargo build --locked --lib -p kairo-ecs-des`.
+Return to this repository with a fresh evidence location outside Git.
+
+```sh
+set -eu
+test "$(.venv/bin/python --version)" = "Python 3.15.1"
+.venv/bin/python -I -B tests/test_track19_kairos_populate_fnq_twin.py
+.venv/bin/python -I -B tests/verify_track20_kairos.py \
+  --provider-root /absolute/path/to/kairos > /external/fresh-kairos-result.json
+```
+
+The driver checks the provider identity and builds its Rust libraries
+offline with the original lock in an isolated target directory. It links
+a small [runner](../tests/interop/kairos.rs) to those exact libraries.
+Two native executions must agree byte for byte. A separate insertion-index
+oracle checks every dispatched tick, priority and code, the final time and
+the number scheduled. The Python test also covers continuation after a
+partial budget, negative or reversed time, invalid priority and overflow.
+
+The cases include 120 permutations of five events with three simultaneous
+equal-priority events at five budgets, two empty schedules and a limit
+case. Times cover the local unsigned 64-bit subset of Kairos's unsigned
+128-bit ticks. Priorities use signed 32-bit integers. The old local
+tie-breaker used object addresses, which can vary across runs. Stable
+sorting retains enqueue order.
+
+## Evidence and limits on 26 December 2026 UTC
+
+The historical branch pin `d1132b720ee039a8a2a8560f9cd10e2e847d0bb5`
+and the merged revision agreed on all 603 schedules. The SHA-256 of the
+input was `54d7abcaa1199f275cc750498ea124064995a11eabb189e7d608413af94be3a5`.
+The output was `7bf6ec8419252d313ecbd6ac57d068fb4caa7750d71cb5216b725acd6ea1470d`.
+A newer checkout at `fd0cd3350a8e7bdf85a9a4c285b41ce235e5530a` failed
+before compilation. Cargo reported duplicate `rustls` entries at lines
+17 and 20 of `crates/kairo-ecs-grpc/Cargo.toml`. That revision remains
+unqualified. No provider source was changed.
+
+Keep the local implementation and the historical receipts. To withdraw
+this qualification, restore the previous provider reference and remove
+the native comparison. Retain the deterministic tie correction. Empirical,
+CARE and publication holds continue.
