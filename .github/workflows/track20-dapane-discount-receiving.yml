@@ -24,6 +24,16 @@ on:
       - 'tests/verify_track19_kairos_populate_fnq_interop.py'
       - 'tests/verify_track20_kairos.py'
       - 'tests/interop/kairos.rs'
+      - 'tests/verify_track20_cohort.py'
+      - 'tests/interop/cohort.schema.json'
+      - 'tools/verify_python_wheels.py'
+      - 'pyproject.toml'
+      - 'uv.lock'
+      - 'requirements-outcomes.txt'
+      - 'requirements-description.txt'
+      - 'requirements-hazards.txt'
+      - 'requirements-native-audit.txt'
+      - 'requirements-contracts.txt'
 
 permissions:
   contents: read
@@ -222,6 +232,62 @@ jobs:
           path: |
             ${{ runner.temp }}/track20-paignia-consumer.json
             ${{ runner.temp }}/track20-paignia-consumer.log
+          if-no-files-found: error
+          retention-days: 14
+
+  cohort-parity:
+    if: github.repository == 'edithatogo/digitalequity' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      RUSTUP_TOOLCHAIN: '1.100.1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: '3.15.1'
+      - name: Check the pinned Python runtime
+        run: python -I -c 'import sys; sys.exit(sys.version_info[:3] != (3, 15, 1))'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/populate
+          ref: 677760ec781889c6d6b6b6cc4a09969dab4b9602
+          path: .providers/populate
+          persist-credentials: false
+          submodules: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          repository: edithatogo/Syspop
+          ref: 1a926b52de175fbb2d93ef0aba8c5693b0475997
+          path: .providers/Syspop
+          persist-credentials: false
+          submodules: false
+      - name: Provision the two extension builds and locked Arrow and schema wheels
+        run: |
+          set -euo pipefail
+          python -I -B tests/verify_track20_cohort.py --wheel-pins > "$RUNNER_TEMP/cohort-wheels.txt"
+          python -m pip install --only-binary=:all: --require-hashes -r "$RUNNER_TEMP/cohort-wheels.txt"
+          echo "7aef255e334c6f53b0654fad07bcf4e6420eef982eb7aa534d756430684824e2  .providers/populate/Cargo.lock" | sha256sum -c -
+          echo "0c2cfafcba21e7170a0bd9707b98b189290e836d6b61180a3d1135c0ef53020c  .providers/Syspop/Cargo.lock" | sha256sum -c -
+          rustup toolchain install 1.100.1 --profile minimal
+          cargo fetch --locked --manifest-path .providers/populate/Cargo.toml
+          cargo fetch --locked --manifest-path .providers/Syspop/Cargo.toml
+      - name: Compare weights and check synthetic population and diary offline
+        run: |
+          set -euo pipefail
+          export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
+          bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-cohort.json" stdout \
+            python -I -B tests/verify_track20_cohort.py --provider-root .providers
+          python -I -B tests/verify_track20_cohort.py --check-receipt "$RUNNER_TEMP/track20-cohort.json"
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: track20-cohort-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/track20-cohort.json
+            ${{ runner.temp }}/track20-cohort.log
           if-no-files-found: error
           retention-days: 14
 

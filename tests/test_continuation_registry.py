@@ -1325,6 +1325,7 @@ class PublicReceiptTests(unittest.TestCase):
             "requirements-description.txt", "requirements-hazards.txt",
             "requirements-native-audit.txt", "requirements-outcomes.txt",
             "tests/interop/record_parity.sh",
+            "tests/verify_track20_cohort.py", "tests/interop/cohort.schema.json",
             "tools/study01_health.py",
             "tools/temporal_graph.py", "tests/test_temporal_graph.py", "tests/verify_track26_projection.py",
             ".github/workflows/study01-support-replay.yml",

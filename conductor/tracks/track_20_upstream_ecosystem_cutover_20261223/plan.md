@@ -58,6 +58,10 @@ passing interop parity receipt verified).
   [Household fitting](../../../docs/household-fitting.md) checks the local
   count margins, convergence and integer allocation before a provider
   comparison. Preserve distinct integerisation policies.
+  - [~] Compare [row and column fitting](../../../docs/cohort-interop.md) against known fractional cells,
+    check the seeded integer totals separately and verify a small
+    synthetic population and diary with the pinned Syspop provider.
+    Keep all generated rows ephemeral and require the protected hold.
   The [weighted cascade](../../../docs/weighted-cascade.md) checks counts,
   units and replay for the local example. Provider valuation and policy
   outcomes remain unqualified.
