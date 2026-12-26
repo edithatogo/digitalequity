@@ -4,6 +4,8 @@ import hashlib
 import json
 from pathlib import Path
 import shlex
+import subprocess
+import tempfile
 import unittest
 
 import yaml
@@ -140,7 +142,7 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(workflow["permissions"], {"contents": "read"})
         self.assertEqual(set(workflow["on"]), {"pull_request", "workflow_dispatch"})
         choice = workflow["on"]["workflow_dispatch"]["inputs"]["source"]
-        self.assertEqual(choice["options"], ["abs-seifa", "mobile-september"])
+        self.assertEqual(choice["options"], ["abs-seifa", "mobile-september", "aihw-health"])
         self.assertEqual(choice["type"], "choice")
         self.assertEqual(set(workflow["jobs"]), {"source-preflight"})
         job = workflow["jobs"]["source-preflight"]
@@ -166,7 +168,7 @@ class MaintenanceProfileTests(unittest.TestCase):
             self.assertIn(f"{digest}  {relative}", packet["run"])
         self.assertIn("offline_packet_verified_live_recovery_not_run", packet["run"])
         recovery = [s for s in steps if "curl " in s.get("run", "")]
-        self.assertEqual(len(recovery), 2)
+        self.assertEqual(len(recovery), 3)
         self.assertEqual({s["if"] for s in recovery}, {
             "github.event_name == 'workflow_dispatch' && inputs.source == '" + value + "'"
             for value in choice["options"]
@@ -182,6 +184,91 @@ class MaintenanceProfileTests(unittest.TestCase):
         upload, = [s for s in steps if s.get("uses", "").startswith("actions/upload-artifact@")]
         self.assertEqual(upload["if"], "always()")
         self.assertEqual(upload["with"]["path"], "${{ runner.temp }}/hf-source-preflight/")
+
+    def test_health_preflight_reconciles_each_zip_and_its_own_terms(self):
+        from tools import health_descriptive as health
+
+        path = verify.ROOT / ".github/workflows/publish-hf.yml"
+        workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        steps = workflow["jobs"]["source-preflight"]["steps"]
+        run, = [s["run"] for s in steps if "aihw-health" in s.get("if", "")]
+        packet = "conductor/protocols/hf-raw-archive-intake-20261223.json"
+        self.assertIn(packet, run)
+        assets = json.loads((verify.ROOT / packet).read_bytes())["assets"]
+        for dataset, identifier in (("pph", "SRC-G06-AIHW-PPH"), ("medicare", "AIHW_MBS_LOCAL")):
+            asset, = [a for a in assets if a["source_id"] == identifier]
+            frozen = health.SOURCES[dataset]
+            self.assertEqual(asset["source_url"], frozen["url"])
+            self.assertEqual(asset["bytes"], frozen["zip_bytes"])
+            self.assertEqual(asset["sha256"], frozen["zip_sha256"])
+            self.assertEqual(asset["terms_url"], "https://www.aihw.gov.au/copyright")
+            self.assertEqual(asset["terms_sha256"], frozen["terms_sha256"])
+            self.assertIsNone(asset["destination"])
+            self.assertIn(identifier, run)
+        self.assertNotEqual(health.SOURCES["pph"]["terms_sha256"],
+                            health.SOURCES["medicare"]["terms_sha256"])
+        for token in ("terms_sha256", "source_url", "terms_url", "2000000",
+                      "length == 4", "all(.exact)", "raw_rights_review_required"):
+            self.assertIn(token, run)
+        self.assertNotIn("unzip", run)
+        self.assertNotIn("health_descriptive.py", run)
+        self.assertNotIn("huggingface.co", run)
+
+    def test_health_preflight_records_all_four_without_network_or_input_retention(self):
+        path = verify.ROOT / ".github/workflows/publish-hf.yml"
+        workflow = yaml.load(path.read_text(), Loader=WorkflowLoader)
+        steps = workflow["jobs"]["source-preflight"]["steps"]
+        run, = [s["run"] for s in steps if "aihw-health" in s.get("if", "")]
+        # The step's only transport is replaced by an in-process shell fixture.
+        # Each of the two responses for the common terms URL must be checked.
+        fixture = """
+        calls=0
+        curl() {
+          calls=$((calls + 1))
+          while test "$1" != --output; do shift; done
+          test "$3" = "fixture:$calls" || test "$3" = "fixture:terms" || return 2
+          if test "$calls" = "$failed"; then return 22; fi
+          if test "$calls" = "$changed"; then printf x > "$2"; else printf %s "$calls" > "$2"; fi
+        }
+        """
+        def digest(value):
+            return hashlib.sha256(str(value).encode()).hexdigest()
+
+        cases = [
+            (0, 0, True, True, "exact_health_sources_and_terms_recovered_raw_rights_review_required"),
+            (1, 0, False, True, "health_retrieval_failed"),
+            (0, 2, True, False, "health_terms_identity_mismatch"),
+            (0, 3, False, True, "health_source_identity_mismatch"),
+            (4, 0, True, False, "health_retrieval_failed"),
+        ]
+        for failed, changed, source_ok, terms_ok, status in cases:
+            with self.subTest(case=(failed, changed)), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                packet = root / "conductor/protocols/hf-raw-archive-intake-20261223.json"
+                packet.parent.mkdir(parents=True)
+                packet.write_text(json.dumps({"assets": [
+                    {"source_id": identifier, "source_url": f"fixture:{number}",
+                     "terms_url": "fixture:terms", "sha256": digest(number),
+                     "bytes": 1, "terms_sha256": digest(number+1), "destination": None}
+                    for number, identifier in ((1, "SRC-G06-AIHW-PPH"), (3, "AIHW_MBS_LOCAL"))
+                ]}))
+                receipt = root / "hf-source-preflight/receipt.json"
+                receipt.parent.mkdir()
+                receipt.write_text('{"publication_authorised":false,"hub_bytes_uploaded":0}')
+                result = subprocess.run(
+                    ["bash", "-c", fixture + run], cwd=root, capture_output=True, text=True,
+                    env={"RUNNER_TEMP": temp, "failed": str(failed), "changed": str(changed),
+                         "PATH": "/usr/bin:/bin"}, timeout=10,
+                )
+                self.assertEqual(result.returncode, int(bool(failed or changed)), result.stderr)
+                record = json.loads(receipt.read_bytes())
+                self.assertEqual(record["status"], status)
+                self.assertIs(record["source_exact"], source_ok)
+                self.assertIs(record["terms_exact"], terms_ok)
+                self.assertFalse(record["publication_authorised"] or record["hub_bytes_uploaded"])
+                self.assertEqual([r["exact"] for r in record["observations"]],
+                                 [i not in (failed, changed) for i in range(1, 5)])
+                self.assertEqual({p for p in root.rglob("*") if p.is_file()}, {receipt, packet})
 
     def test_report_replay_only_uses_manual_main_and_bounded_receipts(self):
         path = verify.ROOT / ".github/workflows/track21-silver-qualification.yml"
