@@ -1,0 +1,93 @@
+{
+  "analytical_admission": false,
+  "event": "workflow_dispatch",
+  "git_revision": "19fe8489dc56b91ad8aba46d7dcabe368a9f55a7",
+  "hub_bytes_uploaded": 0,
+  "observations": [
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 138373,
+      "expected_sha256": "6ba99c38bf1653a34db2b05227291a0e81a4b46d31ae39762e1de2b8cd0a48d2",
+      "http_status": "403",
+      "id": "MBSP_QLD_20261218",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 721703,
+      "expected_sha256": "f3fb5c3442cf608d65ef3f8fb7833d9e25428b114fcb15057943f5b046a83ff3",
+      "http_status": "403",
+      "id": "MBSP_NATIONAL_20261218",
+      "kind": "original"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 11155,
+      "expected_sha256": "57508f1af36f2a234fde17ea1c510da59c187959b92abd4cf23bc411f02e0307",
+      "http_status": "403",
+      "id": "MBSP_fnq_layer.json",
+      "kind": "support"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 3600,
+      "expected_sha256": "169d554110e4c11ba28f876f89f17bff55360d886e9c145bf00ce694b36602ff",
+      "http_status": "403",
+      "id": "MBSP_fnq_terms.json",
+      "kind": "terms"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 13,
+      "expected_sha256": "d73a7edff24e854197a5306c2e77081a8441542cfd1cc2e0a4ebbc0f7a1e757a",
+      "http_status": "403",
+      "id": "MBSP_fnq_count_before.json",
+      "kind": "support"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 1139,
+      "expected_sha256": "a69c75f17fd572439ceb29c273968e0d6accba8f6e78afdcc68b9f5be1f82eba",
+      "http_status": "403",
+      "id": "MBSP_fnq_ids_before.json",
+      "kind": "support"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 14,
+      "expected_sha256": "a9909074fae1422d7a6e227a73c7ff04b888e7a0b8954eeb3367ede81437c794",
+      "http_status": "403",
+      "id": "MBSP_national_count_before.json",
+      "kind": "support"
+    },
+    {
+      "curl_exit": 22,
+      "exact": false,
+      "expected_bytes": 5629,
+      "expected_sha256": "6b34d2dfc22a2ed4ef55f1decc2ae9f7c3c45467a5cd29f5dc58d40ea46ca538",
+      "http_status": "403",
+      "id": "MBSP_national_ids_before.json",
+      "kind": "support"
+    }
+  ],
+  "packets": {
+    "hf-raw-archive-intake-20261223.json": "bb69188c6d14cbd3d5a5b363c80f4e7cd925ed538fa77f8b6267150605503221",
+    "hf-raw-archive-intake-tranche2-20261223.json": "bbc06c6563036a36182ed8de7b503a79b245615e9bc77089cdfc0cb674a7613a"
+  },
+  "publication_authorised": false,
+  "run_attempt": "1",
+  "run_id": "51938449865",
+  "schema_version": "1.0.0",
+  "source": "mbsp",
+  "source_exact": false,
+  "status": "packet_incomplete_or_changed",
+  "support_exact": false,
+  "terms_exact": false
+}
