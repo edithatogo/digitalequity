@@ -3,9 +3,10 @@
 Status: **in_progress** (public-data-first, Australia-only).
 
 ## Slice 1 — `TRACK-21-PR-1`: Unified Python Packaging & Track 15 Admission
-- [~] Consolidate `requirements-*.txt` into `pyproject.toml` + `uv.lock` with
-  hash-locked offline wheel installs and sibling Python toolchain alignment.
-- [~] Admit `dhe::logging` CLI flags through the Track 15 forward binding.
+- [~] Verify the [five groups and offline wheel set](../../../docs/verification.md#complete-python-wheelhouse)
+  against the existing individual requirements and isolate sibling runtimes.
+  Keep the individual requirements for profile compatibility.
+- [x] Admit `dhe::logging` CLI flags through the [Track 15 forward binding](https://github.com/edithatogo/digitalequity/pull/157).
   The original CLI hash stays bound to its verified Git edition. Exercise
   the binary's JSON output, precedence, invalid flags and offline refusal
   under `contracts/rust-logging`. Revert the flags, test and forward binding
