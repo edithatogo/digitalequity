@@ -719,6 +719,21 @@ def verify_evppi_consumer(root):
         row["gate_id"] for row in upstream["blocker_bounty_table"]]
     assert bounty["top_blocker_gate_id"] == upstream["top_blocker_gate_id"]
     assert bounty["voiage_execution"]["formal_evsi_qualified"] is False
+    from frontier import epistemic_figures as figures
+    def render():
+        canvas, metadata = figures.render_fig3_blocker_bounty_evppi_waterfall(
+            {"blocker_bounty": bounty}, code_sha256=figures.module_code_sha256())
+        return metadata, canvas.to_svg(metadata).encode("utf-8"), canvas.to_pdf(metadata)
+
+    metadata, svg, pdf = render()
+    assert (metadata, svg, pdf) == render()
+    assert metadata["ranked_gate_ids"] == [r["gate_id"] for r in bounty["blocker_bounty_table"]]
+    assert metadata["positive_enbs_gate_count"] == 0
+    assert metadata["unavailable_enbs_gate_count"] == len(native)
+    assert metadata["licence"]["commercial_redistribution_cleared"] is False
+    assert metadata["licence"]["effective_licence"] is None
+    assert svg.count(b"ENBS n/a") == len(native) and b"redistribution unverified" in svg
+    assert pdf.startswith(b"%PDF") and b"redistribution unverified" in pdf
     for row in bounty["blocker_bounty_table"]:
         gid = row["gate_id"]
         assert row["evppi_per_decision_aud"] == legacy[gid]["evppi_per_decision_aud"]
@@ -763,6 +778,9 @@ def verify_evppi_consumer(root):
     assert len(calls) == 1
     return {"scope": "actual_bundle_evpi_evppi_consumer_synthetic_only",
             "provider_calls": 1, "qualified_gates": len(native),
+            "figure": {"code_sha256": metadata["code_sha256"], "input_sha256": metadata["input_sha256"],
+                       "svg_sha256": hashlib.sha256(svg).hexdigest(), "pdf_sha256": hashlib.sha256(pdf).hexdigest(),
+                       "byte_identical_repeat": True, "commercial_redistribution_cleared": False},
             "legacy_evpi_evppi_parity": True, "unrelated_bundle_unchanged": True,
             "capture_fractions": fractions, "top_gate": bounty["top_blocker_gate_id"],
             "ranking_basis": bounty["voiage_execution"]["ranking_basis"],
