@@ -9,14 +9,14 @@
   },
   "current_source_sha256": {
     ".github/opengrep-reviewed-findings.json": "77bbb58ff94ac1d0e251d610ac5f91d6be56f5b5fe312f6d4ca454573867714f",
-    ".github/workflows/track20-dapane-discount-receiving.yml": "94966b1b29d6fa071494b9a743d056b24a6b6a51464834bfc91017e69684d77a",
+    ".github/workflows/track20-dapane-discount-receiving.yml": "e02449578a8a22c3cedcfd7c581368f64dfef66d655f1f4b36d3696d79f13b1d",
     "frontier/dapane_adapter.py": "eb6677c1dfb941b3c6e8830b7e4449f2f635b02d39cadc846ca427170f872912",
     "frontier/track11_pr2a_audit.py": "0fabd31b0a7d97b4fe910bf0eadf1ff8ee5e252218d3ece704937f1604593994",
     "frontier/voiage_decision_analytics.py": "34b6c462c40ba2e8b6f6b8a99c93904d5648873ed1e8e1252f70180c84dc25d6",
     "tests/test_continuation_registry.py": "305178fe4a49bc57ae9aa5aa66c3efe4a7923601ff4457e06e608edb0635cd39",
     "tests/test_workflow_contracts.py": "6860f0642df4c9c28b22ba19e90121a4304e1ad59566abe8a484442cc007cf97",
     "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
-    "tests/verify_track20_voiage_evppi_interop.py": "bb40d8137fac6331836ed9560e6bac8e9701382dd6d635c66541d0213cc89fe1",
+    "tests/verify_track20_voiage_evppi_interop.py": "f189d0f2c19b2b4f22dc729f82cbdfdce11fe2655c49b78c2fb8736fbbde740d",
     "tools/historical_source.py": "35eb371d23c06cf4d111f92225298a6fbe9514e99867ffb960d9fc0721e5d9ae"
   },
   "scientific_acceptance": false,

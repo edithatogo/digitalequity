@@ -225,12 +225,16 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         self.assertEqual(meta["ranked_gate_ids"], ["z", "a"])
         self.assertEqual(meta["positive_enbs_gate_count"], 0)
         self.assertEqual(meta["unavailable_enbs_gate_count"], 2)
+        self.assertFalse(meta["licence"]["commercial_redistribution_cleared"])
+        self.assertIsNone(meta["licence"]["effective_licence"])
         self.assertEqual(json.dumps(payload), before)
         svg = canvas.to_svg(meta)
         self.assertEqual(svg.count("ENBS n/a"), 2)
         self.assertNotIn("ENBS +$", svg)
         self.assertNotIn("1.23M", svg)
         self.assertNotIn("ENBS&gt;0", svg)
+        self.assertNotIn("commercial redistribution cleared", svg)
+        self.assertIn("redistribution unverified", svg)
         self.assertTrue(canvas.to_pdf(meta).startswith(b"%PDF"))
         rows[1]["enbs_aud"] = 100
         with self.assertRaisesRegex(ValueError, "formal ENBS"):
@@ -240,9 +244,46 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "provider gate order"):
             ef.render_fig3_blocker_bounty_evppi_waterfall(payload, code_sha256=ef.module_code_sha256())
 
+    def test_native_bounty_rejects_inconsistent_metadata_and_formal_fields(self) -> None:
+        def probe(**extras):
+            return {"evpi_population_aud": 500, "top_blocker_gate_id": "first",
+                    "voiage_execution": {"mode": "explicit_voiage_evaluator",
+                                         "formal_evsi_qualified": False},
+                    "blocker_bounty_table": [
+                        {"gate_id": "first", "bounty_rank": 1, "evppi_population_aud": 400},
+                        {"gate_id": "second", "bounty_rank": 2, "evppi_population_aud": 10}],
+                    **extras}
+        def reject(bounty):
+            with self.assertRaises(ValueError):
+                ef.render_fig3_blocker_bounty_evppi_waterfall(
+                    {"blocker_bounty": bounty}, code_sha256=ef.module_code_sha256())
+        for flag in (0, 1, "false", None, True):
+            bounty = probe()
+            bounty["voiage_execution"]["formal_evsi_qualified"] = flag
+            reject(bounty)
+        bounty = probe()
+        del bounty["voiage_execution"]["formal_evsi_qualified"]
+        reject(bounty)
+        bounty = probe()
+        del bounty["voiage_execution"]
+        bounty["blocker_bounty_table"][1]["heuristic_enbs_aud"] = 1
+        reject(bounty)
+        reject(probe(voiage_execution=None))
+        reject(probe(voiage_execution={"mode": "new"}))
+        reject(probe(top_blocker_gate_id="second"))
+        for key, value in (("gate_id", "first"), ("gate_id", ""), ("gate_id", " "),
+                           ("gate_id", None), ("bounty_rank", True), ("evppi_population_aud", 490),
+                           ("enbs_aud", 0), ("evsi_population_aud", 100), ("positive_enbs", False),
+                           ("sample_variance_reduction", 0.45), ("benefit_cost_ratio", 1.0),
+                           ("evsi_per_decision_aud", 0.1), ("empirical_gate_resolved", True)):
+            bounty = probe()
+            bounty["blocker_bounty_table"][1][key] = value
+            with self.subTest(key=key, value=value):
+                reject(bounty)
+
     def test_zero_evppi_has_no_positive_bar_or_truncated_gate_name(self) -> None:
         name = "track_11_outcome_utility_mapping"
-        payload = {"blocker_bounty": {"evpi_population_aud": 1000000, "blocker_bounty_table": [
+        payload = {"blocker_bounty": {"evpi_population_aud": 55155937, "blocker_bounty_table": [
             {"gate_id": name, "track_id": "TRACK-11", "evppi_population_aud": 0.0},
             {"gate_id": "small", "track_id": "TRACK-12", "evppi_population_aud": 27.85},
         ]}}
@@ -253,6 +294,9 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         self.assertIn("$27.85 (ENBS n/a)", svg)
         self.assertIn("$0 (ENBS n/a)", svg)
         self.assertNotIn(f'data-gate-id="{name}"', svg)
+        self.assertIn('data-small-positive="true"', svg)
+        self.assertIn('data-gate-id="small"', svg)
+        self.assertNotIn('width="0.00"', svg)
 
     def test_waterfall_mixed_values_and_invalid_enbs(self) -> None:
         rows = [{"gate_id": str(i), "evppi_population_aud": 100 - i, "enbs_aud": x}
@@ -264,6 +308,12 @@ class Track18EpistemicFiguresTests(unittest.TestCase):
         self.assertEqual(meta["positive_enbs_gate_count"], 1)
         self.assertEqual(meta["unavailable_enbs_gate_count"], 2)
         self.assertEqual(canvas.to_svg(meta).count("ENBS n/a"), 2)
+        svg = canvas.to_svg(meta)
+        for tag in ("+$12.50", "-$1.00", "ENBS $0", "AUD 500.00",
+                    "$140.00", "$280.00", "$420.00", "$560.00"):
+            self.assertIn(tag, svg)
+        self.assertNotIn("$0k", svg)
+        self.assertNotIn("0.00M", svg)
         for bad in (True, "missing", float("nan"), float("inf")):
             rows[0]["enbs_aud"] = bad
             with self.subTest(bad=bad), self.assertRaises(ValueError):
