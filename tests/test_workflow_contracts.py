@@ -504,6 +504,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertIn("track21-silver-evidence/graph-synthetic.json", projection["run"])
         self.assertNotIn("if", projection)
         for path in ("tools/temporal_graph.py", "fixtures/temporal-graph/**",
+                     "tools/bootstrap_native_qualification.py", "tools/pin_runtime.py",
+                     "tools/qualify_native_suite.py", "tools/verify.py",
                      "tests/test_temporal_graph.py", "tests/verify_track26_projection.py"):
             self.assertIn(path, workflow["on"]["pull_request"]["paths"])
         report, = [s for s in steps if "tools/adii_context.py --offline" in s.get("run", "")]
