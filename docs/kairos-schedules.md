@@ -11,7 +11,10 @@ The [provider checks](../.github/workflows/track20-dapane-discount-receiving.yml
 run the same comparison on eligible pull requests to this repository.
 They verify the locked Kairos checkout, then compile and compare offline.
 They retain the attempted comparison's JSON and exit log for 14 days.
-An incomplete receipt or failed command fails that job.
+After recording, the job compares the entire receipt byte for byte with the
+expected JSON for this checkout, the locked provider and the fixed replay
+hashes below. An incomplete receipt or failed command fails the job. The
+exit log describes the recorded command only.
 
 ## Reproduce
 
@@ -25,6 +28,8 @@ test "$(.venv/bin/python --version)" = "Python 3.15.1"
 .venv/bin/python -I -B tests/test_track19_kairos_populate_fnq_twin.py
 .venv/bin/python -I -B tests/verify_track20_kairos.py \
   --provider-root /absolute/path/to/kairos > /external/fresh-kairos-result.json
+.venv/bin/python -I -B tests/verify_track20_kairos.py \
+  --check-receipt /external/fresh-kairos-result.json
 ```
 
 The driver checks the provider identity and builds its Rust libraries

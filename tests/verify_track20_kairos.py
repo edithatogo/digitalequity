@@ -106,23 +106,46 @@ def verify(provider: Path) -> dict:
     if first != repeat or [list(map(int, line.split())) for line in first.splitlines()] != expected:
         raise ValueError("Kairos schedule differs from replay or the independent oracle")
     checked_provider(provider)
+    return receipt(revision, len(cases), digest((provider / "Cargo.lock").read_bytes()),
+                   digest(inputs), digest(first))
+
+
+def receipt(revision, cases, lock_hash, input_hash, replay_hash) -> dict:
     sources = [HERE, RUST, ROOT / "frontier/kairos_populate_fnq_twin.py"]
     return {
-        "status": "passed", "slice_id": "TRACK-20-PR-3", "cases": len(cases),
+        "status": "passed", "slice_id": "TRACK-20-PR-3", "cases": cases,
         "scope": "synthetic bounded schedules, u64 ticks and i32 priority",
         "consumer_revision": subprocess.check_output(
             ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "consumer_python": platform.python_version(),
         "source_sha256": {str(p.relative_to(ROOT)): digest(p.read_bytes()) for p in sources},
         "provider_revision": revision, "rustc": "1.99.1",
-        "lock_sha256": digest((provider / "Cargo.lock").read_bytes()),
-        "input_sha256": digest(inputs), "replay_sha256": digest(first),
+        "lock_sha256": lock_hash,
+        "input_sha256": input_hash, "replay_sha256": replay_hash,
         "epistemic_class": "modelled_scenario", "empirical_status": "not_estimable",
         "mirror_retired": False, "publication_authorised": False,
     }
 
 
+def check_receipt(path: Path) -> None:
+    expected = receipt(
+        twin.KAIROS_PINNED_REVISION, 603,
+        "347a6340b7b4fc22c35348635289350683f4464be8bb7f2f68976d0d063a1417",
+        "54d7abcaa1199f275cc750498ea124064995a11eabb189e7d608413af94be3a5",
+        "7bf6ec8419252d313ecbd6ac57d068fb4caa7750d71cb5216b725acd6ea1470d",
+    )
+    if (expected["consumer_python"] != "3.15.1"
+            or path.read_bytes() != (json.dumps(expected, indent=2) + "\n").encode()):
+        raise ValueError("Kairos receipt mismatch with pinned replay or consumer checkout")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--provider-root", type=Path, required=True)
-    print(json.dumps(verify(parser.parse_args().provider_root.resolve()), indent=2))
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--provider-root", type=Path)
+    mode.add_argument("--check-receipt", type=Path)
+    args = parser.parse_args()
+    if args.check_receipt is not None:
+        check_receipt(args.check_receipt)
+    else:
+        print(json.dumps(verify(args.provider_root.resolve()), indent=2))

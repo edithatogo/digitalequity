@@ -266,6 +266,7 @@ jobs:
           export CARGO_NET_OFFLINE=true RUSTUP_AUTO_INSTALL=0
           bash tests/interop/record_parity.sh "$RUNNER_TEMP/track20-kairos-schedules.json" stdout \
             python -I -B tests/verify_track20_kairos.py --provider-root .provider-kairos
+          python -I -B tests/verify_track20_kairos.py --check-receipt "$RUNNER_TEMP/track20-kairos-schedules.json"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

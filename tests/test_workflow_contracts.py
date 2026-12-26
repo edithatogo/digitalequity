@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import shlex
 import subprocess
+import sys
 import tempfile
 import unittest
 
@@ -91,6 +92,24 @@ class MaintenanceProfileTests(unittest.TestCase):
                 check, = [s["run"] for s in steps if f"/track20-{label}.json" in s.get("run", "")]
                 self.assertIn("set -euo pipefail", check)
                 self.assertIn("bash tests/interop/record_parity.sh", check)
+
+    def test_kairos_step_refuses_success_with_incomplete_or_unbound_receipt(self):
+        workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
+        steps = yaml.load(workflow.read_text(), Loader=WorkflowLoader)["jobs"]["kairos-parity"]["steps"]
+        check, = [s["run"] for s in steps if "verify_track20_kairos.py" in s.get("run", "")]
+        for output in ("{}", '{"status":', '{"status":"passed","cases":603}'):
+            with self.subTest(output=output), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                driver = "python -I -B tests/verify_track20_kairos.py --provider-root .provider-kairos"
+                script = check.replace(driver, f"printf '%s' {shlex.quote(output)}")
+                script = script.replace("python -I -B ", f"{shlex.quote(sys.executable)} -I -B ")
+                result = subprocess.run(["bash", "-c", script], cwd=verify.ROOT, text=True,
+                                        capture_output=True, env={"RUNNER_TEMP": str(root)})
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("Kairos receipt mismatch", result.stderr)
+                receipt = root / "track20-kairos-schedules.json"
+                self.assertEqual(receipt.read_text(), output)
+                self.assertIn("driver_exit=0", receipt.with_suffix(".log").read_text())
 
     def test_innovate_step_stops_on_failure_and_keeps_prior_and_partial_output(self):
         workflow = verify.ROOT / ".github/workflows/track20-dapane-discount-receiving.yml"
