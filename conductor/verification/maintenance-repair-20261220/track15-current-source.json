@@ -20,7 +20,7 @@
     "tests/test_frontier_roadmap.py": "df46a5f3240f80bff7c97bd68695ae4434ef68fc08946c1cf1109bcbd8410c4c",
     "tests/test_prepare_medallion_registration.py": "e670e2338ac9f0e165fd867360475570e4be729697b01dac817f47dc206ac399",
     "tests/test_study01_support.py": "7af7836c4fd28937972cad3db1445be52efe8064e318e6e6314ff11dd2dce3f6",
-    "tests/test_workflow_contracts.py": "ff528f8cfc47b023e71eb9050e6393f784b3735e280fbffc2e123999cd1ec903",
+    "tests/test_workflow_contracts.py": "f0965b3aab5ffd8913a84274f1924e6e6569e085a0d9a6c84015625444e13afd",
     "tests/verify_track20_dapane_discount_interop.py": "e16ffe98290fa76f0c5532bb4829c707a7e81f8dbb4b9536c560e3e1b0eea7ad",
     "tests/verify_track20_voiage_evppi_interop.py": "282a834268c555c1c8fc380b006b492e677e1f259f2d9f68d3f5c107fc6ecdb0",
     "tools/adii_context.py": "f95260545df8645da78bfb868ff719434e14e1d46fbf81badf70c5dfe8b81c1b",
