@@ -595,7 +595,8 @@ def verify_dcea_consumer(root):
         raise AssertionError("explicit provider failure silently fell back")
     return {"scope": "actual_bundle_dcea_consumption_synthetic_only",
             "provider_calls": len(calls), "atkinson_rows": 25, "kolm_rows": 15,
-            "legacy_bundle_view_equal": True, "local_edeh_called": False,
+            "current_batched_and_explicit_views_equal": True, "frozen_dcea_values_equal": True,
+            "local_edeh_called": False,
             "upstream_classifications": execution["upstream_classifications"],
             "provider_failure_propagated": True,
             "default_changed": True, "scientific_admission": False}
@@ -701,7 +702,8 @@ def verify_voh_consumer(root):
     assert len(calls) == 3, "incompatible specifications reached the provider"
     return {"scope": "actual_finite_voh_consumer_synthetic_only", "normative_cases": cases,
             "au_bundle_execution": execution, "provider_calls": len(calls),
-            "legacy_bundle_view_equal": True, "care_hold_preserved": True,
+            "current_default_and_explicit_views_equal": True, "frozen_voh_values_equal": True,
+            "care_hold_preserved": True,
             "refusal_cases": 5, "sample_information_qualified": False,
             "default_changed": True, "scientific_admission": False}
 

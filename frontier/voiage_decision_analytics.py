@@ -237,7 +237,7 @@ def _annuity_factor(time_horizon: float, discount_rate: float) -> float:
     require(0.0 <= rate <= 1.0, "discount_rate must lie in [0, 1]")
     if rate == 0.0:
         return horizon
-    return (1.0 - (1.0 + rate) ** (-horizon)) / rate
+    return -math.expm1(-horizon * math.log1p(rate)) / rate
 
 
 def _installed():
@@ -832,6 +832,14 @@ def compute_value_of_perspective(
     }
 
 
+def _care_governed(group: dict[str, Any]) -> bool:
+    geography = group.get("geography_type", "SA3")
+    flag = group.get("first_nations_stratum", False)
+    require(isinstance(geography, str) and geography.strip() and isinstance(flag, bool),
+            "invalid CARE geography or First Nations flag")
+    return geography.strip().upper() in CARE_GEOGRAPHY_TYPES or flag
+
+
 def compute_value_of_heterogeneity(
     *,
     subgroups: list[dict[str, Any]],
@@ -871,10 +879,7 @@ def compute_value_of_heterogeneity(
             f"eligible_action_ids required for {gid}",
         )
         eligible[gid] = sorted({str(a) for a in acts})
-        geo_type = str(g.get("geography_type", "SA3")).upper()
-        if geo_type in CARE_GEOGRAPHY_TYPES or bool(
-            g.get("first_nations_stratum", False)
-        ):
+        if _care_governed(g):
             care_flagged.append(gid)
 
     total_w = math.fsum(weights.values())
@@ -1030,7 +1035,7 @@ def compute_value_of_heterogeneity(
                 "Voiage VOH subgroup policy mismatch")
         subgroup_rows.append({
             "subgroup_id": gid, "label": str(g.get("label", gid)),
-            "geography_type": str(g.get("geography_type", "SA3")), "weight": weights[gid],
+            "geography_type": g.get("geography_type", "SA3").strip().upper(), "weight": weights[gid],
             "selected_current_action_id": selected, "current_value": current,
             "perfect_information_value": perfect, "evpi": max(0.0, evpi),
             "care_governed_stratum": gid in care_flagged,
@@ -1190,6 +1195,8 @@ def compute_dcea_atkinson_kolm(
     raw_weights: list[float] = []
     for item in strata:
         require(isinstance(item, dict), "stratum entry must be an object")
+        # This provider has no separate approval channel for protected equity strata.
+        require(not _care_governed(item), "CARE hold on protected DCEA strata")
         sid = str(item.get("stratum_id", "")).strip()
         require(
             bool(sid) and sid not in stratum_ids, f"unique stratum_id required: {sid!r}"
@@ -1275,7 +1282,7 @@ def compute_dcea_atkinson_kolm(
                 rows.append({
                     "strategy": sname, "family": family, "aversion_parameter": aversion,
                     "baseline_edeh": round(pair["baseline_edeh"], 6),
-                    "strategy_edeh": round(pair["strategy_edeh"], 6),
+                    "strategy_edeh": pair["strategy_edeh"],
                     "delta_mean_nhb": round(delta_mean, 6),
                     "delta_edeh": round(pair["delta_edeh"], 6),
                     "delta_equity_impact": round(pair["delta_equity"], 6),
@@ -1315,6 +1322,10 @@ def compute_dcea_atkinson_kolm(
         )["strategy"]
         for alpha in alphas
     }
+
+    # Resolve exact ties by strategy name. Round only the display fields.
+    for row in atkinson_rows + kolm_rows:
+        row["strategy_edeh"] = round(row["strategy_edeh"], 6)
 
     return {
         "analysis_type": "dcea_atkinson_kolm",
@@ -1563,10 +1574,25 @@ def build_default_au_scenario(
     return scenario
 
 
+TABLE_NAMES = ("blocker_bounty", "vop_directional_regret", "voh_subgroups", "dcea_equity_efficiency_plane")
+
+
+def _fresh_output(path: Path) -> Path:
+    path = path.parent.resolve() / path.name
+    require(path.name not in {"", ".."} and not path.is_symlink() and not path.exists(),
+            f"refusing existing output: {path}")
+    for parent in path.parents:
+        if parent.exists() or parent.is_symlink():
+            require(parent.is_dir(), f"invalid output directory: {parent}")
+            break
+    return path
+
+
 def _validate_parquet_targets(
     parquet_dir: Path, tables: dict[str, list[dict[str, Any]]]
 ) -> list[tuple[str, Path, list[dict[str, Any]]]]:
     """Validate table identifiers and output path containment before any export."""
+    require(not parquet_dir.is_symlink(), "refusing symlink Parquet directory")
     resolved_root = parquet_dir.resolve()
     plan: list[tuple[str, Path, list[dict[str, Any]]]] = []
     for table_id, rows in sorted(tables.items()):
@@ -1575,12 +1601,8 @@ def _validate_parquet_targets(
             and SAFE_TABLE_ID_RE.fullmatch(table_id) is not None,
             f"unsafe parquet table identifier: {table_id!r}",
         )
-        dest = (resolved_root / f"{table_id}.parquet").resolve()
-        require(
-            dest.is_relative_to(resolved_root),
-            f"parquet destination escapes output directory: {table_id!r}",
-        )
-        require(not dest.is_symlink(), f"refusing symlink parquet destination: {dest}")
+        dest = _fresh_output(resolved_root / f"{table_id}.parquet")
+        require(dest.parent == resolved_root, f"invalid parquet destination: {table_id!r}")
         plan.append((table_id, dest, rows))
     return plan
 
@@ -1618,7 +1640,8 @@ def write_optional_parquet(
         if extra_metadata:
             require(not metadata.keys() & extra_metadata.keys(), "conflicting table metadata")
             metadata.update(extra_metadata)
-        pq.write_table(table.replace_schema_metadata(metadata), dest)
+        with dest.open("xb") as stream:
+            pq.write_table(table.replace_schema_metadata(metadata), stream)
         written.append(str(dest))
     return written
 
@@ -1704,6 +1727,7 @@ def run_decision_analytics_bundle(
             "voh_subgroups": voh["subgroups"],
             "dcea_equity_efficiency_plane": dcea["atkinson_plane"] + dcea["kolm_plane"],
         }
+        require(tuple(tables) == TABLE_NAMES, "Parquet inventory differs from output plan")
         care_meta = {
             b"digitalequity.care_first_nations_strata_present": (
                 b"true"
@@ -1851,6 +1875,14 @@ def main(argv: list[str] | None = None) -> int:
                         help="explicit heuristic capture share for every evidence gate")
     args = parser.parse_args(argv)
     try:
+        if args.output is not None:
+            args.output = _fresh_output(args.output)
+        if args.parquet_dir is not None:
+            files = _validate_parquet_targets(args.parquet_dir, {name: [] for name in TABLE_NAMES})
+            if args.output is not None:
+                for _, path, _ in files:
+                    require(not (path.is_relative_to(args.output) or args.output.is_relative_to(path)),
+                            "JSON and Parquet output paths overlap")
         direct = args.voiage_root is not None
         require(direct == (args.evppi_capture_fraction is not None),
                 "supply --voiage-root and --evppi-capture-fraction together")
@@ -1869,7 +1901,7 @@ def main(argv: list[str] | None = None) -> int:
         encoded = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
         if args.output is not None:
             args.output.parent.mkdir(parents=True, exist_ok=True)
-            with args.output.open("x" if direct else "w", encoding="utf-8") as output:
+            with args.output.open("x", encoding="utf-8") as output:
                 output.write(encoded)
         else:
             sys.stdout.write(encoded)

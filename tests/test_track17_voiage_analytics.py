@@ -21,6 +21,104 @@ from frontier import voiage_decision_analytics as vda
 
 
 class Track17VoiageDecisionAnalyticsTests(unittest.TestCase):
+    def test_near_zero_population_discount_matches_individual_payments(self):
+        from decimal import Decimal
+        x = [-1.0] * 10 + [1.0] * 10
+        draws = [[0.0, v] for v in x]
+        for rate in (0.0, 1e-17, 1e-12, 0.05):
+            with self.subTest(rate=rate):
+                discount = Decimal(1) + Decimal(str(rate))
+                target = float(sum(Decimal(50) / discount**year for year in range(1, 11)))
+                actual = vda.compute_evpi(draws, population=100, time_horizon=10, discount_rate=rate)
+                self.assertAlmostEqual(actual, target, places=11)
+                report = vda.compute_blocker_bounty(
+                    nb_matrix=draws, strategy_names=["A", "B"], parameter_samples={"x": x},
+                    gate_definitions=[{"gate_id": "x", "parameter": "x", "track_id": "test"}],
+                    population=100, time_horizon_years=10, discount_rate=rate, capture_fractions={"x": 0.25},
+                )
+                self.assertEqual(report["evpi_population_aud"], round(target, 2))
+
+    def test_strategy_choice_precedes_edeh_rounding(self):
+        for change, expected in ((4e-7, "A"), (0.0, "Z")):
+            with self.subTest(change=change):
+                report = vda.compute_dcea_atkinson_kolm(
+                    strata=[{"stratum_id": s, "population_share": 0.5} for s in ("low", "high")],
+                    baseline_health=[9.0] * 2, strategy_outcomes={"A": [10 + change] * 2, "Z": [10.0] * 2},
+                    atkinson_epsilons=[0.0], kolm_alphas=[0.0],
+                )
+                for family, param in (("atkinson", "epsilon"), ("kolm", "alpha")):
+                    self.assertEqual([r["strategy_edeh"] for r in report[family + "_plane"]], [10.0] * 2)
+                    self.assertEqual(report[f"optimal_strategy_by_{family}_{param}"]["0.0"], expected)
+
+    def test_protected_equity_support_cannot_lose_its_hold(self):
+        for marker in ({"first_nations_stratum": True}, {"geography_type": "IARE"}, {"geography_type": " iLoc "}):
+            with self.subTest(marker=marker), tempfile.TemporaryDirectory() as tmp:
+                sample = vda.build_default_au_scenario(n_samples=64)
+                sample["dcea_strata"][0].update(marker)
+                with self.assertRaisesRegex(ValueError, "CARE"):
+                    vda.run_decision_analytics_bundle(sample, parquet_dir=Path(tmp))
+                self.assertEqual(list(Path(tmp).iterdir()), [])
+                with self.assertRaisesRegex(ValueError, "CARE"):
+                    vda.compute_dcea_atkinson_kolm(
+                        strata=sample["dcea_strata"], baseline_health=sample["dcea_baseline_health"],
+                        strategy_outcomes=sample["dcea_strategy_outcomes"])
+        sample = vda.build_default_au_scenario(n_samples=64)
+        sample["voh_subgroups"][0]["geography_type"] = " iAre "
+        result = vda.compute_value_of_heterogeneity(
+            subgroups=sample["voh_subgroups"], states=sample["voh_states"],
+            specification=sample["voh_specification"])
+        self.assertTrue(result["care_safeguards"]["public_promotion_hold"])
+        self.assertEqual(result["care_safeguards"]["flagged_subgroup_ids"],
+                         [sample["voh_subgroups"][0]["subgroup_id"]])
+
+    def test_cli_checks_all_destinations_before_calculation(self):
+        for case in ("existing", "same", "nested", "ancestor", "alias", "late", "symlink", "dangling"):
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                directory = root / "tables"
+                directory.mkdir()
+                table = directory / "vop_directional_regret.parquet"
+                output = root / "report.json"
+                if case == "existing":
+                    output.write_bytes(b"original")
+                elif case == "same":
+                    output = table
+                elif case == "nested":
+                    output = table / "report.json"
+                elif case == "ancestor":
+                    directory = output / "tables"
+                elif case == "alias":
+                    (root / "alias").symlink_to(directory, target_is_directory=True)
+                    output = root / "alias" / table.name
+                elif case == "late":
+                    table.write_bytes(b"original")
+                elif case == "symlink":
+                    table.symlink_to(root / "other")
+                else:
+                    output.symlink_to(root / "other")
+
+                def contents():
+                    return {str(p): p.read_bytes() if p.is_file() else None for p in root.rglob("*")}
+
+                before = contents()
+                with patch.object(vda, "run_decision_analytics_bundle", return_value={}) as calculate, patch("sys.stderr"):
+                    with self.assertRaises(SystemExit) as failure:
+                        vda.main(["--offline", "--default-au-scenario",
+                                  "--parquet-dir", str(directory), "--output", str(output)])
+                    self.assertEqual(failure.exception.code, 2)
+                    calculate.assert_not_called()
+                self.assertEqual(contents(), before)
+
+    def test_batch_declines_existing_table_before_first_write(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            old = folder / "z.parquet"
+            old.write_bytes(b"earlier table")
+            with self.assertRaisesRegex(ValueError, "existing"):
+                vda.write_optional_parquet(folder, {"a": [{"x": 1}], "z": [{"x": 2}]})
+            self.assertEqual(old.read_bytes(), b"earlier table")
+            self.assertFalse((folder / "a.parquet").exists())
+
     def test_batched_distributional_results_bind_every_setting_in_order(self):
         from frontier import voiage_provider as native
 

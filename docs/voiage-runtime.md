@@ -84,7 +84,12 @@ export DHE_VOIAGE_CAPTURE_FRACTION=0.25
     --output /external/new-au-summary.json
 ```
 
-Use new output locations. The normal path sends the distributional settings
+Use new output locations. The command checks every file before
+calculation and creates each file exclusively. It refuses existing files,
+file links and overlap between the summary and any table path. Keep
+the destination directory under your control during export.
+
+The normal path sends the distributional settings
 in one ordered batch and checks each returned method, runtime and request
 hash. The separate `--voiage-root` audit path above sends each cell alone.
 Both use installed Voiage. Failure in either path stops execution.
@@ -95,6 +100,19 @@ and eligibility conditions specific to the scenario. Sample information
 must be null. A complete `evppi_capture_fractions` mapping keyed by gate ID
 overrides the common assumption. The default builder adds explicit
 invented metadata only to its own fixture.
+
+The heterogeneity analysis recognizes ILOC and IARE irrespective of
+case or surrounding whitespace. It also checks an explicit First Nations
+flag. Its receipt fields are a structural check only. Independent
+governance review remains necessary. Distributional comparisons lack
+a corresponding protected-stratum contract. They stop on either of those
+geographies or a First Nations flag before sending the equity grid.
+No output grants promotion authority.
+
+The population scaling check uses `log1p` and `expm1` to handle
+discount rates close to zero. The distributional ranking uses the full
+precision of each provider result before rounding to six places for
+display. The existing strategy-name rule resolves exact ties.
 
 Optional Parquet export uses consumer PyArrow 27.0.0 from the hashed
 `requirements-outcomes.txt` lock. The four tables retain modelling,
@@ -111,6 +129,12 @@ Use a clean checkout of the frozen five-fold comparator at
 Only verification loads the old source after checking its revision and
 digest and the Stage A receipt. The historical in-sample comparator
 stays separate.
+
+For distribution and heterogeneity the parity job compares current
+default and explicit calculations. It compares only the relevant values
+for each method to its frozen section. Provider revision and execution
+metadata have separate checks. The gate comparison retains the historical
+five-fold values for EVPI and EVPPI only.
 
 ```sh
 export DHE_VOIAGE_REFERENCE=/absolute/path/to/five-fold-comparator
