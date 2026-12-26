@@ -59,6 +59,14 @@ class StudySupport(unittest.TestCase):
         self.assertNotIn("Unreported", json.dumps(public))
         self.assertEqual(public["eligible"], 3)
 
+    def test_national_sized_fixture_matches_exact_order_statistics(self):
+        # Explicit type-7 positions for 338 valid values among 340 areas.
+        values = [F(i, 337) for i in range(338)] + [None, None]
+        result = study.summary(values[::2] + values[1::2])
+        self.assertEqual(result, dict(eligible=338, missing=2, iqr="1/2",
+                                      five_number=["0", "1/4", "1/2", "3/4", "1"]))
+        self.assertEqual(result, study.summary(values[::-1]))
+
     def test_mutated_frames_denominators_conflicts_and_incomplete_metrics_fail(self):
         for areas, digital in (
             (self.areas[:-1], self.digital), (self.areas*2, self.digital),
@@ -80,7 +88,23 @@ class StudySupport(unittest.TestCase):
             study.describe(self.areas, self.digital, self.codes, "fnq")
 
     def test_reviewed_inputs_and_manual_only_boundary(self):
-        study.protocol()
+        sources = study.protocol()
+        receipt = json.loads(study.DECISION.read_bytes())
+        self.assertEqual(receipt["decision"], "accepted_protocol_only")
+        self.assertEqual(len(set(r["run_id"] for r in receipt["panels"])), 3)
+        self.assertTrue(all(r["decision"] == "pass_within_scope" for r in receipt["panels"]))
+        self.assertFalse(receipt["publication_authorised"] or receipt["full_analysis_accepted"])
+        self.assertEqual(len(receipt["required_check_runs"]), 11)
+        self.assertTrue(all(r["app"] == 15368 and r["conclusion"] == "success"
+                            for r in receipt["required_check_runs"]))
+        releases = study.audit.admitted("sources/track07-public-releases.json",
+                                       study.audit.RELEASE, {})["releases"]
+        for kind, source in (("abs", "ABS_SEIFA_SA3_2021"), ("adii", "ADII_DASHBOARD")):
+            self.assertEqual(releases[kind]["revision"], sources[source]["hf_derivative_revision"])
+            inventory = study.audit.inventory(kind, releases[kind])
+            for scope, digest in sources[source]["derived_table_sha256"].items():
+                name = f"seifa/{scope}/seifa_profiles.csv" if kind == "abs" else f"{scope}/adii_lga.csv"
+                self.assertEqual(inventory[name]["sha256"], digest)
         for env in ({}, {"GITHUB_ACTIONS": "true"}, {"GITHUB_EVENT_NAME": "pull_request"}):
             with self.assertRaises(ValueError):
                 study.check_execution(env)

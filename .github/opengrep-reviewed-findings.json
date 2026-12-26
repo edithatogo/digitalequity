@@ -433,7 +433,7 @@
     },
     {
       "path": "tools/verify.py",
-      "sha256": "11df7d085092655ebfcb395c1dff0f29fc7243e3325f94f8b3cdb357d01220b9"
+      "sha256": "d80740ee863d24b0b962c936290f2282e240c5135b8008ffa831f34593e54d39"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
