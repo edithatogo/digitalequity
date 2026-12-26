@@ -2971,7 +2971,7 @@
       "plan_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/plan.md",
       "spec_path": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
       "inputs_outputs_reference": "tracks/track_20_upstream_ecosystem_cutover_20261223/spec.md",
-      "verification": "verification/track-20-20261223/pr1-stage-a-voiage-merged-dapane-pending.json",
+      "verification": "verification/track-20-20261223/pr1-stage-a-all-capabilities-3151-verified.json",
       "acceptance_note": "Stage A must confirm merged upstream PRs, pinned SHAs, and passing parity receipts in dapane (no standalone mchs) and voiage before Stage B retires frontier/dapane_adapter.py or frontier/voiage_decision_analytics.py mirrors."
     },
     {
