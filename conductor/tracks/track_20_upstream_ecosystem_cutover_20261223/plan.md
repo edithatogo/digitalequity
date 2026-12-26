@@ -77,6 +77,10 @@ passing interop parity receipt verified).
   synthetic inputs, hinge and interaction model specifications, and
   return predictions through Arrow IPC. Keep the Track 11 holds in the
   consumer and treat fitting and threshold discovery as separate gates.
+  - [~] Compare five [synthetic fits](../../../docs/mars-prediction.md#synthetic-fit-and-held-out-prediction)
+    with their known knots, each provider export and the 64 withheld
+    points per curve. Keep empirical thresholds, confidence intervals
+    and training equivalence outside this benchmark.
   Compare the [pinned ModernDiD identified sets](../../../docs/moderndid-bounds.md) with exact enumerations
   and the local sensitivity routine. Retain empty smoothness sets when
   the pre-periods contradict the proposed restriction. This comparison

@@ -37,6 +37,7 @@ on:
       - 'tests/interop/moderndid.lock'
       - 'tests/verify_track20_mars.py'
       - 'tests/interop/mars.schema.json'
+      - 'tests/interop/mars-fit.schema.json'
       - 'tests/interop/mars_worker.py'
       - 'tests/test_track17_quasi_experimental.py'
       - 'tests/verify_track17_pymars_interop.py'

@@ -136,7 +136,8 @@ class MaintenanceProfileTests(unittest.TestCase):
         self.assertEqual(provider["persist-credentials"], "false")
         paths = spec["on"]["pull_request"]["paths"]
         for rel in ("tests/verify_track20_mars.py", "tests/interop/mars.schema.json",
-                    "tests/interop/mars_worker.py", "tests/test_track17_quasi_experimental.py",
+                    "tests/interop/mars_worker.py", "tests/interop/mars-fit.schema.json",
+                    "tests/test_track17_quasi_experimental.py",
                     "tests/verify_track17_pymars_interop.py", "frontier/quasi_experimental_frontier.py"):
             self.assertIn(rel, paths)
         unit, = [s for s in steps if "tests/test_track17_quasi_experimental.py" in s.get("run", "")]

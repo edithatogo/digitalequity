@@ -67,3 +67,62 @@ It supplies no independent validation of fitting, knot discovery,
 clinical effects, geographical thresholds or policy benefits. Both
 Track 11 decisions remain `not_estimable`. Keep the offline reference
 until the complete Stage A and consumer migration gates pass.
+
+## Synthetic fit and held-out prediction
+
+The same command also runs five separate one-feature checks. They use
+a [second manifest](../tests/interop/mars-fit.schema.json). For each
+curve choose a known knot from the intersection of the two search grids.
+The fixed knots are −1.1875, −0.625, 0, 0.625 and 1.25. Each is an exact
+binary fraction. At its knot the curve is 4. It has slope −2 to the left
+and +3 to the right. These are dimensionless, noiseless examples.
+
+Use 129 equally spaced points from −2 to 2. Fit the 65 even-indexed
+points. Supply no outcome at any of the 64 intervening points. A null
+in the Arrow target columns identifies each withheld point. Never pass
+those feature rows or labels into fitting. Use them only to check
+interpolation. The fit request carries no knots, coefficients or fitted
+specification. The request schema pins the SHA-256 of the complete
+Arrow file, including all training labels and withheld nulls. The
+consumer and isolated worker check this independently. Recomputing
+the manifest around altered outcomes must fail before fitting.
+
+1. Fit in the consumer with degree one, three terms, ridge `1e-10`,
+   penalty 2, five folds and seed 7. The 65 labelled observations alone
+   enter the local fitting routine, including its internal CV.
+2. Fit each target separately with the pinned Earth implementation,
+   degree one, at most five terms, minimum and end spans one, no linear
+   terms and penalty 2. This provider uses its Python fitting path.
+   It does not advertise compiled training parity. Verify zero calls to
+   the Rust fit entry point. Do not override that provider decision.
+3. Require the native JSON exporter and the native prediction function
+   once per fit. Reimport the exported model before predicting all 129
+   points. In the export only, accept one adjacent floating-point step
+   in a fitted coefficient or score. Count each such change and refuse
+   larger differences, changed model structure, moved knots, altered
+   parameters or altered types.
+4. Check both reports independently against the complete typed provider
+   configuration. Require the exact intercept and hinge fields, including
+   the nested intercept. For the constant model before the first split
+   use the sum of squared deviations from the training mean. Its GCV
+   equals this sum times 65 divided by 64 squared. Both hinges must agree
+   with those scores to relative tolerance `1e-12`. Require nonnegative
+   finite errors. Check final MSE against RSS divided by 65 at `1e-14`
+   relative tolerance. Require final RSS at most `65e-18`. Both MSE and GCV
+   must be at most `1e-18` for the noiseless examples. Compare binary
+   scores to the exact decimal bounds using fractions. This also
+   avoids rounding the smallest nonzero RSS to zero on division. The final GCV comes from
+   model selection and can differ from the refit MSE.
+5. Verify the intercept, both directions, weights and exact knot
+   before and after export. Compare
+   predictions from both estimators and the consumer's re-import against
+   the two exact lines with the same absolute tolerance of `1e-9`.
+   Report errors separately for the 325 training and 320 withheld
+   predictions across the five curves.
+
+This comparison tests the shared one-knot case. It cannot establish
+general agreement in variable selection, pruning, model training or
+out-of-sample error. No threshold is estimated for an Australian area
+or population. The production consumer and its original fit stay in
+place. To withdraw this extension, remove the second exchange and
+its schema, tests and live checksums together.
