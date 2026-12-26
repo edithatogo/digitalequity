@@ -5,8 +5,11 @@ Status: **in_progress** (public-data-first, Australia-only).
 ## Slice 1 — `TRACK-22-PR-1`: ACMA RRL Snapshots & Ookla Open Data
 - [ ] Capture ACMA Radcomms / RRL historical snapshots with 700–3500 MHz site
   parameters and 3G 850/900 MHz decommissioning dates.
-- [ ] Register Ookla Open Data tiles (`CC BY-NC-SA 4.0`) behind the Platinum
+- [~] Register Ookla Open Data tiles (`CC BY-NC-SA 4.0`) behind the Platinum
   non-commercial licence gate with SHA-256 provenance receipts.
+  [Check the two Q1 2025 editions](../../../docs/ookla-quarter.md) on
+  trusted main and retain the version and digest comparisons without
+  transferring measurements or promoting the global objects.
 
 ## Slice 2 — `TRACK-22-PR-2`: SEIFA 2021, ADII/GSS, Workforce & MBS/PBS
 - [x] Reproduce the locked ADII 2025 report at its published geography.

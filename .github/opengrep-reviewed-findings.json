@@ -449,11 +449,15 @@
     },
     {
       "path": "tools/verify_archive_packet.py",
-      "sha256": "a04a7937efabd6a14928243a178b4098d4209809102139baca4c72c9034a86d0"
+      "sha256": "912bb85c449babd253f5a0e8c8c1d52543861a7cd464baceeffae3df3eb0914c"
     },
     {
       "path": "tools/verify_mbsp_inventory.py",
       "sha256": "a545e25da5b4c02c84b1ad1148067e1c83643f9ecdb0a6e43bbc106c59a37313"
+    },
+    {
+      "path": "tools/verify_ookla_quarter.py",
+      "sha256": "9026af8f1b2472ce698fc14ed799c8370f04cb0eeb2aa5893b816a0e9cc871df"
     },
     {
       "path": "tools/verify_python_wheels.py",
