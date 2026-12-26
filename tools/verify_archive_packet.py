@@ -9,9 +9,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import tempfile
+import xml.etree.ElementTree as ET
 import zipfile
 import zlib
 
@@ -37,6 +39,59 @@ class Asset:
     size: int
     digest: str
     embedded_terms: tuple[int, str] | None = None
+
+
+POWER_SHA = "4fc34764e37c4a646ba540eedfb9948ff03af04391b8f94833522fccc9d4a383"
+
+
+def power() -> list[Asset]:
+    raw = (ROOT / "conductor/verification/track-12-20261219/power/sources.json").read_bytes()
+    if hashlib.sha256(raw).hexdigest() != POWER_SHA:
+        raise ValueError("Track 12 power catalogue changed")
+    items = json.loads(raw)["sources"]
+    return [Asset(key, kind, items[key]["url"], items[key]["bytes"], items[key]["sha256"])
+            for key, kind in (("copyright", "terms"), ("report", "support"), ("rin", "original"))]
+
+
+def reliability_labels(path: Path) -> dict[str, int]:
+    """Count literal, non-formula worksheet cells in the exact public RIN workbook."""
+    ns = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+    labels = {"SAIDI": 0, "SAIFI": 0}
+
+    def text(node):
+        return "".join(item.text or "" for item in node.iter(ns + "t"))
+
+    with zipfile.ZipFile(path) as book:
+        sheets = [n for n in book.namelist() if re.fullmatch(r"xl/worksheets/sheet[1-9][0-9]*\.xml", n)]
+        shared = "xl/sharedStrings.xml"
+        names = [shared, *sheets]
+        if (not 1 <= len(sheets) <= 128 or any(book.namelist().count(n) != 1 for n in names)
+                or sum(book.getinfo(n).file_size for n in names) > 64 * 1024 * 1024):
+            raise ValueError("unexpected workbook members")
+        strings = ET.fromstring(book.read(shared))
+        if strings.tag != ns + "sst":
+            raise ValueError("unexpected string table")
+        table = [text(node) for node in strings.findall(ns + "si")]
+        for sheet in sheets:
+            root = ET.fromstring(book.read(sheet))
+            data = root.find(ns + "sheetData")
+            if root.tag != ns + "worksheet" or data is None:
+                raise ValueError("missing worksheet data")
+            for cell in data.iter(ns + "c"):
+                if cell.find(ns + "f") is not None:
+                    continue
+                if cell.get("t") == "s":
+                    index = cell.findtext(ns + "v", "")
+                    if not re.fullmatch(r"[0-9]{1,8}", index) or int(index) >= len(table):
+                        raise ValueError("invalid shared string index")
+                    value = table[int(index)]
+                elif cell.get("t") == "inlineStr":
+                    value = text(cell)
+                else:
+                    continue
+                for key in labels:
+                    labels[key] += bool(re.search(r"\b" + key + r"\b", value, re.IGNORECASE))
+    return labels
 
 
 def foundation(group: str) -> list[Asset]:
@@ -112,7 +167,8 @@ def select(group: str) -> list[Asset]:
 
 def command(row: Asset, path: Path) -> list[str]:
     # The largest group has eight objects. Bound each attempt including retries.
-    direct = row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+    direct = (row.embedded_terms is not None or row.name in ("rrl-terms.txt", "rrl-format.xlsx")
+              or row.url.startswith("https://www.aer.gov.au/"))
     return ["curl", "-q", "--proto", "=https", "--proto-redir", "=https", "--http1.1",
             "--location", "--max-redirs", "0" if direct else "3", "--silent", "--fail",
             "--connect-timeout", "8", "--max-time", "38", "--retry", "2",
@@ -125,7 +181,7 @@ def fetch(row: Asset, path: Path) -> subprocess.CompletedProcess:
     return subprocess.run(command(row, path), capture_output=True, timeout=53, check=False)
 
 
-def observe(row: Asset, scratch: Path) -> dict:
+def observe(row: Asset, scratch: Path, *, screen: bool = False) -> dict:
     outcome = {"id": row.name, "kind": row.kind, "expected_bytes": row.size,
                "expected_sha256": row.digest, "exact": False}
     with tempfile.TemporaryDirectory(dir=scratch) as directory:
@@ -143,6 +199,13 @@ def observe(row: Asset, scratch: Path) -> dict:
         exact = size == row.size and actual == row.digest
         if exact and row.embedded_terms:
             outcome["embedded_terms"] = embedded_match(path, row.embedded_terms)
+        if exact and screen:
+            if row != power()[-1]:
+                raise ValueError("expected the locked RIN workbook")
+            try:
+                outcome["label_cells"] = reliability_labels(path)
+            except (ValueError, KeyError, ET.ParseError, zipfile.BadZipFile, RuntimeError, zlib.error):
+                outcome["error"] = "unreadable_workbook_structure"
         return {**outcome, "observed_bytes": size, "observed_sha256": actual, "exact": exact}
 
 
@@ -152,7 +215,11 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         raise ValueError("a reviewed group is required")
     documents = group == "acma-rrl-docs"
     pack = group == "abs-gcp-qld"
-    if documents or pack:
+    energy = group == "aer-ergon-rin"
+    if energy:
+        if rows != power():
+            raise ValueError("expected the reviewed AER selection")
+    elif documents or pack:
         if rows != foundation(group):
             raise ValueError("expected the exact Track 00 selection")
     elif rows != select(group) or not {"original", "terms"}.issubset({r.kind for r in rows}):
@@ -162,6 +229,10 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
             "publication_authorised": False, "analytical_admission": False,
             "hub_bytes_uploaded": 0, "source_exact": False, "terms_exact": False}
 
+    if energy:
+        data.update(power_catalogue_sha256=POWER_SHA, reliability_estimates_admitted=False,
+                    redistribution_authorised=False, label_cells=None)
+
     def save():
         temporary = scratch / "packet-status.tmp"
         temporary.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
@@ -169,7 +240,12 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
 
     save()
     for row in rows:
-        results.append(observe(row, scratch))
+        if energy and row.kind == "original" and all(r["exact"] for r in results):
+            observation = observe(row, scratch, screen=True)
+            data["label_cells"] = observation.pop("label_cells", None)
+            results.append(observation)
+        else:
+            results.append(observe(row, scratch))
         save()
     for label, kind in (("source", "original"), ("terms", "terms"), ("support", "support")):
         matches = [r["exact"] for r in results if r["kind"] == kind]
@@ -180,7 +256,10 @@ def check(rows: list[Asset], receipt: Path, identity: dict, scratch: Path) -> in
         data["source_exact"] = False
     passed = all(r["exact"] for r in results) and data["terms_exact"] is True
     data["status"] = "packet_incomplete_or_changed"
-    if passed:
+    if energy and passed:
+        passed = data["label_cells"] is not None
+        data["status"] = "matched_label_screen_only" if passed else "workbook_screen_failed"
+    elif passed:
         data["status"] = ("reference_documents_matched_no_technical_archive" if documents else
                           "packet_matched_rights_and_readback_pending")
     save()
@@ -211,6 +290,8 @@ def trusted_dispatch() -> tuple[Path, Path, dict]:
 
 def main(group: str) -> int:
     root, receipt, identity = trusted_dispatch()
+    if group == "aer-ergon-rin":
+        return check(power(), receipt, {**identity, "source": group}, root)
     if group in ("acma-rrl-docs", "abs-gcp-qld"):
         return check(foundation(group), receipt, {**identity, "source": group,
                      "foundation_sha256": FOUNDATION_SHA}, root)

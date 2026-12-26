@@ -97,3 +97,46 @@ Use the offline workflow tests for altered members, duplicate matches,
 absent terms, partial responses and document changes. To withdraw this
 check, revert the two choices, reader, tests and corresponding current
 source digests together. Preserve the Track 00 receipt and prior attempts.
+
+## Ergon Energy reliability workbook
+
+Track 22 PR 3 uses the [Track 12 catalogue](../conductor/verification/track-12-20261219/power/sources.json)
+and the existing manual main preflight. Select `aer-ergon-rin`. The
+Australian Energy Regulator publishes Ergon Energy's public 2023–24
+Annual Reporting RIN response, dated 31 October 2024. The AER copyright
+notice reserves third-party rights. Restrict this check to document
+identity and workbook structure. Do not circulate the workbook or
+publish derived measurements.
+
+Check the exact copyright notice, report landing page and consolidated
+workbook in that order. No redirects. Preserve every HTTP failure and
+mismatch. Check identity even when a preceding document changes. Only
+open the workbook when the three byte counts and digests match. The
+[reader](../tools/verify_archive_packet.py) checks worksheet XML parts
+for literal text cells containing the abbreviations SAIDI or SAIFI.
+These commonly refer to the System Average Interruption Duration Index
+and System Average Interruption Frequency Index. Count cells with a
+whole-word match, once per abbreviation per cell. Include shared and
+inline strings, including rich text. Exclude unused string-table entries,
+numbers and formula cells. The screen includes hidden sheets. It does
+not infer a measure from a formula or an unrelated string.
+
+The only result beyond the identity checks is a pair of cell counts.
+`null` means the screen could not run or failed. Zero means no qualifying
+literal labels. A count cannot establish a usable series. A successful
+screen has status `matched_label_screen_only`. Keep admission,
+redistribution and publication false even after a match.
+
+The earlier [exclusions check](../tools/jasper_power.py) covers selected
+operator records. A service label or an exclusion is insufficient to
+reconstruct customer interruptions. Feeder definitions, customer
+denominators, interruption windows, exclusions, rights and independent
+readback still need review before using any rate. Powerlink is outside
+this check. No finding about Cyclone Jasper outages, telecommunications
+dependencies, locations or restoration times follows.
+
+The [offline tests](../tests/test_workflow_contracts.py) exercise selected
+objects, changed documents, corrupted workbooks, unused strings and
+missing labels. To withdraw, revert this workflow option, selection,
+reader, tests and current source hashes together. Retain previous
+attempts.

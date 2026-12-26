@@ -3129,7 +3129,7 @@
       "id": "TRACK-22-PR-3",
       "track_id": "TRACK-22",
       "title": "AER/Ergon/Powerlink SAIDI/SAIFI, DEA floods and RFDS/QLD ED summaries",
-      "status": "new",
+      "status": "in_progress",
       "depends_on": [
         "TRACK-16-PR-1",
         "TRACK-19-PR-3"
