@@ -1,0 +1,12 @@
+{
+  "name": "digitalequity-offline-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@mapbox/vector-tile": "2.0.4",
+    "pbf": "4.0.1",
+    "pmtiles": "4.5.0"
+  }
+}

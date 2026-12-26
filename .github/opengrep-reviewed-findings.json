@@ -40,6 +40,10 @@
       "sha256": "42fc49642757a5901e913e01e8f18297dbb4304a14a6a269ac923798bccc6ca2"
     },
     {
+      "path": "tools/australian-atlas/build_tiles.py",
+      "sha256": "48a10401be8104c90d279f0a3b8b8ac3033841f0d93f0688e436ee2bf51e3033"
+    },
+    {
       "path": "tools/bitre_support.py",
       "sha256": "5093c3b517584b7719f008e48e47fb52a9f5824aa13e2cf665b02d5547130623"
     },

@@ -24,3 +24,49 @@ for `TRACK-18-PR-2`.
   `suppressed` / `unknown` / `low_support` tiles without zero-coercion, and
   derives rendered CARE badges (`CARE HOLD` vs `CARE GOVERNED`) from the
   evaluated governance receipt.
+
+## Build and verify a complete PMTiles v3 archive
+
+The [writer](build_tiles.py) uses GDAL 3.10.3 to create Mapbox Vector
+Tiles at three zoom levels. Its six rectangles are an invented test layout
+inside the Australian envelope. The five-digit codes, positions, values,
+source and example licence field exercise a contract. They do not identify
+SA3 boundaries, observed populations or third-party permissions. The
+existing viewer still accepts a local archive for bounded header inspection.
+
+Use Python 3.15.1 and the GDAL and PROJ installation from
+[native qualification](../../docs/native-qualification.md). For the separate
+Protomaps and Mapbox readers provision Node 20 or later and npm. From the
+repository root, use a fresh directory outside any Git worktree. Only
+dependency provisioning needs a connection.
+
+```sh
+set -eu
+test "$(.venv/bin/python --version)" = "Python 3.15.1"
+stage=$(mktemp -d)
+cp tools/australian-atlas/package*.json tools/australian-atlas/verify-tiles.mjs "$stage/"
+(cd "$stage" && npm ci --ignore-scripts --no-audit --no-fund)
+
+.venv/bin/python -I -B tests/test_track18_australian_atlas.py -v
+.venv/bin/python -I -B tools/australian-atlas/build_tiles.py --offline --output "$stage/output"
+node "$stage/verify-tiles.mjs" "$stage/output"
+```
+
+The writer emits `synthetic-areas.pmtiles`, a companion synthetic atlas JSON
+and a final `receipt.json`. The JSON is a test input for the local bundle
+viewer. The vector layer contains values for two illustrative supported
+records only. Zero remains a number. Both numeric properties are absent
+from suppressed, unknown and low-support features. No CARE data, community
+receipt, actual source download, general data importer or public release
+is involved. The four gates still apply to a future study-specific output.
+
+Require byte-identical archives from two builds and two independent
+readers of all four tiles. Levels 6 and 7 contain one tile each. Level 8
+contains two. At each level compare all six features, their properties
+and rectangle corners within one quantisation unit on a 4,096-unit grid.
+The GDAL readback uses projected metres. The separate JavaScript check
+decodes with Protomaps and Mapbox and compares geographic coordinates.
+The workflow retains only two bounded reports. A partial output directory
+or missing reader report is a failed run. Retry in a new directory. To
+withdraw this profile, revert its job, writer, reader, tests and pins
+together. The original header inspector does not depend on this generator.

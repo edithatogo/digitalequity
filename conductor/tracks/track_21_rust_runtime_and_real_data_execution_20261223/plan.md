@@ -59,6 +59,6 @@ Actual public-source execution occurs entirely within GitHub Actions.
   Compare [Rust and Python contrasts](../../../docs/adii-report-replay.md#rust-tabular-cross-check)
   on synthetic panels and repeat on a verified report only in trusted
   Actions. Keep all real IPC and Parquet bytes ephemeral.
-- [ ] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
+- [~] Enable real PMTiles generation and DuckDB-Wasm offline query execution in
   `tools/australian-atlas/` without adding a fourth storage tier to
   `src/medallion.rs`.

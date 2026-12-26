@@ -20,6 +20,80 @@ from frontier import australian_atlas as atlas
 
 
 class Track18AustralianAtlasTests(unittest.TestCase):
+    def test_pmtiles_fixture_only_exposes_supported_values(self):
+        sys.path.insert(0, str(ROOT / "tools/australian-atlas"))
+        import build_tiles
+
+        bundle = build_tiles.example()
+        data = build_tiles.features(bundle)
+        rows = [feature["properties"] for feature in data["features"]]
+        self.assertEqual(len(rows), 6)
+        self.assertEqual([r["value_status"] for r in rows],
+                         ["observed", "observed", "suppressed", "suppressed", "unknown", "low_support"])
+        self.assertEqual(rows[0]["health_deficit"], 0)
+        self.assertEqual(rows[1]["digital_gap"], 0.78)
+        for row in rows:
+            self.assertEqual(row["synthetic"], "yes")
+            self.assertEqual(row["licence"], "CC BY 4.0")
+            self.assertEqual(row["geography_type"], "SA3")
+        for row in rows[2:]:
+            self.assertFalse({"digital_gap", "health_deficit"} & row.keys())
+        for change in ({"geography_type": "ILOC"}, {"licence": "CC BY-NC-SA 4.0"},
+                       {"sa3_code": "33331"}, {"unreviewed_attribute": "do not copy"},
+                       {"health_deficit": 0.43}, {"epistemic_class": "causal_estimate"}):
+            edited = build_tiles.example()
+            edited["records"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build_tiles.features(edited)
+        for change in ({"publication_authorised": True}, {"synthetic_demonstration": False},
+                       {"country_code": "NZ"}, {"records": []}):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build_tiles.features({**bundle, **change})
+
+    def test_vector_readback_refuses_disclosure_and_geometry_or_frame_changes(self):
+        from copy import deepcopy
+        from math import asinh, pi, radians, tan
+
+        sys.path.insert(0, str(ROOT / "tools/australian-atlas"))
+        import build_tiles
+
+        doc = build_tiles.features(build_tiles.example())
+        radius = 6378137
+        rows = deepcopy(doc["features"])
+        for row in rows:
+            ring = [[radius * radians(x), radius * asinh(tan(radians(y)))]
+                    for x, y in row["geometry"]["coordinates"][0]]
+            row["geometry"] = {"type": "MultiPolygon", "coordinates": [[ring]]}
+        for zoom in (6, 7, 8):
+            build_tiles.validate_level(doc, rows[::-1], zoom)
+        for bad in (rows[:-1], [*rows[1:], rows[-1]]):
+            with self.assertRaises(ValueError):
+                build_tiles.validate_level(doc, bad, 8)
+        wrong = deepcopy(rows)
+        wrong[-1]["properties"]["health_deficit"] = 0
+        with self.assertRaises(ValueError):
+            build_tiles.validate_level(doc, wrong, 8)
+        for n in (0, 1, 2, 3):
+            shifted = deepcopy(rows)
+            ring = shifted[1]["geometry"]["coordinates"][0][0]
+            ring[n][0] += 2 * pi * radius / (4096 * 128)
+            if not n:
+                ring[4] = ring[0]
+            with self.assertRaises(ValueError):
+                build_tiles.validate_level(doc, shifted, 8)
+        with tempfile.TemporaryDirectory() as temp:
+            import os
+            for suffix in ("existing", "linked"):
+                path = Path(temp) / suffix
+                if suffix == "existing":
+                    path.mkdir()
+                else:
+                    os.symlink(Path(temp) / "fresh", path)
+                with mock.patch.object(build_tiles, "gdal", return_value=b"GDAL 3.10.3, fixture"), \
+                        self.assertRaises((ValueError, FileExistsError)):
+                    build_tiles.build(path)
+            self.assertFalse((Path(temp) / "fresh").exists())
+
     def test_synthetic_demo_bundle_and_four_gate_platinum_checklist(self) -> None:
         demo = atlas.build_synthetic_demo_bundle()
         raw = (json.dumps(demo, indent=2) + "\n").encode("utf-8")
