@@ -1266,6 +1266,7 @@ class PublicReceiptTests(unittest.TestCase):
             "tests/test_frontier_roadmap.py", "tests/test_prepare_medallion_registration.py",
             "tests/test_adii_context.py", ".github/workflows/track21-silver-qualification.yml",
             "tests/test_study01_support.py", "tools/study01_support.py",
+            "tools/study01_health.py",
             ".github/workflows/study01-support-replay.yml",
         })
         self.check_current_files(BASE.parent, live["current_source_sha256"])
