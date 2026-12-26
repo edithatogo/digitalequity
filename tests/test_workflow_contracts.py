@@ -115,7 +115,7 @@ class MaintenanceProfileTests(unittest.TestCase):
                     self.assertEqual(receipt.read_text(), f"{kind}-output\n")
                     log = receipt.with_suffix(".log").read_text()
                     self.assertIn(f"{kind}-detail", log)
-                    self.assertIn(f"exit={code}\n", log)
+                    self.assertIn(f"\ndriver_exit={code}\nexit={code}\n", log)
                     self.assertIn(f"{kind}-detail", result.stderr)
 
     def test_parity_file_mode_keeps_failure_and_refuses_missing_output(self):
@@ -127,9 +127,26 @@ class MaintenanceProfileTests(unittest.TestCase):
                 result = subprocess.run(["bash", str(driver), str(path), "file",
                                          "bash", "-c", fixture, "case"], capture_output=True, text=True)
                 self.assertEqual(result.returncode, code or (0 if write else 1), result.stderr)
-                self.assertIn("detail", path.with_suffix(".log").read_text())
+                log = path.with_suffix(".log").read_text()
+                self.assertIn("detail", log)
+                self.assertIn(f"\ndriver_exit={code}\n", log)
+                self.assertTrue(log.endswith(f"\nexit={result.returncode}\n"))
                 if write:
                     self.assertEqual(path.read_text(), "partial\n")
+
+    def test_parity_never_reuses_a_receipt_or_log(self):
+        driver = verify.ROOT / "tests/interop/record_parity.sh"
+        for mode in ("file", "stdout"):
+            for extension in (".json", ".log"):
+                with self.subTest(mode=mode, extension=extension), tempfile.TemporaryDirectory() as temp:
+                    path = Path(temp) / "case.json"
+                    prior = path.with_suffix(extension)
+                    prior.write_text("previous evidence")
+                    result = subprocess.run(["bash", str(driver), str(path), mode,
+                                             "bash", "-c", "exit 0"], capture_output=True)
+                    self.assertEqual(result.returncode, 2)
+                    self.assertEqual(list(Path(temp).iterdir()), [prior])
+                    self.assertEqual(prior.read_text(), "previous evidence")
 
     def test_retained_evidence_uses_the_qualified_node24_uploader(self):
         expected = {

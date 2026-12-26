@@ -52,8 +52,9 @@ receiving evidence is reviewed.
 
 The synthetic provider workflow runs each driver with
 [`record_parity.sh`](../tests/interop/record_parity.sh). It saves the
-driver's output, stderr and exit code. A zero exit without a nonempty
-receipt is an error. A failed reference stops the consumer. A failed
+driver's output, stderr and original exit code separately from the
+wrapper's exit code. Reusing an output path or returning zero without a
+nonempty receipt is an error. A failed reference stops the consumer. A failed
 consumer leaves the completed reference intact. Both uploaders run after
 failure and retain only the named files for 14 days. A partial receipt
 can be invalid JSON. Check the job and exit code before interpreting it.
